@@ -1,0 +1,441 @@
+{
+  "symbol": "Keys",
+  "targets": [
+    {
+      "name": "Keys",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+      "startLine": 10,
+      "id": "class:136fa417b63f078e5df293061fca36e3",
+      "qualifiedName": "com.watabou.input::Keys",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "input/Keys.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Keys",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+        "startLine": 10,
+        "id": "class:136fa417b63f078e5df293061fca36e3",
+        "qualifiedName": "com.watabou.input::Keys",
+        "language": "java"
+      },
+      "roots": [
+        "class:136fa417b63f078e5df293061fca36e3"
+      ],
+      "callers": [
+        {
+          "id": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f5aff1285f96b841ebf7751bab9cfbd3",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:4ff0e38ae36894bbbafb1953ae19fc00",
+          "name": "keyListener",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 9,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b16d6a066aceecdae7a41b7be103db3c",
+          "name": "onKeyUp",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 175,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            178,
+            179
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bc44ee09b6764c109350c2e0e15a867a",
+          "name": "onSignal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 127,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            131,
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c614e37f6b7ed5d90388cdd8eb6a0fa4",
+          "name": "onKeyDown",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 160,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            163,
+            164
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ee1026bc435acc252906f9f3c3ff5aeb",
+          "name": "onSignal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 13,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            14,
+            17,
+            20
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.input.Keys"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.input.Keys"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f5aff1285f96b841ebf7751bab9cfbd3",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.input.Keys"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:4ff0e38ae36894bbbafb1953ae19fc00",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 9,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:b16d6a066aceecdae7a41b7be103db3c",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 178,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:b16d6a066aceecdae7a41b7be103db3c",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 179,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:bc44ee09b6764c109350c2e0e15a867a",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 131,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:bc44ee09b6764c109350c2e0e15a867a",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 134,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:c614e37f6b7ed5d90388cdd8eb6a0fa4",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 163,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:c614e37f6b7ed5d90388cdd8eb6a0fa4",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 164,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:ee1026bc435acc252906f9f3c3ff5aeb",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 14,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:ee1026bc435acc252906f9f3c3ff5aeb",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 17,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:ee1026bc435acc252906f9f3c3ff5aeb",
+          "target": "class:136fa417b63f078e5df293061fca36e3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys"
+          },
+          "line": 20,
+          "column": 11,
+          "provenance": null
+        }
+      ],
+      "total": 8,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "keyListener",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 9,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onKeyUp",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 175,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        178,
+        179
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onSignal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 127,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        131,
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onKeyDown",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 160,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        163,
+        164
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onSignal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 13,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        14,
+        17,
+        20
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 8,
+  "limit": 2000,
+  "truncated": false
+}

@@ -1,0 +1,486 @@
+{
+  "symbol": "ColorMath",
+  "targets": [
+    {
+      "name": "ColorMath",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+      "startLine": 4,
+      "id": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+      "qualifiedName": "com.watabou.utils::ColorMath",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/ColorMath.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "ColorMath",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+        "startLine": 4,
+        "id": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+        "qualifiedName": "com.watabou.utils::ColorMath",
+        "language": "java"
+      },
+      "roots": [
+        "class:3e55d02cc1da09c0f9a20fc953423dc5"
+      ],
+      "callers": [
+        {
+          "id": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:09218691949d61e9ca4aa8cea9162378",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:32ff3738630bf6c7a8fad7af02021498",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:375221d9173cc130a5a9cd7dedb63db2",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4a9924a643e8417ebee2cea1cb595356",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6f2364fdc6433d64dfd96901d0e3df01",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6f3113f913c34b108c324de89c5022ef",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:be43c75d77ac26877941685de700d435",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d101aec340961f0402aa6cca0359d578",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:09218691949d61e9ca4aa8cea9162378",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:32ff3738630bf6c7a8fad7af02021498",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:375221d9173cc130a5a9cd7dedb63db2",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4a9924a643e8417ebee2cea1cb595356",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6f2364fdc6433d64dfd96901d0e3df01",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6f3113f913c34b108c324de89c5022ef",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:be43c75d77ac26877941685de700d435",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d101aec340961f0402aa6cca0359d578",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "target": "class:3e55d02cc1da09c0f9a20fc953423dc5",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.ColorMath"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        }
+      ],
+      "total": 11,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 11,
+  "limit": 5000,
+  "truncated": false
+}

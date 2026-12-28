@@ -1,0 +1,7 @@
+
+Callers of "TXT_HIDDEN_PLATE_CLICKS" (1):
+
+constant com.github.epd.sprout.levels::Level::TXT_HIDDEN_PLATE_CLICKS (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:114
+method      press [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+

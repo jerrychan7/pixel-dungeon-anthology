@@ -1,0 +1,53 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java** — 51 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+
+1	
+2	package com.github.epd.sprout.items.armor.glyphs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.GasesImmunity;
+10	import com.github.epd.sprout.items.armor.Armor;
+11	import com.github.epd.sprout.items.armor.Armor.Glyph;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.ItemSprite;
+15	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+16	import com.watabou.utils.Random;
+17	
+18	public class Stench extends Glyph {
+19	
+20		private static final String TXT_STENCH = Messages.get(Stench.class, "name");
+21	
+22		private static ItemSprite.Glowing GREEN = new ItemSprite.Glowing(0x22CC44);
+23	
+24		@Override
+25		public int proc(Armor armor, Char attacker, Char defender, int damage) {
+26	
+27			int level = Math.max(0, armor.level);
+28	
+29			if (Dungeon.level.adjacent(attacker.pos, defender.pos)
+30					&& Random.Int(level + 5) >= 4) {
+31	
+32				Buff.prolong(defender, GasesImmunity.class, GasesImmunity.DURATION);
+33				GameScene.add(Blob.seed(attacker.pos, 20, ToxicGas.class));
+34	
+35			}
+36	
+37			return damage;
+38		}
+39	
+40		@Override
+41		public String name(String weaponName) {
+42			return String.format(TXT_STENCH, weaponName);
+43		}
+44	
+45		@Override
+46		public Glowing glowing() {
+47			return GREEN;
+48		}
+49	
+50	}
+51	

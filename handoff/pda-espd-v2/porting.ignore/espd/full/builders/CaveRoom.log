@@ -1,0 +1,44 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java** — 42 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	
+7	public class CaveRoom extends PatchRoom {
+8	
+9		@Override
+10		public float[] sizeCatProbs() {
+11			return new float[]{9, 3, 1};
+12		}
+13	
+14		@Override
+15		public void paint(Level level) {
+16			Painter.fill( level, this, Terrain.WALL );
+17			Painter.fill( level, this, 1 , Terrain.EMPTY );
+18			for (Door door : connected.values()) {
+19				door.set( Door.Type.REGULAR );
+20			}
+21	
+22			//fill scales from ~25% at 4x4, to ~55% at 18x18
+23			// normal   ~25% to ~35%
+24			// large    ~35% to ~45%
+25			// giant    ~45% to ~55%
+26			float fill = 0.25f + (width()*height())/1024f;
+27	
+28			setupPatch(level, fill, 4, true);
+29			cleanDiagonalEdges();
+30	
+31			for (int i = top + 1; i < bottom; i++) {
+32				for (int j = left + 1; j < right; j++) {
+33					if (patch[xyToPatchCoords(j, i)]) {
+34						int cell = i * level.getWidth() + j;
+35						level.map[cell] = Terrain.WALL;
+36					}
+37				}
+38			}
+39		}
+40	
+41	}
+42	

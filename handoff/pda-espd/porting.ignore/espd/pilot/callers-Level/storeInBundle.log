@@ -1,0 +1,64 @@
+
+Callers of "storeInBundle" (20):
+
+method com.github.epd.sprout.levels::Level::storeInBundle (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:459
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:60
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:56
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:80
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:60
+
+method      storeInBundle
+  app/src/main/java/com/watabou/utils/Bundlable.java:8
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:87
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:384
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:79
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:80
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:62
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:86
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:55
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:62
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:61
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:85
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:56
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:77
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:80
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:35
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:61
+

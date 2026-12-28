@@ -1,0 +1,13 @@
+
+Callers of "Gullin" (3):
+
+class com.github.epd.sprout.actors.mobs::Gullin (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:24
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:10
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:7
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:8
+

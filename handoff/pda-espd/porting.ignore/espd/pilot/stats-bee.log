@@ -1,0 +1,15 @@
+**adjustStats** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:44
+**Signature:** `void (int level)`
+
+```java
+44		@Override
+45		public void adjustStats(int level) {
+46			this.level = level;
+47			defenseSkill = 1 + level * 2;
+48			HT = (2 + level) * 6;
+49		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:41), adjustStats (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:44]

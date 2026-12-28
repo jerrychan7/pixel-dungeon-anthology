@@ -1,0 +1,212 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java** — 210 lines, 25 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java, app/src/main/java/com/github/epd/sprout/windows/WndClass.java, app/src/main/java/com/github/epd/sprout/windows/WndEasySettings.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/github/epd/sprout/windows/WndRanking.java, app/src/main/java/com/github/epd/sprout/windows/WndSettings.java, app/src/main/java/com/github/epd/sprout/ui/Window.java, +1 more
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Chrome;
+6	import com.github.epd.sprout.scenes.PixelScene;
+7	import com.github.epd.sprout.ui.Window;
+8	import com.watabou.noosa.Game;
+9	import com.watabou.noosa.NinePatch;
+10	import com.watabou.noosa.RenderedText;
+11	import com.watabou.noosa.audio.Sample;
+12	import com.watabou.noosa.ui.Button;
+13	
+14	import java.util.ArrayList;
+15	
+16	public class WndTabbed extends Window {
+17	
+18		protected ArrayList<Tab> tabs = new ArrayList<WndTabbed.Tab>();
+19		protected Tab selected;
+20	
+21		public WndTabbed() {
+22			super(0, 0, Chrome.get(Chrome.Type.TAB_SET));
+23		}
+24	
+25		protected Tab add(Tab tab) {
+26	
+27			tab.setPos(
+28					tabs.size() == 0 ? -chrome.marginLeft() + 1 : tabs.get(
+29							tabs.size() - 1).right(), height);
+30			tab.select(false);
+31			super.add(tab);
+32	
+33			tabs.add(tab);
+34	
+35			return tab;
+36		}
+37	
+38		public void select(int index) {
+39			select(tabs.get(index));
+40		}
+41	
+42		public void select(Tab tab) {
+43			if (tab != selected) {
+44				for (Tab t : tabs) {
+45					if (t == selected) {
+46						t.select(false);
+47					} else if (t == tab) {
+48						t.select(true);
+49					}
+50				}
+51	
+52				selected = tab;
+53			}
+54		}
+55	
+56		@Override
+57		public void resize(int w, int h) {
+58			// -> super.resize(...)
+59			this.width = w;
+60			this.height = h;
+61	
+62			chrome.size(width + chrome.marginHor(), height + chrome.marginVer());
+63	
+64			camera.resize((int) chrome.width,
+65					chrome.marginTop() + height + tabHeight());
+66			camera.x = (int) (Game.width - camera.screenWidth()) / 2;
+67			camera.y = (int) (Game.height - camera.screenHeight()) / 2;
+68	
+69			shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom,
+70					chrome.width(), chrome.height);
+71			// <- super.resize(...)
+72	
+73			for (Tab tab : tabs) {
+74				remove(tab);
+75			}
+76	
+77			ArrayList<Tab> tabs = new ArrayList<WndTabbed.Tab>(this.tabs);
+78			this.tabs.clear();
+79	
+80			for (Tab tab : tabs) {
+81				add(tab);
+82			}
+83		}
+84	
+85		public void layoutTabs() {
+86			// subract two as there's extra horizontal space for those nobs on the
+87			// top.
+88			int fullWidth = width + chrome.marginHor() - 2;
+89			int numTabs = tabs.size();
+90	
+91			if (numTabs == 0)
+92				return;
+93			if (numTabs == 1) {
+94				tabs.get(0).setSize(fullWidth, tabHeight());
+95				return;
+96			}
+97	
+98			int spaces = numTabs - 1;
+99			int spacing = -1;
+100	
+101			while (spacing == -1) {
+102				for (int i = 0; i <= 3; i++) {
+103					if ((fullWidth - i * (spaces)) % numTabs == 0) {
+104						spacing = i;
+105						break;
+106					}
+107				}
+108				if (spacing == -1)
+109					fullWidth--;
+110			}
+111	
+112			int tabWidth = (fullWidth - spacing * (numTabs - 1)) / numTabs;
+113	
+114			for (int i = 0; i < tabs.size(); i++) {
+115				tabs.get(i).setSize(tabWidth, tabHeight());
+116				tabs.get(i).setPos(
+117						i == 0 ? -chrome.marginLeft() + 1 : tabs.get(i - 1).right()
+118								+ spacing, height);
+119			}
+120	
+121		}
+122	
+123		protected int tabHeight() {
+124			return 25;
+125		}
+126	
+127		protected void onClick(Tab tab) {
+128			select(tab);
+129		}
+130	
+131		protected class Tab extends Button {
+132	
+133			protected final int CUT = 5;
+134	
+135			protected boolean selected;
+136	
+137			protected NinePatch bg;
+138	
+139			@Override
+140			protected void layout() {
+141				super.layout();
+142	
+143				if (bg != null) {
+144					bg.x = x;
+145					bg.y = y;
+146					bg.size(width, height);
+147				}
+148			}
+149	
+150			protected void select(boolean value) {
+151	
+152				active = !(selected = value);
+153	
+154				if (bg != null) {
+155					remove(bg);
+156				}
+157	
+158				bg = Chrome.get(selected ? Chrome.Type.TAB_SELECTED
+159						: Chrome.Type.TAB_UNSELECTED);
+160				addToBack(bg);
+161	
+162				layout();
+163			}
+164	
+165			@Override
+166			protected void onClick() {
+167				Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
+168				WndTabbed.this.onClick(this);
+169			}
+170		}
+171	
+172		protected class LabeledTab extends Tab {
+173	
+174			private RenderedText btLabel;
+175	
+176			public LabeledTab(String label) {
+177	
+178				super();
+179	
+180				btLabel.text(label);
+181			}
+182	
+183			@Override
+184			protected void createChildren() {
+185				super.createChildren();
+186	
+187				btLabel = PixelScene.renderText(9);
+188				add(btLabel);
+189			}
+190	
+191			@Override
+192			protected void layout() {
+193				super.layout();
+194	
+195				btLabel.x = PixelScene.align(x + (width - btLabel.width()) / 2);
+196				btLabel.y = PixelScene.align(y + (height - btLabel.baseLine()) / 2);
+197				if (!selected) {
+198					btLabel.y -= 2;
+199				}
+200			}
+201	
+202			@Override
+203			protected void select(boolean value) {
+204				super.select(value);
+205				btLabel.am = selected ? 1.0f : 0.6f;
+206			}
+207		}
+208	
+209	}
+210	

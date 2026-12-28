@@ -1,0 +1,10 @@
+
+Callers of "RegularLevel" (2):
+
+class com.github.epd.sprout.levels::RegularLevel (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:35
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:17
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:32
+

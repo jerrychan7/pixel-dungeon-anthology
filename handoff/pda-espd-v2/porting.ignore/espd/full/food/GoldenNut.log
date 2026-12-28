@@ -1,0 +1,64 @@
+**app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java** — 62 lines, 5 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/items/food/Nut.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.actors.buffs.Hunger;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.sprites.CharSprite;
+8	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+9	import com.github.epd.sprout.utils.GLog;
+10	import com.watabou.utils.Random;
+11	
+12	public class GoldenNut extends Nut {
+13	
+14		{
+15			name = Messages.get(this, "name");
+16			image = ItemSpriteSheet.SEED_GOLDENDUNGEONNUT;
+17			energy = Hunger.STARVING;
+18			message = Messages.get(this, "eat");
+19		}
+20	
+21		@Override
+22		public void execute(Hero hero, String action) {
+23	
+24			super.execute(hero, action);
+25	
+26			if (action.equals(AC_EAT)) {
+27	
+28				switch (Random.Int(2)) {
+29					case 0:
+30						GLog.p(Messages.get(this, "effect1"));
+31	
+32						hero.HT += 20;
+33						hero.STR += 2;
+34						hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "effect2"));
+35						GLog.p(Messages.get(this, "effect3"));
+36						break;
+37					case 1:
+38						GLog.p(Messages.get(this, "effect4"));
+39	
+40						hero.HT += 50;
+41						hero.STR += 5;
+42						hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "effect5"));
+43						GLog.p(Messages.get(this, "effect3"));
+44						break;
+45				}
+46			}
+47		}
+48	
+49		@Override
+50		public String info() {
+51			return Messages.get(this, "desc");
+52		}
+53	
+54		@Override
+55		public int price() {
+56			return 20 * quantity;
+57		}
+58	
+59	}
+60	
+61	
+62	

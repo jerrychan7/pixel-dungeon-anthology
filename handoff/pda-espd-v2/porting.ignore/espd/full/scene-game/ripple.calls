@@ -1,0 +1,43 @@
+
+Callers of "ripple" (13):
+
+method com.github.epd.sprout.scenes::GameScene::ripple (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:629
+method      move
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:138
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:402
+
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:163
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:177
+
+method      move
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:58
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/PiranhaSprite.java:37
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:118
+
+method      move
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:72
+
+method      move
+  app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:52
+
+method      move
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:62
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/AlbinoPiranhaSprite.java:37
+
+method      update
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:184
+
+method      seal
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:107
+

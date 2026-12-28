@@ -1,0 +1,66 @@
+**app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java** — 64 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	
+2	package com.github.epd.sprout.plants;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Poison;
+8	import com.github.epd.sprout.effects.CellEmitter;
+9	import com.github.epd.sprout.effects.particles.PoisonParticle;
+10	import com.github.epd.sprout.items.Heap;
+11	import com.github.epd.sprout.items.potions.PotionOfToxicGas;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	
+15	public class Sorrowmoss extends Plant {
+16	
+17		private static final String TXT_DESC = Messages.get(Sorrowmoss.class, "desc");
+18	
+19		{
+20			image = 2;
+21			plantName = Messages.get(this, "name");
+22		}
+23	
+24		@Override
+25		public void activate(Char ch) {
+26			super.activate(ch);
+27	
+28			if (ch != null) {
+29				Buff.affect(ch, Poison.class).set(
+30						Poison.durationFactor(ch) * (4 + Dungeon.depth / 2));
+31			}
+32	
+33			if (Dungeon.visible[pos]) {
+34				CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 3);
+35			}
+36			Heap heap = Dungeon.level.heaps.get(pos);
+37			if (heap != null) {
+38				heap.poison();
+39			}
+40		}
+41	
+42		@Override
+43		public String desc() {
+44			return TXT_DESC;
+45		}
+46	
+47		public static class Seed extends Plant.Seed {
+48			{
+49				plantName = Messages.get(Sorrowmoss.class, "name");
+50	
+51				name = Messages.get(this, "name");
+52				image = ItemSpriteSheet.SEED_SORROWMOSS;
+53	
+54				plantClass = Sorrowmoss.class;
+55				alchemyClass = PotionOfToxicGas.class;
+56			}
+57	
+58			@Override
+59			public String desc() {
+60				return Messages.get(Plant.class, "seeddesc", plantName);
+61			}
+62		}
+63	}
+64	

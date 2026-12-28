@@ -1,0 +1,35 @@
+# 矿洞、深渊、三座资源场与龙穴
+
+## 换层先决定要不要重建
+
+普通传送先处理宠物、校准行动时间并保存，分支 3、5、6、7 分别新建深渊、田野、战场和渔场，不优先读旧地图；对应深度是 33、27、28、29。工厂清空当前层和行动者，按需要提高真实最深层，在局部变量上调用 `create`，返回后从入口切入。[传送分派](%scenes/InterlevelScene#portal) [四个工厂](%Dungeon#newChasmLevel,newFieldLevel,newBattleLevel,newFishLevel)
+
+日记第 7 页不是深度 57，而是 69；即使不是第一次也走新建（仅分支 0、5 有非首次先读档、异常再重建的分支）。工厂把 `first` 写进 Level 的静态字段再创建龙穴，不是从该层存档推断首次。[日记入口](%scenes/InterlevelScene#journalPortal) [深度与首次标志](%Dungeon#newJournalLevel) [字段](%levels/Level#first)
+
+下楼时，当前为 65 且达到真实最深层，直接建深度 66 的首领层。否则当前在 55 至 65 时，达到真实最深层或随机命中才用普通新建，余下在这段范围内的情况是加深一层后读取；范围外则用主线最深记录判断。普通新建先递增深度，56 至 65 造矿洞，66 也能造同一个首领类；只在深度小于 27 时提高主线最深记录。两条新建路径不能合成一次无条件递增。[下楼](%scenes/InterlevelScene#descend) [深度范围、两个工厂](%Dungeon#townCheck,newLevel,newMineBossLevel)
+
+这七层都不在 `bossLevel` 判定内，包括名为首领层的 66。因此都会先参与食物、限量物品、盗贼加成和花瓣等计算；深度 29 指定水，33 指定深渊，超过 55 还会排入矿石、大图有机会追加符石，视距除三向上取整。只有后面调用普通房间层物品生成的类会按其流程散放待生成列表，不能因为其余层没散放就省掉先前的抽数和计数。[判定](%Dungeon#bossLevel:714-716) [准备物品及环境](%levels/Level#create:187-320,addItemToSpawn) [普通散放](%levels/RegularLevel#createItems)
+
+`build` 返回假就重新初始化怪物、堆、气体和植物集合再试，不重做上面的准备。成功后若下一层是判定中的首领层或本层是 65，先将原始深渊格改空，再建标志、清理墙、生成怪物、生成物品。`setSize` 会重建格子数组、可见数组与寻路尺寸，按环境填墙或深渊；复制布局必须在它之后。[创建次序](%levels/Level#create:322-349,setSize)
+
+切入时再设寻路尺寸、公布新层、初始化英雄和已有怪物及气体，重置可见数组；补怪器先调用一次判空，再注册第二次返回的对象，长草器另看层号。英雄落点只有参数为 −1 才改用出口（0 是有效参数），视距还受灯光影响；接着注册宠物补充器，清行动、观察、保存，末次保存的输入输出异常被吞掉。换层线程外层另捕获异常，更新时区分缺文件、读写异常和其余致命错误，不要把建图异常当成 `build` 返回假。[切入](%Dungeon#switchLevel) [调度初始化](%actors/Actor#init) [换层错误](%scenes/InterlevelScene#L257-L266,update)
+
+读档按保存的宽高重设尺寸，缺尺寸时回退旧规格，恢复地图、入口出口、锁、清场状态、对象集合与环境，再建标志及清墙，不重跑造物。复活则另分两路：锁定时回退深度再新建，未锁时重置旧层，遍历怪物副本删除不能重置者，再调用 `createMobs`，不调用 `createItems`。所以固定层能否重造单位取决于它是在哪一步加入的。[层存取和重置](%levels/Level#storeInBundle,restoreFromBundle,reset) [复活](%scenes/InterlevelScene#resurrect) [重入](%Dungeon#loadLevel,resetLevel)
+
+## 战场、田野和渔场：坐标不等于楼梯地形
+
+三类直接继承 Level，分别初始化配色；战场和渔场视距 8，田野 6，田野与渔场显式标为已清场，战场沿用假。四个房间边界常量以 48 的中心各偏两格。三者都在 48 见方的图上叠画八个矩形；每轮先选左右再选上下哪边随机，右下端按包含该格计算填充宽高。下边随机时下限取 `ROOM_TOP + 3`，上边固定值用 `ROOM_LEFT - 3`。仅刷新最小上边时才抽出口横坐标，出口在其上一行且最后写墙，中央补空地后在内部抽入口，不画上行楼梯。双参整数抽数不含上界，因而入口横纵各只可能为 23 或 24。[战场](%levels/BattleLevel#L18-L30,build) [田野](%levels/FieldLevel#L16-L30,build) [渔场](%levels/FishingLevel#L19-L32,build) [抽数](%~Random#Int:29-30) [清场默认值](%levels/Level#cleared)
+
+战场和田野把入口也当空地。先扫空地，四邻普通墙数大于等于本次抽数就改装饰地（零墙也有机会）；第二遍随机装饰墙、把入口地形改空，然后只在仍为空且无堆时依次试高草、草、灌木，命中一个后余下不抽。渔场先把绝大部分空地改水，再用生成的斑块把部分水退回空地，入口不受保护；装饰只做地、墙和入口处理。[两种植被扫描](%levels/BattleLevel#decorate) [田野](%levels/FieldLevel#decorate) [水和斑块](%levels/FishingLevel#build:86-104,decorate)
+
+战场在只要求可通行的随机目的格放一箱 200 枚圣手雷；田野不放物品；渔场在入口右一格先放 99 枚钓鱼炸弹并设普通箱，再往同格放漂浮药水。普通箱不触发锁箱等的改投，相同堆内药水放前面。这里是数量而非爆炸伤害。[战场](%levels/BattleLevel#createItems) [田野](%levels/FieldLevel#createItems) [渔场](%levels/FishingLevel#createItems) [手雷](%items/bombs/HolyHandGrenade#L246-L248) [炸弹](%items/bombs/FishingBomb#L231-L233) [目的地与落物](%levels/Level#randomDestination,drop) [堆内次序](%items/Heap#drop)
+
+### 初放和补充为什么可能同格
+
+田野、战场、渔场依次以 10、16、30 为初始次数，按当前深度调用 `mob`，分别抽弓手与森林守护者、苔藓骷髅与墓地守护者、白化食人鱼与鱼类守护者。位置为 −1 时重抽，成功只把对象放进本层集合。前两层在全图反复抽到可通行、不可见、`findChar` 查不到角色的格子；它查的是调度中的角色而不是刚填的集合，初放时不能保证互斥。渔场只看地图值等于 `WATER`，连可见性和占用都不查。这些内层抽格都没有次数限制，找不到时外面的 −1 判断也救不了。[田野](%levels/FieldLevel#nMobs,createMobs) [战场](%levels/BattleLevel#nMobs,createMobs) [渔场](%levels/FishingLevel#nMobs,createMobs,randomRespawnCellFishMob) [选怪](%actors/mobs/Bestiary#mob,mobClass:188-199) [陆地](%levels/Level#randomRespawnCellMob) [角色查询](%actors/Actor#findChar,init)
+
+渔场不是在所有液体格中抽：建标志后内行的水已改成底号加四邻 `UNSTITCHABLE` 位掩码，四位全置时才又等于 63。测试可把一侧邻格设成普通空地，验证该水格仍算液体却不会被选中；不能改成检查 `water[cell]`。[水编号和标志](%levels/Terrain#WATER_TILES,WATER,UNSTITCHABLE,L83-L90) [改写](%levels/Level#buildFlagMaps:892-902) [精确比较](%levels/FishingLevel#randomRespawnCellFishMob)
+
+三者补怪器都是匿名行动者，设置优先值 1，但同时间实际按英雄、其他角色、非角色的判断选择。每次只要集合大小低于目标就尝试一只，不要求清场或距英雄四格。先 `mutable`（额外抽变种），设游荡、取与初放同类的格子，最后才检验英雄存活和位置非 −1；加入会同时写层集合、调度并安排精灵。两种工厂实例化失败都返回空，调用方未兜底，不能静默少放一只。正常返回不论补没补都消耗时间并返回真继续调度；黑暗或取得护符减半一次。田野、战场用各自的 20、30，渔场继承 50。[田野](%levels/FieldLevel#TIME_TO_RESPAWN,respawner) [战场](%levels/BattleLevel#TIME_TO_RESPAWN,respawner) [渔场](%levels/FishingLevel#respawner) [基类](%levels/Level#TIME_TO_RESPAWN,respawner) [实例化](%actors/mobs/Bestiary#mob,mutable) [加入](%scenes/GameScene#add:609-613) [选择与推进](%actors/Actor#process)
+
+本组只有 27、28 注册长草器。两类同名 `REGROW_TIMER` 都是 4，但基类方法静态绑定的是自己的 10。选草格最多抽 99 次仍返回最后格，因此外层通常第一次就结束；只有草变成高草，非草也会刷新地图、观察再耗时。用全无草地图验证抽数和刷新，别把找不到改成返回 −1。[层号](%Dungeon#growLevel,switchLevel) [战场常量](%levels/BattleLevel#REGROW_TIMER) [田野常量](%levels/FieldLevel#REGROW_TIMER) [真正的计时](%levels/Level#REGROW_TIMER,regrower,randomRegrowthCell)

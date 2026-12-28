@@ -1,0 +1,73 @@
+10	public class Journal {
+12		public enum Feature {
+13			WELL_OF_HEALTH(Messages.get(Journal.class, "well_of_health")), WELL_OF_AWARENESS(Messages.get(Journal.class, "well_of_awareness")), WELL_OF_TRANSMUTATION(
+14					Messages.get(Journal.class, "well_of_transmutation")), ALCHEMY(Messages.get(Journal.class, "alchemy")), GARDEN(
+15					Messages.get(Journal.class, "garden")), STATUE(Messages.get(Journal.class, "statue")),
+17			GHOST(Messages.get(Journal.class, "ghost")), WANDMAKER(Messages.get(Journal.class, "wandmaker")), TROLL(
+18					Messages.get(Journal.class, "troll")), IMP(Messages.get(Journal.class, "imp"));
+20			public String desc;
+22			Feature(String desc) {
+23				this.desc = desc;
+24			}
+25		}
+27		public static class Record implements Comparable<Record>, Bundlable {
+29			private static final String FEATURE = "feature";
+30			private static final String DEPTH = "depth";
+32			public Feature feature;
+33			public int depth;
+35			public Record() {
+36			}
+38			public Record(Feature feature, int depth) {
+39				this.feature = feature;
+40				this.depth = depth;
+41			}
+43			@Override
+44			public int compareTo(Record another) {
+45				return another.depth - depth;
+46			}
+48			@Override
+49			public void restoreFromBundle(Bundle bundle) {
+50				feature = Feature.valueOf(bundle.getString(FEATURE));
+51				depth = bundle.getInt(DEPTH);
+52			}
+54			@Override
+55			public void storeInBundle(Bundle bundle) {
+56				bundle.put(FEATURE, feature.toString());
+57				bundle.put(DEPTH, depth);
+58			}
+59		}
+61		public static ArrayList<Record> records;
+63		public static void reset() {
+64			records = new ArrayList<Journal.Record>();
+65		}
+67		private static final String JOURNAL = "journal";
+69		public static void storeInBundle(Bundle bundle) {
+70			bundle.put(JOURNAL, records);
+71		}
+73		public static void restoreFromBundle(Bundle bundle) {
+74			records = new ArrayList<Record>();
+75			for (Bundlable rec : bundle.getCollection(JOURNAL)) {
+76				records.add((Record) rec);
+77			}
+78		}
+80		public static void add(Feature feature) {
+81			int size = records.size();
+82			for (int i = 0; i < size; i++) {
+83				Record rec = records.get(i);
+84				if (rec.feature == feature && rec.depth == Dungeon.depth) {
+85					return;
+86				}
+87			}
+89			records.add(new Record(feature, Dungeon.depth));
+90		}
+92		public static void remove(Feature feature) {
+93			int size = records.size();
+94			for (int i = 0; i < size; i++) {
+95				Record rec = records.get(i);
+96				if (rec.feature == feature && rec.depth == Dungeon.depth) {
+97					records.remove(i);
+98					return;
+99				}
+100			}
+101		}
+102	}

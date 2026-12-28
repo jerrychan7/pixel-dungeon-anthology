@@ -1,0 +1,19 @@
+
+Callers of "flash" (5):
+
+method com.github.epd.sprout.ui::Tag::flash (java) — app/src/main/java/com/github/epd/sprout/ui/Tag.java:46
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:68
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:56
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:50
+
+method      checkEnemies
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:101, 106
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:68
+

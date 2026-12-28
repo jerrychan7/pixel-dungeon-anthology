@@ -1,0 +1,326 @@
+{
+  "symbol": "setEmpty",
+  "targets": [
+    {
+      "name": "setEmpty",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 68,
+      "id": "method:2d6d19cca851e66713f63a7608d59e0a",
+      "qualifiedName": "com.watabou.utils::Rect::setEmpty",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "setEmpty",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 68,
+        "id": "method:2d6d19cca851e66713f63a7608d59e0a",
+        "qualifiedName": "com.watabou.utils::Rect::setEmpty",
+        "language": "java"
+      },
+      "roots": [
+        "method:2d6d19cca851e66713f63a7608d59e0a"
+      ],
+      "callers": [
+        {
+          "id": "method:0b71eef804c01121212e7524ed4a038f",
+          "name": "moveToUpdating",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 86,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1d64ca58e631c64db9d8191633e77812",
+          "name": "moveToUpdating",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 85,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5d17e3b9a722e45592be8f907fbd0418",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+          "startLine": 40,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5d9b4741d1ab2a4d45075cd108c2573c",
+          "name": "draw",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 203,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            208
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:74f84442bc988e655bb0019c2d5184a4",
+          "name": "draw",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 173,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            194
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:771384884649e1889f0e6f37a1a05820",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 89,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            107
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f29168ade1e09f75cb268d74f4934a6e",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+          "startLine": 35,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            43
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0b71eef804c01121212e7524ed4a038f",
+          "target": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.setEmpty"
+          },
+          "line": 88,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:1d64ca58e631c64db9d8191633e77812",
+          "target": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.setEmpty"
+          },
+          "line": 87,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5d17e3b9a722e45592be8f907fbd0418",
+          "target": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.setEmpty"
+          },
+          "line": 48,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5d9b4741d1ab2a4d45075cd108c2573c",
+          "target": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updating.setEmpty"
+          },
+          "line": 208,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:74f84442bc988e655bb0019c2d5184a4",
+          "target": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updating.setEmpty"
+          },
+          "line": 194,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:771384884649e1889f0e6f37a1a05820",
+          "target": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.setEmpty"
+          },
+          "line": 107,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:f29168ade1e09f75cb268d74f4934a6e",
+          "target": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.setEmpty"
+          },
+          "line": 43,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 7,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "moveToUpdating",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 86,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "moveToUpdating",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 85,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        87
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+      "startLine": 40,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "draw",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 203,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        208
+      ],
+      "recursive": false
+    },
+    {
+      "name": "draw",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 173,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        194
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 89,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        107
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+      "startLine": 35,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        43
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 7,
+  "limit": 5000,
+  "truncated": false
+}

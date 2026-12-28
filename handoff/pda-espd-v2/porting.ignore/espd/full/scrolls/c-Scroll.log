@@ -1,0 +1,71 @@
+
+Callers of "Scroll" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.scrolls::Scroll (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:17 (18):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:7
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:38
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:26
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java:17
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:25
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:15
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:17
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:34
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:44
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:10
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:14
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:8
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:16
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:13
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:77
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java:14
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:82
+
+method      changeScroll [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:243
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::Scroll (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:84 (3):
+
+field       handler [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:57
+
+method      getKnown [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:166
+
+method      getUnknown [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:170
+

@@ -1,0 +1,57 @@
+**damage** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1256
+**Signature:** `void (int dmg, Object src)`
+
+```java
+1256		@Override
+1257		public void damage(int dmg, Object src) {
+1258			if (buff(TimekeepersHourglass.timeStasis.class) != null)
+1259				return;
+1260	
+1261			if (!(src instanceof Hunger || src instanceof Viscosity.DeferedDamage) && damageInterrupt) {
+1262				interrupt();
+1263				resting = false;
+1264			}
+1265			if (this.buff(Drowsy.class) != null) {
+1266				Buff.detach(this, Drowsy.class);
+1267				GLog.w(Messages.get(this, "nosleep"));
+1268			}
+1269	
+1270			CapeOfThorns.Thorns thorns = buff(CapeOfThorns.Thorns.class);
+1271			if (thorns != null) {
+1272				dmg = thorns.proc(dmg, (src instanceof Char ? (Char) src : null), this);
+1273			}
+1274	
+1275			int tenacity = 0;
+1276			for (Buff buff : buffs(RingOfTenacity.Tenacity.class)) {
+1277				tenacity += ((RingOfTenacity.Tenacity) buff).level;
+1278			}
+1279			if (tenacity != 0) // (HT - HP)/HT = heroes current % missing health.
+1280				dmg = (int) Math.ceil(dmg
+1281						* Math.pow(0.9, tenacity * ((float) (HT - HP) / HT)));
+1282	
+1283			super.damage(dmg, src);
+1284	
+1285			if (subClass == HeroSubClass.BERSERKER && 0 < HP
+1286					&& HP <= HT * Fury.LEVEL) {
+1287				Buff.affect(this, Fury.class);
+1288			}
+1289	
+1290			if (this.buff(AutoHealPotion.class) != null && ((float) HP / HT) < .1) {
+1291				PotionOfHealing pot = Dungeon.hero.belongings.getItem(PotionOfHealing.class);
+1292				if (pot != null) {
+1293					pot.detach(Dungeon.hero.belongings.backpack, 1);
+1294					GLog.w(Messages.get(this, "autopotion"));
+1295					pot.apply(this);
+1296				} else if (pot == null) {
+1297					GLog.w(Messages.get(this, "nohealing"));
+1298				}
+1299	
+1300			}
+1301	
+1302		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** interrupt (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:595), buffs (app/src/main/java/com/github/epd/sprout/actors/Char.java:339), w (app/src/main/java/com/github/epd/sprout/utils/GLog.java:38), detach (app/src/main/java/com/github/epd/sprout/items/Item.java:240), buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), getItem (app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:102), detach (app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:104), get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82), damage (app/src/main/java/com/github/epd/sprout/actors/Char.java:256), affect (app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:75), proc (app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java:69), apply (app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:23), +3 more
+**Called by ←** damageHero (app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:142), doRead (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:45), act (app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:50, 60), execute (app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:56, 78), execute (app/src/main/java/com/github/epd/sprout/items/Egg.java:207), execute (app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:172), open (app/src/main/java/com/github/epd/sprout/items/Heap.java:166), prick (app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:106), execute (app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:51, 70), trigger (app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:78), damage (app/src/main/java/com/github/epd/sprout/actors/Char.java:256) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1256], heroLand (app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:154)

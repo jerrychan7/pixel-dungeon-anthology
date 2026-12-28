@@ -1,0 +1,81 @@
+{
+  "symbol": "Delayer",
+  "targets": [
+    {
+      "name": "Delayer",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Delayer.java",
+      "startLine": 4,
+      "id": "class:3978e3ff71bd532dc876fe6d79014bff",
+      "qualifiedName": "com.watabou.noosa.tweeners::Delayer",
+      "language": "java"
+    },
+    {
+      "name": "Delayer",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Delayer.java",
+      "startLine": 6,
+      "id": "method:d957dfaf27cfcb84060e26d37fbe6c19",
+      "qualifiedName": "com.watabou.noosa.tweeners::Delayer::Delayer",
+      "language": "java"
+    },
+    {
+      "name": "Delayer",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Delayer.java",
+      "startLine": 10,
+      "id": "method:a95c945dc6ae2bf89000c06bc56b0b38",
+      "qualifiedName": "com.watabou.noosa.tweeners::Delayer::Delayer",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "Delayer.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Delayer",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Delayer.java",
+        "startLine": 4,
+        "id": "class:3978e3ff71bd532dc876fe6d79014bff",
+        "qualifiedName": "com.watabou.noosa.tweeners::Delayer",
+        "language": "java"
+      },
+      "roots": [
+        "class:3978e3ff71bd532dc876fe6d79014bff"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Delayer",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Delayer.java",
+        "startLine": 6,
+        "id": "method:d957dfaf27cfcb84060e26d37fbe6c19",
+        "qualifiedName": "com.watabou.noosa.tweeners::Delayer::Delayer",
+        "language": "java"
+      },
+      "roots": [
+        "method:d957dfaf27cfcb84060e26d37fbe6c19",
+        "method:a95c945dc6ae2bf89000c06bc56b0b38"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

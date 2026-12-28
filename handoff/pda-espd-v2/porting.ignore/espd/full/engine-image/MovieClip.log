@@ -1,0 +1,21 @@
+
+Callers of "MovieClip" — 2 distinct definitions (narrow with --file):
+
+class com.watabou.noosa::MovieClip (java) — app/src/main/java/com/watabou/noosa/MovieClip.java:6 (4):
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:21
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:19
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GreatCrabSprite.java:4
+
+
+method com.watabou.noosa::MovieClip::MovieClip (java) — app/src/main/java/com/watabou/noosa/MovieClip.java:17 (0):
+
+  (no callers)

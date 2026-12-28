@@ -1,0 +1,183 @@
+{
+  "symbol": "Path",
+  "targets": [
+    {
+      "name": "Path",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 363,
+      "id": "class:6981c79b7cda6ddb7ea03540f6465cd6",
+      "qualifiedName": "com.watabou.utils::PathFinder::Path",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PathFinder.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Path",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+        "startLine": 363,
+        "id": "class:6981c79b7cda6ddb7ea03540f6465cd6",
+        "qualifiedName": "com.watabou.utils::PathFinder::Path",
+        "language": "java"
+      },
+      "roots": [
+        "class:6981c79b7cda6ddb7ea03540f6465cd6"
+      ],
+      "callers": [
+        {
+          "id": "method:11ec801ec61fdfd43803ddfcf9c298a6",
+          "name": "find",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+          "startLine": 70,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            70,
+            76
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:950e332eb8d94c9ab02f76fbf488d8e3",
+          "name": "path",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 72,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            72
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:08ecd25a66e57c8d0c4347ca56ee2512",
+          "name": "findPath",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1306,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            1306
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:11ec801ec61fdfd43803ddfcf9c298a6",
+          "target": "class:6981c79b7cda6ddb7ea03540f6465cd6",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Path"
+          },
+          "line": 76,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:11ec801ec61fdfd43803ddfcf9c298a6",
+          "target": "class:6981c79b7cda6ddb7ea03540f6465cd6",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Path"
+          },
+          "line": 70,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:950e332eb8d94c9ab02f76fbf488d8e3",
+          "target": "class:6981c79b7cda6ddb7ea03540f6465cd6",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Path"
+          },
+          "line": 72,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:08ecd25a66e57c8d0c4347ca56ee2512",
+          "target": "class:6981c79b7cda6ddb7ea03540f6465cd6",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Path"
+          },
+          "line": 1306,
+          "column": 26,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "find",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 70,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        70,
+        76
+      ],
+      "recursive": false
+    },
+    {
+      "name": "path",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 72,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        72
+      ],
+      "recursive": false
+    },
+    {
+      "name": "findPath",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1306,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        1306
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 5000,
+  "truncated": false
+}

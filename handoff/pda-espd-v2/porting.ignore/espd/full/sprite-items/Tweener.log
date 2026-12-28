@@ -1,0 +1,60 @@
+**app/src/main/java/com/watabou/noosa/tweeners/Tweener.java** — 58 lines, 13 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java, app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java, app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java, app/src/main/java/com/watabou/noosa/tweeners/Delayer.java, app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java, app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java, app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java, app/src/main/java/com/watabou/noosa/Gizmo.java
+
+1	
+2	package com.watabou.noosa.tweeners;
+3	
+4	import com.watabou.noosa.Game;
+5	import com.watabou.noosa.Gizmo;
+6	
+7	abstract public class Tweener extends Gizmo {
+8	
+9		public Gizmo target;
+10	
+11		public float interval;
+12		public float elapsed;
+13	
+14		public Listener listener;
+15	
+16		public Tweener(Gizmo target, float interval) {
+17			super();
+18	
+19			this.target = target;
+20			this.interval = interval;
+21	
+22			elapsed = 0;
+23		}
+24	
+25		@Override
+26		public void update() {
+27			if (elapsed < 0) {
+28				onComplete();
+29				kill();
+30				return;
+31			}
+32			elapsed += Game.elapsed;
+33			if (elapsed >= interval) {
+34				updateValues(1);
+35				onComplete();
+36				kill();
+37			} else {
+38				updateValues(elapsed / interval);
+39			}
+40		}
+41	
+42		public void stop(boolean complete) {
+43			elapsed = complete ? interval : -1;
+44		}
+45	
+46		protected void onComplete() {
+47			if (listener != null) {
+48				listener.onComplete(this);
+49			}
+50		}
+51	
+52		abstract protected void updateValues(float progress);
+53	
+54		public interface Listener {
+55			void onComplete(Tweener tweener);
+56		}
+57	}
+58	

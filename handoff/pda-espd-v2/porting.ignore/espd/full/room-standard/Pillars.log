@@ -1,0 +1,88 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PillarsRoom.java** — 86 lines, 6 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	import com.watabou.utils.Random;
+7	
+8	public class PillarsRoom extends StandardRoom {
+9	
+10		@Override
+11		public int minWidth() {
+12			return Math.max(super.minWidth(), 7);
+13		}
+14	
+15		@Override
+16		public int minHeight() {
+17			return Math.max(super.minHeight(), 7);
+18		}
+19	
+20		@Override
+21		public float[] sizeCatProbs() {
+22			return new float[]{9, 3, 1};
+23		}
+24	
+25		@Override
+26		public void paint(Level level) {
+27			Painter.fill( level, this, Terrain.WALL );
+28			Painter.fill( level, this, 1 , Terrain.EMPTY );
+29	
+30			for (Door door : connected.values()) {
+31				door.set( Door.Type.REGULAR );
+32			}
+33	
+34			int minDim = Math.min(width(), height());
+35	
+36			//2 pillars
+37			if (minDim == 7 || Random.Int(2) == 0){
+38	
+39				int pillarInset = minDim >= 11 ? 2 : 1;
+40				int pillarSize = ((minDim-3)/2) - pillarInset;
+41	
+42				int pillarX, pillarY;
+43				if (Random.Int(2) == 0) {
+44					pillarX = Random.IntRange(left + 1 + pillarInset, right - pillarSize - pillarInset);
+45					pillarY = top + 1 + pillarInset;
+46				} else {
+47					pillarX = left + 1 + pillarInset;
+48					pillarY = Random.IntRange(top + 1 + pillarInset, bottom - pillarSize - pillarInset);
+49				}
+50	
+51				//first pillar
+52				Painter.fill(level, pillarX, pillarY, pillarSize, pillarSize, Terrain.WALL);
+53	
+54				//invert for second pillar
+55				pillarX = right - (pillarX - left + pillarSize - 1);
+56				pillarY = bottom - (pillarY - top + pillarSize - 1);
+57				Painter.fill(level, pillarX, pillarY, pillarSize, pillarSize, Terrain.WALL);
+58	
+59				//4 pillars
+60			} else {
+61	
+62				int pillarInset = minDim >= 12 ? 2 : 1;
+63				int pillarSize = (minDim - 6)/(pillarInset + 1);
+64	
+65				float xSpaces = width() - 2*pillarInset - pillarSize - 2;
+66				float ySpaces = height() - 2*pillarInset - pillarSize - 2;
+67				float minSpaces = Math.min(xSpaces, ySpaces);
+68	
+69				float percentSkew = Math.round(Random.Float() * minSpaces) / minSpaces;
+70	
+71				//top-left, skews right
+72				Painter.fill(level, left + 1 + pillarInset + Math.round(percentSkew*xSpaces), top + 1 + pillarInset, pillarSize, pillarSize, Terrain.WALL);
+73	
+74				//top-right, skews down
+75				Painter.fill(level, right - pillarSize - pillarInset, top + 1 + pillarInset + Math.round(percentSkew*ySpaces), pillarSize, pillarSize, Terrain.WALL);
+76	
+77				//bottom-right, skews left
+78				Painter.fill(level, right - pillarSize - pillarInset - Math.round(percentSkew*xSpaces), bottom - pillarSize - pillarInset, pillarSize, pillarSize, Terrain.WALL);
+79	
+80				//bottom-left, skews up
+81				Painter.fill(level, left + 1 + pillarInset, bottom - pillarSize - pillarInset - Math.round(percentSkew*ySpaces), pillarSize, pillarSize, Terrain.WALL);
+82	
+83			}
+84		}
+85	}
+86	

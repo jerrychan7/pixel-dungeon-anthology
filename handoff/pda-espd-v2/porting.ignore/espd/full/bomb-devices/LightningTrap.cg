@@ -1,0 +1,33 @@
+2	package com.github.epd.sprout.levels.traps;
+20	public class LightningTrap {
+22		private static final String name = Messages.get(LightningTrap.class, "name");
+24		// 00x66CCEE
+26		public static void trigger(int pos, Char ch) {
+28			if (ch != null) {
+29				ch.damage(Math.max(1, Random.Int(ch.HP / 3, 2 * ch.HP / 3)),
+30						LIGHTNING);
+31				if (ch == Dungeon.hero) {
+33					Camera.main.shake(2, 0.3f);
+35					if (!ch.isAlive()) {
+36						Dungeon.fail(Utils.format(ResultDescriptions.TRAP, name));
+37						GLog.n(Messages.get(LightningTrap.class, "ondeath"));
+38					} else {
+39						((Hero) ch).belongings.charge(false);
+40					}
+41				}
+43				ArrayList<Lightning.Arc> arcs = new ArrayList<>();
+44				arcs.add(new Lightning.Arc(pos - Dungeon.level.getWidth(), pos + Dungeon.level.getWidth()));
+45				arcs.add(new Lightning.Arc(pos - 1, pos + 1));
+47				ch.sprite.parent.add(new Lightning(arcs, null));
+48			}
+50			CellEmitter.center(pos).burst(SparkParticle.FACTORY,
+51					Random.IntRange(3, 4));
+53			Heap heap = Dungeon.level.heaps.get(pos);
+54			if (heap != null) {
+55				heap.lit();
+56			}
+58		}
+60		public static final Electricity LIGHTNING = new Electricity();
+62		public static class Electricity {
+63		}
+64	}

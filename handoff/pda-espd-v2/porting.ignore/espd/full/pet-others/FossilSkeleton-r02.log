@@ -1,0 +1,55 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java** — 112 lines, 11 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+44		protected float attackDelay() {
+45			return 1.2f;
+46		}
+47	
+48		@Override
+49		public void die(Object cause) {
+50	
+51			super.die(cause);
+52	
+53			boolean heroKilled = false;
+54			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+55				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+56				if (ch != null && ch.isAlive()) {
+57					int damage = Math.max(0,
+58							Random.NormalIntRange(3, 8) - Random.IntRange(0, ch.dr() / 2));
+59					ch.damage(damage, this);
+60					if (ch == Dungeon.hero && !ch.isAlive()) {
+61						heroKilled = true;
+62					}
+63				}
+64			}
+65	
+66			if (Dungeon.visible[pos]) {
+67				Sample.INSTANCE.play(Assets.SND_BONES);
+68			}
+69	
+70			if (heroKilled) {
+71				Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+72						Utils.indefinite(name)));
+73				GLog.n(TXT_HERO_KILLED);
+74			}
+75		}
+76	
+77		@Override
+78		protected Item createLoot() {
+79			Item loot = Generator.random(Generator.Category.WEAPON);
+80			for (int i = 0; i < 2; i++) {
+81				Item l = Generator.random(Generator.Category.WEAPON);
+82				if (l.level < loot.level) {
+83					loot = l;
+84				}
+85			}
+86	
+87			Item.autocollect(loot, pos);
+88	
+89			return loot;
+90		}
+91	
+92		@Override
+93		public int attackSkill(Char target) {
+94			return 12 + adj(0);
+
+(lines 44–94 of 112 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

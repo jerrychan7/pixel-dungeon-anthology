@@ -1,0 +1,64 @@
+
+Callers of "clear" (20):
+
+method com.github.epd.sprout.actors::Actor::clear (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:90
+method      newSkeletonBossLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:438
+
+method      newZotBossLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:510
+
+method      newCrabBossLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:456
+
+method      newJournalLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:528
+
+method      newChasmLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:379
+
+method      init
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:190
+
+method      newHallsBossLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:323
+
+method      newTenguHideoutLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:420
+
+method      newBattleLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:268
+
+method      newThiefBossLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:474
+
+method      resetLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:694
+
+method      newFishLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:286
+
+method      loadLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1193
+
+method      newFortressLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:361
+
+method      newInfestLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:397
+
+method      newVaultLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:304
+
+method      newCatacombLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:343
+
+method      newMineBossLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:492
+
+method      newFieldLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:250
+
+method      newLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:585
+

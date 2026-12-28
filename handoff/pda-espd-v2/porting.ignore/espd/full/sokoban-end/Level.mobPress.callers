@@ -1,0 +1,25 @@
+
+Callers of "Level.mobPress" (7):
+
+method com.github.epd.sprout.levels::Level::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:127
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:42
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:68
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:421
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:131
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:84, 86
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:101
+

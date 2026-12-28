@@ -1,0 +1,30 @@
+**app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java** — 28 lines, 3 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, +2 more
+
+1	
+2	package com.github.epd.sprout.levels.traps;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Bleeding;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Cripple;
+9	import com.github.epd.sprout.effects.Wound;
+10	import com.watabou.utils.Random;
+11	
+12	public class GrippingTrap {
+13	
+14		public static void trigger(int pos, Char c) {
+15	
+16			if (c != null) {
+17				int damage = Math.max(0,
+18						(Dungeon.depth + 3) - Random.IntRange(0, c.dr() / 2));
+19				Buff.affect(c, Bleeding.class).set(damage);
+20				Buff.prolong(c, Cripple.class, Cripple.DURATION);
+21				Wound.hit(c);
+22			} else {
+23				Wound.hit(pos);
+24			}
+25	
+26		}
+27	}
+28	

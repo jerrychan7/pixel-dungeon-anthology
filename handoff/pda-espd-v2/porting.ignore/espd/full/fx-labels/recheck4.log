@@ -1,0 +1,263 @@
+github/epd/sprout/actors/mobs/Mob
+557		public boolean checkOriginalGenMobs() {
+558			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+559				if (mob.originalgen && !(mob instanceof Shopkeeper)) {
+560					return true;
+561				}
+562			}
+563			return false;
+564		}
+565	
+566		@Override
+567		public void die(Object cause) {
+568	
+569			super.die(cause);
+570	
+571			int generation = 0;
+572	
+573			if (this instanceof Swarm) {
+574				Swarm swarm = (Swarm) this;
+575				generation = swarm.generation;
+576			}
+577	
+578			if (Dungeon.hero.buff(Dewcharge.class) != null && generation == 0 && !(this instanceof NPC)) {
+579				explodeDewHigh(pos);
+580			}
+581	
+582			if (!Dungeon.level.cleared && originalgen && !checkOriginalGenMobs() && Dungeon.depth > 2 && Dungeon.depth < 25 && !Dungeon.bossLevel(Dungeon.depth)) {
+583				Dungeon.level.cleared = true;
+584				GameScene.levelCleared();
+585				if (Dungeon.depth > 0) {
+586					Statistics.prevfloormoves = Math.max(Dungeon.pars[Dungeon.depth] - Dungeon.level.currentmoves, 0);
+587					if (Statistics.prevfloormoves > 1) {
+588						GLog.h(Messages.get(this, "draw1"), Statistics.prevfloormoves);
+589					} else if (Statistics.prevfloormoves == 1) {
+590						GLog.h(Messages.get(this, "draw2"));
+591					} else if (Statistics.prevfloormoves == 0) {
+592						GLog.h(Messages.get(this, "draw3"));
+593					}
+594				}
+595			}
+596	
+github/epd/sprout/items/scrolls/ScrollOfPsionicBlast
+52			curUser.spendAndNext(TIME_TO_READ);
+53	
+54			if (!Dungeon.level.cleared && !checkOriginalGenMobs() && !Dungeon.level.cleared && Dungeon.depth > 2 && Dungeon.depth < 25 && !Dungeon.bossLevel(Dungeon.depth)
+55					) {
+56				Dungeon.level.cleared = true;
+57				GameScene.levelCleared();
+58				if (Dungeon.depth > 0) {
+59					Statistics.prevfloormoves = Math.max(Dungeon.pars[Dungeon.depth] - Dungeon.level.currentmoves, 0);
+60					if (Statistics.prevfloormoves > 1) {
+61						GLog.h(Messages.get(Mob.class, "draw1", Statistics.prevfloormoves));
+62					} else if (Statistics.prevfloormoves == 1) {
+63						GLog.h(Messages.get(Mob.class, "draw2"));
+64					} else if (Statistics.prevfloormoves == 0) {
+65						GLog.h(Messages.get(Mob.class, "draw3"));
+66					}
+67				}
+68			}
+69	
+70			if (!curUser.isAlive()) {
+71				Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+72				GLog.n(Messages.get(this, "ondeath"));
+73			}
+74		}
+75	
+76		public boolean checkOriginalGenMobs() {
+77			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+78				if (mob.originalgen) {
+79					return true;
+80				}
+81			}
+82			return false;
+83		}
+github/epd/sprout/items/scrolls/InventoryScroll
+59		protected static WndBag.Listener itemSelector = new WndBag.Listener() {
+60			@Override
+61			public void onSelect(Item item) {
+62				if (item != null) {
+63	
+64					((InventoryScroll) curItem).onItemSelected(item);
+65					curUser.spendAndNext(TIME_TO_READ);
+66	
+67					Sample.INSTANCE.play(Assets.SND_READ);
+68					Invisibility.dispel();
+69	
+70				} else if (identifiedByUse && !((Scroll) curItem).ownedByBook) {
+71	
+72					((InventoryScroll) curItem).confirmCancelation();
+73	
+74				} else if (!((Scroll) curItem).ownedByBook) {
+75	
+76					curItem.collect(curUser.belongings.backpack);
+77	
+78				}
+79			}
+github/epd/sprout/actors/blobs/WellWater
+51		protected boolean affect() {
+52	
+53			Heap heap;
+54	
+55			if (pos == Dungeon.hero.pos && affectHero(Dungeon.hero)) {
+56	
+57				volume = off[pos] = cur[pos] = 0;
+58				return true;
+59	
+60			} else if ((heap = Dungeon.level.heaps.get(pos)) != null) {
+61	
+62				Item oldItem = heap.peek();
+63				Item newItem = affectItem(oldItem);
+64	
+65				if (newItem != null) {
+66	
+67					if (newItem == oldItem) {
+68	
+69					} else if (oldItem.quantity() > 1) {
+70	
+71						oldItem.quantity(oldItem.quantity() - 1);
+72						heap.drop(newItem);
+73	
+74					} else {
+75						heap.replace(oldItem, newItem);
+76					}
+77	
+78					heap.sprite.link();
+79					volume = off[pos] = cur[pos] = 0;
+80	
+81					return true;
+82	
+83				} else {
+84	
+85					int newPlace;
+86					do {
+87						newPlace = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+88					} while (!Level.passable[newPlace] && !Level.avoid[newPlace]);
+89					Dungeon.level.drop(heap.pickUp(), newPlace).sprite.drop(pos);
+90	
+91					return false;
+92	
+93				}
+94	
+95			} else {
+96	
+97				return false;
+98	
+99			}
+100		}
+101	
+102		protected boolean affectHero(Hero hero) {
+103			return false;
+104		}
+105	
+106		protected Item affectItem(Item item) {
+107			return null;
+108		}
+109	
+110		@Override
+111		public void seed(Level level, int cell, int amount) {
+112			if (cur == null) cur = new int[level.getLength()];
+113			if (off == null) off = new int[cur.length];
+114			cur[pos] = 0;
+115			pos = cell;
+116			volume = cur[pos] = amount;
+117		}
+118	
+119		public static void affectCell(int cell) {
+120	
+121			Class<?>[] waters = {WaterOfHealth.class, WaterOfAwareness.class,
+122					WaterOfTransmutation.class, WaterOfUpgradeEating.class};
+123	
+124			for (Class<?> waterClass : waters) {
+125				WellWater water = (WellWater) Dungeon.level.blobs.get(waterClass);
+126				if (water != null && water.volume > 0 && water.pos == cell
+127						&& water.affect()) {
+128	
+129					Level.set(cell, Terrain.EMPTY_WELL);
+130					GameScene.updateMap(cell);
+131	
+132					return;
+133				}
+134			}
+135		}
+136	
+137		public static boolean affectCellPlant(int cell) {
+138	
+139			boolean transmuted = false;
+140	
+141			Class<?>[] waters = {WaterOfHealth.class, WaterOfAwareness.class,
+142					WaterOfTransmutation.class, WaterOfUpgradeEating.class};
+143	
+144			for (Class<?> waterClass : waters) {
+145				WellWater water = (WellWater) Dungeon.level.blobs.get(waterClass);
+146				if (water != null && water.volume > 0 && water.pos == cell
+147						&& water.affect()) {
+148	
+149					GameScene.updateMap(cell);
+150					transmuted = true;
+151				}
+152			}
+153			return transmuted;
+154		}
+155	}
+github/epd/sprout/ui/Banner
+21		public Banner(Image sample) {
+22			super();
+23			copy(sample);
+24			alpha(0);
+25		}
+26	
+github/epd/sprout/items/wands/RandomWand
+209				//recharge
+210				case 3:
+211					curUser.belongings.charge(true);
+212					ScrollOfRecharging.charge(Dungeon.hero);
+213					SpellSprite.show(Dungeon.hero, SpellSprite.CHARGE);
+214					break;
+215			}
+watabou/noosa/Group
+73		public synchronized Gizmo add(Gizmo g) {
+74	
+75			if (g.parent == this) {
+76				return g;
+77			}
+78	
+79			if (g.parent != null) {
+80				g.parent.remove(g);
+81			}
+82	
+83			// Trying to find an empty space for a new member
+84			for (int i = 0; i < length; i++) {
+85				if (members.get(i) == null) {
+86					members.set(i, g);
+87					g.parent = this;
+88					return g;
+89				}
+90			}
+91	
+92			members.add(g);
+93			g.parent = this;
+94			length++;
+95			return g;
+96		}
+watabou/noosa/Group
+144		// Fast removal - replacing with null
+145		public synchronized Gizmo erase(Gizmo g) {
+146			int index = members.indexOf(g);
+147			if (index != -1) {
+148				members.set(index, null);
+149				g.parent = null;
+150				return g;
+151			} else {
+152				return null;
+153			}
+154		}
+155	
+watabou/gltextures/SmartTexture
+102		public RectF uvRect(int left, int top, int right, int bottom) {
+103			return new RectF(
+104					(float) left / width,
+105					(float) top / height,
+106					(float) right / width,
+107					(float) bottom / height);
+108		}

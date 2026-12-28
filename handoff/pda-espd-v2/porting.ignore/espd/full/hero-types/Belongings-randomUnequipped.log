@@ -1,0 +1,19 @@
+
+Callers of "randomUnequipped" (5):
+
+method com.github.epd.sprout.actors.hero::Belongings::randomUnequipped (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:172
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:33
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java:32
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:61
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:48
+
+method      steal
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:140
+

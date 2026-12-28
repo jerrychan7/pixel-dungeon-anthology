@@ -1,0 +1,86 @@
+{
+  "symbol": "buildEscapeDistanceMap",
+  "targets": [
+    {
+      "name": "buildEscapeDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 283,
+      "id": "method:246cb3a1aaedf84b64fa55ae8701a8bb",
+      "qualifiedName": "com.watabou.utils::PathFinder::buildEscapeDistanceMap",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PathFinder.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "buildEscapeDistanceMap",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+        "startLine": 283,
+        "id": "method:246cb3a1aaedf84b64fa55ae8701a8bb",
+        "qualifiedName": "com.watabou.utils::PathFinder::buildEscapeDistanceMap",
+        "language": "java"
+      },
+      "roots": [
+        "method:246cb3a1aaedf84b64fa55ae8701a8bb"
+      ],
+      "callers": [
+        {
+          "id": "method:5a38ede60a1849d14ca92318a166d4ca",
+          "name": "getStepBack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+          "startLine": 125,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            127
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:5a38ede60a1849d14ca92318a166d4ca",
+          "target": "method:246cb3a1aaedf84b64fa55ae8701a8bb",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "buildEscapeDistanceMap"
+          },
+          "line": 127,
+          "column": 10,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "getStepBack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 125,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        127
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

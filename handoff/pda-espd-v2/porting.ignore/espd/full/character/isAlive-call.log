@@ -1,0 +1,406 @@
+
+Callers of "isAlive" (134):
+
+method com.github.epd.sprout.actors::Char::isAlive (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:312
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:112
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:59
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:67
+
+method      WndItem
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:53
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:220
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:52
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java:51
+
+method      interrupt
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:596
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:81
+
+method      damageHero
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:144
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:65, 75
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:231
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:54
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:202
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:56, 68
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:156
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:63
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:148
+
+method      checkVisibleMobs
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1327
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:56, 60
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:134
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:69
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:41
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:286
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:96
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:83
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:54
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:114, 117
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:45
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:534
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:106
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:97
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:429
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java:45
+
+method      levelCleared
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:726
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:246
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java:46
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:149
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java:28
+
+method      HeroSprite
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:37
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:81
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:539
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:101
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:142
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:52
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:152
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:49
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:160
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:128, 141
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:143
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:183
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:50
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:69
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java:53
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:641
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:50
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:351, 353
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:359
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:153
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:61
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:163
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:397
+
+method      heroFall
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:127
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:121
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:138
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:153
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:225
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:167
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:63
+
+method      prick
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:108
+
+method      boneExplode
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:87
+
+method      checkOwner
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:369
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:87, 91
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:631
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:35
+
+method      bossSlain
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:715
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:65
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java:31, 36
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:159, 181
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:49, 60
+
+method      WndGame
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:48
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:193
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java:43
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:149, 167, 176, 186
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:52, 56
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:61
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:71
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:372
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:68
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:248
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:86
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java:14
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:66
+
+method      zapAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:223, 242
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:51, 70
+
+method      target
+  app/src/main/java/com/github/epd/sprout/ui/HealthIndicator.java:36
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:84
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:64
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:202
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:164
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:100
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:122
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:145
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:97
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:57
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:153
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:68
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1164
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:135
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:130
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/HealthIndicator.java:23
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:117
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:54, 67, 74
+
+method      process
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:207
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:95
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:87
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:80
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:258
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/BusyIndicator.java:20
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:122
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:60
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:141
+
+method      saveAll
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1028
+
+method      useTargeting
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:233
+
+method      updateFieldOfView
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1354, 1363, 1389
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:105
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:91
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:231
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:141
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:62
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:96
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:118
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:103
+

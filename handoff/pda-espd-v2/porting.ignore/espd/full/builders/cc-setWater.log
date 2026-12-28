@@ -1,0 +1,34 @@
+
+Callers of "setWater" (10):
+
+method com.github.epd.sprout.levels.painters::RegularPainter::setWater (java) — app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:21
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:77
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:58
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:67
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:100
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:92
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:105
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:64
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:84
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:64
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:70
+

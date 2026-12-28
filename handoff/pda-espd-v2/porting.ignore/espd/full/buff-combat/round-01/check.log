@@ -1,0 +1,18 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/buff-combat/round-01/buff-combat.md sha256=077065fee9554d6ac4eec2d506e44626a22c6e7295d6409ea2d6123bc1c2832f
+porting.ignore/espd/full/buff-combat/targets.txt sha256=3182a29707dd27fb0a899d8e1758fd7de8f0b72ffb61f7f0095762a9b70c15d3
+
+检查了 1 份文档、0 份源码，共 171 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Combo.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Fury.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Shield.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Strength.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=12

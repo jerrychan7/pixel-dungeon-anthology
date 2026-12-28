@@ -1,0 +1,37 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/Anvil.java** — 35 lines, 5 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.quest;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	
+8	public class Anvil extends Item {
+9	
+10		{
+11			name = Messages.get(this, "name");
+12			image = ItemSpriteSheet.ANVIL;
+13	
+14			cursed = true;
+15			cursedKnown = true;
+16	
+17			unique = true;
+18		}
+19	
+20		@Override
+21		public boolean isUpgradable() {
+22			return false;
+23		}
+24	
+25		@Override
+26		public boolean isIdentified() {
+27			return true;
+28		}
+29	
+30		@Override
+31		public String info() {
+32			return Messages.get(this, "desc");
+33		}
+34	}
+35	

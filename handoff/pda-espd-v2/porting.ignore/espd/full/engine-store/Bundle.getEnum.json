@@ -1,0 +1,125 @@
+{
+  "symbol": "Bundle.getEnum",
+  "targets": [
+    {
+      "name": "getEnum",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 110,
+      "id": "method:061f687ba5c53fe06dd1b0779d362f8d",
+      "qualifiedName": "com.watabou.utils::Bundle::getEnum",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getEnum",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 110,
+        "id": "method:061f687ba5c53fe06dd1b0779d362f8d",
+        "qualifiedName": "com.watabou.utils::Bundle::getEnum",
+        "language": "java"
+      },
+      "roots": [
+        "method:061f687ba5c53fe06dd1b0779d362f8d"
+      ],
+      "callers": [
+        {
+          "id": "method:e6b0d25c8abbd81e1283b430756378e7",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            97
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 390,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            451
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:e6b0d25c8abbd81e1283b430756378e7",
+          "target": "method:061f687ba5c53fe06dd1b0779d362f8d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getEnum"
+          },
+          "line": 97,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:061f687ba5c53fe06dd1b0779d362f8d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getEnum"
+          },
+          "line": 451,
+          "column": 12,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        97
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 390,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        451
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

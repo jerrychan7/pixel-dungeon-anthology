@@ -1,0 +1,18 @@
+
+Callers of "execute" (46):
+
+method com.github.epd.sprout.items::Item::execute (java) — app/src/main/java/com/github/epd/sprout/items/Item.java:122
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:174
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:148
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:72
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:157
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:48

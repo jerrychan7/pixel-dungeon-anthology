@@ -1,0 +1,199 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java** — 197 lines, 19 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Amok;
+10	import com.github.epd.sprout.actors.buffs.Buff;
+11	import com.github.epd.sprout.actors.buffs.Burning;
+12	import com.github.epd.sprout.actors.buffs.Charm;
+13	import com.github.epd.sprout.actors.buffs.Frost;
+14	import com.github.epd.sprout.actors.buffs.Paralysis;
+15	import com.github.epd.sprout.actors.buffs.Roots;
+16	import com.github.epd.sprout.actors.buffs.Sleep;
+17	import com.github.epd.sprout.actors.buffs.Terror;
+18	import com.github.epd.sprout.actors.buffs.Vertigo;
+19	import com.github.epd.sprout.effects.particles.ShadowParticle;
+20	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+21	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+22	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+23	import com.github.epd.sprout.items.weapon.enchantments.Death;
+24	import com.github.epd.sprout.levels.Level;
+25	import com.github.epd.sprout.messages.Messages;
+26	import com.github.epd.sprout.scenes.GameScene;
+27	import com.github.epd.sprout.sprites.WraithSprite;
+28	import com.watabou.noosa.tweeners.AlphaTweener;
+29	import com.watabou.utils.Bundle;
+30	import com.watabou.utils.PathFinder;
+31	import com.watabou.utils.Random;
+32	
+33	import java.util.HashSet;
+34	
+35	public class Wraith extends Mob {
+36	
+37		protected static final float SPAWN_DELAY = 2f;
+38	
+39		protected int level;
+40	
+41		{
+42			name = Messages.get(this, "name");
+43			spriteClass = WraithSprite.class;
+44	
+45			HP = HT = 1 + level;
+46			EXP = 1 + level;
+47	
+48			flying = true;
+49	
+50			if (Dungeon.moreLoots) {
+51				loot = new ScrollOfMagicalInfusion();
+52				lootChance = 0.75f;
+53	
+54				lootOther = new ScrollOfUpgrade();
+55				lootChanceOther = 1f;
+56			} else {
+57	
+58				loot = new ScrollOfMagicalInfusion();
+59				lootChance = 0.075f;
+60	
+61				lootOther = new ScrollOfUpgrade();
+62				lootChanceOther = 0.075f;
+63			}
+64	
+65			properties.add(Property.UNDEAD);
+66		}
+67	
+68		protected static final String LEVEL = "level";
+69	
+70		@Override
+71		public void storeInBundle(Bundle bundle) {
+72			super.storeInBundle(bundle);
+73			bundle.put(LEVEL, level);
+74		}
+75	
+76		@Override
+77		public void restoreFromBundle(Bundle bundle) {
+78			super.restoreFromBundle(bundle);
+79			level = bundle.getInt(LEVEL);
+80			adjustStats(level);
+81		}
+82	
+83		@Override
+84		public int damageRoll() {
+85			return Random.NormalIntRange(1, 3 + level);
+86		}
+87	
+88		@Override
+89		public int attackSkill(Char target) {
+90			return 10 + level;
+91		}
+92	
+93		public void adjustStats(int level) {
+94			this.level = level;
+95			defenseSkill = attackSkill(null) * 5;
+96			enemySeen = true;
+97		}
+98	
+99		@Override
+100		public int attackProc(Char enemy, int damage) {
+101			if (Random.Int(10) == 0) {
+102				Buff.affect(enemy, Vertigo.class, Vertigo.duration(enemy));
+103				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+104			}
+105	
+106			return damage;
+107		}
+108	
+109		//public void damage(int dmg, Object src) {
+110		//	if (enemySeen
+111		//			&& (src instanceof Wand || src instanceof LightningTrap.Electricity || src instanceof Char)) {
+112		//		GLog.n("The attack passes through the wraith.");
+113		//		sprite.showStatus(CharSprite.NEUTRAL, "missed");
+114		//	} else {
+115		//		super.damage(dmg, src);
+116		//	}
+117		//}
+118	
+119	
+120		@Override
+121		public String defenseVerb() {
+122			return Messages.get(this, "def");
+123		}
+124	
+125		@Override
+126		public boolean reset() {
+127			state = WANDERING;
+128			return true;
+129		}
+130	
+131		@Override
+132		public String description() {
+133			return Messages.get(this, "desc");
+134		}
+135	
+136		public static void spawnAround(int pos) {
+137			for (int n : PathFinder.NEIGHBOURS4) {
+138				int cell = pos + n;
+139				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+140					spawnAt(cell);
+141				}
+142			}
+143		}
+144	
+145		public static void spawnAround2x(int pos) {
+146			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+147				int cell = pos + n;
+148				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+149					spawnAt(cell);
+150				}
+151			}
+152		}
+153	
+154		public static Wraith spawnAt(int pos) {
+155			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+156	
+157				Wraith w = new Wraith();
+158				w.adjustStats(Dungeon.depth);
+159				w.pos = pos;
+160				w.state = w.HUNTING;
+161				GameScene.add(w, SPAWN_DELAY);
+162	
+163				w.sprite.alpha(0);
+164				w.sprite.parent.add(new AlphaTweener(w.sprite, 1, 0.5f));
+165	
+166				w.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+167	
+168				return w;
+169	
+170			} else {
+171				return null;
+172			}
+173		}
+174	
+175		protected static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+176	
+177		static {
+178			IMMUNITIES.add(Death.class);
+179			IMMUNITIES.add(Terror.class);
+180			IMMUNITIES.add(Amok.class);
+181			IMMUNITIES.add(Charm.class);
+182			IMMUNITIES.add(Sleep.class);
+183			IMMUNITIES.add(ToxicGas.class);
+184			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+185			IMMUNITIES.add(Vertigo.class);
+186			IMMUNITIES.add(Burning.class);
+187			IMMUNITIES.add(Paralysis.class);
+188			IMMUNITIES.add(Roots.class);
+189			IMMUNITIES.add(Frost.class);
+190		}
+191	
+192		@Override
+193		public HashSet<Class<?>> immunities() {
+194			return IMMUNITIES;
+195		}
+196	}
+197	

@@ -1,0 +1,118 @@
+
+Callers of "CharSprite.die" (38):
+
+field com.github.epd.sprout.sprites::CharSprite::die (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:53
+method      act
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:127
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:85
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:124
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:78
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java:63
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:44
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/MossySkeletonSprite.java:35
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java:63
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:51
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ElementalSprite.java:40
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java:36
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:77
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java:46
+
+method      HeroSprite
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:38
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java:63
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SkeletonHand1Sprite.java:40
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/UndeadSprite.java:35
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:57
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:52
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowYogSprite.java:38
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:57
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:355
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java:87
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:85
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:77
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java:64
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SkeletonSprite.java:35
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/FetidRatSprite.java:58
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/YogSprite.java:34
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:309
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java:68
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:77
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:51
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/BanditKingSprite.java:39
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:49
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/LarvaSprite.java:40
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/FossilSkeletonSprite.java:35
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:85
+

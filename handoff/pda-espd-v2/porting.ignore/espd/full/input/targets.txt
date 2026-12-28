@@ -1,0 +1,5 @@
+app/src/main/java/com/watabou/input/Keys.java
+app/src/main/java/com/watabou/input/Touchscreen.java
+app/src/main/java/com/watabou/noosa/ui/Button.java
+app/src/main/java/com/watabou/noosa/ui/CheckBox.java
+app/src/main/java/com/watabou/noosa/ui/Component.java

@@ -1,0 +1,50 @@
+**app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java** — 48 lines, 5 symbols · used by 22 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java, +14 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.watabou.noosa.particles.Emitter;
+8	import com.watabou.utils.Random;
+9	
+10	public class BlobEmitter extends Emitter {
+11	
+12		private Blob blob;
+13	
+14		public BlobEmitter(Blob blob) {
+15	
+16			super();
+17	
+18			this.blob = blob;
+19			blob.use(this);
+20		}
+21	
+22		@Override
+23		protected void emit(int index) {
+24	
+25			if (blob.volume <= 0) {
+26				return;
+27			}
+28	
+29			if (blob.area.isEmpty())
+30				blob.setupArea();
+31	
+32			int[] map = blob.cur;
+33			float size = DungeonTilemap.SIZE;
+34	
+35			int cell;
+36			for (int i = blob.area.left; i < blob.area.right; i++) {
+37				for (int j = blob.area.top; j < blob.area.bottom; j++) {
+38					cell = i + j * Dungeon.level.getWidth();
+39					if (map[cell] > 0 && Dungeon.visible[cell]) {
+40						float x = (i + Random.Float()) * size;
+41						float y = (j + Random.Float()) * size;
+42						factory.emit(this, index, x, y);
+43					}
+44				}
+45			}
+46		}
+47	}
+48	

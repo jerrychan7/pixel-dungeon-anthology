@@ -1,0 +1,306 @@
+**app/src/main/java/com/github/epd/sprout/items/potions/Potion.java** — 304 lines, 48 symbols · used by 34 files: app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java, +26 more
+
+1	
+2	package com.github.epd.sprout.items.potions;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.Fire;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Burning;
+11	import com.github.epd.sprout.actors.buffs.Ooze;
+12	import com.github.epd.sprout.actors.hero.Hero;
+13	import com.github.epd.sprout.effects.Splash;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.ItemStatusHandler;
+16	import com.github.epd.sprout.levels.Level;
+17	import com.github.epd.sprout.levels.Terrain;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.plants.Plant;
+20	import com.github.epd.sprout.scenes.GameScene;
+21	import com.github.epd.sprout.sprites.ItemSprite;
+22	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+23	import com.github.epd.sprout.utils.GLog;
+24	import com.github.epd.sprout.windows.WndOptions;
+25	import com.watabou.noosa.audio.Sample;
+26	import com.watabou.utils.Bundle;
+27	
+28	import java.util.ArrayList;
+29	import java.util.HashSet;
+30	
+31	public class Potion extends Item {
+32	
+33		public static final String AC_DRINK = Messages.get(Potion.class, "ac_drink");
+34	
+35		private static final String TXT_HARMFUL = Messages.get(Potion.class, "harmful");
+36		private static final String TXT_BENEFICIAL = Messages.get(Potion.class, "beneficial");
+37		private static final String TXT_YES = Messages.get(Potion.class, "yes");
+38		private static final String TXT_NO = Messages.get(Potion.class, "no");
+39		private static final String TXT_R_U_SURE_DRINK = Messages.get(Potion.class, "sure_drink");
+40		private static final String TXT_R_U_SURE_THROW = Messages.get(Potion.class, "sure_throw");
+41	
+42		private static final float TIME_TO_DRINK = 1f;
+43		protected Integer initials;
+44	
+45	
+46		private static final Class<?>[] potions = {PotionOfHealing.class,
+47				PotionOfExperience.class, PotionOfToxicGas.class,
+48				PotionOfLiquidFlame.class, PotionOfStrength.class,
+49				PotionOfParalyticGas.class, PotionOfLevitation.class,
+50				PotionOfMindVision.class, PotionOfPurity.class,
+51				PotionOfInvisibility.class, PotionOfMight.class,
+52				PotionOfFrost.class, PotionOfMending.class,
+53				PotionOfOverHealing.class};
+54	
+55		private static final String[] colors = {
+56				Messages.get(Potion.class, "turquoise"),
+57				Messages.get(Potion.class, "crimson"),
+58				Messages.get(Potion.class, "azure"),
+59				Messages.get(Potion.class, "jade"),
+60				Messages.get(Potion.class, "golden"),
+61				Messages.get(Potion.class, "magenta"),
+62				Messages.get(Potion.class, "charcoal"),
+63				Messages.get(Potion.class, "ivory"),
+64				Messages.get(Potion.class, "amber"),
+65				Messages.get(Potion.class, "bistre"),
+66				Messages.get(Potion.class, "indigo"),
+67				Messages.get(Potion.class, "silver"),
+68				Messages.get(Potion.class, "aqua"),
+69				Messages.get(Potion.class, "violet")};
+70		private static final Integer[] images = {ItemSpriteSheet.POTION_TURQUOISE,
+71				ItemSpriteSheet.POTION_CRIMSON, ItemSpriteSheet.POTION_AZURE,
+72				ItemSpriteSheet.POTION_JADE, ItemSpriteSheet.POTION_GOLDEN,
+73				ItemSpriteSheet.POTION_MAGENTA, ItemSpriteSheet.POTION_CHARCOAL,
+74				ItemSpriteSheet.POTION_IVORY, ItemSpriteSheet.POTION_AMBER,
+75				ItemSpriteSheet.POTION_BISTRE, ItemSpriteSheet.POTION_INDIGO,
+76				ItemSpriteSheet.POTION_SILVER, ItemSpriteSheet.POTION_AQUA,
+77				ItemSpriteSheet.POTION_VIOLET};
+78	
+79		private static ItemStatusHandler<Potion> handler;
+80	
+81		private String color;
+82	
+83		public boolean ownedByFruit = false;
+84	
+85		{
+86			stackable = true;
+87			defaultAction = AC_DRINK;
+88		}
+89	
+90		@SuppressWarnings("unchecked")
+91		public static void initColors() {
+92			handler = new ItemStatusHandler<Potion>(
+93					(Class<? extends Potion>[]) potions, colors, images);
+94		}
+95	
+96		public static void save(Bundle bundle) {
+97			handler.save(bundle);
+98		}
+99	
+100		@SuppressWarnings("unchecked")
+101		public static void restore(Bundle bundle) {
+102			handler = new ItemStatusHandler<Potion>(
+103					(Class<? extends Potion>[]) potions, colors, images, bundle);
+104		}
+105	
+106		public Potion() {
+107			super();
+108			syncVisuals();
+109		}
+110	
+111		@Override
+112		public void syncVisuals() {
+113			image = handler.image(this);
+114			color = handler.label(this);
+115		}
+116	
+117		@Override
+118		public ArrayList<String> actions(Hero hero) {
+119			ArrayList<String> actions = super.actions(hero);
+120			actions.add(AC_DRINK);
+121			return actions;
+122		}
+123	
+124		@Override
+125		public void execute(final Hero hero, String action) {
+126			if (action.equals(AC_DRINK)) {
+127	
+128				if (isKnown()
+129						&& (this instanceof PotionOfLiquidFlame
+130						|| this instanceof PotionOfToxicGas || this instanceof PotionOfParalyticGas)) {
+131	
+132					GameScene.show(new WndOptions(TXT_HARMFUL, TXT_R_U_SURE_DRINK,
+133							TXT_YES, TXT_NO) {
+134						@Override
+135						protected void onSelect(int index) {
+136							if (index == 0) {
+137								drink(hero);
+138							}
+139						}
+140					});
+141	
+142				} else {
+143					drink(hero);
+144				}
+145	
+146			} else {
+147	
+148				super.execute(hero, action);
+149	
+150			}
+151		}
+152	
+153		@Override
+154		public void doThrow(final Hero hero) {
+155	
+156			if (isKnown()
+157					&& (this instanceof PotionOfExperience
+158					|| this instanceof PotionOfHealing
+159					|| this instanceof PotionOfMindVision
+160					|| this instanceof PotionOfStrength
+161					|| this instanceof PotionOfInvisibility
+162					|| this instanceof PotionOfMight
+163					|| this instanceof PotionOfOverHealing
+164					|| this instanceof PotionOfMending)) {
+165	
+166				GameScene.show(new WndOptions(TXT_BENEFICIAL, TXT_R_U_SURE_THROW,
+167						TXT_YES, TXT_NO) {
+168					@Override
+169					protected void onSelect(int index) {
+170						if (index == 0) {
+171							Potion.super.doThrow(hero);
+172						}
+173					}
+174				});
+175	
+176			} else {
+177				super.doThrow(hero);
+178			}
+179		}
+180	
+181		protected void drink(Hero hero) {
+182	
+183			detach(hero.belongings.backpack);
+184	
+185			hero.spend(TIME_TO_DRINK);
+186			hero.busy();
+187			apply(hero);
+188	
+189			Sample.INSTANCE.play(Assets.SND_DRINK);
+190	
+191			hero.sprite.operate(hero.pos);
+192		}
+193	
+194		@Override
+195		protected void onThrow(int cell) {
+196			if (Dungeon.level.map[cell] == Terrain.WELL || Level.pit[cell] || Plant.checkPhase(cell)) {
+197	
+198				super.onThrow(cell);
+199	
+200			} else {
+201	
+202				shatter(cell);
+203	
+204			}
+205		}
+206	
+207		public void apply(Hero hero) {
+208			shatter(hero.pos);
+209		}
+210	
+211		public void shatter(int cell) {
+212			if (Dungeon.visible[cell]) {
+213				GLog.i(Messages.get(this, "shatter", color()));
+214				Sample.INSTANCE.play(Assets.SND_SHATTER);
+215				splash(cell);
+216			}
+217		}
+218	
+219		@Override
+220		public void cast(final Hero user, int dst) {
+221			super.cast(user, dst);
+222		}
+223	
+224		public boolean isKnown() {
+225			return handler.isKnown(this);
+226		}
+227	
+228		public void setKnown() {
+229			if (!ownedByFruit) {
+230				if (!isKnown()) {
+231					handler.know(this);
+232					updateQuickslot();
+233				}
+234			}
+235		}
+236	
+237		@Override
+238		public Item identify() {
+239	
+240			setKnown();
+241			return this;
+242		}
+243	
+244		protected String color() {
+245			return color;
+246		}
+247	
+248		@Override
+249		public String name() {
+250			return isKnown() ? name : Messages.get(this, "unknown_name", color);
+251		}
+252	
+253		@Override
+254		public String info() {
+255			return isKnown() ? desc() : Messages.get(this, "unknown_desc", color);
+256		}
+257	
+258		@Override
+259		public boolean isIdentified() {
+260			return isKnown();
+261		}
+262	
+263		@Override
+264		public boolean isUpgradable() {
+265			return false;
+266		}
+267	
+268		public static HashSet<Class<? extends Potion>> getKnown() {
+269			return handler.known();
+270		}
+271	
+272		public static HashSet<Class<? extends Potion>> getUnknown() {
+273			return handler.unknown();
+274		}
+275	
+276		public static boolean allKnown() {
+277			return handler.known().size() == potions.length;
+278		}
+279	
+280		protected void splash(int cell) {
+281			final int color = ItemSprite.pick(image, 8, 10);
+282			Splash.at(cell, color, 5);
+283	
+284			Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+285			if (fire != null)
+286				fire.clear(cell);
+287	
+288			Char ch = Actor.findChar(cell);
+289			if (ch != null) {
+290				Buff.detach(ch, Burning.class);
+291				Buff.detach(ch, Ooze.class);
+292			}
+293		}
+294	
+295		@Override
+296		public int price() {
+297			return 20 * quantity;
+298		}
+299	
+300		public Integer initials() {
+301			return isKnown() ? initials : null;
+302		}
+303	}
+304	

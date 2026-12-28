@@ -1,0 +1,47 @@
+**build** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/builders/BranchesBuilder.java:11
+**Signature:** `ArrayList<Room> (ArrayList<Room> rooms)`
+
+```java
+11		@Override
+12		public ArrayList<Room> build(ArrayList<Room> rooms) {
+13	
+14			setupRooms( rooms );
+15	
+16			if (entrance == null){
+17				return null;
+18			}
+19	
+20			ArrayList<Room> branchable = new ArrayList<>();
+21	
+22			entrance.setSize();
+23			entrance.setPos(0, 0);
+24			branchable.add(entrance);
+25	
+26			if (shop != null){
+27				placeRoom(branchable, entrance, shop, Random.Float(360f));
+28			}
+29	
+30			ArrayList<Room> roomsToBranch = new ArrayList<>();
+31			roomsToBranch.addAll(multiConnections);
+32			if (exit != null) roomsToBranch.add(exit);
+33			roomsToBranch.addAll(singleConnections);
+34			createBranches(rooms, branchable, roomsToBranch, branchTunnelChances);
+35	
+36			findNeighbours(rooms);
+37	
+38			for (Room r : rooms){
+39				for (Room n : r.neigbours){
+40					if (!n.connected.containsKey(r)
+41							&& Random.Float() < extraConnectionChance){
+42						r.connect(n);
+43					}
+44				}
+45			}
+46	
+47			return rooms;
+48		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** setPos (app/src/main/java/com/watabou/utils/Rect.java:52), findNeighbours (app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java:22), setSize (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:56), Float (app/src/main/java/com/watabou/utils/Random.java:21), Float (app/src/main/java/com/watabou/utils/Random.java:17), createBranches (app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:92), setupRooms (app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:62), connect (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:207), placeRoom (app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java:138), Room (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:16)

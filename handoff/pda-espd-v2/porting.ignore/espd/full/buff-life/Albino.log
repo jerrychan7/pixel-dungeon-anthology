@@ -1,0 +1,46 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Albino.java** — 44 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Bleeding;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.items.food.Meat;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.AlbinoSprite;
+11	import com.watabou.utils.Random;
+12	
+13	public class Albino extends Rat {
+14	
+15		{
+16			name = Messages.get(this, "name");
+17			spriteClass = AlbinoSprite.class;
+18	
+19			HP = HT = 10 + (Dungeon.depth * Random.NormalIntRange(1, 3));
+20	
+21			loot = new Meat();
+22			lootChance = 1f;
+23		}
+24	
+25		@Override
+26		public void die(Object cause) {
+27			super.die(cause);
+28		}
+29	
+30		@Override
+31		public int attackProc(Char enemy, int damage) {
+32			if (Random.Int(2) == 0) {
+33				Buff.affect(enemy, Bleeding.class).set(damage);
+34			}
+35	
+36			return damage;
+37		}
+38	
+39		@Override
+40		public String description() {
+41			return Messages.get(this, "desc");
+42		}
+43	}
+44	

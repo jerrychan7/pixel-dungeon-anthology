@@ -1,0 +1,160 @@
+items/weapon/missiles/MissileWeapon
+47		protected void onThrow(int cell) {
+48			Char enemy = Actor.findChar(cell);
+49			if (enemy == null || enemy == curUser) {
+50				if (this instanceof Boomerang || this instanceof JupitersWraith)
+51					super.onThrow(cell);
+52				else
+53					miss(cell);
+54			} else {
+55				if (!curUser.shoot(enemy, this)) {
+56					miss(cell);
+57				} else if (!(this instanceof Boomerang || this instanceof JupitersWraith)) {
+58					int bonus = 0;
+60					for (Buff buff : curUser.buffs(RingOfSharpshooting.Aim.class))
+61						bonus += ((RingOfSharpshooting.Aim) buff).level;
+63					if (curUser.heroClass == HeroClass.HUNTRESS
+64							&& enemy.buff(PinCushion.class) == null)
+65						bonus += 3;
+67					if (Random.Float() > Math.pow(0.7, bonus)) {
+68						if (enemy.isAlive())
+69							Buff.affect(enemy, PinCushion.class).stick(this);
+70						else
+71							Dungeon.level.drop(this, enemy.pos).sprite.drop();
+77		protected void miss(int cell) {
+78			int bonus = 0;
+79			for (Buff buff : curUser.buffs(RingOfSharpshooting.Aim.class)) {
+80				bonus += ((RingOfSharpshooting.Aim) buff).level;
+83			// degraded ring of sharpshooting will even make missed shots break.
+84			if (Random.Float() < Math.pow(0.6, -bonus))
+85				super.onThrow(cell);
+88		@Override
+89		public void proc(Char attacker, Char defender, int damage) {
+91			super.proc(attacker, defender, damage);
+93			Hero hero = (Hero) attacker;
+94			if (hero.rangedWeapon == null && stackable) {
+95				if (quantity == 1) {
+96					doUnequip(hero, false, false);
+97				} else {
+98					detach(null);
+items/rings/RingOfElements
+42			FULL.add(Warlock.class);
+43			FULL.add(Eye.class);
+44			FULL.add(Yog.BurningFist.class);
+47		public class Resistance extends RingBuff {
+49			public HashSet<Class<?>> resistances() {
+50				if (Random.Int(level + 2) >= 2) {
+51					return FULL;
+52				} else {
+53					return EMPTY;
+57			public float durationFactor() {
+58				return level < 0 ? 1 : (1 + 0.5f * level) / (1 + level);
+actors/hero/Hero
+1910							if (foresight != null && !foresight.isCursed())
+1911								foresight.charge();
+1917			if (intentional) {
+1918				sprite.showStatus(CharSprite.DEFAULT, Messages.get(this, "search"));
+1919				sprite.operate(pos);
+1920				if (foresight != null && foresight.isCursed()) {
+1921					GLog.n(Messages.get(this, "nocon"));
+1922					spendAndNext(TIME_TO_SEARCH * 3);
+1923				} else {
+1924					spendAndNext(TIME_TO_SEARCH);
+1929			if (smthFound) {
+1930				GLog.w(Messages.get(this, "notice"));
+1931				Sample.INSTANCE.play(Assets.SND_SECRET);
+1932				interrupt();
+actors/buffs/Invisibility
+41		public static void dispel() {
+42			Invisibility buff = Dungeon.hero.buff(Invisibility.class);
+43			if (buff != null) {
+44				buff.detach();
+46			CloakOfShadows.cloakStealth cloakBuff = Dungeon.hero
+47					.buff(CloakOfShadows.cloakStealth.class);
+48			if (cloakBuff != null) {
+49				cloakBuff.act();
+50				cloakBuff.detach();
+52			// this isn't a form of invisibilty, but it is meant to dispel at the
+53			// same time as it.
+54			TimekeepersHourglass.timeFreeze timeFreeze = Dungeon.hero
+55					.buff(TimekeepersHourglass.timeFreeze.class);
+56			if (timeFreeze != null) {
+57				timeFreeze.detach();
+61		@Override
+items/artifacts/TimekeepersHourglass
+282			public void triggerPresses() {
+283				for (int cell : presses)
+284					Dungeon.level.press(cell, null);
+286				presses = new ArrayList<Integer>();
+289			@Override
+290			public boolean attachTo(Char target) {
+291				if (Dungeon.level != null)
+292					for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+293						mob.sprite.add(CharSprite.State.PARALYSED);
+294				Group.freezeEmitters = true;
+295				return super.attachTo(target);
+298			@Override
+299			public void detach() {
+300				triggerPresses();
+301				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+302					mob.sprite.remove(CharSprite.State.PARALYSED);
+303				Group.freezeEmitters = false;
+305				charge = 0;
+306				updateQuickslot();
+307				super.detach();
+308				activeBuff = null;
+311			private static final String PRESSES = "presses";
+312			private static final String PARTIALTIME = "partialtime";
+314			@Override
+actors/mobs/pets/PET
+170		public void flee() {
+171			Dungeon.hero.haspet = false;
+172			GLog.n(Messages.get(PET.class, "flee", name));
+173			destroy();
+174			sprite.killAndErase();
+175			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+178		public void earnExp(int exp) {
+179			kills++;
+sprites/CharSprite
+106		public void showStatus(int color, String text, Object... args) {
+107			if (visible) {
+108				if (args.length > 0) {
+109					text = Utils.format(text, args);
+111				if (ch != null) {
+112					FloatingText.show(x + width * 0.5f, y, ch.pos, text, color);
+113				} else {
+114					FloatingText.show(x + width * 0.5f, y, text, color);
+sprites/CharSprite
+224		public void bloodBurstA(PointF from, int damage) {
+225			if (visible) {
+226				PointF c = center();
+227				int n = (int) Math.min(9 * Math.sqrt((double) damage / ch.HT), 9);
+228				Splash.at(c, PointF.angle(from, c), 3.1415926f / 2, blood(), n);
+232		public int blood() {
+233			return 0xFFFFEA80;
+236		public void flash() {
+237			ra = ba = ga = 1f;
+238			flashTime = FLASH_INTERVAL;
+241		public void add(State state) {
+sprites/CharSprite
+256					break;
+257				case PARALYSED:
+258					paused = true;
+259					break;
+260				case FROZEN:
+261					iceBlock = IceBlock.freeze(this);
+262					paused = true;
+263					break;
+264				case ILLUMINATED:
+sprites/CharSprite
+315		public synchronized void update() {
+317			super.update();
+319			if (paused && listener != null) {
+320				listener.onComplete(curAnim);
+323			if (flashTime > 0 && (flashTime -= Game.elapsed) <= 0) {
+324				resetColor();
+sprites/HeroSprite
+88		@Override
+89		public void bloodBurstA(PointF from, int damage) {
+92		@Override
+93		public void update() {

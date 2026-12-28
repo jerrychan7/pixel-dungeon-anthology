@@ -1,0 +1,69 @@
+2	package com.github.epd.sprout.actors.mobs;
+21	public class DwarfLich extends Mob {
+23		private static final float SPAWN_DELAY = 2f;
+25		{
+26			name = Messages.get(this, "name");
+27			spriteClass = DwarfLichSprite.class;
+29			HP = HT = 100 + (adj(0) * Random.NormalIntRange(7, 5));
+30			defenseSkill = 24 + adj(1);
+32			EXP = 14;
+34			loot = new PotionOfHealing();
+35			lootChance = 0.2f;
+37			lootOther = new Blackberry();
+38			lootChanceOther = 0.333f;
+40			properties.add(Property.UNDEAD);
+41		}
+43		@Override
+44		public int damageRoll() {
+45			return Random.NormalIntRange(20, 32);
+46		}
+48		@Override
+49		public int attackSkill(Char target) {
+50			return 36 + adj(1);
+51		}
+53		@Override
+54		public int dr() {
+55			return 16 + adj(0);
+56		}
+58		@Override
+59		protected boolean canAttack(Char enemy) {
+60			Ballistica attack = new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT);
+61			return !Dungeon.level.adjacent(pos, enemy.pos) && attack.collisionPos == enemy.pos;
+62		}
+64		@Override
+65		protected boolean getCloser(int target) {
+66			if (state == HUNTING) {
+67				return enemySeen && getFurther(target);
+68			} else {
+69				return super.getCloser(target);
+70			}
+71		}
+74		public static void spawnAround(int pos) {
+75			for (int n : PathFinder.NEIGHBOURS4) {
+76				int cell = pos + n;
+77				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+78					spawnAt(cell);
+79				}
+80			}
+81		}
+83		public static DwarfLich spawnAt(int pos) {
+85			DwarfLich d = new DwarfLich();
+87			d.pos = pos;
+88			d.state = d.HUNTING;
+89			GameScene.add(d, SPAWN_DELAY);
+91			return d;
+93		}
+96		@Override
+97		public String description() {
+98			return Messages.get(this, "desc");
+99		}
+101		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+103		static {
+104			RESISTANCES.add(Leech.class);
+105			RESISTANCES.add(Poison.class);
+106		}
+108		@Override
+109		public HashSet<Class<?>> resistances() {
+110			return RESISTANCES;
+111		}
+112	}

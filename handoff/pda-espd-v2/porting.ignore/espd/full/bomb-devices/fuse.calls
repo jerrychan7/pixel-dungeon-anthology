@@ -1,0 +1,30 @@
+
+Callers of "fuse" — 7 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout.items.bombs::Bomb::fuse (java) — app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:42 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.bombs::ClusterBomb::fuse (java) — app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:41 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.bombs::DizzyBomb::fuse (java) — app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:44 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.bombs::DumplingBomb::fuse (java) — app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:52 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.bombs::FishingBomb::fuse (java) — app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:36 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.bombs::HolyHandGrenade::fuse (java) — app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:49 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.bombs::SmartBomb::fuse (java) — app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:40 (0):
+
+  (no callers)

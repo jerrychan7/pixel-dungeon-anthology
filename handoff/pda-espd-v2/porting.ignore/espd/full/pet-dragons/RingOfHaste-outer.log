@@ -1,0 +1,93 @@
+**app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java** — 91 lines, 9 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java, app/src/main/java/com/github/epd/sprout/items/rings/Ring.java
+
+1	
+2	package com.github.epd.sprout.items.rings;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.actors.mobs.Mob;
+7	import com.github.epd.sprout.actors.mobs.pets.PET;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.utils.GLog;
+12	import com.github.epd.sprout.windows.WndPetHaste;
+13	
+14	public class RingOfHaste extends Ring {
+15	
+16		{
+17			name = Messages.get(this, "name");
+18		}
+19	
+20		@Override
+21		protected RingBuff buff() {
+22			return new Haste();
+23		}
+24	
+25	
+26		private PET checkpet() {
+27			for (Mob mob : Dungeon.level.mobs) {
+28				if (mob instanceof PET) {
+29					return (PET) mob;
+30				}
+31			}
+32			return null;
+33		}
+34	
+35		@Override
+36		public String desc() {
+37			return isKnown() ? Messages.get(this, "desc")
+38					+ Messages.get(this, "desc2")
+39					: super.desc();
+40		}
+41	
+42		public class Haste extends RingBuff {
+43		}
+44	
+45	
+46		@Override
+47		public boolean doEquip(Hero hero) {
+48	
+49			PET heropet = checkpet();
+50	
+51	
+52			if (Dungeon.hero.haspet && heropet != null && isKnown()) {
+53				GameScene.show(new WndPetHaste(heropet, this));
+54			}
+55	
+56			return super.doEquip(hero);
+57		}
+58	
+59		@Override
+60		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+61	
+62			PET heropet = checkpet();
+63	
+64			if (Dungeon.hero.haspet && heropet != null && Dungeon.petHasteLevel > 0) {
+65				Dungeon.petHasteLevel = 0;
+66				GLog.w(Messages.get(this, "pet", heropet.name));
+67			}
+68	
+69			return super.doUnequip(hero, collect, single);
+70	
+71		}
+72	
+73	
+74		@Override
+75		public Item upgrade() {
+76	
+77			if (level > 7) {
+78				GLog.w(Messages.get(this, "warning"));
+79			}
+80	
+81			if (level > 8) {
+82				level = 9;
+83			}
+84	
+85			return super.upgrade();
+86	
+87		}
+88	
+89	
+90	}
+91	

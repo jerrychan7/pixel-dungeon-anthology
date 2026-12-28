@@ -1,0 +1,36 @@
+**2 definitions named "GameScene.updateMap"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**updateMap** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:658
+**Signature:** `void ()`
+
+```java
+658		public static void updateMap() {
+659			if (scene != null) {
+660				scene.tiles.updateMap();
+661			}
+662		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** updateMap (app/src/main/java/com/watabou/noosa/Tilemap.java:76)
+**Called by ←** press (app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:174), act (app/src/main/java/com/github/epd/sprout/levels/Level.java:692), evolve (app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java:42), evolve (app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java:53)
+
+---
+
+**updateMap** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:664
+**Signature:** `void (int cell)`
+
+```java
+664		public static void updateMap(int cell) {
+665			if (scene != null) {
+666				scene.tiles.updateMapCell(cell);
+667			}
+668		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** updateMapCell (app/src/main/java/com/watabou/noosa/Tilemap.java:82)
+**Called by ←** trample (app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:43), doRead (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:51), execute (app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:71, 116), teleportHeroLocation (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:96), explode (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:122), flood (app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:86), call (app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:79), actCollect (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:722, 726, 730, +2 more), mobPress (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:384, 392, 400), press (app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:134), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:511, 519, 527), drop (app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:287), +62 more

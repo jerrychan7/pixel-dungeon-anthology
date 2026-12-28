@@ -1,0 +1,30 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/sprite-set-1/work.md sha256=a591738c5971774b847290c609eeae29adcda01db05ac0a36ad3d089f9e7b5b2
+porting.ignore/espd/full/sprite-set-1/targets.txt sha256=20761058bc6a01bceed22028373ab9b98ecc1556e0622b81858f3ebd6f8db6b9
+docs/research/espd/work.md:9:194  行段不在符号 frames 内部：frames:98-102  ← 切图按纹理宽高整除出列数与行数，动画依次查每个帧号，重复帧是停顿。克隆会另建动作对象而共享帧数组；不强制时，同一个还在循环或没播完的动作不会重启。传空会清当前动作、计时和帧号，却不换显示的图。[切图](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/TextureFilm.java#TextureFilm:34-51,get) [帧与克隆](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/MovieClip.java#frames:98-102,frames:103-109,clone,play:70-85)
+
+检查了 1 份文档、0 份源码，共 138 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/sprites/AcidicSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/AlbinoPiranhaSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/AlbinoSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BanditKingSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BanditSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BatSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BeeSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BlueWraithSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BrownBatSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BruteSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/CrabSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/DwarfKingTombSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=23

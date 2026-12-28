@@ -1,0 +1,28 @@
+**Random** (class)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:9
+
+**Members (18):**
+
+- rand (field):11 — `java.util.Random rand`
+- Float (method):13 — `float (float min, float max)`
+- Float (method):17 — `float (float max)`
+- Float (method):21 — `float ()`
+- Int (method):25 — `int (int max)`
+- Int (method):29 — `int (int min, int max)`
+- IntRange (method):33 — `int (int min, int max)`
+- NormalIntRange (method):37 — `int (int min, int max)`
+- chances (method):41 — `int (float[] chances)`
+- chances (method):62 — `K (HashMap<K, Float> chances)`
+- index (method):92 — `int (Collection<?> collection)`
+- oneOf (method):96 — `T (T... array)`
+- element (method):101 — `T (T[] array)`
+- element (method):105 — `T (T[] array, int max)`
+- element (method):109 — `T (Collection<? extends T> collection)`
+- shuffle (method):117 — `void ( List<?extends T> list)`
+- shuffle (method):121 — `void (T[] array)`
+- shuffle (method):132 — `void (U[] u, V[] v)`
+
+> Structural outline only. Read `app/src/main/java/com/watabou/utils/Random.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.items.artifacts (app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:19), com.github.epd.sprout.items.bombs (app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:26), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:15), com.watabou.noosa.particles (app/src/main/java/com/watabou/noosa/particles/Emitter.java:10), com.github.epd.sprout.items.weapon.missiles (app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java:10), com.github.epd.sprout.items.scrolls (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:16), com.github.epd.sprout.items.armor.glyphs (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:15), com.github.epd.sprout.items.wands (app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:25), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:9), com.github.epd.sprout.levels.rooms.special (app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:12), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:36), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:20), +390 more

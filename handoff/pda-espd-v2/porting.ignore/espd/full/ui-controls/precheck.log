@@ -1,0 +1,17 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/ui-controls/work.md sha256=19e6ecf03184b7b27b711e2c40eeae72f7f62b4b0dbb9105a0932fcbbe0c8c13
+porting.ignore/espd/full/ui-controls/targets.txt sha256=5e07ea3a0dd64de21dcf2966c27fd99a91c34b554e1abff280de8051238d7f4d
+
+检查了 1 份文档、0 份源码，共 121 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/ui/CheckBox.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/DonateButton.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/ExitButton.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/HelpButton.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java show=21 coverage=21 一致=true 已指到=21 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/SpellButton.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=11

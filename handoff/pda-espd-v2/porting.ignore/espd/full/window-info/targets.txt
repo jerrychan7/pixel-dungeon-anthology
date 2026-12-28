@@ -1,0 +1,6 @@
+app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java
+app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java
+app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java
+app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java
+app/src/main/java/com/github/epd/sprout/windows/WndJournal.java
+app/src/main/java/com/github/epd/sprout/windows/WndRanking.java

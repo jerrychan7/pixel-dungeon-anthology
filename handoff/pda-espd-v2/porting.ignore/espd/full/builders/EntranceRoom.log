@@ -1,0 +1,37 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java** — 35 lines, 5 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	
+2	package com.github.epd.sprout.levels.rooms.standard;
+3	
+4	import com.github.epd.sprout.levels.Level;
+5	import com.github.epd.sprout.levels.Terrain;
+6	import com.github.epd.sprout.levels.painters.Painter;
+7	import com.github.epd.sprout.levels.rooms.Room;
+8	
+9	public class EntranceRoom extends StandardRoom {
+10	
+11		@Override
+12		public int minWidth() {
+13			return Math.max(super.minWidth(), 5);
+14		}
+15	
+16		@Override
+17		public int minHeight() {
+18			return Math.max(super.minHeight(), 5);
+19		}
+20	
+21		public void paint(Level level) {
+22	
+23			Painter.fill(level, this, Terrain.WALL);
+24			Painter.fill(level, this, 1, Terrain.EMPTY);
+25	
+26			for (Room.Door door : connected.values()) {
+27				door.set(Room.Door.Type.REGULAR);
+28			}
+29	
+30			level.entrance = level.pointToCell(random(2));
+31			Painter.set(level, level.entrance, Terrain.ENTRANCE);
+32		}
+33	
+34	}
+35	

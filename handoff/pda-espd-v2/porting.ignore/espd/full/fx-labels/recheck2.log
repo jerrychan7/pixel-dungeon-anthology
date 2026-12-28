@@ -1,0 +1,151 @@
+**app/src/main/java/com/watabou/noosa/TextureFilm.java** — 90 lines, 14 symbols · used by 134 files: app/src/main/java/com/watabou/noosa/BitmapText.java, app/src/main/java/com/github/epd/sprout/DungeonTilemap.java, app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java, app/src/main/java/com/github/epd/sprout/effects/Speck.java, app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java, app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java, app/src/main/java/com/github/epd/sprout/sprites/AcidicSprite.java, app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java, +126 more
+
+30		public TextureFilm(SmartTexture texture, int width) {
+31			this(texture, width, texture.height);
+32		}
+33	
+34		public TextureFilm(Object tx, int width, int height) {
+35	
+36			SmartTexture texture = TextureCache.get(tx);
+37	
+38			texWidth = texture.width;
+39			texHeight = texture.height;
+40	
+41			float uw = (float) width / texWidth;
+42			float vh = (float) height / texHeight;
+43			int cols = texWidth / width;
+44			int rows = texHeight / height;
+45	
+46			for (int i = 0; i < rows; i++) {
+47				for (int j = 0; j < cols; j++) {
+48					RectF rect = new RectF(j * uw, i * vh, (j + 1) * uw, (i + 1) * vh);
+49					add(i * cols + j, rect);
+50				}
+51			}
+52		}
+
+(lines 30–52 of 90 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)
+**app/src/main/java/com/watabou/noosa/RenderedText.java** — 235 lines, 38 symbols · used by 27 files: app/src/main/java/com/github/epd/sprout/effects/FloatingText.java, app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, +19 more
+
+136		private static synchronized void render(RenderedText r) {
+137			r.needsRender = false;
+138	
+139			if (r.cache != null)
+140				r.cache.activeTexts.remove(r);
+141	
+142			String key = "text:" + r.size + " " + r.text;
+143			if (textCache.containsKey(key)) {
+144				r.cache = textCache.get(key);
+145				r.texture = r.cache.texture;
+146				r.frame(r.cache.rect);
+147				r.cache.activeTexts.add(r);
+148			} else {
+149	
+150				measure(r);
+151	
+152				if (r.width == 0 || r.height == 0)
+153					return;
+154	
+155				//bitmap has to be in a power of 2 for some devices (as we're using openGL methods to render to texture)
+156				Bitmap bitmap = Bitmap.createBitmap(Integer.highestOneBit((int) r.width) * 2, Integer.highestOneBit((int) r.height) * 2, Bitmap.Config.ARGB_4444);
+157				bitmap.eraseColor(0x00000000);
+158	
+159				canvas.setBitmap(bitmap);
+160				canvas.drawText(r.text, (r.size / 10f), r.size, painter);
+161	
+162				//paint inner text
+163				painter.setARGB(0xff, 0xff, 0xff, 0xff);
+164				painter.setStyle(Paint.Style.FILL);
+165	
+166				canvas.drawText(r.text, (r.size / 10f), r.size, painter);
+167	
+168				r.texture = new SmartTexture(bitmap, Texture.NEAREST, Texture.CLAMP, true);
+169	
+170				RectF rect = r.texture.uvRect(0, 0, (int) r.width, (int) r.height);
+171				r.frame(rect);
+172	
+173				r.cache = new CachedText();
+174				r.cache.rect = rect;
+175				r.cache.texture = r.texture;
+176				r.cache.length = r.text.length();
+177				r.cache.activeTexts = new HashSet<>();
+178				r.cache.activeTexts.add(r);
+179				textCache.put("text:" + r.size + " " + r.text, r.cache);
+180			}
+181		}
+182	
+183		@Override
+184		protected void updateMatrix() {
+185			super.updateMatrix();
+186			//the y value is set at the top of the character, not at the top of accents.
+187			Matrix.translate(matrix, 0, -Math.round((baseLine() * 0.15f) / scale.y));
+188		}
+189	
+190		@Override
+191		public void draw() {
+192			if (needsRender)
+193				render(this);
+194			if (texture != null)
+195				super.draw();
+196		}
+197	
+198		@Override
+199		public void destroy() {
+200			if (cache != null)
+201				cache.activeTexts.remove(this);
+202			super.destroy();
+203		}
+204	
+205		public static void clearCache() {
+206			for (CachedText cached : textCache.values()) {
+207				cached.texture.delete();
+208			}
+209			textCache.clear();
+210		}
+211	
+212		public static void reloadCache() {
+213			for (CachedText txt : textCache.values()) {
+214				txt.texture.reload();
+215			}
+216		}
+217	
+218		public static void setFont(String asset) {
+219			if (asset == null) font = null;
+220			else font = Typeface.createFromAsset(Game.instance.getAssets(), asset);
+221			clearCache();
+222		}
+223	
+224		public static Typeface getFont() {
+225			return font;
+
+(lines 136–225 of 235 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)
+**app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java** — 353 lines, 49 symbols · used by 77 files: app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java, app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, +69 more
+
+129		}
+130	
+131		public static BitmapText.Font font;
+132		public static float scale;
+133	
+134		public static void chooseFont(float size) {
+135			chooseFont(size, defaultZoom);
+136		}
+137	
+138		public static void chooseFont(float size, float zoom) {
+139	
+
+(lines 129–139 of 353 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)
+**app/src/main/java/com/github/epd/sprout/scenes/GameScene.java** — 805 lines, 95 symbols · used by 225 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, +217 more
+
+689			}
+690		}
+691	
+692		public static void afterObserve() {
+693			if (scene != null) {
+694				for (Mob mob : Dungeon.level.mobs) {
+695					if (mob.sprite != null)
+696						mob.sprite.visible = Dungeon.visible[mob.pos];
+697				}
+698			}
+699		}
+
+(lines 689–699 of 805 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

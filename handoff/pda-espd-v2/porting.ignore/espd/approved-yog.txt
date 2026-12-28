@@ -1,0 +1,2 @@
+boss-yog|full/boss-yog/round-02|b6c96c93156e83013290c1bbff1a7837e67f3be5a1a4227fa218c326128f8e3a|说明首领召唤、陷阱及清场|简单发芽的 Yog 如何召拳和幼虫，ShadowYog 怎样重设陷阱，以及两场战斗的伤害、读档与清场顺序
+sprite-set-6|full/sprite-set-6/round-02|e32b7c7dc00317f0da751a50c5c3ce016777efbfbd06ccde4992096d7f77e32e|说明首领精灵与动作结算|简单发芽的 Yog 传送和死亡、Zot 跳跃与爆炸、ZotPhase 闪电何时结算并恢复行动

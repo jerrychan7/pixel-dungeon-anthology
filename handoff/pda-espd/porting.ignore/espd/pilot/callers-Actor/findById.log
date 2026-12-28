@@ -1,0 +1,19 @@
+
+Callers of "findById" (5):
+
+method com.github.epd.sprout.actors::Actor::findById (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:293
+method      updateBee
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:185
+
+method      updateBee
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:192
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:130
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:192
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:97, 98
+

@@ -1,0 +1,1 @@
+buff-combat|full/buff-combat/round-02|3f586d13fb522410be71f647827e34c8e5ad01c2b1e09c1e8181fc176ee3cbb3|说明战斗状态的结算和解除|简单发芽的战斗状态如何影响防御、伤害、投射物和地形，以及何时消耗、解除与读档恢复

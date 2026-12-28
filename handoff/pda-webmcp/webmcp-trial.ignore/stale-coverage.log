@@ -1,0 +1,37 @@
+$ node scripts/test-lock.ts -- vitest run src/ui/trial.test.ts src/ui/trial.browser.test.tsx --coverage --coverage.include=src/ui/trial.ts --coverage.include=src/ui/main.tsx --coverage.include=src/ui/language-session.ts --coverage.reportsDirectory=webmcp-trial.ignore/coverage-stale
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+      Coverage enabled with v8
+
+ ✓ |node| src/ui/trial.test.ts (15 tests) 454ms
+   ✓ 启动时的查询串  决定是否隔离，之后改地址不切换 441ms
+ ✓ |app| src/ui/trial.browser.test.tsx (3 tests) 91369ms
+   ✓ 首页忽略游戏的试用参数，地址或列表里选的语言仍存到普通设置 16539ms
+   ✓ 普通局持锁时可试用；语言过期刷新、手动刷新、后退缓存恢复后均为空，常规记录和备份不变 73957ms
+   ✓ 启动、改地址、写进度、徽章和排行不访问浏览器存储和锁 872ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  05:06:04
+   Duration  102.06s (tests 93%, transform 5%, worker 2%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 64.88% ( 85/131 )
+Branches     : 54.54% ( 24/44 )
+Functions    : 71.87% ( 23/32 )
+Lines        : 65.32% ( 81/124 )
+================================================================================
+---------------------|---------|----------|---------|---------|---------------------------------------------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                       
+---------------------|---------|----------|---------|---------|---------------------------------------------------------
+All files            |   64.88 |    54.54 |   71.87 |   65.32 |                                                         
+ language-session.ts |   57.28 |    34.48 |   70.37 |   57.57 | 101,112,137,145-152,175,184-186,196-205,210,223,238-259 
+ main.tsx            |      90 |    83.33 |      75 |   94.44 | 37                                                      
+ trial.ts            |     100 |      100 |     100 |     100 |                                                         
+---------------------|---------|----------|---------|---------|---------------------------------------------------------
+The browser did not close within 30000ms. The browser process will be killed when the process exits.
+close timed out after 10000ms
+Tests closed successfully but something prevents 7 Vite servers from exiting
+You can try to identify the cause by enabling "hanging-process" reporter. See https://vitest.dev/guide/reporters.html#hanging-process-reporter

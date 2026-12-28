@@ -1,0 +1,29 @@
+
+Callers of "Degradation" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::Degradation (java) — app/src/main/java/com/github/epd/sprout/effects/Degradation.java:13 (4):
+
+method      wand [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:40
+
+method      weapon [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:27, 28
+
+method      armor [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:32
+
+method      ring [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:36
+
+
+method com.github.epd.sprout.effects::Degradation::Degradation (java) — app/src/main/java/com/github/epd/sprout/effects/Degradation.java:43 (3):
+
+method      wand [references]
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:39
+
+method      armor [references]
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:31
+
+method      ring [references]
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:35
+

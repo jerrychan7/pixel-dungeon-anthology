@@ -1,0 +1,61 @@
+**die** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1658
+**Signature:** `void (Object cause)`
+
+```java
+1658		@Override
+1659		public void die(Object cause) {
+1660	
+1661			curAction = null;
+1662	
+1663			Ankh ankh = null;
+1664	
+1665			// look for ankhs in player inventory, prioritize ones which are
+1666			// blessed.
+1667			for (Item item : belongings) {
+1668				if (item instanceof Ankh) {
+1669					if (ankh == null || ((Ankh) item).isBlessed()) {
+1670						ankh = (Ankh) item;
+1671					}
+1672				}
+1673			}
+1674	
+1675			if (ankh != null && ankh.isBlessed()) {
+1676				this.HP = HT;
+1677	
+1678				Buff.detach(this, Paralysis.class);
+1679				spend(-cooldown());
+1680	
+1681				new Flare(8, 32).color(0xFFFF66, true).show(sprite, 2f);
+1682				CellEmitter.get(this.pos)
+1683						.start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+1684	
+1685				ankh.detach(belongings.backpack);
+1686	
+1687				Sample.INSTANCE.play(Assets.SND_TELEPORT);
+1688				GLog.w(Ankh.TXT_REVIVE);
+1689				Statistics.ankhsUsed++;
+1690	
+1691				return;
+1692			}
+1693	
+1694			Actor.fixTime();
+1695			super.die(cause);
+1696	
+1697			if (ankh == null) {
+1698	
+1699				reallyDie(cause);
+1700	
+1701			} else {
+1702	
+1703				ankh.detach(belongings.backpack);
+1704				Dungeon.deleteGame(Dungeon.hero.heroClass, false);
+1705				GameScene.show(new WndResurrect(ankh, cause));
+1706	
+1707			}
+1708		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** cooldown (app/src/main/java/com/github/epd/sprout/actors/Actor.java:40), w (app/src/main/java/com/github/epd/sprout/utils/GLog.java:38), factory (app/src/main/java/com/github/epd/sprout/effects/Speck.java:434), start (app/src/main/java/com/watabou/noosa/particles/Emitter.java:66), play (app/src/main/java/com/watabou/noosa/audio/Sample.java:97), get (app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:11), detach (app/src/main/java/com/github/epd/sprout/items/Item.java:204), isBlessed (app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:94), deleteGame (app/src/main/java/com/github/epd/sprout/Dungeon.java:1209), spend (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:459), detach (app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:104), fixTime (app/src/main/java/com/github/epd/sprout/actors/Actor.java:100), +10 more
+**Called by ←** die (app/src/main/java/com/github/epd/sprout/actors/Char.java:307) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1658]

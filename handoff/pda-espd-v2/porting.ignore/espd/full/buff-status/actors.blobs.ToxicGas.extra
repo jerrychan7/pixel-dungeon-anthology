@@ -1,0 +1,61 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java** — 59 lines, 6 symbols · used by 50 files: app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java, app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java, app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java, +42 more
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.effects.BlobEmitter;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.watabou.utils.Random;
+14	
+15	public class ToxicGas extends Blob implements Hero.Doom {
+16	
+17		@Override
+18		protected void evolve() {
+19			super.evolve();
+20	
+21			int levelDamage = 5 + Dungeon.depth * 5;
+22	
+23			Char ch;
+24			int cell;
+25	
+26			for (int i = area.left; i < area.right; i++) {
+27				for (int j = area.top; j < area.bottom; j++) {
+28					cell = i + j * Dungeon.level.getWidth();
+29					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+30						int damage = (ch.HT + levelDamage) / 40;
+31						if (Random.Int(40) < (ch.HT + levelDamage) % 40) {
+32							damage++;
+33						}
+34	
+35						ch.damage(damage, this);
+36					}
+37				}
+38			}
+39		}
+40	
+41		@Override
+42		public void use(BlobEmitter emitter) {
+43			super.use(emitter);
+44	
+45			emitter.pour(Speck.factory(Speck.TOXIC), 0.4f);
+46		}
+47	
+48		@Override
+49		public String tileDesc() {
+50			return Messages.get(this, "desc");
+51		}
+52	
+53		@Override
+54		public void onDeath() {
+55			Dungeon.fail(ResultDescriptions.GAS);
+56			GLog.n(Messages.get(this, "die"));
+57		}
+58	}
+59	

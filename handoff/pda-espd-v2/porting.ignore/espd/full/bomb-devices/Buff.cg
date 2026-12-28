@@ -1,0 +1,78 @@
+2	package com.github.epd.sprout.actors.buffs;
+11	public class Buff extends Actor {
+13		{
+14			actPriority = 3; //low priority, at the end of a turn
+15		}
+17		public Char target;
+19		public HashSet<Class<?>> resistances = new HashSet<Class<?>>();
+21		public HashSet<Class<?>> immunities = new HashSet<Class<?>>();
+23		public boolean attachTo(Char target) {
+25			if (target.immunities().contains(getClass())) {
+26				return false;
+27			}
+29			this.target = target;
+30			target.add(this);
+32			return target.buffs().contains(this);
+33		}
+35		public void detach() {
+36			target.remove(this);
+37		}
+39		@Override
+40		public boolean act() {
+41			diactivate();
+42			return true;
+43		}
+45		public int icon() {
+46			return BuffIndicator.NONE;
+47		}
+49		public String desc() {
+50			return "";
+51		}
+53		//to handle the common case of showing how many turns are remaining in a buff description.
+54		protected String dispTurns(float input) {
+55			return input == 1 ? "1" : new DecimalFormat("#.##").format(input);
+56		}
+58		public static <T extends Buff> T append(Char target, Class<T> buffClass) {
+59			try {
+60				T buff = buffClass.newInstance();
+61				buff.attachTo(target);
+62				return buff;
+63			} catch (Exception e) {
+64				return null;
+65			}
+66		}
+68		public static <T extends FlavourBuff> T append(Char target,
+69		                                               Class<T> buffClass, float duration) {
+70			T buff = append(target, buffClass);
+71			buff.spend(duration);
+72			return buff;
+73		}
+75		public static <T extends Buff> T affect(Char target, Class<T> buffClass) {
+76			T buff = target.buff(buffClass);
+77			if (buff != null) {
+78				return buff;
+79			} else {
+80				return append(target, buffClass);
+81			}
+82		}
+84		public static <T extends FlavourBuff> T affect(Char target,
+85		                                               Class<T> buffClass, float duration) {
+86			T buff = affect(target, buffClass);
+87			buff.spend(duration);
+88			return buff;
+89		}
+91		public static <T extends FlavourBuff> T prolong(Char target,
+92		                                                Class<T> buffClass, float duration) {
+93			T buff = affect(target, buffClass);
+94			buff.postpone(duration);
+95			return buff;
+96		}
+98		public static void detach(Buff buff) {
+99			if (buff != null) {
+100				buff.detach();
+101			}
+102		}
+104		public static void detach(Char target, Class<? extends Buff> cl) {
+105			detach(target.buff(cl));
+106		}
+107	}

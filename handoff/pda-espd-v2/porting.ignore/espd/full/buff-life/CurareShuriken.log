@@ -1,0 +1,61 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java** — 59 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Paralysis;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.utils.Random;
+11	
+12	public class CurareShuriken extends MissileWeapon {
+13	
+14		public static final float DURATION = 3f;
+15	
+16		{
+17			name = Messages.get(this, "name");
+18			image = ItemSpriteSheet.SHURIKEN;
+19	
+20			STR = 13;
+21	
+22			MIN = 2;
+23			MAX = 6;
+24	
+25			DLY = 0.5f;
+26		}
+27	
+28		public CurareShuriken() {
+29			this(1);
+30		}
+31	
+32		public CurareShuriken(int number) {
+33			super();
+34			quantity = number;
+35		}
+36	
+37		@Override
+38		public void proc(Char attacker, Char defender, int damage) {
+39			Buff.prolong(defender, Paralysis.class, DURATION);
+40			super.proc(attacker, defender, damage);
+41		}
+42	
+43		@Override
+44		public String desc() {
+45			return Messages.get(Shuriken.class, "desc");
+46		}
+47	
+48		@Override
+49		public Item random() {
+50			quantity = Random.Int(5, 15);
+51			return this;
+52		}
+53	
+54		@Override
+55		public int price() {
+56			return 6 * quantity;
+57		}
+58	}
+59	

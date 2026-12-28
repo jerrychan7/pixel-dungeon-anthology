@@ -1,0 +1,13 @@
+
+Callers of "stealth" (3):
+
+method com.github.epd.sprout.actors::Char::stealth (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:500
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:842
+
+method      stealth
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1651
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:878
+

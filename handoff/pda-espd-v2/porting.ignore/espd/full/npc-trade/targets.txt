@@ -1,0 +1,6 @@
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/ImpShopkeeper.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java

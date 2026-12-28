@@ -1,0 +1,40 @@
+
+## 远射结束和受伤不是同一件事
+
+两条龙相邻都回普通攻击；非相邻看 `Level.fieldOfView` 两端的并集，不是普通攻击的 `Dungeon.visible`。至少一端在内则发射、返回假，两端都不在则直接执行角色的 `zap`、返回真。精灵转向、播放远射、向目标格发飞弹后播音；飞弹按距离和速度定时间，开启时随帧移动，剩余时间不大于零就先关闭再回调。回调把绑定角色转为对应龙，执行角色 `onZapComplete`，先结算后 `next`；单独的 `call` 只放行，并不是这里用的回调。[紫龙](M/AdultDragonViolet.java#doAttack,onZapComplete,call) [蓝龙](M/pets/BlueDragon.java#doAttack,onZapComplete,call) [毒弹](S/AdultDragonVioletSprite.java#zap) [冷光](S/BlueDragonSprite.java#zap) [计时](G/effects/MagicMissile.java#reset:30-47,poison,coldLight,update:171-182)
+
+- [成年紫龙](M/AdultDragonViolet.java#L29-L29,canAttack,zap) 要求魔法弹道命中目标格；结算扣时间、喊话，魔法命中造成双倍伤害并设置中毒，未中显示防御。[AdultDragonVioletSprite](S/AdultDragonVioletSprite.java#AdultDragonVioletSprite,DURATION,cast,zap) 出生播非循环跑动副本，攻击副本赋给私有 `cast`，但远射读的是未初始化的继承字段 `zap`；`DURATION` 也没传给飞弹。空动作不会取消毒弹。[空动作](S/CharSprite.java#L49-L53) [播放](W/noosa/MovieClip.java#play:70-85)
+- [蓝龙](M/pets/BlueDragon.java#L26-L26,act,canAttack,zap) 冷却未过只能相邻，冷却结束按魔法弹道判断。结算先耗时、重置冷却，低于等级门槛才喊话；魔法命中双倍伤害后，只有仍活着的敌人才随机延长冰冻并飘雪，未中显示防御。[BlueDragonSprite](S/BlueDragonSprite.java#BlueDragonSprite,zap) 从宠物龙图的蓝色段待机，确实把攻击克隆给 `zap`，播完不会误入普通攻击完成。[父类按身份判断](S/CharSprite.java#onComplete:424-444)
+
+[DM300](M/DM300.java#L52-L52,canAttack,doAttack,call) 也是魔法弹道，距离不超过一走普通攻击，远程仅在上述视野任一端成立时请求闪电并等待；但两种远程都在 `doAttack` 内立即耗时并作魔法命中判定。命中按水格且不飞行放大伤害，用闪电陷阱为来源，出火花和闪烁，英雄受击震屏并检查死亡；落空显示防御。其 [DM300Sprite](S/DM300Sprite.java#DM300Sprite,zap,blood,onComplete) 待机起播，浅黄血色，先把角色作为回调加闪电，再转向并播放同样未赋值的 `zap`；闪电寿命严格小于零才移除并调角色 `call` 放行。交替闪动的死亡动作完成先走父类淡出安排，再喷羊毛。[闪电](G/effects/Lightning.java#Lightning:31-33,Lightning:49-60,update:65-72) [空动作](W/noosa/MovieClip.java#play:70-85)
+
+[DewProtectorSprite](S/DewProtectorSprite.java#DewProtectorSprite,zap,blood) 从待机开始，浅灰血色，死亡末图重复；也先加闪电再转向，但要求绑定的是飞行守卫，且有独立远射副本。索引未见本类被选用；[飞行守卫](M/FlyingProtector.java#L34-L34,doAttack,call) 实际登记的是另一个精灵，不能因类型转换就替它换图或增加新的伤害回调。
+
+## 蓝龙和兔子的血条由谁移除
+
+[兔子](M/pets/Bunny.java#L20-L20,damageRoll) 的冷却特攻改的是伤害抽取，不是请求远射；[BunnySprite](S/BunnySprite.java#BunnySprite,blood) 仍从兔图建独立的远射副本并待机，血色与[蓝龙](S/BlueDragonSprite.java#blood)相同。两者绑定先执行父类，只在类型匹配时创建匿名血条写入公开的 `hpBar` 并加入场景 `ghostHP`；每次同步更新先调父类，再从被捕获角色**当前**精灵取横坐标、上移后的纵坐标和宽度，保留血条高度，按角色更新比例并复制可见性。分母取生命与护盾之和及生命上限的较大值，分别传入生命比例与合计比例。[兔子](S/BunnySprite.java#hpBar,link) [蓝龙](S/BlueDragonSprite.java#hpBar,link) [场景组](G/scenes/GameScene.java#ghostHP,L185-L188,L220-L220) [比例](G/ui/HealthBar.java#level:64-69)
+
+死亡先调父类再清非空血条；直接移除则先清非空血条再调父类，均未把字段置空。逃跑更早：角色强转精灵直接清血条，无空检查，再进宠物父类移除精灵，因此可能重复清理；底层每次先杀掉对象，仍有父组才从组中擦掉。重复绑定也没有先清旧条的逻辑。[蓝龙移除](S/BlueDragonSprite.java#die,killAndErase,link) [兔子移除](S/BunnySprite.java#die,killAndErase,link) [蓝龙逃跑](M/pets/BlueDragon.java#flee) [兔子逃跑](M/pets/Bunny.java#flee) [宠物](M/pets/PET.java#flee) [底层](W/noosa/Gizmo.java#killAndErase)
+
+## 恶魔史莱姆还保留哪些入口
+
+[DemonGooSprite](S/DemonGooSprite.java#DemonGooSprite,pump,pumpAttack:15-15,blood,play) 黑色血，普通四个动作之外另建循环蓄力和单次蓄力攻击，起播待机；双参数播放只转交动作与强制标志。`pumpUp` 播循环，`pumpAttack()` 播多出结束帧的单次动作，完成先交父类，只有这次单独的蓄力攻击再待机并通知角色完成攻击。[入口](S/DemonGooSprite.java#pumpUp,pumpAttack:49-51,onComplete) [角色](M/DemonGoo.java#L46-L46,act,attackProc) 登记了此精灵，但未见调用这两个入口的路径；不能把普通攻击换成蓄力。
+
+内嵌 [GooParticle](S/DemonGooSprite.java#GooParticle,FACTORY) 是黑色、短寿命、向下加速的收缩粒子。工厂收到发射器、序号和坐标，忽略序号，向发射器回收该类实例再重置。回收找不到可用对象才新建并加入组，构造异常打印后返回空，这里没有空保护。[回收](W/noosa/Group.java#recycle) [发射位置](W/noosa/particles/Emitter.java#emit:100-113)
+
+[重置与更新](S/DemonGooSprite.java#reset,update) 先复活、定位、恢复剩余寿命和大小，再依次抽负向半圆角度和速度大小。父类随帧扣剩余寿命，到期杀掉，按剩余比例缩小；子类再按剩余比例算透明度，前半生从透明走到不透明，之后保持不透明。[收缩](W/noosa/particles/PixelParticle.java#L33-L46) 没有证据表明上述蓄力动作会自行调用此工厂。[播放](S/DemonGooSprite.java#play,pumpUp,pumpAttack:49-51)
+
+## 网页版怎样拆、怎样验证
+
+以下是移植建议，不改变上述触发条件。
+
+- `src/render/sprites/mob-specs.ts` 按稳定编号保留每类图、切片尺寸、帧序、速度、循环、起播对象、血色。白鼠、蛮兵、两种蝙蝠、蜜蜂、螃蟹、蓝幽灵、强盗和王墓只需各自配置；王墓与控制台引用同项。`src/render/sprites/mob.ts` 按配置建实例，接收角色编号、格子、状态和可见性，处理绑定、移动、动画监听与淡出。强盗王、白食人鱼、铁匠另挂绑定或完成处理；蓝龙与兔子共用 `pet-bar.ts`，由场景组持有，逃跑、死亡和直接移除分别处理，不把画面对象写入存档。音频交 `src/platform/`，纹理来自 `src/content/`。
+- `src/logic/actors/mobs/` 保留攻击选择、花时、角色引用、随机源、伤害和状态。逻辑按实际分支调用 `waitFor` 保存续做函数，`notify` 仅传角色编号、目标格、动作种类和等待编号等普通数据；无需等待时直接结算。`src/render/sprites/ranged.ts` 收到事件后驱动画面，按对应节点回报编号，不直接修改角色。酸蝎等飞镖，刺客等手里剑，燃烧之拳等暗影，两龙等各自飞弹，DM300 只等闪电放行；露水守卫保留独立定义不自动登记。`demon-goo.ts` 分开写蓄力动作和粒子工厂，不主动添加调用者。移动用 `waitForMove`，刺客原跑动完成可先解除移动等待，仍保留位移完成事件；动画时钟用逐帧增量，不拿攻击耗时替代。
+- 刺客的发射通知先于减速抽数，后发动作通知；巫妖在转向通知后由逻辑逐格执行骨爆，伤害来源用代表该精灵的普通标识，保留失败文字与归因，再通知普通攻击。两者都只在原本会请求画面时执行额外规则，即使无画面测试也要走这一判断。坏机器人保存路径，收到攻击结束后先结算、再以当时可见性决定是否通知光束。规则随机源由逻辑注入；绑定朝向在对应绑定时取样，粒子方向和速度由画面注入的随机服务提供，不能在加载配置时预抽。
+
+建议用下列输入逐步比较事件顺序、随机调用和角色时间：
+
+1. 同一条蓝龙攻击帧数组分别构造攻击与远射，先让远射播完再让冷光到达。若按帧数组判相等，会多算普通攻击；把紫龙空动作当错误则毒弹无法放行。另用恰好等于一帧的时间验证不跨帧，暂停时检查监听仍被调用。[克隆和时钟](W/noosa/MovieClip.java#clone,updateAnimation) [暂停](S/CharSprite.java#update:315-321)
+2. 同格、斜邻和行尾换行分别验证相邻判断：横纵坐标差的较大值必须恰为一，行号整除向零截断。骨爆却只做线性范围过滤；行尾右移仍在范围就必须抽生成机会。让英雄站中心、防御为零并控制其他格不可见，核对没有多抽防御随机数、也没有少抽周围格的生成机会。[距离](G/levels/Level.java#distance,adjacent) [遍历](S/DwarfLichSprite.java#boneExplode) [抽数](W/utils/Random.java#Int:25-27)
+3. DM300 命中水中不飞行的敌人，令基础伤害为奇数，浮点放大后转整数要截断，闪电剩余时间恰为零仍不放行。另让燃烧之拳攻击非相邻敌人，分别使攻击者可见与不可见，核对两次花时的位置，而非只比较总伤害。[闪电攻击](M/DM300.java#doAttack) [寿命](G/effects/Lightning.java#update:65-72) [燃烧之拳](M/Yog.java#attack:384-413) [普通耗时](M/Mob.java#doAttack)
+4. 同时绑定兔子和蓝龙，改变护盾及可见性后让其中一只逃跑。血条要跟各自角色，不因重复移除误删另一条；用数组模拟父组时查不到对象不能执行 `splice(-1, 1)`。[兔子](S/BunnySprite.java#link,killAndErase) [蓝龙](S/BlueDragonSprite.java#link,killAndErase) [组移除](W/noosa/Group.java#erase)

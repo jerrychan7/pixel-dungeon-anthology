@@ -1,0 +1,48 @@
+## 炼金锅和祭坛用的是哪一堆
+
+[实验室](levels/rooms/special/LaboratoryRoom#paint:18-45)在特殊空地中放锅，[城镇](levels/TownLevel#createItems:280-284)在固定坐标放祭坛效果；各自新建实例、播入一份、按类型登记。[Alchemy](B/Alchemy#Alchemy,pos,seed,restoreFromBundle,evolve)和 [Alter](B/Alter#Alter,pos,seed,restoreFromBundle,evolve)都先调用[父类播种](B/Blob#seed:178-186)，随后清旧位置、覆盖位置和总量，把范围重设为只含新格。恢复与井水一样只在总量正时取首个正格，每回合复制该格并扩入范围，只有锅可见时会记炼金地点。反应所用位置却是传给静态方法的按压格，不核对实例 `pos`、范围或总量。[锅](B/Alchemy#transmute) [祭坛](B/Alter#transmute)
+
+### 炼金锅
+
+[入口过滤](levels/Level#drop:978-993)发生在查堆前。落进锅的只能是种子或素果，排除素果种子、已经有药效的果子、锅里已有堆时再放的果子；英雄有诅咒炼金工具状态也会拒绝。拒绝时一直随机找八邻中的特殊空地，没合适格就没有退出保证。因此先放果再放种子与反过来不同。[Alchemy.transmute](B/Alchemy#transmute)没堆就结束，有堆才调以下配方，非空产物交回关卡在锅格落下并从锅格播动画，药水就会被上述过滤转到旁边。
+
+- [先判果子](items/Heap#transmute:576-597)：先冒泡、飞溅，恰有两个条目且队首种子、其次素果才走烹果；不看种子数量，发声、发粒子，用新果调用 [cook](items/food/Blandfruit#cook)，销毁整堆并返回新果。构造药剂异常时 `cook` 返回空，但外层忽略其返回值，仍交回新果。
+- [再判种子](items/Heap#transmute:599-619,SEEDS_TO_POTION)：按每项数量累计并记权重，遇非种子总数清零并停止。工具状态给出加成，缺失为负一；加成为负一用固定三颗门槛，否则由[工具](items/artifacts/AlchemistsToolkit#tryCook,seedsToPotion,storeInBundle,restoreFromBundle)在未定时按等级抽一到三颗门槛，失败保留并可存档，成功才在此次尝试中清零。未够数量就返回空并保留堆。
+- [成功制药](items/Heap#transmute:616-659)发声并显示粒子，先在总数加加成范围内抽整数，零则销毁堆随机生药；否则按数量抽种子、取配方类再销毁，类为空走随机，构造抛异常直接返回空，**堆不会退回**。加成为正时还要以一千整除加成作随机上界，抽到零改给经验药水，否则返回先前产物。[整数随机]( /pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#Int:25-27)遇非正上界返回零。[销毁](items/Heap#destroy)会移出关卡、杀掉存在的精灵并清空列表。
+
+### 城镇的祭坛
+
+[城镇按压](levels/TownLevel#press:383-387)在台座且角色为空时调用 [Alter.transmute](B/Alter#transmute)。有堆才[祝圣](items/Heap#consecrate)：先锻造粒子与飞溅，只累计诺恩石，混入别物即清零退出扫描；当前类型为零直接取本项，否则抽小于三的非负整数，低于本项数量才改选该类型。总数不足三则留堆返回空，足够则发声、发粒子、销毁整堆，按选中类型给相应的木星、战神、幸运、洛基或海神附魔武器，未知类型退回战神剑。非空武器仍走[关卡落物](levels/Level#drop:995-1027)，原台座会再次按压；只含武器的堆过不了石头检查，留下成品，不再产出。
+
+### Portal 不负责传送
+
+[Portal](B/Portal#Portal,pos,seed,evolve)只清旧格、设位置和新值，每次演化复制本格，不维护范围，也没写角色移动。与井水不同，它不分配数组；新实例的 [cur 和 off](B/Blob#cur,off) 为空，直接播种会在清旧格时失败。[读档](B/Portal#restoreFromBundle)同样无条件扫描 `cur` 取首个正格，[父类](B/Blob#restoreFromBundle)没读到数据时会留下空数组引用。索引中未找到直接创建它的游戏调用，不能据名称给它接上其他传送入口；上述是方法本身的边界，不断言正常游戏会触发异常。
+
+## 灌溉何时把地面改成草
+
+[露珠瓶](items/DewVial#execute:223-274)在英雄周围半径一的方框按地图边界裁剪，只给可见普通草各播 40；即使没有符合的草也会扣两份露珠、给树肤、做动作、置忙、花时间并更新快捷栏。[自然凉鞋](items/artifacts/SandalsOfNature#execute:86-96,growPlant)生长操作要求正级、已装备、充能至少 150，逐格播 40 后清充能并刷新快捷栏；[再生卷轴](items/scrolls/ScrollOfRegrowth#doRead)逐格播 20 后才判断该格能否绘图和揭密，最后消隐、识别、花时间交回行动。两种全图播种都不预先滤掉墙和边界。三者每格都走[静态播种和实例累加](B/Blob#seed:178-186,seed:198-216)，同一层的水共享两组数组，登记行动者不会让它当场扩散。[场景](scenes/GameScene#add:590-595) [去重](actors/Actor#add:250-260)
+
+[Water](B/Water#Water,evolve)先调用 [Blob.evolve](B/Blob#evolve)：从范围上方和左方各一格开始扫到下、右边界，跳过[地图外圈](levels/Level#insideMap)，实心格写零；其余按扫描到此时的范围边界条件选取非实心的上下左右，加自身求整数平均再减一，不够一份写零。正值能在循环中扩展范围，计算值写进 `off` 并累计。不要预先固定一次边界，也不要把未访问的备用格全清掉。
+
+只有累计总量为正才扫全图，只有 **`off[i] > 0`** 的格才处理。空地、余烬、装饰空地看 **`cur[i] > 9`** 决定高草还是普通草；已有普通草也仅在旧量超过九时升高，其余不动。有任何改动才在全图处理完后统一刷新地图、重新观察，随后才由父类交换数组。[两次数组判断](B/Water#evolve:17-45) [地形标志](levels/Level#set:953-965) [行动](B/Blob#act)
+
+## 画面在哪一步读这些数据
+
+[建场景](scenes/GameScene#create:197-200,addBlobSprite)先断开旧发射器，再为每个效果创建发射器；[构造和发射](effects/BlobEmitter#BlobEmitter:14-20,emit)回调 `use`，由[父类](B/Blob#use)保留引用。总量非正不发射，否则范围空时先重算，只对范围中当前值为正且可见的格子随机取格内坐标。察觉水在鉴定时还会直接访问发射器父节点；不能把这段依赖误当成鉴定成功条件。[鉴定](B/WaterOfAwareness#affectItem)
+
+[锅](B/Alchemy#use)冒泡，[祭坛](B/Alter#use)发光，[Portal](B/Portal#use)放光柱，[灌溉](B/Water#use)用本层树叶，四者沿用[空说明](B/Blob#tileDesc)。[察觉](B/WaterOfAwareness#use,tileDesc)用 `pour` 发问号，[生命](B/WaterOfHealth#use,tileDesc)用治疗粒子，[转化](B/WaterOfTransmutation#use,tileDesc)和[吞升级](B/WaterOfUpgradeEating#use,tileDesc)用变化粒子，各自返回本地化说明。[格子信息窗](windows/WndInfoCell#WndInfoCell:49-60)只在总量和本格当前值均正且说明非空时，把说明追加到地形文字后，不按 `pos` 判定。
+
+## 网页版怎样拆、怎样验证
+
+按[架构边界](../../architecture/boundaries.md#游戏逻辑)和[逻辑约定](../../architecture/logic-core.md#循环-import)，九类在 `src/logic/actors/blobs/` 各用同名文件，保留不同的登记类型、读档和动态调用，不把 `Water` 当成 `WellWater` 子类。具体分工如下：
+
+- `WellWater` 继承 `Blob`，公开数值 `pos`，保留静态 `affectCell(cell: number): void` 和 `affectCellPlant(cell: number): boolean`，内部 `affect(): boolean` 区分是否耗水。用 `classOf` 运行时取四种水，再按关卡实际类查找，父类不能导入子类；角色、物品、容器等只作类型时用 `import type`。`WaterOfHealth`、`WaterOfAwareness` 各实现 `affectHero(hero: Hero): boolean` 和 `affectItem(item: Item): Item | null`；`WaterOfTransmutation` 和 `WaterOfUpgradeEating` 只覆盖物品方法。三种蜜罐处理分别命名，由原分支选择，不能用同名实现互相覆盖。
+- `Alchemy`、`Alter` 分开提供静态 `transmute(cell: number): void`，分别依赖堆的 `Item | null` 和 `Weapon | null` 结果，配方留在堆和工具。`Portal` 单独保留未分配数组的前置条件；`Water` 用父类扩散后再改地形。按类播种的静态入口和接收关卡的实例入口分开，房间传入正在生成的关卡，运行中的植物和物品才用当前关卡。`Level` 保留 `press(cell, ch: Char | null)` 以及同步返回堆的 `drop`；底层取具体锅、祭坛和物品构造器也走登记表，识别实际类别要保留继承与精确类型比较的区别。
+- [随机、时钟和存档](../../architecture/logic-core.md#随机数时钟和存档)由启动时注入的服务提供。逻辑用 `@logic/outside` 的 `Random`，生成器负责类别权重及神器唯一性；时间只跟行动者走，不按帧扩散。关卡通过容器读写实际类及数组，平台负责文件。规则调用逻辑侧 `GameScene.addBlob`，堆落物用 `dropped` 通知，识别、粒子、声音、地图、迷雾和消息按原顺序经输出接口交界面及画面，粒子位置用画面自己的随机源。格子信息窗读规则提供的效果和文本键，画面按效果类型和当前范围绘制，不向逻辑传发射器；需要空范围时由逻辑提供范围计算。结算没有等待玩家选择或动画回调的步骤，不要把弹出、补卷轴或再按压排到下一帧。[场景调用](scenes/GameScene#add:590-595) [原结算顺序](B/WellWater#affect)
+
+### 容易写错的输入
+
+- 在井格准备一枚十一级非疾速戒，指定抽到疾速戒。[戒指分支](B/WaterOfTransmutation#changeRing:173-192)在外层尚未清水前就[落下一张升级卷轴](levels/Level#drop:1021-1027)，若堆原先只有戒指，卷轴变队首，再按井会把它换成灌注卷轴，内层先清水和改空井，外层仍按旧戒引用替换后面的戒指。若改成事件队列再掉落，会多留升级卷轴；若固定替换索引零，会覆盖灌注卷轴。[队首与替换](items/Heap#drop,replace) [卷轴转换](B/WaterOfTransmutation#changeScroll) [井结算](B/WellWater#affect,affectCell)
+- 堆里是一组两件未鉴定物，察觉水返回原引用，应整组留下且不减量；转化两张升级卷轴则应少一张并多一张灌注。用严格引用比较，不以类名或内容相等代替。空堆也不能自动当作无堆：[peek](items/Heap#peek)可能为空，[察觉](B/WaterOfAwareness#affectItem)与[吞升级](B/WaterOfUpgradeEating#affectItem)会直接解引用，转化与生命则可能走到[空列表移除队首](items/Heap#pickUp)抛错。[井水](B/WellWater#affect)
+- 传四级装备，依次给 `0.2、0.3、0.8`，应抽三次才得黄色；若直接用小数除法，第一次就得紫色。按[语言差异](../../conventions/java-to-typescript.md#数值)对整数商用 `Math.trunc`，保留短路和每次抽取；需要验证单精度边界时另用刚低于一且转单精度等于一的值。神器旧上限为零且旧级为零时也要在整除处抛错，不能让 `NaN` 静默传进升级。[吞升级](B/WaterOfUpgradeEating#eatUpgradable) [神器](B/WaterOfTransmutation#changeArtifact)
+- 同一内部空格分别构造旧量十、新量九和旧量零、新量正的情形，前者应变高草，后者只变普通草；旧量十但新量零则不改。把交换提前、只读一个数组或每改一格就观察，都会改变地形或通知次数。[灌溉](B/Water#evolve) [交换](B/Blob#act)

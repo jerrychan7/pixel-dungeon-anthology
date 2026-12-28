@@ -1,0 +1,46 @@
+**app/src/main/java/com/github/epd/sprout/effects/Ripple.java** — 44 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.watabou.noosa.Game;
+7	import com.watabou.noosa.Image;
+8	
+9	public class Ripple extends Image {
+10	
+11		private static final float TIME_TO_FADE = 0.5f;
+12	
+13		private float time;
+14	
+15		public Ripple() {
+16			super(Effects.get(Effects.Type.RIPPLE));
+17		}
+18	
+19		public void reset(int p) {
+20			revive();
+21	
+22			x = (p % Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+23			y = (p / Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+24	
+25			origin.set(width / 2, height / 2);
+26			scale.set(0);
+27	
+28			time = TIME_TO_FADE;
+29		}
+30	
+31		@Override
+32		public void update() {
+33			super.update();
+34	
+35			if ((time -= Game.elapsed) <= 0) {
+36				kill();
+37			} else {
+38				float p = time / TIME_TO_FADE;
+39				scale.set(1 - p);
+40				alpha(p);
+41			}
+42		}
+43	}
+44	

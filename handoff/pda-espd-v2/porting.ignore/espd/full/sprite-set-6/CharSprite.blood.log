@@ -1,0 +1,12 @@
+**blood** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:232
+**Signature:** `int ()`
+
+```java
+232		public int blood() {
+233			return 0xFFFFEA80;
+234		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** die (app/src/main/java/com/github/epd/sprout/sprites/ShadowYogSprite.java:40), die (app/src/main/java/com/github/epd/sprout/sprites/YogSprite.java:36), bloodBurstA (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:228)

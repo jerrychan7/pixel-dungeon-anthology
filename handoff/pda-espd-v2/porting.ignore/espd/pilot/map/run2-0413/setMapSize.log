@@ -1,0 +1,13 @@
+
+Callers of "setMapSize" (3):
+
+method com.watabou.utils::PathFinder::setMapSize (java) — app/src/main/java/com/watabou/utils/PathFinder.java:29
+method      setupPatch
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java:17, 52
+
+method      setSize
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:376
+
+method      switchLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:745
+

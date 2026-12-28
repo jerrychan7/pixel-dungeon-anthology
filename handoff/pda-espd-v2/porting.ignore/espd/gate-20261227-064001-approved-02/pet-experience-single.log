@@ -1,0 +1,7 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/pilot/paused-unregistered/pet-experience.md sha256=9b7a06a4a8f3308818cc2601e11fdbd1e38db4edb9e2a59fa4a1528ca8bfbdd6
+porting.ignore/espd/full/pet-experience/targets.txt sha256=2d900484027eed748f29073ca0be5fabe1245a396382e96a80d06d412c0c0bf1
+
+检查了 1 份文档、0 份源码，共 304 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java show=39 coverage=39 一致=true 已指到=39 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=1

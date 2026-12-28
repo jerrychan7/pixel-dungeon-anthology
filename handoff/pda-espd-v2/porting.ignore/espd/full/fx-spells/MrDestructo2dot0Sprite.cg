@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java** — 55 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.effects.Beam;
+8	import com.watabou.noosa.TextureFilm;
+9	
+10	public class MrDestructo2dot0Sprite extends MobSprite {
+11	
+12		private int attackPos;
+13	
+14		public MrDestructo2dot0Sprite() {
+15			super();
+16	
+17			texture(Assets.MRDESTRUCTO2);
+18	
+19			TextureFilm frames = new TextureFilm(texture, 16, 18);
+20	
+21			idle = new Animation(2, true);
+22			idle.frames(frames, 1, 2, 3, 4);
+23	
+24			run = new Animation(12, true);
+25			run.frames(frames, 2, 3, 4);
+26	
+27			attack = new Animation(8, false);
+28			attack.frames(frames, 1, 5);
+29	
+30			die = new Animation(8, false);
+31			die.frames(frames, 1, 0, 6);
+32	
+33			play(idle);
+34		}
+35	
+36		@Override
+37		public void attack(int pos) {
+38			attackPos = pos;
+39			super.attack(pos);
+40		}
+41	
+42	
+43		@Override
+44		public void onComplete(Animation anim) {
+45			super.onComplete(anim);
+46	
+47			if (anim == attack) {
+48				if (Dungeon.visible[ch.pos] || Dungeon.visible[attackPos]) {
+49					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+50							.tileCenterToWorld(attackPos)));
+51				}
+52			}
+53		}
+54	}
+55	

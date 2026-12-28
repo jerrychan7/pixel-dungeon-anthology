@@ -1,0 +1,47 @@
+
+## 阳光草和地根草的状态如何参与回合
+
+两株都先走父类，再按对象是否就是 `Dungeon.hero` 决定是否赋予状态，不是任何英雄实例都行。可见时阳光草放光，地根草放土粒并震屏，不依赖是否加了状态。两种种子分别炼治疗和麻痹气体药水，且显式打开物品默认关闭的 `bones`，使其可进入遗骨候选。@Sungrass#Sungrass,TXT_DESC,L22-L25,activate,desc:41-42,Seed,L46-L56,desc:59-60 @Earthroot#Earthroot,TXT_DESC,L21-L24,activate,desc:41-42,Seed,L46-L56,desc:59-60 @items/Item#L72-L72 @!Bones#L90-L110
+
+`Buff.affect` 按实例类型找已有状态，有就直接复用，否则构造并调用 `attachTo`。以下三个状态先记目标格，再尝试父类附着。免疫检查可使父类直接返回假，英雄时间静止也能拒收；`append` 不检查布尔结果，仍可返回未挂上的对象，捕获异常才返回空。成功添加时角色把状态交给行动者调度；解除从角色和调度集合中移走，不把 `target` 清空。@actors/buffs/Buff#L23-L37,L58-L66,L75-L82 @actors/Char#L351-L358,L370-L374,L445-L448 @actors/hero/Hero#L1584-L1589 @actors/Actor#L242-L283 @Earthroot#attachTo:72-75,attachTo:143-146 @Sungrass#attachTo
+
+### 先算护甲，再扣治疗余量
+
+普通攻击命中后先计算防御减免和攻击方的处理，再交英雄 `defenseProc`。英雄先用地根护甲返回值替换伤害，再以剩余伤害扣阳光草的治疗余量，最后才交穿戴的护甲处理。后者可能通过缠绕刻印先延长定身再按装备等级赋予地根护甲，赶不上抵消这一次攻击。血杯刺伤另行调用地根护甲，再减随机防御，不经过这一对状态的连续处理。@actors/Char#L129-L140 @actors/hero/Hero#L1236-L1254 @items/armor/glyphs/Entanglement#L24-L38 @items/artifacts/ChaliceOfBlood#L76-L91
+
+- 地根 `Armor` 用生命上限调用 `level(value)`，只提高不降低护甲余量，但无论是否提高都重记当前位置。`act` 发现离位就解除，仍花 `STEP` 并返回真。`absorb(d)` 先算 `d - trunc(d / 2)`：余量不大于它就解除并返回伤害减原余量，否则扣掉这个数，返回截断的半伤。显示护甲图标，名称与专属说明都带余量。@Earthroot#Armor,STEP,pos:68-68,level:69-69,level:96-101,act:78-84,absorb:86-94,icon:104-106,toString:109-111,desc:114-116
+- `NutArmor` 有同样的吸收算法和护甲图标、带余量的名称，沿用父类空说明。设置余量只取较大值，不更新位置；声明了 `DURATION`，但自身没据此安排等待，轮到它就解除并返回真。不能因名称相近就在英雄防御中也扣它；目前未找到独立的施加入口。@Earthroot#NutArmor,pos:138-138,level:139-139,DURATION,act:149-152,absorb:154-162,level:164-168,icon:171-173,toString:176-178 @actors/buffs/Buff#L49-L51 @actors/hero/Hero#L1237-L1253
+- 阳光草 `Health` 直接把 `level` 设为生命上限，复用时不重置位置、计数或治疗倍率。再生法杖攻击时也会给攻击者写同一字段，取按伤害及杖等级算出的随机量和缺血量的较小值，满血可写零。`absorb` 只减余量，到零或以下解除，返回原伤害；治疗图标、名称和描述反映的是这个状态及其剩余量。@Sungrass#L27-L33,Health,STEP,pos,healCurr,count,level,absorb,icon,toString,desc:130-132 @items/wands/WandOfRegrowth#L63-L69
+
+### 治疗不是每步都发生
+
+`Health.act` 先在离开记录格时解除，**没有立即返回**。计数从零起，进入行动时等于五才治疗，否则加一；治疗后改为一，所以首次在第六次行动，之后每隔五次。以 `healCurr × 0.025 × HT` 为本次额度：余量不超过额度时，加上全部余量、播放治疗效果并解除；否则把额度截断后加血，余量却按减去未截断额度后的结果转整数，倍率从一逐次加到六。两支都封顶；只有后一支在英雄回满时清 `resting`。最后检查余量非正再解除，花一步并返回真。@Sungrass#L64-L111,act
+
+状态存档先走父类，再分别保存位置和余量；治疗还存倍率和计数。恢复字段不代表原位置一定保留：角色先还原自身位置，再逐个调用状态的 `attachTo`，三者都会用角色当前格覆盖刚读回的格号。比如移动后、状态下次行动之前存档，读档后可能不再触发离位解除。@Earthroot#POS:118-118,LEVEL:119-119,storeInBundle:122-126,restoreFromBundle:129-133,POS:180-180,LEVEL:181-181,storeInBundle:184-188,restoreFromBundle:191-195,attachTo:72-75,attachTo:143-146 @Sungrass#POS,HEALCURR,COUNT,LEVEL,storeInBundle,restoreFromBundle,attachTo @actors/Char#L98-L121
+
+## 不种下时谁还会使用种子
+
+**炼金。** 普通关卡压到炼金格且传入空角色才调用 `Alchemy.transmute`。有堆就让堆处理，返回非空才通过关卡把成品再投到该格，仍受落点改写规则约束。堆恰有两项、依次为种子和无味果时，新建果实并按种子药水类烹制，销毁原堆并返回新果。构造药水或转型异常时 `cook` 返回空，但这里忽略返回值；旧果实读档也会按记录重新构造具体种子用于烹制。@levels/Level#L1164-L1172,L978-L993 @actors/blobs/Alchemy#L52-L61 @items/Heap#L584-L597 @items/food/Blandfruit#L190-L202,L304-L337
+
+其余情况按数量累计种子权重，遇非种子清零并中止。由炼金工具的尝试或无工具时的数量门槛决定是否开锅；不通过返回空。通过后可能直接随机生成药水，否则按权重抽种子读 `alchemyClass`，先销毁堆，空类改随机药水，构造异常返回空且不还原堆。正加成还可把结果改成经验药水。@items/Heap#L599-L660
+
+**分发与消耗。** 特殊种子可以直接作为预设奖品、待生成物或遗骸掉落，不必经过生成器；草丛 `createItems` 的捕蝇草种子另受累计掉落数和随机值限制，通过才记数，不能把此限制移进所有种子构造器。@levels/SokobanPuzzlesLevel#L692-L696 @levels/ChasmLevel#L122-L127 @levels/rooms/special/PitRoom#L58-L58 @levels/TownLevel#L180-L180,L322-L328 @levels/rooms/special/RatKingRoom2#L77-L83 @levels/features/HighGrass#L116-L136
+
+种子袋也收坚果等非种子，不能用所在袋子替代类型判断。自然凉鞋选中实际种子后按物品名去重，新名才消耗行动时间、累计到门槛清表升级，最后分离一粒。宠物喂食中有四类接受 `Plant.Seed`，食物合适且在附近才补足缺血、写冷却并分离一粒；即使满血也消耗。@items/bags/SeedPouch#L27-L37 @windows/WndBag#L411-L411 @items/artifacts/SandalsOfNature#L199-L226 @windows/WndHero#L578-L593,L615-L620,L633-L646,L660-L667,L709-L724
+
+## 网页版怎样拆
+
+以下是移植建议，不是现有实现。
+
+- `src/logic/plants/Plant.ts` 保留 `Plant`、种子基类及存档方法；对关卡暴露 `activate(ch: Char | null): void`、`wither(): void` 和种子的 `couch(pos: number): Plant | null`，对药水暴露 `checkPhase(cell: number): boolean`。物品侧保留动作列表、默认动作、执行入口、详情和可空炼金类；`onThrow` 留在物品继承体系内部。父类只用类型导入和登记表 `classOf` 取具体类型，实际类身份还要支持包外任务种子、堆叠、烹制和转化，不要只用图号或本地化名称区分。@Plant#activate,wither,checkPhase,actions,execute,onThrow,couch,info @items/Item#L296-L298 @actors/blobs/WaterOfTransmutation#L232-L241
+- 同目录下 `BlandfruitBush`、`Blindweed`、`Dreamfoil`、`Fadeleaf`、`Firebloom`、`Icecap`、`Sorrowmoss`、`Stormvine`、`Starflower`、`Dewcatcher` 各用同名文件并带各自的种子，效果按上述执行顺序调用关卡、状态、寻路和堆。`Phaseshift`、`Flytrap` 也各一份，保留各自的 `checkWater(): boolean` 和种子覆盖方法，水的复用、堆顶替换和容量归 `src/logic/actors/blobs/`；不把这些副作用放进种子构造器。@Phaseshift#couch,checkWater @Flytrap#couch,checkWater @actors/blobs/WellWater#L51-L100
+- `Earthroot.ts` 和 `Sungrass.ts` 分别带种子及各自的嵌套状态，状态单独登记存档类型；用不同导出名区分装备和地根护甲。保留两种护甲的 `level(value: number): void` 与治疗的可写数值字段，三个 `absorb(damage: number): number` 不合并为统一减伤接口。角色负责调用、注册和移除，回合时间由 `Actor` 推进，不依赖动画帧数。@actors/hero/Hero#L1237-L1253 @actors/Char#L370-L374,L445-L448 @actors/Actor#L30-L38,L242-L283
+- `src/logic/levels/` 负责按位置同步改表、落物、再次压格；把场景中的坠落种子处理移到进入关卡的逻辑，把火和水的 `Actor.add` 留在逻辑，重复登记由调度器去重。场景是否存在只决定是否建精灵。`src/content/` 提供图号、文本和图标；`src/render/` 维护精灵对应关系并接收地图、粒子、震屏、移动通知；`src/ui/` 管日志、详情、快捷栏与选格，喂食判断归逻辑。操作完成和飞行完成分别回调一次，不把普通通知改成等待；`next` 只释放当前行动者。@scenes/GameScene#L345-L360,L584-L595 @actors/Actor#L148-L152,L250-L260 @items/Item#L541-L560 @Plant#L163-L172
+- 逻辑声明服务接口，启动时由外部接入 `src/platform/` 的随机源、声音、自动收集配置和存档读写，不直接导入平台、画面或界面。保留随机调用先后、短路条件以及各类型的读写键，关卡分别保存植物和水，不根据植物重新生成水。@Dewcatcher#explodeDew @Plant#couch,wither @levels/Level#L431-L449,L469-L473
+
+### 用什么输入核对差异
+
+1. 对有足够地根护甲和阳光草的英雄输入五点防御处理伤害，护甲耗三、治疗余量耗二，装备收到二；护甲只剩二时应解除，余下三点。用向零截断模拟整数除法，不能直接除以二。@Earthroot#L86-L94 @actors/hero/Hero#L1239-L1253
+2. 生命上限二十、倍率一、治疗余量十、计数五时，治疗量截成零，余量却由十变九。若此时已经离位，这次仍会继续结算；不要在 `detach` 后提早返回，也不要把复合赋值写成减去截断后的治疗量。@Sungrass#L79-L110
+3. 固定抽取序列，在空目标星花的第一次枯萎后让末次判定命中，检查两轮掉落调用；给集露草只留一个可通行邻格，紫露命中时分别留四十四、四十五空位，前者掉地，后者入瓶并封顶。核对中途触发的掉物处理先于外层下次抽取。@Starflower#activate @Dewcatcher#activate,explodeDew @Plant#wither @levels/Level#L1021-L1027
+4. 让坠落种子的重生格返回负一，或令 `SEED` 强转抽到坚果：前者 Java 数组访问越界，后者在进入 `plant` 之前转型失败。TypeScript 不能靠数组返回 `undefined` 或仅用类型断言放行，应在相同访问点保留失败。@scenes/GameScene#L345-L352 @levels/Level#L1030-L1044 @items/wands/WandOfTransfusion#L122-L129 @items/food/Nut#L13-L13

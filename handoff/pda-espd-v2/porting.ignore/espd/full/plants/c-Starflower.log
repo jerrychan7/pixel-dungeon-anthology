@@ -1,0 +1,22 @@
+
+Callers of "Starflower" (6):
+
+class com.github.epd.sprout.plants::Starflower (java) — app/src/main/java/com/github/epd/sprout/plants/Starflower.java:14
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:45
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:18
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:46
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:44
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:46
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:143
+

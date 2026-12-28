@@ -1,0 +1,136 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial en-US
+read only
+read ready field near 8 choices undefined chars 352
+CDP reply Completed ready undefined undefined false
+goal health done 0
+write [
+  'answer_dialog',
+  'choose_item',
+  'choose_target',
+  'observe',
+  'open_bag',
+  'pick_item',
+  'tap_neighbor',
+  'use_item',
+  'wait_once'
+]
+old after regrant NotFoundError
+read ready field near 8 choices undefined chars 352
+take new observation; no pending plan 0
+fresh verified decisions 1
+take new observation; no pending plan 1
+take new observation; no pending plan 2
+take new observation; no pending plan 3
+take new observation; no pending plan 5
+take new observation; no pending plan 6
+take new observation; no pending plan 11
+take new observation; no pending plan 13
+take new observation; no pending plan 19
+fresh verified decisions 21
+take new observation; no pending plan 21
+take new observation; no pending plan 23
+take new observation; no pending plan 24
+take new observation; no pending plan 25
+take new observation; no pending plan 26
+take new observation; no pending plan 27
+take new observation; no pending plan 28
+take new observation; no pending plan 30
+take new observation; no pending plan 31
+take new observation; no pending plan 33
+take new observation; no pending plan 34
+take new observation; no pending plan 35
+take new observation; no pending plan 36
+take new observation; no pending plan 37
+take new observation; no pending plan 38
+take new observation; no pending plan 39
+take new observation; no pending plan 40
+fresh verified decisions 41
+take new observation; no pending plan 41
+take new observation; no pending plan 42
+take new observation; no pending plan 43
+take new observation; no pending plan 44
+take new observation; no pending plan 45
+take new observation; no pending plan 46
+take new observation; no pending plan 47
+take new observation; no pending plan 48
+take new observation; no pending plan 49
+take new observation; no pending plan 50
+take new observation; no pending plan 51
+take new observation; no pending plan 52
+take new observation; no pending plan 53
+take new observation; no pending plan 54
+take new observation; no pending plan 55
+take new observation; no pending plan 56
+take new observation; no pending plan 57
+take new observation; no pending plan 58
+take new observation; no pending plan 59
+take new observation; no pending plan 60
+fresh verified decisions 61
+take new observation; no pending plan 61
+take new observation; no pending plan 62
+take new observation; no pending plan 63
+take new observation; no pending plan 64
+take new observation; no pending plan 65
+take new observation; no pending plan 66
+take new observation; no pending plan 67
+take new observation; no pending plan 68
+take new observation; no pending plan 69
+take new observation; no pending plan 70
+take new observation; no pending plan 71
+take new observation; no pending plan 72
+take new observation; no pending plan 73
+take new observation; no pending plan 74
+take new observation; no pending plan 75
+take new observation; no pending plan 76
+take new observation; no pending plan 78
+take new observation; no pending plan 79
+fresh verified decisions 81
+take new observation; no pending plan 84
+take new observation; no pending plan 86
+take new observation; no pending plan 88
+take new observation; no pending plan 90
+take new observation; no pending plan 92
+take new observation; no pending plan 94
+take new observation; no pending plan 98
+take new observation; no pending plan 100
+fresh verified decisions 101
+take new observation; no pending plan 112
+take new observation; no pending plan 115
+take new observation; no pending plan 116
+take new observation; no pending plan 117
+take new observation; no pending plan 118
+take new observation; no pending plan 119
+fresh verified decisions 121
+take new observation; no pending plan 121
+take new observation; no pending plan 127
+take new observation; no pending plan 129
+take new observation; no pending plan 130
+take new observation; no pending plan 131
+take new observation; no pending plan 132
+take new observation; no pending plan 134
+take new observation; no pending plan 136
+fresh verified decisions 141
+take new observation; no pending plan 145
+take new observation; no pending plan 146
+take new observation; no pending plan 147
+take new observation; no pending plan 150
+take new observation; no pending plan 151
+take new observation; no pending plan 152
+take new observation; no pending plan 158
+take new observation; no pending plan 159
+{
+  focus: true,
+  state: 'visible',
+  dialogs: [],
+  toolbar: [ 'pd-webmcp' ]
+}
+file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/visible-route.mjs:50
+ throw new Error('did not find next floor within the safe budget');
+       ^
+
+Error: did not find next floor within the safe budget
+    at reachStairs (file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/visible-route.mjs:50:8)
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:29:282
+
+Node.js v26.15.1

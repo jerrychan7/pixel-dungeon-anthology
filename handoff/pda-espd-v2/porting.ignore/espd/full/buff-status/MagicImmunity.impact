@@ -1,0 +1,14 @@
+
+Impact of changing "MagicImmunity" — 6 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::MagicImmunity (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:17
+app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java
+  class       MagicImmunity:17
+  constant    DURATION:19
+  method      icon:21
+  method      toString:26
+  method      desc:31
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+

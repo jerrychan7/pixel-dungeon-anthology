@@ -1,0 +1,61 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java** — 59 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+
+1	
+2	package com.github.epd.sprout.items.armor.glyphs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Charm;
+8	import com.github.epd.sprout.effects.Speck;
+9	import com.github.epd.sprout.items.armor.Armor;
+10	import com.github.epd.sprout.items.armor.Armor.Glyph;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSprite;
+13	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+14	import com.watabou.utils.GameMath;
+15	import com.watabou.utils.Random;
+16	
+17	public class Affection extends Glyph {
+18	
+19		private static final String TXT_AFFECTION = Messages.get(Affection.class, "name");
+20	
+21		private static ItemSprite.Glowing PINK = new ItemSprite.Glowing(0xFF4488);
+22	
+23		@Override
+24		public int proc(Armor armor, Char attacker, Char defender, int damage) {
+25	
+26			int level = (int) GameMath.gate(0, armor.level, 6);
+27	
+28			if (Dungeon.level.adjacent(attacker.pos, defender.pos)
+29					&& Random.Int(level / 2 + 5) >= 4) {
+30	
+31				int duration = Random.IntRange(3, 7);
+32	
+33				Buff.affect(attacker, Charm.class, Charm.durationFactor(attacker)
+34						* duration).object = defender.id();
+35				attacker.sprite.centerEmitter().start(Speck.factory(Speck.HEART),
+36						0.2f, 5);
+37	
+38				//duration *= Random.Float(0.5f, 1);
+39	
+40				//Buff.affect(defender, Charm.class, Charm.durationFactor(defender)
+41				//		* duration).object = attacker.id();
+42				//defender.sprite.centerEmitter().start(Speck.factory(Speck.HEART),
+43				//		0.2f, 5);
+44			}
+45	
+46			return damage;
+47		}
+48	
+49		@Override
+50		public String name(String weaponName) {
+51			return String.format(TXT_AFFECTION, weaponName);
+52		}
+53	
+54		@Override
+55		public Glowing glowing() {
+56			return PINK;
+57		}
+58	}
+59	

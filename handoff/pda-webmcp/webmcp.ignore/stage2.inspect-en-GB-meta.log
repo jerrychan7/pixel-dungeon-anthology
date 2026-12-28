@@ -1,0 +1,67 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial en-GB
+read only
+read ready field near 8 choices undefined chars 352
+goal health done 0
+CDP reply Completed ready undefined undefined false
+write [
+  'answer_dialog',
+  'choose_item',
+  'choose_target',
+  'observe',
+  'open_bag',
+  'pick_item',
+  'tap_neighbor',
+  'use_item',
+  'wait_once'
+]
+old after regrant NotFoundError
+read ready field near 8 choices undefined chars 352
+CDP reply Completed ready undefined undefined false
+CDP reply Completed settled undefined undefined false
+CDP reply Completed ready bag 5 true
+CDP reply Completed interrupted undefined undefined false
+goal inspect unknown 2
+post-failure observation only busy undefined undefined
+{
+  size: [ 135, 135, 22, 22 ],
+  rect: {
+    x: 75,
+    y: 316,
+    width: 135,
+    height: 22,
+    top: 316,
+    right: 210,
+    bottom: 338,
+    left: 75
+  },
+  overlaps: [ 'pd-bar', '' ],
+  hit: [ 'pd-title pd-title-normal', 'pd-title pd-title-normal' ],
+  sub: []
+}
+{
+  focus: true,
+  state: 'visible',
+  dialogs: [ 'pd-window', 'pd-window' ],
+  toolbar: [ 'pd-webmcp', 'pd-webmcp' ]
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'unknown' !== 'done'
+
+    at cli (file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:21:1458)
+    at async inspect (file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:25:26)
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:28:327 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'unknown',
+  expected: 'done',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.1

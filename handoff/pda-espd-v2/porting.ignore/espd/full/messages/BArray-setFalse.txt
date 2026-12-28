@@ -1,0 +1,3 @@
+ShadowCaster.java castShadow 27
+Dungeon.java setupPassable 1303
+Level.java updateFieldOfView 1358

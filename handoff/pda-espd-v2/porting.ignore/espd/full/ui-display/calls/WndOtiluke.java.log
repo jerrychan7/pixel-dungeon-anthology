@@ -1,0 +1,668 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java** — 666 lines, 62 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Invisibility;
+8	import com.github.epd.sprout.actors.buffs.Levitation;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.misc.Towel;
+13	import com.github.epd.sprout.items.misc.Whistle;
+14	import com.github.epd.sprout.items.artifacts.DriedRose;
+15	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+16	import com.github.epd.sprout.items.food.Food;
+17	import com.github.epd.sprout.items.misc.AutoPotion;
+18	import com.github.epd.sprout.items.misc.Spectacles;
+19	import com.github.epd.sprout.items.teleporter.OtilukesJournal;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.scenes.GameScene;
+22	import com.github.epd.sprout.scenes.InterlevelScene;
+23	import com.github.epd.sprout.scenes.PixelScene;
+24	import com.github.epd.sprout.sprites.ItemSprite;
+25	import com.github.epd.sprout.ui.NewRedButton;
+26	import com.github.epd.sprout.ui.RenderedTextMultiline;
+27	import com.github.epd.sprout.ui.Window;
+28	import com.github.epd.sprout.utils.Utils;
+29	import com.watabou.noosa.Game;
+30	
+31	public class WndOtiluke extends Window {
+32	
+33		public static final float TIME_TO_USE = 1;
+34	
+35		private static final int PAGES = 22;
+36		private static final int WIDTH = 60;
+37		private static final int WIDTH2 = 120;
+38		private static final int BTN_HEIGHT = 18;
+39		private static final float GAP = 2;
+40		private static final int WIDTH_L = 246;
+41		private static final int LX_1 = 0;
+42		private static final int LX_2 = 62;
+43		private static final int LX_3 = 124;
+44		private static final int LX_4 = 186;
+45	
+46		public WndOtiluke(final boolean[] rooms, final OtilukesJournal item) {
+47	
+48			super();
+49	
+50			String[] roomNames = new String[PAGES];
+51			roomNames[0] = Messages.get(WndOtiluke.class, "s0");
+52			roomNames[1] = Messages.get(WndOtiluke.class, "s1");
+53			roomNames[2] = Messages.get(WndOtiluke.class, "s2");
+54			roomNames[3] = Messages.get(WndOtiluke.class, "s3");
+55			roomNames[4] = Messages.get(WndOtiluke.class, "s4");
+56			roomNames[5] = Messages.get(WndOtiluke.class, "s5");
+57			roomNames[6] = Messages.get(WndOtiluke.class, "s6");
+58			roomNames[7] = Messages.get(WndOtiluke.class, "s7");
+59			roomNames[8] = Messages.get(WndOtiluke.class, "s8");
+60			roomNames[9] = Messages.get(WndOtiluke.class, "s9");
+61			roomNames[10] = Messages.get(WndOtiluke.class, "s10");
+62			roomNames[11] = Messages.get(WndOtiluke.class, "s11");
+63			roomNames[12] = Messages.get(WndOtiluke.class, "s12");
+64			roomNames[13] = Messages.get(WndOtiluke.class, "s13");
+65			roomNames[14] = Messages.get(WndOtiluke.class, "s14");
+66			roomNames[15] = Messages.get(WndOtiluke.class, "s15");
+67			roomNames[16] = Messages.get(WndOtiluke.class, "s16");
+68			roomNames[17] = Messages.get(WndOtiluke.class, "s17");
+69			roomNames[18] = Messages.get(WndOtiluke.class, "s18");
+70			roomNames[19] = Messages.get(WndOtiluke.class, "s19");
+71			roomNames[20] = Messages.get(WndOtiluke.class, "s20");
+72			roomNames[21] = Messages.get(WndOtiluke.class, "s21");
+73	
+74			RenderedTextMultiline message = PixelScene.renderMultiline(Messages.get(WndOtiluke.class, "where"), 6);
+75			message.maxWidth(WIDTH2);
+76			message.setPos(0, 0);
+77			add(message);
+78	
+79			NewRedButton btn1 = new NewRedButton(roomNames[0]) {
+80				@Override
+81				protected void onClick() {
+82					item.returnDepth = Dungeon.depth;
+83					item.returnPos = Dungeon.hero.pos;
+84					port(0, item.firsts[0]);
+85					if (!Dungeon.playtest) {
+86						item.firsts[0] = false;
+87					}
+88				}
+89			};
+90			if (!ShatteredPixelDungeon.landscape()) {
+91				btn1.setRect(0, message.top() + message.height() + GAP, WIDTH - 1, BTN_HEIGHT);
+92			} else {
+93				btn1.setRect(LX_1, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+94			}
+95			if (rooms[0]) {
+96				add(btn1);
+97			}
+98	
+99			NewRedButton btn2 = new NewRedButton(roomNames[1]) {
+100				@Override
+101				protected void onClick() {
+102					if (item.firsts[1]){
+103						getPrize(1, item);
+104					} else {
+105						item.returnDepth = Dungeon.depth;
+106						item.returnPos = Dungeon.hero.pos;
+107						port(1, item.firsts[1]);
+108						if (!Dungeon.playtest) {
+109							item.firsts[1] = false;
+110						}
+111					}
+112				}
+113			};
+114			if (!ShatteredPixelDungeon.landscape()) {
+115				btn2.setRect(WIDTH + 1, message.top() + message.height() + GAP, WIDTH - 1, BTN_HEIGHT);
+116			} else {
+117				btn2.setRect(LX_2, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+118			}
+119			if (rooms[1]) {
+120				add(btn2);
+121			}
+122	
+123			NewRedButton btn3 = new NewRedButton(roomNames[2]) {
+124				@Override
+125				protected void onClick() {
+126					if (item.firsts[2]){
+127						getPrize(2, item);
+128					} else {
+129						item.returnDepth = Dungeon.depth;
+130						item.returnPos = Dungeon.hero.pos;
+131						port(2, item.firsts[2]);
+132						if (!Dungeon.playtest) {
+133							item.firsts[2] = false;
+134						}
+135					}
+136				}
+137			};
+138			if (!ShatteredPixelDungeon.landscape()) {
+139				btn3.setRect(0, message.top() + message.height() + GAP * 2 + BTN_HEIGHT, WIDTH - 1, BTN_HEIGHT);
+140			} else {
+141				btn3.setRect(LX_3, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+142			}
+143			if (rooms[2]) {
+144				add(btn3);
+145			}
+146	
+147			NewRedButton btn4 = new NewRedButton(roomNames[3]) {
+148				@Override
+149				protected void onClick() {
+150					if (item.firsts[3]){
+151						getPrize(3, item);
+152					} else {
+153						item.returnDepth = Dungeon.depth;
+154						item.returnPos = Dungeon.hero.pos;
+155						port(3, item.firsts[3]);
+156						if (!Dungeon.playtest) {
+157							item.firsts[3] = false;
+158						}
+159					}
+160				}
+161			};
+162			if (!ShatteredPixelDungeon.landscape()) {
+163				btn4.setRect(WIDTH + 1, message.top() + message.height() + GAP * 2 + BTN_HEIGHT, WIDTH - 1, BTN_HEIGHT);
+164			} else {
+165				btn4.setRect(LX_4, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+166			}
+167			if (rooms[3]) {
+168				add(btn4);
+169			}
+170	
+171			NewRedButton btn5 = new NewRedButton(roomNames[4]) {
+172				@Override
+173				protected void onClick() {
+174					if (item.firsts[4]){
+175						getPrize(4, item);
+176					} else {
+177						item.returnDepth = Dungeon.depth;
+178						item.returnPos = Dungeon.hero.pos;
+179						port(4, item.firsts[4]);
+180						if (!Dungeon.playtest) {
+181							item.firsts[4] = false;
+182						}
+183					}
+184				}
+185			};
+186			if (!ShatteredPixelDungeon.landscape()) {
+187				btn5.setRect(0, message.top() + message.height() + GAP * 3 + BTN_HEIGHT * 2, WIDTH - 1, BTN_HEIGHT);
+188			} else {
+189				btn5.setRect(LX_1, btn4.bottom() + GAP, WIDTH, BTN_HEIGHT);
+190			}
+191			if (rooms[4]) {
+192				add(btn5);
+193			}
+194	
+195			NewRedButton btn6 = new NewRedButton(roomNames[5]) {
+196				@Override
+197				protected void onClick() {
+198					item.returnDepth = Dungeon.depth;
+199					item.returnPos = Dungeon.hero.pos;
+200					port(5, item.firsts[5]);
+201					if (!Dungeon.playtest) {
+202						item.firsts[5] = false;
+203					}
+204				}
+205			};
+206			if (!ShatteredPixelDungeon.landscape()) {
+207				btn6.setRect(WIDTH + 1, message.top() + message.height() + GAP * 3 + BTN_HEIGHT * 2, WIDTH - 1, BTN_HEIGHT);
+208			} else {
+209				btn6.setRect(LX_2, btn4.bottom() + GAP, WIDTH, BTN_HEIGHT);
+210			}
+211			if (rooms[5]) {
+212				add(btn6);
+213			}
+214	
+215			NewRedButton btn7 = new NewRedButton(roomNames[6]) {
+216				@Override
+217				protected void onClick() {
+218					item.returnDepth = Dungeon.depth;
+219					item.returnPos = Dungeon.hero.pos;
+220					port(6, item.firsts[6]);
+221					if (!Dungeon.playtest) {
+222						item.firsts[6] = false;
+223					}
+224				}
+225			};
+226			if (!ShatteredPixelDungeon.landscape()) {
+227				btn7.setRect(0, message.top() + message.height() + GAP * 4 + BTN_HEIGHT * 3, WIDTH - 1, BTN_HEIGHT);
+228			} else {
+229				btn7.setRect(LX_3, btn4.bottom() + GAP, WIDTH, BTN_HEIGHT);
+230			}
+231			if (rooms[6]) {
+232				add(btn7);
+233			}
+234	
+235			NewRedButton btn8 = new NewRedButton(roomNames[7]) {
+236				@Override
+237				protected void onClick() {
+238					item.returnDepth = Dungeon.depth;
+239					item.returnPos = Dungeon.hero.pos;
+240					port(7, item.firsts[7]);
+241					if (!Dungeon.playtest) {
+242						item.firsts[7] = false;
+243					}
+244				}
+245			};
+246			if (!ShatteredPixelDungeon.landscape()) {
+247				btn8.setRect(WIDTH + 1, message.top() + message.height() + GAP * 4 + BTN_HEIGHT * 3, WIDTH - 1, BTN_HEIGHT);
+248			} else {
+249				btn8.setRect(LX_4, btn4.bottom() + GAP, WIDTH, BTN_HEIGHT);
+250			}
+251			if (rooms[7]) {
+252				add(btn8);
+253			}
+254	
+255			NewRedButton btn9 = new NewRedButton(roomNames[8]) {
+256				@Override
+257				protected void onClick() {
+258					item.returnDepth = Dungeon.depth;
+259					item.returnPos = Dungeon.hero.pos;
+260					port(8, item.firsts[8]);
+261					if (!Dungeon.playtest) {
+262						item.firsts[8] = false;
+263					}
+264				}
+265			};
+266			if (!ShatteredPixelDungeon.landscape()) {
+267				btn9.setRect(0, message.top() + message.height() + GAP * 5 + BTN_HEIGHT * 4, WIDTH - 1, BTN_HEIGHT);
+268			} else {
+269				btn9.setRect(LX_1, btn8.bottom() + GAP, WIDTH, BTN_HEIGHT);
+270			}
+271			if (rooms[8]) {
+272				add(btn9);
+273			}
+274	
+275			NewRedButton btn10 = new NewRedButton(roomNames[9]) {
+276				@Override
+277				protected void onClick() {
+278					item.returnDepth = Dungeon.depth;
+279					item.returnPos = Dungeon.hero.pos;
+280					port(9, item.firsts[9]);
+281					if (!Dungeon.playtest) {
+282						item.firsts[9] = false;
+283					}
+284				}
+285			};
+286			if (!ShatteredPixelDungeon.landscape()) {
+287				btn10.setRect(WIDTH + 1, message.top() + message.height() + GAP * 5 + BTN_HEIGHT * 4, WIDTH - 1, BTN_HEIGHT);
+288			} else {
+289				btn10.setRect(LX_2, btn8.bottom() + GAP, WIDTH, BTN_HEIGHT);
+290			}
+291			if (rooms[9]) {
+292				add(btn10);
+293			}
+294	
+295			NewRedButton btn11 = new NewRedButton(roomNames[10]) {
+296				@Override
+297				protected void onClick() {
+298					item.returnDepth = Dungeon.depth;
+299					item.returnPos = Dungeon.hero.pos;
+300					port(10, item.firsts[10]);
+301					if (!Dungeon.playtest) {
+302						item.firsts[10] = false;
+303					}
+304				}
+305			};
+306			if (!ShatteredPixelDungeon.landscape()) {
+307				btn11.setRect(0, message.top() + message.height() + GAP * 6 + BTN_HEIGHT * 5, WIDTH - 1, BTN_HEIGHT);
+308			} else {
+309				btn11.setRect(LX_3, btn8.bottom() + GAP, WIDTH, BTN_HEIGHT);
+310			}
+311			if (rooms[10]) {
+312				add(btn11);
+313			}
+314	
+315			NewRedButton btn12 = new NewRedButton(roomNames[11]) {
+316				@Override
+317				protected void onClick() {
+318					item.returnDepth = Dungeon.depth;
+319					item.returnPos = Dungeon.hero.pos;
+320					port(11, item.firsts[11]);
+321					if (!Dungeon.playtest) {
+322						item.firsts[11] = false;
+323					}
+324				}
+325			};
+326			if (!ShatteredPixelDungeon.landscape()) {
+327				btn12.setRect(WIDTH + 1, message.top() + message.height() + GAP * 6 + BTN_HEIGHT * 5, WIDTH - 1, BTN_HEIGHT);
+328			} else {
+329				btn12.setRect(LX_4, btn8.bottom() + GAP, WIDTH, BTN_HEIGHT);
+330			}
+331			if (rooms[11]) {
+332				add(btn12);
+333			}
+334	
+335			NewRedButton btn13 = new NewRedButton(roomNames[12]) {
+336				@Override
+337				protected void onClick() {
+338					item.returnDepth = Dungeon.depth;
+339					item.returnPos = Dungeon.hero.pos;
+340					port(12, item.firsts[12]);
+341					if (!Dungeon.playtest) {
+342						item.firsts[12] = false;
+343					}
+344				}
+345			};
+346			if (!ShatteredPixelDungeon.landscape()) {
+347				btn13.setRect(0, message.top() + message.height() + GAP * 7 + BTN_HEIGHT * 6, WIDTH - 1, BTN_HEIGHT);
+348			} else {
+349				btn13.setRect(LX_1, btn12.bottom() + GAP, WIDTH, BTN_HEIGHT);
+350			}
+351			if (rooms[12]) {
+352				add(btn13);
+353			}
+354	
+355			NewRedButton btn14 = new NewRedButton(roomNames[13]) {
+356				@Override
+357				protected void onClick() {
+358					item.returnDepth = Dungeon.depth;
+359					item.returnPos = Dungeon.hero.pos;
+360					port(13, item.firsts[13]);
+361					if (!Dungeon.playtest) {
+362						item.firsts[13] = false;
+363					}
+364				}
+365			};
+366			if (!ShatteredPixelDungeon.landscape()) {
+367				btn14.setRect(WIDTH + 1, message.top() + message.height() + GAP * 7 + BTN_HEIGHT * 6, WIDTH - 1, BTN_HEIGHT);
+368			} else {
+369				btn14.setRect(LX_2, btn12.bottom() + GAP, WIDTH, BTN_HEIGHT);
+370			}
+371			if (rooms[13]) {
+372				add(btn14);
+373			}
+374	
+375			NewRedButton btn15 = new NewRedButton(roomNames[14]) {
+376				@Override
+377				protected void onClick() {
+378					item.returnDepth = Dungeon.depth;
+379					item.returnPos = Dungeon.hero.pos;
+380					port(14, item.firsts[14]);
+381					if (!Dungeon.playtest) {
+382						item.firsts[14] = false;
+383					}
+384				}
+385			};
+386			if (!ShatteredPixelDungeon.landscape()) {
+387				btn15.setRect(0, message.top() + message.height() + GAP * 8 + BTN_HEIGHT * 7, WIDTH - 1, BTN_HEIGHT);
+388			} else {
+389				btn15.setRect(LX_3, btn12.bottom() + GAP, WIDTH, BTN_HEIGHT);
+390			}
+391			if (rooms[14]) {
+392				add(btn15);
+393			}
+394	
+395			NewRedButton btn16 = new NewRedButton(roomNames[15]) {
+396				@Override
+397				protected void onClick() {
+398					item.returnDepth = Dungeon.depth;
+399					item.returnPos = Dungeon.hero.pos;
+400					port(15, item.firsts[15]);
+401					if (!Dungeon.playtest) {
+402						item.firsts[15] = false;
+403					}
+404				}
+405			};
+406			if (!ShatteredPixelDungeon.landscape()) {
+407				btn16.setRect(WIDTH + 1, message.top() + message.height() + GAP * 8 + BTN_HEIGHT * 7, WIDTH - 1, BTN_HEIGHT);
+408			} else {
+409				btn16.setRect(LX_4, btn12.bottom() + GAP, WIDTH, BTN_HEIGHT);
+410			}
+411			if (rooms[15]) {
+412				add(btn16);
+413			}
+414	
+415			NewRedButton btn17 = new NewRedButton(roomNames[16]) {
+416				@Override
+417				protected void onClick() {
+418					item.returnDepth = Dungeon.depth;
+419					item.returnPos = Dungeon.hero.pos;
+420					port(16, item.firsts[16]);
+421					if (!Dungeon.playtest) {
+422						item.firsts[16] = false;
+423					}
+424				}
+425			};
+426			if (!ShatteredPixelDungeon.landscape()) {
+427				btn17.setRect(0, message.top() + message.height() + GAP * 9 + BTN_HEIGHT * 8, WIDTH - 1, BTN_HEIGHT);
+428			} else {
+429				btn17.setRect(LX_1, btn16.bottom() + GAP, WIDTH, BTN_HEIGHT);
+430			}
+431			if (rooms[16]) {
+432				add(btn17);
+433			}
+434	
+435			NewRedButton btn18 = new NewRedButton(roomNames[17]) {
+436				@Override
+437				protected void onClick() {
+438					item.returnDepth = Dungeon.depth;
+439					item.returnPos = Dungeon.hero.pos;
+440					port(17, item.firsts[17]);
+441					if (!Dungeon.playtest) {
+442						item.firsts[17] = false;
+443					}
+444				}
+445			};
+446			if (!ShatteredPixelDungeon.landscape()) {
+447				btn18.setRect(WIDTH + 1, message.top() + message.height() + GAP * 9 + BTN_HEIGHT * 8, WIDTH - 1, BTN_HEIGHT);
+448			} else {
+449				btn18.setRect(LX_2, btn16.bottom() + GAP, WIDTH, BTN_HEIGHT);
+450			}
+451			if (rooms[17]) {
+452				add(btn18);
+453			}
+454	
+455			NewRedButton btn19 = new NewRedButton(roomNames[18]) {
+456				@Override
+457				protected void onClick() {
+458					item.returnDepth = Dungeon.depth;
+459					item.returnPos = Dungeon.hero.pos;
+460					port(18, item.firsts[18]);
+461					if (!Dungeon.playtest) {
+462						item.firsts[18] = false;
+463					}
+464				}
+465			};
+466			if (!ShatteredPixelDungeon.landscape()) {
+467				btn19.setRect(0, message.top() + message.height() + GAP * 10 + BTN_HEIGHT * 9, WIDTH - 1, BTN_HEIGHT);
+468			} else {
+469				btn19.setRect(LX_3, btn16.bottom() + GAP, WIDTH, BTN_HEIGHT);
+470			}
+471			if (rooms[18]) {
+472				add(btn19);
+473			}
+474	
+475			NewRedButton btn20 = new NewRedButton(roomNames[19]) {
+476				@Override
+477				protected void onClick() {
+478					item.returnDepth = Dungeon.depth;
+479					item.returnPos = Dungeon.hero.pos;
+480					port(19, item.firsts[19]);
+481					if (!Dungeon.playtest) {
+482						item.firsts[19] = false;
+483					}
+484				}
+485			};
+486			if (!ShatteredPixelDungeon.landscape()) {
+487				btn20.setRect(WIDTH + 1, message.top() + message.height() + GAP * 10 + BTN_HEIGHT * 9, WIDTH - 1, BTN_HEIGHT);
+488			} else {
+489				btn20.setRect(LX_4, btn16.bottom() + GAP, WIDTH, BTN_HEIGHT);
+490			}
+491			if (rooms[19]) {
+492				add(btn20);
+493			}
+494	
+495			NewRedButton btn21 = new NewRedButton(roomNames[20]) {
+496				@Override
+497				protected void onClick() {
+498					item.returnDepth = Dungeon.depth;
+499					item.returnPos = Dungeon.hero.pos;
+500					port(20, item.firsts[20]);
+501					if (!Dungeon.playtest) {
+502						item.firsts[20] = false;
+503					}
+504				}
+505			};
+506			if (!ShatteredPixelDungeon.landscape()) {
+507				btn21.setRect(0, message.top() + message.height() + GAP * 11 + BTN_HEIGHT * 10, WIDTH - 1, BTN_HEIGHT);
+508			} else {
+509				btn21.setRect(LX_1, btn20.bottom() + GAP, WIDTH, BTN_HEIGHT);
+510			}
+511			if (rooms[20]) {
+512				add(btn21);
+513			}
+514	
+515			NewRedButton btn22 = new NewRedButton(roomNames[21]) {
+516				@Override
+517				protected void onClick() {
+518					item.returnDepth = Dungeon.depth;
+519					item.returnPos = Dungeon.hero.pos;
+520					port(21, item.firsts[21]);
+521					if (!Dungeon.playtest) {
+522						item.firsts[21] = false;
+523						item.rooms[21] = false;
+524					}
+525				}
+526			};
+527			if (!ShatteredPixelDungeon.landscape()) {
+528				btn22.setRect(WIDTH + 1, message.top() + message.height() + GAP * 11 + BTN_HEIGHT * 10, WIDTH - 1, BTN_HEIGHT);
+529			} else {
+530				btn22.setRect(LX_2, btn20.bottom() + GAP, WIDTH, BTN_HEIGHT);
+531			}
+532			if (rooms[21]) {
+533				add(btn22);
+534			}
+535	
+536			if (!ShatteredPixelDungeon.landscape()) {
+537				resize(WIDTH2, (int) btn22.bottom());
+538			} else {
+539				resize(WIDTH_L, (int) btn22.bottom());
+540			}
+541		}
+542	
+543	
+544		private void port(int room, boolean first) {
+545	
+546			Hero hero = Dungeon.hero;
+547			hero.spend(TIME_TO_USE);
+548	
+549			Buff buff = Dungeon.hero
+550					.buff(TimekeepersHourglass.timeFreeze.class);
+551			if (buff != null)
+552				buff.detach();
+553	
+554			Buff buff2 = Dungeon.hero.buff(Levitation.class);
+555			if (buff2 != null)
+556				buff2.detach();
+557	
+558			Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+559			if (buffinv != null)
+560				buffinv.detach();
+561			Invisibility.dispel();
+562			Dungeon.hero.invisible = 0;
+563	
+564			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+565				if (mob instanceof DriedRose.GhostHero)
+566					mob.destroy();
+567	
+568			switch (room){
+569				case 0:case 1:case 2:case 3:case 4:case 5:case 6:case 7:
+570					InterlevelScene.mode = InterlevelScene.Mode.JOURNAL;
+571					break;
+572				case 8:
+573					InterlevelScene.mode = InterlevelScene.Mode.PORTSEWERS;
+574					break;
+575				case 9:
+576					InterlevelScene.mode = InterlevelScene.Mode.PORTPRISON;
+577					break;
+578				case 10:
+579					InterlevelScene.mode = InterlevelScene.Mode.PORTCAVES;
+580					break;
+581				case 11:
+582					InterlevelScene.mode = InterlevelScene.Mode.PORTCITY;
+583					break;
+584				case 12:
+585					InterlevelScene.mode = InterlevelScene.Mode.PORTHALLS;
+586					break;
+587				case 13:
+588					InterlevelScene.mode = InterlevelScene.Mode.PORTCOIN;
+589					break;
+590				case 14:
+591					InterlevelScene.mode = InterlevelScene.Mode.PORTBONE;
+592					break;
+593				case 15:
+594					InterlevelScene.mode = InterlevelScene.Mode.PORTCRAB;
+595					break;
+596				case 16:
+597					InterlevelScene.mode = InterlevelScene.Mode.PORTTENGU;
+598					break;
+599				case 17:
+600					InterlevelScene.mode = InterlevelScene.Mode.PORT1;
+601					break;
+602				case 18:
+603					InterlevelScene.mode = InterlevelScene.Mode.PORT2;
+604					break;
+605				case 19:
+606					InterlevelScene.mode = InterlevelScene.Mode.PORT3;
+607					break;
+608				case 20:
+609					InterlevelScene.mode = InterlevelScene.Mode.PORT4;
+610					break;
+611				case 21:
+612					InterlevelScene.mode = InterlevelScene.Mode.PALANTIR;
+613					break;
+614			}
+615	
+616			InterlevelScene.returnDepth = Dungeon.depth;
+617			InterlevelScene.returnPos = Dungeon.hero.pos;
+618			InterlevelScene.journalpage = room;
+619			InterlevelScene.first = first;
+620			Game.switchScene(InterlevelScene.class);
+621	
+622		}
+623	
+624		private void getPrize(final int portnum, final OtilukesJournal item) {
+625			hide();
+626			GameScene.show(
+627					new WndOptions(Messages.get(WndOtiluke.class, "sokoban_title"),
+628							Messages.get(WndOtiluke.class, "sokoban_msg"),
+629							Messages.titleCase(Messages.get(WndOtiluke.class, "sokoban_yes")),
+630							Messages.titleCase(Messages.get(WndOtiluke.class, "sokoban_no"))) {
+631	
+632						@Override
+633						protected void onSelect(int index) {
+634	
+635							Item prize;
+636							if (index == 0) {
+637								switch (portnum) {
+638									case 1:
+639										prize = new Towel();
+640										break;
+641									case 2:
+642										prize = new Spectacles().identify();
+643										break;
+644									case 3:
+645										prize = new AutoPotion().identify();
+646										break;
+647									case 4:
+648										prize = new Whistle().identify();
+649										break;
+650									default:
+651										prize = new Food().identify();
+652										break;
+653								}
+654								Dungeon.level.drop(prize, Dungeon.hero.pos).sprite.drop();
+655								item.firsts[portnum] = false;
+656							} else {
+657								item.returnDepth = Dungeon.depth;
+658								item.returnPos = Dungeon.hero.pos;
+659								port(portnum, item.firsts[portnum]);
+660								item.firsts[portnum] = false;
+661							}
+662						}
+663					});
+664		}
+665	}
+666	

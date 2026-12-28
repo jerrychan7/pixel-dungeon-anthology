@@ -1,0 +1,54 @@
+**app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java** — 52 lines, 4 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/bags/Bag.java
+
+1	
+2	package com.github.epd.sprout.items.bags;
+3	
+4	import com.github.epd.sprout.items.bombs.ActiveMrDestructo;
+5	import com.github.epd.sprout.items.bombs.ActiveMrDestructo2;
+6	import com.github.epd.sprout.items.bombs.Bomb;
+7	import com.github.epd.sprout.items.bombs.ClusterBomb;
+8	import com.github.epd.sprout.items.bombs.DizzyBomb;
+9	import com.github.epd.sprout.items.bombs.HolyHandGrenade;
+10	import com.github.epd.sprout.items.bombs.InactiveMrDestructo;
+11	import com.github.epd.sprout.items.bombs.InactiveMrDestructo2;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.bombs.OrbOfZot;
+14	import com.github.epd.sprout.items.bombs.SeekingBombItem;
+15	import com.github.epd.sprout.items.bombs.SeekingClusterBombItem;
+16	import com.github.epd.sprout.items.bombs.SmartBomb;
+17	import com.github.epd.sprout.items.scrolls.Scroll;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+20	
+21	public class ScrollHolder extends Bag {
+22	
+23		{
+24			name = Messages.get(this, "name");
+25			image = ItemSpriteSheet.HOLDER;
+26	
+27			size = 24;
+28		}
+29	
+30		@Override
+31		public boolean grab(Item item) {
+32			return item instanceof Scroll
+33					|| item instanceof Bomb
+34					|| item instanceof DizzyBomb
+35					|| item instanceof SmartBomb
+36					|| item instanceof SeekingBombItem
+37					|| item instanceof ClusterBomb
+38					|| item instanceof SeekingClusterBombItem
+39					|| item instanceof ActiveMrDestructo
+40					|| item instanceof ActiveMrDestructo2
+41					|| item instanceof InactiveMrDestructo
+42					|| item instanceof InactiveMrDestructo2
+43					|| item instanceof OrbOfZot
+44					|| item instanceof HolyHandGrenade;
+45		}
+46	
+47		@Override
+48		public String info() {
+49			return Messages.get(this, "desc");
+50		}
+51	}
+52	

@@ -1,0 +1,60 @@
+**switchLevel** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:742
+**Signature:** `void (final Level level, int pos)`
+
+```java
+742		@SuppressWarnings("deprecation")
+743		public static void switchLevel(final Level level, int pos) {
+744	
+745			PathFinder.setMapSize(level.getWidth(), level.getHeight());
+746	
+747			Dungeon.level = level;
+748			Actor.init();
+749	
+750			visible = new boolean[level.getLength()];
+751	
+752			Actor respawner = level.respawner();
+753			if (respawner != null) {
+754				Actor.add(level.respawner());
+755			}
+756	
+757			Actor regrower = level.regrower();
+758			if (regrower != null && growLevel(depth)) {
+759				Actor.add(level.regrower());
+760			}
+761	
+762			Actor floordropper = level.floordropper();
+763			if (floordropper != null && dropLevel(depth)) {
+764				Actor.add(level.floordropper());
+765			}
+766	
+767			hero.pos = pos != -1 ? pos : level.exit;
+768	
+769			Light light = hero.buff(Light.class);
+770			hero.viewDistance = light == null ? level.viewDistance : Math.max(
+771					Light.DISTANCE, level.viewDistance);
+772	
+773			Actor respawnerPet = level.respawnerPet();
+774			if (respawnerPet != null) {
+775				Actor.add(level.respawnerPet());
+776			}
+777	
+778			hero.curAction = hero.lastAction = null;
+779	
+780			observe();
+781			try {
+782				saveAll();
+783			} catch (IOException e) {
+784			    /*
+785	             * This only catches IO errors. Yes, this means things can go wrong,
+786				 * and they can go wrong catastrophically. But when they do the user
+787				 * will get a nice 'report this issue' dialogue, and I can fix the
+788				 * bug.
+789				 */
+790			}
+791		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** respawner (app/src/main/java/com/github/epd/sprout/levels/Level.java:518), dropLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:737), getWidth (app/src/main/java/com/github/epd/sprout/levels/Level.java:1600), observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1263), getHeight (app/src/main/java/com/github/epd/sprout/levels/Level.java:1604), buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), growLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:729), init (app/src/main/java/com/github/epd/sprout/actors/Actor.java:118), add (app/src/main/java/com/github/epd/sprout/actors/Actor.java:242), respawnerPet (app/src/main/java/com/github/epd/sprout/levels/Level.java:546), setMapSize (app/src/main/java/com/watabou/utils/PathFinder.java:29), regrower (app/src/main/java/com/github/epd/sprout/levels/Level.java:670), +6 more
+**Called by ←** portal (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:505), fall (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:377), restore (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:430, 433), returnToSave (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:420), resetLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:697), returnTo (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:405), descend (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:360), journalPortal (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:538), ascend (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:386, 390, 394), resurrect (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:445)

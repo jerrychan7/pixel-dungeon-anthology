@@ -1,0 +1,32 @@
+
+Callers of "HolyHandGrenade" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.bombs::HolyHandGrenade (java) — app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:39 (6):
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java:9
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:16
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:28
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:156
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:149
+
+
+method com.github.epd.sprout.items.bombs::HolyHandGrenade::HolyHandGrenade (java) — app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:242 (2):
+
+field       bomb [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:207
+
+method      ignite [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:209
+

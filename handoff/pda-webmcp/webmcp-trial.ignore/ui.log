@@ -1,0 +1,12 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/trial.browser.test.tsx
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ✓ |app| src/ui/trial.browser.test.tsx (1 test) 15330ms
+   ✓ 普通局持有锁时也能开测试局；只在本页能继续，刷新后为空，常规记录和备份不变 15329ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:12:05
+   Duration  16.05s (tests 98%, worker 2%)
+

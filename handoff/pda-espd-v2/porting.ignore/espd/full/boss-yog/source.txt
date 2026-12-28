@@ -1,0 +1,43 @@
+# Yog 的拳头、幼虫和 ShadowYog 的召唤陷阱
+
+**两场战斗要数的不是同一批怪物。** [Yog 的护甲](Y#dr:98-106)看本层还有几只拳头，[能否重新召拳](Y#damage:138-142)却看一个静态计数；[ShadowYog 的护甲](S#dr)看全层怪物总数，只有[死亡结算](S#die:135-156)才单数同类。
+
+## 谁进场，谁会主动攻击
+
+[第 25 层](Dungeon#L646-L651)由 [HallsBossLevel.press](levels/HallsBossLevel#press) 先执行普通踩格；英雄第一次踩到入口以外的格时，记已进场、锁层，把房间外围和入口改成特殊空地，更新地图和观察结果，然后在可通行且英雄看不见的格子随机放入 Yog，召拳后才把入口记到 `stairs` 并设 `entrance = -1`。[另一条建层路径](Dungeon#L322-L333)也创建这个关卡。
+
+[Yog](Y#L49-L63) 的[无参构造](Y#Yog:71-72)调用父类；实例初始化取本地化名和专属精灵，给固定满血、击杀经验，标为不可移动、亡灵和首领，初始被动。[被动行动](M#L983-L992)只清掉已见敌标志、花一拍并返回真，[被激怒](M#aggro)也只记敌人，不转追猎；所以它虽有[普通攻击的伤害掷值](Y#damageRoll:110-111)，不要给这种状态加主动攻击。
+
+[第 35 层](Dungeon#newInfestLevel:394-407)的 [InfestBossLevel.press](levels/InfestBossLevel#press:175-191) 也是普通踩格后才查英雄，但必须越过[入口房间及外圈](levels/InfestBossLevel#outsideEntraceRoom)；首次进入连续创建十只，每只都把初态改睡眠，在房外可通行、英雄不可见的格子放入并各打印一次提示；[最后更新门格、观察、播放碎石、震动与音效](levels/InfestBossLevel#press:193-281)，锁层和砌墙的语句都是注释。两场首领抽格都不排除占用，也没有重试上限；十只可能重叠，[查格](A#findChar)取角色集合里第一个位置相符者。
+
+[ShadowYog 的初始化](S#L31-L49)和[构造](S#ShadowYog:65-66)本来也是被动；名字、精灵独立，满血是创建时英雄等级的 50 倍，有加快的基础速度、固定防御技能和经验，属性是亡灵、首领、邪恶，没有不可移动。醒来后按[相邻攻击](M#canAttack)用[固定攻击技能和区间伤害](S#attackSkill,damageRoll)。[睡眠和游荡](M#L840-L884)分别按视野与察觉掷值、视野与警觉或掷值进入追猎，调用 [ShadowYog.notice](S#notice) 显示父类警号再喊话；[两种](Y#beckon)[首领](S#beckon)都忽略 `beckon(cell)`，没有[通常的警告、转游荡和设置目标格](M#beckon)。
+
+## 召拳、显示血条和读档
+
+[spawnFists](Y#spawnFists) 按腐烂、燃烧、钉缚、感染的顺序先构造四只，再依次抽四个位置，最后才按此顺序逐只加入。因此即使[抽格](levels/Level#randomRespawnCellMob)排除不可通行、英雄可见和已占用的格，四拳仍可能抽到同一格；没有合格格会在抽格内部一直重试。[加入怪物](G#add:609-613,add:615-619)先写本层怪物集合，立即或延迟注册行动者，最后添加精灵；[注册](A#L242-L269)按当前时间加偏移，角色也进入查格集合。
+
+每次召完都调 [notice](Y#notice)：[显示警号](M#notice)、[指定血条对象并清流血显示](ui/BossHealthBar#assignBoss)、[喊话](M#yell)。[血条更新](ui/BossHealthBar#update)按生命比例缩放，低于四分之一打开流血，回升不在这里自动关闭；死亡或离开本层集合则清除对象并隐藏。[恢复 Yog](Y#restoreFromBundle)只在父类恢复后重新指定血条，不召拳、不喊；ShadowYog 的 [notice](S#notice) 不指定血条。
+
+[拳头数](Y#fistsCount)从零开始，全类共用。四个构造都加一，各自 `die` 都在父类死亡结束后才减一：[腐烂](Y#RottingFist:255-257,die:261-263)、[燃烧](Y#BurningFist:352-354,die:358-360)、[钉缚](Y#PinningFist:573-575,die:579-581)、[感染](Y#InfectingFist:478-480,die:484-486)。[直接销毁](M#destroy)不会经过这些减法；[关卡存取怪物](levels/Level#L437-L443,L471-L471)时，[容器](U/Bundle#L92-L99)先无参构造再恢复，[角色](C#storeInBundle,restoreFromBundle)覆盖位置、生命上限、生命、盾和状态，[怪物](M#storeInBundle,restoreFromBundle)恢复行为状态、是否看见敌人、目标格和原生标记，不恢复这份静态数。若同一进程里四只仍计数时又读回四只，杀掉读回的四只后可剩四而不是零；不能靠重扫关卡替代计数。[普通战](levels/HallsBossLevel#storeInBundle,restoreFromBundle)保存楼梯、入场和掉钥匙标志，[影子战](levels/InfestBossLevel#storeInBundle,restoreFromBundle)保存门格及两标志，读档不能再按首次进场生成。
+
+## 挡住一次攻击也会生幼虫
+
+[普通攻击](C#attack:124-150,attack:160-171)命中后，持远程武器的狙击手英雄忽略护甲，否则从零到防守者的 `dr()` 抽减伤；掷伤害、减甲最低归零、调用攻击方处理、再调用防守方处理。防守方此时已死就中断，否则才把处理后的值和攻击者交给 `damage`；例如解离戒指的追加伤害会再进 `damage`，不重做防守处理。[Yog](Y#dr:95-107) 的上限是十加每只拳头三十，按四种类型遍历当前层，不计幼虫；[ShadowYog](S#dr)直接返回集合大小，连自己也算，[关卡定时补怪](levels/InfestBossLevel#respawner)也会改变它。
+
+[Yog 的防守处理](Y#defenseProc:149-176)不查伤害是否为零。按八邻偏移收集无人且可走或可避让的格，有候选才随机取一格，立即加入一只 [Larva](Y#L685-L697)，再把从本体到落点的推挤以延迟 −1 加入调度。幼虫有自己的名字、精灵、生命和防御技能，零经验，初态追猎；[攻击技能、伤害及护甲](Y#attackSkill:700-701,damageRoll:705-706,dr:710-711)分别为固定、双抽样区间、固定。即使无空格，仍遍历全层让所有拳头和幼虫（含刚加的）[盯上攻击者并转追猎](M#aggro)。
+
+[推挤](effects/Pushing#act)启动视觉效果后先移除自己，若另有冷却为零的推挤就返回真让它一起开始，否则返回假；[动画到终点](effects/Pushing#L55-L86)才移除效果并调 `next`。这里没有精灵就不建效果，没有父容器就不挂效果，均不能假定已收到完成回调。[next](A#next,processing)只清当前对象，[行动循环](A#process:202-238)返回假会等待，[场景更新](G#update:429-438)确认无当前对象且英雄存活才启动或唤醒线程。
+
+[Yog 最后](Y#defenseProc:169-176)和 [ShadowYog 直接](S#defenseProc)返回[父类防守处理](M#defenseProc)的值：没发现英雄时按刺客、暗影斗篷或普通偷袭处理；无敌人或新攻击者更近则更新敌人和目标格。不要把这个返回值替换成调用前的伤害。
+
+## 扣血前做什么
+
+[ShadowYog](S#damage:81-91)每次先抽四次，每次在全层重抽直到满足 `Level.fieldOfView` 且可走，仅当该格是失效陷阱才改成隐藏召唤陷阱并刷新地图。允许重复、空抽和占用，无合格格可能不返回；[角色行动](C#act)会按该角色改写视野，不能拿英雄的 `Dungeon.visible` 代替。
+
+[普通踩格](levels/Level#press:1066-1073,press:1135-1141,press:1179-1197)踩中隐藏召唤陷阱会提示，时间冻结时揭露并登记延迟踩格；否则触发，英雄踩中会中断，格子再变回失效。[召唤陷阱](levels/traps/SummoningTrap#trigger)在首领层提前返回，但[判定表](Dungeon#bossLevel:710-716)不含 35；这里能随机选一到三只的数量，从可通行或可避让且无人的八邻中不放回抽到数量够或候选尽，按深度建游荡怪、延迟加入并闪现；格上有物堆还调用其召唤。
+
+比较的是**受伤前**生命，两者都先判断严格小于整数上限除八，再掷一半概率；[Yog](Y#damage:118-145)还在掷完之后要求传入伤害严格小于生命，[ShadowYog](S#damage:93-113)连致命一击也能传送。进入后最多调用二十次[怪物重生选格](levels/Level#randomRespawnCellMob)，遇非 −1 即停；这两层继承的实现内部一直抽到成功，外层次数不能防止卡住。成功才在旧位置发光、改 `pos`、直接放精灵、按英雄可见数组更新显隐并打印消失消息，没有走[移动踩格](M#move)。
+
+接下来仍在概率分支内，但不在选格成功判断里：[普通战](Y#damage:134-142)全层怪少于五只则以结果格召眼睛，[影子战](S#damage:108-110)少于英雄等级两倍则召幽灵鼠。两者逐个检查四邻可走且无角色才各掷概率，[眼睛](actors/mobs/Eye#spawnAroundChance,spawnAt)一半，落格再查，延迟加入追猎并淡入；[幽灵鼠](actors/mobs/SpectralRat#spawnAroundChance,spawnAt)四分之三，不二次检查，也延迟加入追猎。若替换选格接口令其连续返回 −1，仍可能拿 −1 算邻格导致数组越界；不能把这个假设当成两层的正常退路。Yog 另查静态计数恰为零就重新召拳，放暗影粒子并加上[本体恢复量](Y#REGENERATION:65-65)，不受少于五只的条件约束。
+
+最后才进 [Mob.damage](M#damage) 恢复恐惧相关状态、睡眠转游荡、置警觉，再由 [Char.damage](C#damage) 拒绝已死者、解除冰冻和魔法睡眠、按来源实例的实际类先判免疫归零、否则抗性随机减为零到原值，尝试解除麻痹，先扣盾再扣血，生命非正调用 `die(src)`。所以免疫、全盾甚至直接传零并不取消前面的抽格；空来源到 `src.getClass()` 会出错。

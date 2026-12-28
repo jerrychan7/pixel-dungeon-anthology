@@ -1,0 +1,122 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java** — 120 lines, 15 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.blobs.Blob;
+6	import com.github.epd.sprout.actors.blobs.Web;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Poison;
+9	import com.github.epd.sprout.actors.buffs.Roots;
+10	import com.github.epd.sprout.actors.buffs.Terror;
+11	import com.github.epd.sprout.items.food.MysteryMeat;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.SpinnerSprite;
+15	import com.watabou.utils.Random;
+16	
+17	import java.util.HashSet;
+18	
+19	public class Spinner extends Mob {
+20	
+21		{
+22			name = Messages.get(this, "name");
+23			spriteClass = SpinnerSprite.class;
+24	
+25			HP = HT = 55 + (adj(0) * Random.NormalIntRange(5, 7));
+26			defenseSkill = 15 + adj(1);
+27	
+28			EXP = 9;
+29			maxLvl = 16;
+30	
+31			loot = new MysteryMeat();
+32			lootChance = 0.125f;
+33	
+34			FLEEING = new Fleeing();
+35		}
+36	
+37		@Override
+38		public int damageRoll() {
+39			return Random.NormalIntRange(12, 26 + adj(0));
+40		}
+41	
+42		@Override
+43		public int attackSkill(Char target) {
+44			return 20 + adj(0);
+45		}
+46	
+47		@Override
+48		public int dr() {
+49			return 6 + adj(0);
+50		}
+51	
+52		@Override
+53		protected boolean act() {
+54			boolean result = super.act();
+55	
+56			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+57					&& enemySeen && enemy.buff(Poison.class) == null) {
+58				state = HUNTING;
+59			}
+60			return result;
+61		}
+62	
+63		@Override
+64		public int attackProc(Char enemy, int damage) {
+65			if (Random.Int(2) == 0) {
+66				Buff.affect(enemy, Poison.class).set(
+67						Random.Int(7, 9) * Poison.durationFactor(enemy));
+68				state = FLEEING;
+69			}
+70	
+71			return damage;
+72		}
+73	
+74		@Override
+75		public void move(int step) {
+76			if (state == FLEEING) {
+77				GameScene.add(Blob.seed(pos, Random.Int(5, 7), Web.class));
+78			}
+79			super.move(step);
+80		}
+81	
+82		@Override
+83		public String description() {
+84			return Messages.get(this, "desc");
+85		}
+86	
+87		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+88	
+89		static {
+90			RESISTANCES.add(Poison.class);
+91		}
+92	
+93		@Override
+94		public HashSet<Class<?>> resistances() {
+95			return RESISTANCES;
+96		}
+97	
+98		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+99	
+100		static {
+101			IMMUNITIES.add(Roots.class);
+102		}
+103	
+104		@Override
+105		public HashSet<Class<?>> immunities() {
+106			return IMMUNITIES;
+107		}
+108	
+109		private class Fleeing extends Mob.Fleeing {
+110			@Override
+111			protected void nowhereToRun() {
+112				if (buff(Terror.class) == null) {
+113					state = HUNTING;
+114				} else {
+115					super.nowhereToRun();
+116				}
+117			}
+118		}
+119	}
+120	

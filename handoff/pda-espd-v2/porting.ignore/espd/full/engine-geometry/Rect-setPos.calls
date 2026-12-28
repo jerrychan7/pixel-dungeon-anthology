@@ -1,0 +1,251 @@
+{
+  "symbol": "setPos",
+  "targets": [
+    {
+      "name": "setPos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 52,
+      "id": "method:4315af8923d8db119c9da6030a6ed775",
+      "qualifiedName": "com.watabou.utils::Rect::setPos",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "setPos",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 52,
+        "id": "method:4315af8923d8db119c9da6030a6ed775",
+        "qualifiedName": "com.watabou.utils::Rect::setPos",
+        "language": "java"
+      },
+      "roots": [
+        "method:4315af8923d8db119c9da6030a6ed775"
+      ],
+      "callers": [
+        {
+          "id": "method:2e85befca502e1ff93255c38ba7cd6a7",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/BranchesBuilder.java",
+          "startLine": 11,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:427418f6511e485cdc2e1c6ee77fc851",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e432359e1ae117257f3f725246303bd0",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/LineBuilder.java",
+          "startLine": 12,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "name": "placeRoom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 138,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            191,
+            196,
+            201,
+            206
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:2e85befca502e1ff93255c38ba7cd6a7",
+          "target": "method:4315af8923d8db119c9da6030a6ed775",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "entrance.setPos"
+          },
+          "line": 23,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:427418f6511e485cdc2e1c6ee77fc851",
+          "target": "method:4315af8923d8db119c9da6030a6ed775",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "entrance.setPos"
+          },
+          "line": 58,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e432359e1ae117257f3f725246303bd0",
+          "target": "method:4315af8923d8db119c9da6030a6ed775",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "entrance.setPos"
+          },
+          "line": 25,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:4315af8923d8db119c9da6030a6ed775",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.setPos"
+          },
+          "line": 191,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:4315af8923d8db119c9da6030a6ed775",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.setPos"
+          },
+          "line": 196,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:4315af8923d8db119c9da6030a6ed775",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.setPos"
+          },
+          "line": 201,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:4315af8923d8db119c9da6030a6ed775",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.setPos"
+          },
+          "line": 206,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/BranchesBuilder.java",
+      "startLine": 11,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/LineBuilder.java",
+      "startLine": 12,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeRoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 138,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        191,
+        196,
+        201,
+        206
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 5000,
+  "truncated": false
+}

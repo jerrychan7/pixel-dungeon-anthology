@@ -1,0 +1,246 @@
+{
+  "symbol": "isEmpty",
+  "targets": [
+    {
+      "name": "isEmpty",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 64,
+      "id": "method:aa5751f0737d60f021b8dcbc6d483528",
+      "qualifiedName": "com.watabou.utils::Rect::isEmpty",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "isEmpty",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 64,
+        "id": "method:aa5751f0737d60f021b8dcbc6d483528",
+        "qualifiedName": "com.watabou.utils::Rect::isEmpty",
+        "language": "java"
+      },
+      "roots": [
+        "method:aa5751f0737d60f021b8dcbc6d483528"
+      ],
+      "callers": [
+        {
+          "id": "method:5d9b4741d1ab2a4d45075cd108c2573c",
+          "name": "draw",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 203,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            206
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:74f84442bc988e655bb0019c2d5184a4",
+          "name": "draw",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 173,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            178
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:771384884649e1889f0e6f37a1a05820",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 89,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            96
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "name": "union",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 82,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:df9d83b370aa144238d0f2fa3fa2fb33",
+          "name": "emit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:5d9b4741d1ab2a4d45075cd108c2573c",
+          "target": "method:aa5751f0737d60f021b8dcbc6d483528",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.isEmpty"
+          },
+          "line": 206,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:74f84442bc988e655bb0019c2d5184a4",
+          "target": "method:aa5751f0737d60f021b8dcbc6d483528",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.isEmpty"
+          },
+          "line": 178,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:771384884649e1889f0e6f37a1a05820",
+          "target": "method:aa5751f0737d60f021b8dcbc6d483528",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.isEmpty"
+          },
+          "line": 96,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "target": "method:aa5751f0737d60f021b8dcbc6d483528",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "isEmpty"
+          },
+          "line": 83,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:df9d83b370aa144238d0f2fa3fa2fb33",
+          "target": "method:aa5751f0737d60f021b8dcbc6d483528",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "blob.area.isEmpty"
+          },
+          "line": 29,
+          "column": 6,
+          "provenance": null
+        }
+      ],
+      "total": 5,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "draw",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 203,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        206
+      ],
+      "recursive": false
+    },
+    {
+      "name": "draw",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 173,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        178
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 89,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        96
+      ],
+      "recursive": false
+    },
+    {
+      "name": "union",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 82,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        83
+      ],
+      "recursive": false
+    },
+    {
+      "name": "emit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 5,
+  "limit": 5000,
+  "truncated": false
+}

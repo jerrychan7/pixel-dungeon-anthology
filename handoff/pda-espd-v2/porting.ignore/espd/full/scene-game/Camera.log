@@ -1,0 +1,222 @@
+**app/src/main/java/com/watabou/noosa/Camera.java** — 220 lines, 46 symbols · used by 65 files: app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, +57 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import com.watabou.glwrap.Matrix;
+5	import com.watabou.utils.Point;
+6	import com.watabou.utils.PointF;
+7	import com.watabou.utils.Random;
+8	
+9	import java.util.ArrayList;
+10	
+11	public class Camera extends Gizmo {
+12	
+13		protected static ArrayList<Camera> all = new ArrayList<Camera>();
+14	
+15		protected static float invW2;
+16		protected static float invH2;
+17	
+18		public static Camera main;
+19	
+20		public boolean fullScreen;
+21	
+22		public float zoom;
+23	
+24		public int x;
+25		public int y;
+26		public int width;
+27		public int height;
+28	
+29		int screenWidth;
+30		int screenHeight;
+31	
+32		public float[] matrix;
+33	
+34		public PointF scroll;
+35		public Visual target;
+36	
+37		private float shakeMagX = 10f;
+38		private float shakeMagY = 10f;
+39		private float shakeTime = 0f;
+40		private float shakeDuration = 1f;
+41	
+42		protected float shakeX;
+43		protected float shakeY;
+44	
+45		public static Camera reset() {
+46			return reset(createFullscreen(1));
+47		}
+48	
+49		public static Camera reset(Camera newCamera) {
+50	
+51			invW2 = 2f / Game.width;
+52			invH2 = 2f / Game.height;
+53	
+54			int length = all.size();
+55			for (int i = 0; i < length; i++) {
+56				all.get(i).destroy();
+57			}
+58			all.clear();
+59	
+60			return main = add(newCamera);
+61		}
+62	
+63		public static Camera add(Camera camera) {
+64			all.add(camera);
+65			return camera;
+66		}
+67	
+68		public static Camera remove(Camera camera) {
+69			all.remove(camera);
+70			return camera;
+71		}
+72	
+73		public static void updateAll() {
+74			int length = all.size();
+75			for (int i = 0; i < length; i++) {
+76				Camera c = all.get(i);
+77				if (c.exists && c.active) {
+78					c.update();
+79				}
+80			}
+81		}
+82	
+83		public static Camera createFullscreen(float zoom) {
+84			int w = (int) Math.ceil(Game.width / zoom);
+85			int h = (int) Math.ceil(Game.height / zoom);
+86			Camera c = new Camera(
+87					(int) (Game.width - w * zoom) / 2,
+88					(int) (Game.height - h * zoom) / 2,
+89					w, h, zoom);
+90			c.fullScreen = true;
+91			return c;
+92		}
+93	
+94		public Camera(int x, int y, int width, int height, float zoom) {
+95	
+96			this.x = x;
+97			this.y = y;
+98			this.width = width;
+99			this.height = height;
+100			this.zoom = zoom;
+101	
+102			screenWidth = (int) (width * zoom);
+103			screenHeight = (int) (height * zoom);
+104	
+105			scroll = new PointF();
+106	
+107			matrix = new float[16];
+108			Matrix.setIdentity(matrix);
+109		}
+110	
+111		@Override
+112		public void destroy() {
+113			target = null;
+114		}
+115	
+116		public void zoom(float value) {
+117			zoom(value,
+118					scroll.x + width / 2,
+119					scroll.y + height / 2);
+120		}
+121	
+122		public void zoom(float value, float fx, float fy) {
+123	
+124			zoom = value;
+125			width = (int) (screenWidth / zoom);
+126			height = (int) (screenHeight / zoom);
+127	
+128			focusOn(fx, fy);
+129		}
+130	
+131		public void resize(int width, int height) {
+132			this.width = width;
+133			this.height = height;
+134			screenWidth = (int) (width * zoom);
+135			screenHeight = (int) (height * zoom);
+136		}
+137	
+138		@Override
+139		public void update() {
+140			super.update();
+141	
+142			if (target != null) {
+143				focusOn(target);
+144			}
+145	
+146			if ((shakeTime -= Game.elapsed) > 0) {
+147				float damping = shakeTime / shakeDuration;
+148				shakeX = Random.Float(-shakeMagX, +shakeMagX) * damping;
+149				shakeY = Random.Float(-shakeMagY, +shakeMagY) * damping;
+150			} else {
+151				shakeX = 0;
+152				shakeY = 0;
+153			}
+154	
+155			updateMatrix();
+156		}
+157	
+158		public PointF center() {
+159			return new PointF(width / 2, height / 2);
+160		}
+161	
+162		public boolean hitTest(float x, float y) {
+163			return x >= this.x && y >= this.y && x < this.x + screenWidth && y < this.y + screenHeight;
+164		}
+165	
+166		public void focusOn(float x, float y) {
+167			scroll.set(x - width / 2, y - height / 2);
+168		}
+169	
+170		public void focusOn(PointF point) {
+171			focusOn(point.x, point.y);
+172		}
+173	
+174		public void focusOn(Visual visual) {
+175			focusOn(visual.center());
+176		}
+177	
+178		public PointF screenToCamera(int x, int y) {
+179			return new PointF(
+180					(x - this.x) / zoom + scroll.x,
+181					(y - this.y) / zoom + scroll.y);
+182		}
+183	
+184		public Point cameraToScreen(float x, float y) {
+185			return new Point(
+186					(int) ((x - scroll.x) * zoom + this.x),
+187					(int) ((y - scroll.y) * zoom + this.y));
+188		}
+189	
+190		public float screenWidth() {
+191			return width * zoom;
+192		}
+193	
+194		public float screenHeight() {
+195			return height * zoom;
+196		}
+197	
+198		protected void updateMatrix() {
+199	
+200		/*	Matrix.setIdentity( matrix );
+201		    Matrix.translate( matrix, -1, +1 );
+202			Matrix.scale( matrix, 2f / G.width, -2f / G.height );
+203			Matrix.translate( matrix, x, y );
+204			Matrix.scale( matrix, zoom, zoom );
+205			Matrix.translate( matrix, scroll.x, scroll.y );*/
+206	
+207			matrix[0] = +zoom * invW2;
+208			matrix[5] = -zoom * invH2;
+209	
+210			matrix[12] = -1 + x * invW2 - (scroll.x + shakeX) * matrix[0];
+211			matrix[13] = +1 - y * invH2 - (scroll.y + shakeY) * matrix[5];
+212	
+213		}
+214	
+215		public void shake(float magnitude, float duration) {
+216			shakeMagX = shakeMagY = magnitude;
+217			shakeTime = shakeDuration = duration;
+218		}
+219	}
+220	

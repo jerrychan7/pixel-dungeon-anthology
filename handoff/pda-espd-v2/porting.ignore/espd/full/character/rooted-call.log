@@ -1,0 +1,5 @@
+
+Callers of "rooted" (0):
+
+field com.github.epd.sprout.actors::Char::rooted (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:75
+[i] No callers found for "rooted"

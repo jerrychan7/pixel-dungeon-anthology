@@ -1,0 +1,134 @@
+
+Callers of "adjustStats" — 18 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::BlueWraith::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:52 (2):
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:77
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:93
+
+
+method com.github.epd.sprout.actors.mobs::Mimic::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:76 (2):
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:138
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:57
+
+
+method com.github.epd.sprout.actors.mobs::MonsterBox::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:71 (2):
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:57
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:142
+
+
+method com.github.epd.sprout.actors.mobs::RedWraith::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:80 (2):
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:67
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:140
+
+
+method com.github.epd.sprout.actors.mobs::Wraith::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:93 (2):
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:158
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:80
+
+
+method com.github.epd.sprout.actors.mobs.pets::BlueDragon::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:53 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::Bunny::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:31 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:66 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::GreenDragon::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:69 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::PET::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99 (3):
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:85
+
+method      earnExp
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:185
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:104
+
+
+method com.github.epd.sprout.actors.mobs.pets::RedDragon::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:56 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::Scorpion::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:40 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::ShadowDragon::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:52 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::Spider::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:43 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::SugarplumFairy::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:59 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::Velocirooster::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:33 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::VioletDragon::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:63 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+
+
+method com.github.epd.sprout.actors.mobs.pets::bee::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:44 (2):
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:41
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+

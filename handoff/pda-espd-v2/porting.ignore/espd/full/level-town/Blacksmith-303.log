@@ -1,0 +1,32 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java** — 330 lines, 33 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+303					rooms.add(new BlacksmithRoom());
+304					spawned = true;
+305					alternative = Random.Int( 2 ) == 0;
+306	
+307					given = false;
+308	
+309				}
+310				return rooms;
+311			}
+312	
+313			public static void placeItem() {
+314	
+315				int pos = Dungeon.level.randomRespawnCell();
+316				while (Dungeon.level.heaps.get(pos) != null) {
+317					pos = Dungeon.level.randomRespawnCell();
+318				}
+319	
+320				if (pos != -1) {
+321					Heap heap = Dungeon.level.drop(new Anvil(), pos);
+322					heap.type = Heap.Type.HARD_TOMB;
+323					heap.sprite.link();
+324					given = true;
+325				}
+326	
+327			}
+328		}
+329	}
+330	
+
+(lines 303–330 of 330 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

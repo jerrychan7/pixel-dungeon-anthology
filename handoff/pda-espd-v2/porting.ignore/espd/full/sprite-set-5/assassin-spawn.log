@@ -1,0 +1,27 @@
+**spawnAt** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:60
+**Signature:** `Assassin (int pos)`
+
+```java
+60		public static Assassin spawnAt(int pos) {
+61			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+62	
+63				Assassin w = new Assassin();
+64				w.pos = pos;
+65				w.state = w.HUNTING;
+66				GameScene.add(w, SPAWN_DELAY);
+67	
+68				//w.sprite.alpha(0);
+69				//w.sprite.parent.add(new AlphaTweener(w.sprite, 1, 0.5f));
+70	
+71				return w;
+72	
+73			} else {
+74				return null;
+75			}
+76		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** findChar (app/src/main/java/com/github/epd/sprout/actors/Actor.java:285), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:615), Assassin (app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:19), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93), SPAWN_DELAY (app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:21)
+**Called by ←** jump (app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:127)

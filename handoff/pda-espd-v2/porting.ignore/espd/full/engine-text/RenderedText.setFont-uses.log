@@ -1,0 +1,10 @@
+
+Callers of "RenderedText.setFont" (2):
+
+method com.watabou.noosa::RenderedText::setFont (java) — app/src/main/java/com/watabou/noosa/RenderedText.java:218
+method      onCreate
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:74, 76
+
+method      classicFont
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:250, 252
+

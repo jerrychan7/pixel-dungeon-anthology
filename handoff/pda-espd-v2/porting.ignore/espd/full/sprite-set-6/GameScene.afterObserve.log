@@ -1,0 +1,18 @@
+**afterObserve** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:692
+**Signature:** `void ()`
+
+```java
+692		public static void afterObserve() {
+693			if (scene != null) {
+694				for (Mob mob : Dungeon.level.mobs) {
+695					if (mob.sprite != null)
+696						mob.sprite.visible = Dungeon.visible[mob.pos];
+697				}
+698			}
+699		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90)
+**Called by ←** observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1293)

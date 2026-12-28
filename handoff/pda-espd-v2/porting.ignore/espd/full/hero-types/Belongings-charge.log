@@ -1,0 +1,19 @@
+
+Callers of "charge" (5):
+
+method com.github.epd.sprout.actors.hero::Belongings::charge (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:217
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:167
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:86
+
+method      uncommonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:211
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:24
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:64
+

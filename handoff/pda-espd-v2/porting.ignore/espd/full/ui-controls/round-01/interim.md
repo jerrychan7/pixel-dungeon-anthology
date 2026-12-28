@@ -1,0 +1,3 @@
+review-controls-01 初审中期，05:25:14，范围 targets.txt，快照 19e6ecf03184b7b27b711e2c40eeae72f7f62b4b0dbb9105a0932fcbbe0c8c13。以下原文，尚未审结：
+
+tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79 / task-176 / task-242，已认领。初步必改：稿 L66、85 缩放值变化时 ShatteredPixelDungeon.java:111–114 写偏好即请求标题页，WndSettings.java:97–106 随后清日志、尝试保存、捕获 Exception 再请求一次，Game.java:244–247,259–274 两次登记通常合并成一次切场景。稿 L54、82–85：提示移除不是触区注销，GameScene.java:554–572 → Gizmo.java:69–74,32–35 → Group.java:55–67,144–154、Toast.java:64–68 只 kill 子树且仅 destroy 文字，SimpleButton.java:23–41 的图片触区仍注册，Gizmo.java:43–67、TouchArea.java:35–61,94–98 不查 exists/alive 且仍有 UI 相机，旧位置仍可能吞点击并 cancel。直到 PixelScene.java:125–129 清所有触控；需给移植约束和回归例。继续核其余调用。

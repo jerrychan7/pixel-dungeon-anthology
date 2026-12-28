@@ -1,0 +1,61 @@
+**app/src/main/java/com/github/epd/sprout/plants/Starflower.java** — 59 lines, 7 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	
+2	package com.github.epd.sprout.plants;
+3	
+4	
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Strength;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.items.potions.PotionOfExperience;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.watabou.utils.Random;
+13	
+14	public class Starflower extends Plant {
+15	
+16		private static final String TXT_DESC = Messages.get(Starflower.class, "desc");
+17	
+18		{
+19			image = 11;
+20			plantName = Messages.get(Starflower.class, "name");
+21		}
+22	
+23		@Override
+24		public void activate(Char ch) {
+25			if (ch == null) {
+26				super.activate(ch);
+27			}
+28			if (ch instanceof Hero) {
+29				Buff.affect(ch, Strength.class);
+30			}
+31			if (Random.Int(3) == 0) {
+32				super.activate(ch);
+33			}
+34		}
+35	
+36		@Override
+37		public String desc() {
+38			return TXT_DESC;
+39		}
+40	
+41		public static class Seed extends Plant.Seed {
+42	
+43			{
+44				plantName = Messages.get(Starflower.class, "name");
+45	
+46				name = Messages.get(this, "name");
+47				image = ItemSpriteSheet.SEED_STARFLOWER;
+48	
+49				plantClass = Starflower.class;
+50				alchemyClass = PotionOfExperience.class;
+51			}
+52	
+53			@Override
+54			public String desc() {
+55				return Messages.get(Plant.class, "seeddesc", plantName);
+56			}
+57		}
+58	}
+59	

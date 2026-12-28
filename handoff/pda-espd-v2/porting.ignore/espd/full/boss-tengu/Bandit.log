@@ -1,0 +1,54 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java** — 52 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Blindness;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Cripple;
+8	import com.github.epd.sprout.actors.buffs.Poison;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.items.Item;
+11	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.BanditSprite;
+14	import com.watabou.utils.Random;
+15	
+16	public class Bandit extends Thief {
+17	
+18		public Item item;
+19	
+20		{
+21			name = Messages.get(this, "name");
+22			spriteClass = BanditSprite.class;
+23		}
+24	
+25		@Override
+26		protected boolean steal(Hero hero) {
+27			if (super.steal(hero)) {
+28	
+29				Buff.prolong(hero, Blindness.class, Random.Int(5, 12));
+30				Buff.affect(hero, Poison.class).set(
+31						Random.Int(5, 7) * Poison.durationFactor(enemy));
+32				Buff.prolong(hero, Cripple.class, Cripple.DURATION);
+33				Dungeon.observe();
+34	
+35				return true;
+36			} else {
+37				return false;
+38			}
+39		}
+40	
+41		@Override
+42		public void die(Object cause) {
+43			super.die(cause);
+44	
+45			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.1f){
+46				Dungeon.limitedDrops.armband.drop();
+47				Item.autocollect(new MasterThievesArmband().identify(), pos);
+48			}
+49	
+50		}
+51	}
+52	

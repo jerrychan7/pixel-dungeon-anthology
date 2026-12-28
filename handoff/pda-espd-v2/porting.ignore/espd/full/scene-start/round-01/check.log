@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/scene-start/round-01/scene-start.md sha256=94f21aa650167011fccb64fee2084b71f202425d400e5e450eab33ac7d9f7474
+porting.ignore/espd/full/scene-start/targets.txt sha256=a2e5730713fc5b591fe2625e5abe262391eabcb47342d856922aff2e5729024a
+
+检查了 1 份文档、0 份源码，共 198 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java show=48 coverage=48 一致=true 已指到=48 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/StartScene.java show=50 coverage=50 一致=true 已指到=50 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=4

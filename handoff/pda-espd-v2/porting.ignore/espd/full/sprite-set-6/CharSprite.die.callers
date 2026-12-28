@@ -1,0 +1,6 @@
+
+Callers of "CharSprite.die" (38):
+
+field com.github.epd.sprout.sprites::CharSprite::die (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:53
+method      act
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:127

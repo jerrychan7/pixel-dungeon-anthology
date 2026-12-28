@@ -1,0 +1,41 @@
+**2 definitions named "PinningFist"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**PinningFist** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:559
+
+**Members (13):**
+
+- PinningFist (method):573 — `()`
+- die (method):578 — `void (Object cause)`
+- attackSkill (method):584 — `int (Char target)`
+- damageRoll (method):589 — `int ()`
+- dr (method):594 — `int ()`
+- canAttack (method):599 — `boolean (Char enemy)`
+- getCloser (method):604 — `boolean (int target)`
+- attack (method):613 — `boolean (Char enemy)`
+- description (method):649 — `String ()`
+- RESISTANCES (constant):655 — `HashSet<Class<?>> RESISTANCES`
+- resistances (method):663 — `HashSet<Class<?>> ()`
+- IMMUNITIES (constant):668 — `HashSet<Class<?>> IMMUNITIES`
+- immunities (method):679 — `HashSet<Class<?>> ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82)
+**Called by ←** spawnFists (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:78)
+
+---
+
+**PinningFist** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:573
+**Signature:** `()`
+
+```java
+573			public PinningFist() {
+574				super();
+575				fistsCount++;
+576			}
+```

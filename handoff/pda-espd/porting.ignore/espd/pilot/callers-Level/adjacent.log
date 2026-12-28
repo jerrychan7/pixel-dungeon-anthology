@@ -1,0 +1,193 @@
+
+Callers of "adjacent" (63):
+
+method com.github.epd.sprout.levels::Level::adjacent (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1440
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:111
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:45
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:615
+
+method      actUnlock
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:874
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:27
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:71
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:40
+
+method      actCollect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:713
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:92
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:28
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:64
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:68
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:107
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:160
+
+method      actOpenChest
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:815
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:107
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:99
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:110
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java:39
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:61
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:118
+
+method      checkNearbyHero
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:240
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:195
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:58
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:73
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:102
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:28
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:134
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:506
+
+method      actInteract
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:626
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:72
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:626
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:386
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:122
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:310, 322, 329, 335, 348
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:25
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:299
+
+method      actInteractPet
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:650
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:616
+
+method      checkEnemies
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:89
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:29
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:108
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:92
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:115
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:79
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:452
+
+method      findStep
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1327
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:133
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:130
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:94
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1162
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:113
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:103
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:46
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:125
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:98
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:163
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:127
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1360, 1382
+
+method      actBuy
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:672
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:61
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:485
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:101
+

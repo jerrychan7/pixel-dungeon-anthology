@@ -1,0 +1,35 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahDeath.java** — 33 lines, 5 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/items/bags/KeyRing.java, app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahLife.java, app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahTranscend.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.quest;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	
+8	public class SanChikarahDeath extends Item {
+9	
+10		{
+11			name = Messages.get(this, "name");
+12			image = ItemSpriteSheet.SANCHIKARAH;
+13	
+14			stackable = false;
+15			unique = true;
+16		}
+17	
+18		@Override
+19		public boolean isUpgradable() {
+20			return false;
+21		}
+22	
+23		@Override
+24		public boolean isIdentified() {
+25			return true;
+26		}
+27	
+28		@Override
+29		public String info() {
+30			return Messages.get(this, "desc");
+31		}
+32	}
+33	

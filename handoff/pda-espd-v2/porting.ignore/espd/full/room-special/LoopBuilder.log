@@ -1,0 +1,140 @@
+**app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java** — 138 lines, 9 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java, app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java
+
+1	package com.github.epd.sprout.levels.builders;
+2	
+3	import com.github.epd.sprout.levels.rooms.Room;
+4	import com.github.epd.sprout.levels.rooms.connection.ConnectionRoom;
+5	import com.watabou.utils.Random;
+6	
+7	import java.util.ArrayList;
+8	
+9	//A builder with one core loop as its primary element
+10	public class LoopBuilder extends RegularBuilder {
+11	
+12		//These methods allow for the adjusting of the shape of the loop
+13		//by default the loop is a perfect circle, but it can be adjusted
+14	
+15		//increasing the exponent will increase the the curvature, making the loop more oval shaped.
+16		private int curveExponent = 0;
+17	
+18		//This is a percentage (range 0-1) of the intensity of the curve function
+19		// 0 makes for a perfect linear curve (circle)
+20		// 1 means the curve is completely determined by the curve exponent
+21		private float curveIntensity = 1;
+22	
+23		//Adjusts the starting point along the loop.
+24		// a common example, setting to 0.25 will make for a short fat oval instead of a long one.
+25		private float curveOffset = 0;
+26	
+27		public LoopBuilder setLoopShape(int exponent, float intensity, float offset){
+28			this.curveExponent = Math.abs(exponent);
+29			curveIntensity = intensity % 1f;
+30			curveOffset = offset % 0.5f;
+31			return this;
+32		}
+33	
+34		private float targetAngle( float percentAlong ){
+35			percentAlong += curveOffset;
+36			return 360f * (float)(
+37					curveIntensity * curveEquation(percentAlong)
+38							+ (1-curveIntensity)*(percentAlong)
+39							- curveOffset);
+40		}
+41	
+42		private double curveEquation( double x ){
+43			return Math.pow(4, 2*curveExponent)
+44					*(Math.pow((x % 0.5f )-0.25, 2*curveExponent + 1))
+45					+ 0.25 + 0.5*Math.floor(2*x);
+46		}
+47	
+48		@Override
+49		public ArrayList<Room> build(ArrayList<Room> rooms) {
+50	
+51			setupRooms(rooms);
+52	
+53			if (entrance == null){
+54				return null;
+55			}
+56	
+57			entrance.setSize();
+58			entrance.setPos(0, 0);
+59	
+60			float startAngle = Random.Float(0, 360);
+61	
+62			ArrayList<Room> loop = new ArrayList<>();
+63			int roomsOnLoop = (int)(multiConnections.size()*pathLength) + Random.chances(pathLenJitterChances);
+64			roomsOnLoop = Math.min(roomsOnLoop, multiConnections.size());
+65			roomsOnLoop++;
+66	
+67			for (int i = 0; i < roomsOnLoop; i++){
+68				if (i == 0)
+69					loop.add(entrance);
+70				else
+71					loop.add(multiConnections.remove(0));
+72	
+73				int tunnels = Random.chances(pathTunnelChances);
+74				for (int j = 0; j < tunnels; j++){
+75					loop.add(ConnectionRoom.createRoom());
+76				}
+77			}
+78	
+79			if (exit != null) loop.add((loop.size()+1)/2, exit);
+80	
+81			Room prev = entrance;
+82			float targetAngle;
+83			for (int i = 1; i < loop.size(); i++){
+84				Room r = loop.get(i);
+85				targetAngle = startAngle + targetAngle( i / (float)loop.size());
+86				if (placeRoom(rooms, prev, r, targetAngle) != -1) {
+87					prev = r;
+88					if (!rooms.contains(prev))
+89						rooms.add(prev);
+90				} else {
+91					return null;
+92				}
+93			}
+94	
+95			while (!prev.connect(entrance)){
+96	
+97				ConnectionRoom c = ConnectionRoom.createRoom();
+98				if (placeRoom(loop, prev, c, angleBetweenRooms(prev, entrance)) == -1){
+99					return null;
+100				}
+101				loop.add(c);
+102				rooms.add(c);
+103				prev = c;
+104			}
+105	
+106			if (shop != null) {
+107				float angle;
+108				int tries = 10;
+109				do {
+110					angle = placeRoom(loop, entrance, shop, Random.Float(360f));
+111					tries--;
+112				} while (angle == -1 && tries >= 0);
+113				if (angle == -1) return null;
+114			}
+115	
+116			ArrayList<Room> branchable = new ArrayList<>(loop);
+117	
+118			ArrayList<Room> roomsToBranch = new ArrayList<>();
+119			roomsToBranch.addAll(multiConnections);
+120			roomsToBranch.addAll(singleConnections);
+121			weightRooms(branchable);
+122			createBranches(rooms, branchable, roomsToBranch, branchTunnelChances);
+123	
+124			findNeighbours(rooms);
+125	
+126			for (Room r : rooms){
+127				for (Room n : r.neigbours){
+128					if (!n.connected.containsKey(r)
+129							&& Random.Float() < extraConnectionChance){
+130						r.connect(n);
+131					}
+132				}
+133			}
+134	
+135			return rooms;
+136		}
+137	}
+138	

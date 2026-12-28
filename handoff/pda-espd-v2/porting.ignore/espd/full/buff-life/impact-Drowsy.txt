@@ -1,0 +1,39 @@
+
+Impact of changing "Drowsy" — 17 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Drowsy (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java:9
+app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java
+  class       Drowsy:9
+  method      act:27
+  method      toString:35
+  method      icon:11
+  method      desc:40
+  method      attachTo:16
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+  method      act:39
+  method      icon:45
+  method      desc:49
+  method      attachTo:23
+
+app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java
+  namespace   com.github.epd.sprout.items.bombs:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+  namespace   com.github.epd.sprout.actors.hero:2
+

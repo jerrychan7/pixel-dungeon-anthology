@@ -1,0 +1,166 @@
+{
+  "symbol": "length",
+  "targets": [
+    {
+      "name": "length",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 103,
+      "id": "method:8881251a7cc7e9836b92bb9bf77b6c67",
+      "qualifiedName": "com.watabou.utils::PointF::length",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "length",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 103,
+        "id": "method:8881251a7cc7e9836b92bb9bf77b6c67",
+        "qualifiedName": "com.watabou.utils::PointF::length",
+        "language": "java"
+      },
+      "roots": [
+        "method:8881251a7cc7e9836b92bb9bf77b6c67"
+      ],
+      "callers": [
+        {
+          "id": "method:42ce7505f6b2ab4607c8c4c639f3f98d",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            47
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:83d8bda8591283f2c97ff6539c040901",
+          "name": "normalize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+          "startLine": 92,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            64
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:42ce7505f6b2ab4607c8c4c639f3f98d",
+          "target": "method:8881251a7cc7e9836b92bb9bf77b6c67",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "d.length"
+          },
+          "line": 47,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:83d8bda8591283f2c97ff6539c040901",
+          "target": "method:8881251a7cc7e9836b92bb9bf77b6c67",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "length"
+          },
+          "line": 93,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "target": "method:8881251a7cc7e9836b92bb9bf77b6c67",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "d.length"
+          },
+          "line": 64,
+          "column": 50,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        47
+      ],
+      "recursive": false
+    },
+    {
+      "name": "normalize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 92,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        64
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 5000,
+  "truncated": false
+}

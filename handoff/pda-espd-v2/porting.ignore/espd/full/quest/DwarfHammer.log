@@ -1,0 +1,111 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java** — 109 lines, 12 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.quest;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.levels.Terrain;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.scenes.GameScene;
+10	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+11	import com.github.epd.sprout.utils.GLog;
+12	
+13	import java.util.ArrayList;
+14	
+15	public class DwarfHammer extends Item {
+16	
+17		private static final String TXT_PREVENTING = Messages.get(DwarfHammer.class, "prevent");
+18		private static final String TXT_UNSEAL = Messages.get(DwarfHammer.class, "unseal");
+19	
+20		public static final float TIME_TO_USE = 1;
+21	
+22		public static final String AC_BREAK = Messages.get(DwarfHammer.class, "ac");
+23	
+24		{
+25			name = Messages.get(this, "name");
+26			image = ItemSpriteSheet.DWARFHAMMER;
+27			unique = true;
+28	
+29		}
+30	
+31	
+32		@Override
+33		public ArrayList<String> actions(Hero hero) {
+34			ArrayList<String> actions = super.actions(hero);
+35			actions.add(AC_BREAK);
+36	
+37			return actions;
+38		}
+39	
+40		@Override
+41		public void execute(Hero hero, String action) {
+42	
+43			if (action == AC_BREAK) {
+44	
+45				if (Dungeon.bossLevel()) {
+46					hero.spend(DwarfHammer.TIME_TO_USE);
+47					GLog.w(TXT_PREVENTING);
+48					return;
+49				}
+50	
+51				if (!Dungeon.visible[Dungeon.level.exit]) {
+52					hero.spend(DwarfHammer.TIME_TO_USE);
+53					GLog.w(TXT_PREVENTING);
+54					return;
+55				}
+56	
+57	
+58			}
+59	
+60			if (action == AC_BREAK) {
+61	
+62				if (hero.pos != Dungeon.level.exit && (Dungeon.depth == 22 || Dungeon.depth == 23)) {
+63	
+64					if (!(Dungeon.level.map[Dungeon.level.exit] == Terrain.EXIT)) {
+65						GLog.w(TXT_UNSEAL);
+66						detach(Dungeon.hero.belongings.backpack);
+67					}
+68	
+69					Dungeon.level.sealedlevel = false;
+70	
+71					Dungeon.level.map[Dungeon.level.exit] = Terrain.EMPTY;
+72					GameScene.updateMap(Dungeon.level.exit);
+73					Dungeon.observe();
+74	
+75					Dungeon.level.map[Dungeon.level.exit] = Terrain.EXIT;
+76					GameScene.updateMap(Dungeon.level.exit);
+77					Dungeon.observe();
+78	
+79				}
+80	
+81			} else {
+82				GLog.w(TXT_PREVENTING);
+83				super.execute(hero, action);
+84			}
+85		}
+86	
+87		@Override
+88		public int price() {
+89			return 10 * quantity;
+90		}
+91	
+92		@Override
+93		public boolean isUpgradable() {
+94			return false;
+95		}
+96	
+97		@Override
+98		public boolean isIdentified() {
+99			return true;
+100		}
+101	
+102	
+103		@Override
+104		public String info() {
+105			return Messages.get(this, "desc");
+106		}
+107	
+108	}
+109	

@@ -1,0 +1,5248 @@
+{
+  "symbol": "Bundle.getInt",
+  "targets": [
+    {
+      "name": "getInt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 69,
+      "id": "method:7467165c85f2c01ad3b323f130f180d0",
+      "qualifiedName": "com.watabou.utils::Bundle::getInt",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getInt",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 69,
+        "id": "method:7467165c85f2c01ad3b323f130f180d0",
+        "qualifiedName": "com.watabou.utils::Bundle::getInt",
+        "language": "java"
+      },
+      "roots": [
+        "method:7467165c85f2c01ad3b323f130f180d0"
+      ],
+      "callers": [
+        {
+          "id": "method:01004459bc89440c8a7f64d2dc202da5",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+          "startLine": 66,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0237c53278a749fbb3e193f0c27f1a04",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java",
+          "startLine": 60,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            63
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:087742357b858c6597f5c28bdea33bc7",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+          "startLine": 68,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0941eb4f4823409efb0df94b4cc85476",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java",
+          "startLine": 166,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            169,
+            170,
+            171
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0e9b8d1acf8339b2ae6143faa2531034",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+          "startLine": 487,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            489,
+            493,
+            509
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:128883ce55919b6824dba19689fd594b",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 74,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:14e4d674589180783259fbd5ad534206",
+          "name": "restoreRoomsFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java",
+          "startLine": 123,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            133,
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:16d46e9d779e30cec56e4303b0be47c2",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+          "startLine": 190,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            193,
+            194
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:18f7adf6c37d61a4f96dec3d2ef9b099",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java",
+          "startLine": 67,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            70,
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1d6df5f4ab66023950a2243c6f4f041d",
+          "name": "restoreNextID",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 139,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            140
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1d7404b1a40f52cdf337ca02748f4ff1",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+          "startLine": 62,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            65
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2549ef18edc59456e2c412c3b0c507bd",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+          "startLine": 92,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:280e8b632d9a6e26a43b2a0deb357ba3",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+          "startLine": 222,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            225,
+            226
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:29171fc42afa06559c3ee01d91becb1b",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+          "startLine": 159,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            163
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2cb7963408ec9558c18830701eaf98a1",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+          "startLine": 162,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            173
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:327144c01776e482afee6fc8e234c3ca",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java",
+          "startLine": 23,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:328cd7defdb19b44d45d0efc50ab5c19",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+          "startLine": 67,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            70
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:338462d21926b49b4e41283ad1ce8bb1",
+          "name": "preview",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 276,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            277
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3396dd1204fe8043c918b8d999d27bea",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 66,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:36afc452199b1b811281ae5790498ee4",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/keys/Key.java",
+          "startLine": 31,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3af4f441fecd3bd524378fb83e859803",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Sungrass.java",
+          "startLine": 148,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            151,
+            152,
+            153,
+            154
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3bf0b4f8d94ef722a360d7b7884bd912",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/TownLevel.java",
+          "startLine": 84,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:42893b0d380dc5f2812e09886203c04a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 64,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            72,
+            80
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:42a31b07714a7c85e0e8fdcb5ab2d528",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:437c1f02d9e70dd47ca3c67770e2e410",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java",
+          "startLine": 58,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:47f44fd8ab1568aeb647e5cb63a8621e",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java",
+          "startLine": 27,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:49f5235f3681907445b351912c592c82",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+          "startLine": 92,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:51e3fe1128383044f2d1233e2cb7c284",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java",
+          "startLine": 63,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:54d5f012d3c88918d6e53137c83682ec",
+          "name": "restore",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ItemStatusHandler.java",
+          "startLine": 74,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            92
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:558546d513c373c1813464f1789f48c2",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java",
+          "startLine": 136,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            139
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5a6319eadbf3315a488d21f91d044efe",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+          "startLine": 71,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5f19324ef0e286455a05d6bdb6fffe13",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java",
+          "startLine": 51,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:667a032042471615d1a5ca75b5e831f6",
+          "name": "preview",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1235,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1236,
+            1237,
+            1239
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "name": "loadGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1053,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1058,
+            1067,
+            1069,
+            1093,
+            1094,
+            1095,
+            1132,
+            1133,
+            1135,
+            1136,
+            1137
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:689641ba9a76bb32e0f4d93c2036c929",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+          "startLine": 91,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            102
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6ecd9d111d7eb9f62d7c6f65a2a3f651",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+          "startLine": 128,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            131,
+            132
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6f97ef915ecb759df083ef33e3ff180a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java",
+          "startLine": 21,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:72cdf85542e0fc41b0e996d1a224835f",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Journal.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            51
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:73b4ddce4851461881f3c878b820a52e",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 177,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            182,
+            185,
+            207,
+            218,
+            231
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:77934cbb468ffdac7489a2e90ee38327",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java",
+          "startLine": 311,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            314
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7a309bcbfdf5552152e2413c36608055",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+          "startLine": 804,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            807
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7f6481c2d7e714e2b5d4df281a9faa83",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Plant.java",
+          "startLine": 93,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            95
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:86752ad0a519d41957ede6c30df95d4a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:929fb4f82356d969e4e224c1e5a2b783",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java",
+          "startLine": 20,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9368f0b6b03c66df3ce765530a5fade8",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java",
+          "startLine": 20,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:947b30e075d880696a58e46101069601",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java",
+          "startLine": 120,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9821aba7253f16baf4bd1c377778cbdc",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+          "startLine": 125,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            133
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9dcec4dfc4efb958218e7587100df928",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 107,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112,
+            113,
+            114,
+            115
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a263c0659df97973d18be99886b148da",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java",
+          "startLine": 52,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a5f1285b7694db0760f9498440a660fa",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+          "startLine": 78,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            81,
+            82
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ab88a77120d55eccb01fdf0654bc585f",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java",
+          "startLine": 235,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            238,
+            239,
+            240
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ae8d70b885b4f4b82bf6be76afc73c68",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+          "startLine": 163,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            174
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b02d6e8794d51dc6a75d86edac14a10b",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java",
+          "startLine": 77,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            80
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b36a9d49e42beccdb2879205a88bdfa0",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+          "startLine": 72,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            75
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b45ffe685d92f5276b1821eb8a5c5478",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Gold.java",
+          "startLine": 100,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b8321bd3801dd49c465d4b278c3e7b45",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java",
+          "startLine": 27,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ba4c8134cceafd49867bf5308312b3d9",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java",
+          "startLine": 205,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            208,
+            209,
+            211
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:be428e8b6b4bbd3bea005c811a92b2b7",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java",
+          "startLine": 185,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            192
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c0962c37db493eb5bcf9974d0ce06550",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+          "startLine": 512,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            515
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c8d5acd8e06f538db388950e8acfa514",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/Ring.java",
+          "startLine": 242,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            245
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c989f08bb078efff2dbab5bc5b32ca75",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 165,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            168
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ca85bc4881d7cf07124c47aba62fa7ff",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+          "startLine": 78,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ca8d2e7d94376cdb1274eaf60d12bfaf",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+          "startLine": 67,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            70
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cbcba8a0e5090ab9a0f3f6b00876aa37",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+          "startLine": 161,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            172
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cc3839c0579fef121a7d114f1ded2854",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+          "startLine": 92,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cd31697f2850faa1c9b3345846fada9a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 68,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cd63740366d18850d2346adecbc69f8b",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java",
+          "startLine": 49,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            52,
+            53,
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cec8d7b82f4520de505afb5b873ac00f",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+          "startLine": 215,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            218,
+            219
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cf1a7729753c653334df879473524bf4",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 248,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            255,
+            256,
+            258,
+            261,
+            262,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cfb1e264dae984a7c0ba81bb66d3223a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+          "startLine": 84,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:da08c5677e6ffb0311e0b322d63ec6c5",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 303,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            305,
+            306,
+            307,
+            308
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:da6d7a02a445d291d069e853e4acc588",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java",
+          "startLine": 96,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            99
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dac252d33060f6dfd6ec240b788ce4ff",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 267,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            270,
+            271,
+            272
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:df710ba83f076f689d5cde5016a238b2",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Statistics.java",
+          "startLine": 92,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            93,
+            94,
+            95,
+            96,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            105,
+            107,
+            108
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e1ceb582cfca3291dbbe0645687010f4",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+          "startLine": 62,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            65
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e370792671fa99f0caa300cfcaaaab83",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+          "startLine": 339,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            342,
+            345,
+            346
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6201ca2c9376381588f721f22db206c",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+          "startLine": 271,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            277,
+            281
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6b0d25c8abbd81e1283b430756378e7",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e8ccb3c783b31e5601e411b45633232f",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java",
+          "startLine": 49,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            52,
+            53,
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e932eebb4a9d0e37658f57b7ec315d22",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java",
+          "startLine": 47,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            50,
+            51,
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ea9c58e7cc9dd50f06c0f10f725a6830",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60,
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:eb9fe9d3a119c8132b88ffef0f4dac2a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 63,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ed8232d5bb6972e010318b036b7ad643",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java",
+          "startLine": 76,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            79
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f25958bf3781063d69978228a8dc9797",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+          "startLine": 87,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            90,
+            91
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f6d048a696188386a5e08626fece7050",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/DewVial.java",
+          "startLine": 100,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f722ba064838ad33e8478b063cbc06ff",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java",
+          "startLine": 237,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            242
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fa2d621479daa9ddbfafd20880ff5aec",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 122,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            142
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:faef1e4ceda73d747f54dab8bf1c450a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fbf17d8363f45eaca8fca320ee0c5af9",
+          "name": "load",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 118,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            134,
+            136,
+            141
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 390,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            394,
+            407,
+            408,
+            409,
+            419
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:01004459bc89440c8a7f64d2dc202da5",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 69,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:0237c53278a749fbb3e193f0c27f1a04",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 63,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:087742357b858c6597f5c28bdea33bc7",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 71,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:0941eb4f4823409efb0df94b4cc85476",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 169,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:0941eb4f4823409efb0df94b4cc85476",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 170,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:0941eb4f4823409efb0df94b4cc85476",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 171,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:0e9b8d1acf8339b2ae6143faa2531034",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 489,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:0e9b8d1acf8339b2ae6143faa2531034",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 493,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:0e9b8d1acf8339b2ae6143faa2531034",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 509,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 77,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 78,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 79,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 80,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 81,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 82,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:14e4d674589180783259fbd5ad534206",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 133,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:14e4d674589180783259fbd5ad534206",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 134,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:16d46e9d779e30cec56e4303b0be47c2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 193,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:16d46e9d779e30cec56e4303b0be47c2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 194,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:18f7adf6c37d61a4f96dec3d2ef9b099",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 70,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:18f7adf6c37d61a4f96dec3d2ef9b099",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 71,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:1d6df5f4ab66023950a2243c6f4f041d",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 140,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:1d7404b1a40f52cdf337ca02748f4ff1",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 65,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:2549ef18edc59456e2c412c3b0c507bd",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 103,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:280e8b632d9a6e26a43b2a0deb357ba3",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 225,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:280e8b632d9a6e26a43b2a0deb357ba3",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 226,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:29171fc42afa06559c3ee01d91becb1b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 163,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:2cb7963408ec9558c18830701eaf98a1",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 173,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:327144c01776e482afee6fc8e234c3ca",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 26,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:328cd7defdb19b44d45d0efc50ab5c19",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 70,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:338462d21926b49b4e41283ad1ce8bb1",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 277,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:3396dd1204fe8043c918b8d999d27bea",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 69,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:36afc452199b1b811281ae5790498ee4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 34,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:3af4f441fecd3bd524378fb83e859803",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 151,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:3af4f441fecd3bd524378fb83e859803",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 152,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:3af4f441fecd3bd524378fb83e859803",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 153,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:3af4f441fecd3bd524378fb83e859803",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 154,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:3bf0b4f8d94ef722a360d7b7884bd912",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 87,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:42893b0d380dc5f2812e09886203c04a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 72,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:42893b0d380dc5f2812e09886203c04a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 80,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:42a31b07714a7c85e0e8fdcb5ab2d528",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 27,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:437c1f02d9e70dd47ca3c67770e2e410",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 61,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:47f44fd8ab1568aeb647e5cb63a8621e",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 30,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:49f5235f3681907445b351912c592c82",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 103,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:51e3fe1128383044f2d1233e2cb7c284",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 66,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:54d5f012d3c88918d6e53137c83682ec",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 92,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:558546d513c373c1813464f1789f48c2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 139,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:5a6319eadbf3315a488d21f91d044efe",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 74,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:5a6319eadbf3315a488d21f91d044efe",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 75,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:5a6319eadbf3315a488d21f91d044efe",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 76,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:5a6319eadbf3315a488d21f91d044efe",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 77,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:5a6319eadbf3315a488d21f91d044efe",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 78,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:5a6319eadbf3315a488d21f91d044efe",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 79,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:5a6319eadbf3315a488d21f91d044efe",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 80,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:5f19324ef0e286455a05d6bdb6fffe13",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 57,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:667a032042471615d1a5ca75b5e831f6",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1236,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:667a032042471615d1a5ca75b5e831f6",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1237,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:667a032042471615d1a5ca75b5e831f6",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1239,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1058,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1067,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1069,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1093,
+          "column": 41,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1094,
+          "column": 40,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1095,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1132,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1133,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1135,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1136,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 1137,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:689641ba9a76bb32e0f4d93c2036c929",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 102,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:6ecd9d111d7eb9f62d7c6f65a2a3f651",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 131,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:6ecd9d111d7eb9f62d7c6f65a2a3f651",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 132,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:6f97ef915ecb759df083ef33e3ff180a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 24,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:72cdf85542e0fc41b0e996d1a224835f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 51,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:73b4ddce4851461881f3c878b820a52e",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 182,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:73b4ddce4851461881f3c878b820a52e",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 185,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:73b4ddce4851461881f3c878b820a52e",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 207,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:73b4ddce4851461881f3c878b820a52e",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 218,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:73b4ddce4851461881f3c878b820a52e",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 231,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:77934cbb468ffdac7489a2e90ee38327",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 314,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:7a309bcbfdf5552152e2413c36608055",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 807,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:7f6481c2d7e714e2b5d4df281a9faa83",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 95,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:86752ad0a519d41957ede6c30df95d4a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 25,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:929fb4f82356d969e4e224c1e5a2b783",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 23,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:9368f0b6b03c66df3ce765530a5fade8",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 23,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:947b30e075d880696a58e46101069601",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 123,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:9821aba7253f16baf4bd1c377778cbdc",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 133,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:9dcec4dfc4efb958218e7587100df928",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 112,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:9dcec4dfc4efb958218e7587100df928",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 113,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:9dcec4dfc4efb958218e7587100df928",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 114,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:9dcec4dfc4efb958218e7587100df928",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 115,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:a263c0659df97973d18be99886b148da",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 57,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:a5f1285b7694db0760f9498440a660fa",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 81,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:a5f1285b7694db0760f9498440a660fa",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 82,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:ab88a77120d55eccb01fdf0654bc585f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 238,
+          "column": 38,
+          "provenance": null
+        },
+        {
+          "source": "method:ab88a77120d55eccb01fdf0654bc585f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 239,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:ab88a77120d55eccb01fdf0654bc585f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 240,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:ae8d70b885b4f4b82bf6be76afc73c68",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 174,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:b02d6e8794d51dc6a75d86edac14a10b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 80,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:b36a9d49e42beccdb2879205a88bdfa0",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 75,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:b45ffe685d92f5276b1821eb8a5c5478",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 103,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:b8321bd3801dd49c465d4b278c3e7b45",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 30,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:ba4c8134cceafd49867bf5308312b3d9",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 208,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:ba4c8134cceafd49867bf5308312b3d9",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 209,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:ba4c8134cceafd49867bf5308312b3d9",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 211,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:be428e8b6b4bbd3bea005c811a92b2b7",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 192,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:c0962c37db493eb5bcf9974d0ce06550",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 515,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:c8d5acd8e06f538db388950e8acfa514",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 245,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:c989f08bb078efff2dbab5bc5b32ca75",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 168,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:ca85bc4881d7cf07124c47aba62fa7ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 81,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:ca85bc4881d7cf07124c47aba62fa7ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 82,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:ca85bc4881d7cf07124c47aba62fa7ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 83,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:ca85bc4881d7cf07124c47aba62fa7ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 84,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:ca85bc4881d7cf07124c47aba62fa7ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 85,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:ca85bc4881d7cf07124c47aba62fa7ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 86,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:ca85bc4881d7cf07124c47aba62fa7ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 87,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:ca8d2e7d94376cdb1274eaf60d12bfaf",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 70,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:cbcba8a0e5090ab9a0f3f6b00876aa37",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 172,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:cc3839c0579fef121a7d114f1ded2854",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 103,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:cd31697f2850faa1c9b3345846fada9a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 71,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:cd63740366d18850d2346adecbc69f8b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 52,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:cd63740366d18850d2346adecbc69f8b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 53,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:cd63740366d18850d2346adecbc69f8b",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 54,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:cec8d7b82f4520de505afb5b873ac00f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 218,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:cec8d7b82f4520de505afb5b873ac00f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 219,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 255,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 256,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 258,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 261,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 262,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 265,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 266,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 267,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 268,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 269,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 270,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:cf1a7729753c653334df879473524bf4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 271,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:cfb1e264dae984a7c0ba81bb66d3223a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 87,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:cfb1e264dae984a7c0ba81bb66d3223a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 88,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:cfb1e264dae984a7c0ba81bb66d3223a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 89,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:cfb1e264dae984a7c0ba81bb66d3223a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 90,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:cfb1e264dae984a7c0ba81bb66d3223a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 91,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:cfb1e264dae984a7c0ba81bb66d3223a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 92,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:cfb1e264dae984a7c0ba81bb66d3223a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 93,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:da08c5677e6ffb0311e0b322d63ec6c5",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 305,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:da08c5677e6ffb0311e0b322d63ec6c5",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 306,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:da08c5677e6ffb0311e0b322d63ec6c5",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 307,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:da08c5677e6ffb0311e0b322d63ec6c5",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 308,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:da6d7a02a445d291d069e853e4acc588",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 99,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:dac252d33060f6dfd6ec240b788ce4ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 270,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:dac252d33060f6dfd6ec240b788ce4ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 271,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:dac252d33060f6dfd6ec240b788ce4ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 272,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 93,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 94,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 95,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 96,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 98,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 99,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 100,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 101,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 102,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 103,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 105,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 107,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:df710ba83f076f689d5cde5016a238b2",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 108,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:e1ceb582cfca3291dbbe0645687010f4",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 65,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:e370792671fa99f0caa300cfcaaaab83",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 342,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:e370792671fa99f0caa300cfcaaaab83",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 345,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e370792671fa99f0caa300cfcaaaab83",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 346,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e6201ca2c9376381588f721f22db206c",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.getInt"
+          },
+          "line": 277,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:e6201ca2c9376381588f721f22db206c",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.getInt"
+          },
+          "line": 281,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:e6b0d25c8abbd81e1283b430756378e7",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 93,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:e8ccb3c783b31e5601e411b45633232f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 52,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:e8ccb3c783b31e5601e411b45633232f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 53,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:e8ccb3c783b31e5601e411b45633232f",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 54,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:e932eebb4a9d0e37658f57b7ec315d22",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 50,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:e932eebb4a9d0e37658f57b7ec315d22",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 51,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:e932eebb4a9d0e37658f57b7ec315d22",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 52,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:ea9c58e7cc9dd50f06c0f10f725a6830",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 60,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:ea9c58e7cc9dd50f06c0f10f725a6830",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 61,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:eb9fe9d3a119c8132b88ffef0f4dac2a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 66,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:ed8232d5bb6972e010318b036b7ad643",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 79,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:f25958bf3781063d69978228a8dc9797",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 90,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:f25958bf3781063d69978228a8dc9797",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 91,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:f6d048a696188386a5e08626fece7050",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 103,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:f722ba064838ad33e8478b063cbc06ff",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 242,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:fa2d621479daa9ddbfafd20880ff5aec",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 142,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:faef1e4ceda73d747f54dab8bf1c450a",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 25,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf17d8363f45eaca8fca320ee0c5af9",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 134,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf17d8363f45eaca8fca320ee0c5af9",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 136,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf17d8363f45eaca8fca320ee0c5af9",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 141,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 394,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 394,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 407,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 408,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 409,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:7467165c85f2c01ad3b323f130f180d0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getInt"
+          },
+          "line": 419,
+          "column": 18,
+          "provenance": null
+        }
+      ],
+      "total": 90,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+      "startLine": 66,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java",
+      "startLine": 60,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        63
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+      "startLine": 68,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java",
+      "startLine": 166,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        169,
+        170,
+        171
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+      "startLine": 487,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        489,
+        493,
+        509
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 74,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreRoomsFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java",
+      "startLine": 123,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        133,
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+      "startLine": 190,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        193,
+        194
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java",
+      "startLine": 67,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        70,
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreNextID",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 139,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        140
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+      "startLine": 62,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        65
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+      "startLine": 92,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+      "startLine": 222,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        225,
+        226
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+      "startLine": 159,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        163
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+      "startLine": 162,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        173
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java",
+      "startLine": 23,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+      "startLine": 67,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        70
+      ],
+      "recursive": false
+    },
+    {
+      "name": "preview",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 276,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        277
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 66,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/keys/Key.java",
+      "startLine": 31,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Sungrass.java",
+      "startLine": 148,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        151,
+        152,
+        153,
+        154
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/TownLevel.java",
+      "startLine": 84,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        87
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 64,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        72,
+        80
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java",
+      "startLine": 58,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java",
+      "startLine": 27,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+      "startLine": 92,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java",
+      "startLine": 63,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restore",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ItemStatusHandler.java",
+      "startLine": 74,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        92
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java",
+      "startLine": 136,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        139
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+      "startLine": 71,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java",
+      "startLine": 51,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "preview",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1235,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1236,
+        1237,
+        1239
+      ],
+      "recursive": false
+    },
+    {
+      "name": "loadGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1053,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1058,
+        1067,
+        1069,
+        1093,
+        1094,
+        1095,
+        1132,
+        1133,
+        1135,
+        1136,
+        1137
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+      "startLine": 91,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        102
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+      "startLine": 128,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        131,
+        132
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java",
+      "startLine": 21,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Journal.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        51
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 177,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        182,
+        185,
+        207,
+        218,
+        231
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java",
+      "startLine": 311,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        314
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+      "startLine": 804,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        807
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Plant.java",
+      "startLine": 93,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        95
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java",
+      "startLine": 20,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java",
+      "startLine": 20,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java",
+      "startLine": 120,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+      "startLine": 125,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        133
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 107,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java",
+      "startLine": 52,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+      "startLine": 78,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        81,
+        82
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java",
+      "startLine": 235,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        238,
+        239,
+        240
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+      "startLine": 163,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        174
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java",
+      "startLine": 77,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        80
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+      "startLine": 72,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        75
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Gold.java",
+      "startLine": 100,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java",
+      "startLine": 27,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java",
+      "startLine": 205,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        208,
+        209,
+        211
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java",
+      "startLine": 185,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        192
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+      "startLine": 512,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        515
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/Ring.java",
+      "startLine": 242,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        245
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 165,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        168
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+      "startLine": 78,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+      "startLine": 67,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        70
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+      "startLine": 161,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        172
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+      "startLine": 92,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 68,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java",
+      "startLine": 49,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        52,
+        53,
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+      "startLine": 215,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        218,
+        219
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 248,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        255,
+        256,
+        258,
+        261,
+        262,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+      "startLine": 84,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 303,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        305,
+        306,
+        307,
+        308
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java",
+      "startLine": 96,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        99
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 267,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        270,
+        271,
+        272
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Statistics.java",
+      "startLine": 92,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        93,
+        94,
+        95,
+        96,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        105,
+        107,
+        108
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+      "startLine": 62,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        65
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+      "startLine": 339,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        342,
+        345,
+        346
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+      "startLine": 271,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        277,
+        281
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java",
+      "startLine": 49,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        52,
+        53,
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java",
+      "startLine": 47,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        50,
+        51,
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60,
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 63,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java",
+      "startLine": 76,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        79
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+      "startLine": 87,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        90,
+        91
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/DewVial.java",
+      "startLine": 100,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java",
+      "startLine": 237,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        242
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 122,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        142
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "load",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 118,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        134,
+        136,
+        141
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 390,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        394,
+        407,
+        408,
+        409,
+        419
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 90,
+  "limit": 5000,
+  "truncated": false
+}

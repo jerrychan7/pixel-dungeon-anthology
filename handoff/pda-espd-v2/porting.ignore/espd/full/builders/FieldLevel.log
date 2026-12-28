@@ -1,0 +1,218 @@
+**app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java** — 216 lines, 21 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.mobs.Bestiary;
+9	import com.github.epd.sprout.actors.mobs.Mob;
+10	import com.github.epd.sprout.levels.painters.Painter;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.watabou.noosa.Scene;
+14	import com.watabou.utils.Random;
+15	
+16	public class FieldLevel extends Level {
+17	
+18		{
+19			color1 = 0x48763c;
+20			color2 = 0x59994a;
+21			cleared = true;
+22	
+23			viewDistance = 6;
+24		}
+25	
+26	
+27		private static final int ROOM_LEFT = 48 / 2 - 2;
+28		private static final int ROOM_RIGHT = 48 / 2 + 2;
+29		private static final int ROOM_TOP = 48 / 2 - 2;
+30		private static final int ROOM_BOTTOM = 48 / 2 + 2;
+31	
+32		@Override
+33		public String tilesTex() {
+34			return Assets.TILES_FOREST;
+35		}
+36	
+37		@Override
+38		public String waterTex() {
+39			return Assets.WATER_SEWERS;
+40		}
+41	
+42		protected static final float TIME_TO_RESPAWN = 20;
+43		protected static final int REGROW_TIMER = 4;
+44	
+45		@Override
+46		protected boolean build() {
+47	
+48			setSize(48, 48);
+49	
+50			int topMost = Integer.MAX_VALUE;
+51	
+52			for (int i = 0; i < 8; i++) {
+53				int left, right, top, bottom;
+54				if (Random.Int(2) == 0) {
+55					left = Random.Int(1, ROOM_LEFT - 3);
+56					right = ROOM_RIGHT + 3;
+57				} else {
+58					left = ROOM_LEFT - 3;
+59					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+60				}
+61				if (Random.Int(2) == 0) {
+62					top = Random.Int(2, ROOM_TOP - 3);
+63					bottom = ROOM_BOTTOM + 3;
+64				} else {
+65					top = ROOM_LEFT - 3;
+66					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+67				}
+68	
+69				Painter.fill(this, left, top, right - left + 1, bottom - top + 1,
+70						Terrain.EMPTY);
+71	
+72				if (top < topMost) {
+73					topMost = top;
+74					exit = Random.Int(left, right) + (top - 1) * getWidth();
+75				}
+76			}
+77	
+78			map[exit] = Terrain.WALL;
+79	
+80	
+81			Painter.fill(this, ROOM_LEFT, ROOM_TOP + 1, ROOM_RIGHT - ROOM_LEFT + 1,
+82					ROOM_BOTTOM - ROOM_TOP, Terrain.EMPTY);
+83	
+84	
+85			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+86					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+87			map[entrance] = Terrain.EMPTY;
+88			decorate();
+89	
+90			return true;
+91		}
+92	
+93		protected void decorate() {
+94	
+95			for (int i = getWidth() + 1; i < getLength() - getWidth(); i++) {
+96				if (map[i] == Terrain.EMPTY) {
+97					int n = 0;
+98					if (map[i + 1] == Terrain.WALL) {
+99						n++;
+100					}
+101					if (map[i - 1] == Terrain.WALL) {
+102						n++;
+103					}
+104					if (map[i + getWidth()] == Terrain.WALL) {
+105						n++;
+106					}
+107					if (map[i - getWidth()] == Terrain.WALL) {
+108						n++;
+109					}
+110					if (Random.Int(8) <= n) {
+111						map[i] = Terrain.EMPTY_DECO;
+112					}
+113				}
+114			}
+115	
+116			for (int i = 0; i < getLength(); i++) {
+117				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+118					map[i] = Terrain.WALL_DECO;
+119				}
+120				if (map[i] == Terrain.ENTRANCE) {
+121					map[i] = Terrain.EMPTY;
+122				}
+123				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .20) {
+124					map[i] = Terrain.HIGH_GRASS;
+125				}
+126				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .25) {
+127					map[i] = Terrain.GRASS;
+128				}
+129				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .30) {
+130					map[i] = Terrain.SHRUB;
+131				}
+132			}
+133	
+134		}
+135	
+136		@Override
+137		protected void createItems() {
+138		}
+139	
+140		@Override
+141		public String tileName(int tile) {
+142			switch (tile) {
+143				case Terrain.BARRICADE:
+144					return Messages.get(FieldLevel.class, "barricade_name");
+145				default:
+146					return super.tileName(tile);
+147			}
+148		}
+149	
+150		@Override
+151		public String tileDesc(int tile) {
+152			switch (tile) {
+153				case Terrain.EMPTY_DECO:
+154					return Messages.get(FieldLevel.class, "emptydeco_desc");
+155				case Terrain.BARRICADE:
+156					return Messages.get(FieldLevel.class, "barricade_desc");
+157				case Terrain.SHRUB:
+158					return Messages.get(FieldLevel.class, "shrub_desc");
+159				default:
+160					return super.tileDesc(tile);
+161			}
+162		}
+163	
+164	
+165		@Override
+166		public void addVisuals(Scene scene) {
+167			CavesLevel.addVisuals(this, scene);
+168		}
+169	
+170		@Override
+171		public int nMobs() {
+172			return 10;
+173		}
+174	
+175		@Override
+176		protected void createMobs() {
+177			int nMobs = nMobs();
+178			for (int i = 0; i < nMobs; i++) {
+179				Mob mob = Bestiary.mob(Dungeon.depth);
+180				do {
+181					mob.pos = randomRespawnCellMob();
+182				} while (mob.pos == -1);
+183				mobs.add(mob);
+184			}
+185		}
+186	
+187		@Override
+188		public Actor respawner() {
+189			return new Actor() {
+190	
+191				{
+192					actPriority = 1; //as if it were a buff.
+193				}
+194	
+195				@Override
+196				protected boolean act() {
+197					if (mobs.size() < nMobs()) {
+198	
+199						Mob mob = Bestiary.mutable(Dungeon.depth);
+200						mob.state = mob.WANDERING;
+201						mob.pos = randomRespawnCellMob();
+202						if (Dungeon.hero.isAlive() && mob.pos != -1) {
+203							GameScene.add(mob);
+204						}
+205					}
+206					spend(Dungeon.level.feeling == Feeling.DARK
+207							|| Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+208							: TIME_TO_RESPAWN);
+209					return true;
+210				}
+211			};
+212		}
+213	
+214	
+215	}
+216	

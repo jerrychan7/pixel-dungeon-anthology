@@ -1,0 +1,29 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : 20261227 2:57:43
+   Source : C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\pd.ignore\
+     Dest : C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DA /COPY:DAT /NP /XJ /MT:8 /R:0 /W:0 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :      1317      1311         6         0         0         0
+   Files :     11035     11033         2         0         0         0
+   Bytes :  775.53 m  775.53 m        -2         0         0         0
+   Times :   0:00:19   0:00:02                       0:00:00   0:00:00
+
+
+   Speed :           386,140,401 Bytes/sec.
+   Speed :            22,095.131 MegaBytes/min.
+   Ended : 20261227 2:57:45
+

@@ -1,0 +1,142 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java** — 140 lines, 17 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.ToxicGas;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Poison;
+9	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+10	import com.github.epd.sprout.items.weapon.enchantments.Death;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.mechanics.Ballistica;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.AdultDragonVioletSprite;
+15	import com.github.epd.sprout.sprites.CharSprite;
+16	import com.watabou.utils.Callback;
+17	import com.watabou.utils.Random;
+18	
+19	import java.util.HashSet;
+20	
+21	public class AdultDragonViolet extends Mob implements Callback {
+22	
+23		private static final int JUMP_DELAY = 5;
+24		private static final float TIME_TO_ZAP = 1f;
+25	
+26	
+27		{
+28			name = Messages.get(this, "name");
+29			spriteClass = AdultDragonVioletSprite.class;
+30			baseSpeed = 2f;
+31	
+32			HP = HT = 8000;
+33			EXP = 20;
+34			defenseSkill = 75;
+35		}
+36	
+37		private int timeToJump = JUMP_DELAY;
+38	
+39	
+40		@Override
+41		public int damageRoll() {
+42			return Random.NormalIntRange(150, 300);
+43		}
+44	
+45		@Override
+46		public int attackSkill(Char target) {
+47			return 99;
+48		}
+49	
+50		@Override
+51		public int dr() {
+52			return 75;
+53		}
+54	
+55	
+56		@Override
+57		public void die(Object cause) {
+58	
+59			super.die(cause);
+60	
+61			yell(Messages.get(AdultDragonViolet.class, "die"));
+62	
+63		}
+64	
+65		@Override
+66		protected boolean canAttack(Char enemy) {
+67			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+68		}
+69	
+70		@Override
+71		protected boolean doAttack(Char enemy) {
+72	
+73			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+74	
+75				return super.doAttack(enemy);
+76	
+77			} else {
+78	
+79				boolean visible = Level.fieldOfView[pos]
+80						|| Level.fieldOfView[enemy.pos];
+81				if (visible) {
+82					sprite.zap(enemy.pos);
+83				} else {
+84					zap();
+85				}
+86	
+87				return !visible;
+88			}
+89		}
+90	
+91	
+92		private void zap() {
+93			spend(TIME_TO_ZAP);
+94	
+95	
+96			yell(Messages.get(AdultDragonViolet.class, "atk"));
+97	
+98			if (hit(this, enemy, true)) {
+99	
+100				int dmg = damageRoll() * 2;
+101				enemy.damage(dmg, this);
+102	
+103				Buff.affect(enemy, Poison.class).set(Poison.durationFactor(enemy));
+104	
+105			} else {
+106				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+107			}
+108	
+109		}
+110	
+111		public void onZapComplete() {
+112			zap();
+113			next();
+114		}
+115	
+116		@Override
+117		public void call() {
+118			next();
+119		}
+120	
+121		@Override
+122		public String description() {
+123			return Messages.get(this, "desc");
+124		}
+125	
+126		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+127	
+128		static {
+129			RESISTANCES.add(ToxicGas.class);
+130			RESISTANCES.add(Poison.class);
+131			RESISTANCES.add(Death.class);
+132			RESISTANCES.add(ScrollOfPsionicBlast.class);
+133		}
+134	
+135		@Override
+136		public HashSet<Class<?>> resistances() {
+137			return RESISTANCES;
+138		}
+139	}
+140	

@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java** — 55 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.actors.mobs.npcs.Tinkerer3;
+5	import com.github.epd.sprout.items.Item;
+6	import com.github.epd.sprout.scenes.PixelScene;
+7	import com.github.epd.sprout.sprites.ItemSprite;
+8	import com.github.epd.sprout.ui.NewRedButton;
+9	import com.github.epd.sprout.ui.RenderedTextMultiline;
+10	import com.github.epd.sprout.ui.Window;
+11	import com.github.epd.sprout.utils.Utils;
+12	
+13	public class WndTinkerer3 extends Window {
+14	
+15		private static final int WIDTH = 120;
+16		private static final int BTN_HEIGHT = 20;
+17		private static final float GAP = 2;
+18	
+19		public WndTinkerer3(final Tinkerer3 tinkerer, final Item item) {
+20	
+21			super();
+22	
+23			IconTitle titlebar = new IconTitle();
+24			titlebar.icon(new ItemSprite(item.image(), null));
+25			titlebar.label(Utils.capitalize(item.name()));
+26			titlebar.setRect(0, 0, WIDTH, 0);
+27			add(titlebar);
+28	
+29			RenderedTextMultiline message = PixelScene
+30					.renderMultiline("", 6);
+31			message.maxWidth(WIDTH);
+32			message.setPos(0, titlebar.bottom() + GAP);
+33			add(message);
+34	
+35			NewRedButton btnUpgrade = new NewRedButton("") {
+36				@Override
+37				protected void onClick() {
+38					selectUpgrade(tinkerer);
+39				}
+40			};
+41			btnUpgrade.setRect(0, message.top() + message.height() + GAP, WIDTH,
+42					BTN_HEIGHT);
+43			add(btnUpgrade);
+44	
+45	
+46			resize(WIDTH, (int) btnUpgrade.bottom());
+47		}
+48	
+49		private void selectUpgrade(Tinkerer3 tinkerer) {
+50			hide();
+51			tinkerer.destroy();
+52			tinkerer.sprite.die();
+53		}
+54	}
+55	

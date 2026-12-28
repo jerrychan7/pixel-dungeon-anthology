@@ -1,0 +1,19 @@
+[!] no definition of "checkOriginalGenMobs" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "checkOriginalGenMobs" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::Mob::checkOriginalGenMobs (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:557 (1):
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:582
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfPsionicBlast::checkOriginalGenMobs (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:76 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:54
+
+
+method com.github.epd.sprout.levels::Level::checkOriginalGenMobs (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:661 (0):
+
+  (no callers)

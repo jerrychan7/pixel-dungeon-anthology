@@ -1,0 +1,5 @@
+
+Callers of "interact" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::interact (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:175
+method      interact

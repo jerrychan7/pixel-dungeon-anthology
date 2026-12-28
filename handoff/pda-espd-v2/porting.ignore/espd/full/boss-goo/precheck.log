@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/boss-goo/work.md sha256=a96430d10d75f55d571d310396c7921c4eb0173e38997a1bcc6bb8e9ce99b1c9
+porting.ignore/espd/full/boss-goo/targets.txt sha256=383d903085136371aa70529722e563e3f61e1b436018261fabc1f8ae36f7982a
+
+检查了 1 份文档、0 份源码，共 159 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java show=21 coverage=21 一致=true 已指到=21 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+FAIL app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java show=28 coverage=28 一致=true 已指到=27 排除=0 未引用文件=0 未指到=1
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+FAIL check=0 targets=6

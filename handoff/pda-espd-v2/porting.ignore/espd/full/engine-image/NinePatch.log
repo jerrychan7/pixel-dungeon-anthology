@@ -1,0 +1,90 @@
+
+Callers of "NinePatch" — 2 distinct definitions (narrow with --file):
+
+class com.watabou.noosa::NinePatch (java) — app/src/main/java/com/watabou/noosa/NinePatch.java:13 (27):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:18
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:13
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:8
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java:6
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:6
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:8
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Chrome.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:17
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:17
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:13
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Tag.java:6
+
+method      get [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/Chrome.java:12, 16, 18, 20, 22, 24, 26, 28, 30, 32, +1 more
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:56
+
+field       sliderNode [references]
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:28
+
+field       bg [references]
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:15
+
+field       bg [references]
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:14
+
+field       bg [references]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:15
+
+field       bg [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:137
+
+field       chrome [references]
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:29
+
+field       BG [references]
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:29
+
+field       bg [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:28
+
+field       bg [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:106
+
+field       bg [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:114
+
+field       bg [references]
+  app/src/main/java/com/github/epd/sprout/ui/Tag.java:14
+
+method      Window [references]
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:43
+
+
+method com.watabou.noosa::NinePatch::NinePatch (java) — app/src/main/java/com/watabou/noosa/NinePatch.java:37 (0):
+
+  (no callers)

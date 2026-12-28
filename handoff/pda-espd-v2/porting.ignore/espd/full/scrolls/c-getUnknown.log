@@ -1,0 +1,15 @@
+[!] no definition of "getUnknown" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "getUnknown" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::getUnknown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:272 (1):
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:120
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::getUnknown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:170 (1):
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:121
+

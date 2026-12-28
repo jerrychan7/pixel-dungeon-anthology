@@ -1,0 +1,32 @@
+
+CodeGraph Status
+
+Project: C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\espd
+
+Index Statistics:
+  Files:     1,022
+  Nodes:     26,168
+  Edges:     78,581
+  DB Size:   62.40 MB
+  Backend:   node:sqlite - built-in (full WAL)
+  Journal:   wal
+
+Nodes by Kind:
+  import          10,537
+  method          7,334
+  constant        2,609
+  field           1,830
+  class           1,573
+  file            1,005
+  namespace       1,004
+  enum_member     232
+  enum            31
+  interface       13
+
+Files by Language:
+  java            1,004
+  properties      17
+  xml             1
+
+[OK] Index is up to date
+

@@ -1,0 +1,14 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/mob-water/work.md sha256=6f2ca3ec3b32a263199b4bc65c921e1c42b66b832315d8083f7d31a7321aa132
+porting.ignore/espd/full/mob-water/targets.txt sha256=9a52794b38aa60e77b9e03a50f887fe9f6f6de8f725d9bcb8fe6b39dd19f4c5e
+
+检查了 1 份文档、0 份源码，共 209 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java show=21 coverage=21 一致=true 已指到=21 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=8

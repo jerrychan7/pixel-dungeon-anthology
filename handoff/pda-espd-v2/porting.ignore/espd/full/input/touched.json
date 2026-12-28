@@ -1,0 +1,43 @@
+{
+  "symbol": "touched",
+  "targets": [
+    {
+      "name": "touched",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+      "startLine": 20,
+      "id": "field:ac25966cdaea57a0aa102184bf21883f",
+      "qualifiedName": "com.watabou.input::Touchscreen::touched",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "input/Touchscreen.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "touched",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+        "startLine": 20,
+        "id": "field:ac25966cdaea57a0aa102184bf21883f",
+        "qualifiedName": "com.watabou.input::Touchscreen::touched",
+        "language": "java"
+      },
+      "roots": [
+        "field:ac25966cdaea57a0aa102184bf21883f"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

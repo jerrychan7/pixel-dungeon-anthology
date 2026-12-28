@@ -1,0 +1,101 @@
+**app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java** — 99 lines, 16 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/ui/Tag.java
+
+1	package com.github.epd.sprout.ui;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.scenes.PixelScene;
+5	import com.watabou.noosa.Image;
+6	
+7	public class ActionIndicator extends Tag {
+8	
+9		Image icon;
+10	
+11		public static Action action;
+12		public static ActionIndicator instance;
+13	
+14		public ActionIndicator() {
+15			super(0xFFFF4C);
+16	
+17			instance = this;
+18	
+19			setSize(24, 24);
+20			visible = false;
+21		}
+22	
+23		@Override
+24		public void destroy() {
+25			super.destroy();
+26			instance = null;
+27			action = null;
+28		}
+29	
+30		@Override
+31		protected void layout() {
+32			super.layout();
+33	
+34			if (icon != null) {
+35				icon.x = x + (width - icon.width()) / 2;
+36				icon.y = y + (height - icon.height()) / 2;
+37				PixelScene.align(icon);
+38				if (!members.contains(icon))
+39					add(icon);
+40			}
+41		}
+42	
+43		@Override
+44		public void update() {
+45			super.update();
+46	
+47			if (!Dungeon.hero.ready) {
+48				if (icon != null) icon.alpha(0.5f);
+49			} else {
+50				if (icon != null) icon.alpha(1f);
+51			}
+52	
+53			if (!visible && action != null) {
+54				visible = true;
+55				updateIcon();
+56				flash();
+57			} else {
+58				visible = action != null;
+59			}
+60		}
+61	
+62		@Override
+63		protected void onClick() {
+64			if (action != null && Dungeon.hero.ready)
+65				action.doAction();
+66		}
+67	
+68		public static void setAction(Action action) {
+69			ActionIndicator.action = action;
+70			updateIcon();
+71		}
+72	
+73		public static void clearAction() {
+74			action = null;
+75		}
+76	
+77		public static void updateIcon() {
+78			if (instance != null) {
+79				if (instance.icon != null) {
+80					instance.icon.killAndErase();
+81					instance.icon = null;
+82				}
+83				if (action != null) {
+84					instance.icon = action.getIcon();
+85					instance.layout();
+86				}
+87			}
+88		}
+89	
+90		public interface Action {
+91	
+92			public Image getIcon();
+93	
+94			public void doAction();
+95	
+96		}
+97	
+98	}
+99	

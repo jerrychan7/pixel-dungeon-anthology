@@ -1,0 +1,13 @@
+
+Callers of "title" (3):
+
+field com.github.epd.sprout.actors.hero::HeroClass::title (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:62
+method      className
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:281
+
+method      ClassShield
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:326
+
+method      WndClass
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:33
+

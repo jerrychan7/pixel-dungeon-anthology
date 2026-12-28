@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:564ba47e41e834a16a3d8a6d6b07b875",
+    "kind": "class",
+    "name": "CromLuck",
+    "qualifiedName": "com.github.epd.sprout.items.weapon.enchantments::CromLuck",
+    "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java",
+    "language": "java",
+    "startLine": 12,
+    "endLine": 54,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293148122
+  },
+  "score": 117.65646395121655
+}

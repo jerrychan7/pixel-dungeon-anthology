@@ -1,0 +1,60 @@
+
+Callers of "Arc" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::Lightning::Arc (java) — app/src/main/java/com/github/epd/sprout/effects/Lightning.java:94 (17):
+
+method      fx [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:103
+
+method      Lightning [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:32
+
+method      arc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:77, 91
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:69
+
+method      hit [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:160
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:42
+
+method      trigger [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:44, 45
+
+method      Lightning [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:36
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:137
+
+method      Lightning [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:40
+
+method      Lightning [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:44
+
+method      hit [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:108
+
+field       arcs [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:35
+
+field       arcs [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:90
+
+field       arcs [references]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:27
+
+field       arcs2 [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:126
+
+method      Lightning [references]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:47
+
+
+method com.github.epd.sprout.effects::Lightning::Arc::Arc (java) — app/src/main/java/com/github/epd/sprout/effects/Lightning.java:101 (0):
+
+  (no callers)

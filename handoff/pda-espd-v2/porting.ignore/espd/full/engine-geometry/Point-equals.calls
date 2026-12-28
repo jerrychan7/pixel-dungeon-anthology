@@ -1,0 +1,43 @@
+{
+  "symbol": "equals",
+  "targets": [
+    {
+      "name": "equals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 56,
+      "id": "method:3eba27ee791a2c7c9ef1e49903b69d0f",
+      "qualifiedName": "com.watabou.utils::Point::equals",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Point.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "equals",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+        "startLine": 56,
+        "id": "method:3eba27ee791a2c7c9ef1e49903b69d0f",
+        "qualifiedName": "com.watabou.utils::Point::equals",
+        "language": "java"
+      },
+      "roots": [
+        "method:3eba27ee791a2c7c9ef1e49903b69d0f"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

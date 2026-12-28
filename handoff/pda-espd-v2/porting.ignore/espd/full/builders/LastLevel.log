@@ -1,0 +1,163 @@
+**app/src/main/java/com/github/epd/sprout/levels/LastLevel.java** — 161 lines, 15 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.items.quest.PuddingCup;
+6	import com.github.epd.sprout.levels.painters.Painter;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.watabou.noosa.Scene;
+9	import com.watabou.utils.Bundle;
+10	import com.watabou.utils.Random;
+11	
+12	import java.util.Arrays;
+13	
+14	public class LastLevel extends Level {
+15	
+16		private static final int SIZE = 30;
+17	
+18		{
+19			color1 = 0x801500;
+20			color2 = 0xa68521;
+21	
+22			viewDistance = 8;
+23		}
+24	
+25		private int pedestal;
+26	
+27		@Override
+28		public String tilesTex() {
+29			return Assets.TILES_HALLS;
+30		}
+31	
+32		@Override
+33		public String waterTex() {
+34			return Assets.WATER_HALLS;
+35		}
+36	
+37		@Override
+38		public void create() {
+39			super.create();
+40			for (int i = 0; i < getLength(); i++) {
+41				int flags = Terrain.flags[map[i]];
+42				if ((flags & Terrain.PIT) != 0) {
+43					passable[i] = avoid[i] = false;
+44					solid[i] = true;
+45				}
+46			}
+47		}
+48	
+49		@Override
+50		protected boolean build() {
+51	
+52			setSize(48, 48);
+53	
+54			Arrays.fill(map, Terrain.CHASM);
+55	
+56			Painter.fill(this, 7, 31, 19, 1, Terrain.WALL);
+57			Painter.fill(this, 15, 10, 3, 21, Terrain.EMPTY);
+58			Painter.fill(this, 13, 30, 7, 1, Terrain.EMPTY);
+59			Painter.fill(this, 14, 29, 5, 1, Terrain.EMPTY);
+60	
+61			Painter.fill(this, 14, 9, 5, 7, Terrain.EMPTY);
+62			Painter.fill(this, 13, 10, 7, 5, Terrain.EMPTY);
+63	
+64			// Painter.fill( this, 2, 2, SIZE-2, SIZE-2, Terrain.EMPTY );
+65			// Painter.fill( this, SIZE/2, SIZE/2, 3, 3, Terrain.EMPTY_SP );
+66	
+67			entrance = SIZE * getWidth() + SIZE / 2 + 1;
+68			map[entrance] = Terrain.ENTRANCE;
+69	
+70			pedestal = (SIZE / 2 + 1) * (getWidth() + 1) - 4 * getWidth();
+71			map[pedestal] = Terrain.PEDESTAL;
+72			map[pedestal - 1 - getWidth()] = map[pedestal + 1 - getWidth()] = map[pedestal
+73					- 1 + getWidth()] = map[pedestal + 1 + getWidth()] = Terrain.STATUE_SP;
+74	
+75			exit = pedestal;
+76	
+77			int pos = pedestal;
+78	
+79			map[pos - getWidth()] = map[pos - 1] = map[pos + 1] = map[pos - 2] = map[pos + 2] = Terrain.WATER;
+80			pos += getWidth();
+81			map[pos] = map[pos - 2] = map[pos + 2] = map[pos - 3] = map[pos + 3] = Terrain.WATER;
+82			pos += getWidth();
+83			map[pos - 3] = map[pos - 2] = map[pos - 1] = map[pos] = map[pos + 1] = map[pos + 2] = map[pos + 3] = Terrain.WATER;
+84			pos += getWidth();
+85			map[pos - 2] = map[pos + 2] = Terrain.WATER;
+86	
+87			for (int i=0; i < getLength(); i++) {
+88				if (map[i] == Terrain.EMPTY && Random.Int( 10 ) == 0) {
+89					map[i] = Terrain.EMPTY_DECO;
+90				}
+91			}
+92	
+93			feeling = Feeling.NONE;
+94			viewDistance = 8;
+95	
+96			return true;
+97		}
+98	
+99		@Override
+100		protected void createMobs() {
+101		}
+102	
+103		@Override
+104		protected void createItems() {
+105			drop(new PuddingCup(), pedestal);
+106		}
+107	
+108		@Override
+109		public int randomRespawnCell() {
+110			return -1;
+111		}
+112	
+113		@Override
+114		public String tileName(int tile) {
+115			switch (tile) {
+116				case Terrain.WATER:
+117					return Messages.get(HallsLevel.class, "water_name");
+118				case Terrain.GRASS:
+119					return Messages.get(HallsLevel.class, "grass_name");
+120				case Terrain.HIGH_GRASS:
+121					return Messages.get(HallsLevel.class, "high_grass_name");
+122				case Terrain.STATUE:
+123				case Terrain.STATUE_SP:
+124					return Messages.get(HallsLevel.class, "statue_name");
+125				default:
+126					return super.tileName(tile);
+127			}
+128		}
+129	
+130		@Override
+131		public String tileDesc(int tile) {
+132			switch (tile) {
+133				case Terrain.WATER:
+134					return Messages.get(HallsLevel.class, "water_desc");
+135				case Terrain.STATUE:
+136				case Terrain.STATUE_SP:
+137					return Messages.get(HallsLevel.class, "statue_desc");
+138				default:
+139					return super.tileDesc(tile);
+140			}
+141		}
+142	
+143		@Override
+144		public void addVisuals(Scene scene) {
+145			super.addVisuals(scene);
+146			HallsLevel.addVisuals(this, scene);
+147		}
+148	
+149		@Override
+150		public void restoreFromBundle(Bundle bundle) {
+151			super.restoreFromBundle(bundle);
+152			for (int i = 0; i < getLength(); i++) {
+153				int flags = Terrain.flags[map[i]];
+154				if ((flags & Terrain.PIT) != 0) {
+155					passable[i] = avoid[i] = false;
+156					solid[i] = true;
+157				}
+158			}
+159		}
+160	}
+161	

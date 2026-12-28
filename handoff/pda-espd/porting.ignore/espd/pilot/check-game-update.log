@@ -1,0 +1,59 @@
+**update** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:418
+**Signature:** `void ()`
+
+```java
+418		@Override
+419		public synchronized void update() {
+420			if (Dungeon.hero == null || scene == null) {
+421				return;
+422			}
+423	
+424			super.update();
+425	
+426			if (!freezeEmitters)
+427				water.offset(0, -5 * Game.elapsed);
+428	
+429			if (!Actor.processing() && Dungeon.hero.isAlive()) {
+430				if (!actorThread.isAlive()) {
+431					//if cpu cores are limited, game should prefer drawing the current frame
+432					if (Runtime.getRuntime().availableProcessors() == 1) {
+433						actorThread.setPriority(Thread.NORM_PRIORITY - 1);
+434					}
+435					actorThread.start();
+436				} else {
+437					synchronized (actorThread) {
+438						actorThread.notify();
+439					}
+440				}
+441			}
+442	
+443			if (Dungeon.hero.ready && Dungeon.hero.paralysed == 0) {
+444				log.newLine();
+445			}
+446	
+447			if (tagAttack != attack.active ||
+448					tagLoot != loot.visible ||
+449					tagAction != action.visible ||
+450					tagResume != resume.visible) {
+451	
+452				//we only want to change the layout when new tags pop in, not when existing ones leave.
+453				boolean tagAppearing = (attack.active && !tagAttack) ||
+454						(loot.visible && !tagLoot) ||
+455						(action.visible && !tagAction) ||
+456						(resume.visible && !tagResume);
+457	
+458				tagAttack = attack.active;
+459				tagLoot = loot.visible;
+460				tagAction = action.visible;
+461				tagResume = resume.visible;
+462	
+463				if (tagAppearing) layoutTags();
+464			}
+465	
+466			cellSelector.enable(Dungeon.hero.ready);
+467		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** update (app/src/main/java/com/watabou/noosa/Scene.java:43), enable (app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:152), newLine (app/src/main/java/com/github/epd/sprout/ui/GameLog.java:39), layoutTags (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:474), processing (app/src/main/java/com/github/epd/sprout/actors/Actor.java:154), offset (app/src/main/java/com/watabou/noosa/SkinnedBlock.java:84), isAlive (app/src/main/java/com/github/epd/sprout/actors/Char.java:312), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Game (app/src/main/java/com/watabou/noosa/Game.java:33), actorThread (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:411)

@@ -1,0 +1,15 @@
+
+Callers of "WndInfoMob" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndInfoMob (java) — app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:13 (2):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:22
+
+method      examineObject [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:325
+
+
+method com.github.epd.sprout.windows::WndInfoMob::WndInfoMob (java) — app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:15 (0):
+
+  (no callers)

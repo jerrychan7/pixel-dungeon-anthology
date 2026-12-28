@@ -1,0 +1,107 @@
+**2 definitions named "WndBlacksmith2"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndBlacksmith2** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:21
+
+**Members (15):**
+
+- BTN_SIZE (constant):23 — `int BTN_SIZE`
+- GAP (constant):24 — `float GAP`
+- BTN_GAP (constant):25 — `float BTN_GAP`
+- WIDTH (constant):26 — `int WIDTH`
+- btnPressed (field):28 — `ItemButton btnPressed`
+- btnItem1 (field):30 — `ItemButton btnItem1`
+- btnItem2 (field):31 — `ItemButton btnItem2`
+- btnReforge (field):32 — `NewRedButton btnReforge`
+- TXT_PROMPT (constant):34 — `String TXT_PROMPT`
+- TXT_SELECT1 (constant):36 — `String TXT_SELECT1`
+- TXT_SELECT2 (constant):37 — `String TXT_SELECT2`
+- TXT_REFORGE (constant):38 — `String TXT_REFORGE`
+- WndBlacksmith2 (method):40 — `(Blacksmith2 troll, Hero hero)`
+- itemSelector (field):93 — `WndBag.Listener itemSelector`
+- ItemButton (class):112
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:24), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:55)
+
+---
+
+**WndBlacksmith2** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:40
+**Signature:** `(Blacksmith2 troll, Hero hero)`
+
+```java
+40		public WndBlacksmith2(Blacksmith2 troll, Hero hero) {
+41	
+42			super();
+43	
+44			IconTitle titlebar = new IconTitle();
+45			titlebar.icon(troll.sprite());
+46			titlebar.label(Utils.capitalize(troll.name));
+47			titlebar.setRect(0, 0, WIDTH, 0);
+48			add(titlebar);
+49	
+50			RenderedTextMultiline message = PixelScene.renderMultiline(TXT_PROMPT, 6);
+51			message.maxWidth(WIDTH);
+52			message.setPos(0, titlebar.bottom() + GAP);
+53			add(message);
+54	
+55			btnItem1 = new ItemButton() {
+56				@Override
+57				protected void onClick() {
+58					btnPressed = btnItem1;
+59					GameScene.selectItem(itemSelector, WndBag.Mode.NOTREINFORCED,
+60							TXT_SELECT1);
+61				}
+62			};
+63			btnItem1.setRect((WIDTH - BTN_GAP) / 2 - BTN_SIZE,
+64					message.top() + message.height() + BTN_GAP, BTN_SIZE, BTN_SIZE);
+65			add(btnItem1);
+66	
+67			btnItem2 = new ItemButton() {
+68				@Override
+69				protected void onClick() {
+70					btnPressed = btnItem2;
+71					GameScene.selectItem(itemSelector, WndBag.Mode.ADAMANT,
+72							TXT_SELECT2);
+73				}
+74			};
+75			btnItem2.setRect(btnItem1.right() + BTN_GAP, btnItem1.top(), BTN_SIZE,
+76					BTN_SIZE);
+77			add(btnItem2);
+78	
+79			btnReforge = new NewRedButton(TXT_REFORGE) {
+80				@Override
+81				protected void onClick() {
+82					Blacksmith2.upgrade(btnItem1.item, btnItem2.item);
+83					hide();
+84				}
+85			};
+86			btnReforge.enable(false);
+87			btnReforge.setRect(0, btnItem1.bottom() + BTN_GAP, WIDTH, 20);
+88			add(btnReforge);
+89	
+90			resize(WIDTH, (int) btnReforge.bottom());
+91		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** enable (app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:70), resize (app/src/main/java/com/github/epd/sprout/ui/Window.java:90), top (app/src/main/java/com/watabou/noosa/ui/Component.java:64), right (app/src/main/java/com/watabou/noosa/ui/Component.java:56), label (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:83), setRect (app/src/main/java/com/watabou/noosa/ui/Component.java:34), height (app/src/main/java/com/watabou/noosa/ui/Component.java:80), sprite (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147), setPos (app/src/main/java/com/watabou/noosa/ui/Component.java:18), icon (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:78), add (app/src/main/java/com/watabou/noosa/Group.java:73), capitalize (app/src/main/java/com/github/epd/sprout/utils/Utils.java:11), +16 more
+
+Callers of "WndBlacksmith2" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndBlacksmith2 (java) — app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:21 (2):
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:24
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:55
+
+
+method com.github.epd.sprout.windows::WndBlacksmith2::WndBlacksmith2 (java) — app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:40 (0):
+
+  (no callers)

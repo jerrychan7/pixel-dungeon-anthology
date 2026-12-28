@@ -1,0 +1,6086 @@
+{
+  "symbol": "getLength",
+  "targets": [
+    {
+      "name": "getLength",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 1608,
+      "id": "method:e1e587721f1a7513517db5ac799cc907",
+      "qualifiedName": "com.github.epd.sprout.levels::Level::getLength",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "levels/Level.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getLength",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+        "startLine": 1608,
+        "id": "method:e1e587721f1a7513517db5ac799cc907",
+        "qualifiedName": "com.github.epd.sprout.levels::Level::getLength",
+        "language": "java"
+      },
+      "roots": [
+        "method:e1e587721f1a7513517db5ac799cc907"
+      ],
+      "callers": [
+        {
+          "id": "method:012820bdb9d8e508e10a0ea3b1d3aa4a",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+          "startLine": 160,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            177
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:02d1cb560ee9ef7dee27b261b52fd751",
+          "name": "doRead",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:085da53e680460c650ffb4558bdcda63",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 200,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            201
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:08ecd25a66e57c8d0c4347ca56ee2512",
+          "name": "findPath",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1306,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1312
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0a4defb985fcc680eef9ef6faf746d4d",
+          "name": "cleanWalls",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 921,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            922,
+            924,
+            930,
+            942
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0da5821c3cd445000036685da18d1796",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java",
+          "startLine": 36,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            54,
+            99
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0de73b9e1378b56dd059c73bb22299ba",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+          "startLine": 155,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            180
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0e75427788e4c90c8aeac0a6f317ecd5",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+          "startLine": 662,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            670
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0f2fb877d661b04c6475f714eec2eb4e",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+          "startLine": 95,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            106
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1022cc82f34a36c479cfc05a0472a8da",
+          "name": "interact",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java",
+          "startLine": 52,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:130241bcd2e1bd65a5f5954a9544ee27",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+          "startLine": 36,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:137550a8307a86d15839427a91f0cbc6",
+          "name": "explodeDew",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 727,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            733
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:14aa1bda11964f431229576544f83caf",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+          "startLine": 161,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            184
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:153ed0cf32087924f643516081403591",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+          "startLine": 125,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            127,
+            148
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:16ecca8c28efd00c607d0a31eaa74221",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 76,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            111,
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:19bb8ae43e11f833a9904907a6cc1a63",
+          "name": "createSheep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+          "startLine": 580,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            581
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1a5accddeb00f27e6d9503f69baf4285",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 139,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            140
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1abe323bec76bfd59ce0122627a86b2b",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 149,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            150
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1ae49b3a4bffb053440ee4b026da9b76",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1b92a3266f7af85a041c194bbbcca7b2",
+          "name": "randomRespawnCellFishMob",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+          "startLine": 208,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            211
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1e7560b2efa0ef7842448c1831cc1b8a",
+          "name": "randomRespawnCellFish",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 822,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            825
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:223c82ca4c42f715520bf6bf8c092be5",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+          "startLine": 102,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            115
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2381635fe5379a003f5592ff713ff48e",
+          "name": "flood",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java",
+          "startLine": 51,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            55
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:24fcfd6768c6c1ce39361be30cb46d7a",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+          "startLine": 505,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            507
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:26fb5e5d8ec9f6146f3ca9cc209cfff6",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+          "startLine": 149,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            152
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:29426bc97763a916f4d512e4254f7f56",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2d9685c9c3e292e214c9bd574425a027",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+          "startLine": 49,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2ef9d9c4b50ccca1aff332d8c0b3d4e2",
+          "name": "createSheep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+          "startLine": 530,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            531
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "name": "setSize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 351,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            357,
+            361,
+            362,
+            363,
+            365,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:344105e3cf5b863d837091b798b0985a",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+          "startLine": 580,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            589
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3494d0d4eed72b20bbe366aaf00c7bc9",
+          "name": "createSheep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+          "startLine": 583,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            584
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:357ca0f160a7cb992850af0eb26f3162",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+          "startLine": 75,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3a44da76e17eae92a068c37adb5d09ee",
+          "name": "createSheep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+          "startLine": 587,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            588
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b60a5f6405bbd6b43e18a2cf01cd515",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java",
+          "startLine": 93,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            95,
+            116
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:415882d38e0a771c144e2540173bd2bc",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+          "startLine": 55,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:43378c94716169770b9c0872374bb675",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java",
+          "startLine": 55,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4395d90d1163355db13bb2018ec85844",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+          "startLine": 706,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            714
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:443a73683b9561f3e35861f3e48a0f05",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 503,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            504
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:48159cda3cdee56b79817cc2dfb68ce5",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java",
+          "startLine": 15,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            20,
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4950b756922031e3ac988ad3ec29d899",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+          "startLine": 109,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            126
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4c56fbdd157cb43f6ce44b508d294d6b",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+          "startLine": 204,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            217
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4c9b04926e346b15ec73b9fa78bfe46d",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 202,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            215,
+            223,
+            238
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4f701aa2cf0284c2f0c211e5aec55b32",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java",
+          "startLine": 93,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            95,
+            116
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5530d3628bf731f5a630309fca796d34",
+          "name": "jump",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+          "startLine": 168,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            193
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5a9eceb1f2ffcc3adae20fe7281aa623",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+          "startLine": 190,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            208
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5ceafdd3d23845018284ffd9ddfd44b9",
+          "name": "evolve",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+          "startLine": 174,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            187,
+            196,
+            205,
+            214,
+            223,
+            232,
+            241,
+            250,
+            259,
+            268
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6018094f0200993957fff995d35a1cf7",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 145,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            147,
+            168
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:616c8b321bf6082f499873679b9490cb",
+          "name": "buildFlagMaps",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 868,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            870,
+            882,
+            892
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:61f306263afd024f6e3864744a4b65e5",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java",
+          "startLine": 93,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            95,
+            116
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:63f10a57259a595300bed431d7085982",
+          "name": "onSelect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 258,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            268
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6543676a26e73f296a276d14bbaf2c0a",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+          "startLine": 99,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:65a724792055ef3d5c1c59d6cd325d78",
+          "name": "randomChasmCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 774,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            778
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:65d3d1acbad600ff595afca31d595e63",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+          "startLine": 582,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            590
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:67edd55630536639053ac0d503bb87d3",
+          "name": "randomRegrowthCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 703,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            707
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6a77ee1183f8da1366f085e26aeeab2b",
+          "name": "randomRespawnCellSheep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 802,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            805
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6ebf840f263986fcc342e891d4e2d31e",
+          "name": "switchLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 742,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            750
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:79200467af5c68998f8a7046f23c851e",
+          "name": "growPlant",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java",
+          "startLine": 100,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            102
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7c45e7eb61c0f8f59c6b96f81f793297",
+          "name": "paintGrass",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 240,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            255
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7d1df692af0d50eed5c87e7865eeaf78",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java",
+          "startLine": 25,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            39
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7db9a7be4eac3d36e0d356c6fd0b7a08",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            122
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:804507c790201d38cdac8f25c0aae703",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+          "startLine": 115,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            117,
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:80c293e6823c42f8a88b10ac6940feda",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+          "startLine": 131,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            143
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:83a099672da95ea0e2b78988f474abfc",
+          "name": "boneExplode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java",
+          "startLine": 51,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:861cb77fa5cbccb24f3ad814685e132b",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 31,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            38,
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:877b1133de97ef73b1cb51286f6d9199",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+          "startLine": 37,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8cad89cce5edbf2c05a05ab483a69896",
+          "name": "randomDestination",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 830,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            833
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8cd62a84c7a88d53664cd6fd0ee9b6c4",
+          "name": "setupPassable",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1299,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1300,
+            1301
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8d8b02ff1656d39ac230ae5ef3ad6c66",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+          "startLine": 101,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8f0ee3546a4cdb0880ea3a6fd1147260",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9042fe37c8fc6a205d7d213edf60ea6c",
+          "name": "createMobs",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java",
+          "startLine": 267,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            269
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:90d05b6c80eea245c28165b2b90ddf14",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+          "startLine": 45,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            89,
+            97
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:922be9553db82345d665f336cd2cea26",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CityPainter.java",
+          "startLine": 12,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:93432632f961d1cc2640054ebb027e9d",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 99,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            118
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:942b0b61065804d706d36b1f1ea9bb64",
+          "name": "doRead",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:984f2d7b19c495f8304a2cc96ec37bb8",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+          "startLine": 136,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            138,
+            159
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:98f4825d376545f21dc48d72ddaaf6d1",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+          "startLine": 109,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            120
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:999a3982ad39c22666ec684529f0e52f",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/SewerPainter.java",
+          "startLine": 12,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9a1d664219b1c746b9837721931ca3cc",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java",
+          "startLine": 110,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9a7d33fe3ffbfbbc494f86f8a1295f07",
+          "name": "damage",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java",
+          "startLine": 74,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9efcb826261eeb34dac57367f546d73c",
+          "name": "createSheep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+          "startLine": 577,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            578
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9f34e660d94f8b5aaffc0fd580b61f03",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+          "startLine": 111,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            122
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a741b2315baf5df2f39ed580a7aa2921",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java",
+          "startLine": 37,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            59
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a9b30e07f5fcb8740bd32e8441c866bc",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+          "startLine": 499,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            500
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:abe48d8abba4353e0bc0e6b7f141b219",
+          "name": "affectHero",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+          "startLine": 25,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:abfcf31e7dc5703d72aa87d55669b9b0",
+          "name": "findStep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1325,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1335
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ac1b61aecd5d1d94db3c83076c90e427",
+          "name": "link",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 84,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            89
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ae67bc107e10480ea848a030748e4136",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            101
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:affd49ee057f82d246e9e278ff2e68be",
+          "name": "placeTraps",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java",
+          "startLine": 116,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b1b7ededf9c7439686dcb5f298db5912",
+          "name": "evolve",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java",
+          "startLine": 13,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b40c327329f808d4e7f89eff675df69e",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 178,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            179
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b56a8bbb341646a3ce1ce9ee6f988022",
+          "name": "jump",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java",
+          "startLine": 123,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            128
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ba67f1a500df7b348cca460879f5738a",
+          "name": "summon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+          "startLine": 174,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            195
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c07ea3e14874ec6432b8e2369a378b57",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 74,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c703da78f2ef37f64b86fa2496695605",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java",
+          "startLine": 54,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            70,
+            81,
+            106
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c71267a43fd6290a33bda6eeb68fbb64",
+          "name": "createSheep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+          "startLine": 469,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            470
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c7d8ef7fe4f0efee08c9d0605b7b8c6f",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 135,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            136
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c84ad013109437161d9d9343965ec963",
+          "name": "jump",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java",
+          "startLine": 106,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            111
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c8d2ef527245b923933422379dbef5d9",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            107,
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cbdf7569585f27300ff288f12c81a063",
+          "name": "paintTraps",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 276,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            289,
+            301
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cea5db5cf1aad0e82574d0db62207218",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+          "startLine": 163,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            176
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cee5b7e48330053f89a63186f40a7648",
+          "name": "explodeDewHigh",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 763,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            769
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cfbdbb38c71c963d5cbbc2d8971d0c7a",
+          "name": "updateTexture",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            102
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d2e8985e7694a9ac10592a2ac25d12fb",
+          "name": "explodeDew",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java",
+          "startLine": 65,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d3e32adb2829f0df4726e1c7d71dcc31",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 129,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d426044499afb0a6cdcf47adf32a77f3",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java",
+          "startLine": 110,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112,
+            133
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d442ecd73afcdc7734de0154bdb53b25",
+          "name": "jump",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java",
+          "startLine": 114,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d770d86511cdbdcfcfff6c7c73e9a2c2",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 187,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            337
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d88960bae434d19f48e92ddd1f491aec",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d992419b705b90691ab9a3158ea96adc",
+          "name": "jump",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java",
+          "startLine": 142,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            148,
+            161
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d993f85095cc188ebc6a1f1fba95593a",
+          "name": "createSheep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+          "startLine": 474,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            475
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dab3ea6a36faba8ff2b8610027cbe2bb",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1348,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1354
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dc90798a4f46caaf4709519b651353c3",
+          "name": "getCloser",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1348,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1401
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dd5d03b5b1727f690097233f73fd5241",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+          "startLine": 636,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            644
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dd9f9c66cf0521d13c0afd3563b967dc",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+          "startLine": 251,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            254
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ddf9e8a2c180da322ef9a5fe4a199efe",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+          "startLine": 113,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            115
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:df4c792219dc2d338ce81a87a34d18b0",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Icecap.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dfdfa59e682887fbdac8091fde5b74d1",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+          "startLine": 99,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e073d0fabdf13f0065429e43f10cc394",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e47380d30b6b123065a2f3327b34fb40",
+          "name": "countFleeceTraps",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 811,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            813
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e47804278eccc311abe0300439d36fda",
+          "name": "randomRespawnCellMob",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 793,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            796
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e805cdf34b6a0f5ff1b3413fb2f6b3c8",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ec75435fa4b0f43fa8f7f5a66f945c6b",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+          "startLine": 630,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            638
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:edd7e770a0c577c7593b4b074598c192",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+          "startLine": 114,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            116
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:edfe04adf641f9b3d05373b26a73bfa5",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 160,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            175
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f137bd9896dbff34be81d091e3f1eb6b",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java",
+          "startLine": 185,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            197
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f38998028751a017bbb1502b7c53a2c9",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/PrisonPainter.java",
+          "startLine": 12,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f5ee0bd45f63f39ef8ea98fbf2dbb40d",
+          "name": "paintWater",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 218,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            231
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f76286cb49bdf4d6da79ac4e402048b3",
+          "name": "insideMap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 1445,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1447
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f9d75e7b0080c02f851ca327dbca754e",
+          "name": "randomRespawnCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 784,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            787
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fa0f536e198ad9519ae0c1dbef050fda",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java",
+          "startLine": 46,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            47
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fab016b4cf680c003eb656f4225a97e5",
+          "name": "reallyDie",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1710,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1712
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fc5ece95e3b05f907d780ad0ef31e18b",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+          "startLine": 107,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            109,
+            130
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:012820bdb9d8e508e10a0ea3b1d3aa4a",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 177,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:02d1cb560ee9ef7dee27b261b52fd751",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 32,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:085da53e680460c650ffb4558bdcda63",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 201,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:08ecd25a66e57c8d0c4347ca56ee2512",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 1312,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:0a4defb985fcc680eef9ef6faf746d4d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 922,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:0a4defb985fcc680eef9ef6faf746d4d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 924,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:0a4defb985fcc680eef9ef6faf746d4d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 930,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:0a4defb985fcc680eef9ef6faf746d4d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 942,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:0da5821c3cd445000036685da18d1796",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 54,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:0da5821c3cd445000036685da18d1796",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 99,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:0de73b9e1378b56dd059c73bb22299ba",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 180,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:0e75427788e4c90c8aeac0a6f317ecd5",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 670,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:0f2fb877d661b04c6475f714eec2eb4e",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 106,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:1022cc82f34a36c479cfc05a0472a8da",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 56,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:130241bcd2e1bd65a5f5954a9544ee27",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 46,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:137550a8307a86d15839427a91f0cbc6",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 733,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:14aa1bda11964f431229576544f83caf",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 184,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:153ed0cf32087924f643516081403591",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 127,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:153ed0cf32087924f643516081403591",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 148,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:16ecca8c28efd00c607d0a31eaa74221",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 111,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:16ecca8c28efd00c607d0a31eaa74221",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 134,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:19bb8ae43e11f833a9904907a6cc1a63",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 581,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:1a5accddeb00f27e6d9503f69baf4285",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 140,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:1abe323bec76bfd59ce0122627a86b2b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 150,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:1ae49b3a4bffb053440ee4b026da9b76",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 44,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:1b92a3266f7af85a041c194bbbcca7b2",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 211,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:1e7560b2efa0ef7842448c1831cc1b8a",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 825,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:223c82ca4c42f715520bf6bf8c092be5",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 115,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:2381635fe5379a003f5592ff713ff48e",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 55,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:24fcfd6768c6c1ce39361be30cb46d7a",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 507,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:26fb5e5d8ec9f6146f3ca9cc209cfff6",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 152,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:29426bc97763a916f4d512e4254f7f56",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 42,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:2d9685c9c3e292e214c9bd574425a027",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 87,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:2ef9d9c4b50ccca1aff332d8c0b3d4e2",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 531,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 357,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 361,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 362,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 363,
+          "column": 32,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 365,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 367,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 368,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 369,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 370,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 371,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 372,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 373,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 374,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:344105e3cf5b863d837091b798b0985a",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 589,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3494d0d4eed72b20bbe366aaf00c7bc9",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 584,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:357ca0f160a7cb992850af0eb26f3162",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 110,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3a44da76e17eae92a068c37adb5d09ee",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 588,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3b60a5f6405bbd6b43e18a2cf01cd515",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 95,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:3b60a5f6405bbd6b43e18a2cf01cd515",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 116,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:415882d38e0a771c144e2540173bd2bc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 60,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:43378c94716169770b9c0872374bb675",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 60,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:4395d90d1163355db13bb2018ec85844",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 714,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:443a73683b9561f3e35861f3e48a0f05",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 504,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:48159cda3cdee56b79817cc2dfb68ce5",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 20,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:48159cda3cdee56b79817cc2dfb68ce5",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 46,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:4950b756922031e3ac988ad3ec29d899",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 126,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:4c56fbdd157cb43f6ce44b508d294d6b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 217,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:4c9b04926e346b15ec73b9fa78bfe46d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 215,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:4c9b04926e346b15ec73b9fa78bfe46d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 223,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:4c9b04926e346b15ec73b9fa78bfe46d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 238,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:4f701aa2cf0284c2f0c211e5aec55b32",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 95,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:4f701aa2cf0284c2f0c211e5aec55b32",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 116,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:5530d3628bf731f5a630309fca796d34",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 193,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:5a9eceb1f2ffcc3adae20fe7281aa623",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 208,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:5ceafdd3d23845018284ffd9ddfd44b9",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 19,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 187,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 196,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 205,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 214,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 223,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 232,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 241,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 250,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 259,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec2d1658915d540f6e80bfa756c7bd",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 268,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:6018094f0200993957fff995d35a1cf7",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 147,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:6018094f0200993957fff995d35a1cf7",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 168,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:616c8b321bf6082f499873679b9490cb",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 870,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:616c8b321bf6082f499873679b9490cb",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 882,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:616c8b321bf6082f499873679b9490cb",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 892,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:61f306263afd024f6e3864744a4b65e5",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 95,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:61f306263afd024f6e3864744a4b65e5",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 116,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:63f10a57259a595300bed431d7085982",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 268,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:6543676a26e73f296a276d14bbaf2c0a",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 112,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:65a724792055ef3d5c1c59d6cd325d78",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 778,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:65d3d1acbad600ff595afca31d595e63",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 590,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:67edd55630536639053ac0d503bb87d3",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 707,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:6a77ee1183f8da1366f085e26aeeab2b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 805,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:6ebf840f263986fcc342e891d4e2d31e",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 750,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:79200467af5c68998f8a7046f23c851e",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 102,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:7c45e7eb61c0f8f59c6b96f81f793297",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "l.getLength"
+          },
+          "line": 255,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:7d1df692af0d50eed5c87e7865eeaf78",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 39,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:7db9a7be4eac3d36e0d356c6fd0b7a08",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 122,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:804507c790201d38cdac8f25c0aae703",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 117,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:804507c790201d38cdac8f25c0aae703",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 134,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:80c293e6823c42f8a88b10ac6940feda",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 143,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:83a099672da95ea0e2b78988f474abfc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 56,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:861cb77fa5cbccb24f3ad814685e132b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 38,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:861cb77fa5cbccb24f3ad814685e132b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 44,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:877b1133de97ef73b1cb51286f6d9199",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 40,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:8cad89cce5edbf2c05a05ab483a69896",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 833,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:8cd62a84c7a88d53664cd6fd0ee9b6c4",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 1300,
+          "column": 45,
+          "provenance": null
+        },
+        {
+          "source": "method:8cd62a84c7a88d53664cd6fd0ee9b6c4",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 1301,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:8d8b02ff1656d39ac230ae5ef3ad6c66",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 112,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:8f0ee3546a4cdb0880ea3a6fd1147260",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 61,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:9042fe37c8fc6a205d7d213edf60ea6c",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 269,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:90d05b6c80eea245c28165b2b90ddf14",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 89,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:90d05b6c80eea245c28165b2b90ddf14",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 97,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:922be9553db82345d665f336cd2cea26",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 17,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:93432632f961d1cc2640054ebb027e9d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 118,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:942b0b61065804d706d36b1f1ea9bb64",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 44,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:984f2d7b19c495f8304a2cc96ec37bb8",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 138,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:984f2d7b19c495f8304a2cc96ec37bb8",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 159,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:98f4825d376545f21dc48d72ddaaf6d1",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 120,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:999a3982ad39c22666ec684529f0e52f",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 17,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:9a1d664219b1c746b9837721931ca3cc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 112,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:9a7d33fe3ffbfbbc494f86f8a1295f07",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 84,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:9efcb826261eeb34dac57367f546d73c",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 578,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:9f34e660d94f8b5aaffc0fd580b61f03",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 122,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:a741b2315baf5df2f39ed580a7aa2921",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 59,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:a9b30e07f5fcb8740bd32e8441c866bc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 500,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:abe48d8abba4353e0bc0e6b7f141b219",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 34,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:abfcf31e7dc5703d72aa87d55669b9b0",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 1335,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:ac1b61aecd5d1d94db3c83076c90e427",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 89,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:ae67bc107e10480ea848a030748e4136",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 101,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:affd49ee057f82d246e9e278ff2e68be",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 123,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:b1b7ededf9c7439686dcb5f298db5912",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 21,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:b40c327329f808d4e7f89eff675df69e",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 179,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:b56a8bbb341646a3ce1ce9ee6f988022",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 128,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:ba67f1a500df7b348cca460879f5738a",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 195,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:c07ea3e14874ec6432b8e2369a378b57",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 113,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:c703da78f2ef37f64b86fa2496695605",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 70,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:c703da78f2ef37f64b86fa2496695605",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 81,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:c703da78f2ef37f64b86fa2496695605",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 106,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:c71267a43fd6290a33bda6eeb68fbb64",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 470,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:c7d8ef7fe4f0efee08c9d0605b7b8c6f",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 136,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:c84ad013109437161d9d9343965ec963",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 111,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:c8d2ef527245b923933422379dbef5d9",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 107,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:c8d2ef527245b923933422379dbef5d9",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 113,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:cbdf7569585f27300ff288f12c81a063",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "l.getLength"
+          },
+          "line": 289,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:cbdf7569585f27300ff288f12c81a063",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "l.getLength"
+          },
+          "line": 301,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:cea5db5cf1aad0e82574d0db62207218",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 176,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:cee5b7e48330053f89a63186f40a7648",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 769,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:cfbdbb38c71c963d5cbbc2d8971d0c7a",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 102,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:d2e8985e7694a9ac10592a2ac25d12fb",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 71,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:d3e32adb2829f0df4726e1c7d71dcc31",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 130,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:d426044499afb0a6cdcf47adf32a77f3",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 112,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:d426044499afb0a6cdcf47adf32a77f3",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 133,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:d442ecd73afcdc7734de0154bdb53b25",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 123,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:d770d86511cdbdcfcfff6c7c73e9a2c2",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 337,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:d88960bae434d19f48e92ddd1f491aec",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 71,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:d992419b705b90691ab9a3158ea96adc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 148,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:d992419b705b90691ab9a3158ea96adc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 161,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:d993f85095cc188ebc6a1f1fba95593a",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 475,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:dab3ea6a36faba8ff2b8610027cbe2bb",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 1354,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:dc90798a4f46caaf4709519b651353c3",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 1401,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:dd5d03b5b1727f690097233f73fd5241",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 644,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:dd9f9c66cf0521d13c0afd3563b967dc",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 254,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:ddf9e8a2c180da322ef9a5fe4a199efe",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 115,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:df4c792219dc2d338ce81a87a34d18b0",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 33,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:dfdfa59e682887fbdac8091fde5b74d1",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 112,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:e073d0fabdf13f0065429e43f10cc394",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 33,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:e47380d30b6b123065a2f3327b34fb40",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 813,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:e47804278eccc311abe0300439d36fda",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 796,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:e805cdf34b6a0f5ff1b3413fb2f6b3c8",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 21,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:ec75435fa4b0f43fa8f7f5a66f945c6b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 638,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:edd7e770a0c577c7593b4b074598c192",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 116,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:edfe04adf641f9b3d05373b26a73bfa5",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 175,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:f137bd9896dbff34be81d091e3f1eb6b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 197,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:f38998028751a017bbb1502b7c53a2c9",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 16,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:f5ee0bd45f63f39ef8ea98fbf2dbb40d",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "l.getLength"
+          },
+          "line": 231,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:f76286cb49bdf4d6da79ac4e402048b3",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 1447,
+          "column": 41,
+          "provenance": null
+        },
+        {
+          "source": "method:f9d75e7b0080c02f851ca327dbca754e",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 787,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:fa0f536e198ad9519ae0c1dbef050fda",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "level.getLength"
+          },
+          "line": 47,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:fab016b4cf680c003eb656f4225a97e5",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Dungeon.level.getLength"
+          },
+          "line": 1712,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:fc5ece95e3b05f907d780ad0ef31e18b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 109,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:fc5ece95e3b05f907d780ad0ef31e18b",
+          "target": "method:e1e587721f1a7513517db5ac799cc907",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "getLength"
+          },
+          "line": 130,
+          "column": 22,
+          "provenance": null
+        }
+      ],
+      "total": 133,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+      "startLine": 160,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        177
+      ],
+      "recursive": false
+    },
+    {
+      "name": "doRead",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 200,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        201
+      ],
+      "recursive": false
+    },
+    {
+      "name": "findPath",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1306,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1312
+      ],
+      "recursive": false
+    },
+    {
+      "name": "cleanWalls",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 921,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        922,
+        924,
+        930,
+        942
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java",
+      "startLine": 36,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        54,
+        99
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+      "startLine": 155,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        180
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+      "startLine": 662,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        670
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+      "startLine": 95,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        106
+      ],
+      "recursive": false
+    },
+    {
+      "name": "interact",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java",
+      "startLine": 52,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+      "startLine": 36,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explodeDew",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 727,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        733
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+      "startLine": 161,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        184
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+      "startLine": 125,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        127,
+        148
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 76,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        111,
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createSheep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+      "startLine": 580,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        581
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 139,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        140
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 149,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        150
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomRespawnCellFishMob",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+      "startLine": 208,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        211
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomRespawnCellFish",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 822,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        825
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+      "startLine": 102,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        115
+      ],
+      "recursive": false
+    },
+    {
+      "name": "flood",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java",
+      "startLine": 51,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        55
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+      "startLine": 505,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        507
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+      "startLine": 149,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        152
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+      "startLine": 49,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        87
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createSheep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+      "startLine": 530,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        531
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setSize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 351,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        357,
+        361,
+        362,
+        363,
+        365,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+      "startLine": 580,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        589
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createSheep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+      "startLine": 583,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        584
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+      "startLine": 75,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createSheep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+      "startLine": 587,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        588
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java",
+      "startLine": 93,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        95,
+        116
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+      "startLine": 55,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java",
+      "startLine": 55,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+      "startLine": 706,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        714
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 503,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        504
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java",
+      "startLine": 15,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        20,
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+      "startLine": 109,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        126
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+      "startLine": 204,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        217
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 202,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        215,
+        223,
+        238
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java",
+      "startLine": 93,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        95,
+        116
+      ],
+      "recursive": false
+    },
+    {
+      "name": "jump",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+      "startLine": 168,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        193
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+      "startLine": 190,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        208
+      ],
+      "recursive": false
+    },
+    {
+      "name": "evolve",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+      "startLine": 174,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        187,
+        196,
+        205,
+        214,
+        223,
+        232,
+        241,
+        250,
+        259,
+        268
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 145,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        147,
+        168
+      ],
+      "recursive": false
+    },
+    {
+      "name": "buildFlagMaps",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 868,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        870,
+        882,
+        892
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java",
+      "startLine": 93,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        95,
+        116
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onSelect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 258,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        268
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+      "startLine": 99,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomChasmCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 774,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        778
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+      "startLine": 582,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        590
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomRegrowthCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 703,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        707
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomRespawnCellSheep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 802,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        805
+      ],
+      "recursive": false
+    },
+    {
+      "name": "switchLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 742,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        750
+      ],
+      "recursive": false
+    },
+    {
+      "name": "growPlant",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java",
+      "startLine": 100,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        102
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paintGrass",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 240,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        255
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java",
+      "startLine": 25,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        39
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 121,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        122
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+      "startLine": 115,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        117,
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+      "startLine": 131,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        143
+      ],
+      "recursive": false
+    },
+    {
+      "name": "boneExplode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java",
+      "startLine": 51,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 31,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        38,
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+      "startLine": 37,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomDestination",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 830,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        833
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setupPassable",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1299,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1300,
+        1301
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+      "startLine": 101,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createMobs",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java",
+      "startLine": 267,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        269
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+      "startLine": 45,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        89,
+        97
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CityPainter.java",
+      "startLine": 12,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 99,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        118
+      ],
+      "recursive": false
+    },
+    {
+      "name": "doRead",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+      "startLine": 136,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        138,
+        159
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+      "startLine": 109,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        120
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/SewerPainter.java",
+      "startLine": 12,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java",
+      "startLine": 110,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112
+      ],
+      "recursive": false
+    },
+    {
+      "name": "damage",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java",
+      "startLine": 74,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createSheep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+      "startLine": 577,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        578
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+      "startLine": 111,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        122
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java",
+      "startLine": 37,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        59
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+      "startLine": 499,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        500
+      ],
+      "recursive": false
+    },
+    {
+      "name": "affectHero",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+      "startLine": 25,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "findStep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1325,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1335
+      ],
+      "recursive": false
+    },
+    {
+      "name": "link",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 84,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        89
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        101
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeTraps",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java",
+      "startLine": 116,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "evolve",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java",
+      "startLine": 13,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 178,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        179
+      ],
+      "recursive": false
+    },
+    {
+      "name": "jump",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java",
+      "startLine": 123,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        128
+      ],
+      "recursive": false
+    },
+    {
+      "name": "summon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+      "startLine": 174,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        195
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 74,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java",
+      "startLine": 54,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        70,
+        81,
+        106
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createSheep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+      "startLine": 469,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        470
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 135,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        136
+      ],
+      "recursive": false
+    },
+    {
+      "name": "jump",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java",
+      "startLine": 106,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        111
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        107,
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paintTraps",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 276,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        289,
+        301
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+      "startLine": 163,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        176
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explodeDewHigh",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 763,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        769
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateTexture",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        102
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explodeDew",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java",
+      "startLine": 65,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 129,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java",
+      "startLine": 110,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112,
+        133
+      ],
+      "recursive": false
+    },
+    {
+      "name": "jump",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java",
+      "startLine": 114,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 187,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        337
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "jump",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java",
+      "startLine": 142,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        148,
+        161
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createSheep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+      "startLine": 474,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        475
+      ],
+      "recursive": false
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1348,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1354
+      ],
+      "recursive": false
+    },
+    {
+      "name": "getCloser",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1348,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1401
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+      "startLine": 636,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        644
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+      "startLine": 251,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        254
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+      "startLine": 113,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        115
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Icecap.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+      "startLine": 99,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "countFleeceTraps",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 811,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        813
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomRespawnCellMob",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 793,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        796
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+      "startLine": 630,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        638
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+      "startLine": 114,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        116
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 160,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        175
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java",
+      "startLine": 185,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        197
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/PrisonPainter.java",
+      "startLine": 12,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paintWater",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 218,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        231
+      ],
+      "recursive": false
+    },
+    {
+      "name": "insideMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 1445,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1447
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomRespawnCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 784,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        787
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java",
+      "startLine": 46,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        47
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reallyDie",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1710,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1712
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+      "startLine": 107,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        109,
+        130
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 133,
+  "limit": 100000,
+  "truncated": false
+}

@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : A9FC07FE0CCF452CBBC04B5E160ED51503E5469E508380DC4C0515CCC13BB6A2
+Path      : C:\Users\mao-sta\Documents\git\pda-espd-v2\porting.ignore\espd\full\hero-types\round-02\hero-types.md
+

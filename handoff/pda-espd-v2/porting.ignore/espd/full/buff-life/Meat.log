@@ -1,0 +1,53 @@
+**app/src/main/java/com/github/epd/sprout/items/food/Meat.java** — 51 lines, 5 symbols · used by 20 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Albino.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java, +12 more
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.actors.buffs.Buff;
+5	import com.github.epd.sprout.actors.buffs.Hunger;
+6	import com.github.epd.sprout.actors.buffs.Poison;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.github.epd.sprout.utils.GLog;
+11	import com.watabou.utils.Random;
+12	
+13	public class Meat extends Food {
+14	
+15		{
+16			name = Messages.get(this, "name");
+17			image = ItemSpriteSheet.MEAT;
+18			energy = Hunger.STARVING - Hunger.HUNGRY;
+19			message = Messages.get(this, "eat");
+20			bones = false;
+21		}
+22	
+23		@Override
+24		public void execute(Hero hero, String action) {
+25	
+26			super.execute(hero, action);
+27	
+28			if (action.equals(AC_EAT)) {
+29	
+30				switch (Random.Int(15)) {
+31					case 0:
+32						GLog.w(Messages.get(this, "effect"));
+33						Buff.affect(hero, Poison.class).set(
+34								Poison.durationFactor(hero) * hero.HT / 5);
+35						break;
+36				}
+37			}
+38		}
+39	
+40		@Override
+41		public String info() {
+42			return Messages.get(this, "desc");
+43		}
+44	
+45		@Override
+46		public int price() {
+47			return 20 * quantity;
+48		}
+49	
+50	}
+51	

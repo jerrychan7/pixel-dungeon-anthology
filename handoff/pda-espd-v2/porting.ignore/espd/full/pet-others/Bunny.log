@@ -1,0 +1,130 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java** — 128 lines, 12 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/EasterEgg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.BunnySprite;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.utils.Random;
+15	
+16	public class Bunny extends PET {
+17	
+18		{
+19			name = Messages.get(Bunny.class, "name");
+20			spriteClass = BunnySprite.class;
+21			state = HUNTING;
+22			level = 1;
+23			type = 9;
+24			cooldown = 1000;
+25		}
+26	
+27		protected int regen = 20;
+28		protected float regenChance = 0.1f;
+29	
+30	
+31		@Override
+32		public void adjustStats(int level) {
+33			this.level = level;
+34			HT = (3 + level) * 7;
+35			defenseSkill = 1 + level * 4;
+36		}
+37	
+38	
+39		@Override
+40		public int dr() {
+41			return level * 3;
+42		}
+43	
+44		@Override
+45		public void flee() {
+46			((BunnySprite) sprite).hpBar.killAndErase();
+47			super.flee();
+48		}
+49	
+50		@Override
+51		public int attackSkill(Char target) {
+52			return defenseSkill;
+53		}
+54	
+55		@Override
+56		public int damageRoll() {
+57	
+58			int dmg = 0;
+59			if (level < 50 && cooldown == 0) {
+60				dmg = Random.NormalIntRange(HT, HT * 2);
+61				GLog.p(Messages.get(Bunny.class, "ready"));
+62				cooldown = 1000;
+63			} else {
+64				dmg = Random.NormalIntRange(HT / 5, HT / 2);
+65			}
+66			return dmg;
+67	
+68		}
+69	
+70		@Override
+71		protected boolean act() {
+72	
+73			if (cooldown > 0) {
+74				cooldown = Math.max(cooldown - (level * level), 0);
+75				if (level < 50 && cooldown == 0) {
+76					yell(Messages.get(Bunny.class, "atk"));
+77				}
+78			}
+79	
+80			if (Random.Float() < regenChance && HP < HT) {
+81				HP += regen;
+82				if (HP > HT)
+83					HP = HT;
+84			}
+85	
+86			return super.act();
+87		}
+88	
+89	
+90		@Override
+91		public String description() {
+92			return Messages.get(Bunny.class, "desc");
+93		}
+94	
+95	
+96		@Override
+97		public boolean interact() {
+98	
+99			if (this.buff(MagicalSleep.class) != null) {
+100				Buff.detach(this, MagicalSleep.class);
+101			}
+102	
+103			if (state == SLEEPING) {
+104				state = HUNTING;
+105			}
+106			if (buff(Paralysis.class) != null) {
+107				Buff.detach(this, Paralysis.class);
+108				GLog.i(Messages.get(bee.class, "shake"), name);
+109			}
+110	
+111			int curPos = pos;
+112	
+113			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+114	
+115				moveSprite(pos, Dungeon.hero.pos);
+116				move(Dungeon.hero.pos);
+117	
+118				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+119				Dungeon.hero.move(curPos);
+120	
+121				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+122				Dungeon.hero.busy();
+123			}
+124	
+125			return true;
+126		}
+127	
+128	}

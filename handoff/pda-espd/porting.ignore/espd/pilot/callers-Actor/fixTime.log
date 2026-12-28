@@ -1,0 +1,37 @@
+
+Callers of "fixTime" (11):
+
+method com.github.epd.sprout.actors::Actor::fixTime (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:100
+method      portal
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:455
+
+method      fall
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:367
+
+method      restore
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:425
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1694
+
+method      returnToSave
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:411
+
+method      returnTo
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:400
+
+method      descend
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:337
+
+method      journalPortal
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:513
+
+method      ascend
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:381
+
+method      saveAll
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1030
+
+method      resurrect
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:439
+

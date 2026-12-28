@@ -1,0 +1,73 @@
+**app/src/main/java/com/github/epd/sprout/effects/Wound.java** — 71 lines, 11 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java, app/src/main/java/com/github/epd/sprout/effects/Surprise.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.noosa.Group;
+9	import com.watabou.noosa.Image;
+10	
+11	public class Wound extends Image {
+12	
+13		private static final float TIME_TO_FADE = 0.8f;
+14	
+15		private float time;
+16	
+17		public Wound() {
+18			super(Effects.get(Effects.Type.WOUND));
+19			origin.set(width / 2, height / 2);
+20		}
+21	
+22		public void reset(int p) {
+23			revive();
+24	
+25			x = (p % Dungeon.level.getWidth()) * DungeonTilemap.SIZE
+26					+ (DungeonTilemap.SIZE - width) / 2;
+27			y = (p / Dungeon.level.getWidth()) * DungeonTilemap.SIZE
+28					+ (DungeonTilemap.SIZE - height) / 2;
+29	
+30			time = TIME_TO_FADE;
+31		}
+32	
+33		@Override
+34		public void update() {
+35			super.update();
+36	
+37			if ((time -= Game.elapsed) <= 0) {
+38				kill();
+39			} else {
+40				float p = time / TIME_TO_FADE;
+41				alpha(p);
+42				scale.x = 1 + p;
+43			}
+44		}
+45	
+46		public static void hit(Char ch) {
+47			hit(ch, 0);
+48		}
+49	
+50		public static void hit(Char ch, float angle) {
+51			if (ch.sprite.parent != null) {
+52				Wound w = (Wound) ch.sprite.parent.recycle(Wound.class);
+53				ch.sprite.parent.bringToFront(w);
+54				w.reset(ch.pos);
+55				w.angle = angle;
+56			}
+57		}
+58	
+59		public static void hit(int pos) {
+60			hit(pos, 0);
+61		}
+62	
+63		public static void hit(int pos, float angle) {
+64			Group parent = Dungeon.hero.sprite.parent;
+65			Wound w = (Wound) parent.recycle(Wound.class);
+66			parent.bringToFront(w);
+67			w.reset(pos);
+68			w.angle = angle;
+69		}
+70	}
+71	

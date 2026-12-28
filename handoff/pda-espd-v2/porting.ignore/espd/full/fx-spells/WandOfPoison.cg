@@ -1,0 +1,72 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java** — 70 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Poison;
+10	import com.github.epd.sprout.actors.buffs.Strength;
+11	import com.github.epd.sprout.effects.CellEmitter;
+12	import com.github.epd.sprout.effects.MagicMissile;
+13	import com.github.epd.sprout.effects.particles.PoisonParticle;
+14	import com.github.epd.sprout.mechanics.Ballistica;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.watabou.noosa.audio.Sample;
+19	import com.watabou.utils.Callback;
+20	import com.watabou.utils.Random;
+21	
+22	public class WandOfPoison extends Wand {
+23	
+24		{
+25			name = Messages.get(this, "name");
+26			image = ItemSpriteSheet.WAND_POISON;
+27		}
+28	
+29		@Override
+30		protected void onZap(Ballistica bolt) {
+31			Char ch = Actor.findChar(bolt.collisionPos);
+32			if (ch != null) {
+33	
+34				int poisonbase = 5;
+35	
+36				if (Dungeon.hero.buff(Strength.class) != null) {
+37					poisonbase *= (int) 4f;
+38					Buff.detach(Dungeon.hero, Strength.class);
+39				}
+40	
+41				Buff.affect(ch, Poison.class).set(
+42						Poison.durationFactor(ch) * (poisonbase + level() * 2));
+43	
+44			} else {
+45	
+46				GLog.i(Messages.get(this, "nothing"));
+47	
+48			}
+49		}
+50	
+51		@Override
+52		protected void fx(Ballistica bolt, Callback callback) {
+53			MagicMissile.poison(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+54			Sample.INSTANCE.play(Assets.SND_ZAP);
+55		}
+56	
+57		@Override
+58		public String desc() {
+59			return Messages.get(this, "desc", 3 + level());
+60		}
+61	
+62		@Override
+63		public void proc(Char attacker, Char defender, int damage) {
+64			if (level > Random.IntRange(0, 50)){
+65				Buff.affect(defender, Poison.class).set(Poison.durationFactor(defender) * Math.min(level, 20));
+66				CellEmitter.center(defender.pos).burst(PoisonParticle.SPLASH, 5);
+67			}
+68		}
+69	}
+70	

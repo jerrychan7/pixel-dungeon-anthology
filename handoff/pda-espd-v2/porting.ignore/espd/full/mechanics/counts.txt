@@ -1,0 +1,16 @@
+Ballistica 168
+cast 3
+trace 0
+distance 0
+subPath 25
+collisionPos 0
+dist 0
+path 0
+sourcePos 0
+STOP_TARGET 2
+STOP_CHARS 3
+STOP_TERRAIN 3
+STOP_SOLID 1
+WONT_STOP 0
+PROJECTILE 0
+MAGIC_BOLT 0

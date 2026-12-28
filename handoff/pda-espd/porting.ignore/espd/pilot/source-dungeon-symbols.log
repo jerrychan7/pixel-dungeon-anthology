@@ -1,0 +1,171 @@
+**app/src/main/java/com/github/epd/sprout/Dungeon.java** — 166 symbols, used by 458 files: app/src/main/java/com/github/epd/sprout/actors/Actor.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, +450 more
+
+**Symbols**
+- `com.github.epd.sprout` (namespace) — :2
+- `Dungeon` (class) — :90
+- `limitedDrops` (enum) — :95
+- `strengthPotions` (enum_member) — :97
+- `upgradeEaterSeed` (enum_member) — :97
+- `arcaneStyli` (enum_member) — :97
+- `upgradeScrolls` (enum_member) — :97
+- `berries` (enum_member) — :97
+- `nornstones` (enum_member) — :100
+- `vaultpage` (enum_member) — :103
+- `spork` (enum_member) — :103
+- `armband` (enum_member) — :103
+- `caveskey` (enum_member) — :103
+- `royalspork` (enum_member) — :103
+- `dragoncave` (enum_member) — :104
+- `safespotpage` (enum_member) — :104
+- `ancientcoin` (enum_member) — :104
+- `tengukey` (enum_member) — :104
+- `conchshell` (enum_member) — :104
+- `bone` (enum_member) — :104
+- `count` (field) int count — :106
+- `dropped` (method) boolean () — :110
+- `drop` (method) void () — :114
+- `pars` (field) int[] pars — :119
+- `moreHeroHP` (field) boolean moreHeroHP — :122
+- `moreHeroATK` (field) boolean moreHeroATK — :123
+- `moreHeroDEF` (field) boolean moreHeroDEF — :124
+- `moreHeroSTR` (field) boolean moreHeroSTR — :125
+- `moreShops` (field) boolean moreShops — :126
+- `shopCheaper` (field) boolean shopCheaper — :127
+- `vialUnlimit` (field) boolean vialUnlimit — :128
+- `superDew` (field) boolean superDew — :129
+- `upgradeTweaks` (field) boolean upgradeTweaks — :130
+- `moreLoots` (field) boolean moreLoots — :131
+- `questTweaks` (field) boolean questTweaks — :132
+- `playtest` (field) boolean playtest — :135
+- `sanchikarahtranscend` (field) boolean sanchikarahtranscend — :136
+- `shadowyogkilled` (field) boolean shadowyogkilled — :137
+- `crabkingkilled` (field) boolean crabkingkilled — :138
+- `banditkingkilled` (field) boolean banditkingkilled — :139
+- `skeletonkingkilled` (field) boolean skeletonkingkilled — :140
+- `tengukilled` (field) boolean tengukilled — :141
+- `tengudenkilled` (field) boolean tengudenkilled — :142
+- `dewWater` (field) boolean dewWater — :143
+- `challenges` (field) int challenges — :145
+- `mapSize` (field) int mapSize — :146
+- `ratChests` (field) int ratChests — :148
+- `petHasteLevel` (field) int petHasteLevel — :149
+- `shellCharge` (field) int shellCharge — :150
+- `sporkAvail` (field) boolean sporkAvail — :151
+- `hero` (field) Hero hero — :153
+- `level` (field) Level level — :154
+- `quickslot` (field) QuickSlot quickslot — :156
+- `depth` (field) int depth — :158
+- `gold` (field) int gold — :159
+- `resultDescription` (field) String resultDescription — :161
+- `chapters` (field) HashSet<Integer> chapters — :163
+- `visible` (field) boolean[] visible — :166
+- `droppedItems` (field) SparseArray<ArrayList<Item>> droppedItems — :168
+- `version` (field) int version — :170
+- `init` (method) void () — :172
+- `newFieldLevel` (method) Level () — :247
+- `newBattleLevel` (method) Level () — :265
+- `newFishLevel` (method) Level () — :283
+- `newVaultLevel` (method) Level () — :301
+- `newHallsBossLevel` (method) Level () — :319
+- `newCatacombLevel` (method) Level () — :339
+- `newFortressLevel` (method) Level () — :358
+- `newChasmLevel` (method) Level () — :376
+- `newInfestLevel` (method) Level () — :394
+- `newTenguHideoutLevel` (method) Level () — :417
+- `newSkeletonBossLevel` (method) Level () — :435
+- `newCrabBossLevel` (method) Level () — :453
+- `newThiefBossLevel` (method) Level () — :471
+- `newMineBossLevel` (method) Level () — :489
+- `newZotBossLevel` (method) Level () — :507
+- `newJournalLevel` (method) Level (int page, Boolean first) — :525
+- `newLevel` (method) Level () — :582
+- `resetLevel` (method) void () — :692
+- `shopOnLevel` (method) boolean () — :700
+- `bossLevel` (method) boolean () — :710
+- `bossLevel` (method) boolean (int depth) — :714
+- `notClearableLevel` (method) boolean (int depth) — :720
+- `townCheck` (method) boolean (int depth) — :725
+- `growLevel` (method) boolean (int depth) — :729
+- `sokobanLevel` (method) boolean (int depth) — :733
+- `dropLevel` (method) boolean (int depth) — :737
+- `switchLevel` (method) void (final Level level, int pos) — :742
+- `dropToChasm` (method) void (Item item) — :793
+- `posNeeded` (method) boolean () — :803
+- `souNeeded` (method) boolean () — :808
+- `chance` (method) boolean (int[] quota, int number) — :813
+- `asNeeded` (method) boolean () — :827
+- `RG_GAME_FILE` (constant) String RG_GAME_FILE — :831
+- `RG_DEPTH_FILE` (constant) String RG_DEPTH_FILE — :832
+- `WR_GAME_FILE` (constant) String WR_GAME_FILE — :834
+- `WR_DEPTH_FILE` (constant) String WR_DEPTH_FILE — :835
+- `MG_GAME_FILE` (constant) String MG_GAME_FILE — :837
+- `MG_DEPTH_FILE` (constant) String MG_DEPTH_FILE — :838
+- `RN_GAME_FILE` (constant) String RN_GAME_FILE — :840
+- `RN_DEPTH_FILE` (constant) String RN_DEPTH_FILE — :841
+- `VERSION` (constant) String VERSION — :843
+- `CHALLENGES` (constant) String CHALLENGES — :844
+- `MAPSIZE` (constant) String MAPSIZE — :845
+- `HERO` (constant) String HERO — :846
+- `GOLD` (constant) String GOLD — :847
+- `DEPTH` (constant) String DEPTH — :848
+- `DROPPED` (constant) String DROPPED — :849
+- `LEVEL` (constant) String LEVEL — :850
+- `LIMDROPS` (constant) String LIMDROPS — :851
+- `CHAPTERS` (constant) String CHAPTERS — :852
+- `QUESTS` (constant) String QUESTS — :853
+- `BADGES` (constant) String BADGES — :854
+- `RATCHESTS` (constant) String RATCHESTS — :857
+- `PETHASTELEVEL` (constant) String PETHASTELEVEL — :858
+- `GNOLLSPAWN` (constant) String GNOLLSPAWN — :859
+- `SKELETONSPAWN` (constant) String SKELETONSPAWN — :860
+- `THIEFSPAWN` (constant) String THIEFSPAWN — :861
+- `STRIT` (constant) String STRIT — :862
+- `SYOGKILL` (constant) String SYOGKILL — :863
+- `CRABKILL` (constant) String CRABKILL — :864
+- `TENGUKILL` (constant) String TENGUKILL — :865
+- `TENGUDENKILL` (constant) String TENGUDENKILL — :866
+- `SKELETONKILL` (constant) String SKELETONKILL — :867
+- `BANDITKILL` (constant) String BANDITKILL — :868
+- `SPORK` (constant) String SPORK — :869
+- `DEWWATER` (constant) String DEWWATER — :870
+- `SHELLCHARGE` (constant) String SHELLCHARGE — :871
+- `PLAYTEST` (constant) String PLAYTEST — :872
+- `PARS` (constant) String PARS — :873
+- `POS` (constant) String POS — :875
+- `SOU` (constant) String SOU — :876
+- `AS` (constant) String AS — :877
+- `MOREHEROHP` (constant) String MOREHEROHP — :880
+- `MOREHEROATK` (constant) String MOREHEROATK — :881
+- `MOREHERODEF` (constant) String MOREHERODEF — :882
+- `MOREHEROSTR` (constant) String MOREHEROSTR — :883
+- `MORESHOPS` (constant) String MORESHOPS — :884
+- `SHOPCHEAPER` (constant) String SHOPCHEAPER — :885
+- `VIALUNLIMIT` (constant) String VIALUNLIMIT — :886
+- `SUPERDEW` (constant) String SUPERDEW — :887
+- `UPGRADETWEAKS` (constant) String UPGRADETWEAKS — :888
+- `MORELOOTS` (constant) String MORELOOTS — :889
+- `QUESTTWEAKS` (constant) String QUESTTWEAKS — :890
+- `gameFile` (method) String (HeroClass cl) — :892
+- `depthFile` (method) String (HeroClass cl) — :905
+- `saveGame` (method) void (String fileName) — :918
+- `saveLevel` (method) void () — :1014
+- `saveAll` (method) void () — :1027
+- `loadGame` (method) void (HeroClass cl) — :1045
+- `loadGame` (method) void (String fileName) — :1049
+- `loadGame` (method) void (String fileName, boolean fullLoad) — :1053
+- `loadLevel` (method) Level (HeroClass cl) — :1190
+- `deleteGame` (method) void (HeroClass cl, boolean deleteLevels) — :1209
+- `gameBundle` (method) Bundle (String fileName) — :1226
+- `preview` (method) void (GamesInProgress.Info info, Bundle bundle) — :1235
+- `fail` (method) void (String desc) — :1244
+- `win` (method) void (String desc) — :1255
+- `observe` (method) void () — :1263
+- `observe` (method) void (int dist) — :1267
+- `passable` (field) boolean[] passable — :1297
+- `setupPassable` (method) void () — :1299
+- `findPath` (method) PathFinder.Path (Char ch, int from, int to, boolean pass[], boolean[] visible) — :1306
+- `findStep` (method) int (Char ch, int from, int to, boolean pass[], boolean[] visible) — :1325
+- `flee` (method) int (Char ch, int cur, int from, boolean pass[], boolean[] visible) — :1348
+- `easyEnabled` (method) boolean () — :1369
+
+> Drop `symbolsOnly` (or pass `offset`/`limit`) to read the source, like Read.

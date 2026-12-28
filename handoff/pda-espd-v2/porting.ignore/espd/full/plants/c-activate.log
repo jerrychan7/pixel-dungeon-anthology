@@ -1,0 +1,293 @@
+
+Callers of "activate" — 30 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs.npcs::Wandmaker::Rotberry::activate (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:286 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.items::EquipableItem::activate (java) — app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:101 (4):
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:70
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:78, 83, 88, 93, 98
+
+method      initRogue
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:214
+
+method      resurrect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:201, 205, 209, 213
+
+
+method com.github.epd.sprout.items::KindOfWeapon::activate (java) — app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:76 (4):
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:42
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:73
+
+method      resurrect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:192
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:101
+
+
+method com.github.epd.sprout.items.artifacts::Artifact::activate (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:81 (2):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:95
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:102
+
+
+method com.github.epd.sprout.items.artifacts::CloakOfShadows::activate (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:93 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:81
+
+
+method com.github.epd.sprout.items.artifacts::TimekeepersHourglass::activate (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:100 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:81
+
+
+field com.github.epd.sprout.items.bombs::ActiveMrDestructo::activate (java) — app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:28 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.bombs::ActiveMrDestructo2::activate (java) — app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:28 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.bombs::OrbOfZot::activate (java) — app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.misc::MiscEquippable::activate (java) — app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:30 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.rings::Ring::activate (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:98 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.wands::Wand::activate (java) — app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:92 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:76
+
+
+method com.github.epd.sprout.items.weapon.melee.relic::RelicMeleeWeapon::activate (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:82 (1):
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:75
+
+
+method com.github.epd.sprout.items.weapon.missiles::JupitersWraith::activate (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:78 (1):
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:74
+
+
+method com.github.epd.sprout.plants::BlandfruitBush::activate (java) — app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java:18 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Blindweed::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Blindweed.java:26 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Dewcatcher::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:31 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Dreamfoil::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java:30 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Earthroot::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:26 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Fadeleaf::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:24 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Firebloom::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:24 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Flytrap::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:23 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Icecap::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Icecap.java:24 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Phaseshift::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:23 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Plant::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Plant.java:49 (35):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:27
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:36
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:406
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Blindweed.java:28
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:139
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:533
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java:32
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:433
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java:20
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:464
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Starflower.java:26, 32
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:372
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:370
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:531
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:277
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:532
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:288
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:254
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:370
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:27
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:26
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:415
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Stormvine.java:21
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1344
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:233
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:463
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:29
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:26
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Icecap.java:26
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java:26
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1231
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:28
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:309
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:484
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:308
+
+
+method com.github.epd.sprout.plants::Sorrowmoss::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java:24 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Starflower::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Starflower.java:23 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Stormvine::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Stormvine.java:19 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.github.epd.sprout.plants::Sungrass::activate (java) — app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:27 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:49
+
+
+method com.watabou.glwrap::Texture::activate (java) — app/src/main/java/com/watabou/glwrap/Texture.java:32 (0):
+
+  (no callers)

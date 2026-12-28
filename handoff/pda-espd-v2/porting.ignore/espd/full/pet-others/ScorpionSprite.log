@@ -1,0 +1,83 @@
+**app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java** — 81 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.mobs.pets.Scorpion;
+8	import com.github.epd.sprout.scenes.GameScene;
+9	import com.github.epd.sprout.ui.HealthBar;
+10	import com.watabou.noosa.TextureFilm;
+11	
+12	public class ScorpionSprite extends MobSprite {
+13	
+14		public HealthBar hpBar;
+15	
+16		public ScorpionSprite() {
+17			super();
+18	
+19			texture(Assets.SCORPIO);
+20	
+21			TextureFilm frames = new TextureFilm(texture, 18, 17);
+22	
+23			idle = new Animation(12, true);
+24			idle.frames(frames, 28, 28, 28, 28, 28, 28, 28, 28, 29, 30, 29, 30, 29, 30);
+25	
+26			run = new Animation(8, true);
+27			run.frames(frames, 33, 33, 34, 34);
+28	
+29			attack = new Animation(15, false);
+30			attack.frames(frames, 28, 31, 32);
+31	
+32			die = new Animation(12, false);
+33			die.frames(frames, 28, 35, 36, 37, 38);
+34	
+35			play(idle);
+36		}
+37	
+38		@Override
+39		public void link(Char ch) {
+40			super.link(ch);
+41			if (ch instanceof Scorpion) {
+42				final Char finalCH = ch;
+43				hpBar = new HealthBar() {
+44					@Override
+45					public synchronized void update() {
+46						super.update();
+47						hpBar.setRect(finalCH.sprite.x, finalCH.sprite.y - 3, finalCH.sprite.width, hpBar.height());
+48						hpBar.level(finalCH);
+49						visible = finalCH.sprite.visible;
+50					}
+51				};
+52				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+53			}
+54		}
+55	
+56		@Override
+57		public int blood() {
+58			return 0xFF44FF22;
+59		}
+60	
+61		@Override
+62		public void die() {
+63			super.die();
+64	
+65			if (hpBar != null) {
+66				hpBar.killAndErase();
+67			}
+68		}
+69	
+70		@Override
+71		public void killAndErase(){
+72	
+73			if (hpBar != null) {
+74				hpBar.killAndErase();
+75			}
+76	
+77			super.killAndErase();
+78		}
+79	
+80	}
+81	

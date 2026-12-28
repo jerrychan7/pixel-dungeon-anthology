@@ -1,0 +1,263 @@
+**app/src/main/java/com/github/epd/sprout/levels/MineLevel.java** — 261 lines, 23 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/watabou/noosa/Group.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.actors.hero.HeroClass;
+8	import com.github.epd.sprout.items.bombs.Bomb;
+9	import com.github.epd.sprout.levels.builders.BranchesBuilder;
+10	import com.github.epd.sprout.levels.builders.Builder;
+11	import com.github.epd.sprout.levels.painters.CavesPainter;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.github.epd.sprout.levels.rooms.Room;
+14	import com.github.epd.sprout.levels.rooms.connection.TunnelRoom;
+15	import com.github.epd.sprout.levels.rooms.standard.StandardRoom;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.watabou.noosa.Game;
+18	import com.watabou.noosa.Group;
+19	import com.watabou.noosa.Scene;
+20	import com.watabou.noosa.particles.PixelParticle;
+21	import com.watabou.utils.PointF;
+22	import com.watabou.utils.Random;
+23	import com.watabou.utils.Rect;
+24	
+25	public class MineLevel extends RegularLevel {
+26	
+27		{
+28			color1 = 0x534f3e;
+29			color2 = 0xb9d661;
+30	
+31			viewDistance = 6;
+32		}
+33	
+34		@Override
+35		protected int standardRooms() {
+36			switch (Dungeon.mapSize){
+37				case 1:
+38					return 8 + Random.chances(new float[]{4, 2, 1});
+39				case 2:
+40					return 16 + Random.chances(new float[]{4, 2, 1});
+41				case 3:
+42					return 20 + Random.chances(new float[]{4, 2, 1});
+43				default:
+44					return 5 + Random.chances(new float[]{4, 2, 1});
+45			}
+46		}
+47	
+48		@Override
+49		protected int specialRooms() {
+50			switch (Dungeon.mapSize){
+51				case 1:
+52					return 2 + Random.chances(new float[]{4, 2, 1});
+53				case 2:
+54					return 3 + Random.chances(new float[]{4, 2, 1});
+55				case 3:
+56					return 4 + Random.chances(new float[]{4, 2, 1});
+57				default:
+58					return 1 + Random.chances(new float[]{4, 2, 1});
+59			}
+60		}
+61	
+62		@Override
+63		protected Painter painter() {
+64			return new CavesPainter()
+65					.setWater(feeling == Feeling.WATER ? 0.85f : 0.30f, 6)
+66					.setGrass(feeling == Feeling.GRASS ? 0.65f : 0.15f, 3);
+67		}
+68	
+69		protected Builder builder(){
+70			return new BranchesBuilder();
+71		}
+72	
+73		@Override
+74		public String tilesTex() {
+75			return Assets.TILES_CAVES;
+76		}
+77	
+78		@Override
+79		public String waterTex() {
+80			return Assets.WATER_CAVES;
+81		}
+82	
+83		@Override
+84		protected void setPar() {
+85			Dungeon.pars[Dungeon.depth] = 350 + (Dungeon.depth * 50) + (secretDoors * 20);
+86		}
+87	
+88		@Override
+89		protected void createItems() {
+90	
+91			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(3) == 0) {
+92				addItemToSpawn(new Bomb());
+93			}
+94	
+95			decorate();
+96			super.createItems();
+97		}
+98	
+99		protected void decorate() {
+100	
+101			for (Room room : rooms) {
+102				if (!(room instanceof StandardRoom)) {
+103					continue;
+104				}
+105	
+106				if (room.width() <= 3 || room.height() <= 3) {
+107					continue;
+108				}
+109	
+110				for (Room n : room.connected.keySet()) {
+111					if ((n instanceof StandardRoom|| n instanceof TunnelRoom)
+112							&& Random.Int(3) == 0) {
+113						Painter.set(this, room.connected.get(n), Terrain.EMPTY_DECO);
+114					}
+115				}
+116			}
+117	
+118			for (int i = 0; i < getLength(); i++) {
+119				if (map[i] == Terrain.WALL && Random.Int(3) == 0) {
+120					map[i] = Terrain.WALL_DECO;
+121				}
+122			}
+123	
+124			setPar();
+125	
+126			if (Dungeon.bossLevel(Dungeon.depth + 1)) {
+127				return;
+128			}
+129	
+130			for (Room r : rooms) {
+131				if (r instanceof StandardRoom) {
+132					for (Room n : r.neigbours) {
+133						if (n instanceof StandardRoom && !r.connected.containsKey(n)) {
+134							Rect w = r.intersect(n);
+135							if (w.left == w.right && w.bottom - w.top >= 5) {
+136	
+137								w.top += 2;
+138								w.bottom -= 1;
+139	
+140								w.right++;
+141	
+142								Painter.fill(this, w.left, w.top, 1, w.height(),
+143										Terrain.BARRICADE);
+144	
+145							} else if (w.top == w.bottom && w.right - w.left >= 5) {
+146	
+147								w.left += 2;
+148								w.right -= 1;
+149	
+150								w.bottom++;
+151	
+152								Painter.fill(this, w.left, w.top, w.width(), 1,
+153										Terrain.BARRICADE);
+154							}
+155						}
+156					}
+157				}
+158			}
+159	
+160		}
+161	
+162		@Override
+163		public String tileName(int tile) {
+164			switch (tile) {
+165				case Terrain.GRASS:
+166					return Messages.get(CavesLevel.class, "grass_name");
+167				case Terrain.HIGH_GRASS:
+168					return Messages.get(CavesLevel.class, "high_grass_name");
+169				case Terrain.WATER:
+170					return Messages.get(CavesLevel.class, "water_name");
+171				default:
+172					return super.tileName(tile);
+173			}
+174		}
+175	
+176		@Override
+177		public String tileDesc(int tile) {
+178			switch (tile) {
+179				case Terrain.ENTRANCE:
+180					return Messages.get(CavesLevel.class, "entrance_desc");
+181				case Terrain.EXIT:
+182					return Messages.get(CavesLevel.class, "exit_desc");
+183				case Terrain.HIGH_GRASS:
+184					return Messages.get(CavesLevel.class, "high_grass_desc");
+185				case Terrain.WALL_DECO:
+186					return Messages.get(CavesLevel.class, "wall_deco_desc");
+187				case Terrain.BOOKSHELF:
+188					return Messages.get(CavesLevel.class, "bookshelf_desc");
+189				default:
+190					return super.tileDesc(tile);
+191			}
+192		}
+193	
+194		@Override
+195		public void addVisuals(Scene scene) {
+196			super.addVisuals(scene);
+197			addVisuals(this, scene);
+198		}
+199	
+200		public static void addVisuals(Level level, Scene scene) {
+201			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+202				if (level.map[i] == Terrain.WALL_DECO) {
+203					scene.add(new Vein(i));
+204				}
+205			}
+206		}
+207	
+208		private static class Vein extends Group {
+209	
+210			private int pos;
+211	
+212			private float delay;
+213	
+214			public Vein(int pos) {
+215				super();
+216	
+217				this.pos = pos;
+218	
+219				delay = Random.Float(2);
+220			}
+221	
+222			@Override
+223			public void update() {
+224	
+225				if (visible = Dungeon.visible[pos]) {
+226	
+227					super.update();
+228	
+229					if ((delay -= Game.elapsed) <= 0) {
+230	
+231						delay = Random.Float();
+232	
+233						PointF p = DungeonTilemap.tileToWorld(pos);
+234						((Sparkle) recycle(Sparkle.class)).reset(
+235								p.x + Random.Float(DungeonTilemap.SIZE), p.y
+236										+ Random.Float(DungeonTilemap.SIZE));
+237					}
+238				}
+239			}
+240		}
+241	
+242		public static final class Sparkle extends PixelParticle {
+243	
+244			public void reset(float x, float y) {
+245				revive();
+246	
+247				this.x = x;
+248				this.y = y;
+249	
+250				left = lifespan = 0.5f;
+251			}
+252	
+253			@Override
+254			public void update() {
+255				super.update();
+256	
+257				float p = left / lifespan;
+258				size((am = p < 0.5f ? p * 2 : (1 - p) * 2) * 2);
+259			}
+260		}
+261	}

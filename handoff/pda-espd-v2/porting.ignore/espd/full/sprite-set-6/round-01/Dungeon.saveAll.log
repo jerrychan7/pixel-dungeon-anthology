@@ -1,0 +1,27 @@
+**saveAll** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:1027
+**Signature:** `void ()`
+
+```java
+1027		public static void saveAll() throws IOException {
+1028			if (hero != null && hero.isAlive()) {
+1029	
+1030				Actor.fixTime();
+1031				saveGame(gameFile(hero.heroClass));
+1032				saveLevel();
+1033	
+1034				GamesInProgress.set(hero.heroClass, depth, hero.lvl,
+1035						challenges != 0);
+1036	
+1037			} else if (WndResurrect.instance != null) {
+1038	
+1039				WndResurrect.instance.hide();
+1040				Hero.reallyDie(WndResurrect.causeOfDeath);
+1041	
+1042			}
+1043		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** saveLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:1014), hide (app/src/main/java/com/github/epd/sprout/ui/Window.java:112), set (app/src/main/java/com/github/epd/sprout/GamesInProgress.java:38), saveGame (app/src/main/java/com/github/epd/sprout/Dungeon.java:918), fixTime (app/src/main/java/com/github/epd/sprout/actors/Actor.java:100), isAlive (app/src/main/java/com/github/epd/sprout/actors/Char.java:312), gameFile (app/src/main/java/com/github/epd/sprout/Dungeon.java:892), reallyDie (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1710), WndResurrect (app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:16)
+**Called by ←** showAmuletScene (app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:58), portal (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:456), onClick (app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:232), fall (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:368), onClick (app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:376), onClick (app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:360), onClick (app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:248), onClick (app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:200), onClick (app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:344), onClick (app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:280), switchLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:782), returnToSave (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:413), +25 more

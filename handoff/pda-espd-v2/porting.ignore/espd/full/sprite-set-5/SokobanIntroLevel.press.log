@@ -1,0 +1,125 @@
+**press** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:165
+**Signature:** `void (int cell, Char ch)`
+
+```java
+165		@Override
+166		public void press(int cell, Char ch) {
+167	
+168			if (pit[cell] && ch == Dungeon.hero) {
+169				Chasm.heroFall(cell);
+170				return;
+171			}
+172	
+173			TimekeepersHourglass.timeFreeze timeFreeze = null;
+174	
+175			if (ch != null)
+176				timeFreeze = ch.buff(TimekeepersHourglass.timeFreeze.class);
+177	
+178			boolean trap = false;
+179			boolean interrupt = false;
+180	
+181			switch (map[cell]) {
+182	
+183				case Terrain.FLEECING_TRAP:
+184	
+185					if (ch == null) {
+186						interrupt = true;
+187					}
+188	
+189					if (ch != null && ch == Dungeon.hero) {
+190						trap = true;
+191						FleecingTrap.trigger(cell, ch);
+192					}
+193					break;
+194	
+195				case Terrain.CHANGE_SHEEP_TRAP:
+196	
+197					if (ch instanceof SheepSokoban || ch instanceof SheepSokobanSwitch || ch instanceof SheepSokobanCorner || ch instanceof Sheep) {
+198						trap = true;
+199						ChangeSheepTrap.trigger(cell, ch);
+200					}
+201					break;
+202	
+203				case Terrain.WOOL_RUG:
+204	
+205					break;
+206	
+207				case Terrain.SOKOBAN_PORT_SWITCH:
+208					trap = false;
+209					if (ch != null) {
+210						ActivatePortalTrap.trigger(cell, ch);
+211					}
+212					break;
+213	
+214	
+215				case Terrain.PORT_WELL:
+216	
+217					if (ch != null && ch == Dungeon.hero) {
+218	
+219						int portarray = -1;
+220						int destinationspot = cell;
+221	
+222						for (int i = 0; i < teleportspots.length; i++) {
+223							if (teleportspots[i] == cell) {
+224								portarray = i;
+225								break;
+226							}
+227						}
+228	
+229						if (portarray != -1) {
+230							destinationspot = destinationspots[portarray];
+231							if (destinationspot > 0) {
+232								SokobanPortalTrap.trigger(cell, ch, destinationspot);
+233							}
+234						}
+235					}
+236					break;
+237	
+238				case Terrain.HIGH_GRASS:
+239					HighGrass.trample(this, cell, ch);
+240					break;
+241	
+242				case Terrain.WELL:
+243					WellWater.affectCell(cell);
+244					break;
+245	
+246				case Terrain.ALCHEMY:
+247					if (ch == null) {
+248						Alchemy.transmute(cell);
+249					}
+250					break;
+251	
+252				case Terrain.DOOR:
+253					Door.enter(cell);
+254					break;
+255			}
+256	
+257			if (trap) {
+258	
+259				if (Dungeon.visible[cell])
+260					Sample.INSTANCE.play(Assets.SND_TRAP);
+261	
+262				if (ch == Dungeon.hero)
+263					Dungeon.hero.interrupt();
+264	
+265				set(cell, Terrain.INACTIVE_TRAP);
+266				GameScene.updateMap(cell);
+267			}
+268	
+269			if (interrupt) {
+270	
+271				Dungeon.hero.interrupt();
+272				GameScene.updateMap(cell);
+273			}
+274	
+275			Plant plant = plants.get(cell);
+276			if (plant != null) {
+277				plant.activate(ch);
+278			}
+279		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** trample (app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:39), interrupt (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:595), transmute (app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java:52), buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), trigger (app/src/main/java/com/github/epd/sprout/levels/traps/ActivatePortalTrap.java:18), play (app/src/main/java/com/watabou/noosa/audio/Sample.java:97), affectCell (app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:119), heroFall (app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:78), set (app/src/main/java/com/github/epd/sprout/levels/Level.java:953), activate (app/src/main/java/com/github/epd/sprout/plants/Plant.java:49), trigger (app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java:16), updateMap (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:664), +6 more
+**Called by ←** press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:165]

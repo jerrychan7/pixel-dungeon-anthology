@@ -1,0 +1,5 @@
+# ui-controls
+
+2026-12-27 北京 05:01:31 开始，tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79 / task-176；espd-v2/ui-controls 写作及修订；基线 c2e4500d，ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。输入 targets.txt，11 文件，未审。恢复：在 pda-espd-v2 根 `Get-Date -Format o; $u='porting.ignore/espd/full/ui-controls'; node porting.ignore/espd/tools/check.mjs $u/work.md $u/targets.txt`。07:10 停派，07:18 停工。
+05:03–05:16:00 调研和首轮自检完成。CodeGraph 证据各类名.txt、calls.txt、red.txt；work.md 与 round-01/ui-controls.md SHA256 19e6ecf03184b7b27b711e2c40eeae72f7f62b4b0dbb9105a0932fcbbe0c8c13。round-01/check.log：121 引用零错误警告，11 文件逐项 show=coverage 共129，缺漏双零。恢复 `node porting.ignore/espd/tools/check.mjs $u/round-01/ui-controls.md $u/targets.txt`。05:16 拟派 espd-v2/ui-controls/review-controls-01（task-242，high）只读独立审此快照全文及 targets.txt 全范围，待审。
+05:25 原审中期后 PI_AI_ERROR，06:47 核钟续做，task-242、task-176 仍 in_progress；证据 round-01/interim.md，缩放二次请求、旧提示触区两项必改。请原审续未核重要调用及接口，未获完整结论前隔离。按 handoff-0632/RECOVER-WRITER.md 仅报 espd-relief，07:10 停新检查和派审。

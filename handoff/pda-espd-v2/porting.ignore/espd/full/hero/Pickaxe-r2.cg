@@ -1,0 +1,158 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java** — 156 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.items.quest;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.buffs.Hunger;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.actors.mobs.RedWraith;
+9	import com.github.epd.sprout.effects.CellEmitter;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.items.Generator;
+12	import com.github.epd.sprout.items.Heap;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.levels.Level;
+15	import com.github.epd.sprout.levels.Terrain;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.github.epd.sprout.ui.BuffIndicator;
+20	import com.github.epd.sprout.utils.GLog;
+21	import com.watabou.noosa.Camera;
+22	import com.watabou.noosa.audio.Sample;
+23	import com.watabou.utils.Callback;
+24	import com.watabou.utils.PathFinder;
+25	
+26	import java.util.ArrayList;
+27	
+28	public class Pickaxe extends Item {
+29	
+30		public static final String AC_MINE = Messages.get(Pickaxe.class, "ac_mine");
+31		public static final float TIME_TO_MINE = 2;
+32		private static final String TXT_NO_VEIN = Messages.get(Pickaxe.class, "no_vein");
+33	
+34		{
+35			name = Messages.get(this, "name");
+36			image = ItemSpriteSheet.PICKAXE;
+37	
+38			unique = true;
+39	
+40			defaultAction = AC_MINE;
+41		}
+42	
+43		@Override
+44		public ArrayList<String> actions(Hero hero) {
+45			ArrayList<String> actions = super.actions(hero);
+46			actions.add(AC_MINE);
+47			return actions;
+48		}
+49	
+50		@Override
+51		public void execute(final Hero hero, String action) {
+52	
+53			if (action == AC_MINE) {
+54	
+55				if (!(Dungeon.depth > 10 && Dungeon.depth < 16 || Dungeon.depth > 55 && Dungeon.depth < 66 || Dungeon.depth == 27)){
+56					GLog.w(TXT_NO_VEIN);
+57					return;
+58				}
+59	
+60				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+61	
+62					final int pos = hero.pos + PathFinder.NEIGHBOURS8[i];
+63					final Heap heap = Dungeon.level.heaps.get(pos);
+64					if (Dungeon.level.map[pos] == Terrain.WALL_DECO) {
+65	
+66						hero.spend(TIME_TO_MINE);
+67						hero.busy();
+68	
+69						hero.sprite.attack(pos, new Callback() {
+70	
+71							@Override
+72							public void call() {
+73	
+74								CellEmitter.center(pos).burst(
+75										Speck.factory(Speck.STAR), 7);
+76								Sample.INSTANCE.play(Assets.SND_EVOKE);
+77	
+78								Level.set(pos, Terrain.WALL);
+79								GameScene.updateMap(pos);
+80	
+81								DarkGold gold = new DarkGold();
+82								if (Dungeon.depth > 10 && Dungeon.depth < 16 || Dungeon.depth > 55 && Dungeon.depth < 66) {
+83									if (gold.doPickUp(Dungeon.hero)) {
+84										GLog.i(Messages.get(Hero.class, "have"), gold.name());
+85									} else {
+86										Dungeon.level.drop(gold, hero.pos).sprite
+87												.drop();
+88									}
+89								} else if (Dungeon.depth == 27){
+90									Item.autocollect(Generator.random(Generator.Category.MUSHROOM), hero.pos);
+91								}
+92	
+93								Hunger hunger = hero.buff(Hunger.class);
+94								if (hunger != null && !hunger.isStarving()) {
+95									hunger.satisfy(-Hunger.STARVING / 50);
+96									BuffIndicator.refreshHero();
+97								}
+98	
+99								hero.onOperateComplete();
+100							}
+101						});
+102	
+103						return;
+104					} else if (heap != null && heap.type == Heap.Type.HARD_TOMB){
+105	
+106						hero.spend(TIME_TO_MINE);
+107						hero.busy();
+108	
+109						hero.sprite.attack(pos, new Callback() {
+110	
+111							@Override
+112							public void call() {
+113	
+114								heap.type = Heap.Type.HEAP;
+115								Sample.INSTANCE.play(Assets.SND_TOMB);
+116								Camera.main.shake(1, 0.5f);
+117								RedWraith.spawnAround2x(hero.pos);
+118	
+119								heap.sprite.link();
+120								heap.sprite.drop();
+121	
+122								GameScene.updateMap(pos);
+123	
+124								hero.onOperateComplete();
+125							}
+126						});
+127	
+128						return;
+129					}
+130				}
+131	
+132				GLog.w(TXT_NO_VEIN);
+133	
+134			} else {
+135	
+136				super.execute(hero, action);
+137	
+138			}
+139		}
+140	
+141		@Override
+142		public boolean isUpgradable() {
+143			return false;
+144		}
+145	
+146		@Override
+147		public boolean isIdentified() {
+148			return true;
+149		}
+150	
+151		@Override
+152		public String info() {
+153			return Messages.get(this, "desc");
+154		}
+155	}
+156	

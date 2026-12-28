@@ -1,0 +1,22 @@
+
+Callers of "Sungrass" (6):
+
+class com.github.epd.sprout.plants::Sungrass (java) — app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:18
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:15
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:13
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:47
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:48
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:145
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:98
+

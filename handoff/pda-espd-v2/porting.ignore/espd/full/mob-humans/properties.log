@@ -1,0 +1,28 @@
+
+Callers of "properties" (8):
+
+field com.github.epd.sprout.actors::Char::properties (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:557
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:70
+
+method      throwChar
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:83
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java:25
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:26
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:233
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java:44
+
+method      affectTarget
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:62
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:33
+

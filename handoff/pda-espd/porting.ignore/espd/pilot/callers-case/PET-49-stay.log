@@ -1,0 +1,5 @@
+
+Callers of "stay" (0):
+
+field com.github.epd.sprout.actors.mobs.pets::PET::stay (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:49
+[i] No callers found for "stay"

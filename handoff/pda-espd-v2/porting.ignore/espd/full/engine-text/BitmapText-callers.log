@@ -1,0 +1,135 @@
+
+Callers of "BitmapText" — 2 distinct definitions (narrow with --file):
+
+class com.watabou.noosa::BitmapText (java) — app/src/main/java/com/watabou/noosa/BitmapText.java:15 (42):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:14
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:24
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:17
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:10
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:12
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:6
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:10
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:143, 158
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:34
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:22
+
+method      newLine [instantiates]
+  app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:251
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:217, 224, 232
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:90
+
+method      createText [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:204, 208
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:91, 95, 102
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:103, 106, 109
+
+field       depth [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:150
+
+field       pixelFont [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:48
+
+field       font1x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:42
+
+field       keys [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:45
+
+field       font [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:131
+
+field       position [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:147
+
+field       bottomRight [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:30
+
+field       depth [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:67
+
+field       level [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:152
+
+field       font25x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:45
+
+field       tf [references]
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:16
+
+field       font3x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:46
+
+field       font2x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:44
+
+field       number [references]
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:15
+
+field       level [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:43
+
+field       lines [references]
+  app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:243
+
+field       depth [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:44
+
+field       font15x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:43
+
+field       topRight [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:29
+
+field       topLeft [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:28
+
+method      split [references]
+  app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:264
+
+method      createText [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:200
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:95, 101, 107, 113, 119
+
+
+method com.watabou.noosa::BitmapText::BitmapText (java) — app/src/main/java/com/watabou/noosa/BitmapText.java:28 (0):
+
+  (no callers)

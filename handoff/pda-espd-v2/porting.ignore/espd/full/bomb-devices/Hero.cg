@@ -1,0 +1,860 @@
+2	package com.github.epd.sprout.actors.hero;
+126	public class Hero extends Char {
+128		{
+129			actPriority = 0; //acts at priority 0, baseline for the rest of behaviour.
+130		}
+132		public static final int STARTING_STR = 10;
+134		private static final float TIME_TO_REST = 1f;
+135		private static final float TIME_TO_SEARCH = 2f;
+137		public HeroClass heroClass = HeroClass.ROGUE;
+138		public HeroSubClass subClass = HeroSubClass.NONE;
+140		public int attackSkill = 10;
+141		public int defenseSkill = 5;
+143		public boolean ready = false;
+145		public boolean haspet = false;
+146		public boolean petfollow = false;
+147		public int petType = 0;
+148		public int petLevel = 0;
+149		public int petKills = 0;
+150		public int petHP = 0;
+151		public int petExperience = 0;
+152		public int petCooldown = 0;
+154		public int petCount = 0;
+156		private boolean damageInterrupt = true;
+157		public HeroAction curAction = null;
+158		public HeroAction lastAction = null;
+160		private Char enemy;
+162		private Item theKey;
+163		private Item theSkeletonKey;
+165		public boolean resting = false;
+167		public MissileWeapon rangedWeapon = null;
+168		public Belongings belongings;
+170		public int STR;
+171		public boolean weakened = false;
+173		public float awareness;
+175		public int lvl = 1;
+176		public int exp = 0;
+178		private ArrayList<Mob> visibleEnemies;
+180		public ArrayList<Mob> mindVisionEnemies = new ArrayList<>();
+182		public Hero() {
+183			super();
+184			name = Messages.get(this, "name");
+186			HP = HT = 20;
+187			STR = STARTING_STR;
+188			awareness = 0.1f;
+190			belongings = new Belongings(this);
+192			visibleEnemies = new ArrayList<Mob>();
+193		}
+195		public int STR() {
+196			int STR = this.STR;
+198			for (Buff buff : buffs(RingOfMight.Might.class)) {
+199				STR += ((RingOfMight.Might) buff).level;
+200			}
+202			return weakened ? STR - 2 : STR;
+203		}
+205		private static final String ATTACK = "attackSkill";
+206		private static final String DEFENSE = "defenseSkill";
+207		private static final String STRENGTH = "STR";
+208		private static final String LEVEL = "lvl";
+209		private static final String EXPERIENCE = "exp";
+210		private static final String HASPET = "haspet";
+211		private static final String PETFOLLOW = "petfollow";
+212		private static final String PETTYPE = "petType";
+213		private static final String PETLEVEL = "petLevel";
+214		private static final String PETKILLS = "petKills";
+215		private static final String PETHP = "petHP";
+216		private static final String PETEXP = "petExperience";
+217		private static final String PETCOOLDOWN = "petCooldown";
+218		private static final String PETCOUNT = "petCount";
+220		@Override
+221		public void storeInBundle(Bundle bundle) {
+223			super.storeInBundle(bundle);
+225			heroClass.storeInBundle(bundle);
+226			subClass.storeInBundle(bundle);
+228			bundle.put(ATTACK, attackSkill);
+229			bundle.put(DEFENSE, defenseSkill);
+231			bundle.put(STRENGTH, STR);
+233			bundle.put(LEVEL, lvl);
+234			bundle.put(EXPERIENCE, exp);
+235			bundle.put(HASPET, haspet);
+236			bundle.put(PETFOLLOW, petfollow);
+237			bundle.put(PETTYPE, petType);
+238			bundle.put(PETLEVEL, petLevel);
+239			bundle.put(PETKILLS, petKills);
+240			bundle.put(PETHP, petHP);
+241			bundle.put(PETEXP, petExperience);
+242			bundle.put(PETCOOLDOWN, petCooldown);
+243			bundle.put(PETCOUNT, petCount);
+245			belongings.storeInBundle(bundle);
+246		}
+248		@Override
+249		public void restoreFromBundle(Bundle bundle) {
+250			super.restoreFromBundle(bundle);
+252			heroClass = HeroClass.restoreInBundle(bundle);
+253			subClass = HeroSubClass.restoreInBundle(bundle);
+255			attackSkill = bundle.getInt(ATTACK);
+256			defenseSkill = bundle.getInt(DEFENSE);
+258			STR = bundle.getInt(STRENGTH);
+259			updateAwareness();
+261			lvl = bundle.getInt(LEVEL);
+262			exp = bundle.getInt(EXPERIENCE);
+263			haspet = bundle.getBoolean(HASPET);
+264			petfollow = bundle.getBoolean(PETFOLLOW);
+265			petType = bundle.getInt(PETTYPE);
+266			petLevel = bundle.getInt(PETLEVEL);
+267			petKills = bundle.getInt(PETKILLS);
+268			petHP = bundle.getInt(PETHP);
+269			petExperience = bundle.getInt(PETEXP);
+270			petCooldown = bundle.getInt(PETCOOLDOWN);
+271			petCount = bundle.getInt(PETCOUNT);
+273			belongings.restoreFromBundle(bundle);
+274		}
+276		public static void preview(GamesInProgress.Info info, Bundle bundle) {
+277			info.level = bundle.getInt(LEVEL);
+278		}
+280		public String className() {
+281			return subClass == null || subClass == HeroSubClass.NONE ? heroClass
+282					.title() : subClass.title();
+283		}
+285		public String givenName() {
+286			return name.equals(Messages.get(this, "name")) ? className() : name;
+287		}
+289		public void live() {
+290			Buff.affect(this, Regeneration.class);
+291			Buff.affect(this, Hunger.class);
+292		}
+294		public int tier() {
+295			return belongings.armor == null ? 0 : belongings.armor.tier;
+296		}
+298		public boolean shoot(Char enemy, MissileWeapon wep) {
+300			rangedWeapon = wep;
+301			boolean result = attack(enemy);
+302			Invisibility.dispel();
+303			rangedWeapon = null;
+305			return result;
+306		}
+308		@Override
+309		public int attackSkill(Char target) {
+310			float accuracy = 1;
+311			if (rangedWeapon != null && Dungeon.level.distance(pos, target.pos) == 1) {
+312				accuracy *= 0.5f;
+313			}
+315			KindOfWeapon wep = rangedWeapon != null ? rangedWeapon
+316					: belongings.weapon;
+317			if (wep != null) {
+318				return (int) (attackSkill * accuracy * wep.acuracyFactor(this));
+319			} else {
+320				return (int) (attackSkill * accuracy);
+321			}
+322		}
+324		@Override
+325		public int defenseSkill(Char enemy) {
+327			int bonus = 0;
+328			for (Buff buff : buffs(RingOfEvasion.Evasion.class)) {
+329				bonus += ((RingOfEvasion.Evasion) buff).effectiveLevel;
+330			}
+332			float evasion = (float) Math.pow(1.15, bonus);
+333			if (paralysed > 0) {
+334				evasion /= 2;
+335			}
+337			int aEnc = belongings.armor != null ? belongings.armor.STR - STR()
+338					: 9 - STR();
+340			if (aEnc > 0) {
+341				return (int) (defenseSkill * evasion / Math.pow(1.5, aEnc));
+342			} else {
+344				if (heroClass == HeroClass.ROGUE) {
+345					return (int) ((defenseSkill - aEnc) * evasion);
+346				} else {
+347					return (int) (defenseSkill * evasion);
+348				}
+349			}
+350		}
+352		@Override
+353		public int dr() {
+354			int dr = belongings.armor != null ? Math.max(belongings.armor.DR, 0)
+355					: 0;
+356			Barkskin barkskin = buff(Barkskin.class);
+357			if (barkskin != null) {
+358				dr += barkskin.level();
+359			}
+360			return dr;
+361		}
+363		@Override
+364		public int damageRoll() {
+365			KindOfWeapon wep = rangedWeapon != null ? rangedWeapon
+366					: belongings.weapon;
+367			int dmg;
+368			int bonus = 0;
+369			for (Buff buff : buffs(RingOfForce.Force.class)) {
+370				bonus += ((RingOfForce.Force) buff).level;
+371			}
+373			if (wep != null) {
+374				dmg = wep.damageRoll(this) + bonus;
+375			} else {
+376				int str = STR() - 8;
+377				dmg = bonus == 0 ? str > 1 ? Random.NormalIntRange(1, str) : 1
+378						: bonus > 0 ? str > 0 ? Random.NormalIntRange(str / 2
+379						+ bonus, (int) (str * 0.5f * bonus) + str * 2) : 1
+380						: 0;
+381			}
+382			if (dmg < 0)
+383				dmg = 0;
+385			if (buff(Fury.class) != null) {
+386				dmg *= 1.5f;
+387			}
+389			if (buff(Strength.class) != null) {
+390				dmg *= 4f;
+391				Buff.detach(this, Strength.class);
+392			}
+394			return dmg;
+396		}
+399		@Override
+400		public float speed() {
+402			float speed = super.speed();
+404			int hasteLevel = 0;
+405			for (Buff buff : buffs(RingOfHaste.Haste.class)) {
+406				hasteLevel += ((RingOfHaste.Haste) buff).level;
+407			}
+409			if (haspet) {
+410				int pethaste = Dungeon.petHasteLevel;
+411				PET heropet = checkpet();
+413				if (pethaste > 0 && hasteLevel > 10 && heropet != null) {
+414					hasteLevel = 10;
+415				}
+417			}
+420			if (hasteLevel != 0)
+421				speed *= Math.pow(1.2, hasteLevel);
+423			int aEnc = belongings.armor != null ? belongings.armor.STR - STR() : 0;
+424			if (aEnc > 0) {
+426				return (float) (speed * Math.pow(1.3, -aEnc));
+428			} else {
+430				return ((HeroSprite) sprite)
+431						.sprint(subClass == HeroSubClass.FREERUNNER
+432								&& !isStarving()) ? invisible > 0 ? 4f * speed
+433						: 1.5f * speed : speed;
+435			}
+436		}
+438		public float attackDelay() {
+439			KindOfWeapon wep = rangedWeapon != null ? rangedWeapon
+440					: belongings.weapon;
+441			if (wep != null) {
+443				return wep.speedFactor(this);
+445			} else {
+446				// Normally putting furor speed on unarmed attacks would be
+447				// unnecessary
+448				// But there's going to be that one guy who gets a furor+force ring
+449				// combo
+450				// This is for that one guy, you shall get your fists of fury!
+451				int bonus = 0;
+452				for (Buff buff : buffs(RingOfFuror.Furor.class)) {
+453					bonus += ((RingOfFuror.Furor) buff).level;
+454				}
+455				return (float) (0.25 + (1 - 0.25) * Math.pow(0.8, bonus));
+456			}
+457		}
+459		@Override
+460		public void spend(float time) {
+461			TimekeepersHourglass.timeFreeze buff = buff(TimekeepersHourglass.timeFreeze.class);
+462			if (!(buff != null && buff.processTime(time)))
+463				super.spend(time);
+464		}
+466		public void spendAndNext(float time) {
+467			busy();
+468			spend(time);
+469			next();
+470		}
+472		@Override
+473		public boolean act() {
+475			super.act();
+477			Statistics.moves++;
+479			Dungeon.level.currentmoves++;
+481			if (paralysed > 0) {
+483				curAction = null;
+485				spendAndNext(TICK);
+486				return false;
+487			}
+489			Egg egg = belongings.getItem(Egg.class);
+490			if (egg != null) {
+491				egg.moves++;
+492			}
+494			EasterEgg egg2 = belongings.getItem(EasterEgg.class);
+495			if (egg2 != null) {
+496				egg2.moves++;
+497			}
+499			ShadowDragonEgg egg3 = belongings.getItem(ShadowDragonEgg.class);
+500			if (egg3 != null) {
+501				egg3.moves++;
+502			}
+504			checkVisibleMobs();
+505			if (!resting || buff(MindVision.class) != null || buff(Awareness.class) != null) {
+506				Dungeon.observe();
+507			}
+509			if (curAction == null) {
+511				if (resting) {
+512					spend(TIME_TO_REST);
+513					next();
+514					return false;
+515				}
+517				ready();
+518				return false;
+520			} else {
+522				resting = false;
+524				ready = false;
+526				if (curAction instanceof HeroAction.Move) {
+528					return actMove((HeroAction.Move) curAction);
+530				} else if (curAction instanceof HeroAction.Interact) {
+532					return actInteract((HeroAction.Interact) curAction);
+534				} else if (curAction instanceof HeroAction.InteractPet) {
+536					return actInteractPet((HeroAction.InteractPet) curAction);
+538				} else if (curAction instanceof HeroAction.Buy) {
+540					return actBuy((HeroAction.Buy) curAction);
+542				} else if (curAction instanceof HeroAction.PickUp) {
+544					return actPickUp((HeroAction.PickUp) curAction);
+546				} else if (curAction instanceof HeroAction.OpenChest) {
+548					return actOpenChest((HeroAction.OpenChest) curAction);
+550				} else if (curAction instanceof HeroAction.Unlock) {
+552					return actUnlock((HeroAction.Unlock) curAction);
+554				} else if (curAction instanceof HeroAction.Descend) {
+556					return actDescend((HeroAction.Descend) curAction);
+558				} else if (curAction instanceof HeroAction.Ascend) {
+560					return actAscend((HeroAction.Ascend) curAction);
+562				} else if (curAction instanceof HeroAction.Attack) {
+564					return actAttack((HeroAction.Attack) curAction);
+566				} else if (curAction instanceof HeroAction.Cook) {
+568					return actCook((HeroAction.Cook) curAction);
+570				} else if (curAction instanceof HeroAction.Collect) {
+572					return actCollect((HeroAction.Collect) curAction);
+574				}
+575			}
+577			return false;
+578		}
+580		public void busy() {
+581			ready = false;
+582		}
+584		private void ready() {
+585			sprite.idle();
+586			curAction = null;
+587			damageInterrupt = true;
+588			ready = true;
+590			AttackIndicator.updateState();
+592			GameScene.ready();
+593		}
+595		public void interrupt() {
+596			if (isAlive() && curAction != null &&
+597					((curAction instanceof HeroAction.Move && curAction.dst != pos) ||
+598							(curAction instanceof HeroAction.Ascend || curAction instanceof HeroAction.Descend))) {
+599				lastAction = curAction;
+600			}
+601			curAction = null;
+602		}
+604		public void resume() {
+605			curAction = lastAction;
+606			lastAction = null;
+607			damageInterrupt = false;
+608			next();
+609		}
+612		private boolean actMove(HeroAction.Move action) {
+614			if (getCloser(action.dst)) {
+615				return true;
+616			} else {
+617				ready();
+618				return false;
+619			}
+620		}
+622		private boolean actInteract(HeroAction.Interact action) {
+624			NPC npc = action.npc;
+626			if (Dungeon.level.adjacent(pos, npc.pos)) {
+628				ready();
+629				sprite.turnTo(pos, npc.pos);
+630				return npc.interact();
+632			} else {
+634				if (Level.fieldOfView[npc.pos] && getCloser(npc.pos)) {
+636					return true;
+638				} else {
+639					ready();
+640					return false;
+641				}
+643			}
+644		}
+646		private boolean actInteractPet(HeroAction.InteractPet action) {
+648			PET pet = action.pet;
+650			if (Dungeon.level.adjacent(pos, pet.pos)) {
+652				ready();
+653				sprite.turnTo(pos, pet.pos);
+654				return pet.interact();
+656			} else {
+658				if (Level.fieldOfView[pet.pos] && getCloser(pet.pos)) {
+660					return true;
+662				} else {
+663					ready();
+664					return false;
+665				}
+667			}
+668		}
+670		private boolean actBuy(HeroAction.Buy action) {
+671			int dst = action.dst;
+672			if (pos == dst || Dungeon.level.adjacent(pos, dst)) {
+674				ready();
+676				Heap heap = Dungeon.level.heaps.get(dst);
+677				if (heap != null && heap.type == Type.FOR_SALE && heap.size() == 1) {
+678					GameScene.show(new WndTradeItem(heap, true));
+679				}
+681				return false;
+683			} else if (getCloser(dst)) {
+685				return true;
+687			} else {
+688				ready();
+689				return false;
+690			}
+691		}
+693		private boolean actCook(HeroAction.Cook action) {
+694			int dst = action.dst;
+695			if (Dungeon.visible[dst]) {
+697				ready();
+698				AlchemyPot.operate(this, dst);
+699				return false;
+701			} else if (getCloser(dst)) {
+703				return true;
+705			} else {
+706				ready();
+707				return false;
+708			}
+709		}
+711		private boolean actCollect(HeroAction.Collect action) {
+712			int dst = action.dst;
+713			if (Dungeon.level.adjacent(pos, dst)) {
+714				int shrub = Dungeon.level.map[dst];
+715				if (shrub == Terrain.SHRUB) {
+716					spend(2f);
+717					sprite.operate(dst);
+718					Sample.INSTANCE.play(Assets.SND_EAT);
+719					if (Random.Int(10) == 0){
+720						Item.autocollect(Generator.random(Generator.Category.BERRY), pos);
+721						Level.set(dst, Terrain.BARRICADE);
+722						GameScene.updateMap(dst);
+723					} else if (Random.Int(3) == 0){
+724						Item.autocollect(Generator.random(Generator.Category.SEED), pos);
+725						Level.set(dst, Terrain.BARRICADE);
+726						GameScene.updateMap(dst);
+727					} else {
+728						GLog.i(Messages.get(Hero.class,"find_nothing"));
+729						Level.set(dst, Terrain.BARRICADE);
+730						GameScene.updateMap(dst);
+731					}
+732				} else if (shrub == Terrain.BOOKSHELF){
+733					spend(2f);
+734					sprite.operate(dst);
+735					if (Random.Int(10) == 0){
+736						Item.autocollect(Generator.random(Generator.Category.SCROLL), pos);
+737						Level.set(dst, Terrain.BARRICADE);
+738						GameScene.updateMap(dst);
+739					} else {
+740						GLog.i(Messages.get(Hero.class,"find_nothing"));
+741						Level.set(dst, Terrain.BARRICADE);
+742						GameScene.updateMap(dst);
+743					}
+744					if (Random.Int(25) == 0){
+745						if (Dungeon.hero.buff(Spectacles.MagicSight.class) != null && !Dungeon.limitedDrops.vaultpage.dropped()) {
+746							Item.autocollect(new Vault(), pos);
+747							Dungeon.limitedDrops.vaultpage.drop();
+748						}
+749					}
+750					if (Random.Int(25) == 0){
+751						if (Dungeon.hero.buff(Spectacles.MagicSight.class) != null && !Dungeon.limitedDrops.dragoncave.dropped()) {
+752							Item.autocollect(new DragonCave(), pos);
+753							Dungeon.limitedDrops.dragoncave.drop();
+754						}
+755					}
+756				}
+757				return false;
+758			} else if (getCloser(dst)) {
+759				return true;
+760			} else {
+761				ready();
+762				return false;
+763			}
+764		}
+766		private boolean actPickUp(HeroAction.PickUp action) {
+767			int dst = action.dst;
+768			if (pos == dst) {
+770				Heap heap = Dungeon.level.heaps.get(pos);
+771				if (heap != null) {
+772					Item item = heap.pickUp();
+773					if (item.doPickUp(this)) {
+775						if (item instanceof Dewdrop
+776								|| item instanceof TimekeepersHourglass.sandBag
+777								|| item instanceof DriedRose.Petal) {
+778							// Do Nothing
+779						} else {
+781							boolean important = ((item instanceof ScrollOfUpgrade || item instanceof ScrollOfMagicalInfusion) && ((Scroll) item)
+782									.isKnown())
+783									|| ((item instanceof PotionOfStrength || item instanceof PotionOfMight || item instanceof PotionOfHealing || item instanceof PotionOfExperience
+784									|| item instanceof PotionOfOverHealing) && ((Potion) item)
+785									.isKnown());
+786							if (important) {
+787								GLog.p(Messages.get(this, "have"), item.name());
+788							} else {
+789								GLog.i(Messages.get(this, "have"), item.name());
+790							}
+791						}
+792						curAction = null;
+793					} else {
+794						Dungeon.level.drop(item, pos).sprite.drop();
+795						ready();
+796					}
+797				} else {
+798					ready();
+799				}
+801				return false;
+803			} else if (getCloser(dst)) {
+805				return true;
+807			} else {
+808				ready();
+809				return false;
+810			}
+811		}
+813		private boolean actOpenChest(HeroAction.OpenChest action) {
+814			int dst = action.dst;
+815			if (Dungeon.level.adjacent(pos, dst) || pos == dst) {
+817				Heap heap = Dungeon.level.heaps.get(dst);
+818				if (heap != null
+819						&& (heap.type != Type.HEAP && heap.type != Type.FOR_SALE)) {
+821					theKey = null;
+822					theSkeletonKey = null;
+824					if (heap.type == Type.LOCKED_CHEST || heap.type == Type.CRYSTAL_CHEST) {
+826						theKey = belongings.getKey(GoldenKey.class, Dungeon.depth);
+827						theSkeletonKey = belongings.getKey(GoldenSkeletonKey.class, 0);
+829						if (theKey == null && theSkeletonKey == null) {
+830							GLog.w(Messages.get(this, "chestlock"));
+831							ready();
+832							return false;
+833						}
+834					}
+836					if (heap.type == Type.HARD_TOMB) {
+837						GLog.w(Messages.get(Hero.class, "hardtomb"));
+838						ready();
+839					}
+841					switch (heap.type) {
+842						case TOMB:
+843							Sample.INSTANCE.play(Assets.SND_TOMB);
+844							Camera.main.shake(1, 0.5f);
+845							break;
+846						case SKELETON:
+847						case REMAINS:
+848							break;
+849						default:
+850							Sample.INSTANCE.play(Assets.SND_UNLOCK);
+851					}
+853					spend(Key.TIME_TO_UNLOCK);
+854					sprite.operate(dst);
+856				} else {
+857					ready();
+858				}
+860				return false;
+862			} else if (getCloser(dst)) {
+864				return true;
+866			} else {
+867				ready();
+868				return false;
+869			}
+870		}
+872		private boolean actUnlock(HeroAction.Unlock action) {
+873			int doorCell = action.dst;
+874			if (Dungeon.level.adjacent(pos, doorCell)) {
+876				theKey = null;
+877				int door = Dungeon.level.map[doorCell];
+879				if (door == Terrain.LOCKED_DOOR) {
+881					theKey = belongings.getKey(IronKey.class, Dungeon.depth);
+883				} else if (door == Terrain.LOCKED_EXIT) {
+885					theKey = belongings.getKey(SkeletonKey.class, Dungeon.depth);
+887				}
+889				if (theKey != null) {
+891					spend(Key.TIME_TO_UNLOCK);
+892					sprite.operate(doorCell);
+894					Sample.INSTANCE.play(Assets.SND_UNLOCK);
+896				} else {
+897					GLog.w(Messages.get(this, "doorlock"));
+898					ready();
+899				}
+901				return false;
+903			} else if (getCloser(doorCell)) {
+905				return true;
+907			} else {
+908				ready();
+909				return false;
+910			}
+911		}
+913		public PET checkpet() {
+914			for (Mob mob : Dungeon.level.mobs) {
+915				if (mob instanceof PET) {
+916					return (PET) mob;
+917				}
+918			}
+919			return null;
+920		}
+922		private boolean checkpetNear() {
+923			for (int n : PathFinder.NEIGHBOURS8) {
+924				int c = pos + n;
+925				if (Actor.findChar(c) instanceof PET) {
+926					return true;
+927				}
+928			}
+929			return false;
+930		}
+932		private boolean actDescend(HeroAction.Descend action) {
+933			int stairs = action.dst;
+935			if (!Dungeon.level.forcedone && !Dungeon.level.cleared
+936					&& !Dungeon.notClearableLevel(Dungeon.depth)) {
+938				GameScene.show(new WndDescend());
+939				ready();
+940				return false;
+941			}
+944			if (pos == stairs && pos == Dungeon.level.exit && !Dungeon.level.sealedlevel) {
+946				curAction = null;
+948				if (!Dungeon.level.cleared && !Dungeon.notClearableLevel(Dungeon.depth)) {
+949					Dungeon.level.cleared = true;
+950					Statistics.prevfloormoves = 0;
+951				}
+953				PET pet = checkpet();
+954				if (pet != null && checkpetNear()) {
+955					Dungeon.hero.petType = pet.type;
+956					Dungeon.hero.petLevel = pet.level;
+957					Dungeon.hero.petKills = pet.kills;
+958					Dungeon.hero.petHP = pet.HP;
+959					Dungeon.hero.petExperience = pet.experience;
+960					Dungeon.hero.petCooldown = pet.cooldown;
+961					pet.destroy();
+962					petfollow = true;
+963				} else petfollow = Dungeon.hero.haspet && Dungeon.hero.petfollow;
+965				Buff buff = buff(TimekeepersHourglass.timeFreeze.class);
+966				if (buff != null) buff.detach();
+968				Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+969				if (buffinv != null)
+970					buffinv.detach();
+971				Invisibility.dispel();
+972				Dungeon.hero.invisible = 0;
+974				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+975					if (mob instanceof DriedRose.GhostHero)
+976						mob.destroy();
+978				InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+979				Game.switchScene(InterlevelScene.class);
+981				return false;
+983			} else if (getCloser(stairs)) {
+985				return true;
+987			} else {
+988				ready();
+989				return false;
+990			}
+991		}
+993		private boolean actAscend(HeroAction.Ascend action) {
+994			int stairs = action.dst;
+995			if (pos == stairs && pos == Dungeon.level.entrance) {
+997				if (Dungeon.depth == 1) {
+999					if (belongings.getItem(Amulet.class) == null) {
+1000						GameScene.show(new WndMessage(Messages.get(this, "leave")));
+1001						ready();
+1003					} else if (Dungeon.level.forcedone) {
+1004						Dungeon.win(ResultDescriptions.WIN);
+1005						Dungeon.deleteGame(Dungeon.hero.heroClass, true);
+1006						Game.switchScene(SurfaceScene.class);
+1007					} else {
+1008						GameScene.show(new WndAscend());
+1009						ready();
+1010					}
+1012				} else if (Dungeon.depth == 34) {
+1013					curAction = null;
+1015					Hunger hunger = buff(Hunger.class);
+1016					if (hunger != null && !hunger.isStarving()) {
+1017						hunger.satisfy(-Hunger.STARVING / 10);
+1018					}
+1020					PET pet = checkpet();
+1021					if (pet != null && checkpetNear()) {
+1022						Dungeon.hero.petType = pet.type;
+1023						Dungeon.hero.petLevel = pet.level;
+1024						Dungeon.hero.petKills = pet.kills;
+1025						Dungeon.hero.petHP = pet.HP;
+1026						Dungeon.hero.petExperience = pet.experience;
+1027						Dungeon.hero.petCooldown = pet.cooldown;
+1028						pet.destroy();
+1029						petfollow = true;
+1030					} else petfollow = Dungeon.hero.haspet && Dungeon.hero.petfollow;
+1032					Buff buff = buff(TimekeepersHourglass.timeFreeze.class);
+1033					if (buff != null)
+1034						buff.detach();
+1036					Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+1037					if (buffinv != null)
+1038						buffinv.detach();
+1039					Invisibility.dispel();
+1040					Dungeon.hero.invisible = 0;
+1042					for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+1043						if (mob instanceof DriedRose.GhostHero)
+1044							mob.destroy();
+1046					try {
+1047						Dungeon.saveAll();
+1048					} catch (IOException e) {
+1049					}
+1050					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+1051					Game.switchScene(InterlevelScene.class);
+1054				} else if (Dungeon.depth == 41) {
+1055					curAction = null;
+1057					Hunger hunger = buff(Hunger.class);
+1058					if (hunger != null && !hunger.isStarving()) {
+1059						hunger.satisfy(-Hunger.STARVING / 10);
+1060					}
+1062					PET pet = checkpet();
+1063					if (pet != null && checkpetNear()) {
+1064						Dungeon.hero.petType = pet.type;
+1065						Dungeon.hero.petLevel = pet.level;
+1066						Dungeon.hero.petKills = pet.kills;
+1067						Dungeon.hero.petHP = pet.HP;
+1068						Dungeon.hero.petExperience = pet.experience;
+1069						Dungeon.hero.petCooldown = pet.cooldown;
+1070						pet.destroy();
+1071						petfollow = true;
+1072					} else petfollow = Dungeon.hero.haspet && Dungeon.hero.petfollow;
+1074					Buff buff = buff(TimekeepersHourglass.timeFreeze.class);
+1075					if (buff != null)
+1076						buff.detach();
+1078					Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+1079					if (buffinv != null)
+1080						buffinv.detach();
+1081					Invisibility.dispel();
+1082					Dungeon.hero.invisible = 0;
+1084					for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+1085						if (mob instanceof DriedRose.GhostHero)
+1086							mob.destroy();
+1088					try {
+1089						Dungeon.saveAll();
+1090					} catch (IOException e) {
+1091					}
+1092					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+1093					Game.switchScene(InterlevelScene.class);
+1095				} else if (Dungeon.depth > 26 && !Dungeon.townCheck(Dungeon.depth)) {
+1096					ready();
+1097				} else if (Dungeon.depth == 25 || Dungeon.depth == 55 || Dungeon.depth == 99) {
+1098					ready();
+1099				} else if (Dungeon.depth > 55 && Dungeon.level.locked) {
+1100					ready();
+1101				} else {
+1103					curAction = null;
+1105					Hunger hunger = buff(Hunger.class);
+1106					if (hunger != null && !hunger.isStarving()) {
+1107						hunger.satisfy(-Hunger.STARVING / 10);
+1108					}
+1110					PET pet = checkpet();
+1111					if (pet != null && checkpetNear()) {
+1112						Dungeon.hero.petType = pet.type;
+1113						Dungeon.hero.petLevel = pet.level;
+1114						Dungeon.hero.petKills = pet.kills;
+1115						Dungeon.hero.petHP = pet.HP;
+1116						Dungeon.hero.petExperience = pet.experience;
+1117						Dungeon.hero.petCooldown = pet.cooldown;
+1118						pet.destroy();
+1119						petfollow = true;
+1120					} else petfollow = Dungeon.hero.haspet && Dungeon.hero.petfollow;
+1122					Buff buff = buff(TimekeepersHourglass.timeFreeze.class);
+1123					if (buff != null)
+1124						buff.detach();
+1126					Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+1127					if (buffinv != null)
+1128						buffinv.detach();
+1129					Invisibility.dispel();
+1130					Dungeon.hero.invisible = 0;
+1132					for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+1133						if (mob instanceof DriedRose.GhostHero)
+1134							mob.destroy();
+1136					try {
+1137						Dungeon.saveAll();
+1138					} catch (IOException e) {
+1139					}
+1140					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+1141					Game.switchScene(InterlevelScene.class);
+1142				}
+1144				return false;
+1146			} else if (getCloser(stairs)) {
+1148				return true;
+1150			} else {
+1151				ready();
+1152				return false;
+1153			}
+1154		}
+1156		private boolean actAttack(HeroAction.Attack action) {
+1158			enemy = action.target;
+1160			boolean inRange = belongings.weapon != null ?
+1161					Dungeon.level.distance(pos, enemy.pos) <= belongings.weapon.reachFactor(this)
+1162					: Dungeon.level.adjacent(pos, enemy.pos);
+1164			if (inRange && enemy.isAlive() && !isCharmedBy(enemy)) {
+1166				spend(attackDelay());
+1167				sprite.attack(enemy.pos);
+1169				return false;
+1171			} else {
+1173				if (Level.fieldOfView[enemy.pos] && getCloser(enemy.pos)) {
+1175					return true;
+1177				} else {
+1178					ready();
+1179					return false;
+1180				}
+1182			}
+1183		}
+1185		public void rest(boolean fullRest) {
+1186			//search(true);
+1187			spendAndNext(TIME_TO_REST);
+1188			if (!fullRest) {
+1189				sprite.showStatus(CharSprite.DEFAULT, Messages.get(this, "wait"));
+1190			}
+1191			resting = fullRest;
+1192		}
+1194		@Override
+1195		public int attackProc(Char enemy, int damage) {
+1196			KindOfWeapon wep = rangedWeapon != null ? rangedWeapon
+1197					: belongings.weapon;
+1199			if (wep != null && !(wep instanceof Wand))
+1200				wep.proc(this, enemy, damage);
+1202			switch (subClass) {
+1203				case GLADIATOR:
+1204					if (wep instanceof MeleeWeapon || wep == null) {
+1205						damage += Buff.affect(this, Combo.class).hit(enemy, damage);
+1206					}
+1207					break;
+1208				case BATTLEMAGE:
+1209					if (wep instanceof Wand) {
+1210						Wand wand = (Wand) wep;
+1211						wand.proc(this, enemy, damage);
+1213						if (wand.curCharges < wand.maxCharges && damage > 0) {
+1215							wand.curCharges++;
+1216							if (Dungeon.quickslot.contains(wand)) {
+1217								QuickSlotButton.refresh();
+1218							}
+1220							ScrollOfRecharging.charge(this);
+1221						}
+1222						damage += wand.curCharges;
+1223					}
+1224					break;
+1225				case SNIPER:
+1226					if (rangedWeapon != null) {
+1227						Buff.prolong(this, SnipersMark.class, attackDelay() * 1.1f).object = enemy.id();
+1228					}
+1229					break;
+1230				default:
+1231			}
+1233			return damage;
+1234		}
+1236		@Override
+1237		public int defenseProc(Char enemy, int damage) {
+1239			Earthroot.Armor armor = buff(Earthroot.Armor.class);
+1240			if (armor != null) {
+1241				damage = armor.absorb(damage);
+1242			}
+1244			Sungrass.Health health = buff(Sungrass.Health.class);
+1245			if (health != null) {
+1246				health.absorb(damage);
+1247			}
+1249			if (belongings.armor != null) {
+1250				damage = belongings.armor.proc(enemy, this, damage);
+1251			}
+1253			return damage;
+1254		}
+1256		@Override
+1257		public void damage(int dmg, Object src) {
+1258			if (buff(TimekeepersHourglass.timeStasis.class) != null)
+1259				return;

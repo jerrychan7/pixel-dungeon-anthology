@@ -1,0 +1,15 @@
+
+Callers of "Earthstar" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::Earthstar (java) — app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:16 (2):
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java:6
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:35
+
+
+method com.github.epd.sprout.items.food::Earthstar::Earthstar (java) — app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:98 (0):
+
+  (no callers)

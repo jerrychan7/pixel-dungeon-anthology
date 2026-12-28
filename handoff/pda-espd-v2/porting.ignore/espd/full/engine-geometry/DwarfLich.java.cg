@@ -1,0 +1,115 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java** — 113 lines, 13 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Poison;
+8	import com.github.epd.sprout.items.food.Blackberry;
+9	import com.github.epd.sprout.items.potions.PotionOfHealing;
+10	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.mechanics.Ballistica;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.scenes.GameScene;
+15	import com.github.epd.sprout.sprites.DwarfLichSprite;
+16	import com.watabou.utils.PathFinder;
+17	import com.watabou.utils.Random;
+18	
+19	import java.util.HashSet;
+20	
+21	public class DwarfLich extends Mob {
+22	
+23		private static final float SPAWN_DELAY = 2f;
+24	
+25		{
+26			name = Messages.get(this, "name");
+27			spriteClass = DwarfLichSprite.class;
+28	
+29			HP = HT = 100 + (adj(0) * Random.NormalIntRange(7, 5));
+30			defenseSkill = 24 + adj(1);
+31	
+32			EXP = 14;
+33	
+34			loot = new PotionOfHealing();
+35			lootChance = 0.2f;
+36	
+37			lootOther = new Blackberry();
+38			lootChanceOther = 0.333f;
+39	
+40			properties.add(Property.UNDEAD);
+41		}
+42	
+43		@Override
+44		public int damageRoll() {
+45			return Random.NormalIntRange(20, 32);
+46		}
+47	
+48		@Override
+49		public int attackSkill(Char target) {
+50			return 36 + adj(1);
+51		}
+52	
+53		@Override
+54		public int dr() {
+55			return 16 + adj(0);
+56		}
+57	
+58		@Override
+59		protected boolean canAttack(Char enemy) {
+60			Ballistica attack = new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT);
+61			return !Dungeon.level.adjacent(pos, enemy.pos) && attack.collisionPos == enemy.pos;
+62		}
+63	
+64		@Override
+65		protected boolean getCloser(int target) {
+66			if (state == HUNTING) {
+67				return enemySeen && getFurther(target);
+68			} else {
+69				return super.getCloser(target);
+70			}
+71		}
+72	
+73	
+74		public static void spawnAround(int pos) {
+75			for (int n : PathFinder.NEIGHBOURS4) {
+76				int cell = pos + n;
+77				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+78					spawnAt(cell);
+79				}
+80			}
+81		}
+82	
+83		public static DwarfLich spawnAt(int pos) {
+84	
+85			DwarfLich d = new DwarfLich();
+86	
+87			d.pos = pos;
+88			d.state = d.HUNTING;
+89			GameScene.add(d, SPAWN_DELAY);
+90	
+91			return d;
+92	
+93		}
+94	
+95	
+96		@Override
+97		public String description() {
+98			return Messages.get(this, "desc");
+99		}
+100	
+101		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+102	
+103		static {
+104			RESISTANCES.add(Leech.class);
+105			RESISTANCES.add(Poison.class);
+106		}
+107	
+108		@Override
+109		public HashSet<Class<?>> resistances() {
+110			return RESISTANCES;
+111		}
+112	}
+113	

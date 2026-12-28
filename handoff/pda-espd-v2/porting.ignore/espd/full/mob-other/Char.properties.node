@@ -1,0 +1,29 @@
+**2 definitions named "Char.properties"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**properties** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Char.java:559
+**Signature:** `HashSet<Property> ()`
+
+```java
+559		public HashSet<Property> properties() {
+560			return properties;
+561		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Property (app/src/main/java/com/github/epd/sprout/actors/Char.java:563)
+**Called by ←** onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:70), throwChar (app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:83), proc (app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java:25), proc (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:26), call (app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:233), proc (app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java:44), affectTarget (app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:62), activate (app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:33)
+
+---
+
+**properties** (field)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Char.java:557
+**Signature:** `HashSet<Property> properties`
+
+```java
+557		protected HashSet<Property> properties = new HashSet<>();
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Property (app/src/main/java/com/github/epd/sprout/actors/Char.java:563)

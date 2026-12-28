@@ -1,0 +1,80 @@
+**4 definitions named "BitmapText"**
+Returning 4 in full — pick the one you need (no Read required).
+
+**BitmapText** (class)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapText.java:15
+
+**Members (21):**
+
+- text (field):17 — `String text`
+- font (field):18 — `Font font`
+- vertices (field):20 — `float[] vertices`
+- quads (field):21 — `FloatBuffer quads`
+- buffer (field):22 — `Vertexbuffer buffer`
+- realLength (field):24 — `int realLength`
+- dirty (field):26 — `boolean dirty`
+- BitmapText (method):28 — `()`
+- BitmapText (method):32 — `(Font font)`
+- BitmapText (method):36 — `(String text, Font font)`
+- updateMatrix (method):43 — `void ()`
+- draw (method):52 — `void ()`
+- destroy (method):80 — `void ()`
+- updateVertices (method):87 — `void ()`
+- measure (method):150 — `void ()`
+- baseLine (method):177 — `float ()`
+- font (method):181 — `Font ()`
+- font (method):185 — `void (Font value)`
+- text (method):189 — `String ()`
+- text (method):193 — `void (String str)`
+- Font (class):198
+
+> Structural outline only. Read `app/src/main/java/com/watabou/noosa/BitmapText.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:14), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:24), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:17), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:10), com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:6), com.github.epd.sprout.windows (app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:12), com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:14), com.github.epd.sprout.windows (app/src/main/java/com/github/epd/sprout/windows/WndList.java:6), com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:7), com.github.epd.sprout.windows (app/src/main/java/com/github/epd/sprout/windows/WndClass.java:10), create (app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:143, 158), createChildren (app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:34), +30 more
+
+---
+
+**BitmapText** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapText.java:28
+**Signature:** `()`
+
+```java
+28		public BitmapText() {
+29			this("", null);
+30		}
+```
+
+---
+
+**BitmapText** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapText.java:32
+**Signature:** `(Font font)`
+
+```java
+32		public BitmapText(Font font) {
+33			this("", font);
+34		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Font (app/src/main/java/com/watabou/noosa/BitmapText.java:198)
+
+---
+
+**BitmapText** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapText.java:36
+**Signature:** `(String text, Font font)`
+
+```java
+36		public BitmapText(String text, Font font) {
+37			super(0, 0, 0, 0);
+38	
+39			this.text = text;
+40			this.font = font;
+41		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Font (app/src/main/java/com/watabou/noosa/BitmapText.java:198)

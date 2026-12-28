@@ -1,0 +1,5 @@
+
+Callers of "paused" (0):
+
+field com.watabou.noosa::MovieClip::paused (java) — app/src/main/java/com/watabou/noosa/MovieClip.java:13
+[i] No callers found for "paused"

@@ -1,0 +1,64 @@
+
+## 炮台和故障机器人如何穿透射击
+
+两版可用炮台物品只有选激活投掷才置激活标志，再交普通投掷；其他动作清标志。落点有人就从八邻可走格随机挑，不再排人，无候选退回原格；激活且选中格不是坑才生成，否则从原格动画掉到选中格。原格无人时符合条件就原地生成，否则走父类投掷。[第一版](items/bombs/ActiveMrDestructo#execute,onThrow) [第二版](items/bombs/ActiveMrDestructo2#execute,onThrow)
+
+[第一版炮台](MrDestructo#MrDestructo,L31-L40,description,SPAWN_DELAY,spawnAt,act,move,beckon,dr) 和[第二版](MrDestructo2dot0#MrDestructo2dot0,L31-L40,description,SPAWN_DELAY,spawnAt,act,move,beckon,dr) 都是非敌对、不可移动、追猎的怪物，生成函数按传入格延迟 0.1 加入并返回对象，第二版生命、防御和减伤均更高。两者行动完全委托父类，不响应召唤，移动为空；即便如此父类找到一步、调用移动后仍可报告成功，追猎因而可能消耗移动时间却原地不动。[寻路返回](Mob#getCloser:383-396,act:924-939)
+
+两炮台和两追踪炸弹只在无敌人或旧敌已死时，从本层 `hostile` 且在当前视野的怪物集合随机选，无则空；活目标离开视野不重抽。普通首领和机器人则默认比较英雄与可见友军距离、平手优先英雄，受恐惧或狂乱等影响时另选。[炮台一](MrDestructo#chooseEnemy) [炮台二](MrDestructo2dot0#chooseEnemy) [炸弹](SeekingBomb#chooseEnemy) [集束型](SeekingClusterBomb#chooseEnemy) [普通选敌](Mob#chooseEnemy)
+
+这里的视野由角色行动按自己重填，不是英雄可见图；麻痹会清除见敌标志、耗一拍并跳过选择。父类再要求敌人活、可见、未隐身，追猎还要求未被目标魅惑并通过 `canAttack` 才攻击，否则尝试靠近，失败耗一拍退游荡。[刷新](actors/Char#act) [选敌与行动](Mob#act:157-185,act:914-939)
+
+1. 三者判攻击时缓存 `beam`，只按地形停止，不因中途角色或瞄准点停止；检查路径第一个非起点到首次碰撞格（含）是否包含敌人。弹道入墙可记前一格，超出终点会截短，截取异常返回空。[机器人](BrokenRobot#beam,canAttack) [炮台一](MrDestructo#beam,canAttack) [炮台二](MrDestructo2dot0#beam,canAttack) [弹道](mechanics/Ballistica#L29-L37,L79-L105,collide,subPath)
+2. 先计时，机器人三单位，炮台均半单位。含起点的整段只要一格 `Dungeon.visible` 为真，就朝碰撞格做动作并返回假；否则同步 `attack` 返回真。[机器人](BrokenRobot#attackDelay,doAttack) [炮台一](MrDestructo#attackDelay,doAttack) [炮台二](MrDestructo2dot0#attackDelay,doAttack)
+3. 动作完成先走父精灵的普通攻击完成路径，用保存的敌人调用攻击再 `next`；随后才在任一端可见时画射线。只看得见中段也会等待动作，却可能看不到这条线。[机器人精灵](sprites/BrokenRobotSprite#attack,onComplete) [两版炮台精灵](sprites/MrDestructoSprite#attack,onComplete) [第二版](sprites/MrDestructo2dot0Sprite#attack,onComplete) [父精灵](sprites/CharSprite#onComplete:424-435) [攻击完成](Mob#onAttackComplete) [交还回合](actors/Char#onAttackComplete)
+4. `attack` 不按参数单打，而是沿缓存路径跳过起点，逐格现场查角色，不分阵营，逐个判魔法命中，失败显示闪避。命中直接以自身为来源伤害，不先掷护甲；可见格闪光并随机取粒子数，若英雄已死按怪物记败并取各自 `TXT_DEATHGAZE_KILLED`，即使全空也返回真。[机器人](BrokenRobot#attack,TXT_DEATHGAZE_KILLED) [炮台一](MrDestructo#attack,TXT_DEATHGAZE_KILLED) [炮台二](MrDestructo2dot0#attack,TXT_DEATHGAZE_KILLED)
+5. 机器人命中技能为 20 加调整，伤害区间为 10 到 12 加调整。炮台技能随深度增长，第二版比第一版高十，伤害上下限各高二十；每个命中都先伤目标、喊话、再自伤五至十，没有因自身死亡跳出循环。死亡先喊话并掉对应停用物品，再进入普通死亡；不是直接掉可用炮台。[机器人](BrokenRobot#attackSkill,attack) [第一版](MrDestructo#attackSkill,attack,die) [第二版](MrDestructo2dot0#attackSkill,attack,die)
+
+[闪电陷阱](levels/traps/LightningTrap#trigger:53-57) 和[闪电法杖](items/wands/WandOfLightning#onZap:55-60) 对物堆调用 `lit` 时，只有普通堆按物品快照逐项从停用堆叠减一或移除末件，再原位掉一件对应可用版；首领和电塔只是用同种电击来源，不会因此调用陷阱充电。[堆叠转换](items/Heap#lit) [首领](DM300#doAttack) [电塔](LitTower#zapAll)
+
+## 矿井电塔与控制面板
+
+[矿井首领关](levels/MinesBossLevel#createMobs) 在拐角羊标记放电塔，普通羊标记放哨兵，另放 Otiluke。电塔和控制面板均为非敌对、不可移动、被动，忽略召唤和添加状态，描述按各自消息读取，普通伤害掷值为零，主掉落均配红露珠。状态附着先查免疫再调用 `add` 并查是否加入，空实现不会成功；被动行动清 `enemySeen`、耗一拍返回真，没见敌时再高的防御技能也按零参与命中。[电塔](LitTower#LitTower,L35-L51,description,beckon,add,damageRoll) [面板](ControlPanel#ControlPanel,L12-L29,description,beckon,add,damageRoll) [状态](actors/buffs/Buff#attachTo) [被动与防御](Mob#act:988-992,defenseSkill)
+
+[面板](ControlPanel#attackSkill,dr,L12-L29) 用矮人王墓碑精灵，攻击技能零，固定减伤八十，仍走普通受伤和死亡；CodeGraph 对该类未给出构造调用，不能据名称把它当作电塔开关。[普通受伤](Mob#damage) [电塔](LitTower#attackSkill,dr,damage,canAttack,doAttack) 的攻击技能与减伤都非零，但 `damage` 整体为空；常规攻击虽能查魔法弹，执行却只返回假，不负责放电。
+
+[电塔行动](LitTower#act,checkOtiluke,heroNear) 在父类刷新视野之前检查与英雄距离小于五、英雄存活、怪物集合中存在 Otiluke（不查后者生命），才向英雄格放电。不调用扫描以自己为中心五乘五格找英雄的 `heroNear`，也不查弹道；Otiluke 被移出集合后就停电。[邻格](utils/PathFinder#L60-L65) [移除](Mob#destroy)
+
+[放电](LitTower#zapAll,TIME_TO_ZAP,TXT_LIGHTNING_KILLED) 同步喊话并抽 `[300,600)`，`loc` 只参与端点可见性与动画，受伤者始终是英雄。不判命中、不加水伤，直接用电击对象伤害后闪光、震屏；没有使用声明的耗时和击杀文本，也不另调记败。有动画时[精灵](sprites/LitTowerSprite#zap) 仍给闪电传[回调](LitTower#call)，但行动不以它为等待条件，晚到的 `next` 只比较当前对象身份。[调度](actors/Actor#next)
+
+随后无论是否放电都先[扔物品](LitTower#throwItem,act) 再进父类。本格有堆就反复随机抽八邻直到可走或可避，取一件投到该格并从原位显示移动，不排角色；全围死且有堆时循环没有退出条件。塔也实现[调用 `next` 的回调](Tower#call)，但洞穴塔的闪烁或印制没有发起同样的闪电等待。[洞穴塔](Tower#act)
+
+## 追踪炸弹：先分清投掷物实际创建的类型
+
+[普通投掷物](items/bombs/SeekingBombItem#onThrow) 和[集束投掷物](items/bombs/SeekingClusterBombItem#onThrow) 两个生成分支都指向 `npcs` 下的[普通型](npcs/SeekingBombNPC#spawnAt) 和[集束型](npcs/SeekingClusterBombNPC#spawnAt)，不是本节两个直接继承 `Mob` 的类。对同名 `spawnAt` 分文件核查，未查到后两者的调用，以下说明这些对象若被创建的行为，不给现有物品增设入口。
+
+[普通型](SeekingBomb#SeekingBomb,L22-L29,SPAWN_DELAY,spawnAt,dr,description,beckon) 与[集束型](SeekingClusterBomb#SeekingClusterBomb,L23-L30,SPAWN_DELAY,spawnAt,dr,description,beckon) 都用自己的精灵、名称和说明，非敌对、追猎、生命十、减伤一，拒绝召唤；指定格生成不复查占用，延迟 0.1 登记并返回对象。两者[换位](SeekingBomb#interact) [方法](SeekingClusterBomb#interact) 都是保存原格，先让炸弹表现并移动至英雄格，再让英雄表现并移回原格，英雄消耗速度倒数并置忙。英雄对可见怪物的操作按非玩家角色、宠物和其他怪物分支，不能因为有同名方法就让这两个普通怪物自动走交互。[英雄分流](actors/hero/Hero#L1449-L1458) [踩格](Mob#move)
+
+两者沿用邻接普攻，继承攻击技能零、伤害掷值一；攻击掷值为零遇防御掷值零仍命中。未命中不进 `attackProc`，命中即使有效伤害已经为零也进入。各自先保存父类返回的伤害，做完爆炸、喊话、`destroy()` 和精灵死亡后仍返回原伤害给敌方防御处理，随后才因敌人已死提前结束或继续普通伤害。[邻接与攻击](Mob#canAttack,doAttack) [命中及后续](actors/Char#attackSkill,damageRoll,hit,attackProc,attack:129-160) [普通型](SeekingBomb#attackProc) [集束型](SeekingClusterBomb#attackProc)
+
+- [普通型](SeekingBomb#attackProc,die) 攻击在脚下引爆一枚普通炸弹；[集束型](SeekingClusterBomb#attackProc,die) 则复用一枚集束炸弹，依序对五乘五除中心的 **24** 个偏移各抽一次三选一，抽到零就立即在那里爆炸，可能一次也不爆，不额外花两拍。两者若走 `die` 都先在自己脚下新建对应炸弹炸一次再交父类，不重复抽周围的格。[偏移](utils/PathFinder#L50-L59)
+- [普通炸弹](items/bombs/Bomb#explode) 和[集束炸弹](items/bombs/ClusterBomb#explode) 都清引线，按含中心九格先烧地形、炸物堆、再查人，中心下限高于外围，集束型用更高的深度倍率；扣随机减伤后正值才以物品为来源伤害，英雄死亡按 bomb 记败，地形变化才刷新视野。攻击爆炸时自己尚未移除，可能先把自己炸死而转入 `die` 的第二次爆炸；生命已归零时角色受伤直接返回，随后外层仍会再次 `destroy`，默认一点经验也可能重复结算。[存活判断](actors/Char#damage:256-260,isAlive) [默认经验与删除](Mob#EXP,destroy)
+
+## 伤害来源和读档约束
+
+[故障机器人](BrokenRobot#RESISTANCES,resistances,IMMUNITIES,immunities)、[炮台一](MrDestructo#RESISTANCES,resistances,IMMUNITIES,immunities)、[炮台二](MrDestructo2dot0#RESISTANCES,resistances,IMMUNITIES,immunities)、[追踪炸弹](SeekingBomb#RESISTANCES,resistances,IMMUNITIES,immunities)、[集束型](SeekingClusterBomb#RESISTANCES,resistances,IMMUNITIES,immunities) 各自返回类级集合，抵抗 Death、Leech，免疫恐惧和毒气。[DM300](DM300#RESISTANCES,resistances,IMMUNITIES,immunities) 把 Leech 换成念力冲击卷轴；[塔](Tower#RESISTANCES,resistances,IMMUNITIES,immunities) 和[电塔](LitTower#RESISTANCES,resistances,IMMUNITIES,immunities) 在此基础上还抵抗电击、免疫混乱气体，但电塔本身已截断伤害。
+
+[角色受伤](actors/Char#damage) 按来源运行时类精确匹配，免疫置零，抵抗在零到原伤间含端点重掷，再处理麻痹、盾和生命。比如[念力冲击](items/scrolls/ScrollOfPsionicBlast#L39-L45) 用卷轴自身；[魔法免疫](actors/buffs/MagicImmunity#L37-L49) 含电击和故障机器人，英雄合并各状态免疫，机器人光束和自爆都传自身，不能把自爆来源改成普通炸弹。英雄的时间静止可在更早处返回，荆棘、坚韧等也先于基础判免。[英雄处理](actors/hero/Hero#immunities,damage:1257-1284)
+
+[行动者](actors/Actor#storeInBundle,restoreFromBundle)、[角色](actors/Char#storeInBundle,restoreFromBundle)、[怪物](Mob#storeInBundle,restoreFromBundle) 分层保留时间和编号、位置生命上限护盾与状态、行为状态标签及是否见敌、目标格和原生标记；状态按标签恢复到本实例，增益重新尝试附着。目标格不是敌人引用，也不存光束、动画或两个死亡计数器；DM300 的计塔缓存从构造初值一开始，出手前再算。[首领恢复](DM300#towerAlive,bossAlive,restoreFromBundle,act) [塔计数](Tower#bossAlive)
+
+## 网页版怎样拆和验证
+
+以下是移植建议，不改变入口与先后顺序。规则类各置于 `src/logic/actors/mobs/` 下同名 TypeScript 文件；直接继承怪物，不为了复用而把电塔做成塔的子类、把第二版炮台做成第一版的子类。底层的生成表与关卡通过 `classOf` 取具体类，纯类型依赖用 `import type`，不让父类反向导入子类。
+
+- `DM300` 留计塔、攻击、踩格后处理和自身死亡；`Tower` 留报警、生成和死亡。两者从本层读取实时怪物集合，不缓存“最后一个首领”判断。`BrokenRobot` 保留生成、行动后判爆；可与塔提取逐格爆炸函数，但参数必须区分是否含中心、是否引爆堆、来源对象和自伤后处理。`LitTower` 独立读共享视野和场上 Otiluke，`ControlPanel` 只保留被动覆盖，不通过面板控制电塔。
+- `MrDestructo`、`MrDestructo2dot0` 各保留参数、生成和停用物品工厂，与 `BrokenRobot` 共用不持有状态的射线计算；缓存归每个实例。`SeekingBomb`、`SeekingClusterBomb` 分别依赖逻辑物品的 `explode(cell)`，不复用投掷物创建的角色。它们与两种炮台可共用接收当前目标、视野、怪物集合和随机选择函数并返回角色或空的选敌函数。
+- 关卡和物品传格号，生成返回实例，逻辑先登记位置和时间，再通知画面。由逻辑时钟累计 `spend`，`act(): boolean` 决定是否继续；逻辑对外发攻击动作及完成回调、闪电及完成回调，分别接回攻击完成和 `next`。`src/render/` 只画精灵、粒子和地图，界面负责消息、血条、横幅与声音请求；即使无画面也须按相同顺序交还回合。界面装配平台提供的随机源、音频和存取服务；逻辑只接收随机接口和存档字段，不读文件，不按帧长计算冷却。
+
+建议用固定抽数和手工完成动画的测试核对：
+
+1. 正态整数用两个随机样本，单参 `Int(0)` 不取样，双参上界不含且向零截断。首领缺一血时 `Int(1,1)` 仍耗一次抽样且回一；水上非飞行者掷十一变十六而非十七。不能让范围库自动交换端点。[随机实现](utils/Random#Int:25-27,Int:29-31,IntRange,NormalIntRange) [治疗与电击](DM300#move,doAttack)
+2. 把英雄放在炮台目标之后，只让中段可见；先检查时间已扣且未受伤，回调后按每个命中扣一次炮台生命，检查英雄也可能受伤。粒子数的随机调用不能移到画面异步执行，否则后续命中抽样会错位。[炮台](MrDestructo#doAttack,attack) [完成](sprites/MrDestructoSprite#onComplete)
+3. 集束型贴近上边界，令越界偏移中签；爆炸先读中心可见数组才过滤九格下标，Java 会在负下标失败，不能让脚本的 `undefined` 静默吞掉。重叠角色也不要用单格映射覆盖先到者。[中心读取](items/bombs/ClusterBomb#explode:103-114) [查格](actors/Actor#findChar)
+4. 两塔仍在时读档，比较首领第一次行动前后的减伤；再让最后一塔炸死首领，记录两次钥匙请求与仅一次开门。若直接持久化计塔值或统一去重奖励，两个观察点都会不同。[恢复和计塔](DM300#restoreFromBundle,act,dr,die) [塔死亡](Tower#die) [开门](levels/CavesBossLevel#drop)

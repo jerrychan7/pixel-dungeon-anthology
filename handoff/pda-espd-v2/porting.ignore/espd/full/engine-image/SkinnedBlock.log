@@ -1,0 +1,30 @@
+
+Callers of "SkinnedBlock" — 2 distinct definitions (narrow with --file):
+
+class com.watabou.noosa::SkinnedBlock (java) — app/src/main/java/com/watabou/noosa/SkinnedBlock.java:8 (7):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Archs.java:10
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:64
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:137
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Archs.java:27, 45
+
+field       arcsBg [references]
+  app/src/main/java/com/github/epd/sprout/ui/Archs.java:17
+
+field       water [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:88
+
+field       arcsFg [references]
+  app/src/main/java/com/github/epd/sprout/ui/Archs.java:18
+
+
+method com.watabou.noosa::SkinnedBlock::SkinnedBlock (java) — app/src/main/java/com/watabou/noosa/SkinnedBlock.java:18 (0):
+
+  (no callers)

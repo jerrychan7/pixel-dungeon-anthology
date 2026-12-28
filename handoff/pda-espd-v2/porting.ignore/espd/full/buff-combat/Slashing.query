@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:124c7f223bd4f0efafee0bc0eca77416",
+    "kind": "class",
+    "name": "Slashing",
+    "qualifiedName": "com.github.epd.sprout.items.weapon.enchantments::Slashing",
+    "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java",
+    "language": "java",
+    "startLine": 13,
+    "endLine": 106,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293148134
+  },
+  "score": 117.2849577404794
+}

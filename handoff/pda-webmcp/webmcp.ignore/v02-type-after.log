@@ -1,0 +1,3 @@
+$ tsc -p tsconfig.json
+src/render/scenes/visible-cells.test.ts(508,22): error TS2740: Type 'Torch' is missing the following properties from type 'Visual': scale, origin, matrix, rm, and 29 more.
+[ELIFECYCLE] Command failed with exit code 2.

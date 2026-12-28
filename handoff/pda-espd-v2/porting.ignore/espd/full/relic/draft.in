@@ -1,0 +1,47 @@
+# 简单发芽的四把近战遗物：合成、充能、攻击和主动效果
+
+**能点菜单、能执行技能、正在充能是三件不同的事。** 以剑为例，菜单要求装备且充满，执行却只认动作字符串；而装备流程会先后创建两个计数状态，正常卸下只解除后一个。[剑的动作与计数器](@r/AresSword.java#actions,execute,passiveBuff) [遗物装备](@r/RelicMeleeWeapon.java#doEquip,activate,doUnequip) [武器装备](@s/items/KindOfWeapon.java#doEquip)
+
+## 从城镇祭台到武器栏
+
+物品落入堆后，当前层存在时用空角色压格；城镇的基座格在这个分支调用 `Alter.transmute`，找不到堆或合成返回空就不落产物。成功则在原格落下武器并播放掉落；再次压格时堆里已有非石头，不会无限合成。[落地](@s/levels/Level.java#drop:1021-1027) [城镇](@s/levels/TownLevel.java#press:383-387) [转换](@s/actors/blobs/Alter.java#transmute) [检查材料](@s/items/Heap.java#consecrate:662-686)
+
+`consecrate` 先发锻造和飞溅效果，按堆的遍历顺序累计 NornStone 的数量，类型仍为零就直接采用当前类型，否则每堆抽一次 `Int(3)`，小于这一堆数量才替换。遇到别的物品清零并中止；不足三颗返回空，保留堆。达标才发粒子和声音、销毁堆（移除记录、杀掉存在的精灵、清空物品），再按最终类型制造；超过门槛的材料也不退。[合成](@s/items/Heap.java#SEEDS_TO_POTION,consecrate,destroy) [单参数抽数](@u/Random.java#Int:25-27)
+
+类型 1 走投掷武器；2、3、4、5 分别生成剑、斧、连枷、三叉戟，其他类型也给剑。不是调用武器的 `random()`，而是指定对应附魔；即使权重只允许一种结果也走随机工厂。工厂捕获实例化等异常时返回空，指定附魔的赋值接受空，武器照常返回。[分派](@s/items/Heap.java#consecrate:691-720) [赋值与工厂](@s/items/weapon/Weapon.java#enchant:227-230,enchantAres,enchantLuck,enchantLoki,enchantNeptune,Ares,randomLuck,Loki,randomNeptune)
+
+四者都以六阶、标准精度和延迟构造；各自的实例初始化块设置本地化名称、图像、默认动作，等级、经验、充能和冷却归零，标记不入遗骨。它们把等级上限字段写成 15、充能上限写成 1000，但升级不按前者截断。[剑](@r/AresSword.java#AresSword,L22-L37) [斧](@r/CromCruachAxe.java#CromCruachAxe,L22-L38) [连枷](@r/LokisFlail.java#LokisFlail,L26-L42) [三叉戟](@r/NeptunusTrident.java#NeptunusTrident,L29-L44) [遗物字段及升级](@r/RelicMeleeWeapon.java#exp,levelCap,charge,chargeCap,cooldown,upgrade:152-163)
+
+`RelicMeleeWeapon` 直接继承 `Weapon`，不是 `MeleeWeapon`。构造保存阶数、精度和延迟，标记已强化；力量要求是 8 加两倍阶数，下限取阶数，上限先算阶数平方减阶数加 10，再除精度乘延迟，最后向零截断。[遗物基类](@r/RelicMeleeWeapon.java#RelicMeleeWeapon,tier,min,max,typicalSTR) 因此英雄用它掷伤害时走普通武器的正态整数范围和轻重修正，不吃普通近战武器的多余力量加成，也不触发角斗士的近战连击；力量不足仍影响精度与延迟。[英雄选武器](@s/actors/hero/Hero.java#damageRoll:364-374,attackProc:1195-1207) [基础范围](@s/items/KindOfWeapon.java#damageRoll) [武器修正](@s/items/weapon/Weapon.java#damageRoll,acuracyFactor,speedFactor)
+
+## 装备一次，为什么会有两个计数器
+
+1. 装备动作先记住快捷栏位置，调用装备后有原位置就放回并刷新，不检查成功与否。遗物先调 `activate(Hero)`，把工厂造出的新状态写入同名字段 `passiveBuff`，再让它附着。这里不是 `activate(Char)` 的空实现；基类工厂自己返回空，直接拿基类激活会解引用空值。`activeBuff` 并不承接后面的主动技能。[装备动作及另一重载](@s/items/EquipableItem.java#execute,activate) [字段、激活与工厂](@r/RelicMeleeWeapon.java#passiveBuff:28-28,activeBuff,doEquip,activate,passiveBuff:109-111)
+2. 父类随后从背包移除新武器；空手或旧武器能卸下时写入武器栏，**再激活一次**，刷新快捷栏、揭示诅咒，若有诅咒发特效、音效和日志，最后耗时并交还行动权。用的是父类自己的 `TIME_TO_EQUIP`，不是遗物同名私有常量。旧武器卸不下时尝试收回新武器并返回假，不撤销第一次激活。[父类流程](@s/items/KindOfWeapon.java#TIME_TO_EQUIP,doEquip) [诅咒](@s/items/EquipableItem.java#equipCursed,doUnequip:74-99) [遗物常量](@r/RelicMeleeWeapon.java#TIME_TO_EQUIP)
+3. `attachTo` 先查免疫，未免疫才写目标、调用添加并返回集合是否含此对象；英雄时间静止时添加可直接返回。激活忽略这个布尔值。通常角色集合和调度器按对象接纳两个不同实例，而武器字段只指向第二个；若因免疫连目标都没设，后续直接解除还可能在访问目标时失败。[附着和解除](@s/actors/buffs/Buff.java#attachTo,detach:35-37) [英雄拒绝添加](@s/actors/hero/Hero.java#add:1584-1589) [角色](@s/actors/Char.java#buffs:81-81,add:372-373) [调度](@s/actors/Actor.java#add:242-244,add:250-260) [激活](@r/RelicMeleeWeapon.java#activate)
+4. 两参数卸下转给三参数且 `single=true`。诅咒会警告并返回假，不耗时、不清字段；否则按 `single` 选择耗时并继续或只耗时，要求收回而背包收不下时解除物品关联、清快捷栏、刷新并掉地。父类清武器栏成功后，遗物才解除当前引用（若有）、置空引用并再清武器栏。丢弃和单件投掷已装备物品用两个假，卸不下就不继续；整件出售则不收回但按单次卸下，失败不给金。[卸下及丢投](@s/items/EquipableItem.java#doUnequip:74-95,doUnequip:97-99,doDrop,cast) [父类](@s/items/KindOfWeapon.java#doUnequip) [遗物](@r/RelicMeleeWeapon.java#doUnequip) [出售](@s/windows/WndTradeItem.java#sell)
+
+每个工厂返回一个绑定外层武器的新 `WeaponBuff` 子类。`level()` 和 `isCursed()` 动态返回武器的等级和诅咒；计数器直接操作同一武器的字段。调度按行动时间选择，同刻角色先于这些状态，计数器本身不等待动画。[基类](@r/RelicMeleeWeapon.java#WeaponBuff,level,isCursed) [调度](@s/actors/Actor.java#process:165-211) [剑](@r/AresSword.java#passiveBuff,RegenCounter) [斧](@r/CromCruachAxe.java#passiveBuff,DispelCounter) [连枷](@r/LokisFlail.java#passiveBuff,StealthCounter) [三叉戟](@r/NeptunusTrident.java#passiveBuff,Flooding)
+
+- 每次 `act` 只在未满时加**当前等级**，跨到上限就截到上限并提示，随后刷新快捷栏；已经满或超额则连刷新也跳过。两条路都推进自身一个节拍、返回真。零级只刷新不增长，负级会减到负数；两个实例都行动且未满时会加两次。[剑](@r/AresSword.java#act) [斧](@r/CromCruachAxe.java#act) [连枷](@r/LokisFlail.java#act) [三叉戟](@r/NeptunusTrident.java#act) [刷新](@s/items/Item.java#updateQuickslot)
+- `toString` 取各自状态名，`icon` 不论冷却均为无图标；`detach` 先清外层冷却和充能，再从目标及调度器移除自己。正常卸下后首个实例仍能重新充能；移除整个角色时则对状态副本逐一解除。[剑](@r/AresSword.java#toString,icon,detach) [斧](@r/CromCruachAxe.java#toString,icon,detach) [连枷](@r/LokisFlail.java#toString,icon,detach) [三叉戟](@r/NeptunusTrident.java#toString,icon,detach) [角色移除](@s/actors/Char.java#remove:447-448,onRemove)
+
+## 菜单与快捷栏如何使用同一技能
+
+物品窗口在英雄活着且允许操作时遍历动作，点击传原字符串并关闭窗口，点卸下还会重开背包。四类在丢弃、投掷、装备或卸下之后，只有武器栏是本实例且充能不低于上限才追加本地化技能名。[窗口](@s/windows/WndItem.java#L45-L65) [基础动作](@s/items/Item.java#actions) [武器动作](@s/items/KindOfWeapon.java#actions,isEquipped) [剑](@r/AresSword.java#AC_REGEN,actions) [斧](@r/CromCruachAxe.java#AC_DISPEL,actions) [连枷](@r/LokisFlail.java#AC_STEALTH,actions) [三叉戟](@r/NeptunusTrident.java#AC_FLOOD,actions)
+
+快捷栏选物只要求默认动作非空，槽位检查的是有物品且数量为正。非瞄准点击走单参数执行，再转交默认动作，**不查菜单**。四者的双参数执行只比较动作内容；不匹配转父类，匹配则技能自行处理，不额外耗英雄时间、不主动刷新槽位、不走普通物品写入当前使用者的逻辑。空字符串与技能名不等时继续下传；空引用作为 `equals` 的接收者会抛错，不等于取消。[选物](@s/windows/WndBag.java#L405-L408) [槽位](@s/QuickSlot.java#isNonePlaceholder) [点击与启用](@s/ui/QuickSlotButton.java#L71-L85,enableSlot) [执行重载](@s/items/Item.java#execute:138-140,execute:122-136) [剑](@r/AresSword.java#execute) [斧](@r/CromCruachAxe.java#execute) [连枷](@r/LokisFlail.java#execute) [三叉戟](@r/NeptunusTrident.java#execute,flood)
+
+技能使用的 `affect` 取目标已有匹配状态，否则新建并尝试附着；带时长版本累加到状态时间，`prolong` 则只在原到期时刻较早时推到当前时间加时长。新建时附着返回假仍返回对象，构造或附着抛异常则返回空，后续直接调方法没有空值保护；限时状态轮到时自行解除。[状态工厂](@s/actors/buffs/Buff.java#append:58-66,affect:75-82,affect:84-89,prolong) [查找](@s/actors/Char.java#buff) [时间](@s/actors/Actor.java#spend,postpone) [到期](@s/actors/buffs/FlavourBuff.java#act)
+
+- **剑**：提示、清充能，把莓果再生的剩余量至少提到两倍武器等级。活着时先按剩余量整除 25 再加一回血，不超缺口；满血也耗一拍并扣一次剩余量，扣完解除，死亡直接解除。因此零级从快捷栏新建零剩余量，也可能先回一点再解除。[发动](@r/AresSword.java#execute) [再生](@s/actors/buffs/BerryRegeneration.java#level:30-34,act)
+- **斧**：提示、清充能，用两倍的「等级整除 10」延长魔法免疫。它让英雄汇总状态时得到指定伤害源和状态的免疫集合，并非遍历删除所有负面状态。九级传零，不缩短已有免疫；十级传两拍，不是直接加两拍。[发动](@r/CromCruachAxe.java#execute) [免疫集合](@s/actors/buffs/MagicImmunity.java#L36-L52) [英雄汇总](@s/actors/hero/Hero.java#immunities) [延后](@s/actors/Actor.java#postpone)
+- **连枷**：第 29 层只发禁止警告并保留充能；否则提示、清充能，按隐形状态的标准时长累加，接着发药水隐形消息和融合音效。第一次附着成功才递增隐形计数，重复使用已有状态不再递增；解除时正数才减，英雄近战攻击完成后也会驱散。[发动](@r/LokisFlail.java#TXT_PREVENTING,execute) [隐形](@s/actors/buffs/Invisibility.java#DURATION,attachTo,detach,dispel) [攻击完成](@s/actors/hero/Hero.java#onAttackComplete)
+
+### 三叉戟分两次处理地图
+
+先把等级整除 5 再取整作为距离，提示后进入 `flood` 并立即清充能。按当前层宽和长度，从第二行到倒数第二行逐格递增扫描，包含左右边列；横纵坐标差的最大值必须**严格小于**距离，不查通路。四级一格也不选，五级只可能选脚下，十级才包括斜邻。[发动与距离](@r/NeptunusTrident.java#execute,distance,flood:51-68) [格距](@s/levels/Level.java#distance)
+
+第一遍把合格格号记入列表，立刻写普通水和 `water=true`。判断先把地形编号与空地、草、高草、余烬、装饰空地、灌木、雕像、`SECRET`、`AVOID` 直接比较，同时排除 `UNSTITCHABLE` 和井；已有水标志再强制通过，最后入口和出口强制否决。这里不是读标志位：`SECRET` 数值等于出口，最后仍被拒；`AVOID` 等于明雷电陷阱编号，反而能淹。也没有调用统一改地形方法同步其他标志。[筛选与写入](@r/NeptunusTrident.java#checkFloodable,flood:57-68) [编号](@s/levels/Terrain.java#EXIT,SECRET,AVOID,LIGHTNING_TRAP,UNSTITCHABLE,WELL) [常规更新对照](@s/levels/Level.java#L951-L965)
+
+第二遍按记录顺序从水图块基数起，依次看上、右、下、左邻格的**地形标志**，遇 `UNSTITCHABLE` 加相应位。按格号查到的首个角色非空且不是传入英雄就施加减速，不区分敌友；时长为受抗性修正的标准时长除三（浮点）再加武器等级。单独减速令角色同一动作耗时翻倍。再写拼好的图块并通知画面更新该格；即使列表为空，最后也调用观察，重算英雄视野并更新访问记录。[第二遍](@r/NeptunusTrident.java#flood:70-89) [相邻偏移](@u/PathFinder.java#L44-L44) [找人](@s/actors/Actor.java#findChar) [时长](@s/actors/buffs/Slow.java#duration) [耗时](@s/actors/Char.java#spend) [地图通知](@s/scenes/GameScene.java#updateMap:664-668) [观察](@s/Dungeon.java#observe:1263-1265,observe:1267-1287)

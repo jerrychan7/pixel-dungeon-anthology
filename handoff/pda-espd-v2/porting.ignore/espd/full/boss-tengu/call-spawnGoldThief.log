@@ -1,0 +1,7 @@
+
+Callers of "spawnGoldThief" (1):
+
+method com.github.epd.sprout.levels::CityLevel::spawnGoldThief (java) — app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:88
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:85
+

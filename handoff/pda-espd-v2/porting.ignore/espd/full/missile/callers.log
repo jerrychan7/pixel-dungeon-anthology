@@ -1,0 +1,341 @@
+
+Callers of "Boomerang" (7):
+
+class com.github.epd.sprout.items.weapon.missiles::Boomerang (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:12
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:14
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:52
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:19
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:39
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:124
+
+method      initHuntress [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:249
+
+
+Callers of "CurareDart" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::CurareDart (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java:12 (6):
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:35
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:34
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:125
+
+method      attack [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:43
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:137, 143
+
+
+method com.github.epd.sprout.items.weapon.missiles::CurareDart::CurareDart (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java:26 (0):
+
+  (no callers)
+
+Callers of "CurareShuriken" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::CurareShuriken (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java:12 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.missiles::CurareShuriken::CurareShuriken (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java:28 (0):
+
+  (no callers)
+
+Callers of "Dart" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::Dart (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Dart.java:9 (10):
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java:5
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:53
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:126
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:11
+
+method      attack [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java:42
+
+method      attack [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:82
+
+method      initRogue [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:216
+
+method      initWarrior [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:150
+
+method      onComplete [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:64
+
+
+method com.github.epd.sprout.items.weapon.missiles::Dart::Dart (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Dart.java:22 (0):
+
+  (no callers)
+
+Callers of "ForestDart" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::ForestDart (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:23 (4):
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:29
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:35
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:143
+
+method      die [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:637
+
+
+method com.github.epd.sprout.items.weapon.missiles::ForestDart::ForestDart (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:36 (0):
+
+  (no callers)
+
+Callers of "IncendiaryDart" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::IncendiaryDart (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:17 (3):
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:36
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:127
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:136
+
+
+method com.github.epd.sprout.items.weapon.missiles::IncendiaryDart::IncendiaryDart (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:29 (0):
+
+  (no callers)
+
+Callers of "IncendiaryShuriken" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::IncendiaryShuriken (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:15 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.missiles::IncendiaryShuriken::IncendiaryShuriken (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:29 (0):
+
+  (no callers)
+
+Callers of "Javelin" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::Javelin (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java:12 (3):
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:37
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:128
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:151
+
+
+method com.github.epd.sprout.items.weapon.missiles::Javelin::Javelin (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java:24 (0):
+
+  (no callers)
+
+Callers of "JupitersWraith" (12):
+
+class com.github.epd.sprout.items.weapon.missiles::JupitersWraith (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:31
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:26
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:15
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:22
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:27
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:40
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:51
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:16
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:11
+
+method      consecrate [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:695
+
+
+Callers of "MissileWeapon" (10):
+
+class com.github.epd.sprout.items.weapon.missiles::MissileWeapon (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:21
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:16
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java:5
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Bones.java:11
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:36
+
+namespace   com.github.epd.sprout.items.weapon [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:32
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:91
+
+field       items [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java:13
+
+field       rangedWeapon [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:167
+
+method      stick [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java:15
+
+method      shoot [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:298
+
+
+Callers of "RiceBall" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::RiceBall (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:29 (2):
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:13
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:58
+
+
+method com.github.epd.sprout.items.weapon.missiles::RiceBall::RiceBall (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:45 (0):
+
+  (no callers)
+
+Callers of "Shuriken" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::Shuriken (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Shuriken.java:9 (11):
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:38
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:15
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:9
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:129
+
+class       GoldThief [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:39
+
+method      attack [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:67
+
+method      doSpecial [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:41
+
+method      attack [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:49
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:144, 150
+
+
+method com.github.epd.sprout.items.weapon.missiles::Shuriken::Shuriken (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Shuriken.java:23 (0):
+
+  (no callers)
+
+Callers of "Skull" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::Skull (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Skull.java:9 (2):
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:11
+
+method      attack [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:71
+
+
+method com.github.epd.sprout.items.weapon.missiles::Skull::Skull (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Skull.java:22 (0):
+
+  (no callers)
+
+Callers of "Tamahawk" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::Tamahawk (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java:12 (1):
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:130
+
+
+method com.github.epd.sprout.items.weapon.missiles::Tamahawk::Tamahawk (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java:24 (0):
+
+  (no callers)
+
+Callers of "Wave" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.weapon.missiles::Wave (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Wave.java:9 (2):
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:6
+
+method      attack [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:61
+
+
+method com.github.epd.sprout.items.weapon.missiles::Wave::Wave (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Wave.java:22 (0):
+
+  (no callers)

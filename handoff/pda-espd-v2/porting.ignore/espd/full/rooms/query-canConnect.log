@@ -1,0 +1,27 @@
+
+Search Results for "canConnect":
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:19
+  boolean (Room r)
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:23
+  boolean (Room r)
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:31
+  boolean (Point p)
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:169
+  boolean ( Room r )
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:158
+  boolean (Point p)
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:164
+  boolean (int direction)
+

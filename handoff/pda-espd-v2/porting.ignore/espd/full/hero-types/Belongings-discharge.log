@@ -1,0 +1,7 @@
+
+Callers of "discharge" (1):
+
+method com.github.epd.sprout.actors.hero::Belongings::discharge (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:237
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java:35
+

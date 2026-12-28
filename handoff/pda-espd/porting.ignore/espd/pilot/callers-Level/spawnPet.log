@@ -1,0 +1,7 @@
+
+Callers of "spawnPet" (1):
+
+method com.github.epd.sprout.levels::Level::spawnPet (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:647
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:583, 587, 591, 595, 599, 603, 607, 611, 615, 619, +2 more
+

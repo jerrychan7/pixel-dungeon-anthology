@@ -1,0 +1,148 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java** — 146 lines, 25 symbols · used by 24 files: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BossExitRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EmptyRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ExitRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java, +16 more
+
+1	
+2	package com.github.epd.sprout.levels.rooms.standard;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.levels.rooms.Room;
+6	import com.watabou.utils.Random;
+7	
+8	import java.util.ArrayList;
+9	
+10	public abstract class StandardRoom extends Room {
+11	
+12		public enum SizeCategory {
+13	
+14			NORMAL(4, 10, 1),
+15			LARGE(10, 14, 2),
+16			GIANT(14, 18, 3);
+17	
+18			public final int minDim, maxDim;
+19			public final int roomValue;
+20	
+21			SizeCategory(int min, int max, int val){
+22				minDim = min;
+23				maxDim = max;
+24				roomValue = val;
+25			}
+26	
+27			public int connectionWeight(){
+28				return roomValue*roomValue;
+29			}
+30	
+31		}
+32	
+33		public SizeCategory sizeCat;
+34		{ setSizeCat(); }
+35	
+36		//Note that if a room wishes to allow itself to be forced to a certain size category,
+37		//but would (effectively) never roll that size category, consider using Float.MIN_VALUE
+38		public float[] sizeCatProbs(){
+39			//always normal by default
+40			return new float[]{1, 0, 0};
+41		}
+42	
+43		public boolean setSizeCat(){
+44			return setSizeCat(0, SizeCategory.values().length-1);
+45		}
+46	
+47		//assumes room value is always ordinal+1
+48		public boolean setSizeCat( int maxRoomValue ){
+49			return setSizeCat(0, maxRoomValue-1);
+50		}
+51	
+52		//returns false if size cannot be set
+53		public boolean setSizeCat( int minOrdinal, int maxOrdinal ) {
+54			float[] probs = sizeCatProbs();
+55			SizeCategory[] categories = SizeCategory.values();
+56	
+57			if (probs.length != categories.length) return false;
+58	
+59			for (int i = 0; i < minOrdinal; i++)                    probs[i] = 0;
+60			for (int i = maxOrdinal+1; i < categories.length; i++)  probs[i] = 0;
+61	
+62			int ordinal = Random.chances(probs);
+63	
+64			if (ordinal != -1){
+65				sizeCat = categories[ordinal];
+66				return true;
+67			} else {
+68				return false;
+69			}
+70		}
+71	
+72		@Override
+73		public int minWidth() { return sizeCat.minDim; }
+74		public int maxWidth() { return sizeCat.maxDim; }
+75	
+76		@Override
+77		public int minHeight() { return sizeCat.minDim; }
+78		public int maxHeight() { return sizeCat.maxDim; }
+79	
+80		@Override
+81		public int minConnections(int direction) {
+82			if (direction == ALL)   return 1;
+83			else                    return 0;
+84		}
+85	
+86		@Override
+87		public int maxConnections(int direction) {
+88			if (direction == ALL)   return 16;
+89			else                    return 4;
+90		}
+91	
+92		private static ArrayList<Class<?extends StandardRoom>> rooms = new ArrayList<>();
+93		static {
+94			rooms.add(EmptyRoom.class);
+95	
+96			rooms.add(RingRoom.class);
+97			rooms.add(SegmentedRoom.class);
+98			rooms.add(CaveRoom.class);
+99			rooms.add(PillarsRoom.class);
+100			rooms.add(RuinsRoom.class);
+101	
+102			rooms.add(GardenRoom.class);
+103			rooms.add(AquariumRoom.class);
+104			rooms.add(PlatformRoom.class);
+105			rooms.add(BurnedRoom.class);
+106			rooms.add(FissureRoom.class);
+107			rooms.add(GrassyGraveRoom.class);
+108			rooms.add(StripedRoom.class);
+109			rooms.add(StudyRoom.class);
+110		}
+111	
+112		private static float[][] chances = new float[99][];
+113		static {
+114			chances[1] =  new float[]{22,  10, 0, 0, 0, 0,  1, 0, 1, 0, 1, 0, 1, 1};
+115			chances[2] =  new float[]{22,  10, 0, 0, 0, 0,  1, 1, 1, 1, 1, 1, 1, 1};
+116			chances[4] =  chances[3] = chances[2];
+117			chances[5] =  new float[]{1,   0, 0, 0, 0, 0,   0, 0, 0, 0, 0, 0, 0, 0};
+118	
+119			chances[6] =  new float[]{22,  0, 10, 0, 0, 0,  1, 1, 1, 1, 1, 1, 1, 1};
+120			chances[10] = chances[9] = chances[8] = chances[7] = chances[6];
+121	
+122			chances[11] = new float[]{22,  0, 0, 10, 0, 0,  1, 1, 1, 1, 1, 1, 1, 1};
+123			chances[15] = chances[14] = chances[13] = chances[12] = chances[11];
+124	
+125			chances[56] = chances[57] = chances[58] = chances[59] = chances[60] =
+126					chances[61] = chances[62] = chances[63] = chances[64] = chances[65] = chances[11];
+127	
+128			chances[16] = new float[]{22,  0, 0, 0, 10, 0,  1, 1, 1, 1, 1, 1, 1, 1};
+129			chances[20] = chances[19] = chances[18] = chances[17] = chances[16];
+130	
+131			chances[21] = chances[5];
+132	
+133			chances[22] = new float[]{22,  0, 0, 0, 0, 10,  1, 1, 1, 1, 1, 1, 1, 1};
+134			chances[26] = chances[25] = chances[24] = chances[23] = chances[22];
+135		}
+136	
+137	
+138		public static StandardRoom createRoom(){
+139			try{
+140				return rooms.get(Random.chances(chances[Dungeon.depth])).newInstance();
+141			} catch (Exception e) {
+142				return null;
+143			}
+144		}
+145	
+146	}

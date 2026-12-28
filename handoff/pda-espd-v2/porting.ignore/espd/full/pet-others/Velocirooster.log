@@ -1,0 +1,132 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java** — 130 lines, 12 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.VelociroosterSprite;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.utils.Random;
+15	
+16	public class Velocirooster extends PET {
+17	
+18		{
+19			name = Messages.get(this, "name");
+20			spriteClass = VelociroosterSprite.class;
+21			flying = false;
+22			state = HUNTING;
+23			level = 1;
+24			type = 3;
+25			cooldown = 1000;
+26	
+27		}
+28	
+29		protected int regen = 1;
+30		protected float regenChance = 0.05f;
+31	
+32	
+33		@Override
+34		public void adjustStats(int level) {
+35			this.level = level;
+36			HT = (2 + level) * 7;
+37			defenseSkill = 1 + level * 2;
+38		}
+39	
+40		@Override
+41		public void flee() {
+42			((VelociroosterSprite) sprite).hpBar.killAndErase();
+43			super.flee();
+44		}
+45	
+46		@Override
+47		public int dr() {
+48			return level * 3;
+49		}
+50	
+51		@Override
+52		public int attackSkill(Char target) {
+53			return defenseSkill;
+54		}
+55	
+56		@Override
+57		public int damageRoll() {
+58	
+59			int dmg = 0;
+60			if (cooldown == 0) {
+61				dmg = Random.NormalIntRange(HT / 2, HT);
+62				if (level < 50)
+63					GLog.p(Messages.get(this, "ready"));
+64				cooldown = 1000;
+65			} else {
+66				dmg = Random.NormalIntRange(HT / 5, HT / 2);
+67			}
+68			return dmg;
+69	
+70		}
+71	
+72		@Override
+73		protected boolean act() {
+74	
+75			if (cooldown > 0) {
+76				cooldown = Math.max(cooldown - (level * level), 0);
+77				if (level < 50 && cooldown == 0) {
+78					yell(Messages.get(this, "atk"));
+79				}
+80			}
+81	
+82			if (Random.Float() < regenChance && HP < HT) {
+83				HP += regen;
+84			}
+85	
+86			return super.act();
+87		}
+88	
+89	
+90		@Override
+91		public String description() {
+92			return Messages.get(this, "desc");
+93		}
+94	
+95	
+96		@Override
+97		public boolean interact() {
+98	
+99			if (this.buff(MagicalSleep.class) != null) {
+100				Buff.detach(this, MagicalSleep.class);
+101			}
+102	
+103			if (state == SLEEPING) {
+104				state = HUNTING;
+105			}
+106			if (buff(Paralysis.class) != null) {
+107				Buff.detach(this, Paralysis.class);
+108				GLog.i(Messages.get(bee.class, "shake"), name);
+109			}
+110	
+111			int curPos = pos;
+112	
+113			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+114	
+115				moveSprite(pos, Dungeon.hero.pos);
+116				move(Dungeon.hero.pos);
+117	
+118				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+119				Dungeon.hero.move(curPos);
+120	
+121				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+122				Dungeon.hero.busy();
+123	
+124			}
+125	
+126			return true;
+127		}
+128	
+129	
+130	}

@@ -1,0 +1,90 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java** — 88 lines, 9 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java, app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Burning;
+7	import com.github.epd.sprout.effects.particles.FlameParticle;
+8	import com.github.epd.sprout.items.wands.Wand;
+9	import com.github.epd.sprout.items.weapon.Weapon;
+10	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSprite;
+13	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+14	import com.watabou.utils.Random;
+15	
+16	public class Fire extends Weapon.Enchantment {
+17	
+18		private static final String TXT_BLAZING = Messages.get(Fire.class, "name");
+19	
+20		private static ItemSprite.Glowing ORANGE = new ItemSprite.Glowing(0xFF4400);
+21	
+22		@Override
+23		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+24			return false;
+25		}
+26	
+27		@Override
+28		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+29			// lvl 0 - 33%
+30			// lvl 1 - 50%
+31			// lvl 2 - 60%
+32			int level = Math.max(0, weapon.level);
+33	
+34			if (Random.Int(level + 3) >= 2) {
+35	
+36				if (Random.Int(2) == 0) {
+37					Buff.affect(defender, Burning.class).reignite(defender);
+38				}
+39				defender.damage(Random.Int(1, level + 2), this);
+40	
+41				defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+42	
+43				return true;
+44	
+45			} else {
+46	
+47				return false;
+48	
+49			}
+50		}
+51	
+52		@Override
+53		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+54			// lvl 0 - 33%
+55			// lvl 1 - 50%
+56			// lvl 2 - 60%
+57			int level = Math.max(0, weapon.level);
+58	
+59			if (Random.Int(level + 3) >= 2) {
+60	
+61				if (Random.Int(2) == 0) {
+62					Buff.affect(defender, Burning.class).reignite(defender);
+63				}
+64				defender.damage(Random.Int(1, level + 2), this);
+65	
+66				defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+67	
+68				return true;
+69	
+70			} else {
+71	
+72				return false;
+73	
+74			}
+75		}
+76	
+77		@Override
+78		public Glowing glowing() {
+79			return ORANGE;
+80		}
+81	
+82		@Override
+83		public String name(String weaponName) {
+84			return String.format(TXT_BLAZING, weaponName);
+85		}
+86	
+87	}
+88	

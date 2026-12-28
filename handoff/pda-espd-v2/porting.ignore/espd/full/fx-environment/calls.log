@@ -1,0 +1,591 @@
+Alchemy.java
+6 import com.github.epd.sprout.effects.BlobEmitter;
+64 public void use(BlobEmitter emitter) {
+65 super.use(emitter);
+66 emitter.start(Speck.factory(Speck.BUBBLE), 0.4f, 0);
+Alter.java
+5 import com.github.epd.sprout.effects.BlobEmitter;
+60 public void use(BlobEmitter emitter) {
+61 super.use(emitter);
+62 emitter.start(Speck.factory(Speck.LIGHT), 0.4f, 0);
+Blob.java
+7 import com.github.epd.sprout.effects.BlobEmitter;
+23 public BlobEmitter emitter;
+121 public void use(BlobEmitter emitter) {
+ConfusionGas.java
+9 import com.github.epd.sprout.effects.BlobEmitter;
+34 public void use(BlobEmitter emitter) {
+35 super.use(emitter);
+37 emitter.pour(Speck.factory(Speck.CONFUSION, true), 0.4f);
+CorruptGas.java
+13 import com.github.epd.sprout.effects.BlobEmitter;
+57 public void use(BlobEmitter emitter) {
+58 super.use(emitter);
+60 emitter.pour(Speck.factory(Speck.CORRUPT), 0.4f);
+Fire.java
+9 import com.github.epd.sprout.effects.BlobEmitter;
+90 public void use(BlobEmitter emitter) {
+91 super.use(emitter);
+Foliage.java
+9 import com.github.epd.sprout.effects.BlobEmitter;
+57 public void use(BlobEmitter emitter) {
+58 super.use(emitter);
+Freezing.java
+41 CellEmitter.get(cell).start(SnowParticle.FACTORY, 0.2f, 6);
+GooWarn.java
+4 import com.github.epd.sprout.effects.BlobEmitter;
+52 public void use(BlobEmitter emitter) {
+53 super.use(emitter);
+ParalyticGas.java
+9 import com.github.epd.sprout.effects.BlobEmitter;
+34 public void use(BlobEmitter emitter) {
+35 super.use(emitter);
+37 emitter.pour(Speck.factory(Speck.PARALYSIS), 0.4f);
+Portal.java
+4 import com.github.epd.sprout.effects.BlobEmitter;
+39 public void use(BlobEmitter emitter) {
+40 super.use(emitter);
+Regrowth.java
+9 import com.github.epd.sprout.effects.BlobEmitter;
+61 public void use(BlobEmitter emitter) {
+62 super.use(emitter);
+StenchGas.java
+8 import com.github.epd.sprout.effects.BlobEmitter;
+33 public void use(BlobEmitter emitter) {
+34 super.use(emitter);
+36 emitter.pour(Speck.factory(Speck.STENCH), 0.4f);
+ToxicGas.java
+9 import com.github.epd.sprout.effects.BlobEmitter;
+42 public void use(BlobEmitter emitter) {
+43 super.use(emitter);
+45 emitter.pour(Speck.factory(Speck.TOXIC), 0.4f);
+VenomGas.java
+8 import com.github.epd.sprout.effects.BlobEmitter;
+28 public void use(BlobEmitter emitter) {
+29 super.use(emitter);
+31 emitter.pour(Speck.factory(Speck.VENOM), 0.6f);
+Water.java
+5 import com.github.epd.sprout.effects.BlobEmitter;
+49 public void use(BlobEmitter emitter) {
+50 super.use(emitter);
+WaterOfAwareness.java
+12 import com.github.epd.sprout.effects.BlobEmitter;
+76 public void use(BlobEmitter emitter) {
+77 super.use(emitter);
+78 emitter.pour(Speck.factory(Speck.QUESTION), 0.3f);
+WaterOfHealth.java
+10 import com.github.epd.sprout.effects.BlobEmitter;
+32 CellEmitter.get(pos).start(ShaftParticle.FACTORY, 0.2f, 3);
+55 public void use(BlobEmitter emitter) {
+56 super.use(emitter);
+57 emitter.start(Speck.factory(Speck.HEALING), 0.5f, 0);
+WaterOfTransmutation.java
+7 import com.github.epd.sprout.effects.BlobEmitter;
+110 public void use(BlobEmitter emitter) {
+111 super.use(emitter);
+112 emitter.start(Speck.factory(Speck.CHANGE), 0.2f, 0);
+WaterOfUpgradeEating.java
+4 import com.github.epd.sprout.effects.BlobEmitter;
+38 public void use(BlobEmitter emitter) {
+39 super.use(emitter);
+40 emitter.start(Speck.factory(Speck.CHANGE), 0.2f, 0);
+Web.java
+9 import com.github.epd.sprout.effects.BlobEmitter;
+40 public void use(BlobEmitter emitter) {
+41 super.use(emitter);
+Bleeding.java
+55 Splash.at(target.sprite.center(), -PointF.PI / 2,
+CountDown.java
+61 mob.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+EarthImbue.java
+15 CellEmitter.bottom(enemy.pos).start(EarthParticle.FACTORY, 0.05f, 8);
+Char.java
+378 CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 5);
+Hero.java
+43 import com.github.epd.sprout.effects.Flare;
+Bat.java
+65 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+BrokenRobot.java
+141 CellEmitter.center(pos).burst(PurpleParticle.BURST,
+191 CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+199 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+CrabKing.java
+73 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+137 CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+DemonGoo.java
+14 import com.github.epd.sprout.effects.Pushing;
+63 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+66 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+129 Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+DM300.java
+172 CellEmitter.get(cell).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+177 GameScene.ripple(cell);
+Elemental.java
+73 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+Eye.java
+118 CellEmitter.center(pos).burst(PurpleParticle.BURST,
+Goo.java
+67 CellEmitter.get(j).burst(ElmoParticle.FACTORY, 10);
+90 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+King.java
+12 import com.github.epd.sprout.effects.Flare;
+134 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+178 sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
+203 new Flare(3, 32).color(0x000000, false).show(
+MagicEye.java
+117 CellEmitter.center(pos).burst(PurpleParticle.BURST,
+Mimic.java
+9 import com.github.epd.sprout.effects.Pushing;
+122 Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+147 CellEmitter.get(pos).burst(Speck.factory(Speck.STAR), 10);
+MineSentinel.java
+121 CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+138 CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+MonsterBox.java
+9 import com.github.epd.sprout.effects.Pushing;
+126 Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+152 CellEmitter.get(pos).burst(Speck.factory(Speck.STAR), 10);
+MrDestructo.java
+149 CellEmitter.center(pos).burst(PurpleParticle.BURST,
+MrDestructo2dot0.java
+149 CellEmitter.center(pos).burst(PurpleParticle.BURST,
+Ghost.java
+161 CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT),
+SheepSokobanBlack.java
+79 CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+Shopkeeper.java
+50 CellEmitter.get(heap.pos).burst(ElmoParticle.FACTORY, 4);
+58 CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+Wandmaker.java
+325 CellEmitter.center(Dungeon.hero.pos).start(
+326 Speck.factory(Speck.SCREAM), 0.3f, 3);
+OrbOfZotMob.java
+159 CellEmitter.center(pos).burst(PurpleParticle.BURST,
+BlueDragon.java
+140 CellEmitter.get(enemy.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+Fairy.java
+99 Dungeon.hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+PET.java
+175 CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+Scorpion.java
+89 sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+95 Dungeon.hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+SugarplumFairy.java
+98 Dungeon.hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+PoisonGoo.java
+13 import com.github.epd.sprout.effects.Pushing;
+73 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+76 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+158 Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+ShadowYog.java
+102 CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+Succubus.java
+63 enemy.sprite.centerEmitter().start(Speck.factory(Speck.HEART),
+Swarm.java
+11 import com.github.epd.sprout.effects.Pushing;
+98 Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+Tengu.java
+169 CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+TenguDen.java
+120 CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+TenguEscape.java
+84 CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+132 CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+Tower.java
+80 CellEmitter.center(pos).start(
+81 Speck.factory(Speck.SCREAM), 0.3f, 3);
+137 CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+145 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+Yog.java
+22 import com.github.epd.sprout.effects.Pushing;
+127 CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+166 Actor.addDelayed(new Pushing(larva, pos, larva.pos), -1);
+Zot.java
+19 import com.github.epd.sprout.effects.Pushing;
+99 Actor.addDelayed(new Pushing(eye, pos, eye.pos), -1);
+104 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+116 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+187 Actor.addDelayed(new Pushing(zot, pos, zot.pos), -1);
+202 CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+265 Actor.addDelayed(new Pushing(eye, pos, eye.pos), -1);
+BlobEmitter.java
+19 blob.use(this);
+Flare.java
+85 public Flare color(int color, boolean lightMode) {
+92 public Flare show(Visual visual, float duration) {
+Halo.java
+49 public Halo point(float x, float y) {
+IceBlock.java
+40 Splash.at(target.center(), 0xFFB2D6FF, 5);
+45 public static IceBlock freeze(CharSprite sprite) {
+47 IceBlock iceBlock = new IceBlock(sprite);
+Pushing.java
+37 Actor.remove(Pushing.this);
+84 Actor.remove(Pushing.this);
+Speck.java
+435 return factory(type, false);
+Splash.java
+14 at(DungeonTilemap.tileCenterToWorld(cell), color, n);
+Affection.java
+35 attacker.sprite.centerEmitter().start(Speck.factory(Speck.HEART),
+AntiEntropy.java
+33 CellEmitter.get(attacker.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+Bounce.java
+8 import com.github.epd.sprout.effects.Pushing;
+36 Actor.addDelayed(new Pushing(attacker, attacker.pos,
+Entanglement.java
+34 CellEmitter.bottom(defender.pos).start(EarthParticle.FACTORY,
+Metabolism.java
+42 Speck.factory(Speck.HEALING), 1);
+RogueArmor.java
+80 mob.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 4);
+85 CellEmitter.get(target).burst(Speck.factory(Speck.WOOL), 10);
+WarriorArmor.java
+101 CellEmitter.center(dest).burst(
+102 Speck.factory(Speck.DUST), 10);
+DriedRose.java
+108 CellEmitter.get(ghost.pos).start(ShaftParticle.FACTORY,
+110 CellEmitter.get(ghost.pos).start(
+111 Speck.factory(Speck.LIGHT), 0.2f, 3);
+HornOfPlenty.java
+82 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+98 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+105 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 2);
+RingOfDisintegration.java
+174 CellEmitter.center(c).burst(PurpleParticle.BURST,
+RingOfFrost.java
+81 CellEmitter.get(hero.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+105 CellEmitter.get(mob.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+SandalsOfNature.java
+81 CellEmitter.bottom(hero.pos).start(EarthParticle.FACTORY,
+Bomb.java
+211 CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+219 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+ClusterBomb.java
+106 CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+114 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+DizzyBomb.java
+109 CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+117 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+DumplingBomb.java
+122 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+137 ch.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+FishingBomb.java
+108 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+HolyHandGrenade.java
+73 CellEmitter.get(hero.pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+117 // CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+124 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+SmartBomb.java
+106 CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+114 CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+Ankh.java
+74 CellEmitter.get(hero.pos).start(Speck.factory(Speck.LIGHT),
+ArmorKit.java
+72 curUser.sprite.centerEmitter().start(Speck.factory(Speck.KIT), 0.05f,
+Honeypot.java
+10 import com.github.epd.sprout.effects.Pushing;
+74 Splash.at(pos, 0xffd500, 5);
+100 Actor.addDelayed(new Pushing(bee, pos, newPos), -1f);
+SteelHoneypot.java
+11 import com.github.epd.sprout.effects.Pushing;
+77 Splash.at(pos, 0xffd500, 5);
+103 Actor.addDelayed(new Pushing(bee, pos, newPos), -1f);
+TomeOfMastery.java
+121 curUser.sprite.emitter().burst(Speck.factory(Speck.MASTERY), 12);
+UpgradeBlobRed.java
+91 curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+UpgradeBlobViolet.java
+90 curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+UpgradeBlobYellow.java
+90 curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+Dewdrop.java
+40 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+DewVial.java
+162 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+195 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING),
+361 hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 2);
+379 hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+408 curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+EasterEgg.java
+10 import com.github.epd.sprout.effects.Pushing;
+224 Actor.addDelayed(new Pushing(pet, Dungeon.hero.pos, spawnPos), -1f);
+Egg.java
+16 import com.github.epd.sprout.effects.Pushing;
+283 Actor.addDelayed(new Pushing(pet, Dungeon.hero.pos, spawnPos), -1f);
+Blandfruit.java
+138 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+163 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+Blueberry.java
+144 CellEmitter.get(cell).start(Speck.factory(Speck.DISCOVER), 0.1f, 4);
+Food.java
+60 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+68 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+74 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+79 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+89 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+FrozenCarpaccio.java
+63 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+PixieParasol.java
+55 mob.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+74 mob.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+PotionOfConstitution.java
+37 hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 4);
+Heap.java
+161 CellEmitter.center(pos).start(Speck.factory(Speck.RATTLE), 0.1f, 3);
+578 CellEmitter.get(pos).burst(Speck.factory(Speck.BUBBLE), 3);
+579 Splash.at(pos, 0xFFFFFF, 3);
+588 CellEmitter.center(pos).burst(Speck.factory(Speck.EVOKE), 3);
+618 CellEmitter.get(pos).burst(Speck.factory(Speck.WOOL), 6);
+625 CellEmitter.center(pos).burst(Speck.factory(Speck.EVOKE), 3);
+664 CellEmitter.get(pos).burst(Speck.factory(Speck.FORGE), 3);
+665 Splash.at(pos, 0xFFFFFF, 3);
+688 CellEmitter.get(pos).burst(Speck.factory(Speck.WOOL), 6);
+729 CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+734 CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 5);
+Item.java
+382 hero.sprite.emitter().burst(Speck.factory(Speck.EVOKE), 5);
+Rice.java
+120 CellEmitter.center(Dungeon.hero.pos).start(
+121 Speck.factory(Speck.SCREAM), 0.3f, 3);
+Whistle.java
+21 import com.github.epd.sprout.effects.Pushing;
+211 Actor.addDelayed(new Pushing(pet, heropos, petpos), -1f);
+Potion.java
+282 Splash.at(cell, color, 5);
+PotionOfHealing.java
+34 hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 4);
+PotionOfLiquidFlame.java
+46 CellEmitter.get(cell + offset).burst(FlameParticle.FACTORY, 2);
+PotionOfMending.java
+34 hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 4);
+PotionOfOverHealing.java
+37 hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 4);
+PotionOfPurity.java
+70 CellEmitter.get(i).burst(
+71 Speck.factory(Speck.DISCOVER), 1);
+Pickaxe.java
+74 CellEmitter.center(pos).burst(
+75 Speck.factory(Speck.STAR), 7);
+RedDewdrop.java
+40 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+ScrollOfLullaby.java
+28 .start(Speck.factory(Speck.NOTE), 0.3f, 5);
+35 mob.sprite.centerEmitter().start(Speck.factory(Speck.NOTE),
+ScrollOfMagicalInfusion.java
+38 curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+ScrollOfMagicMapping.java
+99 CellEmitter.get(cell).start(Speck.factory(Speck.DISCOVER), 0.1f, 4);
+ScrollOfMultiUpgrade.java
+34 hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+ScrollOfRage.java
+49 curUser.sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.3f,
+ScrollOfRegrowth.java
+89 CellEmitter.get(cell).start(Speck.factory(Speck.DISCOVER), 0.1f, 4);
+ScrollOfRemoveCurse.java
+9 import com.github.epd.sprout.effects.Flare;
+31 new Flare(6, 32).show(curUser.sprite, 2f);
+ScrollOfTerror.java
+10 import com.github.epd.sprout.effects.Flare;
+27 new Flare(5, 32).color(0xFF0000, true).show(curUser.sprite, 2f);
+ScrollOfUpgrade.java
+53 hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+ShadowDragonEgg.java
+9 import com.github.epd.sprout.effects.Pushing;
+194 Actor.addDelayed(new Pushing(pet, Dungeon.hero.pos, spawnPos), -1f);
+VioletDewdrop.java
+40 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+RandomWand.java
+195 Dungeon.hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 3);
+WandOfAvalanche.java
+70 CellEmitter.get(i).start(Speck.factory(Speck.ROCK), 0.07f, 3);
+85 CellEmitter.get(defender.pos).start(Speck.factory(Speck.ROCK), 0.07f, 3);
+WandOfBlastWave.java
+12 import com.github.epd.sprout.effects.Pushing;
+94 Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+WandOfBlink.java
+75 ch.sprite.emitter().start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+WandOfDisintegration.java
+68 CellEmitter.center(c).burst(PurpleParticle.BURST,
+WandOfDisintegration2.java
+65 CellEmitter.center(c).burst(PurpleParticle.BURST,
+WandOfFlock.java
+70 CellEmitter.get(j).burst(Speck.factory(Speck.WOOL), 4);
+WandOfLightning.java
+111 CellEmitter.center(cell).burst(SparkParticle.FACTORY, 3);
+WandOfPoison.java
+66 CellEmitter.center(defender.pos).burst(PoisonParticle.SPLASH, 5);
+WandOfPrismaticLight.java
+59 ch.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 6);
+99 CellEmitter.center(c).burst(RainbowParticle.BURST, Random.IntRange(1, 2));
+WandOfTelekinesis.java
+18 import com.github.epd.sprout.effects.Pushing;
+71 Actor.addDelayed(new Pushing(ch, ch.pos, next), -1f);
+118 GameScene.ripple(c);
+WandOfTransfusion.java
+49 CellEmitter.center(c).burst( BloodParticle.BURST, 1 );
+65 ch.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1 + level / 2);
+89 ch.sprite.centerEmitter().start( Speck.factory( Speck.HEART ), 0.2f, 5 );
+101 CellEmitter.get(cell).start( ShadowParticle.UP, 0.05f, 10 );
+108 CellEmitter.get(cell).start(Speck.factory(Speck.UP), 0.2f, 3);
+119 CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+127 CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 8);
+132 CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+AresLeech.java
+72 attacker.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f,
+JupitersHorror.java
+69 CellEmitter.center(cell).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+Leech.java
+41 attacker.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f,
+68 attacker.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f,
+Nomnom.java
+51 attacker.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+JupitersWraith.java
+270 CellEmitter.center(cell).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+RiceBall.java
+80 defender.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+YellowDewdrop.java
+40 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+CavesBossLevel.java
+268 CellEmitter.get(arenaDoor).start(Speck.factory(Speck.ROCK), 0.07f,
+283 CellEmitter.get(arenaDoor).start(Speck.factory(Speck.ROCK), 0.07f,
+HighGrass.java
+76 CellEmitter.get(pos).burst(LeafParticle.LEVEL_SPECIFIC, leaves);
+HallsBossLevel.java
+192 CellEmitter.get(cell).start(FlameParticle.FACTORY, 0.1f, 3);
+InfestBossLevel.java
+278 CellEmitter.get(arenaDoor).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+Level.java
+37 import com.github.epd.sprout.effects.Pushing;
+657 Actor.addDelayed(new Pushing(pet, heropos, petpos), -1f);
+PrisonLevel.java
+10 import com.github.epd.sprout.effects.Halo;
+151 add(new Halo(16, 0xFFFFCC, 0.2f).point(p.x, p.y));
+SewerBossLevel.java
+107 GameScene.ripple(entrance);
+SewerLevel.java
+184 GameScene.ripple(pos + Dungeon.level.getWidth()).y -= DungeonTilemap.SIZE / 2;
+AlarmTrap.java
+28 CellEmitter.center(pos).start(Speck.factory(Speck.SCREAM), 0.3f, 3);
+ChangeSheepTrap.java
+27 CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+34 CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+42 CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+FireTrap.java
+18 CellEmitter.get(pos).burst(FlameParticle.FACTORY, 5);
+LightningTrap.java
+50 CellEmitter.center(pos).burst(SparkParticle.FACTORY,
+PoisonTrap.java
+23 CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 3);
+ZotBossLevel.java
+187 CellEmitter.get(arenaDoor).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+Blindweed.java
+41 CellEmitter.get(pos).burst(Speck.factory(Speck.LIGHT), 4);
+Earthroot.java
+35 CellEmitter.bottom(pos).start(EarthParticle.FACTORY, 0.05f, 8);
+Fadeleaf.java
+55 CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+Firebloom.java
+31 CellEmitter.get(pos).burst(FlameParticle.FACTORY, 5);
+Plant.java
+68 CellEmitter.get(pos).burst(LeafParticle.GENERAL, 6);
+Sorrowmoss.java
+34 CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 3);
+Sungrass.java
+36 CellEmitter.get(pos).start(ShaftParticle.FACTORY, 0.2f, 3);
+87 target.sprite.emitter().burst(Speck.factory(Speck.HEALING),
+96 target.sprite.emitter().burst(Speck.factory(Speck.HEALING),
+AboutScene.java
+8 import com.github.epd.sprout.effects.Flare;
+63 new Flare(7, 64).color(0x225511, true).show(shpx, 0).angularSpeed = +20;
+105 new Flare(7, 64).color(0x112233, true).show(wata, 0).angularSpeed = +20;
+AmuletScene.java
+7 import com.github.epd.sprout.effects.Flare;
+92 new Flare(8, 48).color(0xFFDDBB, true).show(amulet, 0).angularSpeed = +30;
+GameScene.java
+17 import com.github.epd.sprout.effects.BlobEmitter;
+19 import com.github.epd.sprout.effects.Flare;
+21 import com.github.epd.sprout.effects.Ripple;
+293 new Flare(8, 32).color(0xFFFF66, true).show(hero, 2f);
+543 gases.add(new BlobEmitter(gas));
+629 public static Ripple ripple(int pos) {
+RankingsScene.java
+6 import com.github.epd.sprout.effects.Flare;
+146 private Flare flare;
+160 flare = new Flare(6, 24);
+StartScene.java
+366 emitter.start(Speck.factory(Speck.LIGHT), 0.05f, 7);
+AlbinoPiranhaSprite.java
+37 GameScene.ripple(ch.pos);
+BlacksmithSprite.java
+59 emitter.burst(Speck.factory(Speck.FORGE), 3);
+CharSprite.java
+10 import com.github.epd.sprout.effects.IceBlock;
+13 import com.github.epd.sprout.effects.TorchHalo;
+63 protected IceBlock iceBlock;
+64 protected TorchHalo halo;
+138 GameScene.ripple(from);
+220 Splash.at(center(), color, n);
+228 Splash.at(c, PointF.angle(from, c), 3.1415926f / 2, blood(), n);
+252 levitation.pour(Speck.factory(Speck.JET), 0.02f);
+265 GameScene.effect(halo = new TorchHalo(this));
+296 iceBlock.melt();
+402 GameScene.ripple(ch.pos);
+CrabKingSprite.java
+52 GameScene.ripple(to);
+DM300Sprite.java
+49 emitter().burst(Speck.factory(Speck.WOOL), 15);
+DwarfLichSprite.java
+59 CellEmitter.center(c).start(Speck.factory(Speck.RATTLE), 0.1f, 3);
+60 CellEmitter.center(c).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+FetidRatSprite.java
+42 cloud.pour(Speck.factory(Speck.STENCH), 0.7f);
+FossilSkeletonSprite.java
+37 emitter().burst(Speck.factory(Speck.BONE), 6);
+GhostSprite.java
+48 emitter().start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+ImpSprite.java
+46 emitter().burst(Speck.factory(Speck.WOOL), 15);
+ItemSprite.java
+113 CellEmitter.center(heap.pos).burst(Speck.factory(Speck.COIN), 5);
+163 GameScene.ripple(heap.pos);
+LarvaSprite.java
+39 Splash.at(center(), blood(), 10);
+MossySkeletonSprite.java
+37 emitter().burst(Speck.factory(Speck.BONE), 6);
+PiranhaSprite.java
+37 GameScene.ripple(ch.pos);
+ShadowYogSprite.java
+40 Splash.at(center(), blood(), 12);
+SkeletonSprite.java
+37 emitter().burst(Speck.factory(Speck.BONE), 6);
+SuccubusSprite.java
+37 emitter().burst(Speck.factory(Speck.HEART), 6);
+TenguSprite.java
+58 GameScene.ripple(to);
+ThiefKingSprite.java
+72 GameScene.ripple(to);
+TinkererSprite.java
+8 import com.github.epd.sprout.effects.Halo;
+UndeadSprite.java
+37 emitter().burst(Speck.factory(Speck.BONE), 3);
+WandmakerSprite.java
+8 import com.github.epd.sprout.effects.Halo;
+YogSprite.java
+36 Splash.at(center(), blood(), 12);
+ZotSprite.java
+62 GameScene.ripple(to);
+95 CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+StatusPane.java
+174 emitter.burst(Speck.factory(Speck.STAR), 12);
+Window.java
+5 import com.github.epd.sprout.effects.ShadowBox;
+28 protected ShadowBox shadow;
+65 shadow = new ShadowBox();
+84 shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom,
+100 shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom,
+109 shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height);
+WndHero.java
+582 heropet.sprite.emitter().burst(Speck.factory(Speck.HEALING), 2);
+WndTabbed.java
+69 shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom,

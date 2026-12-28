@@ -1,0 +1,102 @@
+**app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java** — 100 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Invisibility;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.actors.mobs.Mob;
+9	import com.github.epd.sprout.items.artifacts.DriedRose;
+10	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.InterlevelScene;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	import com.watabou.noosa.Game;
+15	
+16	import java.util.ArrayList;
+17	
+18	public class ReturnBeacon extends Item {
+19	
+20		{
+21			defaultAction = AC_RETURN;
+22		}
+23	
+24	
+25		private static final String TXT_INFO = Messages.get(ReturnBeacon.class, "desc");
+26	
+27		public static final float TIME_TO_USE = 1;
+28	
+29		//public static final String AC_SET = "SET";
+30		public static final String AC_RETURN = Messages.get(ReturnBeacon.class, "ac_return");
+31	
+32		//private int returnDepth = -1;
+33		//private int returnPos;
+34	
+35		{
+36			name = Messages.get(this, "name");
+37			image = ItemSpriteSheet.BEACON;
+38	
+39			unique = true;
+40		}
+41	
+42		@Override
+43		public ArrayList<String> actions(Hero hero) {
+44			ArrayList<String> actions = super.actions(hero);
+45			actions.add(AC_RETURN);
+46			return actions;
+47		}
+48	
+49		@Override
+50		public void execute(Hero hero, String action) {
+51	
+52			if (action == AC_RETURN) {
+53	
+54	
+55				Buff buff = Dungeon.hero
+56						.buff(TimekeepersHourglass.timeFreeze.class);
+57				if (buff != null)
+58					buff.detach();
+59	
+60				Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+61				if (buffinv != null)
+62					buffinv.detach();
+63				Invisibility.dispel();
+64				Dungeon.hero.invisible = 0;
+65	
+66				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+67					if (mob instanceof DriedRose.GhostHero)
+68						mob.destroy();
+69	
+70				InterlevelScene.mode = InterlevelScene.Mode.RETURNSAVE;
+71				InterlevelScene.returnDepth = 1;
+72				InterlevelScene.returnPos = 1;
+73				Game.switchScene(InterlevelScene.class);
+74	
+75	
+76			} else {
+77	
+78				super.execute(hero, action);
+79	
+80			}
+81		}
+82	
+83	
+84		@Override
+85		public boolean isUpgradable() {
+86			return false;
+87		}
+88	
+89		@Override
+90		public boolean isIdentified() {
+91			return true;
+92		}
+93	
+94	
+95		@Override
+96		public String info() {
+97			return TXT_INFO;
+98		}
+99	}
+100	

@@ -1,0 +1,30 @@
+**Otiluke** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:37
+
+**Members (19):**
+
+- TIME_TO_ZAP (constant):39 — `float TIME_TO_ZAP`
+- TXT_SHADOWBOLT_KILLED (constant):41 — `String TXT_SHADOWBOLT_KILLED`
+- damageRoll (method):63 — `int ()`
+- attackSkill (method):68 — `int (Char target)`
+- dr (method):73 — `int ()`
+- notice (method):78 — `void ()`
+- damage (method):84 — `void (int dmg, Object src)`
+- restoreFromBundle (method):113 — `void (Bundle bundle)`
+- canAttack (method):119 — `boolean (Char enemy)`
+- doAttack (method):124 — `boolean (Char enemy)`
+- zap (method):145 — `void ()`
+- onZapComplete (method):166 — `void ()`
+- call (method):171 — `void ()`
+- die (method):177 — `void (Object cause)`
+- description (method):183 — `String ()`
+- RESISTANCES (constant):188 — `HashSet<Class<?>> RESISTANCES`
+- IMMUNITIES (constant):189 — `HashSet<Class<?>> IMMUNITIES`
+- resistances (method):207 — `HashSet<Class<?>> ()`
+- immunities (method):212 — `HashSet<Class<?>> ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** NormalIntRange (app/src/main/java/com/watabou/utils/Random.java:37), adj (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:498), get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82)
+**Called by ←** com.github.epd.sprout.sprites (app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java:5), com.github.epd.sprout.items.weapon.missiles (app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:13), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:12), com.github.epd.sprout.items.weapon.melee (app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:10), com.github.epd.sprout.items.weapon.melee.relic (app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:11), createMobs (app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:281)

@@ -1,0 +1,133 @@
+**app/src/main/java/com/watabou/utils/Bundle.java** — 414 lines, 43 symbols · used by 149 files: app/src/main/java/com/github/epd/sprout/Badges.java, app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/GamesInProgress.java, app/src/main/java/com/github/epd/sprout/Journal.java, app/src/main/java/com/github/epd/sprout/QuickSlot.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/Statistics.java, +141 more
+
+61		public boolean contains(String key) {
+62			return !data.isNull(key);
+63		}
+64	
+65		public boolean getBoolean(String key) {
+66			return data.optBoolean(key);
+67		}
+68	
+69		public int getInt(String key) {
+70			return data.optInt(key);
+71		}
+72	
+73		public float getFloat(String key) {
+74			return (float) data.optDouble(key);
+75		}
+76	
+77		public String getString(String key) {
+78			return data.optString(key);
+79		}
+80	
+81		public Bundle getBundle(String key) {
+82			return new Bundle(data.optJSONObject(key));
+83		}
+84	
+85		private Bundlable get() {
+86			try {
+87				String clName = getString(CLASS_NAME);
+88				if (aliases.containsKey(clName)) {
+89					clName = aliases.get(clName);
+90				}
+91	
+92				Class<?> cl = Class.forName(clName);
+93				if (cl != null) {
+94					Bundlable object = (Bundlable) cl.newInstance();
+95					object.restoreFromBundle(this);
+96					return object;
+97				} else {
+98					return null;
+99				}
+100			} catch (Exception e) {
+101				e = null;
+102				return null;
+103			}
+104		}
+105	
+106		public Bundlable get(String key) {
+107			return getBundle(key).get();
+108		}
+109	
+110		public <E extends Enum<E>> E getEnum(String key, Class<E> enumClass) {
+111			try {
+112				return Enum.valueOf(enumClass, data.getString(key));
+113			} catch (JSONException e) {
+114				return enumClass.getEnumConstants()[0];
+115			}
+116		}
+117	
+118		public int[] getIntArray(String key) {
+119			try {
+120				JSONArray array = data.getJSONArray(key);
+121				int length = array.length();
+122				int[] result = new int[length];
+123				for (int i = 0; i < length; i++) {
+124					result[i] = array.getInt(i);
+125				}
+126				return result;
+127			} catch (JSONException e) {
+128				return null;
+129			}
+130		}
+131	
+132		public float[] getFloatArray(String key) {
+133			try {
+134				JSONArray array = data.getJSONArray(key);
+135				int length = array.length();
+136				float[] result = new float[length];
+137				for (int i = 0; i < length; i++) {
+138					result[i] = (float) array.optDouble(i, 0.0);
+139				}
+140				return result;
+141			} catch (JSONException e) {
+142				reportException(e);
+143				return null;
+144			}
+145		}
+146	
+147		public boolean[] getBooleanArray(String key) {
+148			try {
+149				JSONArray array = data.getJSONArray(key);
+150				int length = array.length();
+151				boolean[] result = new boolean[length];
+152				for (int i = 0; i < length; i++) {
+153					result[i] = array.getBoolean(i);
+154				}
+155				return result;
+156			} catch (JSONException e) {
+157				return null;
+158			}
+159		}
+160	
+161		public String[] getStringArray(String key) {
+162			try {
+163				JSONArray array = data.getJSONArray(key);
+164				int length = array.length();
+165				String[] result = new String[length];
+166				for (int i = 0; i < length; i++) {
+167					result[i] = array.getString(i);
+168				}
+169				return result;
+170			} catch (JSONException e) {
+171				return null;
+172			}
+173		}
+174	
+175		public Collection<Bundlable> getCollection(String key) {
+176	
+177			ArrayList<Bundlable> list = new ArrayList<Bundlable>();
+178	
+179			try {
+180				JSONArray array = data.getJSONArray(key);
+181				for (int i = 0; i < array.length(); i++) {
+182					list.add(new Bundle(array.getJSONObject(i)).get());
+183				}
+184			} catch (JSONException e) {
+185	
+186			}
+187	
+188			return list;
+189		}
+
+(lines 61–189 of 414 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

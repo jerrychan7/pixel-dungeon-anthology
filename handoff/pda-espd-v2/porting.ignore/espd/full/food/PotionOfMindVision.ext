@@ -1,0 +1,52 @@
+**app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java** — 50 lines, 6 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java, app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+
+1	
+2	package com.github.epd.sprout.items.potions;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.MindVision;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.items.misc.Spectacles.MagicSight;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.utils.GLog;
+11	
+12	public class PotionOfMindVision extends Potion {
+13	
+14		{
+15			initials = 7;
+16			name = Messages.get(this, "name");
+17		}
+18	
+19		private static final String TXT_PREVENTING = Messages.get(PotionOfMindVision.class, "prevent");
+20	
+21		@Override
+22		public void apply(Hero hero) {
+23			setKnown();
+24	
+25			if (Dungeon.level.locked && Dungeon.depth > 50 && Dungeon.hero.buff(MagicSight.class) == null) {
+26				GLog.w(TXT_PREVENTING);
+27				return;
+28			}
+29	
+30			Buff.affect(hero, MindVision.class, Dungeon.hero.buff(MagicSight.class) != null ? MindVision.DURATION * 4 : MindVision.DURATION);
+31			Dungeon.observe();
+32	
+33			if (Dungeon.level.mobs.size() > 0) {
+34				GLog.i(Messages.get(this, "see_mobs"));
+35			} else {
+36				GLog.i(Messages.get(this, "see_none"));
+37			}
+38		}
+39	
+40		@Override
+41		public String desc() {
+42			return Messages.get(this, "desc");
+43		}
+44	
+45		@Override
+46		public int price() {
+47			return isKnown() ? 35 * quantity : super.price();
+48		}
+49	}
+50	

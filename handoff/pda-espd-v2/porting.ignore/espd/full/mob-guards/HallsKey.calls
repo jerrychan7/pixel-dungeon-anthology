@@ -1,0 +1,13 @@
+
+Callers of "HallsKey" (3):
+
+class com.github.epd.sprout.items.teleporter::HallsKey (java) — app/src/main/java/com/github/epd/sprout/items/teleporter/HallsKey.java:7
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:10
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:39
+
+method      die [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:121
+

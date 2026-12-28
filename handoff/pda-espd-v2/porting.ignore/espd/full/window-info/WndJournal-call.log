@@ -1,0 +1,15 @@
+
+Callers of "WndJournal" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndJournal (java) — app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:19 (2):
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:314
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:213
+
+
+method com.github.epd.sprout.windows::WndJournal::WndJournal (java) — app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:32 (0):
+
+  (no callers)

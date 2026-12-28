@@ -1,0 +1,62 @@
+**app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java** — 60 lines, 3 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java, app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java
+
+1	package com.github.epd.sprout.levels.painters;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.mobs.Sentinel;
+5	import com.github.epd.sprout.levels.Level;
+6	import com.github.epd.sprout.levels.Terrain;
+7	import com.github.epd.sprout.levels.rooms.Room;
+8	import com.watabou.utils.PathFinder;
+9	import com.watabou.utils.Random;
+10	
+11	import java.util.ArrayList;
+12	
+13	public class HallsPainter extends RegularPainter {
+14	
+15		@Override
+16		protected void decorate(Level level, ArrayList<Room> rooms) {
+17	
+18			int[] map = level.map;
+19			int w = level.getWidth();
+20			int l = level.getLength();
+21	
+22			for (int i=w + 1; i < l - w - 1; i++) {
+23				if (map[i] == Terrain.EMPTY) {
+24	
+25					int count = 0;
+26					for (int j = 0; j < PathFinder.NEIGHBOURS8.length; j++) {
+27						if ((Terrain.flags[map[i + PathFinder.NEIGHBOURS8[j]]] & Terrain.PASSABLE) > 0) {
+28							count++;
+29						}
+30					}
+31	
+32					if (Random.Int( 80 ) < count) {
+33						map[i] = Terrain.EMPTY_DECO;
+34					}
+35	
+36				} else
+37				if (map[i] == Terrain.WALL &&
+38						map[i-1] != Terrain.WALL_DECO && map[i-w] != Terrain.WALL_DECO &&
+39						Random.Int( 20 ) == 0) {
+40	
+41					map[i] = Terrain.WALL_DECO;
+42	
+43				}
+44			}
+45	
+46			for (int i = 0; i < level.getLength(); i++) {
+47	
+48				if (Dungeon.depth == 24 && map[i] == Terrain.EXIT) {
+49					level.sealedlevel = true;
+50					map[i] = Terrain.EMBERS;
+51					Sentinel sentinel = new Sentinel();
+52					sentinel.pos = i;
+53					level.mobs.add(sentinel);
+54	
+55				}
+56	
+57			}
+58		}
+59	}
+60	

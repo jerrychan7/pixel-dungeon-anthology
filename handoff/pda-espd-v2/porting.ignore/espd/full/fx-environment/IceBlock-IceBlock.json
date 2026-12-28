@@ -1,0 +1,225 @@
+{
+  "symbol": "IceBlock",
+  "targets": [
+    {
+      "name": "IceBlock",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+      "startLine": 10,
+      "id": "class:a09ab2a5e282d323bb96819874e7df67",
+      "qualifiedName": "com.github.epd.sprout.effects::IceBlock",
+      "language": "java"
+    },
+    {
+      "name": "IceBlock",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+      "startLine": 16,
+      "id": "method:0e551f62db292042d5100015d3fc5d52",
+      "qualifiedName": "com.github.epd.sprout.effects::IceBlock::IceBlock",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "IceBlock.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "IceBlock",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+        "startLine": 10,
+        "id": "class:a09ab2a5e282d323bb96819874e7df67",
+        "qualifiedName": "com.github.epd.sprout.effects::IceBlock",
+        "language": "java"
+      },
+      "roots": [
+        "class:a09ab2a5e282d323bb96819874e7df67"
+      ],
+      "callers": [
+        {
+          "id": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:acaf480de40902f59a87e5f9781affa0",
+          "name": "freeze",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+          "startLine": 45,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            47
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:40d97cd3ddf4942366a7e0f0e4374d69",
+          "name": "iceBlock",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 63,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            63
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "target": "class:a09ab2a5e282d323bb96819874e7df67",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.IceBlock"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:acaf480de40902f59a87e5f9781affa0",
+          "target": "class:a09ab2a5e282d323bb96819874e7df67",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "IceBlock"
+          },
+          "line": 47,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "field:40d97cd3ddf4942366a7e0f0e4374d69",
+          "target": "class:a09ab2a5e282d323bb96819874e7df67",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "IceBlock"
+          },
+          "line": 63,
+          "column": 11,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 2000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "IceBlock",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+        "startLine": 16,
+        "id": "method:0e551f62db292042d5100015d3fc5d52",
+        "qualifiedName": "com.github.epd.sprout.effects::IceBlock::IceBlock",
+        "language": "java"
+      },
+      "roots": [
+        "method:0e551f62db292042d5100015d3fc5d52"
+      ],
+      "callers": [
+        {
+          "id": "method:acaf480de40902f59a87e5f9781affa0",
+          "name": "freeze",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+          "startLine": 45,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            45
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:acaf480de40902f59a87e5f9781affa0",
+          "target": "method:0e551f62db292042d5100015d3fc5d52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "IceBlock"
+          },
+          "line": 45,
+          "column": 15,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "freeze",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+      "startLine": 45,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        45,
+        47
+      ],
+      "recursive": false
+    },
+    {
+      "name": "iceBlock",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 63,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        63
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 2000,
+  "truncated": false
+}

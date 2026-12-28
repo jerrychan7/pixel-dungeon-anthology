@@ -1,0 +1,10 @@
+
+Callers of "SEALEDLEVEL" (2):
+
+constant com.github.epd.sprout.levels::Level::SEALEDLEVEL (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:183
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:459
+
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:390
+

@@ -1,0 +1,16 @@
+
+Callers of "findMob" (4):
+
+method com.github.epd.sprout.levels::Level::findMob (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1620
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:210, 219
+
+method      placeItems
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:121
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:52
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java:39
+

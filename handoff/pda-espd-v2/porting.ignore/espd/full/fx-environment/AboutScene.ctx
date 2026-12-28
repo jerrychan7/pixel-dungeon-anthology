@@ -1,0 +1,20 @@
+
+  60				align(shpx);
+  61				add(shpx);
+  62	
+> 63				new Flare(7, 64).color(0x225511, true).show(shpx, 0).angularSpeed = +20;
+  64	
+  65				RenderedText shpxtitle = renderText(TTL_SHPX, 8);
+  66				shpxtitle.hardlight(Window.SHPX_COLOR);
+  67				add(shpxtitle);
+  68	
+  102				align(wata);
+  103				add(wata);
+  104	
+> 105				new Flare(7, 64).color(0x112233, true).show(wata, 0).angularSpeed = +20;
+  106	
+  107				RenderedText wataTitle = renderText(TTL_WATA, 8);
+  108				wataTitle.hardlight(Window.TITLE_COLOR);
+  109				add(wataTitle);
+  110	
+

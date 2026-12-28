@@ -1,0 +1,5 @@
+
+Callers of "name" (0):
+
+field com.github.epd.sprout.actors::Char::name (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:65
+[i] No callers found for "name"

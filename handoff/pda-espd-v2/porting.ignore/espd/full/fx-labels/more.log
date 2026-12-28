@@ -1,0 +1,1018 @@
+Group.getFirstAvailable
+**getFirstAvailable** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Group.java:179
+**Signature:** `Gizmo (Class<? extends Gizmo> c)`
+
+```java
+179		public synchronized Gizmo getFirstAvailable(Class<? extends Gizmo> c) {
+180	
+181			for (int i = 0; i < length; i++) {
+182				Gizmo g = members.get(i);
+183				if (g != null && !g.exists && ((c == null) || g.getClass() == c)) {
+184					return g;
+185				}
+186			}
+187	
+188			return null;
+189		}
+```
+Group.countLiving
+**countLiving** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Group.java:191
+**Signature:** `int ()`
+
+```java
+191		public synchronized int countLiving() {
+192	
+193			int count = 0;
+194	
+195			for (int i = 0; i < length; i++) {
+196				Gizmo g = members.get(i);
+197				if (g != null && g.exists && g.alive) {
+198					count++;
+199				}
+200			}
+201	
+202			return count;
+203		}
+```
+Image.destroy
+**destroy** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Image.java:166
+**Signature:** `void ()`
+
+```java
+166		@Override
+167		public void destroy() {
+168			super.destroy();
+169			if (buffer != null)
+170				buffer.delete();
+171		}
+```
+Gizmo.destroy
+**destroy** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Gizmo.java:22
+**Signature:** `void ()`
+
+```java
+22		public void destroy() {
+23			parent = null;
+24		}
+```
+Visual.revive
+Symbol "Visual.revive" not found in the codebase
+Visual.updateMotion
+**updateMotion** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Visual.java:135
+**Signature:** `void ()`
+
+```java
+135		protected void updateMotion() {
+136	
+137			if (acc.x != 0)
+138				speed.x += acc.x * Game.elapsed;
+139			if (speed.x != 0)
+140				x += speed.x * Game.elapsed;
+141	
+142			if (acc.y != 0)
+143				speed.y += acc.y * Game.elapsed;
+144			if (speed.y != 0)
+145				y += speed.y * Game.elapsed;
+146	
+147			if (angularSpeed != 0)
+148				angle += angularSpeed * Game.elapsed;
+149		}
+```
+GameScene.destroy
+**destroy** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:369
+**Signature:** `void ()`
+
+```java
+369		@Override
+370		public void destroy() {
+371	
+372			//tell the actor thread to finish, then wait for it to complete any actions it may be doing.
+373			if (actorThread.isAlive()) {
+374				synchronized (GameScene.class) {
+375					synchronized (actorThread) {
+376						actorThread.interrupt();
+377					}
+378					try {
+379						GameScene.class.wait(15000);
+380					} catch (InterruptedException e) {
+381						ShatteredPixelDungeon.reportException(e);
+382					}
+383					synchronized (actorThread) {
+384						if (Actor.processing()) {
+385							Throwable t = new Throwable();
+386							t.setStackTrace(actorThread.getStackTrace());
+387							throw new RuntimeException("timeout waiting for actor thread! ", t);
+388						}
+389					}
+390				}
+391			}
+392	
+393			freezeEmitters = false;
+394	
+395			scene = null;
+396			Badges.saveGlobal();
+397	
+398			super.destroy();
+399		}
+```
+GameScene.showBanner
+**showBanner** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:575
+**Signature:** `void (Banner banner)`
+
+```java
+575		private void showBanner(Banner banner) {
+576			banner.camera = uiCamera;
+577			banner.x = align(uiCamera, (uiCamera.width - banner.width) / 2);
+578			banner.y = align(uiCamera, (uiCamera.height - banner.height) / 3);
+579			add(banner);
+580		}
+```
+Banner.show
+**2 definitions named "Banner.show"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**show** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/ui/Banner.java:43
+**Signature:** `void (int color, float fadeTime)`
+
+```java
+43		public void show(int color, float fadeTime) {
+44			show(color, fadeTime, Float.MAX_VALUE);
+45		}
+```
+
+---
+
+**show** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/ui/Banner.java:32
+**Signature:** `void (int color, float fadeTime, float showTime)`
+
+```java
+32		public void show(int color, float fadeTime, float showTime) {
+33	
+34			this.color = color;
+35			this.fadeTime = fadeTime;
+36			this.showTime = showTime;
+37	
+38			state = State.FADE_IN;
+39	
+40			time = fadeTime;
+41		}
+```
+Banner.update
+**update** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/ui/Banner.java:47
+**Signature:** `void ()`
+
+```java
+47		@Override
+48		public void update() {
+49			super.update();
+50	
+51			time -= Game.elapsed;
+52			if (time >= 0) {
+53	
+54				float p = time / fadeTime;
+55	
+56				switch (state) {
+57					case FADE_IN:
+58						tint(color, p);
+59						alpha(1 - p);
+60						break;
+61					case STATIC:
+62						break;
+63					case FADE_OUT:
+64						alpha(p);
+65						break;
+66				}
+67	
+68			} else {
+69	
+70				switch (state) {
+71					case FADE_IN:
+72						time = showTime;
+73						state = State.STATIC;
+74						break;
+75					case STATIC:
+76						time = fadeTime;
+77						state = State.FADE_OUT;
+78						break;
+79					case FADE_OUT:
+80						killAndErase();
+81						break;
+82				}
+83	
+84			}
+85		}
+```
+Badges.displayBadge
+**displayBadge** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Badges.java:173
+**Signature:** `void (Badge badge)`
+
+```java
+173		private static void displayBadge(Badge badge) {
+174	
+175			if (badge == null) {
+176				return;
+177			}
+178	
+179			if (global.contains(badge)) {
+180			} else {
+181				global.add(badge);
+182				saveNeeded = true;
+183			}
+184		}
+```
+TitleScene.create
+**create** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:37
+**Signature:** `void ()`
+
+```java
+37		@Override
+38		public void create() {
+39	
+40			super.create();
+41			Badges.loadGlobal();
+42	
+43			uiCamera.visible = false;
+44	
+45			int w = Camera.main.width;
+46			int h = Camera.main.height;
+47	
+48			Archs archs = new Archs();
+49			archs.setSize(w, h);
+50			add(archs);
+51	
+52			Image title = BannerSprites.get(BannerSprites.Type.PIXEL_DUNGEON);
+53	
+54			float topRegion = Math.max(95f, h * 0.45f);
+55	
+56			title.x = (w - title.width()) / 2f;
+57			if (ShatteredPixelDungeon.landscape())
+58				title.y = (topRegion - title.height()) / 2f;
+59			else
+60				title.y = 16 + (topRegion - title.height() - 16) / 2f;
+61	
+62			align(title);
+63	
+64			Image signs = new Image(BannerSprites.get(BannerSprites.Type.PIXEL_DUNGEON_SIGNS)) {
+65				private float time = 0;
+66	
+67				@Override
+68				public void update() {
+69					super.update();
+70					am = Math.max(0f, (float)Math.sin( time += Game.elapsed ));
+71					if (time >= 1.5f*Math.PI) time = 0;
+72				}
+73	
+74				@Override
+75				public void draw() {
+76					GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+77					super.draw();
+78					GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+79				}
+80			};
+81			signs.x = title.x + (title.width() - signs.width()) / 2f;
+82			signs.y = title.y;
+83	
+84			//if (Badges.isUnlocked(Badges.Badge.SUPPORTER2)) {}
+85			add(title);
+86			add(signs);
+87			placeTorch(title.x + 22, title.y + 46);
+88			placeTorch(title.x + title.width - 22, title.y + 46);
+89	
+90	
+91			RenderedTextMultiline hint = renderMultiline("请先查看设定->帮助后再开始游戏！\n前面加星号的为推荐阅读项目。", 7);
+92			hint.hardlight(0xFFFF00);
+93			//if (!Badges.isUnlocked(Badges.Badge.SUPPORTER2)) add(hint);
+94	
+95			hint.setPos((topRegion - title.height()) / 2f, 16 + (topRegion - title.height() - 16) / 2f);
+96			align(hint);
+97	
+98			DashboardItem btnBadges = new DashboardItem(Messages.get(this, "badges"), 3) {
+99				@Override
+100				protected void onClick() {
+101					parent.add(new WndEasySettings());
+102				}
+103			};
+104			add(btnBadges);
+105	
+106			DashboardItem btnAbout = new DashboardItem(Messages.get(this, "about"), 1) {
+107				@Override
+108				protected void onClick() {
+109					ShatteredPixelDungeon.switchNoFade(AboutScene.class);
+110				}
+111			};
+112			add(btnAbout);
+113	
+114			DashboardItem btnPlay = new DashboardItem(Messages.get(this, "play"), 0) {
+115				@Override
+116				protected void onClick() {
+117					ShatteredPixelDungeon.switchNoFade(StartScene.class);
+118				}
+119			};
+120			//if (Badges.isUnlocked(Badges.Badge.SUPPORTER2))
+121			add(btnPlay);
+122	
+123			DashboardItem btnRankings = new DashboardItem(Messages.get(this, "rankings"), 2) {
+124				@Override
+125				protected void onClick() {
+126					ShatteredPixelDungeon.switchNoFade(RankingsScene.class);
+127				}
+128			};
+129			add(btnRankings);
+130	
+131			if (ShatteredPixelDungeon.landscape()) {
+132				btnRankings.setPos(w / 2 - btnRankings.width(), topRegion);
+133				btnBadges.setPos(w / 2, topRegion);
+134				btnPlay.setPos(btnRankings.left() - btnPlay.width(), topRegion);
+135				btnAbout.setPos(btnBadges.right(), topRegion);
+136			} else {
+137				btnPlay.setPos(w / 2 - btnPlay.width(), topRegion);
+138				btnRankings.setPos(w / 2, btnPlay.top());
+139				btnBadges.setPos(w / 2 - btnBadges.width(), btnPlay.top() + DashboardItem.SIZE);
+140				btnAbout.setPos(w / 2, btnBadges.top());
+141			}
+142	
+143			BitmapText source = new BitmapText("PD v 1.7.5", font1x);
+144			source.measure();
+145			source.hardlight(0x444444);
+146			source.x = w - source.width();
+147			source.y = h - source.height();
+148			add(source);
+149	
+150			TouchArea changes = new TouchArea(source.x, source.y, source.width, source.height) {
+151				@Override
+152				protected void onClick(Touchscreen.Touch touch) {
+153					ShatteredPixelDungeon.switchNoFade(ChangesScene.class);
+154				}
+155			};
+156			add(changes);
+157	
+158			BitmapText version = new BitmapText("v " + Game.version + "", font1x);
+159			version.measure();
+160			version.hardlight(0xCCCCCC);
+161			version.x = w - version.width();
+162			version.y = h - version.height() - source.height();
+163			add(version);
+164	
+165			TouchArea changes2 = new TouchArea(version.x, version.y, version.width, version.height) {
+166				@Override
+167				protected void onClick(Touchscreen.Touch touch) {
+168					ShatteredPixelDungeon.switchNoFade(ChangesScene.class);
+169				}
+170			};
+171			add(changes2);
+172	
+173			PrefsButton btnPrefs = new PrefsButton();
+174			btnPrefs.setPos(0, 0);
+175			add(btnPrefs);
+176	
+177			LanguageButton btnLang = new LanguageButton();
+178			btnLang.setPos(16, 1);
+179			add(btnLang);
+180	
+181			ExitButton btnExit = new ExitButton();
+182			btnExit.setPos(w - btnExit.width(), 0);
+183			add(btnExit);
+184	
+185			HelpButton btnHelp = new HelpButton();
+186			btnHelp.setPos(w / 4 - (btnHelp.width() / 2), (5 * h) / 6);
+187			if (Messages.lang() == Languages.CHINESE)
+188			add(btnHelp);
+189	
+190			DonateButton btnDonate = new DonateButton();
+191			btnDonate.setPos(w / 2 - (btnDonate.width() / 2), (5 * h) / 6);
+192			if (Messages.lang() == Languages.CHINESE)
+193			add(btnDonate);
+194	
+195			TroubleshootingButton btnTs = new TroubleshootingButton();
+196			btnTs.setPos((3 * w) / 4 - (btnTs.width() / 2), (5 * h) / 6);
+197			if (Messages.lang() == Languages.CHINESE)
+198			add(btnTs);
+199	
+200			fadeIn();
+201		}
+```
+CharSprite.showAlert
+**showAlert** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:369
+**Signature:** `void ()`
+
+```java
+369		public synchronized void showAlert() {
+370			if (emo instanceof EmoIcon.Alert) {
+371	
+372			} else {
+373				if (emo != null) {
+374					emo.killAndErase();
+375				}
+376				emo = new EmoIcon.Alert(this);
+377				emo.visible = visible;
+378			}
+379		}
+```
+RenderedText.measure
+**measure** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:107
+**Signature:** `void (RenderedText r)`
+
+```java
+107		private static synchronized void measure(RenderedText r) {
+108	
+109			if (r.text == null || r.text.equals("")) {
+110				r.text = "";
+111				r.width = r.height = 0;
+112				r.visible = false;
+113				return;
+114			} else {
+115				r.visible = true;
+116			}
+117	
+118			painter.setTextSize(r.size);
+119			painter.setAntiAlias(true);
+120	
+121			if (font != null) {
+122				painter.setTypeface(font);
+123			} else {
+124				painter.setTypeface(Typeface.DEFAULT);
+125			}
+126	
+127			//paint outer strokes
+128			painter.setARGB(0xff, 0, 0, 0);
+129			painter.setStyle(Paint.Style.STROKE);
+130			painter.setStrokeWidth(r.size / 5f);
+131	
+132			r.width = (painter.measureText(r.text) + (r.size / 5f));
+133			r.height = (-painter.ascent() + painter.descent() + (r.size / 5f));
+134		}
+```
+Game.onPause
+**onPause** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Game.java:127
+**Signature:** `void ()`
+
+```java
+127		@Override
+128		public void onPause() {
+129			super.onPause();
+130	
+131			if (scene != null) {
+132				scene.pause();
+133			}
+134	
+135			view.onPause();
+136			Script.reset();
+137	
+138			Music.INSTANCE.pause();
+139			Sample.INSTANCE.pause();
+140		}
+```
+Game.onResume
+**onResume** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Game.java:116
+**Signature:** `void ()`
+
+```java
+116		@Override
+117		public void onResume() {
+118			super.onResume();
+119	
+120			now = 0;
+121			view.onResume();
+122	
+123			Music.INSTANCE.resume();
+124			Sample.INSTANCE.resume();
+125		}
+```
+Speck.reset
+**reset** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Speck.java:70
+**Signature:** `void (int index, float x, float y, int type)`
+
+```java
+70		public void reset(int index, float x, float y, int type) {
+71			revive();
+72	
+73			this.type = type;
+74			switch (type) {
+75				case DISCOVER:
+76					frame(film.get(LIGHT));
+77					break;
+78				case EVOKE:
+79				case MASTERY:
+80				case KIT:
+81				case FORGE:
+82					frame(film.get(STAR));
+83					break;
+84				case RATTLE:
+85					frame(film.get(BONE));
+86					break;
+87				case JET:
+88				case TOXIC:
+89				case VENOM:
+90				case PARALYSIS:
+91				case STENCH:
+92				case CONFUSION:
+93				case DUST:
+94				case CORRUPT:
+95					frame(film.get(STEAM));
+96					break;
+97				default:
+98					frame(film.get(type));
+99			}
+100	
+101			this.x = x - origin.x;
+102			this.y = y - origin.y;
+103	
+104			resetColor();
+105			scale.set(1);
+106			speed.set(0);
+107			acc.set(0);
+108			angle = 0;
+109			angularSpeed = 0;
+110	
+111			switch (type) {
+112	
+113				case HEALING:
+114					speed.set(0, -20);
+115					lifespan = 1f;
+116					break;
+117	
+118				case STAR:
+119					speed.polar(Random.Float(2 * 3.1415926f), Random.Float(128));
+120					acc.set(0, 128);
+121					angle = Random.Float(360);
+122					angularSpeed = Random.Float(-360, +360);
+123					lifespan = 1f;
+124					break;
+125	
+126				case FORGE:
+127					speed.polar(Random.Float(-3.1415926f), Random.Float(64));
+128					acc.set(0, 128);
+129					angle = Random.Float(360);
+130					angularSpeed = Random.Float(-360, +360);
+131					lifespan = 0.51f;
+132					break;
+133	
+134				case EVOKE:
+135					speed.polar(Random.Float(-3.1415926f), 50);
+136					acc.set(0, 50);
+137					angle = Random.Float(360);
+138					angularSpeed = Random.Float(-180, +180);
+139					lifespan = 1f;
+140					break;
+141	
+142				case KIT:
+143					speed.polar(index * 3.1415926f / 5, 50);
+144					acc.set(-speed.x, -speed.y);
+145					angle = index * 36;
+146					angularSpeed = 360;
+147					lifespan = 1f;
+148					break;
+149	
+150				case MASTERY:
+151					speed.set(
+152							Random.Int(2) == 0 ? Random.Float(-128, -64) : Random
+153									.Float(+64, +128), 0);
+154					angularSpeed = speed.x < 0 ? -180 : +180;
+155					acc.set(-speed.x, 0);
+156					lifespan = 0.5f;
+157					break;
+158	
+159				case LIGHT:
+160					angle = Random.Float(360);
+161					angularSpeed = 90;
+162					lifespan = 1f;
+163					break;
+164	
+165				case DISCOVER:
+166					angle = Random.Float(360);
+167					angularSpeed = 90;
+168					lifespan = 0.5f;
+169					am = 0;
+170					break;
+171	
+172				case QUESTION:
+173					lifespan = 0.8f;
+174					break;
+175	
+176				case UP:
+177					speed.set(0, -20);
+178					lifespan = 1f;
+179					break;
+180	
+181				case SCREAM:
+182					lifespan = 0.9f;
+183					break;
+184	
+185				case BONE:
+186					lifespan = 0.2f;
+187					speed.polar(Random.Float(2 * 3.1415926f), 24 / lifespan);
+188					acc.set(0, 128);
+189					angle = Random.Float(360);
+190					angularSpeed = 360;
+191					break;
+192	
+193				case RATTLE:
+194					lifespan = 0.5f;
+195					speed.set(0, -200);
+196					acc.set(0, -2 * speed.y / lifespan);
+197					angle = Random.Float(360);
+198					angularSpeed = 360;
+199					break;
+200	
+201				case WOOL:
+202					lifespan = 0.5f;
+203					speed.set(0, -50);
+204					angle = Random.Float(360);
+205					angularSpeed = Random.Float(-360, +360);
+206					break;
+207	
+208				case ROCK:
+209					angle = Random.Float(360);
+210					angularSpeed = Random.Float(-360, +360);
+211					scale.set(Random.Float(1, 2));
+212					speed.set(0, 64);
+213					lifespan = 0.2f;
+214					y -= speed.y * lifespan;
+215					break;
+216	
+217				case NOTE:
+218					angularSpeed = Random.Float(-30, +30);
+219					speed.polar((angularSpeed - 90) * PointF.G2R, 30);
+220					lifespan = 1f;
+221					break;
+222	
+223				case CHANGE:
+224					angle = Random.Float(360);
+225					speed.polar((angle - 90) * PointF.G2R, Random.Float(4, 12));
+226					lifespan = 1.5f;
+227					break;
+228	
+229				case HEART:
+230					speed.set(Random.Int(-10, +10), -40);
+231					angularSpeed = Random.Float(-45, +45);
+232					lifespan = 1f;
+233					break;
+234	
+235				case BUBBLE:
+236					speed.set(0, -15);
+237					scale.set(Random.Float(0.8f, 1));
+238					lifespan = Random.Float(0.8f, 1.5f);
+239					break;
+240	
+241				case STEAM:
+242					speed.y = -Random.Float(20, 30);
+243					angularSpeed = Random.Float(+180);
+244					angle = Random.Float(360);
+245					lifespan = 1f;
+246					break;
+247	
+248				case JET:
+249					speed.y = +32;
+250					acc.y = -64;
+251					angularSpeed = Random.Float(180, 360);
+252					angle = Random.Float(360);
+253					lifespan = 0.5f;
+254					break;
+255	
+256				case TOXIC:
+257					hardlight(0x50FF60);
+258					angularSpeed = 30;
+259					angle = Random.Float(360);
+260					lifespan = Random.Float(1f, 3f);
+261					break;
+262	
+263				case VENOM:
+264					hardlight(0x8844FF);
+265					angularSpeed = 30;
+266					angle = Random.Float(360);
+267					lifespan = Random.Float(1f, 3f);
+268					break;
+269	
+270				case CORRUPT:
+271					hardlight(0xCCFFCC);
+272					angularSpeed = 30;
+273					angle = Random.Float(360);
+274					lifespan = Random.Float(1f, 3f);
+275					break;
+276	
+277				case PARALYSIS:
+278					hardlight(0xFFFF66);
+279					angularSpeed = -30;
+280					angle = Random.Float(360);
+281					lifespan = Random.Float(1f, 3f);
+282					break;
+283	
+284				case STENCH:
+285					hardlight(0x003300);
+286					angularSpeed = -30;
+287					angle = Random.Float(360);
+288					lifespan = Random.Float(1f, 3f);
+289					break;
+290	
+291				case CONFUSION:
+292					hardlight(Random.Int(0x1000000) | 0x000080);
+293					angularSpeed = Random.Float(-20, +20);
+294					angle = Random.Float(360);
+295					lifespan = Random.Float(1f, 3f);
+296					break;
+297	
+298				case DUST:
+299					hardlight(0xFFFF66);
+300					angle = Random.Float(360);
+301					speed.polar(Random.Float(2 * 3.1415926f), Random.Float(16, 48));
+302					lifespan = 0.5f;
+303					break;
+304	
+305				case COIN:
+306					speed.polar(-PointF.PI * Random.Float(0.3f, 0.7f),
+307							Random.Float(48, 96));
+308					acc.y = 256;
+309					lifespan = -speed.y / acc.y * 2;
+310					break;
+311			}
+312	
+313			left = lifespan;
+314		}
+```
+Speck.update
+**3 definitions named "Speck.update"**
+Returning 3 in full — pick the one you need (no Read required).
+
+**update** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Speck.java:316
+**Signature:** `void ()`
+
+```java
+316		@SuppressLint("FloatMath")
+317		@Override
+318		public void update() {
+319			super.update();
+320	
+321			left -= Game.elapsed;
+322			if (left <= 0) {
+323	
+324				kill();
+325	
+326			} else {
+327	
+328				float p = 1 - left / lifespan; // 0 -> 1
+329	
+330				switch (type) {
+331	
+332					case STAR:
+333					case FORGE:
+334						scale.set(1 - p);
+335						am = p < 0.2f ? p * 5f : (1 - p) * 1.25f;
+336						break;
+337	
+338					case KIT:
+339					case MASTERY:
+340						am = 1 - p * p;
+341						break;
+342	
+343					case EVOKE:
+344	
+345					case HEALING:
+346						am = p < 0.5f ? 1 : 2 - p * 2;
+347						break;
+348	
+349					case LIGHT:
+350						am = scale.set(p < 0.2f ? p * 5f : (1 - p) * 1.25f).x;
+351						break;
+352	
+353					case DISCOVER:
+354						am = 1 - p;
+355						scale.set((p < 0.5f ? p : 1 - p) * 2);
+356						break;
+357	
+358					case QUESTION:
+359						scale.set((float) (Math.sqrt(p < 0.5f ? p : 1 - p) * 3));
+360						break;
+361	
+362					case UP:
+363						scale.set((float) (Math.sqrt(p < 0.5f ? p : 1 - p) * 2));
+364						break;
+365	
+366					case SCREAM:
+367						am = (float) Math.sqrt((p < 0.5f ? p : 1 - p) * 2f);
+368						scale.set(p * 7);
+369						break;
+370	
+371					case BONE:
+372					case RATTLE:
+373						am = p < 0.9f ? 1 : (1 - p) * 10;
+374						break;
+375	
+376					case ROCK:
+377						am = p < 0.2f ? p * 5 : 1;
+378						break;
+379	
+380					case NOTE:
+381						am = 1 - p * p;
+382						break;
+383	
+384					case WOOL:
+385						scale.set(1 - p);
+386						break;
+387	
+388					case CHANGE:
+389						am = (float) Math.sqrt((p < 0.5f ? p : 1 - p) * 2);
+390						scale.y = (1 + p) * 0.5f;
+391						scale.x = scale.y * (float) Math.cos(left * 15);
+392						break;
+393	
+394					case HEART:
+395						scale.set(1 - p);
+396						am = 1 - p * p;
+397						break;
+398	
+399					case BUBBLE:
+400						am = p < 0.2f ? p * 5 : 1;
+401						break;
+402	
+403					case STEAM:
+404					case TOXIC:
+405					case PARALYSIS:
+406					case CONFUSION:
+407					case CORRUPT:
+408					case DUST:
+409						am = (float) Math.sqrt((p < 0.5f ? p : 1 - p) * 0.5f);
+410						scale.set(1 + p);
+411						break;
+412	
+413					case VENOM:
+414						hardlight( ColorMath.interpolate( 0x8844FF, 0x00FF00 , p ));
+415					case STENCH:
+416						am = (float) Math.sqrt((p < 0.5f ? p : 1 - p));
+417						scale.set(1 + p);
+418						break;
+419	
+420					case JET:
+421						am = (p < 0.5f ? p : 1 - p) * 2;
+422						scale.set(p * 1.5f);
+423						break;
+424	
+425					case COIN:
+426						scale.x = (float) Math.cos(left * 5);
+427						rm = gm = bm = (Math.abs(scale.x) + 1) * 0.5f;
+428						am = p < 0.9f ? 1 : (1 - p) * 10;
+429						break;
+430				}
+431			}
+432		}
+```
+
+---
+
+**update** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Degradation.java:94
+**Signature:** `void ()`
+
+```java
+94			@Override
+95			public void update() {
+96				super.update();
+97	
+98				am = 1 - Math.abs(left / lifespan - 0.5f) * 2;
+99				am *= am;
+100				size(am * SIZE);
+101			}
+```
+
+---
+
+**update** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Identification.java:69
+**Signature:** `void ()`
+
+```java
+69			@Override
+70			public void update() {
+71				super.update();
+72	
+73				am = 1 - Math.abs(left / lifespan - 0.5f) * 2;
+74				am *= am;
+75				size(am * SIZE);
+76			}
+```
+GrippingTrap.trigger
+**trigger** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java:14
+**Signature:** `void (int pos, Char c)`
+
+```java
+14		public static void trigger(int pos, Char c) {
+15	
+16			if (c != null) {
+17				int damage = Math.max(0,
+18						(Dungeon.depth + 3) - Random.IntRange(0, c.dr() / 2));
+19				Buff.affect(c, Bleeding.class).set(damage);
+20				Buff.prolong(c, Cripple.class, Cripple.DURATION);
+21				Wound.hit(c);
+22			} else {
+23				Wound.hit(pos);
+24			}
+25	
+26		}
+```
+TextureFilm.get
+**get** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/TextureFilm.java:79
+**Signature:** `RectF (Object id)`
+
+```java
+79		public RectF get(Object id) {
+80			return frames.get(id);
+81		}
+```
+Image.frame
+**4 definitions named "Image.frame"**
+Returning 4 in full — pick the one you need (no Read required).
+
+**frame** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Image.java:68
+**Signature:** `RectF ()`
+
+```java
+68		public RectF frame() {
+69			return new RectF(frame);
+70		}
+```
+
+---
+
+**frame** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Image.java:54
+**Signature:** `void (RectF frame)`
+
+```java
+54		public void frame(RectF frame) {
+55			this.frame = frame;
+56	
+57			width = frame.width() * texture.width;
+58			height = frame.height() * texture.height;
+59	
+60			updateFrame();
+61			updateVertices();
+62		}
+```
+
+---
+
+**frame** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Image.java:64
+**Signature:** `void (int left, int top, int width, int height)`
+
+```java
+64		public void frame(int left, int top, int width, int height) {
+65			frame(texture.uvRect(left, top, left + width, top + height));
+66		}
+```
+
+---
+
+**frame** (field)
+
+**Location:** app/src/main/java/com/watabou/noosa/Image.java:16
+**Signature:** `RectF frame`
+
+```java
+16		protected RectF frame;
+```

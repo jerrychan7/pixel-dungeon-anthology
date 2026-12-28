@@ -1,0 +1,120 @@
+**app/src/main/java/com/github/epd/sprout/ui/SpellButton.java** — 118 lines, 20 symbols · used by 1 file: app/src/main/java/com/watabou/noosa/ui/Button.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Chrome;
+6	import com.github.epd.sprout.scenes.PixelScene;
+7	import com.watabou.noosa.Image;
+8	import com.watabou.noosa.NinePatch;
+9	import com.watabou.noosa.RenderedText;
+10	import com.watabou.noosa.audio.Sample;
+11	import com.watabou.noosa.ui.Button;
+12	
+13	public class SpellButton extends Button {
+14	
+15		protected NinePatch bg;
+16		protected RenderedText text;
+17		protected Image icon1;
+18		protected Image icon2;
+19		protected Image icon3;
+20		protected Image icon4;
+21		protected Image icon5;
+22	
+23		public SpellButton(String label) {
+24			super();
+25	
+26			text.text(label);
+27		}
+28	
+29		@Override
+30		protected void createChildren() {
+31			super.createChildren();
+32	
+33			bg = Chrome.get(Chrome.Type.BUTTON);
+34			add(bg);
+35	
+36			text = PixelScene.renderText(9);
+37			add(text);
+38		}
+39	
+40		@Override
+41		protected void layout() {
+42	
+43			super.layout();
+44	
+45			bg.x = x;
+46			bg.y = y;
+47			bg.size(width, height);
+48	
+49			text.x = x + (int) (width - text.width()) / 2;
+50			text.y = y + (int) (height - text.baseLine()) / 2;
+51	
+52			if (icon1 != null) {
+53				icon1.x = x + text.x - icon1.width() - 2;
+54				icon1.y = y + (height - icon1.height()) / 2;
+55			}
+56			if (icon2 != null) {
+57				icon2.x = x + text.x - icon2.width() - 2;
+58				icon2.y = y + (height - icon2.height()) / 2;
+59			}
+60			if (icon3 != null) {
+61				icon3.x = x + text.x - icon3.width() - 2;
+62				icon3.y = y + (height - icon3.height()) / 2;
+63			}
+64			if (icon4 != null) {
+65				icon4.x = x + text.x - icon4.width() - 2;
+66				icon4.y = y + (height - icon4.height()) / 2;
+67			}
+68			if (icon5 != null) {
+69				icon5.x = x + text.x - icon5.width() - 2;
+70				icon5.y = y + (height - icon5.height()) / 2;
+71			}
+72		}
+73	
+74		@Override
+75		protected void onTouchDown() {
+76			bg.brightness(1.2f);
+77			Sample.INSTANCE.play(Assets.SND_CLICK);
+78		}
+79	
+80		@Override
+81		protected void onTouchUp() {
+82			bg.resetColor();
+83		}
+84	
+85		public void enable(boolean value) {
+86			active = value;
+87			text.alpha(value ? 1.0f : 0.3f);
+88		}
+89	
+90		public void text(String value) {
+91			text.text(value);
+92			layout();
+93		}
+94	
+95		public void textColor(int value) {
+96			text.hardlight(value);
+97		}
+98	
+99		public void icon(Image icon) {
+100			if (this.icon1 != null) {
+101				remove(this.icon1);
+102			}
+103			this.icon1 = icon;
+104			if (this.icon1 != null) {
+105				add(this.icon1);
+106				layout();
+107			}
+108		}
+109	
+110		public float reqWidth() {
+111			return text.width() + 4;
+112		}
+113	
+114		public float reqHeight() {
+115			return text.baseLine() + 4;
+116		}
+117	}
+118	

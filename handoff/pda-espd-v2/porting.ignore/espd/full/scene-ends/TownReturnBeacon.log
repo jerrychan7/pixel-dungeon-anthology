@@ -1,0 +1,167 @@
+**app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java** — 165 lines, 18 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Badges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Invisibility;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.items.artifacts.DriedRose;
+12	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.scenes.InterlevelScene;
+15	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.watabou.noosa.Game;
+18	import com.watabou.utils.Bundle;
+19	import com.watabou.utils.PathFinder;
+20	
+21	import java.util.ArrayList;
+22	
+23	public class TownReturnBeacon extends Item {
+24	
+25	
+26		private static final String TXT_INFO = Messages.get(ReturnBeacon.class, "desc");
+27	
+28		public static final float TIME_TO_USE = 1;
+29	
+30		//public static final String AC_SET = "SET";
+31		public static final String AC_RETURN = Messages.get(TownReturnBeacon.class, "ac_return");
+32		public static final String AC_RETURNTOWN = Messages.get(TownReturnBeacon.class, "ac_mine");
+33		public static final String FAIL = Messages.get(TownReturnBeacon.class, "fail");
+34	
+35		private int returnDepth = -1;
+36		private int returnPos;
+37	
+38		{
+39			name = Messages.get(this, "dol") + Messages.get(ReturnBeacon.class, "name");
+40			image = ItemSpriteSheet.BEACON;
+41	
+42			unique = true;
+43		}
+44	
+45		private static final String DEPTH = "depth";
+46		private static final String POS = "pos";
+47	
+48		@Override
+49		public void storeInBundle(Bundle bundle) {
+50			super.storeInBundle(bundle);
+51			bundle.put(DEPTH, returnDepth);
+52			if (returnDepth != -1) {
+53				bundle.put(POS, returnPos);
+54			}
+55		}
+56	
+57		@Override
+58		public void restoreFromBundle(Bundle bundle) {
+59			super.restoreFromBundle(bundle);
+60			returnDepth = bundle.getInt(DEPTH);
+61			returnPos = bundle.getInt(POS);
+62		}
+63	
+64	
+65		@Override
+66		public ArrayList<String> actions(Hero hero) {
+67			ArrayList<String> actions = super.actions(hero);
+68			if (Dungeon.depth == 55 && returnDepth > 55 && !Badges.checkOtilukeRescued()) {
+69				actions.add(AC_RETURN);
+70			}
+71			if (Dungeon.depth > 55) {
+72				actions.add(AC_RETURNTOWN);
+73			}
+74			return actions;
+75		}
+76	
+77		@Override
+78		public void execute(Hero hero, String action) {
+79	
+80			if (action == AC_RETURNTOWN) {
+81	
+82				if (Dungeon.bossLevel() || (Dungeon.level.locked && Dungeon.depth != 66) || hero.petfollow) {
+83					hero.spend(TIME_TO_USE);
+84					GLog.w(FAIL);
+85					return;
+86				}
+87	
+88			}
+89	
+90			if (action == AC_RETURNTOWN) {
+91	
+92				hero.spend(TIME_TO_USE);
+93	
+94				returnDepth = Dungeon.depth;
+95				returnPos = hero.pos;
+96	
+97				Buff buff = Dungeon.hero
+98						.buff(TimekeepersHourglass.timeFreeze.class);
+99				if (buff != null)
+100					buff.detach();
+101	
+102				Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+103				if (buffinv != null)
+104					buffinv.detach();
+105				Invisibility.dispel();
+106				Dungeon.hero.invisible = 0;
+107	
+108				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+109					if (mob instanceof DriedRose.GhostHero)
+110						mob.destroy();
+111	
+112				InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+113				InterlevelScene.returnDepth = 55;
+114				InterlevelScene.returnPos = 1925;
+115				Game.switchScene(InterlevelScene.class);
+116	
+117			} else if (action == AC_RETURN) {
+118	
+119				hero.spend(TIME_TO_USE);
+120	
+121				Buff buff = Dungeon.hero
+122						.buff(TimekeepersHourglass.timeFreeze.class);
+123				if (buff != null)
+124					buff.detach();
+125	
+126				Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+127				if (buffinv != null)
+128					buffinv.detach();
+129				Invisibility.dispel();
+130				Dungeon.hero.invisible = 0;
+131	
+132				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+133					if (mob instanceof DriedRose.GhostHero)
+134						mob.destroy();
+135	
+136				InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+137				InterlevelScene.returnDepth = returnDepth;
+138				InterlevelScene.returnPos = returnPos;
+139				Game.switchScene(InterlevelScene.class);
+140	
+141			} else {
+142	
+143				super.execute(hero, action);
+144	
+145			}
+146		}
+147	
+148	
+149		@Override
+150		public boolean isUpgradable() {
+151			return false;
+152		}
+153	
+154		@Override
+155		public boolean isIdentified() {
+156			return true;
+157		}
+158	
+159	
+160		@Override
+161		public String info() {
+162			return TXT_INFO;
+163		}
+164	}
+165	

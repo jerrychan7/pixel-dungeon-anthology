@@ -1,0 +1,46 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial en-US
+read only
+read ready field near 8 choices undefined chars 353
+goal health done 0
+write [
+  'answer_dialog',
+  'choose_item',
+  'choose_target',
+  'observe',
+  'open_bag',
+  'pick_item',
+  'tap_neighbor',
+  'use_item',
+  'wait_once'
+]
+old after regrant NotFoundError
+read ready field near 8 choices undefined chars 353
+goal wait-twice done 2
+read ready field near undefined choices undefined chars 80
+{
+  focus: true,
+  state: 'visible',
+  dialogs: [],
+  toolbar: [ 'pd-webmcp' ]
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(first.nearby?.length)
+
+    at walk (file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:24:107)
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:28:284 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.15.1

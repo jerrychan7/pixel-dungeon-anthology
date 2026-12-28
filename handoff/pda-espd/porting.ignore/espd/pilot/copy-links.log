@@ -1,0 +1,59 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : 2026年12月27日 2:58:03
+   Source : C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\pd.ignore\remixed-dungeon\
+     Dest : C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\remixed-dungeon\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /R:0 /W:0 
+
+------------------------------------------------------------------------------
+
+	    New File  		       0	C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\pd.ignore\remixed-dungeon\data\mods\Remixed
+2026/12/27 02:58:03 ERROR 1314 (0x00000522) Copying File C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\pd.ignore\remixed-dungeon\data\mods\Remixed
+A required privilege is not held by the client.
+
+
+2026/12/27 02:58:03 ERROR 1314 (0x00000522) Accessing Destination Directory C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\remixed-dungeon\mob-viewer\assets\
+A required privilege is not held by the client.
+
+
+	    New File  		       0	C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\pd.ignore\remixed-dungeon\mods\Remixed
+2026/12/27 02:58:03 ERROR 1314 (0x00000522) Copying File C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\pd.ignore\remixed-dungeon\mods\Remixed
+A required privilege is not held by the client.
+
+
+2026/12/27 02:58:03 ERROR 1314 (0x00000522) Accessing Destination Directory C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\remixed-dungeon\RemixedDungeon\src\main\assets\scripts\
+A required privilege is not held by the client.
+
+
+2026/12/27 02:58:03 ERROR 1314 (0x00000522) Accessing Destination Directory C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\remixed-dungeon\RemixedDungeonDesktop\src\desktop\assets\
+A required privilege is not held by the client.
+
+
+2026/12/27 02:58:03 ERROR 1314 (0x00000522) Accessing Destination Directory C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\remixed-dungeon\RemixedDungeonHeadless\src\headless\assets\
+A required privilege is not held by the client.
+
+
+2026/12/27 02:58:03 ERROR 1314 (0x00000522) Accessing Destination Directory C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\remixed-dungeon\RemixedDungeonHeadless\src\headless\d_assets\
+A required privilege is not held by the client.
+
+
+2026/12/27 02:58:03 ERROR 1314 (0x00000522) Accessing Destination Directory C:\Users\mao-sta\Documents\git\pda-espd\pd.ignore\remixed-dungeon\RemixedDungeonHeadless\src\headless\l10ns\
+A required privilege is not held by the client.
+
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :       545         6       539         0         0         0
+   Files :      4141         0      4139         0         2         0
+   Bytes :  234.21 m         0  234.21 m         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : 2026年12月27日 2:58:03
+

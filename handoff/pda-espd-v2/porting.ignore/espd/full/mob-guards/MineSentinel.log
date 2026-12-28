@@ -1,0 +1,259 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java** — 257 lines, 24 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Amok;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.actors.buffs.Charm;
+11	import com.github.epd.sprout.actors.buffs.Poison;
+12	import com.github.epd.sprout.actors.buffs.Sleep;
+13	import com.github.epd.sprout.actors.buffs.Terror;
+14	import com.github.epd.sprout.actors.buffs.Vertigo;
+15	import com.github.epd.sprout.actors.hero.Hero;
+16	import com.github.epd.sprout.effects.CellEmitter;
+17	import com.github.epd.sprout.effects.Speck;
+18	import com.github.epd.sprout.items.Generator;
+19	import com.github.epd.sprout.items.Item;
+20	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+21	import com.github.epd.sprout.items.weapon.Weapon;
+22	import com.github.epd.sprout.items.weapon.Weapon.Enchantment;
+23	import com.github.epd.sprout.items.weapon.enchantments.Death;
+24	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+25	import com.github.epd.sprout.items.weapon.melee.MeleeWeapon;
+26	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+27	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+28	import com.github.epd.sprout.levels.Level;
+29	import com.github.epd.sprout.messages.Messages;
+30	import com.github.epd.sprout.sprites.SentinelSprite;
+31	import com.watabou.utils.Bundle;
+32	import com.watabou.utils.PathFinder;
+33	import com.watabou.utils.Random;
+34	
+35	import java.util.ArrayList;
+36	import java.util.HashSet;
+37	
+38	public class MineSentinel extends Mob {
+39	
+40	
+41		{
+42			name = Messages.get(this, "name");
+43			spriteClass = SentinelSprite.class;
+44	
+45			EXP = 25;
+46			state = PASSIVE;
+47	
+48			properties.add(Property.EVIL);
+49		}
+50	
+51		private static final int REGENERATION = 100;
+52	
+53		private Weapon weapon;
+54	
+55		public MineSentinel() {
+56			super();
+57	
+58			do {
+59				weapon = (Weapon) Generator.random(Generator.Category.WEAPON);
+60			} while (!(weapon instanceof MeleeWeapon) || weapon.level < 0);
+61	
+62			weapon.identify();
+63			weapon.enchant(Enchantment.randomLow());
+64			weapon.upgrade(10);
+65	
+66	
+67			HP = HT = 500 + Dungeon.depth * 10;
+68			//HP = HT = 5;
+69			defenseSkill = 20 + adj(1);
+70			//defenseSkill = 2;
+71		}
+72	
+73		private static final String WEAPON = "weapon";
+74	
+75		@Override
+76		public void storeInBundle(Bundle bundle) {
+77			super.storeInBundle(bundle);
+78			bundle.put(WEAPON, weapon);
+79		}
+80	
+81		@Override
+82		public void restoreFromBundle(Bundle bundle) {
+83			super.restoreFromBundle(bundle);
+84			weapon = (Weapon) bundle.get(WEAPON);
+85		}
+86	
+87		@Override
+88		protected boolean act() {
+89	
+90			Hero hero = Dungeon.hero;
+91			ArrayList<Integer> spawnPoints = new ArrayList<Integer>();
+92	
+93	
+94			if (state == HUNTING) {
+95				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+96					int p = pos + PathFinder.NEIGHBOURS8[i];
+97					Char ch = Actor.findChar(p);
+98					if (ch != null && ch instanceof MineSentinel && Random.Int(20) < 1) {
+99						ch.damage(1, this);
+100						if (((Mob) ch).state == PASSIVE) {
+101							((Mob) ch).state = HUNTING;
+102						}
+103						break;
+104					}
+105				}
+106	
+107			}
+108	
+109			if (!heroNear() && Random.Float() < 0.50f && state == HUNTING) {
+110				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+111					int p = hero.pos + PathFinder.NEIGHBOURS8[i];
+112					if (Actor.findChar(p) == null
+113							&& (Level.passable[p] || Level.avoid[p])) {
+114						spawnPoints.add(p);
+115					}
+116				}
+117	
+118				if (spawnPoints.size() > 0) {
+119					int newPos;
+120					newPos = Random.element(spawnPoints);
+121					CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+122					pos = newPos;
+123					sprite.place(pos);
+124					sprite.visible = Dungeon.visible[pos];
+125				}
+126	
+127			} else {
+128	
+129				if (HP < (HT / 4) && Random.Float() < 0.50f && state != PASSIVE) {
+130					int newPos = -1;
+131					for (int i = 0; i < 20; i++) {
+132						newPos = Dungeon.level.randomRespawnCellMob();
+133						if (newPos != -1) {
+134							break;
+135						}
+136					}
+137					if (newPos != -1) {
+138						CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+139						pos = newPos;
+140						sprite.place(pos);
+141						sprite.visible = Dungeon.visible[pos];
+142						HP += REGENERATION;
+143					}
+144	
+145				}
+146			}
+147			return super.act();
+148		}
+149	
+150		protected boolean heroNear() {
+151			boolean check = false;
+152			for (int i : PathFinder.NEIGHBOURS9DIST2) {
+153				int cell = pos + i;
+154				if (Actor.findChar(cell) != null
+155						&& (Actor.findChar(cell) instanceof Hero)
+156						) {
+157					check = true;
+158				}
+159			}
+160			return check;
+161		}
+162	
+163		@Override
+164		public int damageRoll() {
+165			return Random.NormalIntRange(weapon.MIN * 2, weapon.MAX * 2);
+166		}
+167	
+168		@Override
+169		public int attackSkill(Char target) {
+170			return (int) ((30 + Dungeon.depth * 2) * weapon.ACU);
+171		}
+172	
+173		@Override
+174		protected float attackDelay() {
+175			return weapon.DLY;
+176		}
+177	
+178		@Override
+179		public int dr() {
+180			//return Dungeon.depth*3;
+181			return 3;
+182		}
+183	
+184		@Override
+185		public void damage(int dmg, Object src) {
+186	
+187			if (state == PASSIVE) {
+188				state = HUNTING;
+189			}
+190	
+191			if (!(src instanceof RelicMeleeWeapon || src instanceof JupitersWraith)) {
+192				int max = Math.round(dmg * .25f);
+193				dmg = Random.Int(1, max);
+194			}
+195	
+196			super.damage(dmg, src);
+197		}
+198	
+199	
+200		@Override
+201		public int attackProc(Char enemy, int damage) {
+202			weapon.proc(this, enemy, damage);
+203			return damage;
+204		}
+205	
+206		@Override
+207		public void beckon(int cell) {
+208			// Do nothing
+209		}
+210	
+211		@Override
+212		public void die(Object cause) {
+213			Item.autocollect(weapon, pos);
+214			super.die(cause);
+215		}
+216	
+217		@Override
+218		public boolean reset() {
+219			state = PASSIVE;
+220			return true;
+221		}
+222	
+223		@Override
+224		public String description() {
+225			return Messages.get(this, "desc", weapon.name());
+226		}
+227	
+228		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+229		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+230	
+231		static {
+232			RESISTANCES.add(ToxicGas.class);
+233			RESISTANCES.add(Poison.class);
+234			RESISTANCES.add(Death.class);
+235			IMMUNITIES.add(Leech.class);
+236			IMMUNITIES.add(Death.class);
+237			IMMUNITIES.add(Terror.class);
+238			IMMUNITIES.add(Amok.class);
+239			IMMUNITIES.add(Charm.class);
+240			IMMUNITIES.add(Sleep.class);
+241			IMMUNITIES.add(Burning.class);
+242			IMMUNITIES.add(ToxicGas.class);
+243			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+244			IMMUNITIES.add(Vertigo.class);
+245		}
+246	
+247		@Override
+248		public HashSet<Class<?>> resistances() {
+249			return RESISTANCES;
+250		}
+251	
+252		@Override
+253		public HashSet<Class<?>> immunities() {
+254			return IMMUNITIES;
+255		}
+256	}
+257	

@@ -1,0 +1,1677 @@
+[
+  {
+    "id": "assets",
+    "snapshot": "round-01/assets.md",
+    "sha256": "f29bf130ee10682c7abb1b07b51f3798d88fe81fc4d087a982dcf44c69b68693",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-partial.md",
+      "round-01/review.md"
+    ],
+    "digest": "a2f2c1622a04c0f0bbed190881c97f77f7dbf53c2d58fa853f783f78547cff29",
+    "first": "f29bf130ee10682c7abb1b07b51f3798d88fe81fc4d087a982dcf44c69b68693",
+    "hashes": {
+      "STATUS.md": "1361e24701f22727073927f70db073082b7ae3fff2d3fd95b5b2f9865a46bf0a",
+      "round-01/review-partial.md": "7d069f4e3db6fd92154ee6a7b1bb7a9b1c010b54762ea14790ae1c17666c5d7e",
+      "round-01/review.md": "3a5af2077ffa4075718f7ac445c234473a9343dc67628865ce9c77d4648cd699"
+    }
+  },
+  {
+    "id": "world",
+    "snapshot": "round-01/world.md",
+    "sha256": "0558ac85637c555c6a4217c1eb7053f752065e79303e88b9e1ae0d81d6f52f1b",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "0278b8ebc7ebb6d9f41d49a4b701a53fa3c5a26ad6e195948c5ef98219e43d95",
+    "first": "0558ac85637c555c6a4217c1eb7053f752065e79303e88b9e1ae0d81d6f52f1b",
+    "hashes": {
+      "STATUS.md": "9c4a8ad8e32728967414aa505e575b5fc47b8592ff5866f7a82c919e3a55281a",
+      "round-01/interim.md": "0a7cc1f0c3d1efc30b37d6e15c1c082744d6d20dd33861e619d75fc2e32bdd28"
+    }
+  },
+  {
+    "id": "scores",
+    "snapshot": "round-03/scores.md",
+    "sha256": "1bc5e91676cdbaba9e026256b4bac8410af7ef71a66a806a06a3c8195d518d0b",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md",
+      "round-02/interim.md",
+      "round-02/review.md"
+    ],
+    "digest": "7d27de01cf7823c4aa6aac01c294606e6d0f5af73135611c5a7caccd422bd547",
+    "first": "d0555c54b295cb22b7e852ccfd18ed186adc9595ff2d8aa8c97bfa3226285fb3",
+    "hashes": {
+      "STATUS.md": "c554c071ccd8d0705a2bd85c78fad53ae0365ae92600f49969a67ef41c6d72b1",
+      "round-01/interim.md": "af94749a3bcc715a648623343cbb8d7f17fb496f0fd5a3325f60f9addbbef704",
+      "round-01/review.md": "e32d98d197e36857af54e1a10d4fb4820c2d83f5da1d4ad23e1ba630dbc4a983",
+      "round-02/interim.md": "4de3e8129c12decd4988eeee0285b9f866a9381d335301416207c0a7fffee49f",
+      "round-02/review.md": "231d662f054500e3e736087771254436c984c29401976c1c8e525a9d6560d23e"
+    }
+  },
+  {
+    "id": "progress",
+    "snapshot": "round-01/progress.md",
+    "sha256": "8ed5976dde2016cbfe7c6f8d3ae894fc61e1f012b26bcffa928a670457c8b8b9",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-interim.md"
+    ],
+    "digest": "eac0dadc1e1531199da4892ff40835a1e2cb1d843b56db744d389d2b62096d7c",
+    "first": "8ed5976dde2016cbfe7c6f8d3ae894fc61e1f012b26bcffa928a670457c8b8b9",
+    "hashes": {
+      "STATUS.md": "d1c2f7c02e56a9f85276bcd44b3ed449a11025c53f1a782902d49ebf6956484b",
+      "round-01/review-interim.md": "43bdce21edb40598eb8a4116cf0fd00cdec8169e278a1bc0bde7158a90c35f65"
+    }
+  },
+  {
+    "id": "settings",
+    "snapshot": "round-01/settings.md",
+    "sha256": "bc6cc69395c31f5d1dded131275a8daf7bb6736350f6c50c1b288ac4e21e62f0",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "2a52e85af272aa6ea65365a3c363f7624e23a310e26e95f9a3a1c619e39ade52",
+    "first": "bc6cc69395c31f5d1dded131275a8daf7bb6736350f6c50c1b288ac4e21e62f0",
+    "hashes": {
+      "STATUS.md": "611237f5aaf91b065d1592d7f3960929b59ab3e9156c81820283502287a4346c",
+      "round-01/interim.md": "95a2eaf9f77552e51d7db9810fb8079968530e634bce8bda694019a1f3e11266",
+      "round-01/review.md": "65f57724a4efb47745191016ce74041ec407fb6cd8cb078ffb6633c1d9f8c02e"
+    }
+  },
+  {
+    "id": "terrain-view",
+    "snapshot": "round-02/terrain-view.md",
+    "sha256": "a5a973c60ccc71ccbf677bdf9e099aeca1c7579b7324ccbd5b3f3e9cc2fe8166",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.txt"
+    ],
+    "digest": "44f65894403705cdb12fe238b7cacd4a38263d1f2982defbac3774c1dba9f412",
+    "first": "83707ae28a17327193fe83cb0b6f84d770a7faacf76ad7909b6a294d2218e12d",
+    "hashes": {
+      "STATUS.md": "540c2af22f8743a23e5bb35ebdaa1810ed875605e7e47ee19eff47e71aeedaec",
+      "round-01/review.txt": "81e1794a59af0ca17aafc3858529ac34166362f383ae9692b918139aebaf2cbf"
+    }
+  },
+  {
+    "id": "character",
+    "snapshot": "round-01/character.md",
+    "sha256": "70b57008586a47b27823b5a8958302acf36a80fdcace7275a1caf87402862c5d",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "5204676de0766229cb827274b14f075001013c14e90849402415853e23d2515e",
+    "first": "70b57008586a47b27823b5a8958302acf36a80fdcace7275a1caf87402862c5d",
+    "hashes": {
+      "STATUS.md": "641a22d5c9dee6deb5d30dd5156ee729b97280399bb770f7d55f1cd46560ed19",
+      "round-01/interim.md": "6ef9b598cf193d6a91c924f9152de2a9f9591a2a86a2f7c4c1474af9d7d26c69"
+    }
+  },
+  {
+    "id": "hero",
+    "snapshot": "round-02/hero.md",
+    "sha256": "4388df1035935163102dd6c5c58a53b2e2f2b99b2d9c4af670f505225f982195",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.txt",
+      "round-01/review-extra.txt",
+      "round-01/review.txt"
+    ],
+    "digest": "571475283301b2df8283ee43b3e00aad98e620ccabbc93f008da5bbb264fb647",
+    "first": "ba8bd26d3d57cb8c15f1f273f444dcd2652126b1e2f7717516d2cf3bc5e42184",
+    "hashes": {
+      "STATUS.md": "0912e4f47bd8715c1ae9e0ee0724d650c9eb480ec638950f33e53fabe097cb2e",
+      "round-01/interim.txt": "9e618926525398bf7a83bc74ae70cbc783a68f863e05f88082f264d1e150a560",
+      "round-01/review-extra.txt": "16e5564baeefe426ab14a46383bfc4c3d458b83ea5d362315151c39d984b2d23",
+      "round-01/review.txt": "aada48012a94b1e6772841f4c1b9ce24b1e65df0f2c213b3199ff960f53616af"
+    }
+  },
+  {
+    "id": "hero-types",
+    "snapshot": "round-02/hero-types.md",
+    "sha256": "a9fc07fe0ccf452cbbc04b5e160ed51503e5469e508380dc4c0515ccc13bb6a2",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review-1.md",
+      "round-01/review-2.md"
+    ],
+    "digest": "9cb18bff61c10a7c5d717b9280605530d1f8a22a5d42e1a6b24403688c453d52",
+    "first": "f49f2c9c64300c6a66f7a1e856c3d073f0060835e5c667c8052954d333135055",
+    "hashes": {
+      "STATUS.md": "8bed1577b116b83c5ef418cfe1e20e242ca6c3826efc06b70e8e1cbba021f4e9",
+      "round-01/interim.md": "e60c00806ede75eadb601da9739dc56c3ff3b474245049709541bd7ad379c254",
+      "round-01/review-1.md": "3f8f6f998463242f02d27ff7eb62b25b7756d2a470a599ea0d5bcbd3404e5f23",
+      "round-01/review-2.md": "d4b23f17b9c81652e6a7338ad441a81a8d4227ecb3bfd1444e56bb8bfcc5cfda"
+    }
+  },
+  {
+    "id": "blob-gas",
+    "snapshot": "round-02/blob-gas.md",
+    "sha256": "73738470e6459ad292106baca801644bceaaf696638c7f33fd8d21eaa27cff28",
+    "docs": [
+      "STATUS.md",
+      "round-01/progress.md",
+      "round-01/review.md"
+    ],
+    "digest": "7d9ed255ea11d31b4c528e2e2e0045b05cabe0cd7f928e7ecdfe4add76bb78f1",
+    "first": "500820de8c65c06797914f84a515d8d8444a35bfd934c4e98f0dddfd9d8339e5",
+    "hashes": {
+      "STATUS.md": "9beefbf23cb4688e51a92822c3f6d14dcc6eaf8944d0f9700029e74986f66840",
+      "round-01/progress.md": "bdec1a9f43a7c91a0109b561f7525582d80ee94bbdc937e5825974243c9fcba4",
+      "round-01/review.md": "8de25f3bb7b17e9a558e40ff56393d9c62c510ea3f3dbb814d0d159cdd4d92d0"
+    }
+  },
+  {
+    "id": "wells",
+    "snapshot": "round-02/wells.md",
+    "sha256": "dcf7f88294e70202900565a6b86a300cf455a6039efaceece228584a9a511770",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-partial.md",
+      "round-01/review.md"
+    ],
+    "digest": "580b00dbb25cd905b72d8417c6efa4fda9cbc97c52f06ce6c9b84e7772babebd",
+    "first": "794ac7243b549622b37803ffacd9b9b6092a7c584c1a7ddbb84eb8416b9fc927",
+    "hashes": {
+      "STATUS.md": "baf7a98346a546cdd02d27bee6b590fc0398414245c5ac18b5c95d8b1f32e4e2",
+      "round-01/review-partial.md": "e163af51adf7d76111115af5744a0fd70b147a49f314f8505c72dbcffda50123",
+      "round-01/review.md": "94dc87ebae4fd9d59a46e09f5b373e6f5a2ce093c6b21c9f36f2d29e7e10f1b5"
+    }
+  },
+  {
+    "id": "buff-life",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e2e6bce619a6e161de7251850e4a4d30d2564d2033c88e35051488fa92b6f560",
+    "first": "",
+    "hashes": {
+      "STATUS.md": "22127000e9a4eb8d7c528e431121fbe42aaf4f0976d77ed6fd80941c2921e788"
+    }
+  },
+  {
+    "id": "buff-combat",
+    "snapshot": "round-02/buff-combat.md",
+    "sha256": "3f586d13fb522410be71f647827e34c8e5ad01c2b1e09c1e8181fc176ee3cbb3",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "8ef3a1475813a499a7004c89179270862b9f64cc04442429d543a48d5c3368bd",
+    "first": "077065fee9554d6ac4eec2d506e44626a22c6e7295d6409ea2d6123bc1c2832f",
+    "hashes": {
+      "STATUS.md": "7e29355895dfad9de0d35a6f48613cd6c3cacad1bc5bb95b66f31b5b7d10ba23",
+      "round-01/interim.md": "09567761af15b9550475670dca30b8085fb8b4b5359bf16efcf71c54182cd6a1",
+      "round-01/review.md": "d7da5f527f75d34e0943f5f4787c27410c97525c789c2d8534599cbc0ecb1100"
+    }
+  },
+  {
+    "id": "buff-status",
+    "snapshot": "round-01/buff-status.md",
+    "sha256": "40c8a1728864374dd1c5b42af692d8a4d7d373e471df9cdfc407c8b1690c06b5",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "2314d7ae05bc280c7d6335820a229e85e64f26f384232b1c0678dbddbd2ac302",
+    "first": "40c8a1728864374dd1c5b42af692d8a4d7d373e471df9cdfc407c8b1690c06b5",
+    "hashes": {
+      "STATUS.md": "d2b7e73cb9c48a0695b025288d91dcd0c892048e56bd4c0b314e6ee76a6af6af"
+    }
+  },
+  {
+    "id": "buff-mind",
+    "snapshot": "round-01/buff-mind.md",
+    "sha256": "3c49c0d0eb82c074df48cc1378d78bfd735e02ee00ce5ed18041836e87f94921",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a17a0d446ceeacfc527c15f27fd2f968eff2a9d8d4343da8a609bdfc4f0b55ec",
+    "first": "3c49c0d0eb82c074df48cc1378d78bfd735e02ee00ce5ed18041836e87f94921",
+    "hashes": {
+      "STATUS.md": "7f48722d160934cfad2059c4eddc146b9bbd2b8a28b4d72540beec4b3e583b51"
+    }
+  },
+  {
+    "id": "mob",
+    "snapshot": "round-02/mob.md",
+    "sha256": "144b56ec9cd7bba17a92746c6e9c9901ddf45114e777daac96ed5bb9907da2e7",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-final.md",
+      "round-01/review-part1.md",
+      "round-01/review-part2.md",
+      "round-01/review-part3.md"
+    ],
+    "digest": "6b4ed30fd0d17873056c033ea3bb9714589114891986d6907a04014f7343d7ff",
+    "first": "0426cfe7a7e75ec093f4e5be432581d010e7c060faba77d1c8662e481423a88e",
+    "hashes": {
+      "STATUS.md": "8bb7c01e748f9c26f5da0340aedc52fedeeb5d9e209481fb4ccc3ce8746331fd",
+      "round-01/review-final.md": "6cd4d220aa63eec28b9ea3f64cf304091cdd28777e1a69800a6919ad29744eb9",
+      "round-01/review-part1.md": "349a4d06c383ccc655b003eb7f388c4b4062dd9d2bac671dcdb690d37175065a",
+      "round-01/review-part2.md": "6c6c9709a8a7bf79165ed9f11788baeb6e00a370f4b7b84a6baf6950b7c26c05",
+      "round-01/review-part3.md": "a5f5c8c3518206188a34f7c3adc1f82d0ae04abfb05ad150a6eff6e1dde6ed35"
+    }
+  },
+  {
+    "id": "boss-yog",
+    "snapshot": "round-02/boss-yog.md",
+    "sha256": "b6c96c93156e83013290c1bbff1a7837e67f3be5a1a4227fa218c326128f8e3a",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "812a0eb1be870e7020ad12a5073c59d5a86b5c0b421657d30c25d302ec1f809e",
+    "first": "f69e32c717d36e6fe42f3a0f80d145ec3750bd351673f1e6a58d0c9bf6f11957",
+    "hashes": {
+      "STATUS.md": "0b29707066849ed78d8d1b9e407f868e3fff5ceb13bb64378d0224df2ee7801f",
+      "round-01/interim.md": "cbca7c9d0ba6aa5d76b5c8709febd7cda83b2ffb97a8e68c96d1d4671a90acdf",
+      "round-01/review.md": "8230b92283777daa01a320aba298bc650f4ffb9a4362e8f3281ed04bcd144214"
+    }
+  },
+  {
+    "id": "boss-zot",
+    "snapshot": "round-01/boss-zot.md",
+    "sha256": "8096b42199068f2bc60ded510683b085d0ce9e7f3f82124326790300ad00a120",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "a88f600f7a46a81ee0e5c894bfec97a5d30f99cfbc5c24931c118be1af56898c",
+    "first": "8096b42199068f2bc60ded510683b085d0ce9e7f3f82124326790300ad00a120",
+    "hashes": {
+      "STATUS.md": "bf94019696c3a08734186a99aa8e58dcfe33e8b619f83abfb929d839e181c7d9",
+      "round-01/interim.md": "84aa9bcceb736945ea349b96bf93c6545fec6e281ac708ac0698676081e069cf"
+    }
+  },
+  {
+    "id": "boss-king",
+    "snapshot": "round-02/boss-king.md",
+    "sha256": "1cc2b083fd47910890fa57f7afe8e75463ecfb9de4103b5de80d972677db3d44",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-progress.md",
+      "round-01/review.md"
+    ],
+    "digest": "0ce24271e85d3988619824e10a79d603b8ea3afd27e129a4755fe21b235d6d2a",
+    "first": "772f772f58b67b6521d1a3e83d39b97653d8ed0906033fd186522b9c1f0c015d",
+    "hashes": {
+      "STATUS.md": "bb591837c1bfe25a52bc5fb72f61f8f5e9560d962c226342c6dce5ab0aaf4a87",
+      "round-01/review-progress.md": "0a9d543958ee1c75f840957ff63762c628488f2f44b4747cbe4330b5b5d77741",
+      "round-01/review.md": "3af563a5037ef62f45b6bf9258a4a2dc0b944241a25f32a92413bf4a546ddf16"
+    }
+  },
+  {
+    "id": "boss-goo",
+    "snapshot": "round-02/boss-goo.md",
+    "sha256": "dd6399dcf6693821768380b1f61f73f62e141af848abd444513a31b2eb79ddb8",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "b6ecc34f67e92cb1c8e0aec6d2f28d22205f07ff9cdea18e722d974c00f2c70e",
+    "first": "d15c7efe097cdd9524fa976171d65043ac0d7cbb9ade491650c6cf95829f8e68",
+    "hashes": {
+      "STATUS.md": "84a11c302ca0f4d7dc74a2971c89c141c8166a13775eab55a9728ff72e0e6f86",
+      "round-01/interim.md": "c978837bdc8ed5e4ed22ed73564d56bf2a5edf6d378d73ced83224ff41c2e7a8",
+      "round-01/review.md": "e36bbc8a5f7ecb28edc507d57f560fa5b860bdc400fdaa849315421588b20b09"
+    }
+  },
+  {
+    "id": "boss-tengu",
+    "snapshot": "round-01/boss-tengu.md",
+    "sha256": "c7243b8d61632b2e56f5f048389e57ed2e4466bb0b3a2b4c2a0f52813c1e9d04",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-interim.md"
+    ],
+    "digest": "832a7089581060d3107df55d80707f105eec59f37ae5d09b675f99a2788407af",
+    "first": "c7243b8d61632b2e56f5f048389e57ed2e4466bb0b3a2b4c2a0f52813c1e9d04",
+    "hashes": {
+      "STATUS.md": "29dfc71362132b706ceaa6756722514dcfb05a409191eb8217682e93f71788b5",
+      "round-01/review-interim.md": "b8cd198c69dc06f639956ad8575283636bafe47e4bbfacdcc2126ef5983663bf"
+    }
+  },
+  {
+    "id": "mob-robots",
+    "snapshot": "round-02/mob-robots.md",
+    "sha256": "96c0809e0e15029bbafde7a483668af3eaa4953a943b1cfb5f1b6dc93c4f26fb",
+    "docs": [
+      "STATUS.md",
+      "round-01/progress.md",
+      "round-01/review.md"
+    ],
+    "digest": "9a67698ee846e91902edf6f74829cbd9cfc26e00ea8e9fb98d682607dec83515",
+    "first": "1295bf8847d7112f61f84882ba70db7d974371d557b546266e08785ecd90ddcd",
+    "hashes": {
+      "STATUS.md": "e83526fbcf2c94b2aff3520a4b890811e46c8c9b7cff9ee81357734d4b2f5ca0",
+      "round-01/progress.md": "bb787ea3c144e493751e89dfe3f7c838961b9ca70cc249839eb9445dbe6583b9",
+      "round-01/review.md": "8fdea0e35a0c8c3b953703928fb90a627abf9d76ea6b29e2ad72fa1499c59693"
+    }
+  },
+  {
+    "id": "mob-guards",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7ff76c7c3d0b73c79087ac70c1aad5f2adcf2adb6d2e4299f95ff0672e550f5f",
+    "first": "",
+    "hashes": {
+      "STATUS.md": "ac70f996d6cbbdb039d1498bc8143318d8f36182b708efebb6f7e68ef6b9c7cd"
+    }
+  },
+  {
+    "id": "mob-water",
+    "snapshot": "round-01/mob-water.md",
+    "sha256": "1769e04481ddba96e601695890f0c307d7e8412d5afa7be8791e30b0c759b3b7",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "db7299af88c23de33ee67dd46cf772ba8178088fd3b70dad4451bb3e13244615",
+    "first": "1769e04481ddba96e601695890f0c307d7e8412d5afa7be8791e30b0c759b3b7",
+    "hashes": {
+      "STATUS.md": "b77f504b20d839c125ddbd72148ea588b31c95b88f67ab9458f2b7dea1ad74fa"
+    }
+  },
+  {
+    "id": "mob-rats",
+    "snapshot": "round-01/mob-rats.md",
+    "sha256": "7e082e69b525d1cf1d0dc6f4ddd3a5628484c2d97cb264515c55f3c0e7be6666",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "4bea415a8b9735b9df9833754b830cb380fd8314bd59bfdd05ac45dfd451abfe",
+    "first": "7e082e69b525d1cf1d0dc6f4ddd3a5628484c2d97cb264515c55f3c0e7be6666",
+    "hashes": {
+      "STATUS.md": "93b72c5dd0a66d5657569f22f7e3e8f485ba9ae589766df8bd8abd7f77f5b439",
+      "round-01/interim.md": "c9df3b6fed7f52a378625703078776526221dad9d53a5e4cc957e1a443972fbd"
+    }
+  },
+  {
+    "id": "mob-humans",
+    "snapshot": "round-01/mob-humans.md",
+    "sha256": "195e98613022f4b40483ab26ce86206374e3567fffbd2cac16cd5834a8f1c710",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ff39fa71eeb1e0e3c509cc9670d6427812cb35cceb5775df576bd293243fccd1",
+    "first": "195e98613022f4b40483ab26ce86206374e3567fffbd2cac16cd5834a8f1c710",
+    "hashes": {
+      "STATUS.md": "8ec84225938f1c62d6e3b862b70065d8a8ea55721696c65f04dd6509b958c8a4"
+    }
+  },
+  {
+    "id": "mob-other",
+    "snapshot": "round-01/mob-other.md",
+    "sha256": "5c672042481a3a0952616798ee6558e56eac13fd2b2ac29b9e3ec9127d2950c5",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "42f5c36b204dbcfaf5c445301d230c02fb83edf4af7c246b496b4c86904787ec",
+    "first": "5c672042481a3a0952616798ee6558e56eac13fd2b2ac29b9e3ec9127d2950c5",
+    "hashes": {
+      "STATUS.md": "3c549cfe819fd309667d0921aaafefd21bff97b1905c8235899d0e02d59d0d26"
+    }
+  },
+  {
+    "id": "npc-ghost",
+    "snapshot": "round-01/npc-ghost.md",
+    "sha256": "accdd637b72a9ef5bfed9f9c7ecb6da6818152a498f519ed85c4c04efe900c5c",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "5f31721907d0bbeb47e01762470c9c847c62cd60c7b982669614b3e9ca2b0285",
+    "first": "accdd637b72a9ef5bfed9f9c7ecb6da6818152a498f519ed85c4c04efe900c5c",
+    "hashes": {
+      "STATUS.md": "1837cf750553133b3eba05d4d55267d73748448e0fd7fa00214cf19a7a4c92c5",
+      "round-01/interim.md": "8943540c860357f477a165e997bc68fc4e5f4010554822871c82dbf920c3cbd6",
+      "round-01/review.md": "bf47244c6e637b8bd8676c3c9bcbe67558616d105e3bdc865598ec3d14918f2e"
+    }
+  },
+  {
+    "id": "npc-trade",
+    "snapshot": "round-01/npc-trade.md",
+    "sha256": "8ec7964a9147224b2c3bdc8f2aef9ce5a8f1672c42fbdb6e864e88a33b89a5a5",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "5daab4b866d2025abeb11b0745387dd8ad34ee885417a5ebbc9b6a7fd744b787",
+    "first": "8ec7964a9147224b2c3bdc8f2aef9ce5a8f1672c42fbdb6e864e88a33b89a5a5",
+    "hashes": {
+      "STATUS.md": "95faaf0ece7ebb09d7aa27308ed6e1ef02dd3dec696505140ebda484ba61487a"
+    }
+  },
+  {
+    "id": "npc-craft",
+    "snapshot": "round-01/npc-craft.md",
+    "sha256": "d4b0925596a2c846d56473e731fb7d925333dfb36b25fa59c3c7bf2948282f76",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7ebf22755ae78a914ab5850b2f00d400ebf4f3451f528f43ad8ed77a6f299dcb",
+    "first": "d4b0925596a2c846d56473e731fb7d925333dfb36b25fa59c3c7bf2948282f76",
+    "hashes": {
+      "STATUS.md": "8c84984ee34ee3a96f75564e3a3edea36d053c11bf262ff408f175f24b217b74"
+    }
+  },
+  {
+    "id": "npc-sheep",
+    "snapshot": "round-01/npc-sheep.md",
+    "sha256": "d69e60aad307294b9c3044bdfe3e5ea734662ffecbee3cda1fab003a1028d472",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-progress.md"
+    ],
+    "digest": "c560210de126cfca84d66536532168facf54e99dccdb6fee3bce392fdb6dc15f",
+    "first": "d69e60aad307294b9c3044bdfe3e5ea734662ffecbee3cda1fab003a1028d472",
+    "hashes": {
+      "STATUS.md": "99177b8b3f8c945ac3da5fa0ab138a5c202f3dd75e63bbc89a9ca56826694efa",
+      "round-01/review-progress.md": "f7611f4c480ac977b5f488c03c5102245d3efbd17c5582edfa0edbd396e10c3f"
+    }
+  },
+  {
+    "id": "pet-dragons",
+    "snapshot": "round-02/pet-dragons.md",
+    "sha256": "6efc73563465e1925767f8ae9940494add368b8722693c29427961cb616b2ae7",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.txt",
+      "round-01/review.md"
+    ],
+    "digest": "25d4e2fe2636ef0d2a3ae720be521cf002143335666a91d7df83b792324c80b0",
+    "first": "d219cccf18f9a3103f65beb12deeb1aadb57aad311172cc2f8c6d368cb8ef967",
+    "hashes": {
+      "STATUS.md": "ea5f8a42cfdb447acbc25c9b3db0162507a48538857a7368631a1ff6627b4cf3",
+      "round-01/interim.txt": "78508a89794e887d816e1bf544f829220270d319142f155c7161e4f0914e3836",
+      "round-01/review.md": "50e6ee81f4c4856ce8e800bccb464d7984bde6604876e32273938df094e7be95"
+    }
+  },
+  {
+    "id": "pet-others",
+    "snapshot": "round-02/pet-others.md",
+    "sha256": "1256d755e06876a68705b0feca09e06d300f33def29cd94b6e5d8b430fd7d72b",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.md",
+      "round-01/supplement.md"
+    ],
+    "digest": "5b6c54a6269d2169fcd0b94f6a561ce672d32d305d3aa3d499b9264551350d9a",
+    "first": "935d06e452832e6019895b79f93e18fde4ca98b3a3b27b5045134d6de3462e55",
+    "hashes": {
+      "STATUS.md": "1a15157ce0cc65280048a8114028f47375adc64ae7dc08ab240ebb12f944f19a",
+      "round-01/review.md": "afc612dde253222e16bd0610a289ac4f983797dd745c966bb256231513e07075",
+      "round-01/supplement.md": "545a2052a9a442a7eba9840865ee8e37d26bfa2492b9f29316370388cbc3abb5"
+    }
+  },
+  {
+    "id": "fx-spells",
+    "snapshot": "round-01/fx-spells.md",
+    "sha256": "3fd97cdb0943a98c7e79209c53253974e511e783402b07ee0770b3c4a5ae2fc7",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b6884a169fc86f7c6812c678114c6069c40411025ef04a83f8d0a4ae16aadbe3",
+    "first": "3fd97cdb0943a98c7e79209c53253974e511e783402b07ee0770b3c4a5ae2fc7",
+    "hashes": {
+      "STATUS.md": "62123f5be28d19ed8d99e582463b280bdb0d8ed94116a0f9f747cf2edafbac47"
+    }
+  },
+  {
+    "id": "fx-environment",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "064dcc8a7f33a00126036203019907c64b5cb1c685b992fbdb3b1a34614e181b",
+    "first": "",
+    "hashes": {
+      "STATUS.md": "ac52a7c6287c0d3585f0cccd06f20e345cf3fbb725a4731bfb7e70fa4ee1493c"
+    }
+  },
+  {
+    "id": "fx-labels",
+    "snapshot": "round-01/fx-labels.md",
+    "sha256": "88063a0251fc8dcb930771703afec32aaba5c08f418ebd371aaeebef32666338",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/interim2.md",
+      "round-01/review.md"
+    ],
+    "digest": "4d521a17b3efedbd90f2680607e7633bce6c39a3e86133eb4bc2c4d7ff596e85",
+    "first": "88063a0251fc8dcb930771703afec32aaba5c08f418ebd371aaeebef32666338",
+    "hashes": {
+      "STATUS.md": "64b3abb87c9fc5b7896766b3278367ebd3254cd7de72afd7ba2e95129b549b5e",
+      "round-01/interim.md": "5ac7d1c20ab5e0a283a328c1346b72fa7cdbb9940a68428b424029e0a010f999",
+      "round-01/interim2.md": "a972e270ce316c2eba5e2dba85b63be04ba18d0e01549cbe6a23d841b52cf16f",
+      "round-01/review.md": "636e4c25a0ae2098ba7cdfed3a2a0ec19ddd7df42a49ecd93db9a204960e3dc2"
+    }
+  },
+  {
+    "id": "fx-particles",
+    "snapshot": "round-01/fx-particles.md",
+    "sha256": "38057354e1206a3bb3ff753eb188850b6905df71372b2237fb8171abd09e12a9",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "ce3d3e36b91703fc199116726d46fd8442f64820892b58a4aeee1a98bd943821",
+    "first": "38057354e1206a3bb3ff753eb188850b6905df71372b2237fb8171abd09e12a9",
+    "hashes": {
+      "STATUS.md": "60c9688afaeeca41b83d6f64761648395772f382ac5d7d6dedc8ca4d7060de8e",
+      "round-01/interim.md": "5213966719875812df654cb30fe66cbfd2e3c503db0aa3d0d08d4898eadb62ab"
+    }
+  },
+  {
+    "id": "item",
+    "snapshot": "round-01/item.md",
+    "sha256": "27f0d1eecf467ab729a7840d87ab6b3e9e7fee2a14d95ab6640f4bc0f38b5d34",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b3fc5f194395bb8d8f8f4d82e2d8f6825cc8a390de145a0816466a8959cf4628",
+    "first": "27f0d1eecf467ab729a7840d87ab6b3e9e7fee2a14d95ab6640f4bc0f38b5d34",
+    "hashes": {
+      "STATUS.md": "2ff07e7dcdd9f1829df409a1a2d60da221dd665fed8171c1fc3bf29ba1f64861"
+    }
+  },
+  {
+    "id": "equipment",
+    "snapshot": "round-01/equipment.md",
+    "sha256": "5ef5eb94f63c3d7efb45b31c8e7cdf3f7eba2d434d2a6c58d9da7d4dcd9ab942",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "b0fe7e752a933b640e77e14159c4cfb63bd3df4532d2fdce506a109d3de8cdf7",
+    "first": "5ef5eb94f63c3d7efb45b31c8e7cdf3f7eba2d434d2a6c58d9da7d4dcd9ab942",
+    "hashes": {
+      "STATUS.md": "2f333f7cb510e326cb7386eb5f64a690d39dafd786f216a264f408a66965969e",
+      "round-01/interim.md": "845d8d169e32bbf183f6d901c0a8eb8e0dd45eeb545591ec53416afd18d1ed51"
+    }
+  },
+  {
+    "id": "eggs",
+    "snapshot": "round-01/eggs.md",
+    "sha256": "78663d2bc1e805ac2b2a50d8be62e2894f1e9a8b98f87629be63882b3b5dae57",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "d137f32808a263b8bba5a17952362beeeed409cfbc03885619a69e49f11cf8fd",
+    "first": "78663d2bc1e805ac2b2a50d8be62e2894f1e9a8b98f87629be63882b3b5dae57",
+    "hashes": {
+      "STATUS.md": "854c24e36decb3f4d166ef66849151c6e639a2c02f9908246063309ed87ad4a4"
+    }
+  },
+  {
+    "id": "dew",
+    "snapshot": "round-01/dew.md",
+    "sha256": "c87c304d7b9b2d6ff87b5bd01bc5274433016ff8aa28d888b463821538b3f693",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e452b5e2f64555ceb166eff892502a59d13f2b98ac99c3c6e9db207fda0ad612",
+    "first": "c87c304d7b9b2d6ff87b5bd01bc5274433016ff8aa28d888b463821538b3f693",
+    "hashes": {
+      "STATUS.md": "59ed62bd225c3e7b3517962c726e13189163aefedc111ea4edd032d74c0281f7"
+    }
+  },
+  {
+    "id": "armor",
+    "snapshot": "round-01/armor.md",
+    "sha256": "c8dbc25428a54826463918c5dce980da5564b5934f4552d9c1e37a96f2974a63",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "f1e66fce89433c130df54a069744b4b6ae74fcecd87a0fb89c0ce46f40a9ecf2",
+    "first": "c8dbc25428a54826463918c5dce980da5564b5934f4552d9c1e37a96f2974a63",
+    "hashes": {
+      "STATUS.md": "1dbe69d21939fdc5b786eb7bcccce84cd8215068836b13ca48d864e21c2ad96a"
+    }
+  },
+  {
+    "id": "glyphs",
+    "snapshot": "round-02/glyphs.md",
+    "sha256": "2b09571965e19d507359c05643559c2bc864a8093b1dc45b558c059699c02acd",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.md"
+    ],
+    "digest": "f2cc95f0d0674670d7bad3639d6913a8eb1c6e783caa4ea4403d8bccd0237dc9",
+    "first": "e0f0c12579bb70e5c2085c3fbac469e694a15eba5e571c4f3a0856510628b1da",
+    "hashes": {
+      "STATUS.md": "3a0c9380c388a4a8804d2988257c8cb4469f0d1559fde6ad60d68c43b98e6502",
+      "round-01/review.md": "18f5dc2bd59b61e696e4aa4e4009072101a4101c0c584723218af90e6252b395"
+    }
+  },
+  {
+    "id": "bags",
+    "snapshot": "round-01/bags.md",
+    "sha256": "52cf99ad3c2942e11a523b9079f57c10474cc03b2920ae613382c84685649989",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7e933620d12e32bb9c5017a29c74dd6489636de9a52e30a847bc111945853679",
+    "first": "52cf99ad3c2942e11a523b9079f57c10474cc03b2920ae613382c84685649989",
+    "hashes": {
+      "STATUS.md": "39985622ea4a273dcb1d469731ba6c090cb5731a6b3381ab2a48ead385c9a7fb"
+    }
+  },
+  {
+    "id": "artifact-core",
+    "snapshot": "round-01/artifact-core.md",
+    "sha256": "f2a4006f1234e18d7534e2682fa7b30feb9c126c75fb6c8a465f2f8e13252b98",
+    "docs": [
+      "STATUS.md",
+      "round-01/preliminary.txt"
+    ],
+    "digest": "53e4435a933f619d165c2ff49a909a4d8a98835948d07e033b691a65e775798b",
+    "first": "f2a4006f1234e18d7534e2682fa7b30feb9c126c75fb6c8a465f2f8e13252b98",
+    "hashes": {
+      "STATUS.md": "67a88a8c5c8c087405b3cdb99293036be2f98be38f732f7b841ad86fb02847bf",
+      "round-01/preliminary.txt": "b586ee3ca4ce848e10b27659cbdfb8f204a7fc5934cacca13b35903eb2e9fef6"
+    }
+  },
+  {
+    "id": "artifact-time",
+    "snapshot": "round-01/artifact-time.md",
+    "sha256": "7e7f624e9968155a16f398c4405239f17926e6cf14936351440f74e96eba9b66",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-first.md",
+      "round-01/review-last.md",
+      "round-01/review-second.md"
+    ],
+    "digest": "ef46917dfecc6ffe98d86a21bce5dc12ddf7982d2aa865b47c51cf79a865fa70",
+    "first": "7e7f624e9968155a16f398c4405239f17926e6cf14936351440f74e96eba9b66",
+    "hashes": {
+      "STATUS.md": "b885440f8dfd7fe4013b72896f440108335c250a8ebe7056725a4c49339c8ccd",
+      "round-01/review-first.md": "53db0a69c9ff53bc0ba32fc0f6217bf07d8bc93610c2ac5ad2b93430b30fc67a",
+      "round-01/review-last.md": "fc139dcd0256f620c124d166662bad2cc4181631a1d5dfae51571124bcb38b7c",
+      "round-01/review-second.md": "37408524cdb826e807f69343b8a385d7611c36a0508552fef7e9c393c32b067f"
+    }
+  },
+  {
+    "id": "artifact-rose",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "661087ef831d9e4adb323ccbdb975ba2ecbb1b31cd7ae44434ea5e5b76ba9ef9",
+    "first": "",
+    "hashes": {
+      "STATUS.md": "4fd16f1f09653ad9b5bc07bd422f9ea7bf1663d9d38aa8445cd481efeaadcfe1"
+    }
+  },
+  {
+    "id": "bombs",
+    "snapshot": "round-01/bombs.md",
+    "sha256": "111451dfd72adff35cc52099666d23355fbb3920901a4d342a5323bcc80f64b1",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "539a108fb4a3c930d7503abef94eeb2ec47a098d92a56d889b07715202bfaa64",
+    "first": "111451dfd72adff35cc52099666d23355fbb3920901a4d342a5323bcc80f64b1",
+    "hashes": {
+      "STATUS.md": "e5a201b7f8f20de0805668f3ce37593357763a44682d919b544aee2dec0f16ce"
+    }
+  },
+  {
+    "id": "bomb-devices",
+    "snapshot": "round-01/bomb-devices.md",
+    "sha256": "1172b2c9c0f4619908295d0124a3480e02ccb878041eed4b8d5014ea2a5cfa45",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "fc63feb08b6048713279c149b8c04225207244ddfa47ee84bd6fa952503d7ac6",
+    "first": "1172b2c9c0f4619908295d0124a3480e02ccb878041eed4b8d5014ea2a5cfa45",
+    "hashes": {
+      "STATUS.md": "4efddf776f8416179cc7684cce7ac2f0af5644d56bbc60be27bf41ff081bf315"
+    }
+  },
+  {
+    "id": "consumables",
+    "snapshot": "round-01/consumables.md",
+    "sha256": "1465efe03acaabad7d81f6064eeb35cc2a3ed765f54dc9b54708689d8f949616",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b19d3c2a6f074006fe6b1d713ce479e63493c3e909ac9beeb28bcd1fc6b0cee1",
+    "first": "1465efe03acaabad7d81f6064eeb35cc2a3ed765f54dc9b54708689d8f949616",
+    "hashes": {
+      "STATUS.md": "caa3501fd7482fa3ce3518dd9bf111f53fc972da0315db358e8be41407699115"
+    }
+  },
+  {
+    "id": "upgrade",
+    "snapshot": "round-01/upgrade.md",
+    "sha256": "66310680c9baa4a5f3c5b78f233e4550155a809ab6bdce89f567e9a553f2aab1",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ef214b85becda58d57a6a564c51976f983bea1d587499c8b78a8c4116b24cfc2",
+    "first": "66310680c9baa4a5f3c5b78f233e4550155a809ab6bdce89f567e9a553f2aab1",
+    "hashes": {
+      "STATUS.md": "e37c25c0975805087fd1d442e18f8ec94846b7b9cd5d9301c619f44904001750"
+    }
+  },
+  {
+    "id": "food",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "c4bbfd3ae7b4bf3e379d71694b47207d09932977c92829f0faa66081b375e115",
+    "first": "",
+    "hashes": {
+      "STATUS.md": "1cdbd77e0ddc5a1d74ea375d6f93a8455b69a503864a88459e7d12a8c7831749"
+    }
+  },
+  {
+    "id": "help",
+    "snapshot": "round-01/help.md",
+    "sha256": "eaf51e8c25fcc690cbd9c293e41e955ce19b3b69fc3c1b8ddb21988fd1303b86",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "25dd260b62bac61129287076e89d1857a85444d2845de48810d93064eb040499",
+    "first": "eaf51e8c25fcc690cbd9c293e41e955ce19b3b69fc3c1b8ddb21988fd1303b86",
+    "hashes": {
+      "STATUS.md": "73870ecb86c48cf3a615405567d60d57a23da53b0f5f651e8e99a5cb330ed160",
+      "round-01/interim.md": "b256ddce9fadf4b4143cd9a1772e7329d657a65e5fe1134b5b3e06f3af40f6a9"
+    }
+  },
+  {
+    "id": "misc",
+    "snapshot": "round-01/misc.md",
+    "sha256": "ea337895048cb1d5c0b65ea9f2b00ed5ae2ec0931a27a0d60081c847460536a0",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "aab933d26c844b743d16e16ef879f23e6336816fcc73a76d40f4ff714ef66f91",
+    "first": "ea337895048cb1d5c0b65ea9f2b00ed5ae2ec0931a27a0d60081c847460536a0",
+    "hashes": {
+      "STATUS.md": "8f31c3ac4dd62e6789bc89ac0d0efcf13340dc531d4f55b4577393cc02005fc4"
+    }
+  },
+  {
+    "id": "potions",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "6122f4db5423e82a9b41b9df90caf6cfcfbe5dcc6f25d80b0d87005dd557b717",
+    "first": "",
+    "hashes": {
+      "STATUS.md": "dfa7450501a980e4baf3e8974e6fef6d18438f267c0e5b20bf63a64633631274"
+    }
+  },
+  {
+    "id": "quest",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ee910137d41b690f6e13129641d784391cc048a0cf99a0abc18baa0a19997129",
+    "first": "",
+    "hashes": {
+      "STATUS.md": "36332bda73c18f5fba7ab4b59e4047653f56860f61e83e07969d71e70baa4169"
+    }
+  },
+  {
+    "id": "rings",
+    "snapshot": "round-01/rings.md",
+    "sha256": "990f5919fedf5bbe1c9c7c8971b5a7864f1e713d5be4f7b9433f6ad8239b5de3",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "91b4e87d70c0b99e83dbc7207e5c700a0d924036d6e62b1291d4a14d4999d117",
+    "first": "990f5919fedf5bbe1c9c7c8971b5a7864f1e713d5be4f7b9433f6ad8239b5de3",
+    "hashes": {
+      "STATUS.md": "44b017c52e56f6df6ea3a0bb1dd320f1feadbfa1864c1c480f03ef50fbb96ca7"
+    }
+  },
+  {
+    "id": "scrolls",
+    "snapshot": "round-01/scrolls.md",
+    "sha256": "1a7884a6d4bb81a8581ed0dd50769eba104b70fe92199cf8a4f8f241a7253e10",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "6cc70c4d414f97771dc9ebed3eb267beb26bd656c008ddddc00f1fa9b2dd6af6",
+    "first": "1a7884a6d4bb81a8581ed0dd50769eba104b70fe92199cf8a4f8f241a7253e10",
+    "hashes": {
+      "STATUS.md": "30aff26b707370ff2868b5f5a8fb5a4a03dac2719c48e071eb0de675887d84c7"
+    }
+  },
+  {
+    "id": "teleport",
+    "snapshot": "round-01/teleport.md",
+    "sha256": "34e6c35f37d782407a2db12ca0524c90d75a456b26fd0660d5d5dfec6cc5e273",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "69f83ef94053917aa158d0a01e43531881dffc611679b4b6ae11dc98c89d3172",
+    "first": "34e6c35f37d782407a2db12ca0524c90d75a456b26fd0660d5d5dfec6cc5e273",
+    "hashes": {
+      "STATUS.md": "c14fd8be65e9fb1136ff9195a2e902e2379cc34433904b68cea32431c1499fcc"
+    }
+  },
+  {
+    "id": "wand",
+    "snapshot": "round-02/wand.md",
+    "sha256": "54a152ce676666ce48d32648eb6c173080797413b6cef6065daa2d07411e4495",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.md"
+    ],
+    "digest": "d935fc388c1dfadd9699dffdb319a358c416a3312faca032e0bd7da5d49b4300",
+    "first": "8e32bf3a2d4bb48fd75d917f54b00dbc3f08aaa4abf8af89aca5a87094e64fda",
+    "hashes": {
+      "STATUS.md": "4003eb76b4b9e37d1de3d93486ed52a058f94b76e1206141ef4855c84dda6c4e",
+      "round-01/review.md": "f158de26dedaaa8fcc83cbc80896cc98c6e4a4574ab6b3740b23ab33d39e9c96"
+    }
+  },
+  {
+    "id": "wand-types",
+    "snapshot": "round-01/wand-types.md",
+    "sha256": "d558cfcbaeead448001662983d51978b0254da7542427ba5c8ce0649ee928a69",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "586d2ea27322e0697cde3e950d37ae6868d9be07162c905bace9399e1044a8e2",
+    "first": "d558cfcbaeead448001662983d51978b0254da7542427ba5c8ce0649ee928a69",
+    "hashes": {
+      "STATUS.md": "31396b759b8e542e498657b8ca6e3b00135f87052674f13265f67b7968cdc965"
+    }
+  },
+  {
+    "id": "weapon",
+    "snapshot": "round-01/weapon.md",
+    "sha256": "57ee5877f93dcd0b2f469acad1ccea27ac597e79edc82f066b1d478790964adb",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "9e5bf5989dc68e8e54ec0bd2eb04b70647ae3a597920ba9ee39b26514b122388",
+    "first": "57ee5877f93dcd0b2f469acad1ccea27ac597e79edc82f066b1d478790964adb",
+    "hashes": {
+      "STATUS.md": "9dbf675e041570eaf71f0ea51c65a3ba1c19958bd386713049fbe892c89618d2",
+      "round-01/interim.md": "cd8307442e9c8ddc3c5edd06fcaa1ca0b9cc7e97cf81c5c9af926b86cafae4f0"
+    }
+  },
+  {
+    "id": "enchant",
+    "snapshot": "round-01/enchant.md",
+    "sha256": "eb9aa1e5aeb16a1a14b8a0f6867f2740028594bb57e7a5e8eb5401bff83021f2",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e2319dfca5a01574094132426dea2472e20b17be2ca7901201505fb221b501de",
+    "first": "eb9aa1e5aeb16a1a14b8a0f6867f2740028594bb57e7a5e8eb5401bff83021f2",
+    "hashes": {
+      "STATUS.md": "84036a074a4e3d70d17f8388b3093d4d46a9ca93a50885ec80d75d485d2c0220"
+    }
+  },
+  {
+    "id": "melee",
+    "snapshot": "round-01/melee.md",
+    "sha256": "70a88e8dcd0c8c0c34d01249c40759f7b92cad59459a2ed941080e455c18d87c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "fb183e6a354f10cdc31457f066e542de0c7d3bab04292e3832ff64d9f45acc92",
+    "first": "70a88e8dcd0c8c0c34d01249c40759f7b92cad59459a2ed941080e455c18d87c",
+    "hashes": {
+      "STATUS.md": "ff41ecdf18d5044d1363b8e759e7eebebc22f24d3789f452d50f00e09c318a56"
+    }
+  },
+  {
+    "id": "relic",
+    "snapshot": "round-01/relic.md",
+    "sha256": "fa2734711e649f500552dbb76b0f56c7eec48a9cfc090bd723ba190ae2916606",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a12ee31e88f2e4f60bcc18c2e6e534052f977ac9e9d705763d4c06e8cedd1481",
+    "first": "fa2734711e649f500552dbb76b0f56c7eec48a9cfc090bd723ba190ae2916606",
+    "hashes": {
+      "STATUS.md": "307494f575bfaf1393c5f5d5be3f44814bacc2e5cfacf0426784972fb4e62924"
+    }
+  },
+  {
+    "id": "missile",
+    "snapshot": "round-01/missile.md",
+    "sha256": "d2de9a78a57766b6a2025d2978e4d5e5e5e271e952a095351cda80edc4d6d8ad",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "bcb8c5d7565107426ada49942e7e30f2d84f4f3b9233fca6af6d80b12fd4f829",
+    "first": "d2de9a78a57766b6a2025d2978e4d5e5e5e271e952a095351cda80edc4d6d8ad",
+    "hashes": {
+      "STATUS.md": "23d20429c07324fec9046b710222437e253daf4f5943c199a81726b48ba2a33d"
+    }
+  },
+  {
+    "id": "terrain",
+    "snapshot": "round-01/terrain.md",
+    "sha256": "ae47ad5e8f88671e931b1542d55de9b89b0a839bc72c23685d8dc0dcf800ab3c",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "b29cbc13c1e516c74801bd2f88d8afa88ddf7fa7a6fd0eb30ad8c6ece6d8077e",
+    "first": "ae47ad5e8f88671e931b1542d55de9b89b0a839bc72c23685d8dc0dcf800ab3c",
+    "hashes": {
+      "STATUS.md": "f61daba4123b24dcf456a363edd51c59a3ff49a4b6c1866a5371f47c5fa33c1d",
+      "round-01/interim.md": "06eea9ea081a95e9f07d9f3590da47c54b4c3b00efdc8e5cdbf1c9f1a9569c93"
+    }
+  },
+  {
+    "id": "regular",
+    "snapshot": "round-01/regular.md",
+    "sha256": "f65decf4d116d54624b6776a779bd8117acbae1fc9c115a5321cb2c3c8c622cc",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "503b0c5294e235d02d27f5fc744b641ea93fb071bf0bbd903d6dbb2250cf5f93",
+    "first": "f65decf4d116d54624b6776a779bd8117acbae1fc9c115a5321cb2c3c8c622cc",
+    "hashes": {
+      "STATUS.md": "dcc67031ab8318f94c45a06e4559809792674c61444bc51f09313fd5257ca369"
+    }
+  },
+  {
+    "id": "level-boss",
+    "snapshot": "round-01/level-boss.md",
+    "sha256": "28f469ca999a838ea5ec98a63b7d713a4b6b4ee765b46b3eb00d8fe79498786b",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/interim2.md"
+    ],
+    "digest": "c458f0ec7e232b2999ab7912ae29192fbdbedcc87b9f47e320b766da541cf6d7",
+    "first": "28f469ca999a838ea5ec98a63b7d713a4b6b4ee765b46b3eb00d8fe79498786b",
+    "hashes": {
+      "STATUS.md": "8682f893336e99766ec7c5bd2d1257268c8510434200ae5aa8d2232e8afe5685",
+      "round-01/interim.md": "658c6069b1a222f2eca26bd639911b3423d805d01525df71d1f93745e70c0e4e",
+      "round-01/interim2.md": "cfb28d01187a939fcdba77bcd00ef40cd0ad310c515ec9a37877ba2529d38e1e"
+    }
+  },
+  {
+    "id": "level-mine",
+    "snapshot": "round-01/level-mine.md",
+    "sha256": "d3e44f2dddb6ff5f723e60005393210397d0ad5f45c0615fd0d73fecfafd7a80",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "47c0324cc8c3898a04eb60d715c35f581d9f4a53ccdca6be1d9f82fcd8722c35",
+    "first": "d3e44f2dddb6ff5f723e60005393210397d0ad5f45c0615fd0d73fecfafd7a80",
+    "hashes": {
+      "STATUS.md": "f60fd931bc81b7190e901b5c9841122ba1f8252268093e92c72681f1adb2560f"
+    }
+  },
+  {
+    "id": "level-town",
+    "snapshot": "round-01/level-town.md",
+    "sha256": "dabb508a5841cbb7095de9e3a8a299d4c95288da2e31c7bb8516a651a83d4fc1",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "e9e5a6278482aa2939daa9e2ddb550ffa9d8e9010064d64ef685db568a482db0",
+    "first": "dabb508a5841cbb7095de9e3a8a299d4c95288da2e31c7bb8516a651a83d4fc1",
+    "hashes": {
+      "STATUS.md": "689f95f198cdec23c6cffc6a8b25b6331c0b6018c87cb0d2ef6f6bf2d0063f10",
+      "round-01/interim.md": "af322c689e1ac4eb25400c23c492cf998b1bc2d8d36165e5c67655eb5413a287"
+    }
+  },
+  {
+    "id": "sokoban",
+    "snapshot": "round-01/sokoban.md",
+    "sha256": "c0c4b9b637ec935868db9fded766c9b7ccb69b52d19b826db551af4bc9e1ec55",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "8ae3ed354e1c46d3b957b83f97da268f35758555dfcd785cb5ae4866104fdc06",
+    "first": "c0c4b9b637ec935868db9fded766c9b7ccb69b52d19b826db551af4bc9e1ec55",
+    "hashes": {
+      "STATUS.md": "cd26eab44c70fc5c8c9dc45ac6974f0cff105e78723f16a350cb2bdd2e124bf3"
+    }
+  },
+  {
+    "id": "sokoban-end",
+    "snapshot": "round-01/sokoban-end.md",
+    "sha256": "acdefd010017304bb9977d416b049260c73c594beae1f304a6fcb98b6165a89f",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a1258681a4144e3cfdf8eae982c6023e3ab69abfcc04bc39dcba50798585306b",
+    "first": "acdefd010017304bb9977d416b049260c73c594beae1f304a6fcb98b6165a89f",
+    "hashes": {
+      "STATUS.md": "e7b3866815771e8acf4cde41a0403bc09bcbec1ccc55f72666d206c996d2a6f6"
+    }
+  },
+  {
+    "id": "level-extra",
+    "snapshot": "round-01/level-extra.md",
+    "sha256": "b549f8e7270e2a6155847b9a90e704205c6a97a19d7c72ceb2ef9805ca9a7f39",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "37c0829f5f0d990b8b18ef910ef1013061bb74e0f16d95172e27ab708b2cff8c",
+    "first": "b549f8e7270e2a6155847b9a90e704205c6a97a19d7c72ceb2ef9805ca9a7f39",
+    "hashes": {
+      "STATUS.md": "4fc90800fcb21fcff4b11e1b8037a1b1ac0e7f5d62e83a8c3a8f99f86c67665a"
+    }
+  },
+  {
+    "id": "builders",
+    "snapshot": "round-01/builders.md",
+    "sha256": "bbd7b295c97e055be06498a3ebba9a8261fb231b17316b218feb1cb447d267d8",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "77282afad9a976b918ededb990c85211079e4c0a73acafffd2f23df2f8f63dc9",
+    "first": "bbd7b295c97e055be06498a3ebba9a8261fb231b17316b218feb1cb447d267d8",
+    "hashes": {
+      "STATUS.md": "c414d9eab1341a4547908a1c0411bcb53e5e4a2dbab7569b584c1d34c6f80247"
+    }
+  },
+  {
+    "id": "features",
+    "snapshot": "round-01/features.md",
+    "sha256": "25f643212ada2414029e5791dec2026826f1ce96ae851420292085cccfb31e46",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "da026b238ea99ad01cb5155da3b68fada419a7906a12e53eaed26f29d2d17694",
+    "first": "25f643212ada2414029e5791dec2026826f1ce96ae851420292085cccfb31e46",
+    "hashes": {
+      "STATUS.md": "97e6e23e032169422c92f0b856f2220c5a0dce54cae44d9f9aa579a02b08066f"
+    }
+  },
+  {
+    "id": "rooms",
+    "snapshot": "round-01/rooms.md",
+    "sha256": "4100aa259f2d5c9f71d15a11c2de8ae67c257c0edc8bba59ba504cfb4b808a89",
+    "docs": [
+      "STATUS.md",
+      "round-01/progress.md"
+    ],
+    "digest": "05fe55b1fc1f4554605939b8afc3f91a167ff379dacba8402a2eeb470f6d241a",
+    "first": "4100aa259f2d5c9f71d15a11c2de8ae67c257c0edc8bba59ba504cfb4b808a89",
+    "hashes": {
+      "STATUS.md": "87d8a893c263b788baa10074086280b4ac0021aa8b2c02597eced2376ee758a4",
+      "round-01/progress.md": "89d76b3f1d4aa14d9c50c832ddb300dedce6c490ca9dd26685280683f708be07"
+    }
+  },
+  {
+    "id": "room-special",
+    "snapshot": "round-01/room-special.md",
+    "sha256": "4c536aca49a2238cebcde910671d2e2d081118c47f40d138fffd081c4859aa79",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "3f7884f6eac0a030830434e4bdf55b93a15148f7a6efd18473cf9769b5fedcd9",
+    "first": "4c536aca49a2238cebcde910671d2e2d081118c47f40d138fffd081c4859aa79",
+    "hashes": {
+      "STATUS.md": "363afeb16800ecebbd11241ea174ea1b783f93199fc2f65733eea9fd3ab42547"
+    }
+  },
+  {
+    "id": "room-standard",
+    "snapshot": "round-01/room-standard.md",
+    "sha256": "76956a962332981f3f0e5f157ea1da9c5539db383f0eef8e8c8dde581f0f9d90",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "3b6804ad846cebe1a2590e60905a7b6bbbcbaf0f783b3046ab2188992fbdc19a",
+    "first": "76956a962332981f3f0e5f157ea1da9c5539db383f0eef8e8c8dde581f0f9d90",
+    "hashes": {
+      "STATUS.md": "24b11d8022a48405b376776dfb39aefbfc94b5cd4ddee5a0ab1bb59b2d1ad8c2"
+    }
+  },
+  {
+    "id": "mechanics",
+    "snapshot": "round-02/mechanics.md",
+    "sha256": "84fcedb96d548c2a383c022d9593c35838def4c58d2ab046713f7cc04d4295f6",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "897b5b5361146746f3d4163aac28784f4de1ced90e5b60d816d67de4ce7392b4",
+    "first": "24ebf049241a9e0dfdbf6159ed1927f5b71c20246048136bf5f10c209ba613a6",
+    "hashes": {
+      "STATUS.md": "38bd7359ffc4624b879f23b3cc4c8b44523bf745e1c8b8551181b9cc0bf1cebf",
+      "round-01/interim.md": "1a903d0391964c7d763b70ae7f7ec221882ee32cb98d81d71eeb64f405318cda",
+      "round-01/review.md": "1009124931fcd11d30852000d45ac89b05bae4ce74ffd46a595c129b42986d59"
+    }
+  },
+  {
+    "id": "messages",
+    "snapshot": "round-01/messages.md",
+    "sha256": "953df59c500675644102e726c9737aa647f22412c4a596c887a23c9351921b67",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "76690e202de5328568063317e97fd65957f5f4db2ce4c3541bb449f131237f85",
+    "first": "953df59c500675644102e726c9737aa647f22412c4a596c887a23c9351921b67",
+    "hashes": {
+      "STATUS.md": "c2388a338a0bdcdb2475b441035540169975fd5323e7a40684a935f5d3c05368",
+      "round-01/interim.md": "c7145a93b614124057b8bd7e2cf0d250ee081865bb710a3aa4c96d59bf68ab7a"
+    }
+  },
+  {
+    "id": "plants",
+    "snapshot": "round-01/plants.md",
+    "sha256": "189a1ac223000f1d6ec1e089aa16c840ae19f90bc96e335b68212e26f376d6c2",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "45100da37f4ad0d0b13bdfa8f6bece137fce7e7f1a7c9a1eafe0dbd774aaa3a2",
+    "first": "189a1ac223000f1d6ec1e089aa16c840ae19f90bc96e335b68212e26f376d6c2",
+    "hashes": {
+      "STATUS.md": "e2ce4e2a8373d32adf948dbfc70cf58996ef045d7f936649995d42e8993b559b"
+    }
+  },
+  {
+    "id": "scene-game",
+    "snapshot": "round-02/scene-game.md",
+    "sha256": "4a6eae6223606852f1e86f8b439bd19ef92bf0f970f2541da64c5a5ed1d639b9",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-part.md",
+      "round-01/review-supplement.md",
+      "round-01/review.md"
+    ],
+    "digest": "4f5453b41a9b8658b02c7fd0bf06a99b703b3d49882f9a891e38efc43f216f55",
+    "first": "4074351604fd685862fe349230a55d7c8ca5f042f3464e1e35a186d3dd53ea77",
+    "hashes": {
+      "STATUS.md": "a391967c3d5be94340dabe954af3ec467a43662791daf609a1aa8bc4e9e67f84",
+      "round-01/review-part.md": "8ecff42e563fb66ffe8d512bf10a108d89a1a9742c3cfe3b5f74f0d9ca31eecd",
+      "round-01/review-supplement.md": "477cc65ef2f0abe6c4272916b643fab3124b3316f191163b92f3b1764f22b7ca",
+      "round-01/review.md": "3b8016234abf2427b2aff79ac591d699d7cc0db0b1366e90d9d70fdade15db7d"
+    }
+  },
+  {
+    "id": "scene-change",
+    "snapshot": "round-02/scene-change.md",
+    "sha256": "f1420a25ce552f07501b496f69563ce5f35124a9c5e3e23c20d315f221f0b97c",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.md"
+    ],
+    "digest": "e99ee319c7575c86753c1433eb3104c0d8f18cc6c1e76553c32383cdade0b7ae",
+    "first": "c0741899fba5972e0a1c133b215cff66f95fa630b50403059f25d36f9bd96406",
+    "hashes": {
+      "STATUS.md": "915f5b689f253038e6a2c17d75ed269cb0fc00883e32fd960639e9a967cce4d6",
+      "round-01/review.md": "f7f730adffb78b0b79d6b7b805679e99d9e4583ae41abc18855bbbe82c4fb6b5"
+    }
+  },
+  {
+    "id": "scene-start",
+    "snapshot": "round-01/scene-start.md",
+    "sha256": "94f21aa650167011fccb64fee2084b71f202425d400e5e450eab33ac7d9f7474",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "9f1598bd92f8688d0aff24d81fe603cc0015552dd37fce39bf44cc81b7223e26",
+    "first": "94f21aa650167011fccb64fee2084b71f202425d400e5e450eab33ac7d9f7474",
+    "hashes": {
+      "STATUS.md": "05ddb50f8d5bbebf3918c52815294445b24d036d968100cd77887b39554683a8"
+    }
+  },
+  {
+    "id": "scene-ends",
+    "snapshot": "round-01/scene-ends.md",
+    "sha256": "5737467bdd013ece267b1cf6106f6b6bf84e8b8988f74009190fe47e58fc785a",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/interim2.md"
+    ],
+    "digest": "2729c88476db76463d7af19d20c619fedf3c87a00093ec5460a015236674d219",
+    "first": "5737467bdd013ece267b1cf6106f6b6bf84e8b8988f74009190fe47e58fc785a",
+    "hashes": {
+      "STATUS.md": "33e1018cb77e981bbb9d738ef05a89a1030f31ad3bd0314f4b39b0dc0e101884",
+      "round-01/interim.md": "8d6b63f99966fa7ea27af8714e74d8a33481d959861c981dbee396e2863f8da3",
+      "round-01/interim2.md": "f322b9808f5eb4a0c40042c88ec0b090e331d9f9d2763222a416054b919a3aea"
+    }
+  },
+  {
+    "id": "sprite-char",
+    "snapshot": "round-02/sprite-char.md",
+    "sha256": "b453d1dc2aed5891dd701306ed2688e5e666d90c172fbe5c74818fe4d645f101",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.txt",
+      "round-01/review.txt",
+      "round-02/interim.txt"
+    ],
+    "digest": "3e6f89fa5d0152ab155c6d9ededb5aa73bb32acd3746f097cebf06df3c009587",
+    "first": "2fb1116fd1a8fe60f2067dd2d45a8b5a4a63f0182df612799f45f0868e4fd0a3",
+    "hashes": {
+      "STATUS.md": "9f13f02f5f1bbcb5bdac10ca2a5252841b05051a13995398af236348717c7429",
+      "round-01/interim.txt": "a444c45f081db0c566b6a452da48244b0476568688a9471f3fa3d290dbc70483",
+      "round-01/review.txt": "e3da59dc1413edc7815c6d05b4e36d2e9e3c0341c66bc481d4e341eae3c61cf4",
+      "round-02/interim.txt": "703e42347fed9be9f5eb5c4f6b0751c57d46f53ea17b1a368de1e24f8927eeff"
+    }
+  },
+  {
+    "id": "sprite-items",
+    "snapshot": "round-01/sprite-items.md",
+    "sha256": "f44af27b9fa1d236d5263fe47ba9ddcd61418319b43f689d335b35388da2c729",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "7b4cfd111bc894141794bcb5a2c5032385200ed50163dc4b8dc1193eb7112359",
+    "first": "f44af27b9fa1d236d5263fe47ba9ddcd61418319b43f689d335b35388da2c729",
+    "hashes": {
+      "STATUS.md": "1b202917cb25d28379500147f338d311f14f92b084e435c2d43dde2632f7fcda",
+      "round-01/interim.md": "df0a70c8278c344356a1ec5b16e17475b757dc812c9f11e537c63cf7bff5ceed",
+      "round-01/review.md": "96924ff9a673047191f2de8d0e0362ee8ceb590909bd36739ddd2bb545aea7cb"
+    }
+  },
+  {
+    "id": "ui-status",
+    "snapshot": "round-02/ui-status.md",
+    "sha256": "9005a9bd32318b3c346cacf610c9007860d6eea387dc457895e8d5ec7c494873",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "02356757f1dbf1d50f12dac95d39f687813298003078babad675aef33390000c",
+    "first": "920ff775389437e4e8ccf58a679056714eb52b3e93242a9beaeb2bbc28a31664",
+    "hashes": {
+      "STATUS.md": "fc92db1749dffaf025bf633026e0eeb0df9d18586c35d0f05f4bfcd7f79e4ff0",
+      "round-01/interim.md": "99d128752d1184256d244a16e4faa2746c8a25c318d9e86d55216ea63e02a728",
+      "round-01/review.md": "ecf24f93073ec7025d4e67c3684292682445104cafa723e83ee7f6a5eaf131c8"
+    }
+  },
+  {
+    "id": "ui-actions",
+    "snapshot": "round-01/ui-actions.md",
+    "sha256": "f11c9476d368d8bb33e4d0604eebc1f2f7968a1d5e85912bc4ba3ebe8d1c2c74",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "055e765e55c2cf0e04dfdb3fea56bea0984f0a97a76301027b684007e05c796d",
+    "first": "f11c9476d368d8bb33e4d0604eebc1f2f7968a1d5e85912bc4ba3ebe8d1c2c74",
+    "hashes": {
+      "STATUS.md": "5b2b041c95999cd7cace3955911166a6c8d1f2f0041e39c38544962e6e08329b"
+    }
+  },
+  {
+    "id": "ui-controls",
+    "snapshot": "round-01/ui-controls.md",
+    "sha256": "19e6ecf03184b7b27b711e2c40eeae72f7f62b4b0dbb9105a0932fcbbe0c8c13",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "789b197b1d38e4828437f205d661126195bcef665377e6f55ba52b000714df81",
+    "first": "19e6ecf03184b7b27b711e2c40eeae72f7f62b4b0dbb9105a0932fcbbe0c8c13",
+    "hashes": {
+      "STATUS.md": "0c3675fb189109370ab8839283975d6ea24656c0f22c2c668644ef1d7042ff7f",
+      "round-01/interim.md": "6866afd1771548151024b1928c673c3ed4a811c50d946a522291871d6fa6e595"
+    }
+  },
+  {
+    "id": "ui-display",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "02e23129cd29da0630e6cd12da214807bda136fc5d82bc5b281028d7228c2b5d",
+    "first": "",
+    "hashes": {
+      "STATUS.md": "20c6e2b18bd13afb5a678dfaa8cd683ffe5be8a8f2bb9710d4adee45e3846412"
+    }
+  },
+  {
+    "id": "window-bag",
+    "snapshot": "round-01/window-bag.md",
+    "sha256": "6fd56eb214f0b3407f7fa435513912841ca8bee0fc132bfe90c71b39a62ae31d",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7c1c2f31a383d57f3bc689f24d2c53f9aef89ac4a59186e3224c9e88731f9e04",
+    "first": "6fd56eb214f0b3407f7fa435513912841ca8bee0fc132bfe90c71b39a62ae31d",
+    "hashes": {
+      "STATUS.md": "b15a2f219a7762cefc7d14d1c0c944fccb5fb7aa8e11a9537f694912666adb85"
+    }
+  },
+  {
+    "id": "window-hero",
+    "snapshot": "round-02/window-hero.md",
+    "sha256": "739d6afd3fc81062d590e4b9801a75de6dfaa71718a2df37a1fb4eb001c55790",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review-final.md",
+      "round-01/review.md"
+    ],
+    "digest": "d299fa67d19715a1f1f1b26514eace0833f04c0d5e696e17e3101bd7eb77da75",
+    "first": "b9490094d6a1607d178be25a812bd2283f242c47a3ce0b2ea4216fe800a1fa74",
+    "hashes": {
+      "STATUS.md": "51d384bab7bdab8bb9094fcc12a38e1b60dcf2219e25a0dbbd996f03110edd0e",
+      "round-01/interim.md": "f9030a1f4a1ccec2f15a7aee3c5ef68a0497b8d5cd8b01667e16274fcb559b2d",
+      "round-01/review-final.md": "cb248c2ba4a3a9eb4c4dc0822d3df40ff99acfcd843320d7560325804eab6083",
+      "round-01/review.md": "e7aab895cc11529b65f21ab4d0363d0dc501de947ce128be30551d4d6fd7b64d"
+    }
+  },
+  {
+    "id": "window-settings",
+    "snapshot": "round-01/window-settings.md",
+    "sha256": "09e3cf15ffa2ac1ef5b6d7dab25599ec795945683ed17547040ca74ca0fb8d6c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "506d12f45825c10269ebb237d79486a658b1d2f940ed442c631ae54e37e1e94f",
+    "first": "09e3cf15ffa2ac1ef5b6d7dab25599ec795945683ed17547040ca74ca0fb8d6c",
+    "hashes": {
+      "STATUS.md": "ba2ec26f26264d74529866ae0b2a97e0b68342721bfcc2b8ae6abddd2d6f4fc8"
+    }
+  },
+  {
+    "id": "window-quests",
+    "snapshot": "round-01/window-quests.md",
+    "sha256": "841d19e2190b8d3a5b0ccc8dcc0bdf27863c6118c913e8a41a4cc617058bb57c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b4ddb4959705dedcace81692a4765d18bc66a04230dac226057da58ed1bf7326",
+    "first": "841d19e2190b8d3a5b0ccc8dcc0bdf27863c6118c913e8a41a4cc617058bb57c",
+    "hashes": {
+      "STATUS.md": "b59053bbac2d2d2dff5c0ca59fe156d03073cafe6a5ab7ec580303373de22586"
+    }
+  },
+  {
+    "id": "window-info",
+    "snapshot": "round-02/window-info.md",
+    "sha256": "f2a0938e19d64ed347bc9e358494638284eac1c9950c1725068666b3c2934fd4",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "b09125aa366a0e4abc0829bc762a1d8f41a6899637f38881d8a8cfc950fb91d0",
+    "first": "433cdb68d06507dac7cc6b2e9704e796d4907c38c8d1f321f6f845c5e7d75f2b",
+    "hashes": {
+      "STATUS.md": "d5d02f2efa10bafaf12cfd1bd22659a4e4c5d6ccbbab3c3089bb29812207f63a",
+      "round-01/interim.md": "05115b1aa0f0fc2108f32f5b7fc10214868b0683d7514ea05f15049c922a8b06",
+      "round-01/review.md": "2ba92f9a11e9c0c96e1b96aa69b6fd6fe634209f34a7121cdcf40c391b058c66"
+    }
+  },
+  {
+    "id": "window-story",
+    "snapshot": "round-01/window-story.md",
+    "sha256": "b8f75de974bf7a2fc24173ea07386c4d9265d874ea68078975243127307ba302",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "300387acfc2e33873b9813097e7dcdfe4773ce74bc0ce9ac20cb12314bba856a",
+    "first": "b8f75de974bf7a2fc24173ea07386c4d9265d874ea68078975243127307ba302",
+    "hashes": {
+      "STATUS.md": "fa3d0e0a904f520031bcfd172cd2847ef8bd8e5317e9ed64c1341c3e13e956e6"
+    }
+  },
+  {
+    "id": "gl-textures",
+    "snapshot": "round-02/gl-textures.md",
+    "sha256": "cfab971fa7e1c0d543b2126300ba95f7b9715c5e350c0ba57ee269ab986f1692",
+    "docs": [
+      "STATUS.md",
+      "round-01/initial-review.md",
+      "round-01/review.md"
+    ],
+    "digest": "500fb43379e9ecb87c482b806b6915e798bd1479d9112062652c6aa0d039b8db",
+    "first": "2ca546a10d838cdba54eae86dc771557bdc7cbf9c75397950925d6b02e67e91a",
+    "hashes": {
+      "STATUS.md": "d8f7755a12a951255994c5a1e2dbfc3c3bcc205227b18a2ba0d2e8ef266fee90",
+      "round-01/initial-review.md": "c5f25d6245fe3a37b72d83824e6785678135e089f7119f8feb755b9bb419e108",
+      "round-01/review.md": "29e254caeb12cb9785aa540631258c77acb6a89ae4c590165cf1e515e38b2dad"
+    }
+  },
+  {
+    "id": "gl-wrap",
+    "snapshot": "round-01/gl-wrap.md",
+    "sha256": "d978e67ffec4180d9339c0b5d392f9d2211a364a950ab1f547535825342200d8",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a8b3a0cf1a04e28c016de48384b986f37bf3e929af10a957595cb6c4e419e261",
+    "first": "d978e67ffec4180d9339c0b5d392f9d2211a364a950ab1f547535825342200d8",
+    "hashes": {
+      "STATUS.md": "0737eaaf17a34b07f3d02ec7e62443d448e8ed7de6e22f2da3d4a6e2aaac6576"
+    }
+  },
+  {
+    "id": "input",
+    "snapshot": "round-01/input.md",
+    "sha256": "5b36c04673adc6b20f1f8b7b08f62f8e184556e2a2bb08e9e7040b5d7015f469",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "8868eb38976d445eab5385074a5b4e512057e7f93f10e719fc922217d1fc452d",
+    "first": "5b36c04673adc6b20f1f8b7b08f62f8e184556e2a2bb08e9e7040b5d7015f469",
+    "hashes": {
+      "STATUS.md": "864faef30589f9670bfee853f0610ad68016c661178f9b2e71cb89c008e9f97d",
+      "round-01/interim.md": "940855851ec67c77a198227a37efd7969e300c4d44efff01b64b709763bee301"
+    }
+  },
+  {
+    "id": "engine-game",
+    "snapshot": "round-01/engine-game.md",
+    "sha256": "2c3fad08f7ad2cd999420a3b673f04555dc206206767706e9cc1adbe5d84af5c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "d350cb7d900b4452fc9d9bc359cbc899a6dcc1f48971450ab7b75d7342d6460d",
+    "first": "2c3fad08f7ad2cd999420a3b673f04555dc206206767706e9cc1adbe5d84af5c",
+    "hashes": {
+      "STATUS.md": "d908db6c2cc36f02c0e05da05b6108e87d60d77eb53a655e3ca0bc2266373c6f"
+    }
+  },
+  {
+    "id": "engine-visual",
+    "snapshot": "round-01/engine-visual.md",
+    "sha256": "6952d53038f01287a0956e099e7c7baeb02db9d0d7fa16ba3212caf3a2d49647",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "48e482c45ee56f02c2530229311202d74503f689cfaf91eda861bf07d6fec71b",
+    "first": "6952d53038f01287a0956e099e7c7baeb02db9d0d7fa16ba3212caf3a2d49647",
+    "hashes": {
+      "STATUS.md": "cc12573fd185e67f0438ff4d9a6cc467ca02e1f0b2e77b1f24b95795767abe57"
+    }
+  },
+  {
+    "id": "engine-text",
+    "snapshot": "round-02/engine-text.md",
+    "sha256": "896afb36460dfc59b530b76c3c40961e3301b885bca6cc26ae1e384d1e7ee641",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "32976127fb727a0875cec82c924c93f95553eb4350d23750f7bc5212fbd33c83",
+    "first": "d9ad60c4e7f1ce0080a87636d8c2facb54e9b92adc822de074a8200df6d88316",
+    "hashes": {
+      "STATUS.md": "2997e93af3def3626292f4049889b2623d1ec5de4838ad72ba890c72791f63a8",
+      "round-01/interim.md": "eed82eeeddcac3fbc9902d9639ac35f38d7f1456702d19e786db7973bb91c570",
+      "round-01/review.md": "6fc7e1708dcb3f243f52b335a29487c4da506a3ec76883cfee871e106910a13b"
+    }
+  },
+  {
+    "id": "engine-image",
+    "snapshot": "round-01/engine-image.md",
+    "sha256": "e1753c9deab10d0f75bcb8de7584de4b1aef58913ca5b8002d2dee1f51a8b9de",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e45d528056f8304666914f8ea93711636f886789d39800291564e661041447ee",
+    "first": "e1753c9deab10d0f75bcb8de7584de4b1aef58913ca5b8002d2dee1f51a8b9de",
+    "hashes": {
+      "STATUS.md": "17559bbdbf14b551746a2979a79b845d282adb51a73dcf05d5f8b42015c3b0c5"
+    }
+  },
+  {
+    "id": "engine-draw",
+    "snapshot": "round-01/engine-draw.md",
+    "sha256": "8b550d01019cfbd4bd2bbc5448bce68f8c476b19baf39b4af2812f948afa1e77",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "25e8061d9fa2cbfc1e5329701613e469857d8c7bcd33d6db9fa7b81afc01e9c0",
+    "first": "8b550d01019cfbd4bd2bbc5448bce68f8c476b19baf39b4af2812f948afa1e77",
+    "hashes": {
+      "STATUS.md": "912adf639ae7c7da5894cbaeda334d30dd18614d2e70ef37e7953efd425bbdfe"
+    }
+  },
+  {
+    "id": "engine-fx",
+    "snapshot": "round-01/engine-fx.md",
+    "sha256": "b0d6f67dad292c00e467dccce61416b2a5d09674e5b29e833a292b8e257480c4",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "287ad7a7a6a0afce96a627f4f2ff82e1ab9582218dd4936d761d1ffbccc87ec3",
+    "first": "b0d6f67dad292c00e467dccce61416b2a5d09674e5b29e833a292b8e257480c4",
+    "hashes": {
+      "STATUS.md": "aed4ae1ed27ef20c3e79911a753aa2a03db99368a9bc23b2d9c9fff96e130105"
+    }
+  },
+  {
+    "id": "engine-store",
+    "snapshot": "round-01/engine-store.md",
+    "sha256": "8739c69b5e6ca162db5b26f7d99189fdc123ab9751f0d2e836cf480ac2296285",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ff94eef97e5a234fca1c8b349ea4696bbf18e1d53ec792bffe263159358fb576",
+    "first": "8739c69b5e6ca162db5b26f7d99189fdc123ab9751f0d2e836cf480ac2296285",
+    "hashes": {
+      "STATUS.md": "5c696c69d8980b9548d40c6930e7e6b599566c55b42789e9bbcca63fd36c7caa"
+    }
+  },
+  {
+    "id": "engine-geometry",
+    "snapshot": "round-01/engine-geometry.md",
+    "sha256": "e869073daef38f079d09f2f7ff5321af044045467c893cbec729d2d9d3facdf3",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "b2dc7d6da0ed386be089bda212f51c0e9b9bf09744aa286ba3903050723efda8",
+    "first": "e869073daef38f079d09f2f7ff5321af044045467c893cbec729d2d9d3facdf3",
+    "hashes": {
+      "STATUS.md": "225138085c3be03b52e1da78496bf04dd1294b7b6ddf81ab8b9224c24c6188c2",
+      "round-01/interim.md": "24cca7350f11dd0dae3266ab3e1d44638fdab121fd842a83b09ea80be9b059ba"
+    }
+  },
+  {
+    "id": "sprite-set-1",
+    "snapshot": "round-01/sprite-set-1.md",
+    "sha256": "851b47f6e455a122f12c994d6bf90cdc0cb23b30b832a9234943ca01bffbf211",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "adff521c17d1223f1e934ddcd14d832d53dd35842d29513194035a84395648a5",
+    "first": "851b47f6e455a122f12c994d6bf90cdc0cb23b30b832a9234943ca01bffbf211",
+    "hashes": {
+      "STATUS.md": "487960b5770a2bcbab8f420a1298164f63812fe2af4ac26929b2060a1df399ab"
+    }
+  },
+  {
+    "id": "sprite-set-2",
+    "snapshot": "round-01/sprite-set-2.md",
+    "sha256": "4ad23aa3ccc998fbab2724d0a4d636110970b1e4de830e79d9cd59159432691c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "1ca5efbd3066d3bd117239b3dad8a7b878839a8bf05d887bac84230b95e332a3",
+    "first": "4ad23aa3ccc998fbab2724d0a4d636110970b1e4de830e79d9cd59159432691c",
+    "hashes": {
+      "STATUS.md": "64f7b1ff0daaa359daa039459775f1f9415c01cb945118f54096fe611b3617c9"
+    }
+  },
+  {
+    "id": "sprite-set-3",
+    "snapshot": "round-01/sprite-set-3.md",
+    "sha256": "96a22ffd16c2ffaa45334bf664d98d064ea7fb282af5474bf286951b1c2dacfe",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ffcfee659f81639dfc52d0d7034a488ab5670d3dafa7e299e438b39669b92d1b",
+    "first": "96a22ffd16c2ffaa45334bf664d98d064ea7fb282af5474bf286951b1c2dacfe",
+    "hashes": {
+      "STATUS.md": "bdaf909b47e822018db7f0289d45fbe5e1aeb57eea863cba6e5c576797220ca5"
+    }
+  },
+  {
+    "id": "sprite-set-4",
+    "snapshot": "round-01/sprite-set-4.md",
+    "sha256": "c813b2bcc1029dd9dba486c6cdb41507495e5972dbfbcf46e6c27e42f9a98b13",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e820a99c99f7762dddc8e269c26b809aff51db9c8b1b1ad291aa0db689ae80d8",
+    "first": "c813b2bcc1029dd9dba486c6cdb41507495e5972dbfbcf46e6c27e42f9a98b13",
+    "hashes": {
+      "STATUS.md": "0647360d207eed85de2963925721a11caaf9eeecc92b757eb35a3e0f477295bc"
+    }
+  },
+  {
+    "id": "sprite-set-5",
+    "snapshot": "round-01/sprite-set-5.md",
+    "sha256": "8defec8565029663239039848d8c83cdaf80baed98a51be0ffe57ec6ac453022",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "47f48815f3c07ee3fd63dd142e72363ff85cf9e8b5131eba1719b11a97589e38",
+    "first": "8defec8565029663239039848d8c83cdaf80baed98a51be0ffe57ec6ac453022",
+    "hashes": {
+      "STATUS.md": "78c985b03ea799479a44b6ecaf725c9fba6daa87677ae271e2fcf97b18408d8b"
+    }
+  },
+  {
+    "id": "sprite-set-6",
+    "snapshot": "round-02/sprite-set-6.md",
+    "sha256": "e32b7c7dc00317f0da751a50c5c3ce016777efbfbd06ccde4992096d7f77e32e",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "47cf724cdbac6a14eb6d89f9eec6b7a2996a74717bb9601a2f18219e57462c92",
+    "first": "85bc70ddde92b35bbe0b175f4fe5553b667da7bebc02b3ed2c97bccb07b83a0b",
+    "hashes": {
+      "STATUS.md": "93f433508072d2d447576b68a4d7af8e8c35e0a97b0506809af63da75bfac666",
+      "round-01/interim.md": "114757cff950cd91c6a91781e0e664799ae4bad02a0f84e455b1f87cc71c6a80",
+      "round-01/review.md": "d3f10432800db4fd496b6a7bbf1d8ea8995115002383d170b756c0b4f4a8a7cf"
+    }
+  }
+]

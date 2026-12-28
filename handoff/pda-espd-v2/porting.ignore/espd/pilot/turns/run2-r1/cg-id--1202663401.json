@@ -1,0 +1,831 @@
+{
+  "symbol": "id",
+  "targets": [
+    {
+      "name": "id",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 24,
+      "id": "field:1cb7949cf3d848781d4c52a134c2d31f",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::id",
+      "language": "java"
+    },
+    {
+      "name": "id",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 71,
+      "id": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::id",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "id",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 24,
+        "id": "field:1cb7949cf3d848781d4c52a134c2d31f",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::id",
+        "language": "java"
+      },
+      "roots": [
+        "field:1cb7949cf3d848781d4c52a134c2d31f",
+        "method:acf5152b34fd79dc2b04d861cbf16b4d"
+      ],
+      "callers": [
+        {
+          "id": "method:0e904eabc26927dce6872cdec4f87d2c",
+          "name": "add",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 250,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            256
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1611738592c86e57ff329fc188e2b079",
+          "name": "setBee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+          "startLine": 152,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            153
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1ef7fc59e7677e65204f7d3e9174635d",
+          "name": "doRead",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:39b1bc2d2852bcf39d512180231ddb3c",
+          "name": "setPotInfo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java",
+          "startLine": 64,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3ad41d707413f8106c0ef88c317933dc",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+          "startLine": 45,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4d4ef561a1038c3eadd40b30fd9f880d",
+          "name": "setBee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+          "startLine": 145,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            146
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:596285ed43c6a70d7cd5764828b02439",
+          "name": "isCharmedBy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 360,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            361
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5e3622099f74193c153b46e88575a3e4",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java",
+          "startLine": 23,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:627433732196ca71d71739508dac330c",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java",
+          "startLine": 50,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:77219f8a25b0f6f2ed2e6763c369bf3a",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java",
+          "startLine": 28,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:79272a12e244033c35c672b16c7b2494",
+          "name": "attackProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7e891fa523a5dd1470794bea914ef24e",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            51
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7edb24c90181e0a6d55eda765a1a0b07",
+          "name": "setPotInfo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java",
+          "startLine": 62,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            67
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9f34e660d94f8b5aaffc0fd580b61f03",
+          "name": "explode",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+          "startLine": 111,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            138,
+            144
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a5d6028e7fe7fa82a87f6cc17d076bd0",
+          "name": "attackProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java",
+          "startLine": 99,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c864596f12ef37eecb44e49cc52cddf1",
+          "name": "attackProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java",
+          "startLine": 86,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            90
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d1309db27102cc123a382903f3b88bd5",
+          "name": "cast",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+          "startLine": 514,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            532
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e3de5f14a02464b0d97302dffd5f1f35",
+          "name": "attackProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java",
+          "startLine": 42,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e42e8841f093b08dd1fb15647a6c0dec",
+          "name": "attackProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1194,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1227
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0e904eabc26927dce6872cdec4f87d2c",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "actor.id"
+          },
+          "line": 256,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:1611738592c86e57ff329fc188e2b079",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bee.id"
+          },
+          "line": 153,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:1ef7fc59e7677e65204f7d3e9174635d",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "curUser.id"
+          },
+          "line": 35,
+          "column": 61,
+          "provenance": null
+        },
+        {
+          "source": "method:39b1bc2d2852bcf39d512180231ddb3c",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "potHolder.id"
+          },
+          "line": 69,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:3ad41d707413f8106c0ef88c317933dc",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "curUser.id"
+          },
+          "line": 87,
+          "column": 79,
+          "provenance": null
+        },
+        {
+          "source": "method:4d4ef561a1038c3eadd40b30fd9f880d",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bee.id"
+          },
+          "line": 146,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:596285ed43c6a70d7cd5764828b02439",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "ch.id"
+          },
+          "line": 361,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:5e3622099f74193c153b46e88575a3e4",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "defender.id"
+          },
+          "line": 34,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:627433732196ca71d71739508dac330c",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "attacker.id"
+          },
+          "line": 62,
+          "column": 66,
+          "provenance": null
+        },
+        {
+          "source": "method:77219f8a25b0f6f2ed2e6763c369bf3a",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "attacker.id"
+          },
+          "line": 40,
+          "column": 66,
+          "provenance": null
+        },
+        {
+          "source": "method:79272a12e244033c35c672b16c7b2494",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "id"
+          },
+          "line": 62,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:7e891fa523a5dd1470794bea914ef24e",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "attacker.id"
+          },
+          "line": 51,
+          "column": 66,
+          "provenance": null
+        },
+        {
+          "source": "method:7edb24c90181e0a6d55eda765a1a0b07",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "potHolder.id"
+          },
+          "line": 67,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:9f34e660d94f8b5aaffc0fd580b61f03",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "curUser.id"
+          },
+          "line": 138,
+          "column": 62,
+          "provenance": null
+        },
+        {
+          "source": "method:9f34e660d94f8b5aaffc0fd580b61f03",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "curUser.id"
+          },
+          "line": 144,
+          "column": 62,
+          "provenance": null
+        },
+        {
+          "source": "method:a5d6028e7fe7fa82a87f6cc17d076bd0",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "enemy.id"
+          },
+          "line": 103,
+          "column": 62,
+          "provenance": null
+        },
+        {
+          "source": "method:c864596f12ef37eecb44e49cc52cddf1",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "enemy.id"
+          },
+          "line": 90,
+          "column": 62,
+          "provenance": null
+        },
+        {
+          "source": "method:d1309db27102cc123a382903f3b88bd5",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "enemy.id"
+          },
+          "line": 532,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:e3de5f14a02464b0d97302dffd5f1f35",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "enemy.id"
+          },
+          "line": 46,
+          "column": 62,
+          "provenance": null
+        },
+        {
+          "source": "method:e42e8841f093b08dd1fb15647a6c0dec",
+          "target": "method:acf5152b34fd79dc2b04d861cbf16b4d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "enemy.id"
+          },
+          "line": 1227,
+          "column": 74,
+          "provenance": null
+        }
+      ],
+      "total": 19,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "add",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 250,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        256
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setBee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+      "startLine": 152,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        153
+      ],
+      "recursive": false
+    },
+    {
+      "name": "doRead",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setPotInfo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java",
+      "startLine": 64,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+      "startLine": 45,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        87
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setBee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+      "startLine": 145,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        146
+      ],
+      "recursive": false
+    },
+    {
+      "name": "isCharmedBy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 360,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        361
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java",
+      "startLine": 23,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java",
+      "startLine": 50,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java",
+      "startLine": 28,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attackProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        51
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setPotInfo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java",
+      "startLine": 62,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        67
+      ],
+      "recursive": false
+    },
+    {
+      "name": "explode",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+      "startLine": 111,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        138,
+        144
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attackProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java",
+      "startLine": 99,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attackProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java",
+      "startLine": 86,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        90
+      ],
+      "recursive": false
+    },
+    {
+      "name": "cast",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+      "startLine": 514,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        532
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attackProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java",
+      "startLine": 42,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attackProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1194,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1227
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 19,
+  "limit": 100000,
+  "truncated": false
+}

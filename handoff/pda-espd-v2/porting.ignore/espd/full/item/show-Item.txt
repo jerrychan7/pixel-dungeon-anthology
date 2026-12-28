@@ -1,0 +1,86 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/items/Item.java：行数 567；类型 1、方法 47、属性 36；字段 18、常量 18、枚举常量 0；匿名类 3、匿名方法 4。
+类 `Item` L35–567；字段 18、常量 18、匿名类及方法 5
+  常量 `TXT_PACK_FULL` L37
+  常量 `TXT_TO_STRING` L39
+  常量 `TXT_TO_STRING_X` L40
+  常量 `TXT_TO_STRING_LVL` L41
+  常量 `TXT_TO_STRING_LVL_X` L42
+  常量 `TIME_TO_THROW` L44
+  常量 `TIME_TO_PICK_UP` L45
+  常量 `TIME_TO_DROP` L46
+  常量 `AC_DROP` L48
+  常量 `AC_THROW` L49
+  字段 `defaultAction` L51
+  字段 `usesTargeting` L52
+  字段 `name` L54
+  字段 `image` L55
+  字段 `stackable` L57
+  字段 `quantity` L58
+  字段 `level` L60
+  字段 `consumedValue` L61
+  字段 `levelKnown` L62
+  字段 `cursed` L64
+  字段 `cursedKnown` L65
+  字段 `reinforced` L66
+  字段 `unique` L69
+  字段 `bones` L72
+  字段 `itemComparator` L74–80
+  `actions` L82–89 `ArrayList<String> (Hero hero)`
+  `doPickUp` L91–106 `boolean (Hero hero)`
+  `doDrop` L108–112 `void (Hero hero)`
+  `syncVisuals` L114–116 `void ()`
+  `doThrow` L118–120 `void (Hero hero)`
+  `execute` L122–136 `void (Hero hero, String action)`
+  `execute` L138–140 `void (Hero hero)`
+  `onThrow` L142–147 `void (int cell)`
+  `collect` L149–188 `boolean (Bag container)`
+  `collect` L190–192 `boolean ()`
+  `autocollect` L194–202 `void (Item item, int pos)`
+  `detach` L204–238 `Item (Bag container)`
+  `detach` L240–274 `Item (Bag container, Integer quant)`
+  `detachAll` L276–294 `Item (Bag container)`
+  `isSimilar` L296–298 `boolean (Item item)`
+  `onDetach` L300–301 `void ()`
+  `uncurse` L303–306 `Item ()`
+  `reinforce` L308–311 `Item ()`
+  `upgrade` L314–324 `Item ()`
+  `upgrade` L326–332 `Item (int n)`
+  `degrade` L334–339 `Item ()`
+  `degrade` L341–347 `Item (int n)`
+  `visiblyUpgraded` L349–351 `int ()`
+  `visiblyCursed` L353–355 `boolean ()`
+  `isUpgradable` L357–359 `boolean ()`
+  `isReinforced` L361–363 `boolean ()`
+  `isIdentified` L365–367 `boolean ()`
+  `isEquipped` L369–371 `boolean (Hero hero)`
+  `identify` L373–379 `Item ()`
+  `evoke` L381–383 `void (Hero hero)`
+  `toString` L385–402 `String ()`
+  `name` L404–406 `String ()`
+  `trueName` L408–410 `String ()`
+  `image` L412–414 `int ()`
+  `glowing` L416–418 `ItemSprite.Glowing ()`
+  `info` L420–422 `String ()`
+  `desc` L424–426 `String ()`
+  `quantity` L428–430 `int ()`
+  `quantity` L432–435 `Item (int value)`
+  `price` L437–439 `int ()`
+  `virtual` L441–451 `Item (Class<? extends Item> cl)`
+  `random` L453–455 `Item ()`
+  `status` L457–459 `String ()`
+  `updateQuickslot` L461–463 `void ()`
+  常量 `QUANTITY` L465
+  常量 `LEVEL` L466
+  常量 `LEVEL_KNOWN` L467
+  常量 `CURSED` L468
+  常量 `REINFORCED` L469
+  常量 `CURSED_KNOWN` L470
+  常量 `OLDSLOT` L471
+  常量 `QUICKSLOT` L472
+  `storeInBundle` L474–485 `void (Bundle bundle)`
+  `restoreFromBundle` L487–512 `void (Bundle bundle)`
+  `cast` L514–550 `void (final Hero user, int dst)`
+  字段 `curUser` L552
+  字段 `curItem` L553
+  字段 `thrower` L554–566

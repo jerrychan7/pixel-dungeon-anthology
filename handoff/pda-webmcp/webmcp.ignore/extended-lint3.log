@@ -1,0 +1,14 @@
+$ oxlint src/ui/webmcp src/ui/game-view.ts src/ui/pages/DungeonPage.tsx src/ui/windows/WindowHost.tsx src/ui/windows/GameWindow.tsx src/ui/windows/WndSettings.tsx
+
+  x typescript(strict-boolean-expressions): Unexpected nullable string value in conditional.
+    ,-[src/ui/webmcp/views.test.ts:55:8]
+ 54 |   const id = shown.choices[1]?.id;
+ 55 |   if (!id) throw new Error('没有临时编号');
+    :        ^^
+ 56 |   expect(id).not.toBe(shown.choices[0]?.id);
+    `----
+  help: Handle the nullish and empty string cases explicitly.
+
+Found 0 warnings and 1 error.
+Finished in 1.6s on 73 files with 141 rules using 28 threads.
+[ELIFECYCLE] Command failed with exit code 1.

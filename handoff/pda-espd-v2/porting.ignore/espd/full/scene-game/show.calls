@@ -1,0 +1,196 @@
+
+Callers of "show" (64):
+
+method com.github.epd.sprout.scenes::GameScene::show (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:676
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:178
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:69, 71, 73
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:79
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:94
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:132
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:287
+
+method      examineObject
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:323, 325, 329, 331, 334, 336
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:61
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:59
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:122
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:59, 113, 115
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:76
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:63
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:108
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:53
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:97
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:195
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:37
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:25
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:102
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:99
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:270, 275, 307, 311
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:105
+
+method      confirmChasmLevel
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:66
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1705
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:81
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:140
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:129
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:43
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:239
+
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:938
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java:81
+
+method      operate
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:44
+
+method      heroJump
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:44, 54
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1000, 1008
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:55
+
+method      getPrize
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:626
+
+method      onLongClick
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:114
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:110
+
+method      doThrow
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:166
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:128
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:78
+
+method      onLongClick
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:196
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:300
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:116
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:78
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:137, 142, 145, 148, 193
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:66
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:412
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:236
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:314
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:106
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:69
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:96
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:115
+
+method      confirmCancelation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:36
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:89
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:70
+
+method      tell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:133
+
+method      actBuy
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:678
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:68
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:213
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:193
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:414
+

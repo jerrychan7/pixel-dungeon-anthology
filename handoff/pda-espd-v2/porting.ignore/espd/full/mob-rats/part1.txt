@@ -1,0 +1,42 @@
+# 鼠群、蝙蝠、蓝猫和幽灵怎样进入战斗
+
+同一格生成怪物失败，结果取决于谁发起召唤。鼠王周围没有空位也用掉召唤机会；翻动带诅咒的遗骸时，红幽灵出不来，英雄反而会受到伤害。[鼠王](M/RatBoss#notice) [遗骸](G/items/Heap#open:159-171)
+
+## 关卡放置与临时召唤
+
+[怪物表](M/Bestiary#mobClass:52-136,mobClass:205-221,mobClass:255-255)按传入深度加权选类型。普通鼠和灰鼠在前四层、棕蝠在前三层、鼠王在第一层有机会入选；第六层还有灰鼠，蝙蝠见于第八、九（受 `sporkAvail` 分支限制）、十一至十四层。31 和 35 分别可选蓝幽灵和幽灵鼠。[普通工厂与变异工厂](M/Bestiary#mob,mutable)都捕获实例化异常返回空，后者选完再抽一次，只有抽中三十分之一且恰为 `Rat.class` 才替换成白鼠，不替换子类。
+
+- [普通层](G/levels/RegularLevel#createMobs:207-223)建层用普通工厂，设位置再查占用与通行，第一只成功时标为原生，同房追加的一只没有这次赋值；[补怪](G/levels/Level#L528-L537)用变异工厂，改为游荡，英雄活着、格子有效且距离至少四格才即时加入。两处都直接写返回对象，构造异常不是一次正常的空位失败。
+- [战场](G/levels/BattleLevel#L196-L202,L217-L222)、[田地](G/levels/FieldLevel#L178-L184,L199-L204)、[虫群关卡](G/levels/InfestBossLevel#L335-L341,L356-L361)、[宝库](G/levels/VaultLevel#L201-L207,L222-L227)建层反复取点直到非负的有效返回值（判断条件是 `!= -1`），补怪则只取一次，不做上述距离检查；[渔场](G/levels/FishingLevel#L198-L204,L228-L233)换鱼类取点函数。它们都传当前深度，不按关卡名强制指定类型。[召唤陷阱](G/levels/traps/SummoningTrap#trigger:63-68)逐点取普通工厂对象，改游荡、按陷阱延迟登记，才用闪现放到目标点。
+- [城镇](G/levels/TownLevel#createItems:225-227,createMobs)不抽蓝猫，在创建物品阶段直接放到横坐标 35、纵坐标 5 的位置；不是空的 `createMobs` 在放猫。
+
+即时加入不能交给动画完成事件。[带延迟的加入](G/scenes/GameScene#add:615-619)先把怪物加入本层集合，[调度器](G/actors/Actor#addDelayed,add:250-269,findChar)对新对象登记编号，在原行动时间上加当前时间和延迟，立即登记角色和已有状态；随后场景才建精灵。所以下一次占位查询已经能查到它。
+
+[方向数组](U/PathFinder#setMapSize:44-59)按当前宽度生成，四邻顺序为上右下左，`NEIGHBOURS8DIST2` 实际含五乘五区域除中心外的 **24 格**。下列周围召唤都逐格先查可通行、再查没有角色，不检查物品堆，也没有独立的数组边界保护。
+
+- [普通鼠](M/Rat#SPAWN_DELAY,spawnAround,spawnAt)、[灰鼠](M/GreyRat#SPAWN_DELAY,spawnAround,spawnAt)、[幽灵鼠](M/SpectralRat#SPAWN_DELAY,spawnAround,spawnAroundChance,spawnAt)用四邻；幽灵鼠另有概率版，只对通过检查的格子抽浮点数，小于 0.75 才造。三个单格入口都不再检查，设位置和追猎状态，延迟两单位加入并返回对象。周围入口没有返回计数。
+- [普通幽灵](M/Wraith#SPAWN_DELAY,spawnAround,spawnAround2x,spawnAt)与[红幽灵](M/RedWraith#SPAWN_DELAY,spawnAround,spawnAround2x,spawnAt)都有四邻和 24 格两版，单格入口重查地形和角色，失败返回空，成功用当前深度调整属性、设位置和追猎、同样延迟加入，随后从透明淡入并发诅咒粒子。[蓝幽灵](M/BlueWraith#spawnAt)单格版不检查，使用父类延迟并做同样的显示；父类周围方法内静态调用仍生成普通幽灵，不动态派发到蓝色版本。
+- [开墓](G/items/Heap#open:156-172)在英雄四周造普通幽灵；骨架或遗骸只处理第一个诅咒物，在堆的位置尝试红幽灵，返回空就发粒子并以堆为来源传入英雄当前生命整数除二的伤害，无论成功与否都播诅咒声并退出循环。[镐破硬墓](G/items/quest/Pickaxe#L104-L122)先花时间并置忙，攻击回调把墓改成普通堆，才围绕回调时的英雄位置召唤 24 格红幽灵、刷新堆和地图。
+- [诅咒玫瑰](G/items/artifacts/DriedRose#act:211-226)百分之一机会从目标八邻无角色且可通行或可避让的候选中选一格；仅可避让的格子仍会被单格入口拒绝，候选非空就播声，不重试。[巫妖的骨爆](G/sprites/DwarfLichSprite#boneExplode:51-84,attack:101-107)在攻击中对九宫内每个未越界格独立抽取，等于 42 才试召，忽略返回值，再查该格英雄伤害；可见性不能代替这次抽取。
+
+## 普通攻击怎样触发各自效果
+
+[追猎](M/Mob#act:914-939,canAttack,doAttack,onAttackComplete,attackDelay)要求看到敌人、没有被对方魅惑且可攻击；通常要求相邻。攻击者格在 `Dungeon.visible` 中就启动动作，否则当场攻击，两者都花攻击延迟（默认一单位）并返回可见性的反值。可见攻击在完成时才攻击当前 `enemy`，再由[角色回调](G/actors/Char#onAttackComplete)释放行动。
+
+[命中与伤害](G/actors/Char#hit,attack:124-160,attack:200-205)比较双方随机命中和防御投点，平手也命中；这些怪物普通攻击先抽对方减伤量，再掷伤害，减到最低零后仍调用攻击方 `attackProc`，再走防御方 `defenseProc`。对方已死则停止，否则才传给受伤处理；未命中可显示对方的闪避用语。[怪物防御](M/Mob#defenseSkill:451-463)没看见敌人或处于麻痹时为零，否则还要考虑英雄精准戒指的修正。
+
+[受伤](G/actors/Char#damage:256-299)用来源对象的实际类查免疫和抗性，前者置零，后者在零与原值间重抽，之后才结算麻痹、护盾、生命与死亡。[附加状态](G/actors/buffs/Buff#attachTo:23-31,append:58-65,affect:75-82,affect:84-89,prolong)不同：免疫拒绝挂接，但构造成功的 `append` 仍返回那个对象，构造等过程抛异常才返回空，链式调用没有统一的空值保护。`affect` 优先复用已有状态，带时长版累加时间，`prolong` 则[只把到期时间推到至少当前时间加指定时长](G/actors/Actor#spend,postpone)。
+
+### 鼠王为什么能在别的怪物死亡时召鼠
+
+[普通鼠](M/Rat#Rat,L22-L40,damageRoll,attackSkill,dr,description)与[灰鼠](M/GreyRat#GreyRat,L32-L54,damageRoll,attackSkill,dr,description)构造时按深度和两次随机取样算生命，防御先做整数除二才取整；攻击时按当时深度提高命中和伤害上限，灰鼠的下限、减伤和初始生命较高。两者说明取各自消息。多掉落开启时普通鼠先蘑菇后种子，灰鼠先种子后肉；关闭时普通鼠只有肉，灰鼠肉失败还有蘑菇。[灰鼠的类级集合](M/GreyRat#RESISTANCES,L100-L109,resistances)涵盖毒气、燃烧、眩晕、中毒、恶臭气、腐蚀气、寒冷和麻痹，返回的是抗性而不是状态免疫。
+
+[白鼠](M/Albino#Albino,L15-L23,attackProc,die,description)先完整执行普通鼠初始化，再换名、精灵、说明、重掷生命并将主掉落换成肉，未清掉父类备用种子；死亡直接调父类。命中后对半机会把传入伤害写入目标流血，返回原伤害。[流血](G/actors/buffs/Bleeding#set,act)直接覆盖旧强度，下次行动对活目标从整数半值到原值以下重抽，正值才伤害，零或目标已死就移除。因此零伤害也可能让已有流血消失。另一个子类[任务臭鼠](M/npcs/Ghost#L361-L383,L385-L412)重设生命和游荡等属性、攻击可挂污泥、挨打放臭气、死后推进任务，仍继承鼠的伤害掷法与掉落初始化。
+
+[鼠王](M/RatBoss#RatBoss,L17-L29,damageRoll,attackSkill,dr,description)也先造普通鼠再重掷不按深度相乘的生命，防御用深度整除四，伤害下限和减伤用深度整除二，命中与上限随深度增长；掉落换为浆果、备用再生卷轴，说明另取。[察觉](M/RatBoss#notice,spawnedRats)每次先显示父类警示并喊话，仅首次调普通鼠四邻召唤、记日志、置位；空位全堵也置位。[睡醒、游荡发现目标和被招呼](M/Mob#L839-L854,L875-L888,beckon,notice,yell)都能触发察觉；父类[存读档](M/Mob#storeInBundle,restoreFromBundle)保留状态、是否见敌、目标格和原生标志，不含鼠王这一次性标志，重建后再察觉能再召。
+
+### 两种蝙蝠没有共享吸血逻辑
+
+[蝙蝠](M/Bat#Bat,L18-L36,damageRoll,attackSkill,dr,description,defenseVerb)飞行、基础速度加倍，生命、基础防御、伤害上限、命中和减伤都用了 [adj](M/Mob#adj)，其 `switch` 没有跳出，传零也一直落到默认的 1，不按深度增长。[吸血](M/Bat#attackProc)取传入伤害与缺血的较小值，正数才回血并发治疗粒子，照常返回伤害，所以目标稍后用护盾全挡仍可回血。[抗性](M/Bat#RESISTANCES,L90-L92,resistances)只列武器附魔 `Leech`，不是自己的回血开关；[附魔本身](G/items/weapon/enchantments/Leech#proc:27-50,proc:54-77)直接改攻击者生命，不是以附魔为来源调用蝙蝠受伤。[死亡](M/Bat#die,createLoot)把主掉率重设为六分之一再调父类，主掉落委托父类造治疗药水，备用肉不重设。
+
+[棕蝠](M/BrownBat#BrownBat,L18-L45,damageRoll,attackSkill,dr,defenseVerb,description)是独立飞行怪，伤害范围和减伤固定，命中随深度变，通常先肉后浆果，多掉落时反过来并提高机会。两种蝙蝠各取自己的闪避语和说明。[棕蝠攻击](M/BrownBat#attackProc)十分之一机会延长目标失明，时长取 3 至 9，随后记日志、重算观察、自己转逃跑，返回伤害；不要求目标是英雄。[死亡](M/BrownBat#die)先以五分之一机会遍历当前怪物数组副本，每个都先抽二选一，再检查死者有无敌人，通过才[招呼](M/Mob#beckon)该怪物去敌人格：先触发察觉，非追猎者改游荡，再写目标。因此能让鼠王召鼠，新鼠不参加这轮遍历；即使敌人为空也耗这些随机数并记死亡提示。最后才调父类死亡。

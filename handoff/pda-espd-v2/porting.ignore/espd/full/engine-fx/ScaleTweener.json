@@ -1,0 +1,154 @@
+{
+  "symbol": "ScaleTweener",
+  "targets": [
+    {
+      "name": "ScaleTweener",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java",
+      "startLine": 7,
+      "id": "class:8e69d70202cc2da5e69e187436e6a3ca",
+      "qualifiedName": "com.watabou.noosa.tweeners::ScaleTweener",
+      "language": "java"
+    },
+    {
+      "name": "ScaleTweener",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java",
+      "startLine": 14,
+      "id": "method:c8dadccfdfb20ac64af5b720ab0fade4",
+      "qualifiedName": "com.watabou.noosa.tweeners::ScaleTweener::ScaleTweener",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "ScaleTweener.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "ScaleTweener",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java",
+        "startLine": 7,
+        "id": "class:8e69d70202cc2da5e69e187436e6a3ca",
+        "qualifiedName": "com.watabou.noosa.tweeners::ScaleTweener",
+        "language": "java"
+      },
+      "roots": [
+        "class:8e69d70202cc2da5e69e187436e6a3ca"
+      ],
+      "callers": [
+        {
+          "id": "namespace:f70e36fdb6c3417781536cdd8af6596c",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dcbdbcdfc0e25eb42f035a0e33f7c13e",
+          "name": "fall",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+          "startLine": 38,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            43
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:f70e36fdb6c3417781536cdd8af6596c",
+          "target": "class:8e69d70202cc2da5e69e187436e6a3ca",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.ScaleTweener"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:dcbdbcdfc0e25eb42f035a0e33f7c13e",
+          "target": "class:8e69d70202cc2da5e69e187436e6a3ca",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ScaleTweener"
+          },
+          "line": 43,
+          "column": 13,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "ScaleTweener",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java",
+        "startLine": 14,
+        "id": "method:c8dadccfdfb20ac64af5b720ab0fade4",
+        "qualifiedName": "com.watabou.noosa.tweeners::ScaleTweener::ScaleTweener",
+        "language": "java"
+      },
+      "roots": [
+        "method:c8dadccfdfb20ac64af5b720ab0fade4"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fall",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+      "startLine": 38,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        43
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 3000,
+  "truncated": false
+}

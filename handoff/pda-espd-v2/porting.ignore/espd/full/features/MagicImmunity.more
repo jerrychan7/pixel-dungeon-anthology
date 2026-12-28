@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java** — 55 lines, 6 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.actors.blobs.ConfusionGas;
+5	import com.github.epd.sprout.actors.blobs.CorruptGas;
+6	import com.github.epd.sprout.actors.blobs.ParalyticGas;
+7	import com.github.epd.sprout.actors.blobs.StenchGas;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.mobs.BrokenRobot;
+10	import com.github.epd.sprout.actors.mobs.Eye;
+11	import com.github.epd.sprout.actors.mobs.Warlock;
+12	import com.github.epd.sprout.actors.mobs.Yog;
+13	import com.github.epd.sprout.levels.traps.LightningTrap;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.ui.BuffIndicator;
+16	
+17	public class MagicImmunity extends FlavourBuff {
+18	
+19		public static final float DURATION = 10f;
+20	
+21		@Override
+22		public int icon() {
+23			return BuffIndicator.DISPEL;
+24		}
+25	
+26		@Override
+27		public String toString() {
+28			return Messages.get(this, "name");
+29		}
+30	
+31		@Override
+32		public String desc() {
+33			return Messages.get(this, "desc", dispTurns());
+34		}
+35	
+36		{
+37			immunities.add(ParalyticGas.class);
+38			immunities.add(ToxicGas.class);
+39			immunities.add(ConfusionGas.class);
+40			immunities.add(StenchGas.class);
+41			immunities.add(Burning.class);
+42			immunities.add(ToxicGas.class);
+43			immunities.add(Poison.class);
+44			immunities.add(LightningTrap.Electricity.class);
+45			immunities.add(Warlock.class);
+46			immunities.add(Eye.class);
+47			immunities.add(Yog.BurningFist.class);
+48			immunities.add(BrokenRobot.class);
+49			immunities.add(CorruptGas.class);
+50	
+51	
+52		}
+53	}
+54	
+55	

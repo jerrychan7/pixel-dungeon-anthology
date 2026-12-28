@@ -1,0 +1,292 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java** — 290 lines, 24 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Blindness;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.effects.particles.ElmoParticle;
+8	import com.github.epd.sprout.items.Generator;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.scrolls.Scroll;
+11	import com.github.epd.sprout.items.scrolls.ScrollOfIdentify;
+12	import com.github.epd.sprout.items.scrolls.ScrollOfMagicMapping;
+13	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+14	import com.github.epd.sprout.items.scrolls.ScrollOfRemoveCurse;
+15	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.github.epd.sprout.windows.WndBag;
+21	import com.github.epd.sprout.windows.WndOptions;
+22	import com.watabou.noosa.audio.Sample;
+23	import com.watabou.utils.Bundle;
+24	import com.watabou.utils.Random;
+25	
+26	import java.util.ArrayList;
+27	import java.util.Collections;
+28	
+29	public class UnstableSpellbook extends Artifact {
+30	
+31		{
+32			name = Messages.get(this, "name");
+33			image = ItemSpriteSheet.ARTIFACT_SPELLBOOK;
+34	
+35			reinforced = true;
+36	
+37			level = 0;
+38			levelCap = 10;
+39	
+40			// TODO: 增加高级卷轴效果
+41	
+42			charge = (level / 2) + 3;
+43			partialCharge = 0;
+44			chargeCap = (level / 2) + 3;
+45	
+46			defaultAction = AC_READ;
+47		}
+48	
+49		public static final String AC_READ = Messages.get(UnstableSpellbook.class, "ac_read");
+50		public static final String AC_ADD = Messages.get(UnstableSpellbook.class, "ac_add");
+51	
+52		private final ArrayList<Class> scrolls = new ArrayList<>();
+53	
+54		protected String inventoryTitle = Messages.get(UnstableSpellbook.class, "prompt");
+55		protected WndBag.Mode mode = WndBag.Mode.SCROLL;
+56	
+57		public UnstableSpellbook() {
+58			super();
+59	
+60			Class<?>[] scrollClasses = Generator.Category.SCROLL.classes;
+61			float[] probs = Generator.Category.SCROLL.probs.clone();
+62			int i = Random.chances(probs);
+63	
+64			while (i != -1) {
+65				scrolls.add(scrollClasses[i]);
+66				probs[i] = 0;
+67	
+68				i = Random.chances(probs);
+69			}
+70		}
+71	
+72		@Override
+73		public ArrayList<String> actions(Hero hero) {
+74			ArrayList<String> actions = super.actions(hero);
+75			if (isEquipped(hero) && charge > 0 && !cursed)
+76				actions.add(AC_READ);
+77			if (isEquipped(hero) && level < levelCap && !cursed)
+78				actions.add(AC_ADD);
+79			return actions;
+80		}
+81	
+82		@Override
+83		public boolean isUpgradable() {
+84			return true;
+85		}
+86	
+87		@Override
+88		public void execute(final Hero hero, String action) {
+89			if (action.equals(AC_READ)) {
+90	
+91				if (hero.buff(Blindness.class) != null)
+92					GLog.w(Messages.get(this, "blinded"));
+93				else if (!isEquipped(hero))
+94					GLog.i(Messages.get(this, "equip"));
+95				else if (charge == 0)
+96					GLog.i(Messages.get(this, "no_charge"));
+97				else if (cursed)
+98					GLog.i(Messages.get(this, "cursed"));
+99				else {
+100					charge--;
+101					updateQuickslot();
+102	
+103					Scroll scroll;
+104					Scroll scroll2;
+105					if (level < 30) {
+106						do {
+107							scroll = (Scroll) Generator
+108									.random(Generator.Category.SCROLL);
+109						} while (scroll == null ||
+110								((scroll instanceof ScrollOfIdentify || scroll instanceof ScrollOfMagicMapping || scroll instanceof ScrollOfRemoveCurse) && Random.Int(2) == 0) ||
+111								(scroll instanceof ScrollOfUpgrade || scroll instanceof ScrollOfMagicalInfusion) && Random.Int(3) == 0);
+112	
+113						scroll.ownedByBook = true;
+114						scroll.execute(hero, AC_READ);
+115					} else if (level < 45) {
+116						do {
+117							scroll = (Scroll) Generator
+118									.random(Generator.Category.SCROLL2);
+119						} while (scroll == null ||
+120								((scroll instanceof ScrollOfIdentify || scroll instanceof ScrollOfMagicMapping || scroll instanceof ScrollOfRemoveCurse) && Random.Int(2) == 0));
+121	
+122						scroll.ownedByBook = true;
+123						scroll.execute(hero, AC_READ);
+124					} else {
+125	
+126						do {
+127							scroll = (Scroll) Generator.random(Generator.Category.SCROLL2);
+128						} while (scroll == null ||
+129								((scroll instanceof ScrollOfIdentify || scroll instanceof ScrollOfMagicMapping) && Random.Int(2) == 0) ||
+130								(scroll instanceof ScrollOfRemoveCurse) && Random.Int(5) == 0);
+131	
+132						do {
+133							scroll2 = (Scroll) Generator.random(Generator.Category.SCROLL2);
+134						} while (scroll2 == null || scroll2.getClass() == scroll.getClass() ||
+135								((scroll2 instanceof ScrollOfIdentify || scroll2 instanceof ScrollOfMagicMapping) && Random.Int(2) == 0) ||
+136								(scroll2 instanceof ScrollOfRemoveCurse) && Random.Int(5) == 0);
+137	
+138						final Scroll finalScroll = scroll;
+139						final Scroll finalScroll2 = scroll2;
+140						GameScene.show(
+141								new WndOptions(Messages.get(UnstableSpellbook.class, "multi_title"),
+142										Messages.get(UnstableSpellbook.class, "multi_msg"),
+143										Messages.titleCase(finalScroll.name()),
+144										Messages.titleCase(finalScroll2.name())) {
+145	
+146									@Override
+147									protected void onSelect(int index) {
+148	
+149										if (index == 0) {
+150											finalScroll.execute(hero, AC_READ);
+151										} else {
+152											finalScroll2.execute(hero, AC_READ);
+153										}
+154									}
+155								});
+156					}
+157				}
+158	
+159			} else if (action.equals(AC_ADD)) {
+160				GameScene.selectItem(itemSelector, mode, inventoryTitle);
+161			} else
+162				super.execute(hero, action);
+163		}
+164	
+165		@Override
+166		protected ArtifactBuff passiveBuff() {
+167			return new bookRecharge();
+168		}
+169	
+170		@Override
+171		public Item upgrade() {
+172			if (level < 34)
+173				chargeCap = (((level + 1) / 2) + 3);
+174	
+175			// for artifact transmutation.
+176			while (scrolls.size() > (levelCap - 1 - level) && scrolls.size() > 0)
+177				scrolls.remove(0);
+178	
+179			return super.upgrade();
+180		}
+181	
+182		@Override
+183		public String desc() {
+184			String desc = Messages.get(this, "desc");
+185	
+186			desc += "\n\n";
+187	
+188			if (isEquipped(Dungeon.hero)) {
+189	
+190				if (!cursed)
+191					desc += Messages.get(this, "desc2");
+192				else
+193					desc += Messages.get(this, "desc_cursed");
+194	
+195				desc += "\n\n";
+196	
+197			}
+198	
+199			if (level < levelCap)
+200				if (scrolls.size() > 1)
+201					desc += Messages.get(this, "desc_index")
+202							+ Messages.get(this, "desc3")
+203							+ Messages.get(scrolls.get(0), "name")
+204							+ Messages.get(this, "and")
+205							+ Messages.get(scrolls.get(1), "name")
+206							+ Messages.get(this, "desc4");
+207				else if (scrolls.size() == 1)
+208					desc += Messages.get(this, "desc5", Messages.get(scrolls.get(0), "name"));
+209				else desc += Messages.get(this, "desc6");
+210			else
+211				desc += Messages.get(this, "desc6");
+212	
+213			return desc;
+214		}
+215	
+216		private static final String SCROLLS = "scrolls";
+217	
+218		@Override
+219		public void storeInBundle(Bundle bundle) {
+220			super.storeInBundle(bundle);
+221			bundle.put(SCROLLS, scrolls.toArray(new Class[scrolls.size()]));
+222		}
+223	
+224		@Override
+225		public void restoreFromBundle(Bundle bundle) {
+226			super.restoreFromBundle(bundle);
+227			scrolls.clear();
+228			Collections.addAll(scrolls, bundle.getClassArray(SCROLLS));
+229		}
+230	
+231		public class bookRecharge extends ArtifactBuff {
+232			@Override
+233			public boolean act() {
+234				if (charge < chargeCap && !cursed) {
+235	
+236					if (level < 10){
+237						partialCharge += 1 / (150f - level * 10f);
+238					} else if (level < 30){
+239						partialCharge += 1 / 40f;
+240					} else {
+241						partialCharge += 1 / 30f;
+242					}
+243	
+244					if (partialCharge >= 1) {
+245						partialCharge--;
+246						charge++;
+247	
+248						if (charge == chargeCap) {
+249							partialCharge = 0;
+250						}
+251					}
+252				}
+253	
+254				updateQuickslot();
+255	
+256				spend(TICK);
+257	
+258				return true;
+259			}
+260		}
+261	
+262		protected WndBag.Listener itemSelector = new WndBag.Listener() {
+263			@Override
+264			public void onSelect(Item item) {
+265				if (item != null && item instanceof Scroll && item.isIdentified()) {
+266					Hero hero = Dungeon.hero;
+267					for (int i = 0; (i <= 1 && i < scrolls.size()); i++) {
+268						if (scrolls.get(i).equals(item.getClass())) {
+269							hero.sprite.operate(hero.pos);
+270							hero.busy();
+271							hero.spend(2f);
+272							Sample.INSTANCE.play(Assets.SND_BURNING);
+273							hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+274	
+275							scrolls.remove(i);
+276							item.detach(hero.belongings.backpack);
+277	
+278							upgrade();
+279							GLog.i(Messages.get(UnstableSpellbook.class, "infuse_scroll"));
+280							return;
+281						}
+282					}
+283					if (item != null)
+284						GLog.w(Messages.get(UnstableSpellbook.class, "unable_scroll"));
+285				} else if (item instanceof Scroll && !item.isIdentified())
+286					GLog.w(Messages.get(UnstableSpellbook.class, "unknown_scroll"));
+287			}
+288		};
+289	}
+290	

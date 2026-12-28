@@ -1,0 +1,64 @@
+
+Callers of "Feeling" (20):
+
+enum com.github.epd.sprout.levels::Level::Feeling (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:95
+field       feeling [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:140
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:224
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:59, 60
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:235
+
+method      build [references]
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:41
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:206
+
+method      build [references]
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:93
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:68, 69
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:538
+
+method      build [references]
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:57
+
+method      build [references]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:57
+
+method      tunnelTile [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:486
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:363
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:229
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:65, 66
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:85, 86
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:65, 66
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:71, 72
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:231, 236, 240, 245, 253, 257, 260, 263, 273, 276, +5 more
+
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:452
+

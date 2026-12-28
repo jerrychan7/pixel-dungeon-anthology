@@ -1,0 +1,22 @@
+**spawnPet** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:201
+**Signature:** `void (PET pet, Integer petpos, Integer heropos)`
+
+```java
+201		public void spawnPet(PET pet, Integer petpos, Integer heropos) {
+202			pet.spawn(Dungeon.hero.petLevel);
+203			pet.HP = Dungeon.hero.petHP;
+204			pet.pos = petpos;
+205			pet.state = pet.HUNTING;
+206			pet.kills = Dungeon.hero.petKills;
+207			pet.experience = Dungeon.hero.petExperience;
+208			pet.cooldown = Dungeon.hero.petCooldown;
+209	
+210			GameScene.add(pet);
+211			Actor.addDelayed(new Pushing(pet, heropos, petpos), -1f);
+212		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** addDelayed (app/src/main/java/com/github/epd/sprout/actors/Actor.java:246), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:584), spawn (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:102), Pushing (app/src/main/java/com/github/epd/sprout/effects/Pushing.java:11), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), PET (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:31)
+**Called by ←** petCall (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:129, 133, 137, +9 more)

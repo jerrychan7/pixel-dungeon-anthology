@@ -1,0 +1,13 @@
+
+Callers of "GoldenNut" (3):
+
+class com.github.epd.sprout.items.food::GoldenNut (java) — app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java:12
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:10
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:22
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:192
+

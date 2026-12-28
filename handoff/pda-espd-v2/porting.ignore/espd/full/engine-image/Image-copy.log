@@ -1,0 +1,40 @@
+
+Callers of "copy" (12):
+
+method com.watabou.noosa::Image::copy (java) — app/src/main/java/com/watabou/noosa/Image.java:72
+method      SimpleButton
+  app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java:16
+
+method      Image
+  app/src/main/java/com/watabou/noosa/Image.java:36
+
+method      checked
+  app/src/main/java/com/github/epd/sprout/ui/CheckBox.java:39
+
+method      Banner
+  app/src/main/java/com/github/epd/sprout/ui/Banner.java:23
+
+method      Compass
+  app/src/main/java/com/github/epd/sprout/ui/Compass.java:23
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:176
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:195
+
+method      Sleep
+  app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java:55
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:269
+
+method      Record
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:192, 206
+
+method      Alert
+  app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java:71
+
+method      BusyIndicator
+  app/src/main/java/com/github/epd/sprout/ui/BusyIndicator.java:11
+

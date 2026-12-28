@@ -1,0 +1,365 @@
+[!] no definition of "upgrade" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "upgrade" — 30 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs.npcs::Blacksmith::upgrade (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:157 (1):
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:73
+
+
+method com.github.epd.sprout.actors.mobs.npcs::Blacksmith2::upgrade (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:112 (1):
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:82
+
+
+method com.github.epd.sprout.items::DewVial::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:403 (1):
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:396
+
+
+method com.github.epd.sprout.items::Item::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/Item.java:314 (36):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/Item.java:328
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:220
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:132
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:141, 147, 157
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:157
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:181, 183
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:122
+
+method      steal
+  app/src/main/java/com/github/epd/sprout/items/artifacts/MasterThievesArmband.java:78, 83
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:169
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:271
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:218
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:193
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:179
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:55
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:124
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:96, 102
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:295
+
+method      onItemSelected
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java:26
+
+method      onItemSelected
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java:40, 42
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:167
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:123
+
+method      charge
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:231
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java:93
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:405
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:194
+
+method      uncurse
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:350, 359, 369, 377
+
+method      holyexplode
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:397
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/Item.java:495
+
+method      changeArtifact
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:206
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:84, 86
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:107
+
+method      uncurse
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:69, 80
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:84, 86
+
+method      prizeUncursed
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:73
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:85, 87
+
+method      transferUpgrade
+  app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:116
+
+
+method com.github.epd.sprout.items.armor::Armor::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:143 (3):
+
+method      random
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:250
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:333
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:145
+
+
+method com.github.epd.sprout.items.armor::ClassArmor::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java:30 (1):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:79
+
+
+method com.github.epd.sprout.items.artifacts::ChaliceOfBlood::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:116 (1):
+
+method      prick
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:112
+
+
+method com.github.epd.sprout.items.artifacts::CloakOfShadows::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:121 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:229
+
+
+method com.github.epd.sprout.items.artifacts::DriedRose::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:157 (1):
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:260
+
+
+method com.github.epd.sprout.items.artifacts::LloydsBeacon::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:267 (3):
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:209
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:160
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:99
+
+
+method com.github.epd.sprout.items.artifacts::SandalsOfNature::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:156 (1):
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:215
+
+
+method com.github.epd.sprout.items.artifacts::TimekeepersHourglass::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:124 (1):
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:350
+
+
+method com.github.epd.sprout.items.artifacts::UnstableSpellbook::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:170 (1):
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:278
+
+
+method com.github.epd.sprout.items.consumables::ArmorKit::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:68 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.consumables::UpgradeBlobRed::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:70 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.consumables::UpgradeBlobViolet::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:69 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.consumables::UpgradeBlobYellow::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:69 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.misc::MiscEquippable::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:52 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.rings::Ring::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:120 (3):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:85
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:205, 207
+
+method      changeRing
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:176, 181
+
+
+method com.github.epd.sprout.items.rings::RingOfHaste::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:74 (1):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:120
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfMultiUpgrade::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java:33 (1):
+
+method      onItemSelected
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java:29
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfUpgrade::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java:52 (4):
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:122, 139, 145
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:166
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:94, 100
+
+method      onItemSelected
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java:45
+
+
+method com.github.epd.sprout.items.wands::Wand::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:217 (3):
+
+method      changeWand
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:222
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:205, 212
+
+method      random
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:294
+
+
+method com.github.epd.sprout.items.weapon::Weapon::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:183 (9):
+
+method      random
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:218
+
+method      SokobanSentinel
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:46, 47, 48, 49, 50
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:161
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:332
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:138
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java:48
+
+method      Sentinel
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:46, 47, 48
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:43
+
+method      MineSentinel
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:64
+
+
+method com.github.epd.sprout.items.weapon.melee::Chainsaw::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:83 (4):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java:37
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java:42
+
+method      safeUpgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:95
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:85
+
+
+method com.github.epd.sprout.items.weapon.melee::MeleeWeapon::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java:37 (6):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java:39
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:183
+
+method      changeWeapon
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:149
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java:38
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:91
+
+method      safeUpgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java:52
+
+
+method com.github.epd.sprout.items.weapon.melee::Spork::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java:32 (1):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java:42
+
+
+method com.github.epd.sprout.items.weapon.melee.relic::RelicMeleeWeapon::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:147 (3):
+
+method      safeUpgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:166
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:183
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:149
+
+
+method com.github.epd.sprout.items.weapon.missiles::Boomerang::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:34 (1):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:36
+
+
+method com.github.epd.sprout.items.weapon.missiles::JupitersWraith::upgrade (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:125 (1):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:127
+

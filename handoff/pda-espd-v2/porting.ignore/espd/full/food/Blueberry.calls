@@ -1,0 +1,33 @@
+
+Callers of "Blueberry" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::Blueberry (java) — app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:23 (8):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:17
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:7
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:19
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:24
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:12
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:32
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:89
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:177
+
+
+method com.github.epd.sprout.items.food::Blueberry::Blueberry (java) — app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:157 (0):
+
+  (no callers)

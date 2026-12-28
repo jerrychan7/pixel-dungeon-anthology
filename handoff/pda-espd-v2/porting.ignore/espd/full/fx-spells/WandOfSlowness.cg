@@ -1,0 +1,58 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java** — 56 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Slow;
+9	import com.github.epd.sprout.effects.MagicMissile;
+10	import com.github.epd.sprout.mechanics.Ballistica;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.noosa.audio.Sample;
+15	import com.watabou.utils.Callback;
+16	import com.watabou.utils.Random;
+17	
+18	public class WandOfSlowness extends Wand {
+19	
+20		{
+21			name = Messages.get(this, "name");
+22			image = ItemSpriteSheet.WAND_SLOWNESS;
+23		}
+24	
+25		@Override
+26		protected void onZap(Ballistica bolt) {
+27			Char ch = Actor.findChar(bolt.collisionPos);
+28			if (ch != null) {
+29	
+30				Buff.affect(ch, Slow.class, Slow.duration(ch) / 3 + level());
+31	
+32			} else {
+33	
+34				GLog.i(Messages.get(WandOfPoison.class, "nothing"));
+35	
+36			}
+37		}
+38	
+39		@Override
+40		protected void fx(Ballistica bolt, Callback callback) {
+41			MagicMissile.slowness(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+42			Sample.INSTANCE.play(Assets.SND_ZAP);
+43		}
+44	
+45		@Override
+46		public void proc(Char attacker, Char defender, int damage) {
+47			if (level > Random.IntRange(0, 25))
+48			Buff.affect(defender, Slow.class, level);
+49		}
+50	
+51		@Override
+52		public String desc() {
+53			return Messages.get(this, "desc");
+54		}
+55	}
+56	

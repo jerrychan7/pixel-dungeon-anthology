@@ -1,0 +1,78 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Paralysis.java** — 76 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.items.wands.Wand;
+7	import com.github.epd.sprout.items.weapon.Weapon;
+8	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.ItemSprite;
+11	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+12	import com.watabou.utils.Random;
+13	
+14	public class Paralysis extends Weapon.Enchantment {
+15	
+16		private static final String TXT_STUNNING = Messages.get(Paralysis.class, "name");
+17	
+18		private static ItemSprite.Glowing YELLOW = new ItemSprite.Glowing(0xCCAA44);
+19	
+20		@Override
+21		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+22			return false;
+23		}
+24	
+25		@Override
+26		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+27			// lvl 0 - 13%
+28			// lvl 1 - 22%
+29			// lvl 2 - 30%
+30			int level = Math.max(0, weapon.level);
+31	
+32			if (Random.Int(level + 8) >= 7) {
+33	
+34				Buff.prolong(
+35						defender,
+36						com.github.epd.sprout.actors.buffs.Paralysis.class,
+37						Random.Float(1, 1.5f + level));
+38	
+39				return true;
+40			} else {
+41				return false;
+42			}
+43		}
+44	
+45		@Override
+46		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+47			// lvl 0 - 13%
+48			// lvl 1 - 22%
+49			// lvl 2 - 30%
+50			int level = Math.max(0, weapon.level);
+51	
+52			if (Random.Int(level + 8) >= 7) {
+53	
+54				Buff.prolong(
+55						defender,
+56						com.github.epd.sprout.actors.buffs.Paralysis.class,
+57						Random.Float(1, 1.5f + level));
+58	
+59				return true;
+60			} else {
+61				return false;
+62			}
+63		}
+64	
+65		@Override
+66		public Glowing glowing() {
+67			return YELLOW;
+68		}
+69	
+70		@Override
+71		public String name(String weaponName) {
+72			return String.format(TXT_STUNNING, weaponName);
+73		}
+74	
+75	}
+76	

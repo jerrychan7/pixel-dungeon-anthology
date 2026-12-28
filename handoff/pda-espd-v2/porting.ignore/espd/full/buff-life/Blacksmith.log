@@ -1,0 +1,332 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java** — 330 lines, 33 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Challenges;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.Journal;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.items.EquipableItem;
+11	import com.github.epd.sprout.items.Heap;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.teleporter.SanChikarah;
+14	import com.github.epd.sprout.items.quest.SanChikarahDeath;
+15	import com.github.epd.sprout.items.quest.SanChikarahLife;
+16	import com.github.epd.sprout.items.quest.SanChikarahTranscend;
+17	import com.github.epd.sprout.items.artifacts.Artifact;
+18	import com.github.epd.sprout.items.quest.Anvil;
+19	import com.github.epd.sprout.items.quest.DarkGold;
+20	import com.github.epd.sprout.items.quest.Pickaxe;
+21	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+22	import com.github.epd.sprout.levels.rooms.Room;
+23	import com.github.epd.sprout.levels.rooms.standard.BlacksmithRoom;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.BlacksmithSprite;
+27	import com.github.epd.sprout.utils.GLog;
+28	import com.github.epd.sprout.windows.WndBlacksmith;
+29	import com.github.epd.sprout.windows.WndQuest;
+30	import com.watabou.noosa.audio.Sample;
+31	import com.watabou.utils.Bundle;
+32	import com.watabou.utils.Random;
+33	
+34	import java.util.ArrayList;
+35	
+36	public class Blacksmith extends NPC {
+37	
+38		{
+39			name = Messages.get(this, "name");
+40			spriteClass = BlacksmithSprite.class;
+41	
+42			properties.add(Property.IMMOVABLE);
+43		}
+44	
+45	
+46		@Override
+47		protected boolean act() {
+48			throwItem();
+49			return super.act();
+50		}
+51	
+52		@Override
+53		public boolean interact() {
+54	
+55			sprite.turnTo(pos, Dungeon.hero.pos);
+56	
+57			if (!Quest.given) {
+58	
+59				GameScene.show(new WndQuest(this, Quest.alternative ? Messages.get(Blacksmith.class, "bloodone")
+60						: Messages.get(Blacksmith.class, "goldone")) {
+61	
+62					@Override
+63					public void onBackPressed() {
+64						super.onBackPressed();
+65	
+66						Quest.given = true;
+67						Quest.completed = false;
+68	
+69						if (Quest.alternative) {
+70							Quest.placeItem();
+71						}
+72	
+73						Item.autocollect(new Pickaxe(), Dungeon.hero.pos);
+74	
+75					}
+76				});
+77	
+78				Journal.add(Journal.Feature.TROLL);
+79	
+80			} else if (!Quest.completed) {
+81	
+82				if (Quest.alternative) {
+83	
+84					Anvil dust = Dungeon.hero.belongings.getItem(Anvil.class);
+85					if (dust == null || dust.cursed) {
+86						tell(Messages.get(Blacksmith.class, "four"));
+87					} else {
+88						tell(Messages.get(this, "completed"));
+89						dust.detach(Dungeon.hero.belongings.backpack);
+90	
+91						Quest.completed = true;
+92						Quest.reforged = false;
+93					}
+94	
+95				} else {
+96					DarkGold gold = Dungeon.hero.belongings.getItem(DarkGold.class);
+97					if (gold == null || gold.quantity() < 30) {
+98						tell(Messages.get(Blacksmith.class, "three"));
+99					} else {
+100						tell(Messages.get(Blacksmith.class, "completed"));
+101						if (gold.quantity != 30)
+102							gold.detach(Dungeon.hero.belongings.backpack, 30);
+103						else gold.detachAll(Dungeon.hero.belongings.backpack);
+104	
+105						Quest.completed = true;
+106						Quest.reforged = false;
+107					}
+108				}
+109			} else if (checksan()) {
+110				tell(Messages.get(Blacksmith.class, "collected"));
+111				Item.autocollect(new SanChikarah(), Dungeon.hero.pos);
+112			} else if (!Quest.reforged) {
+113				GameScene.show(new WndBlacksmith(this, Dungeon.hero));
+114			} else if (Dungeon.questTweaks) {
+115				GameScene.show(new WndBlacksmith(this, Dungeon.hero));
+116			} else tell(Messages.get(Blacksmith.class, "lost"));
+117	
+118			return false;
+119		}
+120	
+121		private void tell(String text) {
+122			GameScene.show(new WndQuest(this, text));
+123		}
+124	
+125		public static String verify(Item item1, Item item2) {
+126	
+127			if (item1 == item2) {
+128				return Messages.get(Blacksmith.class, "sametwice");
+129			}
+130	
+131			if (!item1.isIdentified() || !item2.isIdentified()) {
+132				return Messages.get(Blacksmith.class, "identify");
+133			}
+134	
+135			if (item1.cursed || item2.cursed) {
+136				return Messages.get(Blacksmith.class, "cursed");
+137			}
+138	
+139			if (item1.level < 0 || item2.level < 1) {
+140				return Messages.get(Blacksmith.class, "junk");
+141			}
+142	
+143			if ((item1.level + item2.level > 15) && !item1.isReinforced()) {
+144				return Messages.get(Blacksmith.class, "reinforce");
+145			}
+146	
+147			if (!item1.isUpgradable() || !item2.isUpgradable()
+148					|| item1 instanceof Artifact || item2 instanceof Artifact) {
+149				return Messages.get(Blacksmith.class, "cant");
+150			}
+151	
+152			return null;
+153		}
+154	
+155		private static float upgradeChance = 0.5f;
+156	
+157		public static void upgrade(Item item1, Item item2) {
+158	
+159			Item first, second;
+160	
+161			first = item1;
+162			second = item2;
+163	
+164	
+165			Sample.INSTANCE.play(Assets.SND_EVOKE);
+166			ScrollOfUpgrade.upgrade(Dungeon.hero);
+167			Item.evoke(Dungeon.hero);
+168	
+169			if (first.isEquipped(Dungeon.hero)) {
+170				((EquipableItem) first).doUnequip(Dungeon.hero, true);
+171			}
+172	
+173			DarkGold gold = Dungeon.hero.belongings.getItem(DarkGold.class);
+174			if (gold != null) {
+175				upgradeChance = (upgradeChance + (gold.quantity() * 0.05f));
+176			}
+177			if (first != null) {
+178				for (int i = 0; i < second.level; i++) {
+179					if (i < 2) {
+180						Sample.INSTANCE.play(Assets.SND_EVOKE);
+181						first.upgrade();
+182					} else if (Random.Float() < upgradeChance) {
+183						first.upgrade();
+184						upgradeChance = Math.max(0.5f, upgradeChance - 0.1f);
+185					}
+186				}
+187			}
+188	
+189			Dungeon.hero.spendAndNext(2f);
+190	
+191			if (second.isEquipped(Dungeon.hero)) {
+192				((EquipableItem) second).doUnequip(Dungeon.hero, false);
+193			}
+194			second.detachAll(Dungeon.hero.belongings.backpack);
+195			if (gold != null) {
+196				gold.detachAll(Dungeon.hero.belongings.backpack);
+197			}
+198			Quest.reforged = true;
+199	
+200			if (Dungeon.questTweaks) {
+201				GLog.h(Messages.get(Blacksmith.class, "challenge"));
+202			}
+203	
+204			Journal.remove(Journal.Feature.TROLL);
+205		}
+206	
+207		public static boolean checksan() {
+208			SanChikarahDeath san1 = Dungeon.hero.belongings.getItem(SanChikarahDeath.class);
+209			SanChikarahLife san2 = Dungeon.hero.belongings.getItem(SanChikarahLife.class);
+210			SanChikarahTranscend san3 = Dungeon.hero.belongings.getItem(SanChikarahTranscend.class);
+211	
+212			if (san1 != null && san2 != null && san3 != null) {
+213				san1.detachAll(Dungeon.hero.belongings.backpack);
+214				san2.detachAll(Dungeon.hero.belongings.backpack);
+215				san3.detachAll(Dungeon.hero.belongings.backpack);
+216				return true;
+217			} else {
+218				return false;
+219			}
+220	
+221		}
+222	
+223		@Override
+224		public int defenseSkill(Char enemy) {
+225			return 1000;
+226		}
+227	
+228		@Override
+229		public void damage(int dmg, Object src) {
+230		}
+231	
+232		@Override
+233		public void add(Buff buff) {
+234		}
+235	
+236		@Override
+237		public boolean reset() {
+238			return true;
+239		}
+240	
+241		@Override
+242		public String description() {
+243			return Messages.get(this, "desc");
+244		}
+245	
+246		public static class Quest {
+247	
+248			private static boolean spawned;
+249	
+250			private static boolean alternative;
+251			private static boolean given;
+252			private static boolean completed;
+253			private static boolean reforged;
+254	
+255			public static void reset() {
+256				spawned = false;
+257				given = false;
+258				completed = false;
+259				reforged = false;
+260			}
+261	
+262			private static final String NODE = "blacksmith";
+263	
+264			private static final String SPAWNED = "spawned";
+265			private static final String ALTERNATIVE = "alternative";
+266			private static final String GIVEN = "given";
+267			private static final String COMPLETED = "completed";
+268			private static final String REFORGED = "reforged";
+269	
+270			public static void storeInBundle(Bundle bundle) {
+271	
+272				Bundle node = new Bundle();
+273	
+274				node.put(SPAWNED, spawned);
+275	
+276				if (spawned) {
+277					node.put(ALTERNATIVE, alternative);
+278					node.put(GIVEN, given);
+279					node.put(COMPLETED, completed);
+280					node.put(REFORGED, reforged);
+281				}
+282	
+283				bundle.put(NODE, node);
+284			}
+285	
+286			public static void restoreFromBundle(Bundle bundle) {
+287	
+288				Bundle node = bundle.getBundle(NODE);
+289	
+290				if (!node.isNull() && (spawned = node.getBoolean(SPAWNED))) {
+291					alternative = node.getBoolean(ALTERNATIVE);
+292					given = node.getBoolean(GIVEN);
+293					completed = node.getBoolean(COMPLETED);
+294					reforged = node.getBoolean(REFORGED);
+295				} else {
+296					reset();
+297				}
+298			}
+299	
+300			public static ArrayList<Room> spawn( ArrayList<Room> rooms ) {
+301				if (!spawned && Dungeon.depth == 11) {
+302	
+303					rooms.add(new BlacksmithRoom());
+304					spawned = true;
+305					alternative = Random.Int( 2 ) == 0;
+306	
+307					given = false;
+308	
+309				}
+310				return rooms;
+311			}
+312	
+313			public static void placeItem() {
+314	
+315				int pos = Dungeon.level.randomRespawnCell();
+316				while (Dungeon.level.heaps.get(pos) != null) {
+317					pos = Dungeon.level.randomRespawnCell();
+318				}
+319	
+320				if (pos != -1) {
+321					Heap heap = Dungeon.level.drop(new Anvil(), pos);
+322					heap.type = Heap.Type.HARD_TOMB;
+323					heap.sprite.link();
+324					given = true;
+325				}
+326	
+327			}
+328		}
+329	}
+330	

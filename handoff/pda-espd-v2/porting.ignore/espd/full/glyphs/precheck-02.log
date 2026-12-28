@@ -1,0 +1,16 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/glyphs/work-02.md sha256=2b09571965e19d507359c05643559c2bc864a8093b1dc45b558c059699c02acd
+porting.ignore/espd/full/glyphs/targets.txt sha256=2fcffcbdce3b915d5f13f53cd23207cd1f0a236e753dfb24fafe73d90b0a23b8
+
+检查了 1 份文档、0 份源码，共 143 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=10

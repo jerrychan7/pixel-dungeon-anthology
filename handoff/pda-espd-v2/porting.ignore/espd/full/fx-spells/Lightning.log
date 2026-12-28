@@ -1,0 +1,154 @@
+**app/src/main/java/com/github/epd/sprout/effects/Lightning.java** — 152 lines, 25 symbols · used by 21 files: app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java, app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java, app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java, app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java, app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java, app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java, app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java, +13 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.DungeonTilemap;
+8	import com.watabou.noosa.Game;
+9	import com.watabou.noosa.Group;
+10	import com.watabou.noosa.Image;
+11	import com.watabou.noosa.audio.Sample;
+12	import com.watabou.utils.Callback;
+13	import com.watabou.utils.PointF;
+14	import com.watabou.utils.Random;
+15	
+16	import java.util.Arrays;
+17	import java.util.List;
+18	
+19	import javax.microedition.khronos.opengles.GL10;
+20	
+21	public class Lightning extends Group {
+22	
+23		private static final float DURATION = 0.3f;
+24	
+25		private float life;
+26	
+27		private List<Arc> arcs;
+28	
+29		private Callback callback;
+30	
+31		public Lightning(int from, int to, Callback callback){
+32			this(Arrays.asList(new Arc(from, to)), callback);
+33		}
+34	
+35		public Lightning(PointF from, int to, Callback callback){
+36			this(Arrays.asList(new Arc(from, to)), callback);
+37		}
+38	
+39		public Lightning(int from, PointF to, Callback callback){
+40			this(Arrays.asList(new Arc(from, to)), callback);
+41		}
+42	
+43		public Lightning(PointF from, PointF to, Callback callback){
+44			this(Arrays.asList(new Arc(from, to)), callback);
+45		}
+46	
+47		public Lightning( List<Arc> arcs, Callback callback ) {
+48	
+49			super();
+50	
+51			this.arcs = arcs;
+52			for (Arc arc : this.arcs)
+53				add(arc);
+54	
+55			this.callback = callback;
+56	
+57			life = DURATION;
+58	
+59			Sample.INSTANCE.play( Assets.SND_LIGHTNING );
+60		}
+61	
+62		private static final double A = 180 / Math.PI;
+63	
+64		@Override
+65		public void update() {
+66			if ((life -= Game.elapsed) < 0) {
+67	
+68				killAndErase();
+69				if (callback != null) {
+70					callback.call();
+71				}
+72	
+73			} else {
+74	
+75				float alpha = life / DURATION;
+76	
+77				for (Arc arc : arcs) {
+78					arc.alpha(alpha);
+79				}
+80	
+81				super.update();
+82			}
+83		}
+84	
+85		@Override
+86		public void draw() {
+87			GLES20.glBlendFunc( GL10.GL_SRC_ALPHA, GL10.GL_ONE );
+88			super.draw();
+89			GLES20.glBlendFunc( GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA );
+90		}
+91	
+92		//A lightning object is meant to be loaded up with arcs.
+93		//these act as a means of easily expressing lighting between two points.
+94		public static class Arc extends Group {
+95	
+96			private Image arc1, arc2;
+97	
+98			//starting and ending x/y values
+99			private PointF start, end;
+100	
+101			public Arc(int from, int to){
+102				this( DungeonTilemap.tileCenterToWorld(from),
+103						DungeonTilemap.tileCenterToWorld(to));
+104			}
+105	
+106			public Arc(PointF from, int to){
+107				this( from, DungeonTilemap.tileCenterToWorld(to));
+108			}
+109	
+110			public Arc(int from, PointF to){
+111				this( DungeonTilemap.tileCenterToWorld(from), to);
+112			}
+113	
+114			public Arc(PointF from, PointF to){
+115				start = from;
+116				end = to;
+117	
+118				arc1 = new Image(Effects.get(Effects.Type.LIGHTNING));
+119				arc1.x = start.x - arc1.origin.x;
+120				arc1.y = start.y - arc1.origin.y;
+121				arc1.origin.set( 0, arc1.height()/2 );
+122				add( arc1 );
+123	
+124				arc2 = new Image(Effects.get(Effects.Type.LIGHTNING));
+125				arc2.origin.set( 0, arc2.height()/2 );
+126				add( arc2 );
+127			}
+128	
+129			public void alpha(float alpha) {
+130				arc1.am = arc2.am = alpha;
+131			}
+132	
+133			@Override
+134			public void update() {
+135				float x2 = (start.x + end.x) / 2 + Random.Float( -4, +4 );
+136				float y2 = (start.y + end.y) / 2 + Random.Float( -4, +4 );
+137	
+138				float dx = x2 - start.x;
+139				float dy = y2 - start.y;
+140				arc1.angle = (float)(Math.atan2( dy, dx ) * A);
+141				arc1.scale.x = (float)Math.sqrt( dx * dx + dy * dy ) / arc1.width;
+142	
+143				dx = end.x - x2;
+144				dy = end.y - y2;
+145				arc2.angle = (float)(Math.atan2( dy, dx ) * A);
+146				arc2.scale.x = (float)Math.sqrt( dx * dx + dy * dy ) / arc2.width;
+147				arc2.x = x2 - arc2.origin.x;
+148				arc2.y = y2 - arc2.origin.x;
+149			}
+150		}
+151	}
+152	

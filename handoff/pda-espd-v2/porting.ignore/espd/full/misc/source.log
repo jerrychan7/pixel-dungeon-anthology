@@ -1,0 +1,787 @@
+**app/src/main/java/com/github/epd/sprout/items/misc/AutoPotion.java** — 44 lines, 8 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java, app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+6	
+7	public class AutoPotion extends MiscEquippable {
+8	
+9		{
+10			name = Messages.get(this, "name");
+11			image = ItemSpriteSheet.AUTOPOTION;
+12		}
+13	
+14		@Override
+15		protected MiscBuff buff() {
+16			return new AutoHealPotion();
+17		}
+18	
+19		public class AutoHealPotion extends MiscBuff {
+20		}
+21	
+22		@Override
+23		public String cursedDesc() {
+24			return Messages.get(this, "cursed", this);
+25		}
+26	
+27		@Override
+28		public boolean isIdentified() {
+29			return true;
+30		}
+31	
+32		@Override
+33		public boolean isUpgradable() {
+34			return false;
+35		}
+36	
+37		@Override
+38		public String desc() {
+39			return Messages.get(this, "desc");
+40		}
+41	
+42	
+43	}
+44	
+**app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java** — 157 lines, 19 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/misc/AutoPotion.java, app/src/main/java/com/github/epd/sprout/items/misc/Spectacles.java, app/src/main/java/com/github/epd/sprout/items/KindofMisc.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.KindofMisc;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.watabou.utils.Random;
+12	
+13	import java.util.ArrayList;
+14	
+15	public class MiscEquippable extends KindofMisc {
+16	
+17		public String cursedDesc() {
+18			return Messages.get(this, "cursed", this);
+19		}
+20	
+21		protected Buff buff;
+22	
+23		@Override
+24		public ArrayList<String> actions(Hero hero) {
+25			ArrayList<String> actions = super.actions(hero);
+26			actions.add(isEquipped(hero) ? AC_UNEQUIP : AC_EQUIP);
+27			return actions;
+28		}
+29	
+30		@Override
+31		public void activate(Char ch) {
+32			buff = buff();
+33			buff.attachTo(ch);
+34		}
+35	
+36		@Override
+37		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+38			if (super.doUnequip(hero, collect, single)) {
+39	
+40				hero.remove(buff);
+41				buff = null;
+42	
+43				return true;
+44	
+45			} else {
+46	
+47				return false;
+48	
+49			}
+50		}
+51	
+52		@Override
+53		public Item upgrade() {
+54	
+55			super.upgrade();
+56	
+57			if (buff != null) {
+58	
+59				Char owner = buff.target;
+60				buff.detach();
+61				if ((buff = buff()) != null) {
+62					buff.attachTo(owner);
+63				}
+64			}
+65	
+66			return this;
+67		}
+68	
+69	
+70		@Override
+71		public String name() {
+72			return name;
+73		}
+74	
+75		@Override
+76		public String desc() {
+77			return Messages.get(this, "desc");
+78		}
+79	
+80		@Override
+81		public String info() {
+82			if (isEquipped(Dungeon.hero)) {
+83	
+84				return desc();
+85	
+86	
+87			} else if (cursed && cursedKnown) {
+88	
+89				return desc();
+90	
+91			} else {
+92	
+93				return desc();
+94	
+95			}
+96		}
+97	
+98	
+99		@Override
+100		public Item random() {
+101			if (Random.Float() < 0.3f) {
+102				level = -Random.Int(1, 3);
+103				cursed = true;
+104			} else
+105				level = Random.Int(1, 2);
+106			return this;
+107		}
+108	
+109	
+110		@Override
+111		public int price() {
+112			int price = 75;
+113			if (cursed && cursedKnown) {
+114				price /= 2;
+115			}
+116			if (levelKnown) {
+117				if (level > 0) {
+118					price *= (level + 1);
+119				} else if (level < 0) {
+120					price /= (1 - level);
+121				}
+122			}
+123			if (price < 1) {
+124				price = 1;
+125			}
+126			return price;
+127		}
+128	
+129		protected MiscBuff buff() {
+130			return null;
+131		}
+132	
+133	
+134		public class MiscBuff extends Buff {
+135	
+136			public int level;
+137	
+138			public MiscBuff() {
+139				level = MiscEquippable.this.level;
+140			}
+141	
+142			@Override
+143			public boolean attachTo(Char target) {
+144	
+145				return super.attachTo(target);
+146			}
+147	
+148			@Override
+149			public boolean act() {
+150	
+151				spend(TICK);
+152	
+153				return true;
+154			}
+155		}
+156	}
+157	
+**app/src/main/java/com/github/epd/sprout/items/misc/Rice.java** — 151 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.actors.mobs.Mob;
+9	import com.github.epd.sprout.effects.CellEmitter;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.bombs.DumplingBomb;
+13	import com.github.epd.sprout.items.weapon.missiles.RiceBall;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.watabou.noosa.audio.Sample;
+18	
+19	import java.util.ArrayList;
+20	
+21	public class Rice extends Item {
+22	
+23		public static final String AC_COOK = Messages.get(Rice.class, "ac1");
+24		public static final String AC_COOKBOMB = Messages.get(Rice.class, "ac2");
+25	
+26		public static final float TIME_TO_COOK = 1;
+27		public static final float TIME_TO_COOK_BOMB = 4;
+28	
+29		{
+30			name = Messages.get(this, "name");
+31			image = ItemSpriteSheet.SEED_RICE;
+32	
+33			stackable = false;
+34	
+35			defaultAction = AC_COOK;
+36		}
+37	
+38		private int bombcost = 5;
+39	
+40		@Override
+41		public ArrayList<String> actions(Hero hero) {
+42			ArrayList<String> actions = super.actions(hero);
+43			actions.add(AC_COOK);
+44			actions.add(AC_COOKBOMB);
+45			return actions;
+46		}
+47	
+48		@Override
+49		public void execute(Hero hero, String action) {
+50	
+51			if (action.equals(AC_COOK)) {
+52	
+53				hero.spend(TIME_TO_COOK);
+54				hero.busy();
+55	
+56				hero.sprite.operate(hero.pos);
+57	
+58				RiceBall riceball = new RiceBall();
+59				if (riceball.doPickUp(Dungeon.hero)) {
+60					GLog.i(Messages.get(Hero.class, "have"), riceball.name());
+61					Statistics.ballsCooked++;
+62				} else {
+63					Dungeon.level.drop(riceball, Dungeon.hero.pos).sprite.drop();
+64					Statistics.ballsCooked++;
+65				}
+66	
+67	
+68				if (Statistics.ballsCooked > 200) {
+69					detach(Dungeon.hero.belongings.backpack);
+70					GLog.n(Messages.get(Rice.class, "b1"));
+71				} else if (Statistics.ballsCooked > 175) {
+72					GLog.n(Messages.get(Rice.class, "b2"));
+73				} else if (Statistics.ballsCooked > 150) {
+74					GLog.n(Messages.get(Rice.class, "b3"));
+75				}
+76	
+77			} else if (action.equals(AC_COOKBOMB)) {
+78	
+79				hero.spend(TIME_TO_COOK_BOMB);
+80				hero.busy();
+81	
+82				hero.sprite.operate(hero.pos);
+83	
+84				DumplingBomb bomb = new DumplingBomb();
+85				if (bomb.doPickUp(Dungeon.hero)) {
+86					GLog.i(Messages.get(Hero.class, "have"), bomb.name());
+87					Statistics.ballsCooked += bombcost;
+88				} else {
+89					Dungeon.level.drop(bomb, Dungeon.hero.pos).sprite.drop();
+90					Statistics.ballsCooked += bombcost;
+91				}
+92	
+93	
+94				if (Statistics.ballsCooked > 200) {
+95					detach(Dungeon.hero.belongings.backpack);
+96					GLog.n(Messages.get(Rice.class, "b1"));
+97				} else if (Statistics.ballsCooked > 175) {
+98					GLog.n(Messages.get(Rice.class, "b2"));
+99				} else if (Statistics.ballsCooked > 150) {
+100					GLog.n(Messages.get(Rice.class, "b3"));
+101				}
+102	
+103	
+104			} else {
+105				super.execute(hero, action);
+106	
+107			}
+108		}
+109	
+110		@Override
+111		public boolean doPickUp(Hero hero) {
+112			if (super.doPickUp(hero)) {
+113	
+114				if (Dungeon.level != null && Dungeon.depth == 32) {
+115					for (Mob mob : Dungeon.level.mobs) {
+116						mob.beckon(Dungeon.hero.pos);
+117					}
+118	
+119					GLog.w(Messages.get(Rice.class, "enrage"));
+120					CellEmitter.center(Dungeon.hero.pos).start(
+121							Speck.factory(Speck.SCREAM), 0.3f, 3);
+122					Sample.INSTANCE.play(Assets.SND_CHALLENGE);
+123				}
+124	
+125				return true;
+126			} else {
+127				return false;
+128			}
+129		}
+130	
+131		@Override
+132		public boolean isUpgradable() {
+133			return false;
+134		}
+135	
+136		@Override
+137		public boolean isIdentified() {
+138			return true;
+139		}
+140	
+141		@Override
+142		public int price() {
+143			return 10 * quantity;
+144		}
+145	
+146		@Override
+147		public String info() {
+148			return Messages.get(this, "desc");
+149		}
+150	}
+151	
+**app/src/main/java/com/github/epd/sprout/items/misc/Spectacles.java** — 44 lines, 8 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java, app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+6	
+7	public class Spectacles extends MiscEquippable {
+8	
+9		{
+10			name = Messages.get(this, "name");
+11			image = ItemSpriteSheet.OTILUKES_SPECS;
+12		}
+13	
+14		@Override
+15		protected MiscBuff buff() {
+16			return new MagicSight();
+17		}
+18	
+19		public class MagicSight extends MiscBuff {
+20		}
+21	
+22		@Override
+23		public String cursedDesc() {
+24			return Messages.get(this, "cursed", this);
+25		}
+26	
+27		@Override
+28		public boolean isIdentified() {
+29			return true;
+30		}
+31	
+32		@Override
+33		public boolean isUpgradable() {
+34			return false;
+35		}
+36	
+37		@Override
+38		public String desc() {
+39			return Messages.get(this, "desc");
+40		}
+41	
+42	
+43	}
+44	
+**app/src/main/java/com/github/epd/sprout/items/misc/Towel.java** — 141 lines, 15 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.buffs.Bleeding;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Ooze;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.actors.mobs.pets.PET;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.watabou.utils.PathFinder;
+17	
+18	import java.util.ArrayList;
+19	
+20	public class Towel extends Item {
+21	
+22		{
+23			defaultAction = AC_TOWEL;
+24		}
+25	
+26		private static final String TXT_APPLY = Messages.get(Towel.class, "apply");
+27		private static final String TXT_END = Messages.get(Towel.class, "end");
+28	
+29		public static final float TIME_TO_USE = 1;
+30	
+31		public static final String AC_TOWEL = Messages.get(Towel.class, "ac_apply");
+32		public static final String AC_TOWEL_PET = Messages.get(Towel.class, "ac_pet");
+33	
+34		{
+35			name = Messages.get(this, "name");
+36			image = ItemSpriteSheet.TOWEL;
+37			level = 10;
+38	
+39		}
+40	
+41	
+42		@Override
+43		public ArrayList<String> actions(Hero hero) {
+44			ArrayList<String> actions = super.actions(hero);
+45	
+46			actions.add(AC_TOWEL);
+47	
+48			if (checkpet() != null && checkpetNear()) {
+49				actions.add(AC_TOWEL_PET);
+50			}
+51	
+52			return actions;
+53		}
+54	
+55		private PET checkpet() {
+56			for (Mob mob : Dungeon.level.mobs) {
+57				if (mob instanceof PET) {
+58					return (PET) mob;
+59				}
+60			}
+61			return null;
+62		}
+63	
+64		private boolean checkpetNear() {
+65			Hero hero = Dungeon.hero;
+66			for (int n : PathFinder.NEIGHBOURS8) {
+67				int c = hero.pos + n;
+68				if (Actor.findChar(c) instanceof PET) {
+69					return true;
+70				}
+71			}
+72			return false;
+73		}
+74	
+75	
+76		@Override
+77		public void execute(Hero hero, String action) {
+78	
+79	
+80			if (action == AC_TOWEL) {
+81	
+82				Buff.detach(hero, Bleeding.class);
+83				Buff.detach(hero, Ooze.class);
+84				Dungeon.observe();
+85	
+86				GLog.i(TXT_APPLY);
+87	
+88				//	  level -= 1;
+89				if (level == 0) {
+90					detach(Dungeon.hero.belongings.backpack);
+91					GLog.n(TXT_END);
+92				}
+93	
+94	
+95			} else if (action == AC_TOWEL_PET) {
+96	
+97				PET pet = checkpet();
+98	
+99				Buff.detach(pet, Bleeding.class);
+100				Buff.detach(pet, Ooze.class);
+101				Dungeon.observe();
+102	
+103				GLog.i(TXT_APPLY);
+104	
+105				level -= 1;
+106				if (level == 0) {
+107					detach(Dungeon.hero.belongings.backpack);
+108					GLog.n(TXT_END);
+109				}
+110	
+111	
+112			} else {
+113	
+114				super.execute(hero, action);
+115			}
+116		}
+117	
+118		@Override
+119		public int price() {
+120			return 500 * quantity;
+121		}
+122	
+123	
+124		@Override
+125		public boolean isUpgradable() {
+126			return false;
+127		}
+128	
+129		@Override
+130		public boolean isIdentified() {
+131			return true;
+132		}
+133	
+134	
+135		@Override
+136		public String info() {
+137			return Messages.get(this, "desc");
+138		}
+139	
+140	}
+141	
+**app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java** — 238 lines, 16 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.actors.mobs.pets.BlueDragon;
+9	import com.github.epd.sprout.actors.mobs.pets.Bunny;
+10	import com.github.epd.sprout.actors.mobs.pets.Fairy;
+11	import com.github.epd.sprout.actors.mobs.pets.GreenDragon;
+12	import com.github.epd.sprout.actors.mobs.pets.PET;
+13	import com.github.epd.sprout.actors.mobs.pets.RedDragon;
+14	import com.github.epd.sprout.actors.mobs.pets.Scorpion;
+15	import com.github.epd.sprout.actors.mobs.pets.ShadowDragon;
+16	import com.github.epd.sprout.actors.mobs.pets.Spider;
+17	import com.github.epd.sprout.actors.mobs.pets.SugarplumFairy;
+18	import com.github.epd.sprout.actors.mobs.pets.Velocirooster;
+19	import com.github.epd.sprout.actors.mobs.pets.VioletDragon;
+20	import com.github.epd.sprout.actors.mobs.pets.bee;
+21	import com.github.epd.sprout.effects.Pushing;
+22	import com.github.epd.sprout.items.Item;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+27	import com.github.epd.sprout.utils.GLog;
+28	import com.watabou.utils.PathFinder;
+29	import com.watabou.utils.Random;
+30	
+31	import java.util.ArrayList;
+32	
+33	public class Whistle extends Item {
+34	
+35		{
+36			defaultAction = AC_CALL;
+37		}
+38	
+39	
+40		public static final float TIME_TO_USE = 1f;
+41	
+42		public static final String AC_CALL = Messages.get(Whistle.class, "ac");
+43		public static final String TXT_ARRIVE = Messages.get(Whistle.class, "arrive");
+44		public static final String TXT_TWEET = Messages.get(Whistle.class, "tweet");
+45	
+46		{
+47			name = Messages.get(this, "name");
+48			image = ItemSpriteSheet.WHISTLE;
+49			stackable = false;
+50		}
+51	
+52	
+53		@Override
+54		public ArrayList<String> actions(Hero hero) {
+55			ArrayList<String> actions = super.actions(hero);
+56			actions.add(AC_CALL);
+57			return actions;
+58		}
+59	
+60		@Override
+61		public void execute(Hero hero, String action) {
+62	
+63	
+64			if (action == AC_CALL) {
+65				petCall();
+66				//GLog.i(TXT_TWEET);
+67	
+68			} else {
+69	
+70				super.execute(hero, action);
+71	
+72			}
+73	
+74		}
+75	
+76		public int getSpawnPos() {
+77			int newPos = -1;
+78			int pos = Dungeon.hero.pos;
+79			ArrayList<Integer> candidates = new ArrayList<Integer>();
+80			boolean[] passable = Level.passable;
+81	
+82			for (int n : PathFinder.NEIGHBOURS8) {
+83				int c = pos + n;
+84				if (passable[c] && Actor.findChar(c) == null) {
+85					candidates.add(c);
+86				}
+87			}
+88	
+89			newPos = candidates.size() > 0 ? Random.element(candidates) : -1;
+90	
+91			return newPos;
+92		}
+93	
+94	
+95		public boolean petCall() {
+96	
+97			boolean callResult = false;
+98			int spawnPos = getSpawnPos();
+99			if (spawnPos != -1 && Dungeon.hero.haspet) {
+100	
+101				int petpos = -1;
+102				int heropos = Dungeon.hero.pos;
+103				if (Actor.findChar(heropos) != null) {
+104					//GLog.i("Check Pet 2");
+105					ArrayList<Integer> candidates = new ArrayList<Integer>();
+106					boolean[] passable = Level.passable;
+107	
+108					for (int n : PathFinder.NEIGHBOURS8) {
+109						int c = heropos + n;
+110						if (passable[c] && Actor.findChar(c) == null) {
+111							candidates.add(c);
+112						}
+113					}
+114	
+115					petpos = candidates.size() > 0 ? Random.element(candidates) : -1;
+116				}
+117	
+118				if (petpos != -1 && Dungeon.hero.haspet) {
+119	
+120					PET petCheck = checkpet();
+121					if (petCheck != null) {
+122	
+123						petCheck.destroy();
+124						petCheck.sprite.killAndErase();
+125					}
+126	
+127					if (Dungeon.hero.petType == 1) {
+128						Spider pet = new Spider();
+129						spawnPet(pet, petpos, heropos);
+130					}
+131					if (Dungeon.hero.petType == 2) {
+132						bee pet = new bee();
+133						spawnPet(pet, petpos, heropos);
+134					}
+135					if (Dungeon.hero.petType == 3) {
+136						Velocirooster pet = new Velocirooster();
+137						spawnPet(pet, petpos, heropos);
+138					}
+139					if (Dungeon.hero.petType == 4) {
+140						RedDragon pet = new RedDragon();
+141						spawnPet(pet, petpos, heropos);
+142					}
+143					if (Dungeon.hero.petType == 5) {
+144						GreenDragon pet = new GreenDragon();
+145						spawnPet(pet, petpos, heropos);
+146					}
+147					if (Dungeon.hero.petType == 6) {
+148						VioletDragon pet = new VioletDragon();
+149						spawnPet(pet, petpos, heropos);
+150					}
+151					if (Dungeon.hero.petType == 7) {
+152						BlueDragon pet = new BlueDragon();
+153						spawnPet(pet, petpos, heropos);
+154					}
+155					if (Dungeon.hero.petType == 8) {
+156						Scorpion pet = new Scorpion();
+157						spawnPet(pet, petpos, heropos);
+158					}
+159					if (Dungeon.hero.petType == 9) {
+160						Bunny pet = new Bunny();
+161						spawnPet(pet, petpos, heropos);
+162					}
+163					if (Dungeon.hero.petType == 10) {
+164						Fairy pet = new Fairy();
+165						spawnPet(pet, petpos, heropos);
+166					}
+167					if (Dungeon.hero.petType == 11) {
+168						SugarplumFairy pet = new SugarplumFairy();
+169						spawnPet(pet, petpos, heropos);
+170					}
+171					if (Dungeon.hero.petType == 12) {
+172						ShadowDragon pet = new ShadowDragon();
+173						spawnPet(pet, petpos, heropos);
+174					}
+175	
+176					callResult = true;
+177					GLog.p(TXT_ARRIVE);
+178	
+179					Dungeon.hero.spend(Whistle.TIME_TO_USE);
+180				}
+181	
+182			} else {
+183	
+184				Dungeon.hero.spend(Whistle.TIME_TO_USE);
+185				GLog.i(Messages.get(Whistle.class,"nothing"));
+186	
+187			}
+188	
+189			return callResult;
+190		}
+191	
+192		private PET checkpet() {
+193			for (Mob mob : Dungeon.level.mobs) {
+194				if (mob instanceof PET) {
+195					return (PET) mob;
+196				}
+197			}
+198			return null;
+199		}
+200	
+201		public void spawnPet(PET pet, Integer petpos, Integer heropos) {
+202			pet.spawn(Dungeon.hero.petLevel);
+203			pet.HP = Dungeon.hero.petHP;
+204			pet.pos = petpos;
+205			pet.state = pet.HUNTING;
+206			pet.kills = Dungeon.hero.petKills;
+207			pet.experience = Dungeon.hero.petExperience;
+208			pet.cooldown = Dungeon.hero.petCooldown;
+209	
+210			GameScene.add(pet);
+211			Actor.addDelayed(new Pushing(pet, heropos, petpos), -1f);
+212		}
+213	
+214	
+215		@Override
+216		public int price() {
+217			return 500 * quantity;
+218		}
+219	
+220	
+221		@Override
+222		public boolean isUpgradable() {
+223			return false;
+224		}
+225	
+226		@Override
+227		public boolean isIdentified() {
+228			return true;
+229		}
+230	
+231	
+232		@Override
+233		public String info() {
+234			return Messages.get(this, "desc");
+235		}
+236	
+237	}
+238	

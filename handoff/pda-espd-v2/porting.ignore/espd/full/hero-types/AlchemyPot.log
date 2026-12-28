@@ -1,0 +1,75 @@
+**app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java** — 73 lines, 17 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	
+2	package com.github.epd.sprout.levels.features;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.items.Heap;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.food.Blandfruit;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.windows.WndBag;
+12	import com.github.epd.sprout.windows.WndOptions;
+13	
+14	import java.util.Iterator;
+15	
+16	public class AlchemyPot {
+17	
+18		private static final String TXT_SELECT_SEED = Messages.get(AlchemyPot.class, "select_seed");
+19		private static final String TXT_POT = Messages.get(AlchemyPot.class, "pot");
+20		private static final String TXT_FRUIT = Messages.get(AlchemyPot.class, "fruit");
+21		private static final String TXT_POTION = Messages.get(AlchemyPot.class, "potion");
+22		private static final String TXT_OPTIONS = Messages.get(AlchemyPot.class, "options");
+23	
+24		public static Hero hero;
+25		public static int pos;
+26	
+27		public static boolean foundFruit;
+28		public static Item curItem = null;
+29	
+30		public static void operate(Hero hero, int pos) {
+31	
+32			AlchemyPot.hero = hero;
+33			AlchemyPot.pos = pos;
+34	
+35			Iterator<Item> items = hero.belongings.iterator();
+36			foundFruit = false;
+37			Heap heap = Dungeon.level.heaps.get(pos);
+38	
+39			if (heap == null)
+40				while (items.hasNext() && !foundFruit) {
+41					curItem = items.next();
+42					if (curItem instanceof Blandfruit
+43							&& ((Blandfruit) curItem).potionAttrib == null) {
+44						GameScene.show(new WndOptions(TXT_POT, TXT_OPTIONS,
+45								TXT_FRUIT, TXT_POTION) {
+46							@Override
+47							protected void onSelect(int index) {
+48								if (index == 0) {
+49									curItem.cast(AlchemyPot.hero, AlchemyPot.pos);
+50								} else
+51									GameScene.selectItem(itemSelector,
+52											WndBag.Mode.SEED, TXT_SELECT_SEED);
+53							}
+54						});
+55						foundFruit = true;
+56					}
+57				}
+58	
+59			if (!foundFruit)
+60				GameScene.selectItem(itemSelector, WndBag.Mode.SEED,
+61						TXT_SELECT_SEED);
+62		}
+63	
+64		private static final WndBag.Listener itemSelector = new WndBag.Listener() {
+65			@Override
+66			public void onSelect(Item item) {
+67				if (item != null) {
+68					item.cast(hero, pos);
+69				}
+70			}
+71		};
+72	}
+73	

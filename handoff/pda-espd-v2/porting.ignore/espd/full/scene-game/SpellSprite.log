@@ -1,0 +1,122 @@
+**app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java** — 120 lines, 25 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java, app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java, app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java, +4 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.scenes.GameScene;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.noosa.Image;
+9	import com.watabou.noosa.TextureFilm;
+10	
+11	import java.util.HashMap;
+12	
+13	public class SpellSprite extends Image {
+14	
+15		public static final int FOOD = 0;
+16		public static final int MAP = 1;
+17		public static final int CHARGE = 2;
+18		public static final int MASTERY = 3;
+19	
+20		private static final int SIZE = 16;
+21	
+22		private enum Phase {
+23			FADE_IN, STATIC, FADE_OUT
+24		}
+25	
+26		private static final float FADE_IN_TIME = 0.2f;
+27		private static final float STATIC_TIME = 0.8f;
+28		private static final float FADE_OUT_TIME = 0.4f;
+29	
+30		private static TextureFilm film;
+31	
+32		private Char target;
+33	
+34		private Phase phase;
+35		private float duration;
+36		private float passed;
+37	
+38		private static HashMap<Char, SpellSprite> all = new HashMap<Char, SpellSprite>();
+39	
+40		public SpellSprite() {
+41			super(Assets.SPELL_ICONS);
+42	
+43			if (film == null) {
+44				film = new TextureFilm(texture, SIZE);
+45			}
+46		}
+47	
+48		public void reset(int index) {
+49			frame(film.get(index));
+50			origin.set(width / 2, height / 2);
+51	
+52			phase = Phase.FADE_IN;
+53	
+54			duration = FADE_IN_TIME;
+55			passed = 0;
+56		}
+57	
+58		@Override
+59		public void update() {
+60			super.update();
+61	
+62			x = target.sprite.center().x - SIZE / 2;
+63			y = target.sprite.y - SIZE;
+64	
+65			switch (phase) {
+66				case FADE_IN:
+67					alpha(passed / duration);
+68					scale.set(passed / duration);
+69					break;
+70				case STATIC:
+71					break;
+72				case FADE_OUT:
+73					alpha(1 - passed / duration);
+74					break;
+75			}
+76	
+77			if ((passed += Game.elapsed) > duration) {
+78				switch (phase) {
+79					case FADE_IN:
+80						phase = Phase.STATIC;
+81						duration = STATIC_TIME;
+82						break;
+83					case STATIC:
+84						phase = Phase.FADE_OUT;
+85						duration = FADE_OUT_TIME;
+86						break;
+87					case FADE_OUT:
+88						kill();
+89						break;
+90				}
+91	
+92				passed = 0;
+93			}
+94		}
+95	
+96		@Override
+97		public void kill() {
+98			super.kill();
+99			all.remove(target);
+100		}
+101	
+102		public static void show(Char ch, int index) {
+103	
+104			if (!ch.sprite.visible) {
+105				return;
+106			}
+107	
+108			SpellSprite old = all.get(ch);
+109			if (old != null) {
+110				old.kill();
+111			}
+112	
+113			SpellSprite sprite = GameScene.spellSprite();
+114			sprite.revive();
+115			sprite.reset(index);
+116			sprite.target = ch;
+117			all.put(ch, sprite);
+118		}
+119	}
+120	

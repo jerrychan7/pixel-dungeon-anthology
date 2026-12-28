@@ -1,0 +1,8 @@
+tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79 / task-169。基线 c2e4500d，ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。北京 2026-12-27 05:01:30，写者 espd-v2/weapon 低推理开始，范围 targets.txt。未审。恢复：在 pda-espd-v2/pd.ignore/espd 下运行 ../../node_modules/.bin/codegraph.cmd node Weapon。
+05:02:38–05:13:05 写者查阅约定及 CodeGraph 的 Weapon 全文件、父子类、调用方，证据见 work.md 各段链接。05:13:05–05:16:34 成稿并隔离自检，precheck.txt 和 round-01/check.txt 均通过，143 引用，show=coverage=72，目标唯一，缺漏双零。快照 round-01/weapon.md SHA256 57ee5877f93dcd0b2f469acad1ccea27ac597e79edc82f066b1d478790964adb。树根恢复：node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/weapon/round-01/weapon.md porting.ignore/espd/full/weapon/targets.txt
+05:17 拟派 espd-v2/weapon/weapon-r01 high 只读初审上述快照及 targets.txt 全成员和调用链；共享任务达到 256 上限，未获审核任务号，已报告主管，待指示，尚无审核结论。
+2026-12-27T05:18:18.3087664+08:00 依 START.md 补充授权复用 task-169，本地审号 task-169-r01，拟派 espd-v2/weapon/weapon-r01 high 初审 round-01/weapon.md SHA256 57ee5877f93dcd0b2f469acad1ccea27ac597e79edc82f066b1d478790964adb，范围 targets.txt 全成员和真实调用链、设计风险，只读。
+05:18 实派 task-169-r01，subagent 返回 started subagent espd-v2/weapon/weapon-r01。06:49:02 依 espd-relief 指令恢复；task-169 仍为本人 in_progress，已向原审成功投递取回结论和仅续关键余项的消息，等待回传；未审结不登记。07:10 停派及新测，07:16 前返，07:18 全停。
+2026-12-27T06:50:22.4041150+08:00 task-169-r01 中期退修原文见 round-01/interim.md。已核对分离、回飞与登记表约束；未完成项为近战特例、生成、附魔、容器、磨石，原审继续。待完整退修再修稿。
+2026-12-27T06:52:37.0840492+08:00 task-169-r01 第二次中期意见见 round-01/interim2.md。写者核对 Generator、Mimic、ForestDart、Javelin、Tamahawk、两种燃烧投射物、RiceBall、Luck、BuzzSaw 和四个遗物附魔及 logic-core.md。仍等原审最终结论。
+2026-12-27T06:53:16.3414255+08:00 task-169-r01 第三次中期意见见 round-01/interim3.md，已复核 WaterOfTransmutation、MirrorImage、卷轴、操作完成回调、装备恢复等。等待完整退修。

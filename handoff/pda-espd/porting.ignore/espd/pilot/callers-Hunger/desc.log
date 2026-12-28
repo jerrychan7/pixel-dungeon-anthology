@@ -1,0 +1,7 @@
+
+Callers of "desc" (1):
+
+method com.github.epd.sprout.actors.buffs::Hunger::desc (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:137
+method      desc
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:49
+

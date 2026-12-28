@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/engine-draw/work.md sha256=651e7ba7a42fe5d7c7360ed01e18d7b3859d87ffba4401deaaed26c80492bc65
+porting.ignore/espd/full/engine-draw/targets.txt sha256=2f1409b436127bacca37d25e31ed5102ed16ac295a49fe196dca2ee0aee29c83
+
+检查了 1 份文档、0 份源码，共 108 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/noosa/ColorBlock.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/NoosaScript.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/NoosaScriptNoLighting.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/PseudoPixel.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/Tilemap.java show=35 coverage=35 一致=true 已指到=35 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

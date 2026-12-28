@@ -1,0 +1,96 @@
+{
+  "symbol": "all",
+  "targets": [
+    {
+      "name": "all",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 82,
+      "id": "field:5c5defcef3314dbda4b7f52ee97d34b7",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::all",
+      "language": "java"
+    },
+    {
+      "name": "all",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 297,
+      "id": "method:c5173109d31234e9986bf5b2b3d8c07c",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::all",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "all",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 82,
+        "id": "field:5c5defcef3314dbda4b7f52ee97d34b7",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::all",
+        "language": "java"
+      },
+      "roots": [
+        "field:5c5defcef3314dbda4b7f52ee97d34b7",
+        "method:c5173109d31234e9986bf5b2b3d8c07c"
+      ],
+      "callers": [
+        {
+          "id": "method:cc5d01fee93cc5a61c5677345433eec4",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:cc5d01fee93cc5a61c5677345433eec4",
+          "target": "method:c5173109d31234e9986bf5b2b3d8c07c",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.all"
+          },
+          "line": 40,
+          "column": 21,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 100000,
+  "truncated": false
+}

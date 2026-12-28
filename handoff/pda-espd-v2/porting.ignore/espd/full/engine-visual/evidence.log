@@ -1,0 +1,2540 @@
+
+Callers of "Group.indexOf" (0):
+
+method com.watabou.noosa::Group::indexOf (java) — app/src/main/java/com/watabou/noosa/Group.java:69
+[i] No callers found for "Group.indexOf"
+
+Callers of "Group.add" (191):
+
+method com.watabou.noosa::Group::add (java) — app/src/main/java/com/watabou/noosa/Group.java:73
+method      WndBlacksmith2
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:48, 53, 65, 77, 88
+
+method      WndMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndMessage.java:22
+
+method      LevelStatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:281, 308, 319
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java:48
+
+method      WndItem
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:37, 48, 74
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java:34
+
+method      ItemTab
+  app/src/main/java/com/github/epd/sprout/windows/WndEasySettings.java:165, 180, 195, 210, 225
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:203
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:168
+
+method      showChapter
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:132
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/HelpButton.java:26
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:317
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java:23
+
+method      HeroTab
+  app/src/main/java/com/github/epd/sprout/windows/WndEasySettings.java:97, 112, 127, 142
+
+method      fadeIn
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:277
+
+method      build
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:107
+
+method      WndTradeItem
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:63, 79, 89, 102
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:232, 235
+
+method      addMobSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:550
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java:23
+
+method      WndSadGhost
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:59, 63, 73, 83
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java:50
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java:31
+
+method      Arc
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:122, 126
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java:27
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:142
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:152
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:61, 67, 75, 83, 95, 103, 109, 117, 125, 137, +6 more
+
+method      MasteryTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:151
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:53, 61, 82, 90, 95, 102, 118, 124
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:205
+
+method      WndInfoCell
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:44, 47
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/ExitButton.java:28
+
+method      addItem
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:252
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:116, 135
+
+method      addDiscardedSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:533
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java:64
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:27
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:162, 165
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java:24
+
+method      NewRedButton
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:28
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:50, 85, 86, 104, 112, 121, 129, 148, 156, 163, +7 more
+
+method      WndDewDrawInfo
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:42, 47, 52, 57, 62, 73
+
+method      StatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:151
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:35, 38
+
+method      WndDewVial
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:54, 60, 71, 82, 93, 104, 115, 126
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java:26
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java:31
+
+method      BagTab
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:256
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:152, 155, 158, 216
+
+method      ActorTab
+  app/src/main/java/com/github/epd/sprout/windows/WndEasySettings.java:246, 261
+
+method      WndOtiluke2
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:34, 50, 66, 82, 98, 114, 130, 146, 162, 178, +15 more
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:33, 41, 44
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:101
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java:24, 26
+
+method      WndChooseWay
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:32, 37, 47, 58, 67
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:114
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:74, 77, 78, 79, 81, 119
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:506, 508
+
+method      WndInfoBuff
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:38, 43
+
+method      icon
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:105
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java:25
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:353
+
+method      WndOptions
+  app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:27, 32, 46
+
+method      addButton
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java:49
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:339, 342, 345
+
+method      updateImage
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:126
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:169, 173
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:24
+
+method      WndAscend
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:33, 39, 50
+
+method      addButton
+  app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java:52
+
+method      addBlobSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:543
+
+method      StatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:187, 207, 218
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:40, 44, 56, 65
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:34, 37
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:219
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:75, 85, 93, 100, 117, 166, 171
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java:31
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:153, 158, 161
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:39
+
+method      QuickslotTool
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:417
+
+method      addHeapSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:525
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:172
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:191
+
+method      ItemsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:237, 243
+
+method      PerksTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:103, 108
+
+method      onSignal
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:78
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:36
+
+method      Window
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:58, 69, 75
+
+method      addButtons
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:113, 115
+
+method      icon
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:90
+
+method      WndChallenges
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:35, 52
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:51
+
+method      WndRecoverSave
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:33, 50, 60
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:37
+
+method      addButton
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:107
+
+method      recycle
+  app/src/main/java/com/watabou/noosa/Group.java:135
+
+method      effect
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:626
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:114, 124
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:215, 219, 222, 230
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:124
+
+method      WndHelp
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java:24, 29
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/Archs.java:43, 53
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:46, 50, 53
+
+method      WndJournal
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:41, 51, 59
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:63, 74, 80, 89, 97, 106, 115, 121, 123, 134, +2 more
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:365
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:88, 91, 94
+
+method      Torch
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:151
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:124, 143
+
+method      WndStory
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:97, 99
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java:41
+
+method      WndPetHaste
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:37, 43, 55, 65
+
+method      WndTinkerer
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:28, 34, 44, 54, 63
+
+method      placeTorch
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:206
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:36, 122
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:379
+
+method      add
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:622
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java:33
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:131, 132, 155
+
+method      createDescription
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:204, 217
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:81, 86, 113, 122, 130, 154, 159
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:38, 44, 56, 62
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:124
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:342
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:334
+
+method      WndTinkerer3
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:27, 33, 43
+
+method      GameTab
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:227, 242, 251, 265, 279, 293, 309, 325, 340
+
+method      addButton
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java:46
+
+method      icon
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:80
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:215
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:188
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:531, 536
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java:26
+
+method      fillFields
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:65, 70
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:42
+
+method      showParams
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:215, 218, 221
+
+method      WndList
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:38, 45
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/HelpButton.java:50
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:242, 247
+
+method      WndBalance
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:129, 134, 148, 163, 176
+
+method      addButton
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java:39
+
+method      BuffSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:396, 401
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:370
+
+method      WndTradeItem
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:128, 167, 174
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java:16
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:448, 452, 455, 463, 474, 487, 499
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:274, 276
+
+method      WndOtilukeMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:32, 38, 48
+
+method      addButton
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java:42
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:36, 42, 45, 52
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java:23
+
+method      Record
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:194, 195, 203
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:57, 59, 71, 74, 77, 83, 86, 89, 93, 99, +3 more
+
+method      WndResurrect
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:40, 46, 60, 72
+
+method      WndWandmaker
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:44, 50, 60, 69
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:288, 291, 294
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:138
+
+method      Lightning
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:53
+
+method      createChildren
+  app/src/main/java/com/watabou/noosa/ui/Button.java:43
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:67, 82, 97, 99, 101, 103, 105, 138
+
+method      MobTitle
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:43, 46, 50, 53
+
+method      WndBlacksmith
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:42, 47, 57, 68, 79
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java:50
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:261
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/HealthBar.java:26, 32
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:132
+
+method      OptionSlider
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:53, 55
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:25
+
+method      update
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:78
+
+method      WndTitledMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:30, 35
+
+method      addButton
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java:31
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:101, 104, 107, 110
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:92
+
+method      WndTinkerer2
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:48, 56, 65, 74, 83, 92, 100, 109
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/Tag.java:33
+
+method      item
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:160
+
+method      updateClass
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:189
+
+method      WndDescend
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:34, 40, 54
+
+method      GeneralTab
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:112, 130, 146, 162, 178, 191, 205
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:342, 347
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:33, 37, 50, 53, 60
+
+method      Identification
+  app/src/main/java/com/github/epd/sprout/effects/Identification.java:21, 22
+
+method      recreateLines
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:35
+
+method      BuffsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:373
+
+method      Degradation
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:46, 47
+
+method      BuffIcon
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:179
+
+method      WndImp
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:37, 43, 53
+
+method      WndOtiluke
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:77, 96, 120, 144, 168, 192, 212, 232, 252, 272, +13 more
+
+method      add
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:31
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java:39
+
+
+Callers of "Group.addToBack" (8):
+
+method com.watabou.noosa::Group::addToBack (java) — app/src/main/java/com/watabou/noosa/Group.java:98
+method      select
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:160
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:142, 230
+
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/Flare.java:94
+
+method      ScrollPane
+  app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java:26
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:118
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1892
+
+method      Record
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:163
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:73
+
+
+Callers of "Group.recycle" (74):
+
+method com.watabou.noosa::Group::recycle (java) — app/src/main/java/com/watabou/noosa/Group.java:121
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java:13
+
+method      shadow
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:163
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:189
+
+method      update
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:169
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:15
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:16
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/SnowParticle.java:14
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java:15
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:390
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:22
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:89
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java:19
+
+method      firelarge
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:81
+
+method      addDiscardedSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:529
+
+method      force
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:146
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:68
+
+method      addPlantSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:537
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:19
+
+method      wool
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:115
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:112
+
+method      circleBack
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:179
+
+method      blueLight
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:58
+
+method      ripple
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:630
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:230
+
+method      coldLight
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:155
+
+method      circleBack
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:72
+
+method      whiteLight
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:107
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:171
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:24
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:155
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java:87
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:351
+
+method      status
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:650
+
+method      addHeapSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:521
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:160
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java:19
+
+method      update
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:234
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/FlameParticle.java:13
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:68
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java:15
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:447
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:263
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShaftParticle.java:14
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java:15
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:32
+
+method      emitter
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:641
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java:29
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java:14
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/SmokeParticle.java:14
+
+method      poison
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:123
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java:15
+
+method      firesmall
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:73
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:305
+
+method      fire
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:65
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java:28
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:50
+
+method      doSpecial
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:57
+
+method      update
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:183
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java:14
+
+method      foliage
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:131
+
+method      slowness
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:139
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:68
+
+method      spellSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:636
+
+method      cast
+  app/src/main/java/com/github/epd/sprout/items/Item.java:541
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java:24
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java:13
+
+method      purpleLight
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:98
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:51
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java:16
+
+method      earth
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:89
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:86
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java:15
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/Splash.java:58
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:52
+
+
+Callers of "Group.erase" (1):
+
+method com.watabou.noosa::Group::erase (java) — app/src/main/java/com/watabou/noosa/Group.java:145
+method      hide
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:114
+
+
+Callers of "Group.remove" (13):
+
+method com.watabou.noosa::Group::remove (java) — app/src/main/java/com/watabou/noosa/Group.java:157
+method      select
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:155
+
+method      addToBack
+  app/src/main/java/com/watabou/noosa/Group.java:106
+
+method      icon
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:101
+
+method      resize
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:74
+
+method      onSignal
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:94
+
+method      icon
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:86
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:146
+
+method      icon
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:79
+
+method      add
+  app/src/main/java/com/watabou/noosa/Group.java:80
+
+method      showParams
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:216, 219, 222
+
+method      remove
+  app/src/main/java/com/watabou/noosa/Gizmo.java:76
+
+method      update
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:74
+
+method      item
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:109, 147
+
+
+Callers of "Group.replace" (0):
+
+method com.watabou.noosa::Group::replace (java) — app/src/main/java/com/watabou/noosa/Group.java:167
+[i] No callers found for "Group.replace"
+
+Callers of "Group.getFirstAvailable" (1):
+
+method com.watabou.noosa::Group::getFirstAvailable (java) — app/src/main/java/com/watabou/noosa/Group.java:179
+method      recycle
+  app/src/main/java/com/watabou/noosa/Group.java:123
+
+
+Callers of "Group.countLiving" (3):
+
+method com.watabou.noosa::Group::countLiving (java) — app/src/main/java/com/watabou/noosa/Group.java:191
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:54
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Identification.java:29
+
+method      update
+  app/src/main/java/com/watabou/noosa/particles/Emitter.java:93
+
+
+Callers of "Group.countDead" (0):
+
+method com.watabou.noosa::Group::countDead (java) — app/src/main/java/com/watabou/noosa/Group.java:205
+[i] No callers found for "Group.countDead"
+
+Callers of "Group.random" (0):
+
+method com.watabou.noosa::Group::random (java) — app/src/main/java/com/watabou/noosa/Group.java:219
+[i] No callers found for "Group.random"
+
+Callers of "Group.clear" (4):
+
+method com.watabou.noosa::Group::clear (java) — app/src/main/java/com/watabou/noosa/Group.java:227
+method      build
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:78
+
+method      onSignal
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:47
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:106
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:56
+
+
+Callers of "Group.bringToFront" (2):
+
+method com.watabou.noosa::Group::bringToFront (java) — app/src/main/java/com/watabou/noosa/Group.java:238
+method      hit
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:52
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:53
+
+
+Callers of "Group.sendToBack" (1):
+
+method com.watabou.noosa::Group::sendToBack (java) — app/src/main/java/com/watabou/noosa/Group.java:248
+method      addToBack
+  app/src/main/java/com/watabou/noosa/Group.java:101
+
+
+Callers of "Group.freezeEmitters" (0):
+
+field com.watabou.noosa::Group::freezeEmitters (java) — app/src/main/java/com/watabou/noosa/Group.java:14
+[i] No callers found for "Group.freezeEmitters"
+
+Callers of "Group.update" (22):
+
+method com.watabou.noosa::Group::update (java) — app/src/main/java/com/watabou/noosa/Group.java:35
+method      update
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:112
+
+method      update
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:162
+
+method      update
+  app/src/main/java/com/watabou/noosa/Scene.java:45
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:81
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:83
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:109
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:53
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:146
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java:81
+
+method      update
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:227
+
+method      update
+  app/src/main/java/com/watabou/noosa/ui/Button.java:48
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:69
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:236
+
+method      update
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:176
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/HealthIndicator.java:21
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Identification.java:28
+
+method      update
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:69
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:83
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:37
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/Archs.java:70
+
+method      update
+  app/src/main/java/com/watabou/noosa/Gizmo.java:26
+
+method      update
+  app/src/main/java/com/watabou/noosa/particles/Emitter.java:97
+
+
+Callers of "Group.kill" (3):
+
+method com.watabou.noosa::Group::kill (java) — app/src/main/java/com/watabou/noosa/Group.java:55
+method      kill
+  app/src/main/java/com/watabou/noosa/Gizmo.java:32
+
+method      kill
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:66
+
+method      update
+  app/src/main/java/com/watabou/noosa/particles/Emitter.java:94
+
+
+Callers of "Group.draw" (8):
+
+method com.watabou.noosa::Group::draw (java) — app/src/main/java/com/watabou/noosa/Group.java:45
+method      draw
+  app/src/main/java/com/watabou/noosa/Gizmo.java:29
+
+method      draw
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:99
+
+method      draw
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:88
+
+method      draw
+  app/src/main/java/com/watabou/noosa/particles/Emitter.java:120, 123
+
+method      draw
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:179
+
+method      draw
+  app/src/main/java/com/watabou/noosa/Game.java:277
+
+method      draw
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:62
+
+method      draw
+  app/src/main/java/com/github/epd/sprout/effects/Identification.java:37
+
+
+Callers of "Group.destroy" (10):
+
+method com.watabou.noosa::Group::destroy (java) — app/src/main/java/com/watabou/noosa/Group.java:21
+method      destroy
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:25
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:122
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:94
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:121
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:54
+
+method      onSignal
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:95
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java:37
+
+method      kill
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:67
+
+method      destroy
+  app/src/main/java/com/watabou/noosa/Scene.java:32
+
+method      destroy
+  app/src/main/java/com/watabou/noosa/Gizmo.java:22
+
+
+Callers of "Gizmo.destroy" (6):
+
+method com.watabou.noosa::Gizmo::destroy (java) — app/src/main/java/com/watabou/noosa/Gizmo.java:22
+method      destroy
+  app/src/main/java/com/watabou/noosa/NinePatch.java:205
+
+method      destroy
+  app/src/main/java/com/watabou/noosa/Group.java:26
+
+method      destroy
+  app/src/main/java/com/watabou/noosa/Image.java:168
+
+method      destroy
+  app/src/main/java/com/watabou/noosa/TouchArea.java:97
+
+method      destroy
+  app/src/main/java/com/watabou/noosa/Tilemap.java:253
+
+method      destroy
+  app/src/main/java/com/watabou/noosa/BitmapText.java:82
+
+
+Callers of "Gizmo.kill" (17):
+
+method com.watabou.noosa::Gizmo::kill (java) — app/src/main/java/com/watabou/noosa/Gizmo.java:32
+method      kill
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:98
+
+method      kill
+  app/src/main/java/com/watabou/noosa/Group.java:62, 66
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:71
+
+method      update
+  app/src/main/java/com/watabou/noosa/particles/PixelParticle.java:37
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:324
+
+method      kill
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:98
+
+method      update
+  app/src/main/java/com/watabou/noosa/tweeners/Tweener.java:29, 36
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:744
+
+method      kill
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:390
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:134
+
+method      update
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:151
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:38
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Ripple.java:36
+
+method      kill
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:54
+
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:78
+
+method      killAndErase
+  app/src/main/java/com/watabou/noosa/Gizmo.java:70
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:37
+
+
+Callers of "Gizmo.revive" (54):
+
+method com.watabou.noosa::Gizmo::revive (java) — app/src/main/java/com/watabou/noosa/Gizmo.java:38
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:34
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:190
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:196
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java:28
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/SmokeParticle.java:27
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:82
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:365
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:138
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:24
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:365
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShaftParticle.java:33
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java:32
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java:41
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:33
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:38
+
+method      resetSplash
+  app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java:58
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java:35
+
+method      reset
+  app/src/main/java/com/watabou/noosa/particles/PixelParticle.java:21
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/FlameParticle.java:32
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:172
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:65
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:82
+
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:114
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Ripple.java:20
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java:29
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:246
+
+method      revive
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:80
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:409
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:325
+
+method      resetBurst
+  app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:52
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:71
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:44
+
+method      resetBurst
+  app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java:42
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:40
+
+method      resetBurst
+  app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java:52
+
+method      emitter
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:642
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:282
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:245
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:204
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java:31
+
+method      resetUp
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:61
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java:31
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:194
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/SnowParticle.java:25
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java:32
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:209
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:23
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java:45
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:122
+
+method      resetMissile
+  app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java:47
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:82
+
+method      resetCurse
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:50
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java:32
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java:28
+
+
+Callers of "Gizmo.camera" (15):
+
+field com.watabou.noosa::Gizmo::camera (java) — app/src/main/java/com/watabou/noosa/Gizmo.java:13
+method      draw
+  app/src/main/java/com/watabou/noosa/NinePatch.java:192
+
+method      isVisible
+  app/src/main/java/com/watabou/noosa/Visual.java:236
+
+method      overlapsScreenPoint
+  app/src/main/java/com/watabou/noosa/Visual.java:225
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java:60
+
+method      highlight
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:249
+
+method      draw
+  app/src/main/java/com/watabou/noosa/BitmapText.java:70
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/HealthBar.java:47
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:120, 122
+
+method      draw
+  app/src/main/java/com/watabou/noosa/Image.java:151
+
+method      onDrag
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:99
+
+method      draw
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:227
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:91
+
+method      CellSelector
+  app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:21
+
+method      screenToTile
+  app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:27
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:107
+
+
+Callers of "Gizmo.isVisible" (1):
+
+method com.watabou.noosa::Gizmo::isVisible (java) — app/src/main/java/com/watabou/noosa/Gizmo.java:53
+method      draw
+  app/src/main/java/com/watabou/noosa/Group.java:49
+
+
+Callers of "Gizmo.isActive" (1):
+
+method com.watabou.noosa::Gizmo::isActive (java) — app/src/main/java/com/watabou/noosa/Gizmo.java:61
+method      onSignal
+  app/src/main/java/com/watabou/noosa/TouchArea.java:39
+
+
+Callers of "Gizmo.killAndErase" (59):
+
+method com.watabou.noosa::Gizmo::killAndErase (java) — app/src/main/java/com/watabou/noosa/Gizmo.java:69
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:53
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:86
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:88
+
+method      teleportHeroLocation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:93
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java:98
+
+method      prompt
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:557
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java:29
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:88
+
+method      showAlert
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:374
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:68
+
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:79
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java:74
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:96
+
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:79
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java:66
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:413
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:174
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:96
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java:66
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:55
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:80
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:96
+
+method      updateImage
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:117
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java:66
+
+method      hideSleep
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:364
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:88
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:141
+
+method      showSleep
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:354
+
+method      kill
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:393
+
+method      melt
+  app/src/main/java/com/github/epd/sprout/effects/IceBlock.java:37
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/Banner.java:80
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java:90
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Beam.java:67
+
+method      updateIcon
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:80
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:88
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:80
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java:67
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Pushing.java:83
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:73
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:83
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:88
+
+method      hideAlert
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:383
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java:71
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Flare.java:114
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:196
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java:57
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java:79
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:80
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:36
+
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:255
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Identification.java:30
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java:74
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java:26, 33, 41
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/ImpSprite.java:47
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java:74
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:229
+
+method      killAndErase
+  app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java:75
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:88
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java:30
+
+
+Callers of "Gizmo.remove" (3):
+
+method com.watabou.noosa::Gizmo::remove (java) — app/src/main/java/com/watabou/noosa/Gizmo.java:76
+method      cancel
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:280
+
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java:29
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:306
+
+
+Callers of "Visual.point" (16):
+
+method com.watabou.noosa::Visual::point (java) — app/src/main/java/com/watabou/noosa/Visual.java:101
+method      PosTweener
+  app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java:18
+
+method      highlight
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:245
+
+method      JumpTweener
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:459
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:38, 41
+
+method      screenToTile
+  app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:27
+
+method      Effect
+  app/src/main/java/com/github/epd/sprout/effects/Pushing.java:58
+
+method      discover
+  app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:42
+
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/Flare.java:93
+
+method      place
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:103
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:249
+
+method      CheckedCell
+  app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java:18
+
+method      updateValues
+  app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java:24
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Pushing.java:81
+
+method      useTargeting
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:239
+
+method      place
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:98
+
+method      updateValues
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:467
+
+
+Callers of "Visual.center" (21):
+
+method com.watabou.noosa::Visual::center (java) — app/src/main/java/com/watabou/noosa/Visual.java:117
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:114
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java:49
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java:49
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java:48
+
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/Flare.java:93
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowYogSprite.java:40
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:62
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:249
+
+method      melt
+  app/src/main/java/com/github/epd/sprout/effects/IceBlock.java:40
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:394
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java:49
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:628
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java:48
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:170, 183
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/YogSprite.java:36
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java:49
+
+method      burst
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:220
+
+method      bloodBurstA
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:226
+
+method      centerEmitter
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:208
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/LarvaSprite.java:39
+
+method      focusOn
+  app/src/main/java/com/watabou/noosa/Camera.java:175
+
+
+Callers of "Visual.width" (49):
+
+field com.watabou.noosa::Visual::width (java) — app/src/main/java/com/watabou/noosa/Visual.java:12
+method      placeNumber
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:52
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:165
+
+method      offset
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:109
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:242, 246
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:48, 53
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:125, 139
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:58, 69, 98, 111, 165
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:59, 100, 104, 106, 107, 116
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:70
+
+method      resize
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:101
+
+method      isVisible
+  app/src/main/java/com/watabou/noosa/Visual.java:243
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:56, 81, 146, 161
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:49, 53, 57, 61, 65, 69
+
+method      reqWidth
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:96
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:162, 171
+
+method      WndBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:105
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:272
+
+method      updateImage
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:128
+
+method      resize
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:70
+
+method      reqWidth
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:111
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:56
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:89
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:180, 189
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:77
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:49
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:35
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:244, 255, 262
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:132, 137, 141
+
+method      PerksTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:101
+
+method      Window
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:85
+
+method      WndChallenges
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:32
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:101
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:132
+
+method      WndJournal
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:40
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:100
+
+method      Cloud
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:265
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:311, 315
+
+method      point
+  app/src/main/java/com/github/epd/sprout/effects/Halo.java:50
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:38
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:84
+
+method      GameTab
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:246, 248
+
+method      WndList
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:36, 48
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:280, 281
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:31
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:64, 65
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:195
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:353, 356, 359
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:30
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:102
+
+
+Callers of "Visual.height" (34):
+
+field com.watabou.noosa::Visual::height (java) — app/src/main/java/com/watabou/noosa/Visual.java:13
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:166
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:247
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:54
+
+method      Arc
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:121, 125
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:77, 119, 177, 185, 199, 213, 225
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:108, 117
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:60
+
+method      isVisible
+  app/src/main/java/com/watabou/noosa/Visual.java:249
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:58, 60, 95, 147, 162
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:54, 58, 62, 66, 70
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:160
+
+method      WndBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:106
+
+method      push
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:111, 112
+
+method      updateImage
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:129
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:99, 116
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:78
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:50
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:36
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:245, 256, 263
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:138, 142
+
+method      WndChallenges
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:33
+
+method      WndJournal
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:61
+
+method      point
+  app/src/main/java/com/github/epd/sprout/effects/Halo.java:51
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:46
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:124, 144
+
+method      GameTab
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:261, 263, 275, 277, 289, 291
+
+method      WndCatalogus
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:69
+
+method      WndList
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:47
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:32
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:66, 71, 74
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:354, 357, 359
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:48
+
+method      BuffsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:372
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:103
+
+
+Callers of "Visual.updateMotion" (1):
+
+method com.watabou.noosa::Visual::updateMotion (java) — app/src/main/java/com/watabou/noosa/Visual.java:135
+method      update
+  app/src/main/java/com/watabou/noosa/Visual.java:57
+
+
+Callers of "Visual.updateMatrix" (3):
+
+method com.watabou.noosa::Visual::updateMatrix (java) — app/src/main/java/com/watabou/noosa/Visual.java:86
+method      updateMatrix
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:351
+
+method      updateMatrix
+  app/src/main/java/com/watabou/noosa/RenderedText.java:185
+
+method      draw
+  app/src/main/java/com/watabou/noosa/Visual.java:82
+
+
+Callers of "Visual.alpha" (36):
+
+method com.watabou.noosa::Visual::alpha (java) — app/src/main/java/com/watabou/noosa/Visual.java:151
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:62, 67, 78
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:284, 296
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:48, 50
+
+method      enable
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:72
+
+method      enable
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:141
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:41
+
+method      enable
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:87
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/ImpSprite.java:38
+
+method      Banner
+  app/src/main/java/com/github/epd/sprout/ui/Banner.java:24
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:75
+
+method      BadgeBanner
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:44
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:67, 73
+
+method      Fader
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:295
+
+method      Banner
+  app/src/main/java/com/github/epd/sprout/ui/Banner.java:29
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/Banner.java:59, 64
+
+method      melt
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:44
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Beam.java:63
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:218, 225, 233
+
+method      remove
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:289
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:47
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:140
+
+method      update
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:154
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:41
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Ripple.java:40
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Flare.java:111
+
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:80
+
+method      updateValues
+  app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java:23
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:305, 308
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:467
+
+method      melt
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:64
+
+method      enable
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:207, 208, 209, 210, 211
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:43
+
+method      Halo
+  app/src/main/java/com/github/epd/sprout/effects/Halo.java:45
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:40
+
+method      appear
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:71
+
+method      AlphaTweener
+  app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java:17
+
+
+Callers of "Visual.invert" (0):
+
+method com.watabou.noosa::Visual::invert (java) — app/src/main/java/com/watabou/noosa/Visual.java:160
+[i] No callers found for "Visual.invert"
+
+Callers of "Visual.lightness" (1):
+
+method com.watabou.noosa::Visual::lightness (java) — app/src/main/java/com/watabou/noosa/Visual.java:165
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:95
+
+
+Callers of "Visual.brightness" (23):
+
+method com.watabou.noosa::Visual::brightness (java) — app/src/main/java/com/watabou/noosa/Visual.java:175
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java:34
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:61
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:323
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java:29
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:121
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:368
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:425
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:105, 133, 145
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/HelpButton.java:39
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:76
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java:39
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:431
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java:52
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:253
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:329
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:383
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java:39
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:374
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:93
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:40
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/ExitButton.java:41
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:129
+
+method      onTouchDown
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:228
+
+
+Callers of "Visual.tint" (8):
+
+method com.watabou.noosa::Visual::tint (java) — app/src/main/java/com/watabou/noosa/Visual.java:179
+method      updateIcon
+  app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java:34, 37
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/IceBlock.java:28, 30
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:153, 157
+
+method      enable
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:400
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:391
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/Banner.java:58
+
+method      Cloud
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:269
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:79
+
+
+Callers of "Visual.color" (29):
+
+method com.watabou.noosa::Visual::color (java) — app/src/main/java/com/watabou/noosa/Visual.java:193
+method      color
+  app/src/main/java/com/watabou/noosa/Visual.java:201
+
+method      EarthParticle
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:240
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java:68
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:77
+
+method      EnergyParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java:29
+
+method      Speck
+  app/src/main/java/com/github/epd/sprout/effects/Identification.java:49
+
+method      Speck
+  app/src/main/java/com/github/epd/sprout/effects/Degradation.java:74
+
+method      BloodParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:33
+
+method      GooParticle
+  app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:75
+
+method      reset
+  app/src/main/java/com/watabou/noosa/particles/PixelParticle.java:26
+
+method      GooParticle
+  app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:75
+
+method      MagicParticle
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:202
+
+method      FlameParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/FlameParticle.java:25
+
+method      WoolParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java:22
+
+method      SmokeParticle
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:185
+
+method      WebParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java:23
+
+method      PseudoPixel
+  app/src/main/java/com/watabou/noosa/PseudoPixel.java:18
+
+method      FireParticle
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:189
+
+method      ElmoParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java:25
+
+method      item
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:419
+
+method      SlowParticle
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:320
+
+method      SmokeParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/SmokeParticle.java:21
+
+method      WaterParticle
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:199
+
+method      GooParticle
+  app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:75
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java:74
+
+method      BlastParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java:26
+
+method      EarthParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java:22
+
+method      RainbowParticle
+  app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java:25
+
+method      ColdParticle
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:405
+
+
+Callers of "Visual.hardlight" (34):
+
+method com.watabou.noosa::Visual::hardlight (java) — app/src/main/java/com/watabou/noosa/Visual.java:204
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/Tag.java:65
+
+method      hardlight
+  app/src/main/java/com/watabou/noosa/Visual.java:212
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/Tag.java:32
+
+method      hardlight
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:126
+
+method      build
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:90, 100, 101
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:66, 108, 162
+
+method      ListItem
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:152
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:58, 89, 94, 99, 115
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:145, 160
+
+method      WndBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:104
+
+method      ClassShield
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:327
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:414
+
+method      textColor
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:96
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:23
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:91
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:75
+
+method      textColor
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:81
+
+method      WndChallenges
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:31
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:257, 264, 271, 278, 285, 292, 299
+
+method      WndJournal
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:38
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:148
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:35
+
+method      WndCatalogus
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:54
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:444
+
+method      ListItem
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:80, 81
+
+method      Record
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:179, 181, 182, 184, 186, 187
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:92, 97, 103
+
+method      MobTitle
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:42
+
+method      highlight
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:387, 390
+
+method      item
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:187
+
+method      color
+  app/src/main/java/com/github/epd/sprout/effects/Flare.java:87
+
+method      Halo
+  app/src/main/java/com/github/epd/sprout/effects/Halo.java:44
+
+method      secondary
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:281
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:29
+
+
+Callers of "Visual.resetColor" (23):
+
+method com.watabou.noosa::Visual::resetColor (java) — app/src/main/java/com/watabou/noosa/Visual.java:215
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:67
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:100
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:46
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java:58
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:259
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:159
+
+method      enable
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:398
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:82
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:389
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java:45
+
+method      melt
+  app/src/main/java/com/github/epd/sprout/effects/IceBlock.java:36
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:104
+
+method      view
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:142
+
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:324
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:135
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:127
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:80
+
+method      Visual
+  app/src/main/java/com/watabou/noosa/Visual.java:49
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/ExitButton.java:47
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:234
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java:45
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:109
+
+method      onTouchUp
+  app/src/main/java/com/github/epd/sprout/ui/HelpButton.java:45
+
+
+Callers of "Visual.overlapsPoint" (1):
+
+method com.watabou.noosa::Visual::overlapsPoint (java) — app/src/main/java/com/watabou/noosa/Visual.java:220
+method      overlapsScreenPoint
+  app/src/main/java/com/watabou/noosa/Visual.java:228
+
+
+Callers of "Visual.overlapsScreenPoint" (2):
+
+method com.watabou.noosa::Visual::overlapsScreenPoint (java) — app/src/main/java/com/watabou/noosa/Visual.java:224
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:50
+
+method      onSignal
+  app/src/main/java/com/watabou/noosa/TouchArea.java:37
+
+
+Callers of "Visual.isVisible" (3):
+
+method com.watabou.noosa::Visual::isVisible (java) — app/src/main/java/com/watabou/noosa/Visual.java:235
+method      isVisible
+  app/src/main/java/com/watabou/noosa/Gizmo.java:53
+
+method      moveSprite
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:262
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:63
+
+
+Callers of "Resizable.size" (0):
+
+method com.watabou.noosa::Resizable::size (java) — app/src/main/java/com/watabou/noosa/Resizable.java:6
+[i] No callers found for "Resizable.size"
+
+Callers of "Resizable.width" (0):
+
+method com.watabou.noosa::Resizable::width (java) — app/src/main/java/com/watabou/noosa/Resizable.java:8
+[i] No callers found for "Resizable.width"
+
+Callers of "Resizable.height" (0):
+
+method com.watabou.noosa::Resizable::height (java) — app/src/main/java/com/watabou/noosa/Resizable.java:10
+[i] No callers found for "Resizable.height"

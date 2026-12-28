@@ -1,0 +1,9 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/boss-yog/work.md sha256=872cdf415a98640d3503a235b73d5c774a8c44d1cf19b7a2f2a5bda2177e93e2
+porting.ignore/espd/full/boss-yog/targets.txt sha256=a3e3e549caa6dca0e6d58d987214cfa2328563a6d7906d2074c79b00d604cfe5
+docs/research/espd/work.md:37:291  行段不在符号 bossLevel 内部：bossLevel:710-716  ← [普通踩格](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#press:1066-1073,press:1135-1141,press:1179-1197)踩中隐藏召唤陷阱会提示，时间冻结时揭露并登记延迟踩格；否则触发，英雄踩中会中断，格子再变回失效。[召唤陷阱](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java#trigger)在首领层提前返回，但[判定表](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#bossLevel:710-716)不含 35；这里能随机选一到三只的数量，从可通行或可避让且无人的八邻中不放回抽到数量够或候选尽，按深度建游荡怪、延迟加入并闪现；格上有物堆还调用其召唤。
+
+检查了 1 份文档、0 份源码，共 160 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java show=77 coverage=77 一致=true 已指到=77 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=2

@@ -1,0 +1,149 @@
+ChangesScene.java:41			NinePatch panel = Chrome.get(Chrome.Type.TOAST);
+NewRedButton.java:35			bg = Chrome.get(Chrome.Type.BUTTON);
+OptionSlider.java:74			add(BG = Chrome.get(Chrome.Type.BUTTON));
+OptionSlider.java:82			sliderNode = Chrome.get(Chrome.Type.BUTTON);
+SpellButton.java:33			bg = Chrome.get(Chrome.Type.BUTTON);
+Tag.java:31			bg = Chrome.get(Chrome.Type.TAG);
+Toast.java:32			bg = Chrome.get(Chrome.Type.TOAST_TR);
+Window.java:29		protected NinePatch chrome;
+Window.java:36			this(0, 0, Chrome.get(Chrome.Type.WINDOW));
+Window.java:40			this(width, height, Chrome.get(Chrome.Type.WINDOW));
+Window.java:43		public Window(int width, int height, NinePatch chrome) {
+Window.java:50					if (Window.this.parent != null && !Window.this.chrome.overlapsScreenPoint(
+Window.java:60			this.chrome = chrome;
+Window.java:71			chrome.x = -chrome.marginLeft();
+Window.java:72			chrome.y = -chrome.marginTop();
+Window.java:73			chrome.size(width - chrome.x + chrome.marginRight(), height - chrome.y
+Window.java:74					+ chrome.marginBottom());
+Window.java:75			add(chrome);
+Window.java:77			camera = new Camera(0, 0, (int) chrome.width, (int) chrome.height,
+Window.java:81			camera.scroll.set(chrome.x, chrome.y);
+Window.java:85					chrome.width(), chrome.height);
+Window.java:94			chrome.size(width + chrome.marginHor(), height + chrome.marginVer());
+Window.java:96			camera.resize((int) chrome.width, (int) chrome.height);
+Window.java:101					chrome.width(), chrome.height);
+Window.java:109			shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height);
+WndBlacksmith.java:115				bg = Chrome.get(Chrome.Type.BUTTON);
+WndBlacksmith2.java:123				bg = Chrome.get(Chrome.Type.BUTTON);
+WndStory.java:89			super(0, 0, Chrome.get(Chrome.Type.SCROLL));
+WndStory.java:99			add(new TouchArea(chrome) {
+WndStory.java:115				shadow.visible = chrome.visible = tf.visible = true;
+WndStory.java:129					wnd.shadow.visible = wnd.chrome.visible = wnd.tf.visible = false;
+WndTabbed.java:22			super(0, 0, Chrome.get(Chrome.Type.TAB_SET));
+WndTabbed.java:28					tabs.size() == 0 ? -chrome.marginLeft() + 1 : tabs.get(
+WndTabbed.java:62			chrome.size(width + chrome.marginHor(), height + chrome.marginVer());
+WndTabbed.java:64			camera.resize((int) chrome.width,
+WndTabbed.java:65					chrome.marginTop() + height + tabHeight());
+WndTabbed.java:70					chrome.width(), chrome.height);
+WndTabbed.java:88			int fullWidth = width + chrome.marginHor() - 2;
+WndTabbed.java:117						i == 0 ? -chrome.marginLeft() + 1 : tabs.get(i - 1).right()
+WndTabbed.java:158				bg = Chrome.get(selected ? Chrome.Type.TAB_SELECTED
+WndTabbed.java:159						: Chrome.Type.TAB_UNSELECTED);
+WaterOfAwareness.java:29			emitter.parent.add(new Identification(DungeonTilemap
+WaterOfAwareness.java:39					Level.set(i, Terrain.discover(terr));
+WaterOfAwareness.java:66				emitter.parent.add(new Identification(DungeonTilemap
+Char.java:170							this.sprite.parent.add(new Beam.DeathRay(this.sprite.center(), DungeonTilemap.tileCenterToWorld(enemy.pos)));
+DungeonTilemap.java:12	public class DungeonTilemap extends Tilemap {
+DungeonTilemap.java:16		private static DungeonTilemap instance;
+DungeonTilemap.java:18		public DungeonTilemap() {
+DungeonTilemap.java:26		public int screenToTile(int x, int y) {
+BlobEmitter.java:33			float size = DungeonTilemap.SIZE;
+CellEmitter.java:13			PointF p = DungeonTilemap.tileToWorld(cell);
+CellEmitter.java:16			emitter.pos(p.x, p.y, DungeonTilemap.SIZE, DungeonTilemap.SIZE);
+CellEmitter.java:23			PointF p = DungeonTilemap.tileToWorld(cell);
+CellEmitter.java:26			emitter.pos(p.x + DungeonTilemap.SIZE / 2, p.y + DungeonTilemap.SIZE
+CellEmitter.java:34			PointF p = DungeonTilemap.tileToWorld(cell);
+CellEmitter.java:37			emitter.pos(p.x, p.y + DungeonTilemap.SIZE, DungeonTilemap.SIZE, 0);
+CheckedCell.java:18			point(DungeonTilemap.tileToWorld(pos).offset(DungeonTilemap.SIZE / 2,
+CheckedCell.java:19					DungeonTilemap.SIZE / 2));
+CheckedCell.java:28				scale.set(DungeonTilemap.SIZE * alpha);
+FloatingText.java:17		private static final float DISTANCE = DungeonTilemap.SIZE;
+Lightning.java:102				this( DungeonTilemap.tileCenterToWorld(from),
+Lightning.java:103						DungeonTilemap.tileCenterToWorld(to));
+Lightning.java:107				this( from, DungeonTilemap.tileCenterToWorld(to));
+Lightning.java:111				this( DungeonTilemap.tileCenterToWorld(from), to);
+MagicMissile.java:35			PointF pf = DungeonTilemap.tileCenterToWorld(from);
+MagicMissile.java:36			PointF pt = DungeonTilemap.tileCenterToWorld(to);
+FlowParticle.java:69				PointF p = DungeonTilemap.tileToWorld(pos);
+FlowParticle.java:71				y = p.y + DungeonTilemap.SIZE - 1;
+FlowParticle.java:88								+ Random.Float(DungeonTilemap.SIZE), y);
+WindParticle.java:71				PointF p = DungeonTilemap.tileToWorld(pos);
+WindParticle.java:90										+ Random.Float(DungeonTilemap.SIZE),
+WindParticle.java:91								y + Random.Float(DungeonTilemap.SIZE));
+Ripple.java:22			x = (p % Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+Ripple.java:23			y = (p / Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+Splash.java:14			at(DungeonTilemap.tileCenterToWorld(cell), color, n);
+Surprise.java:26			x = (p % Dungeon.level.getWidth()) * DungeonTilemap.SIZE + (DungeonTilemap.SIZE - width) / 2;
+Surprise.java:27			y = (p / Dungeon.level.getWidth()) * DungeonTilemap.SIZE + (DungeonTilemap.SIZE - height) / 2;
+Wound.java:25			x = (p % Dungeon.level.getWidth()) * DungeonTilemap.SIZE
+Wound.java:26					+ (DungeonTilemap.SIZE - width) / 2;
+Wound.java:27			y = (p / Dungeon.level.getWidth()) * DungeonTilemap.SIZE
+Wound.java:28					+ (DungeonTilemap.SIZE - height) / 2;
+FogOfWar.java:61			float size = DungeonTilemap.SIZE;
+FogOfWar.java:68					DungeonTilemap.SIZE,
+FogOfWar.java:69					DungeonTilemap.SIZE );
+FogOfWar.java:76		public synchronized void updateFog(){
+FogOfWar.java:80		public synchronized void updateFogArea(int x, int y, int w, int h){
+FogOfWar.java:100				fog.pixels.position((width2) * i + updating.left);
+FogOfWar.java:103						fog.pixels.put(INVISIBLE[brightness]);
+FogOfWar.java:107						fog.pixels.put(VISIBLE[brightness]);
+FogOfWar.java:111						fog.pixels.put(VISITED[brightness]);
+FogOfWar.java:116						fog.pixels.put(MAPPED[brightness]);
+FogOfWar.java:118						fog.pixels.put(INVISIBLE[brightness]);
+FogOfWar.java:125				fog.update();
+FogOfWar.java:127				fog.update(updating.top, updating.bottom);
+RingOfDisintegration.java:203					DungeonTilemap.tileCenterToWorld(cell)));
+WandOfBlastWave.java:140				x = (pos % Dungeon.level.getWidth()) * DungeonTilemap.SIZE + (DungeonTilemap.SIZE - width) / 2;
+WandOfBlastWave.java:141				y = (pos / Dungeon.level.getWidth()) * DungeonTilemap.SIZE + (DungeonTilemap.SIZE - height) / 2;
+WandOfDisintegration.java:101					DungeonTilemap.tileCenterToWorld(cell)));
+WandOfDisintegration.java:114					attacker.sprite.parent.add(new Beam.DeathRay(attacker.sprite.center(), DungeonTilemap.tileCenterToWorld(defender.pos)));
+WandOfDisintegration2.java:98					DungeonTilemap.tileCenterToWorld(cell)));
+WandOfPrismaticLight.java:89						Level.set(cell, Terrain.discover(terr));
+WandOfPrismaticLight.java:93						ScrollOfMagicMapping.discover(cell);
+WandOfPrismaticLight.java:110					new Beam.LightRay(curUser.sprite.center(), DungeonTilemap.tileCenterToWorld(beam.collisionPos)));
+WandOfTransfusion.java:153					new Beam.HealthRay(curUser.sprite.center(), DungeonTilemap.tileCenterToWorld(beam.collisionPos)));
+CavesLevel.java:182						PointF p = DungeonTilemap.tileToWorld(pos);
+CavesLevel.java:184								p.x + Random.Float(DungeonTilemap.SIZE), p.y
+CavesLevel.java:185										+ Random.Float(DungeonTilemap.SIZE));
+CityLevel.java:166				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+HallsLevel.java:168						PointF p = DungeonTilemap.tileToWorld(pos);
+HallsLevel.java:170										+ Random.Float(DungeonTilemap.SIZE),
+HallsLevel.java:171								p.y + Random.Float(DungeonTilemap.SIZE));
+MineLevel.java:233						PointF p = DungeonTilemap.tileToWorld(pos);
+MineLevel.java:235								p.x + Random.Float(DungeonTilemap.SIZE), p.y
+MineLevel.java:236										+ Random.Float(DungeonTilemap.SIZE));
+PrisonLevel.java:146				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+SewerLevel.java:171				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+SewerLevel.java:184						GameScene.ripple(pos + Dungeon.level.getWidth()).y -= DungeonTilemap.SIZE / 2;
+CellSelector.java:19		public CellSelector(DungeonTilemap map) {
+CellSelector.java:23			dragThreshold = PixelScene.defaultZoom * DungeonTilemap.SIZE / 2;
+CellSelector.java:34				select(((DungeonTilemap) target).screenToTile(
+GameScene.java:89		private DungeonTilemap tiles;
+GameScene.java:137			water = new SkinnedBlock(Dungeon.level.getWidth() * DungeonTilemap.SIZE,
+GameScene.java:138					Dungeon.level.getHeight() * DungeonTilemap.SIZE, Dungeon.level.waterTex()) {
+GameScene.java:154			tiles = new DungeonTilemap();
+GameScene.java:660				scene.tiles.updateMap();
+GameScene.java:666				scene.tiles.updateMapCell(cell);
+GameScene.java:672				scene.tiles.discover(pos, oldValue);
+GameScene.java:681		public static void updateFog() {
+GameScene.java:683				scene.fog.updateFog();
+GameScene.java:686		public static void updateFog(int x, int y, int w, int h) {
+GameScene.java:688				scene.fog.updateFogArea(x, y, w, h);
+BrokenRobotSprite.java:49					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+CharSprite.java:96			final int csize = DungeonTilemap.SIZE;
+EyeSprite.java:48					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+ItemSprite.java:90			final int csize = DungeonTilemap.SIZE;
+MagicEyeSprite.java:48					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+MissileSprite.java:38			point(DungeonTilemap.tileToWorld(from));
+MissileSprite.java:39			PointF dest = DungeonTilemap.tileToWorld(to);
+MobSprite.java:40			origin.set(width / 2, height - DungeonTilemap.SIZE / 2);
+MrDestructo2dot0Sprite.java:49					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+MrDestructoSprite.java:49					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+OrbOfZotSprite.java:49					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+PlantSprite.java:50			x = (pos % Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+PlantSprite.java:51			y = (pos / Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+Compass.java:27			cellCenter = DungeonTilemap.tileCenterToWorld(cell);
+QuickSlotButton.java:239					crossM.point(DungeonTilemap.tileToWorld(lastTarget.pos));
+Toolbar.java:441			private static final float DISTANCE = DungeonTilemap.SIZE;
+WndInfoCell.java:37				water.frame(0, 0, DungeonTilemap.SIZE, DungeonTilemap.SIZE);
+WndInfoCell.java:40				titlebar.icon(DungeonTilemap.tile(tile));

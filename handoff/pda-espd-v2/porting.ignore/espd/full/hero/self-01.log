@@ -1,0 +1,7 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/hero/work.md sha256=ba8bd26d3d57cb8c15f1f273f444dcd2652126b1e2f7717516d2cf3bc5e42184
+porting.ignore/espd/full/hero/targets.txt sha256=08e52cf7baaac942b8d7300be4badc1cbf25f82401c6300fb4de78f8b25fee4f
+
+检查了 1 份文档、0 份源码，共 249 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java show=113 coverage=113 一致=true 已指到=113 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=1

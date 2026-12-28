@@ -1,0 +1,19 @@
+
+Impact of changing "GasesImmunity" — 9 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::GasesImmunity (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java:12
+app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java
+  class       GasesImmunity:12
+  constant    DURATION:14
+  method      desc:34
+  method      icon:16
+  method      toString:21
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java
+  namespace   com.github.epd.sprout.items.potions:2
+  method      apply:106
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+  method      proc:24
+

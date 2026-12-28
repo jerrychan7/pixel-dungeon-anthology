@@ -1,0 +1,36 @@
+**app/src/main/java/com/github/epd/sprout/levels/traps/AlarmTrap.java** — 34 lines, 3 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, +2 more
+
+1	
+2	package com.github.epd.sprout.levels.traps;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.effects.CellEmitter;
+9	import com.github.epd.sprout.effects.Speck;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.utils.GLog;
+12	import com.watabou.noosa.audio.Sample;
+13	
+14	public class AlarmTrap {
+15	
+16		// 0xDD3333
+17	
+18		public static void trigger(int pos, Char ch) {
+19	
+20			for (Mob mob : (Iterable<Mob>) Dungeon.level.mobs.clone()) {
+21				if (mob != ch) {
+22					mob.beckon(pos);
+23				}
+24			}
+25	
+26			if (Dungeon.visible[pos]) {
+27				GLog.w(Messages.get(AlarmTrap.class, "alarm"));
+28				CellEmitter.center(pos).start(Speck.factory(Speck.SCREAM), 0.3f, 3);
+29			}
+30	
+31			Sample.INSTANCE.play(Assets.SND_ALERT);
+32		}
+33	}
+34	

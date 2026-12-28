@@ -1,0 +1,5 @@
+
+Callers of "cleared" (0):
+
+field com.github.epd.sprout.levels::Level::cleared (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:149
+[i] No callers found for "cleared"

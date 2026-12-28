@@ -1,0 +1,5 @@
+
+Callers of "HP" (0):
+
+field com.github.epd.sprout.actors::Char::HP (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:68
+[i] No callers found for "HP"

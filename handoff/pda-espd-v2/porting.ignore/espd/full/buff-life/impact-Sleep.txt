@@ -1,0 +1,42 @@
+
+Impact of changing "Sleep" — 14 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Sleep (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Sleep.java:4
+app/src/main/java/com/github/epd/sprout/actors/buffs/Sleep.java
+  class       Sleep:4
+  constant    SWS:6
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      add:272
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+

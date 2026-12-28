@@ -1,0 +1,56 @@
+Actor false false 623 679 217
+Level false false 1219 1793 333
+Hunger false false 57 65 32
+[
+  'Hunger.java',
+  'Buff.java',
+  'Pickaxe.java',
+  'Hero.java',
+  'TimekeepersHourglass.java',
+  'Metabolism.java',
+  'Blackberry.java',
+  'FrozenCarpaccio.java',
+  'WndHero.java',
+  'OverpricedRation.java',
+  'GoldenNut.java',
+  'Nut.java',
+  'BlueMilk.java',
+  'FullMoonberry.java',
+  'DeathCap.java',
+  'ToastedNut.java',
+  'JackOLantern.java',
+  'HornOfPlenty.java',
+  'WaterOfHealth.java',
+  'Food.java',
+  'Nomnom.java',
+  'Cloudberry.java',
+  'Moonberry.java',
+  'MysteryMeat.java',
+  'ChargrilledMeat.java',
+  'PixieParasol.java',
+  'Earthstar.java',
+  'Pasty.java',
+  'GoldenJelly.java',
+  'Blandfruit.java',
+  'Blueberry.java',
+  'Meat.java'
+]
+PET false false 124 147 31
+[
+  'PET.java',             'Mob.java',
+  'bee.java',             'Velocirooster.java',
+  'BlueDragon.java',      'Bunny.java',
+  'VioletDragon.java',    'GreenDragon.java',
+  'Spider.java',          'Scorpion.java',
+  'Fairy.java',           'ShadowDragon.java',
+  'RedDragon.java',       'SugarplumFairy.java',
+  'Egg.java',             'Whistle.java',
+  'ShadowDragonEgg.java', 'EasterEgg.java',
+  'Level.java',           'SteelHoneypot.java',
+  'Hero.java',            'WndHero.java',
+  'RingOfHaste.java',     'WndPetHaste.java',
+  'CityBossLevel.java',   'InterlevelScene.java',
+  'HeroAction.java',      'OtilukesJournal.java',
+  'CavesBossLevel.java',  'PrisonBossLevel.java',
+  'Towel.java'
+]

@@ -1,0 +1,10 @@
+
+Callers of "dropItems" (2):
+
+method com.github.epd.sprout.levels.features::HighGrass::dropItems (java) — app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:160
+method      createItemsExtra
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:86, 92, 97, 102, 107, 112
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:125, 133, 136, 142
+

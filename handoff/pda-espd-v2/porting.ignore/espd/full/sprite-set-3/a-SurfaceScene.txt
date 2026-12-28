@@ -1,0 +1,358 @@
+**app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java** — 356 lines, 48 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/watabou/noosa/TouchArea.java, app/src/main/java/com/watabou/noosa/Visual.java
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Badges;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.actors.hero.HeroClass;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.RatSprite;
+10	import com.github.epd.sprout.ui.Archs;
+11	import com.github.epd.sprout.ui.NewRedButton;
+12	import com.watabou.gltextures.SmartTexture;
+13	import com.watabou.gltextures.TextureCache;
+14	import com.watabou.glwrap.Matrix;
+15	import com.watabou.glwrap.Quad;
+16	import com.watabou.input.Touchscreen.Touch;
+17	import com.watabou.noosa.Camera;
+18	import com.watabou.noosa.ColorBlock;
+19	import com.watabou.noosa.Game;
+20	import com.watabou.noosa.Group;
+21	import com.watabou.noosa.Image;
+22	import com.watabou.noosa.NoosaScript;
+23	import com.watabou.noosa.TextureFilm;
+24	import com.watabou.noosa.TouchArea;
+25	import com.watabou.noosa.Visual;
+26	import com.watabou.utils.Point;
+27	import com.watabou.utils.Random;
+28	
+29	import java.nio.FloatBuffer;
+30	import java.util.Calendar;
+31	
+32	public class SurfaceScene extends PixelScene {
+33	
+34		private static final int FRAME_WIDTH = 88;
+35		private static final int FRAME_HEIGHT = 125;
+36	
+37		private static final int FRAME_MARGIN_TOP = 9;
+38		private static final int FRAME_MARGIN_X = 4;
+39	
+40		private static final int BUTTON_HEIGHT = 20;
+41	
+42		private static final int SKY_WIDTH = 80;
+43		private static final int SKY_HEIGHT = 112;
+44	
+45		private static final int NSTARS = 100;
+46		private static final int NCLOUDS = 5;
+47	
+48		private Camera viewport;
+49	
+50		@Override
+51		public void create() {
+52	
+53			super.create();
+54	
+55			uiCamera.visible = false;
+56	
+57			int w = Camera.main.width;
+58			int h = Camera.main.height;
+59	
+60			Archs archs = new Archs();
+61			archs.reversed = true;
+62			archs.setSize(w, h);
+63			add(archs);
+64	
+65			float vx = align((w - SKY_WIDTH) / 2);
+66			float vy = align((h - SKY_HEIGHT - BUTTON_HEIGHT) / 2);
+67	
+68			Point s = Camera.main.cameraToScreen(vx, vy);
+69			viewport = new Camera(s.x, s.y, SKY_WIDTH, SKY_HEIGHT, defaultZoom);
+70			Camera.add(viewport);
+71	
+72			Group window = new Group();
+73			window.camera = viewport;
+74			add(window);
+75	
+76			boolean dayTime = Calendar.getInstance().get(Calendar.HOUR_OF_DAY) >= 7;
+77	
+78			Sky sky = new Sky(dayTime);
+79			sky.scale.set(SKY_WIDTH, SKY_HEIGHT);
+80			window.add(sky);
+81	
+82			if (!dayTime) {
+83				for (int i = 0; i < NSTARS; i++) {
+84					float size = Random.Float();
+85					ColorBlock star = new ColorBlock(size, size, 0xFFFFFFFF);
+86					star.x = Random.Float(SKY_WIDTH) - size / 2;
+87					star.y = Random.Float(SKY_HEIGHT) - size / 2;
+88					star.am = size * (1 - star.y / SKY_HEIGHT);
+89					window.add(star);
+90				}
+91			}
+92	
+93			float range = SKY_HEIGHT * 2 / 3;
+94			for (int i = 0; i < NCLOUDS; i++) {
+95				Cloud cloud = new Cloud((NCLOUDS - 1 - i) * (range / NCLOUDS)
+96						+ Random.Float(range / NCLOUDS), dayTime);
+97				window.add(cloud);
+98			}
+99	
+100			int nPatches = (int) (sky.width() / GrassPatch.WIDTH + 1);
+101	
+102			for (int i = 0; i < nPatches * 4; i++) {
+103				GrassPatch patch = new GrassPatch((i - 0.75f) * GrassPatch.WIDTH
+104						/ 4, SKY_HEIGHT + 1, dayTime);
+105				patch.brightness(dayTime ? 0.7f : 0.4f);
+106				window.add(patch);
+107			}
+108	
+109			Avatar a = new Avatar(Dungeon.hero.heroClass);
+110			// Removing semitransparent contour
+111			a.am = 2;
+112			a.aa = -1;
+113			a.x = PixelScene.align((SKY_WIDTH - a.width) / 2);
+114			a.y = SKY_HEIGHT - a.height;
+115			window.add(a);
+116	
+117			final Pet pet = new Pet();
+118			pet.rm = pet.gm = pet.bm = 1.2f;
+119			pet.x = SKY_WIDTH / 2 + 2;
+120			pet.y = SKY_HEIGHT - pet.height;
+121			window.add(pet);
+122	
+123			window.add(new TouchArea(sky) {
+124				@Override
+125				protected void onClick(Touch touch) {
+126					pet.jump();
+127				}
+128			});
+129	
+130			for (int i = 0; i < nPatches; i++) {
+131				GrassPatch patch = new GrassPatch((i - 0.5f) * GrassPatch.WIDTH,
+132						SKY_HEIGHT, dayTime);
+133				patch.brightness(dayTime ? 1.0f : 0.8f);
+134				window.add(patch);
+135			}
+136	
+137			Image frame = new Image(Assets.SURFACE);
+138	
+139			frame.frame(0, 0, FRAME_WIDTH, FRAME_HEIGHT);
+140			frame.x = vx - FRAME_MARGIN_X;
+141			frame.y = vy - FRAME_MARGIN_TOP;
+142			add(frame);
+143	
+144			if (dayTime) {
+145				a.brightness(1.2f);
+146				pet.brightness(1.2f);
+147			} else {
+148				frame.hardlight(0xDDEEFF);
+149			}
+150	
+151			NewRedButton gameOver = new NewRedButton(Messages.get(SurfaceScene.class, "exit")) {
+152				@Override
+153				protected void onClick() {
+154					Game.switchScene(TitleScene.class);
+155				}
+156			};
+157			gameOver.setSize(SKY_WIDTH - FRAME_MARGIN_X * 2, BUTTON_HEIGHT);
+158			gameOver.setPos(frame.x + FRAME_MARGIN_X * 2, frame.y + frame.height
+159					+ 4);
+160			add(gameOver);
+161			fadeIn();
+162		}
+163	
+164		@Override
+165		public void destroy() {
+166			Badges.saveGlobal();
+167	
+168			Camera.remove(viewport);
+169			super.destroy();
+170		}
+171	
+172		@Override
+173		protected void onBackPressed() {
+174		}
+175	
+176		private static class Sky extends Visual {
+177	
+178			private static final int[] day = {0xFF4488FF, 0xFFCCEEFF};
+179			private static final int[] night = {0xFF001155, 0xFF335980};
+180	
+181			private SmartTexture texture;
+182			private FloatBuffer verticesBuffer;
+183	
+184			public Sky(boolean dayTime) {
+185				super(0, 0, 1, 1);
+186	
+187				texture = TextureCache.createGradient(dayTime ? day : night);
+188	
+189				float[] vertices = new float[16];
+190				verticesBuffer = Quad.create();
+191	
+192				vertices[2] = 0.25f;
+193				vertices[6] = 0.25f;
+194				vertices[10] = 0.75f;
+195				vertices[14] = 0.75f;
+196	
+197				vertices[3] = 0;
+198				vertices[7] = 1;
+199				vertices[11] = 1;
+200				vertices[15] = 0;
+201	
+202				vertices[0] = 0;
+203				vertices[1] = 0;
+204	
+205				vertices[4] = 1;
+206				vertices[5] = 0;
+207	
+208				vertices[8] = 1;
+209				vertices[9] = 1;
+210	
+211				vertices[12] = 0;
+212				vertices[13] = 1;
+213	
+214				verticesBuffer.position(0);
+215				verticesBuffer.put(vertices);
+216			}
+217	
+218			@Override
+219			public void draw() {
+220	
+221				super.draw();
+222	
+223				NoosaScript script = NoosaScript.get();
+224	
+225				texture.bind();
+226	
+227				script.camera(camera());
+228	
+229				script.uModel.valueM4(matrix);
+230				script.lighting(rm, gm, bm, am, ra, ga, ba, aa);
+231	
+232				script.drawQuad(verticesBuffer);
+233			}
+234		}
+235	
+236		private static class Cloud extends Image {
+237	
+238			private static int lastIndex = -1;
+239	
+240			public Cloud(float y, boolean dayTime) {
+241				super(Assets.SURFACE);
+242	
+243				int index;
+244				do {
+245					index = Random.Int(3);
+246				} while (index == lastIndex);
+247	
+248				switch (index) {
+249					case 0:
+250						frame(88, 0, 49, 20);
+251						break;
+252					case 1:
+253						frame(88, 20, 49, 22);
+254						break;
+255					case 2:
+256						frame(88, 42, 50, 18);
+257						break;
+258				}
+259	
+260				lastIndex = index;
+261	
+262				this.y = y;
+263	
+264				scale.set(1 - y / SKY_HEIGHT);
+265				x = Random.Float(SKY_WIDTH + width()) - width();
+266				speed.x = scale.x * (dayTime ? +8 : -8);
+267	
+268				if (dayTime) {
+269					tint(0xCCEEFF, 1 - scale.y);
+270				} else {
+271					rm = gm = bm = +3.0f;
+272					ra = ga = ba = -2.1f;
+273				}
+274			}
+275	
+276			@Override
+277			public void update() {
+278				super.update();
+279				if (speed.x > 0 && x > SKY_WIDTH) {
+280					x = -width();
+281				} else if (speed.x < 0 && x < -width()) {
+282					x = SKY_WIDTH;
+283				}
+284			}
+285		}
+286	
+287		private static class Avatar extends Image {
+288	
+289			private static final int WIDTH = 24;
+290			private static final int HEIGHT = 32;
+291	
+292			public Avatar(HeroClass cl) {
+293				super(Assets.AVATARS);
+294				frame(new TextureFilm(texture, WIDTH, HEIGHT).get(cl.ordinal()));
+295			}
+296		}
+297	
+298		private static class Pet extends RatSprite {
+299	
+300			public void jump() {
+301				play(run);
+302			}
+303	
+304			@Override
+305			public void onComplete(Animation anim) {
+306				if (anim == run) {
+307					idle();
+308				}
+309			}
+310		}
+311	
+312		private static class GrassPatch extends Image {
+313	
+314			public static final int WIDTH = 16;
+315			public static final int HEIGHT = 14;
+316	
+317			private float tx;
+318			private float ty;
+319	
+320			private double a = Random.Float(5);
+321			private double angle;
+322	
+323			private boolean forward;
+324	
+325			public GrassPatch(float tx, float ty, boolean forward) {
+326	
+327				super(Assets.SURFACE);
+328	
+329				frame(88 + Random.Int(4) * WIDTH, 60, WIDTH, HEIGHT);
+330	
+331				this.tx = tx;
+332				this.ty = ty;
+333	
+334				this.forward = forward;
+335			}
+336	
+337			@Override
+338			public void update() {
+339				super.update();
+340				a += Random.Float(Game.elapsed * 5);
+341				angle = (2 + Math.cos(a)) * (forward ? +0.2 : -0.2);
+342	
+343				scale.y = (float) Math.cos(angle);
+344	
+345				x = tx + (float) Math.tan(angle) * width;
+346				y = ty - scale.y * height;
+347			}
+348	
+349			@Override
+350			protected void updateMatrix() {
+351				super.updateMatrix();
+352				Matrix.skewX(matrix, (float) (angle / Matrix.G2RAD));
+353			}
+354		}
+355	}
+356	

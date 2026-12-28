@@ -1,0 +1,570 @@
+**app/src/main/java/com/github/epd/sprout/items/Item.java** — 568 lines, 92 symbols · used by 281 files: app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/Dewdrop.java, app/src/main/java/com/github/epd/sprout/items/EasterEgg.java, app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/EquipableItem.java, app/src/main/java/com/github/epd/sprout/items/Gold.java, app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java, app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java, +273 more
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ShatteredPixelDungeon;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.buffs.SnipersMark;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.effects.Speck;
+12	import com.github.epd.sprout.items.bags.Bag;
+13	import com.github.epd.sprout.items.teleporter.OtilukesJournal;
+14	import com.github.epd.sprout.items.weapon.missiles.Boomerang;
+15	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+16	import com.github.epd.sprout.items.weapon.missiles.MissileWeapon;
+17	import com.github.epd.sprout.mechanics.Ballistica;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.scenes.CellSelector;
+20	import com.github.epd.sprout.scenes.GameScene;
+21	import com.github.epd.sprout.sprites.ItemSprite;
+22	import com.github.epd.sprout.sprites.MissileSprite;
+23	import com.github.epd.sprout.ui.QuickSlotButton;
+24	import com.github.epd.sprout.utils.GLog;
+25	import com.github.epd.sprout.utils.Utils;
+26	import com.watabou.noosa.audio.Sample;
+27	import com.watabou.utils.Bundlable;
+28	import com.watabou.utils.Bundle;
+29	import com.watabou.utils.Callback;
+30	
+31	import java.util.ArrayList;
+32	import java.util.Collections;
+33	import java.util.Comparator;
+34	
+35	public class Item implements Bundlable {
+36	
+37		private static final String TXT_PACK_FULL = Messages.get(Item.class, "pack_full");
+38	
+39		private static final String TXT_TO_STRING = "%s";
+40		private static final String TXT_TO_STRING_X = "%s x%d";
+41		private static final String TXT_TO_STRING_LVL = "%s%+d";
+42		private static final String TXT_TO_STRING_LVL_X = "%s%+d x%d";
+43	
+44		protected static final float TIME_TO_THROW = 1.0f;
+45		protected static final float TIME_TO_PICK_UP = 1.0f;
+46		protected static final float TIME_TO_DROP = 0.5f;
+47	
+48		public static final String AC_DROP = Messages.get(Item.class, "ac_drop");
+49		public static final String AC_THROW = Messages.get(Item.class, "ac_throw");
+50	
+51		public String defaultAction;
+52		public boolean usesTargeting;
+53	
+54		protected String name = "smth";
+55		public int image = 0;
+56	
+57		public boolean stackable = false;
+58		public int quantity = 1;
+59	
+60		public int level = 0;
+61		public int consumedValue = 0;
+62		public boolean levelKnown = false;
+63	
+64		public boolean cursed;
+65		public boolean cursedKnown;
+66		public boolean reinforced;
+67	
+68		// Unique items persist through revival
+69		public boolean unique = false;
+70	
+71		// whether an item can be included in heroes remains
+72		public boolean bones = false;
+73	
+74		private static Comparator<Item> itemComparator = new Comparator<Item>() {
+75			@Override
+76			public int compare(Item lhs, Item rhs) {
+77				return Generator.Category.order(lhs)
+78						- Generator.Category.order(rhs);
+79			}
+80		};
+81	
+82		public ArrayList<String> actions(Hero hero) {
+83			ArrayList<String> actions = new ArrayList<String>();
+84			if (!(this instanceof DewVial || this instanceof OtilukesJournal)) {
+85				actions.add(AC_DROP);
+86				actions.add(AC_THROW);
+87			}
+88			return actions;
+89		}
+90	
+91		public boolean doPickUp(Hero hero) {
+92			if (collect(hero.belongings.backpack)) {
+93	
+94				GameScene.pickUp(this);
+95				Sample.INSTANCE.play(Assets.SND_ITEM);
+96				if (!ShatteredPixelDungeon.autocollect()) {
+97					hero.spendAndNext(TIME_TO_PICK_UP);
+98				} else {
+99					hero.spendAndNext(0);
+100				}
+101				return true;
+102	
+103			} else {
+104				return false;
+105			}
+106		}
+107	
+108		public void doDrop(Hero hero) {
+109			hero.spendAndNext(TIME_TO_DROP);
+110			Dungeon.level.drop(detachAll(hero.belongings.backpack), hero.pos).sprite
+111					.drop(hero.pos);
+112		}
+113	
+114		public void syncVisuals() {
+115			// do nothing by default, as most items need no visual syncing.
+116		}
+117	
+118		public void doThrow(Hero hero) {
+119			GameScene.selectCell(thrower);
+120		}
+121	
+122		public void execute(Hero hero, String action) {
+123	
+124			curUser = hero;
+125			curItem = this;
+126	
+127			if (action.equals(AC_DROP)) {
+128	
+129				doDrop(hero);
+130	
+131			} else if (action.equals(AC_THROW)) {
+132	
+133				doThrow(hero);
+134	
+135			}
+136		}
+137	
+138		public void execute(Hero hero) {
+139			execute(hero, defaultAction);
+140		}
+141	
+142		protected void onThrow(int cell) {
+143			Heap heap = Dungeon.level.drop(this, cell);
+144			if (!heap.isEmpty()) {
+145				heap.sprite.drop(cell);
+146			}
+147		}
+148	
+149		public boolean collect(Bag container) {
+150	
+151			ArrayList<Item> items = container.items;
+152	
+153			if (items.contains(this)) {
+154				return true;
+155			}
+156	
+157			for (Item item : items) {
+158				if (item instanceof Bag && ((Bag) item).grab(this)) {
+159					return collect((Bag) item);
+160				}
+161			}
+162	
+163			if (stackable) {
+164				for (Item item : items) {
+165					if (isSimilar(item)) {
+166						item.quantity += quantity;
+167						item.updateQuickslot();
+168						return true;
+169					}
+170				}
+171			}
+172	
+173			if (items.size() < container.size) {
+174	
+175				items.add(this);
+176				if (stackable || this instanceof Boomerang || this instanceof JupitersWraith)
+177					Dungeon.quickslot.replaceSimilar(this);
+178				updateQuickslot();
+179				Collections.sort(items, itemComparator);
+180				return true;
+181	
+182			} else {
+183	
+184				GLog.n(TXT_PACK_FULL, name());
+185				return false;
+186	
+187			}
+188		}
+189	
+190		public boolean collect() {
+191			return collect(Dungeon.hero.belongings.backpack);
+192		}
+193	
+194		public static void autocollect(Item item, int pos){
+195			if (ShatteredPixelDungeon.autocollect()) {
+196				if (item.doPickUp(Dungeon.hero)) {
+197					GLog.i("\n" + Messages.get(Hero.class, "have", item.name()));
+198				} else {
+199					Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
+200				}
+201			} else Dungeon.level.drop(item, pos).sprite.drop();
+202		}
+203	
+204		public final Item detach(Bag container) {
+205	
+206			if (quantity <= 0) {
+207	
+208				return null;
+209	
+210			} else if (quantity == 1) {
+211	
+212				if (stackable || this instanceof Boomerang || this instanceof JupitersWraith) {
+213					Dungeon.quickslot.convertToPlaceholder(this);
+214				}
+215	
+216				return detachAll(container);
+217	
+218			} else {
+219	
+220				quantity--;
+221				updateQuickslot();
+222	
+223				try {
+224	
+225					// pssh, who needs copy constructors?
+226					Item detached = getClass().newInstance();
+227					Bundle copy = new Bundle();
+228					this.storeInBundle(copy);
+229					detached.restoreFromBundle(copy);
+230					detached.quantity(1);
+231	
+232					detached.onDetach();
+233					return detached;
+234				} catch (Exception e) {
+235					return null;
+236				}
+237			}
+238		}
+239	
+240		public final Item detach(Bag container, Integer quant) {
+241	
+242			if (quantity <= 0) {
+243	
+244				return null;
+245	
+246			} else if (quantity == 1) {
+247	
+248				if (stackable || this instanceof Boomerang || this instanceof JupitersWraith) {
+249					Dungeon.quickslot.convertToPlaceholder(this);
+250				}
+251	
+252				return detachAll(container);
+253	
+254			} else {
+255	
+256				quantity -= quant;
+257				updateQuickslot();
+258	
+259				try {
+260	
+261					// pssh, who needs copy constructors?
+262					Item detached = getClass().newInstance();
+263					Bundle copy = new Bundle();
+264					this.storeInBundle(copy);
+265					detached.restoreFromBundle(copy);
+266					detached.quantity(quant);
+267	
+268					detached.onDetach();
+269					return detached;
+270				} catch (Exception e) {
+271					return null;
+272				}
+273			}
+274		}
+275	
+276		public final Item detachAll(Bag container) {
+277			Dungeon.quickslot.clearItem(this);
+278			updateQuickslot();
+279	
+280			for (Item item : container.items) {
+281				if (item == this) {
+282					container.items.remove(this);
+283					item.onDetach();
+284					return this;
+285				} else if (item instanceof Bag) {
+286					Bag bag = (Bag) item;
+287					if (bag.contains(this)) {
+288						return detachAll(bag);
+289					}
+290				}
+291			}
+292	
+293			return this;
+294		}
+295	
+296		public boolean isSimilar(Item item) {
+297			return getClass() == item.getClass();
+298		}
+299	
+300		protected void onDetach() {
+301		}
+302	
+303		public Item uncurse() {
+304			cursed = false;
+305			return this;
+306		}
+307	
+308		public Item reinforce() {
+309			reinforced = true;
+310			return this;
+311		}
+312	
+313	
+314		public Item upgrade() {
+315	
+316			uncurse();
+317			cursedKnown = true;
+318			this.level++;
+319	
+320	
+321			updateQuickslot();
+322	
+323			return this;
+324		}
+325	
+326		final public Item upgrade(int n) {
+327			for (int i = 0; i < n; i++) {
+328				upgrade();
+329			}
+330	
+331			return this;
+332		}
+333	
+334		public Item degrade() {
+335	
+336			this.level--;
+337	
+338			return this;
+339		}
+340	
+341		final public Item degrade(int n) {
+342			for (int i = 0; i < n; i++) {
+343				degrade();
+344			}
+345	
+346			return this;
+347		}
+348	
+349		public int visiblyUpgraded() {
+350			return levelKnown ? level : 0;
+351		}
+352	
+353		public boolean visiblyCursed() {
+354			return cursed && cursedKnown;
+355		}
+356	
+357		public boolean isUpgradable() {
+358			return true;
+359		}
+360	
+361		public boolean isReinforced() {
+362			return reinforced;
+363		}
+364	
+365		public boolean isIdentified() {
+366			return levelKnown && cursedKnown;
+367		}
+368	
+369		public boolean isEquipped(Hero hero) {
+370			return false;
+371		}
+372	
+373		public Item identify() {
+374	
+375			levelKnown = true;
+376			cursedKnown = true;
+377	
+378			return this;
+379		}
+380	
+381		public static void evoke(Hero hero) {
+382			hero.sprite.emitter().burst(Speck.factory(Speck.EVOKE), 5);
+383		}
+384	
+385		@Override
+386		public String toString() {
+387	
+388			if (levelKnown && level != 0) {
+389				if (quantity > 1) {
+390					return Utils.format(TXT_TO_STRING_LVL_X, name(), level,
+391							quantity);
+392				} else {
+393					return Utils.format(TXT_TO_STRING_LVL, name(), level);
+394				}
+395			} else {
+396				if (quantity > 1) {
+397					return Utils.format(TXT_TO_STRING_X, name(), quantity);
+398				} else {
+399					return Utils.format(TXT_TO_STRING, name());
+400				}
+401			}
+402		}
+403	
+404		public String name() {
+405			return name;
+406		}
+407	
+408		public final String trueName() {
+409			return name;
+410		}
+411	
+412		public int image() {
+413			return image;
+414		}
+415	
+416		public ItemSprite.Glowing glowing() {
+417			return null;
+418		}
+419	
+420		public String info() {
+421			return desc();
+422		}
+423	
+424		public String desc() {
+425			return "";
+426		}
+427	
+428		public int quantity() {
+429			return quantity;
+430		}
+431	
+432		public Item quantity(int value) {
+433			quantity = value;
+434			return this;
+435		}
+436	
+437		public int price() {
+438			return 0;
+439		}
+440	
+441		public static Item virtual(Class<? extends Item> cl) {
+442			try {
+443	
+444				Item item = cl.newInstance();
+445				item.quantity = 0;
+446				return item;
+447	
+448			} catch (Exception e) {
+449				return null;
+450			}
+451		}
+452	
+453		public Item random() {
+454			return this;
+455		}
+456	
+457		public String status() {
+458			return quantity != 1 ? Integer.toString(quantity) : null;
+459		}
+460	
+461		public void updateQuickslot() {
+462			QuickSlotButton.refresh();
+463		}
+464	
+465		private static final String QUANTITY = "quantity";
+466		private static final String LEVEL = "level";
+467		private static final String LEVEL_KNOWN = "levelKnown";
+468		private static final String CURSED = "cursed";
+469		private static final String REINFORCED = "reinforced";
+470		private static final String CURSED_KNOWN = "cursedKnown";
+471		private static final String OLDSLOT = "quickslot";
+472		private static final String QUICKSLOT = "quickslotpos";
+473	
+474		@Override
+475		public void storeInBundle(Bundle bundle) {
+476			bundle.put(QUANTITY, quantity);
+477			bundle.put(LEVEL, level);
+478			bundle.put(LEVEL_KNOWN, levelKnown);
+479			bundle.put(CURSED, cursed);
+480			bundle.put(REINFORCED, reinforced);
+481			bundle.put(CURSED_KNOWN, cursedKnown);
+482			if (Dungeon.quickslot.contains(this)) {
+483				bundle.put(QUICKSLOT, Dungeon.quickslot.getSlot(this));
+484			}
+485		}
+486	
+487		@Override
+488		public void restoreFromBundle(Bundle bundle) {
+489			quantity = bundle.getInt(QUANTITY);
+490			levelKnown = bundle.getBoolean(LEVEL_KNOWN);
+491			cursedKnown = bundle.getBoolean(CURSED_KNOWN);
+492	
+493			int level = bundle.getInt(LEVEL);
+494			if (level > 0) {
+495				upgrade(level);
+496			} else if (level < 0) {
+497				degrade(-level);
+498			}
+499	
+500			cursed = bundle.getBoolean(CURSED);
+501			reinforced = bundle.getBoolean(REINFORCED);
+502	
+503			// only want to populate slot on first load.
+504			if (Dungeon.hero == null) {
+505				// support for pre-0.2.3 saves and rankings
+506				if (bundle.contains(OLDSLOT)) {
+507					Dungeon.quickslot.setSlot(0, this);
+508				} else if (bundle.contains(QUICKSLOT)) {
+509					Dungeon.quickslot.setSlot(bundle.getInt(QUICKSLOT), this);
+510				}
+511			}
+512		}
+513	
+514		public void cast(final Hero user, int dst) {
+515	
+516			final int cell = new Ballistica(user.pos, dst, Ballistica.PROJECTILE).collisionPos;
+517			user.sprite.zap(cell);
+518			user.busy();
+519	
+520			Sample.INSTANCE.play(Assets.SND_MISS, 0.6f, 0.6f, 1.5f);
+521	
+522			Char enemy = Actor.findChar(cell);
+523			QuickSlotButton.target(enemy);
+524	
+525	
+526			float delay = TIME_TO_THROW;
+527			if (this instanceof MissileWeapon) {
+528				delay *= ((MissileWeapon) this).speedFactor(user);
+529				if (enemy != null) {
+530					SnipersMark mark = user.buff(SnipersMark.class);
+531					if (mark != null) {
+532						if (mark.object == enemy.id()) {
+533							delay *= 0.5f;
+534						}
+535						user.remove(mark);
+536					}
+537				}
+538			}
+539			final float finalDelay = delay;
+540	
+541			((MissileSprite) user.sprite.parent.recycle(MissileSprite.class))
+542					.reset(user.pos, cell, this, new Callback() {
+543						@Override
+544						public void call() {
+545							Item.this.detach(user.belongings.backpack)
+546									.onThrow(cell);
+547							user.spendAndNext(finalDelay);
+548						}
+549					});
+550		}
+551	
+552		protected static Hero curUser = null;
+553		protected static Item curItem = null;
+554		protected static CellSelector.Listener thrower = new CellSelector.Listener() {
+555			@Override
+556			public void onSelect(Integer target) {
+557				if (target != null) {
+558					curItem.cast(curUser, target);
+559				}
+560			}
+561	
+562			@Override
+563			public String prompt() {
+564				return Messages.get(Item.class, "prompt");
+565			}
+566		};
+567	}
+568	

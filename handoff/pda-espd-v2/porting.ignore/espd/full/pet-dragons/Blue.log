@@ -1,0 +1,202 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java** — 200 lines, 18 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Frost;
+8	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+9	import com.github.epd.sprout.actors.buffs.Paralysis;
+10	import com.github.epd.sprout.effects.CellEmitter;
+11	import com.github.epd.sprout.effects.particles.SnowParticle;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.levels.Terrain;
+14	import com.github.epd.sprout.mechanics.Ballistica;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.sprites.BlueDragonSprite;
+17	import com.github.epd.sprout.sprites.CharSprite;
+18	import com.github.epd.sprout.utils.GLog;
+19	import com.watabou.utils.Callback;
+20	import com.watabou.utils.Random;
+21	
+22	public class BlueDragon extends PET implements Callback {
+23	
+24		{
+25			name = Messages.get(BlueDragon.class, "name");
+26			spriteClass = BlueDragonSprite.class;
+27			flying = true;
+28			state = HUNTING;
+29			level = 1;
+30			type = 7;
+31			cooldown = 1000;
+32	
+33		}
+34	
+35		private static final float TIME_TO_ZAP = 1f;
+36	
+37		//Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death
+38	
+39		//flame on!
+40		//spits fire
+41		//feed meat
+42	
+43	
+44		@Override
+45		public int dr() {
+46			return level * 3;
+47		}
+48	
+49		protected int regen = 1;
+50		protected float regenChance = 0.1f;
+51	
+52	
+53		@Override
+54		public void adjustStats(int level) {
+55			this.level = level;
+56			HT = (3 + level) * 8;
+57			defenseSkill = 1 + (level * level) / 2;
+58		}
+59	
+60	
+61		@Override
+62		public int attackSkill(Char target) {
+63			return defenseSkill;
+64		}
+65	
+66		@Override
+67		public int damageRoll() {
+68			return Random.NormalIntRange(HT / 5, HT / 2);
+69		}
+70	
+71		@Override
+72		protected boolean act() {
+73	
+74			if (cooldown > 0) {
+75				cooldown = Math.max(cooldown - (level * level) / 4, 0);
+76				if (level < 50 && cooldown == 0) {
+77					GLog.p(Messages.get(BlueDragon.class, "ready1"));
+78				}
+79			}
+80	
+81			if (Random.Float() < regenChance && HP < HT) {
+82				HP += regen;
+83			}
+84	
+85			return super.act();
+86		}
+87	
+88	
+89		@Override
+90		protected boolean canAttack(Char enemy) {
+91			if (cooldown > 0) {
+92				return Dungeon.level.adjacent(pos, enemy.pos);
+93			} else {
+94				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+95			}
+96		}
+97	
+98		@Override
+99		public void flee() {
+100			((BlueDragonSprite) sprite).hpBar.killAndErase();
+101			super.flee();
+102		}
+103	
+104		@Override
+105		protected boolean doAttack(Char enemy) {
+106	
+107			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+108	
+109				return super.doAttack(enemy);
+110	
+111			} else {
+112	
+113				boolean visible = Level.fieldOfView[pos]
+114						|| Level.fieldOfView[enemy.pos];
+115				if (visible) {
+116					sprite.zap(enemy.pos);
+117				} else {
+118					zap();
+119				}
+120	
+121				return !visible;
+122			}
+123		}
+124	
+125	
+126		private void zap() {
+127			spend(TIME_TO_ZAP);
+128	
+129			cooldown = 1000;
+130			if (level < 50)
+131				yell(Messages.get(BlueDragon.class, "atk1"));
+132	
+133			if (hit(this, enemy, true)) {
+134	
+135				int dmg = damageRoll() * 2;
+136				enemy.damage(dmg, this);
+137	
+138				if (enemy.isAlive()) {
+139					Buff.prolong(enemy, Frost.class, Frost.duration(enemy) * Random.Float(1f, 1.5f));
+140					CellEmitter.get(enemy.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+141				}
+142	
+143			} else {
+144				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+145			}
+146	
+147		}
+148	
+149		public void onZapComplete() {
+150			zap();
+151			next();
+152		}
+153	
+154		@Override
+155		public void call() {
+156			next();
+157		}
+158	
+159	
+160		@Override
+161		public boolean interact() {
+162	
+163			if (this.buff(MagicalSleep.class) != null) {
+164				Buff.detach(this, MagicalSleep.class);
+165			}
+166	
+167			if (state == SLEEPING) {
+168				state = HUNTING;
+169			}
+170			if (buff(Paralysis.class) != null) {
+171				Buff.detach(this, Paralysis.class);
+172				GLog.i(Messages.get(bee.class, "shake"), name);
+173			}
+174	
+175			int curPos = pos;
+176	
+177			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+178	
+179				moveSprite(pos, Dungeon.hero.pos);
+180				move(Dungeon.hero.pos);
+181	
+182				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+183				Dungeon.hero.move(curPos);
+184	
+185				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+186				Dungeon.hero.busy();
+187	
+188			}
+189	
+190			return true;
+191		}
+192	
+193	
+194		@Override
+195		public String description() {
+196			return Messages.get(BlueDragon.class, "desc");
+197		}
+198	
+199	
+200	}

@@ -1,0 +1,145 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java** — 143 lines, 24 symbols · used by 21 files: app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java, +13 more
+
+1	package com.github.epd.sprout.levels.rooms.special;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	import com.github.epd.sprout.actors.blobs.WaterOfTransmutation;
+6	import com.github.epd.sprout.levels.rooms.Room;
+7	import com.watabou.utils.Bundle;
+8	import com.watabou.utils.Random;
+9	
+10	import java.util.ArrayList;
+11	import java.util.Arrays;
+12	import java.util.Collections;
+13	
+14	public class SpecialRoom extends Room {
+15	
+16		@Override
+17		public int minWidth() { return 5; }
+18		public int maxWidth() { return 10; }
+19	
+20		@Override
+21		public int minHeight() {
+22			return 5;
+23		}
+24		public int maxHeight() { return 10; }
+25	
+26		@Override
+27		public int minConnections(int direction) {
+28			if (direction == ALL)   return 1;
+29			else                    return 0;
+30		}
+31	
+32		@Override
+33		public int maxConnections(int direction) {
+34			return 1;
+35		}
+36	
+37		public Door entrance() {
+38			return connected.values().iterator().next();
+39		}
+40	
+41		private static final ArrayList<Class<? extends SpecialRoom>> ALL_SPEC = new ArrayList<>( Arrays.asList(
+42				WeakFloorRoom.class, MagicWellRoom.class, CryptRoom.class, PoolRoom.class, FoliageRoom.class, LibraryRoom.class, ArmoryRoom.class,
+43				TreasuryRoom.class, TrapsRoom.class, StorageRoom.class, StatueRoom.class, LaboratoryRoom.class, VaultRoom.class
+44		) );
+45	
+46		public static ArrayList<Class<? extends Room>> runSpecials = new ArrayList<>();
+47		public static ArrayList<Class<? extends Room>> floorSpecials = new ArrayList<>();
+48	
+49		private static int pitNeededDepth = -1;
+50		private static int guaranteedWellDepth = Integer.MAX_VALUE;
+51	
+52		public static void initForRun() {
+53			runSpecials = (ArrayList<Class<?extends Room>>)ALL_SPEC.clone();
+54	
+55			pitNeededDepth = -1;
+56			guaranteedWellDepth = Random.IntRange( 6, 14 );
+57			Random.shuffle(runSpecials);
+58		}
+59	
+60		public static void initForFloor(){
+61			//laboratory rooms are more common
+62			int labIdx = runSpecials.indexOf(LaboratoryRoom.class);
+63			if (labIdx > 0) {
+64				Collections.swap(runSpecials, labIdx-1, labIdx);
+65			}
+66			floorSpecials = (ArrayList<Class<?extends Room>>) runSpecials.clone();
+67		}
+68	
+69		public static void useType(Class<? extends Room> type) {
+70			if (runSpecials.remove( type )) {
+71				floorSpecials.remove( type );
+72				runSpecials.add( type );
+73			}
+74		}
+75	
+76		public static void disableGuaranteedWell(){
+77			guaranteedWellDepth = Integer.MAX_VALUE;
+78		}
+79	
+80		public static SpecialRoom createRoom(){
+81			if (Dungeon.depth == pitNeededDepth){
+82				pitNeededDepth = -1;
+83				return new PitRoom();
+84	
+85			} else if (Dungeon.depth >= guaranteedWellDepth) {
+86				useType( MagicWellRoom.class );
+87	
+88				MagicWellRoom r = new MagicWellRoom();
+89				r.overrideWater = WaterOfTransmutation.class;
+90				guaranteedWellDepth = Integer.MAX_VALUE;
+91				return r;
+92	
+93			} else {
+94	
+95				if (Dungeon.bossLevel(Dungeon.depth + 1)){
+96					floorSpecials.remove(WeakFloorRoom.class);
+97				}
+98	
+99				Room r = null;
+100				int index = floorSpecials.size();
+101				for (int i = 0; i < 4; i++){
+102					int newidx = Random.Int( floorSpecials.size() );
+103					if (newidx < index) index = newidx;
+104				}
+105				try {
+106					r = floorSpecials.get( index ).newInstance();
+107				} catch (Exception e) {	}
+108	
+109				if (r instanceof WeakFloorRoom){
+110					pitNeededDepth = Dungeon.depth + 1;
+111				}
+112	
+113				useType( r.getClass() );
+114				return (SpecialRoom)r;
+115	
+116			}
+117		}
+118	
+119		private static final String ROOMS	= "special_rooms";
+120		private static final String PIT	    = "pit_needed";
+121		private static final String WELL    = "guaranteed_well";
+122	
+123		public static void restoreRoomsFromBundle( Bundle bundle ) {
+124			runSpecials.clear();
+125			if (bundle.contains( ROOMS )) {
+126				for (Class<? extends Room> type : bundle.getClassArray(ROOMS)) {
+127					if (type != null) runSpecials.add(type);
+128				}
+129			} else {
+130				initForRun();
+131				ShatteredPixelDungeon.reportException(new Exception("specials array didn't exist!"));
+132			}
+133			pitNeededDepth = bundle.getInt(PIT);
+134			guaranteedWellDepth = bundle.getInt(WELL);
+135		}
+136	
+137		public static void storeRoomsInBundle( Bundle bundle ) {
+138			bundle.put( ROOMS, runSpecials.toArray(new Class[0]) );
+139			bundle.put( PIT, pitNeededDepth );
+140			bundle.put( WELL, guaranteedWellDepth );
+141		}
+142	}
+143	

@@ -1,0 +1,30 @@
+
+Callers of "items" (0):
+
+field com.github.epd.sprout.items.bags::Bag::items (java) — app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:29
+[i] No callers found for "items"
+
+Callers of "size" (0):
+
+field com.github.epd.sprout.items.bags::Bag::size (java) — app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:31
+[i] No callers found for "size"
+
+Callers of "owner" (0):
+
+field com.github.epd.sprout.items.bags::Bag::owner (java) — app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:27
+[i] No callers found for "owner"
+
+Callers of "contains" (2):
+
+method com.github.epd.sprout.items.bags::Bag::contains (java) — app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:104
+method      onClick
+
+Callers of "iterator" (2):
+
+method com.github.epd.sprout.items.bags::Bag::iterator (java) — app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:119
+field       backpackIterator
+
+Callers of "remove" (0):
+
+method com.github.epd.sprout.items.bags::Bag::ItemIterator::remove (java) — app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:157
+[i] No callers found for "remove"

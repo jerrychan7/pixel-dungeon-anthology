@@ -1,0 +1,43 @@
+
+Callers of "EarthParticle" — 4 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::MagicMissile::EarthParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:225 (1):
+
+method      earth [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:93
+
+
+method com.github.epd.sprout.effects::MagicMissile::EarthParticle::EarthParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:235 (0):
+
+  (no callers)
+
+class com.github.epd.sprout.effects.particles::EarthParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java:10 (8):
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:8
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java:5
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:11
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:8
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:34
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java:15
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:81
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:35
+
+
+method com.github.epd.sprout.effects.particles::EarthParticle::EarthParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java:19 (0):
+
+  (no callers)

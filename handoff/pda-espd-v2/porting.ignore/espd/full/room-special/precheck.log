@@ -1,0 +1,25 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/room-special/work.md sha256=3845ef8c3489056514dd37ab94edc495b84254d048d2f5340c152269a16f18ce
+porting.ignore/espd/full/room-special/targets.txt sha256=5ebf4f79a29d863cd8c55ffbf71332b82863b32d7b27231c42e4f9897148c192
+docs/research/espd/work.md:66:649  行段不在符号 canConnect 内部：canConnect:158-163  ← [下水道首领层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java#initRooms) 加 [第一种](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java#RatKingRoom,canConnect,maxHeight,maxWidth)，[天狗巢穴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java#initRooms) 加 [第二种](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java#RatKingRoom2,canConnect,maxHeight,maxWidth)，都把最大边长降到七，只在参数是空房且父类允许时才接受房间连接。[构图](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java#L182-L184,L226-L230) 由新房对前房调用连接；[父类](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java#connect,canConnect:169-191,canConnect:158-163,canConnect:164-166,remConnections) 只对发起者调用房间重载，检查双方有共同的非角点且双方对同一方向还有余量，成功在双方表中写空门占位；不能无条件给双方都调用房间重载，或把另一方方向改成相反方向。[分支末端放置失败](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java#L134-L150) 可撤回本次连接房再试。
+
+检查了 1 份文档、0 份源码，共 134 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=18

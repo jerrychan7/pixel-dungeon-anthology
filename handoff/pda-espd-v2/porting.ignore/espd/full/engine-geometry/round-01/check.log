@@ -1,0 +1,16 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/engine-geometry/round-01/engine-geometry.md sha256=e869073daef38f079d09f2f7ff5321af044045467c893cbec729d2d9d3facdf3
+porting.ignore/espd/full/engine-geometry/targets.txt sha256=0bf8e96eca88b205cd57b5464d6218ae7c852c5e9fbb33925c1b6bdbffd47f1f
+
+检查了 1 份文档、0 份源码，共 205 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/utils/ColorMath.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/GameMath.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Graph.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Highlighter.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/PathFinder.java show=25 coverage=25 一致=true 已指到=25 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Point.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/PointF.java show=30 coverage=30 一致=true 已指到=30 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Random.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Rect.java show=25 coverage=25 一致=true 已指到=25 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/SystemTime.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=10

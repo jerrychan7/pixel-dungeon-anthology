@@ -1,0 +1,150 @@
+2	package com.github.epd.sprout.sprites;
+25	public class ItemSprite extends MovieClip {
+27		public static final int SIZE = 16;
+29		private static final float DROP_INTERVAL = 0.4f;
+31		protected static TextureFilm film;
+33		public Heap heap;
+35		private Glowing glowing;
+36		private float phase;
+37		private boolean glowUp;
+39		private float dropInterval;
+41		public ItemSprite() {
+42			this(ItemSpriteSheet.SMTH, null);
+43		}
+45		public ItemSprite(Item item) {
+46			super(Assets.ITEMS);
+47			if (film == null) {
+48				film = new TextureFilm(texture, SIZE, SIZE);
+49			}
+51			view(item);
+52		}
+54		public ItemSprite(int image, Glowing glowing) {
+55			super(Assets.ITEMS);
+57			if (film == null) {
+58				film = new TextureFilm(texture, SIZE, SIZE);
+59			}
+61			view(image, glowing);
+62		}
+64		public void originToCenter() {
+65			origin.set(SIZE / 2);
+66		}
+68		public void link() {
+69			link(heap);
+70		}
+72		public void link(Heap heap) {
+73			this.heap = heap;
+74			view(heap.image(), heap.glowing());
+75			place(heap.pos);
+76		}
+78		@Override
+79		public void revive() {
+80			super.revive();
+82			speed.set(0);
+83			acc.set(0);
+84			dropInterval = 0;
+86			heap = null;
+87		}
+89		public PointF worldToCamera(int cell) {
+90			final int csize = DungeonTilemap.SIZE;
+92			return new PointF(cell % Dungeon.level.getWidth() * csize + (csize - SIZE) * 0.5f,
+93					cell / Dungeon.level.getWidth() * csize + (csize - SIZE) * 0.5f);
+94		}
+96		public void place(int p) {
+97			if (Dungeon.level != null)
+98				point(worldToCamera(p));
+99		}
+101		public void drop() {
+103			if (heap.isEmpty()) {
+104				return;
+105			}
+107			dropInterval = DROP_INTERVAL;
+109			speed.set(0, -100);
+110			acc.set(0, -speed.y / DROP_INTERVAL * 2);
+112			if (visible && heap != null && heap.peek() instanceof Gold) {
+113				CellEmitter.center(heap.pos).burst(Speck.factory(Speck.COIN), 5);
+114				Sample.INSTANCE.play(Assets.SND_GOLD, 1, 1,
+115						Random.Float(0.9f, 1.1f));
+116			}
+117		}
+119		public void drop(int from) {
+121			if (heap.pos == from) {
+122				drop();
+123			} else {
+125				float px = x;
+126				float py = y;
+127				drop();
+129				place(from);
+131				speed.offset((px - x) / DROP_INTERVAL, (py - y) / DROP_INTERVAL);
+132			}
+133		}
+135		public ItemSprite view(Item item) {
+136			return view(item.image(), item.glowing());
+137		}
+139		public ItemSprite view(int image, Glowing glowing) {
+140			frame(film.get(image));
+141			if ((this.glowing = glowing) == null) {
+142				resetColor();
+143			}
+144			return this;
+145		}
+147		@Override
+148		public void update() {
+149			super.update();
+151			visible = (heap == null || heap.seen);
+153			if (dropInterval > 0 && (dropInterval -= Game.elapsed) <= 0) {
+155				speed.set(0);
+156				acc.set(0);
+157				place(heap.pos);
+159				if (visible) {
+160					boolean water = Level.water[heap.pos];
+162					if (water) {
+163						GameScene.ripple(heap.pos);
+164					} else {
+165						int cell = Dungeon.level.map[heap.pos];
+166						water = (cell == Terrain.WELL || cell == Terrain.ALCHEMY);
+167					}
+169					if (!(heap.peek() instanceof Gold)) {
+170						Sample.INSTANCE.play(water ? Assets.SND_WATER
+171								: Assets.SND_STEP, 0.8f, 0.8f, 1.2f);
+172					}
+173				}
+174			}
+176			if (visible && glowing != null) {
+177				if (glowUp && (phase += Game.elapsed) > glowing.period) {
+179					glowUp = false;
+180					phase = glowing.period;
+182				} else if (!glowUp && (phase -= Game.elapsed) < 0) {
+184					glowUp = true;
+185					phase = 0;
+187				}
+189				float value = phase / glowing.period * 0.6f;
+191				rm = gm = bm = 1 - value;
+192				ra = glowing.red * value;
+193				ga = glowing.green * value;
+194				ba = glowing.blue * value;
+195			}
+196		}
+198		public static int pick(int index, int x, int y) {
+199			Bitmap bmp = TextureCache.get(Assets.ITEMS).bitmap;
+200			int rows = bmp.getWidth() / SIZE;
+201			int row = index / rows;
+202			int col = index % rows;
+203			return bmp.getPixel(col * SIZE + x, row * SIZE + y);
+204		}
+206		public static class Glowing {
+208			public static final Glowing WHITE = new Glowing(0xFFFFFF, 0.6f);
+210			public float red;
+211			public float green;
+212			public float blue;
+213			public float period;
+215			public Glowing(int color) {
+216				this(color, 1f);
+217			}
+219			public Glowing(int color, float period) {
+220				red = (color >> 16) / 255f;
+221				green = ((color >> 8) & 0xFF) / 255f;
+222				blue = (color & 0xFF) / 255f;
+224				this.period = period;
+225			}
+226		}
+227	}

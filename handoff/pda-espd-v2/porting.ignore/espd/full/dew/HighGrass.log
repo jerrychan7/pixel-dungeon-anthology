@@ -1,0 +1,183 @@
+**app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java** — 181 lines, 7 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, +4 more
+
+1	
+2	package com.github.epd.sprout.levels.features;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ShatteredPixelDungeon;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Barkskin;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.actors.hero.HeroSubClass;
+12	import com.github.epd.sprout.actors.mobs.npcs.Wandmaker;
+13	import com.github.epd.sprout.effects.CellEmitter;
+14	import com.github.epd.sprout.effects.particles.LeafParticle;
+15	import com.github.epd.sprout.items.DewVial;
+16	import com.github.epd.sprout.items.Dewdrop;
+17	import com.github.epd.sprout.items.Generator;
+18	import com.github.epd.sprout.items.Item;
+19	import com.github.epd.sprout.items.RedDewdrop;
+20	import com.github.epd.sprout.items.VioletDewdrop;
+21	import com.github.epd.sprout.items.YellowDewdrop;
+22	import com.github.epd.sprout.items.artifacts.SandalsOfNature;
+23	import com.github.epd.sprout.items.food.Blackberry;
+24	import com.github.epd.sprout.items.food.Blueberry;
+25	import com.github.epd.sprout.items.food.Cloudberry;
+26	import com.github.epd.sprout.items.food.FullMoonberry;
+27	import com.github.epd.sprout.items.food.Moonberry;
+28	import com.github.epd.sprout.levels.Level;
+29	import com.github.epd.sprout.levels.Terrain;
+30	import com.github.epd.sprout.messages.Messages;
+31	import com.github.epd.sprout.plants.Flytrap;
+32	import com.github.epd.sprout.scenes.GameScene;
+33	import com.github.epd.sprout.ui.QuickSlotButton;
+34	import com.github.epd.sprout.utils.GLog;
+35	import com.watabou.utils.Random;
+36	
+37	public class HighGrass {
+38	
+39		public static void trample(Level level, int pos, Char ch) {
+40	
+41			int naturalismLevel = 0;
+42			Level.set(pos, Terrain.GRASS);
+43			GameScene.updateMap(pos);
+44	
+45			if (ch != null) {
+46				SandalsOfNature.Naturalism naturalism = ch
+47						.buff(SandalsOfNature.Naturalism.class);
+48				if (naturalism != null) {
+49					if (!naturalism.isCursed()) {
+50						naturalismLevel = naturalism.level() + 1;
+51						naturalism.charge();
+52					} else {
+53						naturalismLevel = -1;
+54					}
+55				}
+56			}
+57	
+58			createItems(level, pos, naturalismLevel);
+59	
+60			if (ch != null) {
+61				if (ch.buff(Barkskin.class) != null) {
+62					createItemsExtra(level, pos);
+63				}
+64			}
+65	
+66			QuickSlotButton.refresh();
+67	
+68			int leaves = 4;
+69	
+70			// Barkskin
+71			if (ch instanceof Hero && ((Hero) ch).subClass == HeroSubClass.WARDEN) {
+72				Buff.affect(ch, Barkskin.class).level(5);
+73				leaves = 8;
+74			}
+75	
+76			CellEmitter.get(pos).burst(LeafParticle.LEVEL_SPECIFIC, leaves);
+77			if (Dungeon.visible[pos])
+78			Dungeon.observe();
+79		}
+80	
+81		public static void createItemsExtra(Level level, int pos) {
+82	
+83			// Seed
+84			if (Random.Int(10) == 0) {
+85				Item seed = Generator.random(Generator.Category.SEED);
+86				dropItems(level, seed, pos);
+87			}
+88	
+89			// Mushroom
+90			if (Random.Int(20) == 0) {
+91				Item mushroom = Generator.random(Generator.Category.MUSHROOM);
+92				dropItems(level, mushroom, pos);
+93			}
+94	
+95			if (Random.Int(40) == 0) {
+96				Item berry = Generator.random(Generator.Category.BERRY);
+97				dropItems(level, berry, pos);
+98			}
+99	
+100			if (Random.Int(50) == 0) {
+101				Item seed2 = Generator.random(Generator.Category.SEEDRICH);
+102				dropItems(level, seed2, pos);
+103			}
+104	
+105			if (Random.Int(150) == 0) {
+106				Item seed3 = new Wandmaker.Rotberry.Seed();
+107				dropItems(level, seed3, pos);
+108			}
+109	
+110			if (Random.Int(200) == 0) {
+111				Item moonberry = new FullMoonberry();
+112				dropItems(level, moonberry, pos);
+113			}
+114		}
+115	
+116		public static void createItems(Level level, int pos, int naturalismLevel) {
+117			if (naturalismLevel >= 0) {
+118				// Seed
+119				if (naturalismLevel < 5 ? (Random.Int(18 - ((int) (naturalismLevel * 3.34))) == 0) : (Random.Int(5) == 0)) {
+120					Item seed = Generator.random(Generator.Category.SEED);
+121	
+122					if (seed instanceof Flytrap.Seed) {
+123						if (Random.Int(Dungeon.moreLoots ? 150 : 15)
+124								- Dungeon.limitedDrops.upgradeEaterSeed.count >= 0) {
+125							dropItems(level, seed, pos);
+126							Dungeon.limitedDrops.upgradeEaterSeed.count++;
+127						}
+128	
+129					} else if (seed instanceof Blackberry || seed instanceof Cloudberry
+130							|| seed instanceof Blueberry || seed instanceof Moonberry) {
+131	
+132						if (Random.Int(40) - Dungeon.limitedDrops.berries.count >= 0) {
+133							dropItems(level, seed, pos);
+134							Dungeon.limitedDrops.berries.count++;
+135						}
+136					} else dropItems(level, seed, pos);
+137				}
+138	
+139				// Mushroom
+140				if (Dungeon.growLevel(Dungeon.depth) && (naturalismLevel < 9 ? (Random.Int(40 - ((int) (naturalismLevel * 3.34))) == 0) : (Random.Int(10) == 0))) {
+141					Item mushroom = Generator.random(Generator.Category.MUSHROOM);
+142					dropItems(level, mushroom, pos);
+143				}
+144	
+145				// Dew
+146				if (naturalismLevel < 3 ? (Random.Int(3 - naturalismLevel) == 0) : (Random.Int(1) == 0)) {
+147					if (naturalismLevel > 20 && (naturalismLevel < 21 ? (Random.Int(30 - naturalismLevel) == 0) : Random.Int(10) == 0)) {
+148						dropDew(20, 2, new YellowDewdrop(), level, pos, "yellow");
+149					} else if (naturalismLevel > 30 && (naturalismLevel < 31 ? (Random.Int(50 - naturalismLevel) == 0) : Random.Int(20) == 0)) {
+150						dropDew(50, 5, new RedDewdrop(), level, pos, "red");
+151					} else if (naturalismLevel > 40 && (naturalismLevel >= 48 ? (Random.Int(100 - naturalismLevel) == 0) : Random.Int(200) == 0)) {
+152						dropDew(200, 50, new VioletDewdrop(), level, pos, "violet");
+153					} else {
+154						dropDew(10, 1, new Dewdrop(), level, pos, "dew");
+155					}
+156				}
+157			}
+158		}
+159	
+160		public static void dropItems(Level level, Item item, int pos) {
+161			if (ShatteredPixelDungeon.autocollect() && item.doPickUp(Dungeon.hero)) {
+162				GLog.i(Messages.get(Hero.class, "have", item.name()));
+163			} else {
+164				level.drop(item, pos).sprite.drop();
+165			}
+166		}
+167	
+168		public static void dropDew(int easy, int normal, Item item, Level level, int pos, String color) {
+169			DewVial vial = Dungeon.hero.belongings.getItem(DewVial.class);
+170			if (vial != null && ShatteredPixelDungeon.autocollect()) {
+171				if (!vial.isFull()) {
+172					vial.volume = vial.volume + (Dungeon.superDew ? easy : normal);
+173					if (vial.isFull()) vial.volume = DewVial.MAX_VOLUME();
+174					GLog.i(Messages.get(HighGrass.class, color));
+175				} else {
+176					level.drop(item, pos).sprite.drop();
+177				}
+178			} else level.drop(item, pos).sprite.drop();
+179		}
+180	}
+181	

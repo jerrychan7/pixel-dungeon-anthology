@@ -1,0 +1,9 @@
+
+  61		public void use(BlobEmitter emitter) {
+  62			super.use(emitter);
+  63	
+> 64			emitter.start(LeafParticle.LEVEL_SPECIFIC, 0.2f, 0);
+  65		}
+  66	}
+  67	
+

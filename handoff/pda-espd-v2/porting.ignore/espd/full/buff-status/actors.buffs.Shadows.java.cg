@@ -1,0 +1,90 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java** — 88 lines, 13 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.ui.BuffIndicator;
+9	import com.watabou.noosa.audio.Sample;
+10	import com.watabou.utils.Bundle;
+11	
+12	public class Shadows extends Invisibility {
+13	
+14		protected float left;
+15	
+16		private static final String LEFT = "left";
+17	
+18		@Override
+19		public void storeInBundle(Bundle bundle) {
+20			super.storeInBundle(bundle);
+21			bundle.put(LEFT, left);
+22	
+23		}
+24	
+25		@Override
+26		public void restoreFromBundle(Bundle bundle) {
+27			super.restoreFromBundle(bundle);
+28			left = bundle.getFloat(LEFT);
+29		}
+30	
+31		@Override
+32		public boolean attachTo(Char target) {
+33			if (super.attachTo(target)) {
+34				Sample.INSTANCE.play(Assets.SND_MELD);
+35				if (Dungeon.level != null)
+36					Dungeon.observe();
+37				return true;
+38			} else {
+39				return false;
+40			}
+41		}
+42	
+43		@Override
+44		public void detach() {
+45			super.detach();
+46			Dungeon.observe();
+47		}
+48	
+49		@Override
+50		public boolean act() {
+51			if (target.isAlive()) {
+52	
+53				spend(TICK * 2);
+54	
+55				if (--left <= 0 || Dungeon.hero.visibleEnemies() > 0) {
+56					detach();
+57				}
+58	
+59			} else {
+60	
+61				detach();
+62	
+63			}
+64	
+65			return true;
+66		}
+67	
+68		public void prolong() {
+69			left = 2;
+70		}
+71	
+72		@Override
+73		public int icon() {
+74			return BuffIndicator.SHADOWS;
+75		}
+76	
+77		@Override
+78		public String toString() {
+79			return Messages.get(this, "name");
+80		}
+81	
+82		@Override
+83		public String desc() {
+84			return Messages.get(this, "desc");
+85		}
+86	
+87	}
+88	

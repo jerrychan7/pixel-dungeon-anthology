@@ -1,0 +1,31 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java** — 618 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+592					if (first && Random.Int(5) == 0) {
+593						drop(new ScrollOfUpgrade(), i).type = Heap.Type.CHEST;
+594					} else {
+595						drop(new Gold(Random.Int(goldmin, goldmax)), i).type = Heap.Type.CHEST;
+596					}
+597				}
+598			}
+599	
+600			addItemToGen(new IronKey(Dungeon.depth), 0, 24 + getWidth() * 21);
+601	
+602	
+603			//	if (first){
+604			addItemToGen(new Towel(), 1, 37 + getWidth() * 21);
+605			//	} else {
+606			//		addItemToGen(new Gold(1) , 1, 37 + getWidth() * 21);
+607			//	}
+608	
+609		}
+610	
+611		@Override
+612		public int randomRespawnCell() {
+613			return -1;
+614		}
+615	
+616	
+617	}
+618	
+
+(lines 592–618 of 618 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

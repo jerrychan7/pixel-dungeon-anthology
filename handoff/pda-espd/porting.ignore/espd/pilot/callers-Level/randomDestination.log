@@ -1,0 +1,31 @@
+
+Callers of "randomDestination" (9):
+
+method com.github.epd.sprout.levels::Level::randomDestination (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:830
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Blindweed.java:36
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:895
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:134
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:56
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:936
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:72
+
+method      genBomb
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:263
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:148
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:140
+

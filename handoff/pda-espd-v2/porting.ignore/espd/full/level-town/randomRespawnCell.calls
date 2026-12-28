@@ -1,0 +1,194 @@
+
+Callers of "randomRespawnCell" — 24 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::CavesBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:197 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::CityBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:155 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::CrabBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:156 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::DeadEndLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java:74 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::DragonCaveLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:652 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::HallsBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:149 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::LastLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:108 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::LastShopLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:103 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:237
+
+
+method com.github.epd.sprout.levels::Level::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:784 (13):
+
+method      pitCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1056
+
+method      teleportHeroLocation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:109
+
+method      fall
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:377
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:533
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:348
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:86
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:315, 317
+
+method      teleportHero
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:55
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:223
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:154, 189
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:38
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:231, 233, 246, 248, 256, 258
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:39
+
+
+method com.github.epd.sprout.levels::MinesBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:318 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::PrisonBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:150 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::RegularLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:237 (7):
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:96
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:296
+
+method      spawnSkeleton
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:95
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:193
+
+method      spawnGoldThief
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:93
+
+method      spawnGnoll
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:108
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::SafeLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:524 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::SewerBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:91 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::SkeletonBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:185 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::SokobanCastle::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:674 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::SokobanIntroLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:611 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::SokobanPuzzlesLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:703 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::SokobanTeleportLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:745 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::SokobanVaultLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:605 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::TenguDenLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:96 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::ThiefBossLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:155 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+
+
+method com.github.epd.sprout.levels::ThiefCatchLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:103 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::TownLevel::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:546 (1):
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+

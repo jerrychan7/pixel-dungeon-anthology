@@ -1,0 +1,16 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java** — 752 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+42	import com.github.epd.sprout.plants.Phaseshift;
+43	import com.github.epd.sprout.plants.Plant;
+44	import com.github.epd.sprout.plants.Starflower;
+55	public class SokobanTeleportLevel extends Level {
+344					WellWater.affectCell(cell);
+370			Plant plant = plants.get(cell);
+371			if (plant != null) {
+372				plant.activate(ch);
+531			Plant plant = plants.get(cell);
+532			if (plant != null) {
+533				plant.activate(mob);
+604					    portal.seed(i, 1);
+733			addItemToGen(new Phaseshift.Seed(), 6, 36 + getWidth() * 28);
+734			addItemToGen(new Starflower.Seed(), 7, 36 + getWidth() * 28);
+739			addItemToGen(new Starflower.Seed(), 12, 36 + getWidth() * 28);

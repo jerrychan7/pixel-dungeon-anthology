@@ -1,0 +1,38 @@
+**app/src/main/java/com/github/epd/sprout/sprites/WraithSprite.java** — 36 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class WraithSprite extends MobSprite {
+8	
+9		public WraithSprite() {
+10			super();
+11	
+12			texture(Assets.WRAITH);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 14, 15);
+15	
+16			idle = new Animation(5, true);
+17			idle.frames(frames, 0, 1);
+18	
+19			run = new Animation(10, true);
+20			run.frames(frames, 0, 1);
+21	
+22			attack = new Animation(10, false);
+23			attack.frames(frames, 0, 2, 3);
+24	
+25			die = new Animation(8, false);
+26			die.frames(frames, 0, 4, 5, 6, 7);
+27	
+28			play(idle);
+29		}
+30	
+31		@Override
+32		public int blood() {
+33			return 0x88000000;
+34		}
+35	}
+36	

@@ -1,0 +1,7 @@
+
+Impact of changing "flying" — 1 affected symbols:
+
+field com.github.epd.sprout.actors::Char::flying (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:76
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  field       flying:76
+

@@ -1,0 +1,280 @@
+app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java
+139					NewRedButton btnSpeed = new NewRedButton(TXT_LIGHT) {
+154					NewRedButton btnAccuracy = new NewRedButton(TXT_HEAVY) {
+168				NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java
+26		private NewRedButton btn;
+27		private NewRedButton btn2;
+28		private NewRedButton btn3;
+29		private NewRedButton btn4;
+144				ExitButton btnExit = new ExitButton();
+169				btn2 = new NewRedButton("制作者") {
+188				btn = new NewRedButton("鸣谢") {
+202				btn3 = new NewRedButton("游戏须知") {
+216				btn4 = new NewRedButton("已知bug总览") {
+232				ExitButton btnExit = new ExitButton();
+app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java
+46			NewRedButton btnExit = new NewRedButton(TXT_EXIT) {
+58			NewRedButton btnStay = new NewRedButton(TXT_STAY) {
+app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java
+15		private NewRedButton btn;
+16		private NewRedButton btn2;
+17		private NewRedButton btn3;
+18		private NewRedButton btn4;
+19		private NewRedButton btn5;
+20		private NewRedButton btn6;
+21		private NewRedButton btn7;
+22		private NewRedButton btn8;
+49	/*		btn = new NewRedButton(Messages.get(BadgesScene.class, "b1")) {
+59			btn2 = new NewRedButton(Messages.get(BadgesScene.class, "b2")) {
+69			btn3= new NewRedButton("Game Settings #3 (Unavailable)") {
+77			btn4= new NewRedButton("Game Settings #4 (Unavailable)") {
+85			btn5= new NewRedButton("Game Settings #5 (Unavailable)") {
+93			btn6= new NewRedButton("Game Settings #6 (Unavailable)") {
+101			btn7= new NewRedButton("Game Settings #7 (Unavailable)") {
+109			btn8= new NewRedButton("Game Settings #8 (Unavailable)") {
+120			ExitButton btnExit = new ExitButton();
+app/src/main/java/com/github/epd/sprout/scenes/StartScene.java
+157			ExitButton btnExit = new ExitButton();
+243		private static class GameButton extends NewRedButton {
+253				this.secondary.text(null);
+268				if (secondary.text().length() > 0) {
+280				secondary.text(text);
+326				name.text(cl.title().toUpperCase());
+app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java
+151			NewRedButton gameOver = new NewRedButton(Messages.get(SurfaceScene.class, "exit")) {
+app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java
+19			addButton(new NewRedButton(Messages.get(HelpIndex.class, "intro")) {
+27			addButton(new NewRedButton(Messages.get(HelpIndex.class, "faq")) {
+35			addButton(new NewRedButton(Messages.get(HelpIndex.class, "items")) {
+43			addButton(new NewRedButton(Messages.get(HelpIndex.class, "actors")) {
+51		private void addButton(NewRedButton btn) {
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java
+20			addButton(new NewRedButton(Messages.get(WndHlpCatIntro.class, "1")) {
+28			addButton(new NewRedButton(Messages.get(WndHlpCatIntro.class, "3")) {
+36			addButton(new NewRedButton(Messages.get(WndHlpCatIntro.class, "2")) {
+45		private void addButton(NewRedButton btn) {
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java
+19			addButton(new NewRedButton(Messages.get(WndHlpCatItem.class, "intro")) {
+27			addButton(new NewRedButton(Messages.get(WndHlpCatItem.class, "misc")) {
+38		private void addButton(NewRedButton btn) {
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java
+21			addButton(new NewRedButton(Messages.get(WndHlpCatItemMisc.class, "mrdestructo")) {
+29			addButton(new NewRedButton(Messages.get(WndHlpCatItemMisc.class, "adamant")) {
+37			addButton(new NewRedButton(Messages.get(WndHlpCatItemMisc.class, "portalitem")) {
+48		private void addButton(NewRedButton btn) {
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java
+19			addButton(new NewRedButton(Messages.get(WndHlpCatMec.class, "1")) {
+30		private void addButton(NewRedButton btn) {
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java
+22			addButton(new NewRedButton(Messages.get(WndHlpCatMec.class, "3")) {
+30			addButton(new NewRedButton(Messages.get(WndHlpCatMec.class, "4")) {
+41		private void addButton(NewRedButton btn) {
+app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java
+35			NewRedButton btnYes = new NewRedButton(TXT_YES) {
+52			NewRedButton btnNo = new NewRedButton(TXT_NO) {
+app/src/main/java/com/github/epd/sprout/windows/WndAscend.java
+30			titlebar.icon(new ItemSprite(dewvial.image(), null));
+41			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java
+32		private NewRedButton btnReforge;
+39			titlebar.icon(troll.sprite());
+70			btnReforge = new NewRedButton(Messages.get(WndBlacksmith.class, "reforge")) {
+77			btnReforge.enable(false);
+95							btnReforge.enable(false);
+97							btnReforge.enable(true);
+app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java
+32		private NewRedButton btnReforge;
+45			titlebar.icon(troll.sprite());
+79			btnReforge = new NewRedButton(TXT_REFORGE) {
+86			btnReforge.enable(false);
+103							btnReforge.enable(false);
+105							btnReforge.enable(true);
+app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java
+29			titlebar.icon(new ItemSprite(tome.image(), null));
+35			hl.text(way1.desc() + "\n\n" + way2.desc() + "\n\n" + Messages.get(this, "message"), WIDTH);
+39			NewRedButton btnWay1 = new NewRedButton(Utils.capitalize(way1.title())) {
+49			NewRedButton btnWay2 = new NewRedButton(Utils.capitalize(way2.title())) {
+60			NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+app/src/main/java/com/github/epd/sprout/windows/WndDescend.java
+31			titlebar.icon(new ItemSprite(dewvial.image(), null));
+42			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java
+39			titlebar.icon(new ItemSprite(dewvial.image(), null));
+65			NewRedButton btnBattle = new NewRedButton(TXT_WATER) {
+app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java
+51			titlebar.icon(new ItemSprite(item.image(), null));
+62			NewRedButton btnWindow = new NewRedButton(TXT_WINDOW) {
+73			NewRedButton btnDrink = new NewRedButton(TXT_DRINK) {
+84			NewRedButton btnWater = new NewRedButton(TXT_WATER) {
+95			NewRedButton btnSplash = new NewRedButton(TXT_SPLASH) {
+106			NewRedButton btnBless = new NewRedButton(TXT_BLESS) {
+117			NewRedButton btnOther = new NewRedButton(TXT_OTHER) {
+app/src/main/java/com/github/epd/sprout/windows/WndGame.java
+39			addButton(new NewRedButton(TXT_SETTINGS) {
+50				NewRedButton btnStart;
+51				addButton(btnStart = new NewRedButton(TXT_START) {
+62				btnStart.icon(Icons.get(Dungeon.hero.heroClass));
+64				addButton(new NewRedButton(TXT_RANKINGS) {
+75					new NewRedButton(TXT_MENU) {
+88					new NewRedButton(TXT_EXIT) {
+96			addButton(new NewRedButton(TXT_RETURN) {
+106		private void addButton(NewRedButton btn) {
+112		private void addButtons(NewRedButton btn1, NewRedButton btn2) {
+app/src/main/java/com/github/epd/sprout/windows/WndHero.java
+129					stats.visible = stats.active = selected;
+137					levelstats.visible = levelstats.active = selected;
+147						pet.visible = pet.active = selected;
+156					buffs.visible = buffs.active = selected;
+182				title.icon(HeroSprite.avatar(hero.heroClass, hero.tier()));
+189				NewRedButton btnCatalogus = new NewRedButton(TXT_CATALOGUS) {
+197					protected boolean onLongClick() {
+206						btnCatalogus.reqWidth() + 2, btnCatalogus.reqHeight() + 2);
+209				NewRedButton btnJournal = new NewRedButton(TXT_JOURNAL) {
+217						btnJournal.reqWidth() + 2, btnJournal.reqHeight() + 2);
+276				title.icon(HeroSprite.avatar(hero.heroClass, hero.tier()));
+283				NewRedButton btnCatalogus = new NewRedButton(TXT_CATALOGUS) {
+291					protected boolean onLongClick() {
+307						btnCatalogus.reqWidth() + 2, btnCatalogus.reqHeight() + 2);
+310				NewRedButton btnJournal = new NewRedButton(TXT_JOURNAL) {
+318						btnJournal.reqWidth() + 2, btnJournal.reqHeight() + 2);
+370					if (buff.icon() != BuffIndicator.NONE) {
+391					int index = buff.icon();
+459				title.icon(image);
+465				NewRedButton btnFeed = new NewRedButton(TXT_FEED) {
+473						btnFeed.reqWidth() + 2, btnFeed.reqHeight() + 2);
+476				NewRedButton btnCall = new NewRedButton(TXT_CALL) {
+486						btnCall.reqWidth() + 2, btnCall.reqHeight() + 2);
+489				NewRedButton btnStay = new NewRedButton(heropet.stay ? TXT_RELEASE : TXT_STAY) {
+497						btnStay.reqWidth() + 2, btnStay.reqHeight() + 2);
+app/src/main/java/com/github/epd/sprout/windows/WndImp.java
+34			titlebar.icon(new ItemSprite(tokens.image(), null));
+45			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+app/src/main/java/com/github/epd/sprout/windows/WndItem.java
+34			titlebar.icon(new ItemSprite(item));
+56					NewRedButton btn = new NewRedButton(action) {
+67					btn.setSize(Math.max(BUTTON_WIDTH, btn.reqWidth()),
+77						btn.textColor(TITLE_COLOR);
+app/src/main/java/com/github/epd/sprout/windows/WndLangs.java
+45				NewRedButton btn = new NewRedButton(Messages.titleCase(langs.get(i).nativeName())) {
+56					btn.textColor(TITLE_COLOR);
+60							btn.textColor(0x999999);
+63							btn.textColor(0xCCCCCC);
+98				info.text("This is the source language, written by the developer.", width - textLeft);
+107						info.text(Messages.get(this, "completed"), width - textLeft);
+110						info.text(Messages.get(this, "unreviewed"), width - textLeft);
+113						info.text(Messages.get(this, "unfinished"), width - textLeft);
+119				NewRedButton creditsBtn = new NewRedButton(Messages.titleCase(Messages.get(this, "credits"))) {
+150						title.text(Messages.titleCase(Messages.get(WndLangs.class, "credits")), 65);
+156						text.text(creds, 80);
+164				creditsBtn.setSize(creditsBtn.reqWidth() + 2, 16);
+169				transifex_text.text(Messages.get(this, "transifex"), width - textLeft);
+app/src/main/java/com/github/epd/sprout/windows/WndOptions.java
+30			tfMesage.text(message, width - MARGIN * 2);
+38				NewRedButton btn = new NewRedButton(options[i]) {
+app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java
+79			NewRedButton btn1 = new NewRedButton(roomNames[0]) {
+99			NewRedButton btn2 = new NewRedButton(roomNames[1]) {
+123			NewRedButton btn3 = new NewRedButton(roomNames[2]) {
+147			NewRedButton btn4 = new NewRedButton(roomNames[3]) {
+171			NewRedButton btn5 = new NewRedButton(roomNames[4]) {
+195			NewRedButton btn6 = new NewRedButton(roomNames[5]) {
+215			NewRedButton btn7 = new NewRedButton(roomNames[6]) {
+235			NewRedButton btn8 = new NewRedButton(roomNames[7]) {
+255			NewRedButton btn9 = new NewRedButton(roomNames[8]) {
+275			NewRedButton btn10 = new NewRedButton(roomNames[9]) {
+295			NewRedButton btn11 = new NewRedButton(roomNames[10]) {
+315			NewRedButton btn12 = new NewRedButton(roomNames[11]) {
+335			NewRedButton btn13 = new NewRedButton(roomNames[12]) {
+355			NewRedButton btn14 = new NewRedButton(roomNames[13]) {
+375			NewRedButton btn15 = new NewRedButton(roomNames[14]) {
+395			NewRedButton btn16 = new NewRedButton(roomNames[15]) {
+415			NewRedButton btn17 = new NewRedButton(roomNames[16]) {
+435			NewRedButton btn18 = new NewRedButton(roomNames[17]) {
+455			NewRedButton btn19 = new NewRedButton(roomNames[18]) {
+475			NewRedButton btn20 = new NewRedButton(roomNames[19]) {
+495			NewRedButton btn21 = new NewRedButton(roomNames[20]) {
+515			NewRedButton btn22 = new NewRedButton(roomNames[21]) {
+app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java
+36			NewRedButton btn1 = new NewRedButton("1") {
+52			NewRedButton btn2 = new NewRedButton("2") {
+68			NewRedButton btn3 = new NewRedButton("3") {
+84			NewRedButton btn4 = new NewRedButton("4") {
+100			NewRedButton btn5 = new NewRedButton("5") {
+116			NewRedButton btn6 = new NewRedButton("6") {
+132			NewRedButton btn7 = new NewRedButton("7") {
+148			NewRedButton btn8 = new NewRedButton("8") {
+164			NewRedButton btn9 = new NewRedButton("9") {
+180			NewRedButton btn10 = new NewRedButton("10") {
+196			NewRedButton btn11 = new NewRedButton("11") {
+212			NewRedButton btn12 = new NewRedButton("12") {
+228			NewRedButton btn13 = new NewRedButton("13") {
+244			NewRedButton btn14 = new NewRedButton("14") {
+260			NewRedButton btn15 = new NewRedButton("15") {
+276			NewRedButton btn16 = new NewRedButton("16") {
+292			NewRedButton btn17 = new NewRedButton("17") {
+308			NewRedButton btn18 = new NewRedButton("18") {
+324			NewRedButton btn19 = new NewRedButton("19") {
+340			NewRedButton btn20 = new NewRedButton("20") {
+356			NewRedButton btn21 = new NewRedButton("21") {
+372			NewRedButton btn22 = new NewRedButton("22") {
+388			NewRedButton btn23 = new NewRedButton("23") {
+404			NewRedButton btn24 = new NewRedButton("24") {
+app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java
+29			titlebar.icon(new ItemSprite(palantir.image(), null));
+40			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java
+34			titlebar.icon(pet.sprite());
+45			NewRedButton btnBattle = new NewRedButton(TXT_YES) {
+57			NewRedButton btnNonBattle = new NewRedButton(TXT_NO) {
+app/src/main/java/com/github/epd/sprout/windows/WndRanking.java
+114					page.visible = page.active = selected;
+145				title.icon(HeroSprite.avatar(Dungeon.hero.heroClass,
+310				name.text(str);
+314						name.text(str + "...");
+app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java
+37			titlebar.icon(new ItemSprite(ankh.image(), null));
+48			NewRedButton btnYes = new NewRedButton(TXT_YES) {
+62			NewRedButton btnNo = new NewRedButton(TXT_NO) {
+app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java
+41					titlebar.icon(new FetidRatSprite());
+46					titlebar.icon(new GnollTricksterSprite());
+51					titlebar.icon(new GreatCrabSprite());
+65			NewRedButton btnWeapon = new NewRedButton(TXT_WEAPON) {
+76			NewRedButton btnArmor = new NewRedButton(TXT_ARMOR) {
+app/src/main/java/com/github/epd/sprout/windows/WndSettings.java
+60					gen.visible = gen.active = value;
+69					game.visible = game.active = value;
+177				btnImmersive.enable(android.os.Build.VERSION.SDK_INT >= 19);
+180				NewRedButton btnOrientation = new NewRedButton(orientationText()) {
+253				NewRedButton btnSplit = new NewRedButton(Messages.get(WndSettings.class, "split")) {
+267				NewRedButton btnGrouped = new NewRedButton(Messages.get(WndSettings.class, "group")) {
+281				NewRedButton btnCentered = new NewRedButton(Messages.get(WndSettings.class, "center")) {
+app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java
+25			titlebar.icon(new ItemSprite(item.image(), null));
+36			NewRedButton btnBattle = new NewRedButton("") {
+46			NewRedButton btnNonBattle = new NewRedButton("") {
+56			NewRedButton btnNonBattle2 = new NewRedButton("") {
+app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java
+45			titlebar.icon(new ItemSprite(item.image(), null));
+58				NewRedButton btnUpgrade = new NewRedButton(TXT_UPGRADE) {
+67				NewRedButton btnRecharge = new NewRedButton(TXT_RECHARGE) {
+85				NewRedButton btnUpgrade = new NewRedButton(TXT_UPGRADE) {
+102				NewRedButton btnNew = new NewRedButton(TXT_NEW) {
+app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java
+24			titlebar.icon(new ItemSprite(item.image(), null));
+35			NewRedButton btnUpgrade = new NewRedButton("") {
+app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java
+54				NewRedButton btnSell = new NewRedButton(Utils.format(TXT_SELL,
+70				NewRedButton btnSell1 = new NewRedButton(Utils.format(TXT_SELL_1,
+80				NewRedButton btnSellAll = new NewRedButton(Utils.format(TXT_SELL_ALL,
+95			NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+119				NewRedButton btnBuy = new NewRedButton(Utils.format(TXT_BUY, price)) {
+127				btnBuy.enable(price <= Dungeon.gold);
+130				NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+140					NewRedButton btnSteal = new NewRedButton(Utils.format(TXT_STEAL,
+200			titlebar.icon(new ItemSprite(item));
+app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java
+41			titlebar.icon(new ItemSprite(item.image(), null));
+52			NewRedButton btnWand1 = new NewRedButton(Wandmaker.Quest.wand1.name()) {
+62			NewRedButton btnWand2 = new NewRedButton(Wandmaker.Quest.wand2.name()) {

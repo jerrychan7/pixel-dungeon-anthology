@@ -1,0 +1,4 @@
+7	public class Cripple extends FlavourBuff {
+13			return BuffIndicator.CRIPPLE;
+18			return Messages.get(this, "name");
+23			return Messages.get(this, "desc", dispTurns());

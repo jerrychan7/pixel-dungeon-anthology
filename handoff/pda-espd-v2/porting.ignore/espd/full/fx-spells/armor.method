@@ -1,0 +1,5 @@
+
+Callers of "armor" (0):
+
+method com.github.epd.sprout.effects::Degradation::armor (java) — app/src/main/java/com/github/epd/sprout/effects/Degradation.java:31
+[i] No callers found for "armor"

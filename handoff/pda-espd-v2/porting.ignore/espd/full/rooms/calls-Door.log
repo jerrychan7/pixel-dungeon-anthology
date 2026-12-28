@@ -1,0 +1,129 @@
+
+Callers of "Door" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.levels.rooms::Room::Door (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:317 (40):
+
+method      placeDoors [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:116
+
+method      entrance [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:70, 71
+
+field       connected [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:19
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:24
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java:19
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java:33
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:24
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:52
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EmptyRoom.java:15
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java:43
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:64
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:43
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:47
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:37
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:49
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java:102
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:25
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:27
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PillarsRoom.java:31
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java:28
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:37
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:46
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:30
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java:18
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:25
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RingRoom.java:34
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StripedRoom.java:19
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:73
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GrassyGraveRoom.java:18
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:73
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java:21
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:57
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:51
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java:20
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java:19
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java:54
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java:44
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:56
+
+method      entrance [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:37
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:36
+
+
+method com.github.epd.sprout.levels.rooms::Room::Door::Door (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:325 (0):
+
+  (no callers)

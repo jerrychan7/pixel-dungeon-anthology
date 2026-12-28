@@ -1,0 +1,275 @@
+**app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java** — 273 lines, 31 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Bones;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.mobs.CrabKing;
+10	import com.github.epd.sprout.actors.mobs.HermitCrab;
+11	import com.github.epd.sprout.actors.mobs.Mob;
+12	import com.github.epd.sprout.actors.mobs.Shell;
+13	import com.github.epd.sprout.items.Heap;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.keys.SkeletonKey;
+16	import com.github.epd.sprout.levels.painters.Painter;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.watabou.noosa.Scene;
+20	import com.watabou.noosa.tweeners.AlphaTweener;
+21	import com.watabou.utils.Bundle;
+22	import com.watabou.utils.Random;
+23	
+24	public class CrabBossLevel extends Level {
+25	
+26		{
+27			color1 = 0x4b6636;
+28			color2 = 0xf2f2f2;
+29			cleared = true;
+30		}
+31	
+32		private static final int TOP = 2;
+33		private static final int HALL_WIDTH = 13;
+34		private static final int HALL_HEIGHT = 15;
+35		private static final int CHAMBER_HEIGHT = 3;
+36	
+37		private static final int LEFT = (48 - HALL_WIDTH) / 2;
+38		private static final int CENTER = LEFT + HALL_WIDTH / 2;
+39	
+40		private int arenaDoor;
+41		private boolean enteredArena = false;
+42		private boolean keyDropped = false;
+43	
+44		@Override
+45		public String tilesTex() {
+46			return Assets.TILES_BEACH;
+47		}
+48	
+49		@Override
+50		public String waterTex() {
+51			return Assets.WATER_PRISON;
+52		}
+53	
+54		private static final String DOOR = "door";
+55		private static final String ENTERED = "entered";
+56		private static final String DROPPED = "droppped";
+57	
+58		@Override
+59		public void storeInBundle(Bundle bundle) {
+60			super.storeInBundle(bundle);
+61			bundle.put(DOOR, arenaDoor);
+62			bundle.put(ENTERED, enteredArena);
+63			bundle.put(DROPPED, keyDropped);
+64		}
+65	
+66		@Override
+67		public void restoreFromBundle(Bundle bundle) {
+68			super.restoreFromBundle(bundle);
+69			arenaDoor = bundle.getInt(DOOR);
+70			enteredArena = bundle.getBoolean(ENTERED);
+71			keyDropped = bundle.getBoolean(DROPPED);
+72		}
+73	
+74		@Override
+75		protected boolean build() {
+76	
+77			setSize(48, 48);
+78	
+79			Painter.fill(this, LEFT, TOP, HALL_WIDTH, HALL_HEIGHT, Terrain.WATER);
+80			Painter.fill(this, CENTER, TOP, 1, HALL_HEIGHT, Terrain.WATER);
+81	
+82			int y = TOP + 1;
+83			while (y < TOP + HALL_HEIGHT) {
+84				map[y * getWidth() + CENTER - 2] = Terrain.STATUE;
+85				map[y * getWidth() + CENTER + 2] = Terrain.STATUE;
+86				y += 2;
+87			}
+88	
+89			exit = (TOP - 1) * getWidth() + CENTER;
+90			map[exit] = Terrain.LOCKED_EXIT;
+91	
+92			arenaDoor = (TOP + HALL_HEIGHT) * getWidth() + CENTER;
+93			map[arenaDoor] = Terrain.DOOR;
+94	
+95			Painter.fill(this, LEFT, TOP + HALL_HEIGHT + 1, HALL_WIDTH,
+96					CHAMBER_HEIGHT, Terrain.EMPTY);
+97			Painter.fill(this, LEFT, TOP + HALL_HEIGHT + 1, 1, CHAMBER_HEIGHT,
+98					Terrain.WATER);
+99			Painter.fill(this, LEFT + HALL_WIDTH - 1, TOP + HALL_HEIGHT + 1, 1,
+100					CHAMBER_HEIGHT, Terrain.WATER);
+101	
+102			entrance = (TOP + HALL_HEIGHT + 2 + Random.Int(CHAMBER_HEIGHT - 1))
+103					* getWidth() + LEFT + (/* 1 + */Random.Int(HALL_WIDTH - 2));
+104			map[entrance] = Terrain.PEDESTAL;
+105	
+106			map[exit] = Terrain.WALL;
+107	
+108			decorate();
+109	
+110			return true;
+111		}
+112	
+113	
+114		protected void decorate() {
+115	
+116			for (int i = 0; i < getLength(); i++) {
+117				if (map[i] == Terrain.EMPTY && Random.Int(10) == 0) {
+118					map[i] = Terrain.EMPTY_DECO;
+119				} else if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+120					map[i] = Terrain.WALL_DECO;
+121				}
+122			}
+123		}
+124	
+125		public static int pedestal(boolean left) {
+126			if (left) {
+127				return (TOP + HALL_HEIGHT / 2) * Dungeon.level.getWidth() + CENTER - 2;
+128			} else {
+129				return (TOP + HALL_HEIGHT / 2) * Dungeon.level.getWidth() + CENTER + 2;
+130			}
+131		}
+132	
+133		@Override
+134		protected void createMobs() {
+135		}
+136	
+137		@Override
+138		public Actor respawner() {
+139			return null;
+140		}
+141	
+142		@Override
+143		protected void createItems() {
+144			Item item = Bones.get();
+145			if (item != null) {
+146				int pos;
+147				do {
+148					pos = Random.IntRange(LEFT + 1, LEFT + HALL_WIDTH - 2)
+149							+ Random.IntRange(TOP + HALL_HEIGHT + 1, TOP
+150							+ HALL_HEIGHT + CHAMBER_HEIGHT) * getWidth();
+151				} while (pos == entrance);
+152				drop(item, pos).type = Heap.Type.REMAINS;
+153			}
+154		}
+155	
+156		@Override
+157		public int randomRespawnCell() {
+158			return -1;
+159		}
+160	
+161		@Override
+162		public void press(int cell, Char hero) {
+163	
+164			super.press(cell, hero);
+165	
+166			if (!enteredArena && outsideEntraceRoom(cell) && hero == Dungeon.hero) {
+167	
+168				enteredArena = true;
+169				//locked = true;
+170	
+171				Mob boss = new CrabKing();
+172				Mob shell = new Shell();
+173				Mob crab1 = new HermitCrab();
+174				Mob crab2 = new HermitCrab();
+175				Mob crab3 = new HermitCrab();
+176				Mob crab4 = new HermitCrab();
+177				boss.state = boss.WANDERING;
+178				crab1.state = crab1.HUNTING;
+179				crab2.state = crab2.HUNTING;
+180				crab3.state = crab3.HUNTING;
+181				crab4.state = crab4.HUNTING;
+182				int count = 0;
+183				do {
+184					boss.pos = Random.Int(getLength());
+185					shell.pos = (TOP + 1) * getWidth() + CENTER;
+186					crab1.pos = (TOP + 1) * getWidth() + CENTER + 1;
+187					crab2.pos = (TOP + 1) * getWidth() + CENTER - 1;
+188					crab3.pos = (TOP + 2) * getWidth() + CENTER;
+189					crab4.pos = (TOP + 0) * getWidth() + CENTER;
+190				} while (!passable[boss.pos]
+191						|| !outsideEntraceRoom(boss.pos)
+192						|| (Dungeon.visible[boss.pos] && count++ < 20));
+193	
+194				GameScene.add(boss);
+195				GameScene.add(shell);
+196	
+197				GameScene.add(crab1);
+198				GameScene.add(crab2);
+199				GameScene.add(crab3);
+200				GameScene.add(crab4);
+201	
+202				if (Dungeon.visible[boss.pos]) {
+203					boss.notice();
+204					boss.sprite.alpha(0);
+205					boss.sprite.parent.add(new AlphaTweener(boss.sprite, 1, 0.1f));
+206				}
+207	
+208				//set(arenaDoor, Terrain.WALL);
+209				//GameScene.updateMap(arenaDoor);
+210				Dungeon.observe();
+211			}
+212		}
+213	
+214		@Override
+215		public Heap drop(Item item, int cell) {
+216	
+217			if (!keyDropped && item instanceof SkeletonKey) {
+218	
+219				keyDropped = true;
+220				locked = false;
+221	
+222				set(arenaDoor, Terrain.DOOR);
+223				GameScene.updateMap(arenaDoor);
+224				Dungeon.observe();
+225			}
+226	
+227			return super.drop(item, cell);
+228		}
+229	
+230		private boolean outsideEntraceRoom(int cell) {
+231			return cell / getWidth() < arenaDoor / getWidth();
+232		}
+233	
+234		@Override
+235		public String tileName(int tile) {
+236			switch (tile) {
+237				case Terrain.WATER:
+238					return Messages.get(CrabBossLevel.class, "water_name");
+239				case Terrain.HIGH_GRASS:
+240					return Messages.get(CrabBossLevel.class, "high_grass_name");
+241				default:
+242					return super.tileName(tile);
+243			}
+244		}
+245	
+246		@Override
+247		public String tileDesc(int tile) {
+248			switch (tile) {
+249				case Terrain.ENTRANCE:
+250					return Messages.get(CityLevel.class, "entrance_desc");
+251				case Terrain.EXIT:
+252					return Messages.get(CityLevel.class, "exit_desc");
+253				case Terrain.WALL_DECO:
+254				case Terrain.EMPTY_DECO:
+255					return Messages.get(CrabBossLevel.class, "deco_desc");
+256				case Terrain.EMPTY_SP:
+257					return "Thick carpet covers the floor.";
+258				case Terrain.STATUE:
+259				case Terrain.STATUE_SP:
+260					return Messages.get(CrabBossLevel.class, "statue_desc");
+261				case Terrain.BOOKSHELF:
+262					return Messages.get(CrabBossLevel.class, "bookshelf_desc");
+263				default:
+264					return super.tileDesc(tile);
+265			}
+266		}
+267	
+268		@Override
+269		public void addVisuals(Scene scene) {
+270			CityLevel.addVisuals(this, scene);
+271		}
+272	}
+273	

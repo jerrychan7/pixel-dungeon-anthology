@@ -1,0 +1,174 @@
+{
+  "symbol": "SIZE",
+  "targets": [
+    {
+      "name": "SIZE",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 14,
+      "id": "constant:8e32bdbc0f2bd024d5b19f615219ae9a",
+      "qualifiedName": "com.github.epd.sprout::DungeonTilemap::SIZE",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "DungeonTilemap.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "SIZE",
+        "kind": "constant",
+        "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+        "startLine": 14,
+        "id": "constant:8e32bdbc0f2bd024d5b19f615219ae9a",
+        "qualifiedName": "com.github.epd.sprout::DungeonTilemap::SIZE",
+        "language": "java"
+      },
+      "roots": [
+        "constant:8e32bdbc0f2bd024d5b19f615219ae9a"
+      ],
+      "callers": [
+        {
+          "id": "method:14188461a3c85f1d1091f73c6d961af4",
+          "name": "tileCenterToWorld",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 62,
+          "relationships": [
+            "references"
+          ],
+          "lines": [],
+          "recursive": false
+        },
+        {
+          "id": "method:3a059d3c3385dc6f9090ada93064dc89",
+          "name": "DungeonTilemap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 18,
+          "relationships": [
+            "references"
+          ],
+          "lines": [],
+          "recursive": false
+        },
+        {
+          "id": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "name": "tileToWorld",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 58,
+          "relationships": [
+            "references"
+          ],
+          "lines": [],
+          "recursive": false
+        },
+        {
+          "id": "method:eb836704e0c90fa2227e998037de1224",
+          "name": "screenToTile",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 26,
+          "relationships": [
+            "references"
+          ],
+          "lines": [],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:14188461a3c85f1d1091f73c6d961af4",
+          "target": "constant:8e32bdbc0f2bd024d5b19f615219ae9a",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:3a059d3c3385dc6f9090ada93064dc89",
+          "target": "constant:8e32bdbc0f2bd024d5b19f615219ae9a",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "target": "constant:8e32bdbc0f2bd024d5b19f615219ae9a",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:eb836704e0c90fa2227e998037de1224",
+          "target": "constant:8e32bdbc0f2bd024d5b19f615219ae9a",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "tileCenterToWorld",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 62,
+      "relationships": [
+        "references"
+      ],
+      "lines": [],
+      "recursive": false
+    },
+    {
+      "name": "DungeonTilemap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 18,
+      "relationships": [
+        "references"
+      ],
+      "lines": [],
+      "recursive": false
+    },
+    {
+      "name": "tileToWorld",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 58,
+      "relationships": [
+        "references"
+      ],
+      "lines": [],
+      "recursive": false
+    },
+    {
+      "name": "screenToTile",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 26,
+      "relationships": [
+        "references"
+      ],
+      "lines": [],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 500,
+  "truncated": false
+}

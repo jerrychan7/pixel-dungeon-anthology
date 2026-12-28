@@ -1,0 +1,1534 @@
+{
+  "symbol": "Hunger",
+  "depth": 1,
+  "targets": [
+    {
+      "name": "Hunger",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 16,
+      "id": "class:fe2a913b37d705eee22eb39f20e49702",
+      "qualifiedName": "com.github.epd.sprout.actors.buffs::Hunger",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/buffs/Hunger.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Hunger",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+        "startLine": 16,
+        "id": "class:fe2a913b37d705eee22eb39f20e49702",
+        "qualifiedName": "com.github.epd.sprout.actors.buffs::Hunger",
+        "language": "java"
+      },
+      "roots": [
+        "class:fe2a913b37d705eee22eb39f20e49702"
+      ],
+      "nodeCount": 57,
+      "edgeCount": 65,
+      "affected": [
+        {
+          "id": "class:fe2a913b37d705eee22eb39f20e49702",
+          "name": "Hunger",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 16
+        },
+        {
+          "id": "constant:2db4c2a5c5cbb411f0321a90426c6309",
+          "name": "LEVEL",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 25
+        },
+        {
+          "id": "method:323fe4de261216a5826a917c8c2c1b5f",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 33
+        },
+        {
+          "id": "method:c30bacd7ed78612b08ff9aa27460ff42",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 27
+        },
+        {
+          "id": "constant:4533c85e094599a4854dc0dc7b884761",
+          "name": "HUNGRY",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 20
+        },
+        {
+          "id": "method:28545b375e91553a466bd7ad53595787",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 39
+        },
+        {
+          "id": "method:8720464a319d8e025e50ab10bc7b14ae",
+          "name": "icon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 117
+        },
+        {
+          "id": "constant:9cd7606c79fc477d4a0da7f016e2596f",
+          "name": "STEP",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 18
+        },
+        {
+          "id": "constant:ea4c2a90fe924181264d393b37bae8ef",
+          "name": "STARVING",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 21
+        },
+        {
+          "id": "method:2204fd981d32df9fae8ff26f2105a49a",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 137
+        },
+        {
+          "id": "method:5f7dfbe96ae6ba9a2c85a2631a49af22",
+          "name": "toString",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 128
+        },
+        {
+          "id": "method:845dfda0073e9fe515c121fbcfb9d9e6",
+          "name": "satisfy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 92
+        },
+        {
+          "id": "method:df30f4a32e7d175d7895964430b6e67f",
+          "name": "isStarving",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 109
+        },
+        {
+          "id": "field:d5398c2afe1099d8691dc1bf14c8426d",
+          "name": "level",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 23
+        },
+        {
+          "id": "method:ad72e7bd18a573f909a7fb6f9af2c2f3",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+          "startLine": 49
+        },
+        {
+          "id": "method:6f3af9301e7c4b8d9101ecfe79c57ed3",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+          "startLine": 39
+        },
+        {
+          "id": "method:5dcd8f7e2196c6cd83f3d2a3c45fe480",
+          "name": "hungerLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 113
+        },
+        {
+          "id": "method:2589639571762fd079bc00db81ef6d89",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+          "startLine": 71
+        },
+        {
+          "id": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "name": "actAscend",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 993
+        },
+        {
+          "id": "method:ba195569b9459c5bf592ef668d7d0db9",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 211
+        },
+        {
+          "id": "method:0d6b4f1a3a5e87a13c717a4982c7995b",
+          "name": "icon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+          "startLine": 45
+        },
+        {
+          "id": "method:5972c144d073f67118c3fa114dc58f06",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java",
+          "startLine": 22
+        },
+        {
+          "id": "method:fbb42ba6706345d251faeff016b72c3e",
+          "name": "onDeath",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 151
+        },
+        {
+          "id": "method:6ab7894e787e80d60e7faf1722c5aaf3",
+          "name": "onDeath",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1971
+        },
+        {
+          "id": "namespace:01095b06b20e90bdd91a331f2bd43142",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:0a44c7ea3ad94638ce78e22420fa2367",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:0da629bf8149a9915f2af713c3a668f6",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:13cf79c03bd49f43343e947bfdb7848c",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:1e00fc1abc983aa9e6dff032b86a36f3",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/OverpricedRation.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:1ea20e8bafe7b1a4db10aa223e4cdd8d",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:248af7bbfe5d4772f94b1b19eee832e4",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Nut.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:256c4007c98a2ebc38a7f4409d8494f2",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:25b72858ab2d2165e5d23af905c25530",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:6ea9efe5a4990fc4913a3dce2b8479bc",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:7880dcb61ebc93f88f2676ed3f29a93f",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:78cace2b9f4fcb68682a0c13c5f2934e",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:8704b5863e82062e3b3aca882a304814",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:940ae259ebdfafc04bc7c872d5f61e23",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:96b77e5577ee499c1006c7a287bc3510",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Food.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:9ab771252945a601230e09cbdb03f4e9",
+          "name": "com.github.epd.sprout.items.weapon.enchantments",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:9d6669f00469ab59c5d8a780493889d8",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:aaa8a7b4a712a56a6f80af6de09d996e",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:ac02d7acd7271f584386b7c22a8b2d1e",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:aed16d78436d4096108d8a4a2f7ca073",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:aeef5c74ea8000f419b66ed5485d16ed",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:b00e807aff00e7e3b5ce5236bf3b2c6b",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:bff91bbca51bd0fbfece9e7a0073541c",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Pasty.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:d4e1227efc06ff47b04e1ff28185e87e",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:d88a18b688d9676ef7424bd8424220f4",
+          "name": "com.github.epd.sprout.items.armor.glyphs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:e9e5d36be42662f9f417fb56c5d521b1",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:ebe07b91364f5dd6e9057db43ee2ea26",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:f3c346182aef720cad33b01176e6cc41",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Meat.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "name": "com.github.epd.sprout.actors.hero",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:fac2dcfae1233e1b971f66b0f9c8699e",
+          "name": "com.github.epd.sprout.items.quest",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+          "startLine": 2
+        },
+        {
+          "id": "field:fff1269d6f65b477e5770c571a372224",
+          "name": "energy",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Food.java",
+          "startLine": 26
+        },
+        {
+          "id": "method:37022b9184b8250511eeb247ff8a31b0",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java",
+          "startLine": 88
+        },
+        {
+          "id": "method:9066e34fcbd83b29021d56bc83cb0440",
+          "name": "affectHero",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+          "startLine": 23
+        }
+      ],
+      "edges": [
+        {
+          "source": "class:fe2a913b37d705eee22eb39f20e49702",
+          "target": "constant:2db4c2a5c5cbb411f0321a90426c6309",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:323fe4de261216a5826a917c8c2c1b5f",
+          "target": "constant:2db4c2a5c5cbb411f0321a90426c6309",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c30bacd7ed78612b08ff9aa27460ff42",
+          "target": "constant:2db4c2a5c5cbb411f0321a90426c6309",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:fe2a913b37d705eee22eb39f20e49702",
+          "target": "constant:4533c85e094599a4854dc0dc7b884761",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:28545b375e91553a466bd7ad53595787",
+          "target": "constant:4533c85e094599a4854dc0dc7b884761",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:8720464a319d8e025e50ab10bc7b14ae",
+          "target": "constant:4533c85e094599a4854dc0dc7b884761",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:fe2a913b37d705eee22eb39f20e49702",
+          "target": "constant:9cd7606c79fc477d4a0da7f016e2596f",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:28545b375e91553a466bd7ad53595787",
+          "target": "constant:9cd7606c79fc477d4a0da7f016e2596f",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:fe2a913b37d705eee22eb39f20e49702",
+          "target": "constant:ea4c2a90fe924181264d393b37bae8ef",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:2204fd981d32df9fae8ff26f2105a49a",
+          "target": "constant:ea4c2a90fe924181264d393b37bae8ef",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:28545b375e91553a466bd7ad53595787",
+          "target": "constant:ea4c2a90fe924181264d393b37bae8ef",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:5f7dfbe96ae6ba9a2c85a2631a49af22",
+          "target": "constant:ea4c2a90fe924181264d393b37bae8ef",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:845dfda0073e9fe515c121fbcfb9d9e6",
+          "target": "constant:ea4c2a90fe924181264d393b37bae8ef",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:8720464a319d8e025e50ab10bc7b14ae",
+          "target": "constant:ea4c2a90fe924181264d393b37bae8ef",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:df30f4a32e7d175d7895964430b6e67f",
+          "target": "constant:ea4c2a90fe924181264d393b37bae8ef",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:fe2a913b37d705eee22eb39f20e49702",
+          "target": "field:d5398c2afe1099d8691dc1bf14c8426d",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:ad72e7bd18a573f909a7fb6f9af2c2f3",
+          "target": "method:2204fd981d32df9fae8ff26f2105a49a",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "desc",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:137"
+          },
+          "line": 49,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "method:6f3af9301e7c4b8d9101ecfe79c57ed3",
+          "target": "method:28545b375e91553a466bd7ad53595787",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "act",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:39"
+          },
+          "line": 39,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "class:fe2a913b37d705eee22eb39f20e49702",
+          "target": "method:5dcd8f7e2196c6cd83f3d2a3c45fe480",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:2589639571762fd079bc00db81ef6d89",
+          "target": "method:845dfda0073e9fe515c121fbcfb9d9e6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "hunger.satisfy"
+          },
+          "line": 95,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "target": "method:845dfda0073e9fe515c121fbcfb9d9e6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "hunger.satisfy"
+          },
+          "line": 1107,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:ba195569b9459c5bf592ef668d7d0db9",
+          "target": "method:845dfda0073e9fe515c121fbcfb9d9e6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "hunger.satisfy"
+          },
+          "line": 221,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:0d6b4f1a3a5e87a13c717a4982c7995b",
+          "target": "method:8720464a319d8e025e50ab10bc7b14ae",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "icon",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:117"
+          },
+          "line": 45,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "method:2589639571762fd079bc00db81ef6d89",
+          "target": "method:df30f4a32e7d175d7895964430b6e67f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "hunger.isStarving"
+          },
+          "line": 94,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:28545b375e91553a466bd7ad53595787",
+          "target": "method:df30f4a32e7d175d7895964430b6e67f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "isStarving"
+          },
+          "line": 45,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:5972c144d073f67118c3fa114dc58f06",
+          "target": "method:df30f4a32e7d175d7895964430b6e67f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "hunger.isStarving"
+          },
+          "line": 35,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "target": "method:df30f4a32e7d175d7895964430b6e67f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "hunger.isStarving"
+          },
+          "line": 1106,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:ba195569b9459c5bf592ef668d7d0db9",
+          "target": "method:df30f4a32e7d175d7895964430b6e67f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "hunger.isStarving"
+          },
+          "line": 220,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "class:fe2a913b37d705eee22eb39f20e49702",
+          "target": "method:fbb42ba6706345d251faeff016b72c3e",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:6ab7894e787e80d60e7faf1722c5aaf3",
+          "target": "method:fbb42ba6706345d251faeff016b72c3e",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "onDeath",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:151"
+          },
+          "line": 1971,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "namespace:01095b06b20e90bdd91a331f2bd43142",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0a44c7ea3ad94638ce78e22420fa2367",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0da629bf8149a9915f2af713c3a668f6",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13cf79c03bd49f43343e947bfdb7848c",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1e00fc1abc983aa9e6dff032b86a36f3",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1ea20e8bafe7b1a4db10aa223e4cdd8d",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:248af7bbfe5d4772f94b1b19eee832e4",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:256c4007c98a2ebc38a7f4409d8494f2",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:25b72858ab2d2165e5d23af905c25530",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6ea9efe5a4990fc4913a3dce2b8479bc",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7880dcb61ebc93f88f2676ed3f29a93f",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:78cace2b9f4fcb68682a0c13c5f2934e",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8704b5863e82062e3b3aca882a304814",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:940ae259ebdfafc04bc7c872d5f61e23",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:96b77e5577ee499c1006c7a287bc3510",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9ab771252945a601230e09cbdb03f4e9",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9d6669f00469ab59c5d8a780493889d8",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:aaa8a7b4a712a56a6f80af6de09d996e",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ac02d7acd7271f584386b7c22a8b2d1e",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:aed16d78436d4096108d8a4a2f7ca073",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:aeef5c74ea8000f419b66ed5485d16ed",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b00e807aff00e7e3b5ce5236bf3b2c6b",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bff91bbca51bd0fbfece9e7a0073541c",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d4e1227efc06ff47b04e1ff28185e87e",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d88a18b688d9676ef7424bd8424220f4",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e9e5d36be42662f9f417fb56c5d521b1",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ebe07b91364f5dd6e9057db43ee2ea26",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f3c346182aef720cad33b01176e6cc41",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fac2dcfae1233e1b971f66b0f9c8699e",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.buffs.Hunger"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:fff1269d6f65b477e5770c571a372224",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Hunger"
+          },
+          "line": 26,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:2589639571762fd079bc00db81ef6d89",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Hunger"
+          },
+          "line": 95,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:37022b9184b8250511eeb247ff8a31b0",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Hunger"
+          },
+          "line": 108,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:9066e34fcbd83b29021d56bc83cb0440",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Hunger"
+          },
+          "line": 30,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "target": "class:fe2a913b37d705eee22eb39f20e49702",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Hunger"
+          },
+          "line": 1107,
+          "column": 21,
+          "provenance": null
+        }
+      ]
+    }
+  ],
+  "nodeCount": 57,
+  "edgeCount": 65,
+  "affected": [
+    {
+      "name": "Hunger",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 16
+    },
+    {
+      "name": "LEVEL",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 25
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 33
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 27
+    },
+    {
+      "name": "HUNGRY",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 20
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 39
+    },
+    {
+      "name": "icon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 117
+    },
+    {
+      "name": "STEP",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 18
+    },
+    {
+      "name": "STARVING",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 21
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 137
+    },
+    {
+      "name": "toString",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 128
+    },
+    {
+      "name": "satisfy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 92
+    },
+    {
+      "name": "isStarving",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 109
+    },
+    {
+      "name": "level",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 23
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 49
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 39
+    },
+    {
+      "name": "hungerLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 113
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+      "startLine": 71
+    },
+    {
+      "name": "actAscend",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 993
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 211
+    },
+    {
+      "name": "icon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 45
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java",
+      "startLine": 22
+    },
+    {
+      "name": "onDeath",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 151
+    },
+    {
+      "name": "onDeath",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1971
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/OverpricedRation.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Nut.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Food.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.weapon.enchantments",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Pasty.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor.glyphs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Meat.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.hero",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.quest",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+      "startLine": 2
+    },
+    {
+      "name": "energy",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Food.java",
+      "startLine": 26
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java",
+      "startLine": 88
+    },
+    {
+      "name": "affectHero",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+      "startLine": 23
+    }
+  ]
+}

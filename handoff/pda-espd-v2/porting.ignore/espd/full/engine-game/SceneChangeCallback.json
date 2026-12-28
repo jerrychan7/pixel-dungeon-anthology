@@ -1,0 +1,125 @@
+{
+  "symbol": "SceneChangeCallback",
+  "targets": [
+    {
+      "name": "SceneChangeCallback",
+      "kind": "interface",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 310,
+      "id": "interface:9365a68e9794c22c8e17c15c24569c10",
+      "qualifiedName": "com.watabou.noosa::Game::SceneChangeCallback",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "SceneChangeCallback",
+        "kind": "interface",
+        "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+        "startLine": 310,
+        "id": "interface:9365a68e9794c22c8e17c15c24569c10",
+        "qualifiedName": "com.watabou.noosa::Game::SceneChangeCallback",
+        "language": "java"
+      },
+      "roots": [
+        "interface:9365a68e9794c22c8e17c15c24569c10"
+      ],
+      "callers": [
+        {
+          "id": "field:d8d7bdc1907417ba03700091a4612e6d",
+          "name": "onChange",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 43,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            43
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6e1b115998ed116a0bb1e1d304105a2a",
+          "name": "switchScene",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 249,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            249
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "field:d8d7bdc1907417ba03700091a4612e6d",
+          "target": "interface:9365a68e9794c22c8e17c15c24569c10",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "SceneChangeCallback"
+          },
+          "line": 43,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:6e1b115998ed116a0bb1e1d304105a2a",
+          "target": "interface:9365a68e9794c22c8e17c15c24569c10",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "SceneChangeCallback"
+          },
+          "line": 249,
+          "column": 58,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "onChange",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 43,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        43
+      ],
+      "recursive": false
+    },
+    {
+      "name": "switchScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 249,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        249
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 3000,
+  "truncated": false
+}

@@ -1,0 +1,17 @@
+**app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java** — 47 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java
+
+14		public MirrorSprite() {
+15			super();
+16	
+17			texture(Dungeon.hero.heroClass.spritesheet());
+18			updateArmor(0);
+19			idle();
+20		}
+21	
+22		@Override
+23		public void link(Char ch) {
+24			super.link(ch);
+25			updateArmor(((MirrorImage) ch).tier);
+26		}
+
+(lines 14–26 of 47 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

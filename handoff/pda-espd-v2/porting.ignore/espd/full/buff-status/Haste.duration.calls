@@ -1,0 +1,5 @@
+
+Callers of "duration" (0):
+
+method com.github.epd.sprout.actors.buffs::Haste::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Haste.java:28
+[i] No callers found for "duration"

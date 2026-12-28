@@ -1,0 +1,70 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java** — 68 lines, 6 symbols · no other indexed file depends on it
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	import com.watabou.utils.Point;
+7	import com.watabou.utils.Random;
+8	
+9	public class BurnedRoom extends PatchRoom {
+10	
+11		@Override
+12		public float[] sizeCatProbs() {
+13			return new float[]{4, 1, 0};
+14		}
+15	
+16		@Override
+17		public void paint(Level level) {
+18			Painter.fill( level, this, Terrain.WALL );
+19			Painter.fill( level, this, 1, Terrain.EMPTY );
+20			for (Door door : connected.values()) {
+21				door.set( Door.Type.REGULAR );
+22			}
+23	
+24			//past 8x8 each point of width/height decreases fill by 3%
+25			// e.g. a 14x14 burned room has a fill of 54%
+26			float fill = Math.min( 1f, 1.48f - (width()+height())*0.03f);
+27			setupPatch(level, fill, 2, false );
+28	
+29			for (int i=top + 1; i < bottom; i++) {
+30				for (int j=left + 1; j < right; j++) {
+31					if (!patch[xyToPatchCoords(j, i)])
+32						continue;
+33					int cell = i * level.getWidth() + j;
+34					int t;
+35					switch (Random.Int( 5 )) {
+36						case 0: default:
+37							t = Terrain.EMPTY;
+38							break;
+39						case 1:
+40							t = Terrain.EMBERS;
+41							break;
+42						case 2:
+43							t = Terrain.FIRE_TRAP;
+44							break;
+45						case 3:
+46							t = Terrain.SECRET_FIRE_TRAP;
+47							break;
+48						case 4:
+49							t = Terrain.INACTIVE_TRAP;
+50							break;
+51					}
+52					level.map[cell] = t;
+53				}
+54			}
+55		}
+56	
+57		@Override
+58		public boolean canModifyTerrain(Point p) {
+59			return super.canModifyTerrain(p) && !patch[xyToPatchCoords(p.x, p.y)];
+60		}
+61	
+62		@Override
+63		public boolean canPlaceTrap(Point p) {
+64			return super.canPlaceTrap(p) && !patch[xyToPatchCoords(p.x, p.y)];
+65		}
+66	
+67	}
+68	

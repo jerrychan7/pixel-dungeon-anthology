@@ -1,0 +1,43 @@
+{
+  "symbol": "TICK",
+  "targets": [
+    {
+      "name": "TICK",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 20,
+      "id": "constant:979aa4e04ac0baa9692df627f0b243c2",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::TICK",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "TICK",
+        "kind": "constant",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 20,
+        "id": "constant:979aa4e04ac0baa9692df627f0b243c2",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::TICK",
+        "language": "java"
+      },
+      "roots": [
+        "constant:979aa4e04ac0baa9692df627f0b243c2"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 100000,
+  "truncated": false
+}

@@ -1,0 +1,13 @@
+
+Callers of "adjustStats" (3):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:85
+
+method      earnExp
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:185
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:104
+

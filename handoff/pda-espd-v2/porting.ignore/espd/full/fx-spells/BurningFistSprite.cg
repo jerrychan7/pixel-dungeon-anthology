@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java** — 61 lines, 8 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.effects.MagicMissile;
+6	import com.watabou.noosa.TextureFilm;
+7	import com.watabou.noosa.audio.Sample;
+8	import com.watabou.utils.Callback;
+9	
+10	public class BurningFistSprite extends MobSprite {
+11	
+12		public BurningFistSprite() {
+13			super();
+14	
+15			texture(Assets.BURNING);
+16	
+17			TextureFilm frames = new TextureFilm(texture, 24, 17);
+18	
+19			idle = new Animation(2, true);
+20			idle.frames(frames, 0, 0, 1);
+21	
+22			run = new Animation(3, true);
+23			run.frames(frames, 0, 1);
+24	
+25			attack = new Animation(8, false);
+26			attack.frames(frames, 0, 5, 6);
+27	
+28			die = new Animation(10, false);
+29			die.frames(frames, 0, 2, 3, 4);
+30	
+31			play(idle);
+32		}
+33	
+34		private int posToShoot;
+35	
+36		@Override
+37		public void attack(int cell) {
+38			posToShoot = cell;
+39			super.attack(cell);
+40		}
+41	
+42		@Override
+43		public void onComplete(Animation anim) {
+44			if (anim == attack) {
+45	
+46				Sample.INSTANCE.play(Assets.SND_ZAP);
+47				MagicMissile.shadow(parent, ch.pos, posToShoot, new Callback() {
+48					@Override
+49					public void call() {
+50						ch.onAttackComplete();
+51					}
+52				});
+53	
+54				idle();
+55	
+56			} else {
+57				super.onComplete(anim);
+58			}
+59		}
+60	}
+61	

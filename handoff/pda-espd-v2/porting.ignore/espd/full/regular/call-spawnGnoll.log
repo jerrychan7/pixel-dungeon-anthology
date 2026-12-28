@@ -1,0 +1,7 @@
+
+Callers of "spawnGnoll" (1):
+
+method com.github.epd.sprout.levels::SewerLevel::spawnGnoll (java) — app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:103
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:95
+

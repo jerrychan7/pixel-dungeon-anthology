@@ -1,0 +1,86 @@
+{
+  "symbol": "updateFog",
+  "targets": [
+    {
+      "name": "updateFog",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 76,
+      "id": "method:ba78766edcaef2bed9b67e173e9c66d1",
+      "qualifiedName": "com.github.epd.sprout::FogOfWar::updateFog",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "FogOfWar.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "updateFog",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+        "startLine": 76,
+        "id": "method:ba78766edcaef2bed9b67e173e9c66d1",
+        "qualifiedName": "com.github.epd.sprout::FogOfWar::updateFog",
+        "language": "java"
+      },
+      "roots": [
+        "method:ba78766edcaef2bed9b67e173e9c66d1"
+      ],
+      "callers": [
+        {
+          "id": "method:6d1fa0c4ac9fa5f0d328be67d9db3c5e",
+          "name": "updateFog",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 681,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            683
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:6d1fa0c4ac9fa5f0d328be67d9db3c5e",
+          "target": "method:ba78766edcaef2bed9b67e173e9c66d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "scene.fog.updateFog"
+          },
+          "line": 683,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "updateFog",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 681,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        683
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 500,
+  "truncated": false
+}

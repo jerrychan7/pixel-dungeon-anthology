@@ -1,0 +1,60 @@
+**app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java** — 58 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.DM300;
+6	import com.github.epd.sprout.effects.Lightning;
+7	import com.github.epd.sprout.effects.Speck;
+8	import com.watabou.noosa.TextureFilm;
+9	
+10	public class DM300Sprite extends MobSprite {
+11	
+12		public DM300Sprite() {
+13			super();
+14	
+15			texture(Assets.DM300);
+16	
+17			TextureFilm frames = new TextureFilm(texture, 22, 20);
+18	
+19			idle = new Animation(10, true);
+20			idle.frames(frames, 0, 1);
+21	
+22			run = new Animation(10, true);
+23			run.frames(frames, 2, 3);
+24	
+25			attack = new Animation(15, false);
+26			attack.frames(frames, 4, 5, 6);
+27	
+28			die = new Animation(20, false);
+29			die.frames(frames, 0, 7, 0, 7, 0, 7, 0, 7, 0, 7, 0, 7, 8);
+30	
+31			play(idle);
+32		}
+33	
+34		@Override
+35		public void zap(int pos) {
+36	
+37			parent.add(new Lightning(ch.pos, pos, (DM300) ch));
+38	
+39			turnTo(ch.pos, pos);
+40			play(zap);
+41		}
+42	
+43		@Override
+44		public void onComplete(Animation anim) {
+45	
+46			super.onComplete(anim);
+47	
+48			if (anim == die) {
+49				emitter().burst(Speck.factory(Speck.WOOL), 15);
+50			}
+51		}
+52	
+53		@Override
+54		public int blood() {
+55			return 0xFFFFFF88;
+56		}
+57	}
+58	

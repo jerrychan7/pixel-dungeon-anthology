@@ -1,0 +1,66 @@
+# 简单发芽：职业、专精、携带物和英雄动作
+
+点一把锁时，英雄记下的是格子，不是钥匙；走近后才查包，动画结束才扣钥匙。点一个敌人则相反，英雄一直持有那个角色，攻击结束也不会在原格另找目标。[动作保存的内容](~HeroAction#Unlock,target)和[实际结算](~Hero#actUnlock,onOperateComplete,actAttack,onAttackComplete)决定了哪些数据可以存成数字、哪些必须保持对象身份。
+
+## 职业何时生效
+
+[职业枚举](~HeroClass#L58-L62)依次为战士、法师、盗贼、女猎手。[开始画面](~scenes/StartScene#L126-L129,L162-L162,updateClass)按上次的序号选中职业，换选后按职业查询进度，重复点同一职业则打开说明；[游戏画面](~scenes/GameScene#L127-L127)写回序号，[偏好读取](~ShatteredPixelDungeon#lastClass:265-266)默认第一个并限制范围。这不是英雄存档的缺省职业：[新 Hero](~Hero#heroClass,subClass)先是盗贼、无专精，[主档和层档](~Dungeon#gameFile,depthFile)各按职业选文件，盗贼走默认分支。
+
+[构造器](~HeroClass#HeroClass:64-65)只记小写文本键，[title](~HeroClass#title:287-288)才查文字；[perks](~HeroClass#perks)每次新建介绍数组，战士比其余少一条，女猎手从第二个键开始；[spritesheet](~HeroClass#spritesheet)返回职业对应图集。这些是[说明页](~windows/WndClass#L33-L40,L87-L89)和[英雄精灵与头像](~sprites/HeroSprite#L34-L34,avatar)的输入，不是按说明文字生成规则。和[精通徽章](~HeroClass#masteryBadge)一样，后两个分派在四个分支外有返回空值的末路。
+
+### 新局先有主人，再收物品
+
+[Dungeon.init](~Dungeon#init:175-178,init:197-201,init:222-229)重置快捷栏，先把新英雄交给全局、让他存活并重置徽章，再用选中职业调用 [initHero](~HeroClass#initHero)，之后清测试标志。顺序有用：[无参 collect](~items/Item#collect:190-191)找的是全局英雄的包，而装备直接写传入的英雄。初始化先写职业，再做公共准备和该职业的准备，最后查全局徽章、尝试收精通书、更新察觉率；[盗贼采用不同的底数，等级参与计算但有上限](~Hero#updateAwareness)。
+
+[公共准备](~HeroClass#initCommon,initDebug)把布甲直接放进护甲槽并鉴定，随后依次鉴定并收食物、种子袋、卷轴筒、药水带、露水瓶、法杖套、重生十字章链和日志，最后的调试钩子是空的。[收取](~items/Item#collect:149-188)先看是否已在本袋，再优先交给第一个愿接收的子袋，不因子袋已满改投别处；然后才合堆或检查容量、插入、更新快捷栏和排序。满包会提示并返回假，开局代码不按返回值回滚；[袋本身入包](~items/bags/Bag#collect)还会继承主人、按外袋快照搬走符合条件的物品。
+
+四种职业各自按力量、生命、攻击、防御四个标志调整属性，生命增强同时补满；战士的生命增量更大，力量不开增强也有加成，开时改用增强值而非叠加。尤其不要把偏好名直接当实际标志：[新局连续两次写 moreHeroHP](~Dungeon#init:175-178)，攻击偏好覆盖生命偏好，并未在这里给 `moreHeroATK` 赋值；[保存与加载](~Dungeon#L925-L928,L1150-L1157)却分开处理这些字段。各分支接着都直接装上并鉴定武器，收钥匙环，另将一个种类标为已知，而不是送出那个药水或卷轴：
+
+- [战士](~HeroClass#initWarrior)用短剑，收鉴定过的飞镖并先设首格，再收钥匙环，认识力量药水。
+- [法师](~HeroClass#initMage)用指虎，收鉴定过的魔弹法杖和钥匙环后，把法杖放首格，认识鉴定卷轴。法杖不是初始武器：[法杖套](~items/bags/WandHolster#grab,collect)接杖，[收取和装备](~items/wands/Wand#collect,activate,charge)都可能把充能状态附给主人。
+- [盗贼](~HeroClass#initRogue)用匕首，披风直接进第一个杂物槽，鉴定后立即[激活](~items/artifacts/CloakOfShadows#activate)；收比战士更多的飞镖和钥匙环，首格选披风，[快捷格设置](~ShatteredPixelDungeon#quickSlots:281-282)大于一才把飞镖放第二格。接着收炸弹、认识地图卷轴。哪怕设置为零，首格仍写；[setSlot](~QuickSlot#setSlot)先清同一物品原来的位置再放对象本身。
+- [女猎手](~HeroClass#initHuntress)也用匕首，收已鉴定的回旋镖和钥匙环，首格选回旋镖，认识灵视药水。
+
+职业在分专精后仍单独参与判定。例如[盗贼的饥饿间隔](~actors/buffs/Hunger#L79-L83)、[炸弹按等级的加成](~items/bombs/Bomb#L64-L82)、[下水道的额外随机分支](~levels/SewerLevel#L97-L101)读职业；[法师的法杖装备选择](~items/wands/Wand#L76-L84)和[食物充能](~items/food/Food#L56-L67)、[女猎手的投掷武器](~items/weapon/Weapon#L163-L175)及[首领阶段](~actors/mobs/Zot#L210-L217,L246-L252)也不读专精。[职业护甲转换](~items/armor/ClassArmor#L34-L49)按主人选择具体护甲。
+
+### 测试入口不是开局的一部分
+
+[playtest](~HeroClass#playtest)只在测试标志为假时把生命及上限设成固定值、加力量、置标志并提示，然后重复 199 轮，每轮按顺序鉴定收取灌注、升级、鉴定、祛咒和灵爆卷轴，再按当时还差多少经验调用 [earnExp](~Hero#earnExp,maxExp)。每轮都会实际升级、改上限和战斗属性、触发升级和专精效果，不能一次把等级改到终值。[测试标志随存档恢复](~Dungeon#L956-L956,L1147-L1147)。
+
+两个图鉴按钮的长按并不等价：[属性页](~windows/WndHero#onLongClick:197-204)只有站水中且无甲才调用，条件不满足仍返回真；[楼层统计页](~windows/WndHero#onLongClick:291-304)无此前提，调用后还提示、再次设置生命和上限、加力量并收日志和两张页面。第二次长按后者即使 `playtest` 已不做事，外面的操作仍执行。
+
+## 精通书改变什么
+
+[天狗](~actors/mobs/Tengu#L77-L95)按职业查徽章，未解锁交给自动收取的是书，已解锁则是蛋。[自动收取](~items/Item#autocollect)关闭时先落地；[拾书](~items/consumables/TomeOfMastery#doPickUp)先[登记全局徽章并标记待保存](~Badges#validateMastery,isUnlocked)，才调用[普通拾取](~items/Item#doPickUp)，因此即使满包，登记也可能已发生。[下局赠书](~HeroClass#initHero:96-100)直接收，不是再走一次拾取；[职业盾牌](~scenes/StartScene#L318-L326)和[介绍页](~windows/WndClass#L37-L44,L135-L145)也查这份资格。
+
+[专精枚举及文本键](~HeroSubClass#L8-L24,HeroSubClass:26-27)不定义按钮顺序。[读书](~items/consumables/TomeOfMastery#execute)按战士、法师、盗贼、女猎手分别给出角斗士与狂战士、战斗法师与术士、疾行者与刺客、狙击手与守望者；法师和盗贼这两对与声明顺序相反。[选择窗](~windows/WndChooseWay#L34-L66)显示两段描述，取消只隐藏，选定才隐藏并调 [choose](~items/consumables/TomeOfMastery#choose)：从使用者的包移除书、花阅读时间、设忙、写专精，发操作动画、声音、特效和文字；选狂战士且生命不高于阈值就立即加狂怒，不必再受伤。
+
+[title 与 desc](~HeroSubClass#title:30-31,desc)按专精实例查键，后者加 `_desc`；`NONE` 的键为空引用，[查词时](~messages/Messages#get:82-84,get:86-107)拼出 `null` 或 `null_desc`，逐级向父类找不到才给缺文提示。[英雄称谓](~Hero#className)对空引用和 `NONE` 直接使用职业名，其他才用专精名。
+
+- [角斗士只在空手或近战武器时加连击伤害；战斗法师持杖时先触发杖效果，伤害为正且未满才加一充能、按快捷栏状态刷新并发充能效果，最后加上当时的充能数](~Hero#attackProc:1195-1224)。[闪现杖](~items/wands/WandOfBlink#reachFactor)还为战斗法师增加攻击距离。
+- [受伤后仍存活且低于或等于阈值的狂战士获得狂怒](~Hero#damage:1285-1288)，[战士甲](~items/armor/WarriorArmor#L78-L81)也有阈值判断。[术士升级时可把生命补到上限加等级，每次获经验还尝试按深度补缺血并缓解饥饿](~Hero#earnExp:1539-1560)，不是只在升级时才吃饱。
+- [怪物尚未看见英雄时，刺客伤害乘系数，优先于披风判断](~actors/mobs/Mob#defenseProc:467-474)。[疾行者](~Hero#speed:423-434)在护甲不超负担且不挨饿时加速，隐身倍率更高；[精灵 sprint](~sprites/HeroSprite#sprint)只把传入的布尔值返回，不应让画面决定速度。
+- 狙击手要有临时远程武器才[跳过随机护甲减伤](~actors/Char#L131-L133)并[用敌人编号续标记](~Hero#attackProc:1225-1229)。守望者在[高草](~levels/features/HighGrass#L70-L74)和[植物触发](~plants/Plant#L49-L55)得到不同等级的树肤；[植物枯萎](~plants/Plant#L71-L86)另查全局英雄专精决定是否尝试额外掉落。
+
+## 装备、背包和袋中物是三种不同的查找范围
+
+[Hero 构造](~Hero#L184-L191)传自己给[携带物构造器](~Belongings#Belongings:35-45)。[Belongings](~Belongings#L20-L33)保存主人，创建带本地化名称、容量为 27、主人相同的匿名背包；武器、护甲和四个杂物槽初始全空。[武器](~items/KindOfWeapon#doEquip,doUnequip)和[护甲](~items/armor/Armor#doEquip,doUnequip)换装先尝试卸旧，失败要把新件收回；[杂物](~items/KindofMisc#doEquip,doUnequip,isEquipped)按顺序填空，满时让人选择替换哪件，判断已装备靠对象身份。[背包窗口](~windows/WndBag#placeItems:154-170)保留空位占位符，[排名窗口](~windows/WndRanking#L209-L227)跳过空槽。不能把赋槽本身实现成自动装备命令：[武僧缴械](~actors/mobs/Monk#L82-L90)直接清武器和快捷栏再掉落，[魔弹杖取消转移](~items/wands/WandOfMagicMissile#L78-L82,L160-L166)会直接写回武器或重新收回包里。
+
+### 顺序与对象身份
+
+[iterator](~Belongings#iterator)每次创建一个[内部迭代器](~Belongings#L261-L268)：创建时就保存武器、护甲、杂物一至四的引用数组、数组长度和背包迭代器，索引从零开始。[hasNext](~Belongings#hasNext)只向前看有没有非空槽，不改游标；[next](~Belongings#next)则每看一槽就后移，跳过空值，耗尽后交给[袋的迭代器](~items/bags/Bag#iterator,hasNext,next)。袋按现有列表取物，遇到子袋先返回袋本身，再在下一次深入其内容，然后回到同级；不会把根背包自身返回。用尽仍取最后会走列表越界，不是返回空物品。
+
+[remove](~Belongings#remove)按**当前索引**而非刚返回的索引同时清快照和实际槽：刚取出武器就移除会清护甲，取出第四件杂物后移除已转给背包；甚至取第一件前调用会清武器。[袋自己的 remove](~items/bags/Bag#remove)有嵌套就下交，否则按当前索引删除，也可能越界。实际显式消费迭代器的[炼金锅](~levels/features/AlchemyPot#operate:35-61)只问还有没有、再取下一件；锅上无堆才找第一枚未附药性的无味果，找到可选投果或选种子，没找到直接选种子，不靠 `remove` 消费材料。
+
+[getItem](~Belongings#getItem)遍历整套携带物，按传入类的实例关系返回首件或空，接受子类。比如[找指定袋失败回到上次的袋](~windows/WndBag#getBag)，[每次行动分别找三种蛋累计步数](~Hero#act:489-502)，[查护符决定能否离开](~Hero#actAscend:997-1010)，[判断是否还持有十字章](~Dungeon#L1245-L1250)。但[死亡](~Hero#die:1665-1705)遍历到底，先取首枚、此后每遇祝福的就覆盖；祝福的原地补满、解麻痹、抵消冷却并消耗，普通的消耗后删除主档、开复活窗，没找到才真正死亡。
+
+[getKey](~Belongings#getKey)只遍历背包，键种必须是精确运行时类且深度相等，首件或空；[钥匙堆叠](~items/keys/Key#isSimilar)也是这两个条件。[钥匙环](~items/bags/KeyRing#grab)会接收钥匙，故不能只查顶层。[日志传送分支](~items/teleporter/OtilukesJournal#L320-L326)找到本层铁钥匙就整堆移走，另一些分支却[不分层找骷髅钥匙](~items/teleporter/OtilukesJournal#L202-L216)。[countIronKeys](~Belongings#countIronKeys)先清全局计数，再按 `instanceof` 累加本层所有铁钥匙数量；[收取成功且全局英雄已存在、或本层钥匙脱离时](~items/keys/IronKey#collect,onDetach)及[状态栏初始化](~ui/StatusPane#L98-L104)重算，不能拿首堆数量替代。
+
+### 哪些操作会深入袋中
+
+- [胜利](~Dungeon#L1255-L1260)和[真正死亡](~Hero#reallyDie:1734-1738)调用 [identify](~Belongings#identify)，逐件鉴定整套携带物。[觉察之水](~actors/blobs/WaterOfAwareness#L30-L34)调 [observe](~Belongings#observe)，只鉴定非空装备，对背包递归写诅咒已知，不等于解咒。
+- [生命之水](~actors/blobs/WaterOfHealth#L27-L32)调 [uncurseEquipped](~Belongings#uncurseEquipped)，按甲、武器、四杂物传给[祛咒卷轴的静态方法](~items/scrolls/ScrollOfRemoveCurse#uncurse)，跳过空槽；受诅咒物解咒后若仍负级就按负值绝对值的两倍升级，成功解除才有粒子。直接[读卷轴](~items/scrolls/ScrollOfRemoveCurse#L35-L41)还传顶层背包快照，静态方法对袋额外处理一层。
+- [充能](~Belongings#charge)对全套携带物中尚未充满的杖按布尔参数补满或加一，[放电](~Belongings#discharge)只对正电量杖减一；每次实际改变都[刷新快捷栏](~items/Item#updateQuickslot)，返回改变了几根，不是几点。[充能卷轴](~items/scrolls/ScrollOfRecharging#doRead)与[随机杖](~items/wands/RandomWand#L209-L213)传真，卷轴即使零根也提示、鉴定和耗时，有改变才额外显示充能图标；法师的[食物](~items/food/Food#L56-L66)、[无味果](~items/food/Blandfruit#L159-L169)、[丰饶之角](~items/artifacts/HornOfPlenty#L78-L88)分支传假。[虚弱成功附着全局英雄](~actors/buffs/Weakness#attachTo)才放电，忽略计数。
+- [randomUnequipped](~Belongings#randomUnequipped)不筛类型也不递归，只对顶层列表调用[集合版随机选择](~utils/Random#element:110-115)，空时不抽数、返回空。[燃烧](~actors/buffs/Burning#L61-L76)看卷轴或肉，[寒冷](~actors/buffs/Chill#L32-L46)与[冰冻](~actors/buffs/Frost#L33-L47)看药水或肉；[小偷](~actors/mobs/Thief#L140-L160)要求非空、不唯一、等级小于一，通常偷整堆，蜜罐另处理。[洗劫陷阱](~levels/traps/FleecingTrap#L48-L71)若抽中袋就在袋里再抽一次，跳过空、等级超过五或唯一物，再区分整件、特殊堆一件和随机数量，不能预先摊平再抽。
+
+[换层复活](~scenes/InterlevelScene#resurrect)在锁层传当前深度、重建这一层，否则传 `-1` 并重置层。[英雄](~Hero#resurrect)先补满、清金钱和当前经验，调[携带物复活](~Belongings#resurrect)再 `live`。只遍历顶层副本：钥匙仅移走深度等于参数的整堆，其他层的留下；非钥匙先保留唯一物，再移走未装备物。虽然[移除本身能递归](~items/Item#detachAll)，这里不枚举子袋内容，[袋是唯一物](~items/bags/Bag#L20-L25)，故环内同层钥匙能留下。非空武器和杂物直接清诅咒并重新激活，甲只清诅咒；与泉水不同，不做负级翻转。

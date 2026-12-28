@@ -1,0 +1,6708 @@
+{
+  "symbol": "Game",
+  "targets": [
+    {
+      "name": "Game",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 33,
+      "id": "class:edadb2639468462c3e7309c59a8fa8f4",
+      "qualifiedName": "com.watabou.noosa::Game",
+      "language": "java"
+    },
+    {
+      "name": "Game",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 77,
+      "id": "method:ebc98be2b05454711421f49fca932e01",
+      "qualifiedName": "com.watabou.noosa::Game::Game",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Game",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+        "startLine": 33,
+        "id": "class:edadb2639468462c3e7309c59a8fa8f4",
+        "qualifiedName": "com.watabou.noosa::Game",
+        "language": "java"
+      },
+      "roots": [
+        "class:edadb2639468462c3e7309c59a8fa8f4"
+      ],
+      "callers": [
+        {
+          "id": "namespace:01892654f32dc92bcd1f2e8c2c03ff26",
+          "name": "com.github.epd.sprout.windows.help",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0251f49a48d16ecf12e6a1548132587e",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0282acea2fed613ffeae687c7f7cf3ac",
+          "name": "com.watabou.noosa.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0a31020044159ceaf8fd8eb8dadd5db4",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0b4246882d0bade9306d6d3d0ec81807",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1172f9acd348dc4ca11cf9618221505f",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:13995c1da5b1ad432a62dd255a1a82bc",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:14dbc189431fd527514754de8634fb86",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            75
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:158b6fcf9d79805524945ceeb4b3f694",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:274c509ef4a892ee4bbdc8d74212740a",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:27735b44e9153bcfb271a17af6cfb857",
+          "name": "com.github.epd.sprout.levels.features",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:29a62c60e95f369bf610685fc82bd76f",
+          "name": "com.watabou.noosa.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/particles/PixelParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:2bcbd0267db8b63005fb9bd124c5ebcc",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:30d54a97aa8de5c597ca802cc1d50d00",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:338e34e16f96660bf7b5f9969ade2831",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Wound.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:363dfb4471956f33e0c3786f71b616c5",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:36edcda79a3ea3761964ef524b648ce9",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:36fc12c85c077e790b1f487369285d42",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3b2cdf4db40d742c97ca1746a6be490d",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3d287e8be7d7b8dd5e4572dd13841dde",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ExitButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:409d1f945e26d94617b9217c35329e36",
+          "name": "com.watabou.noosa.audio",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/audio/Sample.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:45f2df296f9c1c677d16feec4aeb3e34",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:46496c928292e693bc11859f6153f8b1",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndGame.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:49cc55162c768997fcf706489cb44637",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4a9924a643e8417ebee2cea1cb595356",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4cfd77bb8d35b92b65145996d38fd7cb",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Archs.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4cfed928e447a05c029b2d5080ca34a2",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5162e7f6f43724ef8f5bc02e33612011",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:529a4c4380d3478e0b3a6e0dd9a80fd4",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:559fb0047f128c4f8df5213265755c86",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5f0d7d1a320986f30d8590e04b67213a",
+          "name": "com.github.epd.sprout.windows.help",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6080c5f41fa7bfce8428cba8d58c81b7",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:61a43e992fbfb5f7d46091fec0dd0d01",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Banner.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:63f17a992f2d5f2c1baf9272d1fe599b",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6d57290ac49715b35b8c09ab37ac81c8",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Surprise.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6d9ebaf604b165cdac45e4c775541e5e",
+          "name": "com.github.epd.sprout.items.teleporter",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6f0deaa78388ad8e80af5894a23cbe0d",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6f3113f913c34b108c324de89c5022ef",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:74eee1415094f874f39d64956d7f7ee6",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:77fde62446d79cc2e46b7e7cd11b16b7",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7cfd6320487d4c1660ebbeeae6c17e6f",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7eae30079e7eba0d0dcaacb8842414a4",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:818db5078bedde016e57eb1a000d9b78",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:83d9c7968e8b011bd43363d40aba4366",
+          "name": "com.github.epd.sprout.windows.help",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:84c01b61d42eef98f08c45c9f9c27faa",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8fa2bec27c11a360c17ab6159bd1e590",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8fe809d6ca9d618fcbb9955840487bdd",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndRanking.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:943456ae4c181f169d6fea321d5d54c9",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:951d9757c9f52bfe9a6bfcf0da0c5433",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9740241f9018f7eec9934619300441c6",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9758270e7b0e4886d0d2d24822cc32f0",
+          "name": "com.github.epd.sprout.items.quest",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:98dc6fb797f918ffa55d7cdee8c2215e",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9c9b5a211d4efa23da55d93b646f0fb9",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9d82def61501e86d98c11aa7c5c6e9b5",
+          "name": "com.watabou.utils",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/utils/GameMath.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a794129035ef264fecb72067fa4eac79",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a9ca6bb8e52ef3b457fddc337a7b069c",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:aa24f193c1b5674ecdbe8b8ebca88465",
+          "name": "com.github.epd.sprout.windows.help",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ae86a5dbf936d392a0ed082997d2987f",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b19557bf7770552ab00b24ff7ce6d8c7",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b19bb4994691d1bfe7d1885d24d1faf7",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Beam.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b1cbc739f2ed88902a42e79ddee1a076",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b5edd780c83812fe743c1df49ad0f9d6",
+          "name": "com.watabou.noosa.tweeners",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:bff8677e731e869717011ec829aba9b5",
+          "name": "com.watabou.noosa.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d441d77585919e6afa5d59a236b8f727",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d69a85ad2def46a2880493b0657d4d51",
+          "name": "com.github.epd.sprout.windows.help",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d731b944726dd07b74ffaf6624141d4d",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d9e9a2b0edd61abb3fdca1d39901eef5",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Preferences.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:de7629e715704fd5722d4e65cd23cb8b",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ecf21e7de4e85dd2442f96b882565e47",
+          "name": "com.watabou.noosa.audio",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/audio/Music.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f16f7fa5ae5fe0f4760c391caaf05422",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f7731c45659735fe056a05e2664138eb",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "name": "com.github.epd.sprout.actors.hero",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            114
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:fc98870de35ee2342fd185885b240d80",
+          "name": "com.github.epd.sprout.windows.help",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:fe51aab93935581b8bd4a259e82dcce6",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ffcb5ad2eb46fbbce58b28bed5cd5cbb",
+          "name": "com.github.epd.sprout.windows.help",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:dfb61571b70700413a26259ee0470b11",
+          "name": "instance",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 35,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "name": "createFullscreen",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 83,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            84,
+            85,
+            87,
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:083ede92ee9dedfa76c5f34e1f363840",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java",
+          "startLine": 51,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            55
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0b02753d4e449ed09f2e21f0a574254c",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java",
+          "startLine": 27,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            33,
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0b883fb6e4cc35c46873190fa434182e",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 110,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            114
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0bf0f2181ed0ded4364d91a78eacf7b6",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 157,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            164
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0cc8a813e8ff8e62a1f4b853fba323fb",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 273,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            277,
+            285,
+            302
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:10184a313a41406f4a205ae78ac2f803",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 49,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            51,
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:11993279669faf4e96c3a0472383ae4c",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java",
+          "startLine": 23,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            28,
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1ccbfb13a510e5023f9f3664711f286d",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 64,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1eaeb499053b1033ef85688887a48e1f",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java",
+          "startLine": 73,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            78
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1f66fc726d45a1f9dde33999421bca1f",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+          "startLine": 78,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1f86a5d1f2c81ce8ed1e61cc9e943aaf",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java",
+          "startLine": 73,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            78
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:21e9bc955c59d245a7156b054c6c74d2",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+          "startLine": 32,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:22a5bbc34ce66094451db78e20f02b6d",
+          "name": "speed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/GameMath.java",
+          "startLine": 8,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:22fbe0aedf58d157600b512e5556035b",
+          "name": "resize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 90,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            97,
+            98
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:26e56ed0f2d095f7141ed0c609169487",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java",
+          "startLine": 55,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 37,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            158
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2fa1c4bb9942422e21b43d375e1aaa38",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+          "startLine": 54,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            59
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:40e17a8f498623b2995e088f1780d211",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 105,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            109
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4183777e72dd149f74b9093e750f5175",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 170,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            174
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:42fc87dd07e8884abcdb37a417c913d7",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 372,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            377
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:440ffc7e991554486176cad42dd866e3",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/particles/PixelParticle.java",
+          "startLine": 32,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:44b8c4bbe35b8b3aa355ce26288473eb",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 418,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            427
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:48d0f5ca83df90cc55d103fc35d8ba6c",
+          "name": "switchScene",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 280,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            290,
+            291
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:49348cf2abc6416b5762e55120dfe0ca",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+          "startLine": 316,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            321
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:50acc6fc3ca7a588be93bfada7225e12",
+          "name": "resize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 56,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            66,
+            67
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:54293392ba271b2aa9060f7fcee1a391",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+          "startLine": 25,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5b680a5033c4e5db4b72125f8aa84fbf",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 144,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            155
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5cb4e3ac7b2adb251f7d2dce1fb46b5e",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+          "startLine": 23,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5eb85c85d669f299adcdfce24f4dd4e1",
+          "name": "updateMotion",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Visual.java",
+          "startLine": 135,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            138,
+            140,
+            143,
+            145,
+            148
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5f75755c81ef4c4bd094e9b23125173f",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+          "startLine": 147,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            153,
+            177,
+            182
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6008fb1f5d5d1fe6eab83395a6133ced",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+          "startLine": 76,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:640757adbffb8e52412ab202cc0e92ad",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java",
+          "startLine": 58,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6cd53f227dd3dd413339086de71f68dc",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 222,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            229
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "name": "Window",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 43,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            79,
+            80
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:742428884948f24c246048f789cc6224",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Banner.java",
+          "startLine": 47,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            51
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:788f633e65a6913913ed2934c417512e",
+          "name": "camera",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/NoosaScript.java",
+          "startLine": 138,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            150
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:78f9cffb0e83b8848b75648e61a1e22b",
+          "name": "saveGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 918,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            922
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:79079029e472fa5c4b3cbea2ca9c39fd",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 337,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            340
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7aaece5b6f3738f3184f1de00ee55808",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Beam.java",
+          "startLine": 58,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7c57a86de5c1d6657bcc9e10abb36fb3",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 294,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            295
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:84e9bce27ac7fb1016f26610ff88c95a",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java",
+          "startLine": 22,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:86fd3f6a5d2d720e2578be67bf7c2ae2",
+          "name": "PixelCamera",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 330,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            332,
+            333,
+            334,
+            335
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:88f560748ab500ea9aca719d44ebbfd1",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+          "startLine": 127,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            132
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:89872e58177d903caf79d37e8e1bc54a",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 314,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            323
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8dde6f706e240ffe11b2993bfc66cfd5",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 146,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            150
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9a92f2e54bba0c842159a27d324f140d",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+          "startLine": 46,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            53
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9c3cdcf6b62da590a9e4da329261651d",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+          "startLine": 70,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            74
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9d4762c105a4fc782a742e7f2f2f1a43",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Wound.java",
+          "startLine": 33,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9eba396a1c5f4d8081991c03d3e8d487",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+          "startLine": 31,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 50,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            66,
+            67,
+            69,
+            71,
+            72,
+            74,
+            75
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a312c0038444d09b1bf16ed85e3673aa",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 470,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            474
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b4e909108287cd57ad86f4911abdb73a",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+          "startLine": 101,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            106
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bcd92ea5e7ac1740ff5ddfcbd57a80ba",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java",
+          "startLine": 61,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            69,
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:beb9c89c4b3488c07dc94a3070e0acda",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 171,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            178
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c971c21ac216669ac62978f87a514377",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 299,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            304
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e2a50dabef42f5f1c7557d7adfa1a01a",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+          "startLine": 80,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e592585b339d466b23bc09f66f9b1832",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java",
+          "startLine": 35,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e5eb7db964aafe6d346e8944530ee24c",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 67,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            70
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e8fe7c6678ac67e790aea9b2d5c35055",
+          "name": "updateAnimation",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/MovieClip.java",
+          "startLine": 33,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ea5004797af1c9ac34801d1bd07f4dfd",
+          "name": "GeneralTab",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+          "startLine": 88,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ed84898ac912d8f81d0220ce59818662",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 138,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            146
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ee1026bc435acc252906f9f3c3ff5aeb",
+          "name": "onSignal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 13,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:eeb2c17d04bc6b35df5eec8f8a47a6b2",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Archs.java",
+          "startLine": 67,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            72
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f1c7f12b87539e045e5cf7042bf44c7c",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Surprise.java",
+          "startLine": 32,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f797887b98b1b90e5b66d78cbce0c827",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+          "startLine": 80,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fc006e1576f508dafc50c504ba3a3864",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 177,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            183
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fc291e07dc344d68ffb73d1c228e84a6",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+          "startLine": 24,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:01892654f32dc92bcd1f2e8c2c03ff26",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0251f49a48d16ecf12e6a1548132587e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0282acea2fed613ffeae687c7f7cf3ac",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0a31020044159ceaf8fd8eb8dadd5db4",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0b4246882d0bade9306d6d3d0ec81807",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1172f9acd348dc4ca11cf9618221505f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13995c1da5b1ad432a62dd255a1a82bc",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:14dbc189431fd527514754de8634fb86",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 75,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:158b6fcf9d79805524945ceeb4b3f694",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:274c509ef4a892ee4bbdc8d74212740a",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:27735b44e9153bcfb271a17af6cfb857",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 27,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:29a62c60e95f369bf610685fc82bd76f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2bcbd0267db8b63005fb9bd124c5ebcc",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:30d54a97aa8de5c597ca802cc1d50d00",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:338e34e16f96660bf7b5f9969ade2831",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:363dfb4471956f33e0c3786f71b616c5",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:36edcda79a3ea3761964ef524b648ce9",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:36fc12c85c077e790b1f487369285d42",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 28,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3b2cdf4db40d742c97ca1746a6be490d",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3d287e8be7d7b8dd5e4572dd13841dde",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:409d1f945e26d94617b9217c35329e36",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:45f2df296f9c1c677d16feec4aeb3e34",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:46496c928292e693bc11859f6153f8b1",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:49cc55162c768997fcf706489cb44637",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4a9924a643e8417ebee2cea1cb595356",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4cfd77bb8d35b92b65145996d38fd7cb",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4cfed928e447a05c029b2d5080ca34a2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5162e7f6f43724ef8f5bc02e33612011",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:529a4c4380d3478e0b3a6e0dd9a80fd4",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:559fb0047f128c4f8df5213265755c86",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5f0d7d1a320986f30d8590e04b67213a",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6080c5f41fa7bfce8428cba8d58c81b7",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 27,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:61a43e992fbfb5f7d46091fec0dd0d01",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:63f17a992f2d5f2c1baf9272d1fe599b",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6d57290ac49715b35b8c09ab37ac81c8",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6d9ebaf604b165cdac45e4c775541e5e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 37,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6f0deaa78388ad8e80af5894a23cbe0d",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6f3113f913c34b108c324de89c5022ef",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:74eee1415094f874f39d64956d7f7ee6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 29,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:77fde62446d79cc2e46b7e7cd11b16b7",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7cfd6320487d4c1660ebbeeae6c17e6f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7eae30079e7eba0d0dcaacb8842414a4",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:818db5078bedde016e57eb1a000d9b78",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:83d9c7968e8b011bd43363d40aba4366",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:84c01b61d42eef98f08c45c9f9c27faa",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8fa2bec27c11a360c17ab6159bd1e590",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8fe809d6ca9d618fcbb9955840487bdd",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:943456ae4c181f169d6fea321d5d54c9",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:951d9757c9f52bfe9a6bfcf0da0c5433",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9740241f9018f7eec9934619300441c6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9758270e7b0e4886d0d2d24822cc32f0",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:98dc6fb797f918ffa55d7cdee8c2215e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9c9b5a211d4efa23da55d93b646f0fb9",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9d82def61501e86d98c11aa7c5c6e9b5",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a794129035ef264fecb72067fa4eac79",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a9ca6bb8e52ef3b457fddc337a7b069c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:aa24f193c1b5674ecdbe8b8ebca88465",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ae86a5dbf936d392a0ed082997d2987f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b19557bf7770552ab00b24ff7ce6d8c7",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b19bb4994691d1bfe7d1885d24d1faf7",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b1cbc739f2ed88902a42e79ddee1a076",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b5edd780c83812fe743c1df49ad0f9d6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bff8677e731e869717011ec829aba9b5",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d441d77585919e6afa5d59a236b8f727",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d69a85ad2def46a2880493b0657d4d51",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d731b944726dd07b74ffaf6624141d4d",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d9e9a2b0edd61abb3fdca1d39901eef5",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:de7629e715704fd5722d4e65cd23cb8b",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 60,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ecf21e7de4e85dd2442f96b882565e47",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f16f7fa5ae5fe0f4760c391caaf05422",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f7731c45659735fe056a05e2664138eb",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 114,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fc98870de35ee2342fd185885b240d80",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fe51aab93935581b8bd4a259e82dcce6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ffcb5ad2eb46fbbce58b28bed5cd5cbb",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Game"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:dfb61571b70700413a26259ee0470b11",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 35,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 84,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 85,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 87,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 88,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:083ede92ee9dedfa76c5f34e1f363840",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 55,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:0b02753d4e449ed09f2e21f0a574254c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 33,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:0b02753d4e449ed09f2e21f0a574254c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 38,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:0b883fb6e4cc35c46873190fa434182e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 114,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:0bf0f2181ed0ded4364d91a78eacf7b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 164,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:0cc8a813e8ff8e62a1f4b853fba323fb",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 277,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:0cc8a813e8ff8e62a1f4b853fba323fb",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 285,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:0cc8a813e8ff8e62a1f4b853fba323fb",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 302,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:10184a313a41406f4a205ae78ac2f803",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 51,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:10184a313a41406f4a205ae78ac2f803",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 52,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:11993279669faf4e96c3a0472383ae4c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 28,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:11993279669faf4e96c3a0472383ae4c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 35,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:1ccbfb13a510e5023f9f3664711f286d",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 66,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:1eaeb499053b1033ef85688887a48e1f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 78,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:1f66fc726d45a1f9dde33999421bca1f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 85,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:1f86a5d1f2c81ce8ed1e61cc9e943aaf",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 78,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:21e9bc955c59d245a7156b054c6c74d2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 37,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:22a5bbc34ce66094451db78e20f02b6d",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 11,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:22fbe0aedf58d157600b512e5556035b",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 97,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:22fbe0aedf58d157600b512e5556035b",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 98,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:26e56ed0f2d095f7141ed0c609169487",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 62,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 158,
+          "column": 45,
+          "provenance": null
+        },
+        {
+          "source": "method:2fa1c4bb9942422e21b43d375e1aaa38",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 59,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:40e17a8f498623b2995e088f1780d211",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 109,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:4183777e72dd149f74b9093e750f5175",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 174,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:42fc87dd07e8884abcdb37a417c913d7",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 377,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:440ffc7e991554486176cad42dd866e3",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 36,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:44b8c4bbe35b8b3aa355ce26288473eb",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 427,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:48d0f5ca83df90cc55d103fc35d8ba6c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 290,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:48d0f5ca83df90cc55d103fc35d8ba6c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 291,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:49348cf2abc6416b5762e55120dfe0ca",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 321,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:50acc6fc3ca7a588be93bfada7225e12",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 66,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:50acc6fc3ca7a588be93bfada7225e12",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 67,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:54293392ba271b2aa9060f7fcee1a391",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 32,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:5b680a5033c4e5db4b72125f8aa84fbf",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 155,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:5cb4e3ac7b2adb251f7d2dce1fb46b5e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 27,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:5eb85c85d669f299adcdfce24f4dd4e1",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 138,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:5eb85c85d669f299adcdfce24f4dd4e1",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 140,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:5eb85c85d669f299adcdfce24f4dd4e1",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 143,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:5eb85c85d669f299adcdfce24f4dd4e1",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 145,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:5eb85c85d669f299adcdfce24f4dd4e1",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 148,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5f75755c81ef4c4bd094e9b23125173f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 153,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:5f75755c81ef4c4bd094e9b23125173f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 177,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:5f75755c81ef4c4bd094e9b23125173f",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 182,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:6008fb1f5d5d1fe6eab83395a6133ced",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 83,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:640757adbffb8e52412ab202cc0e92ad",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 77,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:6cd53f227dd3dd413339086de71f68dc",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 229,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 79,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 80,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:742428884948f24c246048f789cc6224",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 51,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:788f633e65a6913913ed2934c417512e",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 150,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:78f9cffb0e83b8848b75648e61a1e22b",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 922,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:79079029e472fa5c4b3cbea2ca9c39fd",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 340,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:7aaece5b6f3738f3184f1de00ee55808",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 66,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:7c57a86de5c1d6657bcc9e10abb36fb3",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 295,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7c57a86de5c1d6657bcc9e10abb36fb3",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 295,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:84e9bce27ac7fb1016f26610ff88c95a",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 28,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:86fd3f6a5d2d720e2578be67bf7c2ae2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 332,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:86fd3f6a5d2d720e2578be67bf7c2ae2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 332,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:86fd3f6a5d2d720e2578be67bf7c2ae2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 333,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:86fd3f6a5d2d720e2578be67bf7c2ae2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 333,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:86fd3f6a5d2d720e2578be67bf7c2ae2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 334,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:86fd3f6a5d2d720e2578be67bf7c2ae2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 335,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:88f560748ab500ea9aca719d44ebbfd1",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 132,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:89872e58177d903caf79d37e8e1bc54a",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 323,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:8dde6f706e240ffe11b2993bfc66cfd5",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 150,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:9a92f2e54bba0c842159a27d324f140d",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 53,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:9c3cdcf6b62da590a9e4da329261651d",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 74,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:9d4762c105a4fc782a742e7f2f2f1a43",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 37,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:9eba396a1c5f4d8081991c03d3e8d487",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 35,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 66,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 66,
+          "column": 57,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 67,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 67,
+          "column": 60,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 69,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 69,
+          "column": 57,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 71,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 72,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 74,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 75,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:a312c0038444d09b1bf16ed85e3673aa",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 474,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:b4e909108287cd57ad86f4911abdb73a",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 106,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:bcd92ea5e7ac1740ff5ddfcbd57a80ba",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 69,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:bcd92ea5e7ac1740ff5ddfcbd57a80ba",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 77,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:beb9c89c4b3488c07dc94a3070e0acda",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 178,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:c971c21ac216669ac62978f87a514377",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 304,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:e2a50dabef42f5f1c7557d7adfa1a01a",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 85,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:e592585b339d466b23bc09f66f9b1832",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 41,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:e5eb7db964aafe6d346e8944530ee24c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 70,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "method:e8fe7c6678ac67e790aea9b2d5c35055",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 38,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:ea5004797af1c9ac34801d1bd07f4dfd",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 110,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:ed84898ac912d8f81d0220ce59818662",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 146,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:ee1026bc435acc252906f9f3c3ff5aeb",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 15,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:eeb2c17d04bc6b35df5eec8f8a47a6b2",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 72,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:f1c7f12b87539e045e5cf7042bf44c7c",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 36,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:f797887b98b1b90e5b66d78cbce0c827",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 84,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:fc006e1576f508dafc50c504ba3a3864",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 183,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:fc291e07dc344d68ffb73d1c228e84a6",
+          "target": "class:edadb2639468462c3e7309c59a8fa8f4",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game"
+          },
+          "line": 26,
+          "column": 16,
+          "provenance": null
+        }
+      ],
+      "total": 152,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Game",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+        "startLine": 77,
+        "id": "method:ebc98be2b05454711421f49fca932e01",
+        "qualifiedName": "com.watabou.noosa::Game::Game",
+        "language": "java"
+      },
+      "roots": [
+        "method:ebc98be2b05454711421f49fca932e01"
+      ],
+      "callers": [
+        {
+          "id": "method:fd6f6fb2448671de6f5c531c00391c70",
+          "name": "onSurfaceChanged",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 211,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            216,
+            217
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:fd6f6fb2448671de6f5c531c00391c70",
+          "target": "method:ebc98be2b05454711421f49fca932e01",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 216,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:fd6f6fb2448671de6f5c531c00391c70",
+          "target": "method:ebc98be2b05454711421f49fca932e01",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Game"
+          },
+          "line": 217,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.windows.help",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        75
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.features",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/PixelParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Wound.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ExitButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa.audio",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/audio/Sample.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndGame.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Archs.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows.help",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Banner.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Surprise.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.teleporter",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows.help",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndRanking.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.quest",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.utils",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/utils/GameMath.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows.help",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Beam.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa.tweeners",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows.help",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Preferences.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa.audio",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/audio/Music.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.hero",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        114
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows.help",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows.help",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "instance",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 35,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createFullscreen",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 83,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        84,
+        85,
+        87,
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java",
+      "startLine": 51,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        55
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java",
+      "startLine": 27,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        33,
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 110,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        114
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 157,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        164
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 273,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        277,
+        285,
+        302
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 49,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        51,
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java",
+      "startLine": 23,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        28,
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 64,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java",
+      "startLine": 73,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        78
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+      "startLine": 78,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java",
+      "startLine": 73,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        78
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+      "startLine": 32,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "speed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/GameMath.java",
+      "startLine": 8,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 90,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        97,
+        98
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java",
+      "startLine": 55,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 37,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        158
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+      "startLine": 54,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        59
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 105,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        109
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 170,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        174
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 372,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        377
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/PixelParticle.java",
+      "startLine": 32,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 418,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        427
+      ],
+      "recursive": false
+    },
+    {
+      "name": "switchScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 280,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        290,
+        291
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+      "startLine": 316,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        321
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 56,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        66,
+        67
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+      "startLine": 25,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 144,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        155
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+      "startLine": 23,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateMotion",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Visual.java",
+      "startLine": 135,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        138,
+        140,
+        143,
+        145,
+        148
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+      "startLine": 147,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        153,
+        177,
+        182
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+      "startLine": 76,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        83
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java",
+      "startLine": 58,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 222,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        229
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Window",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 43,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        79,
+        80
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Banner.java",
+      "startLine": 47,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        51
+      ],
+      "recursive": false
+    },
+    {
+      "name": "camera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/NoosaScript.java",
+      "startLine": 138,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        150
+      ],
+      "recursive": false
+    },
+    {
+      "name": "saveGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 918,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        922
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 337,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        340
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Beam.java",
+      "startLine": 58,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 294,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        295
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java",
+      "startLine": 22,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "PixelCamera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 330,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        332,
+        333,
+        334,
+        335
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+      "startLine": 127,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        132
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 314,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        323
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 146,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        150
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 46,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        53
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+      "startLine": 70,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        74
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Wound.java",
+      "startLine": 33,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+      "startLine": 31,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 50,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        66,
+        67,
+        69,
+        71,
+        72,
+        74,
+        75
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 470,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        474
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+      "startLine": 101,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        106
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java",
+      "startLine": 61,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        69,
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 171,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        178
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 299,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        304
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+      "startLine": 80,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java",
+      "startLine": 35,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 67,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        70
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateAnimation",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/MovieClip.java",
+      "startLine": 33,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "GeneralTab",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+      "startLine": 88,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 138,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        146
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onSignal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 13,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Archs.java",
+      "startLine": 67,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        72
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Surprise.java",
+      "startLine": 32,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 80,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 177,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        183
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+      "startLine": 24,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onSurfaceChanged",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 211,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        216,
+        217
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 153,
+  "limit": 3000,
+  "truncated": false
+}

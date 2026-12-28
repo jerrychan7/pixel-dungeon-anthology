@@ -1,0 +1,15 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java** — 112 lines, 11 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+51			super.die(cause);
+52	
+53			boolean heroKilled = false;
+54			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+55				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+56				if (ch != null && ch.isAlive()) {
+57					int damage = Math.max(0,
+58							Random.NormalIntRange(3, 8) - Random.IntRange(0, ch.dr() / 2));
+59					ch.damage(damage, this);
+60					if (ch == Dungeon.hero && !ch.isAlive()) {
+61						heroKilled = true;
+62					}
+

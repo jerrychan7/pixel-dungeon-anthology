@@ -1,0 +1,116 @@
+**app/src/main/java/com/github/epd/sprout/items/KindofMisc.java** — 114 lines, 8 symbols · used by 21 files: app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java, app/src/main/java/com/github/epd/sprout/items/rings/Ring.java, app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java, app/src/main/java/com/github/epd/sprout/items/EquipableItem.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java, app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java, +13 more
+
+1	package com.github.epd.sprout.items;
+2	
+3	import com.github.epd.sprout.actors.hero.Hero;
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.scenes.GameScene;
+6	import com.github.epd.sprout.utils.GLog;
+7	import com.github.epd.sprout.windows.WndOptions;
+8	
+9	public abstract class KindofMisc extends EquipableItem {
+10	
+11	
+12		private static final float TIME_TO_EQUIP = 1f;
+13	
+14		@Override
+15		public boolean doEquip(final Hero hero) {
+16	
+17			if (hero.belongings.misc1 != null && hero.belongings.misc2 != null && hero.belongings.misc3 != null && hero.belongings.misc4 != null) {
+18	
+19				final KindofMisc m1 = hero.belongings.misc1;
+20				final KindofMisc m2 = hero.belongings.misc2;
+21				final KindofMisc m3 = hero.belongings.misc3;
+22				final KindofMisc m4 = hero.belongings.misc4;
+23				final KindofMisc toEquip = this;
+24	
+25				GameScene.show(
+26						new WndOptions(Messages.get(KindofMisc.class, "unequip_title"),
+27								Messages.get(KindofMisc.class, "unequip_message"),
+28								Messages.titleCase(m1.toString()),
+29								Messages.titleCase(m2.toString()),
+30								Messages.titleCase(m3.toString()),
+31								Messages.titleCase(m4.toString())) {
+32	
+33							@Override
+34							protected void onSelect(int index) {
+35	
+36								KindofMisc equipped;
+37	
+38								if (index == 0) {
+39									equipped = m1;
+40								} else if (index == 1) {
+41									equipped = m2;
+42								} else if (index == 2) {
+43									equipped = m3;
+44								} else {
+45									equipped = m4;
+46								}
+47	
+48								if (equipped.doUnequip(hero, true, false)) {
+49									execute(hero, AC_EQUIP);
+50								}
+51							}
+52						});
+53	
+54				return false;
+55	
+56			} else {
+57	
+58				if (hero.belongings.misc1 == null) {
+59					hero.belongings.misc1 = this;
+60				} else if (hero.belongings.misc2 == null) {
+61					hero.belongings.misc2 = this;
+62				} else if (hero.belongings.misc3 == null) {
+63					hero.belongings.misc3 = this;
+64				} else {
+65					hero.belongings.misc4 = this;
+66				}
+67	
+68				detach(hero.belongings.backpack);
+69	
+70				activate(hero);
+71	
+72				cursedKnown = true;
+73				if (cursed) {
+74					equipCursed(hero);
+75					GLog.n(Messages.get(this, "cursed", this));
+76				}
+77	
+78				hero.spendAndNext(TIME_TO_EQUIP);
+79				return true;
+80	
+81			}
+82	
+83		}
+84	
+85		@Override
+86		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+87			if (super.doUnequip(hero, collect, single)) {
+88	
+89				if (hero.belongings.misc1 == this) {
+90					hero.belongings.misc1 = null;
+91				} else if (hero.belongings.misc2 == this) {
+92					hero.belongings.misc2 = null;
+93				} else if (hero.belongings.misc3 == this) {
+94					hero.belongings.misc3 = null;
+95				} else {
+96					hero.belongings.misc4 = null;
+97				}
+98	
+99				return true;
+100	
+101			} else {
+102	
+103				return false;
+104	
+105			}
+106		}
+107	
+108		@Override
+109		public boolean isEquipped(Hero hero) {
+110			return hero.belongings.misc1 == this || hero.belongings.misc2 == this || hero.belongings.misc3 == this || hero.belongings.misc4 == this;
+111		}
+112	
+113	}
+114	

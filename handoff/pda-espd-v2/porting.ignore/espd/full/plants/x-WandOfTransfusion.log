@@ -1,0 +1,6 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java** — 174 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+26	import com.github.epd.sprout.plants.Plant;
+36	public class WandOfTransfusion extends Wand {
+124				//30% + 3%*lvl chance to grow a random plant, or just regrow grass.
+126					Dungeon.level.plant((Plant.Seed) Generator.random(Generator.Category.SEED), cell);
+153					new Beam.HealthRay(curUser.sprite.center(), DungeonTilemap.tileCenterToWorld(beam.collisionPos)));

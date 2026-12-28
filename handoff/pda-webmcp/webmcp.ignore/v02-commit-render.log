@@ -1,0 +1,28 @@
+$ pnpm run lint:code && pnpm run logic-imports && pnpm run refs && pnpm run i18n
+$ oxlint
+
+  x typescript(strict-boolean-expressions): Unexpected nullable boolean value in conditional.
+     ,-[src/ui/webmcp/dungeon.ts:128:8]
+ 127 | function visiblePart(node: HTMLElement | null, minWidth = 1): node is HTMLElement {
+ 128 |   if (!node?.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+     :        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 129 |   if (!onScreen(node.getBoundingClientRect(), minWidth)) return false;
+     `----
+  help: Handle the nullish case explicitly.
+
+Found 0 warnings and 1 error.
+Finished in 4.7s on 4505 files with 141 rules using 28 threads.
+[ELIFECYCLE] Command failed with exit code 1.
+[ELIFECYCLE] Command failed with exit code 1.
+
+提交被拦下了：lint 没通过（oxlint、规则代码的 import 检查或引用核对）
+
+下一步：
+  上面如果是 oxlint 报错：pnpm run lint:fix 自动修掉能修的部分，改不掉的按 文件:行号 逐个处理
+  上面如果是 import 检查（logic-imports）报错：按 docs/architecture/logic-core.md 的「循环 import」和「模块顶层和静态字段」改
+  上面如果是引用核对（check-refs）报错：按 文件:行号 修引用，标题锚点用 pnpm run refs -- headings <md 文件> 生成
+  pd.ignore/ 下仓库的提交或工作区不对时，先 git -C pd.ignore/<仓库> status 看，再按 upstream.lock.json 恢复
+  索引与钉住提交对不上时，按报错里给出的 codegraph sync 命令同步索引
+  改完 git add <改过的文件>，再重新 git commit
+
+husky - pre-commit script failed (code 1)

@@ -1,0 +1,4 @@
+Callers of "doThrow" (2):
+method com.github.epd.sprout.items::Item::doThrow (java) — items/Item.java:118
+  items/Item.java:133
+  items/potions/Potion.java:177

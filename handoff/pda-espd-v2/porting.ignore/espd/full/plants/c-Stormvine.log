@@ -1,0 +1,10 @@
+
+Callers of "Stormvine" (2):
+
+class com.github.epd.sprout.plants::Stormvine (java) — app/src/main/java/com/github/epd/sprout/plants/Stormvine.java:10
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:47
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:144
+

@@ -1,0 +1,427 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java** — 425 lines, 57 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Statistics;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.scenes.InterlevelScene;
+8	import com.github.epd.sprout.scenes.PixelScene;
+9	import com.github.epd.sprout.ui.NewRedButton;
+10	import com.github.epd.sprout.ui.RenderedTextMultiline;
+11	import com.github.epd.sprout.ui.Window;
+12	import com.watabou.noosa.Game;
+13	
+14	import java.io.IOException;
+15	
+16	public class WndOtiluke2 extends Window {
+17	
+18		private static final String TXT_MESSAGE = Messages.get(WndOtiluke2.class, "msg");
+19	
+20		private static final int WIDTH = 130;
+21		private static final int BTN_HEIGHT = 20;
+22		private static final int BTN_WIDTH = 20;
+23		private static final int GAP_WIDTH = 22;
+24		private static final float GAP = 2;
+25	
+26		public WndOtiluke2() {
+27	
+28			super();
+29	
+30			RenderedTextMultiline message = PixelScene
+31					.renderMultiline(TXT_MESSAGE, 6);
+32			message.maxWidth(WIDTH);
+33			message.setPos(0, 0);
+34			add(message);
+35	
+36			NewRedButton btn1 = new NewRedButton("1") {
+37				@Override
+38				protected void onClick() {
+39					try {
+40						Dungeon.saveAll();
+41					} catch (IOException e) {
+42					}
+43					Dungeon.depth = 2;
+44					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+45					Game.switchScene(InterlevelScene.class);
+46				}
+47			};
+48			btn1.setRect(0, message.top() + message.height() + GAP, BTN_WIDTH, BTN_HEIGHT);
+49			if (Statistics.deepestFloor > 1)
+50				add(btn1);
+51	
+52			NewRedButton btn2 = new NewRedButton("2") {
+53				@Override
+54				protected void onClick() {
+55					try {
+56						Dungeon.saveAll();
+57					} catch (IOException e) {
+58					}
+59					Dungeon.depth = 3;
+60					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+61					Game.switchScene(InterlevelScene.class);
+62				}
+63			};
+64			btn2.setRect(GAP_WIDTH, message.top() + message.height() + GAP, BTN_WIDTH, BTN_HEIGHT);
+65			if (Statistics.deepestFloor > 2)
+66				add(btn2);
+67	
+68			NewRedButton btn3 = new NewRedButton("3") {
+69				@Override
+70				protected void onClick() {
+71					try {
+72						Dungeon.saveAll();
+73					} catch (IOException e) {
+74					}
+75					Dungeon.depth = 4;
+76					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+77					Game.switchScene(InterlevelScene.class);
+78				}
+79			};
+80			btn3.setRect(GAP_WIDTH * 2, message.top() + message.height() + GAP, BTN_WIDTH, BTN_HEIGHT);
+81			if (Statistics.deepestFloor > 3)
+82				add(btn3);
+83	
+84			NewRedButton btn4 = new NewRedButton("4") {
+85				@Override
+86				protected void onClick() {
+87					try {
+88						Dungeon.saveAll();
+89					} catch (IOException e) {
+90					}
+91					Dungeon.depth = 5;
+92					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+93					Game.switchScene(InterlevelScene.class);
+94				}
+95			};
+96			btn4.setRect(GAP_WIDTH * 3, message.top() + message.height() + GAP, BTN_WIDTH, BTN_HEIGHT);
+97			if (Statistics.deepestFloor > 4)
+98				add(btn4);
+99	
+100			NewRedButton btn5 = new NewRedButton("5") {
+101				@Override
+102				protected void onClick() {
+103					try {
+104						Dungeon.saveAll();
+105					} catch (IOException e) {
+106					}
+107					Dungeon.depth = 6;
+108					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+109					Game.switchScene(InterlevelScene.class);
+110				}
+111			};
+112			btn5.setRect(GAP_WIDTH * 4, message.top() + message.height() + GAP, BTN_WIDTH, BTN_HEIGHT);
+113			if (Statistics.deepestFloor > 5)
+114				add(btn5);
+115	
+116			NewRedButton btn6 = new NewRedButton("6") {
+117				@Override
+118				protected void onClick() {
+119					try {
+120						Dungeon.saveAll();
+121					} catch (IOException e) {
+122					}
+123					Dungeon.depth = 7;
+124					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+125					Game.switchScene(InterlevelScene.class);
+126				}
+127			};
+128			btn6.setRect(GAP_WIDTH * 5, message.top() + message.height() + GAP, BTN_WIDTH, BTN_HEIGHT);
+129			if (Statistics.deepestFloor > 6)
+130				add(btn6);
+131	
+132			NewRedButton btn7 = new NewRedButton("7") {
+133				@Override
+134				protected void onClick() {
+135					try {
+136						Dungeon.saveAll();
+137					} catch (IOException e) {
+138					}
+139					Dungeon.depth = 8;
+140					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+141					Game.switchScene(InterlevelScene.class);
+142				}
+143			};
+144			btn7.setRect(0, btn1.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+145			if (Statistics.deepestFloor > 7)
+146				add(btn7);
+147	
+148			NewRedButton btn8 = new NewRedButton("8") {
+149				@Override
+150				protected void onClick() {
+151					try {
+152						Dungeon.saveAll();
+153					} catch (IOException e) {
+154					}
+155					Dungeon.depth = 9;
+156					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+157					Game.switchScene(InterlevelScene.class);
+158				}
+159			};
+160			btn8.setRect(GAP_WIDTH, btn1.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+161			if (Statistics.deepestFloor > 8)
+162				add(btn8);
+163	
+164			NewRedButton btn9 = new NewRedButton("9") {
+165				@Override
+166				protected void onClick() {
+167					try {
+168						Dungeon.saveAll();
+169					} catch (IOException e) {
+170					}
+171					Dungeon.depth = 10;
+172					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+173					Game.switchScene(InterlevelScene.class);
+174				}
+175			};
+176			btn9.setRect(GAP_WIDTH * 2, btn1.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+177			if (Statistics.deepestFloor > 9)
+178				add(btn9);
+179	
+180			NewRedButton btn10 = new NewRedButton("10") {
+181				@Override
+182				protected void onClick() {
+183					try {
+184						Dungeon.saveAll();
+185					} catch (IOException e) {
+186					}
+187					Dungeon.depth = 11;
+188					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+189					Game.switchScene(InterlevelScene.class);
+190				}
+191			};
+192			btn10.setRect(GAP_WIDTH * 3, btn1.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+193			if (Statistics.deepestFloor > 10)
+194				add(btn10);
+195	
+196			NewRedButton btn11 = new NewRedButton("11") {
+197				@Override
+198				protected void onClick() {
+199					try {
+200						Dungeon.saveAll();
+201					} catch (IOException e) {
+202					}
+203					Dungeon.depth = 12;
+204					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+205					Game.switchScene(InterlevelScene.class);
+206				}
+207			};
+208			btn11.setRect(GAP_WIDTH * 4, btn1.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+209			if (Statistics.deepestFloor > 11)
+210				add(btn11);
+211	
+212			NewRedButton btn12 = new NewRedButton("12") {
+213				@Override
+214				protected void onClick() {
+215					try {
+216						Dungeon.saveAll();
+217					} catch (IOException e) {
+218					}
+219					Dungeon.depth = 13;
+220					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+221					Game.switchScene(InterlevelScene.class);
+222				}
+223			};
+224			btn12.setRect(GAP_WIDTH * 5, btn1.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+225			if (Statistics.deepestFloor > 12)
+226				add(btn12);
+227	
+228			NewRedButton btn13 = new NewRedButton("13") {
+229				@Override
+230				protected void onClick() {
+231					try {
+232						Dungeon.saveAll();
+233					} catch (IOException e) {
+234					}
+235					Dungeon.depth = 14;
+236					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+237					Game.switchScene(InterlevelScene.class);
+238				}
+239			};
+240			btn13.setRect(0, btn12.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+241			if (Statistics.deepestFloor > 13)
+242				add(btn13);
+243	
+244			NewRedButton btn14 = new NewRedButton("14") {
+245				@Override
+246				protected void onClick() {
+247					try {
+248						Dungeon.saveAll();
+249					} catch (IOException e) {
+250					}
+251					Dungeon.depth = 15;
+252					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+253					Game.switchScene(InterlevelScene.class);
+254				}
+255			};
+256			btn14.setRect(GAP_WIDTH, btn12.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+257			if (Statistics.deepestFloor > 14)
+258				add(btn14);
+259	
+260			NewRedButton btn15 = new NewRedButton("15") {
+261				@Override
+262				protected void onClick() {
+263					try {
+264						Dungeon.saveAll();
+265					} catch (IOException e) {
+266					}
+267					Dungeon.depth = 16;
+268					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+269					Game.switchScene(InterlevelScene.class);
+270				}
+271			};
+272			btn15.setRect(GAP_WIDTH * 2, btn12.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+273			if (Statistics.deepestFloor > 15)
+274				add(btn15);
+275	
+276			NewRedButton btn16 = new NewRedButton("16") {
+277				@Override
+278				protected void onClick() {
+279					try {
+280						Dungeon.saveAll();
+281					} catch (IOException e) {
+282					}
+283					Dungeon.depth = 17;
+284					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+285					Game.switchScene(InterlevelScene.class);
+286				}
+287			};
+288			btn16.setRect(GAP_WIDTH * 3, btn12.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+289			if (Statistics.deepestFloor > 16)
+290				add(btn16);
+291	
+292			NewRedButton btn17 = new NewRedButton("17") {
+293				@Override
+294				protected void onClick() {
+295					try {
+296						Dungeon.saveAll();
+297					} catch (IOException e) {
+298					}
+299					Dungeon.depth = 18;
+300					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+301					Game.switchScene(InterlevelScene.class);
+302				}
+303			};
+304			btn17.setRect(GAP_WIDTH * 4, btn12.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+305			if (Statistics.deepestFloor > 17)
+306				add(btn17);
+307	
+308			NewRedButton btn18 = new NewRedButton("18") {
+309				@Override
+310				protected void onClick() {
+311					try {
+312						Dungeon.saveAll();
+313					} catch (IOException e) {
+314					}
+315					Dungeon.depth = 19;
+316					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+317					Game.switchScene(InterlevelScene.class);
+318				}
+319			};
+320			btn18.setRect(GAP_WIDTH * 5, btn12.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+321			if (Statistics.deepestFloor > 18)
+322				add(btn18);
+323	
+324			NewRedButton btn19 = new NewRedButton("19") {
+325				@Override
+326				protected void onClick() {
+327					try {
+328						Dungeon.saveAll();
+329					} catch (IOException e) {
+330					}
+331					Dungeon.depth = 20;
+332					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+333					Game.switchScene(InterlevelScene.class);
+334				}
+335			};
+336			btn19.setRect(0, btn18.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+337			if (Statistics.deepestFloor > 19)
+338				add(btn19);
+339	
+340			NewRedButton btn20 = new NewRedButton("20") {
+341				@Override
+342				protected void onClick() {
+343					try {
+344						Dungeon.saveAll();
+345					} catch (IOException e) {
+346					}
+347					Dungeon.depth = 21;
+348					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+349					Game.switchScene(InterlevelScene.class);
+350				}
+351			};
+352			btn20.setRect(GAP_WIDTH, btn18.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+353			if (Statistics.deepestFloor > 20)
+354				add(btn20);
+355	
+356			NewRedButton btn21 = new NewRedButton("21") {
+357				@Override
+358				protected void onClick() {
+359					try {
+360						Dungeon.saveAll();
+361					} catch (IOException e) {
+362					}
+363					Dungeon.depth = 22;
+364					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+365					Game.switchScene(InterlevelScene.class);
+366				}
+367			};
+368			btn21.setRect(GAP_WIDTH * 2, btn18.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+369			if (Statistics.deepestFloor > 21)
+370				add(btn21);
+371	
+372			NewRedButton btn22 = new NewRedButton("22") {
+373				@Override
+374				protected void onClick() {
+375					try {
+376						Dungeon.saveAll();
+377					} catch (IOException e) {
+378					}
+379					Dungeon.depth = 23;
+380					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+381					Game.switchScene(InterlevelScene.class);
+382				}
+383			};
+384			btn22.setRect(GAP_WIDTH * 3, btn18.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+385			if (Statistics.deepestFloor > 22)
+386				add(btn22);
+387	
+388			NewRedButton btn23 = new NewRedButton("23") {
+389				@Override
+390				protected void onClick() {
+391					try {
+392						Dungeon.saveAll();
+393					} catch (IOException e) {
+394					}
+395					Dungeon.depth = 24;
+396					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+397					Game.switchScene(InterlevelScene.class);
+398				}
+399			};
+400			btn23.setRect(GAP_WIDTH * 4, btn18.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+401			if (Statistics.deepestFloor > 23)
+402				add(btn23);
+403	
+404			NewRedButton btn24 = new NewRedButton("24") {
+405				@Override
+406				protected void onClick() {
+407					try {
+408						Dungeon.saveAll();
+409					} catch (IOException e) {
+410					}
+411					Dungeon.depth = 25;
+412					InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
+413					Game.switchScene(InterlevelScene.class);
+414				}
+415			};
+416			btn24.setRect(GAP_WIDTH * 5, btn18.bottom() + GAP, BTN_WIDTH, BTN_HEIGHT);
+417			if (Statistics.deepestFloor > 23)
+418				add(btn24);
+419	
+420			resize(WIDTH, (int) btn24.bottom());
+421	
+422		}
+423	
+424	}
+425	

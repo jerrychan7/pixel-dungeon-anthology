@@ -1,0 +1,155 @@
+
+Callers of "RenderedText" — 2 distinct definitions (narrow with --file):
+
+class com.watabou.noosa::RenderedText (java) — app/src/main/java/com/watabou/noosa/RenderedText.java:18 (46):
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:14
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:21
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:15
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:48
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:19
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:16
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:28
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:18
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:10
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:23
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:10
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:21
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:20
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:16
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:13
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:52
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:14
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:5
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:10
+
+method      build [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:89, 94, 96, 98
+
+method      renderText [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:233, 234
+
+field       label [references]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:216
+
+field       name [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:302
+
+field       name [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:432
+
+field       title [references]
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:19
+
+field       text [references]
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:16
+
+field       btLabel [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:174
+
+field       name [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:266
+
+field       txt [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:386
+
+field       label [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:139
+
+field       minTxt [references]
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:20
+
+field       maxTxt [references]
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:21
+
+field       name [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:35
+
+field       secondary [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:248
+
+field       feature [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:66
+
+field       words [references]
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:19
+
+field       txtTitle [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:36
+
+field       text [references]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:16
+
+field       message [references]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:83
+
+field       txtTitle [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:29
+
+method      renderText [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:229
+
+
+method com.watabou.noosa::RenderedText::RenderedText (java) — app/src/main/java/com/watabou/noosa/RenderedText.java:69 (3):
+
+field       activeTexts [references]
+  app/src/main/java/com/watabou/noosa/RenderedText.java:232
+
+method      measure [references]
+  app/src/main/java/com/watabou/noosa/RenderedText.java:107
+
+method      render [references]
+  app/src/main/java/com/watabou/noosa/RenderedText.java:136
+

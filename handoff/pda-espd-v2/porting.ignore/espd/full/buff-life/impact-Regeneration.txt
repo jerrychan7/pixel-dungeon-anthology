@@ -1,0 +1,15 @@
+
+Impact of changing "Regeneration" — 5 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Regeneration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java:8
+app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java
+  class       Regeneration:8
+  constant    REGENERATION_DELAY:10
+  method      act:12
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+  method      act:39
+
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+  namespace   com.github.epd.sprout.actors.hero:2
+

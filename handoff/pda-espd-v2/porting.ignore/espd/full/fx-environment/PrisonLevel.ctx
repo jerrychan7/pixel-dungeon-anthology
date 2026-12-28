@@ -1,0 +1,11 @@
+
+  148	
+  149				pour(FlameParticle.FACTORY, 0.15f);
+  150	
+> 151				add(new Halo(16, 0xFFFFCC, 0.2f).point(p.x, p.y));
+  152			}
+  153	
+  154			@Override
+  155			public void update() {
+  156				if (visible = Dungeon.visible[pos]) {
+

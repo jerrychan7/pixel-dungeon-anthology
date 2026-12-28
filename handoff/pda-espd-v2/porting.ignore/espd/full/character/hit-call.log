@@ -1,0 +1,94 @@
+
+Callers of "hit" (30):
+
+method com.github.epd.sprout.actors::Char::hit (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:210
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:148
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:118
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:82
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:135
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:92
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:83
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:98
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:135
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:93
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:137
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:142
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:143
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:389
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:112
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:133
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:139
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:619
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:129
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:150
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:92
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:136
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:83
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:142
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:121
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:103
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:81
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:113
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:136
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:82
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:89
+

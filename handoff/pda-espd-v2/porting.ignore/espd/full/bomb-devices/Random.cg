@@ -1,0 +1,110 @@
+2	package com.watabou.utils;
+9	public class Random {
+11		private static java.util.Random rand = new java.util.Random();
+13		public static float Float(float min, float max) {
+14			return (float) (min + Math.random() * (max - min));
+15		}
+17		public static float Float(float max) {
+18			return (float) (Math.random() * max);
+19		}
+21		public static float Float() {
+22			return (float) Math.random();
+23		}
+25		public static int Int(int max) {
+26			return max > 0 ? (int) (Math.random() * max) : 0;
+27		}
+29		public static int Int(int min, int max) {
+30			return min + (int) (Math.random() * (max - min));
+31		}
+33		public static int IntRange(int min, int max) {
+34			return min + (int) (Math.random() * (max - min + 1));
+35		}
+37		public static int NormalIntRange(int min, int max) {
+38			return min + (int) ((Math.random() + Math.random()) * (max - min + 1) / 2f);
+39		}
+41		public static int chances(float[] chances) {
+43			int length = chances.length;
+45			float sum = chances[0];
+46			for (int i = 1; i < length; i++) {
+47				sum += chances[i];
+48			}
+50			float value = Float(sum);
+51			sum = 0;
+52			for (int i = 0; i < length; i++) {
+53				sum += chances[i];
+54				if (value < sum) {
+55					return i;
+56				}
+57			}
+59			return -1;
+60		}
+62		@SuppressWarnings("unchecked")
+63		public static <K> K chances(HashMap<K, Float> chances) {
+65			int size = chances.size();
+67			Object[] values = chances.keySet().toArray();
+68			float[] probs = new float[size];
+69			float sum = 0;
+70			for (int i = 0; i < size; i++) {
+71				probs[i] = chances.get(values[i]);
+72				sum += probs[i];
+73			}
+75			if (sum <= 0) {
+76				return null;
+77			}
+79			float value = Float(sum);
+81			sum = probs[0];
+82			for (int i = 0; i < size; i++) {
+83				if (value < sum) {
+84					return (K) values[i];
+85				}
+86				sum += probs[i + 1];
+87			}
+89			return null;
+90		}
+92		public static int index(Collection<?> collection) {
+93			return (int) (Math.random() * collection.size());
+94		}
+96		@SafeVarargs
+97		public static <T> T oneOf(T... array) {
+98			return array[(int) (Math.random() * array.length)];
+99		}
+101		public static <T> T element(T[] array) {
+102			return element(array, array.length);
+103		}
+105		public static <T> T element(T[] array, int max) {
+106			return array[(int) (Math.random() * max)];
+107		}
+109		@SuppressWarnings("unchecked")
+110		public static <T> T element(Collection<? extends T> collection) {
+111			int size = collection.size();
+112			return size > 0 ?
+113					(T) collection.toArray()[Int(size)] :
+114					null;
+115		}
+117		public static<T> void shuffle( List<?extends T> list){
+118			Collections.shuffle(list, rand);
+119		}
+121		public static <T> void shuffle(T[] array) {
+122			for (int i = 0; i < array.length - 1; i++) {
+123				int j = Int(i, array.length);
+124				if (j != i) {
+125					T t = array[i];
+126					array[i] = array[j];
+127					array[j] = t;
+128				}
+129			}
+130		}
+132		public static <U, V> void shuffle(U[] u, V[] v) {
+133			for (int i = 0; i < u.length - 1; i++) {
+134				int j = Int(i, u.length);
+135				if (j != i) {
+136					U ut = u[i];
+137					u[i] = u[j];
+138					u[j] = ut;
+140					V vt = v[i];
+141					v[i] = v[j];
+142					v[j] = vt;
+143				}
+144			}
+145		}
+146	}

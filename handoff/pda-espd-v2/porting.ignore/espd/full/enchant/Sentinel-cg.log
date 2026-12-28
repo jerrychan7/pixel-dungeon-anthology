@@ -1,0 +1,167 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java** — 165 lines, 23 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Journal;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Poison;
+9	import com.github.epd.sprout.items.Generator;
+10	import com.github.epd.sprout.items.teleporter.HallsKey;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.weapon.Weapon;
+13	import com.github.epd.sprout.items.weapon.Weapon.Enchantment;
+14	import com.github.epd.sprout.items.weapon.enchantments.Death;
+15	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+16	import com.github.epd.sprout.items.weapon.melee.MeleeWeapon;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.sprites.SentinelSprite;
+19	import com.watabou.utils.Bundle;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.HashSet;
+23	
+24	public class Sentinel extends Mob {
+25	
+26	
+27		{
+28			name = Messages.get(this, "name");
+29			spriteClass = SentinelSprite.class;
+30	
+31			EXP = 18;
+32			state = PASSIVE;
+33		}
+34	
+35		private Weapon weapon;
+36	
+37		public Sentinel() {
+38			super();
+39	
+40			do {
+41				weapon = (Weapon) Generator.random(Generator.Category.WEAPON);
+42			} while (!(weapon instanceof MeleeWeapon) || weapon.level < 0);
+43	
+44			weapon.identify();
+45			weapon.enchant(Enchantment.random());
+46			weapon.upgrade();
+47			weapon.upgrade();
+48			weapon.upgrade();
+49	
+50			HP = HT = 15 + Dungeon.depth * 8;
+51			defenseSkill = 4 + Dungeon.depth * 2;
+52		}
+53	
+54		private static final String WEAPON = "weapon";
+55	
+56		@Override
+57		public void storeInBundle(Bundle bundle) {
+58			super.storeInBundle(bundle);
+59			bundle.put(WEAPON, weapon);
+60		}
+61	
+62		@Override
+63		public void restoreFromBundle(Bundle bundle) {
+64			super.restoreFromBundle(bundle);
+65			weapon = (Weapon) bundle.get(WEAPON);
+66		}
+67	
+68		@Override
+69		protected boolean act() {
+70			if (Dungeon.visible[pos]) {
+71				Journal.add(Journal.Feature.STATUE);
+72			}
+73			return super.act();
+74		}
+75	
+76		@Override
+77		public int damageRoll() {
+78			return Random.NormalIntRange(weapon.MIN, weapon.MAX);
+79		}
+80	
+81		@Override
+82		public int attackSkill(Char target) {
+83			return (int) ((9 + Dungeon.depth) * weapon.ACU);
+84		}
+85	
+86		@Override
+87		protected float attackDelay() {
+88			return weapon.DLY;
+89		}
+90	
+91		@Override
+92		public int dr() {
+93			return Dungeon.depth;
+94		}
+95	
+96		@Override
+97		public void damage(int dmg, Object src) {
+98	
+99			if (state == PASSIVE) {
+100				state = HUNTING;
+101			}
+102	
+103			super.damage(dmg, src);
+104		}
+105	
+106		@Override
+107		public int attackProc(Char enemy, int damage) {
+108			weapon.proc(this, enemy, damage);
+109			return damage;
+110		}
+111	
+112		@Override
+113		public void beckon(int cell) {
+114			// Do nothing
+115		}
+116	
+117		@Override
+118		public void die(Object cause) {
+119			Item.autocollect(weapon, pos);
+120			if (Dungeon.depth == 24) {
+121				Item.autocollect(new HallsKey(), pos);
+122				explodeDew(pos);
+123			}
+124			super.die(cause);
+125		}
+126	
+127		@Override
+128		public void destroy() {
+129			Journal.remove(Journal.Feature.STATUE);
+130			super.destroy();
+131		}
+132	
+133	
+134		@Override
+135		public boolean reset() {
+136			state = PASSIVE;
+137			return true;
+138		}
+139	
+140		@Override
+141		public String description() {
+142			return Messages.get(this, "desc", weapon.name());
+143		}
+144	
+145		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+146		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+147	
+148		static {
+149			RESISTANCES.add(ToxicGas.class);
+150			RESISTANCES.add(Poison.class);
+151			RESISTANCES.add(Death.class);
+152			IMMUNITIES.add(Leech.class);
+153		}
+154	
+155		@Override
+156		public HashSet<Class<?>> resistances() {
+157			return RESISTANCES;
+158		}
+159	
+160		@Override
+161		public HashSet<Class<?>> immunities() {
+162			return IMMUNITIES;
+163		}
+164	}
+165	

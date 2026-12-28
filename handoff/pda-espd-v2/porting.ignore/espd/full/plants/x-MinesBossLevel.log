@@ -1,0 +1,10 @@
+**app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java** — 325 lines, 16 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+35	import com.github.epd.sprout.plants.Plant;
+41	public class MinesBossLevel extends Level {
+111					WellWater.affectCell(cell);
+137			Plant plant = plants.get(cell);
+138			if (plant != null) {
+139				plant.activate(ch);
+231			Plant plant = plants.get(cell);
+232			if (plant != null) {
+233				plant.activate(mob);

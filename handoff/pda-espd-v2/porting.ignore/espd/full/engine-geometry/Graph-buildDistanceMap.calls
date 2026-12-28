@@ -1,0 +1,43 @@
+{
+  "symbol": "buildDistanceMap",
+  "targets": [
+    {
+      "name": "buildDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 17,
+      "id": "method:a489979315bd6928196dd7e91afede07",
+      "qualifiedName": "com.watabou.utils::Graph::buildDistanceMap",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Graph.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "buildDistanceMap",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+        "startLine": 17,
+        "id": "method:a489979315bd6928196dd7e91afede07",
+        "qualifiedName": "com.watabou.utils::Graph::buildDistanceMap",
+        "language": "java"
+      },
+      "roots": [
+        "method:a489979315bd6928196dd7e91afede07"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

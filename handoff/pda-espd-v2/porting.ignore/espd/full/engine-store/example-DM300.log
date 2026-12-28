@@ -1,0 +1,268 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java** — 266 lines, 22 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.blobs.Blob;
+10	import com.github.epd.sprout.actors.blobs.ToxicGas;
+11	import com.github.epd.sprout.actors.buffs.Buff;
+12	import com.github.epd.sprout.actors.buffs.Paralysis;
+13	import com.github.epd.sprout.actors.buffs.Terror;
+14	import com.github.epd.sprout.effects.CellEmitter;
+15	import com.github.epd.sprout.effects.Speck;
+16	import com.github.epd.sprout.effects.particles.ElmoParticle;
+17	import com.github.epd.sprout.effects.particles.SparkParticle;
+18	import com.github.epd.sprout.items.Item;
+19	import com.github.epd.sprout.items.artifacts.CapeOfThorns;
+20	import com.github.epd.sprout.items.artifacts.LloydsBeacon;
+21	import com.github.epd.sprout.items.keys.SkeletonKey;
+22	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+23	import com.github.epd.sprout.items.teleporter.Sokoban3;
+24	import com.github.epd.sprout.items.weapon.enchantments.Death;
+25	import com.github.epd.sprout.levels.Level;
+26	import com.github.epd.sprout.levels.Terrain;
+27	import com.github.epd.sprout.levels.traps.LightningTrap;
+28	import com.github.epd.sprout.mechanics.Ballistica;
+29	import com.github.epd.sprout.messages.Messages;
+30	import com.github.epd.sprout.scenes.GameScene;
+31	import com.github.epd.sprout.sprites.CharSprite;
+32	import com.github.epd.sprout.sprites.DM300Sprite;
+33	import com.github.epd.sprout.ui.BossHealthBar;
+34	import com.github.epd.sprout.utils.GLog;
+35	import com.github.epd.sprout.utils.Utils;
+36	import com.watabou.noosa.Camera;
+37	import com.watabou.noosa.audio.Sample;
+38	import com.watabou.utils.Bundle;
+39	import com.watabou.utils.Callback;
+40	import com.watabou.utils.Random;
+41	
+42	import java.util.HashSet;
+43	
+44	public class DM300 extends Mob implements Callback {
+45	
+46		private static final float TIME_TO_ZAP = 2f;
+47	
+48		private static final String TXT_LIGHTNING_KILLED = Messages.get(DM300.class, "kill");
+49	
+50		{
+51			name = Messages.get(this, "name");
+52			spriteClass = DM300Sprite.class;
+53	
+54			HP = HT = 500;
+55			EXP = 30;
+56			defenseSkill = 40;
+57	
+58			loot = new CapeOfThorns().identify();
+59			lootChance = 0.333f;
+60	
+61			properties.add(Property.BOSS);
+62		}
+63	
+64		private int bossAlive = 0;
+65		private int towerAlive = 1;
+66	
+67		@Override
+68		public int damageRoll() {
+69	
+70			return Random.NormalIntRange(18, 24) * towerAlive;
+71		}
+72	
+73		@Override
+74		public int attackSkill(Char target) {
+75			return 28;
+76		}
+77	
+78		@Override
+79		public int dr() {
+80			return 10 + (4 * towerAlive);
+81		}
+82	
+83		@Override
+84		public boolean act() {
+85			towerAlive = 1;
+86			for (Mob mob : Dungeon.level.mobs) {
+87	
+88				if (mob instanceof Tower) {
+89					towerAlive++;
+90				}
+91			}
+92	
+93			GameScene.add(Blob.seed(pos, 30, ToxicGas.class));
+94	
+95			return super.act();
+96		}
+97	
+98		@Override
+99		protected boolean canAttack(Char enemy) {
+100			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+101		}
+102	
+103	
+104		@Override
+105		protected boolean doAttack(Char enemy) {
+106	
+107			if (Dungeon.level.distance(pos, enemy.pos) <= 1) {
+108	
+109				return super.doAttack(enemy);
+110	
+111			} else {
+112	
+113				boolean visible = Level.fieldOfView[pos]
+114						|| Level.fieldOfView[enemy.pos];
+115				if (visible) {
+116					sprite.zap(enemy.pos);
+117				}
+118	
+119				spend(TIME_TO_ZAP);
+120	
+121				if (hit(this, enemy, true)) {
+122					int dmg = Random.Int(10, 22);
+123					if (Level.water[enemy.pos] && !enemy.flying) {
+124						dmg *= 1.5f;
+125					}
+126					enemy.damage(dmg, LightningTrap.LIGHTNING);
+127	
+128					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+129					enemy.sprite.flash();
+130	
+131					if (enemy == Dungeon.hero) {
+132	
+133						Camera.main.shake(2, 0.3f);
+134	
+135						if (!enemy.isAlive()) {
+136							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+137									Utils.indefinite(name)));
+138							GLog.n(TXT_LIGHTNING_KILLED, name);
+139						}
+140					}
+141				} else {
+142					enemy.sprite
+143							.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+144				}
+145	
+146				return !visible;
+147			}
+148		}
+149	
+150	
+151		@Override
+152		public void move(int step) {
+153			super.move(step);
+154	
+155			if (Dungeon.level.map[step] == Terrain.INACTIVE_TRAP && HP < HT) {
+156	
+157				HP += Random.Int(1, HT - HP);
+158				sprite.emitter().burst(ElmoParticle.FACTORY, 5);
+159	
+160				if (Dungeon.visible[step] && Dungeon.hero.isAlive()) {
+161					GLog.n(Messages.get(DM300.class, "heal"));
+162				}
+163			}
+164	
+165			int[] cells = {step - 1, step + 1, step - Dungeon.level.getWidth(),
+166					step + Dungeon.level.getWidth(), step - 1 - Dungeon.level.getWidth(),
+167					step - 1 + Dungeon.level.getWidth(), step + 1 - Dungeon.level.getWidth(),
+168					step + 1 + Dungeon.level.getWidth()};
+169			int cell = cells[Random.Int(cells.length)];
+170	
+171			if (Dungeon.visible[cell]) {
+172				CellEmitter.get(cell).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+173				Camera.main.shake(3, 0.7f);
+174				Sample.INSTANCE.play(Assets.SND_ROCKS);
+175	
+176				if (Level.water[cell]) {
+177					GameScene.ripple(cell);
+178				} else if (Dungeon.level.map[cell] == Terrain.EMPTY) {
+179					Level.set(cell, Terrain.EMPTY_DECO);
+180					GameScene.updateMap(cell);
+181				}
+182			}
+183	
+184			Char ch = Actor.findChar(cell);
+185			if (ch != null && ch != this) {
+186				Buff.prolong(ch, Paralysis.class, 2);
+187			}
+188		}
+189	
+190		@Override
+191		public void die(Object cause) {
+192	
+193			super.die(cause);
+194	
+195			for (Mob mob : Dungeon.level.mobs) {
+196	
+197				if (mob instanceof Tower) {
+198					bossAlive++;
+199				}
+200			}
+201	
+202			if (bossAlive == 0) {
+203				GameScene.bossSlain();
+204				Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+205			}
+206	
+207			LloydsBeacon beacon = Dungeon.hero.belongings.getItem(LloydsBeacon.class);
+208			if (beacon != null) {
+209				beacon.upgrade();
+210				GLog.p(Messages.get(LloydsBeacon.class, "stronger"));
+211			}
+212	
+213			Item.autocollect(new Sokoban3(), pos);
+214	
+215			yell(Messages.get(DM300.class, "die"));
+216		}
+217	
+218		@Override
+219		public void notice() {
+220			super.notice();
+221			BossHealthBar.assignBoss(this);
+222			yell(Messages.get(DM300.class, "notice"));
+223		}
+224	
+225		@Override
+226		public void call() {
+227			next();
+228		}
+229	
+230		@Override
+231		public String description() {
+232			return Messages.get(this, "desc");
+233		}
+234	
+235	
+236		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+237	
+238		static {
+239			RESISTANCES.add(Death.class);
+240			RESISTANCES.add(ScrollOfPsionicBlast.class);
+241		}
+242	
+243		@Override
+244		public HashSet<Class<?>> resistances() {
+245			return RESISTANCES;
+246		}
+247	
+248		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+249	
+250		static {
+251			IMMUNITIES.add(ToxicGas.class);
+252			IMMUNITIES.add(Terror.class);
+253		}
+254	
+255		@Override
+256		public HashSet<Class<?>> immunities() {
+257			return IMMUNITIES;
+258		}
+259	
+260		@Override
+261		public void restoreFromBundle(Bundle bundle) {
+262			super.restoreFromBundle(bundle);
+263			BossHealthBar.assignBoss(this);
+264		}
+265	}
+266	

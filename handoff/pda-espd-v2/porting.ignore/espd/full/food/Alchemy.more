@@ -1,0 +1,71 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java** — 69 lines, 8 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, +4 more
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Journal;
+6	import com.github.epd.sprout.effects.BlobEmitter;
+7	import com.github.epd.sprout.effects.Speck;
+8	import com.github.epd.sprout.items.Heap;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.watabou.utils.Bundle;
+12	
+13	public class Alchemy extends Blob {
+14	
+15		protected int pos;
+16	
+17		@Override
+18		public void restoreFromBundle(Bundle bundle) {
+19			super.restoreFromBundle(bundle);
+20	
+21			if (volume > 0)
+22				for (int i = 0; i < cur.length; i++) {
+23					if (cur[i] > 0) {
+24						pos = i;
+25						break;
+26					}
+27				}
+28		}
+29	
+30		@Override
+31		protected void evolve() {
+32			volume = off[pos] = cur[pos];
+33			area.union(pos % Dungeon.level.getWidth(), pos / Dungeon.level.getWidth());
+34	
+35			if (Dungeon.visible[pos]) {
+36				Journal.add(Journal.Feature.ALCHEMY);
+37			}
+38		}
+39	
+40		@Override
+41		public void seed( Level level, int cell, int amount ) {
+42			super.seed(level, cell, amount);
+43	
+44			cur[pos] = 0;
+45			pos = cell;
+46			volume = cur[pos] = amount;
+47	
+48			area.setEmpty();
+49			area.union(cell%level.getWidth(), cell/level.getWidth());
+50		}
+51	
+52		public static void transmute(int cell) {
+53			Heap heap = Dungeon.level.heaps.get(cell);
+54			if (heap != null) {
+55	
+56				Item result = heap.transmute();
+57				if (result != null) {
+58					Dungeon.level.drop(result, cell).sprite.drop(cell);
+59				}
+60			}
+61		}
+62	
+63		@Override
+64		public void use(BlobEmitter emitter) {
+65			super.use(emitter);
+66			emitter.start(Speck.factory(Speck.BUBBLE), 0.4f, 0);
+67		}
+68	}
+69	

@@ -1,0 +1,13 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/misc/work.md sha256=2c7ab514683093006c076ec6b7ea8582e20ed03dd241ffd16420eec5a9095dae
+porting.ignore/espd/full/misc/targets.txt sha256=26e025a08db04d30295eda56e32ab478e67b2d36424a18b88d01d0c1a7345345
+
+检查了 1 份文档、0 份源码，共 136 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/misc/AutoPotion.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+MiscBuff:L134-L155 level:L136-L136 MiscBuff:L138-L140
+FAIL app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java show=18 coverage=18 一致=true 已指到=15 排除=0 未引用文件=0 未指到=3
+PASS app/src/main/java/com/github/epd/sprout/items/misc/Rice.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/misc/Spectacles.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/misc/Towel.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+FAIL check=0 targets=6

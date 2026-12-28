@@ -1,0 +1,64 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java** — 62 lines, 5 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	
+2	package com.github.epd.sprout.levels.rooms.standard;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.mobs.npcs.Blacksmith;
+6	import com.github.epd.sprout.actors.mobs.npcs.Blacksmith2;
+7	import com.github.epd.sprout.items.Generator;
+8	import com.github.epd.sprout.levels.Level;
+9	import com.github.epd.sprout.levels.Terrain;
+10	import com.github.epd.sprout.levels.painters.Painter;
+11	import com.watabou.utils.Random;
+12	
+13	public class BlacksmithRoom extends StandardRoom {
+14	
+15		@Override
+16		public int minWidth() {
+17			return Math.max(super.minWidth(), 6);
+18		}
+19	
+20		@Override
+21		public int minHeight() {
+22			return Math.max(super.minHeight(), 6);
+23		}
+24	
+25		public void paint(Level level) {
+26	
+27			Painter.fill(level, this, Terrain.WALL);
+28			Painter.fill(level, this, 1, Terrain.FIRE_TRAP);
+29			Painter.fill(level, this, 2, Terrain.EMPTY_SP);
+30	
+31	
+32			for (int i = 0; i < 2; i++) {
+33				int pos;
+34				do {
+35					pos = level.pointToCell(random());
+36				} while (level.map[pos] != Terrain.EMPTY_SP);
+37				level.drop(Generator.random(Random.oneOf(Generator.Category.ARMOR,
+38						Generator.Category.WEAPON)), pos);
+39			}
+40	
+41	
+42			for (Door door : connected.values()) {
+43				door.set(Door.Type.UNLOCKED);
+44				Painter.drawInside(level, this, door, 1, Terrain.EMPTY);
+45			}
+46	
+47			Blacksmith npc = new Blacksmith();
+48			do {
+49				npc.pos = level.pointToCell(random(2));
+50			} while (level.heaps.get(npc.pos) != null);
+51			level.mobs.add(npc);
+52	
+53	
+54			Blacksmith2 npc2 = new Blacksmith2();
+55			do {
+56				npc2.pos = level.pointToCell(random(2));
+57			} while (level.heaps.get(npc2.pos) != null || Actor.findChar(npc2.pos) != null || npc2.pos == npc.pos);
+58			level.mobs.add(npc2);
+59	
+60		}
+61	}
+62	

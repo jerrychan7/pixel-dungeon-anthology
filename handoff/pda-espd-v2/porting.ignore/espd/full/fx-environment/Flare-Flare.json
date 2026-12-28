@@ -1,0 +1,851 @@
+{
+  "symbol": "Flare",
+  "targets": [
+    {
+      "name": "Flare",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+      "startLine": 20,
+      "id": "class:fdab3b867d03b397a66fc3d546934f68",
+      "qualifiedName": "com.github.epd.sprout.effects::Flare",
+      "language": "java"
+    },
+    {
+      "name": "Flare",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+      "startLine": 34,
+      "id": "method:c7d706f0d640c9d6255c9b6455b6b80b",
+      "qualifiedName": "com.github.epd.sprout.effects::Flare::Flare",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "Flare.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Flare",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+        "startLine": 20,
+        "id": "class:fdab3b867d03b397a66fc3d546934f68",
+        "qualifiedName": "com.github.epd.sprout.effects::Flare",
+        "language": "java"
+      },
+      "roots": [
+        "class:fdab3b867d03b397a66fc3d546934f68"
+      ],
+      "callers": [
+        {
+          "id": "namespace:0251f49a48d16ecf12e6a1548132587e",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0a31020044159ceaf8fd8eb8dadd5db4",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1e5c89bb3cabcb24ef898b35c5442dfc",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8fd2987f1a88d7f0f9b0fa6ba8be542d",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:94a0aad3af12c26cbfa48b9b738de2e5",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:abe0c41c4b02104c82e878ee503cdd05",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "name": "com.github.epd.sprout.actors.hero",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            43
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1b40767717996c967366df16eb1f07c2",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 46,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            63,
+            105
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1ef7fc59e7677e65204f7d3e9174635d",
+          "name": "doRead",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java",
+          "startLine": 24,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            293
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:58ba1709d42545f9723e95b357f7db1c",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 32,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            92
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:63c3a5e7c5caf5a81ac47bf3de00d8cd",
+          "name": "doRead",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java",
+          "startLine": 28,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7075a08ac12489ca7f59389a7f49e6a6",
+          "name": "die",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1658,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            1681
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ba67f1a500df7b348cca460879f5738a",
+          "name": "summon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+          "startLine": 174,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            203
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c283ed0556a5fd4906488093126418ac",
+          "name": "Record",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 154,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            160
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:3ffabf7cb3b191437204f13b9cfab122",
+          "name": "flare",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 146,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            146
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:0251f49a48d16ecf12e6a1548132587e",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Flare"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0a31020044159ceaf8fd8eb8dadd5db4",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Flare"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1e5c89bb3cabcb24ef898b35c5442dfc",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Flare"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8fd2987f1a88d7f0f9b0fa6ba8be542d",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Flare"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:94a0aad3af12c26cbfa48b9b738de2e5",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Flare"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:abe0c41c4b02104c82e878ee503cdd05",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Flare"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Flare"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Flare"
+          },
+          "line": 43,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 63,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 105,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1ef7fc59e7677e65204f7d3e9174635d",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 27,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 293,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 92,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:63c3a5e7c5caf5a81ac47bf3de00d8cd",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 31,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7075a08ac12489ca7f59389a7f49e6a6",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 1681,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:ba67f1a500df7b348cca460879f5738a",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 203,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:c283ed0556a5fd4906488093126418ac",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 160,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "field:3ffabf7cb3b191437204f13b9cfab122",
+          "target": "class:fdab3b867d03b397a66fc3d546934f68",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Flare"
+          },
+          "line": 146,
+          "column": 10,
+          "provenance": null
+        }
+      ],
+      "total": 17,
+      "limit": 2000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Flare",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+        "startLine": 34,
+        "id": "method:c7d706f0d640c9d6255c9b6455b6b80b",
+        "qualifiedName": "com.github.epd.sprout.effects::Flare::Flare",
+        "language": "java"
+      },
+      "roots": [
+        "method:c7d706f0d640c9d6255c9b6455b6b80b"
+      ],
+      "callers": [
+        {
+          "id": "method:586e4e1662828f2317b1f0fc9d17af69",
+          "name": "show",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+          "startLine": 92,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            92
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d45df5c2a3c3601f5dd412a713674329",
+          "name": "color",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+          "startLine": 85,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:586e4e1662828f2317b1f0fc9d17af69",
+          "target": "method:c7d706f0d640c9d6255c9b6455b6b80b",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Flare"
+          },
+          "line": 92,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:d45df5c2a3c3601f5dd412a713674329",
+          "target": "method:c7d706f0d640c9d6255c9b6455b6b80b",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Flare"
+          },
+          "line": 85,
+          "column": 8,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.hero",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        43
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 46,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        63,
+        105
+      ],
+      "recursive": false
+    },
+    {
+      "name": "doRead",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java",
+      "startLine": 24,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 121,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        293
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 32,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        92
+      ],
+      "recursive": false
+    },
+    {
+      "name": "doRead",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java",
+      "startLine": 28,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "die",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1658,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        1681
+      ],
+      "recursive": false
+    },
+    {
+      "name": "summon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+      "startLine": 174,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        203
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Record",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 154,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        160
+      ],
+      "recursive": false
+    },
+    {
+      "name": "flare",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 146,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        146
+      ],
+      "recursive": false
+    },
+    {
+      "name": "show",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+      "startLine": 92,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        92
+      ],
+      "recursive": false
+    },
+    {
+      "name": "color",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+      "startLine": 85,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 19,
+  "limit": 2000,
+  "truncated": false
+}

@@ -1,0 +1,280 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java** — 278 lines, 31 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.items.Egg;
+7	import com.github.epd.sprout.items.Generator;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.potions.Potion;
+10	import com.github.epd.sprout.items.potions.PotionOfExperience;
+11	import com.github.epd.sprout.items.potions.PotionOfOverHealing;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.github.epd.sprout.windows.WndBag;
+17	import com.watabou.noosa.audio.Sample;
+18	import com.watabou.utils.Bundle;
+19	import com.watabou.utils.Random;
+20	
+21	import java.util.ArrayList;
+22	import java.util.Collections;
+23	
+24	public class AlchemistsToolkit extends Artifact {
+25	
+26		{
+27			name = Messages.get(this, "name");
+28			image = ItemSpriteSheet.ARTIFACT_TOOLKIT;
+29	
+30			level = 0;
+31			levelCap = 10;
+32		}
+33	
+34		public static final String AC_BREW = Messages.get(AlchemistsToolkit.class, "ac_brew");
+35	
+36		// arrays used in containing potion collections for mix logic.
+37		public final ArrayList<Class> combination = new ArrayList<>();
+38		public ArrayList<Class> curGuess = new ArrayList<>();
+39		public ArrayList<Class> bstGuess = new ArrayList<>();
+40	
+41		public int numWrongPlace = 0;
+42		public int numRight = 0;
+43	
+44		private int seedsToPotion = 0;
+45	
+46		protected String inventoryTitle = Messages.get(AlchemistsToolkit.class, "invtitle");
+47		protected WndBag.Mode mode = WndBag.Mode.POTION;
+48	
+49		public AlchemistsToolkit() {
+50			super();
+51	
+52			Generator.Category cat = Generator.Category.POTION;
+53			for (int i = 1; i <= 3; i++) {
+54				Class potion;
+55				do {
+56					potion = cat.classes[Random.chances(cat.probs)];
+57					// forcing the player to use experience potions would be
+58					// completely unfair.
+59				}
+60				while (combination.contains(potion) || potion == PotionOfExperience.class || potion == Egg.class || potion == PotionOfOverHealing.class);
+61				combination.add(potion);
+62			}
+63		}
+64	
+65		@Override
+66		public ArrayList<String> actions(Hero hero) {
+67			ArrayList<String> actions = super.actions(hero);
+68			if (isEquipped(hero) && level < levelCap && !cursed)
+69				actions.add(AC_BREW);
+70			return actions;
+71		}
+72	
+73		@Override
+74		public void execute(Hero hero, String action) {
+75			if (action.equals(AC_BREW)) {
+76				GameScene.selectItem(itemSelector, mode, inventoryTitle);
+77			} else {
+78				super.execute(hero, action);
+79			}
+80		}
+81	
+82		public void guessBrew() {
+83			if (curGuess.size() != 3)
+84				return;
+85	
+86			int numWrongPlace = 0;
+87			int numRight = 0;
+88	
+89			for (Class potion : curGuess) {
+90				if (combination.contains(potion)) {
+91					if (curGuess.indexOf(potion) == combination.indexOf(potion)) {
+92						numRight++;
+93					} else {
+94						numWrongPlace++;
+95					}
+96				}
+97			}
+98	
+99			int score = (numRight * 3) + numWrongPlace;
+100	
+101			if (score == 9)
+102				score++;
+103	
+104			if (score == 0) {
+105	
+106				GLog.i(Messages.get(this, "0"));
+107	
+108			} else if (score > level) {
+109	
+110				level = score;
+111				seedsToPotion = 0;
+112				bstGuess = curGuess;
+113				this.numRight = numRight;
+114				this.numWrongPlace = numWrongPlace;
+115	
+116				if (level == 10) {
+117					bstGuess = new ArrayList<>();
+118					GLog.p(Messages.get(this, "10"));
+119				} else {
+120					GLog.w(Messages.get(this, "finish")
+121							+ brewDesc(numWrongPlace, numRight)
+122							+ Messages.get(this, "bestbrew"));
+123				}
+124	
+125			} else {
+126	
+127				GLog.w(Messages.get(this, "finish")
+128						+ brewDesc(numWrongPlace, numRight)
+129						+ Messages.get(this, "throw"));
+130			}
+131			curGuess = new ArrayList<>();
+132	
+133		}
+134	
+135		private String brewDesc(int numWrongPlace, int numRight) {
+136			String result = "";
+137			if (numWrongPlace > 0) {
+138				result += numWrongPlace + Messages.get(this, "bdorder");
+139				if (numRight > 0)
+140					result += Messages.get(this, "and");
+141			}
+142			if (numRight > 0) {
+143				result += numRight + Messages.get(this, "perfect");
+144			}
+145			return result;
+146		}
+147	
+148		@Override
+149		protected ArtifactBuff passiveBuff() {
+150			return new alchemy();
+151		}
+152	
+153		@Override
+154		public String desc() {
+155			String result = Messages.get(this, "desc1");
+156	
+157			if (isEquipped(Dungeon.hero))
+158				if (cursed)
+159					result += Messages.get(this, "desc2");
+160				else
+161					result += Messages.get(this, "desc3");
+162	
+163			if (level == 0) {
+164				result += Messages.get(this, "desc4");
+165			} else if (level == 10) {
+166				result += Messages.get(this, "desc5");
+167			} else if (!bstGuess.isEmpty()) {
+168				result += Messages.get(this, "desc6")
+169						+ Messages.get(bstGuess.get(0), "name") + ", " + Messages.get(bstGuess.get(1), "name") + ", "
+170						+ Messages.get(bstGuess.get(2), "name") + Messages.get(this, "desc7");
+171				result += Messages.get(this, "desc8")
+172						+ brewDesc(numWrongPlace, numRight) + Messages.get(this, "desc9");
+173	
+174				// would only trigger if an upgraded toolkit was gained through
+175				// transmutation or bones.
+176			} else {
+177				result += Messages.get(this, "desc10");
+178			}
+179			return result;
+180		}
+181	
+182		private static final String COMBINATION = "combination";
+183		private static final String CURGUESS = "curguess";
+184		private static final String BSTGUESS = "bstguess";
+185	
+186		private static final String NUMWRONGPLACE = "numwrongplace";
+187		private static final String NUMRIGHT = "numright";
+188	
+189		private static final String SEEDSTOPOTION = "seedstopotion";
+190	
+191		@Override
+192		public void storeInBundle(Bundle bundle) {
+193			super.storeInBundle(bundle);
+194			bundle.put(NUMWRONGPLACE, numWrongPlace);
+195			bundle.put(NUMRIGHT, numRight);
+196	
+197			bundle.put(SEEDSTOPOTION, seedsToPotion);
+198	
+199			bundle.put(COMBINATION,
+200					combination.toArray(new Class[combination.size()]));
+201			bundle.put(CURGUESS, curGuess.toArray(new Class[curGuess.size()]));
+202			bundle.put(BSTGUESS, bstGuess.toArray(new Class[bstGuess.size()]));
+203		}
+204	
+205		@Override
+206		public void restoreFromBundle(Bundle bundle) {
+207			super.restoreFromBundle(bundle);
+208			numWrongPlace = bundle.getInt(NUMWRONGPLACE);
+209			numRight = bundle.getInt(NUMRIGHT);
+210	
+211			seedsToPotion = bundle.getInt(SEEDSTOPOTION);
+212	
+213			combination.clear();
+214			Collections.addAll(combination, bundle.getClassArray(COMBINATION));
+215			Collections.addAll(curGuess, bundle.getClassArray(CURGUESS));
+216			Collections.addAll(bstGuess, bundle.getClassArray(BSTGUESS));
+217		}
+218	
+219		public class alchemy extends ArtifactBuff {
+220	
+221			public boolean tryCook(int count) {
+222	
+223				// this logic is handled inside the class with a variable so that it
+224				// may be stored.
+225				// to prevent manipulation where a player could keep throwing in 1-2
+226				// seeds until they get lucky.
+227				if (seedsToPotion == 0) {
+228					if (Random.Int(20) < 10 + level) {
+229						if (Random.Int(20) < level) {
+230							seedsToPotion = 1;
+231						} else
+232							seedsToPotion = 2;
+233					} else
+234						seedsToPotion = 3;
+235				}
+236	
+237				if (count >= seedsToPotion) {
+238					seedsToPotion = 0;
+239					return true;
+240				} else
+241					return false;
+242	
+243			}
+244	
+245		}
+246	
+247		protected WndBag.Listener itemSelector = new WndBag.Listener() {
+248			@Override
+249			public void onSelect(Item item) {
+250				if (item != null && item instanceof Potion && item.isIdentified()) {
+251					if (!curGuess.contains(item.getClass())) {
+252	
+253						Hero hero = Dungeon.hero;
+254						hero.sprite.operate(hero.pos);
+255						hero.busy();
+256						hero.spend(2f);
+257						Sample.INSTANCE.play(Assets.SND_DRINK);
+258	
+259						item.detach(hero.belongings.backpack);
+260	
+261						curGuess.add(item.getClass());
+262						if (curGuess.size() == 3) {
+263							guessBrew();
+264						} else {
+265							GLog.i(Messages.get(AlchemistsToolkit.class, "mix1") + item.name()
+266									+ Messages.get(AlchemistsToolkit.class, "mix2"));
+267						}
+268					} else {
+269						GLog.w(Messages.get(AlchemistsToolkit.class, "mix3"));
+270					}
+271				} else if (item != null) {
+272					GLog.w(Messages.get(AlchemistsToolkit.class, "mix4"));
+273				}
+274			}
+275		};
+276	
+277	}
+278	

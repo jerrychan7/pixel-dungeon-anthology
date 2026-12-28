@@ -1,0 +1,125 @@
+{
+  "symbol": "screenToCamera",
+  "targets": [
+    {
+      "name": "screenToCamera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 178,
+      "id": "method:bb20e1d6ef77c2fbf2f39ac635525d9c",
+      "qualifiedName": "com.watabou.noosa::Camera::screenToCamera",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "screenToCamera",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 178,
+        "id": "method:bb20e1d6ef77c2fbf2f39ac635525d9c",
+        "qualifiedName": "com.watabou.noosa::Camera::screenToCamera",
+        "language": "java"
+      },
+      "roots": [
+        "method:bb20e1d6ef77c2fbf2f39ac635525d9c"
+      ],
+      "callers": [
+        {
+          "id": "method:318b5b3cc21237056dbf56a86d1fe478",
+          "name": "overlapsScreenPoint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Visual.java",
+          "startLine": 224,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            227
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a771c1c2e9f5e59d69c814fe63132881",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+          "startLine": 83,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            91
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:318b5b3cc21237056dbf56a86d1fe478",
+          "target": "method:bb20e1d6ef77c2fbf2f39ac635525d9c",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "c.screenToCamera"
+          },
+          "line": 227,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:a771c1c2e9f5e59d69c814fe63132881",
+          "target": "method:bb20e1d6ef77c2fbf2f39ac635525d9c",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "instance-method",
+            "refName": "content.camera.screenToCamera"
+          },
+          "line": 91,
+          "column": 15,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "overlapsScreenPoint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Visual.java",
+      "startLine": 224,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        227
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+      "startLine": 83,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        91
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 3000,
+  "truncated": false
+}

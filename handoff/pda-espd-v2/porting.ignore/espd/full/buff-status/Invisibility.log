@@ -1,0 +1,68 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java** — 66 lines, 9 symbols · used by 31 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java, +23 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.items.artifacts.CloakOfShadows;
+7	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.ui.BuffIndicator;
+10	
+11	public class Invisibility extends FlavourBuff {
+12	
+13		public static final float DURATION = 20f;
+14	
+15		@Override
+16		public boolean attachTo(Char target) {
+17			if (super.attachTo(target)) {
+18				target.invisible++;
+19				return true;
+20			} else {
+21				return false;
+22			}
+23		}
+24	
+25		@Override
+26		public void detach() {
+27			if (target.invisible > 0) target.invisible--;
+28			super.detach();
+29		}
+30	
+31		@Override
+32		public int icon() {
+33			return BuffIndicator.INVISIBLE;
+34		}
+35	
+36		@Override
+37		public String toString() {
+38			return Messages.get(this, "name");
+39		}
+40	
+41		public static void dispel() {
+42			Invisibility buff = Dungeon.hero.buff(Invisibility.class);
+43			if (buff != null) {
+44				buff.detach();
+45			}
+46			CloakOfShadows.cloakStealth cloakBuff = Dungeon.hero
+47					.buff(CloakOfShadows.cloakStealth.class);
+48			if (cloakBuff != null) {
+49				cloakBuff.act();
+50				cloakBuff.detach();
+51			}
+52			// this isn't a form of invisibilty, but it is meant to dispel at the
+53			// same time as it.
+54			TimekeepersHourglass.timeFreeze timeFreeze = Dungeon.hero
+55					.buff(TimekeepersHourglass.timeFreeze.class);
+56			if (timeFreeze != null) {
+57				timeFreeze.detach();
+58			}
+59		}
+60	
+61		@Override
+62		public String desc() {
+63			return Messages.get(this, "desc", dispTurns());
+64		}
+65	}
+66	

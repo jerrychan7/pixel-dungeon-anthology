@@ -1,0 +1,217 @@
+
+Callers of "set" (71):
+
+method com.github.epd.sprout.levels::Level::set (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:953
+method      trample
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:42
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:50
+
+method      doMagic
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:191
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:70, 115
+
+method      teleportHeroLocation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:95
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:121
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:78
+
+method      actCollect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:721, 725, 729, 737, 741
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:383, 391, 399
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:133
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:510, 518, 526
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:286
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:410, 418, 426
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:117, 130
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:441, 449, 457
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:690
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:366
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:223
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:250
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:364
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:162, 168
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:142
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:508, 516, 524
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:216
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:42
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:179
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:118
+
+method      affectCell
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:129
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:265
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:509, 517, 525
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:149
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:203
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:248
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:364
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:38
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:60
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:242
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:88
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:403
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1314, 1322, 1330, 1338
+
+method      affectHero
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:39
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:210, 218, 226
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:104
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java:27, 33
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1902
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:113
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java:34, 40
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:59
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:90, 115
+
+method      enter
+  app/src/main/java/com/github/epd/sprout/levels/features/Door.java:14
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:440, 448, 456
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:152
+
+method      unseal
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:122
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:44
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:118
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1187, 1194, 1203, 1216, 1224
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:744, 749, 751, 756
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:103
+
+method      leave
+  app/src/main/java/com/github/epd/sprout/levels/features/Door.java:25
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:297
+
+method      onOperateComplete
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1817
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:189
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:53, 59
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:203
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:207
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:478
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:222
+
+method      affectMap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:89
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:296
+
+method      reallyDie
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1725
+
+method      seal
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:105
+

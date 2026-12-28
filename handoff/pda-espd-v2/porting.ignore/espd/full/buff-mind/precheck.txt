@@ -1,0 +1,18 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/buff-mind/work.md sha256=3c49c0d0eb82c074df48cc1378d78bfd735e02ee00ce5ed18041836e87f94921
+porting.ignore/espd/full/buff-mind/targets.txt sha256=5711228153a1c29791a58f11ad05698fb97fb85e0e4a548d356abe04c06035d1
+
+检查了 1 份文档、0 份源码，共 188 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Amok.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Awareness.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Blindness.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Dewcharge.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/LichenDrop.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Light.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/MindVision.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Vertigo.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=12

@@ -1,0 +1,105 @@
+**getCloser** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+**Signature:** `boolean (int target)`
+
+```java
+302		protected boolean getCloser(int target) {
+303	
+304			if (rooted || target == pos) {
+305				return false;
+306			}
+307	
+308			int step = -1;
+309	
+310			if (Dungeon.level.adjacent(pos, target)) {
+311	
+312				path = null;
+313	
+314				if (Actor.findChar(target) == null && Level.passable[target]) {
+315					step = target;
+316				}
+317	
+318			} else {
+319	
+320				boolean newPath = false;
+321				if (path == null || path.isEmpty()
+322						|| !Dungeon.level.adjacent(pos, path.getFirst())
+323						|| path.size() > 2 * Dungeon.level.distance(pos, target))
+324					newPath = true;
+325				else if (path.getLast() != target) {
+326					//if the new target is adjacent to the end of the path, adjust for that
+327					//rather than scrapping the whole path. Unless the path is very long,
+328					//in which case re-checking will likely result in a much better path
+329					if (Dungeon.level.adjacent(target, path.getLast()) && path.size() < Dungeon.level.distance(pos, target)) {
+330						int last = path.removeLast();
+331	
+332						if (path.isEmpty()) {
+333	
+334							//shorten for a closer one
+335							if (Dungeon.level.adjacent(target, pos)) {
+336								path.add(target);
+337								//extend the path for a further target
+338							} else {
+339								path.add(last);
+340								path.add(target);
+341							}
+342	
+343						} else if (!path.isEmpty()) {
+344							//if the new target is simply 1 earlier in the path shorten the path
+345							if (path.getLast() == target) {
+346	
+347								//if the new target is closer/same, need to modify end of path
+348							} else if (Dungeon.level.adjacent(target, path.getLast())) {
+349								path.add(target);
+350	
+351								//if the new target is further away, need to extend the path
+352							} else {
+353								path.add(last);
+354								path.add(target);
+355							}
+356						}
+357	
+358					} else {
+359						newPath = true;
+360					}
+361	
+362				}
+363	
+364	
+365				if (!newPath) {
+366					//looks ahead for path validity, up to length-1 or 4, but always at least 1.
+367					int lookAhead = (int) GameMath.gate(1, path.size() - 1, 4);
+368					for (int i = 0; i < lookAhead; i++) {
+369						int cell = path.get(i);
+370						if (!Level.passable[cell] || (Dungeon.visible[cell] && Actor.findChar(cell) != null)) {
+371							newPath = true;
+372							break;
+373						}
+374					}
+375				}
+376	
+377				if (newPath) {
+378					path = Dungeon.findPath(this, pos, target,
+379							Level.passable,
+380							Level.fieldOfView);
+381				}
+382	
+383				if (path == null ||
+384						(state == HUNTING && path.size() > Math.max(9, 2 * Dungeon.level.distance(pos, target)))) {
+385					return false;
+386				}
+387	
+388				step = path.removeFirst();
+389			}
+390			if (step != -1) {
+391				move(step);
+392				return true;
+393			} else {
+394				return false;
+395			}
+396		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** findPath (app/src/main/java/com/github/epd/sprout/Dungeon.java:1306), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:142) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:142], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:97) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:97], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:94) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:94], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:134) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:134], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:71) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:71], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:178) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:178], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:116) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:116], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:73) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:73], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:604) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:604], getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:217) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:217], distance (app/src/main/java/com/github/epd/sprout/levels/Level.java:1432), +13 more
+**Called by ←** getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:148), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:103), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:96, 97), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:83), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:181), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:542), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:122), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:78), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:609), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:236), act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:891), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:86), +8 more

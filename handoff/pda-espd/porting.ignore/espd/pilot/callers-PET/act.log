@@ -1,0 +1,43 @@
+
+Callers of "act" (13):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::act (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:107
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:101
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:85
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:80
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:94
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:156
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:78
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:86
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:95
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:120
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:86
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:91
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:109
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:74
+

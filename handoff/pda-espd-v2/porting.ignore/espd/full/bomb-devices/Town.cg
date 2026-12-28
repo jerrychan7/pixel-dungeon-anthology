@@ -1,0 +1,13 @@
+2	package com.github.epd.sprout.items.teleporter;
+7	public class Town extends JournalPage {
+9		{
+10			name = Messages.get(this, "name");
+11			image = ItemSpriteSheet.PAGE_5;
+12			room = 5;
+14			stackable = false;
+15		}
+17		@Override
+18		public String info() {
+19			return Messages.get(this, "desc");
+20		}
+21	}

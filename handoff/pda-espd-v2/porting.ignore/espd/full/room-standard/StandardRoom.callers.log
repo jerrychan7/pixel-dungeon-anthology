@@ -1,0 +1,31 @@
+
+Callers of "StandardRoom" (9):
+
+class com.github.epd.sprout.levels.rooms.standard::StandardRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java:10
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java:9
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:26
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:15
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:18
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:17
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:17
+
+namespace   com.github.epd.sprout.levels.builders [imports]
+  app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:7
+
+field       rooms [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java:92
+
+method      createRoom [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java:138
+

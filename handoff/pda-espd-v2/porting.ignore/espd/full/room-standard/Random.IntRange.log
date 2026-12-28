@@ -1,0 +1,12 @@
+**IntRange** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:33
+**Signature:** `int (int min, int max)`
+
+```java
+33		public static int IntRange(int min, int max) {
+34			return min + (int) (Math.random() * (max - min + 1));
+35		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** Shell (app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:48), proc (app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:113), random (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:109, 110), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:59), createItems (app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:177, 178), proc (app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:46), proc (app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:82), addChest (app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:337), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:66), proc (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:30), execute (app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java:54, 73), createWalls (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java:53, 61, 75, +1 more), +56 more

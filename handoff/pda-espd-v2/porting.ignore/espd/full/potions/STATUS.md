@@ -1,0 +1,5 @@
+# potions
+
+tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79 → task-157。写者 espd-v2/potions，基线 c2e4500d，上游 a370e2d785e630e8eeab4d96a7c5199d70431b6b。北京时间 2026-12-27 05:00:36 开始，05:01:13 进入源码调查；范围 targets.txt 16 文件。未自检、未送审。恢复（从本树根）：`$d='porting.ignore/espd/full/potions'; node porting.ignore/espd/tools/check.mjs $d/round-01/potions.md $d/targets.txt`；先核时间及快照存在。
+
+07:04 收尾暂停（espd-relief / handoff）。task-157 未完成。证据 nodes.txt、callers.txt、同目录各调用类 txt 为 CodeGraph 结果；Egg.txt 为错误路径提示，正确类是 items/Egg.java。first.txt、second.txt 是原片段，已合并并展开引用到 work.md，尚缺果实、炼金、来源、拾取与网页版接口设计、风险示例，未自检未送审，无合格快照。未改正式文档。授权恢复后先核钟核版本，从本树根进入 pd.ignore/espd，示例 `../../node_modules/.bin/codegraph.cmd node -f app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java --limit 500`，按 targets 和工作稿补查并续写；回本树根 `$d='porting.ignore/espd/full/potions'; New-Item -ItemType Directory $d/round-01; Copy-Item $d/work.md $d/round-01/potions.md; Get-FileHash $d/round-01/potions.md; node porting.ignore/espd/tools/check.mjs $d/round-01/potions.md $d/targets.txt`，确认新目录、不得覆盖；通过后按 START.md 独立初审。

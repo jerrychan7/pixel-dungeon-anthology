@@ -1,0 +1,163 @@
+**app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java** — 161 lines, 18 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.actors.hero.HeroClass;
+8	import com.github.epd.sprout.actors.mobs.MossySkeleton;
+9	import com.github.epd.sprout.actors.mobs.npcs.Wandmaker;
+10	import com.github.epd.sprout.effects.Halo;
+11	import com.github.epd.sprout.effects.particles.FlameParticle;
+12	import com.github.epd.sprout.items.bombs.Bomb;
+13	import com.github.epd.sprout.levels.painters.Painter;
+14	import com.github.epd.sprout.levels.painters.PrisonPainter;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.watabou.noosa.Scene;
+17	import com.watabou.noosa.particles.Emitter;
+18	import com.watabou.utils.PointF;
+19	import com.watabou.utils.Random;
+20	
+21	public class PrisonLevel extends RegularLevel {
+22	
+23		{
+24			color1 = 0x6a723d;
+25			color2 = 0x88924c;
+26		}
+27	
+28		@Override
+29		protected int standardRooms() {
+30			switch (Dungeon.mapSize){
+31				case 1:
+32					return 6 + Random.chances(new float[]{4, 2, 2});
+33				case 2:
+34					return 12 + Random.chances(new float[]{4, 2, 2});
+35				case 3:
+36					return 17 + Random.chances(new float[]{4, 2, 2});
+37				default:
+38					return 5 + Random.chances(new float[]{4, 2, 2});
+39			}
+40		}
+41	
+42		@Override
+43		protected int specialRooms() {
+44			switch (Dungeon.mapSize){
+45				case 1:
+46					return 1 + Random.chances(new float[]{3, 4, 3});
+47				case 2:
+48					return 2 + Random.chances(new float[]{3, 4, 3});
+49				case 3:
+50					return 3 + Random.chances(new float[]{3, 4, 3});
+51				default:
+52					return 1 + Random.chances(new float[]{4, 2, 1});
+53			}
+54		}
+55	
+56		@Override
+57		protected Painter painter() {
+58			return new PrisonPainter()
+59					.setWater(feeling == Feeling.WATER ? 0.90f : 0.30f, 4)
+60					.setGrass(feeling == Feeling.GRASS ? 0.80f : 0.20f, 3);
+61		}
+62	
+63		@Override
+64		public String tilesTex() {
+65			return Assets.TILES_PRISON;
+66		}
+67	
+68		@Override
+69		public String waterTex() {
+70			return Assets.WATER_PRISON;
+71		}
+72	
+73		@Override
+74		protected void setPar() {
+75			Dungeon.pars[Dungeon.depth] = (450 + (Dungeon.depth * 50) + (secretDoors * 20)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+76		}
+77	
+78		@Override
+79		protected void createItems() {
+80			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(1) == 0) {
+81				addItemToSpawn(new Bomb());
+82			}
+83	
+84			super.createItems();
+85	
+86			Wandmaker.Quest.spawn(this, roomEntrance);
+87			spawnSkeleton(this);
+88		}
+89	
+90		public static void spawnSkeleton(PrisonLevel level) {
+91			if (Dungeon.depth == 9) {
+92	
+93				MossySkeleton skeleton = new MossySkeleton();
+94				do {
+95					skeleton.pos = level.randomRespawnCell();
+96				} while (skeleton.pos == -1);
+97				level.mobs.add(skeleton);
+98			}
+99		}
+100	
+101		@Override
+102		public String tileName(int tile) {
+103			switch (tile) {
+104				case Terrain.WATER:
+105					return Messages.get(PrisonLevel.class, "water_name");
+106				default:
+107					return super.tileName(tile);
+108			}
+109		}
+110	
+111		@Override
+112		public String tileDesc(int tile) {
+113			switch (tile) {
+114				case Terrain.EMPTY_DECO:
+115					return Messages.get(PrisonLevel.class, "empty_deco_desc");
+116				case Terrain.BOOKSHELF:
+117					return Messages.get(PrisonLevel.class, "bookshelf_desc");
+118				default:
+119					return super.tileDesc(tile);
+120			}
+121		}
+122	
+123		@Override
+124		public void addVisuals(Scene scene) {
+125			super.addVisuals(scene);
+126			addVisuals(this, scene);
+127		}
+128	
+129		public static void addVisuals(Level level, Scene scene) {
+130			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+131				if (level.map[i] == Terrain.WALL_DECO) {
+132					scene.add(new Torch(i));
+133				}
+134			}
+135		}
+136	
+137		private static class Torch extends Emitter {
+138	
+139			private int pos;
+140	
+141			public Torch(int pos) {
+142				super();
+143	
+144				this.pos = pos;
+145	
+146				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+147				pos(p.x - 1, p.y + 3, 2, 0);
+148	
+149				pour(FlameParticle.FACTORY, 0.15f);
+150	
+151				add(new Halo(16, 0xFFFFCC, 0.2f).point(p.x, p.y));
+152			}
+153	
+154			@Override
+155			public void update() {
+156				if (visible = Dungeon.visible[pos]) {
+157					super.update();
+158				}
+159			}
+160		}
+161	}

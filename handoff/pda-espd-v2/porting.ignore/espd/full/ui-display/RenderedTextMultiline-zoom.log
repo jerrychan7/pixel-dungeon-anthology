@@ -1,0 +1,7 @@
+
+Callers of "zoom" (1):
+
+field com.github.epd.sprout.ui::RenderedTextMultiline::zoom (java) — app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:22
+method      renderMultiline
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:245
+

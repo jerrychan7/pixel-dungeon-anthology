@@ -1,0 +1,127 @@
+**app/src/main/java/com/watabou/utils/Rect.java** — 125 lines, 26 symbols · used by 23 files: app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java, app/src/main/java/com/github/epd/sprout/FogOfWar.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/levels/MineLevel.java, app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java, app/src/main/java/com/github/epd/sprout/levels/features/Maze.java, app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java, app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java, +15 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import java.util.ArrayList;
+5	
+6	public class Rect {
+7	
+8		public int left;
+9		public int top;
+10		public int right;
+11		public int bottom;
+12	
+13		public Rect() {
+14			this(0, 0, 0, 0);
+15		}
+16	
+17		public Rect(Rect rect) {
+18			this(rect.left, rect.top, rect.right, rect.bottom);
+19		}
+20	
+21		public Rect(int left, int top, int right, int bottom) {
+22			this.left = left;
+23			this.top = top;
+24			this.right = right;
+25			this.bottom = bottom;
+26		}
+27	
+28		public int width() {
+29			return right - left;
+30		}
+31	
+32		public int height() {
+33			return bottom - top;
+34		}
+35	
+36		public int square() {
+37			return width() * height();
+38		}
+39	
+40		public Rect set(int left, int top, int right, int bottom) {
+41			this.left = left;
+42			this.top = top;
+43			this.right = right;
+44			this.bottom = bottom;
+45			return this;
+46		}
+47	
+48		public Rect set(Rect rect) {
+49			return set(rect.left, rect.top, rect.right, rect.bottom);
+50		}
+51	
+52		public Rect setPos( int x, int y ) {
+53			return set( x, y, x + (right - left), y + (bottom - top));
+54		}
+55	
+56		public Rect shift( int x, int y ) {
+57			return set( left+x, top+y, right+x, bottom+y );
+58		}
+59	
+60		public Rect resize( int w, int h ){
+61			return set( left, top, left+w, top+h);
+62		}
+63	
+64		public boolean isEmpty() {
+65			return right <= left || bottom <= top;
+66		}
+67	
+68		public Rect setEmpty() {
+69			left = right = top = bottom = 0;
+70			return this;
+71		}
+72	
+73		public Rect intersect(Rect other) {
+74			Rect result = new Rect();
+75			result.left = Math.max(left, other.left);
+76			result.right = Math.min(right, other.right);
+77			result.top = Math.max(top, other.top);
+78			result.bottom = Math.min(bottom, other.bottom);
+79			return result;
+80		}
+81	
+82		public Rect union(int x, int y) {
+83			if (isEmpty()) {
+84				return set(x, y, x + 1, y + 1);
+85			} else {
+86				if (x < left) {
+87					left = x;
+88				} else if (x >= right) {
+89					right = x + 1;
+90				}
+91				if (y < top) {
+92					top = y;
+93				} else if (y >= bottom) {
+94					bottom = y + 1;
+95				}
+96				return this;
+97			}
+98		}
+99	
+100		public Rect union(Point p) {
+101			return union(p.x, p.y);
+102		}
+103	
+104		public boolean inside(Point p) {
+105			return p.x >= left && p.x < right && p.y >= top && p.y < bottom;
+106		}
+107	
+108		public Rect shrink(int d) {
+109			return new Rect(left + d, top + d, right - d, bottom - d);
+110		}
+111	
+112		public Rect shrink() {
+113			return shrink(1);
+114		}
+115	
+116		public ArrayList<Point> getPoints() {
+117			ArrayList<Point> points = new ArrayList<>();
+118			for (int i = left; i <= right; i++)
+119				for (int j = top; j <= bottom; j++)
+120					points.add(new Point(i, j));
+121			return points;
+122		}
+123	
+124	}
+125	

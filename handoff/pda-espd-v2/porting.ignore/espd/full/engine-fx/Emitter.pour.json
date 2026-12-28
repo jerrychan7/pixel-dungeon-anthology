@@ -1,0 +1,1276 @@
+{
+  "symbol": "pour",
+  "targets": [
+    {
+      "name": "pour",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 62,
+      "id": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+      "qualifiedName": "com.watabou.noosa.particles::Emitter::pour",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Emitter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "pour",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+        "startLine": 62,
+        "id": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+        "qualifiedName": "com.watabou.noosa.particles::Emitter::pour",
+        "language": "java"
+      },
+      "roots": [
+        "method:4eb04d467ea5fb265b9af9dad4e7ce05"
+      ],
+      "callers": [
+        {
+          "id": "method:050513f53c938f3c0cfb12c32ef0e346",
+          "name": "shadow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 162,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            167
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0a6ae0b11db9166a53a82cf5b7727a6b",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java",
+          "startLine": 27,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1cb090e9300a051f2b41f5ed8d6c9698",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            43
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1e19848d85e5eded7e829cf76ce43d35",
+          "name": "Sink",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 166,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            174
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1f4f2b34e56241f78ab0185540393a21",
+          "name": "link",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/FetidRatSprite.java",
+          "startLine": 36,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:259ab142d55ce5884a0606b976c48765",
+          "name": "firelarge",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 80,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2c809e873a53c4bfdebf2892c153c4c9",
+          "name": "force",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 145,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            150
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:39e555f8423991df7c912e1a392de4a7",
+          "name": "wool",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 114,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            119
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:46da60825586f8c9b0f549aacd9e7dc8",
+          "name": "blueLight",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 56,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4806daceed7b4784d23bcecd70ddb138",
+          "name": "Smoke",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 161,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            169
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:54b04549f37bc2ed06584e642500f405",
+          "name": "coldLight",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 153,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            159
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5675e85c99032bb2823b8fe576b3c4e9",
+          "name": "add",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 241,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            245,
+            252,
+            269
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5a519dd45885118e793dd00bed125383",
+          "name": "whiteLight",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 105,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            111
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6e27e189144b2a579c9a62acb1da2b82",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7a42d754c36ff3a53041c73237240fa9",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java",
+          "startLine": 51,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8b43137c35475ac99fd46ebb8e1182be",
+          "name": "Torch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 141,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            149
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:90749b90172df314858767d16f8cd563",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java",
+          "startLine": 56,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:90b71ba122c5356a4a99a101e6760847",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+          "startLine": 75,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            78
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9d77f20abc0635af9fe15283f162e9a8",
+          "name": "poison",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 122,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            127
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9f65c9b278fdbd35b947d1e9d0ea4385",
+          "name": "firesmall",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 72,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a03245030a825a7e34672db18df6c7e4",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            47
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:aa5e20801c6b469d34033e2327c6f05f",
+          "name": "fire",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 64,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b436b7c72c460133f7a3ec399ac19cf9",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java",
+          "startLine": 33,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c262ebec56b487f8b936297ffbd2df7c",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java",
+          "startLine": 33,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c4ccbe062c4a8fd499191d1f0569c922",
+          "name": "foliage",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 130,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            135
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c6badd6a717736d4ac6aba7abdb8165e",
+          "name": "slowness",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 138,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            142
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c9a1081306c50d65f78451b7a1d829d6",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java",
+          "startLine": 33,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dcd698df90bb07dc362f123b8c6ff42f",
+          "name": "purpleLight",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 96,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            102
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e1d7c3a9f89eb05399a3cba0f1fa3510",
+          "name": "earth",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 88,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:edea6a959e07b6cfd8eca2207b00683a",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            45
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:050513f53c938f3c0cfb12c32ef0e346",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 167,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:0a6ae0b11db9166a53a82cf5b7727a6b",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 31,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:1cb090e9300a051f2b41f5ed8d6c9698",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 43,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:1e19848d85e5eded7e829cf76ce43d35",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "pour"
+          },
+          "line": 174,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1f4f2b34e56241f78ab0185540393a21",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "cloud.pour"
+          },
+          "line": 42,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:259ab142d55ce5884a0606b976c48765",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 85,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:2c809e873a53c4bfdebf2892c153c4c9",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 150,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:39e555f8423991df7c912e1a392de4a7",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 119,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:46da60825586f8c9b0f549aacd9e7dc8",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 61,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4806daceed7b4784d23bcecd70ddb138",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "pour"
+          },
+          "line": 169,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:54b04549f37bc2ed06584e642500f405",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 159,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5675e85c99032bb2823b8fe576b3c4e9",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "burning.pour"
+          },
+          "line": 245,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:5675e85c99032bb2823b8fe576b3c4e9",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "levitation.pour"
+          },
+          "line": 252,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:5675e85c99032bb2823b8fe576b3c4e9",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "chilled.pour"
+          },
+          "line": 269,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:5a519dd45885118e793dd00bed125383",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 111,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:6e27e189144b2a579c9a62acb1da2b82",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 36,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7a42d754c36ff3a53041c73237240fa9",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 54,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8b43137c35475ac99fd46ebb8e1182be",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "pour"
+          },
+          "line": 149,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:90749b90172df314858767d16f8cd563",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 60,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:90b71ba122c5356a4a99a101e6760847",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 78,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9d77f20abc0635af9fe15283f162e9a8",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 127,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9f65c9b278fdbd35b947d1e9d0ea4385",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 77,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a03245030a825a7e34672db18df6c7e4",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 47,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:aa5e20801c6b469d34033e2327c6f05f",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 69,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b436b7c72c460133f7a3ec399ac19cf9",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 37,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c262ebec56b487f8b936297ffbd2df7c",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "blood.pour"
+          },
+          "line": 49,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c4ccbe062c4a8fd499191d1f0569c922",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 135,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c6badd6a717736d4ac6aba7abdb8165e",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 142,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c9a1081306c50d65f78451b7a1d829d6",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 37,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:dcd698df90bb07dc362f123b8c6ff42f",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 102,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e1d7c3a9f89eb05399a3cba0f1fa3510",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "missile.pour"
+          },
+          "line": 93,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:edea6a959e07b6cfd8eca2207b00683a",
+          "target": "method:4eb04d467ea5fb265b9af9dad4e7ce05",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pour"
+          },
+          "line": 45,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 30,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "shadow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 162,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        167
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java",
+      "startLine": 27,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        43
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Sink",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 166,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        174
+      ],
+      "recursive": false
+    },
+    {
+      "name": "link",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/FetidRatSprite.java",
+      "startLine": 36,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "firelarge",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 80,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    },
+    {
+      "name": "force",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 145,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        150
+      ],
+      "recursive": false
+    },
+    {
+      "name": "wool",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 114,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        119
+      ],
+      "recursive": false
+    },
+    {
+      "name": "blueLight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 56,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Smoke",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 161,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        169
+      ],
+      "recursive": false
+    },
+    {
+      "name": "coldLight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 153,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        159
+      ],
+      "recursive": false
+    },
+    {
+      "name": "add",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 241,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        245,
+        252,
+        269
+      ],
+      "recursive": false
+    },
+    {
+      "name": "whiteLight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 105,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        111
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java",
+      "startLine": 51,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Torch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 141,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        149
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java",
+      "startLine": 56,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+      "startLine": 75,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        78
+      ],
+      "recursive": false
+    },
+    {
+      "name": "poison",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 122,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        127
+      ],
+      "recursive": false
+    },
+    {
+      "name": "firesmall",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 72,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        47
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fire",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 64,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java",
+      "startLine": 33,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java",
+      "startLine": 33,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "foliage",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 130,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        135
+      ],
+      "recursive": false
+    },
+    {
+      "name": "slowness",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 138,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        142
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java",
+      "startLine": 33,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "purpleLight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 96,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        102
+      ],
+      "recursive": false
+    },
+    {
+      "name": "earth",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 88,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        45
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 30,
+  "limit": 3000,
+  "truncated": false
+}

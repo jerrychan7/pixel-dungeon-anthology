@@ -1,0 +1,26 @@
+**add** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:272
+**Signature:** `void (Buff buff)`
+
+```java
+272		@Override
+273		public void add(Buff buff) {
+274			super.add(buff);
+275			if (buff instanceof Amok) {
+276				if (sprite != null) {
+277					sprite.showStatus(CharSprite.NEGATIVE, TXT_RAGE);
+278				}
+279				state = HUNTING;
+280			} else if (buff instanceof Terror) {
+281				state = FLEEING;
+282			} else if (buff instanceof Sleep) {
+283				state = SLEEPING;
+284				this.sprite().showSleep();
+285				postpone(Sleep.SWS);
+286			}
+287		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** add (app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java:36) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java:36], add (app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:183) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:183], sprite (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147), add (app/src/main/java/com/github/epd/sprout/actors/Char.java:370), add (app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:45) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:45], add (app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:282) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:282], showStatus (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:106), postpone (app/src/main/java/com/github/epd/sprout/actors/Actor.java:34), add (app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:171) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:171], add (app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:68) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:68], Sleep (app/src/main/java/com/github/epd/sprout/actors/buffs/Sleep.java:4), CharSprite (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:31), +2 more
+**Called by ←** add (app/src/main/java/com/github/epd/sprout/actors/Char.java:370) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:272], add (app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:81)

@@ -1,0 +1,16 @@
+
+Implementations of class com.github.epd.sprout.actors.mobs.pets::PET (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:31 — 12 direct, 12 within 6 levels:
+
+  class     bee  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:17
+  class     BlueDragon  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:22
+  class     Bunny  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:16
+  class     Fairy  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:27
+  class     GreenDragon  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:27
+  class     RedDragon  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:25
+  class     Scorpion  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:18
+  class     ShadowDragon  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:21
+  class     Spider  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:22
+  class     SugarplumFairy  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:27
+  class     Velocirooster  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:16
+  class     VioletDragon  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:22
+

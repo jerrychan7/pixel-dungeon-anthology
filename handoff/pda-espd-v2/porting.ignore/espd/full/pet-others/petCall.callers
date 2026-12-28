@@ -1,0 +1,7 @@
+
+Callers of "petCall" (1):
+
+method com.github.epd.sprout.items.misc::Whistle::petCall (java) — app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:95
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:65
+

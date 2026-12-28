@@ -1,0 +1,66 @@
+**app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java** — 64 lines, 9 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/watabou/noosa/ui/Component.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.scenes.PixelScene;
+6	import com.watabou.noosa.BitmapText;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.noosa.ui.Component;
+9	
+10	public class GoldIndicator extends Component {
+11	
+12		private static final float TIME = 2f;
+13	
+14		private int lastValue = 0;
+15	
+16		private BitmapText tf;
+17	
+18		private float time;
+19	
+20		@Override
+21		protected void createChildren() {
+22			tf = new BitmapText(PixelScene.font1x);
+23			tf.hardlight(0xFFFF00);
+24			add(tf);
+25	
+26			visible = false;
+27		}
+28	
+29		@Override
+30		protected void layout() {
+31			tf.x = x + (width - tf.width()) / 2;
+32			tf.y = bottom() - tf.height();
+33		}
+34	
+35		@Override
+36		public void update() {
+37			super.update();
+38	
+39			if (visible) {
+40	
+41				time -= Game.elapsed;
+42				if (time > 0) {
+43					tf.alpha(time > TIME / 2 ? 1f : time * 2 / TIME);
+44				} else {
+45					visible = false;
+46				}
+47	
+48			}
+49	
+50			if (Dungeon.gold != lastValue) {
+51	
+52				lastValue = Dungeon.gold;
+53	
+54				tf.text(Integer.toString(lastValue));
+55				tf.measure();
+56	
+57				visible = true;
+58				time = TIME;
+59	
+60				layout();
+61			}
+62		}
+63	}
+64	

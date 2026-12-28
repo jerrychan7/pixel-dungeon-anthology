@@ -1,0 +1,10 @@
+
+Callers of "DROP_TIMER" (2):
+
+constant com.github.epd.sprout.levels::Level::DROP_TIMER (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:111
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:720
+
+method      floordropper [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:713
+

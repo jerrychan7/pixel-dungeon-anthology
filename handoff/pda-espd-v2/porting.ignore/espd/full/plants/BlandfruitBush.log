@@ -1,0 +1,49 @@
+**app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java** — 47 lines, 7 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	package com.github.epd.sprout.plants;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.items.food.Blandfruit;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+8	
+9	public class BlandfruitBush extends Plant {
+10	
+11		private static final String TXT_DESC = Messages.get(BlandfruitBush.class, "desc");
+12	
+13		{
+14			image = 8;
+15			plantName = Messages.get(BlandfruitBush.class, "name");
+16		}
+17	
+18		@Override
+19		public void activate(Char ch) {
+20			super.activate(ch);
+21	
+22			Dungeon.level.drop(new Blandfruit(), pos).sprite.drop();
+23		}
+24	
+25		@Override
+26		public String desc() {
+27			return TXT_DESC;
+28		}
+29	
+30		public static class Seed extends Plant.Seed {
+31			{
+32				plantName = Messages.get(BlandfruitBush.class, "name");
+33	
+34				name = Messages.get(this, "name");
+35				image = ItemSpriteSheet.SEED_BLANDFRUIT;
+36	
+37				plantClass = BlandfruitBush.class;
+38				alchemyClass = null;
+39			}
+40	
+41			@Override
+42			public String desc() {
+43				return Messages.get(Plant.class, "seeddesc", plantName);
+44			}
+45		}
+46	}
+47	

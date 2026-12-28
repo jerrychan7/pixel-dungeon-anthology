@@ -1,0 +1,7 @@
+tree-d786b6d5fe7665da / drafts,baseline,handoff / task-79 / task-130-r02：**差异复审完成，需小修，暂不通过。**
+
+- **必改一处**：[稿87](<C:/Users/mao-sta/Documents/git/pda-espd-v2/porting.ignore/espd/full/level-mine/round-02/level-mine.md#L87>) 将三种移怪失败表现混写。传送杖最多11次、饭团最多21次，失败均提示 `TXT_NO_TELEPORT`；只有淡叶草移怪最多11次，失败不提示，仍可能显示粒子。证据：[传送杖36–47](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java#L36-L47>)、[饭团82–94](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java#L82-L94>)、[淡叶草33–56](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java#L33-L56>)。
+- **其余必改已解决**：66上楼拦截、显现与冲击波重复踩格、复活重锁及各层重置、原地洗牌与读档身份、日记首次及分派、33双确认与34实际落点及报错、生命置1、数组缺键与越界顺序、查格合并及交互分层。新增日志、无商店、10秒异常、回程奖励、采集、变种和死亡调度也已核。
+- **非阻断建议未补**：[稿61](<C:/Users/mao-sta/Documents/git/pda-espd-v2/porting.ignore/espd/full/level-mine/round-02/level-mine.md#L61>) 可引[奖励拾取及丢弃33–54](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahTranscend.java#L33-L54>)；[稿45](<C:/Users/mao-sta/Documents/git/pda-espd-v2/porting.ignore/espd/full/level-mine/round-02/level-mine.md#L45>) 可补引[水变体146–148](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L146-L148>)。
+
+仅核差异及对应上下文，未重审全文、未跑机械测试、未写文件。已停查。

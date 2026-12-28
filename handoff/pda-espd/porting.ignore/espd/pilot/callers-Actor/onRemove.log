@@ -1,0 +1,7 @@
+
+Callers of "onRemove" (1):
+
+method com.github.epd.sprout.actors::Actor::onRemove (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:51
+method      remove
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:277
+

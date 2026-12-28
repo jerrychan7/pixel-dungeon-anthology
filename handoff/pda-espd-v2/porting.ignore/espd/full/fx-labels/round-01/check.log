@@ -1,0 +1,16 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/fx-labels/round-01/fx-labels.md sha256=88063a0251fc8dcb930771703afec32aaba5c08f418ebd371aaeebef32666338
+porting.ignore/espd/full/fx-labels/targets.txt sha256=844c2edd8c0c830bffe73c8653f395e12f3e97bdd1c8a2c79dd2d942be139259
+
+检查了 1 份文档、0 份源码，共 130 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java show=20 coverage=20 一致=true 已指到=20 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/BannerSprites.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/Effects.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/FloatingText.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/Identification.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java show=24 coverage=24 一致=true 已指到=24 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/Surprise.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/effects/Wound.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=10

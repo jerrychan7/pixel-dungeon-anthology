@@ -1,0 +1,37 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial en-US
+read only
+read ready field near 8 choices undefined chars 353
+CDP reply Completed ready undefined undefined false
+goal health done 0
+write [
+  'answer_dialog',
+  'choose_item',
+  'choose_target',
+  'observe',
+  'open_bag',
+  'pick_item',
+  'tap_neighbor',
+  'use_item',
+  'wait_once'
+]
+old after regrant NotFoundError
+read ready field near 8 choices undefined chars 353
+fresh verified decisions 1
+no stable field ready undefined 16
+{
+  focus: true,
+  state: 'visible',
+  dialogs: [],
+  toolbar: [ 'pd-webmcp' ]
+}
+file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/visible-route.mjs:46
+ throw new Error('did not find next floor within the safe budget');
+       ^
+
+Error: did not find next floor within the safe budget
+    at reachStairs (file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/visible-route.mjs:46:8)
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:29:282
+
+Node.js v26.15.1

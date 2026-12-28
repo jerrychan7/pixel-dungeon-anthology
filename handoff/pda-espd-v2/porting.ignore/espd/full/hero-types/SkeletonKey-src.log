@@ -1,0 +1,37 @@
+**app/src/main/java/com/github/epd/sprout/items/keys/SkeletonKey.java** — 35 lines, 6 symbols · used by 19 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, +11 more
+
+1	
+2	package com.github.epd.sprout.items.keys;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	
+8	public class SkeletonKey extends Key {
+9	
+10		{
+11			name = Messages.get(this, "name");
+12			image = ItemSpriteSheet.SKELETON_KEY;
+13			stackable = false;
+14		}
+15	
+16		public SkeletonKey() {
+17			this(0);
+18		}
+19	
+20		public SkeletonKey(int depth) {
+21			super();
+22			this.depth = depth;
+23		}
+24	
+25		@Override
+26		public boolean isSimilar(Item item) {
+27			return false;
+28		}
+29	
+30		@Override
+31		public String info() {
+32			return Messages.get(this, "desc");
+33		}
+34	}
+35	

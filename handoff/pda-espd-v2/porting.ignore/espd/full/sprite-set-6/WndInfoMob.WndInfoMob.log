@@ -1,0 +1,14 @@
+**WndInfoMob** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:15
+**Signature:** `(Mob mob)`
+
+```java
+15		public WndInfoMob(Mob mob) {
+16	
+17			super(new MobTitle(mob), desc(mob));
+18	
+19		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** desc (app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:21), MobTitle (app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:30), Mob (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:49)

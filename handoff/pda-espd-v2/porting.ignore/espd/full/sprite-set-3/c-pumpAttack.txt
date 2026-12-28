@@ -1,0 +1,14 @@
+
+Callers of "pumpAttack" — 3 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout.sprites::DemonGooSprite::pumpAttack (java) — app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:15 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.sprites::GooSprite::pumpAttack (java) — app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:15 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.sprites::PoisonGooSprite::pumpAttack (java) — app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:15 (0):
+
+  (no callers)

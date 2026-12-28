@@ -1,0 +1,19 @@
+
+Callers of "drop" (5):
+
+method com.github.epd.sprout.sprites::ItemSprite::drop (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:101
+method      open
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:166
+
+method      open
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:180
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:324
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:122, 127
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/Item.java:145
+

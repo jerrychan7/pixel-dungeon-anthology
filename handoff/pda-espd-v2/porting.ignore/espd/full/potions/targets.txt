@@ -1,0 +1,16 @@
+app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMight.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfStrength.java
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java

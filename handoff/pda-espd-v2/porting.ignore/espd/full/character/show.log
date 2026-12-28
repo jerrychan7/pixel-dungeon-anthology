@@ -1,0 +1,65 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/actors/Char.java：行数 569；类型 2、方法 36、属性 25；字段 15、常量 6、枚举常量 4；匿名类 0、匿名方法 0。
+类 `Char` L59–569；字段 15、常量 6
+  字段 `pos` L61
+  字段 `sprite` L63
+  字段 `name` L65
+  字段 `HT` L67
+  字段 `HP` L68
+  字段 `SHLD` L69
+  字段 `baseSpeed` L71
+  字段 `path` L72
+  字段 `paralysed` L74
+  字段 `rooted` L75
+  字段 `flying` L76
+  字段 `invisible` L77
+  字段 `viewDistance` L79
+  字段 `buffs` L81
+  `act` L83–87 `boolean ()`
+  常量 `POS` L89
+  常量 `TAG_HP` L90
+  常量 `TAG_HT` L91
+  常量 `TAG_SHLD` L92
+  常量 `BUFFS` L93
+  `storeInBundle` L95–105 `void (Bundle bundle)`
+  `restoreFromBundle` L107–122 `void (Bundle bundle)`
+  `attack` L124–208 `boolean (Char enemy)`
+  `hit` L210–214 `boolean (Char attacker, Char defender, boolean magic)`
+  `attackSkill` L216–218 `int (Char target)`
+  `defenseSkill` L220–222 `int (Char enemy)`
+  `defenseVerb` L224–226 `String ()`
+  `dr` L228–230 `int ()`
+  `damageRoll` L232–234 `int ()`
+  `attackProc` L236–238 `int (Char enemy, int damage)`
+  `defenseProc` L240–242 `int (Char enemy, int damage)`
+  `speed` L244–254 `float ()`
+  `damage` L256–300 `void (int dmg, Object src)`
+  `destroy` L302–305 `void ()`
+  `die` L307–310 `void (Object src)`
+  `isAlive` L312–314 `boolean ()`
+  `spend` L316–333 `void (float time)`
+  `buffs` L335–337 `HashSet<Buff> ()`
+  `buffs` L339–348 `HashSet<T> (Class<T> c)`
+  `buff` L350–358 `T (Class<T> c)`
+  `isCharmedBy` L360–368 `boolean (Char ch)`
+  `add` L370–443 `void (Buff buff)`
+  `remove` L445–464 `void (Buff buff)`
+  `remove` L466–470 `void (Class<? extends Buff> buffClass)`
+  `onRemove` L472–477 `void ()`
+  `updateSpriteState` L479–498 `void ()`
+  `stealth` L500–502 `int ()`
+  `move` L504–530 `void (int step)`
+  `distance` L532–534 `int (Char other)`
+  `onMotionComplete` L536–537 `void ()`
+  `onAttackComplete` L539–541 `void ()`
+  `onOperateComplete` L543–545 `void ()`
+  常量 `EMPTY` L547
+  `resistances` L549–551 `HashSet<Class<?>> ()`
+  `immunities` L553–555 `HashSet<Class<?>> ()`
+  字段 `properties` L557
+  `properties` L559–561 `HashSet<Property> ()`
+  枚举 `Property` L563–568；枚举常量 4
+    枚举常量 `BOSS` L564
+    枚举常量 `UNDEAD` L565
+    枚举常量 `EVIL` L566
+    枚举常量 `IMMOVABLE` L567

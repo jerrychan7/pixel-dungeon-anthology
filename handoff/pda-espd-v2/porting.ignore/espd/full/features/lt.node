@@ -1,0 +1,14 @@
+**LightningTrap** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:20
+
+**Members (4):**
+
+- name (constant):22 — `String name`
+- trigger (method):26 — `void (int pos, Char ch)`
+- LIGHTNING (constant):60 — `Electricity LIGHTNING`
+- Electricity (class):62
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.buffs (app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:13), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:11), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:32), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:36), com.github.epd.sprout.actors.mobs.pets (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:14), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:25), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:11), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:32), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:36), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:10), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:18), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:27), +47 more

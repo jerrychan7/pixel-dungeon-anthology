@@ -1,0 +1,5 @@
+7	public class WndInfoPlant extends WndTitledMessage {
+9		public WndInfoPlant(Plant plant) {
+11			super(new PlantSprite(plant.image), plant.plantName, plant.desc());
+13		}
+14	}

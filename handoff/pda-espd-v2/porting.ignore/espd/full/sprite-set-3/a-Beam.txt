@@ -1,0 +1,80 @@
+**app/src/main/java/com/github/epd/sprout/effects/Beam.java** — 78 lines, 14 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java, app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java, app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java, +5 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.noosa.Image;
+9	import com.watabou.noosa.audio.Sample;
+10	import com.watabou.utils.PointF;
+11	
+12	import javax.microedition.khronos.opengles.GL10;
+13	
+14	public class Beam extends Image {
+15	
+16		private static final double A = 180 / Math.PI;
+17	
+18		private float duration;
+19	
+20		private float timeLeft;
+21	
+22		private Beam(PointF s, PointF e, Effects.Type asset, float duration) {
+23			super(Effects.get(asset));
+24	
+25			origin.set(0, height / 2);
+26	
+27			x = s.x - origin.x;
+28			y = s.y - origin.y;
+29	
+30			float dx = e.x - s.x;
+31			float dy = e.y - s.y;
+32			angle = (float) (Math.atan2(dy, dx) * A);
+33			scale.x = (float) Math.sqrt(dx * dx + dy * dy) / width;
+34	
+35			Sample.INSTANCE.play(Assets.SND_RAY);
+36	
+37			timeLeft = this.duration = duration;
+38		}
+39	
+40		public static class DeathRay extends Beam {
+41			public DeathRay(PointF s, PointF e) {
+42				super(s, e, Effects.Type.DEATH_RAY, 0.5f);
+43			}
+44		}
+45	
+46		public static class LightRay extends Beam {
+47			public LightRay(PointF s, PointF e) {
+48				super(s, e, Effects.Type.LIGHT_RAY, 1f);
+49			}
+50		}
+51	
+52		public static class HealthRay extends Beam{
+53			public HealthRay(PointF s, PointF e){
+54				super(s, e, Effects.Type.HEALTH_RAY, 0.75f);
+55			}
+56		}
+57	
+58		@Override
+59		public void update() {
+60			super.update();
+61	
+62			float p = timeLeft / duration;
+63			alpha(p);
+64			scale.set(scale.x, p);
+65	
+66			if ((timeLeft -= Game.elapsed) <= 0) {
+67				killAndErase();
+68			}
+69		}
+70	
+71		@Override
+72		public void draw() {
+73			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+74			super.draw();
+75			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+76		}
+77	}
+78	

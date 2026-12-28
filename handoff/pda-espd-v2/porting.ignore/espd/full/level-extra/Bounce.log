@@ -1,0 +1,65 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java** — 63 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+
+1	
+2	package com.github.epd.sprout.items.armor.glyphs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.effects.Pushing;
+9	import com.github.epd.sprout.items.armor.Armor;
+10	import com.github.epd.sprout.items.armor.Armor.Glyph;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.watabou.utils.PathFinder;
+14	import com.watabou.utils.Random;
+15	
+16	public class Bounce extends Glyph {
+17	
+18		private static final String TXT_BOUNCE = Messages.get(Bounce.class, "name");
+19	
+20		@Override
+21		public int proc(Armor armor, Char attacker, Char defender, int damage) {
+22	
+23			int level = Math.max(0, armor.level);
+24	
+25			if (Dungeon.level.adjacent(attacker.pos, defender.pos)
+26					&& !defender.properties().contains(Char.Property.IMMOVABLE)
+27					&& Random.Int(level + 5) >= 4) {
+28	
+29				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+30					int ofs = PathFinder.NEIGHBOURS8[i];
+31					if (attacker.pos - defender.pos == ofs) {
+32						int newPos = attacker.pos + ofs;
+33						if ((Level.passable[newPos] || Level.avoid[newPos])
+34								&& Actor.findChar(newPos) == null) {
+35	
+36							Actor.addDelayed(new Pushing(attacker, attacker.pos,
+37									newPos), -1);
+38	
+39							attacker.pos = newPos;
+40	
+41							if (attacker instanceof Mob) {
+42								Dungeon.level.mobPress((Mob) attacker);
+43							} else {
+44								Dungeon.level.press(newPos, attacker);
+45							}
+46	
+47						}
+48						break;
+49					}
+50				}
+51	
+52			}
+53	
+54			return damage;
+55		}
+56	
+57		@Override
+58		public String name(String weaponName) {
+59			return String.format(TXT_BOUNCE, weaponName);
+60		}
+61	
+62	}
+63	

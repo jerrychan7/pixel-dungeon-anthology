@@ -1,0 +1,43 @@
+{
+  "symbol": "CheckBox",
+  "targets": [
+    {
+      "name": "CheckBox",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/CheckBox.java",
+      "startLine": 4,
+      "id": "class:9a4e40a95999b11047a2f6f79bb6a54f",
+      "qualifiedName": "com.watabou.noosa.ui::CheckBox",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/CheckBox.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "CheckBox",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/CheckBox.java",
+        "startLine": 4,
+        "id": "class:9a4e40a95999b11047a2f6f79bb6a54f",
+        "qualifiedName": "com.watabou.noosa.ui::CheckBox",
+        "language": "java"
+      },
+      "roots": [
+        "class:9a4e40a95999b11047a2f6f79bb6a54f"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

@@ -1,0 +1,42 @@
+{
+  "symbol": "resetScene",
+  "targets": [
+    {
+      "name": "resetScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 240,
+      "id": "method:df8f3cc7e49011da54239b77531b5fd0",
+      "qualifiedName": "com.watabou.noosa::Game::resetScene",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "resetScene",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+        "startLine": 240,
+        "id": "method:df8f3cc7e49011da54239b77531b5fd0",
+        "qualifiedName": "com.watabou.noosa::Game::resetScene",
+        "language": "java"
+      },
+      "roots": [
+        "method:df8f3cc7e49011da54239b77531b5fd0"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

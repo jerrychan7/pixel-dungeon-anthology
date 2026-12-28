@@ -1,0 +1,846 @@
+{
+  "symbol": "Button",
+  "targets": [
+    {
+      "name": "Button",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 8,
+      "id": "class:061a6a3777f2069848565213c3a9524d",
+      "qualifiedName": "com.watabou.noosa.ui::Button",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Button.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Button",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+        "startLine": 8,
+        "id": "class:061a6a3777f2069848565213c3a9524d",
+        "qualifiedName": "com.watabou.noosa.ui::Button",
+        "language": "java"
+      },
+      "roots": [
+        "class:061a6a3777f2069848565213c3a9524d"
+      ],
+      "callers": [
+        {
+          "id": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:13cf79c03bd49f43343e947bfdb7848c",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            50
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:15f16d24fcf7979ea0243ea0d49f1c09",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/SpellButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3d287e8be7d7b8dd5e4572dd13841dde",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ExitButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5423ec2085f1b677fc89a70a8ad8d16c",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/HelpButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6080c5f41fa7bfce8428cba8d58c81b7",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6f0deaa78388ad8e80af5894a23cbe0d",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8fe809d6ca9d618fcbb9955840487bdd",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndRanking.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9234b9b20b9c1f35cf7b2c6c9662ab1b",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:94a0aad3af12c26cbfa48b9b738de2e5",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:968fdf6cee96b1e1c5f793984e2802b4",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a5184e936d96f62f707db8a6c88074d6",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c075a415dddc9e0f5374b5665b551785",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c6fd79e6f06321baa81f7b86ae2a5ffa",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c9ac47fdf938ca419d0a42b183f92ab0",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/DonateButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:cbfb9faafb7dbf84ca77d43e1e8f5ace",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ced6deb134664c484cbfca3736a4c67c",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:fe51aab93935581b8bd4a259e82dcce6",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13cf79c03bd49f43343e947bfdb7848c",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 50,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:15f16d24fcf7979ea0243ea0d49f1c09",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3d287e8be7d7b8dd5e4572dd13841dde",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 31,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5423ec2085f1b677fc89a70a8ad8d16c",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6080c5f41fa7bfce8428cba8d58c81b7",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 30,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6f0deaa78388ad8e80af5894a23cbe0d",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8fe809d6ca9d618fcbb9955840487bdd",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9234b9b20b9c1f35cf7b2c6c9662ab1b",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:94a0aad3af12c26cbfa48b9b738de2e5",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:968fdf6cee96b1e1c5f793984e2802b4",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a5184e936d96f62f707db8a6c88074d6",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c075a415dddc9e0f5374b5665b551785",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c6fd79e6f06321baa81f7b86ae2a5ffa",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c9ac47fdf938ca419d0a42b183f92ab0",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:cbfb9faafb7dbf84ca77d43e1e8f5ace",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ced6deb134664c484cbfca3736a4c67c",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fe51aab93935581b8bd4a259e82dcce6",
+          "target": "class:061a6a3777f2069848565213c3a9524d",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.ui.Button"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        }
+      ],
+      "total": 20,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        50
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/SpellButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ExitButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/HelpButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndRanking.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/DonateButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 20,
+  "limit": 2000,
+  "truncated": false
+}

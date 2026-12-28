@@ -1,0 +1,315 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java** — 313 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.Blob;
+9	import com.github.epd.sprout.actors.blobs.ConfusionGas;
+10	import com.github.epd.sprout.actors.blobs.CorruptGas;
+11	import com.github.epd.sprout.actors.blobs.ParalyticGas;
+12	import com.github.epd.sprout.actors.blobs.Regrowth;
+13	import com.github.epd.sprout.actors.blobs.ToxicGas;
+14	import com.github.epd.sprout.actors.blobs.VenomGas;
+15	import com.github.epd.sprout.actors.buffs.Buff;
+16	import com.github.epd.sprout.actors.buffs.Burning;
+17	import com.github.epd.sprout.actors.buffs.Frost;
+18	import com.github.epd.sprout.effects.MagicMissile;
+19	import com.github.epd.sprout.effects.Speck;
+20	import com.github.epd.sprout.effects.SpellSprite;
+21	import com.github.epd.sprout.effects.particles.ShadowParticle;
+22	import com.github.epd.sprout.items.bombs.Bomb;
+23	import com.github.epd.sprout.items.Generator;
+24	import com.github.epd.sprout.items.scrolls.ScrollOfRecharging;
+25	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+26	import com.github.epd.sprout.items.weapon.enchantments.Instability;
+27	import com.github.epd.sprout.levels.Terrain;
+28	import com.github.epd.sprout.mechanics.Ballistica;
+29	import com.github.epd.sprout.messages.Messages;
+30	import com.github.epd.sprout.plants.Plant;
+31	import com.github.epd.sprout.scenes.GameScene;
+32	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+33	import com.github.epd.sprout.utils.GLog;
+34	import com.watabou.noosa.audio.Sample;
+35	import com.watabou.utils.Callback;
+36	import com.watabou.utils.Random;
+37	
+38	public class RandomWand extends Wand {
+39	
+40		{
+41			name = Messages.get(this, "name");
+42			image = ItemSpriteSheet.WAND_ADAMANT;
+43			collisionProperties = Ballistica.PROJECTILE;
+44		}
+45	
+46		@Override
+47		protected void onZap(Ballistica bolt) {
+48			float COMMON_CHANCE = 0.5f;
+49			float UNCOMMON_CHANCE = 0.5f;
+50			//float RARE_CHANCE = 0.09f;
+51			//float VERY_RARE_CHANCE = 0.01f;
+52			switch (2) {
+53				case 0:
+54				default:
+55					commonEffect(bolt);
+56					break;
+57				case 1:
+58					uncommonEffect(bolt);
+59					break;
+60			}
+61		}
+62	
+63		@Override
+64		protected void fx(Ballistica bolt, Callback callback) {
+65			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+66			Sample.INSTANCE.play(Assets.SND_ZAP);
+67		}
+68	
+69		@Override
+70		public String desc() {
+71			return Messages.get(this, "desc");
+72		}
+73	
+74	
+75		private void commonEffect(Ballistica bolt) {
+76			switch (Random.Int(3)) {
+77	
+78				//anti-entropy
+79				case 0:
+80					Char target = Actor.findChar(bolt.collisionPos);
+81					switch (Random.Int(2)) {
+82						case 0:
+83							if (target != null)
+84								Buff.affect(target, Burning.class).reignite(target);
+85							break;
+86						case 1:
+87							if (target != null)
+88								Buff.affect(target, Frost.class, Frost.duration(target) * Random.Float(3f, 5f));
+89							break;
+90					}
+91	
+92					break;
+93	
+94				//spawns some regrowth
+95				case 1:
+96	
+97					int c = Dungeon.level.map[bolt.collisionPos];
+98					if (c == Terrain.EMPTY ||
+99							c == Terrain.EMBERS ||
+100							c == Terrain.EMPTY_DECO ||
+101							c == Terrain.GRASS ||
+102							c == Terrain.HIGH_GRASS) {
+103						GameScene.add(Blob.seed(bolt.collisionPos, 30, Regrowth.class));
+104					}
+105	
+106					break;
+107	
+108				//random teleportation
+109				/*case 2:
+110					switch (Random.Int(2)) {
+111						case 0:
+112							ScrollOfTeleportation.teleportHero(Dungeon.hero);
+113							break;
+114						case 1:
+115	
+116							Char ch = Actor.findChar(bolt.collisionPos);
+117							if (ch != null && !ch.properties().contains(Char.Property.IMMOVABLE)) {
+118								int count = 10;
+119								int pos;
+120								do {
+121									pos = Dungeon.level.randomRespawnCell();
+122									if (count-- <= 0) {
+123										break;
+124									}
+125								} while (pos == -1);
+126								if (pos == -1 || Dungeon.bossLevel()) {
+127									GLog.w(Messages.get(ScrollOfTeleportation.class, "no_tele"));
+128								} else {
+129									ch.pos = pos;
+130									ch.sprite.place(ch.pos);
+131									ch.sprite.visible = Dungeon.visible[pos];
+132								}
+133							}
+134	
+135							break;
+136					}
+137					break;*/
+138	
+139				//random gas at location
+140				case 2:
+141	
+142					switch (Random.Int(5)) {
+143						case 0:
+144							GameScene.add(Blob.seed(bolt.collisionPos, 800, ConfusionGas.class));
+145							break;
+146						case 1:
+147							GameScene.add(Blob.seed(bolt.collisionPos, 500, ToxicGas.class));
+148							break;
+149						case 2:
+150							GameScene.add(Blob.seed(bolt.collisionPos, 200, ParalyticGas.class));
+151							break;
+152						case 3:
+153							GameScene.add(Blob.seed(bolt.collisionPos, 40 + 20 * level(), VenomGas.class));
+154							break;
+155						case 4:
+156							GameScene.add(Blob.seed(bolt.collisionPos, 40, CorruptGas.class));
+157					}
+158	
+159					break;
+160			}
+161	
+162		}
+163	
+164		private static void uncommonEffect(Ballistica bolt) {
+165			switch (Random.Int(4)) {
+166	
+167				//Random plant
+168				case 0:
+169	
+170					int pos = bolt.collisionPos;
+171					//place the plant infront of an enemy so they walk into it.
+172					if (Actor.findChar(pos) != null && bolt.dist > 1) {
+173						pos = bolt.path.get(bolt.dist - 1);
+174					}
+175	
+176					if (pos == Terrain.EMPTY ||
+177							pos == Terrain.EMBERS ||
+178							pos == Terrain.EMPTY_DECO ||
+179							pos == Terrain.GRASS ||
+180							pos == Terrain.HIGH_GRASS) {
+181						Dungeon.level.plant((Plant.Seed) Generator.random(Generator.Category.SEED), pos);
+182					}
+183	
+184					break;
+185	
+186	
+187				case 1:
+188					//Health transfer
+189					final Char target = Actor.findChar(bolt.collisionPos);
+190					if (target != null) {
+191	
+192						int damage = Dungeon.hero.lvl * 2;
+193	
+194						Dungeon.hero.HP = Math.min(Dungeon.hero.HT, Dungeon.hero.HP + damage);
+195						Dungeon.hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 3);
+196						target.damage(damage, RandomWand.class);
+197						target.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+198	
+199					}
+200					break;
+201	
+202				//Bomb explosion
+203				case 2:
+204	
+205					new Bomb().explode(bolt.collisionPos);
+206	
+207					break;
+208	
+209				//recharge
+210				case 3:
+211					curUser.belongings.charge(true);
+212					ScrollOfRecharging.charge(Dungeon.hero);
+213					SpellSprite.show(Dungeon.hero, SpellSprite.CHARGE);
+214					break;
+215			}
+216	
+217		}
+218	
+219		private static void rareEffect(Ballistica bolt) {
+220			switch (Random.Int(4)) {
+221	
+222				//sheep transformation
+223				case 0:
+224							/*Char ch = Actor.findChar(bolt.collisionPos);
+225	
+226							if (ch != null && ch != user
+227									&& !ch.properties().contains(Char.Property.BOSS)
+228									&& !ch.properties().contains(Char.Property.MINIBOSS)) {
+229								Sheep sheep = new Sheep();
+230								sheep.lifespan = 10;
+231								sheep.pos = ch.pos;
+232								ch.destroy();
+233								ch.sprite.killAndErase();
+234								Dungeon.level.mobs.remove(ch);
+235								HealthIndicator.instance.target(null);
+236								GameScene.add(sheep);
+237								CellEmitter.get(sheep.pos).burst(Speck.factory(Speck.WOOL), 4);
+238							} else {
+239								GLog.i(Messages.get(CursedWand.class, "nothing"));
+240							}
+241							*/
+242					break;
+243	
+244				//curses!
+245				case 1:
+246					//CursingTrap.curse(user);
+247					break;
+248	
+249	
+250				case 2:
+251					//inter-level teleportation
+252					break;
+253	
+254	
+255				case 3:
+256					//summon monsters
+257	
+258					break;
+259			}
+260		}
+261	
+262		private static void veryRareEffect(Ballistica bolt) {
+263			switch (Random.Int(2)) {
+264	
+265				//great forest fire!
+266				case 0:
+267					/*for (int i = 0; i < Level.LENGTH; i++) {
+268						int c = Dungeon.level.map[i];
+269						if (c == Terrain.EMPTY ||
+270								c == Terrain.EMBERS ||
+271								c == Terrain.EMPTY_DECO ||
+272								c == Terrain.GRASS ||
+273								c == Terrain.HIGH_GRASS) {
+274							GameScene.add(Blob.seed(i, 15, Regrowth.class));
+275						}
+276					}
+277					do {
+278						GameScene.add(Blob.seed(Dungeon.level.randomDestination(), 10, Fire.class));
+279					} while (Random.Int(5) != 0);
+280					new Flare(8, 32).color(0xFFFF66, true).show(Dungeon.hero.sprite, 2f);
+281					Sample.INSTANCE.play(Assets.SND_TELEPORT);
+282					GLog.p(Messages.get(RandomWand.class, "grass"));
+283					GLog.w(Messages.get(RandomWand.class, "fire"));*/
+284					break;
+285	
+286				//superpowered mimic
+287				case 1:
+288					/*Mimic mimic = Mimic.spawnAt(bolt.collisionPos, new ArrayList<Item>());
+289					if (mimic != null) {
+290						mimic.adjustStats(Dungeon.depth + 10);
+291						mimic.HP = mimic.HT;
+292						Item reward;
+293						do {
+294							reward = Generator.random(Random.oneOf(Generator.Category.WEAPON, Generator.Category.ARMOR,
+295									Generator.Category.RING, Generator.Category.WAND));
+296						} while (reward.level < 2 && !(reward instanceof MissileWeapon));
+297						Sample.INSTANCE.play(Assets.SND_MIMIC, 1, 1, 0.5f);
+298						mimic.items.clear();
+299						mimic.items.add(reward);
+300					} else {
+301						GLog.i(Messages.get(RandomWand.class, "nothing"));
+302					}*/
+303	
+304					break;
+305			}
+306		}
+307	
+308		@Override
+309		public void proc(Char attacker, Char defender, int damage) {
+310			new Instability().proc(this, attacker, defender, damage);
+311		}
+312	}
+313	

@@ -1,0 +1,194 @@
+**app/src/main/java/com/github/epd/sprout/Bones.java** — 192 lines, 10 symbols · used by 14 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java, +6 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import android.content.Context;
+5	
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.items.Generator;
+8	import com.github.epd.sprout.items.Gold;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.artifacts.Artifact;
+11	import com.github.epd.sprout.items.weapon.missiles.MissileWeapon;
+12	import com.watabou.gltextures.TextureCache;
+13	import com.watabou.noosa.Game;
+14	import com.watabou.utils.Bundle;
+15	import com.watabou.utils.Random;
+16	
+17	import java.io.File;
+18	import java.io.IOException;
+19	import java.io.InputStream;
+20	import java.io.OutputStream;
+21	import java.util.ArrayList;
+22	import java.util.Iterator;
+23	
+24	public class Bones {
+25	
+26		private static final String BONES_FILE = "bones.dat";
+27	
+28		private static final String LEVEL = "level";
+29		private static final String ITEM = "item";
+30	
+31		private static int depth = -1;
+32		private static Item item;
+33	
+34		public static void leave() {
+35	
+36			depth = Dungeon.depth;
+37	
+38			// heroes which have won the game, who die far above their farthest
+39			// depth, or who are challenged drop no bones.
+40			if (Statistics.amuletObtained || (Statistics.deepestFloor - 5) >= depth
+41					|| Dungeon.challenges > 0) {
+42				depth = -1;
+43				return;
+44			}
+45	
+46			item = pickItem(Dungeon.hero);
+47	
+48			Bundle bundle = new Bundle();
+49			bundle.put(LEVEL, depth);
+50			bundle.put(ITEM, item);
+51	
+52			try {
+53				OutputStream output = Game.instance.openFileOutput(BONES_FILE,
+54						Context.MODE_PRIVATE);
+55				Bundle.write(bundle, output);
+56				File file = new File(TextureCache.context.getExternalFilesDir(null), BONES_FILE);
+57				Bundle.writeext(bundle, file);
+58				output.close();
+59			} catch (IOException e) {
+60	
+61			}
+62		}
+63	
+64		private static Item pickItem(Hero hero) {
+65			Item item = null;
+66			if (Random.Int(2) == 0) {
+67				switch (Random.Int(7)) {
+68					case 0:
+69						item = hero.belongings.weapon;
+70						break;
+71					case 1:
+72						item = hero.belongings.armor;
+73						break;
+74					case 2:
+75						item = hero.belongings.misc1;
+76						break;
+77					case 3:
+78						item = hero.belongings.misc2;
+79						break;
+80					case 4:
+81						item = hero.belongings.misc3;
+82						break;
+83					case 5:
+84						item = hero.belongings.misc4;
+85						break;
+86					case 6:
+87						item = Dungeon.quickslot.randomNonePlaceholder();
+88						break;
+89				}
+90				if (item != null && !item.bones)
+91					return pickItem(hero);
+92			} else {
+93	
+94				Iterator<Item> iterator = hero.belongings.backpack.iterator();
+95				Item curItem;
+96				ArrayList<Item> items = new ArrayList<Item>();
+97				while (iterator.hasNext()) {
+98					curItem = iterator.next();
+99					if (curItem.bones)
+100						items.add(curItem);
+101				}
+102	
+103				if (Random.Int(3) < items.size()) {
+104					item = Random.element(items);
+105					if (item.stackable) {
+106						if (item instanceof MissileWeapon) {
+107							item.quantity(Random.NormalIntRange(1, item.quantity()));
+108						} else {
+109							item.quantity(Random.NormalIntRange(1,
+110									(item.quantity() + 1) / 2));
+111						}
+112					}
+113				}
+114			}
+115			if (item == null) {
+116				if (Dungeon.gold > 50) {
+117					item = new Gold(Random.NormalIntRange(50, Dungeon.gold));
+118				} else {
+119					item = new Gold(50);
+120				}
+121			}
+122			return item;
+123		}
+124	
+125		public static Item get() {
+126			if (depth == -1) {
+127	
+128				try {
+129					InputStream input = Game.instance.openFileInput(BONES_FILE);
+130					Bundle bundle = Bundle.read(input);
+131					input.close();
+132	
+133					depth = bundle.getInt(LEVEL);
+134					item = (Item) bundle.get(ITEM);
+135	
+136					return get();
+137	
+138				} catch (Exception e) {
+139					return null;
+140				}
+141	
+142			} else {
+143				// heroes who are challenged cannot find bones
+144				if (depth == Dungeon.depth && Dungeon.challenges == 0) {
+145					Game.instance.deleteFile(BONES_FILE);
+146					depth = 0;
+147	
+148					if (item instanceof Artifact) {
+149						if (Generator.removeArtifact((Artifact) item)) {
+150							try {
+151								Artifact artifact = (Artifact) item.getClass()
+152										.newInstance();
+153								artifact.cursed = true;
+154								artifact.cursedKnown = true;
+155								// caps displayed artifact level
+156								artifact.transferUpgrade(Math.min(
+157										item.visiblyUpgraded(),
+158										1 + ((Dungeon.depth * 3) / 10)));
+159	
+160								return item;
+161							} catch (Exception e) {
+162								return new Gold(item.price());
+163							}
+164						} else {
+165							return new Gold(item.price());
+166						}
+167					}
+168	
+169					if (item.isUpgradable()) {
+170						item.cursed = true;
+171						item.cursedKnown = true;
+172						if (item.isUpgradable()) {
+173							// gain 1 level every 3.333 floors down plus one
+174							// additional level.
+175							int lvl = 1 + ((Dungeon.depth * 3) / 10);
+176							if (lvl < item.level) {
+177								item.degrade(item.level - lvl);
+178							}
+179							item.levelKnown = false;
+180						}
+181					}
+182	
+183					item.syncVisuals();
+184	
+185					return item;
+186				} else {
+187					return null;
+188				}
+189			}
+190		}
+191	}
+192	

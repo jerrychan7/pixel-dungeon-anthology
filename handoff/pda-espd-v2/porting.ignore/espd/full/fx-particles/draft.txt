@@ -1,0 +1,67 @@
+# 简单发芽的粒子：谁选落点，谁决定何时结束
+
+一次发射不一定只画一个点。比如蛛网把一次发射分给所有可见且有蛛网的格子，每格取一个随机位置，再在同一点放三根方向独立的丝。[蛛网启动](@actors/blobs/Web.java#L41-L44) [逐格调用](@effects/BlobEmitter.java#emit) [三次重置](@effects/particles/WebParticle.java#FACTORY,reset) 反过来，画面上的粒子还没消失，飞弹就可以交还控制权；命中不能等粒子全部回收。[飞弹更新](@effects/MagicMissile.java#update:171-181) [发射器更新](~noosa/particles/Emitter.java#update)
+
+## 从请求到绘制
+
+1. [场景取发射器](@scenes/GameScene.java#L639-L646)时从组里回收并复活；没有场景返回空，而[格子助手](@effects/CellEmitter.java#get,center,bottom)直接调用它的定位方法，不会自动忽略这次请求。三种定位分别是整格、中心点、底边横线；[角色的 emitter 和 centerEmitter](@sprites/CharSprite.java#emitter,centerEmitter)则分别绑定精灵和截取当前中心点。前者发射时才取目标矩形，后者和格子定位会清掉旧目标；即使宽高为零，普通发射也照取两个随机数。[定位与发射](~noosa/particles/Emitter.java#pos,emit) [随机数](~utils/Random.java#Float)
+2. [burst、pour、start](~noosa/particles/Emitter.java#burst,pour,start)只设置状态，不同步造粒子。前者间隔为零，第二种数量为零；重启会换工厂和混合方式，清计数，把累计时间设为在间隔内随机抽的值并打开开关。[每帧](~noosa/particles/Emitter.java#update)开着才加时间，严格大于间隔就扣掉间隔并以从零递增的序号发射，允许一帧补多次；仅正数量达到上限才关闭。关闭后仍更新子对象，进入更新时已关闭且允许自动回收、存活数为零才杀掉发射器。零间隔配非正数量、一旦累计时间大于零就无法退出循环，不能把零数量解释为不画。
+3. [工厂默认不发光、绘制按组切换](~noosa/particles/Emitter.java#Factory,lightMode,draw)：下文称“加亮”的工厂返回真，绘制时源乘透明度、目标乘一，之后恢复目标乘一减源透明度；其余走普通绘制。各工厂不靠序号选外观，按具体类取对象再复活和重置，没有返回给规则层的结果。组先找同一实际类且 `exists` 为假的对象，找不到才构造并加入；构造或加入出现捕获范围内的异常会打印并返回空，工厂接着解引用会失败。[取对象](~noosa/Group.java#recycle,getFirstAvailable) [复活只改 alive 和 exists](~noosa/Gizmo.java#revive,kill) [例：火花](@effects/particles/SparkParticle.java#FACTORY,reset)
+4. 普通发射器先发射后更新组，新粒子当帧就参与。组对存在且活动的成员更新，绘制另查可见性；不能把隐藏等同暂停。[遍历](~noosa/Group.java#update,draw) [发射顺序](~noosa/particles/Emitter.java#update) [运动](~noosa/Visual.java#L136-L149)先用帧秒数把加速度加进速度，再用新速度移动并推进角度；[像素粒子](~noosa/particles/PixelParticle.java#PixelParticle,update:32-39)以半像素为原点偏移，移动后扣剩余时间 `left`，非正即杀掉，但子类仍执行本次更新的剩余语句。下文 `p` 是扣完后的 `left / lifespan`，`am` 是透明度乘数。[缩小型](~noosa/particles/PixelParticle.java#Shrinking,update:42-46)用初始大小乘剩余比例更新[缩放](~noosa/PseudoPixel.java#size)，不是把上帧缩放再乘一次。
+
+帧秒数来自[游戏时钟](~noosa/Game.java#onPause,onResume,onDrawFrame,update)：暂停时暂停场景和视图，恢复清掉上一时刻，首帧差值为零，之后由毫秒差乘时间倍率换算。不要用角色回合推进；[场景更新](@scenes/GameScene.java#L424-L430)先更新组，再判断是否冻结水面偏移，这一判断不包住前面的更新。[随机浮点](~utils/Random.java#Float,Int,IntRange)用系统 `Math.random()` 映射后转单精度，两端可倒置，整数范围 `IntRange` 含两端；[极坐标](~utils/PointF.java#polar)用弧度，横向取余弦、纵向取正弦。[颜色插值](~utils/ColorMath.java#interpolate:6-29,random)在两端外返回端点，中间逐通道向零截断，随机颜色共用一次插值比例；[着色](~noosa/Visual.java#color)只改颜色分量，不覆盖刚写好的透明度。
+
+## 爆炸、火焰和电光
+
+[炸弹](@items/bombs/Bomb.java#L208-L223)只在中心可见时请求中心爆光，九格循环另查范围和每格可见性发烟；可燃地形的处理不在可见性判断里。[机器人](@actors/mobs/BrokenRobot.java#L190-L203)也分开判断，不能由一个开关控制两种效果；[饺子炸弹](@items/bombs/DumplingBomb.java#L115-L122)的爆光行甚至是注释，只保留烟。
+
+- [BlastParticle](@effects/particles/BlastParticle.java#BlastParticle,FACTORY,reset,update)是橙色加亮的缩小型，每次重抽寿命和向上半圆的初速，向下加速；淡入比较的是剩余**秒数**，只剩不足 0.8 秒就完全不透明，不按比例等到寿命过了两成。若随机寿命为零，父类这次就杀掉，缩放计算仍可能除零。[缩小顺序](~noosa/particles/PixelParticle.java#update:42-46)
+- [SmokeParticle](@effects/particles/SmokeParticle.java#SmokeParticle,FACTORY,reset,update)是深灰普通粒子，向上加速；每次重抽寿命和两轴速度，先淡入，在 `p=0.8` 转为随剩余比例淡出，大小全程增大。不要误用[城市关卡的同名内部类](@levels/CityLevel.java#SmokeParticle)。
+- [SparkParticle](@effects/particles/SparkParticle.java#SparkParticle,FACTORY,reset,update)的初始尺寸只在构造时设，加亮、向下加速，重置时重抽寿命和向上半圆初速，每帧按剩余比例随机改大小，连死亡帧也抽。[闪电杖](@items/wands/WandOfLightning.java#L53,L111,L154)会选角色中心或格中心发三颗，[闪电陷阱](@levels/traps/LightningTrap.java#L50-L51)改为在三四颗之间抽取。
+- [EnergyParticle](@effects/particles/EnergyParticle.java#EnergyParticle,FACTORY,reset,update)也加亮且逐帧随机大小，但淡黄色、全圆速度在构造时确定；复用时从给定点减去速度乘总寿命的位置出发，向该点汇聚，前半线性变亮、后半按 `4p²` 淡出。[充能卷轴](@items/scrolls/ScrollOfRecharging.java#L47)给的是英雄中心，十五颗不应从中心向外散。
+
+[FlameParticle](@effects/particles/FlameParticle.java#FlameParticle,FACTORY,reset,update)与[ElmoParticle](@effects/particles/ElmoParticle.java#ElmoParticle,FACTORY,reset,update)都是加亮的缩小型，恢复完整寿命和初始大小，速度清零，向上加速，最初两成时间线性淡入后不再淡出；前者橙色，后者绿色。不要只按颜色替换调用，因为发射时间和位置由调用者决定：
+
+- [火焰区域](@actors/blobs/Fire.java#L92)正间隔、零数量持续发；[监狱墙上火把](@levels/PrisonLevel.java#L129-L133,L146-L158)沿短横线持续发，隐藏时跳过更新；[物品火把](@items/consumables/Torch.java#L51)和[大厅首领层](@levels/HallsBossLevel.java#L192)只各发三次，间隔不同。[火焰药水](@items/potions/PotionOfLiquidFlame.java#L46)按偏移格爆发，[火焰杖](@items/wands/WandOfFirebolt.java#L55-L61,L80-L86)直接命中发五颗，近战触发要求等级大于随机值，数量为等级加一、封顶十；[火焰附魔](@items/weapon/enchantments/Fire.java#L32-L43,L57-L68)两处先把等级限制为非负，点燃另有随机判断，没点燃也可能伤害并发粒子。
+- [角色燃烧和寒冷](@sprites/CharSprite.java#L242-L249,L267-L270,L275-L281,L306-L310,L327-L338)分别绑精灵持续发火焰和雪，更新时同步可见性，移除状态关闭开关并清引用，不立即擦除已发粒子。[SnowParticle](@effects/particles/SnowParticle.java#SnowParticle,FACTORY,reset,update)不加亮，构造抽向下速度，按整段行程把起点上移，透明度在中点最高；[冰冻区域](@actors/blobs/Freezing.java#L41)和[冰霜戒指](@items/artifacts/RingOfFrost.java#L81,L105)则用整格、有限六次，不绑定移动目标。
+- 绿焰既有[商店格子爆发](@actors/mobs/npcs/Shopkeeper.java#L50,L58)、[消耗物品时跟随英雄](@items/artifacts/RingOfDisintegration.java#L284-L290)，也有[法师甲固定中心四次](@items/armor/MageArmor.java#L57)和[制杖师](@sprites/WandmakerSprite.java#L56)、[工匠](@sprites/TinkererSprite.java#L56)绑定精灵快速发六十次。不能把所有 `start` 改成同帧 `burst`。
+
+## 飞弹经过、命中和诅咒
+
+[飞弹重置和尺寸](@effects/MagicMissile.java#L22-L54)保存回调，按两个格中心的距离和速度算飞行时间；该类私有的 `time` 与[发射器累计时间](~noosa/particles/Emitter.java#time,start)不是一个字段。[各飞弹](@effects/MagicMissile.java#L64-L103,L114-L136,L162-L168)按类型改变采样方框，以相同短间隔持续发，三种火弹的框大小也不同。[更新](@effects/MagicMissile.java#L170-L182)先由父类在旧位置发射并更新，再在开关打开时移动、扣飞行时间，到时关开关并直接调回调，没有空值保护。不要让尾迹的寿命改变命中时刻。
+
+- [WoolParticle](@effects/particles/WoolParticle.java#WoolParticle,FACTORY,reset)按构造时随机的灰白色向上加速，重置重抽寿命和双轴速度，继承缩小，无额外淡出。[PoisonParticle](@effects/particles/PoisonParticle.java#PoisonParticle,MISSILE,resetMissile,SPLASH,resetSplash,update)两工厂都加亮并向下加速，飞弹尾迹向上半圆慢散，溅射向下半圆快散；透明度取 `p`，尺寸从一增到四，紫转绿。[毒陷阱](@levels/traps/PoisonTrap.java#L23)和[毒杖](@items/wands/WandOfPoison.java#L66)都在格中心溅射，分别三颗和五颗。
+- [PurpleParticle](@effects/particles/PurpleParticle.java#PurpleParticle,MISSILE,reset,BURST,resetBurst,update)普通尾迹两轴独立微动，加亮爆发改为全圆射出，均随 `p` 淡出、由小变大、红转暗紫。[解离杖](@items/wands/WandOfDisintegration.java#L68-L69,L84-L88)沿途每格和伤害后的角色中心分别抽一两颗；[机器人](@actors/mobs/BrokenRobot.java#L139-L143)检查可见才发；[刻笔](@items/consumables/Stylus.java#L81)虽选 `BURST` 工厂，仍按间隔发十次。
+- [RainbowParticle](@effects/particles/RainbowParticle.java#RainbowParticle,BURST,resetBurst,reset,update)保留类似的慢速 `reset`，但本类只给加亮全圆爆发工厂，走 `resetBurst`；颜色在构造时随机取二十四位，复用不变，只淡出、放大。[棱光杖](@items/wands/WandOfPrismaticLight.java#L62-L71,L99)路径按格随机一两颗，非亡灵目标在中心爆发后受伤；亡灵则改为跟随角色的上升阴影并放大伤害，两种目标数量都随等级增加。
+- [ShadowParticle](@effects/particles/ShadowParticle.java#ShadowParticle,MISSILE,reset,CURSE,resetCurse,UP,resetUp,update)三种都是普通缩小型，逐帧从 `0x440044` 转黑，先线性淡入再平方淡出。尾迹原地微动；诅咒的初始尺寸更大，从全圆速度反推起点向内收；上升型寿命翻倍，横向微动，纵速用倒序的负端点抽。[圣杯](@items/artifacts/ChaliceOfBlood.java#L94-L102)分三档爆发诅咒，[解除诅咒卷轴](@items/scrolls/ScrollOfRemoveCurse.java#L91)定时上升，[传送卷轴](@items/scrolls/ScrollOfTeleportation.java#L94)则一次爆发上升。[输血杖](@items/wands/WandOfTransfusion.java#L78-L81,L98-L103)对角色伤害后按等级发上升阴影，物品解除诅咒则在格内固定发十次。
+
+## 血条和地面效果
+
+[BloodParticle](@effects/particles/BloodParticle.java#BloodParticle,FACTORY,reset,BURST,resetBurst,update)本身白色，向下加速并缩小，剩余比例大于六成时淡入。普通工厂从静止开始、恢复完整寿命；加亮爆发全圆散开，初始大小改为五，只把 `left` 改成半秒，分母仍为 0.8 秒。[输血杖](@items/wands/WandOfTransfusion.java#L46-L53,L160-L165)沿路径每格中心爆发一颗，攻击者二十颗那段在注释里。[首领血条](@ui/BossHealthBar.java#L47-L52,L69-L96)把普通发射器绑在骷髅上，初始化持续发射后禁用自动回收并关闭；先更新子对象，再根据首领状态更新，血量比例严格低于四分之一时设置流血，没有对应的恢复血量自动关闭分支。标志变化才切骷髅着色及开关，换首领会清流血标志。红色骷髅不是粒子颜色。
+
+[EarthParticle](@effects/particles/EarthParticle.java#EarthParticle,FACTORY,reset,update)的土色和倾角构造时选定，复用只恢复位置和剩余寿命；大小前半增大、后半缩小。它沿格底边定时发八次，来自[缠绕](@items/armor/glyphs/Entanglement.java#L32-L36)、[大地灌注](@actors/buffs/EarthImbue.java#L15)、[自然凉鞋](@items/artifacts/SandalsOfNature.java#L80-L84)和[地根草](@plants/Earthroot.java#L35)，不是[土飞弹的同名缩小型](@effects/MagicMissile.java#L88-L94,L225-L241)。
+
+[LeafParticle](@effects/particles/LeafParticle.java#LeafParticle,color1,color2,GENERAL,LEVEL_SPECIFIC,reset)的两个同名静态颜色字段不是工厂的取色来源。每次取对象后先随机上色，通用型取固定绿色区间，关卡型读取当时 `Dungeon.level` 的两种颜色；再复活、随机横速和初始大小，先上抛再受向下加速度并逐渐缩小。[植物](@plants/Plant.java#L68)和[树叶飞弹](@effects/MagicMissile.java#L130-L136)用通用型；[高草](@levels/features/HighGrass.java#L68-L78)默认四片，守望者获得树肤并改成八片，之后可见性才决定是否观察。[输血杖](@items/wands/WandOfTransfusion.java#L116-L133)长草四片，余烬成功植株则八片；[再生](@actors/blobs/Regrowth.java#L64)和[水](@actors/blobs/Water.java#L52)按区域持续发关卡色。
+
+[区域发射器](@effects/BlobEmitter.java#BlobEmitter,emit)构造时让区域配置自己。每次到期体积非正就返回，否则范围空时先重建，按列再按行筛当前强度为正且可见的格子，分别抽横纵坐标，同一轮传同一个序号；即使没合格格子，[外部计数]相应也已增加。[发射循环](~noosa/particles/Emitter.java#update)
+
+- [WebParticle](@effects/particles/WebParticle.java#WebParticle,FACTORY,reset,update)普通灰丝，每根独立复活、恢复寿命并重抽角度，透明度先升后降，仅纵向缩短。[蛛网](@actors/blobs/Web.java#L43)一次到期若两格可见且有量，就应产生六根而不是二根或三根。
+- [ShaftParticle](@effects/particles/ShaftParticle.java#ShaftParticle,FACTORY,offs,reset,update)加亮且匀速上移；随机偏移 `offs` 是负的或零，从寿命里减掉它会延长剩余时间。初期 `p` 可以大于一，透明度和横向缩放可为负，纵向也随时间伸长；不要改成延迟后才开始移动。[植被](@actors/blobs/Foliage.java#L59)和[传送门](@actors/blobs/Portal.java#L41)按区域持续发；[太阳草](@plants/Sungrass.java#L36)、[生命之水](@actors/blobs/WaterOfHealth.java#L32)整格三次，[干玫瑰](@items/artifacts/DriedRose.java#L107-L111)整格四次，[幽灵精灵](@sprites/GhostSprite.java#L47)随精灵四次。
+
+## 深坑上的风和水
+
+[场景建立](@scenes/GameScene.java#L157-L163)调用当前关卡添加装饰。[关卡基类](@levels/Level.java#L503-L512)给每个坑格建风组；只有不在首行且正上方是水，才为**上方水格**建水流组。两组都按传入格号保存位置，[换算](@DungeonTilemap.java#tileToWorld)用当前宽度取余和整数除法。它们不走普通发射器的补发循环：
+
+- [Flow 组](@effects/particles/FlowParticle.java#Flow,DELAY,pos,x,y,delay,update:77-83)保存水格左边和底边上方一像素的坐标，初始倒计时及每次重抽都以 `DELAY` 为上界。每帧把水格可见性赋给组，只有可见才先更新旧粒子再扣时间，到零或以下重抽并沿横向随机发一颗。[FlowParticle](@effects/particles/FlowParticle.java#FlowParticle,FACTORY,reset,update:45-51)也提供普通工厂，但组直接回收并重置；构造时抽角速度、配置向下加速度，重置清速度、尺寸和透明度，不重抽角速度也不清累计角度；随后扩大，淡入再淡出。
+- [Wind 组](@effects/particles/WindParticle.java#Wind,pos,x,y,delay,update:79-85)存坑格左上角，按坑格可见性同样先更新再计时，随机等待上界五秒，在整格随机取点。[WindParticle](@effects/particles/WindParticle.java#WindParticle,FACTORY,angle,speed,reset,update:51-56)可由普通工厂重置，组也直接重置；寿命和尺寸按实例构造时抽。静态方向和速度由所有实例共享，先复制到父类实例速度并按大小缩放，以采样点为行程中点倒推出发点，随后才微调共享方向、换新向量供下一颗使用。重置透明度为零，之后先升后降，峰值随尺寸变。
+
+这两组隐藏期间连旧粒子也停在原进度；再次可见继续倒计时，不补隐藏期间的发射。即使帧特别长也只发一颗，且新粒子要到下次可见更新才移动。[水流顺序](@effects/particles/FlowParticle.java#update:77-83) [风顺序](@effects/particles/WindParticle.java#update:79-85)
+
+## 网页版放在哪里，怎样验证
+
+以下是移植建议，不是已经实现的接口。
+
+- 在 `src/render/effects/particles/` 按上文十九个顶层类各放一个同名 TypeScript 文件。各自保留工厂、构造、重置和逐帧算法；风和水流的组留在对应文件中，直接调用重置。火焰和绿焰也不要共用同一构造器作为回收键，否则[按实际类取对象](~noosa/Group.java#getFirstAvailable)会取错颜色。将组、发射器、像素粒子和缩小型放在画面的基础模块，基础模块只收工厂和构造器，不反向导入特效；混合切换通过画图接口交给 `src/render/webgl2/`。
+- `src/logic/` 通过自己声明的通知传效果种类、格号或角色标识、定位方式、间隔、次数和开关，不取回粒子；由 `src/ui/` 接线，血条自管骷髅和开关，画面不导入界面。场景读公开的当前层宽度、颜色、区域、坑水和视野数据，按实际发射时刻取值。换层或读档重建场景时重新建组，不把缓存坐标或倒计时加入规则存档；共享风向放在粒子类而非每个组。飞弹另带一次性到达回调，区分飞行倒计时和发射累计时间；测短途飞弹跨过终点时，先出尾迹再通知命中，下帧尾迹仍可动。[飞弹顺序](@effects/MagicMissile.java#L170-L182)
+- 画面从平台取得帧差和随机源，规则选择的随机颗数在调用处抽完再通知，别在绘制时重抽。核对上游时用同一串预设随机值记录顺序，包含零尺寸采样、构造、死亡帧和复用；不要假设原来有独立粒子随机流。[随机实现](~utils/Random.java#Float,IntRange) 对照[风重置](@effects/particles/WindParticle.java#reset)连续发两颗再复用第一颗，检查第二颗沿扰动后的方向而第一颗不受追溯影响；静态 `speed` 和继承的实例 `speed` 要另起名字，不能共享可变引用。
+- 对照[血滴爆发](@effects/particles/BloodParticle.java#resetBurst,update)用零帧差更新，`p` 应为 0.625 而不是一，透明度应为 0.9375；对照[光柱](@effects/particles/ShaftParticle.java#offs,reset,update)取偏移负半个寿命，零帧差时横向缩放为负二。保留单精度比较边界，尤其[发射器](~noosa/particles/Emitter.java#update)累计时间恰好等于间隔不发，而[风组](@effects/particles/WindParticle.java#update:79-85)倒计时等于零就发。用非方形地图、首行坑和只有上方水格可见的坑测试行号截断和独立暂停；若用普通小数除法换行，[水流起点](@effects/particles/FlowParticle.java#Flow)会随列号向下偏。

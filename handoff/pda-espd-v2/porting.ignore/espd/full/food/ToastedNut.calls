@@ -1,0 +1,16 @@
+
+Callers of "ToastedNut" (4):
+
+class com.github.epd.sprout.items.food::ToastedNut (java) — app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:13
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:26
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:13
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:40
+
+method      cook [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:53
+

@@ -1,0 +1,10 @@
+
+Callers of "status" (2):
+
+method com.github.epd.sprout.scenes::GameScene::status (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:649
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:86
+
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:90
+

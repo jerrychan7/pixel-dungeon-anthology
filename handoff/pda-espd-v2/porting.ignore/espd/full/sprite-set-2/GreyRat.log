@@ -1,0 +1,33 @@
+**app/src/main/java/com/github/epd/sprout/sprites/GreyRatSprite.java** — 31 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class GreyRatSprite extends MobSprite {
+8	
+9		public GreyRatSprite() {
+10			super();
+11	
+12			texture(Assets.RAT);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 16, 15);
+15	
+16			idle = new Animation(2, true);
+17			idle.frames(frames, 48, 48, 48, 49);
+18	
+19			run = new Animation(10, true);
+20			run.frames(frames, 54, 55, 56, 57, 58);
+21	
+22			attack = new Animation(15, false);
+23			attack.frames(frames, 50, 51, 52, 53);
+24	
+25			die = new Animation(10, false);
+26			die.frames(frames, 59, 60, 61, 62);
+27	
+28			play(idle);
+29		}
+30	}
+31	

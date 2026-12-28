@@ -1,0 +1,13 @@
+
+Callers of "add" (3):
+
+method com.github.epd.sprout.actors::Char::add (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:370
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:274
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:30
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1589
+

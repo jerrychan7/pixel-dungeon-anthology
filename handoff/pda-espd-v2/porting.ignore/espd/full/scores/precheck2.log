@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/scores/work.md sha256=232697cbb1925412768ee68fc56c264a4bc7c10e9368016b45871b20661caab8
+porting.ignore/espd/full/scores/targets.txt sha256=be00a42386643e3234d1213a625efe8d87c9caf99b5e0ff3700aaf58f78e6023
+
+检查了 1 份文档、0 份源码，共 245 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/Badges.java show=34 coverage=34 一致=true 已指到=34 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/Rankings.java show=36 coverage=36 一致=true 已指到=36 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ResultDescriptions.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/Statistics.java show=36 coverage=36 一致=true 已指到=36 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=4

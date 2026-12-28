@@ -1,0 +1,13 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/webmcp/webmcp.browser.test.tsx
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ✓ |app| src/ui/webmcp/webmcp.browser.test.tsx (3 tests) 14934ms
+   ✓ 待确认不能重复输入；只认可真人确认，走一次真实地牢等待再复读 365ms
+   ✓ 取消不写入，切后台立即撤权，回到页面不重开，键盘和页面离开也撤权 468ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  03:14:52
+   Duration  15.56s (tests 98%, worker 2%)
+

@@ -1,0 +1,85 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java** — 83 lines, 13 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java, app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.items.rings.RingOfElements.Resistance;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.ui.BuffIndicator;
+11	import com.github.epd.sprout.utils.GLog;
+12	import com.watabou.utils.Bundle;
+13	
+14	public class LokisPoison extends Buff implements Hero.Doom {
+15	
+16		protected float left;
+17	
+18		private static final String LEFT = "left";
+19	
+20		@Override
+21		public void storeInBundle(Bundle bundle) {
+22			super.storeInBundle(bundle);
+23			bundle.put(LEFT, left);
+24	
+25		}
+26	
+27		@Override
+28		public void restoreFromBundle(Bundle bundle) {
+29			super.restoreFromBundle(bundle);
+30			left = bundle.getFloat(LEFT);
+31		}
+32	
+33		public void set(float duration) {
+34			this.left = duration;
+35		}
+36	
+37		@Override
+38		public int icon() {
+39			return BuffIndicator.POISON;
+40		}
+41	
+42		@Override
+43		public String toString() {
+44			return Messages.get(this, "name");
+45		}
+46	
+47		@Override
+48		public String desc() {
+49			return Messages.get(this, "desc", dispTurns(left));
+50		}
+51	
+52		@Override
+53		public boolean act() {
+54			if (target.isAlive()) {
+55	
+56				target.damage((int) (left / 2) + 1, this);
+57				spend(TICK);
+58	
+59				if ((left -= TICK) <= 0) {
+60					detach();
+61				}
+62	
+63			} else {
+64	
+65				detach();
+66	
+67			}
+68	
+69			return true;
+70		}
+71	
+72		public static float durationFactor(Char ch) {
+73			Resistance r = ch.buff(Resistance.class);
+74			return r != null ? r.durationFactor() : 1;
+75		}
+76	
+77		@Override
+78		public void onDeath() {
+79			Dungeon.fail(ResultDescriptions.POISON);
+80			GLog.n(Messages.get(this, "die"));
+81		}
+82	}
+83	

@@ -1,0 +1,232 @@
+**app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java** — 230 lines, 28 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.consumables;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.actors.mobs.SteelBee;
+10	import com.github.epd.sprout.actors.mobs.pets.bee;
+11	import com.github.epd.sprout.effects.Pushing;
+12	import com.github.epd.sprout.effects.Splash;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.potions.PotionOfStrength;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.watabou.noosa.audio.Sample;
+21	import com.watabou.noosa.tweeners.AlphaTweener;
+22	import com.watabou.utils.Bundle;
+23	import com.watabou.utils.PathFinder;
+24	import com.watabou.utils.Random;
+25	
+26	import java.util.ArrayList;
+27	
+28	public class SteelHoneypot extends Item {
+29	
+30		public static final String AC_SHATTER = Messages.get(SteelHoneypot.class, "ac");
+31	
+32		{
+33			name = Messages.get(this, "name");
+34			image = ItemSpriteSheet.STL_HONEYPOT;
+35			defaultAction = AC_THROW;
+36			stackable = true;
+37			usesTargeting = true;
+38		}
+39	
+40		@Override
+41		public ArrayList<String> actions(Hero hero) {
+42			ArrayList<String> actions = super.actions(hero);
+43			actions.add(AC_SHATTER);
+44			return actions;
+45		}
+46	
+47		@Override
+48		public void execute(final Hero hero, String action) {
+49			if (action.equals(AC_SHATTER)) {
+50	
+51				hero.sprite.zap(hero.pos);
+52	
+53				detach(hero.belongings.backpack);
+54	
+55				shatter(hero, hero.pos).collect();
+56	
+57				hero.next();
+58	
+59			} else {
+60				super.execute(hero, action);
+61			}
+62		}
+63	
+64		@Override
+65		protected void onThrow(int cell) {
+66			if (Level.pit[cell]) {
+67				super.onThrow(cell);
+68			} else {
+69				Dungeon.level.drop(shatter(null, cell), cell);
+70			}
+71		}
+72	
+73		public Item shatter(Char owner, int pos) {
+74	
+75			if (Dungeon.visible[pos]) {
+76				Sample.INSTANCE.play(Assets.SND_SHATTER);
+77				Splash.at(pos, 0xffd500, 5);
+78			}
+79	
+80			int newPos = pos;
+81			if (Actor.findChar(pos) != null) {
+82				ArrayList<Integer> candidates = new ArrayList<Integer>();
+83				boolean[] passable = Level.passable;
+84	
+85				for (int n : PathFinder.NEIGHBOURS4) {
+86					int c = pos + n;
+87					if (passable[c] && Actor.findChar(c) == null) {
+88						candidates.add(c);
+89					}
+90				}
+91	
+92				newPos = candidates.size() > 0 ? Random.element(candidates) : -1;
+93			}
+94	
+95			if (newPos != -1 && !Dungeon.hero.haspet) {
+96				bee bee = new bee();
+97				bee.spawn(1);
+98				bee.HP = bee.HT;
+99				bee.pos = newPos;
+100				bee.state = bee.HUNTING;
+101	
+102				GameScene.add(bee);
+103				Actor.addDelayed(new Pushing(bee, pos, newPos), -1f);
+104	
+105				bee.sprite.alpha(0);
+106				bee.sprite.parent.add(new AlphaTweener(bee.sprite, 1, 0.15f));
+107	
+108				Sample.INSTANCE.play(Assets.SND_BEE);
+109				Dungeon.hero.haspet = true;
+110				GLog.p(Messages.get(SteelHoneypot.class, "str"));
+111	
+112				return new PotionOfStrength();
+113	
+114			} else {
+115				return this;
+116			}
+117		}
+118	
+119		@Override
+120		public boolean isUpgradable() {
+121			return false;
+122		}
+123	
+124		@Override
+125		public boolean isIdentified() {
+126			return true;
+127		}
+128	
+129		@Override
+130		public int price() {
+131			return 30 * quantity;
+132		}
+133	
+134		@Override
+135		public String info() {
+136			return Messages.get(this, "desc");
+137		}
+138	
+139		// The bee's broken 'home', all this item does is let its bee know where it
+140		// is, and who owns it (if anyone).
+141		public static class SteelShatteredPot extends Item {
+142	
+143			{
+144				name = Messages.get(SteelHoneypot.class, "sname");
+145				image = ItemSpriteSheet.STL_SHATTPOT;
+146				stackable = false;
+147			}
+148	
+149			private int myBee;
+150			private int beeDepth;
+151	
+152			public Item setBee(Char bee) {
+153				myBee = bee.id();
+154				beeDepth = Dungeon.depth;
+155				return this;
+156			}
+157	
+158			@Override
+159			public boolean doPickUp(Hero hero) {
+160				if (super.doPickUp(hero)) {
+161					setHolder(hero);
+162					return true;
+163				} else
+164					return false;
+165			}
+166	
+167			@Override
+168			public void doDrop(Hero hero) {
+169				super.doDrop(hero);
+170				updateBee(hero.pos, null);
+171			}
+172	
+173			@Override
+174			protected void onThrow(int cell) {
+175				super.onThrow(cell);
+176				updateBee(cell, null);
+177			}
+178	
+179			public void setHolder(Char holder) {
+180				updateBee(holder.pos, holder);
+181			}
+182	
+183			public void goAway() {
+184				updateBee(-1, null);
+185			}
+186	
+187			private void updateBee(int cell, Char holder) {
+188				// important, as ids are not unique between depths.
+189				if (Dungeon.depth != beeDepth)
+190					return;
+191	
+192				SteelBee bee = (SteelBee) Actor.findById(myBee);
+193				if (bee != null)
+194					bee.setPotInfo(cell, holder);
+195			}
+196	
+197			@Override
+198			public boolean isUpgradable() {
+199				return false;
+200			}
+201	
+202			@Override
+203			public boolean isIdentified() {
+204				return true;
+205			}
+206	
+207			@Override
+208			public String info() {
+209				return Messages.get(SteelHoneypot.class, "sdesc");
+210			}
+211	
+212			private static final String MYBEE = "mybee";
+213			private static final String BEEDEPTH = "beedepth";
+214	
+215			@Override
+216			public void storeInBundle(Bundle bundle) {
+217				super.storeInBundle(bundle);
+218				bundle.put(MYBEE, myBee);
+219				bundle.put(BEEDEPTH, beeDepth);
+220			}
+221	
+222			@Override
+223			public void restoreFromBundle(Bundle bundle) {
+224				super.restoreFromBundle(bundle);
+225				myBee = bundle.getInt(MYBEE);
+226				beeDepth = bundle.getInt(BEEDEPTH);
+227			}
+228		}
+229	}
+230	

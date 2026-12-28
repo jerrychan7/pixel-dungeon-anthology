@@ -1,0 +1,8 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/item/round-01/item.md sha256=27f0d1eecf467ab729a7840d87ab6b3e9e7fee2a14d95ab6640f4bc0f38b5d34
+porting.ignore/espd/full/item/targets.txt sha256=0934b93747696abd49e34e097a7f4647d6f77f875a699b06ddcfd00e5bb4fab7
+
+检查了 1 份文档、0 份源码，共 144 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/Item.java show=84 coverage=84 一致=true 已指到=84 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/ItemStatusHandler.java show=18 coverage=18 一致=true 已指到=18 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=2

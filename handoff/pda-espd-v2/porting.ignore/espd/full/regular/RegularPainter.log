@@ -1,0 +1,337 @@
+**app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java** — 335 lines, 18 symbols · used by 16 files: app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java, app/src/main/java/com/github/epd/sprout/levels/painters/CityPainter.java, app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java, app/src/main/java/com/github/epd/sprout/levels/painters/PrisonPainter.java, app/src/main/java/com/github/epd/sprout/levels/painters/SewerPainter.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, +8 more
+
+1	package com.github.epd.sprout.levels.painters;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.levels.Level;
+5	import com.github.epd.sprout.levels.Patch;
+6	import com.github.epd.sprout.levels.Terrain;
+7	import com.github.epd.sprout.levels.rooms.Room;
+8	import com.github.epd.sprout.levels.rooms.standard.EmptyRoom;
+9	import com.watabou.utils.PathFinder;
+10	import com.watabou.utils.Point;
+11	import com.watabou.utils.Random;
+12	import com.watabou.utils.Rect;
+13	
+14	import java.util.ArrayList;
+15	
+16	public abstract class RegularPainter extends Painter {
+17	
+18		private float waterFill = 0f;
+19		private int waterSmoothness;
+20	
+21		public RegularPainter setWater(float fill, int smoothness){
+22			waterFill = fill;
+23			waterSmoothness = smoothness;
+24			return this;
+25		}
+26	
+27		private float grassFill = 0f;
+28		private int grassSmoothness;
+29	
+30		public RegularPainter setGrass(float fill, int smoothness){
+31			grassFill = fill;
+32			grassSmoothness = smoothness;
+33			return this;
+34		}
+35	
+36		private int nTraps = 0;
+37		private float[] trapChances;
+38	
+39		@Override
+40		public boolean paint(Level level, ArrayList<Room> rooms) {
+41	
+42			//painter can be used without rooms
+43			if (rooms != null) {
+44				int leftMost = Integer.MAX_VALUE, topMost = Integer.MAX_VALUE;
+45	
+46				for (Room r : rooms) {
+47					if (r.left < leftMost) leftMost = r.left;
+48					if (r.top < topMost) topMost = r.top;
+49				}
+50	
+51				//subtract 1 for padding
+52				leftMost--;
+53				topMost--;
+54	
+55				int rightMost = 0, bottomMost = 0;
+56	
+57				for (Room r : rooms) {
+58					r.shift(-leftMost, -topMost);
+59					if (r.right > rightMost) rightMost = r.right;
+60					if (r.bottom > bottomMost) bottomMost = r.bottom;
+61				}
+62	
+63				//add 1 for padding
+64				rightMost++;
+65				bottomMost++;
+66	
+67				//add 1 to account for 0 values
+68				level.setSize(rightMost + 1, bottomMost + 1);
+69			} else {
+70				//check if the level's size was already initialized by something else
+71				if (level.getLength() == 0) return false;
+72	
+73				//easier than checking for null everywhere
+74				rooms = new ArrayList<>();
+75			}
+76	
+77			for (Room r : rooms) {
+78				placeDoors( r );
+79				r.paint( level );
+80			}
+81	
+82			for (Room r : rooms) {
+83				paintDoors( level, r );
+84			}
+85	
+86			if (waterFill > 0f) {
+87				paintWater( level, rooms );
+88			}
+89	
+90			if (grassFill > 0f){
+91				paintGrass( level, rooms );
+92			}
+93	
+94			if (nTraps > 0){
+95				paintTraps( level, rooms );
+96			}
+97	
+98			decorate( level, rooms );
+99	
+100			return true;
+101		}
+102	
+103		protected abstract void decorate(Level level, ArrayList<Room> rooms);
+104	
+105		private void placeDoors( Room r ) {
+106			for (Room n : r.connected.keySet()) {
+107				Room.Door door = r.connected.get( n );
+108				if (door == null) {
+109	
+110					Rect i = r.intersect( n );
+111					ArrayList<Point> doorSpots = new ArrayList<>();
+112					for (Point p : i.getPoints()){
+113						if (r.canConnect(p) && n.canConnect(p))
+114							doorSpots.add(p);
+115					}
+116					door = new Room.Door(Random.element(doorSpots));
+117	
+118					r.connected.put( n, door );
+119					n.connected.put( r, door );
+120				}
+121			}
+122		}
+123	
+124		protected void paintDoors( Level l, Room r ) {
+125			for (Room n : r.connected.keySet()) {
+126	
+127				if (joinRooms( l, r, n )) {
+128					continue;
+129				}
+130	
+131				Room.Door d = r.connected.get( n );
+132				int door = d.x + d.y * l.getWidth();
+133	
+134				switch (d.type) {
+135					case EMPTY:
+136						l.map[door] = Terrain.EMPTY;
+137						break;
+138					case TUNNEL:
+139						l.map[door] =  l.tunnelTile();
+140						break;
+141					case REGULAR:
+142						if (Dungeon.depth <= 1) {
+143							l.map[door] = Terrain.DOOR;
+144						} else {
+145							boolean secret = (Dungeon.depth < 6 ? Random.Int( 12 - Dungeon.depth ) : Random.Int( 6 )) == 0;
+146							l.map[door] = secret ? Terrain.SECRET_DOOR : Terrain.DOOR;
+147						}
+148						break;
+149					case UNLOCKED:
+150						l.map[door] = Terrain.DOOR;
+151						break;
+152					case HIDDEN:
+153						l.map[door] = Terrain.SECRET_DOOR;
+154						break;
+155					case BARRICADE:
+156						l.map[door] = Terrain.BARRICADE;
+157						break;
+158					case LOCKED:
+159						l.map[door] = Terrain.LOCKED_DOOR;
+160						break;
+161				}
+162			}
+163		}
+164	
+165		protected boolean joinRooms( Level l, Room r, Room n ) {
+166	
+167			if (!(r instanceof EmptyRoom && n instanceof EmptyRoom)) {
+168				return false;
+169			}
+170	
+171			Rect w = r.intersect( n );
+172			if (w.left == w.right) {
+173	
+174				if (w.bottom - w.top < 3) {
+175					return false;
+176				}
+177	
+178				if (w.height()+1 == Math.max( r.height(), n.height() )) {
+179					return false;
+180				}
+181	
+182				if (r.width() + n.width() > 10) {
+183					return false;
+184				}
+185	
+186				w.top += 1;
+187				w.bottom -= 0;
+188	
+189				w.right++;
+190	
+191				Painter.fill( l, w.left, w.top, 1, w.height(), Terrain.EMPTY );
+192	
+193			} else {
+194	
+195				if (w.right - w.left < 3) {
+196					return false;
+197				}
+198	
+199				if (w.width()+1 == Math.max( r.width(), n.width() )) {
+200					return false;
+201				}
+202	
+203				if (r.height() + n.height() > 10) {
+204					return false;
+205				}
+206	
+207				w.left += 1;
+208				w.right -= 0;
+209	
+210				w.bottom++;
+211	
+212				Painter.fill( l, w.left, w.top, w.width(), 1, Terrain.EMPTY );
+213			}
+214	
+215			return true;
+216		}
+217	
+218		protected void paintWater( Level l, ArrayList<Room> rooms ){
+219			boolean[] lake = Patch.generate( l.getWidth(), l.getHeight(), waterFill, waterSmoothness, true );
+220	
+221			if (!rooms.isEmpty()){
+222				for (Room r : rooms){
+223					for (Point p : r.terrainModifiablePoints()){
+224						int i = l.pointToCell(p);
+225						if (lake[i] && l.map[i] == Terrain.EMPTY){
+226							l.map[i] = Terrain.WATER;
+227						}
+228					}
+229				}
+230			} else {
+231				for (int i = 0; i < l.getLength(); i ++) {
+232					if (lake[i] && l.map[i] == Terrain.EMPTY){
+233						l.map[i] = Terrain.WATER;
+234					}
+235				}
+236			}
+237	
+238		}
+239	
+240		protected void paintGrass( Level l, ArrayList<Room> rooms ) {
+241			boolean[] grass = Patch.generate( l.getWidth(), l.getHeight(), grassFill, grassSmoothness, true );
+242	
+243			ArrayList<Integer> grassCells = new ArrayList<>();
+244	
+245			if (!rooms.isEmpty()){
+246				for (Room r : rooms){
+247					for (Point p : r.terrainModifiablePoints()){
+248						int i = l.pointToCell(p);
+249						if (grass[i] && l.map[i] == Terrain.EMPTY){
+250							grassCells.add(i);
+251						}
+252					}
+253				}
+254			} else {
+255				for (int i = 0; i < l.getLength(); i ++) {
+256					if (grass[i] && l.map[i] == Terrain.EMPTY){
+257						grassCells.add(i);
+258					}
+259				}
+260			}
+261	
+262			//Adds chaos to grass height distribution. Ratio of high grass depends on fill and smoothing
+263			//Full range is 8.3% to 75%, but most commonly (20% fill with 3 smoothing) is around 60%
+264			//low smoothing, or very low fill, will begin to push the ratio down, normally to 50-30%
+265			for (int i : grassCells) {
+266				int count = 1;
+267				for (int n : PathFinder.NEIGHBOURS8) {
+268					if (grass[i + n]) {
+269						count++;
+270					}
+271				}
+272				l.map[i] = (Random.Float() < count / 12f) ? Terrain.HIGH_GRASS : Terrain.GRASS;
+273			}
+274		}
+275	
+276		protected void paintTraps( Level l, ArrayList<Room> rooms ) {
+277			ArrayList<Integer> validCells = new ArrayList<>();
+278	
+279			if (!rooms.isEmpty()){
+280				for (Room r : rooms){
+281					for (Point p : r.trapPlaceablePoints()){
+282						int i = l.pointToCell(p);
+283						if (l.map[i] == Terrain.EMPTY){
+284							validCells.add(i);
+285						}
+286					}
+287				}
+288			} else {
+289				for (int i = 0; i < l.getLength(); i ++) {
+290					if (l.map[i] == Terrain.EMPTY){
+291						validCells.add(i);
+292					}
+293				}
+294			}
+295	
+296			//no more than one trap every 5 valid tiles.
+297			nTraps = Math.min(nTraps, validCells.size()/5);
+298	
+299			for (int i = 0; i < nTraps; i++) {
+300	
+301				int trapPos = Random.Int(l.getLength());
+302	
+303				if (Dungeon.level.map[trapPos] == Terrain.EMPTY) {
+304					switch (Random.chances(trapChances)) {
+305						case 0:
+306							Dungeon.level.map[trapPos] = Terrain.SECRET_TOXIC_TRAP;
+307							break;
+308						case 1:
+309							Dungeon.level.map[trapPos] = Terrain.SECRET_FIRE_TRAP;
+310							break;
+311						case 2:
+312							Dungeon.level.map[trapPos] = Terrain.SECRET_PARALYTIC_TRAP;
+313							break;
+314						case 3:
+315							Dungeon.level.map[trapPos] = Terrain.SECRET_POISON_TRAP;
+316							break;
+317						case 4:
+318							Dungeon.level.map[trapPos] = Terrain.SECRET_ALARM_TRAP;
+319							break;
+320						case 5:
+321							Dungeon.level.map[trapPos] = Terrain.SECRET_LIGHTNING_TRAP;
+322							break;
+323						case 6:
+324							Dungeon.level.map[trapPos] = Terrain.SECRET_GRIPPING_TRAP;
+325							break;
+326						case 7:
+327							Dungeon.level.map[trapPos] = Terrain.SECRET_SUMMONING_TRAP;
+328							break;
+329					}
+330				}
+331			}
+332		}
+333	
+334	}
+335	

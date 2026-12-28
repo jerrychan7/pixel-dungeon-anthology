@@ -1,0 +1,77 @@
+
+Search Results for "HighGrass":
+
+class       HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:37
+
+file        HighGrass.java
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:1
+
+method      createItemsExtra
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:81
+  void (Level level, int pos)
+
+method      trample
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:39
+  void (Level level, int pos, Char ch)
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:116
+  void (Level level, int pos, int naturalismLevel)
+
+method      dropItems
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:160
+  void (Level level, Item item, int pos)
+
+method      dropDew
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:168
+  void (int easy, int normal, Item item, Level level, int pos, String color)
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:24
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:58
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:23
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:24
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:28
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:24
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:28
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:27
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:24
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:34
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:14
+  import com.github.epd.sprout.levels.features.HighGrass;
+
+import      com.github.epd.sprout.levels.features.HighGrass
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:35
+  import com.github.epd.sprout.levels.features.HighGrass;
+

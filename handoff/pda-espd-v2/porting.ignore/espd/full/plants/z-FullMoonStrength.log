@@ -1,0 +1,4 @@
+9	public class FullMoonStrength extends Buff {
+33			return Messages.get(this, "name");
+38			return Messages.get(this, "desc", hits);
+45				super.detach();

@@ -1,0 +1,126 @@
+{
+  "symbol": "invScale",
+  "targets": [
+    {
+      "name": "invScale",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 44,
+      "id": "method:9f303318a004fcaffaa151c5c86388f8",
+      "qualifiedName": "com.watabou.utils::PointF::invScale",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "invScale",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 44,
+        "id": "method:9f303318a004fcaffaa151c5c86388f8",
+        "qualifiedName": "com.watabou.utils::PointF::invScale",
+        "language": "java"
+      },
+      "roots": [
+        "method:9f303318a004fcaffaa151c5c86388f8"
+      ],
+      "callers": [
+        {
+          "id": "method:651fb428035087680c33a1071275e509",
+          "name": "onDrag",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+          "startLine": 101,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            107
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a4415df8d4afba0d67742e4da1c9a2a8",
+          "name": "onDrag",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 102,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            122
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:651fb428035087680c33a1071275e509",
+          "target": "method:9f303318a004fcaffaa151c5c86388f8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.85,
+            "resolvedBy": "instance-method",
+            "refName": "PointF.diff().invScale"
+          },
+          "line": 107,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:a4415df8d4afba0d67742e4da1c9a2a8",
+          "target": "method:9f303318a004fcaffaa151c5c86388f8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.85,
+            "resolvedBy": "instance-method",
+            "refName": "PointF.diff().invScale"
+          },
+          "line": 122,
+          "column": 25,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "onDrag",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+      "startLine": 101,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        107
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onDrag",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+      "startLine": 102,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        122
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

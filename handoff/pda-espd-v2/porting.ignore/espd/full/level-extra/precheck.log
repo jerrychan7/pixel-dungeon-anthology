@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/level-extra/work.md sha256=6021b90d35d6ef261a0c81cceab27c9d701456a556cae3b2581e07aa805d0213
+porting.ignore/espd/full/level-extra/targets.txt sha256=a0ded5e63e1f8f56ffbd9bc7f7efc4842813f8aa6fa2a87368a3fdcdef5cfc5d
+
+检查了 1 份文档、0 份源码，共 160 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java show=30 coverage=30 一致=true 已指到=30 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java show=27 coverage=27 一致=true 已指到=27 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java show=30 coverage=30 一致=true 已指到=30 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java show=26 coverage=26 一致=true 已指到=26 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

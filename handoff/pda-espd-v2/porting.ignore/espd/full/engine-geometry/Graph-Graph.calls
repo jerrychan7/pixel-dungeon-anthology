@@ -1,0 +1,86 @@
+{
+  "symbol": "Graph",
+  "targets": [
+    {
+      "name": "Graph",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 9,
+      "id": "class:37ae2532eef37f830671ae66f6cf899f",
+      "qualifiedName": "com.watabou.utils::Graph",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Graph.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Graph",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+        "startLine": 9,
+        "id": "class:37ae2532eef37f830671ae66f6cf899f",
+        "qualifiedName": "com.watabou.utils::Graph",
+        "language": "java"
+      },
+      "roots": [
+        "class:37ae2532eef37f830671ae66f6cf899f"
+      ],
+      "callers": [
+        {
+          "id": "namespace:a0d12069788478912f81c9c87a10dbbf",
+          "name": "com.github.epd.sprout.levels.rooms",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:a0d12069788478912f81c9c87a10dbbf",
+          "target": "class:37ae2532eef37f830671ae66f6cf899f",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Graph"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.levels.rooms",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

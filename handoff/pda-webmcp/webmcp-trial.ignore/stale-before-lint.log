@@ -1,0 +1,22 @@
+$ oxlint src/ui/trial.browser.test.tsx
+
+  x typescript(no-base-to-string): 'input' may use Object's default stringification format ('[object Object]') when stringified.
+    ,-[src/ui/trial.browser.test.tsx:49:12]
+ 48 |   const mock = vi.spyOn(view, 'fetch').mockImplementation((input, init) =>
+ 49 |     String(input) === '/lang/de.json'
+    :            ^^^^^
+ 50 |       ? Promise.resolve(new Response(null, { status: 404 }))
+    `----
+  help: Consider picking a property (e.g. `user.name`), using a formatter (or `JSON.stringify`), or implementing a custom `toString()`/`toLocaleString()` on the type.
+
+  x typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+    ,-[src/ui/trial.browser.test.tsx:69:5]
+ 68 |     expect(view.location.search).toBe('');
+ 69 |     refresh.click();
+    :     ^^^^^^^^^^^^^
+ 70 |   } finally {
+    `----
+
+Found 0 warnings and 2 errors.
+Finished in 4.9s on 1 file with 141 rules using 28 threads.
+[ELIFECYCLE] Command failed with exit code 1.

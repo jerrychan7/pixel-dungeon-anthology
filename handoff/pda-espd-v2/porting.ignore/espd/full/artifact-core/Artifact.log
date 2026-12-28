@@ -1,0 +1,246 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java** — 244 lines, 38 symbols · used by 32 files: app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java, app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java, app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java, app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java, app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java, app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java, app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java, app/src/main/java/com/github/epd/sprout/items/artifacts/MasterThievesArmband.java, +24 more
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.KindofMisc;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.utils.GLog;
+11	import com.github.epd.sprout.utils.Utils;
+12	import com.watabou.utils.Bundle;
+13	import com.watabou.utils.Random;
+14	
+15	import java.util.ArrayList;
+16	
+17	public class Artifact extends KindofMisc {
+18	
+19		// TODO: 为发芽新增的神器增加诅咒时的效果
+20	
+21		private static final String TXT_TO_STRING = "%s";
+22		private static final String TXT_TO_STRING_CHARGE = "%s (%d/%d)";
+23		private static final String TXT_TO_STRING_LVL = "%s%+d";
+24		private static final String TXT_TO_STRING_LVL_CHARGE = "%s%+d (%d/%d)";
+25	
+26		private static final String TXT_UNEQUIP_TITLE = Messages.get(Artifact.class, "unequip_title");
+27		private static final String TXT_UNEQUIP_MESSAGE = Messages.get(Artifact.class, "unequip_msg");
+28	
+29		protected Buff passiveBuff;
+30		protected Buff activeBuff;
+31	
+32		// level is used internally to track upgrades to artifacts, size/logic
+33		// varies per artifact.
+34		// already inherited from item superclass
+35		// exp is used to count progress towards levels for some artifacts
+36		protected int exp = 0;
+37		// levelCap is the artifact's maximum level
+38		public int levelCap = 0;
+39	
+40		// the current artifact charge
+41		protected int charge = 0;
+42		// the build towards next charge, usually rolls over at 1.
+43		// better to keep charge as an int and use a separate float than casting.
+44		protected float partialCharge = 0;
+45		// the maximum charge, varies per artifact, not all artifacts use this.
+46		protected int chargeCap = 0;
+47	
+48		// used by some artifacts to keep track of duration of effects or cooldowns
+49		// to use.
+50		protected int cooldown = 0;
+51	
+52		@Override
+53		public ArrayList<String> actions(Hero hero) {
+54			ArrayList<String> actions = super.actions(hero);
+55			actions.add(isEquipped(hero) ? AC_UNEQUIP : AC_EQUIP);
+56			return actions;
+57		}
+58	
+59		@Override
+60		public boolean doEquip(final Hero hero) {
+61	
+62			if ((hero.belongings.misc1 != null && hero.belongings.misc1.getClass() == this.getClass())
+63					|| (hero.belongings.misc2 != null && hero.belongings.misc2.getClass() == this.getClass())
+64					|| (hero.belongings.misc3 != null && hero.belongings.misc3.getClass() == this.getClass())
+65					|| (hero.belongings.misc4 != null && hero.belongings.misc4.getClass() == this.getClass())) {
+66	
+67				GLog.w(Messages.get(Artifact.class, "2a"));
+68				return false;
+69	
+70			} else {
+71				if (super.doEquip(hero)) {
+72					identify();
+73					return true;
+74				} else {
+75					return false;
+76				}
+77			}
+78	
+79		}
+80	
+81		@Override
+82		public void activate(Char ch) {
+83			passiveBuff = passiveBuff();
+84			passiveBuff.attachTo(ch);
+85		}
+86	
+87		@Override
+88		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+89			if (super.doUnequip(hero, collect, single)) {
+90	
+91				passiveBuff.detach();
+92				passiveBuff = null;
+93	
+94				if (activeBuff != null) {
+95					activeBuff.detach();
+96					activeBuff = null;
+97				}
+98	
+99				return true;
+100	
+101			} else {
+102	
+103				return false;
+104	
+105			}
+106		}
+107	
+108		@Override
+109		public boolean isUpgradable() {
+110			return false;
+111		}
+112	
+113		// transfers upgrades from another artifact, transfer level will equal the
+114		// displayed level
+115		public void transferUpgrade(int transferLvl) {
+116			upgrade(Math.round((float) (transferLvl * levelCap) / 10));
+117		}
+118	
+119		@Override
+120		public String info() {
+121			if (cursed && cursedKnown && !isEquipped(Dungeon.hero)) {
+122	
+123				return desc()
+124						+ Messages.get(this, "curse_known");
+125	
+126			} else {
+127	
+128				return desc();
+129	
+130			}
+131		}
+132	
+133		@Override
+134		public String toString() {
+135	
+136			if (levelKnown && level / levelCap != 0) {
+137				if (chargeCap > 0) {
+138					return Utils.format(TXT_TO_STRING_LVL_CHARGE, name(),
+139							level, charge, chargeCap);
+140				} else {
+141					return Utils.format(TXT_TO_STRING_LVL, name(),
+142							level);
+143				}
+144			} else {
+145				if (chargeCap > 0) {
+146					return Utils.format(TXT_TO_STRING_CHARGE, name(), charge,
+147							chargeCap);
+148				} else {
+149					return Utils.format(TXT_TO_STRING, name());
+150				}
+151			}
+152		}
+153	
+154		@Override
+155		public String status() {
+156	
+157			// display the current cooldown
+158			if (cooldown != 0)
+159				return Utils.format("%d", cooldown);
+160	
+161			// display as percent
+162			if (chargeCap == 100)
+163				return Utils.format("%d%%", charge);
+164	
+165			// display as #/#
+166			if (chargeCap > 0)
+167				return Utils.format("%d/%d", charge, chargeCap);
+168	
+169			// if there's no cap -
+170			// - but there is charge anyway, display that charge
+171			if (charge != 0)
+172				return Utils.format("%d", charge);
+173	
+174			// otherwise, if there's no charge, return null.
+175			return null;
+176		}
+177	
+178	
+179		@Override
+180		public Item random() {
+181			if (Random.Float() < 0.3f) {
+182				cursed = true;
+183			}
+184			return this;
+185		}
+186	
+187		@Override
+188		public int price() {
+189			int price = 100;
+190			if (level > 0)
+191				price += 50 * ((level * 10) / levelCap);
+192			if (cursed && cursedKnown) {
+193				price /= 2;
+194			}
+195			if (price < 1) {
+196				price = 1;
+197			}
+198			return price;
+199		}
+200	
+201		protected ArtifactBuff passiveBuff() {
+202			return null;
+203		}
+204	
+205		protected ArtifactBuff activeBuff() {
+206			return null;
+207		}
+208	
+209		public class ArtifactBuff extends Buff {
+210	
+211			public int level() {
+212				return level;
+213			}
+214	
+215			public boolean isCursed() {
+216				return cursed;
+217			}
+218	
+219		}
+220	
+221		private static final String IMAGE = "image";
+222		private static final String EXP = "exp";
+223		private static final String CHARGE = "charge";
+224		private static final String PARTIALCHARGE = "partialcharge";
+225	
+226		@Override
+227		public void storeInBundle(Bundle bundle) {
+228			super.storeInBundle(bundle);
+229			bundle.put(IMAGE, image);
+230			bundle.put(EXP, exp);
+231			bundle.put(CHARGE, charge);
+232			bundle.put(PARTIALCHARGE, partialCharge);
+233		}
+234	
+235		@Override
+236		public void restoreFromBundle(Bundle bundle) {
+237			super.restoreFromBundle(bundle);
+238			if (bundle.contains(IMAGE)) image = bundle.getInt(IMAGE);
+239			exp = bundle.getInt(EXP);
+240			charge = bundle.getInt(CHARGE);
+241			partialCharge = bundle.getFloat(PARTIALCHARGE);
+242		}
+243	}
+244	

@@ -1,0 +1,11 @@
+
+  89		@Override
+  90		public void use(BlobEmitter emitter) {
+  91			super.use(emitter);
+> 92			emitter.start(FlameParticle.FACTORY, 0.03f, 0);
+  93		}
+  94	
+  95		@Override
+  96		public String tileDesc() {
+  97			return Messages.get(this, "desc");
+

@@ -1,0 +1,50 @@
+**app/src/main/java/com/watabou/input/Keys.java** — 48 lines, 12 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/ui/Window.java, app/src/main/java/com/watabou/noosa/Game.java, app/src/main/java/com/watabou/noosa/Scene.java
+
+1	
+2	package com.watabou.input;
+3	
+4	import android.view.KeyEvent;
+5	
+6	import com.watabou.utils.Signal;
+7	
+8	import java.util.ArrayList;
+9	
+10	public class Keys {
+11	
+12		public static final int BACK = KeyEvent.KEYCODE_BACK;
+13		public static final int MENU = KeyEvent.KEYCODE_MENU;
+14		public static final int VOLUME_UP = KeyEvent.KEYCODE_VOLUME_UP;
+15		public static final int VOLUME_DOWN = KeyEvent.KEYCODE_VOLUME_DOWN;
+16	
+17		public static Signal<Key> event = new Signal<Key>(true);
+18	
+19		public static void processTouchEvents(ArrayList<KeyEvent> events) {
+20	
+21			int size = events.size();
+22			for (int i = 0; i < size; i++) {
+23	
+24				KeyEvent e = events.get(i);
+25	
+26				switch (e.getAction()) {
+27					case KeyEvent.ACTION_DOWN:
+28						event.dispatch(new Key(e.getKeyCode(), true));
+29						break;
+30					case KeyEvent.ACTION_UP:
+31						event.dispatch(new Key(e.getKeyCode(), false));
+32						break;
+33				}
+34			}
+35		}
+36	
+37		public static class Key {
+38	
+39			public int code;
+40			public boolean pressed;
+41	
+42			public Key(int code, boolean pressed) {
+43				this.code = code;
+44				this.pressed = pressed;
+45			}
+46		}
+47	}
+48	

@@ -1,0 +1,7 @@
+
+Callers of "afterObserve" (1):
+
+method com.github.epd.sprout.scenes::GameScene::afterObserve (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:692
+method      observe
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1293
+

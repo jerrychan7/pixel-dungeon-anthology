@@ -1,0 +1,13 @@
+
+Callers of "Tinkerer3" (3):
+
+class com.github.epd.sprout.actors.mobs.npcs::Tinkerer3 (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:17
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:4
+
+method      selectUpgrade [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:49
+
+method      WndTinkerer3 [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:19
+

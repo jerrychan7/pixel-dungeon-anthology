@@ -1,0 +1,1091 @@
+### app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java
+160				node.put(SPAWNED, spawned);
+163					node.put(ALTERNATIVE, alternative);
+165					node.put(GIVEN, given);
+166					node.put(COMPLETED, completed);
+167					node.put(REWARD, reward);
+170				bundle.put(NODE, node);
+175				Bundle node = bundle.getBundle(NODE);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java
+274				node.put(SPAWNED, spawned);
+277					node.put(ALTERNATIVE, alternative);
+278					node.put(GIVEN, given);
+279					node.put(COMPLETED, completed);
+280					node.put(REFORGED, reforged);
+283				bundle.put(NODE, node);
+288				Bundle node = bundle.getBundle(NODE);
+316				while (Dungeon.level.heaps.get(pos) != null) {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java
+26	import com.github.epd.sprout.plants.Plant;
+153				node.put(SPAWNED, spawned);
+157					node.put(ALTERNATIVE, alternative);
+159					node.put(GIVEN, given);
+161					node.put(WAND1, wand1);
+162					node.put(WAND2, wand2);
+165				bundle.put(NODE, node);
+170				Bundle node = bundle.getBundle(NODE);
+221					for (Heap heap : Dungeon.level.heaps.values()) {
+232						while (Dungeon.level.heaps.get(pos) != null) {
+247					while (Dungeon.level.heaps.get(shrubPos) != null) {
+257					while (Dungeon.level.heaps.get(shrubPos2) != null) {
+### app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java
+159			bundle.put(SANDBAGS, sandBags);
+162				bundle.put(BUFF, activeBuff);
+168			sandBags = bundle.getInt(SANDBAGS);
+172			if (bundle.contains(BUFF)) {
+173				Bundle buffBundle = bundle.getBundle(BUFF);
+175				if (buffBundle.contains(timeFreeze.PARTIALTIME))
+284					Dungeon.level.press(cell, null);
+321				bundle.put(PRESSES, values);
+323				bundle.put(PARTIALTIME, partialTime);
+330				int[] values = bundle.getIntArray(PRESSES);
+334				partialTime = bundle.getFloat(PARTIALTIME);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java
+254				node.put(SPAWNED, spawned);
+258					node.put(TYPE, type);
+260					node.put(GIVEN, given);
+261					node.put(DEPTH, depth);
+262					node.put(PROCESSED, processed);
+264					node.put(WEAPON, weapon);
+265					node.put(ARMOR, armor);
+268				bundle.put(NODE, node);
+273				Bundle node = bundle.getBundle(NODE);
+509				bundle.put(COMBO, combo);
+515				combo = bundle.getInt(COMBO);
+### app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java
+39	import com.github.epd.sprout.plants.Plant;
+81			bundle.put(HEAPSTOGEN, heapstogen);
+82			bundle.put(HEAPGENSPOTS, heapgenspots);
+83			bundle.put(TELEPORTSPOTS, teleportspots);
+84			bundle.put(PORTSWITCHSPOTS, portswitchspots);
+85			bundle.put(DESTINATIONSPOTS, destinationspots);
+86			bundle.put(DESTINATIONASSIGN, destinationassign);
+87			bundle.put(TELEPORTASSIGN, teleportassign);
+88			bundle.put(PRIZENO, prizeNo);
+97			heapgenspots = bundle.getIntArray(HEAPGENSPOTS);
+98			teleportspots = bundle.getIntArray(TELEPORTSPOTS);
+99			portswitchspots = bundle.getIntArray(PORTSWITCHSPOTS);
+100			destinationspots = bundle.getIntArray(DESTINATIONSPOTS);
+101			destinationassign = bundle.getIntArray(DESTINATIONASSIGN);
+102			teleportassign = bundle.getIntArray(TELEPORTASSIGN);
+103			prizeNo = bundle.getInt(PRIZENO);
+107			Collection<Bundlable> collectionheap = bundle.getCollection(HEAPSTOGEN);
+137			return genPrizeItem(null);
+### app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java
+43	import com.github.epd.sprout.plants.Phaseshift;
+44	import com.github.epd.sprout.plants.Plant;
+45	import com.github.epd.sprout.plants.Starflower;
+87			bundle.put(HEAPSTOGEN, heapstogen);
+88			bundle.put(HEAPGENSPOTS, heapgenspots);
+89			bundle.put(TELEPORTSPOTS, teleportspots);
+90			bundle.put(PORTSWITCHSPOTS, portswitchspots);
+91			bundle.put(DESTINATIONSPOTS, destinationspots);
+92			bundle.put(DESTINATIONASSIGN, destinationassign);
+93			bundle.put(TELEPORTASSIGN, teleportassign);
+94			bundle.put(PRIZENO, prizeNo);
+167			heapgenspots = bundle.getIntArray(HEAPGENSPOTS);
+168			teleportspots = bundle.getIntArray(TELEPORTSPOTS);
+169			portswitchspots = bundle.getIntArray(PORTSWITCHSPOTS);
+170			destinationspots = bundle.getIntArray(DESTINATIONSPOTS);
+171			destinationassign = bundle.getIntArray(DESTINATIONASSIGN);
+172			teleportassign = bundle.getIntArray(TELEPORTASSIGN);
+173			prizeNo = bundle.getInt(PRIZENO);
+177			Collection<Bundlable> collectionheap = bundle.getCollection(HEAPSTOGEN);
+207			return genPrizeItem(null);
+599					   blobs.put(Portal.class, portal);
+### app/src/main/java/com/github/epd/sprout/levels/TownLevel.java
+44	import com.github.epd.sprout.plants.Phaseshift;
+45	import com.github.epd.sprout.plants.Plant;
+46	import com.github.epd.sprout.plants.Starflower;
+47	import com.github.epd.sprout.plants.Sungrass;
+78			bundle.put(MINEDEPTH, mineDepth);
+79			bundle.put(SCROLLSPOTS, scrollspots);
+80			bundle.put(STORESPOTS, storespots);
+81			//bundle.put(POTIONSPOTS, potionspots);
+87			mineDepth = bundle.getInt(MINEDEPTH);
+88			scrollspots = bundle.getIntArray(SCROLLSPOTS);
+89			storespots = bundle.getIntArray(STORESPOTS);
+91			//   potionspots = bundle.getIntArray(POTIONSPOTS);
+284			blobs.put(Alter.class, alter);
+### app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+50				bundle.put(START, start);
+51				bundle.put( LENGTH, cur.length );
+52				bundle.put(CUR, trim(start, end + 1));
+69			if (bundle.contains( CUR )) {
+71				if (bundle.contains(LENGTH)) {
+72					cur = new int[bundle.getInt(LENGTH)];
+79				int[] data = bundle.getIntArray(CUR);
+80				int start = bundle.getInt(START);
+205					Dungeon.level.blobs.put(type, gas);
+### app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java
+39	import com.github.epd.sprout.plants.Plant;
+81			bundle.put(HEAPSTOGEN, heapstogen);
+82			bundle.put(HEAPGENSPOTS, heapgenspots);
+83			bundle.put(TELEPORTSPOTS, teleportspots);
+84			bundle.put(PORTSWITCHSPOTS, portswitchspots);
+85			bundle.put(DESTINATIONSPOTS, destinationspots);
+86			bundle.put(DESTINATIONASSIGN, destinationassign);
+87			bundle.put(TELEPORTASSIGN, teleportassign);
+88			bundle.put(PRIZENO, prizeNo);
+97			heapgenspots = bundle.getIntArray(HEAPGENSPOTS);
+98			teleportspots = bundle.getIntArray(TELEPORTSPOTS);
+99			portswitchspots = bundle.getIntArray(PORTSWITCHSPOTS);
+100			destinationspots = bundle.getIntArray(DESTINATIONSPOTS);
+101			destinationassign = bundle.getIntArray(DESTINATIONASSIGN);
+102			teleportassign = bundle.getIntArray(TELEPORTASSIGN);
+103			prizeNo = bundle.getInt(PRIZENO);
+107			Collection<Bundlable> collectionheap = bundle.getCollection(HEAPSTOGEN);
+137			return genPrizeItem(null);
+492					blobs.put(Portal.class, portal);
+### app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java
+38	import com.github.epd.sprout.plants.Plant;
+80			bundle.put(HEAPSTOGEN, heapstogen);
+81			bundle.put(HEAPGENSPOTS, heapgenspots);
+82			bundle.put(TELEPORTSPOTS, teleportspots);
+83			bundle.put(PORTSWITCHSPOTS, portswitchspots);
+84			bundle.put(DESTINATIONSPOTS, destinationspots);
+85			bundle.put(DESTINATIONASSIGN, destinationassign);
+86			bundle.put(TELEPORTASSIGN, teleportassign);
+87			bundle.put(PRIZENO, prizeNo);
+96			heapgenspots = bundle.getIntArray(HEAPGENSPOTS);
+97			teleportspots = bundle.getIntArray(TELEPORTSPOTS);
+98			portswitchspots = bundle.getIntArray(PORTSWITCHSPOTS);
+99			destinationspots = bundle.getIntArray(DESTINATIONSPOTS);
+100			destinationassign = bundle.getIntArray(DESTINATIONASSIGN);
+101			teleportassign = bundle.getIntArray(TELEPORTASSIGN);
+102			prizeNo = bundle.getInt(PRIZENO);
+106			Collection<Bundlable> collectionheap = bundle.getCollection(HEAPSTOGEN);
+136			return genPrizeItem(null);
+553					blobs.put(Portal.class, portal);
+### app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java
+43	import com.github.epd.sprout.plants.Flytrap;
+44	import com.github.epd.sprout.plants.Phaseshift;
+45	import com.github.epd.sprout.plants.Plant;
+46	import com.github.epd.sprout.plants.Starflower;
+88			bundle.put(HEAPSTOGEN, heapstogen);
+89			bundle.put(HEAPGENSPOTS, heapgenspots);
+90			bundle.put(TELEPORTSPOTS, teleportspots);
+91			bundle.put(PORTSWITCHSPOTS, portswitchspots);
+92			bundle.put(DESTINATIONSPOTS, destinationspots);
+93			bundle.put(DESTINATIONASSIGN, destinationassign);
+94			bundle.put(TELEPORTASSIGN, teleportassign);
+95			bundle.put(PRIZENO, prizeNo);
+168			heapgenspots = bundle.getIntArray(HEAPGENSPOTS);
+169			teleportspots = bundle.getIntArray(TELEPORTSPOTS);
+170			portswitchspots = bundle.getIntArray(PORTSWITCHSPOTS);
+171			destinationspots = bundle.getIntArray(DESTINATIONSPOTS);
+172			destinationassign = bundle.getIntArray(DESTINATIONASSIGN);
+173			teleportassign = bundle.getIntArray(TELEPORTASSIGN);
+174			prizeNo = bundle.getInt(PRIZENO);
+178			Collection<Bundlable> collectionheap = bundle.getCollection(HEAPSTOGEN);
+208			return genPrizeItem(null);
+609					   blobs.put(Portal.class, portal);
+### app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java
+42	import com.github.epd.sprout.plants.Phaseshift;
+43	import com.github.epd.sprout.plants.Plant;
+44	import com.github.epd.sprout.plants.Starflower;
+86			bundle.put(HEAPSTOGEN, heapstogen);
+87			bundle.put(HEAPGENSPOTS, heapgenspots);
+88			bundle.put(TELEPORTSPOTS, teleportspots);
+89			bundle.put(PORTSWITCHSPOTS, portswitchspots);
+90			bundle.put(DESTINATIONSPOTS, destinationspots);
+91			bundle.put(DESTINATIONASSIGN, destinationassign);
+92			bundle.put(TELEPORTASSIGN, teleportassign);
+93			bundle.put(PRIZENO, prizeNo);
+166			heapgenspots = bundle.getIntArray(HEAPGENSPOTS);
+167			teleportspots = bundle.getIntArray(TELEPORTSPOTS);
+168			portswitchspots = bundle.getIntArray(PORTSWITCHSPOTS);
+169			destinationspots = bundle.getIntArray(DESTINATIONSPOTS);
+170			destinationassign = bundle.getIntArray(DESTINATIONASSIGN);
+171			teleportassign = bundle.getIntArray(TELEPORTASSIGN);
+172			prizeNo = bundle.getInt(PRIZENO);
+176			Collection<Bundlable> collectionheap = bundle.getCollection(HEAPSTOGEN);
+206			return genPrizeItem(null);
+605					   blobs.put(Portal.class, portal);
+### app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java
+39	import com.github.epd.sprout.plants.Plant;
+81			bundle.put(HEAPSTOGEN, heapstogen);
+82			bundle.put(HEAPGENSPOTS, heapgenspots);
+83			bundle.put(TELEPORTSPOTS, teleportspots);
+84			bundle.put(PORTSWITCHSPOTS, portswitchspots);
+85			bundle.put(DESTINATIONSPOTS, destinationspots);
+86			bundle.put(DESTINATIONASSIGN, destinationassign);
+87			bundle.put(TELEPORTASSIGN, teleportassign);
+88			bundle.put(PRIZENO, prizeNo);
+97			heapgenspots = bundle.getIntArray(HEAPGENSPOTS);
+98			teleportspots = bundle.getIntArray(TELEPORTSPOTS);
+99			portswitchspots = bundle.getIntArray(PORTSWITCHSPOTS);
+100			destinationspots = bundle.getIntArray(DESTINATIONSPOTS);
+101			destinationassign = bundle.getIntArray(DESTINATIONASSIGN);
+102			teleportassign = bundle.getIntArray(TELEPORTASSIGN);
+103			prizeNo = bundle.getInt(PRIZENO);
+107			Collection<Bundlable> collectionheap = bundle.getCollection(HEAPSTOGEN);
+137			return genPrizeItem(null);
+603					blobs.put(Portal.class, portal);
+### app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java
+90					Dungeon.level.heaps.get(cell) != null) {
+93					if (Level.passable[cell + i] && Dungeon.level.heaps.get(cell + i) == null)
+127					Heap heap = Dungeon.level.heaps.get(c);
+191			bundle.put(FUSE, fuse);
+197			if (bundle.contains(FUSE))
+198				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+225				for (Heap heap : Dungeon.level.heaps.values()) {
+### app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java
+14	import com.github.epd.sprout.plants.Plant;
+178			bundle.put(NAME, name);
+179			bundle.put(SEEDS, seeds.toArray(new String[seeds.size()]));
+185			name = bundle.getString(NAME);
+186			if (bundle.contains(SEEDS))
+187				Collections.addAll(seeds, bundle.getStringArray(SEEDS));
+### app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java
+124					Heap heap = Dungeon.level.heaps.get(c);
+190			bundle.put(FUSE, fuse);
+196			if (bundle.contains(FUSE))
+197				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+224				for (Heap heap : Dungeon.level.heaps.values()) {
+### app/src/main/java/com/github/epd/sprout/items/ItemStatusHandler.java
+41				labels.put(item, labelsLeft.get(index));
+44				images.put(item, imagesLeft.get(index));
+68				bundle.put(itemName + PFX_IMAGE, images.get(items[i]));
+69				bundle.put(itemName + PFX_LABEL, labels.get(items[i]));
+70				bundle.put(itemName + PFX_KNOWN, known.contains(items[i]));
+86				if (bundle.contains(itemName + PFX_LABEL) && Dungeon.version > 4) {
+88					String label = bundle.getString(itemName + PFX_LABEL);
+89					labels.put(item, label);
+92					Integer image = bundle.getInt(itemName + PFX_IMAGE);
+93					images.put(item, image);
+96					if (bundle.getBoolean(itemName + PFX_KNOWN)) {
+107					labels.put(item, labelsLeft.get(index));
+110					images.put(item, imagesLeft.get(index));
+113					if (bundle.contains(itemName + PFX_KNOWN)
+114							&& bundle.getBoolean(itemName + PFX_KNOWN)) {
+### app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java
+111					Heap heap = Dungeon.level.heaps.get(c);
+177			bundle.put(FUSE, fuse);
+183			if (bundle.contains(FUSE))
+184				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+211				for (Heap heap : Dungeon.level.heaps.values()) {
+### app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java
+124					Heap heap = Dungeon.level.heaps.get(c);
+197			bundle.put(FUSE, fuse);
+203			if (bundle.contains(FUSE))
+204				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+231				for (Heap heap : Dungeon.level.heaps.values()) {
+### app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+61			} while (rooms == null);
+386				bundle.put("rooms", rooms);
+395			if (bundle.contains("rooms")) {
+398								.getCollection("rooms")));
+### app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java
+229					Heap heap = Dungeon.level.heaps.get(c);
+309			bundle.put(FUSE, fuse);
+315			if (bundle.contains(FUSE))
+316				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+343				for (Heap heap : Dungeon.level.heaps.values()) {
+### app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java
+229			bundle.put(IMAGE, image);
+230			bundle.put(EXP, exp);
+231			bundle.put(CHARGE, charge);
+232			bundle.put(PARTIALCHARGE, partialCharge);
+238			if (bundle.contains(IMAGE)) image = bundle.getInt(IMAGE);
+239			exp = bundle.getInt(EXP);
+240			charge = bundle.getInt(CHARGE);
+241			partialCharge = bundle.getFloat(PARTIALCHARGE);
+### app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java
+42				r.connected.put(this, d);
+43				connected.put(r, d);
+210				connected.put( room, null );
+211				room.connected.put( this, null );
+295			bundle.put("left", left);
+296			bundle.put("top", top);
+297			bundle.put("right", right);
+298			bundle.put("bottom", bottom);
+300				bundle.put( "type", legacyType );
+305			left = bundle.getInt("left");
+306			top = bundle.getInt("top");
+307			right = bundle.getInt("right");
+308			bottom = bundle.getInt("bottom");
+309			if (bundle.contains( "type" ))
+310				legacyType = bundle.getString( "type" );
+### app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java
+37	import com.github.epd.sprout.plants.Blindweed;
+38	import com.github.epd.sprout.plants.Dreamfoil;
+39	import com.github.epd.sprout.plants.Earthroot;
+40	import com.github.epd.sprout.plants.Fadeleaf;
+41	import com.github.epd.sprout.plants.Firebloom;
+42	import com.github.epd.sprout.plants.Flytrap;
+43	import com.github.epd.sprout.plants.Icecap;
+44	import com.github.epd.sprout.plants.Phaseshift;
+45	import com.github.epd.sprout.plants.Plant.Seed;
+46	import com.github.epd.sprout.plants.Sorrowmoss;
+47	import com.github.epd.sprout.plants.Stormvine;
+48	import com.github.epd.sprout.plants.Sungrass;
+300			bundle.put(POTIONATTRIB, potionAttrib);
+306			if (bundle.contains(POTIONATTRIB)) {
+307				imbuePotion((Potion) bundle.get(POTIONATTRIB));
+310			} else if (bundle.contains("name")) {
+311				name = bundle.getString("name");
+### app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java
+125					Heap heap = Dungeon.level.heaps.get(c);
+200			bundle.put(FUSE, fuse);
+206			if (bundle.contains(FUSE))
+207				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+234				for (Heap heap : Dungeon.level.heaps.values()) {
+### app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java
+127					Heap heap = Dungeon.level.heaps.get(c);
+195			bundle.put(FUSE, fuse);
+201			if (bundle.contains(FUSE))
+202				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+229				for (Heap heap : Dungeon.level.heaps.values()) {
+### app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java
+36			bundle.put(ITEMS, items);
+44							.getCollection(ITEMS)));
+### app/src/main/java/com/github/epd/sprout/Journal.java
+50				feature = Feature.valueOf(bundle.getString(FEATURE));
+51				depth = bundle.getInt(DEPTH);
+56				bundle.put(FEATURE, feature.toString());
+57				bundle.put(DEPTH, depth);
+70			bundle.put(JOURNAL, records);
+75			for (Bundlable rec : bundle.getCollection(JOURNAL)) {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java
+47			bundle.put(ITEMS, items);
+48			bundle.put(LEVEL, level);
+56					(Collection<Item>) ((Collection<?>) bundle.getCollection(ITEMS)));
+57			adjustStats(bundle.getInt(LEVEL));
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java
+48			bundle.put(ITEMS, items);
+49			bundle.put(LEVEL, level);
+56					(Collection<Item>) ((Collection<?>) bundle.getCollection(ITEMS)));
+57			adjustStats(bundle.getInt(LEVEL));
+### app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java
+79			bundle.put(DEPTH, returnDepth);
+80			bundle.put(ROOMS, rooms);
+81			bundle.put(FIRSTS, firsts);
+83				bundle.put(POS, returnPos);
+90			returnDepth = bundle.getInt(DEPTH);
+91			returnPos = bundle.getInt(POS);
+92			rooms = bundle.getBooleanArray(ROOMS);
+93			firsts = bundle.getBooleanArray(FIRSTS);
+### app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java
+61			bundle.put(DOOR, arenaDoor);
+62			bundle.put(ENTERED, enteredArena);
+63			bundle.put(DROPPED, keyDropped);
+69			arenaDoor = bundle.getInt(DOOR);
+70			enteredArena = bundle.getBoolean(ENTERED);
+71			keyDropped = bundle.getBoolean(DROPPED);
+### app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java
+63			bundle.put(DOOR, arenaDoor);
+64			bundle.put(ENTERED, enteredArena);
+65			bundle.put(DROPPED, keyDropped);
+71			arenaDoor = bundle.getInt(DOOR);
+72			enteredArena = bundle.getBoolean(ENTERED);
+73			keyDropped = bundle.getBoolean(DROPPED);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+48		public boolean callback = false;
+57		private static final String CALLBACK = "callback";
+64			bundle.put(KILLS, kills);
+65			bundle.put(LEVEL, level);
+66			bundle.put(TYPE, type);
+67			bundle.put(EXPERIENCE, experience);
+68			bundle.put(COOLDOWN, cooldown);
+69			bundle.put(GOAWAYS, goaways);
+70			bundle.put(CALLBACK, callback);
+71			bundle.put(STAY, stay);
+77			kills = bundle.getInt(KILLS);
+78			level = bundle.getInt(LEVEL);
+79			type = bundle.getInt(TYPE);
+80			experience = bundle.getInt(EXPERIENCE);
+81			cooldown = bundle.getInt(COOLDOWN);
+82			goaways = bundle.getInt(GOAWAYS);
+83			callback = bundle.getBoolean(CALLBACK);
+84			stay = bundle.getBoolean(STAY);
+89			Heap heap = Dungeon.level.heaps.get(pos);
+219			if (enemy != null && !callback) {
+223				callback = false;
+### app/src/main/java/com/github/epd/sprout/actors/mobs/King.java
+64			bundle.put(PEDESTAL, nextPedestal);
+71			nextPedestal = bundle.getBoolean(PEDESTAL);
+### app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java
+57			bundle.put(DOOR, arenaDoor);
+58			bundle.put(ENTERED, enteredArena);
+59			bundle.put(DROPPED, keyDropped);
+65			arenaDoor = bundle.getInt(DOOR);
+66			enteredArena = bundle.getBoolean(ENTERED);
+67			keyDropped = bundle.getBoolean(DROPPED);
+### app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java
+84			bundle.put(IMP, impSpawned);
+90			impSpawned = bundle.getBoolean(IMP);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java
+42			bundle.put(FIRST, first);
+48			first = bundle.getBoolean(FIRST);
+### app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java
+155			bundle.put(STEALTHED, stealthed);
+156			bundle.put(COOLDOWN, cooldown);
+162			stealthed = bundle.getBoolean(STEALTHED);
+163			cooldown = bundle.getInt(COOLDOWN);
+### app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java
+62			bundle.put(DOOR, arenaDoor);
+63			bundle.put(ENTERED, enteredArena);
+64			bundle.put(DROPPED, keyDropped);
+70			arenaDoor = bundle.getInt(DOOR);
+71			enteredArena = bundle.getBoolean(ENTERED);
+72			keyDropped = bundle.getBoolean(DROPPED);
+### app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java
+61			bundle.put(DOOR, arenaDoor);
+62			bundle.put(ENTERED, enteredArena);
+63			bundle.put(DROPPED, keyDropped);
+69			arenaDoor = bundle.getInt(DOOR);
+70			enteredArena = bundle.getBoolean(ENTERED);
+71			keyDropped = bundle.getBoolean(DROPPED);
+### app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java
+95			return upgrade(enchantment != null);
+118			bundle.put(TURNEDON, turnedOn);
+124			turnedOn = bundle.getBoolean(TURNEDON);
+### app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java
+36			bundle.put(ENTERED, enteredArena);
+42			enteredArena = bundle.getBoolean(ENTERED);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java
+51			bundle.put(FIRST, first);
+57			first = bundle.getBoolean(FIRST);
+### app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java
+35	import com.github.epd.sprout.plants.Plant;
+56			bundle.put(ENTERED, entered);
+63			entered = bundle.getBoolean(ENTERED);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java
+52			bundle.put(FIRST, first);
+58			first = bundle.getBoolean(FIRST);
+### app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java
+179			bundle.put(TALKEDTO, talkedTo);
+180			bundle.put(FIRSTSUMMON, firstSummon);
+181			bundle.put(SPAWNED, spawned);
+182			bundle.put(PETALS, droppedPetals);
+189			talkedTo = bundle.getBoolean(TALKEDTO);
+190			firstSummon = bundle.getBoolean(FIRSTSUMMON);
+191			spawned = bundle.getBoolean(SPAWNED);
+192			droppedPetals = bundle.getInt(PETALS);
+### app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java
+62			bundle.put(DOOR, arenaDoor);
+63			bundle.put(ENTERED, enteredArena);
+64			bundle.put(DROPPED, keyDropped);
+70			arenaDoor = bundle.getInt(DOOR);
+71			enteredArena = bundle.getBoolean(ENTERED);
+72			keyDropped = bundle.getBoolean(DROPPED);
+### app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java
+63			bundle.put(DOOR, arenaDoor);
+64			bundle.put(ENTERED, enteredArena);
+65			bundle.put(DROPPED, keyDropped);
+71			arenaDoor = bundle.getInt(DOOR);
+72			enteredArena = bundle.getBoolean(ENTERED);
+73			keyDropped = bundle.getBoolean(DROPPED);
+### app/src/main/java/com/github/epd/sprout/Statistics.java
+74			bundle.put(DEEPEST, deepestFloor);
+75			bundle.put(REALDEEPEST, realdeepestFloor);
+76			bundle.put(SLAIN, enemiesSlain);
+77			bundle.put(ARCHERS, archersKilled);
+78			bundle.put(SKELETONS, skeletonsKilled);
+79			bundle.put(APIRANHAS, albinoPiranhasKilled);
+80			bundle.put(THIEVES, goldThievesKilled);
+81			bundle.put(SYOGS, shadowYogsKilled);
+82			bundle.put(BALLS, ballsCooked);
+83			bundle.put(ANKHS, ankhsUsed);
+84			bundle.put(DURATION, duration);
+85			bundle.put(PREVFLOORMOVES, prevfloormoves);
+86			bundle.put(MOVES, moves);
+87			bundle.put(AMULET, amuletObtained);
+88			bundle.put(ORB, orbObtained);
+89			bundle.put(WATERS, waters);
+93			deepestFloor = bundle.getInt(DEEPEST);
+94			realdeepestFloor = bundle.getInt(REALDEEPEST);
+95			enemiesSlain = bundle.getInt(SLAIN);
+96			waters = bundle.getInt(WATERS);
+98			archersKilled = bundle.getInt(ARCHERS);
+99			skeletonsKilled = bundle.getInt(SKELETONS);
+100			albinoPiranhasKilled = bundle.getInt(APIRANHAS);
+101			goldThievesKilled = bundle.getInt(THIEVES);
+102			shadowYogsKilled = bundle.getInt(SYOGS);
+103			ballsCooked = bundle.getInt(BALLS);
+105			ankhsUsed = bundle.getInt(ANKHS);
+106			duration = bundle.getFloat(DURATION);
+107			prevfloormoves = bundle.getInt(PREVFLOORMOVES);
+108			moves = bundle.getInt(MOVES);
+109			amuletObtained = bundle.getBoolean(AMULET);
+110			orbObtained = bundle.getBoolean(ORB);
+### app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java
+57			bundle.put(STAIRS, stairs);
+58			bundle.put(ENTERED, enteredArena);
+59			bundle.put(DROPPED, keyDropped);
+65			stairs = bundle.getInt(STAIRS);
+66			enteredArena = bundle.getBoolean(ENTERED);
+67			keyDropped = bundle.getBoolean(DROPPED);
+### app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java
+110			bundle.put(BLESSED, blessed);
+116			blessed = bundle.getBoolean(BLESSED);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+107				bundle.put(STATE, Sleeping.TAG);
+109				bundle.put(STATE, Wandering.TAG);
+111				bundle.put(STATE, Hunting.TAG);
+113				bundle.put(STATE, Fleeing.TAG);
+115				bundle.put(STATE, Passive.TAG);
+117			bundle.put(SEEN, enemySeen);
+118			bundle.put(TARGET, target);
+119			bundle.put(ORIGINAL, originalgen);
+127			String state = bundle.getString(STATE);
+140			enemySeen = bundle.getBoolean(SEEN);
+142			target = bundle.getInt(TARGET);
+144			originalgen = bundle.getBoolean(ORIGINAL);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java
+57			bundle.put(GENERATION, generation);
+63			generation = bundle.getInt(GENERATION);
+### app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java
+161			bundle.put(PARTIALCHARGE, partialCharge);
+162			bundle.put(CHARGE, charge);
+163			bundle.put(CONSUMED, consumedpts);
+169			partialCharge = bundle.getInt(PARTIALCHARGE);
+170			charge = bundle.getInt(CHARGE);
+171			consumedpts = bundle.getInt(CONSUMED);
+### app/src/main/java/com/github/epd/sprout/plants/Earthroot.java
+124				bundle.put(POS, pos);
+125				bundle.put(LEVEL, level);
+131				pos = bundle.getInt(POS);
+132				level = bundle.getInt(LEVEL);
+186				bundle.put(POS, pos);
+187				bundle.put(LEVEL, level);
+193				pos = bundle.getInt(POS);
+194				level = bundle.getInt(LEVEL);
+### app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java
+63			bundle.put(ARMOR_STR, STR);
+64			bundle.put(ARMOR_DR, DR);
+70			STR = bundle.getInt(ARMOR_STR);
+71			DR = bundle.getInt(ARMOR_DR);
+### app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java
+170				updateBee(hero.pos, null);
+176				updateBee(cell, null);
+184				updateBee(-1, null);
+218				bundle.put(MYBEE, myBee);
+219				bundle.put(BEEDEPTH, beeDepth);
+225				myBee = bundle.getInt(MYBEE);
+226				beeDepth = bundle.getInt(BEEDEPTH);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java
+20			bundle.put(OBJECT, object);
+26			object = bundle.getInt(OBJECT);
+### app/src/main/java/com/github/epd/sprout/items/keys/Key.java
+28			bundle.put(DEPTH, depth);
+34			depth = bundle.getInt(DEPTH);
+### app/src/main/java/com/github/epd/sprout/plants/Sungrass.java
+142				bundle.put(POS, pos);
+143				bundle.put(HEALCURR, healCurr);
+144				bundle.put(COUNT, count);
+145				bundle.put(LEVEL, level);
+151				pos = bundle.getInt(POS);
+152				healCurr = bundle.getInt(HEALCURR);
+153				count = bundle.getInt(COUNT);
+154				level = bundle.getInt(LEVEL);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java
+21			bundle.put(HITS, hits);
+27			hits = bundle.getInt(HITS);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java
+55			bundle.put(GOLDTODROP, goldtodrop);
+61			goldtodrop = bundle.getInt(GOLDTODROP);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java
+24			bundle.put(TICKS, ticks);
+30			ticks = bundle.getInt(TICKS);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java
+60			bundle.put(LEVEL, level);
+66			level = bundle.getInt(LEVEL);
+### app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java
+133			bundle.put(STAIRS, stairs);
+139			stairs = bundle.getInt(STAIRS);
+### app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java
+61			bundle.put(STARTMOVES, startMoves);
+62			bundle.put(MOVES, moves);
+63			bundle.put(BURNS, burns);
+64			bundle.put(FREEZES, freezes);
+65			bundle.put(POISONS, poisons);
+66			bundle.put(LITS, lits);
+67			bundle.put(SUMMONS, summons);
+74			startMoves = bundle.getInt(STARTMOVES);
+75			moves = bundle.getInt(MOVES);
+76			burns = bundle.getInt(BURNS);
+77			freezes = bundle.getInt(FREEZES);
+78			poisons = bundle.getInt(POISONS);
+79			lits = bundle.getInt(LITS);
+80			summons = bundle.getInt(SUMMONS);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java
+17			bundle.put(OBJECT, object);
+24			object = bundle.getInt(OBJECT);
+### app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java
+166			return upgrade(enchantment != null);
+308			bundle.put(CHARGE, charge);
+314			charge = bundle.getInt(CHARGE);
+### app/src/main/java/com/github/epd/sprout/plants/Plant.java
+59			Plant plant = Dungeon.level.plants.get(cell);
+95			pos = bundle.getInt(POS);
+100			bundle.put(POS, pos);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java
+19			bundle.put(OBJECT, object);
+25			object = bundle.getInt(OBJECT);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java
+17			bundle.put(BARKLEFT, barkleft);
+23			barkleft = bundle.getInt(BARKLEFT);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java
+17			bundle.put(REGENLEFT, regenleft);
+23			regenleft = bundle.getInt(REGENLEFT);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java
+117			bundle.put(GOOGENERATION, gooGeneration);
+123			gooGeneration = bundle.getInt(GOOGENERATION);
+### app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java
+**app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java** — 312 lines, 33 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java, app/src/main/java/com/watabou/utils/Callback.java
+31	import com.watabou.utils.Callback;
+72			bundle.put(DEPTH, returnDepth);
+74				bundle.put(POS, returnPos);
+81			returnDepth = bundle.getInt(DEPTH);
+82			returnPos = bundle.getInt(POS);
+215						MagicMissile.force(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, new Callback() {
+### app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java
+73				bundle.put(DAMAGE, damage);
+80				damage = bundle.getInt(DAMAGE);
+### app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+68			bundle.put(UNFAMILIRIARITY, hitsToKnow);
+69			bundle.put(GLYPH, glyph);
+75			if ((hitsToKnow = bundle.getInt(UNFAMILIRIARITY)) == 0) {
+78			inscribe((Glyph) bundle.get(GLYPH));
+### app/src/main/java/com/github/epd/sprout/items/Gold.java
+97			bundle.put(VALUE, quantity);
+103			quantity = bundle.getInt(VALUE);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java
+23			bundle.put(LEVEL, level);
+30			level = bundle.getInt(LEVEL);
+### app/src/main/java/com/github/epd/sprout/items/rings/Ring.java
+239			bundle.put(UNFAMILIRIARITY, ticksToKnow);
+245			if ((ticksToKnow = bundle.getInt(UNFAMILIRIARITY)) == 0) {
+### app/src/main/java/com/github/epd/sprout/items/EasterEgg.java
+68			bundle.put(STARTMOVES, startMoves);
+69			bundle.put(MOVES, moves);
+70			bundle.put(BURNS, burns);
+71			bundle.put(FREEZES, freezes);
+72			bundle.put(POISONS, poisons);
+73			bundle.put(LITS, lits);
+74			bundle.put(SUMMONS, summons);
+81			startMoves = bundle.getInt(STARTMOVES);
+82			moves = bundle.getInt(MOVES);
+83			burns = bundle.getInt(BURNS);
+84			freezes = bundle.getInt(FREEZES);
+85			poisons = bundle.getInt(POISONS);
+86			lits = bundle.getInt(LITS);
+87			summons = bundle.getInt(SUMMONS);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java
+44			bundle.put(TIER, tier);
+45			bundle.put(ATTACK, attack);
+46			bundle.put(DAMAGE, damage);
+52			tier = bundle.getInt(TIER);
+53			attack = bundle.getInt(ATTACK);
+54			damage = bundle.getInt(DAMAGE);
+### app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java
+163				updateBee(hero.pos, null);
+169				updateBee(cell, null);
+177				updateBee(-1, null);
+211				bundle.put(MYBEE, myBee);
+212				bundle.put(BEEDEPTH, beeDepth);
+218				myBee = bundle.getInt(MYBEE);
+219				beeDepth = bundle.getInt(BEEDEPTH);
+### app/src/main/java/com/github/epd/sprout/items/Egg.java
+74			bundle.put(STARTMOVES, startMoves);
+75			bundle.put(MOVES, moves);
+76			bundle.put(BURNS, burns);
+77			bundle.put(FREEZES, freezes);
+78			bundle.put(POISONS, poisons);
+79			bundle.put(LITS, lits);
+80			bundle.put(SUMMONS, summons);
+87			startMoves = bundle.getInt(STARTMOVES);
+88			moves = bundle.getInt(MOVES);
+89			burns = bundle.getInt(BURNS);
+90			freezes = bundle.getInt(FREEZES);
+91			poisons = bundle.getInt(POISONS);
+92			lits = bundle.getInt(LITS);
+93			summons = bundle.getInt(SUMMONS);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java
+93			bundle.put(DEMONGOOGENERATION, demonGooGeneration);
+99			demonGooGeneration = bundle.getInt(DEMONGOOGENERATION);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java
+44			bundle.put(LEVEL, level);
+45			bundle.put(POTPOS, potPos);
+46			bundle.put(POTHOLDER, potHolder);
+52			spawn(bundle.getInt(LEVEL));
+53			potPos = bundle.getInt(POTPOS);
+54			potHolder = bundle.getInt(POTHOLDER);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java
+42			bundle.put(LEVEL, level);
+43			bundle.put(POTPOS, potPos);
+44			bundle.put(POTHOLDER, potHolder);
+50			spawn(bundle.getInt(LEVEL));
+51			potPos = bundle.getInt(POTPOS);
+52			potHolder = bundle.getInt(POTHOLDER);
+### app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java
+51			bundle.put(DEPTH, returnDepth);
+53				bundle.put(POS, returnPos);
+60			returnDepth = bundle.getInt(DEPTH);
+61			returnPos = bundle.getInt(POS);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java
+73			bundle.put(LEVEL, level);
+79			level = bundle.getInt(LEVEL);
+### app/src/main/java/com/github/epd/sprout/items/DewVial.java
+97			bundle.put(VOLUME, volume);
+103			volume = bundle.getInt(VOLUME);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java
+234			bundle.put(PUMPEDUP, pumpedUp);
+242			pumpedUp = bundle.getInt(PUMPEDUP);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java
+18			bundle.put(DAMAGE, damage);
+25			damage = bundle.getInt(DAMAGE);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java
+30			bundle.put(LEVEL, level);
+36			level = bundle.getFloat(LEVEL);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java
+25			bundle.put(LEFT, left);
+32			left = bundle.getFloat(LEFT);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java
+23			bundle.put(LEFT, left);
+30			left = bundle.getFloat(LEFT);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java
+23			bundle.put(LEFT, left);
+30			left = bundle.getFloat(LEFT);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java
+37			bundle.put(LEFT, left);
+43			left = bundle.getFloat(LEFT);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java
+21			bundle.put(LEFT, left);
+28			left = bundle.getFloat(LEFT);
+### app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java
+21			bundle.put(LEFT, left);
+28			left = bundle.getFloat(LEFT);
+### app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java
+353			bundle.put(CLASS, toString());
+357			String value = bundle.getString(CLASS);
+### app/src/main/java/com/github/epd/sprout/actors/hero/HeroSubClass.java
+41			bundle.put(SUBCLASS, toString());
+45			String value = bundle.getString(SUBCLASS);
+### app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java
+58			bundle.put(WEAPON, weapon);
+59			bundle.put(ARMOR, armor);
+60			bundle.put(MISC1, misc1);
+61			bundle.put(MISC2, misc2);
+62			bundle.put(MISC3, misc3);
+63			bundle.put(MISC4, misc4);
+71			weapon = (KindOfWeapon) bundle.get(WEAPON);
+76			armor = (Armor) bundle.get(ARMOR);
+81			misc1 = (KindofMisc) bundle.get(MISC1);
+86			misc2 = (KindofMisc) bundle.get(MISC2);
+91			misc3 = (KindofMisc) bundle.get(MISC3);
+96			misc4 = (KindofMisc) bundle.get(MISC4);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java
+78			bundle.put(WEAPON, weapon);
+84			weapon = (Weapon) bundle.get(WEAPON);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java
+59			bundle.put(WEAPON, weapon);
+65			weapon = (Weapon) bundle.get(WEAPON);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java
+54			bundle.put(WEAPON, weapon);
+60			weapon = (Weapon) bundle.get(WEAPON);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java
+52			bundle.put(ITEM, item);
+58			item = (Item) bundle.get(ITEM);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java
+57			bundle.put(ITEM, item);
+63			item = (Item) bundle.get(ITEM);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java
+62			bundle.put(WEAPON, weapon);
+68			weapon = (Weapon) bundle.get(WEAPON);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java
+196					|| Actor.findChar(newPos) != null);
+### app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java** — 217 lines, 21 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+32	import com.watabou.utils.Callback;
+37	public class Otiluke extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java
+### app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java
+### app/src/main/java/com/github/epd/sprout/levels/LastLevel.java
+### app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java
+49			Heap heap = Dungeon.level.heaps.get(cell);
+### app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java
+### app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+19	import com.github.epd.sprout.plants.Plant;
+### app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java** — 266 lines, 22 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+39	import com.watabou.utils.Callback;
+44	public class DM300 extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java
+131					|| Actor.findChar(newPos) != null);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java
+### app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java
+60			} else if ((heap = Dungeon.level.heaps.get(pos)) != null) {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java** — 114 lines, 13 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+17	import com.watabou.utils.Callback;
+22	public class ThiefKing extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java
+53			Heap heap = Dungeon.level.heaps.get(cell);
+### app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java
+164					|| Actor.findChar(newPos) != null);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java
+19	import com.watabou.utils.Callback;
+94		protected void fx(Ballistica beam, Callback callback) {
+99			callback.call();
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java
+19	import com.watabou.utils.Callback;
+97		protected void fx(Ballistica beam, Callback callback) {
+102			callback.call();
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java
+25	import com.watabou.utils.Callback;
+108		protected void fx(Ballistica beam, Callback callback) {
+111			callback.call();
+### app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java** — 138 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+19	import com.watabou.utils.Callback;
+24	public class GraveProtector extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java** — 157 lines, 17 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java
+19	import com.watabou.utils.Callback;
+23	public class SpectralRat extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java
+**app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java** — 156 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/watabou/utils/Callback.java
+23	import com.watabou.utils.Callback;
+63					final Heap heap = Dungeon.level.heaps.get(pos);
+69						hero.sprite.attack(pos, new Callback() {
+109						hero.sprite.attack(pos, new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java** — 160 lines, 17 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/sprites/HermitCrabSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+20	import com.watabou.utils.Callback;
+25	public class HermitCrab extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java** — 61 lines, 8 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/watabou/utils/Callback.java
+8	import com.watabou.utils.Callback;
+47				MagicMissile.force(parent, ch.pos, posToShoot, new Callback() {
+### app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java** — 121 lines, 12 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+15	import com.watabou.utils.Callback;
+82						cell, new Dart(), new Callback() {
+### app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java** — 151 lines, 10 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+18	import com.watabou.utils.Callback;
+71						cell, new Skull(), new Callback() {
+### app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java** — 56 lines, 8 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java, app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java, app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java, app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java, app/src/main/java/com/watabou/utils/Callback.java
+9	import com.watabou.utils.Callback;
+47			MagicMissile.poison(parent, ch.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java** — 240 lines, 18 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+32	import com.watabou.utils.Callback;
+38	public class Tower extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java** — 61 lines, 8 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/watabou/utils/Callback.java
+8	import com.watabou.utils.Callback;
+47				MagicMissile.shadow(parent, ch.pos, posToShoot, new Callback() {
+### app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java
+**app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java** — 116 lines, 16 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java, app/src/main/java/com/watabou/utils/Callback.java
+22	import com.watabou.utils.Callback;
+85					curUser.sprite.jump(curUser.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java** — 140 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+19	import com.watabou.utils.Callback;
+24	public class FishProtector extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java** — 102 lines, 13 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+13	import com.watabou.utils.Callback;
+51			MagicMissile.coldLight(parent, ch.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java** — 214 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+20	import com.watabou.utils.Callback;
+25	public class RedDragon extends PET implements Callback {
+### app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java
+**app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java** — 90 lines, 12 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java, app/src/main/java/com/watabou/utils/Callback.java
+15	import com.watabou.utils.Callback;
+31		private HashMap<Callback, Mob> targets = new HashMap<Callback, Mob>();
+46					Callback callback = new Callback() {
+59							mob.pos, proto, callback);
+61					targets.put(callback, mob);
+### app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java** — 85 lines, 8 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java, app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+12	import com.watabou.utils.Callback;
+49						cell, new Shuriken(), new Callback() {
+### app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java** — 60 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java, app/src/main/java/com/watabou/utils/Callback.java
+8	import com.watabou.utils.Callback;
+43						cell, new CurareDart(), new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java** — 142 lines, 15 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java, app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+18	import com.watabou.utils.Callback;
+23	public class FlyingProtector extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java** — 137 lines, 15 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java, app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java, app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+19	import com.watabou.utils.Callback;
+24	public class Warlock extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java** — 139 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/ForestProtectorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+19	import com.watabou.utils.Callback;
+24	public class ForestProtector extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java** — 60 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+9	import com.watabou.utils.Callback;
+43			MagicMissile.shadow(parent, ch.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java** — 200 lines, 18 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+19	import com.watabou.utils.Callback;
+22	public class BlueDragon extends PET implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java** — 102 lines, 13 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java, app/src/main/java/com/watabou/utils/Callback.java
+13	import com.watabou.utils.Callback;
+51			MagicMissile.fire(parent, ch.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java** — 206 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+16	import com.watabou.utils.Callback;
+21	public class ShadowDragon extends PET implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java** — 60 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+9	import com.watabou.utils.Callback;
+43			MagicMissile.shadow(parent, ch.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java** — 204 lines, 23 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/sprites/LitTowerSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+23	import com.watabou.utils.Callback;
+29	public class LitTower extends Mob implements Callback {
+89			Heap heap = Dungeon.level.heaps.get(pos);
+### app/src/main/java/com/github/epd/sprout/scenes/StartScene.java
+**app/src/main/java/com/github/epd/sprout/scenes/StartScene.java** — 400 lines, 59 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java, app/src/main/java/com/watabou/noosa/ui/Button.java
+27	import com.watabou.utils.Callback;
+129				shields.put(cl, shield);
+166			Badges.loadingListener = new Callback() {
+253				this.secondary.text(null);
+### app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java** — 104 lines, 14 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java, app/src/main/java/com/watabou/utils/Callback.java
+13	import com.watabou.utils.Callback;
+53			MagicMissile.shadow(parent, ch.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java** — 137 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+18	import com.watabou.utils.Callback;
+23	public class VaultProtector extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java** — 75 lines, 9 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/sprites/AcidicSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/watabou/utils/Callback.java
+8	import com.watabou.utils.Callback;
+64						cellToAttack, new Dart(), new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java** — 139 lines, 13 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/sprites/ShamanSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+20	import com.watabou.utils.Callback;
+25	public class Shaman extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java** — 235 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/EasterEgg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+22	import com.watabou.utils.Callback;
+27	public class SugarplumFairy extends PET implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java** — 224 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+22	import com.watabou.utils.Callback;
+27	public class Fairy extends PET implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java** — 212 lines, 21 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+17	import com.watabou.utils.Callback;
+22	public class VioletDragon extends PET implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java** — 154 lines, 15 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java, app/src/main/java/com/github/epd/sprout/sprites/ZotPhaseSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+20	import com.watabou.utils.Callback;
+25	public class ZotPhase extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java** — 60 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+9	import com.watabou.utils.Callback;
+43			MagicMissile.shadow(parent, ch.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java** — 105 lines, 10 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java, app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+15	import com.watabou.utils.Callback;
+67						cell, new Shuriken(), new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java** — 320 lines, 22 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/sprites/ShellSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+24	import com.watabou.utils.Callback;
+30	public class Shell extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java** — 102 lines, 13 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java, app/src/main/java/com/watabou/utils/Callback.java
+13	import com.watabou.utils.Callback;
+51			MagicMissile.poison(parent, ch.pos, cell, new Callback() {
+### app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java** — 59 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/watabou/utils/Callback.java
+7	import com.watabou.utils.Callback;
+42						cell, new Dart(), new Callback() {
+### app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java
+**app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java** — 92 lines, 10 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+10	import com.watabou.utils.Callback;
+61						cell, new Wave(), new Callback() {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java** — 140 lines, 17 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+16	import com.watabou.utils.Callback;
+21	public class AdultDragonViolet extends Mob implements Callback {
+### app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java** — 221 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+22	import com.watabou.utils.Callback;
+27	public class GreenDragon extends PET implements Callback {
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java
+23	import com.watabou.utils.Callback;
+43			boolean[] passable = BArray.or(Level.passable, Level.avoid, null);
+92		protected void fx(Ballistica bolt, Callback callback) {
+93			MagicMissile.wool(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java
+34	import com.watabou.utils.Callback;
+98				if (heap == null && (heap = Dungeon.level.heaps.get(c)) != null) {
+110				Dungeon.level.press(c, null);
+170		protected void fx(Ballistica bolt, Callback callback) {
+171			MagicMissile.force(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java
+20	import com.watabou.utils.Callback;
+61				Heap heap = Dungeon.level.heaps.get(bolt.collisionPos);
+72		protected void fx(Ballistica bolt, Callback callback) {
+73			MagicMissile.blueLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java
+15	import com.watabou.utils.Callback;
+83		public void jump(int from, int to, Callback callback) {
+84			super.jump(from, to, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java
+24	import com.watabou.utils.Callback;
+69		protected void fx(Ballistica bolt, Callback callback) {
+70			MagicMissile.fire(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java
+15	import com.github.epd.sprout.plants.Sungrass;
+20	import com.watabou.utils.Callback;
+58		protected void fx(Ballistica bolt, Callback callback) {
+59			MagicMissile.foliage(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java
+22	import com.watabou.utils.Callback;
+111		protected void fx(Ballistica bolt, Callback callback) {
+112			MagicMissile.slowness(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java
+17	import com.watabou.utils.Callback;
+66		protected void fx(Ballistica bolt, Callback callback) {
+67			MagicMissile.coldLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java
+20	import com.watabou.utils.Callback;
+54		protected void fx(Ballistica bolt, Callback callback) {
+55			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos,
+56					callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java
+15	import com.watabou.utils.Callback;
+36		protected void fx(Ballistica bolt, Callback callback) {
+37			MagicMissile.purpleLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java
+13	import com.watabou.utils.Callback;
+30		protected void fx(Ballistica bolt, Callback callback) {
+31			MagicMissile.poison(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java
+15	import com.watabou.utils.Callback;
+40		protected void fx(Ballistica bolt, Callback callback) {
+41			MagicMissile.slowness(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java
+30	import com.github.epd.sprout.plants.Plant;
+35	import com.watabou.utils.Callback;
+64		protected void fx(Ballistica bolt, Callback callback) {
+65			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+235								HealthIndicator.instance.target(null);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java
+24	import com.watabou.utils.Callback;
+91		protected void fx(Ballistica bolt, Callback callback) {
+92			MagicMissile.earth(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+### app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java
+19	import com.watabou.utils.Callback;
+52		protected void fx(Ballistica bolt, Callback callback) {
+53			MagicMissile.poison(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);

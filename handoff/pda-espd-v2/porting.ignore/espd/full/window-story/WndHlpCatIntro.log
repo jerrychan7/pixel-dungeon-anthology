@@ -1,0 +1,53 @@
+**app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java** — 51 lines, 14 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java
+
+1	package com.github.epd.sprout.windows.help;
+2	
+3	import com.github.epd.sprout.items.help.HelpIntro;
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.ui.NewRedButton;
+6	import com.github.epd.sprout.ui.Window;
+7	import com.github.epd.sprout.windows.WndMessage;
+8	import com.watabou.noosa.Game;
+9	
+10	public class WndHlpCatIntro extends Window {
+11		private static final int WIDTH = 120;
+12		private static final int BTN_HEIGHT = 20;
+13		private static final int GAP = 2;
+14		private int pos;
+15	
+16		public WndHlpCatIntro() {
+17	
+18			super();
+19	
+20			addButton(new NewRedButton(Messages.get(WndHlpCatIntro.class, "1")) {
+21				@Override
+22				protected void onClick() {
+23					hide();
+24					Game.scene().add(new WndHelp(new HelpIntro()));
+25				}
+26			});
+27	
+28			addButton(new NewRedButton(Messages.get(WndHlpCatIntro.class, "3")) {
+29				@Override
+30				protected void onClick() {
+31					Game.scene().add(new WndMessage(Messages.get(WndHlpCatIntro.class, "3_detail")));
+32					hide();
+33				}
+34			});
+35	
+36			addButton(new NewRedButton(Messages.get(WndHlpCatIntro.class, "2")) {
+37				@Override
+38				protected void onClick() {
+39				}
+40			});
+41	
+42			resize(WIDTH, pos);
+43		}
+44	
+45		private void addButton(NewRedButton btn) {
+46			add(btn);
+47			btn.setRect(0, pos > 0 ? pos += GAP : 0, WIDTH, BTN_HEIGHT);
+48			pos += BTN_HEIGHT;
+49		}
+50	}
+51	

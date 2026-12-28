@@ -1,0 +1,1 @@
+tree-d786b6d5fe7665da / drafts,baseline,handoff / task-79 / task-130-r02 阶段：差异已读完。发现一处仍需明确：稿87「传送杖和淡叶草移怪最多十一次，饭团最多二十一次，移怪找不到位置可静默结束」没分清谁静默。WandOfTeleportation.java:36–47、RiceBall.java:82–94 在 −1 均 GLog.w(TXT_NO_TELEPORT)，仅 Fadeleaf.java:33–56 移怪失败无该日志（仍可有可见粒子）。建议替换为「传送杖移怪最多十一次，饭团最多二十一次，失败均提示；淡叶草移怪最多十一次，失败不提示」。其余核对中。

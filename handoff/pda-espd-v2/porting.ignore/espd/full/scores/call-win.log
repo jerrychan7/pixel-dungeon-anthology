@@ -1,0 +1,15 @@
+
+Callers of "win" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout::Dungeon::win (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:1255 (2):
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:49
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1004
+
+
+field com.github.epd.sprout::Rankings::Record::win (java) — app/src/main/java/com/github/epd/sprout/Rankings.java:166 (0):
+
+  (no callers)

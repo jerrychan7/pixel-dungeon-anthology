@@ -1,0 +1,299 @@
+actors/Actor.java 103 Statistics.duration += now;
+actors/blobs/CorruptGas.java 70 Dungeon.fail(ResultDescriptions.GAS);
+actors/blobs/ToxicGas.java 55 Dungeon.fail(ResultDescriptions.GAS);
+actors/buffs/Bleeding.java 61 Dungeon.fail(ResultDescriptions.BLEEDING);
+actors/buffs/Burning.java 131 Dungeon.fail(ResultDescriptions.BURNING);
+actors/buffs/CountDown.java 71 Dungeon.fail(ResultDescriptions.COUNTDOWN);
+actors/buffs/FullMoonStrength.java 13 private int hits = (Math.max(2, Math.round(Statistics.deepestFloor / 5) + 3));
+actors/buffs/FullMoonStrength.java 30 //private int hits = Math.max(2, Math.round(Statistics.deepestFloor/5)+3);
+actors/buffs/Hunger.java 153 Dungeon.fail(ResultDescriptions.HUNGER);
+actors/buffs/LokisPoison.java 79 Dungeon.fail(ResultDescriptions.POISON);
+actors/buffs/Ooze.java 37 Dungeon.fail(ResultDescriptions.OOZE);
+actors/buffs/Poison.java 79 Dungeon.fail(ResultDescriptions.POISON);
+actors/buffs/Shield.java 12 private int hits = (Math.max(2, Math.round(Statistics.deepestFloor / 5) + 3));
+actors/buffs/Shield.java 14 //private int hits = Math.max(2, Math.round(Statistics.deepestFloor/5)+3);
+actors/Char.java 188 Dungeon.fail(Utils.format(ResultDescriptions.MOB, Utils.indefinite(name)));
+actors/hero/Hero.java 477 Statistics.moves++;
+actors/hero/Hero.java 950 Statistics.prevfloormoves = 0;
+actors/hero/Hero.java 1004 Dungeon.win(ResultDescriptions.WIN);
+actors/hero/HeroClass.java 96 if (Badges.isUnlocked(masteryBadge())) {
+actors/hero/HeroClass.java 117 public Badges.Badge masteryBadge() {
+actors/hero/HeroClass.java 120 return Badges.Badge.MASTERY_WARRIOR;
+actors/hero/HeroClass.java 122 return Badges.Badge.MASTERY_MAGE;
+actors/hero/HeroClass.java 124 return Badges.Badge.MASTERY_ROGUE;
+actors/hero/HeroClass.java 126 return Badges.Badge.MASTERY_HUNTRESS;
+actors/mobs/AlbinoPiranha.java 108 if (Random.Int(55 - Math.min(Statistics.albinoPiranhasKilled, 50)) == 0) {
+actors/mobs/AlbinoPiranha.java 113 if (!Dungeon.limitedDrops.conchshell.dropped() && Statistics.albinoPiranhasKilled > 30 && Random.Int(10) == 0) {
+actors/mobs/AlbinoPiranha.java 118 if (!Dungeon.limitedDrops.conchshell.dropped() && Statistics.albinoPiranhasKilled > 50) {
+actors/mobs/AlbinoPiranha.java 125 Statistics.albinoPiranhasKilled++;
+actors/mobs/AlbinoPiranha.java 126 GLog.h(TXT_KILLCOUNT, Statistics.albinoPiranhasKilled);
+actors/mobs/Bee.java 58 this.level = Math.min(level, Statistics.deepestFloor);
+actors/mobs/BrokenRobot.java 146 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/BrokenRobot.java 234 Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+actors/mobs/DM300.java 136 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Eye.java 123 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/FishProtector.java 98 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/FlyingProtector.java 97 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/ForestProtector.java 84 int dmg = Random.Int(5 + Math.round(Statistics.archersKilled / 10), 10 + Math.round(Statistics.archersKilled / 5));
+actors/mobs/ForestProtector.java 98 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/FossilSkeleton.java 71 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/GoldThief.java 34 HP = HT = 30 + Statistics.goldThievesKilled;
+actors/mobs/GoldThief.java 90 if (!Dungeon.limitedDrops.ancientcoin.dropped() && Statistics.goldThievesKilled > 30 && Random.Int(10) == 0) {
+actors/mobs/GoldThief.java 95 if (!Dungeon.limitedDrops.ancientcoin.dropped() && Statistics.goldThievesKilled > 50) {
+actors/mobs/GoldThief.java 100 if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.05f && Statistics.goldThievesKilled > 50){
+actors/mobs/GoldThief.java 105 if (!Dungeon.limitedDrops.armband.dropped() && Statistics.goldThievesKilled > 100){
+actors/mobs/GoldThief.java 110 Statistics.goldThievesKilled++;
+actors/mobs/GoldThief.java 111 GLog.h(TXT_KILLCOUNT, Statistics.goldThievesKilled);
+actors/mobs/GoldThief.java 138 return 13 + Math.round((Statistics.goldThievesKilled + 1 / 10) + 1);
+actors/mobs/GraveProtector.java 47 return Random.NormalIntRange(8 + Math.round(Statistics.skeletonsKilled / 10), 15 + Math.round(Statistics.skeletonsKilled / 5));
+actors/mobs/GraveProtector.java 83 int dmg = Random.Int(10 + Math.round(Statistics.skeletonsKilled / 10), 25 + Math.round(Statistics.skeletonsKilled / 5));
+actors/mobs/GraveProtector.java 97 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/HermitCrab.java 118 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/MagicEye.java 122 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Mob.java 542 Statistics.enemiesSlain++;
+actors/mobs/Mob.java 586 Statistics.prevfloormoves = Math.max(Dungeon.pars[Dungeon.depth] - Dungeon.level.currentmoves, 0);
+actors/mobs/Mob.java 587 if (Statistics.prevfloormoves > 1) {
+actors/mobs/Mob.java 588 GLog.h(Messages.get(this, "draw1"), Statistics.prevfloormoves);
+actors/mobs/Mob.java 589 } else if (Statistics.prevfloormoves == 1) {
+actors/mobs/Mob.java 591 } else if (Statistics.prevfloormoves == 0) {
+actors/mobs/MossySkeleton.java 37 baseSpeed = 0.5f + Math.min(2f, Statistics.skeletonsKilled / 50);
+actors/mobs/MossySkeleton.java 50 return Random.NormalIntRange(20 + Math.round(Statistics.skeletonsKilled / 10), 45 + Math.round(Statistics.skeletonsKilled / 5));
+actors/mobs/MossySkeleton.java 56 return 2f - (Math.min(1.5f, Statistics.skeletonsKilled / 50));
+actors/mobs/MossySkeleton.java 64 Statistics.skeletonsKilled++;
+actors/mobs/MossySkeleton.java 65 GLog.h(TXT_KILLCOUNT, Statistics.skeletonsKilled);
+actors/mobs/MossySkeleton.java 74 if (!Dungeon.limitedDrops.bone.dropped() && Statistics.skeletonsKilled > 30 && Random.Int(10) == 0) {
+actors/mobs/MossySkeleton.java 79 if (!Dungeon.limitedDrops.bone.dropped() && Statistics.skeletonsKilled > 50) {
+actors/mobs/MossySkeleton.java 102 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/MrDestructo.java 154 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/MrDestructo2dot0.java 154 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/npcs/Ghost.java 620 return Random.NormalIntRange(1 + Math.round(Statistics.archersKilled / 10), 8 + Math.round(Statistics.archersKilled / 5));
+actors/mobs/npcs/Ghost.java 640 Statistics.archersKilled++;
+actors/mobs/npcs/Ghost.java 641 GLog.h(TXT_KILLCOUNT, Statistics.archersKilled);
+actors/mobs/npcs/Ghost.java 651 if (!Dungeon.limitedDrops.tengukey.dropped() && Dungeon.tengukilled && Statistics.archersKilled > 30 && Random.Int(10) == 0) {
+actors/mobs/npcs/Ghost.java 656 if (!Dungeon.limitedDrops.tengukey.dropped() && Dungeon.tengukilled && Statistics.archersKilled > 50) {
+actors/mobs/npcs/Ghost.java 661 if (!Dungeon.limitedDrops.safespotpage.dropped() && Statistics.archersKilled > 15 && Random.Int(10) == 0) {
+actors/mobs/npcs/Ghost.java 666 if (!Dungeon.limitedDrops.safespotpage.dropped() && Statistics.archersKilled > 50) {
+actors/mobs/npcs/OtilukeNPC.java 106 if (Badges.checkOtilukeRescued()) {
+actors/mobs/npcs/OtilukeNPC.java 108 if (!Statistics.orbObtained)
+actors/mobs/npcs/OtilukeNPC.java 111 Badges.validateOtilukeRescued();
+actors/mobs/npcs/OtilukeNPC.java 115 if (!Statistics.orbObtained)
+actors/mobs/npcs/OtilukeNPC.java 118 Badges.validateOtilukeRescued();
+actors/mobs/npcs/OtilukeNPC.java 120 if (!Statistics.orbObtained)
+actors/mobs/npcs/OtilukeNPC.java 124 Statistics.orbObtained = true;
+actors/mobs/npcs/RatKing.java 72 } else if (Statistics.deepestFloor > 10 && checkChests >= Dungeon.ratChests && spork == null) {
+actors/mobs/OrbOfZotMob.java 164 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Otiluke.java 157 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/pets/Fairy.java 154 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/pets/GreenDragon.java 150 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/pets/SugarplumFairy.java 165 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Piranha.java 87 if (Statistics.deepestFloor > 10 && !Dungeon.limitedDrops.caveskey.dropped()) {
+actors/mobs/ShadowYog.java 135 Statistics.shadowYogsKilled++;
+actors/mobs/Shaman.java 104 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Shell.java 135 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Skeleton.java 67 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/SpectralRat.java 101 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Tengu.java 76 Badges.Badge badgeToCheck = null;
+actors/mobs/Tengu.java 91 if (!Badges.isUnlocked(badgeToCheck)) {
+actors/mobs/Tower.java 170 Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+actors/mobs/VaultProtector.java 96 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Warlock.java 102 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Yog.java 398 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/Yog.java 632 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+actors/mobs/ZotPhase.java 107 Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+Badges.java 54 private static final String BADGES_FILE = "badges.dat";
+Badges.java 63 badges.add(Badge.valueOf(names[i]));
+Badges.java 73 String names[] = new String[badges.size()];
+Bones.java 40 if (Statistics.amuletObtained || (Statistics.deepestFloor - 5) >= depth
+Dungeon.java 161 public static String resultDescription;
+Dungeon.java 197 Statistics.reset();
+Dungeon.java 225 Badges.reset();
+Dungeon.java 252 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 253 Statistics.realdeepestFloor = depth;
+Dungeon.java 270 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 271 Statistics.realdeepestFloor = depth;
+Dungeon.java 288 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 289 Statistics.realdeepestFloor = depth;
+Dungeon.java 306 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 307 Statistics.realdeepestFloor = depth;
+Dungeon.java 325 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 326 Statistics.realdeepestFloor = depth;
+Dungeon.java 345 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 346 Statistics.realdeepestFloor = depth;
+Dungeon.java 363 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 364 Statistics.realdeepestFloor = depth;
+Dungeon.java 381 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 382 Statistics.realdeepestFloor = depth;
+Dungeon.java 399 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 400 Statistics.realdeepestFloor = depth;
+Dungeon.java 409 if (Statistics.deepestFloor > 24) {
+Dungeon.java 410 Statistics.deepestFloor = depth;
+Dungeon.java 422 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 423 Statistics.realdeepestFloor = depth;
+Dungeon.java 440 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 441 Statistics.realdeepestFloor = depth;
+Dungeon.java 458 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 459 Statistics.realdeepestFloor = depth;
+Dungeon.java 476 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 477 Statistics.realdeepestFloor = depth;
+Dungeon.java 494 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 495 Statistics.realdeepestFloor = depth;
+Dungeon.java 512 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 513 Statistics.realdeepestFloor = depth;
+Dungeon.java 540 if (depth > Statistics.realdeepestFloor && depth < 68) {
+Dungeon.java 541 Statistics.realdeepestFloor = depth;
+Dungeon.java 588 if (depth > Statistics.realdeepestFloor) {
+Dungeon.java 589 Statistics.realdeepestFloor = depth;
+Dungeon.java 592 if (depth > Statistics.deepestFloor && depth < 27) {
+Dungeon.java 593 Statistics.deepestFloor = depth;
+Dungeon.java 603 Statistics.prevfloormoves = 500;
+Dungeon.java 677 Statistics.deepestFloor--;
+Dungeon.java 685 Buff.prolong(Dungeon.hero, Dewcharge.class, Dewcharge.DURATION + (Math.max(Statistics.prevfloormoves, 1)));
+Dungeon.java 986 Statistics.storeInBundle(bundle);
+Dungeon.java 997 Badges.saveLocal(badges);
+Dungeon.java 1123 if (!badges.isNull()) {
+Dungeon.java 1124 Badges.loadLocal(badges);
+Dungeon.java 1126 Badges.reset();
+Dungeon.java 1174 Statistics.restoreFromBundle(bundle);
+Dungeon.java 1179 for (int i = 2; i <= Statistics.realdeepestFloor + 1; i++) {
+Dungeon.java 1245 resultDescription = desc;
+Dungeon.java 1247 Rankings.INSTANCE.submit(false);
+Dungeon.java 1259 resultDescription = desc;
+Dungeon.java 1260 Rankings.INSTANCE.submit(true);
+items/armor/Armor.java 371 Dungeon.fail(Utils.format(ResultDescriptions.GLYPH, name()));
+items/armor/glyphs/Viscosity.java 120 Dungeon.fail(Utils.format(ResultDescriptions.GLYPH,
+items/artifacts/ChaliceOfBlood.java 109 Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+items/bombs/Bomb.java 249 Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+items/bombs/ClusterBomb.java 144 Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+items/bombs/DizzyBomb.java 151 Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+items/bombs/SmartBomb.java 146 Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+items/consumables/TomeOfMastery.java 89 Badges.validateMastery();
+items/DewVial.java 225 Statistics.waters++;
+items/DewVial.java 333 int levelLimit = Math.max(5, 5 + Math.round(Statistics.deepestFloor / 3));
+items/misc/Rice.java 61 Statistics.ballsCooked++;
+items/misc/Rice.java 64 Statistics.ballsCooked++;
+items/misc/Rice.java 68 if (Statistics.ballsCooked > 200) {
+items/misc/Rice.java 71 } else if (Statistics.ballsCooked > 175) {
+items/misc/Rice.java 73 } else if (Statistics.ballsCooked > 150) {
+items/misc/Rice.java 87 Statistics.ballsCooked += bombcost;
+items/misc/Rice.java 90 Statistics.ballsCooked += bombcost;
+items/misc/Rice.java 94 if (Statistics.ballsCooked > 200) {
+items/misc/Rice.java 97 } else if (Statistics.ballsCooked > 175) {
+items/misc/Rice.java 99 } else if (Statistics.ballsCooked > 150) {
+items/quest/PuddingCup.java 26 Statistics.amuletObtained = true;
+items/scrolls/ScrollOfPsionicBlast.java 59 Statistics.prevfloormoves = Math.max(Dungeon.pars[Dungeon.depth] - Dungeon.level.currentmoves, 0);
+items/scrolls/ScrollOfPsionicBlast.java 60 if (Statistics.prevfloormoves > 1) {
+items/scrolls/ScrollOfPsionicBlast.java 61 GLog.h(Messages.get(Mob.class, "draw1", Statistics.prevfloormoves));
+items/scrolls/ScrollOfPsionicBlast.java 62 } else if (Statistics.prevfloormoves == 1) {
+items/scrolls/ScrollOfPsionicBlast.java 64 } else if (Statistics.prevfloormoves == 0) {
+items/scrolls/ScrollOfPsionicBlast.java 71 Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+items/teleporter/OtilukesJournal.java 142 if (Statistics.archersKilled > 49) {
+items/teleporter/OtilukesJournal.java 146 Statistics.archersKilled = 0;
+items/teleporter/OtilukesJournal.java 155 if (Statistics.skeletonsKilled > 49) {
+items/teleporter/OtilukesJournal.java 159 if (Statistics.skeletonsKilled > 79) {
+items/teleporter/OtilukesJournal.java 163 Statistics.skeletonsKilled = 0;
+items/teleporter/OtilukesJournal.java 172 if (Statistics.albinoPiranhasKilled > 49) {
+items/teleporter/OtilukesJournal.java 185 Statistics.albinoPiranhasKilled = 0;
+items/teleporter/OtilukesJournal.java 190 if (Statistics.goldThievesKilled > 49 && Statistics.skeletonsKilled > 49
+items/teleporter/OtilukesJournal.java 191 && Statistics.albinoPiranhasKilled > 49 && Statistics.archersKilled > 49) {
+items/teleporter/OtilukesJournal.java 199 if (Statistics.amuletObtained) {
+items/teleporter/OtilukesJournal.java 210 if (Statistics.amuletObtained) {
+items/TownReturnBeacon.java 68 if (Dungeon.depth == 55 && returnDepth > 55 && !Badges.checkOtilukeRescued()) {
+items/wands/WandOfAvalanche.java 76 Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+items/wands/WandOfBlastWave.java 75 Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+items/wands/WandOfFirebolt.java 62 Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+items/wands/WandOfLightning.java 63 Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+items/wands/WandOfTransfusion.java 145 Dungeon.fail( Utils.format(ResultDescriptions.ITEM, name) );
+levels/BattleLevel.java 225 || Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+levels/features/Chasm.java 100 Statistics.prevfloormoves = 0;
+levels/features/Chasm.java 157 Dungeon.fail(ResultDescriptions.FALL);
+levels/FieldLevel.java 207 || Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+levels/FishingLevel.java 236 || Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+levels/InfestBossLevel.java 364 || Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+levels/Level.java 539 || Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+levels/RegularLevel.java 173 if (Dungeon.depth < 5 && !Statistics.amuletObtained) {
+levels/RegularLevel.java 175 } else if (!Statistics.amuletObtained) {
+levels/TownLevel.java 121 if (Badges.checkOtilukeRescued() && !checkOtiluke()) {
+levels/TownLevel.java 193 if (Statistics.realdeepestFloor > mineDepth) {
+levels/TownLevel.java 194 mineDepth = Statistics.realdeepestFloor;
+levels/traps/FleecingTrap.java 81 Dungeon.fail(Utils.format(ResultDescriptions.TRAP, name));
+levels/traps/LightningTrap.java 36 Dungeon.fail(Utils.format(ResultDescriptions.TRAP, name));
+levels/VaultLevel.java 230 || Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+scenes/AmuletScene.java 49 Dungeon.win(ResultDescriptions.WIN);
+scenes/GameScene.java 258 if (Dungeon.depth < Statistics.deepestFloor)
+scenes/GameScene.java 396 Badges.saveGlobal();
+scenes/GameScene.java 405 Badges.saveGlobal();
+scenes/InterlevelScene.java 350 if ((Dungeon.depth > 60) && (Dungeon.depth >= Statistics.realdeepestFloor) && (Dungeon.depth == 65)) {
+scenes/InterlevelScene.java 352 } else if (Dungeon.townCheck(Dungeon.depth) && (Dungeon.depth >= Statistics.realdeepestFloor || Random.Int(10) < 2)) {
+scenes/InterlevelScene.java 354 } else if (Dungeon.depth >= Statistics.deepestFloor && !Dungeon.townCheck(Dungeon.depth)) {
+scenes/InterlevelScene.java 371 if (Dungeon.depth >= Statistics.deepestFloor) {
+scenes/InterlevelScene.java 414 if (Dungeon.bossLevel(Statistics.deepestFloor)) {
+scenes/InterlevelScene.java 415 Dungeon.depth = Statistics.deepestFloor - 1;
+scenes/InterlevelScene.java 417 Dungeon.depth = Statistics.deepestFloor;
+scenes/InterlevelScene.java 429 Dungeon.depth = Statistics.deepestFloor;
+scenes/RankingsScene.java 55 Rankings.INSTANCE.load();
+scenes/RankingsScene.java 63 if (Rankings.INSTANCE.records.size() > 0) {
+scenes/RankingsScene.java 68 (uiCamera.height - 26) / Rankings.INSTANCE.records.size(),
+scenes/RankingsScene.java 72 float top = align((h - rowHeight * Rankings.INSTANCE.records.size()) / 2);
+scenes/RankingsScene.java 76 for (Rankings.Record rec : Rankings.INSTANCE.records) {
+scenes/RankingsScene.java 78 pos == Rankings.INSTANCE.lastRecord, rec);
+scenes/RankingsScene.java 87 if (Rankings.INSTANCE.totalNumber >= Rankings.TABLE_SIZE) {
+scenes/RankingsScene.java 93 Integer.toString(Rankings.INSTANCE.wonNumber), 8);
+scenes/RankingsScene.java 98 + Rankings.INSTANCE.totalNumber, 8);
+scenes/RankingsScene.java 143 private Rankings.Record rec;
+scenes/RankingsScene.java 154 public Record(int pos, boolean latest, Rankings.Record rec) {
+scenes/RankingsScene.java 166 if (pos != Rankings.TABLE_SIZE - 1) {
+scenes/StartScene.java 59 Badges.loadGlobal();
+scenes/StartScene.java 166 Badges.loadingListener = new Callback() {
+scenes/StartScene.java 179 Badges.saveGlobal();
+scenes/StartScene.java 180 Badges.loadingListener = null;
+scenes/StartScene.java 318 if (Badges.isUnlocked(cl.masteryBadge())) {
+scenes/SurfaceScene.java 166 Badges.saveGlobal();
+scenes/TitleScene.java 41 Badges.loadGlobal();
+scenes/TitleScene.java 84 //if (Badges.isUnlocked(Badges.Badge.SUPPORTER2)) {}
+scenes/TitleScene.java 93 //if (!Badges.isUnlocked(Badges.Badge.SUPPORTER2)) add(hint);
+scenes/TitleScene.java 120 //if (Badges.isUnlocked(Badges.Badge.SUPPORTER2))
+scenes/TitleScene.java 132 btnRankings.setPos(w / 2 - btnRankings.width(), topRegion);
+scenes/TitleScene.java 133 btnBadges.setPos(w / 2, topRegion);
+scenes/TitleScene.java 134 btnPlay.setPos(btnRankings.left() - btnPlay.width(), topRegion);
+scenes/TitleScene.java 135 btnAbout.setPos(btnBadges.right(), topRegion);
+scenes/TitleScene.java 138 btnRankings.setPos(w / 2, btnPlay.top());
+scenes/TitleScene.java 139 btnBadges.setPos(w / 2 - btnBadges.width(), btnPlay.top() + DashboardItem.SIZE);
+scenes/TitleScene.java 140 btnAbout.setPos(w / 2, btnBadges.top());
+sprites/DwarfLichSprite.java 88 Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+sprites/ZotSprite.java 125 Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+windows/WndBag.java 391 int levelLimit = Math.max(5, 5 + Math.round(Statistics.deepestFloor / 3));
+windows/WndClass.java 37 if (Badges.isUnlocked(cl.masteryBadge())) {
+windows/WndDescend.java 47 Statistics.prevfloormoves = 0;
+windows/WndHero.java 327 statSlot(TXT_MOVES4, Statistics.prevfloormoves);
+windows/WndOtiluke2.java 49 if (Statistics.deepestFloor > 1)
+windows/WndOtiluke2.java 65 if (Statistics.deepestFloor > 2)
+windows/WndOtiluke2.java 81 if (Statistics.deepestFloor > 3)
+windows/WndOtiluke2.java 97 if (Statistics.deepestFloor > 4)
+windows/WndOtiluke2.java 113 if (Statistics.deepestFloor > 5)
+windows/WndOtiluke2.java 129 if (Statistics.deepestFloor > 6)
+windows/WndOtiluke2.java 145 if (Statistics.deepestFloor > 7)
+windows/WndOtiluke2.java 161 if (Statistics.deepestFloor > 8)
+windows/WndOtiluke2.java 177 if (Statistics.deepestFloor > 9)
+windows/WndOtiluke2.java 193 if (Statistics.deepestFloor > 10)
+windows/WndOtiluke2.java 209 if (Statistics.deepestFloor > 11)
+windows/WndOtiluke2.java 225 if (Statistics.deepestFloor > 12)
+windows/WndOtiluke2.java 241 if (Statistics.deepestFloor > 13)
+windows/WndOtiluke2.java 257 if (Statistics.deepestFloor > 14)
+windows/WndOtiluke2.java 273 if (Statistics.deepestFloor > 15)
+windows/WndOtiluke2.java 289 if (Statistics.deepestFloor > 16)
+windows/WndOtiluke2.java 305 if (Statistics.deepestFloor > 17)
+windows/WndOtiluke2.java 321 if (Statistics.deepestFloor > 18)
+windows/WndOtiluke2.java 337 if (Statistics.deepestFloor > 19)
+windows/WndOtiluke2.java 353 if (Statistics.deepestFloor > 20)
+windows/WndOtiluke2.java 369 if (Statistics.deepestFloor > 21)
+windows/WndOtiluke2.java 385 if (Statistics.deepestFloor > 22)
+windows/WndOtiluke2.java 401 if (Statistics.deepestFloor > 23)
+windows/WndOtiluke2.java 417 if (Statistics.deepestFloor > 23)
+windows/WndRanking.java 165 Integer.toString((int) Statistics.duration), pos);
+windows/WndRanking.java 170 Integer.toString(Statistics.deepestFloor), pos);
+windows/WndRanking.java 172 Integer.toString(Statistics.enemiesSlain), pos);
+windows/WndRanking.java 177 Integer.toString(Statistics.ankhsUsed), pos);
+windows/WndRanking.java 181 Integer.toString(Statistics.waters), pos);
+windows/WndRanking.java 183 Integer.toString(Statistics.shadowYogsKilled), pos);
+windows/WndResurrect.java 53 Statistics.ankhsUsed++;
+windows/WndResurrect.java 67 Rankings.INSTANCE.submit(false);

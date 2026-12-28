@@ -1,0 +1,3 @@
+$ oxlint src/render/scenes/visible-cells.test.ts
+Found 0 warnings and 0 errors.
+Finished in 907ms on 1 file with 141 rules using 28 threads.

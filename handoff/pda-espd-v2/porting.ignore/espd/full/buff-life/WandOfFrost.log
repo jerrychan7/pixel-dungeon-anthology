@@ -1,0 +1,92 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java** — 90 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	package com.github.epd.sprout.items.wands;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.Fire;
+8	import com.github.epd.sprout.actors.blobs.Freezing;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Chill;
+11	import com.github.epd.sprout.actors.buffs.Frost;
+12	import com.github.epd.sprout.actors.buffs.Paralysis;
+13	import com.github.epd.sprout.effects.MagicMissile;
+14	import com.github.epd.sprout.items.Heap;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.mechanics.Ballistica;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.watabou.noosa.audio.Sample;
+20	import com.watabou.utils.Callback;
+21	import com.watabou.utils.Random;
+22	
+23	public class WandOfFrost extends Wand {
+24	
+25		{
+26			name = Messages.get(this, "name");
+27			image = ItemSpriteSheet.WAND_FROST;
+28		}
+29	
+30		@Override
+31		protected void onZap(Ballistica bolt) {
+32			Char ch = Actor.findChar(bolt.collisionPos);
+33			if (ch != null) {
+34	
+35				int level = level();
+36	
+37				int damage = Random.NormalIntRange(level, 8 + level * 4);
+38	
+39				if (ch.buff(Frost.class) != null) {
+40					return; //do nothing, can't affect a frozen target
+41				}
+42				if (ch.buff(Chill.class) != null) {
+43					damage = Math.round(damage * ch.buff(Chill.class).speedFactor());
+44				} else {
+45					ch.sprite.burst(0xFF99CCFF, level < 7 ? level / 2 + 2 : 5);
+46				}
+47	
+48				ch.damage(damage, this);
+49	
+50				if (ch.isAlive()) {
+51					if (Level.water[ch.pos]) {
+52						//20+(10*level)% chance
+53						if (Random.Int(10) >= 8 - level)
+54							Buff.affect(ch, Frost.class, Frost.duration(ch) * Random.Float(2f, 4f));
+55						else
+56							Buff.prolong(ch, Chill.class, 6 + level);
+57					} else {
+58						Buff.prolong(ch, Chill.class, 4 + level);
+59					}
+60				}
+61				Heap heap = Dungeon.level.heaps.get(bolt.collisionPos);
+62				if (heap != null) {
+63					heap.freeze();
+64				}
+65			} else {
+66				Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+67				Freezing.affect(bolt.collisionPos, fire);
+68			}
+69		}
+70	
+71		@Override
+72		protected void fx(Ballistica bolt, Callback callback) {
+73			MagicMissile.blueLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+74			Sample.INSTANCE.play(Assets.SND_ZAP);
+75		}
+76	
+77		@Override
+78		public String desc() {
+79			return Messages.get(this, "desc", 5 + level(), 10 + (level() * level() / 3));
+80		}
+81	
+82		@Override
+83		public void proc(Char attacker, Char defender, int damage) {
+84			if (defender.buff(Chill.class) == null && level > Random.IntRange(0, 50)) {
+85				Buff.affect(defender, Chill.class, level);
+86			} else if (defender.buff(Chill.class) != null && level > Random.IntRange(0, 50))
+87				Buff.affect(defender, Paralysis.class, 1f);
+88		}
+89	}
+90	

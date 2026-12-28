@@ -1,0 +1,7 @@
+
+Callers of "heroJump" (1):
+
+method com.github.epd.sprout.levels.features::Chasm::heroJump (java) — app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:42
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1367
+

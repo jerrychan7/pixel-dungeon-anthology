@@ -1,0 +1,10 @@
+
+Callers of "imbuePotion" (2):
+
+method com.github.epd.sprout.items.food::Blandfruit::imbuePotion (java) — app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:200
+method      cook
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:193
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:307
+

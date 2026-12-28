@@ -1,0 +1,5 @@
+
+Callers of "weapon" (0):
+
+field com.github.epd.sprout.actors.hero::Belongings::weapon (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:28
+[i] No callers found for "weapon"

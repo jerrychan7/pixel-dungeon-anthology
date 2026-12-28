@@ -1,0 +1,454 @@
+
+Callers of "attackSkill" — 106 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors::Char::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:216 (2):
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:211
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:504
+
+
+field com.github.epd.sprout.actors.hero::Hero::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:140 (2):
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:216
+
+method      duplicate
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:59
+
+
+method com.github.epd.sprout.actors.mobs::AdultDragonViolet::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::AlbinoPiranha::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:95 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Assassin::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:39 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Bat::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:43 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Bee::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:72 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueCat::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:100 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueWraith::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:64 (1):
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:88
+
+
+method com.github.epd.sprout.actors.mobs::BrokenRobot::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:94 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BrownBat::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:52 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Brute::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ControlPanel::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Crab::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::CrabKing::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DM300::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:73 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DemonGoo::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:79 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DwarfKingTomb::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:55 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DwarfLich::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Elemental::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Eye::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:71 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FishProtector::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FlyingProtector::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ForestProtector::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:51 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FossilSkeleton::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:92 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Gnoll::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:47 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GoldThief::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:131 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Golem::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:33 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Goo::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:76 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GraveProtector::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GreyOni::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyOni.java:34 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GreyRat::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:62 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Gullin::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::HermitCrab::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:53 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:79 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::Undead::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:291 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Kupua::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Lichen::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:97 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::LitTower::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:64 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MagicEye::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:70 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Mimic::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:66 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:81
+
+
+method com.github.epd.sprout.actors.mobs::MineSentinel::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:168 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Monk::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MonsterBox::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:65 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:76
+
+
+method com.github.epd.sprout.actors.mobs::MossySkeleton::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:109 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:100 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:100 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Oni::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java:36 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:101 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Otiluke::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:68 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Piranha::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:73 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::PoisonGoo::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:104 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Rat::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::RatBoss::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:38 (1):
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:48
+
+
+method com.github.epd.sprout.actors.mobs::RedWraith::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:75 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:82
+
+
+method com.github.epd.sprout.actors.mobs::Scorpio::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Sentinel::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:81 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ShadowYog::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:60 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Shaman::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Shell::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:72 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Skeleton::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:86 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand1::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand2::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonKing::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:51 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SokobanSentinel::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:77 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SpectralRat::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:53 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Spinner::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:42 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Statue::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:76 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SteelBee::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:70 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Succubus::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:104 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Swarm::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:107 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Tengu::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:62 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::TenguDen::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::TenguEscape::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Thief::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:110 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ThiefKing::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Tower::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:88 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::VaultProtector::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Warlock::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Wraith::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:88 (1):
+
+method      adjustStats
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:95
+
+
+method com.github.epd.sprout.actors.mobs::Yog::RottingFist::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:266 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::BurningFist::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:363 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::InfectingFist::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:489 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::PinningFist::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:584 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::Larva::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:699 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Zot::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:67 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ZotPhase::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::FetidRat::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:375 (1):
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:48
+
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GnollTrickster::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:444 (1):
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:47
+
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GnollArcher::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:607 (1):
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:47
+
+
+method com.github.epd.sprout.actors.mobs.npcs::MirrorImage::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::SeekingBombNPC::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:28 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::SeekingClusterBombNPC::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:30 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::BlueDragon::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:61 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Bunny::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:74 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::GreenDragon::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:77 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::RedDragon::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:64 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Scorpion::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::ShadowDragon::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:65 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Spider::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::SugarplumFairy::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:72 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Velocirooster::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:51 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::VioletDragon::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:71 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::bee::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::attackSkill (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:386 (0):
+
+  (no callers)

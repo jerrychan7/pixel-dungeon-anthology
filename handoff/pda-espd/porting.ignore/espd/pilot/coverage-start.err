@@ -1,0 +1,1 @@
+$ node scripts/check-refs.ts -- coverage --variant espd --json

@@ -1,0 +1,1410 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java** — 112 lines, 12 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.github.epd.sprout.sprites.MissileSprite;
+11	
+12	public class Boomerang extends MissileWeapon {
+13	
+14		{
+15			name = Messages.get(this, "name");
+16			image = ItemSpriteSheet.BOOMERANG;
+17	
+18			STR = 10;
+19	
+20			MIN = 1;
+21			MAX = 4;
+22	
+23			stackable = false;
+24			unique = true;
+25	
+26			bones = false;
+27		}
+28	
+29		@Override
+30		public boolean isUpgradable() {
+31			return true;
+32		}
+33	
+34		@Override
+35		public Item upgrade() {
+36			return upgrade(false);
+37		}
+38	
+39		@Override
+40		public Item upgrade(boolean enchant) {
+41			MIN += 1;
+42			MAX += 2;
+43			super.upgrade(enchant);
+44	
+45			updateQuickslot();
+46	
+47			return this;
+48		}
+49	
+50		@Override
+51		public Item degrade() {
+52			MIN -= 1;
+53			MAX -= 2;
+54			return super.degrade();
+55		}
+56	
+57		@Override
+58		public void proc(Char attacker, Char defender, int damage) {
+59			super.proc(attacker, defender, damage);
+60			if (attacker instanceof Hero && ((Hero) attacker).rangedWeapon == this) {
+61				circleBack(defender.pos, (Hero) attacker);
+62			}
+63		}
+64	
+65		@Override
+66		protected void miss(int cell) {
+67			circleBack(cell, curUser);
+68		}
+69	
+70		private void circleBack(int from, Hero owner) {
+71	
+72			((MissileSprite) curUser.sprite.parent.recycle(MissileSprite.class))
+73					.reset(from, curUser.pos, curItem, null);
+74	
+75			if (throwEquiped) {
+76				owner.belongings.weapon = this;
+77				owner.spend(-TIME_TO_EQUIP);
+78				Dungeon.quickslot.replaceSimilar(this);
+79				updateQuickslot();
+80			} else if (!collect(curUser.belongings.backpack)) {
+81				Dungeon.level.drop(this, owner.pos).sprite.drop();
+82			}
+83		}
+84	
+85		private boolean throwEquiped;
+86	
+87		@Override
+88		public void cast(Hero user, int dst) {
+89			throwEquiped = isEquipped(user);
+90			if (throwEquiped) Dungeon.quickslot.convertToPlaceholder(this);
+91			super.cast(user, dst);
+92		}
+93	
+94		@Override
+95		public String desc() {
+96			String info = Messages.get(this, "desc");
+97			switch (imbue) {
+98				case LIGHT:
+99					info += Messages.get(this, "lighter");
+100					break;
+101				case HEAVY:
+102					info += Messages.get(this, "heavier");
+103					break;
+104				case NONE:
+105			}
+106			if (reinforced) {
+107				info += Messages.get(this, "reinforced");
+108			}
+109			return info;
+110		}
+111	}
+112	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java** — 57 lines, 9 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Paralysis;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.utils.Random;
+11	
+12	public class CurareDart extends MissileWeapon {
+13	
+14		public static final float DURATION = 3f;
+15	
+16		{
+17			name = Messages.get(this, "name");
+18			image = ItemSpriteSheet.CURARE_DART;
+19	
+20			STR = 14;
+21	
+22			MIN = 1;
+23			MAX = 3;
+24		}
+25	
+26		public CurareDart() {
+27			this(1);
+28		}
+29	
+30		public CurareDart(int number) {
+31			super();
+32			quantity = number;
+33		}
+34	
+35		@Override
+36		public void proc(Char attacker, Char defender, int damage) {
+37			Buff.prolong(defender, Paralysis.class, DURATION);
+38			super.proc(attacker, defender, damage);
+39		}
+40	
+41		@Override
+42		public String desc() {
+43			return Messages.get(this, "desc");
+44		}
+45	
+46		@Override
+47		public Item random() {
+48			quantity = Random.Int(2, 5);
+49			return this;
+50		}
+51	
+52		@Override
+53		public int price() {
+54			return 8 * quantity;
+55		}
+56	}
+57	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java** — 59 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Paralysis;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.utils.Random;
+11	
+12	public class CurareShuriken extends MissileWeapon {
+13	
+14		public static final float DURATION = 3f;
+15	
+16		{
+17			name = Messages.get(this, "name");
+18			image = ItemSpriteSheet.SHURIKEN;
+19	
+20			STR = 13;
+21	
+22			MIN = 2;
+23			MAX = 6;
+24	
+25			DLY = 0.5f;
+26		}
+27	
+28		public CurareShuriken() {
+29			this(1);
+30		}
+31	
+32		public CurareShuriken(int number) {
+33			super();
+34			quantity = number;
+35		}
+36	
+37		@Override
+38		public void proc(Char attacker, Char defender, int damage) {
+39			Buff.prolong(defender, Paralysis.class, DURATION);
+40			super.proc(attacker, defender, damage);
+41		}
+42	
+43		@Override
+44		public String desc() {
+45			return Messages.get(Shuriken.class, "desc");
+46		}
+47	
+48		@Override
+49		public Item random() {
+50			quantity = Random.Int(5, 15);
+51			return this;
+52		}
+53	
+54		@Override
+55		public int price() {
+56			return 6 * quantity;
+57		}
+58	}
+59	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Dart.java** — 47 lines, 7 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java, app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java, app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	import com.watabou.utils.Random;
+8	
+9	public class Dart extends MissileWeapon {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			image = ItemSpriteSheet.DART;
+14	
+15			MIN = 1;
+16			MAX = 4;
+17	
+18			bones = false; // Finding them in bones would be semi-frequent and
+19			// disappointing.
+20		}
+21	
+22		public Dart() {
+23			this(1);
+24		}
+25	
+26		public Dart(int number) {
+27			super();
+28			quantity = number;
+29		}
+30	
+31		@Override
+32		public String desc() {
+33			return Messages.get(this, "desc");
+34		}
+35	
+36		@Override
+37		public Item random() {
+38			quantity = Random.Int(5, 15);
+39			return this;
+40		}
+41	
+42		@Override
+43		public int price() {
+44			return quantity * 2;
+45		}
+46	}
+47	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java** — 93 lines, 10 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.mobs.Assassin;
+6	import com.github.epd.sprout.actors.mobs.Bat;
+7	import com.github.epd.sprout.actors.mobs.Brute;
+8	import com.github.epd.sprout.actors.mobs.Gnoll;
+9	import com.github.epd.sprout.actors.mobs.GoldThief;
+10	import com.github.epd.sprout.actors.mobs.PoisonGoo;
+11	import com.github.epd.sprout.actors.mobs.Rat;
+12	import com.github.epd.sprout.actors.mobs.RatBoss;
+13	import com.github.epd.sprout.actors.mobs.Shaman;
+14	import com.github.epd.sprout.actors.mobs.SpectralRat;
+15	import com.github.epd.sprout.actors.mobs.Thief;
+16	import com.github.epd.sprout.actors.mobs.npcs.Ghost.GnollArcher;
+17	import com.github.epd.sprout.items.Item;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+20	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+21	import com.watabou.utils.Random;
+22	
+23	public class ForestDart extends MissileWeapon {
+24	
+25		{
+26			name = Messages.get(this, "name");
+27			image = ItemSpriteSheet.DART;
+28	
+29			MIN = 4;
+30			MAX = 10;
+31	
+32			bones = false; // Finding them in bones would be semi-frequent and
+33			// disappointing.
+34		}
+35	
+36		public ForestDart() {
+37			this(1);
+38		}
+39	
+40		public ForestDart(int number) {
+41			super();
+42			quantity = number;
+43		}
+44	
+45		@Override
+46		public void proc(Char attacker, Char defender, int damage) {
+47	
+48	
+49			if (defender instanceof Gnoll
+50					|| defender instanceof GnollArcher
+51					|| defender instanceof Shaman
+52					|| defender instanceof Brute
+53					|| defender instanceof Bat
+54					|| defender instanceof Rat
+55					|| defender instanceof RatBoss
+56					|| defender instanceof Assassin
+57					|| defender instanceof Thief
+58					|| defender instanceof GoldThief
+59					|| defender instanceof PoisonGoo
+60					|| defender instanceof SpectralRat
+61					) {
+62				defender.damage(Random.Int(damage * 2, damage * 5), this);
+63			} else {
+64				defender.damage(Random.Int(damage, damage * 2), this);
+65			}
+66	
+67	
+68		}
+69	
+70		@Override
+71		public String desc() {
+72			return Messages.get(this, "desc");
+73		}
+74	
+75		@Override
+76		public Item random() {
+77			quantity = Random.Int(5, 15);
+78			return this;
+79		}
+80	
+81		@Override
+82		public int price() {
+83			return quantity * 2;
+84		}
+85	
+86		private static final Glowing GREEN = new Glowing(0x00FF00);
+87	
+88		@Override
+89		public Glowing glowing() {
+90			return GREEN;
+91		}
+92	}
+93	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java** — 69 lines, 9 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.Fire;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.items.Item;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.watabou.utils.Random;
+16	
+17	public class IncendiaryDart extends MissileWeapon {
+18	
+19		{
+20			name = Messages.get(this, "name");
+21			image = ItemSpriteSheet.INCENDIARY_DART;
+22	
+23			STR = 12;
+24	
+25			MIN = 1;
+26			MAX = 2;
+27		}
+28	
+29		public IncendiaryDart() {
+30			this(1);
+31		}
+32	
+33		public IncendiaryDart(int number) {
+34			super();
+35			quantity = number;
+36		}
+37	
+38		@Override
+39		protected void onThrow(int cell) {
+40			Char enemy = Actor.findChar(cell);
+41			if ((enemy == null || enemy == curUser) && Level.flamable[cell])
+42				GameScene.add(Blob.seed(cell, 4, Fire.class));
+43			else
+44				super.onThrow(cell);
+45		}
+46	
+47		@Override
+48		public void proc(Char attacker, Char defender, int damage) {
+49			Buff.affect(defender, Burning.class).reignite(defender);
+50			super.proc(attacker, defender, damage);
+51		}
+52	
+53		@Override
+54		public String desc() {
+55			return Messages.get(this, "desc");
+56		}
+57	
+58		@Override
+59		public Item random() {
+60			quantity = Random.Int(3, 6);
+61			return this;
+62		}
+63	
+64		@Override
+65		public int price() {
+66			return 5 * quantity;
+67		}
+68	}
+69	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java** — 61 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.Fire;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	
+15	public class IncendiaryShuriken extends MissileWeapon {
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			image = ItemSpriteSheet.SHURIKEN;
+20	
+21			STR = 13;
+22	
+23			MIN = 2;
+24			MAX = 6;
+25	
+26			DLY = 0.5f;
+27		}
+28	
+29		public IncendiaryShuriken() {
+30			this(1);
+31		}
+32	
+33		public IncendiaryShuriken(int number) {
+34			super();
+35			quantity = number;
+36		}
+37	
+38		@Override
+39		protected void onThrow(int cell) {
+40			Char enemy = Actor.findChar(cell);
+41			if ((enemy == null || enemy == curUser) && Level.flamable[cell])
+42				GameScene.add(Blob.seed(cell, 4, Fire.class));
+43	
+44			else
+45				super.onThrow(cell);
+46		}
+47	
+48		@Override
+49		public void proc(Char attacker, Char defender, int damage) {
+50			Buff.affect(defender, Burning.class).reignite(defender);
+51			super.proc(attacker, defender, damage);
+52		}
+53	
+54		@Override
+55		public String desc() {
+56			return Messages.get(Shuriken.class, "desc");
+57		}
+58	
+59	
+60	}
+61	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java** — 55 lines, 8 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Cripple;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.utils.Random;
+11	
+12	public class Javelin extends MissileWeapon {
+13	
+14		{
+15			name = Messages.get(this, "name");
+16			image = ItemSpriteSheet.JAVELIN;
+17	
+18			STR = 15;
+19	
+20			MIN = 2;
+21			MAX = 15;
+22		}
+23	
+24		public Javelin() {
+25			this(1);
+26		}
+27	
+28		public Javelin(int number) {
+29			super();
+30			quantity = number;
+31		}
+32	
+33		@Override
+34		public void proc(Char attacker, Char defender, int damage) {
+35			super.proc(attacker, defender, damage);
+36			Buff.prolong(defender, Cripple.class, Cripple.DURATION);
+37		}
+38	
+39		@Override
+40		public String desc() {
+41			return Messages.get(this, "desc");
+42		}
+43	
+44		@Override
+45		public Item random() {
+46			quantity = Random.Int(5, 15);
+47			return this;
+48		}
+49	
+50		@Override
+51		public int price() {
+52			return 12 * quantity;
+53		}
+54	}
+55	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java** — 339 lines, 37 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/Item.java, +4 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Gullin;
+11	import com.github.epd.sprout.actors.mobs.Kupua;
+12	import com.github.epd.sprout.actors.mobs.MineSentinel;
+13	import com.github.epd.sprout.actors.mobs.Otiluke;
+14	import com.github.epd.sprout.actors.mobs.Zot;
+15	import com.github.epd.sprout.actors.mobs.ZotPhase;
+16	import com.github.epd.sprout.effects.CellEmitter;
+17	import com.github.epd.sprout.effects.Speck;
+18	import com.github.epd.sprout.items.Item;
+19	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+20	import com.github.epd.sprout.levels.Level;
+21	import com.github.epd.sprout.messages.Messages;
+22	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+23	import com.github.epd.sprout.sprites.MissileSprite;
+24	import com.github.epd.sprout.ui.BuffIndicator;
+25	import com.github.epd.sprout.utils.GLog;
+26	import com.watabou.noosa.Camera;
+27	import com.watabou.utils.Random;
+28	
+29	import java.util.ArrayList;
+30	
+31	public class JupitersWraith extends MissileWeapon {
+32	
+33		protected Buff passiveBuff;
+34		protected Buff activeBuff;
+35	
+36		// level is used internally to track upgrades to artifacts, size/logic
+37		// varies per artifact.
+38		// already inherited from item superclass
+39		// exp is used to count progress towards levels for some artifacts
+40		protected int exp = 0;
+41		// levelCap is the artifact's maximum level
+42		protected int levelCap = 0;
+43	
+44		// the current artifact charge
+45		public int charge = 0;
+46	
+47		// the maximum charge, varies per artifact, not all artifacts use this.
+48		public int chargeCap = 1000;
+49	
+50		// used by some artifacts to keep track of duration of effects or cooldowns
+51		// to use.
+52		protected int cooldown = 0;
+53	
+54	
+55		{
+56			name = Messages.get(this, "name");
+57			image = ItemSpriteSheet.JUPITERSWRAITH;
+58	
+59			STR = 10;
+60	
+61			MIN = 4;
+62			MAX = 8;
+63	
+64			stackable = false;
+65	
+66			reinforced = true;
+67	
+68			bones = false;
+69		}
+70	
+71	
+72		@Override
+73		public boolean doEquip(Hero hero) {
+74			activate(hero);
+75			return super.doEquip(hero);
+76		}
+77	
+78		@Override
+79		public void activate(Hero hero) {
+80			// GLog.i("W2");
+81			passiveBuff = passiveBuff();
+82			// GLog.i("W3");
+83			passiveBuff.attachTo(hero);
+84		}
+85	
+86		@Override
+87		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+88	
+89			if (super.doUnequip(hero, collect, single)) {
+90	
+91				if (passiveBuff != null) {
+92					passiveBuff.detach();
+93					passiveBuff = null;
+94				}
+95	
+96				hero.belongings.weapon = null;
+97				return true;
+98	
+99			} else {
+100	
+101				return false;
+102	
+103			}
+104		}
+105	
+106	
+107		public class WeaponBuff extends Buff {
+108	
+109			public int level() {
+110				return level;
+111			}
+112	
+113			public boolean isCursed() {
+114				return cursed;
+115			}
+116	
+117		}
+118	
+119	
+120		@Override
+121		public boolean isUpgradable() {
+122			return true;
+123		}
+124	
+125		@Override
+126		public Item upgrade() {
+127			return upgrade(false);
+128		}
+129	
+130		@Override
+131		public Item upgrade(boolean enchant) {
+132			MIN += 2;
+133			MAX += 4;
+134			if (enchant) {
+135				GLog.i(Messages.get(RelicMeleeWeapon.class, "refuse"));
+136			}
+137	
+138			super.upgrade(false);
+139	
+140			updateQuickslot();
+141	
+142			return this;
+143		}
+144	
+145		@Override
+146		public Item degrade() {
+147			MIN -= 1;
+148			MAX -= 2;
+149			return super.degrade();
+150		}
+151	
+152		@Override
+153		public void proc(Char attacker, Char defender, int damage) {
+154	
+155			if (defender instanceof Gullin
+156					|| defender instanceof Kupua
+157					|| defender instanceof MineSentinel
+158					|| defender instanceof Otiluke
+159					|| defender instanceof Zot
+160					|| defender instanceof ZotPhase) {
+161	
+162				damage *= 4;
+163			}
+164	
+165	
+166			super.proc(attacker, defender, damage);
+167			if (attacker instanceof Hero && ((Hero) attacker).rangedWeapon == this) {
+168				circleBack(defender.pos, (Hero) attacker);
+169			}
+170		}
+171	
+172		@Override
+173		protected void miss(int cell) {
+174			circleBack(cell, curUser);
+175		}
+176	
+177		private void circleBack(int from, Hero owner) {
+178	
+179			((MissileSprite) curUser.sprite.parent.recycle(MissileSprite.class))
+180					.reset(from, curUser.pos, curItem, null);
+181	
+182			if (throwEquiped) {
+183				owner.belongings.weapon = this;
+184				owner.spend(-TIME_TO_EQUIP);
+185				Dungeon.quickslot.replaceSimilar(this);
+186				updateQuickslot();
+187			} else if (!collect(curUser.belongings.backpack)) {
+188				Dungeon.level.drop(this, owner.pos).sprite.drop();
+189			}
+190		}
+191	
+192		private boolean throwEquiped;
+193	
+194		@Override
+195		public void cast(Hero user, int dst) {
+196			throwEquiped = isEquipped(user);
+197			if (throwEquiped) Dungeon.quickslot.convertToPlaceholder(this);
+198			super.cast(user, dst);
+199		}
+200	
+201		@Override
+202		public String desc() {
+203			String info = Messages.get(this, "desc");
+204			switch (imbue) {
+205				case LIGHT:
+206					info += Messages.get(RelicMeleeWeapon.class, "lighter");
+207					break;
+208				case HEAVY:
+209					info += Messages.get(RelicMeleeWeapon.class, "heavier");
+210					break;
+211				case NONE:
+212			}
+213			if (reinforced) {
+214				info += Messages.get(RelicMeleeWeapon.class, "reinforced");
+215			}
+216			if (charge >= chargeCap) {
+217				info += Messages.get(RelicMeleeWeapon.class, "fullcharge");
+218			} else {
+219				info += Messages.get(RelicMeleeWeapon.class, "charge", charge, chargeCap);
+220			}
+221	
+222			return info;
+223		}
+224	
+225	
+226		public static final String AC_EXPLODE = Messages.get(JupitersWraith.class, "ac_explode");
+227	
+228		@Override
+229		public ArrayList<String> actions(Hero hero) {
+230			ArrayList<String> actions = super.actions(hero);
+231			if (isEquipped(hero) && charge >= chargeCap)
+232				actions.add(AC_EXPLODE);
+233			return actions;
+234		}
+235	
+236		@Override
+237		public void execute(Hero hero, String action) {
+238			if (action.equals(AC_EXPLODE)) {
+239				int distance = distance();
+240				GLog.w(Messages.get(this, "effect"));
+241				explode(distance, hero);
+242			} else
+243				super.execute(hero, action);
+244		}
+245	
+246	
+247		private int distance() {
+248			return Math.round(level / 3) + 1;
+249		}
+250	
+251		private void explode(int distance, Hero hero) {
+252			charge = 0;
+253	
+254			int length = Dungeon.level.getLength();
+255			int width = Dungeon.level.getWidth();
+256			for (int i = width; i < length - width; i++) {
+257				int dist = Dungeon.level.distance(hero.pos, i);
+258				if (dist < distance) {
+259					doExplode(i);
+260				}
+261			}
+262	
+263		}
+264	
+265		public void doExplode(int cell) {
+266	
+267			Camera.main.shake(3, 0.7f);
+268	
+269			if (Dungeon.visible[cell] && Level.passable[cell]) {
+270				CellEmitter.center(cell).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+271			}
+272	
+273			Char ch = Actor.findChar(cell);
+274			if (ch != null && ch != Dungeon.hero) {
+275				// those not at the center of the blast take damage less
+276				// consistently.
+277				int minDamage = MIN * 2;
+278				int maxDamage = MAX * 4;
+279	
+280	
+281				int dmg = Random.NormalIntRange(minDamage, maxDamage) - Random.Int(ch.dr());
+282	
+283	
+284				if (dmg > 0) {
+285					ch.damage(dmg, this);
+286					if (Random.Int(3) == 1 && ch.isAlive()) {
+287						Buff.prolong(ch, Paralysis.class, 1);
+288					}
+289				}
+290	
+291			}
+292	
+293		}
+294	
+295	
+296		public class ExplodeCharge extends WeaponBuff {
+297	
+298			@Override
+299			public boolean act() {
+300				if (charge < chargeCap) {
+301					charge += level;
+302					if (charge >= chargeCap) {
+303						GLog.p(Messages.get(JupitersWraith.class, "ready"));
+304					}
+305					updateQuickslot();
+306				}
+307				spend(TICK);
+308				return true;
+309			}
+310	
+311	
+312			@Override
+313			public String toString() {
+314				return Messages.get(JupitersWraith.class, "buffname");
+315			}
+316	
+317			@Override
+318			public int icon() {
+319				if (cooldown == 0)
+320					return BuffIndicator.NONE;
+321				else
+322					return BuffIndicator.NONE;
+323			}
+324	
+325			@Override
+326			public void detach() {
+327				cooldown = 0;
+328				charge = 0;
+329				super.detach();
+330			}
+331	
+332		}
+333	
+334		protected WeaponBuff passiveBuff() {
+335			return new ExplodeCharge();
+336		}
+337	
+338	}
+339	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java** — 165 lines, 17 symbols · used by 21 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Dart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java, +13 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.PinCushion;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.hero.HeroClass;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.rings.RingOfSharpshooting;
+13	import com.github.epd.sprout.items.weapon.Weapon;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.GameScene;
+16	import com.github.epd.sprout.windows.WndOptions;
+17	import com.watabou.utils.Random;
+18	
+19	import java.util.ArrayList;
+20	
+21	public class MissileWeapon extends Weapon {
+22	
+23		private static final String TXT_MISSILES = Messages.get(MissileWeapon.class, "missiles");
+24		private static final String TXT_YES = Messages.get(MissileWeapon.class, "yes");
+25		private static final String TXT_NO = Messages.get(MissileWeapon.class, "no");
+26		private static final String TXT_R_U_SURE = Messages.get(MissileWeapon.class, "sure");
+27	
+28		{
+29			stackable = true;
+30			levelKnown = true;
+31			defaultAction = AC_THROW;
+32			usesTargeting = true;
+33		}
+34	
+35		@Override
+36		public ArrayList<String> actions(Hero hero) {
+37			ArrayList<String> actions = super.actions(hero);
+38			if (hero.heroClass != HeroClass.HUNTRESS
+39					&& hero.heroClass != HeroClass.ROGUE) {
+40				actions.remove(AC_EQUIP);
+41				actions.remove(AC_UNEQUIP);
+42			}
+43			return actions;
+44		}
+45	
+46		@Override
+47		protected void onThrow(int cell) {
+48			Char enemy = Actor.findChar(cell);
+49			if (enemy == null || enemy == curUser) {
+50				if (this instanceof Boomerang || this instanceof JupitersWraith)
+51					super.onThrow(cell);
+52				else
+53					miss(cell);
+54			} else {
+55				if (!curUser.shoot(enemy, this)) {
+56					miss(cell);
+57				} else if (!(this instanceof Boomerang || this instanceof JupitersWraith)) {
+58					int bonus = 0;
+59	
+60					for (Buff buff : curUser.buffs(RingOfSharpshooting.Aim.class))
+61						bonus += ((RingOfSharpshooting.Aim) buff).level;
+62	
+63					if (curUser.heroClass == HeroClass.HUNTRESS
+64							&& enemy.buff(PinCushion.class) == null)
+65						bonus += 3;
+66	
+67					if (Random.Float() > Math.pow(0.7, bonus)) {
+68						if (enemy.isAlive())
+69							Buff.affect(enemy, PinCushion.class).stick(this);
+70						else
+71							Dungeon.level.drop(this, enemy.pos).sprite.drop();
+72					}
+73				}
+74			}
+75		}
+76	
+77		protected void miss(int cell) {
+78			int bonus = 0;
+79			for (Buff buff : curUser.buffs(RingOfSharpshooting.Aim.class)) {
+80				bonus += ((RingOfSharpshooting.Aim) buff).level;
+81			}
+82	
+83			// degraded ring of sharpshooting will even make missed shots break.
+84			if (Random.Float() < Math.pow(0.6, -bonus))
+85				super.onThrow(cell);
+86		}
+87	
+88		@Override
+89		public void proc(Char attacker, Char defender, int damage) {
+90	
+91			super.proc(attacker, defender, damage);
+92	
+93			Hero hero = (Hero) attacker;
+94			if (hero.rangedWeapon == null && stackable) {
+95				if (quantity == 1) {
+96					doUnequip(hero, false, false);
+97				} else {
+98					detach(null);
+99				}
+100			}
+101		}
+102	
+103		@Override
+104		public boolean doEquip(final Hero hero) {
+105			GameScene.show(new WndOptions(TXT_MISSILES, TXT_R_U_SURE, TXT_YES,
+106					TXT_NO) {
+107				@Override
+108				protected void onSelect(int index) {
+109					if (index == 0) {
+110						MissileWeapon.super.doEquip(hero);
+111					}
+112				}
+113			});
+114	
+115			return false;
+116		}
+117	
+118		@Override
+119		public Item random() {
+120			return this;
+121		}
+122	
+123		@Override
+124		public boolean isUpgradable() {
+125			return false;
+126		}
+127	
+128		@Override
+129		public boolean isIdentified() {
+130			return true;
+131		}
+132	
+133		@Override
+134		public String info() {
+135	
+136			String name = name();
+137			StringBuilder info = new StringBuilder(desc());
+138	
+139			info.append(Messages.get(this, "avgdmg", MIN, MAX));
+140	
+141			if (Dungeon.hero.belongings.backpack.items.contains(this)) {
+142				if (STR > Dungeon.hero.STR()) {
+143					info.append(Messages.get(this, "decreased", name));
+144				}
+145				if (STR < Dungeon.hero.STR()
+146						&& Dungeon.hero.heroClass == HeroClass.HUNTRESS) {
+147					info.append(Messages.get(this, "increased", name));
+148				}
+149			}
+150	
+151			info.append(Messages.get(this, "distance"));
+152	
+153			if (isEquipped(Dungeon.hero)) {
+154				info.append(Messages.get(this, "ready", name));
+155			}
+156	
+157			if (enchantment != null) {
+158				info.append("\n\n" + Messages.get(Weapon.class, "enchanted", enchantment.name()));
+159				info.append(" " + Messages.get(enchantment, "desc"));
+160			}
+161	
+162			return info.toString();
+163		}
+164	}
+165	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java** — 126 lines, 9 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/misc/Rice.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Drowsy;
+8	import com.github.epd.sprout.actors.mobs.BlueWraith;
+9	import com.github.epd.sprout.actors.mobs.DwarfLich;
+10	import com.github.epd.sprout.actors.mobs.FlyingProtector;
+11	import com.github.epd.sprout.actors.mobs.Golem;
+12	import com.github.epd.sprout.actors.mobs.RedWraith;
+13	import com.github.epd.sprout.actors.mobs.Sentinel;
+14	import com.github.epd.sprout.actors.mobs.ShadowYog;
+15	import com.github.epd.sprout.actors.mobs.Skeleton;
+16	import com.github.epd.sprout.actors.mobs.SpectralRat;
+17	import com.github.epd.sprout.actors.mobs.Statue;
+18	import com.github.epd.sprout.actors.mobs.Wraith;
+19	import com.github.epd.sprout.actors.mobs.Yog;
+20	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+21	import com.github.epd.sprout.effects.Speck;
+22	import com.github.epd.sprout.items.Item;
+23	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+26	import com.github.epd.sprout.utils.GLog;
+27	import com.watabou.utils.Random;
+28	
+29	public class RiceBall extends MissileWeapon {
+30	
+31		public static final float DURATION = 10f;
+32	
+33		{
+34			name = Messages.get(this, "name");
+35			image = ItemSpriteSheet.RICEBALL;
+36	
+37			MIN = 1;
+38			MAX = 2;
+39	
+40			DLY = 0.25f;
+41	
+42			bones = false;
+43		}
+44	
+45		public RiceBall() {
+46			this(1);
+47		}
+48	
+49		public RiceBall(int number) {
+50			super();
+51			quantity = number;
+52		}
+53	
+54		@Override
+55		public String desc() {
+56			return Messages.get(this, "desc");
+57		}
+58	
+59		@Override
+60		public void proc(Char attacker, Char defender, int damage) {
+61	
+62	
+63			if (defender != null
+64					&& !(defender instanceof NPC)
+65					&& !(defender instanceof BlueWraith)
+66					&& !(defender instanceof Wraith)
+67					&& !(defender instanceof RedWraith)
+68					&& !(defender instanceof Sentinel)
+69					&& !(defender instanceof FlyingProtector)
+70					&& !(defender instanceof Golem)
+71					&& !(defender instanceof Skeleton)
+72					&& !(defender instanceof DwarfLich)
+73					&& !(defender instanceof Statue)
+74					&& !(defender instanceof Yog)
+75					&& !(defender instanceof ShadowYog)
+76					&& !(defender instanceof SpectralRat)
+77					) {
+78	
+79				Buff.affect(defender, Drowsy.class);
+80				defender.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+81	
+82				if (defender.HP / defender.HT > 0.01f) {
+83					int count = 20;
+84					int pos;
+85					do {
+86						pos = Dungeon.level.randomRespawnCell();
+87						if (count-- <= 0) {
+88							break;
+89						}
+90					} while (pos == -1);
+91	
+92					if (pos == -1) {
+93	
+94						GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+95	
+96					} else {
+97	
+98						defender.pos = pos;
+99						defender.sprite.place(defender.pos);
+100						defender.sprite.visible = Dungeon.visible[pos];
+101						GLog.i(Messages.get(this, "tele", curUser.name, defender.name));
+102	
+103					}
+104	
+105				} else {
+106	
+107					GLog.i(Messages.get(this, "nothing"));
+108	
+109				}
+110			}
+111	
+112			super.proc(attacker, defender, damage);
+113		}
+114	
+115		@Override
+116		public Item random() {
+117			quantity = Random.Int(5, 15);
+118			return this;
+119		}
+120	
+121		@Override
+122		public int price() {
+123			return quantity * 2;
+124		}
+125	}
+126	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Shuriken.java** — 48 lines, 7 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java, app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	import com.watabou.utils.Random;
+8	
+9	public class Shuriken extends MissileWeapon {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			image = ItemSpriteSheet.SHURIKEN;
+14	
+15			STR = 13;
+16	
+17			MIN = 2;
+18			MAX = 6;
+19	
+20			DLY = 0.5f;
+21		}
+22	
+23		public Shuriken() {
+24			this(1);
+25		}
+26	
+27		public Shuriken(int number) {
+28			super();
+29			quantity = number;
+30		}
+31	
+32		@Override
+33		public String desc() {
+34			return Messages.get(this, "desc");
+35		}
+36	
+37		@Override
+38		public Item random() {
+39			quantity = Random.Int(5, 15);
+40			return this;
+41		}
+42	
+43		@Override
+44		public int price() {
+45			return 6 * quantity;
+46		}
+47	}
+48	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Skull.java** — 47 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	import com.watabou.utils.Random;
+8	
+9	public class Skull extends MissileWeapon {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			image = ItemSpriteSheet.SKULLWEP;
+14	
+15			MIN = 1;
+16			MAX = 4;
+17	
+18			bones = false; // Finding them in bones would be semi-frequent and
+19			// disappointing.
+20		}
+21	
+22		public Skull() {
+23			this(1);
+24		}
+25	
+26		public Skull(int number) {
+27			super();
+28			quantity = number;
+29		}
+30	
+31		@Override
+32		public String desc() {
+33			return Messages.get(this, "desc");
+34		}
+35	
+36		@Override
+37		public Item random() {
+38			quantity = Random.Int(5, 15);
+39			return this;
+40		}
+41	
+42		@Override
+43		public int price() {
+44			return quantity * 2;
+45		}
+46	}
+47	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java** — 55 lines, 8 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Bleeding;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.utils.Random;
+11	
+12	public class Tamahawk extends MissileWeapon {
+13	
+14		{
+15			name = Messages.get(this, "name");
+16			image = ItemSpriteSheet.TOMAHAWK;
+17	
+18			STR = 17;
+19	
+20			MIN = 4;
+21			MAX = 20;
+22		}
+23	
+24		public Tamahawk() {
+25			this(1);
+26		}
+27	
+28		public Tamahawk(int number) {
+29			super();
+30			quantity = number;
+31		}
+32	
+33		@Override
+34		public void proc(Char attacker, Char defender, int damage) {
+35			super.proc(attacker, defender, damage);
+36			Buff.affect(defender, Bleeding.class).set(damage);
+37		}
+38	
+39		@Override
+40		public String desc() {
+41			return Messages.get(this, "desc");
+42		}
+43	
+44		@Override
+45		public Item random() {
+46			quantity = Random.Int(5, 12);
+47			return this;
+48		}
+49	
+50		@Override
+51		public int price() {
+52			return 15 * quantity;
+53		}
+54	}
+55	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Wave.java** — 47 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	import com.watabou.utils.Random;
+8	
+9	public class Wave extends MissileWeapon {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			image = ItemSpriteSheet.WAVE;
+14	
+15			MIN = 1;
+16			MAX = 4;
+17	
+18			bones = false; // Finding them in bones would be semi-frequent and
+19			// disappointing.
+20		}
+21	
+22		public Wave() {
+23			this(1);
+24		}
+25	
+26		public Wave(int number) {
+27			super();
+28			quantity = number;
+29		}
+30	
+31		@Override
+32		public String desc() {
+33			return Messages.get(this, "desc");
+34		}
+35	
+36		@Override
+37		public Item random() {
+38			quantity = Random.Int(5, 15);
+39			return this;
+40		}
+41	
+42		@Override
+43		public int price() {
+44			return quantity * 2;
+45		}
+46	}
+47	

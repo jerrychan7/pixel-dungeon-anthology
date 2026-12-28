@@ -1,0 +1,64 @@
+**2 definitions named "WndJournal"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndJournal** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:19
+
+**Members (9):**
+
+- WIDTH (constant):21 — `int WIDTH`
+- HEIGHT_P (constant):22 — `int HEIGHT_P`
+- HEIGHT_L (constant):23 — `int HEIGHT_L`
+- ITEM_HEIGHT (constant):25 — `int ITEM_HEIGHT`
+- TXT_TITLE (constant):27 — `String TXT_TITLE`
+- txtTitle (field):29 — `RenderedText txtTitle`
+- list (field):30 — `ScrollPane list`
+- WndJournal (method):32 — `()`
+- ListItem (class):64
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndJournal.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** onClick (app/src/main/java/com/github/epd/sprout/windows/WndHero.java:314), onClick (app/src/main/java/com/github/epd/sprout/windows/WndHero.java:213)
+
+---
+
+**WndJournal** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:32
+**Signature:** `()`
+
+```java
+32		public WndJournal() {
+33	
+34			super();
+35			resize(WIDTH, ShatteredPixelDungeon.landscape() ? HEIGHT_L : HEIGHT_P);
+36	
+37			txtTitle = PixelScene.renderText(TXT_TITLE, 9);
+38			txtTitle.hardlight(Window.TITLE_COLOR);
+39			txtTitle.x = PixelScene.align(PixelScene.uiCamera,
+40					(WIDTH - txtTitle.width()) / 2);
+41			add(txtTitle);
+42	
+43			Component content = new Component();
+44	
+45			Collections.sort(Journal.records);
+46	
+47			float pos = 0;
+48			for (Journal.Record rec : Journal.records) {
+49				ListItem item = new ListItem(rec.feature, rec.depth);
+50				item.setRect(0, pos, WIDTH, ITEM_HEIGHT);
+51				content.add(item);
+52	
+53				pos += item.height();
+54			}
+55	
+56			content.setSize(WIDTH, pos);
+57	
+58			list = new ScrollPane(content);
+59			add(list);
+60	
+61			list.setRect(0, txtTitle.height(), WIDTH, height - txtTitle.height());
+62		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**

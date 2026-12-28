@@ -1,0 +1,29 @@
+**app/src/main/java/com/watabou/utils/SparseArray.java** — 27 lines, 4 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/effects/FloatingText.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/windows/WndStory.java
+
+1	
+2	package com.watabou.utils;
+3	
+4	import java.util.ArrayList;
+5	import java.util.List;
+6	
+7	public class SparseArray<T> extends android.util.SparseArray<T> {
+8	
+9		public int[] keyArray() {
+10			int size = size();
+11			int[] array = new int[size];
+12			for (int i = 0; i < size; i++) {
+13				array[i] = keyAt(i);
+14			}
+15			return array;
+16		}
+17	
+18		public List<T> values() {
+19			int size = size();
+20			ArrayList<T> list = new ArrayList<T>(size);
+21			for (int i = 0; i < size; i++) {
+22				list.add(i, valueAt(i));
+23			}
+24			return list;
+25		}
+26	}
+27	

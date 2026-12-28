@@ -1,0 +1,13 @@
+
+Callers of "Fadeleaf" (3):
+
+class com.github.epd.sprout.plants::Fadeleaf (java) — app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:15
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:12
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:40
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:136
+

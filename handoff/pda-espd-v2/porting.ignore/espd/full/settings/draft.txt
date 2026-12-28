@@ -1,0 +1,47 @@
+# 启动和设置：哪些改动马上生效，哪些等下一局
+
+改自动拾取，下一次普通拾取就会改变耗时；改地图大小，已经开始的一局仍按局内记录生成下一层。区别在于前者在动作中读[偏好](G/items/Item.java#L91-L105)，后者在[新局初始化](G/Dungeon.java#L174-L190)时复制，随后读[局内字段](G/levels/Level.java#L187-L196)。两者都经过同一套设置接口，但不能一起缓存到开局，也不能全都每帧重读。
+
+## 读设置有时也会写
+
+[Preferences](G/Preferences.java#L10-L12) 是只有 `INSTANCE` 的枚举；第一次访问才通过当前 `Game.instance` 取活动私有的 `SharedPreferences`，存在 [prefs](G/Preferences.java#prefs,get) 中复用，不随场景切换重新打开。三个 [put](G/Preferences.java#put:109-111,put:113-115,put:117-119) 分别写整数、布尔值、可空字符串，单键调用 `apply()`，没有等磁盘写入结果再继续。存的是[固定字符串键](G/Preferences.java#L14-L33)，不能拿方法名推导，例如翻转工具栏用的是 `flipped_ui`。
+
+- [两参数整数读取](G/Preferences.java#getInt:58-60)使用整个 Java 整数范围；[四参数读取](G/Preferences.java#getInt:62-77)先取值（缺键取默认），只有越界才用 [gate](W/utils/GameMath.java#gate) 限到最近的端点、转回整数并写回。写入方法本身不限制范围。
+- [布尔读取](G/Preferences.java#getBoolean)直接取值；[普通字符串读取](G/Preferences.java#getString:89-91)把最大长度设为整数上限，[限长读取](G/Preferences.java#getString:93-107)允许 `null` 和恰好等长，过长则写回并返回默认值，不截断。实际的[语言和工具栏](G/ShatteredPixelDungeon.java#language:238-245,toolbarMode:305-307)都用普通重载。
+- 三类读取碰到 `ClassCastException` 都是先[记录异常堆栈](G/ShatteredPixelDungeon.java#reportException)，再写回并返回传入的默认值；不会把字符串 `"false"` 转成布尔，也没有统一捕获任意读写失败。[整数](G/Preferences.java#L72-L76)、[布尔](G/Preferences.java#L82-L86)、[字符串](G/Preferences.java#L102-L106)。正常缺键不主动补写，因此随语言或方向计算的默认值下次可能不同。
+
+`reportException` 只记日志，不决定恢复办法。比如[气体生成](G/actors/blobs/Blob.java#L204-L215)和[连接房间](G/levels/rooms/connection/ConnectionRoom.java#L74-L81)出错返回空，[井水创建](G/levels/rooms/special/MagicWellRoom.java#L39-L46)失败直接返回；[缺特殊房间数组](G/levels/rooms/special/SpecialRoom.java#L124-L134)则先重新初始化再报告，继续读深坑和井。销毁游戏场景时，[等待行动线程被中断](G/scenes/GameScene.java#L375-L388)会报告，但之后若仍在处理行动还会抛运行时异常。
+
+[存档容器静态导入同一报告方法](W/utils/Bundle.java#L23)。[浮点数组](W/utils/Bundle.java#L132-L144)读取遇到 JSON 异常报告后返回空引用；[类数组](W/utils/Bundle.java#L264-L286)找不到类时报告、仅把该项置空，JSON 异常则报告后整组返回空引用。[这两类数组写入](W/utils/Bundle.java#L199-L208,L301-L310)遇到 JSON 异常只报告，[对象读取](W/utils/Bundle.java#L85-L103)失败则直接返回空引用。这会影响[特殊房间恢复](G/levels/rooms/special/SpecialRoom.java#L125-L134)：缺键才重建，有键但数组坏掉时遍历空引用会出错，不等同于可跳过的空元素。
+
+## 从启动到第一次绘制
+
+[ShatteredPixelDungeon 继承 Game](G/ShatteredPixelDungeon.java#L24)，[构造时](G/ShatteredPixelDungeon.java#ShatteredPixelDungeon:26-34)把标题场景交给[父类](W/noosa/Game.java#L77-L80)，再登记旧 `ScrollOfWeaponUpgrade` 到 `ScrollOfMagicalInfusion` 的完整类名映射。游戏的 [Bundle](W/utils/Bundle.java#addAlias,L87-L92,L270-L277) 读对象和类数组时都在按名找类前替换；这不是传给活动 `onCreate` 的[安卓 Bundle](G/ShatteredPixelDungeon.java#L6)。
+
+[先调父类](G/ShatteredPixelDungeon.java#L36-L48)建立[活动实例和显示参数](W/noosa/Game.java#L83-L103)，再应用沉浸显示、查实际屏幕宽高；只有横屏偏好（默认假）与屏幕宽大于高的结果不同，才按实际方向的反面[请求固定方向再写偏好](G/ShatteredPixelDungeon.java#landscape:100-105)。而[无参 landscape](G/ShatteredPixelDungeon.java#landscape:107-109)看的是渲染表面的宽高，正方形算竖屏；[方向按钮](G/windows/WndSettings.java#L180-L184)反转的是这个结果，[背包列数](G/windows/WndBag.java#L95)也看它，不以请求成功为前提。
+
+[接下来](G/ShatteredPixelDungeon.java#L51-L77)分别启用或关闭音乐、音效，不论开关都提交整组音效预加载，最后按经典字体开关选像素字体或 `null`。[音乐](G/ShatteredPixelDungeon.java#music:183-186,music:188-190)和[音效](G/ShatteredPixelDungeon.java#soundFx:200-203,soundFx:205-207)默认都关，改动先作用于播放器再写偏好；[前者](W/noosa/audio/Music.java#enable)关闭时停止正在播放的曲子、开启而未播放时尝试重播上次曲目，[后者](W/noosa/audio/Sample.java#enable,L105-L111)只改开关，关闭或未登记编号时播放返回 −1。[预加载](W/noosa/audio/Sample.java#L53-L85)在提交加载后即登记编号，不等完成；完成回调、重复资源和输入输出异常都会继续取下一项，捕获空指针异常则停止。
+
+[静音框](G/windows/WndSettings.java#L117-L145)读写都取反。音效框一次正常点击会尝试播放两次：[按下和抬起分开发送](W/noosa/TouchArea.java#L44-L62)，[按钮](W/noosa/ui/Button.java#L23-L40)按下时先走[父类按旧开关播放](G/ui/NewRedButton.java#L60-L63)，抬起确认点击且未被处理时[翻转勾选](G/ui/CheckBox.java#L6,L43-L47)，再[改音效开关并按新值尝试播放](G/windows/WndSettings.java#L132-L138)。
+
+### 沉浸模式为什么不会立即重建场景
+
+[开关默认关](G/ShatteredPixelDungeon.java#immersed)，[设置窗口](G/windows/WndSettings.java#L164-L178)在安卓接口级别低于 19 时禁用按钮。[更新显示](G/ShatteredPixelDungeon.java#updateImmersiveMode)也先检查级别，支持时按当前偏好设置隐藏导航、全屏及保持沉浸等组合标志，关闭则置零；操作抛出异常只报告。[窗口焦点变化](G/ShatteredPixelDungeon.java#onWindowFocusChanged)先调父类，仅重新获焦才再应用，不因此标记重建。
+
+[点击设置](G/ShatteredPixelDungeon.java#immersiveModeChanged,immerse)先写值，再让界面线程的匿名回调重读偏好并更新，返回后把原为假的静态标记置真，即使更新内部跳过或捕获了异常也如此。[表面变化](G/ShatteredPixelDungeon.java#onSurfaceChanged)先让[父类更新视口和宽高](W/noosa/Game.java#L211-L219)，有标记才置 `requestedReset` 并清标记；回调前发生的尺寸变化不会消费还没设下的标记。多个已完成的回调可以合成一次重建。
+
+[普通切场景](W/noosa/Game.java#L240-L257)也只是记目标类和重建请求；[初始已有请求](W/noosa/Game.java#L52-L58)，[非零尺寸的一帧](W/noosa/Game.java#L190-L208)才推进，[先清请求、实例化，重置相机、销毁旧场景、创建新场景，再更新](W/noosa/Game.java#L261-L273,L280-L292)。实例化或访问失败会打印异常，不自动重试，旧场景仍在；[更新仍调用当前场景](W/noosa/Game.java#L294-L307)，首帧若没有旧场景就会解引用空值。[宠物精灵取当前场景加血条](G/sprites/BlueDragonSprite.java#L74)用继承的 `scene()`，不是待切目标。
+
+[switchNoFade](G/ShatteredPixelDungeon.java#switchNoFade)先设静态标记再走普通请求，跳过的是[下一次无参淡入](G/scenes/PixelScene.java#L266-L277)，由它清标记；例如[标题菜单跳转](G/scenes/TitleScene.java#L109-L126,L153,L168)。[选人页](G/scenes/StartScene.java#L59,L166-L173,L179-L180)先同步加载徽章，再登记监听器，销毁时清空；只有监听器被调用且选人页仍是当前场景才会请求刷新自身。[加载方法](G/Badges.java#L89-L102)本身并不调用它，不能额外安排加载后刷新。
+
+## 语言、字号和布局分别何时改变
+
+[语言](G/ShatteredPixelDungeon.java#language:234-236,language:238-245)存枚举的代码，仅返回 `null` 才按系统区域的语言部分匹配；[精确匹配](G/messages/Languages.java#L7-L8,L53-L63)中中文为 `zh`，英文是空串，未知代码回到英文。[消息类初次加载](G/messages/Messages.java#L52-L68)据此建文本表；[语言按钮](G/windows/WndLangs.java#L45-L53)先重建表，后存代码、清文字缓存、请求标题场景，不会调用字体设置方法。偏好也直接影响[英文冠词](G/utils/Utils.java#L21-L32)和[译者署名](G/windows/WndLangs.java#L134-L145)。[关于页](G/scenes/AboutScene.java#L49-L59,L148-L177)也按语言分支，非中文先放图标，中文改放标题和制作者按钮；两边仍按实际横竖屏计算列宽。
+
+[经典字体](G/ShatteredPixelDungeon.java#classicFont:247-254,classicFont:256-259)缺键时除中文外默认开；即使已有值，也会先求 `language()` 再传默认值。改字体先存再[切字体并清缓存](W/noosa/RenderedText.java#L218-L222)，[复选框](G/windows/WndSettings.java#L148-L161)与经典开关相反，点完另请求标题场景。
+
+- [界面倍率](G/ShatteredPixelDungeon.java#scale:111-114,scale:171-173)默认零，写后请求标题场景。[像素场景](G/scenes/PixelScene.java#L57-L88)按实际方向和最小尺寸算最大默认倍率；存值小于两倍密度向上取整或超过上限时，从密度的 2.5 倍向上取整开始下调，条件是宽不足，或高不足且倍率大于一，不会把计算结果写回。例如 [134×225 的竖屏](G/scenes/PixelScene.java#L27-L32,L71-L79)即使倍率为一仍宽不足，下调到零再做整数除法会抛错，不能任由网页算成无穷大。[滑块](G/windows/WndSettings.java#L90-L115)仅下限严格低于上限才加入，选值不同于偏好时先调倍率设置，再清日志、尝试保存（异常忽略）、再请求标题。[关闭窗口](G/windows/WndSettings.java#L43,L350-L356)还比较构造时记下的倍率与当前默认倍率，若不同则写回前者并再请求标题。
+- [地牢缩放](G/ShatteredPixelDungeon.java#zoom:175-177,zoom:179-181)默认零，是相对值。[双指抬起或选择器重置](G/scenes/CellSelector.java#L81-L88,L140-L149)若仍在缩放，先把镜头倍率四舍五入并应用，再存它与默认倍率的差，允许负值。[游戏场景](G/scenes/GameScene.java#L124-L132)在父类建立默认倍率后加回差值，再限到一至默认倍率的两倍。
+- [亮度滑块](G/windows/WndSettings.java#L193-L199)用偏好初始化，选值改变时[写亮度](G/ShatteredPixelDungeon.java#brightness:209-212,brightness:214-216)，随后[有游戏场景才更新雾](G/scenes/GameScene.java#L681-L684)；[绘制雾纹理](G/FogOfWar.java#L90-L118)时读，默认 2，限制在 −2 到 2 后加二，作为各可见状态的颜色下标。不能把原始偏好直接当下标。
+- [快捷栏数量](G/ShatteredPixelDungeon.java#quickSlots:277-279,quickSlots:281-283)默认三、可为零至四；[工具栏翻转](G/ShatteredPixelDungeon.java#flipToolbar:285-287,flipToolbar:289-291)默认关。[设置窗口](G/windows/WndSettings.java#L214-L221,L254-L301)写数量、模式或翻转后另请[已有工具栏](G/ui/Toolbar.java#L230-L232)重新布局；[四个按钮](G/ui/Toolbar.java#L144-L181)只让序号小于数量的可见可点，四槽窄屏还按翻转方向裁边。数量也会改变[盗贼初始快捷栏](G/actors/hero/HeroClass.java#L220-L225)：零槽仍给首槽放斗篷，只有多于一槽才给次槽放飞镖。
+- [模式](G/ShatteredPixelDungeon.java#toolbarMode:301-303,toolbarMode:305-307)存枚举名，缺键竖屏 `SPLIT`、横屏 `GROUP`；[布局](G/ui/Toolbar.java#L184-L220)按名字查枚举，`CENTER` 先算居中位置再接着执行 `GROUP`，最后才按需镜像。空串或未知名不会被字符串读取修复，枚举查找会抛错。[标签翻转](G/ShatteredPixelDungeon.java#flipTags:293-295,flipTags:297-299)是另一个默认关的开关，[点击后](G/windows/WndSettings.java#L312-L324)让[游戏场景](G/scenes/GameScene.java#L474-L489)把标签移到左侧或右侧、相应给日志留位；场景为空直接返回。

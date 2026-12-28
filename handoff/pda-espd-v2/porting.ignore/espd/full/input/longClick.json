@@ -1,0 +1,43 @@
+{
+  "symbol": "longClick",
+  "targets": [
+    {
+      "name": "longClick",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 10,
+      "id": "field:21a8eef78995292ec714b217057f2e94",
+      "qualifiedName": "com.watabou.noosa.ui::Button::longClick",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Button.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "longClick",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+        "startLine": 10,
+        "id": "field:21a8eef78995292ec714b217057f2e94",
+        "qualifiedName": "com.watabou.noosa.ui::Button::longClick",
+        "language": "java"
+      },
+      "roots": [
+        "field:21a8eef78995292ec714b217057f2e94"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

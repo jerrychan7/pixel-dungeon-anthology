@@ -1,0 +1,10 @@
+
+Callers of "PET_TICK" (2):
+
+constant com.github.epd.sprout.levels::Level::PET_TICK (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:112
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:553
+
+method      respawnerPet [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:546
+

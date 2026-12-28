@@ -1,0 +1,134 @@
+
+Callers of "duration" — 12 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout::Statistics::duration (java) — app/src/main/java/com/github/epd/sprout/Statistics.java:22 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.buffs::Burning::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:124 (1):
+
+method      reignite
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:111
+
+
+method com.github.epd.sprout.actors.buffs::Frost::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:84 (7):
+
+method      blast
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:104
+
+method      commonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:88
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:31
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:54
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:139
+
+method      freeze
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:532
+
+method      affect
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:24, 27
+
+
+method com.github.epd.sprout.actors.buffs::Haste::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Haste.java:28 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.buffs::Paralysis::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java:45 (3):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:40
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java:27
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java:26
+
+
+method com.github.epd.sprout.actors.buffs::Slow::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Slow.java:28 (7):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:49
+
+method      flood
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:81
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:75
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java:30
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:91
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:51, 68
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:58
+
+
+method com.github.epd.sprout.actors.buffs::Vertigo::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Vertigo.java:28 (8):
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:143
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java:60
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java:38
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:49
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:102
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Stormvine.java:24
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:89
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:45
+
+
+method com.github.epd.sprout.actors.buffs::Weakness::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java:51 (4):
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:150
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:76
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:95
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:94
+
+
+field com.github.epd.sprout.effects::Beam::duration (java) — app/src/main/java/com/github/epd/sprout/effects/Beam.java:18 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.effects::Flare::duration (java) — app/src/main/java/com/github/epd/sprout/effects/Flare.java:22 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.effects::SpellSprite::duration (java) — app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:35 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.food::Cloudberry::duration (java) — app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:27 (0):
+
+  (no callers)

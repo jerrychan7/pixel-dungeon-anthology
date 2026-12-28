@@ -1,0 +1,1736 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java** — 274 lines, 38 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java, app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/github/epd/sprout/ui/Window.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.actors.mobs.npcs.Shopkeeper;
+9	import com.github.epd.sprout.items.EquipableItem;
+10	import com.github.epd.sprout.items.Gold;
+11	import com.github.epd.sprout.items.Heap;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.PixelScene;
+16	import com.github.epd.sprout.sprites.ItemSprite;
+17	import com.github.epd.sprout.ui.ItemSlot;
+18	import com.github.epd.sprout.ui.NewRedButton;
+19	import com.github.epd.sprout.ui.RenderedTextMultiline;
+20	import com.github.epd.sprout.ui.Window;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.github.epd.sprout.utils.Utils;
+23	
+24	public class WndTradeItem extends Window {
+25	
+26		private static final float GAP = 2;
+27		private static final int WIDTH = 120;
+28		private static final int BTN_HEIGHT = 16;
+29	
+30		private static final String TXT_SALE = Messages.get(WndTradeItem.class, "sale");
+31		private static final String TXT_BUY = Messages.get(WndTradeItem.class, "buy");
+32		private static final String TXT_STEAL = Messages.get(WndTradeItem.class, "steal");
+33		private static final String TXT_SELL = Messages.get(WndTradeItem.class, "sell");
+34		private static final String TXT_SELL_1 = Messages.get(WndTradeItem.class, "sell1");
+35		private static final String TXT_SELL_ALL = Messages.get(WndTradeItem.class, "sellall");
+36		private static final String TXT_CANCEL = Messages.get(WndTradeItem.class, "cancel");
+37	
+38		private static final String TXT_SOLD = Messages.get(WndTradeItem.class, "sold");
+39		private static final String TXT_BOUGHT = Messages.get(WndTradeItem.class, "bought");
+40		private static final String TXT_STOLE = Messages.get(WndTradeItem.class, "stole");
+41	
+42		private WndBag owner;
+43	
+44		public WndTradeItem(final Item item, WndBag owner) {
+45	
+46			super();
+47	
+48			this.owner = owner;
+49	
+50			float pos = createDescription(item, false);
+51	
+52			if (item.quantity() == 1) {
+53	
+54				NewRedButton btnSell = new NewRedButton(Utils.format(TXT_SELL,
+55						item.price())) {
+56					@Override
+57					protected void onClick() {
+58						sell(item);
+59						hide();
+60					}
+61				};
+62				btnSell.setRect(0, pos + GAP, WIDTH, BTN_HEIGHT);
+63				add(btnSell);
+64	
+65				pos = btnSell.bottom();
+66	
+67			} else {
+68	
+69				int priceAll = item.price();
+70				NewRedButton btnSell1 = new NewRedButton(Utils.format(TXT_SELL_1,
+71						priceAll / item.quantity())) {
+72					@Override
+73					protected void onClick() {
+74						sellOne(item);
+75						hide();
+76					}
+77				};
+78				btnSell1.setRect(0, pos + GAP, WIDTH, BTN_HEIGHT);
+79				add(btnSell1);
+80				NewRedButton btnSellAll = new NewRedButton(Utils.format(TXT_SELL_ALL,
+81						priceAll)) {
+82					@Override
+83					protected void onClick() {
+84						sell(item);
+85						hide();
+86					}
+87				};
+88				btnSellAll.setRect(0, btnSell1.bottom() + GAP, WIDTH, BTN_HEIGHT);
+89				add(btnSellAll);
+90	
+91				pos = btnSellAll.bottom();
+92	
+93			}
+94	
+95			NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+96				@Override
+97				protected void onClick() {
+98					hide();
+99				}
+100			};
+101			btnCancel.setRect(0, pos + GAP, WIDTH, BTN_HEIGHT);
+102			add(btnCancel);
+103	
+104			resize(WIDTH, (int) btnCancel.bottom());
+105		}
+106	
+107		public WndTradeItem(final Heap heap, boolean canBuy) {
+108	
+109			super();
+110	
+111			Item item = heap.peek();
+112	
+113			float pos = createDescription(item, true);
+114	
+115			final int price = price(item);
+116	
+117			if (canBuy) {
+118	
+119				NewRedButton btnBuy = new NewRedButton(Utils.format(TXT_BUY, price)) {
+120					@Override
+121					protected void onClick() {
+122						hide();
+123						buy(heap);
+124					}
+125				};
+126				btnBuy.setRect(0, pos + GAP, WIDTH, BTN_HEIGHT);
+127				btnBuy.enable(price <= Dungeon.gold);
+128				add(btnBuy);
+129	
+130				NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+131					@Override
+132					protected void onClick() {
+133						hide();
+134					}
+135				};
+136	
+137				final MasterThievesArmband.Thievery thievery = Dungeon.hero.buff(MasterThievesArmband.Thievery.class);
+138				if (thievery != null) {
+139					final float chance = thievery.stealChance(price);
+140					NewRedButton btnSteal = new NewRedButton(Utils.format(TXT_STEAL,
+141							Math.min(100, (int) (chance * 100)))) {
+142						@Override
+143						protected void onClick() {
+144							if (thievery.steal(price)) {
+145								Hero hero = Dungeon.hero;
+146								Item item = heap.pickUp();
+147								GLog.i(TXT_STOLE, item.name());
+148								hide();
+149	
+150								if (!item.doPickUp(hero)) {
+151									Dungeon.level.drop(item, heap.pos).sprite
+152											.drop();
+153								}
+154							} else {
+155								for (Mob mob : Dungeon.level.mobs) {
+156									if (mob instanceof Shopkeeper) {
+157										mob.yell(Shopkeeper.TXT_THIEF);
+158										((Shopkeeper) mob).flee();
+159										break;
+160									}
+161								}
+162								hide();
+163							}
+164						}
+165					};
+166					btnSteal.setRect(0, btnBuy.bottom() + GAP, WIDTH, BTN_HEIGHT);
+167					add(btnSteal);
+168	
+169					btnCancel
+170							.setRect(0, btnSteal.bottom() + GAP, WIDTH, BTN_HEIGHT);
+171				} else
+172					btnCancel.setRect(0, btnBuy.bottom() + GAP, WIDTH, BTN_HEIGHT);
+173	
+174				add(btnCancel);
+175	
+176				resize(WIDTH, (int) btnCancel.bottom());
+177	
+178			} else {
+179	
+180				resize(WIDTH, (int) pos);
+181	
+182			}
+183		}
+184	
+185		@Override
+186		public void hide() {
+187	
+188			super.hide();
+189	
+190			if (owner != null) {
+191				owner.hide();
+192				Shopkeeper.sell();
+193			}
+194		}
+195	
+196		private float createDescription(Item item, boolean forSale) {
+197	
+198			// Title
+199			IconTitle titlebar = new IconTitle();
+200			titlebar.icon(new ItemSprite(item));
+201			titlebar.label(forSale ? Utils.format(TXT_SALE, item.toString(),
+202					price(item)) : Utils.capitalize(item.toString()));
+203			titlebar.setRect(0, 0, WIDTH, 0);
+204			add(titlebar);
+205	
+206			// Upgraded / degraded
+207			if (item.levelKnown && item.level > 0) {
+208				titlebar.color(ItemSlot.UPGRADED);
+209			} else if (item.levelKnown && item.level < 0) {
+210				titlebar.color(ItemSlot.DEGRADED);
+211			}
+212	
+213			// Description
+214			RenderedTextMultiline info = PixelScene.renderMultiline(item.info(), 6);
+215			info.maxWidth(WIDTH);
+216			info.setPos(titlebar.left(), titlebar.bottom() + GAP);
+217			add(info);
+218	
+219			return info.bottom();
+220	
+221		}
+222	
+223		private void sell(Item item) {
+224	
+225			Hero hero = Dungeon.hero;
+226	
+227			if (item.isEquipped(hero)
+228					&& !((EquipableItem) item).doUnequip(hero, false)) {
+229				return;
+230			}
+231			item.detachAll(hero.belongings.backpack);
+232	
+233			int price = item.price();
+234	
+235			new Gold(price).doPickUp(hero);
+236			GLog.i(TXT_SOLD, item.name(), price);
+237		}
+238	
+239		private void sellOne(Item item) {
+240	
+241			if (item.quantity() <= 1) {
+242				sell(item);
+243			} else {
+244	
+245				Hero hero = Dungeon.hero;
+246	
+247				item = item.detach(hero.belongings.backpack);
+248				int price = item.price();
+249	
+250				new Gold(price).doPickUp(hero);
+251				GLog.i(TXT_SOLD, item.name(), price);
+252			}
+253		}
+254	
+255		private int price(Item item) {
+256			return Dungeon.shopCheaper ? 1 : item.price() * 5 * (Dungeon.depth / 5 + 1);
+257		}
+258	
+259		private void buy(Heap heap) {
+260	
+261			Hero hero = Dungeon.hero;
+262			Item item = heap.pickUp();
+263	
+264			int price = price(item);
+265			Dungeon.gold -= price;
+266	
+267			GLog.i(TXT_BOUGHT, item.name(), price);
+268	
+269			if (!item.doPickUp(hero)) {
+270				Dungeon.level.drop(item, heap.pos).sprite.drop();
+271			}
+272		}
+273	}
+274	
+**app/src/main/java/com/github/epd/sprout/windows/WndImp.java** — 80 lines, 11 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.Ghost;
+8	import com.github.epd.sprout.actors.mobs.npcs.Imp;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.quest.DwarfToken;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.PixelScene;
+13	import com.github.epd.sprout.sprites.ItemSprite;
+14	import com.github.epd.sprout.ui.NewRedButton;
+15	import com.github.epd.sprout.ui.RenderedTextMultiline;
+16	import com.github.epd.sprout.ui.Window;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.github.epd.sprout.utils.Utils;
+19	
+20	public class WndImp extends Window {
+21	
+22		private static final String TXT_MESSAGE = Messages.get(WndImp.class, "msg");
+23		private static final String TXT_REWARD = Messages.get(WndImp.class, "ok");
+24	
+25		private static final int WIDTH = 120;
+26		private static final int BTN_HEIGHT = 20;
+27		private static final int GAP = 2;
+28	
+29		public WndImp(final Imp imp, final DwarfToken tokens) {
+30	
+31			super();
+32	
+33			IconTitle titlebar = new IconTitle();
+34			titlebar.icon(new ItemSprite(tokens.image(), null));
+35			titlebar.label(Utils.capitalize(tokens.name()));
+36			titlebar.setRect(0, 0, WIDTH, 0);
+37			add(titlebar);
+38	
+39			RenderedTextMultiline message = PixelScene
+40					.renderMultiline(TXT_MESSAGE, 6);
+41			message.maxWidth(WIDTH);
+42			message.setPos(0, titlebar.bottom() + GAP);
+43			add(message);
+44	
+45			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+46				@Override
+47				protected void onClick() {
+48					takeReward(imp, tokens, Imp.Quest.reward);
+49				}
+50			};
+51			btnReward.setRect(0, message.top() + message.height() + GAP, WIDTH,
+52					BTN_HEIGHT);
+53			add(btnReward);
+54	
+55			resize(WIDTH, (int) btnReward.bottom());
+56		}
+57	
+58		private void takeReward(Imp imp, DwarfToken tokens, Item reward) {
+59	
+60			hide();
+61	
+62			tokens.detachAll(Dungeon.hero.belongings.backpack);
+63	
+64			reward.identify();
+65			if (reward.doPickUp(Dungeon.hero)) {
+66				GLog.i(Messages.get(Hero.class, "have"), reward.name());
+67			} else {
+68				Dungeon.level.drop(reward, imp.pos).sprite.drop();
+69			}
+70	
+71			if (Dungeon.questTweaks){
+72				GLog.h(Messages.get(Ghost.class, "challenge"));
+73			}
+74	
+75			imp.flee();
+76	
+77			Imp.Quest.complete();
+78		}
+79	}
+80	
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java** — 67 lines, 6 symbols · used by 25 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java, +17 more
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.effects.Speck;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.artifacts.Artifact;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.utils.GLog;
+12	import com.github.epd.sprout.windows.WndBag;
+13	
+14	public class ScrollOfUpgrade extends InventoryScroll {
+15	
+16		{
+17			initials = 11;
+18			name = Messages.get(this, "name");
+19			inventoryTitle = Messages.get(this, "inv_title");
+20			mode = WndBag.Mode.UPGRADEABLE;
+21			consumedValue = 15;
+22	
+23			bones = true;
+24		}
+25	
+26		@Override
+27		protected void onItemSelected(Item item) {
+28	
+29			ScrollOfRemoveCurse.uncurse(Dungeon.hero, item);
+30	
+31			if (item instanceof Artifact) {
+32				if (item.level < ((Artifact) item).levelCap || item.level >= 50) {
+33					GLog.w(Messages.get(this, "cannot"));
+34					new ScrollOfUpgrade().collect();
+35					return;
+36				}
+37			}
+38	
+39			if (Dungeon.upgradeTweaks) {
+40				item.upgrade(10);
+41			} else {
+42				item.upgrade();
+43			}
+44	
+45			upgrade(curUser);
+46	
+47			if (item instanceof Artifact && item.level > 50){
+48				item.level = 50;
+49			}
+50		}
+51	
+52		public static void upgrade(Hero hero) {
+53			hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+54		}
+55	
+56		@Override
+57		public String desc() {
+58			return Messages.get(this, "desc");
+59		}
+60	
+61	
+62		@Override
+63		public int price() {
+64			return 100 * quantity;
+65		}
+66	}
+67	
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfIdentify.java** — 42 lines, 5 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.effects.Identification;
+5	import com.github.epd.sprout.items.Item;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.utils.GLog;
+8	import com.github.epd.sprout.windows.WndBag;
+9	
+10	public class ScrollOfIdentify extends InventoryScroll {
+11	
+12		{
+13			name = Messages.get(this, "name");
+14			inventoryTitle = Messages.get(this, "inv_title");
+15			mode = WndBag.Mode.UNIDENTIFED;
+16			consumedValue = 10;
+17			initials = 0;
+18	
+19			bones = true;
+20		}
+21	
+22		@Override
+23		protected void onItemSelected(Item item) {
+24	
+25			curUser.sprite.parent.add(new Identification(curUser.sprite.center()
+26					.offset(0, -16)));
+27	
+28			item.identify();
+29			GLog.i(Messages.get(this, "it_is", item));
+30		}
+31	
+32		@Override
+33		public String desc() {
+34			return Messages.get(this, "desc");
+35		}
+36	
+37		@Override
+38		public int price() {
+39			return isKnown() ? 30 * quantity : super.price();
+40		}
+41	}
+42	
+**app/src/main/java/com/github/epd/sprout/actors/Actor.java** — 303 lines, 42 symbols · used by 216 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java, app/src/main/java/com/github/epd/sprout/effects/Pushing.java, app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, +208 more
+
+1	
+2	package com.github.epd.sprout.actors;
+3	
+4	import android.util.SparseArray;
+5	
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.Statistics;
+8	import com.github.epd.sprout.actors.blobs.Blob;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.actors.mobs.Mob;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.watabou.utils.Bundlable;
+14	import com.watabou.utils.Bundle;
+15	
+16	import java.util.HashSet;
+17	
+18	public abstract class Actor implements Bundlable {
+19	
+20		public static final float TICK = 1f;
+21	
+22		private float time;
+23	
+24		private int id = 0;
+25	
+26		protected int actPriority = Integer.MAX_VALUE;
+27	
+28		protected abstract boolean act();
+29	
+30		protected void spend(float time) {
+31			this.time += time;
+32		}
+33	
+34		protected void postpone(float time) {
+35			if (this.time < now + time) {
+36				this.time = now + time;
+37			}
+38		}
+39	
+40		protected float cooldown() {
+41			return time - now;
+42		}
+43	
+44		protected void diactivate() {
+45			time = Float.MAX_VALUE;
+46		}
+47	
+48		protected void onAdd() {
+49		}
+50	
+51		protected void onRemove() {
+52		}
+53	
+54		private static final String TIME = "time";
+55		private static final String ID = "id";
+56	
+57		@Override
+58		public void storeInBundle(Bundle bundle) {
+59			bundle.put(TIME, time);
+60			bundle.put(ID, id);
+61		}
+62	
+63		@Override
+64		public void restoreFromBundle(Bundle bundle) {
+65			time = bundle.getFloat(TIME);
+66			id = bundle.getInt(ID);
+67		}
+68	
+69		private static int nextID = 1;
+70	
+71		public int id() {
+72			if (id > 0) {
+73				return id;
+74			} else {
+75				return (id = nextID++);
+76			}
+77		}
+78	
+79		// **********************
+80		// *** Static members ***
+81	
+82		private static HashSet<Actor> all = new HashSet<>();
+83		private static HashSet<Char> chars = new HashSet<>();
+84		private static volatile Actor current;
+85	
+86		private static SparseArray<Actor> ids = new SparseArray<Actor>();
+87	
+88		private static float now = 0;
+89	
+90		public static synchronized void clear() {
+91	
+92			now = 0;
+93	
+94			all.clear();
+95			chars.clear();
+96	
+97			ids.clear();
+98		}
+99	
+100		public static synchronized void fixTime() {
+101	
+102			if (Dungeon.hero != null && all.contains(Dungeon.hero)) {
+103				Statistics.duration += now;
+104			}
+105	
+106			float min = Float.MAX_VALUE;
+107			for (Actor a : all) {
+108				if (a.time < min) {
+109					min = a.time;
+110				}
+111			}
+112			for (Actor a : all) {
+113				a.time -= min;
+114			}
+115			now = 0;
+116		}
+117	
+118		public static void init() {
+119	
+120			addDelayed(Dungeon.hero, -Float.MIN_VALUE);
+121	
+122			for (Mob mob : Dungeon.level.mobs) {
+123				add(mob);
+124			}
+125	
+126			for (Blob blob : Dungeon.level.blobs.values()) {
+127				add(blob);
+128			}
+129	
+130			current = null;
+131		}
+132	
+133		private static final String NEXTID = "nextid";
+134	
+135		public static void storeNextID(Bundle bundle) {
+136			bundle.put(NEXTID, nextID);
+137		}
+138	
+139		public static void restoreNextID(Bundle bundle) {
+140			nextID = bundle.getInt(NEXTID);
+141		}
+142	
+143		public static void resetNextID() {
+144			nextID = 1;
+145		}
+146	
+147		/* protected */
+148		public void next() {
+149			if (current == this) {
+150				current = null;
+151			}
+152		}
+153	
+154		public static boolean processing() {
+155			return current != null;
+156		}
+157	
+158		public static void process() {
+159	
+160			boolean doNext;
+161			boolean interrupted = false;
+162	
+163			do {
+164	
+165				current = null;
+166	
+167				if (!interrupted) {
+168					now = Float.MAX_VALUE;
+169					for (Actor actor : all) {
+170						//Order of actions when time is equal:
+171						//1. Hero
+172						//2. Other Chars
+173						//3. Other Actors (e.g. blobs)
+174						if (actor.time < now || (actor instanceof Hero && actor.time == now)
+175								|| (actor instanceof Char && actor.time == now && !(current instanceof Hero))) {
+176							now = actor.time;
+177							current = actor;
+178						}
+179					}
+180				}
+181	
+182				if (current != null) {
+183	
+184					Actor acting = current;
+185	
+186					if (acting instanceof Char && ((Char) acting).sprite != null) {
+187						// If it's character's turn to act, but its sprite
+188						// is moving, wait till the movement is over
+189						try {
+190							synchronized (((Char) acting).sprite) {
+191								if (((Char) acting).sprite.isMoving) {
+192									((Char) acting).sprite.wait();
+193								}
+194							}
+195						} catch (InterruptedException e) {
+196							interrupted = true;
+197						}
+198					}
+199	
+200					interrupted = interrupted || Thread.interrupted();
+201	
+202					if (interrupted) {
+203						doNext = false;
+204						current = null;
+205					} else {
+206						doNext = acting.act();
+207						if (doNext && !Dungeon.hero.isAlive()) {
+208							doNext = false;
+209							current = null;
+210						}
+211					}
+212				} else {
+213					doNext = false;
+214				}
+215	
+216				if (!doNext) {
+217					synchronized (Thread.currentThread()) {
+218	
+219						interrupted = interrupted || Thread.interrupted();
+220	
+221						if (interrupted) {
+222							current = null;
+223							interrupted = false;
+224						}
+225	
+226						synchronized (GameScene.class) {
+227							//signals to the gamescene that actor processing is finished for now
+228							GameScene.class.notify();
+229						}
+230	
+231						try {
+232							Thread.currentThread().wait();
+233						} catch (InterruptedException e) {
+234							interrupted = true;
+235						}
+236					}
+237				}
+238	
+239			} while (true);
+240		}
+241	
+242		public static void add(Actor actor) {
+243			add(actor, now);
+244		}
+245	
+246		public static void addDelayed(Actor actor, float delay) {
+247			add(actor, now + delay);
+248		}
+249	
+250		private static synchronized void add(Actor actor, float time) {
+251	
+252			if (all.contains(actor)) {
+253				return;
+254			}
+255	
+256			ids.put(actor.id(), actor);
+257	
+258			all.add(actor);
+259			actor.time += time;
+260			actor.onAdd();
+261	
+262			if (actor instanceof Char) {
+263				Char ch = (Char) actor;
+264				chars.add( ch );
+265				for (Buff buff : ch.buffs()) {
+266					all.add(buff);
+267					buff.onAdd();
+268				}
+269			}
+270		}
+271	
+272		public static synchronized void remove(Actor actor) {
+273	
+274			if (actor != null) {
+275				all.remove(actor);
+276				chars.remove( actor );
+277				actor.onRemove();
+278	
+279				if (actor.id > 0) {
+280					ids.remove(actor.id);
+281				}
+282			}
+283		}
+284	
+285		public static Char findChar( int pos ) {
+286			for (Char ch : chars){
+287				if (ch.pos == pos)
+288					return ch;
+289			}
+290			return null;
+291		}
+292	
+293		public static synchronized Actor findById(int id) {
+294			return ids.get(id);
+295		}
+296	
+297		public static synchronized HashSet<Actor> all() {
+298			return new HashSet<Actor>(all);
+299		}
+300	
+301		public static HashSet<Char> chars() { return chars; }
+302	}
+303	
+**app/src/main/java/com/github/epd/sprout/Bones.java** — 192 lines, 10 symbols · used by 14 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java, +6 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import android.content.Context;
+5	
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.items.Generator;
+8	import com.github.epd.sprout.items.Gold;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.artifacts.Artifact;
+11	import com.github.epd.sprout.items.weapon.missiles.MissileWeapon;
+12	import com.watabou.gltextures.TextureCache;
+13	import com.watabou.noosa.Game;
+14	import com.watabou.utils.Bundle;
+15	import com.watabou.utils.Random;
+16	
+17	import java.io.File;
+18	import java.io.IOException;
+19	import java.io.InputStream;
+20	import java.io.OutputStream;
+21	import java.util.ArrayList;
+22	import java.util.Iterator;
+23	
+24	public class Bones {
+25	
+26		private static final String BONES_FILE = "bones.dat";
+27	
+28		private static final String LEVEL = "level";
+29		private static final String ITEM = "item";
+30	
+31		private static int depth = -1;
+32		private static Item item;
+33	
+34		public static void leave() {
+35	
+36			depth = Dungeon.depth;
+37	
+38			// heroes which have won the game, who die far above their farthest
+39			// depth, or who are challenged drop no bones.
+40			if (Statistics.amuletObtained || (Statistics.deepestFloor - 5) >= depth
+41					|| Dungeon.challenges > 0) {
+42				depth = -1;
+43				return;
+44			}
+45	
+46			item = pickItem(Dungeon.hero);
+47	
+48			Bundle bundle = new Bundle();
+49			bundle.put(LEVEL, depth);
+50			bundle.put(ITEM, item);
+51	
+52			try {
+53				OutputStream output = Game.instance.openFileOutput(BONES_FILE,
+54						Context.MODE_PRIVATE);
+55				Bundle.write(bundle, output);
+56				File file = new File(TextureCache.context.getExternalFilesDir(null), BONES_FILE);
+57				Bundle.writeext(bundle, file);
+58				output.close();
+59			} catch (IOException e) {
+60	
+61			}
+62		}
+63	
+64		private static Item pickItem(Hero hero) {
+65			Item item = null;
+66			if (Random.Int(2) == 0) {
+67				switch (Random.Int(7)) {
+68					case 0:
+69						item = hero.belongings.weapon;
+70						break;
+71					case 1:
+72						item = hero.belongings.armor;
+73						break;
+74					case 2:
+75						item = hero.belongings.misc1;
+76						break;
+77					case 3:
+78						item = hero.belongings.misc2;
+79						break;
+80					case 4:
+81						item = hero.belongings.misc3;
+82						break;
+83					case 5:
+84						item = hero.belongings.misc4;
+85						break;
+86					case 6:
+87						item = Dungeon.quickslot.randomNonePlaceholder();
+88						break;
+89				}
+90				if (item != null && !item.bones)
+91					return pickItem(hero);
+92			} else {
+93	
+94				Iterator<Item> iterator = hero.belongings.backpack.iterator();
+95				Item curItem;
+96				ArrayList<Item> items = new ArrayList<Item>();
+97				while (iterator.hasNext()) {
+98					curItem = iterator.next();
+99					if (curItem.bones)
+100						items.add(curItem);
+101				}
+102	
+103				if (Random.Int(3) < items.size()) {
+104					item = Random.element(items);
+105					if (item.stackable) {
+106						if (item instanceof MissileWeapon) {
+107							item.quantity(Random.NormalIntRange(1, item.quantity()));
+108						} else {
+109							item.quantity(Random.NormalIntRange(1,
+110									(item.quantity() + 1) / 2));
+111						}
+112					}
+113				}
+114			}
+115			if (item == null) {
+116				if (Dungeon.gold > 50) {
+117					item = new Gold(Random.NormalIntRange(50, Dungeon.gold));
+118				} else {
+119					item = new Gold(50);
+120				}
+121			}
+122			return item;
+123		}
+124	
+125		public static Item get() {
+126			if (depth == -1) {
+127	
+128				try {
+129					InputStream input = Game.instance.openFileInput(BONES_FILE);
+130					Bundle bundle = Bundle.read(input);
+131					input.close();
+132	
+133					depth = bundle.getInt(LEVEL);
+134					item = (Item) bundle.get(ITEM);
+135	
+136					return get();
+137	
+138				} catch (Exception e) {
+139					return null;
+140				}
+141	
+142			} else {
+143				// heroes who are challenged cannot find bones
+144				if (depth == Dungeon.depth && Dungeon.challenges == 0) {
+145					Game.instance.deleteFile(BONES_FILE);
+146					depth = 0;
+147	
+148					if (item instanceof Artifact) {
+149						if (Generator.removeArtifact((Artifact) item)) {
+150							try {
+151								Artifact artifact = (Artifact) item.getClass()
+152										.newInstance();
+153								artifact.cursed = true;
+154								artifact.cursedKnown = true;
+155								// caps displayed artifact level
+156								artifact.transferUpgrade(Math.min(
+157										item.visiblyUpgraded(),
+158										1 + ((Dungeon.depth * 3) / 10)));
+159	
+160								return item;
+161							} catch (Exception e) {
+162								return new Gold(item.price());
+163							}
+164						} else {
+165							return new Gold(item.price());
+166						}
+167					}
+168	
+169					if (item.isUpgradable()) {
+170						item.cursed = true;
+171						item.cursedKnown = true;
+172						if (item.isUpgradable()) {
+173							// gain 1 level every 3.333 floors down plus one
+174							// additional level.
+175							int lvl = 1 + ((Dungeon.depth * 3) / 10);
+176							if (lvl < item.level) {
+177								item.degrade(item.level - lvl);
+178							}
+179							item.levelKnown = false;
+180						}
+181					}
+182	
+183					item.syncVisuals();
+184	
+185					return item;
+186				} else {
+187					return null;
+188				}
+189			}
+190		}
+191	}
+192	
+**app/src/main/java/com/github/epd/sprout/Badges.java** — 196 lines, 35 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java, app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/StartScene.java, +4 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import android.content.Context;
+5	
+6	import com.watabou.gltextures.TextureCache;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.utils.Bundle;
+9	import com.watabou.utils.Callback;
+10	
+11	import java.io.File;
+12	import java.io.IOException;
+13	import java.io.InputStream;
+14	import java.io.OutputStream;
+15	import java.util.HashSet;
+16	
+17	public class Badges {
+18	
+19		public enum Badge {
+20			MASTERY_WARRIOR, MASTERY_MAGE, MASTERY_ROGUE, MASTERY_HUNTRESS, SUPPORTER, SUPPORTER2, OTILUKE;
+21	
+22			public boolean meta;
+23	
+24			public String description;
+25			public int image;
+26	
+27			Badge(String description, int image) {
+28				this(description, image, false);
+29			}
+30	
+31			Badge(String description, int image, boolean meta) {
+32				this.description = description;
+33				this.image = image;
+34				this.meta = meta;
+35			}
+36	
+37			Badge() {
+38				this("", -1);
+39			}
+40		}
+41	
+42		private static HashSet<Badge> global;
+43		private static HashSet<Badge> local = new HashSet<>();
+44	
+45		private static boolean saveNeeded = false;
+46	
+47		public static Callback loadingListener = null;
+48	
+49		public static void reset() {
+50			local.clear();
+51			loadGlobal();
+52		}
+53	
+54		private static final String BADGES_FILE = "badges.dat";
+55		private static final String BADGES = "badges";
+56	
+57		private static HashSet<Badge> restore(Bundle bundle) {
+58			HashSet<Badge> badges = new HashSet<>();
+59	
+60			String[] names = bundle.getStringArray(BADGES);
+61			for (int i = 0; i < names.length; i++) {
+62				try {
+63					badges.add(Badge.valueOf(names[i]));
+64				} catch (Exception e) {
+65				}
+66			}
+67	
+68			return badges;
+69		}
+70	
+71		private static void store(Bundle bundle, HashSet<Badge> badges) {
+72			int count = 0;
+73			String names[] = new String[badges.size()];
+74	
+75			for (Badge badge : badges) {
+76				names[count++] = badge.toString();
+77			}
+78			bundle.put(BADGES, names);
+79		}
+80	
+81		public static void loadLocal(Bundle bundle) {
+82			local = restore(bundle);
+83		}
+84	
+85		public static void saveLocal(Bundle bundle) {
+86			store(bundle, local);
+87		}
+88	
+89		public static void loadGlobal() {
+90			if (global == null) {
+91				try {
+92					InputStream input = Game.instance.openFileInput(BADGES_FILE);
+93					Bundle bundle = Bundle.read(input);
+94					input.close();
+95	
+96					global = restore(bundle);
+97	
+98				} catch (Exception e) {
+99					global = new HashSet<>();
+100				}
+101			}
+102		}
+103	
+104		public static void saveGlobal() {
+105			if (saveNeeded) {
+106	
+107				Bundle bundle = new Bundle();
+108				store(bundle, global);
+109	
+110				try {
+111					OutputStream output = Game.instance.openFileOutput(BADGES_FILE,
+112							Context.MODE_PRIVATE);
+113					Bundle.write(bundle, output);
+114					File file = new File(TextureCache.context.getExternalFilesDir(null), BADGES_FILE);
+115					Bundle.writeext(bundle, file);
+116					output.close();
+117					saveNeeded = false;
+118				} catch (IOException e) {
+119	
+120				}
+121			}
+122		}
+123	
+124		public static void validateOtilukeRescued() {
+125			if (!local.contains(Badge.OTILUKE)) {
+126				Badge badge = Badge.OTILUKE;
+127				local.add(badge);
+128				displayBadge(badge);
+129			}
+130		}
+131	
+132		public static boolean checkOtilukeRescued() {
+133			return local.contains(Badge.OTILUKE);
+134		}
+135	
+136	
+137		public static void validateMastery() {
+138	
+139			Badge badge = null;
+140			switch (Dungeon.hero.heroClass) {
+141				case WARRIOR:
+142					badge = Badge.MASTERY_WARRIOR;
+143					break;
+144				case MAGE:
+145					badge = Badge.MASTERY_MAGE;
+146					break;
+147				case ROGUE:
+148					badge = Badge.MASTERY_ROGUE;
+149					break;
+150				case HUNTRESS:
+151					badge = Badge.MASTERY_HUNTRESS;
+152					break;
+153			}
+154	
+155			if (!global.contains(badge)) {
+156				global.add(badge);
+157				saveNeeded = true;
+158			}
+159		}
+160	
+161		/*public static void validateSupporter() {
+162			loadGlobal();
+163			global.add(Badge.SUPPORTER);
+164			saveNeeded = true;
+165		}
+166	
+167		public static void validateSupporter2() {
+168			loadGlobal();
+169			global.add(Badge.SUPPORTER2);
+170			saveNeeded = true;
+171		}
+172	*/
+173		private static void displayBadge(Badge badge) {
+174	
+175			if (badge == null) {
+176				return;
+177			}
+178	
+179			if (global.contains(badge)) {
+180			} else {
+181				global.add(badge);
+182				saveNeeded = true;
+183			}
+184		}
+185	
+186		public static boolean isUnlocked(Badge badge) {
+187			return global.contains(badge);
+188		}
+189	
+190		public static void disown(Badge badge) {
+191			loadGlobal();
+192			global.remove(badge);
+193			saveNeeded = true;
+194		}
+195	}
+196	
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java** — 102 lines, 8 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicalInfusion.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java, +1 more
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Invisibility;
+7	import com.github.epd.sprout.actors.buffs.Weakness;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.effects.Flare;
+10	import com.github.epd.sprout.effects.particles.ShadowParticle;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.bags.Bag;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.utils.GLog;
+15	import com.watabou.noosa.audio.Sample;
+16	
+17	public class ScrollOfRemoveCurse extends Scroll {
+18	
+19		private static final String TXT_PROCCED = Messages.get(ScrollOfRemoveCurse.class, "cleansed");
+20		private static final String TXT_NOT_PROCCED = Messages.get(ScrollOfRemoveCurse.class, "not_cleansed");
+21	
+22		{
+23			initials = 8;
+24			name = Messages.get(this, "name");
+25			consumedValue = 15;
+26		}
+27	
+28		@Override
+29		protected void doRead() {
+30	
+31			new Flare(6, 32).show(curUser.sprite, 2f);
+32			Sample.INSTANCE.play(Assets.SND_READ);
+33			Invisibility.dispel();
+34	
+35			boolean procced = uncurse(curUser,
+36					curUser.belongings.backpack.items.toArray(new Item[0]));
+37			procced = uncurse(curUser, curUser.belongings.weapon,
+38					curUser.belongings.armor, curUser.belongings.misc1,
+39					curUser.belongings.misc2, curUser.belongings.misc3,
+40					curUser.belongings.misc4)
+41					|| procced;
+42	
+43			Buff.detach(curUser, Weakness.class);
+44	
+45			if (procced) {
+46				GLog.p(TXT_PROCCED);
+47			} else {
+48				GLog.i(TXT_NOT_PROCCED);
+49			}
+50	
+51			setKnown();
+52	
+53			curUser.spendAndNext(TIME_TO_READ);
+54		}
+55	
+56		@Override
+57		public String desc() {
+58			return Messages.get(this, "desc");
+59		}
+60	
+61		public static boolean uncurse(Hero hero, Item... items) {
+62	
+63			boolean procced = false;
+64			for (int i = 0; i < items.length; i++) {
+65				Item item = items[i];
+66				if (item != null && item.cursed) {
+67					item.uncurse();
+68					if (item.level < 0) {
+69						item.upgrade((-item.level) * 2);
+70					} //upgrade to reverse of negatives
+71					if (!item.cursed) {
+72						procced = true;
+73					}
+74				}
+75				if (item instanceof Bag) {
+76					for (Item bagItem : ((Bag) item).items) {
+77						if (bagItem != null && bagItem.cursed) {
+78							bagItem.uncurse();
+79							if (bagItem.level < 0) {
+80								bagItem.upgrade((-bagItem.level) * 2);
+81							}
+82							if (!bagItem.cursed) {
+83								procced = true;
+84							}
+85						}
+86					}
+87				}
+88			}
+89	
+90			if (procced) {
+91				hero.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+92			}
+93	
+94			return procced;
+95		}
+96	
+97		@Override
+98		public int price() {
+99			return isKnown() ? 30 * quantity : super.price();
+100		}
+101	}
+102	
+**app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java** — 361 lines, 23 symbols · used by 36 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/GamesInProgress.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/Dewdrop.java, +28 more
+
+1	
+2	package com.github.epd.sprout.actors.hero;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Badges;
+6	import com.github.epd.sprout.Challenges;
+7	import com.github.epd.sprout.Dungeon;
+8	import com.github.epd.sprout.ShatteredPixelDungeon;
+9	import com.github.epd.sprout.items.artifacts.TalismanOfForesight;
+10	import com.github.epd.sprout.items.teleporter.BookOfTranscendence;
+11	import com.github.epd.sprout.items.bombs.Bomb;
+12	import com.github.epd.sprout.items.DewVial;
+13	import com.github.epd.sprout.items.consumables.TomeOfMastery;
+14	import com.github.epd.sprout.items.armor.ClothArmor;
+15	import com.github.epd.sprout.items.artifacts.CloakOfShadows;
+16	import com.github.epd.sprout.items.bags.AnkhChain;
+17	import com.github.epd.sprout.items.bags.KeyRing;
+18	import com.github.epd.sprout.items.bags.PotionBandolier;
+19	import com.github.epd.sprout.items.bags.ScrollHolder;
+20	import com.github.epd.sprout.items.bags.SeedPouch;
+21	import com.github.epd.sprout.items.bags.WandHolster;
+22	import com.github.epd.sprout.items.food.Food;
+23	import com.github.epd.sprout.items.potions.PotionOfMindVision;
+24	import com.github.epd.sprout.items.potions.PotionOfStrength;
+25	import com.github.epd.sprout.items.scrolls.Scroll;
+26	import com.github.epd.sprout.items.scrolls.ScrollOfIdentify;
+27	import com.github.epd.sprout.items.scrolls.ScrollOfMagicMapping;
+28	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+29	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+30	import com.github.epd.sprout.items.scrolls.ScrollOfRemoveCurse;
+31	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+32	import com.github.epd.sprout.items.teleporter.AncientCoin;
+33	import com.github.epd.sprout.items.teleporter.Bone;
+34	import com.github.epd.sprout.items.teleporter.BookOfDead;
+35	import com.github.epd.sprout.items.teleporter.BookOfLife;
+36	import com.github.epd.sprout.items.teleporter.CavesKey;
+37	import com.github.epd.sprout.items.teleporter.CityKey;
+38	import com.github.epd.sprout.items.teleporter.ConchShell;
+39	import com.github.epd.sprout.items.teleporter.HallsKey;
+40	import com.github.epd.sprout.items.teleporter.OtilukesJournal;
+41	import com.github.epd.sprout.items.teleporter.Palantir;
+42	import com.github.epd.sprout.items.teleporter.PrisonKey;
+43	import com.github.epd.sprout.items.teleporter.SanChikarah;
+44	import com.github.epd.sprout.items.teleporter.SewersKey;
+45	import com.github.epd.sprout.items.teleporter.TenguKey;
+46	import com.github.epd.sprout.items.teleporter.Town;
+47	import com.github.epd.sprout.items.wands.WandOfMagicMissile;
+48	import com.github.epd.sprout.items.weapon.melee.Dagger;
+49	import com.github.epd.sprout.items.weapon.melee.Glaive;
+50	import com.github.epd.sprout.items.weapon.melee.Knuckles;
+51	import com.github.epd.sprout.items.weapon.melee.ShortSword;
+52	import com.github.epd.sprout.items.weapon.missiles.Boomerang;
+53	import com.github.epd.sprout.items.weapon.missiles.Dart;
+54	import com.github.epd.sprout.messages.Messages;
+55	import com.github.epd.sprout.utils.GLog;
+56	import com.watabou.utils.Bundle;
+57	
+58	public enum HeroClass {
+59	
+60		WARRIOR("warrior"), MAGE("mage"), ROGUE("rogue"), HUNTRESS("huntress");
+61	
+62		private String title;
+63	
+64		HeroClass(String title) {
+65			this.title = title;
+66		}
+67	
+68		private static void initDebug() {
+69			// TODO: 在发布更新之前应保持此项方法为空
+70		}
+71	
+72		public void initHero(Hero hero) {
+73	
+74			hero.heroClass = this;
+75	
+76			initCommon(hero);
+77	
+78			switch (this) {
+79				case WARRIOR:
+80					initWarrior(hero);
+81					break;
+82	
+83				case MAGE:
+84					initMage(hero);
+85					break;
+86	
+87				case ROGUE:
+88					initRogue(hero);
+89					break;
+90	
+91				case HUNTRESS:
+92					initHuntress(hero);
+93					break;
+94			}
+95	
+96			if (Badges.isUnlocked(masteryBadge())) {
+97				new TomeOfMastery().collect();
+98			}
+99	
+100			hero.updateAwareness();
+101		}
+102	
+103		private static void initCommon(Hero hero) {
+104			(hero.belongings.armor = new ClothArmor()).identify();
+105			new Food().identify().collect();
+106			new SeedPouch().identify().collect();
+107			new ScrollHolder().identify().collect();
+108			new PotionBandolier().identify().collect();
+109			new DewVial().identify().collect();
+110			new WandHolster().identify().collect();
+111			new AnkhChain().identify().collect();
+112			new OtilukesJournal().identify().collect();
+113	
+114			initDebug();
+115		}
+116	
+117		public Badges.Badge masteryBadge() {
+118			switch (this) {
+119				case WARRIOR:
+120					return Badges.Badge.MASTERY_WARRIOR;
+121				case MAGE:
+122					return Badges.Badge.MASTERY_MAGE;
+123				case ROGUE:
+124					return Badges.Badge.MASTERY_ROGUE;
+125				case HUNTRESS:
+126					return Badges.Badge.MASTERY_HUNTRESS;
+127			}
+128			return null;
+129		}
+130	
+131		private static void initWarrior(Hero hero) {
+132			if (Dungeon.moreHeroSTR) {
+133				hero.STR = hero.STR + 10;
+134			} else {
+135				hero.STR = hero.STR + 1;
+136			}
+137			if (Dungeon.moreHeroHP) {
+138				hero.HT = hero.HT + 200;
+139				hero.HP = hero.HT;
+140			}
+141			if (Dungeon.moreHeroATK) {
+142				hero.attackSkill = hero.attackSkill + 100;
+143			}
+144			if (Dungeon.moreHeroDEF) {
+145				hero.defenseSkill = hero.defenseSkill + 100;
+146			}
+147	
+148	
+149			(hero.belongings.weapon = new ShortSword()).identify();
+150			Dart darts = new Dart(8);
+151			darts.identify().collect();
+152	
+153			Dungeon.quickslot.setSlot(0, darts);
+154	
+155			KeyRing keyring = new KeyRing();
+156			keyring.collect();
+157	
+158			new PotionOfStrength().setKnown();
+159	
+160			//playtest(hero);
+161		}
+162	
+163		private static void initMage(Hero hero) {
+164	
+165			if (Dungeon.moreHeroSTR) {
+166				hero.STR = hero.STR + 10;
+167			}
+168			if (Dungeon.moreHeroHP) {
+169				hero.HT = hero.HT + 100;
+170				hero.HP = hero.HT;
+171			}
+172			if (Dungeon.moreHeroATK) {
+173				hero.attackSkill = hero.attackSkill + 100;
+174			}
+175			if (Dungeon.moreHeroDEF) {
+176				hero.defenseSkill = hero.defenseSkill + 100;
+177			}
+178	
+179			(hero.belongings.weapon = new Knuckles()).identify();
+180	
+181			WandOfMagicMissile wand = new WandOfMagicMissile();
+182			wand.identify().collect();
+183	
+184			KeyRing keyring = new KeyRing();
+185			keyring.collect();
+186	
+187			Dungeon.quickslot.setSlot(0, wand);
+188	
+189			new ScrollOfIdentify().setKnown();
+190	
+191			//playtest(hero);
+192		}
+193	
+194		private static void initRogue(Hero hero) {
+195	
+196			if (Dungeon.moreHeroSTR) {
+197				hero.STR = hero.STR + 10;
+198			}
+199			if (Dungeon.moreHeroHP) {
+200				hero.HT = hero.HT + 100;
+201				hero.HP = hero.HT;
+202			}
+203			if (Dungeon.moreHeroATK) {
+204				hero.attackSkill = hero.attackSkill + 100;
+205			}
+206			if (Dungeon.moreHeroDEF) {
+207				hero.defenseSkill = hero.defenseSkill + 100;
+208			}
+209	
+210			(hero.belongings.weapon = new Dagger()).identify();
+211	
+212			CloakOfShadows cloak = new CloakOfShadows();
+213			(hero.belongings.misc1 = cloak).identify();
+214			hero.belongings.misc1.activate(hero);
+215	
+216			Dart darts = new Dart(10);
+217			darts.identify().collect();
+218	
+219			KeyRing keyring = new KeyRing();
+220			keyring.collect();
+221	
+222			Dungeon.quickslot.setSlot(0, cloak);
+223			if (ShatteredPixelDungeon.quickSlots() > 1)
+224				Dungeon.quickslot.setSlot(1, darts);
+225	
+226			Bomb bomb = new Bomb();
+227			bomb.collect();
+228			new ScrollOfMagicMapping().setKnown();
+229		}
+230	
+231		private static void initHuntress(Hero hero) {
+232	
+233			if (Dungeon.moreHeroSTR) {
+234				hero.STR = hero.STR + 10;
+235			}
+236			if (Dungeon.moreHeroHP) {
+237				hero.HT = hero.HT + 100;
+238				hero.HP = hero.HT;
+239			}
+240			if (Dungeon.moreHeroATK) {
+241				hero.attackSkill = hero.attackSkill + 100;
+242			}
+243			if (Dungeon.moreHeroDEF) {
+244				hero.defenseSkill = hero.defenseSkill + 100;
+245			}
+246	
+247	
+248			(hero.belongings.weapon = new Dagger()).identify();
+249			Boomerang boomerang = new Boomerang();
+250			boomerang.identify().collect();
+251	
+252			KeyRing keyring = new KeyRing();
+253			keyring.collect();
+254	
+255			Dungeon.quickslot.setSlot(0, boomerang);
+256	
+257			new PotionOfMindVision().setKnown();
+258		}
+259	
+260		public void playtest(Hero hero) {
+261			if (!Dungeon.playtest) {
+262				//Playtest
+263				//TomeOfMastery tome = new TomeOfMastery(); tome.collect();
+264				hero.HT = hero.HP = 999;
+265				hero.STR = hero.STR + 20;
+266				Dungeon.playtest = true;
+267				GLog.i("Playtest Activated");
+268	
+269				for (int i = 0; i < 199; i++) {
+270					Scroll scroll = new ScrollOfMagicalInfusion();
+271					scroll.identify().collect();
+272					Scroll scroll2 = new ScrollOfUpgrade();
+273					scroll2.identify().collect();
+274	
+275					Scroll scroll3 = new ScrollOfIdentify();
+276					scroll3.identify().collect();
+277					Scroll scroll4 = new ScrollOfRemoveCurse();
+278					scroll4.identify().collect();
+279					Scroll scroll5 = new ScrollOfPsionicBlast();
+280					scroll5.identify().collect();
+281	
+282					hero.earnExp(hero.maxExp() - hero.exp);
+283				}
+284			}
+285		}
+286	
+287		public String title() {
+288			return Messages.get(HeroClass.class, title);
+289		}
+290	
+291		public String spritesheet() {
+292	
+293			switch (this) {
+294				case WARRIOR:
+295					return Assets.WARRIOR;
+296				case MAGE:
+297					return Assets.MAGE;
+298				case ROGUE:
+299					return Assets.ROGUE;
+300				case HUNTRESS:
+301					return Assets.HUNTRESS;
+302			}
+303	
+304			return null;
+305		}
+306	
+307		public String[] perks() {
+308	
+309			switch (this) {
+310				case WARRIOR:
+311					return new String[]{
+312							Messages.get(HeroClass.class, "warrior_perk1"),
+313							Messages.get(HeroClass.class, "warrior_perk2"),
+314							Messages.get(HeroClass.class, "warrior_perk3"),
+315							Messages.get(HeroClass.class, "warrior_perk4"),
+316							Messages.get(HeroClass.class, "warrior_perk5"),
+317					};
+318				case MAGE:
+319					return new String[]{
+320							Messages.get(HeroClass.class, "mage_perk1"),
+321							Messages.get(HeroClass.class, "mage_perk2"),
+322							Messages.get(HeroClass.class, "mage_perk3"),
+323							Messages.get(HeroClass.class, "mage_perk4"),
+324							Messages.get(HeroClass.class, "mage_perk5"),
+325							Messages.get(HeroClass.class, "mage_perk6"),
+326					};
+327				case ROGUE:
+328					return new String[]{
+329							Messages.get(HeroClass.class, "rogue_perk1"),
+330							Messages.get(HeroClass.class, "rogue_perk2"),
+331							Messages.get(HeroClass.class, "rogue_perk3"),
+332							Messages.get(HeroClass.class, "rogue_perk4"),
+333							Messages.get(HeroClass.class, "rogue_perk5"),
+334							Messages.get(HeroClass.class, "rogue_perk6"),
+335					};
+336				case HUNTRESS:
+337					return new String[]{
+338							Messages.get(HeroClass.class, "huntress_perk2"),
+339							Messages.get(HeroClass.class, "huntress_perk3"),
+340							Messages.get(HeroClass.class, "huntress_perk4"),
+341							Messages.get(HeroClass.class, "huntress_perk5"),
+342							Messages.get(HeroClass.class, "huntress_perk6"),
+343							Messages.get(HeroClass.class, "huntress_perk7"),
+344					};
+345			}
+346	
+347			return null;
+348		}
+349	
+350		private static final String CLASS = "class";
+351	
+352		public void storeInBundle(Bundle bundle) {
+353			bundle.put(CLASS, toString());
+354		}
+355	
+356		public static HeroClass restoreInBundle(Bundle bundle) {
+357			String value = bundle.getString(CLASS);
+358			return value.length() > 0 ? valueOf(value) : ROGUE;
+359		}
+360	}
+361	
+**app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java** — 99 lines, 16 symbols · used by 19 files: app/src/main/java/com/github/epd/sprout/items/wands/Wand.java, app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java, app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java, +11 more
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.utils.GLog;
+8	import com.watabou.utils.Random;
+9	
+10	import java.util.ArrayList;
+11	
+12	public class KindOfWeapon extends EquipableItem {
+13	
+14		private static final String TXT_EQUIP_CURSED = Messages.get(KindOfWeapon.class, "cursed");
+15	
+16		protected static final float TIME_TO_EQUIP = 1f;
+17	
+18		public int MIN = 0;
+19		public int MAX = 1;
+20	
+21		@Override
+22		public ArrayList<String> actions(Hero hero) {
+23			ArrayList<String> actions = super.actions(hero);
+24			actions.add(isEquipped(hero) ? AC_UNEQUIP : AC_EQUIP);
+25			return actions;
+26		}
+27	
+28		@Override
+29		public boolean isEquipped(Hero hero) {
+30			return hero.belongings.weapon == this;
+31		}
+32	
+33		@Override
+34		public boolean doEquip(Hero hero) {
+35	
+36			detachAll(hero.belongings.backpack);
+37	
+38			if (hero.belongings.weapon == null
+39					|| hero.belongings.weapon.doUnequip(hero, true)) {
+40	
+41				hero.belongings.weapon = this;
+42				activate(hero);
+43	
+44				updateQuickslot();
+45	
+46				cursedKnown = true;
+47				if (cursed) {
+48					equipCursed(hero);
+49					GLog.n(TXT_EQUIP_CURSED);
+50				}
+51	
+52				hero.spendAndNext(TIME_TO_EQUIP);
+53				return true;
+54	
+55			} else {
+56	
+57				collect(hero.belongings.backpack);
+58				return false;
+59			}
+60		}
+61	
+62		@Override
+63		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+64			if (super.doUnequip(hero, collect, single)) {
+65	
+66				hero.belongings.weapon = null;
+67				return true;
+68	
+69			} else {
+70	
+71				return false;
+72	
+73			}
+74		}
+75	
+76		public void activate(Hero hero) {
+77		}
+78	
+79		public int damageRoll(Hero owner) {
+80			return Random.NormalIntRange(MIN, MAX);
+81		}
+82	
+83		public float acuracyFactor(Hero hero) {
+84			return 1f;
+85		}
+86	
+87		public float speedFactor(Hero hero) {
+88			return 1f;
+89		}
+90	
+91		public int reachFactor(Hero hero) {
+92			return 1;
+93		}
+94	
+95		public void proc(Char attacker, Char defender, int damage) {
+96		}
+97	
+98	}
+99	

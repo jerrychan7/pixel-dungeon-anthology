@@ -1,0 +1,44 @@
+
+## 同一个物品格在背包、地面和快捷栏里有什么不同
+
+### 基类怎样更新三个角
+
+- 无参只走按钮初始化，有参随后动态调用 `item`，因此无参不是传 `null`。先建热区、物品精灵和三个角的位图文字。传 `null` 时停用并隐藏这四个对象，不清文本，不管额外角标；非空先激活并显示它们，按图片和发光设置精灵，无发光时重置颜色。@ItemSlot#L18-L32,ItemSlot:86-87,ItemSlot:90-92,createChildren,item:148-161 @ItemSprite#view:135-136,view:139-144
+- 左上先取 `status()`，普通物品数量为一返回 `null`，否则显示数量；遗物近战武器和 `JupitersWraith` 覆盖成充能百分比，两个分支都不清右上。其余物品中，非骷髅钥匙的钥匙在右上加特殊字形与深度，其他清右上。`relic` 是另声明的静态引用，并非这里读取的实例；警告色也不在此分支使用。@Item#status @ItemSlot#TXT_CHARGE,TXT_KEY_DEPTH,relic,WARNING,item:161-179
+- 右下取 `visiblyUpgraded`，基类只在已知时给真实等级；零清文字，非零按正负着升级或降级色，已知带符号、未知用空串而不是减号。露珠瓶的左上来自当前水量，右下在容量小于 5000 时再覆盖成容量而不重设颜色，解除容量限制时不覆盖。物品、信息和交易窗口也取这对等级色给标题。@Item#visiblyUpgraded @ItemSlot#TXT_LEVEL,TXT_CURSED,UPGRADED,DEGRADED,item:181-198 @DewVial#status,MAX_VOLUME @WndItem#L38-L43 @WndInfoItem#L27-L32,L47-L52 @WndTradeItem#L206-L211
+- 布局先调按钮热区，图居中，左上重测，原宽超过格宽时才用对齐后的缩小比例，否则恢复原比例。另两角按各自宽高贴右边，附图再左移一单位。`enable` 同时设活动和精灵、三段文字及存在的附图的不透明度，不决定可见性；`showParams` 按三个布尔值增删文字成员，不销毁，也不阻止以后更新它们的值。@ItemSlot#layout,ENABLED,DISABLED,enable,showParams @BitmapText#text:193-195,measure:155-161 @Group#add,remove
+
+### 按调用者区分输入和点击结果
+
+- 地面标签只留左上角。英雄就绪才查脚下物堆：普通箱和拟态怪共用箱子对象，锁箱、水晶箱各自独立，硬墓与普通墓是两个对象却同图，骨架用骨头图，遗骸另取图，其他走堆顶。这些虚拟物品只覆盖 `image`。对象身份或数量变化才刷新并闪光；无堆清上次对象并隐藏，未就绪可留画面但格子禁用。点击把当前格交英雄处理，成功才 `next`。@ItemSlot#CHEST,LOCKED_CHEST,CRYSTAL_CHEST,TOMB,GRAVE,SKELETON,REMAINS @LootIndicator#createChildren,layout,update
+- 背包空位真传 `null`，装备占位则是无名对象。子类先造底色再走基类；`super(item)` 调到子类绑定时子类自己的物品字段还没赋，后续 `setPos` 布局才有实物。布局按卷轴或药水的非空缩写编号、`iconVisible` 追加附图，没有先移除旧图。金币隐藏底色；其余按穿戴、已知诅咒或未鉴定染底，无名禁用，有名按模式过滤（例如快捷需默认动作，出售还排除书本等并检查已装备的诅咒）。@WndBag#L184-L208,L299-L317,L319-L344,L347-L384,L387-L420
+- 点已不属于包也未装备的格只关窗；有回调走选择，否则打开详情。无回调且有默认动作时长按关包、设第零快捷格并刷新，返回真，按钮重置触摸避免再触发点击；否则返回假。@WndBag#L435-L462 @Button#createChildren,update
+- 实时快捷格只留左上和右下文字。匿名子类重写绑定，不调基类：仍处理充能、钥匙和等级，却没有露珠容量覆盖；空值或换物先后都会移除旧附图，非空按缩写重新裁图（药水在上、卷轴在下）。外层绑定后按非空且数量为正才启用内格，外层禁用也关内格。瞄准中点击优先自动瞄准、失败用上个目标格；否则取当前物品，按需先开瞄准再执行。长按露珠瓶开专窗，其他开快捷选择，收到非空才改槽并刷新。@QuickSlotButton#L69-L102,L104-L168,L195-L229 @QuickSlot#isNonePlaceholder
+- 两个铁匠窗都在空格里覆盖按下提亮、音效、抬起复色和点击转交；第一个的两格都选可升级物，第二个分未强化和强化材料，选中后回填原按钮。排行页装备先建无参格再绑定，另一个同名快捷按钮却继承本节基类、传物品构造，点开详情而非执行。@WndBlacksmith#L49-L66,L85-L98,L118-L154 @WndBlacksmith2#L55-L73,L94-L108,L126-L162 @WndRanking#L268-L296,L338-L348,L377-L380
+
+## 图标、侧边标签和金币
+
+图标枚举把状态与导航、署名、职业、深度、表情、容器、勾选和工具按钮映射到同一资源的不同矩形；不是按枚举序号等宽切片。实例 `get()` 转给图标重载，后者每次新建图像再按上下左右边界取帧。职业重载把当前四职业转成相应图标，未匹配的枚举值才返回 `null`，传空引用并不会走默认分支。@Icons#L8-L11,get:13-14,get:17-42,get:44-76,get:77-121,get:124-136 @HeroClass#L58-L60
+
+使用时既有直接取图，也有复制到另一个对象的：关于页用署名，排行用大深度及记录职业，重开用当前职业，勾选框原地复制两态之一，背包按容器选图并回退普通包，精灵表情复制睡眠或警觉。共享可变图像会让一次改色或移位影响其他使用者。@AboutScene#L57,L97 @RankingsScene#L192,L206 @WndGame#L62 @CheckBox#L13,L39 @WndBag#L280-L296 @EmoIcon#L55,L71
+
+标题场景把排障按钮放在下方。它沿用按钮热区、从 `T_S` 取图并按原尺寸定大小，布局令图跟随按钮；按下提亮并响点击声，抬起复色，点击向父组加排障分类窗。分类窗第一项请求系统打开版本页，第二项先关窗再开恢复存档窗；不是点击图标就恢复。@TitleScene#L195-L197 @TroubleshootingButton#L10-L12,TroubleshootingButton:14-18,createChildren,layout,onTouchDown,onTouchUp,onClick @WndHlpCatTS#L18-L38
+
+### 标签何时亮起
+
+- `Tag` 的背景在父构造回调中取得并染色，此时三个颜色分量仍是零，之后才从构造参数按红绿蓝拆出比例。布局跟随按钮矩形；翻转只作用于背景。`flash` 只把亮度设一。更新先调按钮，仅可见且亮度超过半值才扣帧时长，扣后仍过半则随亮度下降减白、恢复本色乘数，否则用 `hardlight` 清加量并设回本色；不可见时不消耗。@Component#L13-L16 @Tag#L9-L16,Tag:18-23,createChildren,layout,flip,flash,update @Visual#hardlight:204-208
+- 攻击目标重新抽选或背景重新出现时会闪，拾取格换对象或数量时会闪，行动图标从无到有、恢复标签因上次行动重新出现、危险指示中可见敌人数变为不同正数也会闪。先后次序不同：行动标签先调父更新再闪，恢复和拾取先闪再调父更新。@AttackIndicator#L94-L111 @LootIndicator#update @ActionIndicator#update @ResumeIndicator#update @DangerIndicator#update
+- 场景创建攻击、拾取、行动、恢复四种标签。逐帧比较攻击的活动值和其余三个的可见值，记录变化，仅有新出现时才在该检查里重排。重排按设置为日志空出一侧，从工具栏往上排攻击、拾取、恢复并按横坐标是否为零翻转，行动参与触发却没在这个函数里排；没有场景则返回。@GameScene#L235-L256,update:447-464,layoutTags
+
+### 为什么捡的钱和显示的数字不同
+
+金币拾取先增加总额，再做附带收集、拾取表现、显示本次数量、花时间并播放随机音高的声音；背包按钮里的 `GoldIndicator` 却按帧读取总额。它填满按钮，初始隐藏、上次值为零，文字用黄色位图字体，水平居中贴底。@Gold#doPickUp @Toolbar#L106-L133 @GoldIndicator#L10-L18,createChildren,layout
+
+每次先处理已有显示：剩余时间前半段保持不透明，后半段线性淡出，到零隐藏。再比较总额，不同就保存新值、转十进制、测量、显示、重置计时并布局，不当场重置透明度。故首帧非零、花钱、降回零都能触发，帧间先增后减回原数则不触发。@GoldIndicator#TIME,update @Group#update
+
+## 场景背景和横幅怎样随帧变化
+
+- 标题、开始、关于、勋章、更新和排行场景都建拱门背景，地表场景反转方向。两层平铺均不用光照，后景无透明通道，绘制时改成直接覆盖，随后切回透明混合；前景后加。两层各自恢复静态纵向偏移，开启超出正负纹理尺寸才绕回的调整。@TitleScene#L48-L50 @StartScene#L79-L82 @AboutScene#L140-L142,L228-L230 @BadgesScene#L116-L118 @ChangesScene#L71-L73 @RankingsScene#L51-L53 @SurfaceScene#L60-L63 @Archs#L13-L23,createChildren @SkinnedBlock#L18-L24,updateFrame,offsetTo
+- 布局按组件尺寸调整两层，横向各加纹理宽整除四减去组件宽对纹理宽取余的一半；`size` 不清位移，重复布局是累加。更新用帧时长乘滚速，反转时取负，前景走后景两倍，最后把两层调整后的纵向值存回共享字段，供下一场景沿用。@Archs#layout,update @SkinnedBlock#size,offset,offsetY
+- 横幅从样图复制或用纹理对象构造，均先透明。实际三处走样图，场景对齐到界面水平居中、剩余高度三分之一处。英雄真正死亡时在死亡回调和删档之前触发黑色淡入及死亡声；首领死亡如 Zot 触发白色横幅和音效；清层只出白色横幅。后两种都须英雄存活。怪物死亡或心灵震爆读完可在非首领的第 3–24 层、未清且原生怪检查为假时先置清层再通知，怪物分支还要求自身是原生。@Banner#L7-L19,Banner:21-24,Banner:27-29 @GameScene#showBanner,gameOver,bossSlain,levelCleared @Hero#reallyDie:1762-1768 @Zot#L127 @Mob#die:582-586 @ScrollOfPsionicBlast#doRead:52-59
+- `show` 记色、淡变时长和停留时长，从淡入倒计时开始；死亡用短重载，停留为最大有限单精度值。每帧先扣时间，非负时淡入按剩余比例染色并取互补透明度，停留不变，淡出只改透明度。严格负才从淡入切停留、从停留切淡出、或在淡出结束时杀掉并移出；每帧只转一次，不补端点也不结转超时。没 `show` 就更新会对空状态做 `switch`。@Banner#State,FADE_IN,STATIC,FADE_OUT,show:32-40,show:43-44,update @Gizmo#killAndErase

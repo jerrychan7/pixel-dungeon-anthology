@@ -1,0 +1,2686 @@
+{
+  "symbol": "chances",
+  "targets": [
+    {
+      "name": "chances",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+      "startLine": 41,
+      "id": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+      "qualifiedName": "com.watabou.utils::Random::chances",
+      "language": "java"
+    },
+    {
+      "name": "chances",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+      "startLine": 62,
+      "id": "method:83289452185f1136d0b829c002e087a6",
+      "qualifiedName": "com.watabou.utils::Random::chances",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Random.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "chances",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+        "startLine": 41,
+        "id": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+        "qualifiedName": "com.watabou.utils::Random::chances",
+        "language": "java"
+      },
+      "roots": [
+        "method:556d3bcbbc7dc1c160c7ace128917c2b",
+        "method:83289452185f1136d0b829c002e087a6"
+      ],
+      "callers": [
+        {
+          "id": "method:0292a2393836e65fbfb14dea390136e1",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            38,
+            40,
+            42,
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:06f6774ee8e2d2d15a5bd41e17f175b5",
+          "name": "transmute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+          "startLine": 576,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            633
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:16722d9e94bae0627718501c16958356",
+          "name": "randomArtifact",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+          "startLine": 478,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            482
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1f437ca1bc29082e69fbd987318d7b13",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+          "startLine": 44,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            48,
+            50,
+            52,
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1f78f9041ab2eddc02c3b57ddb00f8b6",
+          "name": "specialRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 42,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46,
+            48,
+            50,
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:23441f064dba219940a3358737ec1085",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java",
+          "startLine": 47,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            50
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:29d9ce01e87824dd930e22d345e5ea9d",
+          "name": "randomAdv",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 398,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            401
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2a3b9047905ae2d5f2fa0f84c7cc7283",
+          "name": "Jupiter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 458,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            461
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2a98a70850424c9d573ca21ad6e054ed",
+          "name": "specialRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+          "startLine": 58,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62,
+            64,
+            66,
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3883782c3c73b729adbdc23c937c045a",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java",
+          "startLine": 42,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            45
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:39958ac48912bc349eb37ac9ec1f684b",
+          "name": "UnstableSpellbook",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62,
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3f75ff8029dbfdfcd35aae0632c3f23e",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 33,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37,
+            39,
+            41,
+            43
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:427418f6511e485cdc2e1c6ee77fc851",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            63,
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4282e5449daf3b4ea3b04c1feb237495",
+          "name": "random",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+          "startLine": 381,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            384
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:47bcfe83d41a69726bf9c40b8764af5c",
+          "name": "randomAdv",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+          "startLine": 391,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            394
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:49bcf407c90aef9f9ae8da2597724872",
+          "name": "specialRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            52,
+            54,
+            56,
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:538049f82b64a76cdddb3cb2cb9ee698",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            38,
+            40,
+            42,
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:56b4b72ca7f8ab6cc9d9727be5650fcd",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            43,
+            45,
+            47,
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6158d03da512cdd59306868b2aa1bbb1",
+          "name": "createRoom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java",
+          "startLine": 74,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            76
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:71eb7f26c07adaaf9406438ab0e40568",
+          "name": "randomArmor",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+          "startLine": 430,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            435,
+            437
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:73055541b6d9858af8da3fa39a8fc79b",
+          "name": "random",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+          "startLine": 385,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            400
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:86fcf20f74909d63b67adece6de48b33",
+          "name": "randomNeptune",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 479,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            482
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8b370ff51abb0b0342d62181f216b55b",
+          "name": "AlchemistsToolkit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java",
+          "startLine": 49,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8e0a26accd12360b909d994deee4fac4",
+          "name": "setSizeCat",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java",
+          "startLine": 53,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:98cc28041c4c3f41e6a5977b126d1687",
+          "name": "Loki",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 468,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            471
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a0332b732caba6b127f389b5b59d665d",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 28,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            32,
+            34,
+            36,
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a4a39dbe7fc719c566b4720bfcbbadb5",
+          "name": "specialRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 53,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            58,
+            60,
+            62,
+            64
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a5324cfec95e03652e152ed22e278949",
+          "name": "randomWeapon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+          "startLine": 457,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            462,
+            464
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ab48f1afd6a21c288b633f20c4f5ac1d",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            45,
+            47,
+            49,
+            51
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ad7ccfa57bdf73f72db1d174bbef67e4",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 27,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            31,
+            33,
+            35,
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:affd49ee057f82d246e9e278ff2e68be",
+          "name": "placeTraps",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java",
+          "startLine": 116,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            126
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b16fe065ca56721ed6d1fac87b894095",
+          "name": "randomLuck",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 438,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            441
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b22a1552ac7f809e8374bc2eef9f52b2",
+          "name": "Ares",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 448,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            451
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b5dff7db9d0bcb68b618f4f3b3386a52",
+          "name": "randomLow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 408,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            411
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cbdf7569585f27300ff288f12c81a063",
+          "name": "paintTraps",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 276,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            304
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cd28843654356a12cc07aa807e63c250",
+          "name": "specialRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            52,
+            54,
+            56,
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cfa12aebe9c2c4d6d50c905ee9a5b61e",
+          "name": "createBranches",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java",
+          "startLine": 92,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            105
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d54e4f3736f49037525480ee6140fd9d",
+          "name": "randomNom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 418,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            421
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e432359e1ae117257f3f725246303bd0",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/LineBuilder.java",
+          "startLine": 12,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            32,
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e836f8545ef3e15bfd81858ab0c3dc5b",
+          "name": "specialRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            45,
+            47,
+            49,
+            51
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e8af0930361329beda196314ad10a272",
+          "name": "randomBuzz",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 428,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            431
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ec18116fa0bf400ddb7fb5101d16ec7f",
+          "name": "mobClass",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java",
+          "startLine": 46,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            255
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ec3e3b5f25510e30add4cab2bc865cb7",
+          "name": "createRoom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java",
+          "startLine": 138,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            140
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f3ee9b156cf6f5b6ab459e4b856ed52f",
+          "name": "standardRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java",
+          "startLine": 43,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f5ea6af7d8fcc206a20fd9819e486340",
+          "name": "specialRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 47,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            51,
+            53,
+            55,
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f5fd3aec2b6316efd685b4556cd777bf",
+          "name": "random",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 388,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            391
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d106c0304f20f3f255de2ce24b853d3b",
+          "name": "random",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+          "startLine": 381,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            382
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0292a2393836e65fbfb14dea390136e1",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 38,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:0292a2393836e65fbfb14dea390136e1",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 40,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:0292a2393836e65fbfb14dea390136e1",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 42,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:0292a2393836e65fbfb14dea390136e1",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 44,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:06f6774ee8e2d2d15a5bd41e17f175b5",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 633,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:16722d9e94bae0627718501c16958356",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 482,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:1f437ca1bc29082e69fbd987318d7b13",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 48,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:1f437ca1bc29082e69fbd987318d7b13",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 50,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:1f437ca1bc29082e69fbd987318d7b13",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 52,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:1f437ca1bc29082e69fbd987318d7b13",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 54,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:1f78f9041ab2eddc02c3b57ddb00f8b6",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 46,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:1f78f9041ab2eddc02c3b57ddb00f8b6",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 48,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:1f78f9041ab2eddc02c3b57ddb00f8b6",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 50,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:1f78f9041ab2eddc02c3b57ddb00f8b6",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 52,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:23441f064dba219940a3358737ec1085",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 50,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:29d9ce01e87824dd930e22d345e5ea9d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 401,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:2a3b9047905ae2d5f2fa0f84c7cc7283",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 461,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "method:2a98a70850424c9d573ca21ad6e054ed",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 62,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:2a98a70850424c9d573ca21ad6e054ed",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 64,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:2a98a70850424c9d573ca21ad6e054ed",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 66,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:2a98a70850424c9d573ca21ad6e054ed",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 68,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:3883782c3c73b729adbdc23c937c045a",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 45,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:39958ac48912bc349eb37ac9ec1f684b",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 62,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:39958ac48912bc349eb37ac9ec1f684b",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 68,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:3f75ff8029dbfdfcd35aae0632c3f23e",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 37,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:3f75ff8029dbfdfcd35aae0632c3f23e",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 39,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:3f75ff8029dbfdfcd35aae0632c3f23e",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 41,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:3f75ff8029dbfdfcd35aae0632c3f23e",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 43,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:427418f6511e485cdc2e1c6ee77fc851",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 63,
+          "column": 64,
+          "provenance": null
+        },
+        {
+          "source": "method:427418f6511e485cdc2e1c6ee77fc851",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 73,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:4282e5449daf3b4ea3b04c1feb237495",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 384,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:47bcfe83d41a69726bf9c40b8764af5c",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 394,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:49bcf407c90aef9f9ae8da2597724872",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 52,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:49bcf407c90aef9f9ae8da2597724872",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 54,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:49bcf407c90aef9f9ae8da2597724872",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 56,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:49bcf407c90aef9f9ae8da2597724872",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 58,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:538049f82b64a76cdddb3cb2cb9ee698",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 38,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:538049f82b64a76cdddb3cb2cb9ee698",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 40,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:538049f82b64a76cdddb3cb2cb9ee698",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 42,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:538049f82b64a76cdddb3cb2cb9ee698",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 44,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:56b4b72ca7f8ab6cc9d9727be5650fcd",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 43,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:56b4b72ca7f8ab6cc9d9727be5650fcd",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 45,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:56b4b72ca7f8ab6cc9d9727be5650fcd",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 47,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:56b4b72ca7f8ab6cc9d9727be5650fcd",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 49,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:6158d03da512cdd59306868b2aa1bbb1",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 76,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:71eb7f26c07adaaf9406438ab0e40568",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 435,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:71eb7f26c07adaaf9406438ab0e40568",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 437,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:73055541b6d9858af8da3fa39a8fc79b",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 400,
+          "column": 32,
+          "provenance": null
+        },
+        {
+          "source": "method:86fcf20f74909d63b67adece6de48b33",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 482,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:8b370ff51abb0b0342d62181f216b55b",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 56,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:8e0a26accd12360b909d994deee4fac4",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 62,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:98cc28041c4c3f41e6a5977b126d1687",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 471,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "method:a0332b732caba6b127f389b5b59d665d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 32,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:a0332b732caba6b127f389b5b59d665d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 34,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:a0332b732caba6b127f389b5b59d665d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 36,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:a0332b732caba6b127f389b5b59d665d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 38,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:a4a39dbe7fc719c566b4720bfcbbadb5",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 58,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:a4a39dbe7fc719c566b4720bfcbbadb5",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 60,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:a4a39dbe7fc719c566b4720bfcbbadb5",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 62,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:a4a39dbe7fc719c566b4720bfcbbadb5",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 64,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:a5324cfec95e03652e152ed22e278949",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 462,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:a5324cfec95e03652e152ed22e278949",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 464,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:ab48f1afd6a21c288b633f20c4f5ac1d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 45,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:ab48f1afd6a21c288b633f20c4f5ac1d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 47,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:ab48f1afd6a21c288b633f20c4f5ac1d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 49,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:ab48f1afd6a21c288b633f20c4f5ac1d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 51,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:ad7ccfa57bdf73f72db1d174bbef67e4",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 31,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:ad7ccfa57bdf73f72db1d174bbef67e4",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 33,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:ad7ccfa57bdf73f72db1d174bbef67e4",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 35,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:ad7ccfa57bdf73f72db1d174bbef67e4",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 37,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:affd49ee057f82d246e9e278ff2e68be",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 126,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:b16fe065ca56721ed6d1fac87b894095",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 441,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:b22a1552ac7f809e8374bc2eef9f52b2",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 451,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "method:b5dff7db9d0bcb68b618f4f3b3386a52",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 411,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:cbdf7569585f27300ff288f12c81a063",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 304,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:cd28843654356a12cc07aa807e63c250",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 52,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:cd28843654356a12cc07aa807e63c250",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 54,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:cd28843654356a12cc07aa807e63c250",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 56,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:cd28843654356a12cc07aa807e63c250",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 58,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:cfa12aebe9c2c4d6d50c905ee9a5b61e",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 105,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:d54e4f3736f49037525480ee6140fd9d",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 421,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:e432359e1ae117257f3f725246303bd0",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 32,
+          "column": 64,
+          "provenance": null
+        },
+        {
+          "source": "method:e432359e1ae117257f3f725246303bd0",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 41,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:e836f8545ef3e15bfd81858ab0c3dc5b",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 45,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e836f8545ef3e15bfd81858ab0c3dc5b",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 47,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e836f8545ef3e15bfd81858ab0c3dc5b",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 49,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e836f8545ef3e15bfd81858ab0c3dc5b",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 51,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e8af0930361329beda196314ad10a272",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 431,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:ec18116fa0bf400ddb7fb5101d16ec7f",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 255,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:ec3e3b5f25510e30add4cab2bc865cb7",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 140,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:f3ee9b156cf6f5b6ab459e4b856ed52f",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 46,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:f5ea6af7d8fcc206a20fd9819e486340",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 51,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:f5ea6af7d8fcc206a20fd9819e486340",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 53,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:f5ea6af7d8fcc206a20fd9819e486340",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 55,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:f5ea6af7d8fcc206a20fd9819e486340",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 57,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:f5fd3aec2b6316efd685b4556cd777bf",
+          "target": "method:556d3bcbbc7dc1c160c7ace128917c2b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 391,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:d106c0304f20f3f255de2ce24b853d3b",
+          "target": "method:83289452185f1136d0b829c002e087a6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.chances"
+          },
+          "line": 382,
+          "column": 16,
+          "provenance": null
+        }
+      ],
+      "total": 47,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        38,
+        40,
+        42,
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "transmute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+      "startLine": 576,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        633
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomArtifact",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+      "startLine": 478,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        482
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+      "startLine": 44,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        48,
+        50,
+        52,
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "specialRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 42,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46,
+        48,
+        50,
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java",
+      "startLine": 47,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        50
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomAdv",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 398,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        401
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Jupiter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 458,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        461
+      ],
+      "recursive": false
+    },
+    {
+      "name": "specialRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+      "startLine": 58,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62,
+        64,
+        66,
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java",
+      "startLine": 42,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        45
+      ],
+      "recursive": false
+    },
+    {
+      "name": "UnstableSpellbook",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62,
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 33,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37,
+        39,
+        41,
+        43
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        63,
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+      "startLine": 381,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        384
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomAdv",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+      "startLine": 391,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        394
+      ],
+      "recursive": false
+    },
+    {
+      "name": "specialRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        52,
+        54,
+        56,
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        38,
+        40,
+        42,
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        43,
+        45,
+        47,
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createRoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java",
+      "startLine": 74,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        76
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomArmor",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+      "startLine": 430,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        435,
+        437
+      ],
+      "recursive": false
+    },
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+      "startLine": 385,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        400
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomNeptune",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 479,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        482
+      ],
+      "recursive": false
+    },
+    {
+      "name": "AlchemistsToolkit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java",
+      "startLine": 49,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setSizeCat",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java",
+      "startLine": 53,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Loki",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 468,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        471
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 28,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        32,
+        34,
+        36,
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "specialRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 53,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        58,
+        60,
+        62,
+        64
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomWeapon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+      "startLine": 457,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        462,
+        464
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        45,
+        47,
+        49,
+        51
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 27,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        31,
+        33,
+        35,
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeTraps",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java",
+      "startLine": 116,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        126
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomLuck",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 438,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        441
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Ares",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 448,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        451
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomLow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 408,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        411
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paintTraps",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 276,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        304
+      ],
+      "recursive": false
+    },
+    {
+      "name": "specialRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        52,
+        54,
+        56,
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createBranches",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java",
+      "startLine": 92,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        105
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomNom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 418,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        421
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/LineBuilder.java",
+      "startLine": 12,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        32,
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "specialRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        45,
+        47,
+        49,
+        51
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomBuzz",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 428,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        431
+      ],
+      "recursive": false
+    },
+    {
+      "name": "mobClass",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java",
+      "startLine": 46,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        255
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createRoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java",
+      "startLine": 138,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        140
+      ],
+      "recursive": false
+    },
+    {
+      "name": "standardRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java",
+      "startLine": 43,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "specialRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 47,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        51,
+        53,
+        55,
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 388,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        391
+      ],
+      "recursive": false
+    },
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+      "startLine": 381,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        382
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 47,
+  "limit": 5000,
+  "truncated": false
+}

@@ -1,0 +1,20 @@
+
+Callers of "AC_EAT" — 2 distinct definitions (narrow with --file):
+
+constant com.github.epd.sprout.items.artifacts::HornOfPlenty::AC_EAT (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:42 (2):
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:63
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:48
+
+
+constant com.github.epd.sprout.items.food::Food::AC_EAT (java) — app/src/main/java/com/github/epd/sprout/items/food/Food.java:24 (2):
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:39
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+

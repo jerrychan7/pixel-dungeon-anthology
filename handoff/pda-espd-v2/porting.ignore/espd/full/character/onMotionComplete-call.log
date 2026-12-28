@@ -1,0 +1,7 @@
+
+Callers of "onMotionComplete" (1):
+
+method com.github.epd.sprout.actors::Char::onMotionComplete (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:536
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:415
+

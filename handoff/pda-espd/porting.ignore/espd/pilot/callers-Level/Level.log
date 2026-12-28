@@ -1,0 +1,1768 @@
+
+Callers of "Level" (588):
+
+class com.github.epd.sprout.levels::Level (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:93
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:15
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:13
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java:3
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java:3
+
+namespace   com.github.epd.sprout.mechanics [imports]
+  app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:7
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EmptyRoom.java:3
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:18
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java:11
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:10
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:14
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:27
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:8
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:15
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:9
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:7
+
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GrassyGraveRoom.java:6
+
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/SewerPainter.java:3
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java:3
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java:3
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:9
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:17
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:31
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:10
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:45
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:13
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:34
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:26
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:13
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java:3
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:30
+
+namespace   com.github.epd.sprout.mechanics [imports]
+  app/src/main/java/com/github/epd/sprout/mechanics/ShadowCaster.java:5
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:15
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:39
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:13
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:23
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:20
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:8
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:23
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:10
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:15
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:16
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java:7
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:11
+
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java:3
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:23
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:16
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:14
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:8
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:19
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:10
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:13
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:17
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:9
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/Door.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:16
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java:3
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java:4
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:23
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:10
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java:4
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:13
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:10
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:10
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java:3
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PillarsRoom.java:3
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:15
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:12
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:28
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:18
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:12
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java:9
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:11
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:8
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:9
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:4
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:23
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:11
+
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/CityPainter.java:3
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Icecap.java:9
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:10
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:17
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:10
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:25
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BossExitRoom.java:4
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:22
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:17
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:6
+
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:4
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:23
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:15
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:9
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:24
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:15
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:20
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:8
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:15
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:15
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:19
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:14
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:10
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:9
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:42
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:37
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:27
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:10
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java:6
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java:4
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:28
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:17
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:13
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:11
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:17
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:22
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java:5
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:16
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:12
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:14
+
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:4
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:10
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:14
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java:11
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:13
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:8
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:18
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:10
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:11
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:9
+
+namespace   com.github.epd.sprout.levels.rooms [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:4
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:12
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:11
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:23
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:15
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:10
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:11
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:12
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:10
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:18
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:9
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RingRoom.java:3
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java:4
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StripedRoom.java:3
+
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/PrisonPainter.java:3
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:14
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:28
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:13
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:9
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:3
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java:3
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:15
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:11
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:8
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:14
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:9
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:17
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:6
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java:3
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ExitRoom.java:4
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:15
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:18
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:13
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:21
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:11
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:19
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:10
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:11
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:12
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:14
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:21
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:13
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:15
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java:3
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:15
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java:3
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:23
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:18
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:12
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:10
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:92
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:14
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:7
+
+field       level [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:725
+
+field       level [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:154
+
+method      fillBetweenPoints [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java:84
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:137
+
+method      trample [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:39
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:123
+
+method      fill [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:34
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:18
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:95
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:35
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:117, 118
+
+method      setupPatch [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java:14
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java:15
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:50
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:77, 84
+
+method      newSkeletonBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:435
+
+method      addVisuals [references]
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:200
+
+method      findPath [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1310
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java:28
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:144
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:122
+
+method      createItemsExtra [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:81
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:57, 62, 68
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:18
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:57, 102
+
+method      spawnAroundChance [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:138
+
+method      teleportHeroLocation [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:86
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:21
+
+method      decorate [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:103
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EmptyRoom.java:10
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:99
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java:29
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:44
+
+method      explodeDew [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:733
+
+method      paintDoors [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:124
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:142, 143
+
+method      newZotBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:507
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:77, 78
+
+method      addVisuals [references]
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:139
+
+method      addVisuals [references]
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:149
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:55
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:60
+
+method      castShadow [references]
+  app/src/main/java/com/github/epd/sprout/mechanics/ShadowCaster.java:31
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:561
+
+method      evolve [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:127
+
+method      createWalls [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java:41
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:54, 64
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java:34
+
+method      WndInfoCell [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:28, 30
+
+method      dropDew [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:168
+
+method      onComplete [references]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:401
+
+method      randomRespawnCell [references]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:256
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:66
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BossExitRoom.java:11
+
+method      dropItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:160
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:120
+
+method      checkVisibleMobs [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1311
+
+method      flood [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:64
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:40
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:110, 111, 122
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:145
+
+method      createMobs [references]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:210, 219
+
+method      seed [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java:41
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:17
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:134
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:73
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:72, 75
+
+method      set [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:30
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:25
+
+method      doExplode [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:269
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:155
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:18
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:155
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:41
+
+method      newCrabBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:453
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:74, 75, 84
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:203
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:41
+
+method      setSize [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:359
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:31
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:58, 63, 69
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:69
+
+method      createMobs [references]
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:71
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:17
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java:11
+
+method      throwItem [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java:28
+
+method      spawnAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:139
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:148
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:68
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:84, 85, 94
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:75, 76, 85
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:113, 114
+
+method      drawInside [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:81
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:14
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:16
+
+method      newJournalLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:525, 575
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:70, 74, 80
+
+method      newChasmLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:376
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:113, 114
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PillarsRoom.java:26
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:116, 117
+
+method      spawnAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:129
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:118
+
+method      decorate [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java:16
+
+method      onLevelLoad [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:94
+
+method      spawnAroundChance [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:78
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:113
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:294
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:222
+
+method      defenseProc [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:107
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:124, 125, 137
+
+method      getSpawnPos [references]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:168
+
+method      petCall [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:106
+
+method      newHallsBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:319
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:85
+
+method      newTenguHideoutLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:417
+
+method      defenseProc [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:76
+
+method      jump [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:177, 194
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:70
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:79, 80
+
+method      blink [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:97
+
+method      newBattleLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:265
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java:11
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:55
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:55
+
+method      seed [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java:41
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:93, 102
+
+method      update [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:160
+
+method      shatter [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:38
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:176
+
+method      createItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:116
+
+method      spawnAroundChance [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:138
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:15
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:57
+
+method      spawnAround2x [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:148
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:62, 65
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:40
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:125, 128, 141
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:509
+
+method      actInteract [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:634
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:117
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:183
+
+method      detach [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:69
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:43, 48, 50
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:16
+
+method      arc [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:82
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:89
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ExitRoom.java:21
+
+method      fill [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:52
+
+method      onSelect [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:66, 67, 77
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:82
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:78, 79
+
+method      drawLine [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:57
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:85, 93
+
+method      switchLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:743
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:218
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:51
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:133
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java:12
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:64
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:115
+
+method      hit [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:152
+
+method      throwItem [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:94
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:89
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java:33
+
+method      paintGrass [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:240
+
+method      attackProc [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:470
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:40
+
+method      addVisuals [references]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:121
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:128, 129, 141
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:314, 370, 379, 380
+
+method      spawnAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:66
+
+method      spawnAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:266
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:179, 186
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:33
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:148
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:66
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:90
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:41
+
+method      spawnShop [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:74
+
+method      boneExplode [references]
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:57
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:19
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:113
+
+method      actInteractPet [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:658
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:84, 91
+
+method      newThiefBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:471
+
+method      spawnAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:121
+
+method      randomDestination [references]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:131
+
+method      damage [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:255
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:68
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:192
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java:12
+
+method      cast [references]
+  app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java:184, 188
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:43
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:55, 60, 66
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java:42
+
+method      zapAll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:160, 161, 168, 187, 188, 196
+
+method      decorate [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/CityPainter.java:13
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RingRoom.java:25
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:196
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:47
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:70, 77
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:73, 80
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:39
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StripedRoom.java:16
+
+method      affect [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:88
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:29
+
+method      getFurther [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:154, 155
+
+method      spawnAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:77
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:197
+
+method      decorate [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/SewerPainter.java:13
+
+method      seed [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:111
+
+method      damage [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:85
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:61
+
+method      set [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:26
+
+method      getFurther [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:399, 400
+
+method      prizeUncursed [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:66
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:66
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:38
+
+method      newFishLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:283
+
+method      shatter [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:80
+
+method      throwItem [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:94
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:376
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java:12
+
+method      wanderLocation [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:246
+
+method      loadLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1190
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GrassyGraveRoom.java:14
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:180
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:63
+
+method      fill [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:44
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:90
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:137
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:56, 64, 66, 79
+
+method      onLongClick [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:199
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:65
+
+method      newFortressLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:358
+
+method      newInfestLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:394
+
+method      shatter [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:40
+
+method      zapAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:225, 226, 232, 253, 254, 260
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java:17
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:67
+
+method      findStep [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1328, 1333
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:119
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:113
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:216, 224, 237
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:139, 140, 152
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1777
+
+method      set [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:22
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:230
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:103
+
+method      getSpawnPos [references]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:198
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:110, 111, 112
+
+method      trigger [references]
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:48
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:41
+
+method      seed [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:178
+
+method      search [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1895
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:65, 116
+
+method      jump [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:129
+
+method      seed [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java:31
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:75, 76, 85
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:85
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:60
+
+method      damageRoll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:66
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:53
+
+method      doSpecial [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:44
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:71
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:98
+
+method      placeItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:88
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:51
+
+method      placeShopkeeper [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:78
+
+method      addChest [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:57
+
+method      affect [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:22
+
+method      actAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1173
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:113, 114, 123
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:174
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:69
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:95, 96, 105
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:18
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:17
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:57, 65
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:31
+
+method      joinRooms [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:165
+
+method      build [references]
+  app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java:83, 89, 92
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:84, 109
+
+method      defenseProc [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:136
+
+method      addVisuals [references]
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:135
+
+method      jump [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:112
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:73, 74, 83
+
+method      handle [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1449
+
+method      drop [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1017
+
+method      hit [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:90
+
+method      paintTraps [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:276
+
+method      shatter [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:83
+
+method      explodeDewHigh [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:769
+
+method      randomDestination [references]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:273
+
+method      getFurther [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:121, 122
+
+method      doSpecial [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:45
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:61
+
+method      defenseProc [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:156
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:74, 81
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:144
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:39
+
+method      explodeDew [references]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:71
+
+method      addVisuals [references]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:129
+
+method      jump [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:124
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java:17
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:57, 62, 68
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:40
+
+method      jump [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:149, 162
+
+method      prize [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:61
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:188
+
+method      flee [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1352
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java:15
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:133, 134
+
+method      getSpawnPos [references]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:257
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1365, 1374, 1392, 1402, 1410
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:177
+
+method      doExplode [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:68
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java:12
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:63
+
+method      evolve [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:26
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/plants/Icecap.java:29
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:117
+
+method      shatter [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:27
+
+method      fill [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:48
+
+method      checkwater [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:49
+
+method      newVaultLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:301
+
+method      spawnAround2x [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:130
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java:26
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:106
+
+method      newCatacombLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:339
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java:21
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:63
+
+method      placeShopkeeper [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:58
+
+method      decorate [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java:18
+
+method      newMineBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:489
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:18
+
+method      newFieldLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:247
+
+method      getSpawnPos [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:80
+
+method      addChest [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:64
+
+method      chooseEnemy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:94
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:79
+
+method      add [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:76
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:202
+
+method      seed [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java:36
+
+method      zapAll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:150
+
+method      decorate [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/PrisonPainter.java:13
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:42
+
+method      paintWater [references]
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:218
+
+method      spawnAroundChance [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:137
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:189
+
+method      spawnAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:166
+
+method      checkFloodable [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:111
+
+method      spawnAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:80
+
+method      affectMap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:83
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:74, 75, 84
+
+method      paint [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:29
+
+method      seed [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java:46
+
+method      reallyDie [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1715, 1743
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:81, 82, 91
+
+method      getCloser [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:109, 110
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:181
+
+method      onLevelLoad [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:313
+
+method      hit [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:99
+
+method      newLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:582
+

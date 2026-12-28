@@ -1,0 +1,52 @@
+# 简单发芽：怪物精灵何时结算攻击、何时只画特效
+
+同样是看见远程攻击，坏机器人等挥击结束才查沿途角色，燃烧之拳还得等飞弹，DM300 却在闪电消失前就已算完伤害。要分开记录画面瞄准的格子、规则实际攻击的人和放行回合的时刻。[坏机器人](M/BrokenRobot.java#doAttack,attack) [燃烧之拳](S/BurningFistSprite.java#onComplete) [DM300](M/DM300.java#doAttack,call)
+
+## 从建场到恢复行动
+
+场景遍历已有怪物和中途加入怪物都走 `addMobSprite`。角色的 `spriteClass` 决定无参实例化哪个精灵；捕获 `Exception` 后返回空，场景却直接写可见性，没有默认图可替换。先加入怪物组，再双向绑定、按格定位、在当前层长度范围抽一个格决定朝向、恢复角色的显示状态；所以重建画面也会用随机数。[场景](G/scenes/GameScene.java#L185-L190,addMobSprite,L609-L619) [构造入口](M/Mob.java#spriteClass,sprite) [绑定](S/CharSprite.java#link,turnTo) [随机范围](W/utils/Random.java#Int:25-27)
+
+切图按纹理宽高整除出列数与行数，动画依次查每个帧号，重复帧是停顿。克隆会另建动作对象而共享帧数组；不强制时，同一个还在循环或没播完的动作不会重启。传空会清当前动作、计时和帧号，却不换显示的图。[切图](W/noosa/TextureFilm.java#TextureFilm:34-51,get) [帧与克隆](W/noosa/MovieClip.java#frames:98-102,frames:103-109,clone,play:70-85)
+
+`Game.elapsed` 累积值严格大于帧间隔才前进；跨过末帧时循环动作也通知，回调可改当前动作，剩余时间够长时同次更新还能继续循环。暂停虽不走这个计时，角色精灵却会逐次更新主动通知当前动作完成。怪物还在父类更新前按绑定角色读睡眠状态。[动画时钟](W/noosa/MovieClip.java#update,updateAnimation) [监听](S/CharSprite.java#L79-L82,update:315-321) [睡眠](S/MobSprite.java#update)
+
+- 追击时，敌人在视野内、未受其魅惑且可攻击才进 `doAttack` 这条分支。普通怪只看 `Dungeon.visible[自身格]`：可见时请精灵攻击敌人格，不可见时直接攻击；接着都花攻击时间，返回可见性的反值。不可见时，写在精灵里的额外规则也被跳过。[追击和普通攻击](M/Mob.java#L916-L918,doAttack)
+- 单参数攻击转向并播放；带回调的重载自己设回调、转向、播放，不经过子类单参数入口。父类完成时优先调用并清掉回调；否则按对象身份区分攻击与操作，各自先尝试待机再通知角色。怪物的攻击完成会对届时的 `enemy` 调用攻击，再由角色 `next`，不是重新找原目标格上的人。[两个入口](S/CharSprite.java#attack:148-151,attack:153-157,onComplete:424-444) [结算](M/Mob.java#onAttackComplete) [角色](G/actors/Char.java#onAttackComplete)
+- `act` 返回假使调度线程进入等待；`next` 只在自己仍是当前行动者时清空当前项，不直接唤醒。场景更新在没有当前行动者且英雄活着时启动或通知线程。另有移动等待：能看见精灵且起终格至少一个可见才播放移动，否则直接摆位；轮到移动中的角色时在精灵上等待，位移结束清移动标记、移除补间、通知角色再唤醒。[调度](G/actors/Actor.java#process:188-233,next,processing) [场景](G/scenes/GameScene.java#update:429-440) [移动选择](M/Mob.java#L262-L268) [位移](S/CharSprite.java#move,onComplete:408-418)
+- 角色死亡调用精灵死亡，清睡眠标志、播死亡动作并移除表情；待机请求不能抢掉死亡动作。怪物先走通用完成处理，死亡完成才挂透明度渐变，渐变结束移除精灵和渐变本身，不必等淡出才让规则处理死亡。[角色死亡](G/actors/Char.java#die) [播放](S/CharSprite.java#die,idle) [移除](S/MobSprite.java#onComplete)
+
+## 同类动作怎样复用
+
+以下类各自无参建好待机、移动、攻击、死亡并从待机开始；除另述外，前两项循环，后两项单次，走上述父类完成逻辑。颜色返回值给可见时按伤害占生命上限比例计算的溅血和流血状态使用，不能一律替换成普通血色。[溅血](S/CharSprite.java#bloodBurstA,blood) [流血](G/actors/buffs/Bleeding.java#L53-L58)
+
+- [白鼠](M/Albino.java#L17-L17) 的 [AlbinoSprite](S/AlbinoSprite.java#AlbinoSprite) 取鼠图后段，待机长停后换帧；[蛮兵](M/Brute.java#L22-L22) 的 [BruteSprite](S/BruteSprite.java#BruteSprite) 则在挥击末尾回到起始图。两者都不需要额外命中回调。
+- [蝙蝠](M/Bat.java#L20-L20) 与 [棕蝙蝠](M/BrownBat.java#L20-L20) 用同一纹理的不同段，待机与移动用同样的扇翼顺序但速度不同，攻击后段又接扇翼。[BatSprite](S/BatSprite.java#BatSprite) [BrownBatSprite](S/BrownBatSprite.java#BrownBatSprite)
+- [蜜蜂](M/Bee.java#L22-L22) 也是飞行变速，但有重复帧且血色只写了六位黄色；[螃蟹](M/Crab.java#L18-L18) 横移另取一段，血色为带高字节的浅黄。[BeeSprite](S/BeeSprite.java#BeeSprite,blood) [CrabSprite](S/CrabSprite.java#CrabSprite,blood)
+- [蓝幽灵](M/BlueWraith.java#L17-L21) 待机与移动共用帧序，攻击和死亡都从静态图起，返回半透明黑色；角色后面的远程调用位于块注释，不应据此增加发射动作。[BlueWraithSprite](S/BlueWraithSprite.java#BlueWraithSprite,blood) [注释范围](M/BlueWraith.java#L99-L180)
+- [强盗](M/Bandit.java#L22-L22) 从盗贼图较后位置取帧，[强盗王](M/BanditKing.java#L28-L28) 用独立图，攻击末尾多回到待机图。王在父类绑定后加漂浮，父类死亡后才移除；它控制粒子发射器，不等于写角色飞行能力。[BanditSprite](S/BanditSprite.java#BanditSprite) [BanditKingSprite](S/BanditKingSprite.java#BanditKingSprite,link,die) [漂浮](S/CharSprite.java#L250-L253,L282-L287)
+- [王墓](M/DwarfKingTomb.java#L22-L22) 与 [控制台](M/ControlPanel.java#L14-L14) 共用 [DwarfKingTombSprite](S/DwarfKingTombSprite.java#DwarfKingTombSprite)。看似静止，实际是待机重复同一图，另三项都克隆它，连死亡也循环；淡出前若又过一个周期仍可再安排渐变，不能把静图等同无完成通知。[循环](W/noosa/MovieClip.java#updateAnimation,clone) [渐变](S/MobSprite.java#onComplete)
+
+## 动作完成前后还有什么
+
+[白食人鱼](M/AlbinoPiranha.java#L30-L30) 待机与快游用相同往返帧，攻击另播较长序列。完成先交父类，只有攻击再在自身当前格起涟漪，未另查水或可见性。[AlbinoPiranhaSprite](S/AlbinoPiranhaSprite.java#AlbinoPiranhaSprite,onComplete) [水纹](G/scenes/GameScene.java#ripple)
+
+两名铁匠共用 [BlacksmithSprite](S/BlacksmithSprite.java#BlacksmithSprite,emitter)，移动和死亡各是单帧，没有设置攻击。绑定后在精灵坐标加固定偏移建立不自动销毁的发射器，加入父组；更新先走父类，再同步可见性，不跟随重算位置。父类完成后仅在可见、发射器存在且待机完成时喷锻造火花、播降低音调的声音，左右音量同按英雄距离反比传入；同格时浮点除零产生正无穷，不能擅自改为按一格处理。[两处选择](M/npcs/Blacksmith.java#L40-L40) [第二位](M/npcs/Blacksmith2.java#L31-L31) [绑定与敲打](S/BlacksmithSprite.java#link,update,onComplete) [距离](G/levels/Level.java#distance)
+
+[坏机器人](M/BrokenRobot.java#L43-L43,canAttack,doAttack,attack) 按地形阻挡求射线，敌人须在去掉起点的路径上；先花时间，含起点的路径有任一格可见就向碰撞格播攻击并等待，否则立即结算。短攻击动作开始前记下碰撞格，完成先交父类，沿途逐格跳过空格、判命中、伤害和可见反馈，英雄被杀则记录失败，未命中显示防御；之后才在攻击动作且自身或所记格可见时从中心画到目标格中心。因此只看见中段也会等待并伤人，却不一定画光束。[BrokenRobotSprite](S/BrokenRobotSprite.java#BrokenRobotSprite,attackPos,attack,onComplete) [父类结算](M/Mob.java#onAttackComplete)
+
+### 飞镖、手里剑和暗影不是同一种等待
+
+[酸蝎](M/Acidic.java#L9-L13) 沿用蝎子的非相邻且弹道碰到目标才可攻击的限制。[AcidicSprite](S/AcidicSprite.java#AcidicSprite,blood) 先构造蝎子精灵，再用同一纹理另一段重建动作、克隆攻击给远射并待机，返回亮绿色血色。继承入口仍能处理相邻普通攻击；非相邻先存格、转向、播远射，完成回待机才发飞镖，飞镖结束通知攻击完成。[条件](M/Scorpio.java#canAttack) [继承行为](S/ScorpioSprite.java#attack,onComplete)
+
+[刺客](M/Assassin.java#L25-L25,canAttack) 只要求魔法弹道碰到敌人格。[AssassinSprite](S/AssassinSprite.java#AssassinSprite,cast,attack) 相邻走父类；否则先查格上角色并发手里剑，接着抽五分之一机会按该角色抗性计算减速时长、对已有或新状态增加时间，最后播放攻击的独立副本 `cast` 再转向。减速不等命中；空格查人为空而抽中时，时长函数解引用即失败。两类投射物都传实物取图像和发光，按距离除速度做位移，结束先杀掉投射物再回调；刺客不靠 `cast` 结束结算。[减速](G/actors/buffs/Slow.java#duration) [附加](G/actors/buffs/Buff.java#L75-L89) [投射](S/MissileSprite.java#reset:22-28,reset:30-67,onComplete) [找人](G/actors/Actor.java#findChar)
+
+刺客出生播放非循环跑动的副本，只有原 `run` 完成才同步清移动标记、待机并唤醒等待者，其余交父类。这个分支不删除位移补间，不能顺便替代位移完成通知。[刺客完成](S/AssassinSprite.java#AssassinSprite,onComplete) [位移完成](S/CharSprite.java#onComplete:408-418)
+
+[燃烧之拳](M/Yog.java#L342-L342,L379-L413) 可沿魔法弹道攻击。[BurningFistSprite](S/BurningFistSprite.java#BurningFistSprite,posToShoot,attack,onComplete) 从慢速待机起，记格后走普通攻击播放；攻击完成**不交父类**，而是先播音、发暗影、回待机，飞弹抵达才通知攻击完成，其他动作仍交父类。可见时连近战也先走飞弹；规则结算时若已相邻则普通攻击，否则再花一次攻击时间，魔法命中才伤害、溅血、闪烁并检查英雄死亡，未中给防御提示。不可见走直接攻击，远程额外耗时在普通耗时之前。[普通入口](M/Mob.java#doAttack,onAttackComplete) [暗影](G/effects/MagicMissile.java#shadow,update:171-182)
+
+### 骨爆发生在普通攻击之前
+
+[矮人巫妖](M/DwarfLich.java#L27-L27,canAttack) 通常只能攻击非相邻且魔法弹道碰到的敌人。[DwarfLichSprite](S/DwarfLichSprite.java#DwarfLichSprite,blood,attack) 长时间停在待机首图，血色鲜绿；若直接要求相邻攻击仍走父类，否则转向后立即骨爆，再播普通攻击。于是可见时爆炸与稍后普通攻击可分别伤人，不可见时普通入口绕过精灵，连爆炸的随机抽取都没有。[普通入口](M/Mob.java#doAttack,onAttackComplete)
+
+1. [骨爆前半](S/DwarfLichSprite.java#boneExplode:51-68) 先震屏，按当前宽度给出的中心、右、左、下、上及四角顺序累加偏移，只用线性上下界过滤。可见且可通行才逐格播骨声、起骨片和石粒；所有范围内格都抽百分之一机会尝试生成红幽灵。生成另要求可通行且无人，成功按深度调整、设追击、延迟加入并淡入和喷粒子，失败返回空也继续。[偏移](W/utils/PathFinder.java#L47-L48) [生成](M/RedWraith.java#spawnAt)
+2. [骨爆后半](S/DwarfLichSprite.java#boneExplode:68-91) 生成尝试后重新找人，只处理英雄。中心伤害下限为深度加五，其余为一，上限均为十加三倍深度；先抽正态整数，再减去以防御为上界的随机整数。仅正值以精灵自身为来源扣血，再抽十五分之一机会延长麻痹一单位；不论正负都检查英雄是否死亡，以物品类别和 `bone explosion` 记录失败，没有提前退出遍历。防御非正时单参抽数返回零且不取随机值。[随机](W/utils/Random.java#NormalIntRange,Int:25-27) [延长而非累加](G/actors/buffs/Buff.java#L91-L96)

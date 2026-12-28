@@ -1,0 +1,43 @@
+
+Callers of "flee" (13):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::flee (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:170
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:43
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:101
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:47
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:54
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:56
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:53
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:54
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:61
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:56
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:124
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:62
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:77
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:69
+

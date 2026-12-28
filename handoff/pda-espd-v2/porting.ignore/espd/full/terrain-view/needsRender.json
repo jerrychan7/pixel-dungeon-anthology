@@ -1,0 +1,85 @@
+{
+  "symbol": "needsRender",
+  "targets": [
+    {
+      "name": "needsRender",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 78,
+      "id": "method:97f4ec952dd55b0c8c34444b1f32e007",
+      "qualifiedName": "com.github.epd.sprout::DungeonTilemap::needsRender",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "DungeonTilemap.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "needsRender",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+        "startLine": 78,
+        "id": "method:97f4ec952dd55b0c8c34444b1f32e007",
+        "qualifiedName": "com.github.epd.sprout::DungeonTilemap::needsRender",
+        "language": "java"
+      },
+      "roots": [
+        "method:97f4ec952dd55b0c8c34444b1f32e007"
+      ],
+      "callers": [
+        {
+          "id": "method:8294aed3d7e114e92ca298b73476caad",
+          "name": "needsRender",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 258,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            258
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:8294aed3d7e114e92ca298b73476caad",
+          "target": "method:97f4ec952dd55b0c8c34444b1f32e007",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "needsRender",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:78"
+          },
+          "line": 258,
+          "provenance": "heuristic"
+        }
+      ],
+      "total": 1,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "needsRender",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 258,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        258
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 500,
+  "truncated": false
+}

@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:6170849b48d5bcbd2e16a3b63f57fb67",
+    "kind": "class",
+    "name": "ScrollOfMirrorImage",
+    "qualifiedName": "com.github.epd.sprout.items.scrolls::ScrollOfMirrorImage",
+    "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java",
+    "language": "java",
+    "startLine": 22,
+    "endLine": 85,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293148066
+  },
+  "score": 120.40542263382633
+}

@@ -1,0 +1,19 @@
+**proc** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java:22
+**Signature:** `void (Char attacker, Char defender, int damage)`
+
+```java
+22		@Override
+23		public void proc(Char attacker, Char defender, int damage) {
+24	
+25			if (defender.properties().contains(Char.Property.EVIL))
+26				defender.damage(Random.Int(damage, damage * 8), this);
+27	
+28			if (enchantment != null)
+29				enchantment.proc(this, attacker, defender, damage);
+30	
+31		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** properties (app/src/main/java/com/github/epd/sprout/actors/Char.java:559), proc (app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354), damage (app/src/main/java/com/github/epd/sprout/actors/Char.java:256), Int (app/src/main/java/com/watabou/utils/Random.java:29), Char (app/src/main/java/com/github/epd/sprout/actors/Char.java:59)

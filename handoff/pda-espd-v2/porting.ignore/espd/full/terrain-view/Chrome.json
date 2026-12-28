@@ -1,0 +1,1036 @@
+{
+  "symbol": "Chrome",
+  "targets": [
+    {
+      "name": "Chrome",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Chrome.java",
+      "startLine": 6,
+      "id": "class:576e480a82a92e8a9de6192c98978428",
+      "qualifiedName": "com.github.epd.sprout::Chrome",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Chrome.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Chrome",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/Chrome.java",
+        "startLine": 6,
+        "id": "class:576e480a82a92e8a9de6192c98978428",
+        "qualifiedName": "com.github.epd.sprout::Chrome",
+        "language": "java"
+      },
+      "roots": [
+        "class:576e480a82a92e8a9de6192c98978428"
+      ],
+      "callers": [
+        {
+          "id": "namespace:03a3b058caaef6ccd15994f15092ee80",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:15f16d24fcf7979ea0243ea0d49f1c09",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/SpellButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:510665e2bd4bc92b282936e24abed153",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toast.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:572736e653adce5d5170c7af7b201db2",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6f0deaa78388ad8e80af5894a23cbe0d",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:818db5078bedde016e57eb1a000d9b78",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:bba493317ed5e6b40efb10359b280600",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c6fd79e6f06321baa81f7b86ae2a5ffa",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:cafd350b15657aa759d8dad6b1b844bb",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:fe51aab93935581b8bd4a259e82dcce6",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0c7e7997ed616bf6a3be9fb1d31e535d",
+          "name": "select",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 150,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            158,
+            159
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1b1bb4bcd049fc479c885820ec491487",
+          "name": "Window",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 39,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:24c572ae3c5929dfab033777dd6bdd7b",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java",
+          "startLine": 111,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            115
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3ddfaf82eb2e0a14157f2323968a1918",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toast.java",
+          "startLine": 28,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:442b111cf0c87aac6a05ef7219be4a48",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 70,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            74,
+            82
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:58e9481e034eb4ac81ae67f84058ec22",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/SpellButton.java",
+          "startLine": 29,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5e010439680ab3b3695d36fe06744b89",
+          "name": "Window",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 35,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:70a62fc36088015042b58c7155b66ddb",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java",
+          "startLine": 31,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8c728841f6bcdd987681efbaf9a64a61",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java",
+          "startLine": 119,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8f319ea041b7aa31d7e8ce2a3dee879b",
+          "name": "WndStory",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 88,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            89
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d572af644fd8bfa2f620f90a48aaacc3",
+          "name": "WndTabbed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 21,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e5f4b4039f2bcadc2ee15a2dcf7baeff",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+          "startLine": 26,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+          "startLine": 21,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:03a3b058caaef6ccd15994f15092ee80",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:15f16d24fcf7979ea0243ea0d49f1c09",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:510665e2bd4bc92b282936e24abed153",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:572736e653adce5d5170c7af7b201db2",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6f0deaa78388ad8e80af5894a23cbe0d",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:818db5078bedde016e57eb1a000d9b78",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bba493317ed5e6b40efb10359b280600",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c6fd79e6f06321baa81f7b86ae2a5ffa",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:cafd350b15657aa759d8dad6b1b844bb",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fe51aab93935581b8bd4a259e82dcce6",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.Chrome"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:0c7e7997ed616bf6a3be9fb1d31e535d",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 158,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:0c7e7997ed616bf6a3be9fb1d31e535d",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 159,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:1b1bb4bcd049fc479c885820ec491487",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 40,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:24c572ae3c5929dfab033777dd6bdd7b",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 115,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:3ddfaf82eb2e0a14157f2323968a1918",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 32,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:442b111cf0c87aac6a05ef7219be4a48",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 74,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:442b111cf0c87aac6a05ef7219be4a48",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 82,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:58e9481e034eb4ac81ae67f84058ec22",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 33,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:5e010439680ab3b3695d36fe06744b89",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 36,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:70a62fc36088015042b58c7155b66ddb",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 35,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:8c728841f6bcdd987681efbaf9a64a61",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 123,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:8f319ea041b7aa31d7e8ce2a3dee879b",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 89,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:d572af644fd8bfa2f620f90a48aaacc3",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 22,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:e5f4b4039f2bcadc2ee15a2dcf7baeff",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 31,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "class:576e480a82a92e8a9de6192c98978428",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Chrome"
+          },
+          "line": 41,
+          "column": 31,
+          "provenance": null
+        }
+      ],
+      "total": 24,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/SpellButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toast.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "select",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 150,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        158,
+        159
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Window",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 39,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java",
+      "startLine": 111,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        115
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toast.java",
+      "startLine": 28,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 70,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        74,
+        82
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/SpellButton.java",
+      "startLine": 29,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Window",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 35,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java",
+      "startLine": 31,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java",
+      "startLine": 119,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndStory",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 88,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        89
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndTabbed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 21,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Tag.java",
+      "startLine": 26,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+      "startLine": 21,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 24,
+  "limit": 500,
+  "truncated": false
+}

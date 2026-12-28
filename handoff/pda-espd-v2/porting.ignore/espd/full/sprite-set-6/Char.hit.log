@@ -1,0 +1,15 @@
+**hit** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Char.java:210
+**Signature:** `boolean (Char attacker, Char defender, boolean magic)`
+
+```java
+210		public static boolean hit(Char attacker, Char defender, boolean magic) {
+211			float acuRoll = Random.Float(attacker.attackSkill(defender));
+212			float defRoll = Random.Float(defender.defenseSkill(attacker));
+213			return (magic ? acuRoll * 2 : acuRoll) >= defRoll;
+214		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** defenseSkill (app/src/main/java/com/github/epd/sprout/actors/Char.java:220), attackSkill (app/src/main/java/com/github/epd/sprout/actors/Char.java:216), Float (app/src/main/java/com/watabou/utils/Random.java:17)
+**Called by ←** zap (app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:148), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:118), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:82), zap (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:135), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:92), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:83), zap (app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:98), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:135), zap (app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:93), zap (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:137), attack (app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:142), attack (app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:143), +18 more

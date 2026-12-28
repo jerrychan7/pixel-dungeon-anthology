@@ -1,0 +1,59 @@
+diff --git a/src/wiki/interface/text-rules.ts b/src/wiki/interface/text-rules.ts
+index 9cf98009..a15a79e6 100644
+--- a/src/wiki/interface/text-rules.ts
++++ b/src/wiki/interface/text-rules.ts
+@@ -88,7 +88,7 @@ export const textRules: readonly RuleGroup[] = [
+   },
+   {
+     files: ['logic/QuickSlot.ts', 'ui/windows/WndSettings.tsx'],
+-    digest: '1ec9b9e000db',
++    digest: '87031a5e6310',
+     keys: ['part.secondQuickslot'],
+   },
+   {
+(1/6) Stage this hunk [y,n,q,a,d,k,K,j,J,g,/,e,p,P,?]? @@ -118,7 +118,7 @@ export const textRules: readonly RuleGroup[] = [
+       'ui/hud/Hud.tsx',
+       'ui/BottomNotices.tsx',
+     ],
+-    digest: '490ee5e0dd14',
++    digest: '7c01cdca34a9',
+     keys: ['part.banners'],
+   },
+   {
+(2/6) Stage this hunk [y,n,q,a,d,k,K,j,J,g,/,e,p,P,?]? @@ -138,7 +138,7 @@ export const textRules: readonly RuleGroup[] = [
+   },
+   {
+     files: ['logic/QuickSlot.ts', 'render/scenes/GameScene.ts'],
+-    digest: 'bd07e96f98b1',
++    digest: '04435365f158',
+     keys: ['mark.crosshair'],
+   },
+   {
+(3/6) Stage this hunk [y,n,q,a,d,k,K,j,J,g,/,e,p,P,?]? @@ -208,7 +208,7 @@ export const textRules: readonly RuleGroup[] = [
+   },
+   {
+     files: ['ui/windows/WndSettings.tsx'],
+-    digest: '76e40c4a3d92',
++    digest: 'd7d9d2b9dbce',
+     keys: [
+       'how.zoomButtons',
+       'set.zoomOut',
+(4/6) Stage this hunk [y,n,q,a,d,k,K,j,J,g,/,e,p,P,?]? @@ -245,7 +245,7 @@ export const textRules: readonly RuleGroup[] = [
+   },
+   {
+     files: ['ui/windows/WindowHost.tsx'],
+-    digest: 'be8b273fc92f',
++    digest: 'b52ee20b54d1',
+     keys: ['how.tapOutside', 'how.clickOutside'],
+   },
+   {
+(5/6) Stage this hunk [y,n,q,a,d,k,K,j,J,g,/,e,p,P,?]? @@ -310,7 +310,7 @@ export const textRules: readonly RuleGroup[] = [
+   },
+   {
+     files: ['render/scenes/CellSelector.ts', 'ui/windows/WndSettings.tsx'],
+-    digest: '71295de0791d',
++    digest: '15b2c4bd54e0',
+     keys: ['camera.text'],
+   },
+   {
+(6/6) Stage this hunk [y,n,q,a,d,K,J,g,/,e,p,P,?]? 

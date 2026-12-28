@@ -1,0 +1,40 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/RatSkull.java** — 38 lines, 6 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.quest;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	
+8	
+9	public class RatSkull extends Item {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			image = ItemSpriteSheet.SKULL;
+14	
+15			unique = true;
+16		}
+17	
+18		@Override
+19		public boolean isUpgradable() {
+20			return false;
+21		}
+22	
+23		@Override
+24		public boolean isIdentified() {
+25			return true;
+26		}
+27	
+28		@Override
+29		public String info() {
+30			return Messages.get(this, "desc");
+31		}
+32	
+33		@Override
+34		public int price() {
+35			return 100;
+36		}
+37	}
+38	

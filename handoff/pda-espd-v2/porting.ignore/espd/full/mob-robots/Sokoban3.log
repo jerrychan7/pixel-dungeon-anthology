@@ -1,0 +1,25 @@
+**app/src/main/java/com/github/epd/sprout/items/teleporter/Sokoban3.java** — 23 lines, 3 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/items/teleporter/JournalPage.java
+
+1	
+2	package com.github.epd.sprout.items.teleporter;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+6	
+7	public class Sokoban3 extends JournalPage {
+8	
+9		{
+10			name = Messages.get(this, "name");
+11			image = ItemSpriteSheet.PAGE_3;
+12			room = 3;
+13	
+14			stackable = false;
+15		}
+16	
+17		@Override
+18		public String info() {
+19			return Messages.get(this, "desc");
+20	
+21		}
+22	}
+23	

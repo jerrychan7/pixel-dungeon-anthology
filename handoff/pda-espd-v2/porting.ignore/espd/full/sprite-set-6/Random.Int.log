@@ -1,0 +1,30 @@
+**2 definitions named "Random.Int"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**Int** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:25
+**Signature:** `int (int max)`
+
+```java
+25		public static int Int(int max) {
+26			return max > 0 ? (int) (Math.random() * max) : 0;
+27		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** createItems (app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:97), tryCook (app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:228, 229), press (app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:177), random (app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:296), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:131), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:28, 31, 34, +2 more), attackProc (app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:25), act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:842), proc (app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:45), transmute (app/src/main/java/com/github/epd/sprout/items/Heap.java:623, 652), execute (app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:33), SokobanSheepSprite (app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSprite.java:27), +279 more
+
+---
+
+**Int** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:29
+**Signature:** `int (int min, int max)`
+
+```java
+29		public static int Int(int min, int max) {
+30			return min + (int) (Math.random() * (max - min));
+31		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** blast (app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:103), proc (app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:84), createItems (app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:675), proc (app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:39), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:57), build (app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:86, 90, 93, +5 more), zap (app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:153), generate (app/src/main/java/com/github/epd/sprout/levels/Patch.java:109), doRead (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:46, 47), createItems (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:512), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:119), random (app/src/main/java/com/github/epd/sprout/items/Gold.java:88), +92 more

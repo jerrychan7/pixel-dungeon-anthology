@@ -1,0 +1,5 @@
+
+Callers of "innerBottom" (0):
+
+method com.watabou.noosa::NinePatch::innerBottom (java) — app/src/main/java/com/watabou/noosa/NinePatch.java:159
+[i] No callers found for "innerBottom"

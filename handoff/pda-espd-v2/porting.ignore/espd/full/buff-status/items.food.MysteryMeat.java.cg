@@ -1,0 +1,67 @@
+**app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java** — 65 lines, 5 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, +5 more
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.actors.buffs.Buff;
+5	import com.github.epd.sprout.actors.buffs.Burning;
+6	import com.github.epd.sprout.actors.buffs.Hunger;
+7	import com.github.epd.sprout.actors.buffs.Paralysis;
+8	import com.github.epd.sprout.actors.buffs.Poison;
+9	import com.github.epd.sprout.actors.buffs.Roots;
+10	import com.github.epd.sprout.actors.buffs.Slow;
+11	import com.github.epd.sprout.actors.hero.Hero;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	import com.github.epd.sprout.utils.GLog;
+15	import com.watabou.utils.Random;
+16	
+17	public class MysteryMeat extends Food {
+18	
+19		{
+20			name = Messages.get(this, "name");
+21			image = ItemSpriteSheet.MYSTERYMEAT;
+22			energy = Hunger.STARVING - Hunger.HUNGRY;
+23			message = Messages.get(this, "eat_msg");
+24		}
+25	
+26		@Override
+27		public void execute(Hero hero, String action) {
+28	
+29			super.execute(hero, action);
+30	
+31			if (action.equals(AC_EAT)) {
+32	
+33				switch (Random.Int(5)) {
+34					case 0:
+35						GLog.w(Messages.get(this, "hot"));
+36						Buff.affect(hero, Burning.class).reignite(hero);
+37						break;
+38					case 1:
+39						GLog.w(Messages.get(this, "legs"));
+40						Buff.prolong(hero, Roots.class, Paralysis.duration(hero));
+41						break;
+42					case 2:
+43						GLog.w(Messages.get(this, "not_well"));
+44						Buff.affect(hero, Poison.class).set(
+45								Poison.durationFactor(hero) * hero.HT / 5);
+46						break;
+47					case 3:
+48						GLog.w(Messages.get(this, "stuffed"));
+49						Buff.prolong(hero, Slow.class, Slow.duration(hero));
+50						break;
+51				}
+52			}
+53		}
+54	
+55		@Override
+56		public String info() {
+57			return Messages.get(this, "desc");
+58		}
+59	
+60		@Override
+61		public int price() {
+62			return 5 * quantity;
+63		}
+64	}
+65	

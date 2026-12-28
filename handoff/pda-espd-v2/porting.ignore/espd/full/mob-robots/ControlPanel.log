@@ -1,0 +1,67 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java** — 65 lines, 8 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.items.RedDewdrop;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.sprites.DwarfKingTombSprite;
+9	
+10	public class ControlPanel extends Mob {
+11	
+12		{
+13			name = Messages.get(this, "name");
+14			spriteClass = DwarfKingTombSprite.class;
+15	
+16			HP = HT = 6000;
+17			defenseSkill = 50;
+18	
+19			EXP = 10;
+20	
+21			hostile = false;
+22			state = PASSIVE;
+23	
+24			loot = new RedDewdrop();
+25			lootChance = 0.05f;
+26	
+27			properties.add(Property.IMMOVABLE);
+28	
+29		}
+30	
+31		@Override
+32		public void beckon(int cell) {
+33			// Do nothing
+34		}
+35	
+36		@Override
+37		public void add(Buff buff) {
+38		}
+39	
+40	
+41		@Override
+42		public int damageRoll() {
+43			return 0;
+44		}
+45	
+46		@Override
+47		public int attackSkill(Char target) {
+48			return 0;
+49		}
+50	
+51		@Override
+52		public int dr() {
+53			return 80;
+54	
+55		}
+56	
+57	
+58		@Override
+59		public String description() {
+60			return Messages.get(this, "desc");
+61		}
+62	
+63	
+64	}
+65	

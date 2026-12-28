@@ -1,0 +1,14 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/ui-actions/work.md sha256=f11c9476d368d8bb33e4d0604eebc1f2f7968a1d5e85912bc4ba3ebe8d1c2c74
+porting.ignore/espd/full/ui-actions/targets.txt sha256=4b20d2ab335d8745b2014e0634a2b8bb37b1862c12a59305bb757253bce8c678
+
+检查了 1 份文档、0 份源码，共 191 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java show=20 coverage=20 一致=true 已指到=20 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/Compass.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java show=27 coverage=27 一致=true 已指到=27 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/Toolbar.java show=47 coverage=47 一致=true 已指到=47 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=8

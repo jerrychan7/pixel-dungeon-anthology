@@ -1,0 +1,191 @@
+**app/src/main/java/com/watabou/noosa/NoosaScript.java** — 189 lines, 23 symbols · used by 12 files: app/src/main/java/com/watabou/noosa/NoosaScriptNoLighting.java, app/src/main/java/com/github/epd/sprout/FogOfWar.java, app/src/main/java/com/github/epd/sprout/effects/Flare.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java, app/src/main/java/com/github/epd/sprout/ui/Archs.java, app/src/main/java/com/watabou/noosa/Image.java, app/src/main/java/com/watabou/glscripts/Script.java, +4 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.watabou.glscripts.Script;
+7	import com.watabou.glwrap.Attribute;
+8	import com.watabou.glwrap.Quad;
+9	import com.watabou.glwrap.Uniform;
+10	import com.watabou.glwrap.Vertexbuffer;
+11	
+12	import java.nio.FloatBuffer;
+13	import java.nio.ShortBuffer;
+14	
+15	public class NoosaScript extends Script {
+16	
+17		public Uniform uCamera;
+18		public Uniform uModel;
+19		public Uniform uTex;
+20		public Uniform uColorM;
+21		public Uniform uColorA;
+22		public Attribute aXY;
+23		public Attribute aUV;
+24	
+25		private Camera lastCamera;
+26	
+27		public NoosaScript() {
+28	
+29			super();
+30			compile(shader());
+31	
+32			uCamera = uniform("uCamera");
+33			uModel = uniform("uModel");
+34			uTex = uniform("uTex");
+35			uColorM = uniform("uColorM");
+36			uColorA = uniform("uColorA");
+37			aXY = attribute("aXYZW");
+38			aUV = attribute("aUV");
+39	
+40			Quad.setupIndices();
+41			Quad.bindIndices();
+42	
+43		}
+44	
+45		@Override
+46		public void use() {
+47	
+48			super.use();
+49	
+50			aXY.enable();
+51			aUV.enable();
+52	
+53		}
+54	
+55		public void drawElements(FloatBuffer vertices, ShortBuffer indices, int size) {
+56	
+57			vertices.position(0);
+58			aXY.vertexPointer(2, 4, vertices);
+59	
+60			vertices.position(2);
+61			aUV.vertexPointer(2, 4, vertices);
+62	
+63			Quad.releaseIndices();
+64			GLES20.glDrawElements(GLES20.GL_TRIANGLES, size, GLES20.GL_UNSIGNED_SHORT, indices);
+65			Quad.bindIndices();
+66	
+67		}
+68	
+69		public void drawQuad(FloatBuffer vertices) {
+70	
+71			vertices.position(0);
+72			aXY.vertexPointer(2, 4, vertices);
+73	
+74			vertices.position(2);
+75			aUV.vertexPointer(2, 4, vertices);
+76	
+77			GLES20.glDrawElements(GLES20.GL_TRIANGLES, Quad.SIZE, GLES20.GL_UNSIGNED_SHORT, 0);
+78	
+79		}
+80	
+81		public void drawQuad(Vertexbuffer buffer) {
+82	
+83			buffer.updateGLData();
+84	
+85			buffer.bind();
+86	
+87			aXY.vertexBuffer(2, 4, 0);
+88			aUV.vertexBuffer(2, 4, 2);
+89	
+90			buffer.release();
+91	
+92			GLES20.glDrawElements(GLES20.GL_TRIANGLES, Quad.SIZE, GLES20.GL_UNSIGNED_SHORT, 0);
+93		}
+94	
+95		public void drawQuadSet(FloatBuffer vertices, int size) {
+96	
+97			if (size == 0) {
+98				return;
+99			}
+100	
+101			vertices.position(0);
+102			aXY.vertexPointer(2, 4, vertices);
+103	
+104			vertices.position(2);
+105			aUV.vertexPointer(2, 4, vertices);
+106	
+107			GLES20.glDrawElements(GLES20.GL_TRIANGLES, Quad.SIZE * size, GLES20.GL_UNSIGNED_SHORT, 0);
+108	
+109		}
+110	
+111		public void drawQuadSet(Vertexbuffer buffer, int length, int offset) {
+112	
+113			if (length == 0) {
+114				return;
+115			}
+116	
+117			buffer.updateGLData();
+118	
+119			buffer.bind();
+120	
+121			aXY.vertexBuffer(2, 4, 0);
+122			aUV.vertexBuffer(2, 4, 2);
+123	
+124			buffer.release();
+125	
+126			GLES20.glDrawElements(GLES20.GL_TRIANGLES, Quad.SIZE * length, GLES20.GL_UNSIGNED_SHORT, Quad.SIZE * Short.SIZE / 8 * offset);
+127		}
+128	
+129		public void lighting(float rm, float gm, float bm, float am, float ra, float ga, float ba, float aa) {
+130			uColorM.value4f(rm, gm, bm, am);
+131			uColorA.value4f(ra, ga, ba, aa);
+132		}
+133	
+134		public void resetCamera() {
+135			lastCamera = null;
+136		}
+137	
+138		public void camera(Camera camera) {
+139			if (camera == null) {
+140				camera = Camera.main;
+141			}
+142			if (camera != lastCamera && camera.matrix != null) {
+143				lastCamera = camera;
+144				uCamera.valueM4(camera.matrix);
+145	
+146				if (!camera.fullScreen) {
+147					GLES20.glEnable(GLES20.GL_SCISSOR_TEST);
+148					GLES20.glScissor(
+149							camera.x,
+150							Game.height - camera.screenHeight - camera.y,
+151							camera.screenWidth,
+152							camera.screenHeight);
+153				} else {
+154					GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
+155				}
+156			}
+157		}
+158	
+159		public static NoosaScript get() {
+160			return Script.use(NoosaScript.class);
+161		}
+162	
+163	
+164		protected String shader() {
+165			return SHADER;
+166		}
+167	
+168		private static final String SHADER =
+169	
+170				"uniform mat4 uCamera;" +
+171						"uniform mat4 uModel;" +
+172						"attribute vec4 aXYZW;" +
+173						"attribute vec2 aUV;" +
+174						"varying vec2 vUV;" +
+175						"void main() {" +
+176						"  gl_Position = uCamera * uModel * aXYZW;" +
+177						"  vUV = aUV;" +
+178						"}" +
+179	
+180						"//\n" +
+181						"varying mediump vec2 vUV;" +
+182						"uniform lowp sampler2D uTex;" +
+183						"uniform lowp vec4 uColorM;" +
+184						"uniform lowp vec4 uColorA;" +
+185						"void main() {" +
+186						"  gl_FragColor = texture2D( uTex, vUV ) * uColorM + uColorA;" +
+187						"}";
+188	}
+189	

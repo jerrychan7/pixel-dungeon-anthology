@@ -1,0 +1,9 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/terrain/work.md sha256=ae47ad5e8f88671e931b1542d55de9b89b0a839bc72c23685d8dc0dcf800ab3c
+porting.ignore/espd/full/terrain/targets.txt sha256=3bf9e9e54271a778073a4c88ef2a715df727af2997270b95c1feec5ceaa9775e
+
+检查了 1 份文档、0 份源码，共 87 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/Layouts.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/Patch.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/Terrain.java show=72 coverage=72 一致=true 已指到=72 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=3

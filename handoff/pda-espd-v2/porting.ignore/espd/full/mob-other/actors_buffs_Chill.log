@@ -1,0 +1,84 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java** — 82 lines, 7 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java, app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java
+
+1	package com.github.epd.sprout.actors.buffs;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.actors.mobs.Thief;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.food.FrozenCarpaccio;
+9	import com.github.epd.sprout.items.food.MysteryMeat;
+10	import com.github.epd.sprout.items.potions.Potion;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.ui.BuffIndicator;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.utils.Random;
+15	
+16	import java.text.DecimalFormat;
+17	
+18	public class Chill extends FlavourBuff {
+19	
+20		@Override
+21		public boolean attachTo(Char target) {
+22			//can't chill what's frozen!
+23			if (target.buff(Frost.class) != null) return false;
+24	
+25			if (super.attachTo(target)) {
+26				Burning.detach(target, Burning.class);
+27	
+28				//chance of potion breaking is the same as speed factor.
+29				if (Random.Float(1f) > speedFactor() && target instanceof Hero) {
+30	
+31					Hero hero = (Hero) target;
+32					Item item = hero.belongings.randomUnequipped();
+33					if (item instanceof Potion) {
+34	
+35						item = item.detach(hero.belongings.backpack);
+36						GLog.w(Messages.get(this, "freezes", item.toString()));
+37						((Potion) item).shatter(hero.pos);
+38	
+39					} else if (item instanceof MysteryMeat) {
+40	
+41						item = item.detach(hero.belongings.backpack);
+42						FrozenCarpaccio carpaccio = new FrozenCarpaccio();
+43						if (!carpaccio.collect(hero.belongings.backpack)) {
+44							Dungeon.level.drop(carpaccio, target.pos).sprite.drop();
+45						}
+46						GLog.w(Messages.get(this, "freezes", item.toString()));
+47	
+48					}
+49				} else if (target instanceof Thief && ((Thief) target).item instanceof Potion) {
+50	
+51					((Potion) ((Thief) target).item).shatter(target.pos);
+52					((Thief) target).item = null;
+53	
+54				}
+55				return true;
+56			} else {
+57				return false;
+58			}
+59		}
+60	
+61		//reduces speed by 10% for every turn remaining, capping at 50%
+62		public float speedFactor() {
+63			return Math.max(0.5f, 1 - cooldown() * 0.1f);
+64		}
+65	
+66		@Override
+67		public int icon() {
+68			return BuffIndicator.FROST;
+69		}
+70	
+71		@Override
+72		public String toString() {
+73			return Messages.get(Chill.class, "name");
+74		}
+75	
+76		@Override
+77		public String desc() {
+78			return Messages.get(this, "desc", dispTurns(), new DecimalFormat("#.##").format((1f - speedFactor()) * 100f));
+79		}
+80	
+81	}
+82	

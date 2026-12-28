@@ -1,0 +1,75 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java** — 73 lines, 13 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.mobs.pets.PET;
+6	import com.github.epd.sprout.items.rings.RingOfHaste;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.scenes.PixelScene;
+9	import com.github.epd.sprout.ui.NewRedButton;
+10	import com.github.epd.sprout.ui.RenderedTextMultiline;
+11	import com.github.epd.sprout.ui.Window;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.github.epd.sprout.utils.Utils;
+14	
+15	public class WndPetHaste extends Window {
+16	
+17		//if people don't get it after this, I quit. I just quit.
+18	
+19		private static final String TXT_MESSAGE = Messages.get(WndPetHaste.class, "msg");
+20	
+21		private static final String TXT_YES = Messages.get(WndPetHaste.class, "yes");
+22		private static final String TXT_NO = Messages.get(WndPetHaste.class, "no");
+23	
+24	
+25		private static final int WIDTH = 120;
+26		private static final int BTN_HEIGHT = 20;
+27		private static final float GAP = 2;
+28	
+29		public WndPetHaste(final PET pet, final RingOfHaste ring) {
+30	
+31			super();
+32	
+33			IconTitle titlebar = new IconTitle();
+34			titlebar.icon(pet.sprite());
+35			titlebar.label(Utils.capitalize(pet.name));
+36			titlebar.setRect(0, 0, WIDTH, 0);
+37			add(titlebar);
+38	
+39			RenderedTextMultiline message = PixelScene
+40					.renderMultiline(TXT_MESSAGE, 6);
+41			message.maxWidth(WIDTH);
+42			message.setPos(0, titlebar.bottom() + GAP);
+43			add(message);
+44	
+45			NewRedButton btnBattle = new NewRedButton(TXT_YES) {
+46				@Override
+47				protected void onClick() {
+48					Dungeon.petHasteLevel = ring.level;
+49					GLog.p(Messages.get(WndPetHaste.class, "faster", pet.name));
+50					hide();
+51				}
+52			};
+53			btnBattle.setRect(0, message.top() + message.height() + GAP, WIDTH,
+54					BTN_HEIGHT);
+55			add(btnBattle);
+56	
+57			NewRedButton btnNonBattle = new NewRedButton(TXT_NO) {
+58				@Override
+59				protected void onClick() {
+60					hide();
+61				}
+62			};
+63	
+64			btnNonBattle.setRect(0, btnBattle.bottom() + GAP, WIDTH, BTN_HEIGHT);
+65			add(btnNonBattle);
+66	
+67	
+68			resize(WIDTH, (int) btnNonBattle.bottom());
+69		}
+70	
+71	
+72	}
+73	

@@ -1,0 +1,807 @@
+**app/src/main/java/com/github/epd/sprout/scenes/GameScene.java** — 805 lines, 95 symbols · used by 225 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, +217 more
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.Badges;
+8	import com.github.epd.sprout.Dungeon;
+9	import com.github.epd.sprout.DungeonTilemap;
+10	import com.github.epd.sprout.FogOfWar;
+11	import com.github.epd.sprout.ShatteredPixelDungeon;
+12	import com.github.epd.sprout.Statistics;
+13	import com.github.epd.sprout.actors.Actor;
+14	import com.github.epd.sprout.actors.blobs.Blob;
+15	import com.github.epd.sprout.actors.mobs.Mob;
+16	import com.github.epd.sprout.effects.BannerSprites;
+17	import com.github.epd.sprout.effects.BlobEmitter;
+18	import com.github.epd.sprout.effects.EmoIcon;
+19	import com.github.epd.sprout.effects.Flare;
+20	import com.github.epd.sprout.effects.FloatingText;
+21	import com.github.epd.sprout.effects.Ripple;
+22	import com.github.epd.sprout.effects.SpellSprite;
+23	import com.github.epd.sprout.items.Heap;
+24	import com.github.epd.sprout.items.consumables.Honeypot;
+25	import com.github.epd.sprout.items.Item;
+26	import com.github.epd.sprout.items.bags.PotionBandolier;
+27	import com.github.epd.sprout.items.bags.ScrollHolder;
+28	import com.github.epd.sprout.items.bags.SeedPouch;
+29	import com.github.epd.sprout.items.bags.WandHolster;
+30	import com.github.epd.sprout.items.potions.Potion;
+31	import com.github.epd.sprout.items.wands.WandOfBlink;
+32	import com.github.epd.sprout.levels.RegularLevel;
+33	import com.github.epd.sprout.levels.features.Chasm;
+34	import com.github.epd.sprout.messages.Messages;
+35	import com.github.epd.sprout.plants.Plant;
+36	import com.github.epd.sprout.sprites.CharSprite;
+37	import com.github.epd.sprout.sprites.DiscardedItemSprite;
+38	import com.github.epd.sprout.sprites.HeroSprite;
+39	import com.github.epd.sprout.sprites.ItemSprite;
+40	import com.github.epd.sprout.sprites.PlantSprite;
+41	import com.github.epd.sprout.ui.ActionIndicator;
+42	import com.github.epd.sprout.ui.AttackIndicator;
+43	import com.github.epd.sprout.ui.Banner;
+44	import com.github.epd.sprout.ui.BusyIndicator;
+45	import com.github.epd.sprout.ui.GameLog;
+46	import com.github.epd.sprout.ui.HealthIndicator;
+47	import com.github.epd.sprout.ui.LootIndicator;
+48	import com.github.epd.sprout.ui.QuickSlotButton;
+49	import com.github.epd.sprout.ui.ResumeIndicator;
+50	import com.github.epd.sprout.ui.StatusPane;
+51	import com.github.epd.sprout.ui.Toast;
+52	import com.github.epd.sprout.ui.Toolbar;
+53	import com.github.epd.sprout.ui.Window;
+54	import com.github.epd.sprout.utils.GLog;
+55	import com.github.epd.sprout.windows.WndBag;
+56	import com.github.epd.sprout.windows.WndBag.Mode;
+57	import com.github.epd.sprout.windows.WndGame;
+58	import com.github.epd.sprout.windows.WndStory;
+59	import com.watabou.noosa.Camera;
+60	import com.watabou.noosa.Game;
+61	import com.watabou.noosa.Group;
+62	import com.watabou.noosa.NoosaScript;
+63	import com.watabou.noosa.NoosaScriptNoLighting;
+64	import com.watabou.noosa.SkinnedBlock;
+65	import com.watabou.noosa.Visual;
+66	import com.watabou.noosa.audio.Music;
+67	import com.watabou.noosa.audio.Sample;
+68	import com.watabou.noosa.particles.Emitter;
+69	import com.watabou.utils.GameMath;
+70	import com.watabou.utils.Random;
+71	
+72	import java.io.IOException;
+73	import java.util.ArrayList;
+74	
+75	public class GameScene extends PixelScene {
+76	
+77		private static final String TXT_WELCOME = Messages.get(GameScene.class, "welcome");
+78		private static final String TXT_WELCOME_BACK = Messages.get(GameScene.class, "welcome_back");
+79	
+80		private static final String TXT_CHASM = Messages.get(GameScene.class, "chasm");
+81		private static final String TXT_WATER = Messages.get(GameScene.class, "water");
+82		private static final String TXT_GRASS = Messages.get(GameScene.class, "grass");
+83		private static final String TXT_DARK = Messages.get(GameScene.class, "dark");
+84		private static final String TXT_SECRETS = Messages.get(GameScene.class, "secrets");
+85	
+86		static GameScene scene;
+87	
+88		private SkinnedBlock water;
+89		private DungeonTilemap tiles;
+90		private FogOfWar fog;
+91		private HeroSprite hero;
+92	
+93		private GameLog log;
+94	
+95		private BusyIndicator busy;
+96	
+97		private static CellSelector cellSelector;
+98	
+99		private Group terrain;
+100		private Group ripples;
+101		private Group plants;
+102		private Group heaps;
+103		private Group mobs;
+104		private Group emitters;
+105		private Group effects;
+106		private Group gases;
+107		private Group spells;
+108		private Group statuses;
+109		private Group emoicons;
+110	
+111		private Toolbar toolbar;
+112		private Toast prompt;
+113	
+114		private AttackIndicator attack;
+115		private LootIndicator loot;
+116		private ActionIndicator action;
+117		private ResumeIndicator resume;
+118	
+119		public Group ghostHP;
+120	
+121		@Override
+122		public void create() {
+123	
+124			Music.INSTANCE.play(Assets.TUNE, true);
+125			Music.INSTANCE.volume(1f);
+126	
+127			ShatteredPixelDungeon.lastClass(Dungeon.hero.heroClass.ordinal());
+128	
+129			super.create();
+130			Camera.main.zoom(GameMath.gate(minZoom, defaultZoom + ShatteredPixelDungeon.zoom(), maxZoom));
+131	
+132			scene = this;
+133	
+134			terrain = new Group();
+135			add(terrain);
+136	
+137			water = new SkinnedBlock(Dungeon.level.getWidth() * DungeonTilemap.SIZE,
+138					Dungeon.level.getHeight() * DungeonTilemap.SIZE, Dungeon.level.waterTex()) {
+139				@Override
+140				protected NoosaScript script() {
+141					return NoosaScriptNoLighting.get();
+142				}
+143	
+144				@Override
+145				public void draw() {
+146					//water has no alpha component, this improves performance
+147					GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ZERO);
+148					super.draw();
+149					GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA);
+150				}
+151			};
+152			terrain.add(water);
+153	
+154			tiles = new DungeonTilemap();
+155			terrain.add(tiles);
+156	
+157			ripples = new Group();
+158			terrain.add(ripples);
+159	
+160			Dungeon.level.addVisuals(this);
+161	
+162			plants = new Group();
+163			add(plants);
+164	
+165			int size = Dungeon.level.plants.size();
+166			for (int i = 0; i < size; i++) {
+167				addPlantSprite(Dungeon.level.plants.valueAt(i));
+168			}
+169	
+170			heaps = new Group();
+171			add(heaps);
+172	
+173			size = Dungeon.level.heaps.size();
+174			for (int i = 0; i < size; i++) {
+175				addHeapSprite(Dungeon.level.heaps.valueAt(i));
+176			}
+177	
+178			emitters = new Group();
+179			effects = new Group();
+180			emoicons = new Group();
+181	
+182			mobs = new Group();
+183			add(mobs);
+184	
+185			ghostHP = new Group();
+186	
+187			for (Mob mob : Dungeon.level.mobs) {
+188				addMobSprite(mob);
+189			}
+190	
+191			add(emitters);
+192			add(effects);
+193	
+194			gases = new Group();
+195			add(gases);
+196	
+197			for (Blob blob : Dungeon.level.blobs.values()) {
+198				blob.emitter = null;
+199				addBlobSprite(blob);
+200			}
+201	
+202			fog = new FogOfWar(Dungeon.level.getWidth(), Dungeon.level.getHeight());
+203			add(fog);
+204	
+205			spells = new Group();
+206			add(spells);
+207	
+208			statuses = new Group();
+209			add(statuses);
+210	
+211			add(emoicons);
+212	
+213			hero = new HeroSprite();
+214			hero.place(Dungeon.hero.pos);
+215			hero.updateArmor();
+216			mobs.add(hero);
+217	
+218			add(new HealthIndicator());
+219	
+220			add(ghostHP);
+221	
+222			add(cellSelector = new CellSelector(tiles));
+223	
+224			StatusPane sb = new StatusPane();
+225			sb.camera = uiCamera;
+226			sb.setSize(uiCamera.width, 0);
+227			add(sb);
+228	
+229			toolbar = new Toolbar();
+230			toolbar.camera = uiCamera;
+231			toolbar.setRect(0, uiCamera.height - toolbar.height(), uiCamera.width,
+232					toolbar.height());
+233			add(toolbar);
+234	
+235			attack = new AttackIndicator();
+236			attack.camera = uiCamera;
+237			add(attack);
+238	
+239			loot = new LootIndicator();
+240			loot.camera = uiCamera;
+241			add(loot);
+242	
+243			action = new ActionIndicator();
+244			action.camera = uiCamera;
+245			add(action);
+246	
+247			resume = new ResumeIndicator();
+248			resume.camera = uiCamera;
+249			add(resume);
+250	
+251			log = new GameLog();
+252			log.camera = uiCamera;
+253			log.newLine();
+254			add(log);
+255	
+256			layoutTags();
+257	
+258			if (Dungeon.depth < Statistics.deepestFloor)
+259				GLog.i(TXT_WELCOME_BACK, Dungeon.depth);
+260			else
+261				GLog.i(TXT_WELCOME, Dungeon.depth);
+262			Sample.INSTANCE.play(Assets.SND_DESCEND);
+263			switch (Dungeon.level.feeling) {
+264				case CHASM:
+265					GLog.w(TXT_CHASM);
+266					break;
+267				case WATER:
+268					GLog.w(TXT_WATER);
+269					break;
+270				case GRASS:
+271					GLog.w(TXT_GRASS);
+272					break;
+273				case DARK:
+274					GLog.w(TXT_DARK);
+275					break;
+276				default:
+277			}
+278			if (Dungeon.level instanceof RegularLevel
+279					&& ((RegularLevel) Dungeon.level).secretDoors > Random
+280					.IntRange(5, 6)) {
+281				GLog.w(TXT_SECRETS);
+282			}
+283	
+284			busy = new BusyIndicator();
+285			busy.camera = uiCamera;
+286			busy.x = 1;
+287			busy.y = sb.bottom() + 1;
+288			add(busy);
+289	
+290			switch (InterlevelScene.mode) {
+291				case RESURRECT:
+292					WandOfBlink.appear(Dungeon.hero, Dungeon.level.entrance);
+293					new Flare(8, 32).color(0xFFFF66, true).show(hero, 2f);
+294					break;
+295				case RETURN:
+296					WandOfBlink.appear(Dungeon.hero, Dungeon.hero.pos);
+297					break;
+298				case FALL:
+299					Chasm.heroLand();
+300					break;
+301				case PALANTIR:
+302					WndStory.showChapter(WndStory.ID_ZOT);
+303					break;
+304				case DESCEND:
+305					switch (Dungeon.depth) {
+306						case 1:
+307							WndStory.showChapter(WndStory.ID_SEWERS);
+308							break;
+309						case 6:
+310							WndStory.showChapter(WndStory.ID_PRISON);
+311							break;
+312						case 11:
+313							WndStory.showChapter(WndStory.ID_CAVES);
+314							break;
+315						case 16:
+316							WndStory.showChapter(WndStory.ID_METROPOLIS);
+317							break;
+318					}
+319	
+320				case JOURNAL:
+321					switch (Dungeon.depth) {
+322						case 50:
+323							WndStory.showChapter(WndStory.ID_SAFELEVEL);
+324							break;
+325						case 51:
+326							WndStory.showChapter(WndStory.ID_SOKOBAN1);
+327							break;
+328						case 52:
+329							WndStory.showChapter(WndStory.ID_SOKOBAN2);
+330							break;
+331						case 53:
+332							WndStory.showChapter(WndStory.ID_SOKOBAN3);
+333							break;
+334						case 54:
+335							WndStory.showChapter(WndStory.ID_SOKOBAN4);
+336							break;
+337						case 55:
+338							WndStory.showChapter(WndStory.ID_TOWN);
+339							break;
+340					}
+341					break;
+342				default:
+343			}
+344	
+345			ArrayList<Item> dropped = Dungeon.droppedItems.get(Dungeon.depth);
+346			if (dropped != null) {
+347				for (Item item : dropped) {
+348					int pos = Dungeon.level.randomRespawnCell();
+349					if (item instanceof Potion) {
+350						((Potion) item).shatter(pos);
+351					} else if (item instanceof Plant.Seed) {
+352						Dungeon.level.plant((Plant.Seed) item, pos);
+353					} else if (item instanceof Honeypot) {
+354						Dungeon.level.drop(((Honeypot) item).shatter(null, pos),
+355								pos);
+356					} else {
+357						Dungeon.level.drop(item, pos);
+358					}
+359				}
+360				Dungeon.droppedItems.remove(Dungeon.depth);
+361			}
+362	
+363			Dungeon.hero.next();
+364	
+365			Camera.main.target = hero;
+366			fadeIn();
+367		}
+368	
+369		@Override
+370		public void destroy() {
+371	
+372			//tell the actor thread to finish, then wait for it to complete any actions it may be doing.
+373			if (actorThread.isAlive()) {
+374				synchronized (GameScene.class) {
+375					synchronized (actorThread) {
+376						actorThread.interrupt();
+377					}
+378					try {
+379						GameScene.class.wait(15000);
+380					} catch (InterruptedException e) {
+381						ShatteredPixelDungeon.reportException(e);
+382					}
+383					synchronized (actorThread) {
+384						if (Actor.processing()) {
+385							Throwable t = new Throwable();
+386							t.setStackTrace(actorThread.getStackTrace());
+387							throw new RuntimeException("timeout waiting for actor thread! ", t);
+388						}
+389					}
+390				}
+391			}
+392	
+393			freezeEmitters = false;
+394	
+395			scene = null;
+396			Badges.saveGlobal();
+397	
+398			super.destroy();
+399		}
+400	
+401		@Override
+402		public synchronized void pause() {
+403			try {
+404				Dungeon.saveAll();
+405				Badges.saveGlobal();
+406			} catch (IOException e) {
+407				//
+408			}
+409		}
+410	
+411		private static final Thread actorThread = new Thread() {
+412			@Override
+413			public void run() {
+414				Actor.process();
+415			}
+416		};
+417	
+418		@Override
+419		public synchronized void update() {
+420			if (Dungeon.hero == null || scene == null) {
+421				return;
+422			}
+423	
+424			super.update();
+425	
+426			if (!freezeEmitters)
+427				water.offset(0, -5 * Game.elapsed);
+428	
+429			if (!Actor.processing() && Dungeon.hero.isAlive()) {
+430				if (!actorThread.isAlive()) {
+431					//if cpu cores are limited, game should prefer drawing the current frame
+432					if (Runtime.getRuntime().availableProcessors() == 1) {
+433						actorThread.setPriority(Thread.NORM_PRIORITY - 1);
+434					}
+435					actorThread.start();
+436				} else {
+437					synchronized (actorThread) {
+438						actorThread.notify();
+439					}
+440				}
+441			}
+442	
+443			if (Dungeon.hero.ready && Dungeon.hero.paralysed == 0) {
+444				log.newLine();
+445			}
+446	
+447			if (tagAttack != attack.active ||
+448					tagLoot != loot.visible ||
+449					tagAction != action.visible ||
+450					tagResume != resume.visible) {
+451	
+452				//we only want to change the layout when new tags pop in, not when existing ones leave.
+453				boolean tagAppearing = (attack.active && !tagAttack) ||
+454						(loot.visible && !tagLoot) ||
+455						(action.visible && !tagAction) ||
+456						(resume.visible && !tagResume);
+457	
+458				tagAttack = attack.active;
+459				tagLoot = loot.visible;
+460				tagAction = action.visible;
+461				tagResume = resume.visible;
+462	
+463				if (tagAppearing) layoutTags();
+464			}
+465	
+466			cellSelector.enable(Dungeon.hero.ready);
+467		}
+468	
+469		private boolean tagAttack = false;
+470		private boolean tagLoot = false;
+471		private boolean tagAction = false;
+472		private boolean tagResume = false;
+473	
+474		public static void layoutTags() {
+475	
+476			if (scene == null) return;
+477	
+478			float tagLeft = ShatteredPixelDungeon.flipTags() ? 0 : uiCamera.width - scene.attack.width();
+479	
+480			if (ShatteredPixelDungeon.flipTags()) {
+481				scene.log.setRect(scene.attack.width(), scene.toolbar.top(), uiCamera.width - scene.attack.width(), 0);
+482			} else {
+483				scene.log.setRect(0, scene.toolbar.top(), uiCamera.width - scene.attack.width(), 0);
+484			}
+485	
+486			float pos = scene.toolbar.top();
+487	
+488			if (scene.tagAttack) {
+489				scene.attack.setPos(tagLeft, pos - scene.attack.height());
+490				scene.attack.flip(tagLeft == 0);
+491				pos = scene.attack.top();
+492			}
+493	
+494			if (scene.tagLoot) {
+495				scene.loot.setPos(tagLeft, pos - scene.loot.height());
+496				scene.loot.flip(tagLeft == 0);
+497				pos = scene.loot.top();
+498			}
+499	
+500			if (scene.tagResume) {
+501				scene.resume.setPos(tagLeft, pos - scene.resume.height());
+502				scene.resume.flip(tagLeft == 0);
+503			}
+504		}
+505	
+506		@Override
+507		protected void onBackPressed() {
+508			if (!cancel()) {
+509				add(new WndGame());
+510			}
+511		}
+512	
+513		@Override
+514		protected void onMenuPressed() {
+515			if (Dungeon.hero.ready) {
+516				selectItem(null, WndBag.Mode.ALL, null);
+517			}
+518		}
+519	
+520		private void addHeapSprite(Heap heap) {
+521			ItemSprite sprite = heap.sprite = (ItemSprite) heaps
+522					.recycle(ItemSprite.class);
+523			sprite.revive();
+524			sprite.link(heap);
+525			heaps.add(sprite);
+526		}
+527	
+528		private void addDiscardedSprite(Heap heap) {
+529			heap.sprite = (DiscardedItemSprite) heaps
+530					.recycle(DiscardedItemSprite.class);
+531			heap.sprite.revive();
+532			heap.sprite.link(heap);
+533			heaps.add(heap.sprite);
+534		}
+535	
+536		private void addPlantSprite(Plant plant) {
+537			(plant.sprite = (PlantSprite) plants.recycle(PlantSprite.class))
+538					.reset(plant);
+539		}
+540	
+541		private void addBlobSprite(final Blob gas) {
+542			if (gas.emitter == null) {
+543				gases.add(new BlobEmitter(gas));
+544			}
+545		}
+546	
+547		private void addMobSprite(Mob mob) {
+548			CharSprite sprite = mob.sprite();
+549			sprite.visible = Dungeon.visible[mob.pos];
+550			mobs.add(sprite);
+551			sprite.link(mob);
+552		}
+553	
+554		private synchronized void prompt(String text) {
+555	
+556			if (prompt != null) {
+557				prompt.killAndErase();
+558				prompt = null;
+559			}
+560	
+561			if (text != null) {
+562				prompt = new Toast(text) {
+563					@Override
+564					protected void onClose() {
+565						cancel();
+566					}
+567				};
+568				prompt.camera = uiCamera;
+569				prompt.setPos((uiCamera.width - prompt.width()) / 2,
+570						uiCamera.height - 60);
+571				add(prompt);
+572			}
+573		}
+574	
+575		private void showBanner(Banner banner) {
+576			banner.camera = uiCamera;
+577			banner.x = align(uiCamera, (uiCamera.width - banner.width) / 2);
+578			banner.y = align(uiCamera, (uiCamera.height - banner.height) / 3);
+579			add(banner);
+580		}
+581	
+582		// -------------------------------------------------------
+583	
+584		public static void add(Plant plant) {
+585			if (scene != null) {
+586				scene.addPlantSprite(plant);
+587			}
+588		}
+589	
+590		public static void add(Blob gas) {
+591			Actor.add(gas);
+592			if (scene != null) {
+593				scene.addBlobSprite(gas);
+594			}
+595		}
+596	
+597		public static void add(Heap heap) {
+598			if (scene != null) {
+599				scene.addHeapSprite(heap);
+600			}
+601		}
+602	
+603		public static void discard(Heap heap) {
+604			if (scene != null) {
+605				scene.addDiscardedSprite(heap);
+606			}
+607		}
+608	
+609		public static void add(Mob mob) {
+610			Dungeon.level.mobs.add(mob);
+611			Actor.add(mob);
+612			scene.addMobSprite(mob);
+613		}
+614	
+615		public static void add(Mob mob, float delay) {
+616			Dungeon.level.mobs.add(mob);
+617			Actor.addDelayed(mob, delay);
+618			scene.addMobSprite(mob);
+619		}
+620	
+621		public static void add(EmoIcon icon) {
+622			scene.emoicons.add(icon);
+623		}
+624	
+625		public static void effect(Visual effect) {
+626			scene.effects.add(effect);
+627		}
+628	
+629		public static Ripple ripple(int pos) {
+630			Ripple ripple = (Ripple) scene.ripples.recycle(Ripple.class);
+631			ripple.reset(pos);
+632			return ripple;
+633		}
+634	
+635		public static SpellSprite spellSprite() {
+636			return (SpellSprite) scene.spells.recycle(SpellSprite.class);
+637		}
+638	
+639		public static Emitter emitter() {
+640			if (scene != null) {
+641				Emitter emitter = (Emitter) scene.emitters.recycle(Emitter.class);
+642				emitter.revive();
+643				return emitter;
+644			} else {
+645				return null;
+646			}
+647		}
+648	
+649		public static FloatingText status() {
+650			return scene != null ? (FloatingText) scene.statuses
+651					.recycle(FloatingText.class) : null;
+652		}
+653	
+654		public static void pickUp(Item item) {
+655			scene.toolbar.pickup(item);
+656		}
+657	
+658		public static void updateMap() {
+659			if (scene != null) {
+660				scene.tiles.updateMap();
+661			}
+662		}
+663	
+664		public static void updateMap(int cell) {
+665			if (scene != null) {
+666				scene.tiles.updateMapCell(cell);
+667			}
+668		}
+669	
+670		public static void discoverTile(int pos, int oldValue) {
+671			if (scene != null) {
+672				scene.tiles.discover(pos, oldValue);
+673			}
+674		}
+675	
+676		public static void show(Window wnd) {
+677			cancelCellSelector();
+678			scene.add(wnd);
+679		}
+680	
+681		public static void updateFog() {
+682			if (scene != null)
+683				scene.fog.updateFog();
+684		}
+685	
+686		public static void updateFog(int x, int y, int w, int h) {
+687			if (scene != null) {
+688				scene.fog.updateFogArea(x, y, w, h);
+689			}
+690		}
+691	
+692		public static void afterObserve() {
+693			if (scene != null) {
+694				for (Mob mob : Dungeon.level.mobs) {
+695					if (mob.sprite != null)
+696						mob.sprite.visible = Dungeon.visible[mob.pos];
+697				}
+698			}
+699		}
+700	
+701		public static void flash(int color) {
+702			scene.fadeIn(0xFF000000 | color, true);
+703		}
+704	
+705		public static void gameOver() {
+706			Banner gameOver = new Banner(
+707					BannerSprites.get(BannerSprites.Type.GAME_OVER));
+708			gameOver.show(0x000000, 1f);
+709			scene.showBanner(gameOver);
+710	
+711			Sample.INSTANCE.play(Assets.SND_DEATH);
+712		}
+713	
+714		public static void bossSlain() {
+715			if (Dungeon.hero.isAlive()) {
+716				Banner bossSlain = new Banner(
+717						BannerSprites.get(BannerSprites.Type.BOSS_SLAIN));
+718				bossSlain.show(0xFFFFFF, 0.3f, 5f);
+719				scene.showBanner(bossSlain);
+720	
+721				Sample.INSTANCE.play(Assets.SND_BOSS);
+722			}
+723		}
+724	
+725		public static void levelCleared() {
+726			if (Dungeon.hero.isAlive()) {
+727				Banner levelCleared = new Banner(
+728						BannerSprites.get(BannerSprites.Type.CLEARED));
+729				levelCleared.show(0xFFFFFF, 0.3f, 5f);
+730				scene.showBanner(levelCleared);
+731			}
+732		}
+733	
+734		public static void handleCell(int cell) {
+735			cellSelector.select(cell);
+736		}
+737	
+738		public static void selectCell(CellSelector.Listener listener) {
+739			cellSelector.listener = listener;
+740			if (scene != null)
+741				scene.prompt(listener.prompt());
+742		}
+743	
+744		private static boolean cancelCellSelector() {
+745			if (cellSelector.listener != null
+746					&& cellSelector.listener != defaultCellListener) {
+747				cellSelector.cancel();
+748				return true;
+749			} else {
+750				return false;
+751			}
+752		}
+753	
+754		public static WndBag selectItem(WndBag.Listener listener, WndBag.Mode mode,
+755		                                String title) {
+756			cancelCellSelector();
+757	
+758			WndBag wnd = mode == Mode.SEED ? WndBag.getBag(SeedPouch.class,
+759					listener, mode, title) : mode == Mode.SCROLL ? WndBag.getBag(
+760					ScrollHolder.class, listener, mode, title)
+761					: mode == Mode.POTION ? WndBag.getBag(PotionBandolier.class,
+762					listener, mode, title) : mode == Mode.WAND ? WndBag
+763					.getBag(WandHolster.class, listener, mode, title)
+764					: WndBag.lastBag(listener, mode, title);
+765	
+766			scene.add(wnd);
+767	
+768			return wnd;
+769		}
+770	
+771		static boolean cancel() {
+772			if (Dungeon.hero.curAction != null || Dungeon.hero.resting) {
+773	
+774				Dungeon.hero.curAction = null;
+775				Dungeon.hero.resting = false;
+776				return true;
+777	
+778			} else {
+779	
+780				return cancelCellSelector();
+781	
+782			}
+783		}
+784	
+785		public static void ready() {
+786			selectCell(defaultCellListener);
+787			QuickSlotButton.cancel();
+788			if (scene != null && scene.toolbar != null) scene.toolbar.examining = false;
+789		}
+790	
+791		private static final CellSelector.Listener defaultCellListener = new CellSelector.Listener() {
+792			@Override
+793			public void onSelect(Integer cell) {
+794				if (Dungeon.hero.handle(cell)) {
+795					Dungeon.hero.next();
+796				}
+797			}
+798	
+799			@Override
+800			public String prompt() {
+801				return null;
+802			}
+803		};
+804	}
+805	

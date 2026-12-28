@@ -1,0 +1,45 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/Preferences.java：行数 120；类型 1、方法 9、属性 33；字段 1、常量 31、枚举常量 1；匿名类 0、匿名方法 0。
+枚举 `Preferences` L10–120；字段 1、常量 31、枚举常量 1
+  枚举常量 `INSTANCE` L12
+  常量 `KEY_LANDSCAPE` L14
+  常量 `KEY_IMMERSIVE` L15
+  常量 `KEY_SCALE` L16
+  常量 `KEY_MUSIC` L17
+  常量 `KEY_SOUND_FX` L18
+  常量 `KEY_FLIPTOOLBAR` L19
+  常量 `KEY_FLIPTAGS` L20
+  常量 `KEY_BARMODE` L21
+  常量 `KEY_ZOOM` L22
+  常量 `KEY_LAST_CLASS` L23
+  常量 `KEY_CHALLENGES` L24
+  常量 `KEY_QUICKSLOTS` L25
+  常量 `KEY_INTRO` L26
+  常量 `KEY_BRIGHTNESS` L27
+  常量 `KEY_VERSION` L28
+  常量 `KEY_LANG` L29
+  常量 `KEY_CLASSICFONT` L30
+  常量 `KEY_AUTOCOLLECT` L31
+  常量 `KEY_DEWMODE` L32
+  常量 `KEY_MAPSIZE` L33
+  常量 `KEY_HEROHP` L36
+  常量 `KEY_HEROATK` L37
+  常量 `KEY_HERODEF` L38
+  常量 `KEY_HEROSTR` L39
+  常量 `KEY_MORESHOPS` L40
+  常量 `KEY_SHOPCHEAPER` L41
+  常量 `KEY_VIALUNLIMIT` L42
+  常量 `KEY_SUPERDEW` L43
+  常量 `KEY_UPGRADETWEAKS` L44
+  常量 `KEY_MORELOOTS` L45
+  常量 `KEY_QUESTTWEAKS` L46
+  字段 `prefs` L49
+  `get` L51–56 `SharedPreferences ()`
+  `getInt` L58–60 `int (String key, int defValue)`
+  `getInt` L62–77 `int (String key, int defValue, int min, int max)`
+  `getBoolean` L79–87 `boolean (String key, boolean defValue)`
+  `getString` L89–91 `String (String key, String defValue)`
+  `getString` L93–107 `String (String key, String defValue, int maxLength)`
+  `put` L109–111 `void (String key, int value)`
+  `put` L113–115 `void (String key, boolean value)`
+  `put` L117–119 `void (String key, String value)`

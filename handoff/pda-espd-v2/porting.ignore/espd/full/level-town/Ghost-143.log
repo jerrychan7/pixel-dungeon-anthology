@@ -1,0 +1,543 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java** — 681 lines, 78 symbols · used by 11 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java, app/src/main/java/com/github/epd/sprout/windows/WndImp.java, app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java, app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java, +3 more
+
+143								break;
+144							case 2:
+145								GameScene.show(new WndQuest(this, TXT_GNOLL2));
+146								break;
+147							case 3:
+148								GameScene.show(new WndQuest(this, TXT_CRAB2));
+149								break;
+150						}
+151	
+152						int newPos = -1;
+153						for (int i = 0; i < 10; i++) {
+154							newPos = Dungeon.level.randomRespawnCell();
+155							if (newPos != -1) {
+156								break;
+157							}
+158						}
+159						if (newPos != -1) {
+160	
+161							CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT),
+162									0.2f, 3);
+163							pos = newPos;
+164							sprite.place(pos);
+165							sprite.visible = Dungeon.visible[pos];
+166						}
+167					}
+168				}
+169			} else {
+170				Mob questBoss;
+171				String txt_quest;
+172	
+173				switch (Quest.type) {
+174					case 1:
+175					default:
+176						questBoss = new FetidRat();
+177						txt_quest = Utils.format(TXT_RAT1, Dungeon.hero.givenName());
+178						break;
+179					case 2:
+180						questBoss = new GnollTrickster();
+181						txt_quest = Utils.format(TXT_GNOLL1, Dungeon.hero.givenName());
+182						break;
+183					case 3:
+184						questBoss = new GreatCrab();
+185						txt_quest = Utils.format(TXT_CRAB1, Dungeon.hero.givenName());
+186						break;
+187				}
+188	
+189				questBoss.pos = Dungeon.level.randomRespawnCell();
+190	
+191				if (questBoss.pos != -1) {
+192					GameScene.add(questBoss);
+193					GameScene.show(new WndQuest(this, txt_quest));
+194					Quest.given = true;
+195					Journal.add(Journal.Feature.GHOST);
+196				}
+197	
+198			}
+199			return false;
+200		}
+201	
+202		@Override
+203		public String description() {
+204			return Messages.get(Ghost.class, "desc");
+205		}
+206	
+207		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+208	
+209		static {
+210			IMMUNITIES.add(Paralysis.class);
+211			IMMUNITIES.add(Roots.class);
+212		}
+213	
+214		@Override
+215		public HashSet<Class<?>> immunities() {
+216			return IMMUNITIES;
+217		}
+218	
+219		public static class Quest {
+220	
+221			private static boolean spawned;
+222	
+223			private static int type;
+224	
+225			private static boolean given;
+226			private static boolean processed;
+227	
+228			private static int depth;
+229	
+230			public static Weapon weapon;
+231			public static Armor armor;
+232	
+233			public static void reset() {
+234				spawned = false;
+235	
+236				weapon = null;
+237				armor = null;
+238			}
+239	
+240			private static final String NODE = "sadGhost";
+241	
+242			private static final String SPAWNED = "spawned";
+243			private static final String TYPE = "type";
+244			private static final String GIVEN = "given";
+245			private static final String PROCESSED = "processed";
+246			private static final String DEPTH = "depth";
+247			private static final String WEAPON = "weapon";
+248			private static final String ARMOR = "armor";
+249	
+250			public static void storeInBundle(Bundle bundle) {
+251	
+252				Bundle node = new Bundle();
+253	
+254				node.put(SPAWNED, spawned);
+255	
+256				if (spawned) {
+257	
+258					node.put(TYPE, type);
+259	
+260					node.put(GIVEN, given);
+261					node.put(DEPTH, depth);
+262					node.put(PROCESSED, processed);
+263	
+264					node.put(WEAPON, weapon);
+265					node.put(ARMOR, armor);
+266				}
+267	
+268				bundle.put(NODE, node);
+269			}
+270	
+271			public static void restoreFromBundle(Bundle bundle) {
+272	
+273				Bundle node = bundle.getBundle(NODE);
+274	
+275				if (!node.isNull() && (spawned = node.getBoolean(SPAWNED))) {
+276	
+277					type = node.getInt(TYPE);
+278					given = node.getBoolean(GIVEN);
+279					processed = node.getBoolean(PROCESSED);
+280	
+281					depth = node.getInt(DEPTH);
+282	
+283					weapon = (Weapon) node.get(WEAPON);
+284					armor = (Armor) node.get(ARMOR);
+285				} else {
+286					reset();
+287				}
+288			}
+289	
+290			public static void spawn(SewerLevel level) {
+291				if (!spawned && Dungeon.depth > 1
+292						&& Random.Int(5 - Dungeon.depth) == 0) {
+293	
+294					Ghost ghost = new Ghost();
+295					do {
+296						ghost.pos = level.randomRespawnCell();
+297					} while (ghost.pos == -1);
+298					level.mobs.add(ghost);
+299	
+300					spawned = true;
+301					// dungeon depth determines type of quest.
+302					// depth2=fetid rat, 3=gnoll trickster, 4=great crab
+303					type = Dungeon.depth - 1;
+304	
+305					given = false;
+306					processed = false;
+307					depth = Dungeon.depth;
+308	
+309					do {
+310						weapon = Generator.randomWeapon(Dungeon.questTweaks ? 18 : 10);
+311					} while (weapon instanceof MissileWeapon);
+312					armor = Generator.randomArmor(Dungeon.questTweaks ? 18 : 10);
+313	
+314					for (int i = 1; i <= 3; i++) {
+315						Item another;
+316						do {
+317							another = Generator.randomWeapon(Dungeon.questTweaks ? 18 : (10 + i));
+318						} while (another instanceof MissileWeapon);
+319						if (another.level >= weapon.level) {
+320							weapon = (Weapon) another;
+321						}
+322						another = Generator.randomArmor(Dungeon.questTweaks ? 18 : (10 + i));
+323						if (another.level >= armor.level) {
+324							armor = (Armor) another;
+325						}
+326					}
+327	
+328					weapon.identify();
+329					armor.identify();
+330	
+331					if (Dungeon.questTweaks) {
+332						weapon.upgrade(30);
+333						armor.upgrade(30);
+334					}
+335				}
+336			}
+337	
+338			public static void process() {
+339				if (spawned && given && !processed && (depth == Dungeon.depth)) {
+340					GLog.n(Messages.get(Ghost.class, "process"));
+341					Sample.INSTANCE.play(Assets.SND_GHOST);
+342					processed = true;
+343					Generator.Category.ARTIFACT.probs[10] = 1; // flags the dried
+344					// rose as
+345					// spawnable.
+346				}
+347			}
+348	
+349			public static void complete() {
+350				weapon = null;
+351				armor = null;
+352	
+353				Journal.remove(Journal.Feature.GHOST);
+354			}
+355	
+356			public static boolean completed() {
+357				return spawned && processed;
+358			}
+359		}
+360	
+361		public static class FetidRat extends Rat {
+362	
+363			{
+364				name = Messages.get(Ghost.class, "ratname");
+365				spriteClass = FetidRatSprite.class;
+366	
+367				HP = HT = 20;
+368				defenseSkill = 5;
+369	
+370				EXP = 4;
+371	
+372				state = WANDERING;
+373			}
+374	
+375			@Override
+376			public int attackSkill(Char target) {
+377				return 12;
+378			}
+379	
+380			@Override
+381			public int dr() {
+382				return 2;
+383			}
+384	
+385			@Override
+386			public int attackProc(Char enemy, int damage) {
+387				if (Random.Int(3) == 0) {
+388					Buff.affect(enemy, Ooze.class);
+389				}
+390	
+391				return damage;
+392			}
+393	
+394			@Override
+395			public int defenseProc(Char enemy, int damage) {
+396	
+397				GameScene.add(Blob.seed(pos, 20, StenchGas.class));
+398	
+399				return super.defenseProc(enemy, damage);
+400			}
+401	
+402			@Override
+403			public void die(Object cause) {
+404				super.die(cause);
+405	
+406				Quest.process();
+407			}
+408	
+409			@Override
+410			public String description() {
+411				return Messages.get(Ghost.class, "ratdesc");
+412			}
+413	
+414			private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+415	
+416			static {
+417				IMMUNITIES.add(StenchGas.class);
+418			}
+419	
+420			@Override
+421			public HashSet<Class<?>> immunities() {
+422				return IMMUNITIES;
+423			}
+424		}
+425	
+426		public static class GnollTrickster extends Gnoll {
+427			{
+428				name = Messages.get(Ghost.class, "gnollname");
+429				spriteClass = GnollTricksterSprite.class;
+430	
+431				HP = HT = 40;
+432				defenseSkill = 5;
+433	
+434				EXP = 5;
+435	
+436				state = WANDERING;
+437	
+438				loot = Generator.random(CurareDart.class);
+439				lootChance = 1f;
+440			}
+441	
+442			private int combo = 0;
+443	
+444			@Override
+445			public int attackSkill(Char target) {
+446				return 16;
+447			}
+448	
+449			@Override
+450			protected boolean canAttack(Char enemy) {
+451				Ballistica attack = new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT);
+452				if (!Dungeon.level.adjacent(pos, enemy.pos) && attack.collisionPos == enemy.pos) {
+453					combo++;
+454					return true;
+455				} else {
+456					return false;
+457				}
+458			}
+459	
+460			@Override
+461			public int attackProc(Char enemy, int damage) {
+462				// The gnoll's attacks get more severe the more the player lets it
+463				// hit them
+464				int effect = Random.Int(4) + combo;
+465	
+466				if (effect > 2) {
+467	
+468					if (effect >= 6 && enemy.buff(Burning.class) == null) {
+469	
+470						if (Level.flamable[enemy.pos])
+471							GameScene.add(Blob.seed(enemy.pos, 4, Fire.class));
+472						Buff.affect(enemy, Burning.class).reignite(enemy);
+473	
+474					} else
+475						Buff.affect(enemy, Poison.class).set(
+476								(effect - 2) * Poison.durationFactor(enemy));
+477	
+478				}
+479				return damage;
+480			}
+481	
+482			@Override
+483			protected boolean getCloser(int target) {
+484				combo = 0; // if he's moving, he isn't attacking, reset combo.
+485				if (Dungeon.level.adjacent(pos, enemy.pos)) {
+486					return getFurther(target);
+487				} else {
+488					return super.getCloser(target);
+489				}
+490			}
+491	
+492			@Override
+493			public void die(Object cause) {
+494				super.die(cause);
+495	
+496				Quest.process();
+497			}
+498	
+499			@Override
+500			public String description() {
+501				return Messages.get(Ghost.class, "gnolldesc");
+502			}
+503	
+504			private static final String COMBO = "combo";
+505	
+506			@Override
+507			public void storeInBundle(Bundle bundle) {
+508				super.storeInBundle(bundle);
+509				bundle.put(COMBO, combo);
+510			}
+511	
+512			@Override
+513			public void restoreFromBundle(Bundle bundle) {
+514				super.restoreFromBundle(bundle);
+515				combo = bundle.getInt(COMBO);
+516			}
+517	
+518		}
+519	
+520		public static class GreatCrab extends Crab {
+521			{
+522				name = Messages.get(Ghost.class, "crabname");
+523				spriteClass = GreatCrabSprite.class;
+524	
+525				HP = HT = 50;
+526				defenseSkill = 0; // see damage()
+527				baseSpeed = 1f;
+528	
+529				EXP = 6;
+530	
+531				state = WANDERING;
+532			}
+533	
+534			private int moving = 0;
+535	
+536			@Override
+537			protected boolean getCloser(int target) {
+538				// this is used so that the crab remains slower, but still detects
+539				// the player at the expected rate.
+540				moving++;
+541				if (moving < 3) {
+542					return super.getCloser(target);
+543				} else {
+544					moving = 0;
+545					return true;
+546				}
+547	
+548			}
+549	
+550			@Override
+551			public void damage(int dmg, Object src) {
+552				// crab blocks all attacks originating from the hero or enemy
+553				// characters or traps if it is alerted.
+554				// All direct damage from these sources is negated, no exceptions.
+555				// blob/debuff effects go through as normal.
+556				if (enemySeen
+557						&& (src instanceof Wand
+558						|| src instanceof LightningTrap.Electricity || src instanceof Char)) {
+559					GLog.n(Messages.get(Ghost.class, "crabblock"));
+560					sprite.showStatus(CharSprite.NEUTRAL, Messages.get(Ghost.class, "crabdef"));
+561				} else {
+562					super.damage(dmg, src);
+563				}
+564			}
+565	
+566			@Override
+567			public void die(Object cause) {
+568				super.die(cause);
+569	
+570				Quest.process();
+571	
+572				Item.autocollect(new MysteryMeat(), pos);
+573			}
+574	
+575			@Override
+576			public String description() {
+577				return Messages.get(Ghost.class, "crabdesc");
+578			}
+579		}
+580	
+581		public static class GnollArcher extends Gnoll {
+582	
+583			private static final String TXT_KILLCOUNT = Messages.get(Ghost.class, "killcount");
+584	
+585			{
+586				name = Messages.get(Ghost.class, "archername");
+587				spriteClass = GnollArcherSprite.class;
+588	
+589				HP = HT = 30;
+590				defenseSkill = 5;
+591	
+592				EXP = 1;
+593	
+594				baseSpeed = (1.5f - (Dungeon.depth / 27));
+595	
+596				state = WANDERING;
+597	
+598				loot = Generator.random(Generator.Category.SEED);
+599				lootChance = 0.01f;
+600	
+601				lootOther = Generator.random(Generator.Category.MUSHROOM);
+602				lootChanceOther = 0.01f;
+603	
+604			}
+605	
+606	
+607			@Override
+608			public int attackSkill(Char target) {
+609				return 26;
+610			}
+611	
+612			@Override
+613			protected boolean canAttack(Char enemy) {
+614				Ballistica attack = new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT);
+615				return !Dungeon.level.adjacent(pos, enemy.pos) && attack.collisionPos == enemy.pos;
+616			}
+617	
+618			@Override
+619			public int damageRoll() {
+620				return Random.NormalIntRange(1 + Math.round(Statistics.archersKilled / 10), 8 + Math.round(Statistics.archersKilled / 5));
+621			}
+622	
+623	
+624			@Override
+625			protected boolean getCloser(int target) {
+626				if (Dungeon.level.adjacent(pos, enemy.pos)) {
+627					return getFurther(target);
+628				} else {
+629					return super.getCloser(target);
+630				}
+631			}
+632	
+633			@Override
+634			public void die(Object cause) {
+635	
+636				if (Dungeon.depth > 25) {
+637					Item.autocollect(new ForestDart(3), pos);
+638				}
+639	
+640				Statistics.archersKilled++;
+641				GLog.h(TXT_KILLCOUNT, Statistics.archersKilled);
+642	
+643				super.die(cause);
+644				if (Dungeon.depth < 27) {
+645					Item.autocollect(new SewersKey(), pos);
+646					explodeDew(pos);
+647				} else {
+648					explodeDew(pos);
+649				}
+650	
+651				if (!Dungeon.limitedDrops.tengukey.dropped() && Dungeon.tengukilled && Statistics.archersKilled > 30 && Random.Int(10) == 0) {
+652					Dungeon.limitedDrops.tengukey.drop();
+653					Item.autocollect(new TenguKey(), pos);
+654				}
+655	
+656				if (!Dungeon.limitedDrops.tengukey.dropped() && Dungeon.tengukilled && Statistics.archersKilled > 50) {
+657					Dungeon.limitedDrops.tengukey.drop();
+658					Item.autocollect(new TenguKey(), pos);
+659				}
+660	
+661				if (!Dungeon.limitedDrops.safespotpage.dropped() && Statistics.archersKilled > 15 && Random.Int(10) == 0) {
+662					Dungeon.limitedDrops.safespotpage.drop();
+663					Item.autocollect(new SafeSpotPage(), pos);
+664				}
+665	
+666				if (!Dungeon.limitedDrops.safespotpage.dropped() && Statistics.archersKilled > 50) {
+667					Dungeon.limitedDrops.safespotpage.drop();
+668					Item.autocollect(new SafeSpotPage(), pos);
+669				}
+670			}
+671	
+672	
+673			@Override
+674			public String description() {
+675				return Messages.get(Ghost.class, "archerdesc");
+676			}
+677	
+678	
+679		}
+680	}
+681	
+
+(lines 143–681 of 681 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

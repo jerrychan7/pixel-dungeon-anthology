@@ -1,0 +1,38 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/webmcp/webmcp.browser.test.tsx
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+stderr | src/ui/webmcp/webmcp.browser.test.tsx > 默认不注册。真人打开授权；Esc 只关授权；只读可停止。
+[STRICT_READ_UNTRACKED] Reactive value "startTools.mode" read directly in <PermissionDialog> will not update. Move it into a tracking scope (JSX, a memo, or an effect's compute function).
+  in <App> › <Show> › value › <Show> › value › <Errored> › children › <Show> › value › <DungeonPage> › <Show> › value › <WebMcp> › <PermissionDialog>
+  at http://127.0.0.1:23316/src/ui/webmcp/WebMcp.tsx:137:45
+[STRICT_READ_UNTRACKED] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/strict-read-untracked
+[STRICT_READ_UNTRACKED] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#strict_read_untracked — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#strict_read_untracked
+stderr | src/ui/webmcp/webmcp.browser.test.tsx > 默认不注册。真人打开授权；Esc 只关授权；只读可停止。
+[STRICT_READ_UNTRACKED] Reactive value "startTools.mode" read directly in <PermissionDialog> will not update. Move it into a tracking scope (JSX, a memo, or an effect's compute function).
+  in <App> › <Show> › value › <Show> › value › <Errored> › children › <Show> › value › <DungeonPage> › <Show> › value › <WebMcp> › <PermissionDialog>
+  at http://127.0.0.1:23316/src/ui/webmcp/WebMcp.tsx:137:45
+stderr | src/ui/webmcp/webmcp.browser.test.tsx > 丢失指针捕获或漏掉抬起后仍可观察；游戏收到独立菜单事件之前先作废旧工具
+[STRICT_READ_UNTRACKED] Reactive value "startTools.mode" read directly in <PermissionDialog> will not update. Move it into a tracking scope (JSX, a memo, or an effect's compute function).
+  in <App> › <Show> › value › <Show> › value › <Errored> › children › <Show> › value › <DungeonPage> › <Show> › value › <WebMcp> › <PermissionDialog>
+  at http://127.0.0.1:23316/src/ui/webmcp/WebMcp.tsx:137:45
+stderr | src/ui/webmcp/webmcp.browser.test.tsx > 只在切入允许操作时确认，连续两个真实地牢等待无需额外弹窗，降档不再注册写工具
+[STRICT_READ_UNTRACKED] Reactive value "startTools.mode" read directly in <PermissionDialog> will not update. Move it into a tracking scope (JSX, a memo, or an effect's compute function).
+  in <App> › <Show> › value › <Show> › value › <Errored> › children › <Show> › value › <DungeonPage> › <Show> › value › <WebMcp> › <PermissionDialog>
+  at http://127.0.0.1:23316/src/ui/webmcp/WebMcp.tsx:137:45
+stderr | src/ui/webmcp/webmcp.browser.test.tsx > 允许操作在同局持续，前后台与焦点切换作废旧状态，主菜单重开后关闭
+[STRICT_READ_UNTRACKED] Reactive value "startTools.mode" read directly in <PermissionDialog> will not update. Move it into a tracking scope (JSX, a memo, or an effect's compute function).
+  in <App> › <Show> › value › <Show> › value › <Errored> › children › <Show> › value › <DungeonPage> › <Show> › value › <WebMcp> › <PermissionDialog>
+  at http://127.0.0.1:23316/src/ui/webmcp/WebMcp.tsx:137:45
+stderr | src/ui/webmcp/webmcp.browser.test.tsx > 允许操作在同局持续，前后台与焦点切换作废旧状态，主菜单重开后关闭
+[STRICT_READ_UNTRACKED] Reactive value "startTools.mode" read directly in <PermissionDialog> will not update. Move it into a tracking scope (JSX, a memo, or an effect's compute function).
+  in <App> › <Show> › value › <Show> › value › <Errored> › children › <Show> › value › <DungeonPage> › <Show> › value › <WebMcp> › <PermissionDialog>
+  at http://127.0.0.1:23316/src/ui/webmcp/WebMcp.tsx:137:45
+ ✓ |app| src/ui/webmcp/webmcp.browser.test.tsx (4 tests) 15771ms
+   ✓ 允许操作在同局持续，前后台与焦点切换作废旧状态，主菜单重开后关闭 1189ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  04:29:06
+   Duration  16.47s (tests 98%, worker 2%)
+

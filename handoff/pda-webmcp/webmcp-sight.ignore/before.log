@@ -1,0 +1,1501 @@
+$ node scripts/test-lock.ts -- vitest run --project node src/render/scenes/visible-cells.test.ts
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ❯ |node| src/render/scenes/visible-cells.test.ts (21 tests | 8 failed) 248ms
+   ✓ 不改开局地形、视野或回合，开始可操作后能读到英雄和邻格 50ms
+   ❯ 固定视野和地形作对照 (20)
+     ✓ 等实际绘制和淡入；设置关闭、暂停、更新、未绘制或画面失效时不带出旧格子 15ms
+     ✓ 英雄和三圈按距离、同圈按行列返回；矩形中心经实际点选换算仍是这一格 12ms
+     ✓ 暗门与墙、八种暗陷阱与地面逐一同结果；地图先改不重绘，仍按贴图说 16ms
+     × 明陷阱、水、楼梯、草、雕像等只按图案分类，不返回能否走通 16ms
+     ✓ 隐藏堆等于没有；普通箱、箱怪堆与箱形角色同结果；未鉴定药水不分真名 12ms
+     ✓ 离开视野即便已走过、有地图、画过精灵也排除；视野外有无堆、怪、气体同结果 10ms
+     ✓ 相邻都是地面，更远却有术士；只说角色，不说身份、血量或威胁程度 7ms
+     ✓ 雕像图案与雕像角色同词，不用逻辑身份区分 8ms
+     × 透明帧即使在两格之间、旋转或放大也不遮挡地面 13ms
+     × 大精灵只压住英雄边缘，仍能从各自格内看到英雄和角色 7ms
+     × 火把光晕不挡住英雄和邻格，淡出中也是如此 11ms
+     × 黑雾后的光芒转过 45 度，不影响距离为 1 的最后一列可见格 10ms
+     × 黑雾后的光芒转过 45 度，不影响距离为 3 的最后一列可见格 9ms
+     × 两束光芒实际照到的格子要排除，三角形之间仍能看到英雄 6ms
+     ✓ 上层精灵遮住下层。透明帧、隐藏的父层和没有画出的角色不泄露；不猜移动落点 10ms
+     ✓ 特效按实际覆盖区域排除；旋转后跨格，透明后放行 8ms
+     ✓ 画布资源失效、地砖或雾未画时不读上一帧；绘制中途抛错也不提供半帧 7ms
+     × 绘制地砖时静默丢失画布，已进入这一帧也不提供结果 6ms
+     ✓ 镜头和画布各自裁去一个像素也不报；缩放、滚动与镜头不一致或英雄移出画布则等重绘 7ms
+     ✓ 地图边上不给绕行跨列的邻格，反复读不查逻辑说明，不改随机数、回合、存档或绘制 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 明陷阱、水、楼梯、草、雕像等只按图案分类，不返回能否走通
+AssertionError: expected [ 'trap', 'water', 'water', …(12) ] to deeply equal [ 'trap', 'water', 'water', …(12) ]
+
+- Expected
++ Received
+
+@@ -5,11 +5,11 @@
+    "stairs",
+    "stairs",
+    "grass",
+    "statue",
+    "pit",
+-   "open_door",
++   "open door",
+    "bookshelf",
+    "sign",
+    "barricade",
+    "pedestal",
+    "well",
+
+ ❯ src/render/scenes/visible-cells.test.ts:289:30
+    287|     update();
+    288|     draw();
+    289|     expect(cells.map(shown)).toEqual([
+       |                              ^
+    290|       'trap',
+    291|       'water',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 透明帧即使在两格之间、旋转或放大也不遮挡地面
+AssertionError: expected [ { cell: 528, dx: +0, …(6) }, …(46) ] to deeply equal [ { cell: 528, dx: +0, …(6) }, …(48) ]
+
+- Expected
++ Received
+
+@@ -48,20 +48,10 @@
+      "width": 32,
+      "x": 272,
+      "y": 223,
+    },
+    {
+-     "cell": 529,
+-     "dx": 1,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 223,
+-   },
+-   {
+      "cell": 559,
+      "dx": -1,
+      "dy": 1,
+      "height": 32,
+      "shown": "floor",
+@@ -165,20 +155,10 @@
+      "dy": 0,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 240,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 530,
+-     "dx": 2,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 368,
+      "y": 223,
+    },
+    {
+      "cell": 558,
+      "dx": -2,
+
+ ❯ src/render/scenes/visible-cells.test.ts:409:20
+    407|     bitmap = (name) => name === Assets.WARLOCK ? transparent : opaque;
+    408|     sprite.x += 8;
+    409|     expect(draw()).toEqual(before);
+       |                    ^
+    410|     sprite.scale.set(2);
+    411|     sprite.angle = 45;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 大精灵只压住英雄边缘，仍能从各自格内看到英雄和角色
+AssertionError: expected [ undefined, undefined ] to deeply equal [ 'hero', 'figure' ]
+
+- Expected
++ Received
+
+  [
+-   "hero",
+-   "figure",
++   undefined,
++   undefined,
+  ]
+
+ ❯ src/render/scenes/visible-cells.test.ts:423:43
+    421|     expect([sprite.width, sprite.height]).toEqual([22, 20]);
+    422|     draw();
+    423|     expect([shown(center), shown(right)]).toEqual(['hero','figure']);
+       |                                           ^
+    424|     expect(shown(right + 1)).toBeUndefined();
+    425|     camera.screenWidth = present(view.visibleCells()[0], '英雄格').x + ca…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 火把光晕不挡住英雄和邻格，淡出中也是如此
+AssertionError: expected [] to deeply equal [ { cell: 528, dx: +0, …(6) }, …(48) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "cell": 528,
+-     "dx": 0,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "hero",
+-     "width": 32,
+-     "x": 304,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 495,
+-     "dx": -1,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 272,
+-     "y": 191,
+-   },
+-   {
+-     "cell": 496,
+-     "dx": 0,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 304,
+-     "y": 191,
+-   },
+-   {
+-     "cell": 497,
+-     "dx": 1,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 191,
+-   },
+-   {
+-     "cell": 527,
+-     "dx": -1,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 272,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 529,
+-     "dx": 1,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 559,
+-     "dx": -1,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 272,
+-     "y": 255,
+-   },
+-   {
+-     "cell": 560,
+-     "dx": 0,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 304,
+-     "y": 255,
+-   },
+-   {
+-     "cell": 561,
+-     "dx": 1,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 255,
+-   },
+-   {
+-     "cell": 462,
+-     "dx": -2,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 240,
+-     "y": 159,
+-   },
+-   {
+-     "cell": 463,
+-     "dx": -1,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 272,
+-     "y": 159,
+-   },
+-   {
+-     "cell": 464,
+-     "dx": 0,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 304,
+-     "y": 159,
+-   },
+-   {
+-     "cell": 465,
+-     "dx": 1,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 159,
+-   },
+-   {
+-     "cell": 466,
+-     "dx": 2,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 368,
+-     "y": 159,
+-   },
+-   {
+-     "cell": 494,
+-     "dx": -2,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 240,
+-     "y": 191,
+-   },
+-   {
+-     "cell": 498,
+-     "dx": 2,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 368,
+-     "y": 191,
+-   },
+-   {
+-     "cell": 526,
+-     "dx": -2,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 240,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 530,
+-     "dx": 2,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 368,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 558,
+-     "dx": -2,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 240,
+-     "y": 255,
+-   },
+-   {
+-     "cell": 562,
+-     "dx": 2,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 368,
+-     "y": 255,
+-   },
+-   {
+-     "cell": 590,
+-     "dx": -2,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 240,
+-     "y": 287,
+-   },
+-   {
+-     "cell": 591,
+-     "dx": -1,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 272,
+-     "y": 287,
+-   },
+-   {
+-     "cell": 592,
+-     "dx": 0,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 304,
+-     "y": 287,
+-   },
+-   {
+-     "cell": 593,
+-     "dx": 1,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 287,
+-   },
+-   {
+-     "cell": 594,
+-     "dx": 2,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 368,
+-     "y": 287,
+-   },
+-   {
+-     "cell": 429,
+-     "dx": -3,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 208,
+-     "y": 127,
+-   },
+-   {
+-     "cell": 430,
+-     "dx": -2,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 240,
+-     "y": 127,
+-   },
+-   {
+-     "cell": 431,
+-     "dx": -1,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 272,
+-     "y": 127,
+-   },
+-   {
+-     "cell": 432,
+-     "dx": 0,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 304,
+-     "y": 127,
+-   },
+-   {
+-     "cell": 433,
+-     "dx": 1,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 127,
+-   },
+-   {
+-     "cell": 434,
+-     "dx": 2,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 368,
+-     "y": 127,
+-   },
+-   {
+-     "cell": 435,
+-     "dx": 3,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 127,
+-   },
+-   {
+-     "cell": 461,
+-     "dx": -3,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 208,
+-     "y": 159,
+-   },
+-   {
+-     "cell": 467,
+-     "dx": 3,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 159,
+-   },
+-   {
+-     "cell": 493,
+-     "dx": -3,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 208,
+-     "y": 191,
+-   },
+-   {
+-     "cell": 499,
+-     "dx": 3,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 191,
+-   },
+-   {
+-     "cell": 525,
+-     "dx": -3,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 208,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 531,
+-     "dx": 3,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 557,
+-     "dx": -3,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 208,
+-     "y": 255,
+-   },
+-   {
+-     "cell": 563,
+-     "dx": 3,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 255,
+-   },
+-   {
+-     "cell": 589,
+-     "dx": -3,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 208,
+-     "y": 287,
+-   },
+-   {
+-     "cell": 595,
+-     "dx": 3,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 287,
+-   },
+-   {
+-     "cell": 621,
+-     "dx": -3,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 208,
+-     "y": 319,
+-   },
+-   {
+-     "cell": 622,
+-     "dx": -2,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 240,
+-     "y": 319,
+-   },
+-   {
+-     "cell": 623,
+-     "dx": -1,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 272,
+-     "y": 319,
+-   },
+-   {
+-     "cell": 624,
+-     "dx": 0,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 304,
+-     "y": 319,
+-   },
+-   {
+-     "cell": 625,
+-     "dx": 1,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 319,
+-   },
+-   {
+-     "cell": 626,
+-     "dx": 2,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 368,
+-     "y": 319,
+-   },
+-   {
+-     "cell": 627,
+-     "dx": 3,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 319,
+-   },
+- ]
++ []
+
+ ❯ src/render/scenes/visible-cells.test.ts:438:20
+    436|     view.handleEvent({kind: 'state', char, state: 'illuminated', on: t…
+    437|     update();
+    438|     expect(draw()).toEqual(before);
+       |                    ^
+    439|     expect(renderer.draws.some(d => d.kind === 'quad' && d.blend === '…
+    440|     view.handleEvent({kind: 'state', char, state: 'illuminated', on: f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 黑雾后的光芒转过 45 度，不影响距离为 1 的最后一列可见格
+AssertionError: expected [ { cell: 528, dx: +0, …(6) }, …(27) ] to deeply equal [ { cell: 528, dx: +0, …(6) }, …(34) ]
+
+- Expected
++ Received
+
+@@ -28,40 +28,20 @@
+      "width": 32,
+      "x": 304,
+      "y": 191,
+    },
+    {
+-     "cell": 497,
+-     "dx": 1,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 191,
+-   },
+-   {
+      "cell": 527,
+      "dx": -1,
+      "dy": 0,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 272,
+      "y": 223,
+    },
+    {
+-     "cell": 529,
+-     "dx": 1,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 223,
+-   },
+-   {
+      "cell": 559,
+      "dx": -1,
+      "dy": 1,
+      "height": 32,
+      "shown": "floor",
+@@ -78,20 +58,10 @@
+      "width": 32,
+      "x": 304,
+      "y": 255,
+    },
+    {
+-     "cell": 561,
+-     "dx": 1,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 255,
+-   },
+-   {
+      "cell": 462,
+      "dx": -2,
+      "dy": -2,
+      "height": 32,
+      "shown": "floor",
+@@ -115,20 +85,10 @@
+      "dy": -2,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 304,
+-     "y": 159,
+-   },
+-   {
+-     "cell": 465,
+-     "dx": 1,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+      "y": 159,
+    },
+    {
+      "cell": 494,
+      "dx": -2,
+@@ -188,20 +148,10 @@
+      "width": 32,
+      "x": 304,
+      "y": 287,
+    },
+    {
+-     "cell": 593,
+-     "dx": 1,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 287,
+-   },
+-   {
+      "cell": 429,
+      "dx": -3,
+      "dy": -3,
+      "height": 32,
+      "shown": "floor",
+@@ -235,20 +185,10 @@
+      "dy": -3,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 304,
+-     "y": 127,
+-   },
+-   {
+-     "cell": 433,
+-     "dx": 1,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+      "y": 127,
+    },
+    {
+      "cell": 461,
+      "dx": -3,
+@@ -335,18 +275,8 @@
+      "dy": 3,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 304,
+-     "y": 319,
+-   },
+-   {
+-     "cell": 625,
+-     "dx": 1,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+      "y": 319,
+    },
+  ]
+
+ ❯ src/render/scenes/visible-cells.test.ts:456:20
+    454|     expect(shown(center + distance)).toBe('floor');
+    455|     view.handleEvent({kind: 'rays', at: {cell: center + distance + 3, …
+    456|     expect(draw()).toEqual(before);
+       |                    ^
+    457|     expect(renderer.draws.some(d => d.kind === 'rays' && d.radius === …
+    458|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 黑雾后的光芒转过 45 度，不影响距离为 3 的最后一列可见格
+AssertionError: expected [ { cell: 528, dx: +0, …(6) }, …(41) ] to deeply equal [ { cell: 528, dx: +0, …(6) }, …(48) ]
+
+- Expected
++ Received
+
+@@ -308,77 +308,37 @@
+      "width": 32,
+      "x": 368,
+      "y": 127,
+    },
+    {
+-     "cell": 435,
+-     "dx": 3,
+-     "dy": -3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 127,
+-   },
+-   {
+      "cell": 461,
+      "dx": -3,
+      "dy": -2,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 208,
+      "y": 159,
+    },
+    {
+-     "cell": 467,
+-     "dx": 3,
+-     "dy": -2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 159,
+-   },
+-   {
+      "cell": 493,
+      "dx": -3,
+      "dy": -1,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 208,
+      "y": 191,
+    },
+    {
+-     "cell": 499,
+-     "dx": 3,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 191,
+-   },
+-   {
+      "cell": 525,
+      "dx": -3,
+      "dy": 0,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 208,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 531,
+-     "dx": 3,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+      "y": 223,
+    },
+    {
+      "cell": 557,
+      "dx": -3,
+@@ -388,37 +348,17 @@
+      "width": 32,
+      "x": 208,
+      "y": 255,
+    },
+    {
+-     "cell": 563,
+-     "dx": 3,
+-     "dy": 1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+-     "y": 255,
+-   },
+-   {
+      "cell": 589,
+      "dx": -3,
+      "dy": 2,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 208,
+-     "y": 287,
+-   },
+-   {
+-     "cell": 595,
+-     "dx": 3,
+-     "dy": 2,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+      "y": 287,
+    },
+    {
+      "cell": 621,
+      "dx": -3,
+@@ -475,18 +415,8 @@
+      "dy": 3,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 368,
+-     "y": 319,
+-   },
+-   {
+-     "cell": 627,
+-     "dx": 3,
+-     "dy": 3,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 400,
+      "y": 319,
+    },
+  ]
+
+ ❯ src/render/scenes/visible-cells.test.ts:456:20
+    454|     expect(shown(center + distance)).toBe('floor');
+    455|     view.handleEvent({kind: 'rays', at: {cell: center + distance + 3, …
+    456|     expect(draw()).toEqual(before);
+       |                    ^
+    457|     expect(renderer.draws.some(d => d.kind === 'rays' && d.radius === …
+    458|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 两束光芒实际照到的格子要排除，三角形之间仍能看到英雄
+AssertionError: expected undefined to be 'hero' // Object.is equality
+
+- Expected:
+"hero"
+
++ Received:
+undefined
+
+ ❯ src/render/scenes/visible-cells.test.ts:464:27
+    462|     view.handleEvent({kind: 'rays', at: {cell: center + 2, part:'cente…
+    463|     draw();
+    464|     expect(shown(center)).toBe('hero');
+       |                           ^
+    465|     expect(shown(center + 2 + WIDTH)).toBeUndefined();
+    466|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 绘制地砖时静默丢失画布，已进入这一帧也不提供结果
+AssertionError: expected [ { cell: 528, dx: +0, …(6) }, …(48) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "cell": 528,
++     "dx": 0,
++     "dy": 0,
++     "height": 32,
++     "shown": "hero",
++     "width": 32,
++     "x": 304,
++     "y": 223,
++   },
++   {
++     "cell": 495,
++     "dx": -1,
++     "dy": -1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 272,
++     "y": 191,
++   },
++   {
++     "cell": 496,
++     "dx": 0,
++     "dy": -1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 304,
++     "y": 191,
++   },
++   {
++     "cell": 497,
++     "dx": 1,
++     "dy": -1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 336,
++     "y": 191,
++   },
++   {
++     "cell": 527,
++     "dx": -1,
++     "dy": 0,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 272,
++     "y": 223,
++   },
++   {
++     "cell": 529,
++     "dx": 1,
++     "dy": 0,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 336,
++     "y": 223,
++   },
++   {
++     "cell": 559,
++     "dx": -1,
++     "dy": 1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 272,
++     "y": 255,
++   },
++   {
++     "cell": 560,
++     "dx": 0,
++     "dy": 1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 304,
++     "y": 255,
++   },
++   {
++     "cell": 561,
++     "dx": 1,
++     "dy": 1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 336,
++     "y": 255,
++   },
++   {
++     "cell": 462,
++     "dx": -2,
++     "dy": -2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 240,
++     "y": 159,
++   },
++   {
++     "cell": 463,
++     "dx": -1,
++     "dy": -2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 272,
++     "y": 159,
++   },
++   {
++     "cell": 464,
++     "dx": 0,
++     "dy": -2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 304,
++     "y": 159,
++   },
++   {
++     "cell": 465,
++     "dx": 1,
++     "dy": -2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 336,
++     "y": 159,
++   },
++   {
++     "cell": 466,
++     "dx": 2,
++     "dy": -2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 368,
++     "y": 159,
++   },
++   {
++     "cell": 494,
++     "dx": -2,
++     "dy": -1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 240,
++     "y": 191,
++   },
++   {
++     "cell": 498,
++     "dx": 2,
++     "dy": -1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 368,
++     "y": 191,
++   },
++   {
++     "cell": 526,
++     "dx": -2,
++     "dy": 0,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 240,
++     "y": 223,
++   },
++   {
++     "cell": 530,
++     "dx": 2,
++     "dy": 0,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 368,
++     "y": 223,
++   },
++   {
++     "cell": 558,
++     "dx": -2,
++     "dy": 1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 240,
++     "y": 255,
++   },
++   {
++     "cell": 562,
++     "dx": 2,
++     "dy": 1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 368,
++     "y": 255,
++   },
++   {
++     "cell": 590,
++     "dx": -2,
++     "dy": 2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 240,
++     "y": 287,
++   },
++   {
++     "cell": 591,
++     "dx": -1,
++     "dy": 2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 272,
++     "y": 287,
++   },
++   {
++     "cell": 592,
++     "dx": 0,
++     "dy": 2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 304,
++     "y": 287,
++   },
++   {
++     "cell": 593,
++     "dx": 1,
++     "dy": 2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 336,
++     "y": 287,
++   },
++   {
++     "cell": 594,
++     "dx": 2,
++     "dy": 2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 368,
++     "y": 287,
++   },
++   {
++     "cell": 429,
++     "dx": -3,
++     "dy": -3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 208,
++     "y": 127,
++   },
++   {
++     "cell": 430,
++     "dx": -2,
++     "dy": -3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 240,
++     "y": 127,
++   },
++   {
++     "cell": 431,
++     "dx": -1,
++     "dy": -3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 272,
++     "y": 127,
++   },
++   {
++     "cell": 432,
++     "dx": 0,
++     "dy": -3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 304,
++     "y": 127,
++   },
++   {
++     "cell": 433,
++     "dx": 1,
++     "dy": -3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 336,
++     "y": 127,
++   },
++   {
++     "cell": 434,
++     "dx": 2,
++     "dy": -3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 368,
++     "y": 127,
++   },
++   {
++     "cell": 435,
++     "dx": 3,
++     "dy": -3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 400,
++     "y": 127,
++   },
++   {
++     "cell": 461,
++     "dx": -3,
++     "dy": -2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 208,
++     "y": 159,
++   },
++   {
++     "cell": 467,
++     "dx": 3,
++     "dy": -2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 400,
++     "y": 159,
++   },
++   {
++     "cell": 493,
++     "dx": -3,
++     "dy": -1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 208,
++     "y": 191,
++   },
++   {
++     "cell": 499,
++     "dx": 3,
++     "dy": -1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 400,
++     "y": 191,
++   },
++   {
++     "cell": 525,
++     "dx": -3,
++     "dy": 0,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 208,
++     "y": 223,
++   },
++   {
++     "cell": 531,
++     "dx": 3,
++     "dy": 0,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 400,
++     "y": 223,
++   },
++   {
++     "cell": 557,
++     "dx": -3,
++     "dy": 1,
++     "height": 32,
++     "shown": "floor",
+
++     "width": 32,
++     "x": 208,
++     "y": 255,
++   },
++   {
++     "cell": 563,
++     "dx": 3,
++     "dy": 1,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 400,
++     "y": 255,
++   },
++   {
++     "cell": 589,
++     "dx": -3,
++     "dy": 2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 208,
++     "y": 287,
++   },
++   {
++     "cell": 595,
++     "dx": 3,
++     "dy": 2,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 400,
++     "y": 287,
++   },
++   {
++     "cell": 621,
++     "dx": -3,
++     "dy": 3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 208,
++     "y": 319,
++   },
++   {
++     "cell": 622,
++     "dx": -2,
++     "dy": 3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 240,
++     "y": 319,
++   },
++   {
++     "cell": 623,
++     "dx": -1,
++     "dy": 3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 272,
++     "y": 319,
++   },
++   {
++     "cell": 624,
++     "dx": 0,
++     "dy": 3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 304,
++     "y": 319,
++   },
++   {
++     "cell": 625,
++     "dx": 1,
++     "dy": 3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 336,
++     "y": 319,
++   },
++   {
++     "cell": 626,
++     "dx": 2,
++     "dy": 3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 368,
++     "y": 319,
++   },
++   {
++     "cell": 627,
++     "dx": 3,
++     "dy": 3,
++     "height": 32,
++     "shown": "floor",
++     "width": 32,
++     "x": 400,
++     "y": 319,
++   },
++ ]
+
+ ❯ src/render/scenes/visible-cells.test.ts:578:20
+    576|       override drawTiles(): void { this.available = false; }
+    577|     })();
+    578|     expect(draw()).toEqual([]);
+       |                    ^
+    579|   });
+    580|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 13 passed (21)
+   Start at  04:40:31
+   Duration  1.66s (transform 56%, import 27%, tests 17%)
+
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,53 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java** — 51 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	import com.watabou.utils.Point;
+7	import com.watabou.utils.Random;
+8	
+9	public class FissureRoom extends StandardRoom {
+10	
+11		@Override
+12		public float[] sizeCatProbs() {
+13			return new float[]{6, 3, 1};
+14		}
+15	
+16		@Override
+17		public void paint(Level level) {
+18			Painter.fill( level, this, Terrain.WALL );
+19			for (Door door : connected.values()) {
+20				door.set( Door.Type.REGULAR );
+21			}
+22			Painter.fill( level, this, 1, Terrain.EMPTY );
+23	
+24			if (square() <= 25){
+25				//just fill in one tile if the room is tiny
+26				Point p = center();
+27				Painter.set( level, p.x, p.y, Terrain.CHASM);
+28	
+29			} else {
+30				int smallestDim = Math.min(width(), height());
+31				int floorW = (int)Math.sqrt(smallestDim);
+32				//chance for a tile at the edge of the floor to remain a floor tile
+33				float edgeFloorChance = (float)Math.sqrt(smallestDim) % 1;
+34				//the wider the floor the more edge chances tend toward 50%
+35				edgeFloorChance = (edgeFloorChance + (floorW-1)*0.5f) / (float)floorW;
+36	
+37				for (int i=top + 2; i <= bottom - 2; i++) {
+38					for (int j=left + 2; j <= right - 2; j++) {
+39						int v = Math.min( i - top, bottom - i );
+40						int h = Math.min( j - left, right - j );
+41						if (Math.min( v, h ) > floorW
+42								|| (Math.min( v, h ) == floorW && Random.Float() > edgeFloorChance)) {
+43							Painter.set( level, j, i, Terrain.CHASM );
+44						}
+45					}
+46				}
+47			}
+48		}
+49	
+50	}
+51	

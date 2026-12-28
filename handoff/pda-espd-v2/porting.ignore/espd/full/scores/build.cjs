@@ -1,0 +1,1 @@
+const fs=require('node:fs'); const content=['text.md','ending.md'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('').replace(/\(([~^])([\w/]+)#([^)]+)\)/g,(_,p,n,r)=>`(/pd.ignore/espd/app/src/main/java/com/${p==='~'?'github/epd/sprout':'watabou'}/${n}.java#${r})`); fs.writeFileSync(__dirname+'/work.md',content);

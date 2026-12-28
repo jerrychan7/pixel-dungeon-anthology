@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java** — 55 lines, 8 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/ui/Tag.java
+
+1	package com.github.epd.sprout.ui;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.scenes.PixelScene;
+5	import com.watabou.noosa.Image;
+6	
+7	public class ResumeIndicator extends Tag {
+8	
+9		private Image icon;
+10	
+11		public ResumeIndicator() {
+12			super(0xCDD5C0);
+13	
+14			setSize(24, 24);
+15	
+16			visible = false;
+17	
+18		}
+19	
+20		@Override
+21		protected void createChildren() {
+22			super.createChildren();
+23	
+24			icon = Icons.get(Icons.RESUME);
+25			add(icon);
+26		}
+27	
+28		@Override
+29		protected void layout() {
+30			super.layout();
+31	
+32			icon.x = PixelScene.align(PixelScene.uiCamera, x + 1
+33					+ (width - icon.width) / 2);
+34			icon.y = PixelScene.align(PixelScene.uiCamera, y
+35					+ (height - icon.height) / 2);
+36		}
+37	
+38		@Override
+39		protected void onClick() {
+40			Dungeon.hero.resume();
+41		}
+42	
+43		@Override
+44		public void update() {
+45			if (!Dungeon.hero.isAlive())
+46				visible = false;
+47			else if (visible != (Dungeon.hero.lastAction != null)) {
+48				visible = Dungeon.hero.lastAction != null;
+49				if (visible)
+50					flash();
+51			}
+52			super.update();
+53		}
+54	}
+55	

@@ -1,0 +1,37 @@
+**app/src/main/java/com/github/epd/sprout/utils/Utils.java** — 35 lines, 6 symbols · used by 97 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java, +89 more
+
+1	
+2	package com.github.epd.sprout.utils;
+3	
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	import com.github.epd.sprout.messages.Languages;
+6	
+7	import java.util.Locale;
+8	
+9	public class Utils {
+10	
+11		public static String capitalize(String str) {
+12			return Character.toUpperCase(str.charAt(0)) + str.substring(1);
+13		}
+14	
+15		public static String format(String format, Object... args) {
+16			return String.format(Locale.ENGLISH, format, args);
+17		}
+18	
+19		public static String VOWELS = "aoeiu";
+20	
+21		public static String indefinite(String noun) {
+22			if (!(ShatteredPixelDungeon.language() == Languages.CHINESE)) {
+23				if (noun.length() == 0) {
+24					return "a";
+25				} else {
+26					return (VOWELS.indexOf(Character.toLowerCase(noun.charAt(0))) != -1 ? "an "
+27							: "a ")
+28							+ noun;
+29				}
+30			} else {
+31				return noun;
+32			}
+33		}
+34	}
+35	

@@ -1,0 +1,141 @@
+**app/src/main/java/com/github/epd/sprout/ui/GameLog.java** — 139 lines, 18 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/github/epd/sprout/windows/WndGame.java, app/src/main/java/com/github/epd/sprout/windows/WndSettings.java, app/src/main/java/com/watabou/utils/Signal.java, app/src/main/java/com/watabou/noosa/ui/Component.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.scenes.PixelScene;
+5	import com.github.epd.sprout.sprites.CharSprite;
+6	import com.github.epd.sprout.utils.GLog;
+7	import com.watabou.noosa.ui.Component;
+8	import com.watabou.utils.Signal;
+9	
+10	import java.util.ArrayList;
+11	import java.util.regex.Pattern;
+12	
+13	public class GameLog extends Component implements Signal.Listener<String> {
+14	
+15		private static final int MAX_LINES = 3;
+16	
+17		private static final Pattern PUNCTUATION = Pattern.compile(".*[.,;?! ]$");
+18	
+19		private RenderedTextMultiline lastEntry;
+20		private int lastColor;
+21	
+22		private static ArrayList<Entry> entries = new ArrayList<>();
+23	
+24		public GameLog() {
+25			super();
+26			GLog.update.replace(this);
+27	
+28			recreateLines();
+29		}
+30	
+31		private synchronized void recreateLines() {
+32			for (Entry entry : entries) {
+33				lastEntry = PixelScene.renderMultiline(entry.text, 6);
+34				lastEntry.hardlight(lastColor = entry.color);
+35				add(lastEntry);
+36			}
+37		}
+38	
+39		public synchronized void newLine() {
+40			lastEntry = null;
+41		}
+42	
+43		@Override
+44		public synchronized void onSignal(String text) {
+45	
+46			if (length != entries.size()) {
+47				clear();
+48				recreateLines();
+49			}
+50	
+51			int color = CharSprite.DEFAULT;
+52			if (text.startsWith(GLog.POSITIVE)) {
+53				text = text.substring(GLog.POSITIVE.length());
+54				color = CharSprite.POSITIVE;
+55			} else if (text.startsWith(GLog.NEGATIVE)) {
+56				text = text.substring(GLog.NEGATIVE.length());
+57				color = CharSprite.NEGATIVE;
+58			} else if (text.startsWith(GLog.WARNING)) {
+59				text = text.substring(GLog.WARNING.length());
+60				color = CharSprite.WARNING;
+61			} else if (text.startsWith(GLog.HIGHLIGHT)) {
+62				text = text.substring(GLog.HIGHLIGHT.length());
+63				color = CharSprite.NEUTRAL;
+64			}
+65	
+66			if (lastEntry != null && color == lastColor && lastEntry.nLines < MAX_LINES) {
+67	
+68				String lastMessage = lastEntry.text();
+69				lastEntry.text(lastMessage.length() == 0 ? text : lastMessage + " " + text);
+70	
+71				entries.get(entries.size() - 1).text = lastEntry.text();
+72	
+73			} else {
+74	
+75				lastEntry = PixelScene.renderMultiline(text, 6);
+76				lastEntry.hardlight(color);
+77				lastColor = color;
+78				add(lastEntry);
+79	
+80				entries.add(new Entry(text, color));
+81	
+82			}
+83	
+84			if (length > 0) {
+85				int nLines;
+86				do {
+87					nLines = 0;
+88					for (int i = 0; i < length - 1; i++) {
+89						nLines += ((RenderedTextMultiline) members.get(i)).nLines;
+90					}
+91	
+92					if (nLines > MAX_LINES) {
+93						RenderedTextMultiline r = ((RenderedTextMultiline) members.get(0));
+94						remove(r);
+95						r.destroy();
+96	
+97						entries.remove(0);
+98					}
+99				} while (nLines > MAX_LINES);
+100				if (entries.isEmpty()) {
+101					lastEntry = null;
+102				}
+103			}
+104	
+105			layout();
+106		}
+107	
+108		@Override
+109		protected void layout() {
+110			float pos = y;
+111			for (int i = length - 1; i >= 0; i--) {
+112				RenderedTextMultiline entry = (RenderedTextMultiline) members.get(i);
+113				entry.maxWidth((int) width);
+114				entry.setPos(x, pos - entry.height());
+115				pos -= entry.height();
+116			}
+117		}
+118	
+119		@Override
+120		public void destroy() {
+121			GLog.update.remove(this);
+122			super.destroy();
+123		}
+124	
+125		private static class Entry {
+126			public String text;
+127			public int color;
+128	
+129			public Entry(String text, int color) {
+130				this.text = text;
+131				this.color = color;
+132			}
+133		}
+134	
+135		public static void wipe() {
+136			entries.clear();
+137		}
+138	}
+139	

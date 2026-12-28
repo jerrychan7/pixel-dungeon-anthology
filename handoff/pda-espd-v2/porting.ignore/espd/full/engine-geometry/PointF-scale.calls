@@ -1,0 +1,43 @@
+{
+  "symbol": "scale",
+  "targets": [
+    {
+      "name": "scale",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 38,
+      "id": "method:ab0846086a8a5ddb41c03f3969bcffd2",
+      "qualifiedName": "com.watabou.utils::PointF::scale",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "scale",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 38,
+        "id": "method:ab0846086a8a5ddb41c03f3969bcffd2",
+        "qualifiedName": "com.watabou.utils::PointF::scale",
+        "language": "java"
+      },
+      "roots": [
+        "method:ab0846086a8a5ddb41c03f3969bcffd2"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

@@ -1,0 +1,754 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java** — 752 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.Alchemy;
+8	import com.github.epd.sprout.actors.blobs.WellWater;
+9	import com.github.epd.sprout.actors.mobs.Mob;
+10	import com.github.epd.sprout.actors.mobs.SokobanSentinel;
+11	import com.github.epd.sprout.actors.mobs.npcs.SheepSokoban;
+12	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanBlack;
+13	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanCorner;
+14	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanSwitch;
+15	import com.github.epd.sprout.items.Gold;
+16	import com.github.epd.sprout.items.Heap;
+17	import com.github.epd.sprout.items.Item;
+18	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+19	import com.github.epd.sprout.items.keys.IronKey;
+20	import com.github.epd.sprout.items.misc.AutoPotion;
+21	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+22	import com.github.epd.sprout.items.scrolls.ScrollOfRegrowth;
+23	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+24	import com.github.epd.sprout.items.wands.WandOfFlock.Sheep;
+25	import com.github.epd.sprout.levels.features.Chasm;
+26	import com.github.epd.sprout.levels.features.Door;
+27	import com.github.epd.sprout.levels.features.HighGrass;
+28	import com.github.epd.sprout.levels.traps.ActivatePortalTrap;
+29	import com.github.epd.sprout.levels.traps.AlarmTrap;
+30	import com.github.epd.sprout.levels.traps.ChangeSheepTrap;
+31	import com.github.epd.sprout.levels.traps.FireTrap;
+32	import com.github.epd.sprout.levels.traps.FleecingTrap;
+33	import com.github.epd.sprout.levels.traps.GrippingTrap;
+34	import com.github.epd.sprout.levels.traps.HeapGenTrap;
+35	import com.github.epd.sprout.levels.traps.LightningTrap;
+36	import com.github.epd.sprout.levels.traps.ParalyticTrap;
+37	import com.github.epd.sprout.levels.traps.PoisonTrap;
+38	import com.github.epd.sprout.levels.traps.SokobanPortalTrap;
+39	import com.github.epd.sprout.levels.traps.SummoningTrap;
+40	import com.github.epd.sprout.levels.traps.ToxicTrap;
+41	import com.github.epd.sprout.messages.Messages;
+42	import com.github.epd.sprout.plants.Phaseshift;
+43	import com.github.epd.sprout.plants.Plant;
+44	import com.github.epd.sprout.plants.Starflower;
+45	import com.github.epd.sprout.scenes.GameScene;
+46	import com.github.epd.sprout.utils.GLog;
+47	import com.watabou.noosa.audio.Sample;
+48	import com.watabou.utils.Bundlable;
+49	import com.watabou.utils.Bundle;
+50	import com.watabou.utils.Random;
+51	
+52	import java.util.Collection;
+53	import java.util.HashSet;
+54	
+55	public class SokobanTeleportLevel extends Level {
+56	
+57	
+58		{
+59			color1 = 0x534f3e;
+60			color2 = 0xb9d661;
+61		}
+62	
+63	
+64		public HashSet<Item> heapstogen;
+65		public int[] heapgenspots;
+66		public int[] teleportspots;
+67		public int[] portswitchspots;
+68		public int[] teleportassign;
+69		public int[] destinationspots;
+70		public int[] destinationassign;
+71		public int prizeNo;
+72	
+73		private static final String HEAPSTOGEN = "heapstogen";
+74		private static final String HEAPGENSPOTS = "heapgenspots";
+75		private static final String TELEPORTSPOTS = "teleportspots";
+76		private static final String PORTSWITCHSPOTS = "portswitchspots";
+77		private static final String DESTINATIONSPOTS = "destinationspots";
+78		private static final String TELEPORTASSIGN = "teleportassign";
+79		private static final String DESTINATIONASSIGN = "destinationassign";
+80		private static final String PRIZENO = "prizeNo";
+81	
+82	
+83		@Override
+84		public void storeInBundle(Bundle bundle) {
+85			super.storeInBundle(bundle);
+86			bundle.put(HEAPSTOGEN, heapstogen);
+87			bundle.put(HEAPGENSPOTS, heapgenspots);
+88			bundle.put(TELEPORTSPOTS, teleportspots);
+89			bundle.put(PORTSWITCHSPOTS, portswitchspots);
+90			bundle.put(DESTINATIONSPOTS, destinationspots);
+91			bundle.put(DESTINATIONASSIGN, destinationassign);
+92			bundle.put(TELEPORTASSIGN, teleportassign);
+93			bundle.put(PRIZENO, prizeNo);
+94		}
+95	
+96	
+97		@Override
+98		public String tileName(int tile) {
+99			switch (tile) {
+100				case Terrain.WOOL_RUG:
+101					return Messages.get(DragonCaveLevel.class, "rug_name");
+102				case Terrain.FLEECING_TRAP:
+103					return Messages.get(DragonCaveLevel.class, "fleecing_name");
+104				case Terrain.CHANGE_SHEEP_TRAP:
+105					return Messages.get(DragonCaveLevel.class, "changetrap_name");
+106				case Terrain.SOKOBAN_ITEM_REVEAL:
+107					return Messages.get(DragonCaveLevel.class, "reveal_name");
+108				case Terrain.SOKOBAN_SHEEP:
+109					return Messages.get(Level.class, "floor_name");
+110				case Terrain.SWITCH_SOKOBAN_SHEEP:
+111					return Messages.get(Level.class, "floor_name");
+112				case Terrain.CORNER_SOKOBAN_SHEEP:
+113					return Messages.get(Level.class, "floor_name");
+114				case Terrain.BLACK_SOKOBAN_SHEEP:
+115					return Messages.get(Level.class, "floor_name");
+116				case Terrain.SOKOBAN_PORT_SWITCH:
+117					return Messages.get(DragonCaveLevel.class, "switch_name");
+118				case Terrain.PORT_WELL:
+119					return Messages.get(DragonCaveLevel.class, "portal_name");
+120				case Terrain.WATER:
+121					return Messages.get(PrisonLevel.class, "water_name");
+122				default:
+123					return super.tileName(tile);
+124			}
+125		}
+126	
+127	
+128		@Override
+129		public String tileDesc(int tile) {
+130			switch (tile) {
+131				case Terrain.SOKOBAN_SHEEP:
+132					return "";
+133				case Terrain.SWITCH_SOKOBAN_SHEEP:
+134					return "";
+135				case Terrain.CORNER_SOKOBAN_SHEEP:
+136					return "";
+137				case Terrain.BLACK_SOKOBAN_SHEEP:
+138					return "";
+139				case Terrain.FLEECING_TRAP:
+140					return Messages.get(DragonCaveLevel.class, "fleecing_desc");
+141				case Terrain.CHANGE_SHEEP_TRAP:
+142					return Messages.get(DragonCaveLevel.class, "changetrap_desc");
+143				case Terrain.SOKOBAN_ITEM_REVEAL:
+144					return Messages.get(DragonCaveLevel.class, "reveal_desc");
+145				case Terrain.SOKOBAN_PORT_SWITCH:
+146					return Messages.get(DragonCaveLevel.class, "switch_desc");
+147				case Terrain.PORT_WELL:
+148					return Messages.get(DragonCaveLevel.class, "portal_desc");
+149				case Terrain.WOOL_RUG:
+150					return Messages.get(DragonCaveLevel.class, "rug_desc");
+151				case Terrain.EMPTY_DECO:
+152					return Messages.get(PrisonLevel.class, "empty_deco_desc");
+153				case Terrain.BOOKSHELF:
+154					return Messages.get(PrisonLevel.class, "bookshelf_desc");
+155				default:
+156					return super.tileDesc(tile);
+157			}
+158		}
+159	
+160	
+161		@Override
+162		public void restoreFromBundle(Bundle bundle) {
+163	
+164			super.restoreFromBundle(bundle);
+165	
+166			heapgenspots = bundle.getIntArray(HEAPGENSPOTS);
+167			teleportspots = bundle.getIntArray(TELEPORTSPOTS);
+168			portswitchspots = bundle.getIntArray(PORTSWITCHSPOTS);
+169			destinationspots = bundle.getIntArray(DESTINATIONSPOTS);
+170			destinationassign = bundle.getIntArray(DESTINATIONASSIGN);
+171			teleportassign = bundle.getIntArray(TELEPORTASSIGN);
+172			prizeNo = bundle.getInt(PRIZENO);
+173	
+174			heapstogen = new HashSet<Item>();
+175	
+176			Collection<Bundlable> collectionheap = bundle.getCollection(HEAPSTOGEN);
+177			for (Bundlable i : collectionheap) {
+178				Item item = (Item) i;
+179				if (item != null) {
+180					heapstogen.add(item);
+181				}
+182			}
+183		}
+184	
+185		@Override
+186		public void create() {
+187			heapstogen = new HashSet<Item>();
+188			heapgenspots = new int[30];
+189			teleportspots = new int[30];
+190			portswitchspots = new int[30];
+191			destinationspots = new int[30];
+192			destinationassign = new int[30];
+193			teleportassign = new int[30];
+194			super.create();
+195		}
+196	
+197		public void addItemToGen(Item item, int arraypos, int pos) {
+198			if (item != null) {
+199				heapstogen.add(item);
+200				heapgenspots[arraypos] = pos;
+201			}
+202		}
+203	
+204	
+205		public Item genPrizeItem() {
+206			return genPrizeItem(null);
+207		}
+208	
+209	
+210		public Item genPrizeItem(Class<? extends Item> match) {
+211	
+212			boolean keysLeft = false;
+213	
+214			if (heapstogen.size() == 0)
+215				return null;
+216	
+217			for (Item item : heapstogen) {
+218				if (match.isInstance(item)) {
+219					heapstogen.remove(item);
+220					keysLeft = true;
+221					return item;
+222				}
+223			}
+224	
+225			if (match == null || !keysLeft) {
+226				Item item = Random.element(heapstogen);
+227				heapstogen.remove(item);
+228				return item;
+229			}
+230	
+231			return null;
+232		}
+233	
+234		@Override
+235		public void press(int cell, Char ch) {
+236	
+237			if (pit[cell] && ch == Dungeon.hero) {
+238				Chasm.heroFall(cell);
+239				return;
+240			}
+241	
+242			TimekeepersHourglass.timeFreeze timeFreeze = null;
+243	
+244			if (ch != null)
+245				timeFreeze = ch.buff(TimekeepersHourglass.timeFreeze.class);
+246	
+247			boolean trap = false;
+248	
+249			switch (map[cell]) {
+250	
+251				case Terrain.FLEECING_TRAP:
+252	
+253					if (ch != null && ch == Dungeon.hero) {
+254						trap = true;
+255						FleecingTrap.trigger(cell, ch);
+256					}
+257					break;
+258	
+259				case Terrain.CHANGE_SHEEP_TRAP:
+260	
+261					if (ch instanceof SheepSokoban || ch instanceof SheepSokobanSwitch || ch instanceof SheepSokobanCorner || ch instanceof Sheep) {
+262						trap = true;
+263						ChangeSheepTrap.trigger(cell, ch);
+264					}
+265					break;
+266	
+267				case Terrain.SOKOBAN_PORT_SWITCH:
+268					trap = false;
+269					ActivatePortalTrap.trigger(cell, ch);
+270	
+271					/*	
+272					int arraypos = -1; //position in array of teleport switch
+273					int portpos = -1; //position on map of teleporter
+274					int portarraypos = -1; //position in array of teleporter
+275					int destpos = -1; //destination position assigned to switch
+276					
+277					for(int i = 0; i < portswitchspots.length; i++) {
+278					  if(portswitchspots[i] == cell) {
+279					     arraypos = i;
+280					     //GLog.i("Pos1 %s", arraypos);
+281					     break;
+282					  }
+283					}
+284					
+285					portpos = teleportassign[arraypos];
+286					destpos = destinationassign[arraypos];
+287					
+288					// Stepping on switch deactivates the portal 
+289					destpos = -1;
+290					
+291					//GLog.i("ass2 %s", portpos);
+292					//GLog.i("dest3 %s", destpos);
+293					
+294					for(int i = 0; i < teleportspots.length; i++) {
+295						  if(teleportspots[i] == portpos) {
+296							     portarraypos = i;
+297							     //GLog.i("Pos4 %s", portarraypos);
+298							     break;
+299							  }
+300					}
+301					
+302					if (map[portpos] == Terrain.PORT_WELL){
+303						destinationspots[portarraypos]=destpos;	
+304						GLog.i("Portal Deactivated!");
+305					}
+306					
+307					*/
+308	
+309					break;
+310	
+311	
+312				case Terrain.PORT_WELL:
+313	
+314					if (ch != null && ch == Dungeon.hero) {
+315	
+316						int portarray = -1;
+317						int destinationspot = cell;
+318	
+319						for (int i = 0; i < teleportspots.length; i++) {
+320							if (teleportspots[i] == cell) {
+321								portarray = i;
+322								break;
+323							}
+324						}
+325	
+326						//GLog.i("hero %s", portarray);
+327	
+328						if (portarray != -1) {
+329							//GLog.i("portar %s", portarray);
+330							destinationspot = destinationspots[portarray];
+331							//GLog.i("destspot %s", destinationspot);
+332							if (destinationspot > 0) {
+333								SokobanPortalTrap.trigger(cell, ch, destinationspot);
+334							}
+335						}
+336					}
+337					break;
+338	
+339				case Terrain.HIGH_GRASS:
+340					HighGrass.trample(this, cell, ch);
+341					break;
+342	
+343				case Terrain.WELL:
+344					WellWater.affectCell(cell);
+345					break;
+346	
+347				case Terrain.ALCHEMY:
+348					if (ch == null) {
+349						Alchemy.transmute(cell);
+350					}
+351					break;
+352	
+353				case Terrain.DOOR:
+354					Door.enter(cell);
+355					break;
+356			}
+357	
+358			if (trap) {
+359	
+360				if (Dungeon.visible[cell])
+361					Sample.INSTANCE.play(Assets.SND_TRAP);
+362	
+363				if (ch == Dungeon.hero)
+364					Dungeon.hero.interrupt();
+365	
+366				set(cell, Terrain.INACTIVE_TRAP);
+367				GameScene.updateMap(cell);
+368			}
+369	
+370			Plant plant = plants.get(cell);
+371			if (plant != null) {
+372				plant.activate(ch);
+373			}
+374		}
+375	
+376	
+377		@Override
+378		public void mobPress(Mob mob) {
+379	
+380			int cell = mob.pos;
+381	
+382			if (pit[cell] && !mob.flying) {
+383				Chasm.mobFall(mob);
+384				return;
+385			}
+386	
+387			boolean trap = true;
+388			boolean fleece = false;
+389			boolean sheep = false;
+390			switch (map[cell]) {
+391	
+392				case Terrain.TOXIC_TRAP:
+393					ToxicTrap.trigger(cell, mob);
+394					break;
+395	
+396				case Terrain.FIRE_TRAP:
+397					FireTrap.trigger(cell, mob);
+398					break;
+399	
+400				case Terrain.PARALYTIC_TRAP:
+401					ParalyticTrap.trigger(cell, mob);
+402					break;
+403	
+404				case Terrain.FLEECING_TRAP:
+405					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner || mob instanceof SheepSokobanBlack || mob instanceof Sheep) {
+406						fleece = true;
+407					}
+408					FleecingTrap.trigger(cell, mob);
+409					break;
+410	
+411				case Terrain.CHANGE_SHEEP_TRAP:
+412					trap = false;
+413					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner || mob instanceof Sheep) {
+414						trap = true;
+415						ChangeSheepTrap.trigger(cell, mob);
+416					}
+417					break;
+418	
+419				case Terrain.SOKOBAN_ITEM_REVEAL:
+420					trap = false;
+421					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner || mob instanceof SheepSokobanBlack || mob instanceof Sheep) {
+422						HeapGenTrap.trigger(cell, mob);
+423						drop(genPrizeItem(IronKey.class), heapgenspots[prizeNo]);
+424						prizeNo++;
+425						sheep = true;
+426						trap = true;
+427					}
+428					break;
+429	
+430				case Terrain.SOKOBAN_PORT_SWITCH:
+431					trap = false;
+432					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner || mob instanceof SheepSokobanBlack || mob instanceof Sheep) {
+433						ActivatePortalTrap.trigger(cell, mob);
+434					
+435					/*
+436					public int[] teleportspots; location of teleports
+437					public int[] portswitchspots; location of switches
+438					public int[] teleportassign; assignment of teleports to switches
+439					public int[] destinationspots; current assignment of destination spots to teleports
+440					public int[] destinationassign; assignemnt of destination spots to switches
+441					*/
+442	
+443						int arraypos = -1; //position in array of teleport switch
+444						int portpos = -1; //position on map of teleporter
+445						int portarray = -1; //position in array of teleporter
+446						int destpos = -1; //destination position assigned to switch
+447	
+448						for (int i = 0; i < portswitchspots.length; i++) {
+449							if (portswitchspots[i] == cell) {
+450								arraypos = i;
+451								//GLog.i("Pos1 %s", arraypos);
+452								break;
+453							}
+454						}
+455	
+456						portpos = teleportassign[arraypos];
+457						destpos = destinationassign[arraypos];
+458	
+459						//GLog.i("ass2 %s", portpos);
+460						//GLog.i("dest3 %s", destpos);
+461	
+462						for (int i = 0; i < teleportspots.length; i++) {
+463							if (teleportspots[i] == portpos) {
+464								portarray = i;
+465								//GLog.i("Pos4 %s", portarray);
+466								break;
+467							}
+468						}
+469	
+470						if (map[portpos] == Terrain.PORT_WELL) {
+471							destinationspots[portarray] = destpos;
+472							GLog.i(Messages.get(SokobanIntroLevel.class, "click"));
+473						}
+474	
+475						sheep = true;
+476					}
+477					break;
+478	
+479				case Terrain.POISON_TRAP:
+480					PoisonTrap.trigger(cell, mob);
+481					break;
+482	
+483				case Terrain.ALARM_TRAP:
+484					AlarmTrap.trigger(cell, mob);
+485					break;
+486	
+487				case Terrain.LIGHTNING_TRAP:
+488					LightningTrap.trigger(cell, mob);
+489					break;
+490	
+491				case Terrain.GRIPPING_TRAP:
+492					GrippingTrap.trigger(cell, mob);
+493					break;
+494	
+495				case Terrain.SUMMONING_TRAP:
+496					SummoningTrap.trigger(cell, mob);
+497					break;
+498	
+499				case Terrain.DOOR:
+500					Door.enter(cell);
+501	
+502				default:
+503					trap = false;
+504			}
+505	
+506			if (trap && !fleece && !sheep) {
+507				if (Dungeon.visible[cell]) {
+508					Sample.INSTANCE.play(Assets.SND_TRAP);
+509				}
+510				set(cell, Terrain.INACTIVE_TRAP);
+511				GameScene.updateMap(cell);
+512			}
+513	
+514			if (trap && fleece) {
+515				if (Dungeon.visible[cell]) {
+516					Sample.INSTANCE.play(Assets.SND_TRAP);
+517				}
+518				set(cell, Terrain.WOOL_RUG);
+519				GameScene.updateMap(cell);
+520			}
+521	
+522			if (trap && sheep) {
+523				if (Dungeon.visible[cell]) {
+524					Sample.INSTANCE.play(Assets.SND_TRAP);
+525				}
+526				set(cell, Terrain.EMPTY);
+527				GameScene.updateMap(cell);
+528			}
+529	
+530	
+531			Plant plant = plants.get(cell);
+532			if (plant != null) {
+533				plant.activate(mob);
+534			}
+535	
+536			Dungeon.observe();
+537		}
+538	
+539		@Override
+540		public String tilesTex() {
+541			return Assets.TILES_PRISON;
+542		}
+543	
+544		@Override
+545		public String waterTex() {
+546			return Assets.WATER_PRISON;
+547		}
+548	
+549		@Override
+550		protected boolean build() {
+551	
+552			setSize(48, 48);
+553	
+554			map = SokobanLayouts.SOKOBAN_TELEPORT_LEVEL.clone();
+555	
+556			buildFlagMaps();
+557			cleanWalls();
+558			createSwitches();
+559			createSheep();
+560	
+561			entrance = 8 + getWidth() * 16;
+562			exit = 0;
+563	
+564	
+565			return true;
+566		}
+567	
+568		@Override
+569		protected void createMobs() {
+570	
+571	
+572			SokobanSentinel mob = new SokobanSentinel();
+573			mob.pos = 21 + getWidth() * 25;
+574			mobs.add(mob);
+575	
+576			SokobanSentinel mob2 = new SokobanSentinel();
+577			mob2.pos = 42 + getWidth() * 42;
+578			mobs.add(mob2);
+579	
+580		}
+581	
+582	
+583		protected void createSheep() {
+584			for (int i = 0; i < getLength(); i++) {
+585				if (map[i] == Terrain.SOKOBAN_SHEEP) {
+586					SheepSokoban npc = new SheepSokoban();
+587					mobs.add(npc);
+588					npc.pos = i;
+589				} else if (map[i] == Terrain.CORNER_SOKOBAN_SHEEP) {
+590					SheepSokobanCorner npc = new SheepSokobanCorner();
+591					mobs.add(npc);
+592					npc.pos = i;
+593				} else if (map[i] == Terrain.SWITCH_SOKOBAN_SHEEP) {
+594					SheepSokobanSwitch npc = new SheepSokobanSwitch();
+595					mobs.add(npc);
+596					npc.pos = i;
+597				} else if (map[i] == Terrain.BLACK_SOKOBAN_SHEEP) {
+598					SheepSokobanBlack npc = new SheepSokobanBlack();
+599					mobs.add(npc);
+600					npc.pos = i;
+601				} else if (map[i] == Terrain.PORT_WELL) {
+602					/*
+603						Portal portal = new Portal();
+604					    portal.seed(i, 1);
+605					   blobs.put(Portal.class, portal);
+606					*/
+607				}
+608	
+609			}
+610		}
+611	
+612	
+613		protected void createSwitches() {
+614	
+615			//spots where your portals are
+616			teleportspots[0] = 4 + getWidth() * 2;
+617			teleportspots[1] = 16 + getWidth() * 5;
+618			teleportspots[2] = 23 + getWidth() * 5;
+619			teleportspots[3] = 32 + getWidth() * 5;
+620			teleportspots[4] = 4 + getWidth() * 6;
+621			teleportspots[5] = 25 + getWidth() * 7;
+622			teleportspots[6] = 42 + getWidth() * 8;
+623			teleportspots[7] = 10 + getWidth() * 9;
+624			teleportspots[8] = 2 + getWidth() * 10;
+625			teleportspots[9] = 3 + getWidth() * 17;
+626			teleportspots[10] = 8 + getWidth() * 17;
+627			teleportspots[11] = 17 + getWidth() * 17;
+628			teleportspots[12] = 37 + getWidth() * 17;
+629			teleportspots[13] = 40 + getWidth() * 17;
+630			teleportspots[14] = 37 + getWidth() * 20;
+631			teleportspots[15] = 40 + getWidth() * 20;
+632			teleportspots[16] = 21 + getWidth() * 21;
+633			teleportspots[17] = 25 + getWidth() * 22;
+634			teleportspots[18] = 15 + getWidth() * 24;
+635			teleportspots[19] = 6 + getWidth() * 44;
+636			teleportspots[20] = 23 + getWidth() * 44;
+637			teleportspots[21] = 44 + getWidth() * 28;
+638	
+639	
+640			//spots where your portal switches are
+641			portswitchspots[0] = 30 + getWidth() * 14;
+642			portswitchspots[1] = 35 + getWidth() * 16;
+643			portswitchspots[2] = 42 + getWidth() * 16;
+644			portswitchspots[3] = 35 + getWidth() * 21;
+645			portswitchspots[4] = 42 + getWidth() * 21;
+646			portswitchspots[5] = 30 + getWidth() * 36;
+647			portswitchspots[6] = 32 + getWidth() * 36;
+648			portswitchspots[7] = 35 + getWidth() * 36;
+649			portswitchspots[8] = 37 + getWidth() * 36;
+650			portswitchspots[9] = 27 + getWidth() * 41;
+651	
+652	
+653			//assign each switch to a portal
+654			teleportassign[0] = 8 + getWidth() * 17;
+655			teleportassign[1] = 44 + getWidth() * 28;
+656			teleportassign[2] = 40 + getWidth() * 17;
+657			teleportassign[3] = 40 + getWidth() * 17;
+658			teleportassign[4] = 8 + getWidth() * 17;
+659			teleportassign[5] = 40 + getWidth() * 20;
+660			teleportassign[6] = 15 + getWidth() * 24;
+661			teleportassign[7] = 8 + getWidth() * 17;
+662			teleportassign[8] = 23 + getWidth() * 44;
+663			teleportassign[9] = 6 + getWidth() * 44;
+664	
+665	
+666			//assign each switch to a destination spot
+667			destinationassign[0] = 9 + getWidth() * 9;
+668			destinationassign[1] = 25 + getWidth() * 44;
+669			destinationassign[2] = 36 + getWidth() * 20;
+670			destinationassign[3] = 41 + getWidth() * 20;
+671			destinationassign[4] = 2 + getWidth() * 17;
+672			destinationassign[5] = 22 + getWidth() * 21;
+673			destinationassign[6] = 16 + getWidth() * 17;
+674			destinationassign[7] = 13 + getWidth() * 24;
+675			destinationassign[8] = 0;
+676			destinationassign[9] = 42 + getWidth() * 7;
+677	
+678			//set the original destination of portals
+679			destinationspots[0] = 2 + getWidth() * 9;
+680			destinationspots[1] = 24 + getWidth() * 8;
+681			destinationspots[2] = 8 + getWidth() * 44;
+682			destinationspots[3] = 37 + getWidth() * 16;
+683			destinationspots[4] = 31 + getWidth() * 5;
+684			destinationspots[5] = 9 + getWidth() * 16;
+685			destinationspots[6] = 9 + getWidth() * 16;
+686			destinationspots[7] = 5 + getWidth() * 2;
+687			destinationspots[8] = 9 + getWidth() * 16;
+688			destinationspots[9] = 9 + getWidth() * 16;
+689			destinationspots[10] = 0;
+690			destinationspots[11] = 9 + getWidth() * 16;
+691			destinationspots[12] = 40 + getWidth() * 16;
+692			destinationspots[13] = 36 + getWidth() * 20;
+693			destinationspots[14] = 36 + getWidth() * 17;
+694			destinationspots[15] = 24 + getWidth() * 23;
+695			destinationspots[16] = 18 + getWidth() * 5;
+696			destinationspots[17] = 9 + getWidth() * 16;
+697			destinationspots[18] = 9 + getWidth() * 16;
+698			destinationspots[19] = 9 + getWidth() * 16;
+699			destinationspots[20] = 9 + getWidth() * 16;
+700			destinationspots[21] = 0;
+701	
+702	
+703		}
+704	
+705	
+706		@Override
+707		protected void createItems() {
+708			int goldmin = 1;
+709			int goldmax = 100;
+710			if (first) {
+711				goldmin = 300;
+712				goldmax = 500;
+713			}
+714			for (int i = 0; i < getLength(); i++) {
+715				if (map[i] == Terrain.SOKOBAN_HEAP) {
+716					if (first && Random.Int(5) == 0) {
+717						drop(new ScrollOfUpgrade(), i).type = Heap.Type.CHEST;
+718					} else {
+719						drop(new Gold(Random.Int(goldmin, goldmax)), i).type = Heap.Type.CHEST;
+720					}
+721				}
+722			}
+723	
+724			addItemToGen(new IronKey(Dungeon.depth), 0, 8 + getWidth() * 18);
+725			addItemToGen(new IronKey(Dungeon.depth), 1, 8 + getWidth() * 18);
+726			addItemToGen(new IronKey(Dungeon.depth), 2, 8 + getWidth() * 18);
+727			addItemToGen(new IronKey(Dungeon.depth), 3, 8 + getWidth() * 18);
+728			addItemToGen(new IronKey(Dungeon.depth), 4, 8 + getWidth() * 18);
+729			addItemToGen(new IronKey(Dungeon.depth), 5, 8 + getWidth() * 18);
+730	
+731	
+732			//	if (first){
+733			addItemToGen(new Phaseshift.Seed(), 6, 36 + getWidth() * 28);
+734			addItemToGen(new Starflower.Seed(), 7, 36 + getWidth() * 28);
+735			addItemToGen(new AutoPotion(), 8, 36 + getWidth() * 28);
+736			addItemToGen(new ScrollOfMagicalInfusion(), 9, 36 + getWidth() * 28);
+737			addItemToGen(new ScrollOfMagicalInfusion(), 10, 36 + getWidth() * 28);
+738			addItemToGen(new ScrollOfRegrowth(), 11, 36 + getWidth() * 28);
+739			addItemToGen(new Starflower.Seed(), 12, 36 + getWidth() * 28);
+740			//	}
+741	
+742			//drop(new PotionOfLiquidFlame(), 9 + getWidth() * 24).type = Heap.Type.CHEST;
+743		}
+744	
+745		@Override
+746		public int randomRespawnCell() {
+747			return -1;
+748		}
+749	
+750	
+751	}
+752	

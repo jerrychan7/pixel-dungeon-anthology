@@ -1,0 +1,5 @@
+ docs/README.md                       |   3 +
+ docs/research/espd/hunger.md         | 131 ++++++++++++++++++++++++++
+ docs/research/espd/pet-experience.md | 142 ++++++++++++++++++++++++++++
+ docs/research/espd/turns.md          | 176 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 452 insertions(+)

@@ -1,0 +1,74 @@
+**2 definitions named "WndTinkerer3"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndTinkerer3** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:13
+
+**Members (5):**
+
+- WIDTH (constant):15 — `int WIDTH`
+- BTN_HEIGHT (constant):16 — `int BTN_HEIGHT`
+- GAP (constant):17 — `float GAP`
+- WndTinkerer3 (method):19 — `(final Tinkerer3 tinkerer, final Item item)`
+- selectUpgrade (method):49 — `void (Tinkerer3 tinkerer)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:15), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:69)
+
+---
+
+**WndTinkerer3** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:19
+**Signature:** `(final Tinkerer3 tinkerer, final Item item)`
+
+```java
+19		public WndTinkerer3(final Tinkerer3 tinkerer, final Item item) {
+20	
+21			super();
+22	
+23			IconTitle titlebar = new IconTitle();
+24			titlebar.icon(new ItemSprite(item.image(), null));
+25			titlebar.label(Utils.capitalize(item.name()));
+26			titlebar.setRect(0, 0, WIDTH, 0);
+27			add(titlebar);
+28	
+29			RenderedTextMultiline message = PixelScene
+30					.renderMultiline("", 6);
+31			message.maxWidth(WIDTH);
+32			message.setPos(0, titlebar.bottom() + GAP);
+33			add(message);
+34	
+35			NewRedButton btnUpgrade = new NewRedButton("") {
+36				@Override
+37				protected void onClick() {
+38					selectUpgrade(tinkerer);
+39				}
+40			};
+41			btnUpgrade.setRect(0, message.top() + message.height() + GAP, WIDTH,
+42					BTN_HEIGHT);
+43			add(btnUpgrade);
+44	
+45	
+46			resize(WIDTH, (int) btnUpgrade.bottom());
+47		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** resize (app/src/main/java/com/github/epd/sprout/ui/Window.java:90), top (app/src/main/java/com/watabou/noosa/ui/Component.java:64), image (app/src/main/java/com/github/epd/sprout/items/Item.java:412), label (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:83), setRect (app/src/main/java/com/watabou/noosa/ui/Component.java:34), height (app/src/main/java/com/watabou/noosa/ui/Component.java:80), setPos (app/src/main/java/com/watabou/noosa/ui/Component.java:18), name (app/src/main/java/com/github/epd/sprout/items/Item.java:404), icon (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:78), add (app/src/main/java/com/watabou/noosa/Group.java:73), capitalize (app/src/main/java/com/github/epd/sprout/utils/Utils.java:11), maxWidth (app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:66), +10 more
+
+Callers of "WndTinkerer3" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndTinkerer3 (java) — app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:13 (2):
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:15
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:69
+
+
+method com.github.epd.sprout.windows::WndTinkerer3::WndTinkerer3 (java) — app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:19 (0):
+
+  (no callers)

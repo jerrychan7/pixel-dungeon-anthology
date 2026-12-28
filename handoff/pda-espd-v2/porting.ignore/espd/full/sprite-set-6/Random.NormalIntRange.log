@@ -1,0 +1,12 @@
+**NormalIntRange** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:37
+**Signature:** `int (int min, int max)`
+
+```java
+37		public static int NormalIntRange(int min, int max) {
+38			return min + (int) ((Math.random() + Math.random()) * (max - min + 1) / 2f);
+39		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** SpectralRat (app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:36), MagicEye (app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:39), FossilSkeleton (app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:26), Monk (app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:29), Thief (app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:35), Spinner (app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:25), GreyRat (app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:36), Tower (app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:44), RatBoss (app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:21), Succubus (app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:36), Otiluke (app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:47), Elemental (app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:27), +152 more

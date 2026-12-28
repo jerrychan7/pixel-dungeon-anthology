@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+const a=fs.readFileSync('round-01/sprite-set-6.md','utf8').split('\n');
+function rep(i,from,to){if(!a[i-1].includes(from))throw Error(i);a[i-1]=a[i-1].replace(from,()=>to)}
+rep(10,'[Mob.add 的睡眠分支]', '若成功附加睡眠，[Char.add](~actors/Char.java#add:427-428) 先让已有图待机，[Mob.add 的睡眠分支]');
+a[9]+='[状态附加](~actors/buffs/Buff.java#attachTo:23-32) 先检查免疫；[Yog](~actors/mobs/Yog.java#L219-L231) 和 [Zot](~actors/mobs/Zot.java#L294-L306) 免疫睡眠，[分身](~actors/mobs/ZotPhase.java#L31-L47) 未另设初态，沿用 [Mob 的睡眠初态](~actors/mobs/Mob.java#L61-L66)。';
+rep(20,'连续二十次找不到则不搬图；后面的召唤没有一起跳过，怪物不足五只时仍将 `-1` 传给 [Eye.spawnAroundChance](~actors/mobs/Eye.java#spawnAroundChance)，后者对偏移后的格子直接读可通行数组，有负下标异常风险。'.replace('](~','](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/'),'外层虽最多接受二十次 `-1`，但 [HallsBossLevel](~levels/HallsBossLevel.java#randomRespawnCell) 返回 `-1` 的是另一个方法。实际调用的 [Level.randomRespawnCellMob](~levels/Level.java#randomRespawnCellMob) 会反复抽格，直到可通行、英雄不可见且无角色才返回；无候选时困在第一次调用，后面的召唤和受伤都执行不到。正常返回后怪物不足五只才在新位置附近[尝试生成魔眼](~actors/mobs/Eye.java#spawnAroundChance)。');
+rep(28,'[追击的外层]', '[首领关生成 Zot](~levels/ZotBossLevel.java#press:168-185) 时设为游荡。[游荡](~actors/mobs/Mob.java#act:875-898) 未转追击时与[追击的外层]');
+rep(28,'在 `getCloser` 成功后还会再花移动时间，并按精灵可见且至少一端可见决定再调一次 `move` 还是只 `place`；不能把它和攻击改跳合并。','都在目标不是 `-1` 时试 `getCloser`。若目标不在自身视野，[Zot.getCloser](~actors/mobs/Zot.java#getCloser) 交给 [Mob.getCloser](~actors/mobs/Mob.java#getCloser:302-396)，失败不发移动，成功先改角色位置，仅外层花移动时间。若在视野内则跳跃已经发过移动并花时，外层成功后仍再花一次；攻击改跳没有这层。外层成功后，要求 [精灵标志可见、有相机且图与相机范围相交](^noosa/Visual.java#isVisible) 并且至少一端对英雄可见，才发 `move`，否则只 `place`。[Mob.moveSprite](~actors/mobs/Mob.java#moveSprite)');
+rep(38,'传起止格','若 [Group.recycle](^noosa/Group.java#recycle) 找不到可用对象且实例化或加入抛出异常，会捕获并返回空值，未判空调用 `reset` 会在起爆前失败。正常时传起止格');
+rep(39,'有自己的命中、防御和敌人已死亡检查，不是再炸原格。','不是再炸原格。命中后先算减伤与攻击掷值、执行攻防处理并按可见性播放命中声，再检查敌人是否已死；若已经死亡则不再扣血。后续击杀英雄只在战斗至少一端可见时按怪物格式报败。[Char.attack](~actors/Char.java#attack:124-160,attack:183-206)');
+rep(45,'护甲非正时','[计入树皮的总防御](~actors/hero/Hero.java#dr:352-360) 非正时');
+a[46]+='普通道具开窗时[登记窗口和死因](~windows/WndResurrect.java#WndResurrect:29-34)。无论是否提交排名，[fail](~Dungeon.java#fail:1244-1252) 都尝试 `saveAll` 并吞掉该调用的异常。若英雄已死且复活窗仍在，[saveAll](~Dungeon.java#saveAll:1037-1041) 会[隐藏窗口](~ui/Window.java#hide) 并[销毁时清空实例](~windows/WndResurrect.java#destroy)，随即以登记死因执行 [Hero.reallyDie](~actors/hero/Hero.java#reallyDie:1710-1736,reallyDie:1762-1769)，揭示地图、观察、结束游戏并删档，不等待玩家选择。故循环内致死也可能触发观察，与爆炸改地后在循环外的观察分开计。';
+a[50]+='正常[追击入口](~actors/mobs/Mob.java#act:172-185,act:914-918) 要求敌人存在、存活、未隐身且目标格已在行动视野中，因此远攻会建闪电，即使英雄看不见两端也是如此。';
+rep(53,'无论是否建图都立即花两单位时间','[Mob.adj](~actors/mobs/Mob.java#adj) 的分支没有 `break`，`adj(0)` 与 `adj(3)` 最终都被默认分支改为一，所以[攻击技能](~actors/mobs/ZotPhase.java#attackSkill) 为 101，[电击伤害](~actors/mobs/ZotPhase.java#doAttack:92-97) 抽 `Int(81,161)`，不随深度变。无论是否建图都立即花两单位时间');
+rep(53,'死亡按怪物格式报败并记日志','死亡按怪物格式报败（同样触发前述 [fail 的保存与复活窗处理](~Dungeon.java#fail,saveAll)）并记日志');
+a[54]+='这里 [Mob.die](~actors/mobs/Mob.java#die:567-569) 经 [Char.die](~actors/Char.java#die) 已动态调用过一次 [Mob.destroy](~actors/mobs/Mob.java#destroy:533-554)，显式调用是第二次；[Actor.remove](~actors/Actor.java#remove:272-281) 不以仍在集合内为前提。每次英雄仍存活时，敌对者都会计击杀，经验为正就再次发给英雄及存在的宠物。不能因画面回调只能交一次而去重逻辑销毁。';
+rep(61,'初始朝向由逻辑在地图绑定时用注入的随机源抽一次并随数据发送，窗口不抽。','按[随机数分工](../../architecture/logic-core.md#随机数时钟和存档)，初始朝向由画面在地图绑定时用独立的表现随机源抽一次，窗口不抽；不从逻辑随机序列扣这一次，不保证与 Java 共用随机数时逐次对齐。');
+rep(63,'`{kind, actorId, from, to, wait}`','`{kind, ref, from, to, wait}`，其中 `ref` 用 [CharSprite 独立编号的 CharRef](../../architecture/logic-core.md#角色的-sprite)，不用会影响存档的 `Actor.id()`');
+rep(63,'画面在本次调度返回后交还','外层选 `move` 时，逻辑用角色当前格可见且至少一端可见代替读相机，因而在相机外可能比 Java 多发动作和等待。若跳跃和外层连续发两次 `move`，画面分别处理定位和水波；同一个尚在播放的 `run` 不重启，将两个编号都挂在它上面，一次完成逐个交还，角色的未完成集合为空才放行。若外层发 `place`，只定位，不提前清掉跳跃等待。画面在本次调度返回后交还');
+rep(67,'追击外层可能的第二次调用','游荡或追击外层可能的第二次调用；让两次移动共用一次跑动，检查两个编号均交还，再让外层只定位，检查首个等待仍在');
+rep(69,'两端都不在行动视野时仍结算','直接测试 `doAttack` 人为令两端都不在行动视野时仍结算');
+a[69]='4. 对 Yog 让[寻格](~levels/Level.java#randomRespawnCellMob) 连续抽到二十个无效格，再给一个有效格；[受伤分支](~actors/mobs/Yog.java#damage:118-137) 仍应定位到第二十一个格，而不是跳过传送。另让仅有普通复活道具的英雄被炸死，核对[失败保存](~Dungeon.java#fail,saveAll) 关闭复活窗、执行最终死亡；有可燃物时还应看到循环结束的独立观察。[ZotSprite.explode](~sprites/ZotSprite.java#explode:122-133)';
+fs.writeFileSync('work.md',a.join('\n').replaceAll('](~','](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/').replaceAll('](^','](/pd.ignore/espd/app/src/main/java/com/watabou/'));

@@ -1,0 +1,97 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java** — 95 lines, 6 symbols · used by 27 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, +19 more
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.Statistics;
+8	import com.github.epd.sprout.actors.buffs.Blindness;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Invisibility;
+11	import com.github.epd.sprout.actors.buffs.Paralysis;
+12	import com.github.epd.sprout.actors.mobs.Mob;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.GameScene;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.github.epd.sprout.utils.Utils;
+18	import com.watabou.noosa.audio.Sample;
+19	import com.watabou.utils.Random;
+20	
+21	public class ScrollOfPsionicBlast extends Scroll {
+22	
+23		{
+24			initials = 5;
+25			name = Messages.get(this, "name");
+26			consumedValue = 10;
+27	
+28			bones = true;
+29		}
+30	
+31		@Override
+32		protected void doRead() {
+33	
+34			GameScene.flash(0xFFFFFF);
+35	
+36			Sample.INSTANCE.play(Assets.SND_BLAST);
+37			Invisibility.dispel();
+38	
+39			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+40				if (Level.fieldOfView[mob.pos] && mob.hostile) {
+41					mob.damage(mob.HT, this);
+42				}
+43			}
+44	
+45			curUser.damage(Math.max(curUser.HT / 5, curUser.HP / 2), this);
+46			Buff.prolong(curUser, Paralysis.class, Random.Int(4, 6));
+47			Buff.prolong(curUser, Blindness.class, Random.Int(6, 9));
+48			Dungeon.observe();
+49	
+50			setKnown();
+51	
+52			curUser.spendAndNext(TIME_TO_READ);
+53	
+54			if (!Dungeon.level.cleared && !checkOriginalGenMobs() && !Dungeon.level.cleared && Dungeon.depth > 2 && Dungeon.depth < 25 && !Dungeon.bossLevel(Dungeon.depth)
+55					) {
+56				Dungeon.level.cleared = true;
+57				GameScene.levelCleared();
+58				if (Dungeon.depth > 0) {
+59					Statistics.prevfloormoves = Math.max(Dungeon.pars[Dungeon.depth] - Dungeon.level.currentmoves, 0);
+60					if (Statistics.prevfloormoves > 1) {
+61						GLog.h(Messages.get(Mob.class, "draw1", Statistics.prevfloormoves));
+62					} else if (Statistics.prevfloormoves == 1) {
+63						GLog.h(Messages.get(Mob.class, "draw2"));
+64					} else if (Statistics.prevfloormoves == 0) {
+65						GLog.h(Messages.get(Mob.class, "draw3"));
+66					}
+67				}
+68			}
+69	
+70			if (!curUser.isAlive()) {
+71				Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+72				GLog.n(Messages.get(this, "ondeath"));
+73			}
+74		}
+75	
+76		public boolean checkOriginalGenMobs() {
+77			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+78				if (mob.originalgen) {
+79					return true;
+80				}
+81			}
+82			return false;
+83		}
+84	
+85		@Override
+86		public String desc() {
+87			return Messages.get(this, "desc");
+88		}
+89	
+90		@Override
+91		public int price() {
+92			return isKnown() ? 80 * quantity : super.price();
+93		}
+94	}
+95	

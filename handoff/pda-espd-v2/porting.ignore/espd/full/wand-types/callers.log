@@ -1,0 +1,186 @@
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:93
+
+Callers of "WandOfAmok" (1):
+
+class com.github.epd.sprout.items.wands::WandOfAmok (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java:18
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:93
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:94
+
+Callers of "WandOfAvalanche" (1):
+
+class com.github.epd.sprout.items.wands::WandOfAvalanche (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:28
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:94
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:95
+
+Callers of "WandOfBlastWave" (1):
+
+class com.github.epd.sprout.items.wands::WandOfBlastWave (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:26
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:95
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:96
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:31
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:19
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:15
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:14
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:16
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:9
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:14
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:10
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:11
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:10
+
+Callers of "WandOfBlink" (11):
+
+class com.github.epd.sprout.items.wands::WandOfBlink (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:22
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:19
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:14
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:16
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:10
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:15
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:10
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:31
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:14
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:96
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:98
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:12
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:10
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:11
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:14
+
+Callers of "WandOfFirebolt" (5):
+
+class com.github.epd.sprout.items.wands::WandOfFirebolt (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:27
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:14
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:98
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:99
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:21
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:20
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:21
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:25
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:21
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:25
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:24
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:21
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:15
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:18
+
+Callers of "WandOfFlock" (1):
+
+class com.github.epd.sprout.items.wands::WandOfFlock (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:27
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:99
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:100
+
+Callers of "WandOfFrost" (1):
+
+class com.github.epd.sprout.items.wands::WandOfFrost (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:23
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:100
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:103
+
+Callers of "WandOfPoison" (1):
+
+class com.github.epd.sprout.items.wands::WandOfPoison (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:22
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:103
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:104
+
+Callers of "WandOfPrismaticLight" (1):
+
+class com.github.epd.sprout.items.wands::WandOfPrismaticLight (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:29
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:104
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:105
+
+Callers of "WandOfRegrowth" (1):
+
+class com.github.epd.sprout.items.wands::WandOfRegrowth (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:23
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:105
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:106
+
+Callers of "WandOfSlowness" (1):
+
+class com.github.epd.sprout.items.wands::WandOfSlowness (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java:18
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:106
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:107
+
+Callers of "WandOfTelekinesis" (1):
+
+class com.github.epd.sprout.items.wands::WandOfTelekinesis (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:36
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:107
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:108
+
+Callers of "WandOfTeleportation" (1):
+
+class com.github.epd.sprout.items.wands::WandOfTeleportation (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:19
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:108
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:109
+
+Callers of "WandOfTransfusion" (1):
+
+class com.github.epd.sprout.items.wands::WandOfTransfusion (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:36
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:109
+
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:110
+
+Callers of "WandOfVenom" (1):
+
+class com.github.epd.sprout.items.wands::WandOfVenom (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:15
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:110
+

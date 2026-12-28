@@ -1,0 +1,264 @@
+**app/src/main/java/com/watabou/noosa/Tilemap.java** — 262 lines, 36 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/DungeonTilemap.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/watabou/noosa/Visual.java
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import android.graphics.RectF;
+5	
+6	import com.watabou.gltextures.SmartTexture;
+7	import com.watabou.gltextures.TextureCache;
+8	import com.watabou.glwrap.Quad;
+9	import com.watabou.glwrap.Vertexbuffer;
+10	import com.watabou.utils.Rect;
+11	
+12	import java.nio.FloatBuffer;
+13	
+14	public class Tilemap extends Visual {
+15	
+16		protected SmartTexture texture;
+17		protected TextureFilm tileset;
+18	
+19		protected int[] data;
+20		protected int mapWidth;
+21		protected int mapHeight;
+22		protected int size;
+23	
+24		private float cellW;
+25		private float cellH;
+26	
+27		protected float[] vertices;
+28		protected short[] bufferPositions;
+29		protected short bufferLength;
+30		protected FloatBuffer quads;
+31		protected Vertexbuffer buffer;
+32	
+33		private volatile Rect updated;
+34		private boolean fullUpdate;
+35		private Rect updating;
+36		private int topLeftUpdating;
+37		private int bottomRightUpdating;
+38	
+39		public Tilemap(Object tx, TextureFilm tileset) {
+40	
+41			super(0, 0, 0, 0);
+42	
+43			this.texture = TextureCache.get(tx);
+44			this.tileset = tileset;
+45	
+46			RectF r = tileset.get(0);
+47			cellW = tileset.width(r);
+48			cellH = tileset.height(r);
+49	
+50			vertices = new float[16];
+51	
+52			updated = new Rect();
+53		}
+54	
+55		public void map(int[] data, int cols) {
+56	
+57			this.data = data;
+58	
+59			mapWidth = cols;
+60			mapHeight = data.length / cols;
+61			size = mapWidth * mapHeight;
+62			bufferPositions = new short[size];
+63			for (int i = 0; i < bufferPositions.length; i++)
+64				bufferPositions[i] = -1;
+65			bufferLength = 0;
+66	
+67			width = cellW * mapWidth;
+68			height = cellH * mapHeight;
+69	
+70			quads = Quad.createSet(size);
+71	
+72			updateMap();
+73		}
+74	
+75	
+76		public synchronized void updateMap() {
+77			updated.set(0, 0, mapWidth, mapHeight);
+78			fullUpdate = true;
+79			camX = null;
+80		}
+81	
+82		public synchronized void updateMapCell(int cell) {
+83			updated.union(cell % mapWidth, cell / mapWidth);
+84		}
+85	
+86		private synchronized void moveToUpdating() {
+87			updating = new Rect(updated);
+88			updated.setEmpty();
+89		}
+90	
+91		protected void updateVertices() {
+92	
+93			moveToUpdating();
+94	
+95			float y1 = cellH * updating.top;
+96			float y2 = y1 + cellH;
+97	
+98			for (int i = updating.top; i < updating.bottom; i++) {
+99	
+100				float x1 = cellW * updating.left;
+101				float x2 = x1 + cellW;
+102	
+103				int pos = i * mapWidth + updating.left;
+104	
+105				for (int j = updating.left; j < updating.right; j++) {
+106	
+107					//Currently if a none-rendered tile becomes rendered it will mess with culling in draw()
+108					//However shifting the whole array is expensive, even with selective updating
+109					//So right now I'm accepting this as an engine limitation, but support could be added.
+110	
+111					//It's also worth noting that nothing is stopping the game from rendering tiles
+112					//which will need to be visible in future as transparent, and accepting the small
+113					//performance cost of rendering them before they become visible
+114					if (needsRender(pos) || bufferPositions[pos] != -1) {
+115						int bufferPos = bufferPositions[pos];
+116						if (bufferPos == -1) {
+117							bufferPos = bufferPositions[pos] = bufferLength;
+118							bufferLength++;
+119						}
+120	
+121						if (topLeftUpdating == 0)
+122							topLeftUpdating = bufferPos;
+123	
+124						bottomRightUpdating = bufferPos + 1;
+125	
+126						quads.position(bufferPos * 16);
+127						RectF uv = tileset.get(data[pos]);
+128	
+129						vertices[0] = x1;
+130						vertices[1] = y1;
+131	
+132						vertices[2] = uv.left;
+133						vertices[3] = uv.top;
+134	
+135						vertices[4] = x2;
+136						vertices[5] = y1;
+137	
+138						vertices[6] = uv.right;
+139						vertices[7] = uv.top;
+140	
+141						vertices[8] = x2;
+142						vertices[9] = y2;
+143	
+144						vertices[10] = uv.right;
+145						vertices[11] = uv.bottom;
+146	
+147						vertices[12] = x1;
+148						vertices[13] = y2;
+149	
+150						vertices[14] = uv.left;
+151						vertices[15] = uv.bottom;
+152	
+153						quads.put(vertices);
+154					}
+155	
+156					pos++;
+157					x1 = x2;
+158					x2 += cellW;
+159	
+160				}
+161	
+162				y1 = y2;
+163				y2 += cellH;
+164			}
+165	
+166		}
+167	
+168		int topLeft, bottomRight, length;
+169	
+170		//check these before updating, allows for cached values when the camera isn't moving.
+171		Integer camX, camY, camW, camH;
+172	
+173		@Override
+174		public void draw() {
+175	
+176			super.draw();
+177	
+178			if (!updated.isEmpty()) {
+179				updateVertices();
+180				quads.limit(bufferLength * 16);
+181				if (buffer == null)
+182					buffer = new Vertexbuffer(quads);
+183				else {
+184					if (fullUpdate) {
+185						buffer.updateVertices(quads);
+186						fullUpdate = false;
+187					} else {
+188						buffer.updateVertices(quads,
+189								topLeftUpdating * 16,
+190								bottomRightUpdating * 16);
+191					}
+192				}
+193				topLeftUpdating = 0;
+194				updating.setEmpty();
+195			}
+196	
+197			Camera c = Camera.main;
+198	
+199			if (camX == null || camY == null || camW == null || camH == null
+200					|| camX != (int) c.scroll.x / 16
+201					|| camY != (int) c.scroll.y / 16
+202					|| camW != (int) Math.ceil(c.width / cellW)
+203					|| camH != (int) Math.ceil(c.height / cellH)) {
+204				camX = (int) c.scroll.x / 16;
+205				camY = (int) c.scroll.y / 16;
+206				camW = (int) Math.ceil(c.width / cellW);
+207				camH = (int) Math.ceil(c.height / cellH);
+208	
+209				if (camX >= mapWidth
+210						|| camY >= mapHeight
+211						|| camW + camW <= 0
+212						|| camH + camH <= 0)
+213					return;
+214	
+215				//determines the top-left visible tile, the bottom-right one, and the buffer length
+216				//between them, this culls a good number of none-visible tiles while keeping to 1 draw
+217				topLeft = Math.max(camX, 0)
+218						+ Math.max(camY * mapWidth, 0);
+219				while (topLeft < bufferPositions.length && bufferPositions[topLeft] == -1)
+220					topLeft++;
+221	
+222				bottomRight = Math.min(camX + camW, mapWidth - 1)
+223						+ Math.min((camY + camH) * mapWidth, (mapHeight - 1) * mapWidth);
+224				while (bottomRight >= topLeft && bufferPositions[bottomRight] == -1)
+225					bottomRight--;
+226	
+227				if (topLeft >= bufferPositions.length || bottomRight <= 0)
+228					length = 0;
+229				else
+230					length = bufferPositions[bottomRight] - bufferPositions[topLeft] + 1;
+231			}
+232	
+233			if (camX >= mapWidth
+234					|| camY >= mapHeight
+235					|| camW + camW <= 0
+236					|| camH + camH <= 0
+237					|| length <= 0)
+238				return;
+239	
+240			NoosaScript script = NoosaScriptNoLighting.get();
+241	
+242			texture.bind();
+243	
+244			script.uModel.valueM4(matrix);
+245	
+246			script.camera(camera);
+247			script.drawQuadSet(buffer, length, bufferPositions[topLeft]);
+248	
+249		}
+250	
+251		@Override
+252		public void destroy() {
+253			super.destroy();
+254			if (buffer != null)
+255				buffer.delete();
+256		}
+257	
+258		protected boolean needsRender(int pos) {
+259			return true;
+260		}
+261	}
+262	

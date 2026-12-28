@@ -1,0 +1,34 @@
+
+Callers of "center" (10):
+
+method com.github.epd.sprout.levels.rooms::Room::center (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:117
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:26
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:22
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java:15
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:19
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:21
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:38
+
+method      placeShopkeeper
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:80
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java:26
+
+method      placeShopkeeper
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:60
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:56
+

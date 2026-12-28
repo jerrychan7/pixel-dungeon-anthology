@@ -1,0 +1,7 @@
+
+Callers of "RenderedText.size" (1):
+
+field com.watabou.noosa::RenderedText::size (java) — app/src/main/java/com/watabou/noosa/RenderedText.java:63
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:70
+

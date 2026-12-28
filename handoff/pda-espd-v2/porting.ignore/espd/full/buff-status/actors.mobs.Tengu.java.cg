@@ -1,0 +1,211 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java** — 209 lines, 17 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Badges;
+6	import com.github.epd.sprout.Badges.Badge;
+7	import com.github.epd.sprout.Dungeon;
+8	import com.github.epd.sprout.actors.Actor;
+9	import com.github.epd.sprout.actors.Char;
+10	import com.github.epd.sprout.actors.blobs.ToxicGas;
+11	import com.github.epd.sprout.actors.buffs.Poison;
+12	import com.github.epd.sprout.effects.CellEmitter;
+13	import com.github.epd.sprout.effects.Speck;
+14	import com.github.epd.sprout.items.Egg;
+15	import com.github.epd.sprout.items.Item;
+16	import com.github.epd.sprout.items.consumables.TomeOfMastery;
+17	import com.github.epd.sprout.items.artifacts.LloydsBeacon;
+18	import com.github.epd.sprout.items.keys.SkeletonKey;
+19	import com.github.epd.sprout.items.scrolls.ScrollOfMagicMapping;
+20	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+21	import com.github.epd.sprout.items.teleporter.Sokoban2;
+22	import com.github.epd.sprout.items.weapon.enchantments.Death;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.levels.Terrain;
+25	import com.github.epd.sprout.mechanics.Ballistica;
+26	import com.github.epd.sprout.messages.Messages;
+27	import com.github.epd.sprout.scenes.GameScene;
+28	import com.github.epd.sprout.sprites.TenguSprite;
+29	import com.github.epd.sprout.ui.BossHealthBar;
+30	import com.github.epd.sprout.utils.GLog;
+31	import com.watabou.noosa.audio.Sample;
+32	import com.watabou.utils.Bundle;
+33	import com.watabou.utils.Random;
+34	
+35	import java.util.HashSet;
+36	
+37	public class Tengu extends Mob {
+38	
+39		private static final int JUMP_DELAY = 5;
+40	
+41		{
+42			name = Messages.get(this, "name");
+43			spriteClass = TenguSprite.class;
+44			baseSpeed = 2f;
+45	
+46			HP = HT = 300;
+47			EXP = 20;
+48			defenseSkill = 30;
+49	
+50			properties.add(Property.UNDEAD);
+51			properties.add(Property.BOSS);
+52		}
+53	
+54		private int timeToJump = JUMP_DELAY;
+55	
+56	
+57		@Override
+58		public int damageRoll() {
+59			return Random.NormalIntRange(15, 18);
+60		}
+61	
+62		@Override
+63		public int attackSkill(Char target) {
+64			return 20;
+65		}
+66	
+67		@Override
+68		public int dr() {
+69			return 10;
+70		}
+71	
+72		@Override
+73		public void die(Object cause) {
+74	
+75			//note
+76			Badges.Badge badgeToCheck = null;
+77			switch (Dungeon.hero.heroClass) {
+78				case WARRIOR:
+79					badgeToCheck = Badge.MASTERY_WARRIOR;
+80					break;
+81				case MAGE:
+82					badgeToCheck = Badge.MASTERY_MAGE;
+83					break;
+84				case ROGUE:
+85					badgeToCheck = Badge.MASTERY_ROGUE;
+86					break;
+87				case HUNTRESS:
+88					badgeToCheck = Badge.MASTERY_HUNTRESS;
+89					break;
+90			}
+91			if (!Badges.isUnlocked(badgeToCheck)) {
+92				Item.autocollect(new TomeOfMastery(), pos);
+93			} else {
+94				Item.autocollect(new Egg(), pos);
+95			}
+96	
+97			LloydsBeacon beacon = Dungeon.hero.belongings.getItem(LloydsBeacon.class);
+98			if (beacon != null) {
+99				beacon.upgrade();
+100				GLog.p(Messages.get(LloydsBeacon.class, "stronger"));
+101			}
+102	
+103			Item.autocollect(new Sokoban2(), pos);
+104	
+105			GameScene.bossSlain();
+106			Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+107	
+108			super.die(cause);
+109	
+110			Dungeon.tengukilled = true;
+111	
+112			TenguEscape.spawnAt(pos);
+113	
+114		}
+115	
+116		@Override
+117		protected boolean getCloser(int target) {
+118			if (Level.fieldOfView[target]) {
+119				jump();
+120				return true;
+121			} else {
+122				return super.getCloser(target);
+123			}
+124		}
+125	
+126		@Override
+127		protected boolean canAttack(Char enemy) {
+128			return Ballistica.cast( pos, enemy.pos, false, true ) == enemy.pos;
+129		}
+130	
+131		@Override
+132		protected boolean doAttack(Char enemy) {
+133			timeToJump--;
+134			if (timeToJump <= 0 && Dungeon.level.adjacent(pos, enemy.pos)) {
+135				jump();
+136				return true;
+137			} else {
+138				return super.doAttack(enemy);
+139			}
+140		}
+141	
+142		private void jump() {
+143			timeToJump = JUMP_DELAY;
+144	
+145			for (int i = 0; i < 2; i++) {
+146				int trapPos;
+147				do {
+148					trapPos = Random.Int(Dungeon.level.getLength());
+149				} while (!Level.fieldOfView[trapPos] || !Level.passable[trapPos]);
+150	
+151				if (Dungeon.level.map[trapPos] == Terrain.INACTIVE_TRAP) {
+152					Level.set(trapPos, Terrain.POISON_TRAP);
+153					GameScene.updateMap(trapPos);
+154					ScrollOfMagicMapping.discover(trapPos);
+155				}
+156			}
+157	
+158			int newPos;
+159	
+160			do {
+161				newPos = Random.Int(Dungeon.level.getLength());
+162			} while (!Level.fieldOfView[newPos] || !Level.passable[newPos]
+163					|| Dungeon.level.adjacent(newPos, enemy.pos)
+164					|| Actor.findChar(newPos) != null);
+165			sprite.move(pos, newPos);
+166			move(newPos);
+167	
+168			if (Dungeon.visible[newPos]) {
+169				CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+170				Sample.INSTANCE.play(Assets.SND_PUFF);
+171			}
+172	
+173	
+174			spend(1 / speed());
+175		}
+176	
+177		@Override
+178		public void notice() {
+179			super.notice();
+180			BossHealthBar.assignBoss(this);
+181			yell(Messages.get(this, "notice", Dungeon.hero.givenName()));
+182		}
+183	
+184		@Override
+185		public void restoreFromBundle(Bundle bundle) {
+186			super.restoreFromBundle(bundle);
+187			BossHealthBar.assignBoss(this);
+188		}
+189	
+190		@Override
+191		public String description() {
+192			return Messages.get(this, "desc");
+193		}
+194	
+195		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+196	
+197		static {
+198			RESISTANCES.add(ToxicGas.class);
+199			RESISTANCES.add(Poison.class);
+200			RESISTANCES.add(Death.class);
+201			RESISTANCES.add(ScrollOfPsionicBlast.class);
+202		}
+203	
+204		@Override
+205		public HashSet<Class<?>> resistances() {
+206			return RESISTANCES;
+207		}
+208	}
+209	

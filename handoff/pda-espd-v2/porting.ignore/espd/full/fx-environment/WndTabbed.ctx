@@ -1,0 +1,11 @@
+
+  66			camera.x = (int) (Game.width - camera.screenWidth()) / 2;
+  67			camera.y = (int) (Game.height - camera.screenHeight()) / 2;
+  68	
+> 69			shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom,
+  70					chrome.width(), chrome.height);
+  71			// <- super.resize(...)
+  72	
+  73			for (Tab tab : tabs) {
+  74				remove(tab);
+

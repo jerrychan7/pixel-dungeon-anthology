@@ -1,0 +1,34 @@
+**restoreFromBundle** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:122
+**Signature:** `void (Bundle bundle)`
+
+```java
+122		@Override
+123		public void restoreFromBundle(Bundle bundle) {
+124	
+125			super.restoreFromBundle(bundle);
+126	
+127			String state = bundle.getString(STATE);
+128			if (state.equals(Sleeping.TAG)) {
+129				this.state = SLEEPING;
+130			} else if (state.equals(Wandering.TAG)) {
+131				this.state = WANDERING;
+132			} else if (state.equals(Hunting.TAG)) {
+133				this.state = HUNTING;
+134			} else if (state.equals(Fleeing.TAG)) {
+135				this.state = FLEEING;
+136			} else if (state.equals(Passive.TAG)) {
+137				this.state = PASSIVE;
+138			}
+139	
+140			enemySeen = bundle.getBoolean(SEEN);
+141	
+142			target = bundle.getInt(TARGET);
+143	
+144			originalgen = bundle.getBoolean(ORIGINAL);
+145		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:60) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:60], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:107) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:107], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:74) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:74], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:67) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:67], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:207) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:207], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:279) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:279], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:60) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:60], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:58) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:58], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:113) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:113], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:63) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:63], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:51) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:51], restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:57) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:57], +31 more
+**Called by ←** restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:62), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:109), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:76), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:69), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:47), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:209), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:281), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:62), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:60), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:115), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:56), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:65), +22 more

@@ -1,0 +1,142 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java** — 140 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.connection;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.painters.Painter;
+5	import com.watabou.utils.Point;
+6	
+7	import java.util.ArrayList;
+8	
+9	//tunnels along the room's perimeter
+10	public class PerimeterRoom extends ConnectionRoom {
+11	
+12		public void paint( Level level ) {
+13	
+14			int floor = level.tunnelTile();
+15	
+16			ArrayList<Point> pointsToFill = new ArrayList<>();
+17			for (Point door : connected.values()) {
+18				Point p = new Point(door);
+19				if (p.y == top){
+20					p.y++;
+21				} else if (p.y == bottom) {
+22					p.y--;
+23				} else if (p.x == left){
+24					p.x++;
+25				} else {
+26					p.x--;
+27				}
+28				pointsToFill.add( p );
+29			}
+30	
+31			ArrayList<Point> pointsFilled = new ArrayList<>();
+32			pointsFilled.add(pointsToFill.remove(0));
+33	
+34			Point from = null, to = null;
+35			int shortestDistance;
+36			while(!pointsToFill.isEmpty()){
+37				shortestDistance = Integer.MAX_VALUE;
+38				for (Point f : pointsFilled){
+39					for (Point t : pointsToFill){
+40						int dist = distanceBetweenPoints(f, t);
+41						if (dist < shortestDistance){
+42							from = f;
+43							to = t;
+44							shortestDistance = dist;
+45						}
+46					}
+47				}
+48				fillBetweenPoints(level, from, to, floor);
+49				pointsFilled.add(to);
+50				pointsToFill.remove(to);
+51			}
+52	
+53			for (Door door : connected.values()) {
+54				door.set( Door.Type.TUNNEL );
+55			}
+56		}
+57	
+58		private int spaceBetween(int a, int b){
+59			return Math.abs(a - b)-1;
+60		}
+61	
+62		//gets the path distance between two points
+63		private int distanceBetweenPoints(Point a, Point b){
+64			//on the same side
+65			if (a.y == b.y || a.x == b.x){
+66				return Math.max(spaceBetween(a.x, b.x), spaceBetween(a.y, b.y));
+67			}
+68	
+69			//otherwise...
+70			//subtract 1 at the end to account for overlap
+71			return
+72					Math.min(spaceBetween(left, a.x) + spaceBetween(left, b.x),
+73							spaceBetween(right, a.x) + spaceBetween(right, b.x))
+74							+
+75							Math.min(spaceBetween(top, a.y) + spaceBetween(top, b.y),
+76									spaceBetween(bottom, a.y) + spaceBetween(bottom, b.y))
+77							-
+78							1;
+79		}
+80	
+81		private Point[] corners;
+82	
+83		//picks the smallest path to fill between two points
+84		private void fillBetweenPoints(Level level, Point from, Point to, int floor){
+85	
+86			//doors are along the same side
+87			if (from.y == to.y || from.x == to.x){
+88				Painter.fill(level,
+89						Math.min(from.x, to.x),
+90						Math.min(from.y, to.y),
+91						spaceBetween(from.x, to.x) + 2,
+92						spaceBetween(from.y, to.y) + 2,
+93						floor);
+94				return;
+95			}
+96	
+97			//set up corners
+98			if (corners == null){
+99				corners = new Point[4];
+100				corners[0] = new Point(left+1, top+1);
+101				corners[1] = new Point(right-1, top+1);
+102				corners[2] = new Point(right-1, bottom-1);
+103				corners[3] = new Point(left+1, bottom-1);
+104			}
+105	
+106			//doors on adjacent sides
+107			for (Point c : corners){
+108				if ((c.x == from.x || c.y == from.y) && (c.x == to.x || c.y == to.y)){
+109					Painter.drawLine(level, from, c, floor);
+110					Painter.drawLine(level, c, to, floor);
+111					return;
+112				}
+113			}
+114	
+115			//doors on opposite sides
+116			Point side;
+117			if (from.y == top+1 || from.y == bottom-1){
+118				//connect along the left, or right side
+119				if (spaceBetween(left, from.x) + spaceBetween(left, to.x) <=
+120						spaceBetween(right, from.x) + spaceBetween(right, to.x)){
+121					side = new Point(left+1, top + height()/2);
+122				} else {
+123					side = new Point(right-1, top + height()/2);
+124				}
+125	
+126			} else {
+127				//connect along the top, or bottom side
+128				if (spaceBetween(top, from.y) + spaceBetween(top, to.y) <=
+129						spaceBetween(bottom, from.y) + spaceBetween(bottom, to.y)){
+130					side = new Point(left + width()/2, top+1);
+131				} else {
+132					side = new Point(left + width()/2, bottom-1);
+133				}
+134			}
+135			//treat this as two connections with adjacent sides
+136			fillBetweenPoints(level, from, side, floor);
+137			fillBetweenPoints(level, side, to, floor);
+138		}
+139	}
+140	

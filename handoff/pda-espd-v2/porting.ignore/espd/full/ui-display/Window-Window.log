@@ -1,0 +1,200 @@
+
+Callers of "Window" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.ui::Window (java) — app/src/main/java/com/github/epd/sprout/ui/Window.java:20 (63):
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java:6
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:11
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:15
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:13
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:41
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:13
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:18
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java:7
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:13
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:17
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:16
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:27
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:10
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:15
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:11
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:20
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:16
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:15
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndMessage.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:15
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:8
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:53
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:9
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:12
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java:6
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:147
+
+method      LevelStatsTab [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:279
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:66, 82, 108, 124
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:58, 94
+
+method      StatsTab [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:149
+
+method      WndInfoBuff [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:36
+
+method      StatsTab [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:185
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:49
+
+method      WndJournal [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:38
+
+method      WndCatalogus [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:54
+
+method      show [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:676
+
+method      PetTab [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:461
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:29
+
+
+method com.github.epd.sprout.ui::Window::Window (java) — app/src/main/java/com/github/epd/sprout/ui/Window.java:35 (1):
+
+method      onClick [references]
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:50
+

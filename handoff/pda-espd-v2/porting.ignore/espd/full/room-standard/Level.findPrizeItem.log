@@ -1,0 +1,48 @@
+**2 definitions named "Level.findPrizeItem"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**findPrizeItem** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:844
+**Signature:** `Item ()`
+
+```java
+844		public Item findPrizeItem() {
+845			return findPrizeItem(null);
+846		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** findPrizeItem (app/src/main/java/com/github/epd/sprout/levels/Level.java:848), Item (app/src/main/java/com/github/epd/sprout/items/Item.java:35)
+**Called by ←** prize (app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:44), prize (app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:74), prize (app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:75), prize (app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:68), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:59)
+
+---
+
+**findPrizeItem** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:848
+**Signature:** `Item (Class<? extends Item> match)`
+
+```java
+848		public Item findPrizeItem(Class<? extends Item> match) {
+849			if (itemsToSpawn.size() == 0)
+850				return null;
+851	
+852			if (match == null) {
+853				Item item = Random.element(itemsToSpawn);
+854				itemsToSpawn.remove(item);
+855				return item;
+856			}
+857	
+858			for (Item item : itemsToSpawn) {
+859				if (match.isInstance(item)) {
+860					itemsToSpawn.remove(item);
+861					return item;
+862				}
+863			}
+864	
+865			return null;
+866		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** element (app/src/main/java/com/watabou/utils/Random.java:101), Item (app/src/main/java/com/github/epd/sprout/items/Item.java:35)
+**Called by ←** findPrizeItem (app/src/main/java/com/github/epd/sprout/levels/Level.java:845), prize (app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:70), prize (app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:63)

@@ -1,0 +1,220 @@
+
+Callers of "blood" — 50 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.sprites::AcidicSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/AcidicSprite.java:34 (3):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:56
+
+method      blood
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:38
+
+method      heroLand
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:148
+
+
+method com.github.epd.sprout.sprites::BeeSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/BeeSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::BlueDragonSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:78 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::BlueWraithSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/BlueWraithSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::BunnySprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java:61 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::CharSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:232 (3):
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowYogSprite.java:40
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/YogSprite.java:36
+
+method      bloodBurstA
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:228
+
+
+method com.github.epd.sprout.sprites::CrabSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/CrabSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::DM300Sprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java:53 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::DemonGooSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::DewProtectorSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::DwarfLichSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::ElementalSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/ElementalSprite.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::FairySprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:70 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::FishProtectorSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::FlyingProtectorSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::ForestProtectorSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/ForestProtectorSprite.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::FossilSkeletonSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/FossilSkeletonSprite.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GhostSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java:51 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GolemSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/GolemSprite.java:32 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GooSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GraveProtectorSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GreatCrabSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/GreatCrabSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GreenDragonSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:70 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::LarvaSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/LarvaSprite.java:32 (1):
+
+method      die
+  app/src/main/java/com/github/epd/sprout/sprites/LarvaSprite.java:39
+
+
+method com.github.epd.sprout.sprites::MimicSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/MimicSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::MonsterBoxSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/MonsterBoxSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::MossySkeletonSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/MossySkeletonSprite.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::PoisonGooSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::RedDragonSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:78 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::RedWraithSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/RedWraithSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::ScorpioSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:38 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::ScorpionSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SeekingBombSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SeekingBombSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SeekingClusterBombSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SeekingClusterBombSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SentinelSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SentinelSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::ShadowDragonSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java:80 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SkeletonSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SkeletonSprite.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SokobanSentinelSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SokobanSentinelSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SpiderSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SpinnerSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SpinnerSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::StatueSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/StatueSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SteelBeeSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SugarplumFairySprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:70 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SwarmSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/SwarmSprite.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::UndeadSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/UndeadSprite.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::VaultProtectorSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::VelociroosterSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::VioletDragonSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:78 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::WraithSprite::blood (java) — app/src/main/java/com/github/epd/sprout/sprites/WraithSprite.java:31 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.ui::BossHealthBar::blood (java) — app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:20 (0):
+
+  (no callers)

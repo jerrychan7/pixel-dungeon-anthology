@@ -1,0 +1,12 @@
+tree-d786b6d5fe7665da task-79 / task-141 espd-v2/features 写作，基线 c2e4500d，ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。北京 2026-12-27 04:59:49 起，targets.txt 18 文件；未审。恢复：从 pda-espd-v2/pd.ignore/espd 执行 ../../node_modules/.bin/codegraph.cmd node Maze。
+
+05:01–05:12 查证，CodeGraph 输出在本目录 *.log、*.src、*.more、*.extra、*.calls、*.node、*.query；05:12–05:17 写作 draft.in、second.in 合成 work.md。05:17–05:19:37 precheck.log 与 round-01/check.log 均通过：18/18 逐文件唯一匹配，86/86 成员，未引用和未指到均零，157 引用零错零警告。快照 round-01/features.md SHA256 25f643212ada2414029e5791dec2026826f1ce96ae851420292085cccfb31e46。恢复：仓库根运行 `node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/features/round-01/features.md porting.ignore/espd/full/features/targets.txt`。
+
+05:19:37–05:20:32 拟派 espd-v2/features/features-r01 只读初审以上快照全文及 targets.txt 18 文件，创建任务被 Team task limit 256 reached 拒绝。已报告主管，待分配共享任务，未派未审。
+2026-12-27T05:22:01.4291710+08:00 依最新补充复用 task-141，本地 task-141-r01；espd-v2/features/features-r01 只读初审 round-01/features.md 全文 SHA256 25f643212ada2414029e5791dec2026826f1ce96ae851420292085cccfb31e46，范围 targets.txt 18 文件及调用链，待审。
+2026-12-27T06:52:09.0202199+08:00 tree-d786b6d5fe7665da/drafts/task-79，espd-relief 接续。task-141 仍属原写者；05:22 实派 features-r01（started subagent espd-v2/features/features-r01），06:51:45 核钟，已定点联系同一原审，消息送达，待取回原结论。未重新派全文。07:10 停派停新检查，07:16 审返，07:18 保存全停。
+2026-12-27T06:52:44.8696262+08:00 原审中报已存 round-01/interim.md；已核全文与16个主文件，余召唤、毒气及相关调用，初判四处必改。对照 Chasm.log:106–117 和 docs/architecture/logic-core.md:149–161、441–472 确认，待全审结后定点修。
+2026-12-27T06:56:02.4427186+08:00 补查中报在 round-01/interim-2.md，主文件18份已核。补查证据 *.revision，定点修订拟稿 revise.cjs 尚未应用，待审结。
+2026-12-27T06:57:41.9297960+08:00 第三份中报 round-01/interim-3.md。七层重写重生点、免疫与法杖、拆物失败和窗口等补查证据见 *.revision 与 *.src、*.more，修订拟稿已就绪，待完整退修。
+06:57:42 task-141-r01 原审完成，退修。全文见 round-01/review.md 和 interim.md、interim-2.md、interim-3.md。06:58:05–06:58:50 原写者依上述各项定点改动，补法杖、拾取、炼金、死亡和切层、传送井及免疫、特殊层与架构边界。round-02/full.diff 为 git diff --no-index 两版完整差异，退出1；round-02/check.log 单稿202引用零错零警告，18文件86成员双零。恢复命令（仓库根）：node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/features/round-02/features.md porting.ignore/espd/full/features/targets.txt
+2026-12-27T06:59:07.8727565+08:00 task-141-r02 预登记 espd-v2/features/features-r02，独立 high 仅复审 round-01/features.md (25f643212ada2414029e5791dec2026826f1ce96ae851420292085cccfb31e46) → round-02/features.md (0f3d0099df5d9b837d334a03e51360cdf21004a1f017bd2c393abacae60426fc) 全部差异及原问题和必要上下文；07:10停新查，07:16前审返，07:18停工，未审结。

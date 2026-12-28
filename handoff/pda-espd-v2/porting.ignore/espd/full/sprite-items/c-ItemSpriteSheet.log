@@ -1,0 +1,751 @@
+
+Callers of "ItemSpriteSheet" (249):
+
+class com.github.epd.sprout.sprites::ItemSpriteSheet (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSpriteSheet.java:4
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/MailArmor.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/AncientCoin.java:5
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:13
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:20
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:11
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java:9
+
+namespace   com.github.epd.sprout.items.help.mechanics [imports]
+  app/src/main/java/com/github/epd/sprout/items/help/mechanics/BugSolve.java:5
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:18
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:10
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java:11
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:11
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahLife.java:7
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:19
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/Sokoban4.java:5
+
+namespace   com.github.epd.sprout.items.help.item [imports]
+  app/src/main/java/com/github/epd/sprout/items/help/item/HelpPortalItem.java:5
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahDeath.java:6
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:13
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/AdamantRing.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:31
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:12
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:13
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/OrangeNornStone.java:5
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/PurpleNornStone.java:5
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:33
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:18
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:16
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/OverpricedRation.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java:8
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java:19
+
+namespace   com.github.epd.sprout.items.keys [imports]
+  app/src/main/java/com/github/epd/sprout/items/keys/IronKey.java:7
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:22
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:12
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:26
+
+namespace   com.github.epd.sprout.items.help.item [imports]
+  app/src/main/java/com/github/epd/sprout/items/help/item/HelpAdamant.java:5
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:13
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:18
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java:6
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:22
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Nut.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:13
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java:12
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:16
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Starflower.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Gold.java:11
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:20
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:17
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:24
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:16
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/PrisonKey.java:5
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java:7
+
+namespace   com.github.epd.sprout.items.help [imports]
+  app/src/main/java/com/github/epd/sprout/items/help/HelpIntro.java:5
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/YellowNornStone.java:5
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Shuriken.java:6
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:23
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Mace.java:5
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java:9
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/SanChikarah.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/HallsKey.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/BookOfLife.java:5
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/AutoPotion.java:5
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:13
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:25
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Glaive.java:6
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/BookOfTranscendence.java:5
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:16
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:23
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/CorpseDust.java:6
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:14
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java:6
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/BookOfDead.java:5
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:15
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/InactiveMrDestructo2.java:6
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:19
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/Anvil.java:6
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/TenguKey.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/DragonCave.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/SafeSpotPage.java:5
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/AdamantWeapon.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:14
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:16
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:9
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Icecap.java:11
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:11
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahTranscend.java:9
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java:18
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/NornStone.java:6
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:22
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/BattleAxe.java:5
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:29
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/GreenNornStone.java:5
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:20
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:11
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/Sokoban1.java:5
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:16
+
+namespace   com.github.epd.sprout.items.keys [imports]
+  app/src/main/java/com/github/epd/sprout/items/keys/SkeletonKey.java:6
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/Mushroom.java:6
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:11
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:33
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:11
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:11
+
+namespace   com.github.epd.sprout.items.keys [imports]
+  app/src/main/java/com/github/epd/sprout/items/keys/GoldenKey.java:5
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Skull.java:6
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/StoneOre.java:6
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:14
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Knuckles.java:5
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:12
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java:12
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java:10
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:11
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:30
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:11
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:12
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Sword.java:5
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/RatSkull.java:6
+
+namespace   com.github.epd.sprout.items.keys [imports]
+  app/src/main/java/com/github/epd/sprout/items/keys/GoldenSkeletonKey.java:6
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java:8
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:13
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:11
+
+namespace   com.github.epd.sprout.items.help.item [imports]
+  app/src/main/java/com/github/epd/sprout/items/help/item/ItemIntro.java:5
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/ClothArmor.java:5
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:18
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:13
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:15
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java:12
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:15
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:11
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java:13
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:12
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java:7
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:10
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Dagger.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/Town.java:5
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:11
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:9
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/ScaleArmor.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/ConchShell.java:5
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:13
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/InactiveMrDestructo.java:6
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:9
+
+namespace   com.github.epd.sprout.items.help.mechanics [imports]
+  app/src/main/java/com/github/epd/sprout/items/help/mechanics/DemonFloors.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/Bone.java:5
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Stormvine.java:8
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:15
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:12
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/KeyRing.java:10
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/Vault.java:5
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:13
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:8
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:11
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Quarterstaff.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:44
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:16
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:32
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java:12
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:27
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:55
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:18
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:27
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spear.java:6
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Blindweed.java:14
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:9
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:18
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java:10
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:13
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/MasterThievesArmband.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:18
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java:15
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/CavesKey.java:5
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:14
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:12
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/CityKey.java:5
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/SewersKey.java:5
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Spectacles.java:5
+
+namespace   com.github.epd.sprout.items.help.mechanics [imports]
+  app/src/main/java/com/github/epd/sprout/items/help/mechanics/GameProgress.java:5
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java:12
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:14
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/PlateArmor.java:5
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/DarkGold.java:6
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/AdamantWand.java:6
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:16
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Pasty.java:6
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/BlueNornStone.java:5
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:12
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java:8
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:12
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:18
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Wave.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:16
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:11
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/Sokoban2.java:5
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/WandHolster.java:7
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:17
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:22
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java:12
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:11
+
+namespace   com.github.epd.sprout.items.help.item [imports]
+  app/src/main/java/com/github/epd/sprout/items/help/item/HelpMrdestructo.java:5
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:13
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:22
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/DwarfToken.java:6
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:28
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:14
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java:9
+
+namespace   com.github.epd.sprout.items.rings [imports]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:14
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:50
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/Sokoban3.java:5
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:16
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:18
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java:11
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/LeatherArmor.java:5
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:16
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:21
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:14
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:19
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/JournalPage.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Meat.java:9
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/WarHammer.java:5
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/AnkhChain.java:11
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/Palantir.java:5
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:16
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/AdamantArmor.java:6
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:18
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Longsword.java:5
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Dart.java:6
+
+constant    images [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:50, 51, 52, 53, 54, 55, 56
+
+constant    images [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:49, 50, 51, 52, 53, 54, 55
+
+constant    images [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:70, 71, 72, 73, 74, 75, 76, 77
+
+method      imbuePotion [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:205
+
+method      image [references]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:93, 95, 97, 99, 101, 103, 105
+
+method      upgrade [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:119, 121
+
+method      image [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:64
+
+method      placeItems [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:159, 161, 163, 165, 167, 169
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:180, 182, 184, 186
+
+method      upgrade [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:160, 162, 164, 166
+
+method      image [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:52
+
+method      image [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:76
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:120
+
+method      image [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:82
+
+method      image [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:46
+
+method      image [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:58
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:214
+
+method      image [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:70
+
+method      Record [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:178
+
+method      ItemSprite [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:42
+
+method      reset [references]
+  app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:44, 45, 46, 47, 52, 53
+
+method      upgrade [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:160, 162
+

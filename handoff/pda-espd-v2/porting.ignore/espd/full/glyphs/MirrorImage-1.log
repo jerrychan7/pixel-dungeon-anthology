@@ -1,0 +1,165 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java** — 163 lines, 20 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java, app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java, app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.ToxicGas;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Burning;
+9	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+10	import com.github.epd.sprout.actors.buffs.Paralysis;
+11	import com.github.epd.sprout.actors.hero.Hero;
+12	import com.github.epd.sprout.actors.mobs.Mob;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.sprites.CharSprite;
+16	import com.github.epd.sprout.sprites.MirrorSprite;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.watabou.utils.Bundle;
+19	
+20	import java.util.HashSet;
+21	
+22	public class MirrorImage extends NPC {
+23	
+24		{
+25			name = Messages.get(MirrorImage.class, "name");
+26			spriteClass = MirrorSprite.class;
+27	
+28			state = HUNTING;
+29	
+30		}
+31	
+32		public int tier;
+33	
+34		private int attack;
+35		private int damage;
+36	
+37		private static final String TIER = "tier";
+38		private static final String ATTACK = "attack";
+39		private static final String DAMAGE = "damage";
+40	
+41		@Override
+42		public void storeInBundle(Bundle bundle) {
+43			super.storeInBundle(bundle);
+44			bundle.put(TIER, tier);
+45			bundle.put(ATTACK, attack);
+46			bundle.put(DAMAGE, damage);
+47		}
+48	
+49		@Override
+50		public void restoreFromBundle(Bundle bundle) {
+51			super.restoreFromBundle(bundle);
+52			tier = bundle.getInt(TIER);
+53			attack = bundle.getInt(ATTACK);
+54			damage = bundle.getInt(DAMAGE);
+55		}
+56	
+57		public void duplicate(Hero hero) {
+58			tier = hero.tier();
+59			attack = hero.attackSkill(hero);
+60			damage = hero.damageRoll();
+61		}
+62	
+63		@Override
+64		public int attackSkill(Char target) {
+65			return attack;
+66		}
+67	
+68		@Override
+69		public int damageRoll() {
+70			return damage;
+71		}
+72	
+73		@Override
+74		public int attackProc(Char enemy, int damage) {
+75			int dmg = super.attackProc(enemy, damage);
+76	
+77			destroy();
+78			sprite.die();
+79	
+80			return dmg;
+81		}
+82	
+83		@Override
+84		protected Char chooseEnemy() {
+85	
+86			if (enemy == null || !enemy.isAlive()) {
+87				HashSet<Mob> enemies = new HashSet<Mob>();
+88				for (Mob mob : Dungeon.level.mobs) {
+89					if (mob.hostile
+90							&& Level.fieldOfView[mob.pos]
+91							&& mob.state != mob.PASSIVE) {
+92						enemies.add(mob);
+93					}
+94				}
+95	
+96				//go for closest enemy
+97				Char closest = null;
+98				for (Char curr : enemies) {
+99					if (closest == null
+100							|| Dungeon.level.distance(pos, curr.pos) < Dungeon.level.distance(pos, closest.pos)) {
+101						closest = curr;
+102					}
+103				}
+104				return closest;
+105			}
+106	
+107			return enemy;
+108		}
+109	
+110		@Override
+111		public String description() {
+112			return Messages.get(MirrorImage.class, "desc");
+113		}
+114	
+115		@Override
+116		public CharSprite sprite() {
+117			CharSprite s = super.sprite();
+118			((MirrorSprite) s).updateArmor(tier);
+119			return s;
+120		}
+121	
+122	
+123		@Override
+124		public boolean interact() {
+125	
+126			if (this.buff(MagicalSleep.class) != null) {
+127				Buff.detach(this, MagicalSleep.class);
+128			}
+129	
+130			if (state == SLEEPING) {
+131				state = HUNTING;
+132			}
+133			if (buff(Paralysis.class) != null) {
+134				Buff.detach(this, Paralysis.class);
+135				GLog.i(Messages.get(MirrorImage.class, "shake"), name);
+136			}
+137	
+138			int curPos = pos;
+139	
+140			moveSprite(pos, Dungeon.hero.pos);
+141			move(Dungeon.hero.pos);
+142	
+143			Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+144			Dungeon.hero.move(curPos);
+145	
+146			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+147			Dungeon.hero.busy();
+148	
+149			return true;
+150		}
+151	
+152		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+153	
+154		static {
+155			IMMUNITIES.add(ToxicGas.class);
+156			IMMUNITIES.add(Burning.class);
+157		}
+158	
+159		@Override
+160		public HashSet<Class<?>> immunities() {
+161			return IMMUNITIES;
+162		}
+163	}

@@ -1,0 +1,5 @@
+
+Callers of "flee" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::flee (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:53
+method      flee

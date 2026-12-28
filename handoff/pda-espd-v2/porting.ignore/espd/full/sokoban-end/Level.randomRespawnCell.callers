@@ -1,0 +1,43 @@
+
+Callers of "Level.randomRespawnCell" (13):
+
+method com.github.epd.sprout.levels::Level::randomRespawnCell (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:784
+method      pitCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1056
+
+method      teleportHeroLocation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:109
+
+method      fall
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:377
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:533
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:348
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:86
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:315, 317
+
+method      teleportHero
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:55
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:223
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:154, 189
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:38
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:231, 233, 246, 248, 256, 258
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:39
+

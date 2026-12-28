@@ -1,0 +1,86 @@
+{
+  "symbol": "resetNextID",
+  "targets": [
+    {
+      "name": "resetNextID",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 143,
+      "id": "method:260f0f3afc16239a2b2565d6cc089197",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::resetNextID",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "resetNextID",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 143,
+        "id": "method:260f0f3afc16239a2b2565d6cc089197",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::resetNextID",
+        "language": "java"
+      },
+      "roots": [
+        "method:260f0f3afc16239a2b2565d6cc089197"
+      ],
+      "callers": [
+        {
+          "id": "method:40b2460696306f0301c0717fa6b1a816",
+          "name": "init",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 172,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            191
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:40b2460696306f0301c0717fa6b1a816",
+          "target": "method:260f0f3afc16239a2b2565d6cc089197",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.resetNextID"
+          },
+          "line": 191,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "init",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 172,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        191
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 100000,
+  "truncated": false
+}

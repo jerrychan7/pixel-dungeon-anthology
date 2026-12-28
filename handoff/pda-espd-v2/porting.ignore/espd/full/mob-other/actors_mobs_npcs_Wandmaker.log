@@ -1,0 +1,345 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java** — 343 lines, 40 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Challenges;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.Journal;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.blobs.Blob;
+10	import com.github.epd.sprout.actors.blobs.ToxicGas;
+11	import com.github.epd.sprout.actors.buffs.Buff;
+12	import com.github.epd.sprout.actors.buffs.Roots;
+13	import com.github.epd.sprout.actors.hero.Hero;
+14	import com.github.epd.sprout.actors.mobs.Mob;
+15	import com.github.epd.sprout.effects.CellEmitter;
+16	import com.github.epd.sprout.effects.Speck;
+17	import com.github.epd.sprout.items.Generator;
+18	import com.github.epd.sprout.items.Heap;
+19	import com.github.epd.sprout.items.Item;
+20	import com.github.epd.sprout.items.potions.PotionOfStrength;
+21	import com.github.epd.sprout.items.quest.CorpseDust;
+22	import com.github.epd.sprout.items.wands.Wand;
+23	import com.github.epd.sprout.levels.PrisonLevel;
+24	import com.github.epd.sprout.levels.rooms.Room;
+25	import com.github.epd.sprout.messages.Messages;
+26	import com.github.epd.sprout.plants.Plant;
+27	import com.github.epd.sprout.scenes.GameScene;
+28	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+29	import com.github.epd.sprout.sprites.WandmakerSprite;
+30	import com.github.epd.sprout.utils.GLog;
+31	import com.github.epd.sprout.utils.Utils;
+32	import com.github.epd.sprout.windows.WndQuest;
+33	import com.github.epd.sprout.windows.WndWandmaker;
+34	import com.watabou.noosa.audio.Sample;
+35	import com.watabou.utils.Bundle;
+36	import com.watabou.utils.Random;
+37	
+38	import java.util.ArrayList;
+39	
+40	public class Wandmaker extends NPC {
+41	
+42		{
+43			name = Messages.get(Wandmaker.class, "name");
+44			spriteClass = WandmakerSprite.class;
+45	
+46			properties.add(Property.IMMOVABLE);
+47		}
+48	
+49		private static final String TXT_BERRY1 = Messages.get(Wandmaker.class, "berry1");
+50	
+51		private static final String TXT_DUST1 = Messages.get(Wandmaker.class, "dust1");
+52	
+53		private static final String TXT_BERRY2 = Messages.get(Wandmaker.class, "berry2", Dungeon.hero.givenName());
+54	
+55		private static final String TXT_DUST2 = Messages.get(Wandmaker.class, "dust2", Dungeon.hero.givenName());
+56	
+57		@Override
+58		protected boolean act() {
+59			throwItem();
+60			return super.act();
+61		}
+62	
+63		@Override
+64		public int defenseSkill(Char enemy) {
+65			return 1000;
+66		}
+67	
+68		@Override
+69		public String defenseVerb() {
+70			return Messages.get(Tinkerer1.class, "def");
+71		}
+72	
+73		@Override
+74		public void damage(int dmg, Object src) {
+75		}
+76	
+77		@Override
+78		public void add(Buff buff) {
+79		}
+80	
+81		@Override
+82		public boolean reset() {
+83			return true;
+84		}
+85	
+86		@Override
+87		public boolean interact() {
+88	
+89			sprite.turnTo(pos, Dungeon.hero.pos);
+90			if (Quest.given) {
+91	
+92				Item item = Quest.alternative ? Dungeon.hero.belongings
+93						.getItem(CorpseDust.class) : Dungeon.hero.belongings
+94						.getItem(Rotberry.Seed.class);
+95				if (item != null) {
+96					GameScene.show(new WndWandmaker(this, item));
+97				} else {
+98					tell(Quest.alternative ? TXT_DUST2 : TXT_BERRY2,
+99							Dungeon.hero.givenName());
+100				}
+101	
+102			} else {
+103	
+104				Quest.placeItem();
+105	
+106				if (Quest.given)
+107					tell(Quest.alternative ? TXT_DUST1 : TXT_BERRY1);
+108	
+109				Journal.add(Journal.Feature.WANDMAKER);
+110			}
+111			return false;
+112		}
+113	
+114		private void tell(String format, Object... args) {
+115			GameScene.show(new WndQuest(this, Utils.format(format, args)));
+116		}
+117	
+118		@Override
+119		public String description() {
+120			return Messages.get(Wandmaker.class, "desc");
+121		}
+122	
+123		public static class Quest {
+124	
+125			private static boolean spawned;
+126	
+127			private static boolean alternative;
+128	
+129			private static boolean given;
+130	
+131			public static Wand wand1;
+132			public static Wand wand2;
+133	
+134			public static void reset() {
+135				spawned = false;
+136	
+137				wand1 = null;
+138				wand2 = null;
+139			}
+140	
+141			private static final String NODE = "wandmaker";
+142	
+143			private static final String SPAWNED = "spawned";
+144			private static final String ALTERNATIVE = "alternative";
+145			private static final String GIVEN = "given";
+146			private static final String WAND1 = "wand1";
+147			private static final String WAND2 = "wand2";
+148	
+149			public static void storeInBundle(Bundle bundle) {
+150	
+151				Bundle node = new Bundle();
+152	
+153				node.put(SPAWNED, spawned);
+154	
+155				if (spawned) {
+156	
+157					node.put(ALTERNATIVE, alternative);
+158	
+159					node.put(GIVEN, given);
+160	
+161					node.put(WAND1, wand1);
+162					node.put(WAND2, wand2);
+163				}
+164	
+165				bundle.put(NODE, node);
+166			}
+167	
+168			public static void restoreFromBundle(Bundle bundle) {
+169	
+170				Bundle node = bundle.getBundle(NODE);
+171	
+172				if (!node.isNull() && (spawned = node.getBoolean(SPAWNED))) {
+173	
+174					alternative = node.getBoolean(ALTERNATIVE);
+175	
+176					given = node.getBoolean(GIVEN);
+177	
+178					wand1 = (Wand) node.get(WAND1);
+179					wand2 = (Wand) node.get(WAND2);
+180				} else {
+181					reset();
+182				}
+183			}
+184	
+185			public static void spawn(PrisonLevel level, Room room) {
+186				if (!spawned && Dungeon.depth == 7) {
+187	
+188					Wandmaker npc = new Wandmaker();
+189					do {
+190						npc.pos = level.pointToCell(room.random());
+191					} while (npc.pos == level.entrance);
+192					level.mobs.add(npc);
+193	
+194					spawned = true;
+195	
+196	
+197					alternative = Random.Int(2) == 0;
+198	
+199	
+200					given = false;
+201	
+202					wand1 = (Wand) Generator.random(Generator.Category.WAND);
+203					wand1.random().upgrade();
+204					if (Dungeon.questTweaks) {
+205						wand1.upgrade(30);
+206					}
+207					do {
+208						wand2 = (Wand) Generator.random(Generator.Category.WAND);
+209					} while (wand2.getClass().equals(wand1.getClass()));
+210					wand2.random().upgrade();
+211					if (Dungeon.questTweaks) {
+212						wand2.upgrade(30);
+213					}
+214				}
+215			}
+216	
+217			public static void placeItem() {
+218				if (alternative) {
+219	
+220					ArrayList<Heap> candidates = new ArrayList<Heap>();
+221					for (Heap heap : Dungeon.level.heaps.values()) {
+222						if (heap.type == Heap.Type.SKELETON) {
+223							candidates.add(heap);
+224						}
+225					}
+226	
+227					if (candidates.size() > 0) {
+228						Random.element(candidates).drop(new CorpseDust());
+229						given = true;
+230					} else {
+231						int pos = Dungeon.level.randomRespawnCell();
+232						while (Dungeon.level.heaps.get(pos) != null) {
+233							pos = Dungeon.level.randomRespawnCell();
+234						}
+235	
+236						if (pos != -1) {
+237							Heap heap = Dungeon.level.drop(new CorpseDust(), pos);
+238							heap.type = Heap.Type.SKELETON;
+239							heap.sprite.link();
+240							given = true;
+241						}
+242					}
+243	
+244				} else {
+245	
+246					int shrubPos = Dungeon.level.randomRespawnCell();
+247					while (Dungeon.level.heaps.get(shrubPos) != null) {
+248						shrubPos = Dungeon.level.randomRespawnCell();
+249					}
+250	
+251					if (shrubPos != -1) {
+252						Dungeon.level.plant(new Rotberry.Seed(), shrubPos);
+253						given = true;
+254					}
+255	
+256					int shrubPos2 = Dungeon.level.randomRespawnCell();
+257					while (Dungeon.level.heaps.get(shrubPos2) != null) {
+258						shrubPos2 = Dungeon.level.randomRespawnCell();
+259					}
+260	
+261					if (shrubPos2 != -1) {
+262						Dungeon.level.plant(new Rotberry.Seed(), shrubPos2);
+263						given = true;
+264					}
+265	
+266				}
+267			}
+268	
+269			public static void complete() {
+270				wand1 = null;
+271				wand2 = null;
+272	
+273				Journal.remove(Journal.Feature.WANDMAKER);
+274			}
+275		}
+276	
+277		public static class Rotberry extends Plant {
+278	
+279			private static final String TXT_DESC = Messages.get(Wandmaker.class, "berrydesc");
+280	
+281			{
+282				image = 7;
+283				plantName = Messages.get(Wandmaker.class, "berryname");
+284			}
+285	
+286			@Override
+287			public void activate(Char ch) {
+288				super.activate(ch);
+289	
+290				GameScene.add(Blob.seed(pos, 100, ToxicGas.class));
+291	
+292				Dungeon.level.drop(new Seed(), pos).sprite.drop();
+293	
+294				if (ch != null) {
+295					Buff.prolong(ch, Roots.class, TICK * 3);
+296				}
+297			}
+298	
+299			@Override
+300			public String desc() {
+301				return TXT_DESC;
+302			}
+303	
+304			public static class Seed extends Plant.Seed {
+305				{
+306					plantName = Messages.get(Wandmaker.class, "berryname");
+307	
+308					name = Messages.get(Wandmaker.class, "seedname", plantName);
+309					image = ItemSpriteSheet.SEED_ROTBERRY;
+310	
+311					plantClass = Rotberry.class;
+312					alchemyClass = PotionOfStrength.class;
+313				}
+314	
+315				@Override
+316				public boolean doPickUp(Hero hero) {
+317					if (super.doPickUp(hero)) {
+318	
+319						if (Dungeon.level != null) {
+320							for (Mob mob : Dungeon.level.mobs) {
+321								mob.beckon(Dungeon.hero.pos);
+322							}
+323	
+324							GLog.w(Messages.get(Wandmaker.class, "pickup"));
+325							CellEmitter.center(Dungeon.hero.pos).start(
+326									Speck.factory(Speck.SCREAM), 0.3f, 3);
+327							Sample.INSTANCE.play(Assets.SND_CHALLENGE);
+328						}
+329	
+330						return true;
+331					} else {
+332						return false;
+333					}
+334				}
+335	
+336				@Override
+337				public String desc() {
+338					return TXT_DESC;
+339				}
+340			}
+341		}
+342	}
+343	

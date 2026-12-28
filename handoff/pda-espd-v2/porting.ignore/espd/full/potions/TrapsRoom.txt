@@ -1,0 +1,95 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java** — 93 lines, 4 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.Generator;
+6	import com.github.epd.sprout.items.Heap;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.potions.PotionOfLevitation;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.levels.painters.Painter;
+12	import com.watabou.utils.Random;
+13	
+14	public class TrapsRoom extends SpecialRoom {
+15	
+16		public void paint(Level level) {
+17	
+18			Integer traps[] = {
+19					Terrain.TOXIC_TRAP,
+20					Terrain.TOXIC_TRAP,
+21					Terrain.TOXIC_TRAP,
+22					Terrain.PARALYTIC_TRAP,
+23					Terrain.PARALYTIC_TRAP,
+24					!Dungeon.bossLevel(Dungeon.depth + 1) && (Dungeon.depth < 22 || Dungeon.depth > 26) && !Dungeon.townCheck(Dungeon.depth) ? Terrain.CHASM
+25							: Terrain.SUMMONING_TRAP};
+26			Painter.fill(level, this, Terrain.WALL);
+27			Painter.fill(level, this, 1, Random.element(traps));
+28	
+29			Door door = entrance();
+30			door.set(Door.Type.REGULAR);
+31	
+32			int lastRow = level.map[left + 1 + (top + 1) * level.getWidth()] == Terrain.CHASM ? Terrain.CHASM
+33					: Terrain.EMPTY;
+34	
+35			int x = -1;
+36			int y = -1;
+37			if (door.x == left) {
+38				x = right - 1;
+39				y = top + height() / 2;
+40				Painter.fill(level, x, top + 1, 1, height() - 2, lastRow);
+41			} else if (door.x == right) {
+42				x = left + 1;
+43				y = top + height() / 2;
+44				Painter.fill(level, x, top + 1, 1, height() - 2, lastRow);
+45			} else if (door.y == top) {
+46				x = left + width() / 2;
+47				y = bottom - 1;
+48				Painter.fill(level, left + 1, y, width() - 2, 1, lastRow);
+49			} else if (door.y == bottom) {
+50				x = left + width() / 2;
+51				y = top + 1;
+52				Painter.fill(level, left + 1, y, width() - 2, 1, lastRow);
+53			}
+54	
+55			int pos = x + y * level.getWidth();
+56			if (Random.Int(3) == 0) {
+57				if (lastRow == Terrain.CHASM) {
+58					Painter.set(level, pos, Terrain.EMPTY);
+59				}
+60				level.drop(prize(level), pos).type = Heap.Type.CHEST;
+61			} else {
+62				Painter.set(level, pos, Terrain.PEDESTAL);
+63				level.drop(prize(level), pos);
+64			}
+65	
+66			level.addItemToSpawn(new PotionOfLevitation());
+67		}
+68	
+69		private static Item prize(Level level) {
+70	
+71			Item prize;
+72	
+73			if (Random.Int(4) != 0) {
+74				prize = level.findPrizeItem();
+75				if (prize != null)
+76					return prize;
+77			}
+78	
+79			prize = Generator.random(Random.oneOf(Generator.Category.WEAPON,
+80					Generator.Category.ARMOR));
+81	
+82			for (int i = 0; i < 3; i++) {
+83				Item another = Generator.random(Random.oneOf(
+84						Generator.Category.WEAPON, Generator.Category.ARMOR));
+85				if (another.level > prize.level) {
+86					prize = another;
+87				}
+88			}
+89	
+90			return prize;
+91		}
+92	}
+93	

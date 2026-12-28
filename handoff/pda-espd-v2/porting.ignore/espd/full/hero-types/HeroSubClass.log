@@ -1,0 +1,56 @@
+**app/src/main/java/com/github/epd/sprout/actors/hero/HeroSubClass.java** — 54 lines, 18 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java, app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java, app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java, +2 more
+
+1	
+2	package com.github.epd.sprout.actors.hero;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.watabou.utils.Bundle;
+6	
+7	//TODO: 重做职业专精
+8	public enum HeroSubClass {
+9	
+10		NONE(null),
+11	
+12		GLADIATOR("gladiator"),
+13		BERSERKER("berserker"),
+14	
+15		WARLOCK("warlock"),
+16		BATTLEMAGE("battlemage"),
+17	
+18		ASSASSIN("assassin"),
+19		FREERUNNER("freerunner"),
+20	
+21		SNIPER("sniper"),
+22		WARDEN("warden");
+23	
+24		private String title;
+25	
+26		HeroSubClass(String title) {
+27			this.title = title;
+28		}
+29	
+30		public String title() {
+31			return Messages.get(this, title);
+32		}
+33	
+34		public String desc() {
+35			return Messages.get(this, title + "_desc");
+36		}
+37	
+38		private static final String SUBCLASS = "subClass";
+39	
+40		public void storeInBundle(Bundle bundle) {
+41			bundle.put(SUBCLASS, toString());
+42		}
+43	
+44		public static HeroSubClass restoreInBundle(Bundle bundle) {
+45			String value = bundle.getString(SUBCLASS);
+46			try {
+47				return valueOf(value);
+48			} catch (Exception e) {
+49				return NONE;
+50			}
+51		}
+52	
+53	}
+54	

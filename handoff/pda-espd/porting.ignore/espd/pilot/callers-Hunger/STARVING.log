@@ -1,0 +1,22 @@
+
+Callers of "STARVING" (6):
+
+constant com.github.epd.sprout.actors.buffs::Hunger::STARVING (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:21
+method      desc [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:137
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:39
+
+method      toString [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:128
+
+method      satisfy [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:92
+
+method      icon [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:117
+
+method      isStarving [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:109
+

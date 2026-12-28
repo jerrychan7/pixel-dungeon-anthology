@@ -1,0 +1,5 @@
+
+Callers of "attackProc" (0):
+
+method com.github.epd.sprout.actors.mobs.pets::Spider::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:83
+[i] No callers found for "attackProc"

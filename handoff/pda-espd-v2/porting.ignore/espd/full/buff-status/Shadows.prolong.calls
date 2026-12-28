@@ -1,0 +1,5 @@
+
+Callers of "prolong" (0):
+
+method com.github.epd.sprout.actors.buffs::Shadows::prolong (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java:68
+[i] No callers found for "prolong"

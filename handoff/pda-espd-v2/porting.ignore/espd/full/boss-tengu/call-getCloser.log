@@ -1,0 +1,231 @@
+
+Callers of "getCloser" — 23 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.hero::Hero::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1348 (12):
+
+method      actUnlock
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:903
+
+method      actCollect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:758
+
+method      actPickUp
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:803
+
+method      actOpenChest
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:862
+
+method      actInteract
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:634
+
+method      actCook
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:701
+
+method      actInteractPet
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:658
+
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:983
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1146
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1173
+
+method      actBuy
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:683
+
+method      actMove
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:614
+
+
+method com.github.epd.sprout.actors.mobs::AlbinoPiranha::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:134 (2):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:75
+
+
+method com.github.epd.sprout.actors.mobs::Bee::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:128 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::CrabKing::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:97 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::DwarfLich::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:64 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::Goo::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:178 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::King::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:94 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::Mob::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302 (20):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:148
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:103
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:96, 97
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:83
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:181
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:542
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:122
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:78
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:609
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:236
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:891
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:86
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:629
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:94
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:927
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:135
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:113
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:69
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:488
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:367
+
+
+method com.github.epd.sprout.actors.mobs::Piranha::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:101 (2):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:59
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::Scorpio::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:73 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::SokobanSentinel::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:102 (2):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:137
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::SteelBee::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:106 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::Succubus::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:71 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::Tengu::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:116 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::TenguDen::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:80 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::TenguEscape::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:88 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::Yog::PinningFist::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:604 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs::Zot::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:142 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GnollTrickster::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:482 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GreatCrab::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:536 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GnollArcher::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:624 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::PET::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:217 (1):
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::getCloser (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:362 (0):
+
+  (no callers)

@@ -1,0 +1,341 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java** — 339 lines, 66 symbols · used by 75 files: app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, +67 more
+
+1	
+2	package com.github.epd.sprout.levels.rooms;
+3	
+4	import com.github.epd.sprout.levels.Level;
+5	import com.watabou.utils.Bundlable;
+6	import com.watabou.utils.Bundle;
+7	import com.watabou.utils.Graph;
+8	import com.watabou.utils.Point;
+9	import com.watabou.utils.Random;
+10	import com.watabou.utils.Rect;
+11	
+12	import java.util.ArrayList;
+13	import java.util.Collection;
+14	import java.util.LinkedHashMap;
+15	
+16	public class Room extends Rect implements Graph.Node, Bundlable {
+17	
+18		public ArrayList<Room> neigbours = new ArrayList<Room>();
+19		public LinkedHashMap<Room, Door> connected = new LinkedHashMap<Room, Door>();
+20	
+21		public int distance;
+22		public int price = 1;
+23	
+24		public Room(){
+25			super();
+26		}
+27	
+28		public Room(Rect other){
+29			super(other);
+30		}
+31	
+32		public Room set( Room other ) {
+33			super.set( other );
+34			for (Room r : other.neigbours){
+35				neigbours.add(r);
+36				r.neigbours.remove(other);
+37				r.neigbours.add(this);
+38			}
+39			for (Room r : other.connected.keySet()){
+40				Door d = other.connected.get(r);
+41				r.connected.remove(other);
+42				r.connected.put(this, d);
+43				connected.put(r, d);
+44			}
+45			return this;
+46		}
+47	
+48		public int minWidth(){
+49			return -1;
+50		}
+51		public int maxWidth() { return -1; }
+52	
+53		public int minHeight() { return -1; }
+54		public int maxHeight() { return -1; }
+55	
+56		public boolean setSize(){
+57			return setSize(minWidth(), maxWidth(), minHeight(), maxHeight());
+58		}
+59	
+60		public boolean forceSize( int w, int h ){
+61			return setSize( w, w, h, h );
+62		}
+63	
+64		public boolean setSizeWithLimit( int w, int h ){
+65			if ( w < minWidth() || h < minHeight()) {
+66				return false;
+67			} else {
+68				setSize();
+69	
+70				if (width() > w || height() > h){
+71					resize(Math.min(width(), w)-1, Math.min(height(), h)-1);
+72				}
+73	
+74				return true;
+75			}
+76		}
+77	
+78		protected boolean setSize(int minW, int maxW, int minH, int maxH) {
+79			if (minW < minWidth()
+80					|| maxW > maxWidth()
+81					|| minH < minHeight()
+82					|| maxH > maxHeight()
+83					|| minW > maxW
+84					|| minH > maxH){
+85				return false;
+86			} else {
+87				//subtract one because rooms are inclusive to their right and bottom sides
+88				resize(Random.NormalIntRange(minW, maxW) - 1,
+89						Random.NormalIntRange(minH, maxH) - 1);
+90				return true;
+91			}
+92		}
+93	
+94		@Override
+95		public int width() {
+96			return super.width()+1;
+97		}
+98	
+99		@Override
+100		public int height() {
+101			return super.height()+1;
+102		}
+103	
+104		public Point random() {
+105			return random( 1 );
+106		}
+107	
+108		public Point random( int m ) {
+109			return new Point( Random.IntRange( left + m, right - m ),
+110					Random.IntRange( top + m, bottom - m ));
+111		}
+112	
+113		public boolean inside( Point p ) {
+114			return p.x > left && p.y > top && p.x < right && p.y < bottom;
+115		}
+116	
+117		public Point center() {
+118			return new Point(
+119					(left + right) / 2 + (((right - left) % 2) == 1 ? Random.Int( 2 ) : 0),
+120					(top + bottom) / 2 + (((bottom - top) % 2) == 1 ? Random.Int( 2 ) : 0) );
+121		}
+122	
+123		// **** Connection logic ****
+124	
+125		public static final int ALL     = 0;
+126		public static final int LEFT    = 1;
+127		public static final int TOP     = 2;
+128		public static final int RIGHT   = 3;
+129		public static final int BOTTOM  = 4;
+130	
+131		public int minConnections(int direction){ return -1; }
+132	
+133		public int curConnections(int direction){
+134			if (direction == ALL) {
+135				return connected.size();
+136	
+137			} else {
+138				int total = 0;
+139				for (Room r : connected.keySet()){
+140					Rect i = intersect( r );
+141					if      (direction == LEFT && i.width() == 0 && i.left == left)         total++;
+142					else if (direction == TOP && i.height() == 0 && i.top == top)           total++;
+143					else if (direction == RIGHT && i.width() == 0 && i.right == right)      total++;
+144					else if (direction == BOTTOM && i.height() == 0 && i.bottom == bottom)  total++;
+145				}
+146				return total;
+147			}
+148		}
+149	
+150		public int remConnections(int direction){
+151			if (curConnections(ALL) >= maxConnections(ALL)) return 0;
+152			else return maxConnections(direction) - curConnections(direction);
+153		}
+154	
+155		public int maxConnections(int direction){ return -1; }
+156	
+157		//only considers point-specific limits, not direction limits
+158		public boolean canConnect(Point p){
+159			//point must be along exactly one edge, no corners.
+160			return (p.x == left || p.x == right) != (p.y == top || p.y == bottom);
+161		}
+162	
+163		//only considers direction limits, not point-specific limits
+164		public boolean canConnect(int direction){
+165			return remConnections(direction) > 0;
+166		}
+167	
+168		//considers both direction and point limits
+169		public boolean canConnect( Room r ){
+170			Rect i = intersect( r );
+171	
+172			boolean foundPoint = false;
+173			for (Point p : i.getPoints()){
+174				if (canConnect(p) && r.canConnect(p)){
+175					foundPoint = true;
+176					break;
+177				}
+178			}
+179			if (!foundPoint) return false;
+180	
+181			if (i.width() == 0 && i.left == left)
+182				return canConnect(LEFT) && r.canConnect(LEFT);
+183			else if (i.height() == 0 && i.top == top)
+184				return canConnect(TOP) && r.canConnect(TOP);
+185			else if (i.width() == 0 && i.right == right)
+186				return canConnect(RIGHT) && r.canConnect(RIGHT);
+187			else if (i.height() == 0 && i.bottom == bottom)
+188				return canConnect(BOTTOM) && r.canConnect(BOTTOM);
+189			else
+190				return false;
+191		}
+192	
+193		public boolean addNeigbour( Room other ) {
+194			if (neigbours.contains(other))
+195				return true;
+196	
+197			Rect i = intersect( other );
+198			if ((i.width() == 0 && i.height() >= 2) ||
+199					(i.height() == 0 && i.width() >= 2)) {
+200				neigbours.add( other );
+201				other.neigbours.add( this );
+202				return true;
+203			}
+204			return false;
+205		}
+206	
+207		public boolean connect( Room room ) {
+208			if ((neigbours.contains(room) || addNeigbour(room))
+209					&& !connected.containsKey( room ) && canConnect(room)) {
+210				connected.put( room, null );
+211				room.connected.put( this, null );
+212				return true;
+213			}
+214			return false;
+215		}
+216	
+217		public void clearConnections(){
+218			for (Room r : neigbours){
+219				r.neigbours.remove(this);
+220			}
+221			neigbours.clear();
+222			for (Room r : connected.keySet()){
+223				r.connected.remove(this);
+224			}
+225			connected.clear();
+226		}
+227	
+228		// **** Painter Logic ****
+229	
+230		public void paint(Level level){}
+231	
+232		//whether or not a painter can make its own modifications to a specific point
+233		public boolean canModifyTerrain(Point p){
+234			return inside(p);
+235		}
+236	
+237		public final ArrayList<Point> terrainModifiablePoints(){
+238			ArrayList<Point> points = new ArrayList<>();
+239			for (int i = left; i <= right; i++) {
+240				for (int j = top; j <= bottom; j++) {
+241					Point p = new Point(i, j);
+242					if (canModifyTerrain(p)) points.add(p);
+243				}
+244			}
+245			return points;
+246		}
+247	
+248		//whether or not a painter can place a trap at a specific point
+249		public boolean canPlaceTrap(Point p){
+250			return inside(p);
+251		}
+252	
+253		public final ArrayList<Point> trapPlaceablePoints(){
+254			ArrayList<Point> points = new ArrayList<>();
+255			for (int i = left; i <= right; i++) {
+256				for (int j = top; j <= bottom; j++) {
+257					Point p = new Point(i, j);
+258					if (canPlaceTrap(p)) points.add(p);
+259				}
+260			}
+261			return points;
+262		}
+263	
+264		// **** Graph.Node interface ****
+265	
+266		@Override
+267		public int distance() {
+268			return distance;
+269		}
+270	
+271		@Override
+272		public void distance(int value) {
+273			distance = value;
+274		}
+275	
+276		@Override
+277		public int price() {
+278			return price;
+279		}
+280	
+281		@Override
+282		public void price(int value) {
+283			price = value;
+284		}
+285	
+286		@Override
+287		public Collection<Room> edges() {
+288			return neigbours;
+289		}
+290	
+291		public String legacyType = "NULL";
+292	
+293		@Override
+294		public void storeInBundle(Bundle bundle) {
+295			bundle.put("left", left);
+296			bundle.put("top", top);
+297			bundle.put("right", right);
+298			bundle.put("bottom", bottom);
+299			if (!legacyType.equals("NULL"))
+300				bundle.put( "type", legacyType );
+301		}
+302	
+303		@Override
+304		public void restoreFromBundle(Bundle bundle) {
+305			left = bundle.getInt("left");
+306			top = bundle.getInt("top");
+307			right = bundle.getInt("right");
+308			bottom = bundle.getInt("bottom");
+309			if (bundle.contains( "type" ))
+310				legacyType = bundle.getString( "type" );
+311		}
+312	
+313		public void onLevelLoad( Level level ){
+314			//does nothing by default
+315		}
+316	
+317		public static class Door extends Point {
+318	
+319			public enum Type {
+320				EMPTY, TUNNEL, REGULAR, UNLOCKED, HIDDEN, BARRICADE, LOCKED, ONEWAY
+321			}
+322	
+323			public Type type = Type.EMPTY;
+324	
+325			public Door( Point p ){
+326				super(p);
+327			}
+328	
+329			public Door(int x, int y) {
+330				super(x, y);
+331			}
+332	
+333			public void set(Type type) {
+334				if (type.compareTo(this.type) > 0) {
+335					this.type = type;
+336				}
+337			}
+338		}
+339	}

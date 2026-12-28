@@ -1,0 +1,49 @@
+**2 definitions named "DewProtectorSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**DewProtectorSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:9
+
+**Members (3):**
+
+- DewProtectorSprite (method):11 — `()`
+- zap (method):35 — `void (int pos)`
+- blood (method):44 — `int ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java` or call codegraph_node on a specific member for its body.
+
+---
+
+**DewProtectorSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:11
+**Signature:** `()`
+
+```java
+11		public DewProtectorSprite() {
+12			super();
+13	
+14			texture(Assets.DEWPROTECTOR);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 15);
+17	
+18			idle = new Animation(2, true);
+19			idle.frames(frames, 0, 0, 0, 0, 0, 1, 1);
+20	
+21			run = new Animation(15, true);
+22			run.frames(frames, 2, 3, 4, 5, 6, 7);
+23	
+24			attack = new Animation(12, false);
+25			attack.frames(frames, 8, 9, 10);
+26	
+27			zap = attack.clone();
+28	
+29			die = new Animation(5, false);
+30			die.frames(frames, 11, 12, 13, 14, 15, 15);
+31	
+32			play(idle);
+33		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)

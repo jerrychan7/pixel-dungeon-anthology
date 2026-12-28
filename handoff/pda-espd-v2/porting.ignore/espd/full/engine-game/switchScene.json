@@ -1,0 +1,2260 @@
+{
+  "symbol": "switchScene",
+  "targets": [
+    {
+      "name": "switchScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 244,
+      "id": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+      "qualifiedName": "com.watabou.noosa::Game::switchScene",
+      "language": "java"
+    },
+    {
+      "name": "switchScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 249,
+      "id": "method:6e1b115998ed116a0bb1e1d304105a2a",
+      "qualifiedName": "com.watabou.noosa::Game::switchScene",
+      "language": "java"
+    },
+    {
+      "name": "switchScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 280,
+      "id": "method:48d0f5ca83df90cc55d103fc35d8ba6c",
+      "qualifiedName": "com.watabou.noosa::Game::switchScene",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "switchScene",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+        "startLine": 244,
+        "id": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+        "qualifiedName": "com.watabou.noosa::Game::switchScene",
+        "language": "java"
+      },
+      "roots": [
+        "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+        "method:6e1b115998ed116a0bb1e1d304105a2a",
+        "method:48d0f5ca83df90cc55d103fc35d8ba6c"
+      ],
+      "callers": [
+        {
+          "id": "method:0220110fcc457f48450b09de4c609e87",
+          "name": "showAmuletScene",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java",
+          "startLine": 56,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0cc8a813e8ff8e62a1f4b853fba323fb",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 273,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            303
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:12ef560d78e076d3d42b508e5b554689",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 229,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            237
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1eb38e3c4e6ae9a32e9c62a3a2f4fe0e",
+          "name": "onBackPressed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 97,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            100
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:29b7f4c77eb672c400e82e1b39f4065e",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndGame.java",
+          "startLine": 52,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            59
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2e44d138997340ed3703c899f49bf272",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 373,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            381
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2ffe2319ae66362f94e99874ad9851fe",
+          "name": "port",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java",
+          "startLine": 544,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            620
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33646c0cc64417affafdcc91ee455c1f",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java",
+          "startLine": 49,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33e3882135d642b0d1a15df5147e9f62",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 357,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            365
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:35deb67f5e272df733333f5215564a6c",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+          "startLine": 103,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            176
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:44a0bffc2e75e0cd013e7925080ed567",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java",
+          "startLine": 77,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            115,
+            139
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4accc683d4b9f7c77aab7248afe4453e",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 245,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            253
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:534910e4ed292903dc22526d272e743c",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 197,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            205
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:55d4b044c3695f2f1440be59b9782841",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 341,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            349
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:61822ef97ebbc46621ab0485ee2fa2c7",
+          "name": "hide",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+          "startLine": 349,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            354
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6373b0d5e70932c1c5f0370cd58fe6a6",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 152,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            154
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:65dbd3bd420eae5df66e056b394f42df",
+          "name": "startNewGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 225,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            232,
+            234
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:69db1696d058d6617176d1ae212fefa1",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 277,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            285
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:79374737cabf45ddc00124a60dc78805",
+          "name": "heroFall",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+          "startLine": 78,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            137
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7beb41dfe45bc13c8f05b6f3441494f4",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndGame.java",
+          "startLine": 76,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7f75b2b57074f02913204a6a2b724dbb",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 116,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            119
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:82c37bd6d8bcd39023cea33d1758eb71",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 325,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            333
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:85c6f84e7fc9624ccf845c583edd45f7",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 261,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            269
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:87e82ad0b31380948c41cffa7f9908ff",
+          "name": "actDescend",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 932,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            979
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8aba798d30b985051db56635c418990f",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 149,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            157
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8da6fe6ceac4ad70d708ebaf57347126",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 213,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            221
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9082ca52557a2d505fc7ab2b16fc5cab",
+          "name": "switchNoFade",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+          "startLine": 91,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:92a4f4259bbe8681ae6afe017b490c3b",
+          "name": "onBackPressed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 318,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            321
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:936202644acbd27ee0a4cf00e204b319",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 47,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            51
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:93abedcbdd3e33c9639d1cd7800f5c2c",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 37,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            45
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:944320e2413bee8a9c88a59900b2c090",
+          "name": "scale",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+          "startLine": 111,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:946630fbbdc8f5695894b02f4d0ae696",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 69,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:98113c6f2c5c926799d5d04282e8c003",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 181,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            189
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "name": "actAscend",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 993,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1006,
+            1051,
+            1093,
+            1141
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9bc3413906c53b11c9afd2c0dc3c168a",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 309,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            317
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a1f38dddbf6505b4846bfaaf64b5ff78",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 101,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            109
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a6868ea1025bb308c1826303c50c8ee2",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndLangs.java",
+          "startLine": 46,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a73daa1fe755ddd9a4359eeca1928e5b",
+          "name": "onChange",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+          "startLine": 95,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            105
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a81f566a44e329825fc3392cb26c4aec",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 133,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            141
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a84eada3be810575386fbcdd5ea9078d",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+          "startLine": 117,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            331
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b60476ce0a5357eea0729b2b956e80f9",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 293,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            301
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bbe4dec3561b6c4cf7b8f1f49d698cf3",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndGame.java",
+          "startLine": 65,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bcf81d60e41b485841b2b31a735929d9",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 117,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            125
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bedc2334e27f0bac794dde1394773a35",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 53,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bf0b0c89fe37ff5e6a7c4e063de407ac",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 165,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            173
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c2ba0cf6257db0bd4e8ed56b7470c16d",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+          "startLine": 149,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            153
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d62d164d650569ed1b71feced68f7322",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 389,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            397
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:df8f3cc7e49011da54239b77531b5fd0",
+          "name": "resetScene",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 240,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            241
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e2caa78c486ea2bb6661378f12ef3a8a",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 405,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            413
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e8fbcaf365419477d21eee7fd874c6bb",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java",
+          "startLine": 49,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f55e8f9b33c54077d6d2764128f36098",
+          "name": "hide",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fd834c2f3c64ffdb1d8c429844f4a8c4",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+          "startLine": 85,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:86fd32339cb8c80fbe983bcfb997bf2f",
+          "name": "step",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 259,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            265
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0220110fcc457f48450b09de4c609e87",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 60,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:0cc8a813e8ff8e62a1f4b853fba323fb",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 303,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:12ef560d78e076d3d42b508e5b554689",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 237,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:1eb38e3c4e6ae9a32e9c62a3a2f4fe0e",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 100,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:29b7f4c77eb672c400e82e1b39f4065e",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 59,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:2e44d138997340ed3703c899f49bf272",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 381,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:2ffe2319ae66362f94e99874ad9851fe",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 620,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:33646c0cc64417affafdcc91ee455c1f",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 73,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:33e3882135d642b0d1a15df5147e9f62",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 365,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:35deb67f5e272df733333f5215564a6c",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 176,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:44a0bffc2e75e0cd013e7925080ed567",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 115,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:44a0bffc2e75e0cd013e7925080ed567",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 139,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:4accc683d4b9f7c77aab7248afe4453e",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 253,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:534910e4ed292903dc22526d272e743c",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 205,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:55d4b044c3695f2f1440be59b9782841",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 349,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:61822ef97ebbc46621ab0485ee2fa2c7",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.85,
+            "resolvedBy": "qualified-name",
+            "refName": "ShatteredPixelDungeon.switchScene"
+          },
+          "line": 354,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:6373b0d5e70932c1c5f0370cd58fe6a6",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 154,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:65dbd3bd420eae5df66e056b394f42df",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 232,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:65dbd3bd420eae5df66e056b394f42df",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 234,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:69db1696d058d6617176d1ae212fefa1",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 285,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:79374737cabf45ddc00124a60dc78805",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 137,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:7beb41dfe45bc13c8f05b6f3441494f4",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 84,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:7f75b2b57074f02913204a6a2b724dbb",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 119,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:82c37bd6d8bcd39023cea33d1758eb71",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 333,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:85c6f84e7fc9624ccf845c583edd45f7",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 269,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:87e82ad0b31380948c41cffa7f9908ff",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 979,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:8aba798d30b985051db56635c418990f",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 157,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:8da6fe6ceac4ad70d708ebaf57347126",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 221,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:9082ca52557a2d505fc7ab2b16fc5cab",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "switchScene"
+          },
+          "line": 93,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:92a4f4259bbe8681ae6afe017b490c3b",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 321,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:936202644acbd27ee0a4cf00e204b319",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 51,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:93abedcbdd3e33c9639d1cd7800f5c2c",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 45,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:944320e2413bee8a9c88a59900b2c090",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "switchScene"
+          },
+          "line": 113,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:946630fbbdc8f5695894b02f4d0ae696",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 77,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:98113c6f2c5c926799d5d04282e8c003",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 189,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 1006,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 1051,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 1093,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:9a23a3e0a11391656faf2c97e49d9367",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 1141,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:9bc3413906c53b11c9afd2c0dc3c168a",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 317,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:a1f38dddbf6505b4846bfaaf64b5ff78",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 109,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:a6868ea1025bb308c1826303c50c8ee2",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.85,
+            "resolvedBy": "qualified-name",
+            "refName": "ShatteredPixelDungeon.switchScene"
+          },
+          "line": 52,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:a73daa1fe755ddd9a4359eeca1928e5b",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 105,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:a81f566a44e329825fc3392cb26c4aec",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 141,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:a84eada3be810575386fbcdd5ea9078d",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 331,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:b60476ce0a5357eea0729b2b956e80f9",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 301,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:bbe4dec3561b6c4cf7b8f1f49d698cf3",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 68,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:bcf81d60e41b485841b2b31a735929d9",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 125,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:bedc2334e27f0bac794dde1394773a35",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 61,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:bf0b0c89fe37ff5e6a7c4e063de407ac",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 173,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:c2ba0cf6257db0bd4e8ed56b7470c16d",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 153,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:d62d164d650569ed1b71feced68f7322",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 397,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:df8f3cc7e49011da54239b77531b5fd0",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "switchScene"
+          },
+          "line": 241,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e2caa78c486ea2bb6661378f12ef3a8a",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 413,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:e8fbcaf365419477d21eee7fd874c6bb",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 56,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:f55e8f9b33c54077d6d2764128f36098",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 20,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:fd834c2f3c64ffdb1d8c429844f4a8c4",
+          "target": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Game.switchScene"
+          },
+          "line": 93,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:86fd32339cb8c80fbe983bcfb997bf2f",
+          "target": "method:48d0f5ca83df90cc55d103fc35d8ba6c",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "switchScene"
+          },
+          "line": 265,
+          "column": 4,
+          "provenance": null
+        }
+      ],
+      "total": 53,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "showAmuletScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java",
+      "startLine": 56,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 273,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        303
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 229,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        237
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onBackPressed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 97,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        100
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndGame.java",
+      "startLine": 52,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        59
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 373,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        381
+      ],
+      "recursive": false
+    },
+    {
+      "name": "port",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java",
+      "startLine": 544,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        620
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java",
+      "startLine": 49,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 357,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        365
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+      "startLine": 103,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        176
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java",
+      "startLine": 77,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        115,
+        139
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 245,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        253
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 197,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        205
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 341,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        349
+      ],
+      "recursive": false
+    },
+    {
+      "name": "hide",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+      "startLine": 349,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        354
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 152,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        154
+      ],
+      "recursive": false
+    },
+    {
+      "name": "startNewGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 225,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        232,
+        234
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 277,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        285
+      ],
+      "recursive": false
+    },
+    {
+      "name": "heroFall",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+      "startLine": 78,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        137
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndGame.java",
+      "startLine": 76,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 116,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        119
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 325,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        333
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 261,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        269
+      ],
+      "recursive": false
+    },
+    {
+      "name": "actDescend",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 932,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        979
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 149,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        157
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 213,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        221
+      ],
+      "recursive": false
+    },
+    {
+      "name": "switchNoFade",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+      "startLine": 91,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onBackPressed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 318,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        321
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 47,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        51
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 37,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        45
+      ],
+      "recursive": false
+    },
+    {
+      "name": "scale",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+      "startLine": 111,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 69,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 181,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        189
+      ],
+      "recursive": false
+    },
+    {
+      "name": "actAscend",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 993,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1006,
+        1051,
+        1093,
+        1141
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 309,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        317
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 101,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        109
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndLangs.java",
+      "startLine": 46,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onChange",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+      "startLine": 95,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        105
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 133,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        141
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+      "startLine": 117,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        331
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 293,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        301
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndGame.java",
+      "startLine": 65,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 117,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        125
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 53,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 165,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        173
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+      "startLine": 149,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        153
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 389,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        397
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resetScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 240,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        241
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 405,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        413
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java",
+      "startLine": 49,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "hide",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java",
+      "startLine": 85,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "step",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 259,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        265
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 53,
+  "limit": 3000,
+  "truncated": false
+}

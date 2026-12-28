@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java** — 55 lines, 12 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.watabou.noosa.particles.Emitter;
+6	import com.watabou.noosa.particles.Emitter.Factory;
+7	import com.watabou.noosa.particles.PixelParticle;
+8	import com.watabou.utils.ColorMath;
+9	import com.watabou.utils.Random;
+10	
+11	public class LeafParticle extends PixelParticle.Shrinking {
+12	
+13		public static int color1;
+14		public static int color2;
+15	
+16		public static final Emitter.Factory GENERAL = new Factory() {
+17			@Override
+18			public void emit(Emitter emitter, int index, float x, float y) {
+19				LeafParticle p = ((LeafParticle) emitter
+20						.recycle(LeafParticle.class));
+21				p.color(ColorMath.random(0x004400, 0x88CC44));
+22				p.reset(x, y);
+23			}
+24		};
+25	
+26		public static final Emitter.Factory LEVEL_SPECIFIC = new Factory() {
+27			@Override
+28			public void emit(Emitter emitter, int index, float x, float y) {
+29				LeafParticle p = ((LeafParticle) emitter
+30						.recycle(LeafParticle.class));
+31				p.color(ColorMath
+32						.random(Dungeon.level.color1, Dungeon.level.color2));
+33				p.reset(x, y);
+34			}
+35		};
+36	
+37		public LeafParticle() {
+38			super();
+39	
+40			lifespan = 1.2f;
+41			acc.set(0, 25);
+42		}
+43	
+44		public void reset(float x, float y) {
+45			revive();
+46	
+47			this.x = x;
+48			this.y = y;
+49	
+50			speed.set(Random.Float(-8, +8), -20);
+51	
+52			left = lifespan;
+53			size = Random.Float(2, 3);
+54		}
+55	}

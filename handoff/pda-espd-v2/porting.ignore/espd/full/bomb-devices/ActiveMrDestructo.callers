@@ -1,0 +1,37 @@
+
+Callers of "ActiveMrDestructo" (11):
+
+class com.github.epd.sprout.items.bombs::ActiveMrDestructo (java) — app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:17
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:9
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:22
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:19
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:7
+
+method      addChest [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:331
+
+method      selectRecharge [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:174, 181
+
+method      lit [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:482, 485
+
+method      selectNew [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:203
+
+method      rechargeDestructo [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:307
+

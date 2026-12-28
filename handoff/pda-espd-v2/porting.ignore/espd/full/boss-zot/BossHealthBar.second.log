@@ -1,0 +1,102 @@
+**app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java** — 100 lines, 16 symbols · used by 15 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java, +7 more
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.mobs.Mob;
+7	import com.github.epd.sprout.effects.particles.BloodParticle;
+8	import com.watabou.noosa.Image;
+9	import com.watabou.noosa.particles.Emitter;
+10	import com.watabou.noosa.ui.Component;
+11	
+12	public class BossHealthBar extends Component {
+13	
+14		private Image bar;
+15		private Image hp;
+16	
+17		private static Mob boss;
+18	
+19		private Image skull;
+20		private Emitter blood;
+21	
+22		private static String asset = Assets.BOSSHP;
+23	
+24		private static BossHealthBar instance;
+25		private static boolean bleeding;
+26	
+27		BossHealthBar() {
+28			super();
+29			visible = active = (boss != null);
+30			instance = this;
+31		}
+32	
+33		@Override
+34		protected void createChildren() {
+35			bar = new Image(asset, 0, 0, 64, 16);
+36			add(bar);
+37	
+38			width = bar.width;
+39			height = bar.height;
+40	
+41			hp = new Image(asset, 15, 19, 47, 4);
+42			add(hp);
+43	
+44			skull = new Image(asset, 5, 18, 6, 6);
+45			add(skull);
+46	
+47			blood = new Emitter();
+48			blood.pos(skull);
+49			blood.pour(BloodParticle.FACTORY, 0.3f);
+50			blood.autoKill = false;
+51			blood.on = false;
+52			add(blood);
+53		}
+54	
+55		@Override
+56		protected void layout() {
+57			bar.x = x;
+58			bar.y = y;
+59	
+60			hp.x = bar.x + 15;
+61			hp.y = bar.y + 6;
+62	
+63			skull.x = bar.x + 5;
+64			skull.y = bar.y + 5;
+65		}
+66	
+67		@Override
+68		public void update() {
+69			super.update();
+70			if (boss != null) {
+71				if (!boss.isAlive() || !Dungeon.level.mobs.contains(boss)) {
+72					boss = null;
+73					visible = active = false;
+74				} else {
+75					hp.scale.x = (float) boss.HP / boss.HT;
+76					if (hp.scale.x < 0.25f) bleed(true);
+77	
+78					if (bleeding != blood.on) {
+79						if (bleeding) skull.tint(0xcc0000, 0.6f);
+80						else skull.resetColor();
+81						blood.on = bleeding;
+82					}
+83				}
+84			}
+85		}
+86	
+87		public static void assignBoss(Mob boss) {
+88			BossHealthBar.boss = boss;
+89			bleed(false);
+90			if (instance != null) {
+91				instance.visible = instance.active = true;
+92			}
+93		}
+94	
+95		public static void bleed(boolean value) {
+96			bleeding = value;
+97		}
+98	
+99	}
+100	

@@ -1,0 +1,26 @@
+
+Impact of changing "Venom" — 16 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Venom (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java:9
+app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java
+  class       Venom:9
+  constant    DAMAGE:13
+  method      storeInBundle:15
+  method      restoreFromBundle:22
+  field       damage:11
+  method      toString:33
+  method      desc:38
+  method      act:43
+  method      icon:28
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java
+  method      toString:42
+  method      desc:47
+  method      act:52
+  method      icon:37
+  method      storeInBundle:20
+  method      restoreFromBundle:27
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java
+  namespace   com.github.epd.sprout.actors.blobs:1
+

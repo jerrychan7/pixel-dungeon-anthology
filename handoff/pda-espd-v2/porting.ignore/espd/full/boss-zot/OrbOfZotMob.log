@@ -1,0 +1,222 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java** — 220 lines, 22 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Terror;
+10	import com.github.epd.sprout.effects.CellEmitter;
+11	import com.github.epd.sprout.effects.particles.PurpleParticle;
+12	import com.github.epd.sprout.items.bombs.OrbOfZot;
+13	import com.github.epd.sprout.items.weapon.enchantments.Death;
+14	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.mechanics.Ballistica;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.github.epd.sprout.sprites.CharSprite;
+20	import com.github.epd.sprout.sprites.OrbOfZotSprite;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.github.epd.sprout.utils.Utils;
+23	import com.watabou.utils.Random;
+24	
+25	import java.util.HashSet;
+26	
+27	public class OrbOfZotMob extends Mob {
+28	
+29		private static final String TXT_DEATHGAZE_KILLED = Messages.get(OrbOfZotMob.class, "kill");
+30	
+31		{
+32			name = Messages.get(this, "name");
+33			spriteClass = OrbOfZotSprite.class;
+34			hostile = false;
+35			state = HUNTING;
+36			HP = HT = 500;
+37			defenseSkill = 35;
+38	
+39			properties.add(Property.IMMOVABLE);
+40		}
+41	
+42	
+43		private static final float SPAWN_DELAY = 0.1f;
+44	
+45	
+46		@Override
+47		public int dr() {
+48			return 55;
+49		}
+50	
+51	
+52		@Override
+53		protected boolean act() {
+54			return super.act();
+55		}
+56	
+57		@Override
+58		public void move(int step) {
+59		}
+60	
+61		@Override
+62		protected Char chooseEnemy() {
+63	
+64			if (enemy == null || !enemy.isAlive()) {
+65				HashSet<Mob> enemies = new HashSet<Mob>();
+66				for (Mob mob : Dungeon.level.mobs) {
+67					if (mob.hostile && Level.fieldOfView[mob.pos]) {
+68						enemies.add(mob);
+69					}
+70				}
+71	
+72				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+73			}
+74	
+75			return enemy;
+76		}
+77	
+78	
+79		public static OrbOfZotMob spawnAt(int pos) {
+80	
+81			OrbOfZotMob b = new OrbOfZotMob();
+82	
+83			b.pos = pos;
+84			b.state = b.HUNTING;
+85			GameScene.add(b, SPAWN_DELAY);
+86	
+87			return b;
+88	
+89		}
+90	
+91		private Ballistica beam;
+92	
+93		@Override
+94		protected boolean canAttack(Char enemy) {
+95	
+96			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+97	
+98			return beam.subPath(1, beam.dist).contains(enemy.pos);
+99		}
+100	
+101		@Override
+102		public int attackSkill(Char target) {
+103			return 70 + (Dungeon.depth);
+104		}
+105	
+106		@Override
+107		protected float attackDelay() {
+108			return 0.25f;
+109		}
+110	
+111		@Override
+112		protected boolean doAttack(Char enemy) {
+113	
+114			spend(attackDelay());
+115	
+116			boolean rayVisible = false;
+117	
+118			for (int i : beam.subPath(0, beam.dist)) {
+119				if (Dungeon.visible[i]) {
+120					rayVisible = true;
+121				}
+122			}
+123	
+124			if (rayVisible) {
+125				sprite.attack(beam.collisionPos);
+126				return false;
+127			} else {
+128				attack(enemy);
+129				return true;
+130			}
+131		}
+132	
+133		@Override
+134		public boolean attack(Char enemy) {
+135	
+136			for (int pos : beam.subPath(1, beam.dist)) {
+137	
+138				Char ch = Actor.findChar(pos);
+139				if (ch == null) {
+140					continue;
+141				}
+142	
+143				if (hit(this, ch, true)) {
+144					ch.damage(Random.NormalIntRange(100, 300), this);
+145					yell(Messages.get(this, "atk"));
+146					damage(Random.NormalIntRange(10, 20), this);
+147					//Dungeon.hero.earnExp(5);
+148					//Dungeon.zotDrains++;
+149					//if(Dungeon.zotDrains>=100){
+150					//	Dungeon.hero.STR++;
+151					//	Dungeon.hero.HT += 5;
+152					//	Dungeon.hero.HP += 5;
+153					//	Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, "+1 str, +5 ht");
+154					//	Dungeon.zotDrains=0;
+155					//}
+156	
+157					if (Dungeon.visible[pos]) {
+158						ch.sprite.flash();
+159						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+160								Random.IntRange(1, 2));
+161					}
+162	
+163					if (!ch.isAlive() && ch == Dungeon.hero) {
+164						Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+165								Utils.indefinite(name)));
+166						GLog.n(TXT_DEATHGAZE_KILLED, name);
+167					}
+168				} else {
+169					ch.sprite.showStatus(CharSprite.NEUTRAL, ch.defenseVerb());
+170				}
+171			}
+172	
+173			return true;
+174		}
+175	
+176		@Override
+177		public void beckon(int cell) {
+178		}
+179	
+180		@Override
+181		public String description() {
+182			return Messages.get(this, "desc");
+183		}
+184	
+185	
+186		@Override
+187		public void die(Object cause) {
+188	
+189			yell(Messages.get(this, "die"));
+190			Dungeon.level.drop(new OrbOfZot(), pos);
+191			super.die(cause);
+192	
+193	
+194		}
+195	
+196		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+197	
+198		static {
+199			RESISTANCES.add(Death.class);
+200			RESISTANCES.add(Leech.class);
+201		}
+202	
+203		@Override
+204		public HashSet<Class<?>> resistances() {
+205			return RESISTANCES;
+206		}
+207	
+208		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+209	
+210		static {
+211			IMMUNITIES.add(Terror.class);
+212			IMMUNITIES.add(ToxicGas.class);
+213		}
+214	
+215		@Override
+216		public HashSet<Class<?>> immunities() {
+217			return IMMUNITIES;
+218		}
+219	}
+220	

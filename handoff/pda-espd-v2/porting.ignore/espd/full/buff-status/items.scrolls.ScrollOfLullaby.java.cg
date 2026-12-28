@@ -1,0 +1,61 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java** — 59 lines, 5 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Drowsy;
+8	import com.github.epd.sprout.actors.buffs.Invisibility;
+9	import com.github.epd.sprout.actors.mobs.Mob;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.noosa.audio.Sample;
+15	
+16	public class ScrollOfLullaby extends Scroll {
+17	
+18		{
+19			initials = 1;
+20			name = Messages.get(this, "name");
+21			consumedValue = 5;
+22		}
+23	
+24		@Override
+25		protected void doRead() {
+26	
+27			curUser.sprite.centerEmitter()
+28					.start(Speck.factory(Speck.NOTE), 0.3f, 5);
+29			Sample.INSTANCE.play(Assets.SND_LULLABY);
+30			Invisibility.dispel();
+31	
+32			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+33				if (Level.fieldOfView[mob.pos]) {
+34					Buff.affect(mob, Drowsy.class);
+35					mob.sprite.centerEmitter().start(Speck.factory(Speck.NOTE),
+36							0.3f, 5);
+37				}
+38			}
+39	
+40			Buff.affect(curUser, Drowsy.class);
+41	
+42			GLog.i(Messages.get(this, "sooth"));
+43	
+44			setKnown();
+45	
+46			curUser.spendAndNext(TIME_TO_READ);
+47		}
+48	
+49		@Override
+50		public String desc() {
+51			return Messages.get(this, "desc");
+52		}
+53	
+54		@Override
+55		public int price() {
+56			return isKnown() ? 50 * quantity : super.price();
+57		}
+58	}
+59	

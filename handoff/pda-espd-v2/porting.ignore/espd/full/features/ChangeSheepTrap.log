@@ -1,0 +1,51 @@
+**app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java** — 49 lines, 5 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, +1 more
+
+1	
+2	package com.github.epd.sprout.levels.traps;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.mobs.npcs.SheepSokoban;
+6	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanCorner;
+7	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanStop;
+8	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanSwitch;
+9	import com.github.epd.sprout.effects.CellEmitter;
+10	import com.github.epd.sprout.effects.particles.ElmoParticle;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	
+14	public class ChangeSheepTrap {
+15	
+16		private static final String name = Messages.get(ChangeSheepTrap.class, "name");
+17	
+18		private static final float SPAWN_DELAY = 0.2f;
+19	
+20		// 00x66CCEE
+21	
+22		public static void trigger(int pos, Char ch) {
+23	
+24			if (ch instanceof SheepSokoban) {
+25				ch.destroy();
+26				ch.sprite.killAndErase();
+27				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+28				SheepSokobanCorner s = new SheepSokobanCorner();
+29				s.pos = pos;
+30				GameScene.add(s, SPAWN_DELAY);
+31			} else if (ch instanceof SheepSokobanCorner) {
+32				ch.destroy();
+33				ch.sprite.killAndErase();
+34				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+35				SheepSokobanStop s = new SheepSokobanStop();
+36				s.pos = pos;
+37				GameScene.add(s, SPAWN_DELAY);
+38	
+39			} else if (ch instanceof SheepSokobanSwitch) {
+40				ch.destroy();
+41				ch.sprite.killAndErase();
+42				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+43				SheepSokoban s = new SheepSokoban();
+44				s.pos = pos;
+45				GameScene.add(s, SPAWN_DELAY);
+46			}
+47		}
+48	}
+49	

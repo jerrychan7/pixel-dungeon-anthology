@@ -1,0 +1,5 @@
+
+Callers of "adjustStats" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::adjustStats (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:66
+method      adjustStats

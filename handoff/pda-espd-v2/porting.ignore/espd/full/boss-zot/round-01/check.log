@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/boss-zot/round-01/boss-zot.md sha256=8096b42199068f2bc60ded510683b085d0ce9e7f3f82124326790300ad00a120
+porting.ignore/espd/full/boss-zot/targets.txt sha256=120930f5516ef493068912928e869521bcf023c6c624d357a355595dda959d56
+
+检查了 1 份文档、0 份源码，共 188 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java show=21 coverage=21 一致=true 已指到=21 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java show=20 coverage=20 一致=true 已指到=20 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

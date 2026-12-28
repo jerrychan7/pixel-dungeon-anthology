@@ -1,0 +1,33 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Blindness.java** — 31 lines, 6 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java, app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java, app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java, app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java, app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java, +5 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.BuffIndicator;
+7	
+8	public class Blindness extends FlavourBuff {
+9	
+10		@Override
+11		public void detach() {
+12			super.detach();
+13			Dungeon.observe();
+14		}
+15	
+16		@Override
+17		public int icon() {
+18			return BuffIndicator.BLINDNESS;
+19		}
+20	
+21		@Override
+22		public String toString() {
+23			return Messages.get(this, "name");
+24		}
+25	
+26		@Override
+27		public String desc() {
+28			return Messages.get(this, "desc", dispTurns());
+29		}
+30	}
+31	

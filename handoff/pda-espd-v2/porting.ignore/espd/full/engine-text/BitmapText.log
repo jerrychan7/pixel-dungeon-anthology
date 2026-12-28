@@ -1,0 +1,10 @@
+**4 definitions named "BitmapText"**
+Returning 4 in full — pick the one you need (no Read required).
+
+**BitmapText** (class)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapText.java:15
+
+**Members (21):**
+
+- text (field):17 — `String text`

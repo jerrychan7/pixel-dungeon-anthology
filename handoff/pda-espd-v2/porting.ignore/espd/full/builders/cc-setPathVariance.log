@@ -1,0 +1,7 @@
+
+Callers of "setPathVariance" (1):
+
+method com.github.epd.sprout.levels.builders::RegularBuilder::setPathVariance (java) — app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:21
+method      builder
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:69
+

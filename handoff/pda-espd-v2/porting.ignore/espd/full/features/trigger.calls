@@ -1,0 +1,494 @@
+
+Callers of "trigger" — 13 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels.traps::ActivatePortalTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/ActivatePortalTrap.java:18 (13):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:314
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:433
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:338
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:370
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:269
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:294
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:431
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:210
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:431
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:293
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:369
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:210
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:209
+
+
+method com.github.epd.sprout.levels.traps::AlarmTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/AlarmTrap.java:18 (11):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:357
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:484
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:384
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:415
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:482
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:483
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1288
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:184
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:414
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1116
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:452
+
+
+method com.github.epd.sprout.levels.traps::ChangeSheepTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java:22 (17):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:297
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:101
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:415
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:320
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:352
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:263
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:265
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:413
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:199
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:413
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:194
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:264
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1271
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:351
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1156
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:199
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:198
+
+
+method com.github.epd.sprout.levels.traps::FireTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/FireTrap.java:15 (11):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:279
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:397
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:302
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:334
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:395
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:395
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1254
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:164
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:333
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1092
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:439
+
+
+method com.github.epd.sprout.levels.traps::FleecingTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:31 (18):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:290
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:93
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:408
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:313
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:345
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:255
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:257
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:406
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:191
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:406
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:186
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:256
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1265
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:175
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:344
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1149
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:191
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:190
+
+
+method com.github.epd.sprout.levels.traps::GrippingTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java:14 (11):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:365
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:492
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:392
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:423
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:490
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:491
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1296
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:192
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:422
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1132
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:460
+
+
+method com.github.epd.sprout.levels.traps::HeapGenTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/HeapGenTrap.java:17 (8):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:304
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:422
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:327
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:359
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:420
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:420
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1278
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:358
+
+
+method com.github.epd.sprout.levels.traps::LightningTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:26 (11):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:361
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:488
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:388
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:419
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:486
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:487
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1292
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:188
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:418
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1124
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:456
+
+
+method com.github.epd.sprout.levels.traps::ParalyticTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/ParalyticTrap.java:14 (11):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:283
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:401
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:306
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:338
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:399
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:399
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1258
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:168
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:337
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1100
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:443
+
+
+method com.github.epd.sprout.levels.traps::PoisonTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java:16 (11):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:353
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:480
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:380
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:411
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:478
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:479
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1284
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:180
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:410
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1108
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:448
+
+
+method com.github.epd.sprout.levels.traps::SokobanPortalTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java:16 (7):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:333
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:286
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:232
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:215
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:285
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:264
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:263
+
+
+method com.github.epd.sprout.levels.traps::SummoningTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:27 (11):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:369
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:496
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:396
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:427
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:494
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:495
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1300
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:196
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:426
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1140
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:464
+
+
+method com.github.epd.sprout.levels.traps::ToxicTrap::trigger (java) — app/src/main/java/com/github/epd/sprout/levels/traps/ToxicTrap.java:14 (11):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:275
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:393
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:298
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:330
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:391
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:391
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1250
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:160
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:329
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1084
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:435
+

@@ -1,0 +1,165 @@
+Dungeon
+1027		public static void saveAll() throws IOException {
+1028			if (hero != null && hero.isAlive()) {
+1030				Actor.fixTime();
+1031				saveGame(gameFile(hero.heroClass));
+1032				saveLevel();
+1034				GamesInProgress.set(hero.heroClass, depth, hero.lvl,
+1035						challenges != 0);
+1037			} else if (WndResurrect.instance != null) {
+1039				WndResurrect.instance.hide();
+1040				Hero.reallyDie(WndResurrect.causeOfDeath);
+windows/WndResurrect
+29		public WndResurrect(final Ankh ankh, Object causeOfDeath) {
+31			super();
+33			instance = this;
+34			WndResurrect.causeOfDeath = causeOfDeath;
+36			IconTitle titlebar = new IconTitle();
+37			titlebar.icon(new ItemSprite(ankh.image(), null));
+38			titlebar.label(ankh.name());
+39			titlebar.setRect(0, 0, WIDTH, 0);
+40			add(titlebar);
+42			RenderedTextMultiline message = PixelScene
+43					.renderMultiline(TXT_MESSAGE, 6);
+44			message.maxWidth(WIDTH);
+45			message.setPos(0, titlebar.bottom() + GAP);
+46			add(message);
+48			NewRedButton btnYes = new NewRedButton(TXT_YES) {
+49				@Override
+50				protected void onClick() {
+51					hide();
+53					Statistics.ankhsUsed++;
+55					InterlevelScene.mode = InterlevelScene.Mode.RESURRECT;
+56					Game.switchScene(InterlevelScene.class);
+58			};
+59			btnYes.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+60			add(btnYes);
+62			NewRedButton btnNo = new NewRedButton(TXT_NO) {
+63				@Override
+64				protected void onClick() {
+65					hide();
+67					Rankings.INSTANCE.submit(false);
+68					Hero.reallyDie(WndResurrect.causeOfDeath);
+70			};
+71			btnNo.setRect(0, btnYes.bottom() + GAP, WIDTH, BTN_HEIGHT);
+72			add(btnNo);
+74			resize(WIDTH, (int) btnNo.bottom());
+77		@Override
+78		public void destroy() {
+79			super.destroy();
+80			instance = null;
+83		@Override
+84		public void onBackPressed() {
+actors/mobs/DM300
+152		public void move(int step) {
+153			super.move(step);
+155			if (Dungeon.level.map[step] == Terrain.INACTIVE_TRAP && HP < HT) {
+157				HP += Random.Int(1, HT - HP);
+158				sprite.emitter().burst(ElmoParticle.FACTORY, 5);
+160				if (Dungeon.visible[step] && Dungeon.hero.isAlive()) {
+161					GLog.n(Messages.get(DM300.class, "heal"));
+165			int[] cells = {step - 1, step + 1, step - Dungeon.level.getWidth(),
+166					step + Dungeon.level.getWidth(), step - 1 - Dungeon.level.getWidth(),
+167					step - 1 + Dungeon.level.getWidth(), step + 1 - Dungeon.level.getWidth(),
+168					step + 1 + Dungeon.level.getWidth()};
+169			int cell = cells[Random.Int(cells.length)];
+171			if (Dungeon.visible[cell]) {
+172				CellEmitter.get(cell).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+173				Camera.main.shake(3, 0.7f);
+174				Sample.INSTANCE.play(Assets.SND_ROCKS);
+176				if (Level.water[cell]) {
+177					GameScene.ripple(cell);
+178				} else if (Dungeon.level.map[cell] == Terrain.EMPTY) {
+179					Level.set(cell, Terrain.EMPTY_DECO);
+180					GameScene.updateMap(cell);
+184			Char ch = Actor.findChar(cell);
+185			if (ch != null && ch != this) {
+186				Buff.prolong(ch, Paralysis.class, 2);
+actors/mobs/npcs/MirrorImage
+138			int curPos = pos;
+140			moveSprite(pos, Dungeon.hero.pos);
+141			move(Dungeon.hero.pos);
+143			Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+144			Dungeon.hero.move(curPos);
+146			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+147			Dungeon.hero.busy();
+149			return true;
+152		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+actors/mobs/pets/RedDragon
+179			int curPos = pos;
+181			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+183				moveSprite(pos, Dungeon.hero.pos);
+184				move(Dungeon.hero.pos);
+186				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+187				Dungeon.hero.move(curPos);
+189				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+190				Dungeon.hero.busy();
+194			return true;
+scenes/InterlevelScene
+371			if (Dungeon.depth >= Statistics.deepestFloor) {
+372				level = Dungeon.newLevel();
+373			} else {
+374				Dungeon.depth++;
+375				level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+377			Dungeon.switchLevel( level, fallIntoPit ? level.pitCell() : level.randomRespawnCell() );
+380		private void ascend() throws IOException {
+381			Actor.fixTime();
+383			if (Dungeon.depth == 41) {
+384				Dungeon.depth = 40;
+385				Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+386				Dungeon.switchLevel(level, level.entrance);
+387			} else if (Dungeon.depth > 26 && !Dungeon.townCheck(Dungeon.depth)) {
+388				Dungeon.depth = 1;
+389				Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+390				Dungeon.switchLevel(level, level.entrance);
+391			} else {
+392				Dungeon.depth--;
+393				Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+394				Dungeon.switchLevel(level, level.exit);
+398		private void returnTo() throws IOException {
+399			checkPetPort();
+400			Actor.fixTime();
+401			// Dungeon.hero.invisible=0;
+402			Dungeon.saveAll();
+403			Dungeon.depth = returnDepth;
+404			Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+405			Dungeon.switchLevel(level, returnPos);
+408		private void returnToSave() throws IOException {
+410			checkPetPort();
+411			Actor.fixTime();
+412			// Dungeon.hero.invisible=0;
+413			Dungeon.saveAll();
+414			if (Dungeon.bossLevel(Statistics.deepestFloor)) {
+415				Dungeon.depth = Statistics.deepestFloor - 1;
+416			} else {
+417				Dungeon.depth = Statistics.deepestFloor;
+419			Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+420			Dungeon.switchLevel(level, level.entrance);
+423		private void restore() throws IOException {
+425			Actor.fixTime();
+427			Dungeon.loadGame(StartScene.curClass);
+428			if (Dungeon.depth == -1) {
+429				Dungeon.depth = Statistics.deepestFloor;
+430				Dungeon.switchLevel(Dungeon.loadLevel(StartScene.curClass), -1);
+431			} else {
+432				Level level = Dungeon.loadLevel(StartScene.curClass);
+433				Dungeon.switchLevel(level, Dungeon.hero.pos);
+actors/mobs/Zot
+126			Dungeon.level.locked = false;
+127			GameScene.bossSlain();
+129			for (Mob mob : (Iterable<Mob>) Dungeon.level.mobs.clone()) {
+130				if (mob instanceof ZotPhase || mob instanceof MagicEye) {
+131					mob.die(cause);
+132					mob.destroy();
+133					mob.sprite.killAndErase();
+137			super.die(cause);
+138			yell(Messages.get(this, "die"));
+139			OtilukeNPC.spawnAt(pos);
+142		@Override
+143		protected boolean getCloser(int target) {
+actors/mobs/ZotPhase
+25	public class ZotPhase extends Mob implements Callback {
+39			EXP = 36;
+actors/mobs/MagicEye
+30	public class MagicEye extends Mob {
+43			EXP = 16;

@@ -1,0 +1,7 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/pet-others/work.md sha256=3bf0877df4b925d309b59360d21b3fdf331e90583a7895609e03effc144ae116
+porting.ignore/espd/full/pet-others/targets.txt sha256=d13b45c64ddd2a3a819e9a3a810ed969817ef47817fac09ec169f8bb65898d68
+
+检查了 1 份文档、0 份源码，共 189 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0

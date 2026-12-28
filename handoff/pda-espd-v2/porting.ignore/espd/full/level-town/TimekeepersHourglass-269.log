@@ -1,0 +1,112 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java** — 376 lines, 44 symbols · used by 22 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, +14 more
+
+269				if (charge <= 0) {
+270					detach();
+271					return false;
+272				} else
+273					return true;
+274	
+275			}
+276	
+277			public void setDelayedPress(int cell) {
+278				if (!presses.contains(cell))
+279					presses.add(cell);
+280			}
+281	
+282			public void triggerPresses() {
+283				for (int cell : presses)
+284					Dungeon.level.press(cell, null);
+285	
+286				presses = new ArrayList<Integer>();
+287			}
+288	
+289			@Override
+290			public boolean attachTo(Char target) {
+291				if (Dungeon.level != null)
+292					for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+293						mob.sprite.add(CharSprite.State.PARALYSED);
+294				Group.freezeEmitters = true;
+295				return super.attachTo(target);
+296			}
+297	
+298			@Override
+299			public void detach() {
+300				triggerPresses();
+301				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+302					mob.sprite.remove(CharSprite.State.PARALYSED);
+303				Group.freezeEmitters = false;
+304	
+305				charge = 0;
+306				updateQuickslot();
+307				super.detach();
+308				activeBuff = null;
+309			}
+310	
+311			private static final String PRESSES = "presses";
+312			private static final String PARTIALTIME = "partialtime";
+313	
+314			@Override
+315			public void storeInBundle(Bundle bundle) {
+316				super.storeInBundle(bundle);
+317	
+318				int[] values = new int[presses.size()];
+319				for (int i = 0; i < values.length; i++)
+320					values[i] = presses.get(i);
+321				bundle.put(PRESSES, values);
+322	
+323				bundle.put(PARTIALTIME, partialTime);
+324			}
+325	
+326			@Override
+327			public void restoreFromBundle(Bundle bundle) {
+328				super.restoreFromBundle(bundle);
+329	
+330				int[] values = bundle.getIntArray(PRESSES);
+331				for (int value : values)
+332					presses.add(value);
+333	
+334				partialTime = bundle.getFloat(PARTIALTIME);
+335			}
+336		}
+337	
+338		public static class sandBag extends Item {
+339	
+340			{
+341				name = Messages.get(this, "name");
+342				image = ItemSpriteSheet.SANDBAG;
+343			}
+344	
+345			@Override
+346			public boolean doPickUp(Hero hero) {
+347				TimekeepersHourglass hourglass = hero.belongings
+348						.getItem(TimekeepersHourglass.class);
+349				if (hourglass != null && !hourglass.cursed) {
+350					hourglass.upgrade();
+351					Sample.INSTANCE.play(Assets.SND_DEWDROP);
+352					if (hourglass.level == hourglass.levelCap)
+353						GLog.p(Messages.get(this, "maxlevel"));
+354					else
+355						GLog.i(Messages.get(this, "levelup"));
+356					hero.spendAndNext(TIME_TO_PICK_UP);
+357					return true;
+358				} else {
+359					GLog.w(Messages.get(this, "no_hourglass"));
+360					return false;
+361				}
+362			}
+363	
+364			@Override
+365			public String desc() {
+366				return Messages.get(this, "desc");
+367			}
+368	
+369			@Override
+370			public int price() {
+371				return 20;
+372			}
+373		}
+374	
+375	}
+376	
+
+(lines 269–376 of 376 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

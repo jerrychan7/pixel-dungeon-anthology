@@ -1,0 +1,10 @@
+
+Callers of "REGROW_TIMER" (2):
+
+constant com.github.epd.sprout.levels::Level::REGROW_TIMER (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:110
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:677
+
+method      regrower [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:670
+

@@ -1,0 +1,82 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndImp.java** — 80 lines, 11 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.Ghost;
+8	import com.github.epd.sprout.actors.mobs.npcs.Imp;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.quest.DwarfToken;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.PixelScene;
+13	import com.github.epd.sprout.sprites.ItemSprite;
+14	import com.github.epd.sprout.ui.NewRedButton;
+15	import com.github.epd.sprout.ui.RenderedTextMultiline;
+16	import com.github.epd.sprout.ui.Window;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.github.epd.sprout.utils.Utils;
+19	
+20	public class WndImp extends Window {
+21	
+22		private static final String TXT_MESSAGE = Messages.get(WndImp.class, "msg");
+23		private static final String TXT_REWARD = Messages.get(WndImp.class, "ok");
+24	
+25		private static final int WIDTH = 120;
+26		private static final int BTN_HEIGHT = 20;
+27		private static final int GAP = 2;
+28	
+29		public WndImp(final Imp imp, final DwarfToken tokens) {
+30	
+31			super();
+32	
+33			IconTitle titlebar = new IconTitle();
+34			titlebar.icon(new ItemSprite(tokens.image(), null));
+35			titlebar.label(Utils.capitalize(tokens.name()));
+36			titlebar.setRect(0, 0, WIDTH, 0);
+37			add(titlebar);
+38	
+39			RenderedTextMultiline message = PixelScene
+40					.renderMultiline(TXT_MESSAGE, 6);
+41			message.maxWidth(WIDTH);
+42			message.setPos(0, titlebar.bottom() + GAP);
+43			add(message);
+44	
+45			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+46				@Override
+47				protected void onClick() {
+48					takeReward(imp, tokens, Imp.Quest.reward);
+49				}
+50			};
+51			btnReward.setRect(0, message.top() + message.height() + GAP, WIDTH,
+52					BTN_HEIGHT);
+53			add(btnReward);
+54	
+55			resize(WIDTH, (int) btnReward.bottom());
+56		}
+57	
+58		private void takeReward(Imp imp, DwarfToken tokens, Item reward) {
+59	
+60			hide();
+61	
+62			tokens.detachAll(Dungeon.hero.belongings.backpack);
+63	
+64			reward.identify();
+65			if (reward.doPickUp(Dungeon.hero)) {
+66				GLog.i(Messages.get(Hero.class, "have"), reward.name());
+67			} else {
+68				Dungeon.level.drop(reward, imp.pos).sprite.drop();
+69			}
+70	
+71			if (Dungeon.questTweaks){
+72				GLog.h(Messages.get(Ghost.class, "challenge"));
+73			}
+74	
+75			imp.flee();
+76	
+77			Imp.Quest.complete();
+78		}
+79	}
+80	

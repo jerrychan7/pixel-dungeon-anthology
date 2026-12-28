@@ -1,0 +1,68 @@
+
+Callers of "checkpet" — 8 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.hero::Hero::checkpet (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:913 (4):
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:549, 550, 551
+
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:953
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1020, 1062, 1110
+
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:411
+
+
+method com.github.epd.sprout.items.misc::Towel::checkpet (java) — app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:55 (2):
+
+method      actions
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:48
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:97
+
+
+method com.github.epd.sprout.items.misc::Whistle::checkpet (java) — app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:192 (1):
+
+method      petCall
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:120
+
+
+method com.github.epd.sprout.items.rings::RingOfHaste::checkpet (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:26 (2):
+
+method      doUnequip
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:62
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:49
+
+
+method com.github.epd.sprout.items.teleporter::OtilukesJournal::checkpet (java) — app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:365 (1):
+
+method      checkPetPort
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:375
+
+
+method com.github.epd.sprout.levels::Level::checkpet (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:638 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:575
+
+
+method com.github.epd.sprout.scenes::InterlevelScene::checkpet (java) — app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:541 (1):
+
+method      checkPetPort
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:551
+
+
+method com.github.epd.sprout.windows::WndHero::checkpet (java) — app/src/main/java/com/github/epd/sprout/windows/WndHero.java:92 (2):
+
+method      feed
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:571
+
+method      WndHero
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:114
+

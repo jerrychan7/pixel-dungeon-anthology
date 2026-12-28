@@ -1,0 +1,1033 @@
+$ node scripts/test-lock.ts -- vitest run scripts
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pixel-dungeon-anthology
+
+ ❯ |node| scripts/licenses.plugin.test.ts (4 tests | 1 failed) 13ms
+   ✓ 产物里的许可记录没有断掉的相对链接 2ms
+   ✓ 列出的每个许可文件都读得到 5ms
+   × 游戏里的许可清单和产物里的许可文件对得上 5ms
+   ✓ 发布版的许可记录和源码链接指向打包用的标签，没有标签时指向默认的地方 0ms
+ ❯ |node| scripts/lib/i18n/glossary-column.test.ts (8 tests | 1 failed) 10ms
+   ✓ 导出的文件一条一行，填好已经有的译法，读回来没有问题 1ms
+   ✓ 核对填好的一列 (5)
+     ✓ 都填了、出处对得上时通过 0ms
+     ✓ 没填的、漏写的、不认识的都报 0ms
+     ✓ 出处指到的词条不存在、或者里面没有这个词，都报 0ms
+     ✓ 改掉定下的译法要写原因 0ms
+     ✓ 字段写错时说出是哪一条 0ms
+   ✓ 写回只改这种语言的一列 0ms
+   ❯ 写表 (1)
+     × 在锁里重新读表，写完放开锁、不留别的文件 6ms
+ ❯ |node| scripts/lib/refs/paths.test.ts (12 tests | 1 failed) 31ms
+   ✓ resolveRepoPath (5)
+     ✓ 以 / 开头按仓库根算 2ms
+     ✓ 否则按引用所在文件的目录算，根目录下的文件没有目录部分 0ms
+     ✓ . 和 .. 归一化，多余的斜线去掉 0ms
+     ✓ 越出仓库返回 undefined 0ms
+     ✓ 反斜杠也当路径分隔符，所在文件带反斜杠时同样按目录算 0ms
+   ✓ repoRelOf (1)
+     ✓ 换成相对仓库根的路径，分隔符统一成 / 0ms
+   ❯ resolveExistingPath (6)
+     ✓ 按原样存在时不算变体 3ms
+     × 弯引号文件名与直引号引用互相能找到 10ms
+     ✓ 引用里的不换行空格按普通空格找到文件 2ms
+     ✓ 引用里夹着零宽字符时删掉再找 1ms
+     ✓ 完全不同的名字返回 null 4ms
+     ✓ %28 与 %29 解码成括号后能命中 7ms
+ ❯ |node| scripts/lib/refs/check-refs.index.test.ts (10 tests | 10 skipped) 492ms
+   ↓ 索引与钉住提交的内容对不对得上（真实的 CodeGraph 索引） (10)
+     ↓ 索引是按钉住提交的内容建的：带符号项的引用照常核对，不报哈希问题
+     ↓ 建好索引以后文件改了并提交，钉住的提交换成新的（工作区在钉住的提交上）：原因只写哪些文件对不上，做法是同步索引，符号项不再核对；照提示里的命令同步以后恢复
+     ↓ codegraph init 对已经建好的索引是空操作：索引过期时光跑它恢复不了，所以过期时的做法是 sync
+     ↓ 索引不是按钉住的提交建的、工作区又不在钉住的提交上：原因句末尾写工作区现在在哪个提交，做法先检出再同步索引；照做以后恢复
+     ↓ 索引里查不到这个文件的内容哈希：报无法核对，做法是删掉旧索引重建（sync 补不上哈希），符号项不再核对；照做法重建以后恢复
+     ↓ 没有 .codegraph 目录：索引不存在，做法是建索引（init）；照做法做以后恢复
+     ↓ .codegraph 目录在、里面没有 codegraph.db：原因是我们自己的一句话，不转述 codegraph 的原话；做法是建索引，照做法做以后恢复
+     ↓ codegraph.db 在、内容却是乱码：索引打不开，做法是删掉旧索引再重建；照做法做以后恢复
+     ↓ 同一个文件被多条引用指到时，哈希问题只报一次
+     ↓ 同一个索引里一个文件对不上、另一个文件对得上：只报对不上的那个，对得上的照常核对符号
+ ❯ |node| scripts/wiki/load.test.ts (1 test | 1 failed) 131ms
+   × 显示不出来的对象抛错，文字、数和组件照常 130ms
+ ✓ |node| scripts/lib/bitmap-font/woff2.test.ts (18 tests) 2124ms
+   ✓ 原版的字体图 (5)
+     ✓ font3x 和原图逐像素一致 408ms
+ ✓ |node| scripts/lib/site-address.test.ts (2 tests) 2185ms
+   ✓ 进版本库的文件里，除了 project-url.ts 和文档，没有写网站的域名 2174ms
+ ✓ |node| scripts/lib/generated-assets/original.test.ts (3 tests) 1211ms
+   ✓ 界面字体由字体图生成 991ms
+ ✓ |node| scripts/lib/bitmap-font/png.test.ts (5 tests) 2735ms
+   ✓ 原版的图片全部能解码 455ms
+   ✓ 原版的图片解出的像素和 sharp 解的逐字节相同 2268ms
+ ✓ |node| scripts/pages.plugin.test.ts (10 tests) 1552ms
+   ✓ 首页不许带游戏代码 (4)
+     ✓ 首页不引入时打包成功 308ms
+ ✓ |node| scripts/lib/refs/query-cli.coverage.test.ts (42 tests) 2809ms
+   ✓ coverage 按变体、仓库和范围统计 (15)
+     ✓ 原版两仓共用索引，只查入选路径；无节点时区分缺文件和没解析出节点 648ms
+   ✓ coverage 的文字输出：给仓库名 (14)
+     ✓ 索引不是按钉住的提交建的（有文件不在索引里）：末句里的做法是同步索引；能算的文件照常列 339ms
+     ✓ 索引不是按钉住的提交建的（记的内容哈希与钉住提交里的内容对不上）：汇总行写明提交和文件，末句里的做法是同步索引；成员表照常列 473ms
+   ✓ coverage 的文字输出：不给仓库名 (5)
+     ✓ 成员数算不出来的仓库每个一行「<仓库>：成员数算不出来，<该怎么做>。」，各按各的原因 386ms
+   ✓ coverage 的 JSON 输出 (5)
+     ✓ --json 时索引不是按钉住的提交建的：members.unavailable 写明提交和文件，remedy 是同步索引的做法，total 是 null 434ms
+ ✓ |node| scripts/lib/generated-assets/audio.test.ts (5 tests) 495ms
+   ✓ 46 个短声音拼成一个包，每一段和源文件逐字节相同 449ms
+ ✓ |node| scripts/wiki/look-art.test.ts (20 tests) 649ms
+ ✓ |node| scripts/lib/generated-assets/icons.test.ts (4 tests) 908ms
+   ✓ 每张图的边长和清单一致；写了底色的不透明，没写的保留透明 463ms
+ ✓ |node| scripts/generated-assets.plugin.test.ts (7 tests) 1134ms
+   ✓ 打包时产物写进输出目录；源文件没变时用磁盘缓存 313ms
+   ✓ 要带哈希的产物：清单、打包的文件名、开发服务器认的地址一致 315ms
+ ✓ |node| scripts/lib/pixel-font/names.test.ts (6 tests) 1597ms
+   ✓ 10 像素的字体有每个语言名字的每个字 592ms
+   ✓ 12 像素的字体有每个语言名字的每个字 664ms
+ ✓ |node| scripts/unwatched-paths.test.ts (2 tests) 895ms
+   ✓ 不监听根目录下的 *.ignore 和 coverage，照常监听 src（默认的监听方式） 731ms
+ ✓ |node| scripts/lib/generated-assets/cache.test.ts (7 tests) 405ms
+ ✓ |node| scripts/lib/refs/coverage.test.ts (47 tests) 1203ms
+ ✓ |node| scripts/lib/test-projects.test.ts (4 tests) 707ms
+   ✓ 测试分成哪几个项目 (4)
+     ✓ 有浏览器时加上界面测试的几个项目 693ms
+ ✓ |node| scripts/lib/refs/query.test.ts (28 tests) 468ms
+ ✓ |node| scripts/lib/refs/repo-members.test.ts (31 tests) 478ms
+ ✓ |node| scripts/entry-failure.plugin.test.ts (41 tests) 672ms
+ ✓ |node| scripts/lib/porting/query.test.ts (46 tests) 6020ms
+   ✓ 入口 scripts/porting.ts (4)
+     ✓ 用法里列着三条查询子命令，没有 schema 1326ms
+     ✓ show --json：stdout 只有那个文件对象的 JSON 1424ms
+     ✓ pnpm 传下来的 -- 被忽略；用在不支持它的命令上的选项退出 2 1829ms
+     ✓ schema 子命令已经去掉：在不是 git 仓库的目录里也是打印用法、退出 2 812ms
+ ✓ |node| scripts/lan-access.plugin.test.ts (22 tests | 14 skipped) 6210ms
+   ✓ 开发服务器不给读的文件 (3)
+     ✓ 项目的 vite.config.ts 配上了 3694ms
+     ✓ 各种写法的网址都读不到，项目里别的文件照常读 6199ms
+ ✓ |node| scripts/lib/porting/repo-members.test.ts (1 test) 999ms
+   ✓ 和移植清单对账（索引或 porting.ignore/ledger.json 不存在时跳过） (1)
+     ✓ 原版两个仓库每个文件的成员，新路径算出来的和 porting.ignore/ledger.json 里的逐个相同 998ms
+ ✓ |node| scripts/lib/mdg/refs.test.ts (19 tests) 438ms
+ ✓ |node| scripts/lib/generated-assets/code-files.test.ts (4 tests) 45ms
+ ✓ |node| scripts/lib/project-version.test.ts (7 tests) 290ms
+ ✓ |node| scripts/lib/refs/scan.test.ts (17 tests) 183ms
+ ✓ |node| scripts/offline.plugin.test.ts (8 tests) 284ms
+ ✓ |node| scripts/lib/test-coverage/test-coverage.test.ts (4 tests) 284ms
+ ✓ |node| scripts/lib/refs/ts-comments.test.ts (2 tests) 154ms
+ ✓ |node| scripts/wiki-links.plugin.test.ts (3 tests) 56ms
+ ✓ |node| scripts/lib/mdg/commands.test.ts (19 tests) 79ms
+ ✓ |node| scripts/lib/refs/unused-case.test.ts (5 tests) 34ms
+ ✓ |node| scripts/lib/i18n/check.test.ts (63 tests) 90ms
+ ✓ |node| scripts/lib/porting/crosscheck-input.test.ts (29 tests) 1983ms
+ ✓ |node| scripts/lib/porting/upstream.test.ts (11 tests) 210ms
+ ❯ |node| scripts/lib/refs/lock.test.ts (15 tests | 1 failed) 8378ms
+   ✓ 仓库键、仓库目录与索引 (4)
+     ✓ 仓库键就是仓库目录相对 pd.ignore/ 的路径；原版两个仓库共用 pd.ignore/original 的索引，别的仓库用自己目录下的索引 1ms
+     ✓ 仓库里的文件在索引里的路径：原版仓库的文件前面多出仓库目录名，别的仓库不变 0ms
+     ✓ 名字以 original 开头、但不是 original 这个目录的仓库按普通仓库算：索引在自己的目录下，路径前面不加目录名 0ms
+     ✓ pd.ignore/ 下的一路路径拆成仓库键和仓库里的路径；不在 pd.ignore/ 下，或者是 pd.ignore、pd.ignore/original 这两个目录自己时是 null 0ms
+   ✓ 钉住提交的文件树和文件内容（临时目录里现建的 git 仓库） (7)
+     ✓ 文件清单来自提交里的树，不来自工作区：提交以后在工作区里删掉的照样列，没提交的不列 595ms
+     ✓ 一次读出几个文件：提交里没有的、内容不是 UTF-8 的都是 null，不按替换字符解析成别的内容 663ms
+     ✓ 内容里的中文按字节算长度，读出来不被截断 1381ms
+     ✓ 仓库里没有这个提交：文件树是 null，文件内容都读不到 866ms
+     ✓ 一次查多个路径，和逐个查的结果相同：文件、目录、不存在的路径、坏字节、BOM、空文件 2420ms
+     ✓ 路径里有换行、回车、空字符的不一起查，也不影响别的路径；git 跑不成时一项都不给 677ms
+     ✓ 工作区现在在哪个提交上：就是 HEAD 指向的那个提交 619ms
+   ✓ 取不到 HEAD 时不抛错 (1)
+     ✓ 目录不是 git 仓库、目录不存在时 headOf 返回 null 251ms
+   ❯ git 调用的参数 (1)
+     × 读钉住提交、看仓库状态的调用都带 --no-optional-locks，位置在 -C 前面：只读的调用不去写仓库的 index.lock 525ms
+   ✓ 嵌套仓库的 git 调用用干净环境 (1)
+     ✓ 外层的 GIT_INDEX_FILE 与 GIT_DIR 不影响读钉住提交 377ms
+   ✓ contentHash (1)
+     ✓ 换行统一成 LF 后算 sha256：CRLF 版本和 LF 版本的哈希相同，内容改了一个字符就不同 0ms
+ ✓ |node| scripts/lib/mdg/edges.test.ts (9 tests) 68ms
+ ✓ |node| scripts/lib/porting/load.test.ts (13 tests) 75ms
+ ✓ |node| scripts/lib/mdg/sections.test.ts (13 tests) 48ms
+ ✓ |node| scripts/language-icon.test.ts (2 tests) 20ms
+ ✓ |node| scripts/lib/i18n/wiki-body.test.ts (22 tests) 15ms
+ ✓ |node| scripts/lib/mdg/search.test.ts (14 tests) 16ms
+ ✓ |node| scripts/lib/refs/markdown.test.ts (15 tests) 28ms
+ ✓ |node| scripts/lib/porting/headers.test.ts (26 tests) 1105ms
+ ✓ |node| scripts/lib/porting/ledger.test.ts (22 tests) 68ms
+ ✓ |node| scripts/lib/mdg/display.test.ts (9 tests) 4ms
+ ✓ |node| scripts/lib/i18n-match/match.test.ts (23 tests) 105ms
+ ✓ |node| scripts/wiki/page-diff.test.ts (7 tests) 21ms
+ ✓ |node| scripts/lib/generated-assets/atlas.test.ts (7 tests | 2 skipped) 8943ms
+   ✓ 生成的大图 (5)
+     ✓ 大图里的像素和原图逐字节相同，连透明像素下的颜色 769ms
+ ✓ |node| scripts/lib/porting/status.test.ts (24 tests) 19ms
+ ✓ |node| scripts/lib/variants.test.ts (39 tests) 28ms
+ ✓ |node| scripts/lib/mdg/source.test.ts (15 tests) 38ms
+ ✓ |node| scripts/wiki/normalize.test.ts (10 tests) 37ms
+ ✓ |node| scripts/lib/test-browser.test.ts (7 tests) 21ms
+ ✓ |node| scripts/lib/refs/java-source.test.ts (20 tests) 7ms
+ ✓ |node| scripts/lib/porting/types.test.ts (3 tests) 125ms
+ ✓ |node| scripts/wiki/minify.test.ts (17 tests) 81ms
+ ✓ |node| scripts/lib/porting/build.test.ts (10 tests) 42ms
+ ✓ |node| scripts/lib/refs/codegraph.test.ts (4 tests) 12ms
+ ✓ |node| scripts/lib/porting/json.test.ts (9 tests) 35ms
+ ✓ |node| scripts/lib/i18n/wiki.test.ts (5 tests) 27ms
+ ✓ |node| scripts/lib/refs/java-members.test.ts (17 tests) 22ms
+ ✓ |node| scripts/lib/refs/doc-checks.test.ts (11 tests) 20ms
+ ✓ |node| scripts/lib/refs/errors.test.ts (10 tests) 6ms
+ ✓ |node| scripts/lib/refs/items.test.ts (25 tests) 17ms
+ ✓ |node| scripts/lib/refs/select.test.ts (37 tests) 36ms
+ ✓ |node| scripts/lib/test-lock/processes.test.ts (6 tests) 3ms
+ ✓ |node| scripts/lib/porting/shape.test.ts (38 tests) 17ms
+ ✓ |node| scripts/lib/i18n/punctuation.test.ts (3 tests) 13ms
+ ✓ |node| scripts/seo/sitemap.test.ts (1 test) 2ms
+ ✓ |node| scripts/lib/porting/resolve.test.ts (35 tests) 65ms
+ ✓ |node| scripts/lib/test-lock/queue.test.ts (1 test) 9ms
+ ✓ |node| scripts/languages.test.ts (1 test) 3ms
+ ✓ |node| scripts/lib/porting/crosscheck.test.ts (49 tests) 46ms
+ ✓ |node| scripts/lib/test-workers.test.ts (2 tests) 4ms
+ ✓ |node| scripts/full-reload.test.ts (7 tests) 10ms
+ ↓ |node| scripts/test-lock.test.ts (13 tests | 13 skipped)
+ ✓ |node| scripts/lib/refs/query-cli.test.ts (26 tests) 15ms
+ ✓ |node| scripts/lib/logic-imports/logic-imports.test.ts (67 tests) 10552ms
+   ✓ 加载文件时执行的代码 (26)
+     ✓ 可以用只 import 了 reset.ts 的文件；还 import 了别的就不行 311ms
+   ✓ 命令 (1)
+     ✓ 不查测试文件；有问题时退出 1，没有时退出 0 338ms
+ ✓ |node| scripts/lib/i18n/glossary.test.ts (13 tests) 14591ms
+   ✓ 仓库里的表 (3)
+     ✓ 写成词条的出处都有这一条，译文里用着这个词 14576ms
+ ✓ |node| scripts/lib/pixel-font/hub.test.ts (29 tests) 15313ms
+   ✓ 首页的词条单独打包 (2)
+     ✓ 不进游戏的语言 JSON 和游戏的像素字体 13894ms
+ ❯ |node| scripts/lib/refs/check-refs.test.ts (18 tests | 17 failed) 16246ms
+   ❯ check-refs.ts 的命令行入口 (2)
+     × 认不出的子命令打印用法，退出码 2 897ms
+     × 不带参数是全量核对，不是用法错误：读不到 upstream.lock.json 时退出码 2 并说明原因 1228ms
+   ❯ Java 引用要不要索引 (3)
+     × 只写行号段的 Java 引用不需要索引：没有 .codegraph 也不报错，行号照常核对 1061ms
+     × 片段里有符号项时仍然要索引：pd.ignore/ 之外的 .java 没有索引，照样报错 899ms
+     ✓ pd.ignore/ 下的 Java 钉在真实 git 仓库的提交上：只写行号段不报错，带符号项时报没有索引 2824ms
+   ❯ 文档整篇检查 (8)
+     × docs/ 下的文档缺一级标题时报错 1159ms
+     × docs/ 下的文档有多个一级标题时，报在每一条多出来的标题所在行 904ms
+     × 围栏代码和 HTML 注释里的 # 不算标题 795ms
+     × docs/ 下多出一份没列入索引的文档时报错 1183ms
+     × 索引表的行指向 docs/ 之外的文件时报错 552ms
+     × 索引表列了不存在的 docs/ 文档时只报目标不存在，不重复报索引问题 621ms
+     × 合法仓库通过：索引表完整且 docs/ 下每份文档恰好一个一级标题（./、URL 编码、锚点都认） 562ms
+     × 仓库根目录的文档没有一级标题时不报错 575ms
+   ❯ check：只核对给定的几个文件 (5)
+     × 只报给定文件里的问题，每一行都和全量核对里的相同；没给的文件和索引表不报 951ms
+     × 给定的文件没有问题时退出码 0，别的文件有错也不影响；同一个文件写两次只核对一次 503ms
+     × 给的是 docs/README.md 时，索引表按仓库里的全部文档核对 508ms
+     × 文件不存在或不在检查范围里：每个都说明，什么都不核对，退出码 1 487ms
+     × 不给文件、给了 --strict 或不支持的选项：用法不对，退出码 2 534ms
+ ✓ |node| scripts/lib/pixel-font/own-name.test.ts (26 tests) 16343ms
+   ✓ zh-Hans 的每个像素字号都有自己名字、百分比和星号的字 1195ms
+   ✓ zh-Hant 的每个像素字号都有自己名字、百分比和星号的字 1152ms
+   ✓ ja 的每个像素字号都有自己名字、百分比和星号的字 896ms
+   ✓ ko 的每个像素字号都有自己名字、百分比和星号的字 747ms
+   ✓ ru 的每个像素字号都有自己名字、百分比和星号的字 1060ms
+   ✓ de 的每个像素字号都有自己名字、百分比和星号的字 727ms
+   ✓ fr 的每个像素字号都有自己名字、百分比和星号的字 744ms
+   ✓ es 的每个像素字号都有自己名字、百分比和星号的字 805ms
+   ✓ pt-BR 的每个像素字号都有自己名字、百分比和星号的字 528ms
+   ✓ it 的每个像素字号都有自己名字、百分比和星号的字 633ms
+   ✓ nl 的每个像素字号都有自己名字、百分比和星号的字 770ms
+   ✓ pl 的每个像素字号都有自己名字、百分比和星号的字 708ms
+   ✓ uk 的每个像素字号都有自己名字、百分比和星号的字 547ms
+   ✓ tr 的每个像素字号都有自己名字、百分比和星号的字 570ms
+   ✓ el 的每个像素字号都有自己名字、百分比和星号的字 608ms
+   ✓ hu 的每个像素字号都有自己名字、百分比和星号的字 548ms
+   ✓ id 的每个像素字号都有自己名字、百分比和星号的字 475ms
+   ✓ ms 的每个像素字号都有自己名字、百分比和星号的字 580ms
+   ✓ vi 的每个像素字号都有自己名字、百分比和星号的字 470ms
+   ✓ cs 的每个像素字号都有自己名字、百分比和星号的字 482ms
+   ✓ sv 的每个像素字号都有自己名字、百分比和星号的字 545ms
+   ✓ be 的每个像素字号都有自己名字、百分比和星号的字 536ms
+   ✓ eo 的每个像素字号都有自己名字、百分比和星号的字 447ms
+   ✓ ar 的每个像素字号都有自己名字、百分比和星号的字 305ms
+ ✓ |node| scripts/lib/pixel-font/arabic.test.ts (7 tests) 23042ms
+   ✓ 相连的两个字母在接缝两侧有同一行的笔画 5646ms
+   ✓ 任何字形的描边都不盖住别的字形的笔画，整段文字外面的黑边几乎是完整的 7270ms
+   ✓ 变音符号和别的笔画之间不粘在一起 1369ms
+   ✓ 笔画和描边都在画布上留的行列里 3083ms
+   ✓ 任何两个能连写的字母挨在一起，接笔处的两行都不被描边盖住 956ms
+ ✓ |node| scripts/lib/porting/cli.test.ts (30 tests) 22908ms
+   ✓ 用法 (6)
+     ✓ 不带参数、子命令不认识、带多余的参数都打印用法并退出 2 3837ms
+     ✓ help、--help、-h、-- help 都把用法打到 stdout 并退出 0 3007ms
+     ✓ 用法里五条子命令各有一行，选项、退出码、示例都写着 1087ms
+     ✓ 用法里写着 status 会互查已移植或已验证的条目有没有被调研文档指到；退出码 1 的那行写着互查不通过的几种情况 838ms
+     ✓ 只是看用法的时候不跑 git：在不是仓库的目录里也能看 2518ms
+     ✓ argv 开头的一个 -- 去掉以后照常分派：-- status 与 status 一样 695ms
+   ✓ generate (7)
+     ✓ upstream.lock.json 的 commit 不是 40 位小写十六进制时退出 1，报错里带着条目的键，不写清单 1382ms
+     ✓ upstream.lock.json 里没有 original/ 开头的仓库时退出 1，不写清单 578ms
+   ✓ status (17)
+     ✓ --all 不把缺清单的变体报成已完成，也不把参考仓库当移植目标 628ms
+     ✓ --all --scope 部分变体为空时只统计命中的变体，全部为空才报错 974ms
+     ✓ 没有清单时退出 1，并说先跑 generate 434ms
+     ✓ 清单里的提交和 upstream.lock.json 不一样时退出 1，说清单过期了 457ms
+     ✓ 清单的形状不对时退出 1，并列出位置 474ms
+     ✓ exclude.json 缺了、条目没命中清单、缺 reason 都退出 1 906ms
+     ✓ exclude.json 里有不认识的字段时退出 1，报错里指出是第几条的哪个字段 535ms
+     ✓ 字段也是条目：exclude.json 的 name 能排除它，「对应」写 #STR 接到它上面 1241ms
+     ✓ 接不上的引用逐条列出位置，退出 1 565ms
+     ✓ 条目只有测试的「覆盖：」声明、没有任何源文件的「对应」声明时报出来，退出 1 598ms
+     ✓ 声明写在文件头之外的不采信，列出来但不影响退出码 774ms
+ ✓ |node| scripts/lib/pixel-font/pixel-font.test.ts (17 tests) 25597ms
+   ✓ 源字体装得下现在的全部词条 16563ms
+   ✓ 希伯来语：27 个字母都有，连接号是补的，隔离符不算缺字 426ms
+   ✓ 希伯来语字体里希伯来文取 Pixelated Elegance，数字、符号和拉丁字母取缝合像素字体 771ms
+   ✓ 希伯来语字体声明基线上 8 个、基线下 2 个像素，和一行的高一样 828ms
+   ✓ 工作线程里切出的字体和直接切的字节相同 3272ms
+   ✓ 缺字时生成器抛错，报出缺哪些字 758ms
+   ✓ 几千个字也生成得出来 2864ms
+ ✓ |node| scripts/wiki/spoiler.test.ts (19 tests) 28280ms
+   ✓ 含剧透的页面 (19)
+     ✓ 直接打开、点导航、点首页的格子、点搜索结果、别处带锚点的链接、别的网站过来 1196ms
+     ✓ wiki-head.js 取不到时仍能用复选框显示内容 309ms
+     ✓ 带徽章锚点进徽章页，显示内容以后到那个徽章 437ms
+     ✓ 选过以后直接显示，换语言也是；点“收起内容”以后又提示 644ms
+     ✓ 页面还没传完时：没选过的看不到已经传到的内容，选过的直接看到 350ms
+     ✓ 没有上一页、地址换过锚点时，“回 Wiki 首页”照样去首页 2382ms
+     ✓ 去过别的页面又后退到第一条记录时，“返回”不是点了没反应 720ms
+     ✓ 点过“返回”以后目录链接照常 3111ms
+     ✓ 从别的网站过来的，“返回”回到那个网站，本页换过锚点也一样 311ms
+     ✓ “返回”回到上一页；没有上一页时去 wiki 首页 701ms
+     ✓ 不许网站存数据时照样能看，只是不记 368ms
+     ✓ 没有脚本时先提示，勾上“显示内容”后看得到，键盘用空格 306ms
+ ✓ |node| scripts/wiki/atlas.test.ts (1 test) 45079ms
+   ✓ 首页和各分类页里的图块切到的就是原版图片里那一块 45077ms
+ ✓ |node| scripts/wiki/looks.test.ts (29 tests) 44803ms
+   ✓ 三种外观 (29)
+     ✓ 没有选过时是走进地牢，存着不认识的名字时也是 300ms
+     ✓ 用键盘换：打开时焦点在选中的一项上，方向键立刻换，按 Esc 收起后焦点回到按钮 366ms
+     ✓ 选过以后刷新、换页、换语言、到目录页都是它 628ms
+     ✓ 正文还没传来时就已经换好，不会先画一遍默认的外观 377ms
+     ✓ 别的标签页跟着换，清掉存的数据以后回到默认 469ms
+     ✓ 后退、前进回来的页面是后来选的那种，浏览器原样恢复的也是 565ms
+     ✓ 不许存数据时是默认的外观，换了只管这一页 806ms
+     ✓ 没有脚本时是默认的外观，页首没有按钮和页面列表，两个链接走得到全部页面和语言 464ms
+     ✓ 共用文件晚到时，第一次画面里就有页首 1525ms
+     ✓ wiki-client.js 取不到时语言那一栏里仍是全部语言的链接 11883ms
+     ✓ 分类页的语言列表用键盘按 Tab 走到第一项 378ms
+     ✓ 换了以后正在看的那一段留在原处 358ms
+     ✓ 宽屏时也留在原处：夜读的目录停在旁边，不能拿它当参照 1415ms
+     ✓ 别的标签页里换了外观，这一页也留在原处 418ms
+     ✓ 宽屏时页面列表停在旁边，不用打开 329ms
+     ✓ 总表格子里的标签各占一行，390 像素宽时整张表不用横向滚动 351ms
+     ✓ 条目的数值：名称里链接前面的空格还在，值太长时排到名称下面，不把名称挤成几行 876ms
+     ✓ 夜读的宽屏上目录总是展开，用 Tab 走不到收起它的那一行 368ms
+     ✓ 点编号或截图上的一个部分，说明和图上的部分一起亮起来；点别处取消，页面不滚动 832ms
+     ✓ 不认识 ::details-content 的浏览器里，夜读宽屏的目录点得开 454ms
+     ✓ 不认识 popover 的浏览器里，摊开的几栏不盖住正文，页首不停在顶上 549ms
+     ✓ 读者把字号调大一倍：标题跟着变大，仍是整数倍，窄屏不用横向滚动 502ms
+     ✓ 320 像素宽时三种都不用横向滚动，从右往左的页面也是 580ms
+ ✓ |node| scripts/wiki/levels.test.ts (1 test) 80286ms
+   ✓ 关卡统计和存下的相同 80285ms
+ ✓ |node| scripts/wiki.plugin.test.ts (9 tests) 104672ms
+   ✓ 开发服务器 (4)
+     ✓ 页面按请求生成，带 Vite 的客户端，改了源文件能自己刷新 46350ms
+     ✓ 页面要的样式、脚本、搜索数据、图片和标题字体都取得到 23655ms
+   ✓ 开发服务器不读地址里写的磁盘路径 34255ms
+ ✓ |node| scripts/lib/i18n-match/variants.test.ts (6 tests) 110086ms
+   ✓ pixel-dungeon (1)
+     ✓ 配出来的简体中文过得了出处核对 60529ms
+   ✓ shattered (1)
+     ✓ 配出来的简体中文过得了出处核对 5053ms
+   ✓ remixed (1)
+     ✓ 配出来的简体中文过得了出处核对 4800ms
+   ✓ espd (1)
+     ✓ 配出来的简体中文过得了出处核对 10670ms
+   ✓ sprouted (1)
+     ✓ 配出来的简体中文过得了出处核对 12938ms
+   ✓ yet-another (1)
+     ✓ 配出来的简体中文过得了出处核对 16094ms
+ ✓ |node| scripts/lib/i18n/tables.test.ts (1476 tests) 96363ms
+   ✓ 译文和登记的出处一致，没照抄的写了原因 (1301)
+     ✓ src/content/i18n zh-Hans 895ms
+     ✓ src/content/i18n ja 532ms
+     ✓ src/content/i18n ko 536ms
+     ✓ src/content/i18n ru 567ms
+     ✓ src/content/i18n de 541ms
+     ✓ src/content/i18n fr 480ms
+     ✓ src/content/i18n es 725ms
+     ✓ src/content/i18n pt-BR 346ms
+     ✓ src/content/i18n it 414ms
+     ✓ src/content/i18n nl 367ms
+     ✓ src/content/i18n uk 448ms
+     ✓ src/content/i18n tr 396ms
+     ✓ src/content/i18n el 487ms
+     ✓ src/content/i18n hu 379ms
+     ✓ src/content/i18n id 460ms
+     ✓ src/logic/actors/hero/i18n zh-Hans 559ms
+     ✓ src/logic/actors/hero/i18n el 345ms
+     ✓ src/logic/actors/mobs/i18n zh-Hans 507ms
+     ✓ src/logic/actors/mobs/i18n zh-Hant 359ms
+     ✓ src/logic/actors/mobs/i18n ja 391ms
+     ✓ src/logic/actors/mobs/i18n ru 402ms
+     ✓ src/logic/actors/mobs/i18n el 310ms
+     ✓ src/logic/actors/mobs/npcs/i18n zh-Hans 366ms
+     ✓ src/logic/actors/mobs/npcs/i18n el 315ms
+     ✓ src/logic/items/i18n zh-Hans 301ms
+     ✓ src/logic/items/i18n ja 320ms
+     ✓ src/logic/items/rings/i18n zh-Hans 377ms
+     ✓ src/logic/items/rings/i18n ko 303ms
+     ✓ src/logic/items/rings/i18n ru 305ms
+     ✓ src/logic/items/rings/i18n el 350ms
+     ✓ src/logic/items/scrolls/i18n zh-Hans 324ms
+     ✓ src/logic/items/wands/i18n zh-Hans 414ms
+     ✓ src/logic/items/wands/i18n ja 364ms
+     ✓ src/logic/items/wands/i18n ko 343ms
+     ✓ src/logic/items/wands/i18n ru 330ms
+     ✓ src/logic/items/wands/i18n fr 321ms
+     ✓ src/logic/items/wands/i18n es 322ms
+     ✓ src/logic/items/wands/i18n pt-BR 333ms
+     ✓ src/logic/items/wands/i18n el 353ms
+   ✓ 每种语言在登记的仓库里都读得到译文 1123ms
+ ✓ |node| scripts/wiki/built.test.ts (65 tests) 348678ms
+   ✓ 完好的产物没有问题 9593ms
+   ✓ 省掉结束标签和引号的页面照样查得出 12764ms
+   ✓ 正文再大也不算进外壳 4485ms
+   ✓ 不是原版图片的图可以带，例如界面截图 4076ms
+   ✓ 弄坏一处 (61)
+     ✓ 删一页 3594ms
+     ✓ 留下 Solid 的编号 3305ms
+     ✓ 留下 Solid 的注释 3291ms
+     ✓ 删字体 3369ms
+     ✓ 删页首图标 3319ms
+     ✓ 页首图标里没有要的图形 3346ms
+     ✓ 删大图 3345ms
+     ✓ 删坐标表 3381ms
+     ✓ 图块超出原图 3421ms
+     ✓ 坐标表里原图的位置变了 3317ms
+     ✓ 原图的位置写错 3313ms
+     ✓ 原图不在大图里 3403ms
+     ✓ 样式表里的大图地址错 3477ms
+     ✓ 背景大小错 3391ms
+     ✓ 换算公式改了 3498ms
+     ✓ 放大倍数不是那个数 3933ms
+     ✓ 没有放大倍数的规则 3728ms
+     ✓ 图块没有规则 3569ms
+     ✓ 页面里的图块样式表里没有 3636ms
+     ✓ 多出没用到的图块规则 3557ms
+     ✓ 同一种图块两条规则 3405ms
+     ✓ 别的规则给宽写了 !important 3878ms
+     ✓ 别的规则用简写盖背景 4197ms
+     ✓ 别的规则改了换算用的变量 3800ms
+     ✓ 图块另写了 style 3443ms
+     ✓ 图块写法认不出 3799ms
+     ✓ 带了原版图片 4059ms
+     ✓ 带了转了格式的原版图片 3893ms
+     ✓ 删搜索文件 4491ms
+     ✓ 换成另一种语言的页面 3978ms
+     ✓ 搜索数据是空的 3421ms
+     ✓ 搜索数据只剩几项 3248ms
+     ✓ 一页没有样式表链接 3501ms
+     ✓ 一页没有脚本 3642ms
+     ✓ 删页首脚本 3473ms
+     ✓ 多出内联脚本 3613ms
+     ✓ 那一行调用改了 3808ms
+     ✓ 脚本是空文件 4255ms
+     ✓ 样式表里的 @font-face 没了 4535ms
+     ✓ 大图是 0 字节 4292ms
+     ✓ 图标的链接坏了 4666ms
+     ✓ 图标文件没了 4109ms
+     ✓ 多出旧的 wiki- 文件 4631ms
+     ✓ 脚本引入别的文件 4460ms
+     ✓ 锚点不在 9362ms
+     ✓ 链接的页面不在 7819ms
+     ✓ 从域名根写起的地址 6141ms
+     ✓ 多写了默认值 4550ms
+     ✓ 没有回首页的链接 7026ms
+     ✓ 页面太大 5266ms
+     ✓ 页面外壳太大 9377ms
+     ✓ 字体太大 14397ms
+     ✓ 删共用文件 9149ms
+     ✓ 引用了别的语言的共用文件 9859ms
+     ✓ 共用文件里有死链接 7959ms
+     ✓ 页面列表少一页 6381ms
+     ✓ 缺插入页首的调用 6376ms
+     ✓ 插入页首的调用写了两次 4726ms
+     ✓ 首页缺语言列表 9673ms
+     ✓ 共用文件太大 8728ms
+     ✓ 进了离线清单 7292ms
+ ✓ |node| scripts/seo/check.test.ts (143 tests) 491675ms
+   ✓ 生成器生成的小网站没有问题 8045ms
+   ✓ Search Console 的验证文件不当页面查 2150ms
+   ✓ 弄坏一处 (139)
+     ✓ page-missing:file 2050ms
+     ✓ page-extra:html 2122ms
+     ✓ page-extra:htm 2093ms
+     ✓ page-extra:verification 2109ms
+     ✓ core-indexed:robots 2142ms
+     ✓ core-indexed:not-indexed 2132ms
+     ✓ indexed-languages:unlisted 2156ms
+     ✓ indexed-languages:incomplete 2090ms
+     ✓ no-robots-txt:file 2023ms
+     ✓ title-single:count 2096ms
+     ✓ title-single:empty 2056ms
+     ✓ title-frame:home 2086ms
+     ✓ title-frame:start 2075ms
+     ✓ title-frame:end 2075ms
+     ✓ title-frame:repeated 2093ms
+     ✓ title-width:chinese 2070ms
+     ✓ title-width:other 2092ms
+     ✓ title-unique:same 2073ms
+     ✓ description-single:count 2068ms
+     ✓ description-single:empty 2069ms
+     ✓ description-single:line-break 2007ms
+     ✓ description-single:tag 2011ms
+     ✓ description-width:short 2136ms
+     ✓ description-width:long 2174ms
+     ✓ description-unique:same 2126ms
+     ✓ description-unique:title 2094ms
+     ✓ text-placeholder:braces 2038ms
+     ✓ text-placeholder:underscores 2047ms
+     ✓ text-placeholder:undefined 2067ms
+     ✓ text-placeholder:null 2118ms
+     ✓ text-placeholder:object 2016ms
+     ✓ text-placeholder:escaped 2036ms
+     ✓ text-language:chinese 2096ms
+     ✓ text-language:english 2020ms
+     ✓ text-untranslated:title 2188ms
+     ✓ text-untranslated:description 2067ms
+     ✓ text-spoiler:name 2128ms
+     ✓ canonical:count 2104ms
+     ✓ canonical:value 2094ms
+     ✓ canonical-form:https 2072ms
+     ✓ canonical-form:slash 2076ms
+     ✓ canonical-form:query 2113ms
+     ✓ og-url:value 2063ms
+     ✓ noindex:missing 2093ms
+     ✓ noindex:other-crawler 2077ms
+     ✓ robots-absent:robots 2033ms
+     ✓ robots-absent:other-crawler 2054ms
+     ✓ alternates-complete:list 2029ms
+     ✓ alternates-reciprocal:back 1987ms
+     ✓ alternates-default:count 1986ms
+     ✓ alternates-default:target 1996ms
+     ✓ alternates-target:indexed 2009ms
+     ✓ alternates-target:canonical 1987ms
+     ✓ alternates-code:unknown 2001ms
+     ✓ alternates-code:duplicate 1985ms
+     ✓ alternates-none:listed 2020ms
+     ✓ sitemap-pages:no-file 1935ms
+     ✓ sitemap-pages:extra 2008ms
+     ✓ sitemap-pages:duplicate 1960ms
+     ✓ sitemap-pages:missing 1963ms
+     ✓ sitemap-canonical:differs 1991ms
+     ✓ sitemap-xml:format 2730ms
+     ✓ sitemap-size:urls 4114ms
+     ✓ sitemap-size:bytes 5345ms
+     ✓ breadcrumb-single:count 4119ms
+     ✓ breadcrumb-single:json 3508ms
+     ✓ breadcrumb-single:context 3291ms
+     ✓ breadcrumb-single:type 3007ms
+     ✓ breadcrumb-single:item-type 2856ms
+     ✓ breadcrumb-items:length 3356ms
+     ✓ breadcrumb-items:position 3684ms
+     ✓ breadcrumb-names:root 3442ms
+     ✓ breadcrumb-names:wiki 3008ms
+     ✓ breadcrumb-urls:root 4179ms
+     ✓ breadcrumb-urls:wiki 4493ms
+     ✓ breadcrumb-urls:self 6620ms
+     ✓ breadcrumb-urls:item-url 5722ms
+     ✓ breadcrumb-heading:differs 5708ms
+     ✓ script-balance:count 4383ms
+     ✓ breadcrumb-none:not-indexed 3875ms
+     ✓ breadcrumb-none:not-wiki 4008ms
+     ✓ share-tags:missing 3652ms
+     ✓ share-tags:duplicate 4092ms
+     ✓ share-tags:empty 3625ms
+     ✓ share-same:title 3609ms
+     ✓ share-same:description 3113ms
+     ✓ share-same:site-name 3331ms
+     ✓ share-same:card 3569ms
+     ✓ image-file:url 2994ms
+     ✓ image-file:missing 2990ms
+     ✓ image-file:type 4799ms
+     ✓ image-file:format 3367ms
+     ✓ image-file:size 4703ms
+     ✓ image-size:width 4232ms
+     ✓ image-size:height 3838ms
+     ✓ image-size:bytes 3002ms
+     ✓ image-size:wide 3927ms
+     ✓ image-size:tall 4445ms
+     ✓ language-attributes:lang 4268ms
+     ✓ language-attributes:dir 5233ms
+     ✓ heading-single:count 4350ms
+     ✓ heading-single:empty 3585ms
+     ✓ charset-viewport:charset 4219ms
+     ✓ charset-viewport:charset-late 3520ms
+     ✓ charset-viewport:viewport 3394ms
+     ✓ charset-viewport:viewport-width 3542ms
+     ✓ no-base-refresh:base 3545ms
+     ✓ no-base-refresh:refresh 3894ms
+     ✓ links:missing 4408ms
+     ✓ links:index-html 4499ms
+     ✓ links:anchor 4871ms
+     ✓ resources:link 3559ms
+     ✓ resources:img 3598ms
+     ✓ resources:script 2686ms
+     ✓ resources:use 2502ms
+     ✓ resources:style-url 2443ms
+     ✓ resources:css-url 2275ms
+     ✓ reachable:unreached 2177ms
+     ✓ link-name:empty 2317ms
+     ✓ dev-address:localhost 2359ms
+     ✓ dev-address:ipv4 2562ms
+     ✓ dev-address:ipv6 2632ms
+     ✓ dev-address:any-address 2359ms
+     ✓ nosnippet:contents 2247ms
+     ✓ nosnippet:content 2585ms
+     ✓ nosnippet:section 2402ms
+     ✓ html-validate:structure 2260ms
+     ✓ stale-exception:unused 2207ms
+     ✓ 数据里混进 </script> 2282ms
+     ✓ 共用文件里有开发用的地址 2100ms
+     ✓ 页首画面里的剧透图没有挡住摘录 2191ms
+     ✓ bingbot 的 noindex 2487ms
+     ✓ 大写的 Robots 2363ms
+     ✓ 404 页写了指到首页的规范网址 2476ms
+     ✓ 游戏页有两个 h1 2155ms
+     ✓ 小写的剧透名字 2169ms
+     ✓ og: 标签写成 name= 2137ms
+     ✓ 中文页的图片说明是英文 2177ms
+     ✓ 只剩不收录的页面链到药剂页 3743ms
+   ✓ 各语言都收录时 (2)
+     ✓ 没有问题，分类页文件里没有语言链接，wiki 首页是静态列表 2913ms
+     ✓ 去掉 wiki 首页里的语言链接，另一种语言走不到 1147ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.index.test.ts [ scripts/lib/refs/check-refs.index.test.ts ]
+Error: 在 C:\Users\mao-sta\AppData\Local\Temp\refs-check-refs-index-CJcBwj\pd.ignore\original 下跑 codegraph init --yes --local-only 没有跑成：spawnSync C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\node_modules\.bin\codegraph ENOENT
+ ❯ runCodegraph scripts/lib/refs/check-refs.index.test.ts:143:11
+    141|   });
+    142|   const why =
+    143|     result.error === undefined
+       |           ^
+    144|       ? `退出码 ${result.status}\n${result.stdout}\n${result.stderr}`.tri…
+    145|       : errorText(result.error);
+ ❯ buildIndex scripts/lib/refs/check-refs.index.test.ts:132:3
+ ❯ scripts/lib/refs/check-refs.index.test.ts:89:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| scripts/licenses.plugin.test.ts > 游戏里的许可清单和产物里的许可文件对得上
+AssertionError: 清单里写了、产物里没有的文件: expected [ …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "licenses/fusion-pixel/OFL.txt",
++   "licenses/fusion-pixel/ark-pixel/OFL.txt",
++   "licenses/fusion-pixel/galmuri/LICENSE.txt",
++   "licenses/fusion-pixel/cubic-11/OFL.txt",
++   "licenses/fusion-pixel/boutique-bitmap-7x7/OFL.txt",
++   "licenses/fusion-pixel/boutique-bitmap-9x9/OFL.txt",
++   "licenses/fusion-pixel/misaki/misaki.txt",
++   "licenses/fusion-pixel/miseki-bitmap/LICENSE.txt",
++   "licenses/pixelated-elegance/License.txt",
++   "licenses/arabixel/LICENSE.txt",
++ ]
+
+ ❯ scripts/licenses.plugin.test.ts:48:5
+     46|   expect(
+     47|     [...listed].filter((file) => !published.includes(file)),
+     48|     '清单里写了、产物里没有的文件',
+       |     ^
+     49|   ).toEqual([]);
+     50|   expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  |node| scripts/wiki/load.test.ts > 显示不出来的对象抛错，文字、数和组件照常
+Error: Failed to load url C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\src\wiki\sample.tsx (resolved id: C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\src\wiki\sample.tsx). Does the file exist?
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.4_@types+node@26.6.12/node_modules/vite/dist/node/chunks/node.js:19355:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  |node| scripts/lib/i18n/glossary-column.test.ts > 写表 > 在锁里重新读表，写完放开锁、不留别的文件
+Error: spawnSync C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\node_modules\.bin\oxfmt ENOENT
+ ❯ scripts/lib/i18n/glossary-column.ts:230:5
+    228|     const temporary = `${file}.${process.pid}.json`;
+    229|     writeFileSync(temporary, `${JSON.stringify({ ...data, terms: chang…
+    230|     // Windows 不能直接执行 .bin 里的脚本，用 Node 启动 oxfmt 的命令行入口。
+       |     ^
+    231|     const oxfmt = join(root, 'node_modules/oxfmt/bin/oxfmt');
+    232|     execFileSync(process.execPath, [oxfmt, temporary], { stdio: 'pipe'…
+ ❯ locked scripts/lib/i18n/glossary-column.ts:199:12
+ ❯ updateTable scripts/lib/i18n/glossary-column.ts:226:3
+ ❯ scripts/lib/i18n/glossary-column.test.ts:101:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check-refs.ts 的命令行入口 > 认不出的子命令打印用法，退出码 2
+AssertionError: expected 'fatal: not a git repository (or any o…' to contain '用法：node scripts/check-refs.ts'
+
+- Expected
++ Received
+
+- 用法：node scripts/check-refs.ts
++ fatal: not a git repository (or any of the parent directories): .git
++ Command failed: git --no-optional-locks -C C:\Users\mao-sta\AppData\Local\Temp\refs-check-refs-TSmdpN rev-parse --show-toplevel
++ fatal: not a git repository (or any of the parent directories): .git
++
++
+
+ ❯ scripts/lib/refs/check-refs.test.ts:78:27
+     77|   it('只写行号段的 Java 引用不需要索引：没有 .codegraph 也不报错，行号照常核对', () => {
+     78|     writeJavaRefs();
+     79|     const result = run();
+       |      ^
+     80|     expect(result.status).toBe(0);
+     81|     expect(result.stdout).toContain('0 个错误');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check-refs.ts 的命令行入口 > 不带参数是全量核对，不是用法错误：读不到 upstream.lock.json 时退出码 2 并说明原因
+AssertionError: expected 'fatal: not a git repository (or any o…' to contain '读不了 upstream.lock.json'
+
+- Expected
++ Received
+
+- 读不了 upstream.lock.json
++ fatal: not a git repository (or any of the parent directories): .git
++ Command failed: git --no-optional-locks -C C:\Users\mao-sta\AppData\Local\Temp\refs-check-refs-VY4RLU rev-parse --show-toplevel
++ fatal: not a git repository (or any of the parent directories): .git
++
++
+
+ ❯ scripts/lib/refs/check-refs.test.ts:85:27
+     83|
+     84|     // 行号段仍然按文件内容核对：x.java 只有 3 行。
+     85|     write('docs/n.md', '# n\n见 [x](../x.java#L1-L9)。\n');
+       |                           ^
+     86|     const outOfRange = run();
+     87|     expect(outOfRange.status).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > Java 引用要不要索引 > 只写行号段的 Java 引用不需要索引：没有 .codegraph 也不报错，行号照常核对
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:102:27
+    100|   it('pd.ignore/ 下的 Java 钉在真实 git 仓库的提交上：只写行号段不报错，带符号项时报没有索引', () => {
+    101|     write('pd.ignore/r/X.java', 'class X {\n  void f() {}\n}\n');
+    102|     git('pd.ignore/r', ['init', '-q']);
+       |                           ^
+    103|     git('pd.ignore/r', ['add', 'X.java']);
+    104|     git('pd.ignore/r', ['commit', '-q', '-m', 'x']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > Java 引用要不要索引 > 片段里有符号项时仍然要索引：pd.ignore/ 之外的 .java 没有索引，照样报错
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:117:27
+    115|     const symbol = run();
+    116|     expect(symbol.status).toBe(1);
+    117|     expect(symbol.stdout).toContain('没有 .codegraph 索引');
+       |                           ^
+    118|   }, 60_000);
+    119| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > docs/ 下的文档缺一级标题时报错
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:164:27
+    163|     expect(valid.stdout).toContain('0 个错误');
+    164|
+    165|     write('docs/m.md', ['```md', '# 只有围栏里', '```', ''].join('\n'));
+       |                          ^
+    166|     const missing = run();
+    167|     expect(missing.status).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > docs/ 下的文档有多个一级标题时，报在每一条多出来的标题所在行
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:172:27
+    171|   it('docs/ 下多出一份没列入索引的文档时报错', () => {
+    172|     writeIndexedDocs();
+    173|     write('docs/extra.md', '# extra\n');
+       |   ^
+    174|     const result = run();
+    175|     expect(result.status).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 围栏代码和 HTML 注释里的 # 不算标题
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:185:26
+    185|         '\n',
+    186|       ),
+    187|     );
+       |   ^
+    188|     const result = run();
+    189|     expect(result.status).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > docs/ 下多出一份没列入索引的文档时报错
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:198:27
+    197|     writeBase();
+    198|     write(
+    199|       'docs/README.md',
+       |                ^
+    200|       ['# 文档', '', '| 文件 | 一句话 |', '|---|---|', '| [没有](missing.md) | …
+    201|         '\n',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 索引表的行指向 docs/ 之外的文件时报错
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:212:27
+    211|   it('合法仓库通过：索引表完整且 docs/ 下每份文档恰好一个一级标题（./、URL 编码、锚点都认）', () => {
+    212|     writeBase();
+    213|     write('docs/a.md', '# a\n');
+       |          ^
+    214|     write('docs/sub/b c.md', '# b\n');
+    215|     write(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 索引表列了不存在的 docs/ 文档时只报目标不存在，不重复报索引问题
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:228:27
+    226|     );
+    227|     const result = run();
+    228|     expect(result.status).toBe(0);
+       |                           ^
+    229|     expect(result.stdout).toContain('0 个错误');
+    230|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 合法仓库通过：索引表完整且 docs/ 下每份文档恰好一个一级标题（./、URL 编码、锚点都认）
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:251:27
+    250|   it('只报给定文件里的问题，每一行都和全量核对里的相同；没给的文件和索引表不报', () => {
+    251|     const all = run();
+    252|     const some = run('check', 'docs/a.md', 'src/x.ts');
+       |    ^
+    253|     expect(some.status).toBe(1);
+    254|     const lines = some.stdout.split('\n').filter((line) => line.includ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 仓库根目录的文档没有一级标题时不报错
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:259:27
+    257|       'src/x.ts:1:4  目标不存在：docs/gone.md  ← // [没有](/docs/gone.md)',
+    258|     ]);
+    259|     for (const line of lines) expect(all.stdout).toContain(line);
+       |                           ^
+    260|     expect(all.stdout).toContain('索引表缺少：docs/a.md');
+    261|     expect(some.stdout).toContain(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 只报给定文件里的问题，每一行都和全量核对里的相同；没给的文件和索引表不报
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:276:25
+    274|     expect(result.status).toBe(1);
+    275|     expect(result.stdout).toContain('索引表缺少：docs/a.md');
+    276|     expect(result.stdout).toContain('索引表缺少：docs/b.md');
+       |                         ^
+    277|     expect(result.stdout).not.toContain('目标不存在');
+    278|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 给定的文件没有问题时退出码 0，别的文件有错也不影响；同一个文件写两次只核对一次
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:291:27
+    289|
+    290|   it('不给文件、给了 --strict 或不支持的选项：用法不对，退出码 2', () => {
+    291|     expect(run('check').stderr).toContain('用法：');
+       |                           ^
+    292|     for (const args of [[], ['docs/a.md', '--strict'], ['docs/a.md', '…
+    293|       expect(run('check', ...args).status).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 给的是 docs/README.md 时，索引表按仓库里的全部文档核对
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:297:27
+    293|       expect(run('check', ...args).status).toBe(2);
+    294|   }, 60_000);
+    295| });
+       |    ^
+    296|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 文件不存在或不在检查范围里：每个都说明，什么都不核对，退出码 1
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ scripts/lib/refs/check-refs.test.ts:306:27
+    293|       expect(run('check', ...args).status).toBe(2);
+    294|   }, 60_000);
+    295| });
+       |    ^
+    296|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/23]⎯
+
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 不给文件、给了 --strict 或不支持的选项：用法不对，退出码 2
+AssertionError: expected 'fatal: not a git repository (or any o…' to contain '用法：'
+
+- Expected
++ Received
+
+- 用法：
++ fatal: not a git repository (or any of the parent directories): .git
++ Command failed: git --no-optional-locks -C C:\Users\mao-sta\AppData\Local\Temp\refs-check-refs-oNyHuj rev-parse --show-toplevel
++ fatal: not a git repository (or any of the parent directories): .git
++
++
+
+ ❯ scripts/lib/refs/check-refs.test.ts:314:33
+    293|       expect(run('check', ...args).status).toBe(2);
+    294|   }, 60_000);
+    295| });
+       |    ^
+    296|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/23]⎯
+
+ FAIL  |node| scripts/lib/refs/lock.test.ts > git 调用的参数 > 读钉住提交、看仓库状态的调用都带 --no-optional-locks，位置在 -C 前面：只读的调用不去写仓库的 index.lock
+Error: spawnSync sh ENOENT
+ ❯ scripts/lib/refs/lock.test.ts:232:21
+    230|     // 让 git 自己记录每次启动时收到的参数，不依赖 shell 或 PATH 里的假 git。
+    231|     const log = join(repo.dir, '.git', 'trace.jsonl');
+    232|     vi.stubEnv('GIT_TRACE2_EVENT', log);
+       |                     ^
+    233|     try {
+    234|       repoRootOf(repo.dir);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/23]⎯
+
+ FAIL  |node| scripts/lib/refs/paths.test.ts > resolveExistingPath > 弯引号文件名与直引号引用互相能找到
+Error: ENOENT: no such file or directory, open 'C:\Users\mao-sta\AppData\Local\Temp\refs-paths-j46W9M\docs\"直引号"文件.md'
+ ❯ write scripts/lib/refs/paths.test.ts:63:5
+     61|     const abs = join(root, rel);
+     62|     mkdirSync(dirname(abs), { recursive: true });
+     63|     writeFileSync(abs, '');
+       |     ^
+     64|   }
+     65|
+ ❯ scripts/lib/refs/paths.test.ts:77:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/23]⎯
+
+
+ Test Files  7 failed | 91 passed | 1 skipped (99)
+      Tests  22 failed | 3114 passed | 39 skipped (3175)
+   Start at  01:49:10
+   Duration  493.87s (tests 96%, import 3%, transform 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.

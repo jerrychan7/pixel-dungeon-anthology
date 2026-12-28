@@ -1,0 +1,15 @@
+[!] no definition of "allKnown" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "allKnown" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:276 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.rings::Ring::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:207 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.scrolls::Scroll::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:174 (0):
+
+  (no callers)

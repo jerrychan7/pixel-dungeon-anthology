@@ -1,0 +1,12 @@
+
+Callers of "ColdParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::MagicMissile::ColdParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:385 (1):
+
+method      coldLight [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:159
+
+
+method com.github.epd.sprout.effects::MagicMissile::ColdParticle::ColdParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:400 (0):
+
+  (no callers)

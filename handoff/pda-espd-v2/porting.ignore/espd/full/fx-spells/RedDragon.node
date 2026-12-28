@@ -1,0 +1,29 @@
+**RedDragon** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:25
+
+**Members (18):**
+
+- TIME_TO_ZAP (constant):38 — `float TIME_TO_ZAP`
+- dr (method):47 — `int ()`
+- regen (field):52 — `int regen`
+- regenChance (field):53 — `float regenChance`
+- adjustStats (method):56 — `void (int level)`
+- attackSkill (method):64 — `int (Char target)`
+- damageRoll (method):69 — `int ()`
+- flee (method):74 — `void ()`
+- act (method):80 — `boolean ()`
+- canAttack (method):98 — `boolean (Char enemy)`
+- doAttack (method):107 — `boolean (Char enemy)`
+- zap (method):129 — `void ()`
+- onZapComplete (method):153 — `void ()`
+- call (method):158 — `void ()`
+- interact (method):164 — `boolean ()`
+- description (method):198 — `String ()`
+- RESISTANCES (constant):203 — `HashSet<Class<?>> RESISTANCES`
+- resistances (method):209 — `HashSet<Class<?>> ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82)
+**Called by ←** com.github.epd.sprout.items.misc (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:13), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/Level.java:29), com.github.epd.sprout.sprites (app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:7), com.github.epd.sprout.items (app/src/main/java/com/github/epd/sprout/items/Egg.java:11), act (app/src/main/java/com/github/epd/sprout/levels/Level.java:594), execute (app/src/main/java/com/github/epd/sprout/items/Egg.java:171), petCall (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:140)

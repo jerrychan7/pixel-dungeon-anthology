@@ -1,0 +1,5 @@
+
+Callers of "canAttack" (0):
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:113
+[i] No callers found for "canAttack"

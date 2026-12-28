@@ -1,0 +1,104 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java** — 102 lines, 8 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicalInfusion.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java, +1 more
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Invisibility;
+7	import com.github.epd.sprout.actors.buffs.Weakness;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.effects.Flare;
+10	import com.github.epd.sprout.effects.particles.ShadowParticle;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.bags.Bag;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.utils.GLog;
+15	import com.watabou.noosa.audio.Sample;
+16	
+17	public class ScrollOfRemoveCurse extends Scroll {
+18	
+19		private static final String TXT_PROCCED = Messages.get(ScrollOfRemoveCurse.class, "cleansed");
+20		private static final String TXT_NOT_PROCCED = Messages.get(ScrollOfRemoveCurse.class, "not_cleansed");
+21	
+22		{
+23			initials = 8;
+24			name = Messages.get(this, "name");
+25			consumedValue = 15;
+26		}
+27	
+28		@Override
+29		protected void doRead() {
+30	
+31			new Flare(6, 32).show(curUser.sprite, 2f);
+32			Sample.INSTANCE.play(Assets.SND_READ);
+33			Invisibility.dispel();
+34	
+35			boolean procced = uncurse(curUser,
+36					curUser.belongings.backpack.items.toArray(new Item[0]));
+37			procced = uncurse(curUser, curUser.belongings.weapon,
+38					curUser.belongings.armor, curUser.belongings.misc1,
+39					curUser.belongings.misc2, curUser.belongings.misc3,
+40					curUser.belongings.misc4)
+41					|| procced;
+42	
+43			Buff.detach(curUser, Weakness.class);
+44	
+45			if (procced) {
+46				GLog.p(TXT_PROCCED);
+47			} else {
+48				GLog.i(TXT_NOT_PROCCED);
+49			}
+50	
+51			setKnown();
+52	
+53			curUser.spendAndNext(TIME_TO_READ);
+54		}
+55	
+56		@Override
+57		public String desc() {
+58			return Messages.get(this, "desc");
+59		}
+60	
+61		public static boolean uncurse(Hero hero, Item... items) {
+62	
+63			boolean procced = false;
+64			for (int i = 0; i < items.length; i++) {
+65				Item item = items[i];
+66				if (item != null && item.cursed) {
+67					item.uncurse();
+68					if (item.level < 0) {
+69						item.upgrade((-item.level) * 2);
+70					} //upgrade to reverse of negatives
+71					if (!item.cursed) {
+72						procced = true;
+73					}
+74				}
+75				if (item instanceof Bag) {
+76					for (Item bagItem : ((Bag) item).items) {
+77						if (bagItem != null && bagItem.cursed) {
+78							bagItem.uncurse();
+79							if (bagItem.level < 0) {
+80								bagItem.upgrade((-bagItem.level) * 2);
+81							}
+82							if (!bagItem.cursed) {
+83								procced = true;
+84							}
+85						}
+86					}
+87				}
+88			}
+89	
+90			if (procced) {
+91				hero.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+92			}
+93	
+94			return procced;
+95		}
+96	
+97		@Override
+98		public int price() {
+99			return isKnown() ? 30 * quantity : super.price();
+100		}
+101	}
+102	

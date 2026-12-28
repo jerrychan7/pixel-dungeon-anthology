@@ -1,0 +1,119 @@
+**newLevel** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:582
+**Signature:** `Level ()`
+
+```java
+582		public static Level newLevel() {
+583	
+584			Dungeon.level = null;
+585			Actor.clear();
+586	
+587			depth++;
+588			if (depth > Statistics.realdeepestFloor) {
+589				Statistics.realdeepestFloor = depth;
+590			}
+591	
+592			if (depth > Statistics.deepestFloor && depth < 27) {
+593				Statistics.deepestFloor = depth;
+594			}
+595	
+596			Level level;
+597			switch (depth) {
+598				case 1:
+599					level = new SewerLevel();
+600					break;
+601				case 2:
+602					level = new SewerLevel();
+603					Statistics.prevfloormoves = 500;
+604					Buff.prolong(Dungeon.hero, Dewcharge.class, Dewcharge.DURATION + 50);
+605					break;
+606				case 3:
+607				case 4:
+608					level = new SewerLevel();
+609					break;
+610				case 5:
+611					level = new SewerBossLevel();
+612					break;
+613				case 6:
+614	
+615				case 7:
+616				case 8:
+617				case 9:
+618					level = new PrisonLevel();
+619					break;
+620				case 10:
+621					level = new PrisonBossLevel();
+622					break;
+623				case 11:
+624				case 12:
+625				case 13:
+626				case 14:
+627					level = new CavesLevel();
+628					break;
+629				case 15:
+630					level = new CavesBossLevel();
+631					break;
+632				case 16:
+633				case 17:
+634				case 18:
+635				case 19:
+636					level = new CityLevel();
+637					break;
+638				case 20:
+639					level = new CityBossLevel();
+640					break;
+641				case 21:
+642					level = new LastShopLevel();
+643					break;
+644				case 22:
+645				case 23:
+646				case 24:
+647					level = new HallsLevel();
+648					break;
+649				case 25:
+650					level = new HallsBossLevel();
+651					break;
+652				case 26:
+653					Dungeon.dewWater = true;
+654					level = new LastLevel();
+655					break;
+656				case 41:
+657					level = new ThiefCatchLevel();
+658					break;
+659				case 56:
+660				case 57:
+661				case 58:
+662				case 59:
+663				case 60:
+664				case 61:
+665				case 62:
+666				case 63:
+667				case 64:
+668				case 65:
+669					level = new MineLevel();
+670					break;
+671				case 66:
+672					level = new MinesBossLevel();
+673					break;
+674				default:
+675					level = new DeadEndLevel();
+676					if (depth < 27) {
+677						Statistics.deepestFloor--;
+678					}
+679			}
+680	
+681	
+682			level.create();
+683	
+684			if (depth < 25 && depth != 21 && !Dungeon.bossLevel(depth)) {
+685				Buff.prolong(Dungeon.hero, Dewcharge.class, Dewcharge.DURATION + (Math.max(Statistics.prevfloormoves, 1)));
+686			}
+687			GLog.p(Messages.get(Dungeon.class, "dewcharge"));
+688	
+689			return level;
+690		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** clear (app/src/main/java/com/github/epd/sprout/actors/Actor.java:90), bossLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:714), p (app/src/main/java/com/github/epd/sprout/utils/GLog.java:30), get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82), create (app/src/main/java/com/github/epd/sprout/levels/Level.java:187), prolong (app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:91), SewerLevel (app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:27), PrisonLevel (app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:21), PrisonBossLevel (app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:22), ThiefCatchLevel (app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:23), CavesBossLevel (app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:28), HallsLevel (app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:24), +14 more
+**Called by ←** portal (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:503), fall (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:372), newJournalLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:571), descend (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:353, 355), resurrect (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:444)

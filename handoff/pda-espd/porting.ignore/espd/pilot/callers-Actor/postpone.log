@@ -1,0 +1,16 @@
+
+Callers of "postpone" (4):
+
+method com.github.epd.sprout.actors::Actor::postpone (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:34
+method      hit
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Combo.java:36, 41
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:285
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:86
+
+method      prolong
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:94
+

@@ -1,0 +1,40 @@
+**app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java** — 38 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.Random;
+9	
+10	public class WoolParticle extends PixelParticle.Shrinking {
+11	
+12		public static final Emitter.Factory FACTORY = new Factory() {
+13			@Override
+14			public void emit(Emitter emitter, int index, float x, float y) {
+15				((WoolParticle) emitter.recycle(WoolParticle.class)).reset(x, y);
+16			}
+17		};
+18	
+19		public WoolParticle() {
+20			super();
+21	
+22			color(ColorMath.random(0x999999, 0xEEEEE0));
+23	
+24			acc.set(0, -40);
+25		}
+26	
+27		public void reset(float x, float y) {
+28			revive();
+29	
+30			this.x = x;
+31			this.y = y;
+32	
+33			left = lifespan = Random.Float(0.6f, 1f);
+34			size = 5;
+35	
+36			speed.set(Random.Float(-10, +10), Random.Float(-10, +10));
+37		}
+38	}

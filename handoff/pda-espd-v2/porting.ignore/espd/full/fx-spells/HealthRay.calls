@@ -1,0 +1,12 @@
+
+Callers of "HealthRay" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::Beam::HealthRay (java) — app/src/main/java/com/github/epd/sprout/effects/Beam.java:52 (1):
+
+method      fx [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:153
+
+
+method com.github.epd.sprout.effects::Beam::HealthRay::HealthRay (java) — app/src/main/java/com/github/epd/sprout/effects/Beam.java:53 (0):
+
+  (no callers)

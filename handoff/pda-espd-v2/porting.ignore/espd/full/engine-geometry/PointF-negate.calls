@@ -1,0 +1,43 @@
+{
+  "symbol": "negate",
+  "targets": [
+    {
+      "name": "negate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 86,
+      "id": "method:70a7f24d1e4c89cc6cc9e80fd4ba5540",
+      "qualifiedName": "com.watabou.utils::PointF::negate",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "negate",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 86,
+        "id": "method:70a7f24d1e4c89cc6cc9e80fd4ba5540",
+        "qualifiedName": "com.watabou.utils::PointF::negate",
+        "language": "java"
+      },
+      "roots": [
+        "method:70a7f24d1e4c89cc6cc9e80fd4ba5540"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

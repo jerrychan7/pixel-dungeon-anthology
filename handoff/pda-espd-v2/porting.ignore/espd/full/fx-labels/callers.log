@@ -1,0 +1,191 @@
+
+Callers of "BadgeBanner.show" (0):
+
+method com.github.epd.sprout.effects::BadgeBanner::show (java) — app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:253
+[i] No callers found for "BadgeBanner.show"
+
+Callers of "BadgeBanner.highlight" (1):
+
+method com.github.epd.sprout.effects::BadgeBanner::highlight (java) — app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:101
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:79
+
+
+Callers of "BadgeBanner.image" (0):
+
+method com.github.epd.sprout.effects::BadgeBanner::image (java) — app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:260
+[i] No callers found for "BadgeBanner.image"
+
+Callers of "BannerSprites.get" (5):
+
+method com.github.epd.sprout.effects::BannerSprites::get (java) — app/src/main/java/com/github/epd/sprout/effects/BannerSprites.java:13
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:52
+
+method      levelCleared
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:728
+
+method      gameOver
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:707
+
+method      bossSlain
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:717
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:83
+
+
+Callers of "CheckedCell" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::CheckedCell (java) — app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java:9 (2):
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:42
+
+method      search [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1892
+
+
+method com.github.epd.sprout.effects::CheckedCell::CheckedCell (java) — app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java:13 (0):
+
+  (no callers)
+
+Callers of "Effects.get" (6):
+
+method com.github.epd.sprout.effects::Effects::get (java) — app/src/main/java/com/github/epd/sprout/effects/Effects.java:20
+method      Wound
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:18
+
+method      Ripple
+  app/src/main/java/com/github/epd/sprout/effects/Ripple.java:16
+
+method      Arc
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:118, 124
+
+method      Beam
+  app/src/main/java/com/github/epd/sprout/effects/Beam.java:23
+
+method      BlastWave
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:133
+
+method      Surprise
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:19
+
+
+Callers of "EmoIcon" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::EmoIcon (java) — app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java:11 (4):
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:8
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:18
+
+field       emo [references]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:66
+
+method      add [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:621
+
+
+method com.github.epd.sprout.effects::EmoIcon::EmoIcon (java) — app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java:20 (0):
+
+  (no callers)
+
+Callers of "FloatingText.show" (1):
+
+method com.github.epd.sprout.effects::FloatingText::show (java) — app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:85
+method      showStatus
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:112, 114
+
+
+Callers of "Identification" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::Identification (java) — app/src/main/java/com/github/epd/sprout/effects/Identification.java:13 (5):
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfIdentify.java:4
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:13
+
+method      onItemSelected [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfIdentify.java:25
+
+method      affectItem [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:66
+
+method      affectHero [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:29
+
+
+method com.github.epd.sprout.effects::Identification::Identification (java) — app/src/main/java/com/github/epd/sprout/effects/Identification.java:18 (0):
+
+  (no callers)
+
+Callers of "SpellSprite.show" (11):
+
+method com.github.epd.sprout.effects::SpellSprite::show (java) — app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:102
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:69
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:101, 156
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:115
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:34, 79
+
+method      uncommonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:213
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:56
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:32
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:106
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:99, 124
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:97
+
+method      choose
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:120
+
+
+Callers of "Surprise.hit" (3):
+
+method com.github.epd.sprout.effects::Surprise::hit (java) — app/src/main/java/com/github/epd/sprout/effects/Surprise.java:45
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:478
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:46
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:59
+
+
+Callers of "Wound.hit" (4):
+
+method com.github.epd.sprout.effects::Wound::hit (java) — app/src/main/java/com/github/epd/sprout/effects/Wound.java:46
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java:21, 23
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:471, 476
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:47
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:60
+

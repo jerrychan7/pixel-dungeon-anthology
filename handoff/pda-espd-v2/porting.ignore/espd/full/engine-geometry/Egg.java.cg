@@ -1,0 +1,339 @@
+**app/src/main/java/com/github/epd/sprout/items/Egg.java** — 337 lines, 46 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.pets.BlueDragon;
+8	import com.github.epd.sprout.actors.mobs.pets.Fairy;
+9	import com.github.epd.sprout.actors.mobs.pets.GreenDragon;
+10	import com.github.epd.sprout.actors.mobs.pets.PET;
+11	import com.github.epd.sprout.actors.mobs.pets.RedDragon;
+12	import com.github.epd.sprout.actors.mobs.pets.Scorpion;
+13	import com.github.epd.sprout.actors.mobs.pets.Spider;
+14	import com.github.epd.sprout.actors.mobs.pets.Velocirooster;
+15	import com.github.epd.sprout.actors.mobs.pets.VioletDragon;
+16	import com.github.epd.sprout.effects.Pushing;
+17	import com.github.epd.sprout.effects.particles.SparkParticle;
+18	import com.github.epd.sprout.levels.Level;
+19	import com.github.epd.sprout.levels.traps.LightningTrap;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.scenes.GameScene;
+22	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+23	import com.github.epd.sprout.utils.GLog;
+24	import com.watabou.noosa.tweeners.AlphaTweener;
+25	import com.watabou.utils.Bundle;
+26	import com.watabou.utils.PathFinder;
+27	import com.watabou.utils.Random;
+28	
+29	import java.util.ArrayList;
+30	
+31	public class Egg extends Item {
+32	
+33		private static final String TXT_PREVENTING = Messages.get(Egg.class, "prevent");
+34		private static final String TXT_NOTREADY = Messages.get(Egg.class, "notready");
+35		private static final String TXT_YOLK = Messages.get(Egg.class, "yolk");
+36		private static final String TXT_HATCH = Messages.get(Egg.class, "hatch");
+37		private static final String TXT_SCRATCH = Messages.get(Egg.class, "scratch");
+38		private static final String TXT_SLITHERS = Messages.get(Egg.class, "s");
+39		private static final String TXT_KICKS = Messages.get(Egg.class, "kick");
+40		private static final String TXT_SLOSH = Messages.get(Egg.class, "slosh");
+41		private static final String TXT_ZAP = Messages.get(Egg.class, "zap");
+42	
+43		public static final float TIME_TO_USE = 1;
+44	
+45		public static final String AC_BREAK = Messages.get(Egg.class, "ac_break");
+46		public static final String AC_SHAKE = Messages.get(Egg.class, "ac_shake");
+47	
+48		{
+49			name = Messages.get(this, "name");
+50			image = ItemSpriteSheet.EGG;
+51			stackable = false;
+52		}
+53	
+54		public int startMoves = 0;
+55		public int moves = 0;
+56		public int burns = 0;
+57		public int freezes = 0;
+58		public int poisons = 0;
+59		public int lits = 0;
+60		public int summons = 0;
+61	
+62		private static final String STARTMOVES = "startMoves";
+63		private static final String MOVES = "moves";
+64		private static final String BURNS = "burns";
+65		private static final String FREEZES = "freezes";
+66		private static final String POISONS = "poisons";
+67		private static final String LITS = "lits";
+68		private static final String SUMMONS = "summons";
+69	
+70	
+71		@Override
+72		public void storeInBundle(Bundle bundle) {
+73			super.storeInBundle(bundle);
+74			bundle.put(STARTMOVES, startMoves);
+75			bundle.put(MOVES, moves);
+76			bundle.put(BURNS, burns);
+77			bundle.put(FREEZES, freezes);
+78			bundle.put(POISONS, poisons);
+79			bundle.put(LITS, lits);
+80			bundle.put(SUMMONS, summons);
+81	
+82		}
+83	
+84		@Override
+85		public void restoreFromBundle(Bundle bundle) {
+86			super.restoreFromBundle(bundle);
+87			startMoves = bundle.getInt(STARTMOVES);
+88			moves = bundle.getInt(MOVES);
+89			burns = bundle.getInt(BURNS);
+90			freezes = bundle.getInt(FREEZES);
+91			poisons = bundle.getInt(POISONS);
+92			lits = bundle.getInt(LITS);
+93			summons = bundle.getInt(SUMMONS);
+94	
+95		}
+96	
+97		public int checkMoves() {
+98			return moves;
+99		}
+100	
+101		public int checkBurns() {
+102			return burns;
+103		}
+104	
+105		public int checkFreezes() {
+106			return freezes;
+107		}
+108	
+109		public int checkPoisons() {
+110			return poisons;
+111		}
+112	
+113		public int checkLits() {
+114			return lits;
+115		}
+116	
+117		public int checkSummons() {
+118			return summons;
+119		}
+120	
+121		@Override
+122		public boolean doPickUp(Hero hero) {
+123	
+124			GLog.i(Messages.get(Egg.class, "pick1"));
+125	
+126			Egg egg = hero.belongings.getItem(Egg.class);
+127			if (egg != null) {
+128				GLog.w(Messages.get(Egg.class, "pick2"));
+129			}
+130	
+131			return super.doPickUp(hero);
+132		}
+133	
+134		@Override
+135		public ArrayList<String> actions(Hero hero) {
+136			ArrayList<String> actions = super.actions(hero);
+137			actions.add(AC_BREAK);
+138			actions.add(AC_SHAKE);
+139	
+140			return actions;
+141		}
+142	
+143		@Override
+144		public void execute(Hero hero, String action) {
+145	
+146			if (action == AC_BREAK) {
+147	
+148				boolean hatch = false;
+149	
+150				if (checkSummons() >= 5) {
+151					Fairy pet = new Fairy();
+152					eggHatch(pet);
+153					hatch = true;
+154					//spawn fairy
+155				} else if (checkFreezes() >= 5) {
+156					BlueDragon pet = new BlueDragon();
+157					eggHatch(pet);
+158					hatch = true;
+159					//spawn ice dragon
+160				} else if (checkPoisons() >= 5) {
+161					VioletDragon pet = new VioletDragon();
+162					eggHatch(pet);
+163					hatch = true;
+164					//spawn green dragon
+165				} else if (checkLits() >= 5) {
+166					GreenDragon pet = new GreenDragon();
+167					eggHatch(pet);
+168					hatch = true;
+169					//spawn lit dragon
+170				} else if (checkBurns() >= 30) {
+171					RedDragon pet = new RedDragon();
+172					eggHatch(pet);
+173					hatch = true;
+174					//spawn red dragon
+175				} else if (checkBurns() >= 1) {
+176					Velocirooster pet = new Velocirooster();
+177					eggHatch(pet);
+178					hatch = true;
+179					//spawn velocirooster
+180				} else if (checkMoves() >= 10000) {
+181					Scorpion pet = new Scorpion();
+182					eggHatch(pet);
+183					hatch = true;
+184					//spawn spider
+185				} else if (checkMoves() >= 2000) {
+186					Spider pet = new Spider();
+187					eggHatch(pet);
+188					hatch = true;
+189					//spawn bat
+190				}
+191	
+192				if (!hatch) {
+193					detach(Dungeon.hero.belongings.backpack);
+194					GLog.n(TXT_YOLK);
+195				}
+196	
+197				hero.next();
+198	
+199			} else if (action == AC_SHAKE) {
+200	
+201				boolean alive = false;
+202	
+203				if (checkSummons() >= 5) {
+204					GLog.w(TXT_ZAP);
+205					Dungeon.hero.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+206					Dungeon.hero.sprite.flash();
+207					Dungeon.hero.damage(1, LightningTrap.LIGHTNING);
+208					alive = true;
+209					//spawn fairy
+210				} else if (checkFreezes() >= 5) {
+211					GLog.w(TXT_KICKS);
+212					alive = true;
+213					//spawn ice dragon
+214				} else if (checkPoisons() >= 5) {
+215					GLog.w(TXT_KICKS);
+216					alive = true;
+217					//spawn green dragon
+218				} else if (checkLits() >= 5) {
+219					GLog.w(TXT_KICKS);
+220					alive = true;
+221					//spawn lit dragon
+222				} else if (checkBurns() >= 30) {
+223					GLog.w(TXT_KICKS);
+224					alive = true;
+225					//spawn dragon
+226				} else if (checkBurns() >= 1) {
+227					GLog.w(TXT_SCRATCH);
+228					alive = true;
+229					//spawn velocirooster
+230				} else if (checkMoves() >= 10000) {
+231					GLog.w(TXT_SLITHERS);
+232					alive = true;
+233					//spawn spider
+234				} else if (checkMoves() >= 2000) {
+235					GLog.w(TXT_SLITHERS);
+236					alive = true;
+237					//spawn scorpion
+238				}
+239	
+240				if (!alive) {
+241					GLog.i(TXT_SLOSH);
+242				}
+243	
+244			} else {
+245	
+246				super.execute(hero, action);
+247	
+248			}
+249	
+250	
+251		}
+252	
+253		public int getSpawnPos() {
+254			int newPos = -1;
+255			int pos = Dungeon.hero.pos;
+256			ArrayList<Integer> candidates = new ArrayList<Integer>();
+257			boolean[] passable = Level.passable;
+258	
+259			for (int n : PathFinder.NEIGHBOURS8) {
+260				int c = pos + n;
+261				if (passable[c] && Actor.findChar(c) == null) {
+262					candidates.add(c);
+263				}
+264			}
+265	
+266			newPos = candidates.size() > 0 ? Random.element(candidates) : -1;
+267	
+268			return newPos;
+269		}
+270	
+271	
+272		public void eggHatch(PET pet) {
+273	
+274			int spawnPos = getSpawnPos();
+275			if (spawnPos != -1 && !Dungeon.hero.haspet) {
+276	
+277				pet.spawn(1);
+278				pet.HP = pet.HT;
+279				pet.pos = spawnPos;
+280				pet.state = pet.HUNTING;
+281	
+282				GameScene.add(pet);
+283				Actor.addDelayed(new Pushing(pet, Dungeon.hero.pos, spawnPos), -1f);
+284	
+285				pet.sprite.alpha(0);
+286				pet.sprite.parent.add(new AlphaTweener(pet.sprite, 1, 0.15f));
+287	
+288				detach(Dungeon.hero.belongings.backpack);
+289				GLog.p(TXT_HATCH);
+290				Dungeon.hero.haspet = true;
+291	
+292				assignPet(pet);
+293	
+294			} else {
+295	
+296				Dungeon.hero.spend(Egg.TIME_TO_USE);
+297				GLog.w(TXT_NOTREADY);
+298	
+299			}
+300		}
+301	
+302	
+303		private void assignPet(PET pet) {
+304	
+305			Dungeon.hero.petType = pet.type;
+306			Dungeon.hero.petLevel = pet.level;
+307			Dungeon.hero.petKills = pet.kills;
+308			Dungeon.hero.petHP = pet.HP;
+309			Dungeon.hero.petExperience = pet.experience;
+310			Dungeon.hero.petCooldown = pet.cooldown;
+311		}
+312	
+313		@Override
+314		public int price() {
+315			return 500 * quantity;
+316		}
+317	
+318	
+319		@Override
+320		public boolean isUpgradable() {
+321			return false;
+322		}
+323	
+324		@Override
+325		public boolean isIdentified() {
+326			return true;
+327		}
+328	
+329	
+330		@Override
+331		public String info() {
+332			return Messages.get(Egg.class, "desc") +
+333					Messages.get(Egg.class, "desc_stats", checkSummons(), checkFreezes(), checkPoisons(), checkLits(), checkBurns(), checkMoves());
+334		}
+335	
+336	}
+337	

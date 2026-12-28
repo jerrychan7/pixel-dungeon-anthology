@@ -1,0 +1,101 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/webmcp/windows.ui.test.tsx
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ❯ |ui| src/ui/webmcp/windows.ui.test.tsx (15 tests | 5 failed) 922ms
+   ✓ 单倍像素密度 390×844 的 en 背包和首件短剑详情都有完整选项 306ms
+   ✓ 单倍像素密度 390×844 的 de 背包和首件短剑详情都有完整选项 128ms
+   ✓ 背包按真实格子顺序列装备和物品，详情只给显示的译名，按原回调收起两窗再用 152ms
+   ✓ 选物品问题沿用原有范围，禁用格不参选，选中后交回当前问题 24ms
+   ✓ 同名护甲只剩一件可见时保持按钮身份，不查询被挡住的护甲，只提交剩下的那件 18ms
+   ✓ 对话只读可点的按钮，跳过禁用按钮以后仍把原来的序号交给问题 14ms
+   ✓ 已经观察过的两个同名选项换位后，文字没变也不能继续使用旧编号 13ms
+   × 两种未鉴定药水分到相同外观，背包和详情的读数相同；反复读取不产生事件、不消耗随机数 49ms
+   × 背包跟随玩家选择的实际标签，不读其他小包；标签和内容对不上时不给选项 10ms
+   ✓ 横屏从右向左仍按格子顺序；无 visualViewport 时按窗口大小检查，格子错位不猜 126ms
+   × 瓶子装满后的光效和数量不算遮挡图标，额外盖在图标上的东西才拦截 22ms
+   × 复验排除裁剪、移出屏幕、隐藏、禁用和浮层遮挡，其他模态框一律挡住窗口 9ms
+   × 真实物品已离开背包，或详情按钮和出示的动作不符时，不能再用旧详情 16ms
+   ✓ 无标题问题不取窗口无障碍标签，隐藏的正文、过长或被改过的选项不能混入 15ms
+   ✓ 标题正文长度受限，不拆开代理对；窗口不是模态或不是可答问题时不给选项 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |ui| src/ui/webmcp/windows.ui.test.tsx > 两种未鉴定药水分到相同外观，背包和详情的读数相同；反复读取不产生事件、不消耗随机数
+TypeError: 可选窗口：没有值。
+ ❯ present src/shared/at.ts:25:11
+     23| export function present<T>(value: T | null | undefined, what: string):…
+     24|   if (value === null || value === undefined) {
+     25|     throw new TypeError(`${what}：没有值。`);
+       |           ^
+     26|   }
+     27|   return value;
+ ❯ panel src/ui/webmcp/windows.ui.test.tsx:62:23
+ ❯ observe src/ui/webmcp/windows.ui.test.tsx:273:17
+ ❯ src/ui/webmcp/windows.ui.test.tsx:291:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |ui| src/ui/webmcp/windows.ui.test.tsx > 背包跟随玩家选择的实际标签，不读其他小包；标签和内容对不上时不给选项
+TypeError: 可选窗口：没有值。
+ ❯ present src/shared/at.ts:25:11
+     23| export function present<T>(value: T | null | undefined, what: string):…
+     24|   if (value === null || value === undefined) {
+     25|     throw new TypeError(`${what}：没有值。`);
+       |           ^
+     26|   }
+     27|   return value;
+ ❯ panel src/ui/webmcp/windows.ui.test.tsx:62:23
+ ❯ src/ui/webmcp/windows.ui.test.tsx:303:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |ui| src/ui/webmcp/windows.ui.test.tsx > 瓶子装满后的光效和数量不算遮挡图标，额外盖在图标上的东西才拦截
+TypeError: 可选窗口：没有值。
+ ❯ present src/shared/at.ts:25:11
+     23| export function present<T>(value: T | null | undefined, what: string):…
+     24|   if (value === null || value === undefined) {
+     25|     throw new TypeError(`${what}：没有值。`);
+       |           ^
+     26|   }
+     27|   return value;
+ ❯ panel src/ui/webmcp/windows.ui.test.tsx:62:23
+ ❯ src/ui/webmcp/windows.ui.test.tsx:357:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |ui| src/ui/webmcp/windows.ui.test.tsx > 复验排除裁剪、移出屏幕、隐藏、禁用和浮层遮挡，其他模态框一律挡住窗口
+TypeError: 可选窗口：没有值。
+ ❯ present src/shared/at.ts:25:11
+     23| export function present<T>(value: T | null | undefined, what: string):…
+     24|   if (value === null || value === undefined) {
+     25|     throw new TypeError(`${what}：没有值。`);
+       |           ^
+     26|   }
+     27|   return value;
+ ❯ panel src/ui/webmcp/windows.ui.test.tsx:62:23
+ ❯ src/ui/webmcp/windows.ui.test.tsx:375:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |ui| src/ui/webmcp/windows.ui.test.tsx > 真实物品已离开背包，或详情按钮和出示的动作不符时，不能再用旧详情
+TypeError: 可选窗口：没有值。
+ ❯ present src/shared/at.ts:25:11
+     23| export function present<T>(value: T | null | undefined, what: string):…
+     24|   if (value === null || value === undefined) {
+     25|     throw new TypeError(`${what}：没有值。`);
+       |           ^
+     26|   }
+     27|   return value;
+ ❯ panel src/ui/webmcp/windows.ui.test.tsx:62:23
+ ❯ src/ui/webmcp/windows.ui.test.tsx:449:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 10 passed (15)
+   Start at  04:49:02
+   Duration  14.18s (import 68%, setup 18%, tests 8%, worker 6%)
+
+[ELIFECYCLE] Command failed with exit code 1.

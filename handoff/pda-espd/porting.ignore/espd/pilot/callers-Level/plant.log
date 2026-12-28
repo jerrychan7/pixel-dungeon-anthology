@@ -1,0 +1,25 @@
+
+Callers of "plant" (7):
+
+method com.github.epd.sprout.levels::Level::plant (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1030
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:28, 30, 32, 33
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:159
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:126
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:352
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:47, 48, 49, 50, 56, 57, 62, 63, 69
+
+method      uncommonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:181
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:252, 262
+

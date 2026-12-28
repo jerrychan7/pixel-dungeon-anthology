@@ -1,0 +1,27 @@
+**act** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Pushing.java:29
+**Signature:** `boolean ()`
+
+```java
+29		@Override
+30		protected boolean act() {
+31			if (sprite != null) {
+32	
+33				if (effect == null) {
+34					new Effect();
+35				}
+36			}
+37			Actor.remove(Pushing.this);
+38	
+39			//so that all pushing effects at the same time go simultaneously
+40			for (Actor actor : Actor.all()) {
+41				if (actor instanceof Pushing && ((Pushing) actor).cooldown() == 0)
+42					return true;
+43			}
+44			return false;
+45		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** remove (app/src/main/java/com/github/epd/sprout/actors/Actor.java:272), all (app/src/main/java/com/github/epd/sprout/actors/Actor.java:297), Effect (app/src/main/java/com/github/epd/sprout/effects/Pushing.java:47), Pushing (app/src/main/java/com/github/epd/sprout/effects/Pushing.java:23)
+**Called by ←** act (app/src/main/java/com/github/epd/sprout/actors/Actor.java:28) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/effects/Pushing.java:29]

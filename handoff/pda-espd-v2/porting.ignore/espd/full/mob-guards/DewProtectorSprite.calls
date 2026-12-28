@@ -1,0 +1,10 @@
+
+Callers of "DewProtectorSprite" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.sprites::DewProtectorSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:9 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::DewProtectorSprite::DewProtectorSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:11 (0):
+
+  (no callers)

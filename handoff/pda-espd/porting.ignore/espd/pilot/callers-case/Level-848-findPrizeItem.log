@@ -1,0 +1,28 @@
+
+Callers of "findPrizeItem" (8):
+
+method com.github.epd.sprout.levels::Level::findPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:844
+method      prize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:44
+
+method      prize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:74
+
+method      prize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:75
+
+method      prize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:68
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:59
+
+method      findPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:845
+
+method      prize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:70
+
+method      prize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:63
+

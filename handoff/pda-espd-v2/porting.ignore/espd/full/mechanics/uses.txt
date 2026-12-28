@@ -1,0 +1,244 @@
+actors/mobs/AdultDragonViolet.java:67			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/Assassin.java:57			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/BrokenRobot.java:86		private Ballistica beam;
+actors/mobs/BrokenRobot.java:90			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+actors/mobs/BrokenRobot.java:91			return beam.subPath(1, beam.dist).contains(enemy.pos);
+actors/mobs/BrokenRobot.java:111			for (int i : beam.subPath(0, beam.dist)) {
+actors/mobs/BrokenRobot.java:118				sprite.attack(beam.collisionPos);
+actors/mobs/BrokenRobot.java:129			for (int pos : beam.subPath(1, beam.dist)) {
+actors/mobs/CrabKing.java:109			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/DM300.java:100			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/DwarfLich.java:60			Ballistica attack = new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT);
+actors/mobs/DwarfLich.java:61			return !Dungeon.level.adjacent(pos, enemy.pos) && attack.collisionPos == enemy.pos;
+actors/mobs/Eye.java:63		private Ballistica beam;
+actors/mobs/Eye.java:67			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+actors/mobs/Eye.java:68			return beam.subPath(1, beam.dist).contains(enemy.pos);
+actors/mobs/Eye.java:88			for (int i : beam.subPath(0, beam.dist)) {
+actors/mobs/Eye.java:95				sprite.attack(beam.collisionPos);
+actors/mobs/Eye.java:106			for (int pos : beam.subPath(1, beam.dist)) {
+actors/mobs/FishProtector.java:63			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/FlyingProtector.java:61			return (new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos)
+actors/mobs/ForestProtector.java:63			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/GraveProtector.java:62			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/HermitCrab.java:83			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/LitTower.java:132			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/MagicEye.java:60		private Ballistica beam;
+actors/mobs/MagicEye.java:65			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+actors/mobs/MagicEye.java:67			return beam.subPath(1, beam.dist).contains(enemy.pos);
+actors/mobs/MagicEye.java:87			for (int i : beam.subPath(0, beam.dist)) {
+actors/mobs/MagicEye.java:94				sprite.attack(beam.collisionPos);
+actors/mobs/MagicEye.java:105			for (int pos : beam.subPath(1, beam.dist)) {
+actors/mobs/MrDestructo.java:90		private Ballistica beam;
+actors/mobs/MrDestructo.java:95			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+actors/mobs/MrDestructo.java:97			return beam.subPath(1, beam.dist).contains(enemy.pos);
+actors/mobs/MrDestructo.java:117			for (int i : beam.subPath(0, beam.dist)) {
+actors/mobs/MrDestructo.java:124				sprite.attack(beam.collisionPos);
+actors/mobs/MrDestructo.java:135			for (int pos : beam.subPath(1, beam.dist)) {
+actors/mobs/MrDestructo2dot0.java:90		private Ballistica beam;
+actors/mobs/MrDestructo2dot0.java:95			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+actors/mobs/MrDestructo2dot0.java:97			return beam.subPath(1, beam.dist).contains(enemy.pos);
+actors/mobs/MrDestructo2dot0.java:117			for (int i : beam.subPath(0, beam.dist)) {
+actors/mobs/MrDestructo2dot0.java:124				sprite.attack(beam.collisionPos);
+actors/mobs/MrDestructo2dot0.java:135			for (int pos : beam.subPath(1, beam.dist)) {
+actors/mobs/npcs/Ghost.java:451				Ballistica attack = new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT);
+actors/mobs/npcs/Ghost.java:452				if (!Dungeon.level.adjacent(pos, enemy.pos) && attack.collisionPos == enemy.pos) {
+actors/mobs/npcs/Ghost.java:614				Ballistica attack = new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT);
+actors/mobs/npcs/Ghost.java:615				return !Dungeon.level.adjacent(pos, enemy.pos) && attack.collisionPos == enemy.pos;
+actors/mobs/OrbOfZotMob.java:91		private Ballistica beam;
+actors/mobs/OrbOfZotMob.java:96			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+actors/mobs/OrbOfZotMob.java:98			return beam.subPath(1, beam.dist).contains(enemy.pos);
+actors/mobs/OrbOfZotMob.java:118			for (int i : beam.subPath(0, beam.dist)) {
+actors/mobs/OrbOfZotMob.java:125				sprite.attack(beam.collisionPos);
+actors/mobs/OrbOfZotMob.java:136			for (int pos : beam.subPath(1, beam.dist)) {
+actors/mobs/Otiluke.java:121			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/pets/BlueDragon.java:94				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/pets/Fairy.java:115			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/pets/GreenDragon.java:110				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/pets/RedDragon.java:103				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/pets/ShadowDragon.java:100				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/pets/SugarplumFairy.java:126			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/pets/VioletDragon.java:104				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/Scorpio.java:60			Ballistica attack = new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT);
+actors/mobs/Scorpio.java:61			return !Dungeon.level.adjacent(pos, enemy.pos) && attack.collisionPos == enemy.pos;
+actors/mobs/Shaman.java:69			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/Shell.java:98			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/SpectralRat.java:65			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/Succubus.java:90			Ballistica route = new Ballistica(pos, target, Ballistica.PROJECTILE);
+actors/mobs/Succubus.java:91			int cell = route.collisionPos;
+actors/mobs/Succubus.java:95				cell = route.path.get(route.dist - 1);
+actors/mobs/Tengu.java:128			return Ballistica.cast( pos, enemy.pos, false, true ) == enemy.pos;
+actors/mobs/TenguDen.java:92			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/TenguEscape.java:100			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/ThiefKing.java:57			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/VaultProtector.java:61			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/Warlock.java:66			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/Yog.java:380				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/Yog.java:601				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+actors/mobs/Zot.java:154			return Ballistica.cast( pos, enemy.pos, false, true ) == enemy.pos;
+actors/mobs/ZotPhase.java:72			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+items/armor/WarriorArmor.java:70					Ballistica route = new Ballistica(curUser.pos, target, Ballistica.PROJECTILE);
+items/armor/WarriorArmor.java:71					int cell = route.collisionPos;
+items/armor/WarriorArmor.java:75						cell = route.path.get(route.dist - 1);
+items/artifacts/LloydsBeacon.java:203					final Ballistica bolt = new Ballistica(curUser.pos, target, Ballistica.MAGIC_BOLT);
+items/artifacts/LloydsBeacon.java:204					final Char ch = Actor.findChar(bolt.collisionPos);
+items/artifacts/LloydsBeacon.java:212						curUser.sprite.zap(bolt.collisionPos);
+items/artifacts/LloydsBeacon.java:215						MagicMissile.force(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, new Callback() {
+items/artifacts/RingOfDisintegration.java:129			final int hitcell = Ballistica.cast(curUser.pos, cell, true, false);
+items/artifacts/RingOfDisintegration.java:146			Ballistica.distance = Math.min(Ballistica.distance, maxDistance);
+items/artifacts/RingOfDisintegration.java:150			for (int i = 1; i < Ballistica.distance; i++) {
+items/artifacts/RingOfDisintegration.java:152				int c = Ballistica.trace[i];
+items/artifacts/RingOfDisintegration.java:201			cell = Ballistica.trace[Math.min(Ballistica.distance, distance()) - 1];
+items/Item.java:516			final int cell = new Ballistica(user.pos, dst, Ballistica.PROJECTILE).collisionPos;
+items/wands/RandomWand.java:43			collisionProperties = Ballistica.PROJECTILE;
+items/wands/RandomWand.java:47		protected void onZap(Ballistica bolt) {
+items/wands/RandomWand.java:64		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/RandomWand.java:65			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/RandomWand.java:75		private void commonEffect(Ballistica bolt) {
+items/wands/RandomWand.java:80					Char target = Actor.findChar(bolt.collisionPos);
+items/wands/RandomWand.java:97					int c = Dungeon.level.map[bolt.collisionPos];
+items/wands/RandomWand.java:103						GameScene.add(Blob.seed(bolt.collisionPos, 30, Regrowth.class));
+items/wands/RandomWand.java:116							Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/RandomWand.java:144							GameScene.add(Blob.seed(bolt.collisionPos, 800, ConfusionGas.class));
+items/wands/RandomWand.java:147							GameScene.add(Blob.seed(bolt.collisionPos, 500, ToxicGas.class));
+items/wands/RandomWand.java:150							GameScene.add(Blob.seed(bolt.collisionPos, 200, ParalyticGas.class));
+items/wands/RandomWand.java:153							GameScene.add(Blob.seed(bolt.collisionPos, 40 + 20 * level(), VenomGas.class));
+items/wands/RandomWand.java:156							GameScene.add(Blob.seed(bolt.collisionPos, 40, CorruptGas.class));
+items/wands/RandomWand.java:164		private static void uncommonEffect(Ballistica bolt) {
+items/wands/RandomWand.java:170					int pos = bolt.collisionPos;
+items/wands/RandomWand.java:172					if (Actor.findChar(pos) != null && bolt.dist > 1) {
+items/wands/RandomWand.java:173						pos = bolt.path.get(bolt.dist - 1);
+items/wands/RandomWand.java:189					final Char target = Actor.findChar(bolt.collisionPos);
+items/wands/RandomWand.java:205					new Bomb().explode(bolt.collisionPos);
+items/wands/RandomWand.java:219		private static void rareEffect(Ballistica bolt) {
+items/wands/RandomWand.java:224							/*Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/RandomWand.java:262		private static void veryRareEffect(Ballistica bolt) {
+items/wands/RandomWand.java:288					/*Mimic mimic = Mimic.spawnAt(bolt.collisionPos, new ArrayList<Item>());
+items/wands/Wand.java:60		protected int collisionProperties = Ballistica.MAGIC_BOLT;
+items/wands/Wand.java:112		protected abstract void onZap(Ballistica attack);
+items/wands/Wand.java:260		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/Wand.java:261			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/Wand.java:364					final Ballistica shot = new Ballistica(curUser.pos, target, curWand.collisionProperties);
+items/wands/Wand.java:365					int cell = shot.collisionPos;
+items/wands/WandOfAmok.java:26		protected void onZap(Ballistica bolt) {
+items/wands/WandOfAmok.java:27			Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/WandOfAmok.java:36		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfAmok.java:37			MagicMissile.purpleLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfAvalanche.java:32			collisionProperties = Ballistica.STOP_TERRAIN;
+items/wands/WandOfAvalanche.java:37		protected void onZap(Ballistica bolt) {
+items/wands/WandOfAvalanche.java:44			PathFinder.buildDistanceMap(bolt.collisionPos, BArray.not(Level.solid, null), size);
+items/wands/WandOfAvalanche.java:91		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfAvalanche.java:92			MagicMissile.earth(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfBlastWave.java:32			collisionProperties = Ballistica.PROJECTILE;
+items/wands/WandOfBlastWave.java:36		protected void onZap(Ballistica bolt) {
+items/wands/WandOfBlastWave.java:38			BlastWave.blast(bolt.collisionPos);
+items/wands/WandOfBlastWave.java:44				Dungeon.level.press(bolt.collisionPos + i, Actor.findChar(bolt.collisionPos + i));
+items/wands/WandOfBlastWave.java:49				Char ch = Actor.findChar(bolt.collisionPos + i);
+items/wands/WandOfBlastWave.java:55						Ballistica trajectory = new Ballistica(ch.pos, ch.pos + i, Ballistica.MAGIC_BOLT);
+items/wands/WandOfBlastWave.java:63			Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/WandOfBlastWave.java:67				if (ch.isAlive() && bolt.path.size() > bolt.dist) {
+items/wands/WandOfBlastWave.java:68					Ballistica trajectory = new Ballistica(ch.pos, bolt.path.get(bolt.dist + 1), Ballistica.MAGIC_BOLT);
+items/wands/WandOfBlastWave.java:80		private void throwChar(Char ch, Ballistica trajectory, int power) {
+items/wands/WandOfBlastWave.java:81			int dist = Math.min(trajectory.dist, power);
+items/wands/WandOfBlastWave.java:85			int newPos = trajectory.path.get(dist);
+items/wands/WandOfBlastWave.java:88				newPos = trajectory.path.get(--dist);
+items/wands/WandOfBlastWave.java:98			if (ch.pos == trajectory.collisionPos) {
+items/wands/WandOfBlastWave.java:111		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfBlastWave.java:112			MagicMissile.slowness(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfBlastWave.java:121					Ballistica trajectory = new Ballistica(defender.pos, oppositeHero, Ballistica.MAGIC_BOLT);
+items/wands/WandOfBlink.java:27			collisionProperties = Ballistica.PROJECTILE;
+items/wands/WandOfBlink.java:33		protected void onZap(Ballistica bolt) {
+items/wands/WandOfBlink.java:42			if (Actor.findChar(bolt.collisionPos) == null) {
+items/wands/WandOfBlink.java:43				appear(Dungeon.hero, bolt.collisionPos);
+items/wands/WandOfBlink.java:44			} else if (bolt.dist > 1) {
+items/wands/WandOfBlink.java:45				appear(Dungeon.hero, bolt.path.get(bolt.dist - 1));
+items/wands/WandOfBlink.java:54		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfBlink.java:55			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos,
+items/wands/WandOfDisintegration.java:28			collisionProperties = Ballistica.WONT_STOP;
+items/wands/WandOfDisintegration.java:33		protected void onZap(Ballistica beam) {
+items/wands/WandOfDisintegration.java:39			int maxDistance = Math.min(distance(), beam.dist);
+items/wands/WandOfDisintegration.java:45			for (int c : beam.subPath(1, maxDistance)) {
+items/wands/WandOfDisintegration.java:97		protected void fx(Ballistica beam, Callback callback) {
+items/wands/WandOfDisintegration.java:99			int cell = beam.path.get(Math.min(beam.dist, distance()));
+items/wands/WandOfDisintegration2.java:28			collisionProperties = Ballistica.STOP_TERRAIN;
+items/wands/WandOfDisintegration2.java:33		protected void onZap(Ballistica beam) {
+items/wands/WandOfDisintegration2.java:39			int maxDistance = Math.min(distance(), beam.dist);
+items/wands/WandOfDisintegration2.java:43			for (int c : beam.subPath(1, maxDistance)) {
+items/wands/WandOfDisintegration2.java:94		protected void fx(Ballistica beam, Callback callback) {
+items/wands/WandOfDisintegration2.java:96			int cell = beam.path.get(Math.min(beam.dist, distance()));
+items/wands/WandOfFirebolt.java:35		protected void onZap(Ballistica bolt) {
+items/wands/WandOfFirebolt.java:37			for (int c : bolt.subPath(0, bolt.dist)) {
+items/wands/WandOfFirebolt.java:43			int cell = bolt.collisionPos;
+items/wands/WandOfFirebolt.java:69		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfFirebolt.java:70			MagicMissile.fire(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfFlock.java:35		protected void onZap(Ballistica bolt) {
+items/wands/WandOfFlock.java:41			int cell = bolt.collisionPos;
+items/wands/WandOfFlock.java:92		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfFlock.java:93			MagicMissile.wool(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfFrost.java:31		protected void onZap(Ballistica bolt) {
+items/wands/WandOfFrost.java:32			Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/WandOfFrost.java:61				Heap heap = Dungeon.level.heaps.get(bolt.collisionPos);
+items/wands/WandOfFrost.java:67				Freezing.affect(bolt.collisionPos, fire);
+items/wands/WandOfFrost.java:72		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfFrost.java:73			MagicMissile.blueLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfLightning.java:38		protected void onZap(Ballistica bolt) {
+items/wands/WandOfLightning.java:42			if (Level.water[bolt.collisionPos]) multiplier *= 1.5f;
+items/wands/WandOfLightning.java:57			Heap heap = Dungeon.level.heaps.get(bolt.collisionPos);
+items/wands/WandOfLightning.java:99		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfLightning.java:103			arcs.add(new Lightning.Arc(bolt.sourcePos, bolt.collisionPos));
+items/wands/WandOfLightning.java:105			int cell = bolt.collisionPos;
+items/wands/WandOfMagicMissile.java:57		protected void onZap(Ballistica bolt) {
+items/wands/WandOfMagicMissile.java:59			Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/WandOfPoison.java:30		protected void onZap(Ballistica bolt) {
+items/wands/WandOfPoison.java:31			Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/WandOfPoison.java:52		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfPoison.java:53			MagicMissile.poison(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfPrismaticLight.java:35			collisionProperties = Ballistica.MAGIC_BOLT;
+items/wands/WandOfPrismaticLight.java:39		protected void onZap(Ballistica beam) {
+items/wands/WandOfPrismaticLight.java:40			Char ch = Actor.findChar(beam.collisionPos);
+items/wands/WandOfPrismaticLight.java:75		private void affectMap(Ballistica beam) {
+items/wands/WandOfPrismaticLight.java:77			for (int c : beam.subPath(0, beam.dist)) {
+items/wands/WandOfPrismaticLight.java:108		protected void fx(Ballistica beam, Callback callback) {
+items/wands/WandOfPrismaticLight.java:110					new Beam.LightRay(curUser.sprite.center(), DungeonTilemap.tileCenterToWorld(beam.collisionPos)));
+items/wands/WandOfRegrowth.java:31		protected void onZap(Ballistica bolt) {
+items/wands/WandOfRegrowth.java:33			for (int i : bolt.subPath(1, bolt.dist)) {
+items/wands/WandOfRegrowth.java:43			int c = Dungeon.level.map[bolt.collisionPos];
+items/wands/WandOfRegrowth.java:48				GameScene.add(Blob.seed(bolt.collisionPos, (level() + 2) * 20, Regrowth.class));
+items/wands/WandOfRegrowth.java:58		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfRegrowth.java:59			MagicMissile.foliage(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfSlowness.java:26		protected void onZap(Ballistica bolt) {
+items/wands/WandOfSlowness.java:27			Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/WandOfSlowness.java:40		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfSlowness.java:41			MagicMissile.slowness(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfTelekinesis.java:42			collisionProperties = Ballistica.STOP_CHARS | Ballistica.STOP_SOLID;
+items/wands/WandOfTelekinesis.java:49		protected void onZap(Ballistica bolt) {
+items/wands/WandOfTelekinesis.java:54			bolt.dist = Math.min(bolt.dist, maxDistance);
+items/wands/WandOfTelekinesis.java:59			for (int c : bolt.subPath(1, bolt.dist)) {
+items/wands/WandOfTelekinesis.java:64					int next = bolt.path.get(bolt.dist + 1);
+items/wands/WandOfTelekinesis.java:93						ch.damage(maxDistance - 1 - bolt.dist, this);
+items/wands/WandOfTelekinesis.java:170		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfTelekinesis.java:171			MagicMissile.force(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfTeleportation.java:27		protected void onZap(Ballistica bolt) {
+items/wands/WandOfTeleportation.java:29			Char ch = Actor.findChar(bolt.collisionPos);
+items/wands/WandOfTeleportation.java:66		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfTeleportation.java:67			MagicMissile.coldLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfTransfusion.java:42			collisionProperties = Ballistica.PROJECTILE;
+items/wands/WandOfTransfusion.java:46		protected void onZap(Ballistica beam) {
+items/wands/WandOfTransfusion.java:48			for (int c : beam.subPath(0, beam.dist))
+items/wands/WandOfTransfusion.java:51			int cell = beam.collisionPos;
+items/wands/WandOfTransfusion.java:151		protected void fx(Ballistica beam, Callback callback) {
+items/wands/WandOfTransfusion.java:153					new Beam.HealthRay(curUser.sprite.center(), DungeonTilemap.tileCenterToWorld(beam.collisionPos)));
+items/wands/WandOfVenom.java:21			collisionProperties = Ballistica.STOP_TARGET | Ballistica.STOP_TERRAIN;
+items/wands/WandOfVenom.java:25		protected void onZap(Ballistica bolt) {
+items/wands/WandOfVenom.java:26			GameScene.add(Blob.seed(bolt.collisionPos, 40 + 20 * level(), VenomGas.class));
+items/wands/WandOfVenom.java:30		protected void fx(Ballistica bolt, Callback callback) {
+items/wands/WandOfVenom.java:31			MagicMissile.poison(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+mechanics/Ballistica.java:11	public class Ballistica {
+mechanics/Ballistica.java:21		public static final int STOP_TARGET = 1; //ballistica will stop at the target cell
+mechanics/Ballistica.java:22		public static final int STOP_CHARS = 2; //ballistica will stop on first char hit
+mechanics/Ballistica.java:23		public static final int STOP_TERRAIN = 4; //ballistica will stop on terrain(LOS blocking, impassable, etc.)
+mechanics/Ballistica.java:28		public static final int STOP_SOLID = 8; //ballistica will stop on walls(impassable)
+mechanics/Ballistica.java:30		public Ballistica(int from, int to, int params) {
+mechanics/Ballistica.java:127		public static int cast(int from, int to, boolean magic, boolean hitChars) {
+mechanics/Ballistica.java:189						|| (hitChars && Actor.findChar(cell) != null)) {
+ui/QuickSlotButton.java:250			if (new Ballistica(Dungeon.hero.pos, target.pos, Ballistica.PROJECTILE).collisionPos == target.pos) {
+ui/QuickSlotButton.java:254				if (new Ballistica(Dungeon.hero.pos, target.pos + i, Ballistica.PROJECTILE).collisionPos == target.pos) {

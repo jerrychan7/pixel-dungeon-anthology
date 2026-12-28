@@ -1,0 +1,404 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java** — 1002 lines, 96 symbols · used by 214 files: app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java, +206 more
+
+401			if (step != -1) {
+402				move(step);
+403				return true;
+404			} else {
+405				return false;
+406			}
+407		}
+408	
+409		@Override
+410		public void updateSpriteState() {
+411			super.updateSpriteState();
+412			if (Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class) != null)
+413				sprite.add(CharSprite.State.PARALYSED);
+414		}
+415	
+416		@Override
+417		public void move(int step) {
+418			super.move(step);
+419	
+420			if (!flying) {
+421				Dungeon.level.mobPress(this);
+422			}
+423		}
+424	
+425		protected float attackDelay() {
+426			return 1f;
+427		}
+428	
+429		protected boolean doAttack(Char enemy) {
+430	
+431			boolean visible = Dungeon.visible[pos];
+432	
+433			if (visible) {
+434				sprite.attack(enemy.pos);
+435			} else {
+436				attack(enemy);
+437			}
+438	
+439			spend(attackDelay());
+440	
+441			return !visible;
+442		}
+443	
+444		@Override
+445		public void onAttackComplete() {
+446			attack(enemy);
+447			super.onAttackComplete();
+448		}
+449	
+450		@Override
+451		public int defenseSkill(Char enemy) {
+452			if (enemySeen && paralysed == 0) {
+453				int defenseSkill = this.defenseSkill;
+454				int penalty = 0;
+455				for (Buff buff : enemy.buffs(RingOfAccuracy.Accuracy.class)) {
+456					penalty += ((RingOfAccuracy.Accuracy) buff).level;
+457				}
+458				if (penalty != 0 && enemy == Dungeon.hero)
+459					defenseSkill *= Math.pow(0.75, penalty);
+460				return defenseSkill;
+461			} else {
+462				return 0;
+463			}
+464		}
+465	
+466		@Override
+467		public int defenseProc(Char enemy, int damage) {
+468			if (!enemySeen && enemy == Dungeon.hero) {
+469				if (((Hero) enemy).subClass == HeroSubClass.ASSASSIN) {
+470					damage *= 1.34f;
+471					Wound.hit(this);
+472				} else if (enemy.buff(CloakOfShadows.cloakStealth.class) != null) {
+473					float damagebonus = enemy.buff(CloakOfShadows.cloakStealth.class) == null ? 0
+474							: (enemy.buff(CloakOfShadows.cloakStealth.class).level() - 10) / 20f;
+475					damage *= (1f + damagebonus);
+476					Wound.hit(this);
+477				} else {
+478					Surprise.hit(this);
+479				}
+480			}
+481	
+482			//if attacked by something else than current target, and that thing is closer, switch targets
+483			if (this.enemy == null
+484					|| (enemy != this.enemy && (Dungeon.level.distance(pos, enemy.pos) < Dungeon.level.distance(pos, this.enemy.pos)))) {
+485				aggro(enemy);
+486				target = enemy.pos;
+487			}
+488			return damage;
+489		}
+490	
+491		public void aggro(Char ch) {
+492			enemy = ch;
+493			if (state != PASSIVE) {
+494				state = HUNTING;
+495			}
+496		}
+497	
+498		public int adj(int type) {
+499	
+500			int adjustment = 1;
+501	
+502			switch (type) {
+503				case 0:
+504					adjustment = Dungeon.depth;
+505				case 1:
+506					adjustment = Dungeon.depth / 2;
+507				case 2:
+508					adjustment = Dungeon.depth / 4;
+509				case 3:
+510					adjustment = Dungeon.depth * 2;
+511				default:
+512					adjustment = 1;
+513	
+514			}
+515	
+516			return adjustment;
+517		}
+518	
+519		@Override
+520		public void damage(int dmg, Object src) {
+521	
+522			Terror.recover(this);
+523	
+524			if (state == SLEEPING) {
+525				state = WANDERING;
+526			}
+527			alerted = true;
+528	
+529			super.damage(dmg, src);
+530		}
+531	
+532		@Override
+533		public void destroy() {
+534	
+535			super.destroy();
+536	
+537			Dungeon.level.mobs.remove(this);
+538	
+539			if (Dungeon.hero.isAlive()) {
+540	
+541				if (hostile) {
+542					Statistics.enemiesSlain++;
+543				}
+544	
+545				if (EXP > 0) {
+546					Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, TXT_EXP, EXP);
+547					Dungeon.hero.earnExp(EXP);
+548	
+549					if (Dungeon.hero.checkpet() != null) {
+550						Dungeon.hero.checkpet().sprite.showStatus(CharSprite.POSITIVE, TXT_EXP, EXP);
+551						Dungeon.hero.checkpet().earnExp(EXP);
+552					}
+553				}
+554			}
+555		}
+556	
+557		public boolean checkOriginalGenMobs() {
+558			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+559				if (mob.originalgen && !(mob instanceof Shopkeeper)) {
+560					return true;
+561				}
+562			}
+563			return false;
+564		}
+565	
+566		@Override
+567		public void die(Object cause) {
+568	
+569			super.die(cause);
+570	
+571			int generation = 0;
+572	
+573			if (this instanceof Swarm) {
+574				Swarm swarm = (Swarm) this;
+575				generation = swarm.generation;
+576			}
+577	
+578			if (Dungeon.hero.buff(Dewcharge.class) != null && generation == 0 && !(this instanceof NPC)) {
+579				explodeDewHigh(pos);
+580			}
+581	
+582			if (!Dungeon.level.cleared && originalgen && !checkOriginalGenMobs() && Dungeon.depth > 2 && Dungeon.depth < 25 && !Dungeon.bossLevel(Dungeon.depth)) {
+583				Dungeon.level.cleared = true;
+584				GameScene.levelCleared();
+585				if (Dungeon.depth > 0) {
+586					Statistics.prevfloormoves = Math.max(Dungeon.pars[Dungeon.depth] - Dungeon.level.currentmoves, 0);
+587					if (Statistics.prevfloormoves > 1) {
+588						GLog.h(Messages.get(this, "draw1"), Statistics.prevfloormoves);
+589					} else if (Statistics.prevfloormoves == 1) {
+590						GLog.h(Messages.get(this, "draw2"));
+591					} else if (Statistics.prevfloormoves == 0) {
+592						GLog.h(Messages.get(this, "draw3"));
+593					}
+594				}
+595			}
+596	
+597			float lootChance = this.lootChance;
+598			float lootChanceOther = this.lootChanceOther;
+599			int bonus = 0;
+600			for (Buff buff : Dungeon.hero.buffs(MasterThievesArmband.Thievery.class)) {
+601				if (((MasterThievesArmband.Thievery) buff).level() > 10)
+602					bonus += ((MasterThievesArmband.Thievery) buff).level() - 10;
+603			}
+604	
+605			if (lootChance != 0f) {
+606				if (lootChanceOther == 0f) {
+607					lootChance += 0.024f * bonus;
+608					if (lootChance > 1f) {
+609						lootChance = 1f;
+610					}
+611				} else {
+612					lootChance += 0.012f * bonus;
+613					if (lootChance > 0.5f) {
+614						lootChance = 0.5f;
+615					}
+616	
+617					lootChanceOther += 0.024f * bonus;
+618					if (lootChanceOther > 1f) {
+619						lootChanceOther = 1f;
+620					}
+621				}
+622			}
+623	
+624	
+625			if (Random.Float() < lootChance) {
+626				Item loot = createLoot();
+627				if (loot != null)
+628					if (loot instanceof Dewdrop || loot instanceof YellowDewdrop || loot instanceof RedDewdrop || loot instanceof VioletDewdrop) {
+629						Dungeon.level.drop(loot, pos).sprite.drop();
+630					}
+631			} else if (Random.Float() < lootChanceOther) {
+632				Item lootOther = createLootOther();
+633				if (lootOther != null)
+634					if (lootOther instanceof Dewdrop || lootOther instanceof YellowDewdrop || lootOther instanceof RedDewdrop || lootOther instanceof VioletDewdrop) {
+635						Dungeon.level.drop(lootOther, pos).sprite.drop();
+636					}
+637			}
+638	
+639			QuickSlotButton.refresh();
+640	
+641			if (Dungeon.hero.isAlive() && !Dungeon.visible[pos]) {
+642				GLog.i(TXT_DIED);
+643			}
+644		}
+645	
+646		protected Object loot = null;
+647		protected Object lootOther = null;
+648		protected float lootChance = 0;
+649		protected float lootChanceOther = 0;
+650	
+651		@SuppressWarnings("unchecked")
+652		protected Item createLoot() {
+653			Item item;
+654			if (loot instanceof Generator.Category) {
+655	
+656				item = Generator.random((Generator.Category) loot);
+657	
+658			} else if (loot instanceof Class<?>) {
+659	
+660				item = Generator.random((Class<? extends Item>) loot);
+661	
+662			} else {
+663				item = (Item) loot;
+664			}
+665	
+666			if (ShatteredPixelDungeon.autocollect() && item != null) {
+667				if (item instanceof Gold) {
+668					Dungeon.gold += item.quantity;
+669					MasterThievesArmband.Thievery thievery = hero.buff(MasterThievesArmband.Thievery.class);
+670					if (thievery != null) thievery.collect(item.quantity);
+671				} else {
+672					if (!(item instanceof Dewdrop) && !(item instanceof YellowDewdrop) && !(item instanceof RedDewdrop) && !(item instanceof VioletDewdrop)) {
+673						Item.autocollect(item, Dungeon.hero.pos);
+674					}
+675	
+676				}
+677	
+678			} else {
+679				Dungeon.level.drop(item, pos).sprite.drop();
+680			}
+681	
+682	
+683			return item;
+684	
+685		}
+686	
+687		Hero hero = Dungeon.hero;
+688	
+689		@SuppressWarnings("unchecked")
+690		protected Item createLootOther() {
+691			Item item;
+692			if (lootOther instanceof Generator.Category) {
+693	
+694				item = Generator.random((Generator.Category) lootOther);
+695	
+696			} else if (lootOther instanceof Class<?>) {
+697	
+698				item = Generator.random((Class<? extends Item>) lootOther);
+699	
+700			} else {
+701	
+702				item = (Item) lootOther;
+703	
+704			}
+705			if (item != null) {
+706				if (ShatteredPixelDungeon.autocollect()) {
+707					if (item instanceof Gold) {
+708						Dungeon.gold += item.quantity;
+709	
+710						MasterThievesArmband.Thievery thievery = hero.buff(MasterThievesArmband.Thievery.class);
+711						if (thievery != null)
+712							thievery.collect(item.quantity);
+713					} else {
+714						if (!(item instanceof Dewdrop) && !(item instanceof YellowDewdrop) && !(item instanceof RedDewdrop) && !(item instanceof VioletDewdrop)) {
+715							Item.autocollect(item, Dungeon.hero.pos);
+716						}
+717					}
+718				} else Dungeon.level.drop(item, pos).sprite.drop();
+719			}
+720	
+721			return item;
+722		}
+723	
+724		DewVial vial = Dungeon.hero.belongings.getItem(DewVial.class);
+725		Level level = Dungeon.level;
+726	
+727		public void explodeDew(int cell) {
+728	
+729			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+730	
+731			for (int n : PathFinder.NEIGHBOURS9) {
+732				int c = cell + n;
+733				if (c >= 0 && c < Dungeon.level.getLength() && Level.passable[c]) {
+734					if (Random.Int(10) == 1) {
+735						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+736							if (!vial.isFull()) {
+737								vial.volume = vial.volume + (Dungeon.superDew ? 50 : 5);
+738								GLog.i(Messages.get(HighGrass.class, "red"));
+739								if (vial.isFull()) {
+740									vial.volume = DewVial.MAX_VOLUME();
+741									Messages.get(DewVial.class, "full");
+742								}
+743							} else Dungeon.level.drop(new RedDewdrop(), c).sprite.drop();
+744						} else Dungeon.level.drop(new RedDewdrop(), c).sprite.drop();
+745					} else if (Random.Int(3) == 1) {
+746						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+747							if (!vial.isFull()) {
+748								vial.volume = vial.volume + (Dungeon.superDew ? 20 : 2);
+749								GLog.i(Messages.get(HighGrass.class, "yellow"));
+750								if (vial.isFull()) {
+751									vial.volume = DewVial.MAX_VOLUME();
+752									Messages.get(DewVial.class, "full");
+753								}
+754							} else Dungeon.level.drop(new YellowDewdrop(), c).sprite.drop();
+755						} else Dungeon.level.drop(new YellowDewdrop(), c).sprite.drop();
+756					}
+757				}
+758			}
+759			QuickSlotButton.refresh();
+760	
+761		}
+762	
+763		public void explodeDewHigh(int cell) {
+764	
+765			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+766	
+767			for (int n : PathFinder.NEIGHBOURS9) {
+768				int c = cell + n;
+769				if (c >= 0 && c < Dungeon.level.getLength() && Level.passable[c]) {
+770					if (Random.Int(8) == 1) {
+771						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+772							if (vial.volume <= (DewVial.MAX_VOLUME() - 45)) {
+773								vial.volume = vial.volume + (Dungeon.superDew ? 200 : 50);
+774								GLog.i(Messages.get(HighGrass.class, "violet"));
+775								if (vial.isFull()) {
+776									vial.volume = DewVial.MAX_VOLUME();
+777									Messages.get(DewVial.class, "full");
+778								}
+779							} else Dungeon.level.drop(new VioletDewdrop(), c).sprite.drop();
+780						} else Dungeon.level.drop(new VioletDewdrop(), c).sprite.drop();
+781					} else if (Random.Int(2) == 1) {
+782						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+783							if (!vial.isFull()) {
+784								vial.volume = vial.volume + (Dungeon.superDew ? 50 : 5);
+785								GLog.i(Messages.get(HighGrass.class, "red"));
+786								if (vial.isFull()) {
+787									vial.volume = DewVial.MAX_VOLUME();
+788									Messages.get(DewVial.class, "full");
+789								}
+790							} else Dungeon.level.drop(new RedDewdrop(), c).sprite.drop();
+791						} else Dungeon.level.drop(new RedDewdrop(), c).sprite.drop();
+792					}
+793				}
+794			}
+795			QuickSlotButton.refresh();
+796		}
+797	
+798		public boolean reset() {
+799			return false;
+800		}
+
+(lines 401–800 of 1002 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

@@ -1,0 +1,459 @@
+
+Callers of "damageRoll" — 100 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors::Char::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:232 (6):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:46
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:51
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java:34
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:29
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:135
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java:86
+
+
+method com.github.epd.sprout.actors.hero::Hero::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:363 (2):
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:232
+
+method      duplicate
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:60
+
+
+method com.github.epd.sprout.actors.mobs::AdultDragonViolet::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:40 (1):
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:100
+
+
+method com.github.epd.sprout.actors.mobs::AlbinoPiranha::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:90 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Assassin::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:34 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Bat::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:38 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Bee::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:77 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueCat::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:67 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueWraith::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:59 (1):
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:83
+
+
+method com.github.epd.sprout.actors.mobs::BrownBat::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:47 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Brute::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ControlPanel::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Crab::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:40 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::CrabKing::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DM300::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:67 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DemonGoo::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:74 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DwarfKingTomb::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DwarfLich::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:43 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Elemental::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FishProtector::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FlyingProtector::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ForestProtector::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FossilSkeleton::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:38 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Gnoll::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:42 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GoldThief::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:70 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Golem::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:28 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Goo::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:60 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GraveProtector::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GreyOni::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyOni.java:29 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GreyRat::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Gullin::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::HermitCrab::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:74 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::Undead::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:286 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Kupua::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:40 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Lichen::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:40 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::LitTower::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Mimic::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:61 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MineSentinel::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:163 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Monk::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MonsterBox::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:60 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MossySkeleton::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Oni::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java:31 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Otiluke::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Piranha::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:68 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::PoisonGoo::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:99 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Rat::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:43 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::RatBoss::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:33 (1):
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:43
+
+
+method com.github.epd.sprout.actors.mobs::RedWraith::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:70 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Scorpio::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:43 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Senior::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:18 (1):
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:44
+
+
+method com.github.epd.sprout.actors.mobs::Sentinel::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:76 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ShadowYog::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:55 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Shaman::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:52 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Shell::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:59 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Skeleton::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:38 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand1::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:40 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand2::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonKing::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SokobanSentinel::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:72 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SpectralRat::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Spinner::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:37 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Statue::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:71 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SteelBee::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:75 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Succubus::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:52 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Swarm::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:66 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Tengu::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::TenguDen::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::TenguEscape::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:52 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Thief::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:72 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ThiefKing::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:40 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Tower::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:67 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::VaultProtector::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Warlock::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Wraith::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:83 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:109 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::RottingFist::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:271 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::BurningFist::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:368 (1):
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:391
+
+
+method com.github.epd.sprout.actors.mobs::Yog::InfectingFist::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:494 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::PinningFist::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:589 (1):
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:621
+
+
+method com.github.epd.sprout.actors.mobs::Yog::Larva::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:704 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Zot::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:62 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ZotPhase::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GnollArcher::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:618 (1):
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:42
+
+
+method com.github.epd.sprout.actors.mobs.npcs::MirrorImage::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:68 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::BlueDragon::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:66 (1):
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:135
+
+
+method com.github.epd.sprout.actors.mobs.pets::Bunny::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:55 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:79 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:140
+
+
+method com.github.epd.sprout.actors.mobs.pets::GreenDragon::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:82 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:136
+
+
+method com.github.epd.sprout.actors.mobs.pets::RedDragon::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:69 (1):
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:138
+
+
+method com.github.epd.sprout.actors.mobs.pets::Scorpion::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:53 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::ShadowDragon::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:70 (1):
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:137
+
+
+method com.github.epd.sprout.actors.mobs.pets::Spider::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:61 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::SugarplumFairy::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:77 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:151
+
+
+method com.github.epd.sprout.actors.mobs.pets::Velocirooster::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::VioletDragon::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:76 (1):
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:139
+
+
+method com.github.epd.sprout.actors.mobs.pets::bee::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:62 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items::KindOfWeapon::damageRoll (java) — app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:79 (2):
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:155
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:374
+
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::damageRoll (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:392 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon::Weapon::damageRoll (java) — app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:152 (1):
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:79
+

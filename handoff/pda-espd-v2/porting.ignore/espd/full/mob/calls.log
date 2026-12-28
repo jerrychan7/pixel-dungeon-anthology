@@ -1,0 +1,471 @@
+
+Callers of "mob" (13):
+
+method com.github.epd.sprout.actors.mobs::Bestiary::mob (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:11
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:207, 216
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:65
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:64
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:202
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:199
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:212
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:60
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:64
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:179
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:197
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:95
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:336
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:170
+
+
+Callers of "mutable" (6):
+
+method com.github.epd.sprout.actors.mobs::Bestiary::mutable (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:21
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:217
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:228
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:199
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:531
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:356
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:222
+
+
+Callers of "isUnique" (0):
+
+method com.github.epd.sprout.actors.mobs::Bestiary::isUnique (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:258
+[i] No callers found for "isUnique"
+
+Callers of "getExp" (0):
+
+method com.github.epd.sprout.actors.mobs::Mob::getExp (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:93
+[i] No callers found for "getExp"
+
+Callers of "isPassive" (2):
+
+method com.github.epd.sprout.actors.mobs::Mob::isPassive (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:97
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:52
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:56
+
+
+Callers of "beckon" (6):
+
+method com.github.epd.sprout.actors.mobs::Mob::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:85
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:321
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/AlarmTrap.java:22
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:30, 40
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:76
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:116
+
+
+Callers of "focusingHero" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::focusingHero (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:825
+method      act
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfEvasion.java:45
+
+
+Callers of "explodeDew" (8):
+
+method com.github.epd.sprout.actors.mobs::Mob::explodeDew (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:727
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:98
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:122
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:209
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:85, 87
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:90
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:69, 71
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:107
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:646, 648
+
+
+Callers of "explodeDewHigh" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::explodeDewHigh (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:763
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:579
+
+
+Callers of "adj" (93):
+
+method com.github.epd.sprout.actors.mobs::Mob::adj (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:498
+class       MagicEye
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:39, 40
+
+class       FossilSkeleton
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:26, 27
+
+class       Monk
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:29, 30
+
+class       Thief
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:35, 36
+
+class       Spinner
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:25, 26
+
+class       Succubus
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:36, 37
+
+class       Otiluke
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:47, 48
+
+class       Elemental
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:27, 28
+
+class       Warlock
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:34, 35
+
+class       BrokenRobot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:45, 46
+
+class       Gullin
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:31, 32
+
+class       DemonGoo
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:42, 44
+
+class       Crab
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:20, 21
+
+class       Golem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:21, 22
+
+class       Shielded
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java:13
+
+class       Scorpio
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:27, 28
+
+class       Eye
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:40, 41
+
+class       BlueCat
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:34, 35
+
+class       Shaman
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:35, 36
+
+class       ZotPhase
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:36
+
+class       Kupua
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:26, 27
+
+class       Bat
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:22, 23
+
+class       Skeleton
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:26, 27
+
+class       DwarfLich
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:29, 30
+
+class       Brute
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:24, 25
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:46
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:30
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:62
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:50
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:153
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java:18
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:35
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:93
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:47
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:74
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:59
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:50
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:51
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:98
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:40
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:69
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:86
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:40
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:52
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:56
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:76
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:42
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:45
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:46
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:46
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:50
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:99
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:111
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:56
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:47
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:20
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:51
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:96
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:45
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:54
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:45
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:39
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:73
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:55
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:55
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:54
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:72
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:75
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:137
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:51
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:47
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:61
+
+method      MineSentinel
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:69
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:56
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:61
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:94
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:93
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:44
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:88
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:40
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:114
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:65
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:57
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:51
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:52
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:60
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:51
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:42
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:106
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:49
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:81
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:90
+
+
+Callers of "aggro" (3):
+
+method com.github.epd.sprout.actors.mobs::Mob::aggro (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:491
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:67
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:172
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:485
+
+
+Callers of "createLoot" (5):
+
+method com.github.epd.sprout.actors.mobs::Mob::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:80
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:142
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:95
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:100
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:626
+
+
+Callers of "createLootOther" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::createLootOther (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:689
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:632
+

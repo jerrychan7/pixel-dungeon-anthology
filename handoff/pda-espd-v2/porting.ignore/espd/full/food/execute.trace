@@ -1,0 +1,757 @@
+
+Callers of "execute" — 87 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items::DewVial::execute (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:143 (2):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+method      execute (calls itself)
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:302, 306, 310, 315, 319
+
+
+method com.github.epd.sprout.items::EasterEgg::execute (java) — app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:137 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items::Egg::execute (java) — app/src/main/java/com/github/epd/sprout/items/Egg.java:143 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items::EquipableItem::execute (java) — app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:24 (23):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:69
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java:98
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:54
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:182
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java:56
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:65
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:58
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java:57
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:162
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:78
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:70
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:243
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:49
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:77
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:140
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:133
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:90
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:56
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:92
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:107
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java:72
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:76
+
+
+method com.github.epd.sprout.items::Item::execute (java) — app/src/main/java/com/github/epd/sprout/items/Item.java:122 (46):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:174
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:148
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:72
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:157
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:48
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:48
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:136
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:79
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:53
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:78
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:59
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:246
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:143
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:187
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:41
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:50
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:139
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:47
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:40
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:58
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:65
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:68
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:114
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:186
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:121
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:55
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:70
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:41
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:54
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:341
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java:83
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:82
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:57
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:325
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:54
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:60
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:61
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:104
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:80
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:69
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:105
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:57
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:55
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:80
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:51
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:84
+
+
+method com.github.epd.sprout.items::ReturnBeacon::execute (java) — app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:49 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items::ShadowDragonEgg::execute (java) — app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:110 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items::TownReturnBeacon::execute (java) — app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:77 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.armor::ClassArmor::execute (java) — app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java:83 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::AlchemistsToolkit::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:73 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::ChaliceOfBlood::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:52 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::CloakOfShadows::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:52 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::DriedRose::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:81 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::HornOfPlenty::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::LloydsBeacon::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:103 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::RingOfDisintegration::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:75 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::RingOfFrost::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:67 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::SandalsOfNature::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:68 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::TalismanOfForesight::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::TimekeepersHourglass::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::UnstableSpellbook::execute (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:87 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.bags::Bag::execute (java) — app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:33 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::ActiveMrDestructo::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:40 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::ActiveMrDestructo2::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:40 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::Bomb::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:85 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::ClusterBomb::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:60 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::DizzyBomb::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:63 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::DumplingBomb::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:71 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::FishingBomb::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:57 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::HolyHandGrenade::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:69 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::OrbOfZot::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:44 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::SeekingBombItem::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:42 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::SeekingClusterBombItem::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:39 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.bombs::SmartBomb::execute (java) — app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:60 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::Ankh::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:61 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::ArmorKit::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:43 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::Honeypot::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:44 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::SteelHoneypot::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:47 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::Stylus::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:47 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::TomeOfMastery::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:47 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::Torch::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:37 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::UpgradeBlobRed::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:45 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::UpgradeBlobViolet::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:44 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::UpgradeBlobYellow::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:44 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.consumables::Weightstone::execute (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:48 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.food::Blackberry::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java:25 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::Blandfruit::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:88 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::BlueMilk::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:30 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::Blueberry::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:36 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::Cloudberry::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:29 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::DeathCap::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:28 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::Earthstar::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:29 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::Food::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Food.java:46 (18):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:29
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Nut.java:26
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:39
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java:83
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:85
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java:27
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:176
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Meat.java:26
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:34
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java:27
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:32
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java:28
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:78
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:76
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java:72
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:77
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java:29
+
+
+method com.github.epd.sprout.items.food::FrozenCarpaccio::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:31 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::FullMoonberry::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java:26 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::GoldenJelly::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java:29 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::GoldenNut::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java:21 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Nut.java:23
+
+
+method com.github.epd.sprout.items.food::JackOLantern::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:29 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::Meat::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Meat.java:23 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::Moonberry::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java:24 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::MysteryMeat::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:26 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::Nut::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/Nut.java:23 (3):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java:24
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:25
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::PixieParasol::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java:32 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::PotionOfConstitution::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java:24 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:46
+
+
+method com.github.epd.sprout.items.food::ToastedNut::execute (java) — app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:22 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Nut.java:23
+
+
+method com.github.epd.sprout.items.misc::Rice::execute (java) — app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:48 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.misc::Towel::execute (java) — app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:76 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.misc::Whistle::execute (java) — app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:60 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.potions::Potion::execute (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:124 (3):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:51
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:64
+
+
+method com.github.epd.sprout.items.potions::PotionOfInvisibility::execute (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:40 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:124
+
+
+method com.github.epd.sprout.items.potions::PotionOfLevitation::execute (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:51 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:124
+
+
+method com.github.epd.sprout.items.quest::Amulet::execute (java) — app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:33 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.quest::DwarfHammer::execute (java) — app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java:40 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.quest::Pickaxe::execute (java) — app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:50 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.quest::PuddingCup::execute (java) — app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:37 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::execute (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:102 (3):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:114, 123
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:150
+
+
+method com.github.epd.sprout.items.teleporter::OtilukesJournal::execute (java) — app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:117 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+
+method com.github.epd.sprout.items.wands::Wand::execute (java) — app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:97 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:93
+
+
+method com.github.epd.sprout.items.wands::WandOfMagicMissile::execute (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:74 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:97
+
+
+method com.github.epd.sprout.items.weapon.melee::Chainsaw::execute (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.melee::ShortSword::execute (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.melee.relic::AresSword::execute (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.melee.relic::CromCruachAxe::execute (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.melee.relic::LokisFlail::execute (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.melee.relic::NeptunusTrident::execute (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:133 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.missiles::JupitersWraith::execute (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:236 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.plants::Plant::Seed::execute (java) — app/src/main/java/com/github/epd/sprout/plants/Plant.java:163 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+

@@ -1,0 +1,676 @@
+{
+  "symbol": "pos",
+  "targets": [
+    {
+      "name": "pos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 37,
+      "id": "method:2f1954b2f1bead84009f2afdc7def96f",
+      "qualifiedName": "com.watabou.noosa.particles::Emitter::pos",
+      "language": "java"
+    },
+    {
+      "name": "pos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 41,
+      "id": "method:73ada4ff4822c6569fb4ac0f7cd9fab8",
+      "qualifiedName": "com.watabou.noosa.particles::Emitter::pos",
+      "language": "java"
+    },
+    {
+      "name": "pos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 45,
+      "id": "method:0e617482dd4e41cd4db85f9f5a7ae512",
+      "qualifiedName": "com.watabou.noosa.particles::Emitter::pos",
+      "language": "java"
+    },
+    {
+      "name": "pos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 54,
+      "id": "method:2ee558a01d8aedbf504d41a49656a4dc",
+      "qualifiedName": "com.watabou.noosa.particles::Emitter::pos",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Emitter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "pos",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+        "startLine": 37,
+        "id": "method:2f1954b2f1bead84009f2afdc7def96f",
+        "qualifiedName": "com.watabou.noosa.particles::Emitter::pos",
+        "language": "java"
+      },
+      "roots": [
+        "method:2f1954b2f1bead84009f2afdc7def96f",
+        "method:73ada4ff4822c6569fb4ac0f7cd9fab8",
+        "method:0e617482dd4e41cd4db85f9f5a7ae512",
+        "method:2ee558a01d8aedbf504d41a49656a4dc"
+      ],
+      "callers": [
+        {
+          "id": "method:0becb03c33fa672399bc0aacf8de84ad",
+          "name": "link",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java",
+          "startLine": 35,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4c7ce02dad0d4afac940c88f37a5d886",
+          "name": "center",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 21,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5b680a5033c4e5db4b72125f8aa84fbf",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 144,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            173
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:40605f4f563d161e4a5f14137f3d8e9e",
+          "name": "at",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:42a89bb114a12fcc319629a1752e6b4d",
+          "name": "at",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f0e5f279b877971eb191b13090902f5a",
+          "name": "centerEmitter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 206,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            208
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2f1954b2f1bead84009f2afdc7def96f",
+          "name": "pos",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+          "startLine": 37,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3c82527c9a877abe7619d45f435ec2f3",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+          "startLine": 67,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:545798c0fe3ae903e14ba429e9d5c37c",
+          "name": "bottomEmitter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 212,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            214
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5610181559e3842339325bb9e29bf56e",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 11,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:73ada4ff4822c6569fb4ac0f7cd9fab8",
+          "name": "pos",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8bc2d2752b605a30ce40439e252e7445",
+          "name": "bottom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e43d4646220f03e64401642c9a165979",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 348,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            359
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b9f26be4f01f986400ae50e009e01a42",
+          "name": "emitter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 200,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            202
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c262ebec56b487f8b936297ffbd2df7c",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java",
+          "startLine": 33,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0becb03c33fa672399bc0aacf8de84ad",
+          "target": "method:2f1954b2f1bead84009f2afdc7def96f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 41,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4c7ce02dad0d4afac940c88f37a5d886",
+          "target": "method:2f1954b2f1bead84009f2afdc7def96f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 26,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5b680a5033c4e5db4b72125f8aa84fbf",
+          "target": "method:2f1954b2f1bead84009f2afdc7def96f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 173,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:40605f4f563d161e4a5f14137f3d8e9e",
+          "target": "method:73ada4ff4822c6569fb4ac0f7cd9fab8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 24,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:42a89bb114a12fcc319629a1752e6b4d",
+          "target": "method:73ada4ff4822c6569fb4ac0f7cd9fab8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 40,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:f0e5f279b877971eb191b13090902f5a",
+          "target": "method:73ada4ff4822c6569fb4ac0f7cd9fab8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 208,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:2f1954b2f1bead84009f2afdc7def96f",
+          "target": "method:0e617482dd4e41cd4db85f9f5a7ae512",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "pos"
+          },
+          "line": 38,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3c82527c9a877abe7619d45f435ec2f3",
+          "target": "method:0e617482dd4e41cd4db85f9f5a7ae512",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 73,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:545798c0fe3ae903e14ba429e9d5c37c",
+          "target": "method:0e617482dd4e41cd4db85f9f5a7ae512",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 214,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5610181559e3842339325bb9e29bf56e",
+          "target": "method:0e617482dd4e41cd4db85f9f5a7ae512",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 16,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:73ada4ff4822c6569fb4ac0f7cd9fab8",
+          "target": "method:0e617482dd4e41cd4db85f9f5a7ae512",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "pos"
+          },
+          "line": 42,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8bc2d2752b605a30ce40439e252e7445",
+          "target": "method:0e617482dd4e41cd4db85f9f5a7ae512",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 37,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e43d4646220f03e64401642c9a165979",
+          "target": "method:0e617482dd4e41cd4db85f9f5a7ae512",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 359,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:b9f26be4f01f986400ae50e009e01a42",
+          "target": "method:2ee558a01d8aedbf504d41a49656a4dc",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "emitter.pos"
+          },
+          "line": 202,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c262ebec56b487f8b936297ffbd2df7c",
+          "target": "method:2ee558a01d8aedbf504d41a49656a4dc",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "blood.pos"
+          },
+          "line": 48,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 15,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "link",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java",
+      "startLine": 35,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "center",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 21,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 144,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        173
+      ],
+      "recursive": false
+    },
+    {
+      "name": "at",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "at",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "centerEmitter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 206,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        208
+      ],
+      "recursive": false
+    },
+    {
+      "name": "pos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 37,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+      "startLine": 67,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "bottomEmitter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 212,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        214
+      ],
+      "recursive": false
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 11,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "pos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "bottom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 348,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        359
+      ],
+      "recursive": false
+    },
+    {
+      "name": "emitter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 200,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        202
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java",
+      "startLine": 33,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 15,
+  "limit": 3000,
+  "truncated": false
+}

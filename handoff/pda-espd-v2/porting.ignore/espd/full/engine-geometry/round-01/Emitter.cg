@@ -1,0 +1,81 @@
+**app/src/main/java/com/watabou/noosa/particles/Emitter.java** — 136 lines, 28 symbols · used by 143 files: app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java, app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java, app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java, app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java, app/src/main/java/com/github/epd/sprout/effects/Fireball.java, +135 more
+
+26		protected int quantity;
+27	
+28		public boolean on = false;
+29	
+30		public boolean autoKill = true;
+31	
+32		protected int count;
+33		protected float time;
+34	
+35		protected Factory factory;
+36	
+37		public void pos(float x, float y) {
+38			pos(x, y, 0, 0);
+39		}
+40	
+41		public void pos(PointF p) {
+42			pos(p.x, p.y, 0, 0);
+43		}
+44	
+45		public void pos(float x, float y, float width, float height) {
+46			this.x = x;
+47			this.y = y;
+48			this.width = width;
+49			this.height = height;
+50	
+51			target = null;
+52		}
+53	
+54		public void pos(Visual target) {
+55			this.target = target;
+56		}
+57	
+58		public void burst(Factory factory, int quantity) {
+59			start(factory, 0, quantity);
+60		}
+61	
+62		public void pour(Factory factory, float interval) {
+63			start(factory, interval, 0);
+64		}
+65	
+66		public void start(Factory factory, float interval, int quantity) {
+67	
+68			this.factory = factory;
+69			this.lightMode = factory.lightMode();
+70	
+71			this.interval = interval;
+72			this.quantity = quantity;
+73	
+74			count = 0;
+75			time = Random.Float(interval);
+76	
+77			on = true;
+78		}
+79	
+80		@Override
+81		public void update() {
+82	
+83			if (on) {
+84				time += Game.elapsed;
+85				while (time > interval) {
+86					time -= interval;
+87					emit(count++);
+88					if (quantity > 0 && count >= quantity) {
+89						on = false;
+90						break;
+91					}
+92				}
+93			} else if (autoKill && countLiving() == 0) {
+94				kill();
+95			}
+96	
+97			super.update();
+98		}
+99	
+100		protected void emit(int index) {
+101			if (target == null) {
+102				factory.emit(
+
+(lines 26–102 of 136 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

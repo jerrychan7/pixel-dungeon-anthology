@@ -1,0 +1,43 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java** — 1002 lines, 96 symbols · used by 214 files: app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java, +206 more
+
+147		public CharSprite sprite() {
+148			CharSprite sprite = null;
+149			try {
+150				sprite = spriteClass.newInstance();
+151			} catch (Exception e) {
+152			}
+153			return sprite;
+154		}
+155	
+156		@Override
+
+(lines 147–156 of 1002 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)
+**app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java** — 472 lines, 76 symbols · used by 276 files: app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java, +268 more
+
+251					levitation = emitter();
+252					levitation.pour(Speck.factory(Speck.JET), 0.02f);
+253					break;
+254				case INVISIBLE:
+255					PotionOfInvisibility.melt(ch);
+256					break;
+257				case PARALYSED:
+258					paused = true;
+259					break;
+260				case FROZEN:
+261					iceBlock = IceBlock.freeze(this);
+
+(lines 251–261 of 472 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)
+**app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java** — 68 lines, 9 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java, app/src/main/java/com/github/epd/sprout/plants/Blindweed.java, app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java, app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+
+58		}
+59	
+60		public static void melt(Char ch) {
+61			if (ch.sprite.parent != null) {
+62				ch.sprite.parent.add(new AlphaTweener(ch.sprite, ALPHA, 0.4f));
+63			} else {
+64				ch.sprite.alpha(ALPHA);
+65			}
+66		}
+67	}
+
+(lines 58–67 of 68 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

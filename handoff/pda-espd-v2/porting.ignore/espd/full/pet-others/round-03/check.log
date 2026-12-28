@@ -1,0 +1,13 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/pet-others/round-03/pet-others.md sha256=daf81938d02348c54114016b70b60a38910b2a50a48217f07b2496cd74ccc3fa
+porting.ignore/espd/full/pet-others/targets.txt sha256=d13b45c64ddd2a3a819e9a3a810ed969817ef47817fac09ec169f8bb65898d68
+
+检查了 1 份文档、0 份源码，共 209 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=7

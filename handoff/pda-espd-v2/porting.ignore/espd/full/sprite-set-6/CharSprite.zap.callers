@@ -1,0 +1,6 @@
+
+Callers of "CharSprite.zap" (24):
+
+field com.github.epd.sprout.sprites::CharSprite::zap (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:52
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:120

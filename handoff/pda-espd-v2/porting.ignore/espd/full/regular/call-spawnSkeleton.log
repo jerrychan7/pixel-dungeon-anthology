@@ -1,0 +1,7 @@
+
+Callers of "spawnSkeleton" (1):
+
+method com.github.epd.sprout.levels::PrisonLevel::spawnSkeleton (java) — app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:90
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:87
+

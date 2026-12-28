@@ -1,0 +1,134 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java** — 132 lines, 12 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	import com.github.epd.sprout.ui.BuffIndicator;
+8	import com.github.epd.sprout.utils.GLog;
+9	import com.watabou.utils.Random;
+10	
+11	public class CapeOfThorns extends Artifact {
+12	
+13		{
+14			name = Messages.get(this, "name");
+15			image = ItemSpriteSheet.ARTIFACT_CAPE;
+16	
+17			reinforced = true;
+18	
+19			level = 0;
+20			levelCap = 10;
+21	
+22			charge = 0;
+23			chargeCap = 100;
+24			cooldown = 0;
+25	
+26			defaultAction = "NONE";
+27		}
+28	
+29		@Override
+30		protected ArtifactBuff passiveBuff() {
+31			return new Thorns();
+32		}
+33	
+34		@Override
+35		public boolean isUpgradable() {
+36			return true;
+37		}
+38	
+39		@Override
+40		public String desc() {
+41			String desc = Messages.get(this, "desc");
+42			if (isEquipped(Dungeon.hero)) {
+43				desc += "\n\n";
+44				if (cooldown == 0)
+45					desc += Messages.get(this, "desc_inactive");
+46				else
+47					desc += Messages.get(this, "desc_active");
+48			}
+49	
+50			return desc;
+51		}
+52	
+53		public class Thorns extends ArtifactBuff {
+54	
+55			@Override
+56			public boolean act() {
+57				if (cooldown > 0) {
+58					cooldown--;
+59					if (cooldown == 0) {
+60						BuffIndicator.refreshHero();
+61						GLog.w(Messages.get(this, "inert"));
+62					}
+63					updateQuickslot();
+64				}
+65				spend(TICK);
+66				return true;
+67			}
+68	
+69			public int proc(int damage, Char attacker, Char defender) {
+70				if (cooldown == 0) {
+71					if (attacker != null) charge += damage * (1 + level * 0.03);
+72					if (charge >= chargeCap) {
+73						charge = 0;
+74						cooldown = 10 + 10 * level;
+75						GLog.p(Messages.get(this, "radiating"));
+76						BuffIndicator.refreshHero();
+77					}
+78				}
+79	
+80				if (cooldown != 0) {
+81					int deflected = Random.NormalIntRange(Math.round(level * 0.004f * damage), Math.round(damage * (0.5f + level * 0.01f)));
+82					if (deflected < damage) damage -= deflected;
+83					else damage -= damage;
+84	
+85					if (attacker != null) attacker.damage(deflected, this);
+86	
+87					if (level < 10) {
+88	
+89						exp += deflected;
+90	
+91						if (exp >= (level + 1) * 4 && level < levelCap) {
+92							exp -= (level + 1) * 4;
+93							upgrade();
+94							GLog.p(Messages.get(this, "levelup"));
+95						}
+96	
+97					}
+98	
+99				}
+100				updateQuickslot();
+101				return damage;
+102			}
+103	
+104			@Override
+105			public String toString() {
+106				return Messages.get(this, "name");
+107			}
+108	
+109			@Override
+110			public int icon() {
+111				if (cooldown == 0)
+112					return BuffIndicator.NONE;
+113				else
+114					return BuffIndicator.THORNS;
+115			}
+116	
+117			@Override
+118			public void detach() {
+119				cooldown = 0;
+120				charge = 0;
+121				super.detach();
+122			}
+123	
+124			@Override
+125			public String desc() {
+126				return Messages.get(CapeOfThorns.class, "buffdesc", dispTurns(cooldown));
+127			}
+128	
+129		}
+130	
+131	}
+132	

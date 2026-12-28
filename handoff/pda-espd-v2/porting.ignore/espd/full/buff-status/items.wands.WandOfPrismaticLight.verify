@@ -1,0 +1,127 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java** — 125 lines, 8 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	package com.github.epd.sprout.items.wands;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Blindness;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Cripple;
+11	import com.github.epd.sprout.actors.buffs.Light;
+12	import com.github.epd.sprout.effects.Beam;
+13	import com.github.epd.sprout.effects.CellEmitter;
+14	import com.github.epd.sprout.effects.Speck;
+15	import com.github.epd.sprout.effects.particles.RainbowParticle;
+16	import com.github.epd.sprout.effects.particles.ShadowParticle;
+17	import com.github.epd.sprout.items.scrolls.ScrollOfMagicMapping;
+18	import com.github.epd.sprout.levels.Level;
+19	import com.github.epd.sprout.levels.Terrain;
+20	import com.github.epd.sprout.mechanics.Ballistica;
+21	import com.github.epd.sprout.messages.Messages;
+22	import com.github.epd.sprout.scenes.GameScene;
+23	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+24	import com.watabou.noosa.audio.Sample;
+25	import com.watabou.utils.Callback;
+26	import com.watabou.utils.PathFinder;
+27	import com.watabou.utils.Random;
+28	
+29	public class WandOfPrismaticLight extends Wand {
+30	
+31		{
+32			name = Messages.get(this, "name");
+33			image = ItemSpriteSheet.WAND_PRISMATIC;
+34	
+35			collisionProperties = Ballistica.MAGIC_BOLT;
+36		}
+37	
+38		@Override
+39		protected void onZap(Ballistica beam) {
+40			Char ch = Actor.findChar(beam.collisionPos);
+41			if (ch != null) {
+42				affectTarget(ch);
+43			}
+44			affectMap(beam);
+45	
+46			if (curUser.viewDistance < 4)
+47				Buff.prolong(curUser, Light.class, 10f + level() * 5);
+48		}
+49	
+50		private void affectTarget(Char ch) {
+51	
+52			int level = level();
+53	
+54			int dmg = Random.NormalIntRange(level, 8 + level * 4);
+55	
+56			//5 in (5+lvl) chance of failing
+57			if (Random.Int(5 + level) >= 5) {
+58				Buff.prolong(ch, Blindness.class, 2f + (level * 0.5f));
+59				ch.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 6);
+60			}
+61	
+62			if (ch.properties().contains(Char.Property.UNDEAD)){
+63				ch.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10 + level());
+64				Sample.INSTANCE.play(Assets.SND_BURNING);
+65	
+66				ch.damage((int) (dmg * 1.5), this);
+67			} else {
+68				ch.sprite.centerEmitter().burst(RainbowParticle.BURST, 10 + level());
+69	
+70				ch.damage(dmg, this);
+71			}
+72	
+73		}
+74	
+75		private void affectMap(Ballistica beam) {
+76			boolean noticed = false;
+77			for (int c : beam.subPath(0, beam.dist)) {
+78				for (int n : PathFinder.NEIGHBOURS9DIST2) {
+79					int cell = c + n;
+80					if (!Dungeon.level.insideMap(cell))
+81						continue;
+82	
+83					if (Level.discoverable[cell])
+84						Dungeon.level.mapped[cell] = true;
+85	
+86					int terr = Dungeon.level.map[cell];
+87					if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+88	
+89						Level.set(cell, Terrain.discover(terr));
+90						GameScene.updateMap(cell);
+91	
+92						GameScene.discoverTile(cell, terr);
+93						ScrollOfMagicMapping.discover(cell);
+94	
+95						noticed = true;
+96					}
+97				}
+98	
+99				CellEmitter.center(c).burst(RainbowParticle.BURST, Random.IntRange(1, 2));
+100			}
+101			if (noticed)
+102				Sample.INSTANCE.play(Assets.SND_SECRET);
+103	
+104			Dungeon.observe();
+105		}
+106	
+107		@Override
+108		protected void fx(Ballistica beam, Callback callback) {
+109			curUser.sprite.parent.add(
+110					new Beam.LightRay(curUser.sprite.center(), DungeonTilemap.tileCenterToWorld(beam.collisionPos)));
+111			callback.call();
+112		}
+113	
+114		@Override
+115		public void proc(Char attacker, Char defender, int damage) {
+116			Buff.prolong(defender, Cripple.class, 1f + level);
+117			Buff.prolong(defender, Cripple.class, 1f + level);
+118		}
+119	
+120		@Override
+121		public String desc() {
+122			return Messages.get(this, "desc", level(), (int) (8 + (level() * (level() / 5f))));
+123		}
+124	}
+125	

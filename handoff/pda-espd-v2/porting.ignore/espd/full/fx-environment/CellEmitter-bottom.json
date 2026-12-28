@@ -1,0 +1,206 @@
+{
+  "symbol": "bottom",
+  "targets": [
+    {
+      "name": "bottom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 32,
+      "id": "method:8bc2d2752b605a30ce40439e252e7445",
+      "qualifiedName": "com.github.epd.sprout.effects::CellEmitter::bottom",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "CellEmitter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "bottom",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+        "startLine": 32,
+        "id": "method:8bc2d2752b605a30ce40439e252e7445",
+        "qualifiedName": "com.github.epd.sprout.effects::CellEmitter::bottom",
+        "language": "java"
+      },
+      "roots": [
+        "method:8bc2d2752b605a30ce40439e252e7445"
+      ],
+      "callers": [
+        {
+          "id": "method:159dbae424ad90fec9457cd52af59c49",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1a5ab049ba01797d902d9b3ab1909312",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java",
+          "startLine": 13,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a3983efeac01d2051248bb7eb209b232",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java",
+          "startLine": 68,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            81
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6658661b4c6ccb0d91069fabbcd4742",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+          "startLine": 26,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:159dbae424ad90fec9457cd52af59c49",
+          "target": "method:8bc2d2752b605a30ce40439e252e7445",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "CellEmitter.bottom"
+          },
+          "line": 34,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1a5ab049ba01797d902d9b3ab1909312",
+          "target": "method:8bc2d2752b605a30ce40439e252e7445",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "CellEmitter.bottom"
+          },
+          "line": 15,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a3983efeac01d2051248bb7eb209b232",
+          "target": "method:8bc2d2752b605a30ce40439e252e7445",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "CellEmitter.bottom"
+          },
+          "line": 81,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:e6658661b4c6ccb0d91069fabbcd4742",
+          "target": "method:8bc2d2752b605a30ce40439e252e7445",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "CellEmitter.bottom"
+          },
+          "line": 35,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java",
+      "startLine": 13,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java",
+      "startLine": 68,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        81
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+      "startLine": 26,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 2000,
+  "truncated": false
+}

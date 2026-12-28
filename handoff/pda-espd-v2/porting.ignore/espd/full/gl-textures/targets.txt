@@ -1,0 +1,4 @@
+app/src/main/java/com/watabou/glscripts/Script.java
+app/src/main/java/com/watabou/gltextures/Atlas.java
+app/src/main/java/com/watabou/gltextures/SmartTexture.java
+app/src/main/java/com/watabou/gltextures/TextureCache.java

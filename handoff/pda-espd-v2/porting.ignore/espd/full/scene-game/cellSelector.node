@@ -1,0 +1,10 @@
+**cellSelector** (field)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:97
+**Signature:** `CellSelector cellSelector`
+
+```java
+97		private static CellSelector cellSelector;
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** CellSelector (app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:11)

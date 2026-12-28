@@ -1,0 +1,7 @@
+
+Callers of "Dewcatcher" (1):
+
+class com.github.epd.sprout.plants::Dewcatcher (java) — app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:22
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:133
+

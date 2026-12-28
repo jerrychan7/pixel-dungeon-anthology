@@ -1,0 +1,76 @@
+
+Callers of "CharSprite.zap" (24):
+
+field com.github.epd.sprout.sprites::CharSprite::zap (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:52
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:120
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:80
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:113
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:77
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:87
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:78
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:116
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:116
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:119
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:127
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:82
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:81
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:131
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:165, 190
+
+method      zapAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:229, 257
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:142
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:78
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:116
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:98
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:76
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:136
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:154
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:77
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:84
+

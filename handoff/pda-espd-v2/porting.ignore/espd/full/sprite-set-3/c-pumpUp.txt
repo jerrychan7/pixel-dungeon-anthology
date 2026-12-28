@@ -1,0 +1,14 @@
+
+Callers of "pumpUp" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.sprites::DemonGooSprite::pumpUp (java) — app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GooSprite::pumpUp (java) — app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::PoisonGooSprite::pumpUp (java) — app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:45 (0):
+
+  (no callers)

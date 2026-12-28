@@ -1,0 +1,173 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java** — 171 lines, 17 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Strength;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.effects.SpellSprite;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.quest.DarkGold;
+14	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+15	import com.github.epd.sprout.mechanics.Ballistica;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.github.epd.sprout.windows.WndBag;
+21	import com.watabou.noosa.audio.Sample;
+22	import com.watabou.utils.Random;
+23	
+24	import java.util.ArrayList;
+25	
+26	public class WandOfMagicMissile extends Wand {
+27	
+28		public static final String AC_DISENCHANT = Messages.get(WandOfMagicMissile.class, "ac_dis");
+29	
+30		private static final String TXT_SELECT_WAND = Messages.get(WandOfMagicMissile.class, "title");
+31	
+32		private static final String TXT_DISENCHANTED = Messages.get(WandOfMagicMissile.class, "dised");
+33	
+34		private static final float TIME_TO_DISENCHANT = 2f;
+35	
+36		private boolean disenchantEquipped;
+37	
+38		private float upgradeChance = 0.5f;
+39	
+40		{
+41			name = Messages.get(this, "name");
+42			image = ItemSpriteSheet.WAND_MAGIC_MISSILE;
+43	
+44			bones = false;
+45		}
+46	
+47		@Override
+48		public ArrayList<String> actions(Hero hero) {
+49			ArrayList<String> actions = super.actions(hero);
+50			if (level > 0) {
+51				actions.add(AC_DISENCHANT);
+52			}
+53			return actions;
+54		}
+55	
+56		@Override
+57		protected void onZap(Ballistica bolt) {
+58	
+59			Char ch = Actor.findChar(bolt.collisionPos);
+60			if (ch != null) {
+61	
+62				int level = level();
+63				int damage = Random.Int(level + 3, 6 + level * 2);
+64				if (Dungeon.hero.buff(Strength.class) != null) {
+65					damage *= (int) 4f;
+66					Buff.detach(Dungeon.hero, Strength.class);
+67				}
+68				ch.damage(damage, this);
+69	
+70				ch.sprite.burst(0xFFFFFFFF, level < 7 ? level / 2 + 2 : 5);
+71			}
+72		}
+73	
+74		@Override
+75		public void execute(Hero hero, String action) {
+76			if (action.equals(AC_DISENCHANT)) {
+77	
+78				if (hero.belongings.weapon == this) {
+79					disenchantEquipped = true;
+80					hero.belongings.weapon = null;
+81					updateQuickslot();
+82				} else {
+83					disenchantEquipped = false;
+84					detach(hero.belongings.backpack);
+85				}
+86	
+87				curUser = hero;
+88				GameScene.selectItem(itemSelector, WndBag.Mode.WAND,
+89						TXT_SELECT_WAND);
+90	
+91			} else {
+92	
+93				super.execute(hero, action);
+94	
+95			}
+96		}
+97	
+98		@Override
+99		protected int initialCharges() {
+100			return 3;
+101		}
+102	
+103		@Override
+104		public void proc(Char attacker, Char defender, int damage) {
+105			if (curCharges < maxCharges){
+106				SpellSprite.show(attacker, SpellSprite.CHARGE);
+107				curCharges++;
+108			}
+109		}
+110	
+111		@Override
+112		public String desc() {
+113			return Messages.get(this, "desc", 3 + level(), 6 + level() * 2);
+114		}
+115	
+116		private final WndBag.Listener itemSelector = new WndBag.Listener() {
+117			@Override
+118			public void onSelect(Item item) {
+119				if (item != null) {
+120	
+121					Sample.INSTANCE.play(Assets.SND_EVOKE);
+122					ScrollOfUpgrade.upgrade(curUser);
+123					evoke(curUser);
+124	
+125					GLog.w(TXT_DISENCHANTED, item.name());
+126	
+127					Dungeon.quickslot.clearItem(WandOfMagicMissile.this);
+128					WandOfMagicMissile.this.updateQuickslot();
+129	
+130					DarkGold gold = Dungeon.hero.belongings.getItem(DarkGold.class);
+131					if (gold != null) {
+132						upgradeChance = (upgradeChance + (gold.quantity() * 0.01f));
+133					}
+134	
+135					int i = 0;
+136					while (i < level) {
+137						if (i < 2) {
+138							Sample.INSTANCE.play(Assets.SND_EVOKE);
+139							ScrollOfUpgrade.upgrade(curUser);
+140							evoke(curUser);
+141							item.upgrade();
+142						} else if (Random.Float() < upgradeChance) {
+143							if (item.level < 15 || item.reinforced) {
+144								Sample.INSTANCE.play(Assets.SND_EVOKE);
+145								ScrollOfUpgrade.upgrade(curUser);
+146								evoke(curUser);
+147								item.upgrade();
+148								upgradeChance = Math.max(0.5f, upgradeChance - 0.1f);
+149							} else {
+150								GLog.w(Messages.get(WandOfMagicMissile.class, "notenough", item.name()));
+151								i = level;
+152							}
+153						}
+154						i++;
+155					}
+156	
+157					item.upgrade();
+158					curUser.spendAndNext(TIME_TO_DISENCHANT);
+159	
+160				} else {
+161					if (disenchantEquipped) {
+162						curUser.belongings.weapon = WandOfMagicMissile.this;
+163						WandOfMagicMissile.this.updateQuickslot();
+164					} else {
+165						collect(curUser.belongings.backpack);
+166					}
+167				}
+168			}
+169		};
+170	}
+171	

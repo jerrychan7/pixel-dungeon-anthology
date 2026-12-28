@@ -1,0 +1,100 @@
+2	package com.github.epd.sprout.actors.mobs;
+23	public class SpectralRat extends Mob implements Callback {
+25		private static final float TIME_TO_ZAP = 1f;
+27		private static final String TXT_SHADOWBOLT_KILLED = Messages.get(SpectralRat.class, "kill");
+29		private static final float SPAWN_DELAY = 2f;
+31		{
+32			name = Messages.get(this, "name");
+33			spriteClass = SpectralRatSprite.class;
+34			baseSpeed = 4f;
+36			HP = HT = 80 + (Dungeon.depth * Random.NormalIntRange(2, 5));
+37			defenseSkill = 2;
+39			loot = new Meat();
+40			lootChance = 0.5f;
+42			properties.add(Property.UNDEAD);
+43			properties.add(Property.EVIL);
+45		}
+48		@Override
+49		public int damageRoll() {
+50			return Random.NormalIntRange(Dungeon.depth / 2, Dungeon.depth);
+51		}
+53		@Override
+54		public int attackSkill(Char target) {
+55			return 50;
+56		}
+58		@Override
+59		public int dr() {
+60			return 10;
+61		}
+63		@Override
+64		protected boolean canAttack(Char enemy) {
+65			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+66		}
+68		@Override
+69		protected boolean doAttack(Char enemy) {
+71			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+73				return super.doAttack(enemy);
+75			} else {
+77				boolean visible = Level.fieldOfView[pos]
+78						|| Level.fieldOfView[enemy.pos];
+79				if (visible) {
+80					sprite.zap(enemy.pos);
+81				} else {
+82					zap();
+83				}
+85				return !visible;
+86			}
+87		}
+89		private void zap() {
+90			spend(TIME_TO_ZAP);
+92			if (hit(this, enemy, true)) {
+93				if (enemy == Dungeon.hero && Random.Int(5) == 0) {
+94					Buff.prolong(enemy, Weakness.class, Weakness.duration(enemy));
+95				}
+97				int dmg = Random.Int(20, 45);
+98				enemy.damage(dmg, this);
+100				if (!enemy.isAlive() && enemy == Dungeon.hero) {
+101					Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+102							Utils.indefinite(name)));
+103					GLog.n(TXT_SHADOWBOLT_KILLED, name);
+104				}
+105			} else {
+106				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+107			}
+108		}
+110		public void onZapComplete() {
+111			zap();
+112			next();
+113		}
+115		@Override
+116		public void call() {
+117			next();
+118		}
+121		@Override
+122		public String description() {
+123			return Messages.get(this, "desc");
+124		}
+126		public static void spawnAround(int pos) {
+127			for (int n : PathFinder.NEIGHBOURS4) {
+128				int cell = pos + n;
+129				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+130					spawnAt(cell);
+131				}
+132			}
+133		}
+135		public static void spawnAroundChance(int pos) {
+136			for (int n : PathFinder.NEIGHBOURS4) {
+137				int cell = pos + n;
+138				if (Level.passable[cell] && Actor.findChar(cell) == null && Random.Float() < 0.75f) {
+139					spawnAt(cell);
+140				}
+141			}
+142		}
+144		public static SpectralRat spawnAt(int pos) {
+146			SpectralRat b = new SpectralRat();
+148			b.pos = pos;
+149			b.state = b.HUNTING;
+150			GameScene.add(b, SPAWN_DELAY);
+152			return b;
+154		}
+156	}

@@ -1,0 +1,96 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java** — 94 lines, 12 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Terror;
+7	import com.github.epd.sprout.items.Gold;
+8	import com.github.epd.sprout.items.food.Meat;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.BruteSprite;
+11	import com.github.epd.sprout.sprites.CharSprite;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.watabou.utils.Bundle;
+14	import com.watabou.utils.Random;
+15	
+16	import java.util.HashSet;
+17	
+18	public class Brute extends Mob {
+19	
+20		{
+21			name = Messages.get(this, "name");
+22			spriteClass = BruteSprite.class;
+23	
+24			HP = HT = 60 + (adj(0) * Random.NormalIntRange(4, 8));
+25			defenseSkill = 15 + adj(0);
+26	
+27			EXP = 8;
+28			maxLvl = 15;
+29	
+30			loot = Gold.class;
+31			lootChance = 0.5f;
+32	
+33			lootOther = new Meat();
+34			lootChanceOther = 0.5f; // by default, see die()
+35		}
+36	
+37		private boolean enraged = false;
+38	
+39		@Override
+40		public void restoreFromBundle(Bundle bundle) {
+41			super.restoreFromBundle(bundle);
+42			enraged = HP < HT / 4;
+43		}
+44	
+45		@Override
+46		public int damageRoll() {
+47			return enraged ? Random.NormalIntRange(30 + adj(0), 70 + adj(0)) : Random.NormalIntRange(15 + adj(0), 40 + adj(0));
+48		}
+49	
+50		@Override
+51		public int attackSkill(Char target) {
+52			return 20 + adj(1);
+53		}
+54	
+55		@Override
+56		protected float attackDelay() {
+57			return 1.2f;
+58		}
+59	
+60		@Override
+61		public int dr() {
+62			return 10 + adj(0);
+63		}
+64	
+65		@Override
+66		public void damage(int dmg, Object src) {
+67			super.damage(dmg, src);
+68	
+69			if (isAlive() && !enraged && HP < HT / 4) {
+70				enraged = true;
+71				spend(TICK);
+72				if (Dungeon.visible[pos]) {
+73					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Brute.class, "enraged"));
+74				}
+75			}
+76		}
+77	
+78		@Override
+79		public String description() {
+80			return Messages.get(this, "desc");
+81		}
+82	
+83		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+84	
+85		static {
+86			IMMUNITIES.add(Terror.class);
+87		}
+88	
+89		@Override
+90		public HashSet<Class<?>> immunities() {
+91			return IMMUNITIES;
+92		}
+93	}
+94	

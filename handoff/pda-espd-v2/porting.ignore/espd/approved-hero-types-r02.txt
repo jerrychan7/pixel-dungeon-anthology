@@ -1,0 +1,1 @@
+hero-types|full/hero-types/round-02|a9fc07fe0ccf452cbbc04b5e160ed51503e5469e508380dc4c0515ccc13bb6a2|说明英雄职业和专精|简单发芽的职业与专精如何决定开局和战斗，装备与背包如何查找、存取和复活，以及点格动作何时结算、交回回合

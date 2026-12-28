@@ -1,0 +1,18 @@
+**findMob** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:1620
+**Signature:** `Mob (int pos)`
+
+```java
+1620		public Mob findMob(int pos) {
+1621			for (Mob mob : mobs) {
+1622				if (mob.pos == pos) {
+1623					return mob;
+1624				}
+1625			}
+1626			return null;
+1627		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Mob (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:49)
+**Called by ←** createMobs (app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:210, 219), placeItems (app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:121), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:52), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java:39)

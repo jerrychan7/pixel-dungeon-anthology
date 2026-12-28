@@ -1,0 +1,32 @@
+
+## 与英雄交互、离队和重建
+
+[点击宠物](@/actors/hero/Hero.java#L1449-L1458)形成交互动作；[执行时](@/actors/hero/Hero.java#L646-L668)若不相邻，只在看得见且靠近成功时返回真，否则让英雄就绪并返回假。相邻才先就绪、转向，再直接返回龙的 `interact()` 结果。[蓝](@P/BlueDragon.java#interact)、[红](@P/RedDragon.java#interact)、[紫](@P/VioletDragon.java#interact)、[暗影](@P/ShadowDragon.java#interact)、[绿](@P/GreenDragon.java#interact)都先解除魔法睡眠，若仍为睡眠状态就改为追猎，再解除 `Paralysis` 并提示；绿龙用 `Bee` 的 `shake`，另四种用 `bee`。这是解除具体状态，不是把麻痹计数直接清零。[魔法睡眠](@/actors/buffs/MagicalSleep.java#detach) [麻痹](@/actors/buffs/Paralysis.java#detach)
+
+以[蓝龙换位](@P/BlueDragon.java#L175-L190)为例：保存龙原格，只有该格可通行且不是深渊，才先让龙的精灵和龙移向英雄，再让英雄精灵和英雄移往保存的格子，英雄花 `1/speed()` 时间并置忙。不满足也返回真，前面的唤醒仍生效，但不执行移动、扣时或置忙。不能直接交换两个位置值：[角色移动](@/actors/Char.java#move)有门和眩晕改向或拒绝移动的处理，飞龙跳过[怪物踩格](@/actors/mobs/Mob.java#move)，非飞行[英雄移动](@/actors/hero/Hero.java#L1772-L1788)还会触发落脚格。交换代码并不检查移动的返回结果。
+
+[查看怪物](@/windows/WndInfoMob.java#L20-L26)会调 `description()`，各龙返回本类 `desc`；[蓝](@P/BlueDragon.java#description,flee)、[绿](@P/GreenDragon.java#description,flee)、[紫](@P/VioletDragon.java#description,flee)、[红](@P/RedDragon.java#description,flee)、[暗影](@P/ShadowDragon.java#description,flee)在逃走时都先删除本类精灵的血条，再调[宠物逃走](@P/PET.java#damage,flee,die)。英雄作为直接伤害来源会增加警告次数并提示，次数大于二便逃走：清持有标志、提示、销毁、删除精灵、发粒子，然后仍调[怪物受伤](@/actors/mobs/Mob.java#damage,destroy)。[销毁已把生命置零并移出调度](@/actors/Char.java#destroy,damage)，所以通常不会再扣血；这和死亡时清持有标志并增加 `petCount` 不同。换层和口哨直接销毁也没有调用这些龙的 `flee()`。[换层](@/scenes/InterlevelScene.java#L550-L562) [口哨](@/items/misc/Whistle.java#L118-L125)
+
+### 喂食改的是活龙，不是英雄保存的副本
+
+[英雄窗口](@/windows/WndHero.java#L504-L509)按五个编号展示吐息进度，冷却恰为零才显示准备好，否则 `(1000-冷却)/10` 是整数除法，之后才四舍五入。[喂食](@/windows/WndHero.java#L550-L594)对本层找到的宠物判食物，另查八邻是否有任一宠物。成功时有缺血才补满并显示治疗，但满血也把冷却写成 **1**、扣一件并提示；不在附近优先报太远，否则报拒食。它没有同步英雄的 `petCooldown`。
+
+[红、绿、紫、蓝的判定](@/windows/WndHero.java#L623-L670)都接受 `Meat` 和 `ChargrilledMeat`；红另接收冻肉和神秘肉，紫在红的基础上加两种坚果，蓝另接收冻肉和种子，绿另接收种子、两种坚果及列出的五种浆果。[暗影](@/windows/WndHero.java#L709-L726)接受上述全部类别。判断用 `instanceof`，不是按显示名比较。
+
+### 读回原对象的数据与按编号重新生成不同
+
+- [宠物存读](@P/PET.java#storeInBundle,restoreFromBundle)先交父类处理，包括[当前生命](@/actors/Char.java#L99-L119)，再处理击杀、等级、类型、经验、冷却、警告次数、召回和停留，最后按读到的等级重算属性。另有[英雄的独立存读](@/actors/hero/Hero.java#L235-L242,L263-L270)，保存持有、跟随标志和前述六项宠物数据，不含警告、召回和停留。
+- [楼梯等操作](@/actors/hero/Hero.java#L952-L963,L1019-L1030,L1061-L1072,L1109-L1120)、[层间场景](@/scenes/InterlevelScene.java#L541-L562)和[传送日志](@/items/teleporter/OtilukesJournal.java#L365-L385)找到宠物时先拷六项到英雄，再销毁并置跟随；找不到则只在仍持有且此前已跟随时保留跟随。[关卡行动者](@/levels/Level.java#L554-L635)在英雄格有角色且跟随时才从可通行无人的八邻中抽格，取得格子、持有且跟随才删除找到的旧宠物和精灵并按编号新建；无格不清跟随，仍花[一拍](@/levels/Level.java#PET_TICK)返回真，留待重试。未知编号没有兜底创建。
+- [口哨](@/items/misc/Whistle.java#execute,getSpawnPos,petCall)先抽一次空格做检查，没有格子或没宠物会花时提示并返回假；通过后在英雄格有人时重新抽格，第二次没得到格子则直接返回假。通过内层检查便先删旧宠物和精灵再按编号创建，之后即使未知编号也报到达、花时间、返回真，执行动作的入口不使用返回值。它不先从旧宠物更新那六项，故刚喂食后就召唤可能读回旧的生命和冷却。
+- [关卡重建](@/levels/Level.java#spawnPet)和[口哨重建](@/items/misc/Whistle.java#spawnPet)都 `spawn(英雄记录的等级)`，再恢复当前生命、位置、追猎、击杀、经验和冷却，入场并安排推出；只有前者清跟随。新实例的警告次数、召回和停留沿用[构造默认值](@P/PET.java#L42-L49)，不能把整只旧龙原封不动地挪过来。
+
+## 网页版怎样拆，怎样验证
+
+以下为移植建议，不改变上述行为。
+
+- 在 `src/logic/actors/mobs/pets/` 保留 `BlueDragon.ts`、`GreenDragon.ts`、`RedDragon.ts`、`ShadowDragon.ts`、`VioletDragon.ts` 五个 `PET` 子类，分别负责冻结、即时电击、布火、三倍伤害和下毒。先不把攻击统一成一种完成回调。父类和关卡等底层文件通过 `classOf` 登记表解析具体类，不能反向导入子类；按编号创建和按存档类名还原分开，不能用名字字符串比较伤害来源。`PET.cooldown` 是吐息整数，而 [Actor.cooldown()](@/actors/Actor.java#cooldown) 是行动时间差，建议前者改名 `breathCooldown` 并同步迁移所有读写，保留存档键 `cooldown`。
+- 保留 `spawn(level)`、`adjustStats(level)`、`earnExp(exp)` 改状态而不返回生命值；面板可调用 `attackSkill(null)`，追猎只把实际角色传给 `canAttack`、`doAttack`，后两者的布尔值分别表示能否攻击、调度能否继续。把喂食、召回、停留和换层记录放在逻辑，`src/ui/` 只传物品选择或操作、展示进度和日志。名字、提示与说明放 `src/content/`，保留按类取词的区别和绿龙击杀文本的初始化时机。
+- 由入口向 `src/logic/outside.ts` 注入随机源、存档服务及输出；规则只取 `Random` 和同步存档容器，实际持久化交 `src/platform/`。冷却按行动算，耗时走行动者时间，不读系统时钟。`src/logic/GameScene.ts` 保留加入怪物、火场和调度的部分；`src/render/` 处理精灵、血条、音效、镜头、粒子和飞弹。逻辑发出带龙标识、目标格和完成通知的请求；近战完成走普通攻击，四种飞弹完成才执行 `zap`，闪电完成只放行。无画面测试也要模拟相同顺序，不要让同步完成抢在绿龙扣时之前恢复调度。
+- 固定随机序列验证[一级蓝龙](@P/BlueDragon.java#act)满血、冷却 1、麻痹时仍抽一次回血随机数且冷却不动；二级同输入才归零，49 级与 50 级跨零均能吐息但只有前者提示。若直接用浮点除法，一级四次就会准备好。[紫龙](@P/VioletDragon.java#adjustStats)三级技能应为 9 而非 9.5，喂食后面板应见 99% 而非 100%。[显示计算](@/windows/WndHero.java#L508-L509)
+- 让一名盟友挡在龙与敌人之间，再移开，分别检查[碰撞格](@/mechanics/Ballistica.java#L80-L110)和是否发出动画。绿龙对水中不飞的敌人若基础抽到 7，传给伤害的是 21，飞行时为 14；完成通知前就已扣时和重置，完成后生命不能再变。[绿龙](@P/GreenDragon.java#doAttack,call) 换成[红龙](@P/RedDragon.java#zap,onZapComplete)则完成前不得扣时、抽命中或伤害，击杀后不应再抽布火随机数，未中仍应重置冷却。另测目标有护盾、生命未变时仍检查附加效果，不能以实扣生命大于零代替存活判定。
+- 对同一条刚喂过、设为停留的龙，分别执行对象存读、立即吹哨、带它换层且堵住所有邻格再放开一格。核对[对象存档](@P/PET.java#restoreFromBundle)、[口哨](@/items/misc/Whistle.java#spawnPet)、[跟随](@/levels/Level.java#L554-L579,spawnPet)三路的冷却来源、停留值和是否重试。再让龙停在不可通行格接受交互，核实状态解除但英雄位置和时间未变。[交互](@P/BlueDragon.java#interact)

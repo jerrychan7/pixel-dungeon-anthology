@@ -1,0 +1,47 @@
+# 机械首领、炮台与追踪炸弹
+
+洞穴里，先杀 DM300 不一定能开门；先拆塔虽能削弱它，却也会招来敌人。矿井里的电塔不参加这场战斗，它的开关是另一名怪物是否还在场。[洞穴入口](levels/CavesBossLevel#press) [塔的受击与死亡](Tower#damage,die) [首领行动与死亡](DM300#act,die) [矿井布置](levels/MinesBossLevel#createMobs) [电塔的检查](LitTower#act,checkOtiluke)
+
+## 洞穴门何时打开
+
+第 15 层选洞穴首领关。英雄第一次踩到入口房间外（连房间外一圈也要越过），先执行普通踩格，再标记进入并锁层，依次放游荡的首领、两座被动塔。三次都独立抽到可走、房外、不可见才停，不排除已有角色，可能重叠；查格会取角色集合里首个位置吻合者。[选关](Dungeon#L629-L631) [进场、封门和同行者移位](levels/CavesBossLevel#press,outsideEntraceRoom) [按格找人](actors/Actor#findChar)
+
+怪物表在此层只给 DM300，反射构造失败返回空，入口随即写状态，没有后备首领；它还被列为独特怪物，但开门条件并不查这张名单。[怪物表](Bestiary#mob,mobClass:139-142,isUnique) [入口](levels/CavesBossLevel#press:212-218)
+
+- [DM300](DM300#DM300,L50-L62,description) 是首领，初始化已鉴定的荆棘斗篷作概率战利品。每次行动先把 `towerAlive` 重设为一，再逐个计入场上 `Tower`，不查生命或距离；普通伤害取正态整数乘该值，减伤为十加四倍该值，命中技能不乘它。两塔在时乘三，拆掉一塔后下一次行动才改为乘二，期间减伤仍按旧值。[计数与战斗属性](DM300#towerAlive,act,damageRoll,dr,attackSkill)
+- [塔](Tower#Tower,L40-L58,description) 随深度和随机数决定生命，非敌对、不可移动但有首领属性，普通攻击技能与伤害为零，减伤十。收到伤害先让全层每只怪物响应英雄当前格，警告、尖叫特效和声音之后才交父类；即使输入为零也会报警。塔自己忽略召唤和状态添加；普通怪物先警觉，非追猎者转游荡并记目标格，追猎者也改目标格。[塔的覆盖](Tower#attackSkill,damageRoll,dr,damage,beckon,add) [父类](Mob#beckon,damage)
+- [DM300 警觉时](DM300#notice) 除父类提示外还指定血条并喊话；[读档](DM300#restoreFromBundle) 直接在恢复后指定，不要求已警觉。血条清除流血标识，每帧按生命比例更新，首领死去或不在集合就隐藏，不等拆塔。[血条](ui/BossHealthBar#assignBoss,update)
+
+死亡时先走父类：清生命、从行动者和查格集合移除、从本层怪物中删除，再在英雄活着时给正经验的奖励，宠物存在也得一份；只有敌对才增加杀敌数，经验不以敌对或 `maxLvl` 为条件。随后精灵死亡，进入父类的露珠、清层及掉落处理。[角色死亡](actors/Char#die,destroy) [移除](actors/Actor#remove) [怪物死亡](Mob#destroy,die)
+
+**最后死的是谁决定额外金币。** [DM300 死后](DM300#bossAlive,die) 只将剩余塔累计入自己的 `bossAlive`，零才通知胜利并在死处掉本层骷髅钥匙；无论如何，持有信标就升级（先提高充能上限），再自动收取 `Sokoban3` 并喊话。自动收取开启但拾取失败掉在英雄脚下，关闭则掉在首领脚下。[信标](items/artifacts/LloydsBeacon#upgrade) [自动收取](items/Item#autocollect)
+
+[塔死后](Tower#bossAlive,die) 在父类之后先爆炸，再累计剩余塔和 DM300；零才通知胜利、掉钥匙和随机金币，最后总会在含中心的可走格尝试撒露珠或装入未满的瓶子。[撒露珠](Mob#explodeDew) 两个死亡计数器都是实例初值零，方法内不清零。若最后一塔炸死仅剩的首领，内层已看不到塔，外层返回也看不到首领，两处均可执行掉钥匙，不能改成全局只奖一次。[塔的顺序](Tower#die,explode) [首领的顺序](DM300#die)
+
+胜利横幅和声音要求英雄活着，掉钥匙不依赖横幅。真正解锁在洞穴的第一次骷髅钥匙 `drop`，先记标志、解锁、把门由墙改为装饰空地并刷新视野，再走普通掉落；不必等拾取，后续钥匙仍交父类。[横幅](scenes/GameScene#bossSlain) [开门](levels/CavesBossLevel#drop)
+
+## 首领放毒、移动与放电
+
+计塔后在自己脚下播入毒气，再交父类行动，因此即使麻痹跳过选敌也已播毒。按类型复用本层气体，新建失败会报告并返回空，首领没有判空；正常交场景加入调度，已在队列中不重复加入。毒气演化时按角色生命上限与深度算整数伤害，余数再随机补一，以气体本身为来源，首领自身免疫。[首领](DM300#act,IMMUNITIES,immunities) [播种](actors/blobs/Blob#seed:199-216) [加入](scenes/GameScene#add:590-591) [去重](actors/Actor#add:250-260) [毒气](actors/blobs/ToxicGas#evolve) [麻痹](Mob#act:157-185)
+
+[移动](DM300#move) 先由父类移动并让非飞行者踩格，所以刚触发后变成失效陷阱也可能治疗；判断用传入的 `step`，不重新取当前位置。缺血时在该地形加 `Int(1, HT-HP)`，放粒子，英雄活着且格可见才报治疗。随后从按当前宽度算出的八邻格抽一个；可见才落石、震屏、发声，水面泛波，否则普通空地改装饰空地。是否可见都查该格，对非自身角色延长麻痹两单位。[踩格](Mob#move) [陷阱变化](levels/Level#mobPress:1310-1316) [延长](actors/buffs/Buff#prolong)
+
+[能否攻击](DM300#canAttack) 看魔法弹首次碰撞是否在敌人格，地形或中途角色可挡。距离取两轴差最大值，不超过一交普通攻击：自身格可见先播动作等完成，否则当场打，随后计攻击时间。普通命中扣随机护甲后才进攻防处理。[弹道](mechanics/Ballistica#MAGIC_BOLT,collide,L79-L97) [距离](levels/Level#distance) [分支](DM300#doAttack) [近击](Mob#doAttack,attackDelay) [结算](actors/Char#attack:124-160)
+
+远程只要 `Level.fieldOfView` 任一端为真就先发出闪电动画；无论动画如何，都立即花 `TIME_TO_ZAP` 两单位并判魔法命中（攻击掷值加倍后与防御掷值比，平手命中）。命中取 `[10,22)`，目标在水里且不飞才乘 1.5 截断，传入电击对象而非首领，闪光冒火花；击中英雄震屏，结算后英雄仍死亡才按怪物记败并用 `TXT_LIGHTNING_KILLED` 提示。未中只显示闪避。[放电](DM300#TIME_TO_ZAP,TXT_LIGHTNING_KILLED,doAttack) [命中](actors/Char#hit) [来源](levels/traps/LightningTrap#LIGHTNING,Electricity) [英雄可复活](actors/hero/Hero#die:1675-1692)
+
+有动画返回假，没动画返回真；[精灵](sprites/DM300Sprite#zap) 把首领交给[闪电](effects/Lightning#update:65-72)，结束时[回调](DM300#call) 只执行 `next()`，不能再伤一次。行动线程在返回假时等通知，`next` 仅当自己仍是当前行动者才清空它；场景更新发现空闲且英雄活着才启动或唤醒。返回真但英雄已死也会停。[行动者](actors/Actor#next,processing,process:182-236) [场景更新](scenes/GameScene#update:429-440)
+
+## 塔怎样造出故障机器人
+
+[塔行动](Tower#act) 在父类前抽四选一：抽到一，只让别的塔闪烁；二且整层怪物少于十，才造机器人并提示，哪怕没造出；其余直接继续。只在进入前检查数量，九只时可能一次增到十三只。北、东、南、西逐格检查可走且无人，`spawnAt` 自己不复查，直接设置位置、追猎，延迟两单位加入并返回实例。[邻格](utils/PathFinder#L44-L48) [生成](BrokenRobot#spawnAround,spawnAt,SPAWN_DELAY) [注册](scenes/GameScene#add:615-619) [排期与查格](actors/Actor#addDelayed,add:250-269,findChar)
+
+[故障机器人](BrokenRobot#BrokenRobot,L41-L58,dr,description) 还在第 12 至 14 层加权表里。普通房间生成会检查空位与可走，首只标原生，同房补抽那只没有这行；本层清空后数量不足可经变种表补充，机器人没有变种替换，设游荡后要求英雄存活、有出生格且距离至少四才加入。不能把造塔路径的追猎和延迟套到这些入口。[表与变种](Bestiary#mobClass:124-137,mutable) [初生](levels/RegularLevel#createMobs:202-225) [补充](levels/Level#L526-L541)
+
+它用光照距离、固定减伤和随机初始生命；`adj(0)`、`adj(1)` 的 `switch` 没有 `break`，都会落到默认值一，故生命、防御、射击命中和伤害上限并不按深度增长。[初始化](BrokenRobot#L45-L57,attackSkill,attack) [调整](Mob#adj) 充能卷轴是主掉落，失败才另掷红露珠；臂章加成分单、双掉落，双项主概率封顶一半。关闭自动拾取时创建函数已经调用掉落，露珠返回后外层仍会再调用，不能擅自去重。[掉落流程](Mob#die:597-639,createLoot,createLootOther)
+
+[机器人行动](BrokenRobot#act) 先保留父类返回值，只要此时 `enemySeen` 就抽 `Int(50)`，等于一时报故障并在自身格爆炸，回来若生命不足一再 `die(null)`；不要求刚刚命中，也不改返回值。游荡发现敌人即可设置该标志，追猎中即使刚排了可见射击也能触发。[状态](Mob#act:875-902,act:914-939)
+
+[塔爆炸](Tower#explode) 和[机器人爆炸](BrokenRobot#explode) 都先发声，可见才画中心爆光及各格烟雾；按线性下标过滤越界，可燃格先改余烬并刷图，再结算人物，最后仅改过地形才重算视野。塔只扫八邻，不碰物堆；机器人以自身格开始扫九格，每格查人前先炸物堆。普通箱、拟态箱和骸骨只转普通堆返回，普通堆按快照处理，可能碎药水，普通炸弹先移出再引爆。[顺序](utils/PathFinder#L44-L48) [物堆](items/Heap#explode:318-345)
+
+两者中心下限为深度加五（塔通常走不到），外围为一，上限为十加两倍深度；正态掷值减 `Int(减伤)` 后仅正值调用伤害，来源为爆炸者，英雄死亡按物品 bomb 记败。机器人在自身格若已死还显式 `die(this)` 并尝试擦除精灵。普通致死伤害已经同步触发一次死亡，所以连同外层判死可能多次进入经验和掉落逻辑，不能把爆炸写成必死或默认幂等。[两种爆炸](Tower#explode:154-172) [机器人自伤](BrokenRobot#explode:213-235,act:70-82) [死亡入口](actors/Char#damage:293-299) [重复调用的影响](Mob#destroy,die)

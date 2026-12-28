@@ -1,0 +1,276 @@
+
+Callers of "doAttack" — 35 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::AdultDragonViolet::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:70 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::BrokenRobot::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:104 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::CrabKing::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:112 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::DM300::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:104 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Eye::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:81 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::FishProtector::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:66 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::FlyingProtector::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:65 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::ForestProtector::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:66 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Goo::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:117 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::GraveProtector::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:65 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::HermitCrab::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:86 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::LitTower::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:135 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::MagicEye::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:80 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Mob::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429 (27):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:113
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:102
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:73
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:106
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:80
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:71
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:164
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:112
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:120
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:75
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:138
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:74
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:110
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:124
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:918
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:119
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:135
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:71
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:91
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:69
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:129
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:77
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:110 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:110 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:111 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Otiluke::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:124 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Shaman::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:72 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Shell::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:101 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::SpectralRat::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:68 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Tengu::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:131 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::TenguDen::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:95 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::TenguEscape::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:103 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::VaultProtector::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:64 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Warlock::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:69 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::Zot::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:157 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs::ZotPhase::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:75 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+
+
+method com.github.epd.sprout.actors.mobs.pets::BlueDragon::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:104 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:119 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::GreenDragon::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:115 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::RedDragon::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:107 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::ShadowDragon::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:104 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::SugarplumFairy::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:130 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::VioletDragon::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:108 (0):
+
+  (no callers)

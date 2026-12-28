@@ -1,0 +1,40 @@
+
+Callers of "cleanWalls" (12):
+
+method com.github.epd.sprout.levels::Level::cleanWalls (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:921
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:553
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:557
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:555
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:258
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:457
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:556
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:508
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:487
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:67
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:430
+
+method      create
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:345
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:456
+

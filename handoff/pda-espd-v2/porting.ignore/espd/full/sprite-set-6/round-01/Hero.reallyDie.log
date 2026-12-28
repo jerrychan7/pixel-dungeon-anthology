@@ -1,0 +1,70 @@
+**reallyDie** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1710
+**Signature:** `void (Object cause)`
+
+```java
+1710		public static void reallyDie(Object cause) {
+1711	
+1712			int length = Dungeon.level.getLength();
+1713			int[] map = Dungeon.level.map;
+1714			boolean[] visited = Dungeon.level.visited;
+1715			boolean[] discoverable = Level.discoverable;
+1716	
+1717			for (int i = 0; i < length; i++) {
+1718	
+1719				int terr = map[i];
+1720	
+1721				if (discoverable[i]) {
+1722	
+1723					visited[i] = true;
+1724					if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+1725						Level.set(i, Terrain.discover(terr));
+1726						GameScene.updateMap(i);
+1727					}
+1728				}
+1729			}
+1730	
+1731			Bones.leave();
+1732	
+1733			Dungeon.observe();
+1734			GameScene.updateFog();
+1735	
+1736			Dungeon.hero.belongings.identify();
+1737	
+1738			int pos = Dungeon.hero.pos;
+1739	
+1740			ArrayList<Integer> passable = new ArrayList<Integer>();
+1741			for (Integer ofs : PathFinder.NEIGHBOURS8) {
+1742				int cell = pos + ofs;
+1743				if ((Level.passable[cell] || Level.avoid[cell])
+1744						&& Dungeon.level.heaps.get(cell) == null) {
+1745					passable.add(cell);
+1746				}
+1747			}
+1748			Collections.shuffle(passable);
+1749	
+1750			ArrayList<Item> items = new ArrayList<Item>(
+1751					Dungeon.hero.belongings.backpack.items);
+1752			for (Integer cell : passable) {
+1753				if (items.isEmpty()) {
+1754					break;
+1755				}
+1756	
+1757				Item item = Random.element(items);
+1758				Dungeon.level.drop(item, cell).sprite.drop(pos);
+1759				items.remove(item);
+1760			}
+1761	
+1762			GameScene.gameOver();
+1763	
+1764			if (cause instanceof Hero.Doom) {
+1765				((Hero.Doom) cause).onDeath();
+1766			}
+1767	
+1768			Dungeon.deleteGame(Dungeon.hero.heroClass, true);
+1769		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1263), element (app/src/main/java/com/watabou/utils/Random.java:101), gameOver (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:705), leave (app/src/main/java/com/github/epd/sprout/Bones.java:34), updateFog (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:681), discover (app/src/main/java/com/github/epd/sprout/levels/Terrain.java:151), set (app/src/main/java/com/github/epd/sprout/levels/Level.java:953), deleteGame (app/src/main/java/com/github/epd/sprout/Dungeon.java:1209), updateMap (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:664), drop (app/src/main/java/com/github/epd/sprout/levels/Level.java:978), getLength (app/src/main/java/com/github/epd/sprout/levels/Level.java:1608), identify (app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:138), +4 more
+**Called by ←** die (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1699), saveAll (app/src/main/java/com/github/epd/sprout/Dungeon.java:1040), onClick (app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:68)

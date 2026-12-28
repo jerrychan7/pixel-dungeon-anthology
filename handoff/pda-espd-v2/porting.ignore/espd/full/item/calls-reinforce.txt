@@ -1,0 +1,2 @@
+Callers of "reinforce" (0):
+method com.github.epd.sprout.items::Item::reinforce (java) — items/Item.java:308

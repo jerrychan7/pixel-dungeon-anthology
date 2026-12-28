@@ -1,0 +1,207 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java** — 205 lines, 22 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.actors.buffs.Light;
+11	import com.github.epd.sprout.actors.buffs.Ooze;
+12	import com.github.epd.sprout.actors.buffs.Poison;
+13	import com.github.epd.sprout.actors.buffs.Roots;
+14	import com.github.epd.sprout.effects.Pushing;
+15	import com.github.epd.sprout.effects.Speck;
+16	import com.github.epd.sprout.items.potions.PotionOfMending;
+17	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+18	import com.github.epd.sprout.items.weapon.enchantments.Death;
+19	import com.github.epd.sprout.levels.Level;
+20	import com.github.epd.sprout.levels.Terrain;
+21	import com.github.epd.sprout.levels.features.Door;
+22	import com.github.epd.sprout.messages.Messages;
+23	import com.github.epd.sprout.scenes.GameScene;
+24	import com.github.epd.sprout.sprites.DemonGooSprite;
+25	import com.github.epd.sprout.utils.GLog;
+26	import com.watabou.utils.Bundle;
+27	import com.watabou.utils.Random;
+28	
+29	import java.util.ArrayList;
+30	import java.util.HashSet;
+31	
+32	public class DemonGoo extends Mob {
+33	
+34		protected static final float SPAWN_DELAY = 2f;
+35	
+36		private int demonGooGeneration = 0;
+37	
+38		private static final String DEMONGOOGENERATION = "demonGooGeneration";
+39	
+40		{
+41			name = Messages.get(this, "name");
+42			HP = HT = 200 + (adj(0) * Random.NormalIntRange(4, 7));
+43			EXP = 10;
+44			defenseSkill = 10 + adj(1);
+45			//10
+46			spriteClass = DemonGooSprite.class;
+47			baseSpeed = 2f;
+48			viewDistance = Light.DISTANCE;
+49	
+50			loot = new PotionOfMending();
+51			lootChance = 1f;
+52	
+53			properties.add(Property.UNDEAD);
+54		}
+55	
+56		private static final float SPLIT_DELAY = 1f;
+57	
+58		@Override
+59		protected boolean act() {
+60			boolean result = super.act();
+61	
+62			if (Level.water[pos] && HP < HT) {
+63				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+64				HP++;
+65			} else if (Level.water[pos] && HP == HT && HT < 200) {
+66				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+67				HT = HT + 5;
+68				HP = HT;
+69			}
+70			return result;
+71		}
+72	
+73	
+74		@Override
+75		public int damageRoll() {
+76			return Random.NormalIntRange(30 + adj(1), 60 + adj(1));
+77		}
+78	
+79		@Override
+80		public int attackSkill(Char target) {
+81			return 35 + adj(1);
+82		}
+83	
+84		@Override
+85		public int dr() {
+86			return 20 + adj(1);
+87			//10
+88		}
+89	
+90		@Override
+91		public void storeInBundle(Bundle bundle) {
+92			super.storeInBundle(bundle);
+93			bundle.put(DEMONGOOGENERATION, demonGooGeneration);
+94		}
+95	
+96		@Override
+97		public void restoreFromBundle(Bundle bundle) {
+98			super.restoreFromBundle(bundle);
+99			demonGooGeneration = bundle.getInt(DEMONGOOGENERATION);
+100		}
+101	
+102		@Override
+103		public int defenseProc(Char enemy, int damage) {
+104	
+105			if (HP >= damage + 2) {
+106				ArrayList<Integer> candidates = new ArrayList<Integer>();
+107				boolean[] passable = Level.passable;
+108	
+109				int[] neighbours = {pos + 1, pos - 1, pos + Dungeon.level.getWidth(),
+110						pos - Dungeon.level.getWidth()};
+111				for (int n : neighbours) {
+112					if (passable[n] && Actor.findChar(n) == null) {
+113						candidates.add(n);
+114					}
+115				}
+116	
+117				if (candidates.size() > 0) {
+118					GLog.n(Messages.get(DemonGoo.class, "divide"));
+119					DemonGoo clone = split();
+120					clone.HP = (HP - damage) / 2;
+121					clone.pos = Random.element(candidates);
+122					clone.state = clone.HUNTING;
+123	
+124					if (Dungeon.level.map[clone.pos] == Terrain.DOOR) {
+125						Door.enter(clone.pos);
+126					}
+127	
+128					GameScene.add(clone, SPLIT_DELAY);
+129					Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+130	
+131					HP -= clone.HP;
+132				}
+133			}
+134	
+135			return damage;
+136		}
+137	
+138	
+139		private DemonGoo split() {
+140			DemonGoo clone = new DemonGoo();
+141			clone.demonGooGeneration = demonGooGeneration + 1;
+142			if (buff(Burning.class) != null) {
+143				Buff.affect(clone, Burning.class).reignite(clone);
+144			}
+145			if (buff(Poison.class) != null) {
+146				Buff.affect(clone, Poison.class).set(2);
+147			}
+148			return clone;
+149		}
+150	
+151		@Override
+152		public int attackProc(Char enemy, int damage) {
+153			if (Random.Int(3) == 0) {
+154				Buff.affect(enemy, Ooze.class);
+155				enemy.sprite.burst(0x000000, 5);
+156			}
+157			return damage;
+158		}
+159	
+160		@Override
+161		public void notice() {
+162			super.notice();
+163			yell(Messages.get(DemonGoo.class, "notice"));
+164		}
+165	
+166		@Override
+167		public String description() {
+168			return Messages.get(this, "desc");
+169		}
+170	
+171		@Override
+172		public void die(Object cause) {
+173	
+174			super.die(cause);
+175			yell(Messages.get(DemonGoo.class, "die"));
+176		}
+177	
+178	
+179		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+180	
+181		static {
+182			RESISTANCES.add(ToxicGas.class);
+183			RESISTANCES.add(Death.class);
+184			RESISTANCES.add(ScrollOfPsionicBlast.class);
+185		}
+186	
+187		@Override
+188		public HashSet<Class<?>> resistances() {
+189			return RESISTANCES;
+190		}
+191	
+192		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+193	
+194		static {
+195			IMMUNITIES.add(Roots.class);
+196		}
+197	
+198		@Override
+199		public HashSet<Class<?>> immunities() {
+200			return IMMUNITIES;
+201		}
+202	
+203	
+204	}
+205	

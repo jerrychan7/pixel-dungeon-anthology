@@ -1,0 +1,27 @@
+
+Callers of "Sentinel" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.actors.mobs::Sentinel (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:24 (6):
+
+namespace   com.github.epd.sprout.levels.painters [imports]
+  app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java:4
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:16
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:13
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:5
+
+method      decorate [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java:51
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:135
+
+
+method com.github.epd.sprout.actors.mobs::Sentinel::Sentinel (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:37 (0):
+
+  (no callers)

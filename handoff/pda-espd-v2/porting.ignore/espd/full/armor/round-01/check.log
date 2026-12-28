@@ -1,0 +1,17 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/armor/round-01/armor.md sha256=c8dbc25428a54826463918c5dce980da5564b5934f4552d9c1e37a96f2974a63
+porting.ignore/espd/full/armor/targets.txt sha256=8b88f91fb3275d14bd4694df698dc92aee0ada6bcd5e5a9219cf2ff799bcef47
+
+检查了 1 份文档、0 份源码，共 120 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/armor/Armor.java show=51 coverage=51 一致=true 已指到=51 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/ClothArmor.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/LeatherArmor.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/MailArmor.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/PlateArmor.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/ScaleArmor.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=11

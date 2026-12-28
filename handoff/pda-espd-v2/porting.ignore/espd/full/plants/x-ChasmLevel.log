@@ -1,0 +1,10 @@
+**app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java** — 189 lines, 16 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+21	import com.github.epd.sprout.plants.Flytrap;
+22	import com.github.epd.sprout.plants.Phaseshift;
+28	public class ChasmLevel extends RegularLevel {
+122			addItemToSpawn(new Phaseshift.Seed());
+123			addItemToSpawn(new Phaseshift.Seed());
+124			addItemToSpawn(new Phaseshift.Seed());
+125			addItemToSpawn(new Flytrap.Seed());
+126			addItemToSpawn(new Flytrap.Seed());
+127			addItemToSpawn(new Flytrap.Seed());

@@ -1,0 +1,46 @@
+# 简单发芽的装备、随机物品、金币和物品堆
+
+## 换装备时，什么时候才算卸下
+
+[EquipableItem#EquipableItem,TXT_UNEQUIP_CURSED,AC_EQUIP,AC_UNEQUIP,L20-L22] 是可留下遗物的抽象物品，装备、卸下和诅咒提示使用消息表。[WndItem#L54-L65] 根据动作列表造按钮；点后传英雄和动作文本，关掉物品及所属窗口，卸下动作还重开背包，不问是否成功。[EquipableItem#execute,doEquip] 收到装备动作先记快捷栏下标，再调用具体类的布尔方法；只要原来在栏里，就写回同一对象并刷新，失败或还在等选择也一样。卸下用 `collect=true`，其他动作交给 [Item#execute:122-136]，并非所有动作都先走父类。
+
+[EquipableItem#doUnequip:97-99,doUnequip:74-95,time2equip] 两参版补 `single=true`，三参版可被覆盖。基类先查诅咒，提示名字并返回假，不费时；否则按 `time2equip` 计时，默认一回合。`single` 为真调 [Hero#spendAndNext]（忙碌、花时间、`next`），否则只花时间。然后才考虑收回：[Item#collect:149-188] 已有同一对象直接成功，否则先试接纳它的子袋，再试堆叠，最后才看容量并插入排序。要求收回而失败时调用脱离钩子、清快捷栏、刷新、在英雄脚下落地，**仍返回真**；基类不清装备槽。[Armor#time2equip,doEquip,doUnequip] 卸甲用两回合，换甲卸旧件用 `(true,false)`；成功才清甲并更新外观。新甲和其他装备发现诅咒时用 [EquipableItem#equipCursed] 播粒子和音效，提示由具体类补。
+
+- [EquipableItem#doDrop,cast] 丢弃已穿物品要先 `(false,false)` 卸下；投掷只有已穿且数量恰为一才走这道检查。失败即止。[Item#doDrop,thrower,cast:514-549] 丢弃先花时并交出行动，再整件脱离并落地；选格取消不投，选中按弹道碰撞格算目标，标忙、记录延迟，投射物受速度和狙击标记影响；等飞行动画回调才拆一个、`onThrow`、花时并交出行动。[Item#detach:204-238,detachAll] 整件脱离先清快捷栏，再递归找对象，找不到也返回原对象；多件先减量再经存档复制一件，复制异常返回空且不补量，投掷回调没有判空。
+- [WndTradeItem#sell,sellOne] 卖整件先对已穿物品用两参版传假，失败不成交；卖堆中一件直接拆分。铁匠分别对穿着的两件传真、假，不按返回值中止。[Blacksmith#L169-L195] [Monk#attackProc] 击落非拳套、无诅咒的武器时直接清武器槽和快捷栏、掉落、提示并刷新，不走卸下。
+
+### 武器槽和攻击
+
+[KindOfWeapon#KindOfWeapon,actions,isEquipped,TXT_EQUIP_CURSED,TIME_TO_EQUIP] 在原动作后按武器槽是否就是自己追加卸下或装备；[Wand#actions] 非法师删掉这两项。[KindOfWeapon#doEquip,doUnequip] 先从包里整件取新武器，再用两参版收旧武器，失败只尝试把新品放回包并返回假。旧武器在父类成功后才清槽。成功路径把新品写入槽，激活、刷新快捷栏、标记诅咒已知，必要时播诅咒并提示，再花一回合并 `next`。所以普通换武器有两次 `spendAndNext` 调用，不能按换甲处理。[MissileWeapon#doEquip,proc] 装投射物先弹确认并返回假，确认才直接进父类装备；近战使用可叠投射物触发效果时，最后一件传双假卸下，否则 `detach(null)`，多件路径不访问容器。
+
+[EquipableItem#activate] 的 `Char` 版和 [KindOfWeapon#activate] 的 `Hero` 版都是空实现，却是**重载**。[Belongings#restoreFromBundle,L176-L214] 恢复或复活时，武器槽以英雄参数重新激活，杂物槽则走角色版，不执行整套装备动作。[Wand#activate,doUnequip,collect,onDetach,stopCharging] 激活或成功收入有主的袋时充能，卸下先停充再调用父类，即使被诅咒拒绝也已停充。[RelicMeleeWeapon#doEquip,activate,doUnequip] 和 [JupitersWraith#doEquip,activate,doUnequip] 先激活被动再调用父类，不能把第一次激活挪到成功分支；进入武器基类成功路径还会再激活，卸下成功才拆当前被动。
+
+[KindOfWeapon#MIN,MAX,damageRoll,acuracyFactor,speedFactor,reachFactor,proc] 默认伤害上下界从零、一开始，用 [Random#NormalIntRange] 两次抽样取平均后映射到包含两端的整数；命中与速度系数、攻击距离默认都是一，命中后钩子不做事。[Wand#L256-L257] 会改上下界，[Weapon#damageRoll,acuracyFactor,speedFactor,proc] 在基础伤害上调整，另算命中、速度并触发附魔。[Hero#L315-L318,L365-L374,L439-L443,L1160-L1164,L1196-L1213] 命中、伤害、延迟和攻击效果优先用临时远程武器，检查近战距离用装备槽；效果收到攻守双方和伤害，不返回替代伤害。普通钩子排除法杖，战斗法师分支才调用法杖钩子，有伤害且未充满时再充一次，最后加上当前充能数。[Hero#L1199-L1223] [WandOfBlink#reachFactor] 对战斗法师还增加攻击距离，[AttackIndicator#L85-L92] 选择目标时也读武器距离。[MissileWeapon#actions] 只给女猎手和盗贼保留装备选项；[Boomerang#cast,circleBack] 和 [JupitersWraith#cast,circleBack] 在父类投掷前记装备状态，已装备先把快捷栏转为占位；回旋时原已装备则直接写回武器槽、花负的装备时间并恢复快捷栏，否则收包失败落地。[HeroClass#L210-L214] 开局也可直接写槽并激活披风。[Statue#L103-L103] 也传怪物作攻击者，不能把钩子缩为英雄专用。
+
+### 四个杂物槽
+
+[KindofMisc#KindofMisc,TIME_TO_EQUIP,isEquipped,doEquip:56-83] 任一槽是自己就算已装备；有空位按一至四取首空，**先写槽再拆一件**，激活、标记诅咒已知、必要时播诅咒和提示，花一回合并交出行动，返回真。[KindofMisc#doEquip:17-54,onSelect] 满槽时捕获四个旧对象，显示四个名字并立即返回假。[WndOptions#L36-L46] 按钮关窗后按下标回调；前三项分别取对应对象，其余分支取第四件。用 `(true,false)` 卸旧，成功才让新品重新执行装备动作，所以满包可能先把旧件落地，再从包里取新品。[KindofMisc#doUnequip] 仅父类成功后按身份清首个匹配，前三个都不匹配直接清第四个，没有再验证。
+
+[Artifact#doEquip,activate,doUnequip] 先拒绝同具体类的神器，父类成功才鉴定；激活挂被动，卸下成功拆被动和存在的主动效果。[Ring#activate,doUnequip] 和 [MiscEquippable#activate,doUnequip] 分别管理自己的状态。[RingOfHaste#doEquip,doUnequip] 满足宠物条件时先开宠物窗口再继续装备，卸下也可能在父类检查前就清掉宠物加速。不能把返回假一律理解为未改变状态。
+
+## 从哪个池子取物品
+
+[Generator#Generator,Category,L157-L163,classes,probs,prob,superClass,Category:171-174] 每个类别有初始大类权重和用来分类的父类，内部另有等下标的类数组和权重数组。[Item#L74-L79,collect:173-180] 收入新物品后排序用 [Generator#order]，按声明顺序找第一个匹配的父类，并不看物品从哪张表抽出；没匹配时一般物品排倒数第二档，袋子最后。比如第二卷轴池仍归卷轴，同为食物父类的浆果和蘑菇不会另排到后面。
+
+- [Generator#L194-L242] 金币池只有金币；两张卷轴表类顺序相同，第二张允许第一张权重为零的特殊卷轴；药剂池还含不是药剂的 [Egg#Egg]。[WaterOfTransmutation#L262-L286] 在换药时直接强转，抽到蛋的类型错误在生成器返回后才发生。[AlchemistsToolkit#L49-L62] 直接按药剂表取类，[UnstableSpellbook#L57-L74,L103-L137] 用卷轴权重副本编排，也有直接指定两种卷轴池的抽法。
+- [Generator#L244-L306] 法杖、武器、防具、食物、戒指和神器各自按数组取类，零权重仍占下标；武器含投射物，神器中的 [RingOfDisintegration#RingOfDisintegration] 和 [RingOfFrost#RingOfFrost] 继承神器而非普通戒指。[Generator#L308-L359] 普通种子混有坚果和浆果，真种子表范围更小，另两张种子表的候选权重不同；前两张在静态初始化时读取 `moreLoots`，不是每抽一次重读。[Generator#L361-L373] 浆果、蘑菇单列，第二张诺恩石表禁用绿色，保留其他位置。
+- [HighGrass#L81-L106] 分别取种子、蘑菇、浆果和稀有种子；[WaterOfUpgradeEating#L60-L79] 取稀有表，[WaterOfTransmutation#L232-L241] 指定第二种子池。[WandOfTransfusion#L126-L126] 和 [RandomWand#L181-L181] 却把普通池结果强转种子，抽到 [Nut#Nut] 这种食物会失败。类别参数不能当返回类型保证。
+
+[Generator#categoryProbs,reset,random:381-383,random:385-409] 有序映射初始为空，重置按声明顺序写初始权重；[InterlevelScene#L175-L184] 换层线程在分派模式前重置，[Dungeon#L1058-L1067] 读档也重置。无参版先按映射抽类别，再和显式指定类别一样**先把该大类当前权重减半**，不改类内权重。零权重类别仍能显式抽取。普通分支按数组抽类，无参构造再调用实例的 `random()`，用它的返回值；类别缺失、未重置导致取值为空或构造、随机化等抛出异常，类别版返回空，不回滚减半。[Generator#random:411-421] 传具体类则直接构造并随机化，异常返回空，不减半。
+
+[Random#chances:41-60,chances:62-90,Float:17-19] 两版都按累计权重严格大于抽值选取；数组全零仍抽一次再给 `-1`，映射总和非正直接给空。映射版末次比较仍失败时读下一项会越界（浮点舍入可使抽值等于总和），无参生成在进入类别版的异常处理前就求了这个参数。[RegularLevel#L309-L316] 直接把无参结果交给落地并写类型；[Mob#L651-L668,L689-L707] 两路掉落分别区分类别、类对象和现成物品。[Ghost#L438-L438] 指定飞镖类，[TreasuryRoom#L34-L38] 随机挑类别或直接随机金币，[ShopRoom#L230-L245] 抽到神器分支立即鉴定；不能在统一入口悄悄补发或跳过空结果。
+
+[Generator#randomArmor:423-428,randomArmor:430-448,randomWeapon:450-455,randomWeapon:457-475] 默认目标力量用起始力量加力量药剂限量计数，不是当前力量。先抽并构造两件，再依次随机化两件，按力量需求与目标差的绝对值挑近者，相等取第二件，异常给空。[Ghost#L308-L326] 任务会传固定目标或随循环变化的目标，武器还筛选；[Mimic#spawnAt:152-170] 直接用无参武器、防具助手再鉴定，不减大类权重，戒指和法杖奖励走类别版会减。[Skeleton#L73-L85] 多次按武器类别抽，不能合并为一次助手调用。
+
+### 神器何时会重复
+
+[Generator#INITIAL_ARTIFACT_PROBS,spawnedArtifacts,initArtifacts,randomArtifact] 初始化复制初始权重，幽灵任务已完成才打开下标 12，清空已出简单类名列表。抽不到或异常返回空；抽中先构造，清对应权重、记名，最后随机化，末步失败也已占用。[Generator#random:395-401] 按神器类别抽到空就递归改抽戒指，连戒指大类也减半；[WaterOfTransmutation#changeArtifact] 直接抽神器，空就返回空，不改抽，成功才转移诅咒及强化信息。
+
+[Generator#removeArtifact] 已记名、类不精确匹配、权重不等于一都返回假；否则清权重并记名。[Bones#L143-L166] 取遗物时失败折价成金，成功后若构造异常也折金；即使构造成功，设诅咒和转移等级的是新对象，返回的却是原物。
+
+[Dungeon#L213-L220,L978-L989,L1108-L1116,L1176-L1176] 开局重置任务后初始化神器；保存有任务和神器两部分，完整读档先还原或重置任务。[Generator#ARTIFACTS,storeInBundle,restoreFromBundle] 只保存神器简单名数组，不存衰减后的大类权重。恢复先初始化，再追加存名并按名将对应权重置零，未知名仍留在列表。注意 [Ghost#L338-L359] 同层任务处理时把下标 **10** 写一，不是注释说的玫瑰；[Generator#L297-L306,initArtifacts] 这里是分解之戒 `RingOfDisintegration`，玫瑰在 12。故任务可能让已抽过的第 10 项再次可抽（抽取不检查名字），而重读存档会按任务状态开启玫瑰再排除已记名项。

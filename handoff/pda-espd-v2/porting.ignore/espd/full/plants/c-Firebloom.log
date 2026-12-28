@@ -1,0 +1,10 @@
+
+Callers of "Firebloom" (2):
+
+class com.github.epd.sprout.plants::Firebloom (java) — app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:15
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:41
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:137
+

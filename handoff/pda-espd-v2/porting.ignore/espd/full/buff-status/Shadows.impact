@@ -1,0 +1,34 @@
+
+Impact of changing "Shadows" — 20 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Shadows (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java:12
+app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java
+  class       Shadows:12
+  constant    LEFT:16
+  method      storeInBundle:18
+  method      restoreFromBundle:25
+  field       left:14
+  method      act:49
+  method      detach:43
+  method      icon:72
+  method      toString:77
+  method      prolong:68
+  method      attachTo:31
+  method      desc:82
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java
+  method      detach:25
+  method      icon:31
+  method      toString:36
+  method      attachTo:15
+  method      desc:61
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/levels/Level.java
+  namespace   com.github.epd.sprout.levels:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+

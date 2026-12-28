@@ -1,0 +1,627 @@
+
+Callers of "CharSprite.showAlert" (1):
+
+method com.github.epd.sprout.sprites::CharSprite::showAlert (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:369
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:817
+
+
+Callers of "CharSprite.hideAlert" (1):
+
+method com.github.epd.sprout.sprites::CharSprite::hideAlert (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:381
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:164
+
+
+Callers of "CharSprite.sleeping" (0):
+
+field com.github.epd.sprout.sprites::CharSprite::sleeping (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:73
+[i] No callers found for "CharSprite.sleeping"
+
+Callers of "SpellSprite.reset" (1):
+
+method com.github.epd.sprout.effects::SpellSprite::reset (java) — app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:48
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:115
+
+
+Callers of "FloatingText.reset" (2):
+
+method com.github.epd.sprout.effects::FloatingText::reset (java) — app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:63
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:86
+
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:91
+
+Game.onDrawFrame
+**onDrawFrame** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Game.java:190
+**Signature:** `void (GL10 gl)`
+
+```java
+190		@Override
+191		public void onDrawFrame(GL10 gl) {
+192	
+193			if (width == 0 || height == 0) {
+194				return;
+195			}
+196	
+197			SystemTime.tick();
+198			long rightNow = SystemClock.elapsedRealtime();
+199			step = (now == 0 ? 0 : rightNow - now);
+200			now = rightNow;
+201	
+202			step();
+203	
+204			NoosaScript.get().resetCamera();
+205			NoosaScriptNoLighting.get().resetCamera();
+206			GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
+207			GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
+208			draw();
+209		}
+```
+ScrollOfMagicMapping.doRead
+**doRead** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:29
+**Signature:** `void ()`
+
+```java
+29		@Override
+30		protected void doRead() {
+31	
+32			if (Dungeon.depth > 50 && Dungeon.hero.buff(MagicSight.class) == null) {
+33				GLog.w(TXT_PREVENTING);
+34				SpellSprite.show(curUser, SpellSprite.MAP);
+35				Sample.INSTANCE.play(Assets.SND_READ);
+36				Invisibility.dispel();
+37	
+38				setKnown();
+39	
+40				curUser.spendAndNext(TIME_TO_READ);
+41				return;
+42			}
+43	
+44			int length = Dungeon.level.getLength();
+45			int[] map = Dungeon.level.map;
+46			boolean[] mapped = Dungeon.level.mapped;
+47			boolean[] discoverable = Level.discoverable;
+48	
+49			boolean noticed = false;
+50	
+51			for (int i = 0; i < length; i++) {
+52	
+53				int terr = map[i];
+54	
+55				if (discoverable[i]) {
+56	
+57					mapped[i] = true;
+58					if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+59	
+60						Level.set(i, Terrain.discover(terr));
+61						GameScene.updateMap(i);
+62	
+63						if (Dungeon.visible[i]) {
+64							GameScene.discoverTile(i, terr);
+65							discover(i);
+66	
+67							noticed = true;
+68						}
+69					}
+70				}
+71			}
+72			GameScene.updateFog();
+73	
+74			GLog.i(TXT_LAYOUT);
+75			if (noticed) {
+76				Sample.INSTANCE.play(Assets.SND_SECRET);
+77			}
+78	
+79			SpellSprite.show(curUser, SpellSprite.MAP);
+80			Sample.INSTANCE.play(Assets.SND_READ);
+81			Invisibility.dispel();
+82	
+83			setKnown();
+84	
+85			curUser.spendAndNext(TIME_TO_READ);
+86		}
+```
+TalismanOfForesight.execute
+**execute** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:54
+**Signature:** `void (Hero hero, String action)`
+
+```java
+54		@Override
+55		public void execute(Hero hero, String action) {
+56			super.execute(hero, action);
+57			if (action.equals(AC_SCRY)) {
+58	
+59				if (!isEquipped(hero))
+60					GLog.i(Messages.get(TalismanOfForesight.class, "equip"));
+61				else if (charge != chargeCap)
+62					GLog.i(Messages.get(TalismanOfForesight.class, "no_charge"));
+63				else if (Dungeon.depth > 50 && level < 50)
+64					GLog.i(Messages.get(TalismanOfForesight.class, "sokoban"));
+65				else {
+66					hero.sprite.operate(hero.pos);
+67					hero.busy();
+68					Sample.INSTANCE.play(Assets.SND_BEACON);
+69					charge = 0;
+70					for (int i = 0; i < Dungeon.level.getLength(); i++) {
+71						int terr = Dungeon.level.map[i];
+72						if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+73							GameScene.updateMap(i);
+74							if (Dungeon.visible[i]) {
+75								GameScene.discoverTile(i, terr);
+76							}
+77						}
+78					}
+79					if (level > 10 && Dungeon.depth <= 50) {
+80						//Magic mapping normal
+81						int length = Dungeon.level.getLength();
+82						int[] map = Dungeon.level.map;
+83						boolean[] mapped = Dungeon.level.mapped;
+84						boolean[] discoverable = Level.discoverable;
+85						for (int i = 0; i < length; i++) {
+86							int terr = map[i];
+87							if (discoverable[i]) {
+88								mapped[i] = true;
+89								if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+90									Level.set(i, Terrain.discover(terr));
+91									GameScene.updateMap(i);
+92									if (Dungeon.visible[i]) {
+93										GameScene.discoverTile(i, terr);
+94									}
+95								}
+96							}
+97						}
+98						GameScene.updateFog();
+99						SpellSprite.show(curUser, SpellSprite.MAP);
+100					}
+101					if (level > 24) {
+102						Buff.affect(hero, MindVision.class, (float) level);
+103					}
+104					if (level > 48 && Dungeon.depth > 50) {
+105						//Magic mapping with sokoban
+106						int length = Dungeon.level.getLength();
+107						int[] map = Dungeon.level.map;
+108						boolean[] mapped = Dungeon.level.mapped;
+109						boolean[] discoverable = Level.discoverable;
+110						for (int i = 0; i < length; i++) {
+111							int terr = map[i];
+112							if (discoverable[i]) {
+113								mapped[i] = true;
+114								if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+115									Level.set(i, Terrain.discover(terr));
+116									GameScene.updateMap(i);
+117									if (Dungeon.visible[i]) {
+118										GameScene.discoverTile(i, terr);
+119									}
+120								}
+121							}
+122						}
+123						GameScene.updateFog();
+124						SpellSprite.show(curUser, SpellSprite.MAP);
+125					}
+126	
+127					GLog.p(Messages.get(TalismanOfForesight.class, "scry"));
+128					updateQuickslot();
+129	
+130					Buff.affect(hero, Awareness.class, Awareness.DURATION);
+131					Dungeon.observe();
+132				}
+133			}
+134		}
+```
+Nomnom.proc
+**3 definitions named "Nomnom.proc"**
+Returning 3 in full — pick the one you need (no Read required).
+
+**proc** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:23
+**Signature:** `boolean (RelicMeleeWeapon weapon, Char attacker, Char defender, int damage)`
+
+```java
+23		@Override
+24		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+25			return false;
+26		}
+```
+
+---
+
+**proc** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:28
+**Signature:** `boolean (Wand weapon, Char attacker, Char defender, int damage)`
+
+```java
+28		@Override
+29		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+30			return false;
+31		}
+```
+
+---
+
+**proc** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:33
+**Signature:** `boolean (Weapon weapon, Char attacker, Char defender, int damage)`
+
+```java
+33		@Override
+34		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+35			// lvl 0 - 8%
+36			// lvl 1 ~ 9%
+37			// lvl 2 ~ 10%
+38			int level = Math.max(0, weapon.level * 3);
+39	
+40			if (Random.Int(level + 100) >= 75) {
+41	
+42				defender.damage(defender.HP, this);
+43	
+44	
+45				int maxValue = damage * (level + 2) / (level + 3);
+46				int effValue = Math.min(Random.IntRange(0, maxValue), attacker.HT - attacker.HP);
+47	
+48				if (effValue > 0) {
+49	
+50					attacker.HP += effValue;
+51					attacker.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+52					attacker.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(effValue));
+53				}
+54	
+55				attacker.buff(Hunger.class).satisfy(maxValue);
+56				SpellSprite.show(attacker, SpellSprite.FOOD);
+57	
+58	
+59				return true;
+60	
+61			} else {
+62	
+63				return false;
+64	
+65			}
+66		}
+```
+ScrollOfRecharging.doRead
+**doRead** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:21
+**Signature:** `void ()`
+
+```java
+21		@Override
+22		protected void doRead() {
+23	
+24			int count = curUser.belongings.charge(true);
+25			charge(curUser);
+26	
+27			Sample.INSTANCE.play(Assets.SND_READ);
+28			Invisibility.dispel();
+29	
+30			if (count > 0) {
+31				GLog.i(Messages.get(this, "surge"));
+32				SpellSprite.show(curUser, SpellSprite.CHARGE);
+33			} else {
+34				GLog.i(Messages.get(this, "surge"));
+35			}
+36			setKnown();
+37	
+38			curUser.spendAndNext(TIME_TO_READ);
+39		}
+```
+GameScene.create
+**create** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:121
+**Signature:** `void ()`
+
+```java
+121		@Override
+122		public void create() {
+123	
+124			Music.INSTANCE.play(Assets.TUNE, true);
+125			Music.INSTANCE.volume(1f);
+126	
+127			ShatteredPixelDungeon.lastClass(Dungeon.hero.heroClass.ordinal());
+128	
+129			super.create();
+130			Camera.main.zoom(GameMath.gate(minZoom, defaultZoom + ShatteredPixelDungeon.zoom(), maxZoom));
+131	
+132			scene = this;
+133	
+134			terrain = new Group();
+135			add(terrain);
+136	
+137			water = new SkinnedBlock(Dungeon.level.getWidth() * DungeonTilemap.SIZE,
+138					Dungeon.level.getHeight() * DungeonTilemap.SIZE, Dungeon.level.waterTex()) {
+139				@Override
+140				protected NoosaScript script() {
+141					return NoosaScriptNoLighting.get();
+142				}
+143	
+144				@Override
+145				public void draw() {
+146					//water has no alpha component, this improves performance
+147					GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ZERO);
+148					super.draw();
+149					GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA);
+150				}
+151			};
+152			terrain.add(water);
+153	
+154			tiles = new DungeonTilemap();
+155			terrain.add(tiles);
+156	
+157			ripples = new Group();
+158			terrain.add(ripples);
+159	
+160			Dungeon.level.addVisuals(this);
+161	
+162			plants = new Group();
+163			add(plants);
+164	
+165			int size = Dungeon.level.plants.size();
+166			for (int i = 0; i < size; i++) {
+167				addPlantSprite(Dungeon.level.plants.valueAt(i));
+168			}
+169	
+170			heaps = new Group();
+171			add(heaps);
+172	
+173			size = Dungeon.level.heaps.size();
+174			for (int i = 0; i < size; i++) {
+175				addHeapSprite(Dungeon.level.heaps.valueAt(i));
+176			}
+177	
+178			emitters = new Group();
+179			effects = new Group();
+180			emoicons = new Group();
+181	
+182			mobs = new Group();
+183			add(mobs);
+184	
+185			ghostHP = new Group();
+186	
+187			for (Mob mob : Dungeon.level.mobs) {
+188				addMobSprite(mob);
+189			}
+190	
+191			add(emitters);
+192			add(effects);
+193	
+194			gases = new Group();
+195			add(gases);
+196	
+197			for (Blob blob : Dungeon.level.blobs.values()) {
+198				blob.emitter = null;
+199				addBlobSprite(blob);
+200			}
+201	
+202			fog = new FogOfWar(Dungeon.level.getWidth(), Dungeon.level.getHeight());
+203			add(fog);
+204	
+205			spells = new Group();
+206			add(spells);
+207	
+208			statuses = new Group();
+209			add(statuses);
+210	
+211			add(emoicons);
+212	
+213			hero = new HeroSprite();
+214			hero.place(Dungeon.hero.pos);
+215			hero.updateArmor();
+216			mobs.add(hero);
+217	
+218			add(new HealthIndicator());
+219	
+220			add(ghostHP);
+221	
+222			add(cellSelector = new CellSelector(tiles));
+223	
+224			StatusPane sb = new StatusPane();
+225			sb.camera = uiCamera;
+226			sb.setSize(uiCamera.width, 0);
+227			add(sb);
+228	
+229			toolbar = new Toolbar();
+230			toolbar.camera = uiCamera;
+231			toolbar.setRect(0, uiCamera.height - toolbar.height(), uiCamera.width,
+232					toolbar.height());
+233			add(toolbar);
+234	
+235			attack = new AttackIndicator();
+236			attack.camera = uiCamera;
+237			add(attack);
+238	
+239			loot = new LootIndicator();
+240			loot.camera = uiCamera;
+241			add(loot);
+242	
+243			action = new ActionIndicator();
+244			action.camera = uiCamera;
+245			add(action);
+246	
+247			resume = new ResumeIndicator();
+248			resume.camera = uiCamera;
+249			add(resume);
+250	
+251			log = new GameLog();
+252			log.camera = uiCamera;
+253			log.newLine();
+254			add(log);
+255	
+256			layoutTags();
+257	
+258			if (Dungeon.depth < Statistics.deepestFloor)
+259				GLog.i(TXT_WELCOME_BACK, Dungeon.depth);
+260			else
+261				GLog.i(TXT_WELCOME, Dungeon.depth);
+262			Sample.INSTANCE.play(Assets.SND_DESCEND);
+263			switch (Dungeon.level.feeling) {
+264				case CHASM:
+265					GLog.w(TXT_CHASM);
+266					break;
+267				case WATER:
+268					GLog.w(TXT_WATER);
+269					break;
+270				case GRASS:
+271					GLog.w(TXT_GRASS);
+272					break;
+273				case DARK:
+274					GLog.w(TXT_DARK);
+275					break;
+276				default:
+277			}
+278			if (Dungeon.level instanceof RegularLevel
+279					&& ((RegularLevel) Dungeon.level).secretDoors > Random
+280					.IntRange(5, 6)) {
+281				GLog.w(TXT_SECRETS);
+282			}
+283	
+284			busy = new BusyIndicator();
+285			busy.camera = uiCamera;
+286			busy.x = 1;
+287			busy.y = sb.bottom() + 1;
+288			add(busy);
+289	
+290			switch (InterlevelScene.mode) {
+291				case RESURRECT:
+292					WandOfBlink.appear(Dungeon.hero, Dungeon.level.entrance);
+293					new Flare(8, 32).color(0xFFFF66, true).show(hero, 2f);
+294					break;
+295				case RETURN:
+296					WandOfBlink.appear(Dungeon.hero, Dungeon.hero.pos);
+297					break;
+298				case FALL:
+299					Chasm.heroLand();
+300					break;
+301				case PALANTIR:
+302					WndStory.showChapter(WndStory.ID_ZOT);
+303					break;
+304				case DESCEND:
+305					switch (Dungeon.depth) {
+306						case 1:
+307							WndStory.showChapter(WndStory.ID_SEWERS);
+308							break;
+309						case 6:
+310							WndStory.showChapter(WndStory.ID_PRISON);
+311							break;
+312						case 11:
+313							WndStory.showChapter(WndStory.ID_CAVES);
+314							break;
+315						case 16:
+316							WndStory.showChapter(WndStory.ID_METROPOLIS);
+317							break;
+318					}
+319	
+320				case JOURNAL:
+321					switch (Dungeon.depth) {
+322						case 50:
+323							WndStory.showChapter(WndStory.ID_SAFELEVEL);
+324							break;
+325						case 51:
+326							WndStory.showChapter(WndStory.ID_SOKOBAN1);
+327							break;
+328						case 52:
+329							WndStory.showChapter(WndStory.ID_SOKOBAN2);
+330							break;
+331						case 53:
+332							WndStory.showChapter(WndStory.ID_SOKOBAN3);
+333							break;
+334						case 54:
+335							WndStory.showChapter(WndStory.ID_SOKOBAN4);
+336							break;
+337						case 55:
+338							WndStory.showChapter(WndStory.ID_TOWN);
+339							break;
+340					}
+341					break;
+342				default:
+343			}
+344	
+345			ArrayList<Item> dropped = Dungeon.droppedItems.get(Dungeon.depth);
+346			if (dropped != null) {
+347				for (Item item : dropped) {
+348					int pos = Dungeon.level.randomRespawnCell();
+349					if (item instanceof Potion) {
+350						((Potion) item).shatter(pos);
+351					} else if (item instanceof Plant.Seed) {
+352						Dungeon.level.plant((Plant.Seed) item, pos);
+353					} else if (item instanceof Honeypot) {
+354						Dungeon.level.drop(((Honeypot) item).shatter(null, pos),
+355								pos);
+356					} else {
+357						Dungeon.level.drop(item, pos);
+358					}
+359				}
+360				Dungeon.droppedItems.remove(Dungeon.depth);
+361			}
+362	
+363			Dungeon.hero.next();
+364	
+365			Camera.main.target = hero;
+366			fadeIn();
+367		}
+```
+Mob.act
+**act** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:156
+**Signature:** `boolean ()`
+
+```java
+156		@Override
+157		protected boolean act() {
+158	
+159			super.act();
+160	
+161			boolean justAlerted = alerted;
+162			alerted = false;
+163	
+164			sprite.hideAlert();
+165	
+166			if (paralysed > 0) {
+167				enemySeen = false;
+168				spend(TICK);
+169				return true;
+170			}
+171	
+172			enemy = chooseEnemy();
+173	
+174			/*
+175			boolean invisibleCheck=false;
+176	
+177			if (enemy.invisible > 0 && this.resistances().contains(Invisibility.class)){
+178				invisibleCheck=false;			
+179			} else if (enemy.invisible > 0) {
+180				invisibleCheck=true;
+181			}
+182			*/
+183			boolean enemyInFOV = enemy != null && enemy.isAlive() && Level.fieldOfView[enemy.pos] && enemy.invisible <= 0;
+184	
+185			return state.act(enemyInFOV, justAlerted);
+186		}
+```
+RenderedText.destroy
+**destroy** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:198
+**Signature:** `void ()`
+
+```java
+198		@Override
+199		public void destroy() {
+200			if (cache != null)
+201				cache.activeTexts.remove(this);
+202			super.destroy();
+203		}
+```

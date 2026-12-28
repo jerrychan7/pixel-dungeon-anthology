@@ -1,0 +1,133 @@
+Dungeon.java
+1290				GameScene.updateFog();
+1292				GameScene.updateFog(ax, ay, len, by - ay);
+1293			GameScene.afterObserve();
+ScrollOfRegrowth.java
+53						if (Dungeon.visible[i]) {
+54							GameScene.discoverTile(i, terr);
+62			GameScene.updateFog();
+ShatteredPixelDungeon.java
+209		public static void brightness(int value) {
+211			GameScene.updateFog();
+214		public static int brightness() {
+Blueberry.java
+73								if (Dungeon.visible[i]) {
+74									GameScene.discoverTile(i, terr);
+82					GameScene.updateFog();
+LloydsBeacon.java
+157					Dungeon.observe();
+158					GameScene.updateFog();
+MindVision.java
+28			Dungeon.observe();
+29			GameScene.updateFog();
+WarriorArmor.java
+90							Dungeon.observe();
+91							GameScene.updateFog();
+RogueArmor.java
+88					Dungeon.observe();
+89					GameScene.updateFog();
+Displacement.java
+40				if (Dungeon.visible[pos] && Level.passable[pos]
+46					Dungeon.observe();
+47					GameScene.updateFog();
+ScrollOfMagicMapping.java
+63						if (Dungeon.visible[i]) {
+64							GameScene.discoverTile(i, terr);
+72			GameScene.updateFog();
+Awareness.java
+14			Dungeon.observe();
+15			GameScene.updateFog();
+ScrollOfTeleportation.java
+69				Dungeon.observe();
+70				GameScene.updateFog();
+WandOfTelekinesis.java
+128				Dungeon.observe();
+129				GameScene.updateFog();
+TalismanOfForesight.java
+90									Level.set(i, Terrain.discover(terr));
+91									GameScene.updateMap(i);
+92									if (Dungeon.visible[i]) {
+93										GameScene.discoverTile(i, terr);
+98						GameScene.updateFog();
+111							int terr = map[i];
+113								mapped[i] = true;
+115									Level.set(i, Terrain.discover(terr));
+116									GameScene.updateMap(i);
+117									if (Dungeon.visible[i]) {
+118										GameScene.discoverTile(i, terr);
+123						GameScene.updateFog();
+WandOfBlink.java
+48			Dungeon.observe();
+49			GameScene.updateFog();
+Hero.java
+1725						Level.set(i, Terrain.discover(terr));
+1726						GameScene.updateMap(i);
+1733			Dungeon.observe();
+1734			GameScene.updateFog();
+ScrollOfRegrowth.java
+47					mapped[i] = true;
+50						Level.set(i, Terrain.discover(terr));
+51						GameScene.updateMap(i);
+53						if (Dungeon.visible[i]) {
+54							GameScene.discoverTile(i, terr);
+Blueberry.java
+67							mapped[i] = true;
+70								Level.set(i, Terrain.discover(terr));
+71								GameScene.updateMap(i);
+73								if (Dungeon.visible[i]) {
+74									GameScene.discoverTile(i, terr);
+82					GameScene.updateFog();
+91					Dungeon.observe();
+108						int terr = map[i];
+112							mapped[i] = true;
+115								Level.set(i, Terrain.discover(terr));
+116								GameScene.updateMap(i);
+118								if (Dungeon.visible[i]) {
+119									GameScene.discoverTile(i, terr);
+ScrollOfMagicMapping.java
+57					mapped[i] = true;
+60						Level.set(i, Terrain.discover(terr));
+61						GameScene.updateMap(i);
+63						if (Dungeon.visible[i]) {
+64							GameScene.discoverTile(i, terr);
+WaterOfAwareness.java
+36				int terr = Dungeon.level.map[i];
+39					Level.set(i, Terrain.discover(terr));
+40					GameScene.updateMap(i);
+42					if (Dungeon.visible[i]) {
+43						GameScene.discoverTile(i, terr);
+Hero.java
+1898							int oldValue = Dungeon.level.map[p];
+1900							GameScene.discoverTile(p, oldValue);
+1902							Level.set(p, Terrain.discover(oldValue));
+1904							GameScene.updateMap(p);
+TalismanOfForesight.java
+71						int terr = Dungeon.level.map[i];
+73							GameScene.updateMap(i);
+74							if (Dungeon.visible[i]) {
+75								GameScene.discoverTile(i, terr);
+86							int terr = map[i];
+88								mapped[i] = true;
+90									Level.set(i, Terrain.discover(terr));
+91									GameScene.updateMap(i);
+92									if (Dungeon.visible[i]) {
+93										GameScene.discoverTile(i, terr);
+98						GameScene.updateFog();
+111							int terr = map[i];
+113								mapped[i] = true;
+115									Level.set(i, Terrain.discover(terr));
+116									GameScene.updateMap(i);
+117									if (Dungeon.visible[i]) {
+118										GameScene.discoverTile(i, terr);
+Fire.java
+43							int oldTile = Dungeon.level.map[cell];
+44							Level.set(cell, Terrain.EMBERS);
+47							GameScene.updateMap(cell);
+48							if (Dungeon.visible[cell]) {
+49								GameScene.discoverTile(cell, oldTile);
+WandOfPrismaticLight.java
+84						Dungeon.level.mapped[cell] = true;
+86					int terr = Dungeon.level.map[cell];
+89						Level.set(cell, Terrain.discover(terr));
+90						GameScene.updateMap(cell);
+92						GameScene.discoverTile(cell, terr);

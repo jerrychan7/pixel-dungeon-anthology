@@ -1,0 +1,82 @@
+
+Callers of "set" (26):
+
+method com.github.epd.sprout.levels.painters::Painter::set (java) — app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:22
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BossExitRoom.java:21
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:22
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:58, 62
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ExitRoom.java:31
+
+method      set
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:954
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:54
+
+method      decorate
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:113
+
+method      set
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:27
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:47, 53, 59
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java:31
+
+method      decorate
+  app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java:65
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:52
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:27
+
+method      createWalls
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java:62, 63, 84, 85
+
+method      set
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:31
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java:31, 38, 50, 56, 72, 79, 91, 97
+
+method      drawLine
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:73, 77
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java:27, 43
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:40
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java:35
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:48, 51
+
+method      drawInside
+  app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:98
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:31, 32, 36, 37, 41, 43, 47, 48
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:41
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:38
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:57
+

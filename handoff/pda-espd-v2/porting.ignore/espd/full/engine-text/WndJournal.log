@@ -1,0 +1,114 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndJournal.java** — 112 lines, 17 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/watabou/noosa/ui/Component.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Journal;
+6	import com.github.epd.sprout.ShatteredPixelDungeon;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.scenes.PixelScene;
+9	import com.github.epd.sprout.ui.Icons;
+10	import com.github.epd.sprout.ui.ScrollPane;
+11	import com.github.epd.sprout.ui.Window;
+12	import com.watabou.noosa.BitmapText;
+13	import com.watabou.noosa.Image;
+14	import com.watabou.noosa.RenderedText;
+15	import com.watabou.noosa.ui.Component;
+16	
+17	import java.util.Collections;
+18	
+19	public class WndJournal extends Window {
+20	
+21		private static final int WIDTH = 112;
+22		private static final int HEIGHT_P = 160;
+23		private static final int HEIGHT_L = 144;
+24	
+25		private static final int ITEM_HEIGHT = 18;
+26	
+27		private static final String TXT_TITLE = Messages.get(WndJournal.class, "journal");
+28	
+29		private RenderedText txtTitle;
+30		private ScrollPane list;
+31	
+32		public WndJournal() {
+33	
+34			super();
+35			resize(WIDTH, ShatteredPixelDungeon.landscape() ? HEIGHT_L : HEIGHT_P);
+36	
+37			txtTitle = PixelScene.renderText(TXT_TITLE, 9);
+38			txtTitle.hardlight(Window.TITLE_COLOR);
+39			txtTitle.x = PixelScene.align(PixelScene.uiCamera,
+40					(WIDTH - txtTitle.width()) / 2);
+41			add(txtTitle);
+42	
+43			Component content = new Component();
+44	
+45			Collections.sort(Journal.records);
+46	
+47			float pos = 0;
+48			for (Journal.Record rec : Journal.records) {
+49				ListItem item = new ListItem(rec.feature, rec.depth);
+50				item.setRect(0, pos, WIDTH, ITEM_HEIGHT);
+51				content.add(item);
+52	
+53				pos += item.height();
+54			}
+55	
+56			content.setSize(WIDTH, pos);
+57	
+58			list = new ScrollPane(content);
+59			add(list);
+60	
+61			list.setRect(0, txtTitle.height(), WIDTH, height - txtTitle.height());
+62		}
+63	
+64		private static class ListItem extends Component {
+65	
+66			private RenderedText feature;
+67			private BitmapText depth;
+68	
+69			private Image icon;
+70	
+71			public ListItem(Journal.Feature f, int d) {
+72				super();
+73	
+74				feature.text(f.desc);
+75	
+76				depth.text(Integer.toString(d));
+77				depth.measure();
+78	
+79				if (d == Dungeon.depth) {
+80					feature.hardlight(TITLE_COLOR);
+81					depth.hardlight(TITLE_COLOR);
+82				}
+83			}
+84	
+85			@Override
+86			protected void createChildren() {
+87				feature = PixelScene.renderText(9);
+88				add(feature);
+89	
+90				depth = new BitmapText(PixelScene.font1x);
+91				add(depth);
+92	
+93				icon = Icons.get(Icons.DEPTH);
+94				add(icon);
+95			}
+96	
+97			@Override
+98			protected void layout() {
+99	
+100				icon.x = width - icon.width;
+101	
+102				depth.x = icon.x - 1 - depth.width();
+103				depth.y = PixelScene.align(y + (height - depth.height()) / 2);
+104	
+105				icon.y = depth.y - 1;
+106	
+107				feature.y = PixelScene.align(depth.y + depth.baseLine()
+108						- feature.baseLine());
+109			}
+110		}
+111	}
+112	

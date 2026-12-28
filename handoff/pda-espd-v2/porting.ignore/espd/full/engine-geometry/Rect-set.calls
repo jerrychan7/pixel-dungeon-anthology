@@ -1,0 +1,416 @@
+{
+  "symbol": "set",
+  "targets": [
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 40,
+      "id": "method:ced1f965f7042c2be91340f13b392874",
+      "qualifiedName": "com.watabou.utils::Rect::set",
+      "language": "java"
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 48,
+      "id": "method:28a929d6767b699fa2a9274dea42ce8b",
+      "qualifiedName": "com.watabou.utils::Rect::set",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "set",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 40,
+        "id": "method:ced1f965f7042c2be91340f13b392874",
+        "qualifiedName": "com.watabou.utils::Rect::set",
+        "language": "java"
+      },
+      "roots": [
+        "method:ced1f965f7042c2be91340f13b392874",
+        "method:28a929d6767b699fa2a9274dea42ce8b"
+      ],
+      "callers": [
+        {
+          "id": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "name": "shift",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 56,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:28a929d6767b699fa2a9274dea42ce8b",
+          "name": "set",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4315af8923d8db119c9da6030a6ed775",
+          "name": "setPos",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 52,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            53
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8275d4a2ac5fd6d6a3decd9102d963a4",
+          "name": "updateMap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 76,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8685be49c71b729ccfab98b63b9a0c45",
+          "name": "resize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 60,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "name": "union",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 82,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ba78766edcaef2bed9b67e173e9c66d1",
+          "name": "updateFog",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 76,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:de7534528260bbc80790570059a1e536",
+          "name": "findFreeSpace",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            74
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3c198ec8b9aa5fb9d2eb134aed141218",
+          "name": "set",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "target": "method:ced1f965f7042c2be91340f13b392874",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "set"
+          },
+          "line": 57,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:28a929d6767b699fa2a9274dea42ce8b",
+          "target": "method:ced1f965f7042c2be91340f13b392874",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "set"
+          },
+          "line": 49,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:4315af8923d8db119c9da6030a6ed775",
+          "target": "method:ced1f965f7042c2be91340f13b392874",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "set"
+          },
+          "line": 53,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:8275d4a2ac5fd6d6a3decd9102d963a4",
+          "target": "method:ced1f965f7042c2be91340f13b392874",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.set"
+          },
+          "line": 77,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8685be49c71b729ccfab98b63b9a0c45",
+          "target": "method:ced1f965f7042c2be91340f13b392874",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "set"
+          },
+          "line": 61,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "target": "method:ced1f965f7042c2be91340f13b392874",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "set"
+          },
+          "line": 84,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:ba78766edcaef2bed9b67e173e9c66d1",
+          "target": "method:ced1f965f7042c2be91340f13b392874",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.set"
+          },
+          "line": 77,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:de7534528260bbc80790570059a1e536",
+          "target": "method:ced1f965f7042c2be91340f13b392874",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "space.set"
+          },
+          "line": 74,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:3c198ec8b9aa5fb9d2eb134aed141218",
+          "target": "method:28a929d6767b699fa2a9274dea42ce8b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "set"
+          },
+          "line": 33,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 9,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "shift",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 56,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setPos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 52,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        53
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 76,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 60,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "union",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 82,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateFog",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 76,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "findFreeSpace",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        74
+      ],
+      "recursive": false
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 9,
+  "limit": 5000,
+  "truncated": false
+}

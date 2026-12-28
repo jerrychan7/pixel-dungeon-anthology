@@ -1,0 +1,28 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/FogOfWar.java：行数 213；类型 2、方法 13、属性 11；字段 7、常量 4、枚举常量 0；匿名类 0、匿名方法 0。
+类 `FogOfWar` L17–213；字段 6、常量 4
+  常量 `VISIBLE` L19–21
+  常量 `VISITED` L23–25
+  常量 `MAPPED` L27–29
+  常量 `INVISIBLE` L31–33
+  字段 `pWidth` L35
+  字段 `pHeight` L36
+  字段 `width2` L38
+  字段 `height2` L39
+  字段 `updated` L41
+  字段 `updating` L42
+  构造器 L44–74 `(int mapWidth, int mapHeight)`
+  `updateFog` L76–78 `void ()`
+  `updateFogArea` L80–83 `void (int x, int y, int w, int h)`
+  `moveToUpdating` L85–88 `void ()`
+  `updateTexture` L90–129 `void (boolean[] visible, boolean[] visited, boolean[] mapped)`
+  类 `FogTexture` L131–196；字段 1
+    字段 `pixels` L133
+    构造器 L135–145 `(int w, int h)`
+    `generate` L147–152 `void ()`
+    `reload` L154–158 `void ()`
+    `update` L160–174 `void ()`
+    `update` L177–190 `void (int top, int bottom)`
+    `delete` L192–195 `void ()`
+  `script` L198–201 `NoosaScript ()`
+  `draw` L203–212 `void ()`

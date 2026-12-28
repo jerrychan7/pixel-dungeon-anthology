@@ -1,0 +1,39 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Fury.java** — 37 lines, 7 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java, app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.ui.BuffIndicator;
+6	
+7	public class Fury extends Buff {
+8	
+9		public static float LEVEL = 0.4f;
+10	
+11		@Override
+12		public boolean act() {
+13			if (target.HP > target.HT * LEVEL) {
+14				detach();
+15			}
+16	
+17			spend(TICK);
+18	
+19			return true;
+20		}
+21	
+22		@Override
+23		public int icon() {
+24			return BuffIndicator.FURY;
+25		}
+26	
+27		@Override
+28		public String toString() {
+29			return Messages.get(this, "name");
+30		}
+31	
+32		@Override
+33		public String desc() {
+34			return Messages.get(this, "desc");
+35		}
+36	}
+37	

@@ -1,0 +1,23 @@
+**Arc** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Lightning.java:94
+
+A lightning object is meant to be loaded up with arcs.
+these act as a means of easily expressing lighting between two points.
+
+**Members (10):**
+
+- arc2 (field):96 — `Image arc2`
+- arc1 (field):96 — `Image arc1`
+- end (field):99 — `PointF end`
+- start (field):99 — `PointF start`
+- Arc (method):101 — `(int from, int to)`
+- Arc (method):106 — `(PointF from, int to)`
+- Arc (method):110 — `(int from, PointF to)`
+- Arc (method):114 — `(PointF from, PointF to)`
+- alpha (method):129 — `void (float alpha)`
+- update (method):133 — `void ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/effects/Lightning.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** fx (app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:103), Lightning (app/src/main/java/com/github/epd/sprout/effects/Lightning.java:32), arc (app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:77, 91), proc (app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:69), hit (app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:160), proc (app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:42), trigger (app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:44, 45), Lightning (app/src/main/java/com/github/epd/sprout/effects/Lightning.java:36), proc (app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:137), Lightning (app/src/main/java/com/github/epd/sprout/effects/Lightning.java:40), Lightning (app/src/main/java/com/github/epd/sprout/effects/Lightning.java:44), hit (app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:108), +5 more

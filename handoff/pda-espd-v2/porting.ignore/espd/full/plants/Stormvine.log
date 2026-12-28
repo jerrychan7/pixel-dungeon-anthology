@@ -1,0 +1,52 @@
+**app/src/main/java/com/github/epd/sprout/plants/Stormvine.java** — 50 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	package com.github.epd.sprout.plants;
+2	
+3	import com.github.epd.sprout.actors.Char;
+4	import com.github.epd.sprout.actors.buffs.Buff;
+5	import com.github.epd.sprout.actors.buffs.Vertigo;
+6	import com.github.epd.sprout.items.potions.PotionOfLevitation;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+9	
+10	public class Stormvine extends Plant {
+11	
+12		private static final String TXT_DESC = Messages.get(Stormvine.class, "desc");
+13	
+14		{
+15			image = 9;
+16			plantName = Messages.get(Stormvine.class, "name");
+17		}
+18	
+19		@Override
+20		public void activate(Char ch) {
+21			super.activate(ch);
+22	
+23			if (ch != null) {
+24				Buff.affect(ch, Vertigo.class, Vertigo.duration(ch));
+25			}
+26		}
+27	
+28		@Override
+29		public String desc() {
+30			return TXT_DESC;
+31		}
+32	
+33		public static class Seed extends Plant.Seed {
+34			{
+35				plantName = Messages.get(Stormvine.class, "name");
+36	
+37				name = Messages.get(this, "name");
+38				image = ItemSpriteSheet.SEED_STORMVINE;
+39	
+40				plantClass = Stormvine.class;
+41				alchemyClass = PotionOfLevitation.class;
+42			}
+43	
+44			@Override
+45			public String desc() {
+46				return Messages.get(Plant.class, "seeddesc", plantName);
+47			}
+48		}
+49	}
+50	

@@ -1,0 +1,25 @@
+
+Algorithm : SHA256
+Hash      : 7A25E5D41BE503FAED73366AF6D26F10FB11D9A3C1F0164147A297D2657F4A5B
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\package.json
+
+Algorithm : SHA256
+Hash      : 14433ADEF2FB5278345586713326A8EF8267DAD50528BC42072DF213015763A2
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\pnpm-lock.yaml
+
+Algorithm : SHA256
+Hash      : A0DBB21B2123F6C2A5B4BB2761DCF20043F1A035ED8BAF6420D7D7E3ADC2E61D
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\scripts\check-refs.ts
+
+Algorithm : SHA256
+Hash      : 1ACF099E6021E6117C4477AD1BC7B4A43766144C7B7DF8695417233454F26379
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\scripts\porting.ts
+
+Algorithm : SHA256
+Hash      : 9FF34A50D4F5896A9FF01D065D368E238899D3AC9FA9D86CBB2846BBA6BFB42C
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\scripts\lib\refs\select.ts
+
+Algorithm : SHA256
+Hash      : 176FAFC5799BB7B20881F02DBE3CA1B7700DA1D8837D6194E0CE7F2A9ADCFE93
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\docs\drafts\espd-research-workflow.md
+

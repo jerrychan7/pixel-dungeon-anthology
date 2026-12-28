@@ -1,0 +1,8 @@
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java

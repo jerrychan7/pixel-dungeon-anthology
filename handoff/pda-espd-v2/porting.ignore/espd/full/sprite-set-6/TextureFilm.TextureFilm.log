@@ -1,0 +1,100 @@
+**4 definitions named "TextureFilm.TextureFilm"**
+Returning 4 in full — pick the one you need (no Read required).
+
+**TextureFilm** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/TextureFilm.java:20
+**Signature:** `(Object tx)`
+
+```java
+20		public TextureFilm(Object tx) {
+21	
+22			SmartTexture texture = TextureCache.get(tx);
+23	
+24			texWidth = texture.width;
+25			texHeight = texture.height;
+26	
+27			add(null, FULL);
+28		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** add (app/src/main/java/com/watabou/noosa/TextureFilm.java:75), get (app/src/main/java/com/watabou/gltextures/TextureCache.java:75), FULL (app/src/main/java/com/watabou/noosa/TextureFilm.java:13)
+
+---
+
+**TextureFilm** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/TextureFilm.java:30
+**Signature:** `(SmartTexture texture, int width)`
+
+```java
+30		public TextureFilm(SmartTexture texture, int width) {
+31			this(texture, width, texture.height);
+32		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** SmartTexture (app/src/main/java/com/watabou/gltextures/SmartTexture.java:9)
+
+---
+
+**TextureFilm** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/TextureFilm.java:34
+**Signature:** `(Object tx, int width, int height)`
+
+```java
+34		public TextureFilm(Object tx, int width, int height) {
+35	
+36			SmartTexture texture = TextureCache.get(tx);
+37	
+38			texWidth = texture.width;
+39			texHeight = texture.height;
+40	
+41			float uw = (float) width / texWidth;
+42			float vh = (float) height / texHeight;
+43			int cols = texWidth / width;
+44			int rows = texHeight / height;
+45	
+46			for (int i = 0; i < rows; i++) {
+47				for (int j = 0; j < cols; j++) {
+48					RectF rect = new RectF(j * uw, i * vh, (j + 1) * uw, (i + 1) * vh);
+49					add(i * cols + j, rect);
+50				}
+51			}
+52		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** add (app/src/main/java/com/watabou/noosa/TextureFilm.java:75), get (app/src/main/java/com/watabou/gltextures/TextureCache.java:75)
+
+---
+
+**TextureFilm** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/TextureFilm.java:54
+**Signature:** `(TextureFilm atlas, Object key, int width, int height)`
+
+```java
+54		public TextureFilm(TextureFilm atlas, Object key, int width, int height) {
+55	
+56			texWidth = atlas.texWidth;
+57			texHeight = atlas.texHeight;
+58	
+59			RectF patch = atlas.get(key);
+60	
+61			float uw = (float) width / texWidth;
+62			float vh = (float) height / texHeight;
+63			int cols = (int) (width(patch) / width);
+64			int rows = (int) (height(patch) / height);
+65	
+66			for (int i = 0; i < rows; i++) {
+67				for (int j = 0; j < cols; j++) {
+68					RectF rect = new RectF(j * uw, i * vh, (j + 1) * uw, (i + 1) * vh);
+69					rect.offset(patch.left, patch.top);
+70					add(i * cols + j, rect);
+71				}
+72			}
+73		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** add (app/src/main/java/com/watabou/noosa/TextureFilm.java:75), width (app/src/main/java/com/watabou/noosa/TextureFilm.java:83), height (app/src/main/java/com/watabou/noosa/TextureFilm.java:87), get (app/src/main/java/com/watabou/noosa/TextureFilm.java:79)
+**Called by ←** TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:54, calls itself)

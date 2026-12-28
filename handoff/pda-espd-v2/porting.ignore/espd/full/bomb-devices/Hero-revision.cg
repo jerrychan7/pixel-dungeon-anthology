@@ -1,0 +1,22 @@
+1455					curAction = new HeroAction.InteractPet((PET) ch);
+1456				} else {
+1457					curAction = new HeroAction.Attack(ch);
+1458				}
+1460			} else if ((heap = Dungeon.level.heaps.get(cell)) != null
+1461					//moving to an item doesn't auto-pickup when enemies are near...
+1462					&& (visibleEnemies.size() == 0 || cell == pos ||
+1463					//...but only for standard heaps, chests and similar open as normal.
+1464					(heap.type != Type.HEAP && heap.type != Type.FOR_SALE))) {
+1466				switch (heap.type) {
+1467					case HEAP:
+1468						curAction = new HeroAction.PickUp(cell);
+1469						break;
+1470					case FOR_SALE:
+1471						curAction = heap.size() == 1 && heap.peek().price() > 0 ? new HeroAction.Buy(
+1472								cell) : new HeroAction.PickUp(cell);
+1473						break;
+1474					default:
+1475						curAction = new HeroAction.OpenChest(cell);
+1476				}
+1478			} else if (Dungeon.level.map[cell] == Terrain.LOCKED_DOOR
+1479					|| Dungeon.level.map[cell] == Terrain.LOCKED_EXIT) {

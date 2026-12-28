@@ -1,0 +1,34 @@
+**2 definitions named "Visual.hardlight"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**hardlight** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Visual.java:211
+**Signature:** `void (int color)`
+
+```java
+211		public void hardlight(int color) {
+212			hardlight((color >> 16) / 255f, ((color >> 8) & 0xFF) / 255f, (color & 0xFF) / 255f);
+213		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** hardlight (app/src/main/java/com/watabou/noosa/Visual.java:204)
+**Called by ←** hardlight (app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:126), build (app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:90, 100, 101), create (app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:66, 108, 162), ListItem (app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:152), create (app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:58, 89, 94, +2 more), create (app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:145, 160), WndBag (app/src/main/java/com/github/epd/sprout/windows/WndBag.java:104), ClassShield (app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:327), update (app/src/main/java/com/github/epd/sprout/effects/Speck.java:414), textColor (app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:96), createChildren (app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:23), WndLangs (app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:91), +19 more
+
+---
+
+**hardlight** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Visual.java:204
+**Signature:** `void (float r, float g, float b)`
+
+```java
+204		public void hardlight(float r, float g, float b) {
+205			ra = ga = ba = 0;
+206			rm = r;
+207			gm = g;
+208			bm = b;
+209		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** update (app/src/main/java/com/github/epd/sprout/ui/Tag.java:65), hardlight (app/src/main/java/com/watabou/noosa/Visual.java:212), createChildren (app/src/main/java/com/github/epd/sprout/ui/Tag.java:32)

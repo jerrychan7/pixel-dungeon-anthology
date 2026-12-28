@@ -1,0 +1,194 @@
+{
+  "symbol": "FogOfWar",
+  "targets": [
+    {
+      "name": "FogOfWar",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 17,
+      "id": "class:71f5243cd55efda0e1121f6e0dfd6b65",
+      "qualifiedName": "com.github.epd.sprout::FogOfWar",
+      "language": "java"
+    },
+    {
+      "name": "FogOfWar",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 44,
+      "id": "method:e50814327b366abc3f87d2e122e05386",
+      "qualifiedName": "com.github.epd.sprout::FogOfWar::FogOfWar",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "FogOfWar.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "FogOfWar",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+        "startLine": 17,
+        "id": "class:71f5243cd55efda0e1121f6e0dfd6b65",
+        "qualifiedName": "com.github.epd.sprout::FogOfWar",
+        "language": "java"
+      },
+      "roots": [
+        "class:71f5243cd55efda0e1121f6e0dfd6b65"
+      ],
+      "callers": [
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            202
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:464fc6b22c8da4b2c80199c06c9d51ec",
+          "name": "fog",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 90,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            90
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "class:71f5243cd55efda0e1121f6e0dfd6b65",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.FogOfWar"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "class:71f5243cd55efda0e1121f6e0dfd6b65",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "FogOfWar"
+          },
+          "line": 202,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "field:464fc6b22c8da4b2c80199c06c9d51ec",
+          "target": "class:71f5243cd55efda0e1121f6e0dfd6b65",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "FogOfWar"
+          },
+          "line": 90,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 500,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "FogOfWar",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+        "startLine": 44,
+        "id": "method:e50814327b366abc3f87d2e122e05386",
+        "qualifiedName": "com.github.epd.sprout::FogOfWar::FogOfWar",
+        "language": "java"
+      },
+      "roots": [
+        "method:e50814327b366abc3f87d2e122e05386"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 121,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        202
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fog",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 90,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        90
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 500,
+  "truncated": false
+}

@@ -1,0 +1,65 @@
+
+Callers of "genPrizeItem" — 7 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::DragonCaveLevel::genPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:136 (2):
+
+method      genPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:137
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:360
+
+
+method com.github.epd.sprout.levels::SafeLevel::genPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:136 (2):
+
+method      genPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:137
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:305
+
+
+method com.github.epd.sprout.levels::SokobanCastle::genPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:206 (2):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:421
+
+method      genPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:207
+
+
+method com.github.epd.sprout.levels::SokobanIntroLevel::genPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:136 (2):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:328
+
+method      genPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:137
+
+
+method com.github.epd.sprout.levels::SokobanPuzzlesLevel::genPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:207 (2):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:421
+
+method      genPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:208
+
+
+method com.github.epd.sprout.levels::SokobanTeleportLevel::genPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:205 (2):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:423
+
+method      genPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:206
+
+
+method com.github.epd.sprout.levels::SokobanVaultLevel::genPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:135 (2):
+
+method      genPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:136
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:359
+

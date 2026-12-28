@@ -1,0 +1,55 @@
+2026-12-27T04:24:53.3926190+08:00 SHA256=15AA7AFC1A8FC24A28349527D9AB14DC58FB747EAC5170993EEE70E53A0FCB08
+pnpm run porting show app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java --variant espd
+$ node scripts/porting.ts show app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java --variant espd
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java：行数 299；类型 1、方法 21、属性 17；字段 8、常量 9、枚举常量 0；匿名类 0、匿名方法 0。
+类 `PET` L31–299；字段 8、常量 9
+  字段 `level` L42
+  字段 `kills` L43
+  字段 `type` L44
+  字段 `experience` L45
+  字段 `cooldown` L46
+  字段 `goaways` L47
+  字段 `callback` L48
+  字段 `stay` L49
+  常量 `KILLS` L51
+  常量 `LEVEL` L52
+  常量 `TYPE` L53
+  常量 `EXPERIENCE` L54
+  常量 `COOLDOWN` L55
+  常量 `GOAWAYS` L56
+  常量 `CALLBACK` L57
+  常量 `STAY` L58
+  `storeInBundle` L61–72 `void (Bundle bundle)`
+  `restoreFromBundle` L74–86 `void (Bundle bundle)`
+  `throwItem` L88–97 `void ()`
+  `adjustStats` L99–100 `void (int level)`
+  `spawn` L102–105 `void (int level)`
+  `act` L107–112 `boolean ()`
+  `damage` L115–129 `void (int dmg, Object src)`
+  `defenseProc` L131–140 `int (Char enemy, int damage)`
+  `die` L142–151 `void (Object cause)`
+  `speed` L153–168 `float ()`
+  `flee` L170–176 `void ()`
+  `earnExp` L178–188 `void (int exp)`
+  `chooseEnemy` L190–215 `Char ()`
+  `getCloser` L217–237 `boolean (int target)`
+  `checkNearbyHero` L239–241 `boolean ()`
+  `wanderLocation` L243–258 `int ()`
+  `aggro` L260–264 `void (Char ch)`
+  `beckon` L266–268 `void (int cell)`
+  `assignPet` L271–279 `void (PET pet)`
+  `interact` L281 `boolean ()`
+  常量 `IMMUNITIES` L283
+  `immunities` L295–298 `HashSet<Class<?>> ()`
+exit=0
+pnpm run refs -- check docs/research/espd/pet-experience.md
+$ node scripts/check-refs.ts -- check docs/research/espd/pet-experience.md
+
+检查了 1 份文档、0 份源码，共 211 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+exit=0
+pnpm run refs -- coverage --variant espd --scope app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+$ node scripts/check-refs.ts -- coverage --variant espd --scope app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+espd  文件 1/1  成员 39/39
+还有 0 个文件没被调研文档引用；被引用的 1 个文件里还有 0 个成员没被指到（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。
+exit=0

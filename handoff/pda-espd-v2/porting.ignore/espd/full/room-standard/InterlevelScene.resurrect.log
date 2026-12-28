@@ -1,0 +1,24 @@
+**resurrect** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:437
+**Signature:** `void ()`
+
+```java
+437		private void resurrect() throws IOException {
+438	
+439			Actor.fixTime();
+440	
+441			if (Dungeon.level.locked) {
+442				Dungeon.hero.resurrect(Dungeon.depth);
+443				Dungeon.depth--;
+444				Level level = Dungeon.newLevel();
+445				Dungeon.switchLevel(level, level.entrance);
+446			} else {
+447				Dungeon.hero.resurrect(-1);
+448				Dungeon.resetLevel();
+449			}
+450		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** resurrect (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1938), switchLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:742), resetLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:692), fixTime (app/src/main/java/com/github/epd/sprout/actors/Actor.java:100), newLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:582), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90)
+**Called by ←** run (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:192)

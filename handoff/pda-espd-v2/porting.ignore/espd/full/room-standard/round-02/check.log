@@ -1,0 +1,28 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/room-standard/round-02/room-standard.md sha256=de583210756c4819ca44930716a96de834c55ae5b5d141602e229c819028f10b
+porting.ignore/espd/full/room-standard/targets.txt sha256=09e02744d28fe816b2a3702b0b5030ed24dddc63595fde3b318b2ff469a395ec
+
+检查了 1 份文档、0 份源码，共 157 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BossExitRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EmptyRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ExitRoom.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GrassyGraveRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PillarsRoom.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RingRoom.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java show=24 coverage=24 一致=true 已指到=24 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StripedRoom.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=22

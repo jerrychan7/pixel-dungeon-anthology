@@ -1,0 +1,39 @@
+**app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java** — 37 lines, 5 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java, app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java, app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java, app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java
+
+1	package com.github.epd.sprout.windows.help;
+2	
+3	import com.github.epd.sprout.items.Item;
+4	import com.github.epd.sprout.scenes.PixelScene;
+5	import com.github.epd.sprout.sprites.ItemSprite;
+6	import com.github.epd.sprout.ui.RenderedTextMultiline;
+7	import com.github.epd.sprout.ui.Window;
+8	import com.github.epd.sprout.utils.Utils;
+9	import com.github.epd.sprout.windows.IconTitle;
+10	
+11	public class WndHelp extends Window {
+12	
+13		private static final float GAP = 2;
+14	
+15		private static final int WIDTH = 120;
+16	
+17		public WndHelp(Item item) {
+18			super();
+19	
+20			IconTitle titlebar = new IconTitle();
+21			titlebar.icon(new ItemSprite(item));
+22			titlebar.label(Utils.capitalize(item.toString()));
+23			titlebar.setRect(0, 0, WIDTH, 0);
+24			add(titlebar);
+25	
+26			RenderedTextMultiline info = PixelScene.renderMultiline(item.info(), 6);
+27			info.maxWidth(WIDTH);
+28			info.setPos(titlebar.left(), titlebar.bottom() + GAP);
+29			add(info);
+30	
+31			float y = info.top() + info.height() + GAP;
+32			float x = 0;
+33	
+34			resize(WIDTH, (int) y);
+35		}
+36	}
+37	

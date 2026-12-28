@@ -1,0 +1,22 @@
+
+Callers of "FlyingProtector" (6):
+
+class com.github.epd.sprout.actors.mobs::FlyingProtector (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:23
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:9
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:13
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:10
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java:5
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:5
+
+method      spawnAt [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:111, 113
+

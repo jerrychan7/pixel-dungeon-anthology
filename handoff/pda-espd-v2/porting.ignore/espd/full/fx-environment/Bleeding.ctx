@@ -1,0 +1,11 @@
+
+  52	
+  53					target.damage(level, this);
+  54					if (target.sprite.visible) {
+> 55						Splash.at(target.sprite.center(), -PointF.PI / 2,
+  56								PointF.PI / 6, target.sprite.blood(),
+  57								Math.min(10 * level / target.HT, 10));
+  58					}
+  59	
+  60					if (target == Dungeon.hero && !target.isAlive()) {
+

@@ -1,0 +1,32 @@
+38	public class RandomWand extends Wand {
+71			return Messages.get(this, "desc");
+76			switch (Random.Int(3)) {
+81					switch (Random.Int(2)) {
+88								Buff.affect(target, Frost.class, Frost.duration(target) * Random.Float(3f, 5f));
+97					int c = Dungeon.level.map[bolt.collisionPos];
+103						GameScene.add(Blob.seed(bolt.collisionPos, 30, Regrowth.class));
+110					switch (Random.Int(2)) {
+121									pos = Dungeon.level.randomRespawnCell();
+129									ch.pos = pos;
+130									ch.sprite.place(ch.pos);
+142					switch (Random.Int(5)) {
+144							GameScene.add(Blob.seed(bolt.collisionPos, 800, ConfusionGas.class));
+147							GameScene.add(Blob.seed(bolt.collisionPos, 500, ToxicGas.class));
+150							GameScene.add(Blob.seed(bolt.collisionPos, 200, ParalyticGas.class));
+153							GameScene.add(Blob.seed(bolt.collisionPos, 40 + 20 * level(), VenomGas.class));
+156							GameScene.add(Blob.seed(bolt.collisionPos, 40, CorruptGas.class));
+165			switch (Random.Int(4)) {
+167				//Random plant
+171					//place the plant infront of an enemy so they walk into it.
+181						Dungeon.level.plant((Plant.Seed) Generator.random(Generator.Category.SEED), pos);
+220			switch (Random.Int(4)) {
+231								sheep.pos = ch.pos;
+234								Dungeon.level.mobs.remove(ch);
+237								CellEmitter.get(sheep.pos).burst(Speck.factory(Speck.WOOL), 4);
+263			switch (Random.Int(2)) {
+268						int c = Dungeon.level.map[i];
+274							GameScene.add(Blob.seed(i, 15, Regrowth.class));
+278						GameScene.add(Blob.seed(Dungeon.level.randomDestination(), 10, Fire.class));
+279					} while (Random.Int(5) != 0);
+294							reward = Generator.random(Random.oneOf(Generator.Category.WEAPON, Generator.Category.ARMOR,
+296						} while (reward.level < 2 && !(reward instanceof MissileWeapon));

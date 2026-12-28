@@ -1,0 +1,15 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndQuest.java** — 13 lines, 3 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java, +4 more
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+5	import com.github.epd.sprout.utils.Utils;
+6	
+7	public class WndQuest extends WndTitledMessage {
+8	
+9		public WndQuest(NPC questgiver, String text) {
+10			super(questgiver.sprite(), Utils.capitalize(questgiver.name), text);
+11		}
+12	}
+13	

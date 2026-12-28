@@ -1,0 +1,15 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/boss-king/round-02/boss-king.md sha256=1cc2b083fd47910890fa57f7afe8e75463ecfb9de4103b5de80d972677db3d44
+porting.ignore/espd/full/boss-king/targets.txt sha256=3dcf737ad172e66a6e2972c15bfd7ee7b71b64f358ce2fc8e701851b84bba687
+
+检查了 1 份文档、0 份源码，共 173 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/King.java show=40 coverage=40 一致=true 已指到=40 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=9

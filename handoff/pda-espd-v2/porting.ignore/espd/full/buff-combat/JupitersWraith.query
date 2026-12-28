@@ -1,0 +1,65 @@
+[
+  {
+    "node": {
+      "id": "class:dea223c23e3b5cc32a096537fb34073b",
+      "kind": "class",
+      "name": "JupitersWraith",
+      "qualifiedName": "com.github.epd.sprout.items.weapon.missiles::JupitersWraith",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+      "language": "java",
+      "startLine": 31,
+      "endLine": 338,
+      "startColumn": 0,
+      "endColumn": 1,
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1798293148152
+    },
+    "score": 114.3507747307127
+  },
+  {
+    "node": {
+      "id": "class:2df16132bd51ab9d1f1cf18e9e6c4c6a",
+      "kind": "class",
+      "name": "WeaponBuff",
+      "qualifiedName": "com.github.epd.sprout.items.weapon.missiles::JupitersWraith::WeaponBuff",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+      "language": "java",
+      "startLine": 107,
+      "endLine": 117,
+      "startColumn": 1,
+      "endColumn": 2,
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1798293148152
+    },
+    "score": 32.744215224646545
+  },
+  {
+    "node": {
+      "id": "class:95f7a7c3c1bd9db0f0e0310c1de599fb",
+      "kind": "class",
+      "name": "ExplodeCharge",
+      "qualifiedName": "com.github.epd.sprout.items.weapon.missiles::JupitersWraith::ExplodeCharge",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+      "language": "java",
+      "startLine": 296,
+      "endLine": 332,
+      "startColumn": 1,
+      "endColumn": 2,
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1798293148152
+    },
+    "score": 32.744215224646545
+  }
+]

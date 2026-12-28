@@ -1,0 +1,3027 @@
+=== Hero
+
+Callers of "Hero" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.actors.hero::Hero (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:126 (495):
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:7
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:9
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:11
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:15
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:10
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:5
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java:9
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:4
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:16
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java:8
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:11
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java:5
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:14
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:16
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:6
+
+namespace   com.github.epd.sprout.items.rings [imports]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:5
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:5
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:10
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:8
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:8
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java:5
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMight.java:4
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:9
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:6
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:5
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Nut.java:7
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:10
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java:10
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:8
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Starflower.java:8
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Gold.java:6
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java:4
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:12
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:9
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:6
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java:12
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:6
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:9
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:6
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:5
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Glaive.java:4
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:15
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:7
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:7
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:10
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:7
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Bones.java:6
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:6
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:10
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:14
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:9
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:6
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:6
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahTranscend.java:5
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:11
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java:14
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:12
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:6
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:6
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:6
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java:6
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:10
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:9
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:6
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java:8
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:9
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:17
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfStrength.java:4
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:9
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:7
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:8
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:34
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java:5
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:5
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:10
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:4
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:5
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:7
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java:7
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:9
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java:5
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:6
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:4
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:6
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:8
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:11
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:5
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:6
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:5
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:8
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:10
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:5
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:11
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:9
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:14
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:9
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:6
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:16
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:6
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spear.java:4
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:6
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:7
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java:8
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:8
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:10
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java:11
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:8
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:9
+
+namespace   com.github.epd.sprout.items.weapon [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:6
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java:9
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:6
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:10
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:10
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java:6
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:5
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:6
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:3
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:6
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:6
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:8
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:10
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:10
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java:9
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:6
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:6
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:6
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:6
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:7
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:13
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:6
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:14
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:11
+
+namespace   com.github.epd.sprout.items.rings [imports]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:7
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:16
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:10
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java:8
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:9
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java:6
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:9
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:9
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Meat.java:7
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:7
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:7
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:6
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java:5
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:7
+
+method      init [instantiates]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:222
+
+field       owner [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:24
+
+field       hero [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:24
+
+field       hero [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:153
+
+field       curUser [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:552
+
+field       hero [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:687
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:82
+
+method      WndBlacksmith2 [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:40
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:87
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:86
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:346
+
+method      isEquipped [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:314
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:125
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:26
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:64
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:27
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:229
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:122
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:60
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Nut.java:24
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:111
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:36
+
+method      heal [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:30
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:37
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:62
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:89
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:74
+
+method      teleportHeroLocation [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:77
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:41
+
+method      isEquipped [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:29
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:68
+
+method      affectHero [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:102
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:41
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java:84
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:116
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:41
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java:33
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:41
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:91
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:51
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:72
+
+method      isEquipped [references]
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:109
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:31
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:53
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:87
+
+method      flood [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:51
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:41
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:51
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:92
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java:49
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:42
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:23
+
+method      cast [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:220
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/Gold.java:42
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:102
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:44
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:18
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:30
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java:25
+
+method      damageRoll [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:79
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:41
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:25
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:50
+
+method      initHuntress [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:231
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:104
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:73
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:52
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:89
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:82
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Meat.java:24
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:144
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:152
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:66
+
+method      uncurse [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:61
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:47
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:53
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:101
+
+method      circleBack [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:177
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:270
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:53
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:90
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:78
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:37
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:138
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:89
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:43
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:31
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:94
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:79
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:75
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/Gold.java:47
+
+method      speedFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:129
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java:50
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bags/Bag.java:34
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:64
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:24
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:38
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:47
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:15
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:74
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:122
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:36
+
+method      initCommon [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:103
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:247
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:77
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:32
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java:33
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java:25
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:43
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:47
+
+method      damageRoll [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:153
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:66
+
+method      circleBack [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:70
+
+method      open [references]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:139
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:54
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:41
+
+method      pickItem [references]
+  app/src/main/java/com/github/epd/sprout/Bones.java:64
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:138
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:40
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:38
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:25
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:37
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:60
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:49
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:43
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java:51
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:72
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:104
+
+method      doDrop [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:161
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:58
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:316
+
+method      doDrop [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:45
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:129
+
+method      steal [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:159
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java:22
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMight.java:19
+
+method      isEquipped [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:369
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:123
+
+method      confirmChasmLevel [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:65
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:30
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:126
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:23
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:61
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java:22
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:40
+
+method      charge [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:46
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:77
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfStrength.java:19
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:108
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:159
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:105
+
+method      randomWeapon [references]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:451
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:164
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:34
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:42
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:118
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:88
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:88
+
+method      prick [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:76
+
+method      time2equip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:118
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java:26
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:57
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:50
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:48
+
+method      cast [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:52
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:135
+
+method      cast [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:88
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahTranscend.java:33
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:103
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:46
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java:42
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:61
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:74
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:34
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:69
+
+method      operate [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:30
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:37
+
+method      affectHero [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:24
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:45
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:89
+
+method      isEquipped [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:139
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:24
+
+method      steal [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java:26
+
+method      heroJump [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:42
+
+method      steal [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:73
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:76
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:24
+
+method      reachFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:85
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:45
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:96
+
+method      time2equip [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:68
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:69
+
+method      teleportHero [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:50
+
+method      heal [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:30
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:237
+
+method      doDrop [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahTranscend.java:47
+
+method      doThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:154
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:31
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:118
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:63
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:29
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java:41
+
+method      affectHero [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:26
+
+method      speedFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:87
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:88
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:40
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:107
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:76
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:48
+
+method      Belongings [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:35
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java:30
+
+method      upgrade [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java:33
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:45
+
+method      initHero [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:72
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:27
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:103
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:86
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:134
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:82
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java:43
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:108
+
+method      playtest [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:260
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:73
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:144
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:22
+
+method      reachFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spear.java:20
+
+method      initRogue [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:194
+
+method      reachFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:91
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:196
+
+method      evoke [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:381
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:53
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:39
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:55
+
+method      acuracyFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:83
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:91
+
+method      reachFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Glaive.java:20
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:45
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:26
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:40
+
+method      WndBlacksmith [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:34
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:48
+
+method      initWarrior [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:131
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:103
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:83
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:375
+
+method      initMage [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:163
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:30
+
+method      upgrade [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java:52
+
+method      cast [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:514
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:54
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:61
+
+method      steal [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:138
+
+method      doThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:118
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:97
+
+method      acuracyFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:101
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:26
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:45
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:47
+
+method      drink [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:181
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:62
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:50
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:65
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:251
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:36
+
+method      randomArmor [references]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:424
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:61
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java:27
+
+method      heal [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:30
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:73
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:52
+
+method      steal [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:128
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:26
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:58
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:98
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:46
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:91
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:93
+
+method      duplicate [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:57
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:49
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:111
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java:75
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:86
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java:57
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:44
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:97
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:33
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:49
+
+method      equipCursed [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:63
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:126
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:49
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:34
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:48
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:38
+
+method      cast [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:282
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:28
+
+method      upgrade [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java:30
+
+method      uncurse [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:330
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:58
+
+method      cast [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:195
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:54
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:63
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:38
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:70
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:24
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:34
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:53
+
+method      doDrop [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:168
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:87
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:38
+
+method      doUnequip [references]
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:63
+
+method      doDrop [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:108
+
+
+method com.github.epd.sprout.actors.hero::Hero::Hero (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:182 (0):
+
+  (no callers)
+=== STR
+
+Callers of "STR" (12):
+
+field com.github.epd.sprout.actors.hero::Hero::STR (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:170
+method      info
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:200, 246, 250
+
+method      desc
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfForce.java:21
+
+method      defenseSkill
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:337, 338
+
+method      speedFactor
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:131
+
+method      StatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:222
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:158, 164, 172
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:376
+
+method      info
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java:86, 127, 131
+
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:423
+
+method      info
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:203, 210
+
+method      acuracyFactor
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:103
+
+method      info
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:142, 145
+
+=== storeInBundle
+
+Callers of "storeInBundle" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::storeInBundle (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:220
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:95
+
+=== restoreFromBundle
+
+Callers of "restoreFromBundle" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::restoreFromBundle (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:248
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:107
+
+=== preview
+
+Callers of "preview" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::preview (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:276
+method      preview
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1241
+
+=== className
+
+Callers of "className" (5):
+
+method com.github.epd.sprout.actors.hero::Hero::className (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:280
+method      LevelStatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:277
+
+method      StatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:142
+
+method      StatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:183
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:283
+
+method      givenName
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:286
+
+=== givenName
+
+Callers of "givenName" (24):
+
+method com.github.epd.sprout.actors.hero::Hero::givenName (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:285
+constant    TXT_RAT1
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:70
+
+constant    TXT_CRAB1
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:78
+
+constant    TXT_GNOLL1
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:74
+
+constant    TXT_CYA
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:43
+
+constant    TXT_HEY
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:44
+
+constant    TXT_DUST2
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:55
+
+constant    TXT_BERRY2
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:53
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:121
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:53
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:102
+
+method      selectReward
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:107
+
+method      selectRecharge
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:188
+
+method      selectUpgrade
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:134
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:181
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:89
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:76
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:104
+
+method      selectNew
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:210
+
+method      selectUpgradePlus
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:156
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:118
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:177, 181, 185
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:149
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:99
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:148
+
+=== live
+
+Callers of "live" (2):
+
+method com.github.epd.sprout.actors.hero::Hero::live (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:289
+method      resurrect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1946
+
+method      init
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:223
+
+=== tier
+
+Callers of "tier" (6):
+
+method com.github.epd.sprout.actors.hero::Hero::tier (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:294
+method      LevelStatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:276
+
+method      submit
+  app/src/main/java/com/github/epd/sprout/Rankings.java:45
+
+method      StatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:146
+
+method      StatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:182
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:192
+
+method      duplicate
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:58
+
+=== shoot
+
+Callers of "shoot" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::shoot (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:298
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:55
+
+=== attackSkill
+
+Callers of "attackSkill" (2):
+
+field com.github.epd.sprout.actors.hero::Hero::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:140
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:216
+
+method      duplicate
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:59
+
+=== defenseSkill
+
+Callers of "defenseSkill" (1):
+
+field com.github.epd.sprout.actors.hero::Hero::defenseSkill (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:141
+method      defenseSkill
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:220
+
+=== dr
+
+Callers of "dr" (3):
+
+method com.github.epd.sprout.actors.hero::Hero::dr (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:352
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:55, 77
+
+method      prick
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:84
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:228
+
+=== damageRoll
+
+Callers of "damageRoll" (2):
+
+method com.github.epd.sprout.actors.hero::Hero::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:363
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:232
+
+method      duplicate
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:60
+
+=== speed
+
+Callers of "speed" (22):
+
+method com.github.epd.sprout.actors.hero::Hero::speed (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:399
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:244
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:103
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:130
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:211
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:146
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:141
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:121
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:200
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:83
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:90
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:188
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:91
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:121
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:53
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:182
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:423
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:196
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:95
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1422
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:185
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:87
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:189
+
+=== attackDelay
+
+Callers of "attackDelay" (2):
+
+method com.github.epd.sprout.actors.hero::Hero::attackDelay (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:438
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1166
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1227
+
+=== spend
+
+Callers of "spend" (71):
+
+method com.github.epd.sprout.actors.hero::Hero::spend (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:459
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:103
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:96, 112, 128, 144, 160
+
+method      actUnlock
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:891
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:130
+
+method      doUnequip
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:84
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:88
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:403
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:66, 106
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:92
+
+method      actCollect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:716, 733
+
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:296
+
+method      port
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:547
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:211
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:144
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:104, 112
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:216
+
+method      actOpenChest
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:853
+
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:207
+
+method      circleBack
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:184
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:83, 92, 119
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:74
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:119
+
+method      petCall
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:179, 184
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:146
+
+method      inscribe
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:84
+
+method      circleBack
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:77
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:212
+
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:236
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1679
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:141
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:512
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:167
+
+method      prick
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:88
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:121
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:92
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:285
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:200
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:256
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:83
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:90
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:188
+
+method      spend
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:316
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:123, 134
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:91
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java:46, 52
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:93
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:121
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:53
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:113
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:271
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:175, 211, 273
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1166
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:182
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:67
+
+method      spendAndNext
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:468
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:423
+
+method      doSpecial
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:53
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:100
+
+method      drink
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:185
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:70
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:196
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:95
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1422
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:185
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:53, 79
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:184
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:87
+
+method      choose
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:112
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:42
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:189
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:47
+
+=== spendAndNext
+
+Callers of "spendAndNext" (40):
+
+method com.github.epd.sprout.actors.hero::Hero::spendAndNext (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:466
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:75
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:356
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:51
+
+method      doUnequip
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:82
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:158
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/Item.java:97, 99
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java:57
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:52
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:189
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:106
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/Gold.java:57
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:78
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:105
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:256, 269
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:53
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:47
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:91
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:128
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:52
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java:46
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:485
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:112
+
+method      doEquip
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:52
+
+method      wandUsed
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:275
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:40, 85
+
+method      rest
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1187
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:41
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:245
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:38
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1922, 1924
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:395
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:44, 78
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:54
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/Item.java:547
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:51
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:51
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:201, 209
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:51
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:65
+
+method      doDrop
+  app/src/main/java/com/github/epd/sprout/items/Item.java:109
+
+=== act
+
+Callers of "act" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::act (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:472
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:83
+
+=== busy
+
+Callers of "busy" (59):
+
+method com.github.epd.sprout.actors.hero::Hero::busy (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:580
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:104
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:97, 113, 129, 145, 161
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:131
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:89
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:402
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:67, 107
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:93
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:212
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:145
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:100, 113
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:215
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:75
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:114
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:147
+
+method      inscribe
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:85
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:211
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:142
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:168
+
+method      prick
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:87
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:122
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:93
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:284
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:201
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:255
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:84
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:91
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:189
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:92
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:94
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:122
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:54
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:382
+
+method      doSpecial
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:73
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:114
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:270
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:176, 212, 272
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:183
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:68
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:67
+
+method      spendAndNext
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:467
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:424
+
+method      doSpecial
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:55
+
+method      cast
+  app/src/main/java/com/github/epd/sprout/items/Item.java:518
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:96
+
+method      drink
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:186
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:71
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:197
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:96
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:186
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:213
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:410
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:54, 80
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:183
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:88
+
+method      choose
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:113
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:43
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:190
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:45
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:84
+
+=== ready
+
+Callers of "ready" (13):
+
+field com.github.epd.sprout.actors.hero::Hero::ready (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:143
+method      actUnlock
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:898, 908
+
+method      actCollect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:761
+
+method      actPickUp
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:795, 798, 808
+
+method      actOpenChest
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:831, 838, 857, 867
+
+method      actInteract
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:628, 639
+
+method      actCook
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:697, 706
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:517
+
+method      actInteractPet
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:652, 663
+
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:939, 988
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1001, 1009, 1096, 1098, 1100, 1151
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1178
+
+method      actBuy
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:674, 688
+
+method      actMove
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:617
+
+=== interrupt
+
+Callers of "interrupt" (19):
+
+method com.github.epd.sprout.actors.hero::Hero::interrupt (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:595
+method      checkVisibleMobs
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1333
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:63
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:131
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:364
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:362
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:263, 271
+
+method      heroFall
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:128
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1594, 1597, 1600, 1624
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:246
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:362
+
+method      affectHero
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:34
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:401, 409
+
+method      affectHero
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:51
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1932
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1262
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1368
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1185, 1214
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:295, 303
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:294, 302
+
+=== resume
+
+Callers of "resume" (3):
+
+method com.github.epd.sprout.actors.hero::Hero::resume (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:604
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:40
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:71
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:49
+
+=== checkpet
+
+Callers of "checkpet" (4):
+
+method com.github.epd.sprout.actors.hero::Hero::checkpet (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:913
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:549, 550, 551
+
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:953
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1020, 1062, 1110
+
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:411
+
+=== checkpetNear
+
+Callers of "checkpetNear" (2):
+
+method com.github.epd.sprout.actors.hero::Hero::checkpetNear (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:922
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:954
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1021, 1063, 1111
+
+=== rest
+
+Callers of "rest" (2):
+
+method com.github.epd.sprout.actors.hero::Hero::rest (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1185
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:71
+
+method      onLongClick
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:76
+
+=== attackProc
+
+Callers of "attackProc" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1194
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:236
+
+=== defenseProc
+
+Callers of "defenseProc" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1236
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:240
+
+=== damage
+
+Callers of "damage" (12):
+
+method com.github.epd.sprout.actors.hero::Hero::damage (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1256
+method      damageHero
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:142
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:45
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:50, 60
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:56, 78
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:207
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:172
+
+method      open
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:166
+
+method      prick
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:106
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:51, 70
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:78
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:256
+
+method      heroLand
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:154
+
+=== visibleEnemies
+
+Callers of "visibleEnemies" (5):
+
+field com.github.epd.sprout.actors.hero::Hero::visibleEnemies (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:178
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:60
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java:55
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java:46
+
+method      checkEnemies
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:84
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:81
+
+=== visibleEnemy
+
+Callers of "visibleEnemy" (2):
+
+method com.github.epd.sprout.actors.hero::Hero::visibleEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1344
+method      checkEnemies
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:86
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:83
+
+=== getCloser
+
+Callers of "getCloser" (12):
+
+method com.github.epd.sprout.actors.hero::Hero::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1348
+method      actUnlock
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:903
+
+method      actCollect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:758
+
+method      actPickUp
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:803
+
+method      actOpenChest
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:862
+
+method      actInteract
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:634
+
+method      actCook
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:701
+
+method      actInteractPet
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:658
+
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:983
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1146
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1173
+
+method      actBuy
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:683
+
+method      actMove
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:614
+
+=== handle
+
+Callers of "handle" (3):
+
+method com.github.epd.sprout.actors.hero::Hero::handle (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1436
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:30
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:794
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:155
+
+=== earnExp
+
+Callers of "earnExp" (4):
+
+method com.github.epd.sprout.actors.hero::Hero::earnExp (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1506
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:20
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:547
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:103
+
+method      playtest
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:282
+
+=== maxExp
+
+Callers of "maxExp" (5):
+
+method com.github.epd.sprout.actors.hero::Hero::maxExp (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1569
+method      earnExp
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1511, 1512
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:20
+
+method      StatsTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:224
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:166
+
+method      playtest
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:282
+
+=== updateAwareness
+
+Callers of "updateAwareness" (3):
+
+method com.github.epd.sprout.actors.hero::Hero::updateAwareness (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1573
+method      earnExp
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1521
+
+method      initHero
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:100
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:259
+
+=== isStarving
+
+Callers of "isStarving" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::isStarving (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1578
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:432
+
+=== add
+
+Callers of "add" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::add (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1583
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:370
+
+=== remove
+
+Callers of "remove" (4):
+
+method com.github.epd.sprout.actors.hero::Hero::remove (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1633
+method      doUnequip
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:108
+
+method      doUnequip
+  app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:40
+
+method      remove
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:445
+
+method      cast
+  app/src/main/java/com/github/epd/sprout/items/Item.java:535
+
+=== stealth
+
+Callers of "stealth" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::stealth (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1649
+method      stealth
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:500
+
+=== die
+
+Callers of "die" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::die (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1658
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:307
+
+=== reallyDie
+
+Callers of "reallyDie" (3):
+
+method com.github.epd.sprout.actors.hero::Hero::reallyDie (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1710
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1699
+
+method      saveAll
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1040
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:68
+
+=== move
+
+Callers of "move" (24):
+
+method com.github.epd.sprout.actors.hero::Hero::move (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1771
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:101
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:128
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:209
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:144
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:504
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:139
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:119
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:198
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:81
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:87
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:186
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:89
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:119
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:51
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:180
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:79
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:421
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:194
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:93
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1421
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:183
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:89
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:85
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:187
+
+=== onAttackComplete
+
+Callers of "onAttackComplete" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::onAttackComplete (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1791
+method      onAttackComplete
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:539
+
+=== onOperateComplete
+
+Callers of "onOperateComplete" (3):
+
+method com.github.epd.sprout.actors.hero::Hero::onOperateComplete (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1804
+method      call
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:99
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:124
+
+method      onOperateComplete
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:543
+
+=== search
+
+Callers of "search" (2):
+
+method com.github.epd.sprout.actors.hero::Hero::search (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1843
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:90
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1424
+
+=== resurrect
+
+Callers of "resurrect" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::resurrect (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1938
+method      resurrect
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:442, 447
+
+=== resistances
+
+Callers of "resistances" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::resistances (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1949
+method      resistances
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:549
+
+=== immunities
+
+Callers of "immunities" (1):
+
+method com.github.epd.sprout.actors.hero::Hero::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1955
+method      immunities
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:553
+
+=== next
+
+Callers of "next" (14):
+
+method com.github.epd.sprout.actors.hero::Hero::next (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1965
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:140
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:31
+
+method      resume
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:608
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:197
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:363
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:161
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:51, 56
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:513
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:795
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:54
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:87
+
+method      spendAndNext
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:469
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:57
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:156
+
+=== onDeath
+
+Callers of "onDeath" (0):
+
+method com.github.epd.sprout.actors.hero::Hero::Doom::onDeath (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1971
+[i] No callers found for "onDeath"
+=== curAction
+
+Callers of "curAction" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::curAction (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:157
+[i] No callers found for "curAction"
+=== lastAction
+
+Callers of "lastAction" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::lastAction (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:158
+[i] No callers found for "lastAction"
+=== damageInterrupt
+
+Callers of "damageInterrupt" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::damageInterrupt (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:156
+[i] No callers found for "damageInterrupt"
+=== petfollow
+
+Callers of "petfollow" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::petfollow (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:146
+[i] No callers found for "petfollow"
+=== haspet
+
+Callers of "haspet" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::haspet (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:145
+[i] No callers found for "haspet"
+=== resting
+
+Callers of "resting" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::resting (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:165
+[i] No callers found for "resting"
+=== mindVisionEnemies
+
+Callers of "mindVisionEnemies" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::mindVisionEnemies (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:180
+[i] No callers found for "mindVisionEnemies"
+=== rangedWeapon
+
+Callers of "rangedWeapon" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::rangedWeapon (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:167
+[i] No callers found for "rangedWeapon"
+=== weakened
+
+Callers of "weakened" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::weakened (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:171
+[i] No callers found for "weakened"
+=== awareness
+
+Callers of "awareness" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::awareness (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:173
+[i] No callers found for "awareness"
+=== petCount
+
+Callers of "petCount" (0):
+
+field com.github.epd.sprout.actors.hero::Hero::petCount (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:154
+[i] No callers found for "petCount"

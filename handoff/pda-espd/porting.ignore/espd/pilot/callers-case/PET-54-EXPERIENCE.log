@@ -1,0 +1,10 @@
+
+Callers of "EXPERIENCE" (2):
+
+constant com.github.epd.sprout.actors.mobs.pets::PET::EXPERIENCE (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:54
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:74
+
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:61
+

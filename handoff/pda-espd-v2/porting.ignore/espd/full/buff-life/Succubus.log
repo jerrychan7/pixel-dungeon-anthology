@@ -1,0 +1,143 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java** — 141 lines, 15 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Charm;
+10	import com.github.epd.sprout.actors.buffs.Light;
+11	import com.github.epd.sprout.actors.buffs.Sleep;
+12	import com.github.epd.sprout.effects.Speck;
+13	import com.github.epd.sprout.items.food.Meat;
+14	import com.github.epd.sprout.items.scrolls.ScrollOfLullaby;
+15	import com.github.epd.sprout.items.wands.WandOfBlink;
+16	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+17	import com.github.epd.sprout.levels.Level;
+18	import com.github.epd.sprout.mechanics.Ballistica;
+19	import com.github.epd.sprout.messages.Messages;
+20	import com.github.epd.sprout.sprites.SuccubusSprite;
+21	import com.watabou.noosa.audio.Sample;
+22	import com.watabou.utils.Random;
+23	
+24	import java.util.HashSet;
+25	
+26	public class Succubus extends Mob {
+27	
+28		private static final int BLINK_DELAY = 5;
+29	
+30		private int delay = 0;
+31	
+32		{
+33			name = Messages.get(this, "name");
+34			spriteClass = SuccubusSprite.class;
+35	
+36			HP = HT = 100 + (adj(0) * Random.NormalIntRange(5, 7));
+37			defenseSkill = 27 + adj(1);
+38			viewDistance = Light.DISTANCE;
+39	
+40			EXP = 12;
+41			maxLvl = 25;
+42	
+43			loot = new ScrollOfLullaby();
+44			lootChance = 0.05f;
+45	
+46			lootOther = new Meat();
+47			lootChanceOther = 0.1f; // by default, see die()
+48	
+49			properties.add(Property.UNDEAD);
+50		}
+51	
+52		@Override
+53		public int damageRoll() {
+54			return Random.NormalIntRange(15, 25 + adj(0));
+55		}
+56	
+57		@Override
+58		public int attackProc(Char enemy, int damage) {
+59	
+60			if (Random.Int(3) == 0) {
+61				Buff.affect(enemy, Charm.class, Charm.durationFactor(enemy)
+62						* Random.IntRange(3, 7)).object = id();
+63				enemy.sprite.centerEmitter().start(Speck.factory(Speck.HEART),
+64						0.2f, 5);
+65				Sample.INSTANCE.play(Assets.SND_CHARMS);
+66			}
+67	
+68			return damage;
+69		}
+70	
+71		@Override
+72		protected boolean getCloser(int target) {
+73			if (Level.fieldOfView[target] && Dungeon.level.distance(pos, target) > 2
+74					&& delay <= 0) {
+75	
+76				blink(target);
+77				spend(-1 / speed());
+78				return true;
+79	
+80			} else {
+81	
+82				delay--;
+83				return super.getCloser(target);
+84	
+85			}
+86		}
+87	
+88		private void blink(int target) {
+89	
+90			Ballistica route = new Ballistica(pos, target, Ballistica.PROJECTILE);
+91			int cell = route.collisionPos;
+92	
+93			//can't occupy the same cell as another char, so move back one.
+94			if (Actor.findChar(cell) != null && cell != this.pos)
+95				cell = route.path.get(route.dist - 1);
+96	
+97			if (!Level.pit[cell]) {
+98				WandOfBlink.appear(this, cell);
+99			}
+100	
+101			delay = BLINK_DELAY;
+102		}
+103	
+104		@Override
+105		public int attackSkill(Char target) {
+106			return 40 + adj(1);
+107		}
+108	
+109		@Override
+110		public int dr() {
+111			return 10 + adj(1);
+112		}
+113	
+114		@Override
+115		public String description() {
+116			return Messages.get(this, "desc");
+117		}
+118	
+119		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+120	
+121		static {
+122			RESISTANCES.add(Leech.class);
+123		}
+124	
+125		@Override
+126		public HashSet<Class<?>> resistances() {
+127			return RESISTANCES;
+128		}
+129	
+130		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+131	
+132		static {
+133			IMMUNITIES.add(Sleep.class);
+134		}
+135	
+136		@Override
+137		public HashSet<Class<?>> immunities() {
+138			return IMMUNITIES;
+139		}
+140	}
+141	

@@ -1,0 +1,128 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java** — 126 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.mobs.Mob;
+7	import com.github.epd.sprout.items.bombs.ClusterBomb;
+8	import com.github.epd.sprout.levels.Level;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.sprites.SeekingBombSprite;
+12	import com.watabou.utils.PathFinder;
+13	import com.watabou.utils.Random;
+14	
+15	import java.util.HashSet;
+16	
+17	public class SeekingClusterBombNPC extends NPC {
+18	
+19		{
+20			name = Messages.get(SeekingBombNPC.class, "name");
+21			spriteClass = SeekingBombSprite.class;
+22	
+23			state = HUNTING;
+24	
+25		}
+26	
+27		private static final float SPAWN_DELAY = 0.1f;
+28	
+29	
+30		@Override
+31		public int attackSkill(Char target) {
+32			return 99;
+33		}
+34	
+35		@Override
+36		public int attackProc(Char enemy, int damage) {
+37			int dmg = super.attackProc(enemy, damage);
+38	
+39			ClusterBomb cbomb = new ClusterBomb();
+40			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+41				int c = pos + n;
+42				if (Random.Int(3) == 0) {
+43					cbomb.explode(c);
+44					//spend(2f);
+45				}
+46			}
+47	
+48			yell(Messages.get(SeekingBombNPC.class, "yelltwo"));
+49	
+50	
+51			destroy();
+52			sprite.die();
+53	
+54			return dmg;
+55		}
+56	
+57		@Override
+58		protected Char chooseEnemy() {
+59	
+60			if (enemy == null || !enemy.isAlive()) {
+61				HashSet<Mob> enemies = new HashSet<Mob>();
+62				for (Mob mob : Dungeon.level.mobs) {
+63					if (mob.hostile && Level.fieldOfView[mob.pos]) {
+64						enemies.add(mob);
+65					}
+66				}
+67	
+68				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+69			}
+70	
+71			return enemy;
+72		}
+73	
+74		@Override
+75		public String description() {
+76			return Messages.get(SeekingBombNPC.class, "desc");
+77		}
+78	
+79	
+80		@Override
+81		public boolean interact() {
+82	
+83			int curPos = pos;
+84	
+85			moveSprite(pos, Dungeon.hero.pos);
+86			move(Dungeon.hero.pos);
+87	
+88			Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+89			Dungeon.hero.move(curPos);
+90	
+91			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+92			Dungeon.hero.busy();
+93	
+94			return true;
+95		}
+96	
+97		public static SeekingClusterBombNPC spawnAt(int pos) {
+98	
+99			SeekingClusterBombNPC b = new SeekingClusterBombNPC();
+100	
+101			b.pos = pos;
+102			b.state = b.HUNTING;
+103			GameScene.add(b, SPAWN_DELAY);
+104	
+105			return b;
+106	
+107		}
+108	
+109		@Override
+110		public void die(Object cause) {
+111			ClusterBomb cbomb = new ClusterBomb();
+112			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+113				int c = pos + n;
+114				if (Random.Int(3) == 0) {
+115					cbomb.explode(c);
+116					//spend(2f);
+117				}
+118			}
+119	
+120			yell("KA-BOOM!!! KA-BOOM!!! KA-BOOM!!!");
+121	
+122	
+123			super.die(cause);
+124		}
+125	
+126	}

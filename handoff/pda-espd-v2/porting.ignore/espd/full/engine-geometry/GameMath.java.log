@@ -1,0 +1,29 @@
+**app/src/main/java/com/watabou/utils/GameMath.java** — 27 lines, 4 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/Preferences.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java, app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, +2 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import com.watabou.noosa.Game;
+5	
+6	public class GameMath {
+7	
+8		public static float speed(float speed, float acc) {
+9	
+10			if (acc != 0) {
+11				speed += acc * Game.elapsed;
+12			}
+13	
+14			return speed;
+15		}
+16	
+17		public static float gate(float min, float value, float max) {
+18			if (value < min) {
+19				return min;
+20			} else if (value > max) {
+21				return max;
+22			} else {
+23				return value;
+24			}
+25		}
+26	}
+27	

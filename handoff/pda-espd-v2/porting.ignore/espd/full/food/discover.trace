@@ -1,0 +1,65 @@
+
+Callers of "discover" — 5 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout::DungeonTilemap::discover (java) — app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:39 (1):
+
+method      discoverTile
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:672
+
+
+method com.github.epd.sprout.items.food::Blueberry::discover (java) — app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:143 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:75, 120
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfMagicMapping::discover (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:98 (4):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:65
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1906
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:154
+
+method      affectMap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:93
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfRegrowth::discover (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:88 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:55
+
+
+method com.github.epd.sprout.levels::Terrain::discover (java) — app/src/main/java/com/github/epd/sprout/levels/Terrain.java:151 (9):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:50
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:70, 115
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:60
+
+method      affectHero
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:39
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1902
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:90, 115
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1194, 1203
+
+method      affectMap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:89
+
+method      reallyDie
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1725
+

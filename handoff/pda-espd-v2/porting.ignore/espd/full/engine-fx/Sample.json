@@ -1,0 +1,6646 @@
+{
+  "symbol": "Sample",
+  "targets": [
+    {
+      "name": "Sample",
+      "kind": "enum",
+      "filePath": "app/src/main/java/com/watabou/noosa/audio/Sample.java",
+      "startLine": 15,
+      "id": "enum:ce63c993fe31dde134fd5b2535613126",
+      "qualifiedName": "com.watabou.noosa.audio::Sample",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Sample.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Sample",
+        "kind": "enum",
+        "filePath": "app/src/main/java/com/watabou/noosa/audio/Sample.java",
+        "startLine": 15,
+        "id": "enum:ce63c993fe31dde134fd5b2535613126",
+        "qualifiedName": "com.watabou.noosa.audio::Sample",
+        "language": "java"
+      },
+      "roots": [
+        "enum:ce63c993fe31dde134fd5b2535613126"
+      ],
+      "callers": [
+        {
+          "id": "namespace:01095b06b20e90bdd91a331f2bd43142",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:01199483fcbb1cf90e89b978a48d702e",
+          "name": "com.github.epd.sprout.items.bombs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:01ec9b86aa9642d005d699e82c5cc2f8",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0385ab6a3ded3806665ab71b4d9b9bb5",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0423d166b14f05719998e062bfaeaddc",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:051efb55e00ae2f4fe7260debe1d0a8a",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:05c531097cbd43af12eebacfd05ead72",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:06c48d5bd3060aa80c7465d382bfa41b",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:07174b07008d2fbd60e648776f3791c0",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:08e5a4505f90cb2b93af1a9b81922016",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:10e3c10f3f76bd7f98f6813c4c24ea8e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:13644cc04b23787333da52ef9ffe8181",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:152c0ff8c84ba66d7800e1e66e3cf30d",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:15d9bb78fb174e291c3afa6977f7f957",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:15f16d24fcf7979ea0243ea0d49f1c09",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/SpellButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:16340699391b19ec3694444769dae7c5",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:17095cd9ff8af384e9ff54fd24089642",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:199f3146a2efd93f059fdbf3900ce936",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1b6a890fea7b248ebd5c1a0133c3dbab",
+          "name": "com.github.epd.sprout.items.bombs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1c456e50904ec02fc50dee475087a871",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1df7dd0bf4a66baa209b5ef40fdf1ee3",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1e5c89bb3cabcb24ef898b35c5442dfc",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:21e37bf244a996372f0c01723aca1b9f",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:23167c8360a388c6468a619ecf967ad5",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:240ed358bc67315395dd3d063d6392de",
+          "name": "com.github.epd.sprout.items.bombs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:26bfbd74e8696028d19c323a854186c2",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:27735b44e9153bcfb271a17af6cfb857",
+          "name": "com.github.epd.sprout.levels.features",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:277c8b751280ea52edf94f60e57a296b",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Gold.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:27ec681a89b6f9ff4abf583f24129b84",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:287d6988235d34372bc5932d92a494ed",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:28f5025af521aae50280657e12b6853d",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:292cd7e0f55ce999ea6e03b52f253ca6",
+          "name": "com.github.epd.sprout.actors.buffs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:2a8a87f386c1346279658669eca1496c",
+          "name": "com.github.epd.sprout.items.bombs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:2aa6f1323c9f7f58c035ba5bea1a0a50",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:30b843f3d38193fd575f4a9c164e80f8",
+          "name": "com.github.epd.sprout.levels.features",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Door.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:30d54a97aa8de5c597ca802cc1d50d00",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3244e9cf3da632d53d0b4f01f4745b38",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:363dfb4471956f33e0c3786f71b616c5",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:36fc12c85c077e790b1f487369285d42",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3803f5205cbcbd27cef873f547f5f203",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3a6df2115b5acedecd10c790fc2d3efa",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3d287e8be7d7b8dd5e4572dd13841dde",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ExitButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3f0e455cdb529c4df368365f72a8b659",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3fedf998ce1486743949a5f140df29a5",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:416a324dd0abd8c47e1b744b1c5030ce",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:44d83383ff02561332937699b799ef9f",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4549558c15aeeff1c1a026bdc94720db",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4553e0efd16e885e96ecc301aad67094",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:45f2df296f9c1c677d16feec4aeb3e34",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:46b98f81f225dee56e0f476b84a39313",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:47012f47ba7588df1e96cda0dcd65f30",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4722062d1443830c91712212bb8cf2f9",
+          "name": "com.github.epd.sprout.items.bombs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:49cc55162c768997fcf706489cb44637",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4ba6853d5019cc0d164f59991c9e146d",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/EquipableItem.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4cfed928e447a05c029b2d5080ca34a2",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5423ec2085f1b677fc89a70a8ad8d16c",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/HelpButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:548a0b06c1275d6cfc942cc27b02e3f0",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:54f8a0d13a26aee8c4ec7002069f5258",
+          "name": "com.github.epd.sprout.plants",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Plant.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:559fb0047f128c4f8df5213265755c86",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:55fb0e0e2ec0a213577fd84572b0f80a",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:589718514a3b22ec9b143a51561a764b",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5b3462d4f47f936f2370fb2557c81581",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5cd35da924f6566f2b1a7eeb6c13aa91",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5d213745334635200fa2e0226cf7a41d",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/Potion.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5da27f23b4e15ab40a7f891e37fe9808",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5e036d0c690acc85630d4919ed7d9c82",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5e4befa8f11cfcb8fa430dc142e642bc",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5f514092d37facb03bd57a5199a0fd9e",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5fd3be08d9ad45908126643d0884575f",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:60016d09eec1f810d87af47654473fe3",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            47
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6123c39d405254d28a2726f688acbd5c",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:654b7d01f6773c59ae82dab61c75e23b",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:68502e4c8131dcc3e500326a630896c9",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:698df25c3614cefd4dc6750b63892e77",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6d9ebaf604b165cdac45e4c775541e5e",
+          "name": "com.github.epd.sprout.items.teleporter",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6f0deaa78388ad8e80af5894a23cbe0d",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7306561a26f34b07e051c3c712762da9",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:75451789b60ed9525f3bf31c455e1b2d",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            79
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:792e5572a34f0234886e90a4ab2b3db3",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7a2b7d6f9e0e144ca9426146f7ede425",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7a949b78c33e95f94380a8f27b6d1ece",
+          "name": "com.github.epd.sprout.actors",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            50
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7ae3ad91a32d2ba312cedff203cb886f",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7b1b3d74e3cf5c53f6b2777645e4a5c4",
+          "name": "com.github.epd.sprout.actors.mobs.npcs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            53
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7b898d3432cca357e044bdf5c15b1e95",
+          "name": "com.github.epd.sprout.items.bombs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7e64aa2fab9aa7da509ebf477e42b037",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7ed8afdda65845b46bfa25d4280e0dd8",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7f60c950e9d9a68273aedc97560fcc9f",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:84fcdec3739deb6264b424ae343492f5",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:85a2b5ada7bdfd53f0a01fb9747d347a",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8704b5863e82062e3b3aca882a304814",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8b4b9b44289f46137309d98b9ff8f8de",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8dc134d1a026c5b5f5dee24c216f7655",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8fd2987f1a88d7f0f9b0fa6ba8be542d",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8fe809d6ca9d618fcbb9955840487bdd",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndRanking.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:900e217683e8595a3040df71230c0351",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9074970a0d249b62b52f7228be786344",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9207343cbdae0ff19e0048abd82ba986",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9234b9b20b9c1f35cf7b2c6c9662ab1b",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9285407602864279b0498f87944b3936",
+          "name": "com.github.epd.sprout.items.weapon.melee",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:93a47d4c9513e6257d3736ac0e10ab51",
+          "name": "com.github.epd.sprout.actors.mobs.npcs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:940ae259ebdfafc04bc7c872d5f61e23",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:951d9757c9f52bfe9a6bfcf0da0c5433",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:966ef2214c70997b7336198ccefb9440",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:96b77e5577ee499c1006c7a287bc3510",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Food.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9a0f37306c080a03c488591b56b0c6ce",
+          "name": "com.github.epd.sprout.items.misc",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Rice.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9c93f29c12fe80523bd567968001bd0b",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a113c4efe277d571e139ef5114c92e6d",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBag.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            53
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a12ab3b3c570c81ef6a84a02ef4c13df",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a3551849ed53ddbe74345d25943b8277",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a36cc8b88c41767f723f692b01d31592",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a42b7a7c5e96e78ad77bd1cd8de62e73",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a42f2ab031f61de2dda512104d305898",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a5452007f565b9282bf1ab8dc6645af6",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/DewVial.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a57033801e8f112306a0750e6c03da22",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a6c4b2a8477fe4c54f97804814316c89",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a6d510cdea47451ced4434e40f4f8b9c",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:abe0c41c4b02104c82e878ee503cdd05",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:aecdb46bfffc72fb8fbb9ffe8b74e843",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:afa2aa506bc2018631db94f8195e058d",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b19bb4994691d1bfe7d1885d24d1faf7",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Beam.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b3342d1095f1e6a10310c16b773a362b",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b72c3e2a6817f7a3b728916fdb852092",
+          "name": "com.github.epd.sprout.levels.traps",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/AlarmTrap.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b92fcf72e3e9505e3f94dd5029f7978f",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:bb3155b7239d949ca606fe88c82a4280",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:bba493317ed5e6b40efb10359b280600",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:bf346f183ea925b68125d42bee6e1f34",
+          "name": "com.github.epd.sprout.items.armor",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c1792aee133923ddb44d682d62887743",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c5687a47adc9255d0c1b465c7c6eaf3e",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c6fd79e6f06321baa81f7b86ae2a5ffa",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c7aa08308b7effa257d7583629dbd49f",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c9ac47fdf938ca419d0a42b183f92ab0",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/DonateButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ca25118019309a234f495e59bc0848d3",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:cafd350b15657aa759d8dad6b1b844bb",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:cbfb9faafb7dbf84ca77d43e1e8f5ace",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:cd839edd343861e4d63b4b8c05333770",
+          "name": "com.github.epd.sprout.items.bombs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ced6deb134664c484cbfca3736a4c67c",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ceece92696a076d2faba1f40d2a26dfc",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d1eff386cab7ef2c4a7626805cf2e79f",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d59faad41e43737b4757781d5b41a01a",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Dewdrop.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:dbb2c2c025aaf2c3af310f7848d57daf",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/TownLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:dbbe3d3fcdc806e86cc61542bc049b63",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:df97ac402bae2f21a2dc24dc0eaeee52",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            67
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e0ef674547319c074a8dbc0eef1deffc",
+          "name": "com.github.epd.sprout.actors.mobs.npcs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e16acaa5085e32e2649f0ef6eb7620d4",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e2ca1e10d571ad5d36b0966d46401d9c",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e2cf3ddac618821d0524f2382e5b5319",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e9e5d36be42662f9f417fb56c5d521b1",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ea6126f16bc46ed7c8ab73f6f9e618df",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ebe07b91364f5dd6e9057db43ee2ea26",
+          "name": "com.github.epd.sprout.items.food",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ec0c430dc8c62fc8307f0f350a78ec56",
+          "name": "com.github.epd.sprout.items.weapon.melee.relic",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:edd41172d3b383cca0a8aa010b37730c",
+          "name": "com.github.epd.sprout.items.bombs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:eead766f3e89aca3ea6f62e399ce668a",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f049f7e3555c2a90e94cf819a6f68ea9",
+          "name": "com.github.epd.sprout.items.armor",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f1904bc1450a093968934e96de79e656",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f3bf9649534cf47827d7ebf8b2108338",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f72c9c35cb1849e96e442ba40b16f107",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "name": "com.github.epd.sprout.actors.hero",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            115
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:fac2dcfae1233e1b971f66b0f9c8699e",
+          "name": "com.github.epd.sprout.items.quest",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:01095b06b20e90bdd91a331f2bd43142",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:01199483fcbb1cf90e89b978a48d702e",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:01ec9b86aa9642d005d699e82c5cc2f8",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0385ab6a3ded3806665ab71b4d9b9bb5",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0423d166b14f05719998e062bfaeaddc",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:051efb55e00ae2f4fe7260debe1d0a8a",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:05c531097cbd43af12eebacfd05ead72",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 33,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:06c48d5bd3060aa80c7465d382bfa41b",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:07174b07008d2fbd60e648776f3791c0",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:08e5a4505f90cb2b93af1a9b81922016",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:10e3c10f3f76bd7f98f6813c4c24ea8e",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13644cc04b23787333da52ef9ffe8181",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:152c0ff8c84ba66d7800e1e66e3cf30d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:15d9bb78fb174e291c3afa6977f7f957",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 41,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:15f16d24fcf7979ea0243ea0d49f1c09",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:16340699391b19ec3694444769dae7c5",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 33,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:17095cd9ff8af384e9ff54fd24089642",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:199f3146a2efd93f059fdbf3900ce936",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1b6a890fea7b248ebd5c1a0133c3dbab",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 35,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1c456e50904ec02fc50dee475087a871",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1df7dd0bf4a66baa209b5ef40fdf1ee3",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1e5c89bb3cabcb24ef898b35c5442dfc",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 30,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:21e37bf244a996372f0c01723aca1b9f",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:23167c8360a388c6468a619ecf967ad5",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:240ed358bc67315395dd3d063d6392de",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:26bfbd74e8696028d19c323a854186c2",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:27735b44e9153bcfb271a17af6cfb857",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 28,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:277c8b751280ea52edf94f60e57a296b",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:27ec681a89b6f9ff4abf583f24129b84",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:287d6988235d34372bc5932d92a494ed",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:28f5025af521aae50280657e12b6853d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:292cd7e0f55ce999ea6e03b52f253ca6",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2a8a87f386c1346279658669eca1496c",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 27,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2aa6f1323c9f7f58c035ba5bea1a0a50",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:30b843f3d38193fd575f4a9c164e80f8",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:30d54a97aa8de5c597ca802cc1d50d00",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3244e9cf3da632d53d0b4f01f4745b38",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 42,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:363dfb4471956f33e0c3786f71b616c5",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:36fc12c85c077e790b1f487369285d42",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 29,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3803f5205cbcbd27cef873f547f5f203",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 48,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3a6df2115b5acedecd10c790fc2d3efa",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 31,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3d287e8be7d7b8dd5e4572dd13841dde",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3f0e455cdb529c4df368365f72a8b659",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 42,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3fedf998ce1486743949a5f140df29a5",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:416a324dd0abd8c47e1b744b1c5030ce",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:44d83383ff02561332937699b799ef9f",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4549558c15aeeff1c1a026bdc94720db",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4553e0efd16e885e96ecc301aad67094",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:45f2df296f9c1c677d16feec4aeb3e34",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:46b98f81f225dee56e0f476b84a39313",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 49,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:47012f47ba7588df1e96cda0dcd65f30",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4722062d1443830c91712212bb8cf2f9",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:49cc55162c768997fcf706489cb44637",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4ba6853d5019cc0d164f59991c9e146d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4cfed928e447a05c029b2d5080ca34a2",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 30,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5423ec2085f1b677fc89a70a8ad8d16c",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:548a0b06c1275d6cfc942cc27b02e3f0",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:54f8a0d13a26aee8c4ec7002069f5258",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 29,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:559fb0047f128c4f8df5213265755c86",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:55fb0e0e2ec0a213577fd84572b0f80a",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:589718514a3b22ec9b143a51561a764b",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5b3462d4f47f936f2370fb2557c81581",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5cd35da924f6566f2b1a7eeb6c13aa91",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5d213745334635200fa2e0226cf7a41d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5da27f23b4e15ab40a7f891e37fe9808",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 37,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5e036d0c690acc85630d4919ed7d9c82",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5e4befa8f11cfcb8fa430dc142e642bc",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 32,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5f514092d37facb03bd57a5199a0fd9e",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5fd3be08d9ad45908126643d0884575f",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:60016d09eec1f810d87af47654473fe3",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 47,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6123c39d405254d28a2726f688acbd5c",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:654b7d01f6773c59ae82dab61c75e23b",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 32,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:68502e4c8131dcc3e500326a630896c9",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:698df25c3614cefd4dc6750b63892e77",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6d9ebaf604b165cdac45e4c775541e5e",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 38,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6f0deaa78388ad8e80af5894a23cbe0d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7306561a26f34b07e051c3c712762da9",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:75451789b60ed9525f3bf31c455e1b2d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 79,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:792e5572a34f0234886e90a4ab2b3db3",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7a2b7d6f9e0e144ca9426146f7ede425",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7a949b78c33e95f94380a8f27b6d1ece",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 50,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7ae3ad91a32d2ba312cedff203cb886f",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7b1b3d74e3cf5c53f6b2777645e4a5c4",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 53,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7b898d3432cca357e044bdf5c15b1e95",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 32,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7e64aa2fab9aa7da509ebf477e42b037",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7ed8afdda65845b46bfa25d4280e0dd8",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7f60c950e9d9a68273aedc97560fcc9f",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:84fcdec3739deb6264b424ae343492f5",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:85a2b5ada7bdfd53f0a01fb9747d347a",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8704b5863e82062e3b3aca882a304814",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8b4b9b44289f46137309d98b9ff8f8de",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8dc134d1a026c5b5f5dee24c216f7655",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 38,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8fd2987f1a88d7f0f9b0fa6ba8be542d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8fe809d6ca9d618fcbb9955840487bdd",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:900e217683e8595a3040df71230c0351",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9074970a0d249b62b52f7228be786344",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9207343cbdae0ff19e0048abd82ba986",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9234b9b20b9c1f35cf7b2c6c9662ab1b",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9285407602864279b0498f87944b3936",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:93a47d4c9513e6257d3736ac0e10ab51",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 30,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:940ae259ebdfafc04bc7c872d5f61e23",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:951d9757c9f52bfe9a6bfcf0da0c5433",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:966ef2214c70997b7336198ccefb9440",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:96b77e5577ee499c1006c7a287bc3510",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9a0f37306c080a03c488591b56b0c6ce",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9c93f29c12fe80523bd567968001bd0b",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a113c4efe277d571e139ef5114c92e6d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 53,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a12ab3b3c570c81ef6a84a02ef4c13df",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 34,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a3551849ed53ddbe74345d25943b8277",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 40,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a36cc8b88c41767f723f692b01d31592",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 30,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a42b7a7c5e96e78ad77bd1cd8de62e73",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 57,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a42f2ab031f61de2dda512104d305898",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a5452007f565b9282bf1ab8dc6645af6",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 32,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a57033801e8f112306a0750e6c03da22",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a6c4b2a8477fe4c54f97804814316c89",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a6d510cdea47451ced4434e40f4f8b9c",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:abe0c41c4b02104c82e878ee503cdd05",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:aecdb46bfffc72fb8fbb9ffe8b74e843",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:afa2aa506bc2018631db94f8195e058d",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b19bb4994691d1bfe7d1885d24d1faf7",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b3342d1095f1e6a10310c16b773a362b",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b72c3e2a6817f7a3b728916fdb852092",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b92fcf72e3e9505e3f94dd5029f7978f",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bb3155b7239d949ca606fe88c82a4280",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bba493317ed5e6b40efb10359b280600",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bf346f183ea925b68125d42bee6e1f34",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c1792aee133923ddb44d682d62887743",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c5687a47adc9255d0c1b465c7c6eaf3e",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 41,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c6fd79e6f06321baa81f7b86ae2a5ffa",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c7aa08308b7effa257d7583629dbd49f",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c9ac47fdf938ca419d0a42b183f92ab0",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ca25118019309a234f495e59bc0848d3",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:cafd350b15657aa759d8dad6b1b844bb",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:cbfb9faafb7dbf84ca77d43e1e8f5ace",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:cd839edd343861e4d63b4b8c05333770",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ced6deb134664c484cbfca3736a4c67c",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ceece92696a076d2faba1f40d2a26dfc",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d1eff386cab7ef2c4a7626805cf2e79f",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d59faad41e43737b4757781d5b41a01a",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:dbb2c2c025aaf2c3af310f7848d57daf",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 49,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:dbbe3d3fcdc806e86cc61542bc049b63",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:df97ac402bae2f21a2dc24dc0eaeee52",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 67,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e0ef674547319c074a8dbc0eef1deffc",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 34,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e16acaa5085e32e2649f0ef6eb7620d4",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 30,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e2ca1e10d571ad5d36b0966d46401d9c",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e2cf3ddac618821d0524f2382e5b5319",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e9e5d36be42662f9f417fb56c5d521b1",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 52,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ea6126f16bc46ed7c8ab73f6f9e618df",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ebe07b91364f5dd6e9057db43ee2ea26",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ec0c430dc8c62fc8307f0f350a78ec56",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:edd41172d3b383cca0a8aa010b37730c",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:eead766f3e89aca3ea6f62e399ce668a",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f049f7e3555c2a90e94cf819a6f68ea9",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f1904bc1450a093968934e96de79e656",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 31,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f3bf9649534cf47827d7ebf8b2108338",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f72c9c35cb1849e96e442ba40b16f107",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 115,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fac2dcfae1233e1b971f66b0f9c8699e",
+          "target": "enum:ce63c993fe31dde134fd5b2535613126",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Sample"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        }
+      ],
+      "total": 165,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.bombs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/SpellButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.bombs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.bombs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.features",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Gold.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.buffs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.bombs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.features",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Door.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ExitButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.bombs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/EquipableItem.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/HelpButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.plants",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Plant.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/Potion.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        47
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.teleporter",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        79
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        50
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.npcs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        53
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.bombs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndRanking.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.weapon.melee",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.npcs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Food.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.misc",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Rice.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBag.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        53
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/DewVial.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Beam.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.traps",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/AlarmTrap.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/DonateButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.bombs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Dewdrop.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/TownLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        67
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.npcs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.food",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.weapon.melee.relic",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.bombs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.hero",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        115
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.quest",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 165,
+  "limit": 3000,
+  "truncated": false
+}

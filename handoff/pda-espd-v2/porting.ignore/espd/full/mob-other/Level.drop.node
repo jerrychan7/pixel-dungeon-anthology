@@ -1,0 +1,61 @@
+**drop** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:978
+**Signature:** `Heap (Item item, int cell)`
+
+```java
+978		public Heap drop(Item item, int cell) {
+979	
+980			if ((map[cell] == Terrain.ALCHEMY)
+981					&& (!(item instanceof Plant.Seed || item instanceof Blandfruit)
+982					|| item instanceof BlandfruitBush.Seed
+983					|| (item instanceof Blandfruit && (((Blandfruit) item).potionAttrib != null || heaps
+984					.get(cell) != null)) || Dungeon.hero
+985					.buff(AlchemistsToolkit.alchemy.class) != null
+986					&& Dungeon.hero.buff(AlchemistsToolkit.alchemy.class)
+987					.isCursed())) {
+988				int n;
+989				do {
+990					n = cell + PathFinder.NEIGHBOURS8[Random.Int(8)];
+991				} while (map[n] != Terrain.EMPTY_SP);
+992				cell = n;
+993			}
+994	
+995			Heap heap = heaps.get(cell);
+996			if (heap == null) {
+997	
+998				heap = new Heap();
+999				heap.seen = Dungeon.visible[cell];
+1000				heap.pos = cell;
+1001				if (map[cell] == Terrain.CHASM
+1002						|| (Dungeon.level != null && pit[cell])) {
+1003					Dungeon.dropToChasm(item);
+1004					GameScene.discard(heap);
+1005				} else {
+1006					heaps.put(cell, heap);
+1007					GameScene.add(heap);
+1008				}
+1009	
+1010			} else if (heap.type == Heap.Type.LOCKED_CHEST
+1011					|| heap.type == Heap.Type.CRYSTAL_CHEST
+1012					|| heap.type == Heap.Type.HARD_TOMB) {
+1013	
+1014				int n;
+1015				do {
+1016					n = cell + PathFinder.NEIGHBOURS8[Random.Int(8)];
+1017				} while (!Level.passable[n] && !Level.avoid[n]);
+1018				return drop(item, n);
+1019	
+1020			}
+1021			heap.drop(item);
+1022	
+1023			if (Dungeon.level != null) {
+1024				press(cell, null);
+1025			}
+1026	
+1027			return heap;
+1028		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** dropToChasm (app/src/main/java/com/github/epd/sprout/Dungeon.java:793), discard (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:603), drop (app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:275) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:275], buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), drop (app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:136) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:136], drop (app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:208) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:208], drop (app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:195) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:195], drop (app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:234) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:234], Int (app/src/main/java/com/watabou/utils/Random.java:25), drop (app/src/main/java/com/github/epd/sprout/items/Heap.java:204), press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:597), +8 more
+**Called by ←** paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:47, 50, 52, +4 more), execute (app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:105, 121, 137, +2 more), createItems (app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:87), onThrow (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:88), storeStock (app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:137, 146), onThrow (app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:65), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:42, 51, 57, +2 more), doUnequip (app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:91), createItems (app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:673, 675, 700), addChest (app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:341), die (app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:190), explodeDew (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:743, 744, 754, +1 more), +128 more

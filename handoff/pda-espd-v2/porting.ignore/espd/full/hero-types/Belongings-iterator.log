@@ -1,0 +1,7 @@
+
+Callers of "iterator" (1):
+
+method com.github.epd.sprout.actors.hero::Belongings::iterator (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:256
+method      operate
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:35
+

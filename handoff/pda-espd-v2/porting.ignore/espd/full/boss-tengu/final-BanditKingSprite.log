@@ -1,0 +1,45 @@
+**app/src/main/java/com/github/epd/sprout/sprites/BanditKingSprite.java** — 43 lines, 5 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java, app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java, app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java, app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java, app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java, app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.watabou.noosa.TextureFilm;
+7	
+8	public class BanditKingSprite extends MobSprite {
+9	
+10		public BanditKingSprite() {
+11			super();
+12	
+13			texture(Assets.BANDITKING);
+14			TextureFilm film = new TextureFilm(texture, 12, 13);
+15	
+16			idle = new Animation(1, true);
+17			idle.frames(film, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+18	
+19			run = new Animation(15, true);
+20			run.frames(film, 0, 0, 2, 3, 3, 4);
+21	
+22			die = new Animation(10, false);
+23			die.frames(film, 1, 1, 5, 5, 5);
+24	
+25			attack = new Animation(12, false);
+26			attack.frames(film, 10, 11, 12, 0);
+27	
+28			idle();
+29		}
+30	
+31		@Override
+32		public void link(Char ch) {
+33			super.link(ch);
+34			add(State.LEVITATING);
+35		}
+36	
+37		@Override
+38		public void die() {
+39			super.die();
+40			remove(State.LEVITATING);
+41		}
+42	}
+43	

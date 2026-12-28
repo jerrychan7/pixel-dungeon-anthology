@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/artifact-time/work.md sha256=7e7f624e9968155a16f398c4405239f17926e6cf14936351440f74e96eba9b66
+porting.ignore/espd/full/artifact-time/targets.txt sha256=6bdddc9a36aea5f8fc033352da42d346b129eb89c59d0bc5ab21cc7f8d3a13d8
+
+检查了 1 份文档、0 份源码，共 174 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java show=25 coverage=25 一致=true 已指到=25 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java show=27 coverage=27 一致=true 已指到=27 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/MasterThievesArmband.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java show=41 coverage=41 一致=true 已指到=41 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=4

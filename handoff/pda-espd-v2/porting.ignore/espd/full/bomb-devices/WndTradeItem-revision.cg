@@ -1,0 +1,21 @@
+245				Hero hero = Dungeon.hero;
+247				item = item.detach(hero.belongings.backpack);
+248				int price = item.price();
+250				new Gold(price).doPickUp(hero);
+251				GLog.i(TXT_SOLD, item.name(), price);
+252			}
+253		}
+255		private int price(Item item) {
+256			return Dungeon.shopCheaper ? 1 : item.price() * 5 * (Dungeon.depth / 5 + 1);
+257		}
+259		private void buy(Heap heap) {
+261			Hero hero = Dungeon.hero;
+262			Item item = heap.pickUp();
+264			int price = price(item);
+265			Dungeon.gold -= price;
+267			GLog.i(TXT_BOUGHT, item.name(), price);
+269			if (!item.doPickUp(hero)) {
+270				Dungeon.level.drop(item, heap.pos).sprite.drop();
+271			}
+272		}
+273	}

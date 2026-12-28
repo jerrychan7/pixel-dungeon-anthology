@@ -1,0 +1,13 @@
+
+Callers of "ready" (3):
+
+method com.github.epd.sprout.scenes::GameScene::ready (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:785
+method      select
+  app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:43
+
+method      ready
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:592
+
+method      cancel
+  app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:136
+

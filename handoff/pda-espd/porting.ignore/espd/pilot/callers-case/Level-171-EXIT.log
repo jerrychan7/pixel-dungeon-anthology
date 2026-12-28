@@ -1,0 +1,10 @@
+
+Callers of "EXIT" (2):
+
+constant com.github.epd.sprout.levels::Level::EXIT (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:171
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:459
+
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:390
+

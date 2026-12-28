@@ -1,0 +1,6 @@
+
+Callers of "ZotSprite.onComplete" (1):
+
+method com.github.epd.sprout.sprites::ZotSprite::onComplete (java) — app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:138
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java:22

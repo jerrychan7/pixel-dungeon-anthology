@@ -1,0 +1,43 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Roots.java** — 41 lines, 7 symbols · used by 23 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java, +15 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.BuffIndicator;
+7	
+8	public class Roots extends FlavourBuff {
+9	
+10		@Override
+11		public boolean attachTo(Char target) {
+12			if (!target.flying && super.attachTo(target)) {
+13				target.rooted = true;
+14				return true;
+15			} else {
+16				return false;
+17			}
+18		}
+19	
+20		@Override
+21		public void detach() {
+22			target.rooted = false;
+23			super.detach();
+24		}
+25	
+26		@Override
+27		public int icon() {
+28			return BuffIndicator.ROOTS;
+29		}
+30	
+31		@Override
+32		public String toString() {
+33			return Messages.get(this, "name");
+34		}
+35	
+36		@Override
+37		public String desc() {
+38			return Messages.get(this, "desc", dispTurns());
+39		}
+40	}
+41	

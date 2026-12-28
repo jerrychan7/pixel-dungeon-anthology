@@ -1,0 +1,134 @@
+**app/src/main/java/com/github/epd/sprout/QuickSlot.java** — 132 lines, 20 symbols · used by 17 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/EquipableItem.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java, app/src/main/java/com/github/epd/sprout/windows/WndRanking.java, +9 more
+
+1	package com.github.epd.sprout;
+2	
+3	import com.github.epd.sprout.items.Item;
+4	import com.watabou.utils.Bundlable;
+5	import com.watabou.utils.Bundle;
+6	import com.watabou.utils.Random;
+7	
+8	import java.util.ArrayList;
+9	import java.util.Collection;
+10	
+11	public class QuickSlot {
+12	
+13		/**
+14		 * Slots contain objects which are also in a player's inventory. The one
+15		 * exception to this is when quantity is 0, which can happen for a stackable
+16		 * item that has been 'used up', these are refered to a placeholders.
+17		 */
+18	
+19		// note that the current max size is coded at 4, due to UI constraints, but
+20		// it could be much much bigger with no issue.
+21		public static int SIZE = 4;
+22		private Item[] slots = new Item[SIZE];
+23	
+24		// direct array interaction methods, everything should build from these
+25		// methods.
+26		public void setSlot(int slot, Item item) {
+27			clearItem(item); // we don't want to allow the same item in multiple
+28			// slots.
+29			slots[slot] = item;
+30		}
+31	
+32		public void clearSlot(int slot) {
+33			slots[slot] = null;
+34		}
+35	
+36		public void reset() {
+37			slots = new Item[SIZE];
+38		}
+39	
+40		public Item getItem(int slot) {
+41			return slots[slot];
+42		}
+43	
+44		// utility methods, for easier use of the internal array.
+45		public int getSlot(Item item) {
+46			for (int i = 0; i < SIZE; i++)
+47				if (getItem(i) == item)
+48					return i;
+49			return -1;
+50		}
+51	
+52		public Boolean isPlaceholder(int slot) {
+53			return getItem(slot) != null && getItem(slot).quantity() == 0;
+54		}
+55	
+56		public Boolean isNonePlaceholder(int slot) {
+57			return getItem(slot) != null && getItem(slot).quantity() > 0;
+58		}
+59	
+60		public void clearItem(Item item) {
+61			if (contains(item))
+62				clearSlot(getSlot(item));
+63		}
+64	
+65		public boolean contains(Item item) {
+66			return getSlot(item) != -1;
+67		}
+68	
+69		public void replaceSimilar(Item item) {
+70			for (int i = 0; i < SIZE; i++)
+71				if (getItem(i) != null && item.isSimilar(getItem(i)))
+72					setSlot(i, item);
+73		}
+74	
+75		public void convertToPlaceholder(Item item) {
+76			Item placeholder = Item.virtual(item.getClass());
+77	
+78			if (placeholder != null && contains(item))
+79				for (int i = 0; i < SIZE; i++)
+80					if (getItem(i) == item)
+81						setSlot(i, placeholder);
+82		}
+83	
+84		public Item randomNonePlaceholder() {
+85	
+86			ArrayList<Item> result = new ArrayList<Item>();
+87			for (int i = 0; i < SIZE; i++)
+88				if (getItem(i) != null && !isPlaceholder(i))
+89					result.add(getItem(i));
+90	
+91			return Random.element(result);
+92		}
+93	
+94		private final String PLACEHOLDERS = "placeholders";
+95		private final String PLACEMENTS = "placements";
+96	
+97		/**
+98		 * Placements array is used as order is preserved while bundling, but exact
+99		 * index is not, so if we bundle both the placeholders (which preserves
+100		 * their order) and an array telling us where the placeholders are, we can
+101		 * reconstruct them perfectly.
+102		 */
+103	
+104		public void storePlaceholders(Bundle bundle) {
+105			ArrayList<Item> placeholders = new ArrayList<Item>(SIZE);
+106			boolean[] placements = new boolean[SIZE];
+107	
+108			for (int i = 0; i < SIZE; i++)
+109				if (isPlaceholder(i)) {
+110					placeholders.add(getItem(i));
+111					placements[i] = true;
+112				}
+113			bundle.put(PLACEHOLDERS, placeholders);
+114			bundle.put(PLACEMENTS, placements);
+115		}
+116	
+117		public void restorePlaceholders(Bundle bundle) {
+118			Collection<Bundlable> placeholders = bundle.getCollection(PLACEHOLDERS);
+119			boolean[] placements = bundle.getBooleanArray(PLACEMENTS);
+120	
+121			int i = 0;
+122			for (Bundlable item : placeholders) {
+123				while (!placements[i])
+124					i++;
+125				setSlot(i, (Item) item);
+126				i++;
+127			}
+128	
+129		}
+130	
+131	}
+132	

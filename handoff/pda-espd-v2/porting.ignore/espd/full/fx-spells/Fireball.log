@@ -1,0 +1,148 @@
+**app/src/main/java/com/github/epd/sprout/effects/Fireball.java** — 146 lines, 25 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/watabou/noosa/ui/Component.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import android.graphics.RectF;
+5	import android.opengl.GLES20;
+6	
+7	import com.github.epd.sprout.Assets;
+8	import com.watabou.glwrap.Texture;
+9	import com.watabou.noosa.Game;
+10	import com.watabou.noosa.Group;
+11	import com.watabou.noosa.Image;
+12	import com.watabou.noosa.particles.Emitter;
+13	import com.watabou.noosa.particles.PixelParticle;
+14	import com.watabou.noosa.ui.Component;
+15	import com.watabou.utils.ColorMath;
+16	import com.watabou.utils.Random;
+17	
+18	import javax.microedition.khronos.opengles.GL10;
+19	
+20	public class Fireball extends Component {
+21	
+22		private static final RectF BLIGHT = new RectF(0, 0, 0.25f, 1);
+23		private static final RectF FLIGHT = new RectF(0.25f, 0, 0.5f, 1);
+24		private static final RectF FLAME1 = new RectF(0.50f, 0, 0.75f, 1);
+25		private static final RectF FLAME2 = new RectF(0.75f, 0, 1.00f, 1);
+26	
+27		private static final int COLOR = 0xFF66FF;
+28	
+29		private Image bLight;
+30		private Image fLight;
+31		private Emitter emitter;
+32		private Group sparks;
+33	
+34		@Override
+35		protected void createChildren() {
+36	
+37			sparks = new Group();
+38			add(sparks);
+39	
+40			bLight = new Image(Assets.FIREBALL);
+41			bLight.frame(BLIGHT);
+42			bLight.origin.set(bLight.width / 2);
+43			bLight.angularSpeed = -90;
+44			add(bLight);
+45	
+46			emitter = new Emitter();
+47			emitter.pour(new Emitter.Factory() {
+48				@Override
+49				public void emit(Emitter emitter, int index, float x, float y) {
+50					Flame p = (Flame) emitter.recycle(Flame.class);
+51					p.reset();
+52					p.x = x - p.width / 2;
+53					p.y = y - p.height / 2;
+54				}
+55			}, 0.1f);
+56			add(emitter);
+57	
+58			fLight = new Image(Assets.FIREBALL);
+59			fLight.frame(FLIGHT);
+60			fLight.origin.set(fLight.width / 2);
+61			fLight.angularSpeed = 360;
+62			add(fLight);
+63	
+64			bLight.texture.filter(Texture.LINEAR, Texture.LINEAR);
+65		}
+66	
+67		@Override
+68		protected void layout() {
+69	
+70			bLight.x = x - bLight.width / 2;
+71			bLight.y = y - bLight.height / 2;
+72	
+73			emitter.pos(x - bLight.width / 4, y - bLight.height / 4,
+74					bLight.width / 2, bLight.height / 2);
+75	
+76			fLight.x = x - fLight.width / 2;
+77			fLight.y = y - fLight.height / 2;
+78		}
+79	
+80		@Override
+81		public void update() {
+82	
+83			super.update();
+84	
+85			if (Random.Float() < Game.elapsed) {
+86				PixelParticle spark = (PixelParticle) sparks
+87						.recycle(PixelParticle.Shrinking.class);
+88				spark.reset(x, y, ColorMath.random(COLOR, 0x66FF66), 2,
+89						Random.Float(0.5f, 1.0f));
+90				spark.speed.set(Random.Float(-40, +40), Random.Float(-60, +20));
+91				spark.acc.set(0, +80);
+92				sparks.add(spark);
+93			}
+94		}
+95	
+96		@Override
+97		public void draw() {
+98			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+99			super.draw();
+100			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+101		}
+102	
+103		public static class Flame extends Image {
+104	
+105			private static float LIFESPAN = 1f;
+106	
+107			private static float SPEED = -40f;
+108			private static float ACC = -20f;
+109	
+110			private float timeLeft;
+111	
+112			public Flame() {
+113	
+114				super(Assets.FIREBALL);
+115	
+116				frame(Random.Int(2) == 0 ? FLAME1 : FLAME2);
+117				origin.set(width / 2, height / 2);
+118				acc.set(0, ACC);
+119			}
+120	
+121			public void reset() {
+122				revive();
+123				timeLeft = LIFESPAN;
+124				speed.set(0, SPEED);
+125			}
+126	
+127			@Override
+128			public void update() {
+129	
+130				super.update();
+131	
+132				if ((timeLeft -= Game.elapsed) <= 0) {
+133	
+134					kill();
+135	
+136				} else {
+137	
+138					float p = timeLeft / LIFESPAN;
+139					scale.set(p);
+140					alpha(p > 0.8f ? (1 - p) * 5f : p * 1.25f);
+141	
+142				}
+143			}
+144		}
+145	}
+146	

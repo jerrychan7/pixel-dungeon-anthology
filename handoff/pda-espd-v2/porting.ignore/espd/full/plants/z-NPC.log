@@ -1,0 +1,3 @@
+23			Heap heap = Dungeon.level.heaps.get(pos);
+27					n = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+29				Dungeon.level.drop(heap.pickUp(), n).sprite.drop(pos);

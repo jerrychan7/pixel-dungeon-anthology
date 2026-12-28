@@ -1,0 +1,29 @@
+
+Callers of "cook" — 4 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.food::Blandfruit::cook (java) — app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:190 (2):
+
+method      transmute
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:591
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:314, 316, 318, 320, 322, 324, 326, 328, 330, 332, +2 more
+
+
+method com.github.epd.sprout.items.food::ChargrilledMeat::cook (java) — app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:27 (1):
+
+method      burn
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:271, 274
+
+
+method com.github.epd.sprout.items.food::FrozenCarpaccio::cook (java) — app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:80 (1):
+
+method      freeze
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:545, 562
+
+
+method com.github.epd.sprout.items.food::ToastedNut::cook (java) — app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:52 (1):
+
+method      burn
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:277
+

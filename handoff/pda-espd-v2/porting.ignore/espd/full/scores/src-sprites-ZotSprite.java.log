@@ -1,0 +1,153 @@
+**app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java** — 151 lines, 10 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.effects.CellEmitter;
+10	import com.github.epd.sprout.effects.particles.BlastParticle;
+11	import com.github.epd.sprout.items.weapon.missiles.Skull;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.levels.Terrain;
+14	import com.github.epd.sprout.scenes.GameScene;
+15	import com.github.epd.sprout.utils.Utils;
+16	import com.watabou.noosa.TextureFilm;
+17	import com.watabou.noosa.audio.Sample;
+18	import com.watabou.utils.Callback;
+19	import com.watabou.utils.PathFinder;
+20	import com.watabou.utils.Random;
+21	
+22	public class ZotSprite extends MobSprite {
+23	
+24		private Animation cast;
+25	
+26		public ZotSprite() {
+27			super();
+28	
+29			texture(Assets.ZOT);
+30	
+31			TextureFilm frames = new TextureFilm(texture, 18, 18);
+32	
+33			idle = new Animation(2, true);
+34			idle.frames(frames, 0, 0, 0, 1, 0);
+35	
+36			run = new Animation(8, false);
+37			run.frames(frames, 0, 1, 2);
+38	
+39			attack = new Animation(8, false);
+40			attack.frames(frames, 0, 2, 2);
+41	
+42			cast = new Animation(8, false);
+43			cast.frames(frames, 2, 3, 4);
+44	
+45			die = new Animation(8, false);
+46			die.frames(frames, 0, 5, 6, 7, 8, 9, 8);
+47	
+48			play(run.clone());
+49		}
+50	
+51		@Override
+52		public void move(int from, int to) {
+53	
+54			place(to);
+55	
+56			play(run);
+57			turnTo(from, to);
+58	
+59			isMoving = true;
+60	
+61			if (Level.water[to]) {
+62				GameScene.ripple(to);
+63			}
+64		}
+65	
+66		@Override
+67		public void attack(int cell) {
+68			if (!Dungeon.level.adjacent(cell, ch.pos)) {
+69				//Char enemy = Actor.findChar(cell);
+70				((MissileSprite) parent.recycle(MissileSprite.class)).reset(ch.pos,
+71						cell, new Skull(), new Callback() {
+72							@Override
+73							public void call() {
+74								ch.onAttackComplete();
+75							}
+76						});
+77	
+78	
+79				play(cast);
+80				turnTo(ch.pos, cell);
+81				explode(cell);
+82	
+83			} else {
+84	
+85				super.attack(cell);
+86	
+87			}
+88		}
+89	
+90		public void explode(int cell) {
+91	
+92			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+93	
+94			if (Dungeon.visible[cell]) {
+95				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+96			}
+97	
+98			boolean terrainAffected = false;
+99			for (int n : PathFinder.NEIGHBOURS9) {
+100				int c = cell + n;
+101				if (c >= 0 && c < Dungeon.level.getLength()) {
+102	
+103					if (Level.flamable[c]) {
+104						Level.set(c, Terrain.EMBERS);
+105						GameScene.updateMap(c);
+106						terrainAffected = true;
+107					}
+108	
+109					Char ch = Actor.findChar(c);
+110					if (ch != null && ch == Dungeon.hero) {
+111						// those not at the center of the blast take damage less
+112						// consistently.
+113						int minDamage = c == cell ? Dungeon.depth + 5 : 1;
+114						int maxDamage = 10 + Dungeon.depth * 2;
+115	
+116						int dmg = Random.NormalIntRange(minDamage, maxDamage)
+117								- Random.Int(ch.dr());
+118						if (dmg > 0) {
+119							ch.damage(dmg, this);
+120						}
+121	
+122						if (ch == Dungeon.hero && !ch.isAlive())
+123							// constant is used here in the rare instance a player
+124							// is killed by a double bomb.
+125							Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+126									"bomb"));
+127					}
+128				}
+129			}
+130	
+131			if (terrainAffected) {
+132				Dungeon.observe();
+133			}
+134	
+135		}
+136	
+137	
+138		@Override
+139		public void onComplete(Animation anim) {
+140			if (anim == run) {
+141				synchronized (this) {
+142					isMoving = false;
+143					idle();
+144					notifyAll();
+145				}
+146			} else {
+147				super.onComplete(anim);
+148			}
+149		}
+150	}
+151	

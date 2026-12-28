@@ -1,0 +1,7 @@
+
+Impact of changing "invisible" — 1 affected symbols:
+
+field com.github.epd.sprout.actors::Char::invisible (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:77
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  field       invisible:77
+

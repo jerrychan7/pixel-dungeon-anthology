@@ -1,0 +1,20 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Awareness.java** — 18 lines, 4 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java, app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.scenes.GameScene;
+6	
+7	public class Awareness extends FlavourBuff {
+8	
+9		public static final float DURATION = 2f;
+10	
+11		@Override
+12		public void detach() {
+13			super.detach();
+14			Dungeon.observe();
+15			GameScene.updateFog();
+16		}
+17	}
+18	

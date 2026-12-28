@@ -1,0 +1,75 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java** — 73 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Chill;
+7	import com.github.epd.sprout.items.wands.Wand;
+8	import com.github.epd.sprout.items.weapon.Weapon;
+9	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.ItemSprite;
+12	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+13	import com.watabou.utils.Random;
+14	
+15	public class Slow extends Weapon.Enchantment {
+16	
+17		private static final String TXT_CHILLING = Messages.get(Slow.class, "name");
+18	
+19		private static ItemSprite.Glowing BLUE = new ItemSprite.Glowing(0x0044FF);
+20	
+21		@Override
+22		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+23			return false;
+24		}
+25	
+26		@Override
+27		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+28			// lvl 0 - 25%
+29			// lvl 1 - 40%
+30			// lvl 2 - 50%
+31			int level = Math.max(0, weapon.level);
+32	
+33			if (Random.Int(level + 4) >= 3) {
+34	
+35				Buff.affect(defender, Chill.class,
+36						Random.Float(1, 3f));
+37	
+38				return true;
+39			} else {
+40				return false;
+41			}
+42		}
+43	
+44		@Override
+45		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+46			// lvl 0 - 25%
+47			// lvl 1 - 40%
+48			// lvl 2 - 50%
+49			int level = Math.max(0, weapon.level);
+50	
+51			if (Random.Int(level + 4) >= 3) {
+52	
+53				Buff.affect(defender, Chill.class,
+54						Random.Float(1, 3f));
+55	
+56				return true;
+57			} else {
+58				return false;
+59			}
+60		}
+61	
+62		@Override
+63		public Glowing glowing() {
+64			return BLUE;
+65		}
+66	
+67		@Override
+68		public String name(String weaponName) {
+69			return String.format(TXT_CHILLING, weaponName);
+70		}
+71	
+72	}
+73	

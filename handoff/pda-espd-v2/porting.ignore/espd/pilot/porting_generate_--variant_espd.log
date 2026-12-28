@@ -1,0 +1,7 @@
+$ node scripts/porting.ts generate --variant espd
+清单：1 个仓库，1232 个文件（Java 1004，其余 228）。
+  espd（a370e2d）：1232 个文件，Java 1004；类型 1259、方法 6925、属性 4666。
+合计：类型 1259、方法 6925、属性 4666，条目 12850；字段 1830、常量 2609、枚举常量 232；匿名类及方法 767。
+解析不出条目的 Java 文件：0 个。
+问题：0 条
+已写入 porting.ignore/espd/ledger.json 与 porting.ignore/espd/ledger.md。

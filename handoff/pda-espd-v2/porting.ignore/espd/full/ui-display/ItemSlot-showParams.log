@@ -1,0 +1,10 @@
+
+Callers of "showParams" (2):
+
+method com.github.epd.sprout.ui::ItemSlot::showParams (java) — app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:214
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:168
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:36
+

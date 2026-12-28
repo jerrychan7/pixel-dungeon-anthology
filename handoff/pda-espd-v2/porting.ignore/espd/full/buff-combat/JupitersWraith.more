@@ -1,0 +1,341 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java** — 339 lines, 37 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/Item.java, +4 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Gullin;
+11	import com.github.epd.sprout.actors.mobs.Kupua;
+12	import com.github.epd.sprout.actors.mobs.MineSentinel;
+13	import com.github.epd.sprout.actors.mobs.Otiluke;
+14	import com.github.epd.sprout.actors.mobs.Zot;
+15	import com.github.epd.sprout.actors.mobs.ZotPhase;
+16	import com.github.epd.sprout.effects.CellEmitter;
+17	import com.github.epd.sprout.effects.Speck;
+18	import com.github.epd.sprout.items.Item;
+19	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+20	import com.github.epd.sprout.levels.Level;
+21	import com.github.epd.sprout.messages.Messages;
+22	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+23	import com.github.epd.sprout.sprites.MissileSprite;
+24	import com.github.epd.sprout.ui.BuffIndicator;
+25	import com.github.epd.sprout.utils.GLog;
+26	import com.watabou.noosa.Camera;
+27	import com.watabou.utils.Random;
+28	
+29	import java.util.ArrayList;
+30	
+31	public class JupitersWraith extends MissileWeapon {
+32	
+33		protected Buff passiveBuff;
+34		protected Buff activeBuff;
+35	
+36		// level is used internally to track upgrades to artifacts, size/logic
+37		// varies per artifact.
+38		// already inherited from item superclass
+39		// exp is used to count progress towards levels for some artifacts
+40		protected int exp = 0;
+41		// levelCap is the artifact's maximum level
+42		protected int levelCap = 0;
+43	
+44		// the current artifact charge
+45		public int charge = 0;
+46	
+47		// the maximum charge, varies per artifact, not all artifacts use this.
+48		public int chargeCap = 1000;
+49	
+50		// used by some artifacts to keep track of duration of effects or cooldowns
+51		// to use.
+52		protected int cooldown = 0;
+53	
+54	
+55		{
+56			name = Messages.get(this, "name");
+57			image = ItemSpriteSheet.JUPITERSWRAITH;
+58	
+59			STR = 10;
+60	
+61			MIN = 4;
+62			MAX = 8;
+63	
+64			stackable = false;
+65	
+66			reinforced = true;
+67	
+68			bones = false;
+69		}
+70	
+71	
+72		@Override
+73		public boolean doEquip(Hero hero) {
+74			activate(hero);
+75			return super.doEquip(hero);
+76		}
+77	
+78		@Override
+79		public void activate(Hero hero) {
+80			// GLog.i("W2");
+81			passiveBuff = passiveBuff();
+82			// GLog.i("W3");
+83			passiveBuff.attachTo(hero);
+84		}
+85	
+86		@Override
+87		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+88	
+89			if (super.doUnequip(hero, collect, single)) {
+90	
+91				if (passiveBuff != null) {
+92					passiveBuff.detach();
+93					passiveBuff = null;
+94				}
+95	
+96				hero.belongings.weapon = null;
+97				return true;
+98	
+99			} else {
+100	
+101				return false;
+102	
+103			}
+104		}
+105	
+106	
+107		public class WeaponBuff extends Buff {
+108	
+109			public int level() {
+110				return level;
+111			}
+112	
+113			public boolean isCursed() {
+114				return cursed;
+115			}
+116	
+117		}
+118	
+119	
+120		@Override
+121		public boolean isUpgradable() {
+122			return true;
+123		}
+124	
+125		@Override
+126		public Item upgrade() {
+127			return upgrade(false);
+128		}
+129	
+130		@Override
+131		public Item upgrade(boolean enchant) {
+132			MIN += 2;
+133			MAX += 4;
+134			if (enchant) {
+135				GLog.i(Messages.get(RelicMeleeWeapon.class, "refuse"));
+136			}
+137	
+138			super.upgrade(false);
+139	
+140			updateQuickslot();
+141	
+142			return this;
+143		}
+144	
+145		@Override
+146		public Item degrade() {
+147			MIN -= 1;
+148			MAX -= 2;
+149			return super.degrade();
+150		}
+151	
+152		@Override
+153		public void proc(Char attacker, Char defender, int damage) {
+154	
+155			if (defender instanceof Gullin
+156					|| defender instanceof Kupua
+157					|| defender instanceof MineSentinel
+158					|| defender instanceof Otiluke
+159					|| defender instanceof Zot
+160					|| defender instanceof ZotPhase) {
+161	
+162				damage *= 4;
+163			}
+164	
+165	
+166			super.proc(attacker, defender, damage);
+167			if (attacker instanceof Hero && ((Hero) attacker).rangedWeapon == this) {
+168				circleBack(defender.pos, (Hero) attacker);
+169			}
+170		}
+171	
+172		@Override
+173		protected void miss(int cell) {
+174			circleBack(cell, curUser);
+175		}
+176	
+177		private void circleBack(int from, Hero owner) {
+178	
+179			((MissileSprite) curUser.sprite.parent.recycle(MissileSprite.class))
+180					.reset(from, curUser.pos, curItem, null);
+181	
+182			if (throwEquiped) {
+183				owner.belongings.weapon = this;
+184				owner.spend(-TIME_TO_EQUIP);
+185				Dungeon.quickslot.replaceSimilar(this);
+186				updateQuickslot();
+187			} else if (!collect(curUser.belongings.backpack)) {
+188				Dungeon.level.drop(this, owner.pos).sprite.drop();
+189			}
+190		}
+191	
+192		private boolean throwEquiped;
+193	
+194		@Override
+195		public void cast(Hero user, int dst) {
+196			throwEquiped = isEquipped(user);
+197			if (throwEquiped) Dungeon.quickslot.convertToPlaceholder(this);
+198			super.cast(user, dst);
+199		}
+200	
+201		@Override
+202		public String desc() {
+203			String info = Messages.get(this, "desc");
+204			switch (imbue) {
+205				case LIGHT:
+206					info += Messages.get(RelicMeleeWeapon.class, "lighter");
+207					break;
+208				case HEAVY:
+209					info += Messages.get(RelicMeleeWeapon.class, "heavier");
+210					break;
+211				case NONE:
+212			}
+213			if (reinforced) {
+214				info += Messages.get(RelicMeleeWeapon.class, "reinforced");
+215			}
+216			if (charge >= chargeCap) {
+217				info += Messages.get(RelicMeleeWeapon.class, "fullcharge");
+218			} else {
+219				info += Messages.get(RelicMeleeWeapon.class, "charge", charge, chargeCap);
+220			}
+221	
+222			return info;
+223		}
+224	
+225	
+226		public static final String AC_EXPLODE = Messages.get(JupitersWraith.class, "ac_explode");
+227	
+228		@Override
+229		public ArrayList<String> actions(Hero hero) {
+230			ArrayList<String> actions = super.actions(hero);
+231			if (isEquipped(hero) && charge >= chargeCap)
+232				actions.add(AC_EXPLODE);
+233			return actions;
+234		}
+235	
+236		@Override
+237		public void execute(Hero hero, String action) {
+238			if (action.equals(AC_EXPLODE)) {
+239				int distance = distance();
+240				GLog.w(Messages.get(this, "effect"));
+241				explode(distance, hero);
+242			} else
+243				super.execute(hero, action);
+244		}
+245	
+246	
+247		private int distance() {
+248			return Math.round(level / 3) + 1;
+249		}
+250	
+251		private void explode(int distance, Hero hero) {
+252			charge = 0;
+253	
+254			int length = Dungeon.level.getLength();
+255			int width = Dungeon.level.getWidth();
+256			for (int i = width; i < length - width; i++) {
+257				int dist = Dungeon.level.distance(hero.pos, i);
+258				if (dist < distance) {
+259					doExplode(i);
+260				}
+261			}
+262	
+263		}
+264	
+265		public void doExplode(int cell) {
+266	
+267			Camera.main.shake(3, 0.7f);
+268	
+269			if (Dungeon.visible[cell] && Level.passable[cell]) {
+270				CellEmitter.center(cell).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+271			}
+272	
+273			Char ch = Actor.findChar(cell);
+274			if (ch != null && ch != Dungeon.hero) {
+275				// those not at the center of the blast take damage less
+276				// consistently.
+277				int minDamage = MIN * 2;
+278				int maxDamage = MAX * 4;
+279	
+280	
+281				int dmg = Random.NormalIntRange(minDamage, maxDamage) - Random.Int(ch.dr());
+282	
+283	
+284				if (dmg > 0) {
+285					ch.damage(dmg, this);
+286					if (Random.Int(3) == 1 && ch.isAlive()) {
+287						Buff.prolong(ch, Paralysis.class, 1);
+288					}
+289				}
+290	
+291			}
+292	
+293		}
+294	
+295	
+296		public class ExplodeCharge extends WeaponBuff {
+297	
+298			@Override
+299			public boolean act() {
+300				if (charge < chargeCap) {
+301					charge += level;
+302					if (charge >= chargeCap) {
+303						GLog.p(Messages.get(JupitersWraith.class, "ready"));
+304					}
+305					updateQuickslot();
+306				}
+307				spend(TICK);
+308				return true;
+309			}
+310	
+311	
+312			@Override
+313			public String toString() {
+314				return Messages.get(JupitersWraith.class, "buffname");
+315			}
+316	
+317			@Override
+318			public int icon() {
+319				if (cooldown == 0)
+320					return BuffIndicator.NONE;
+321				else
+322					return BuffIndicator.NONE;
+323			}
+324	
+325			@Override
+326			public void detach() {
+327				cooldown = 0;
+328				charge = 0;
+329				super.detach();
+330			}
+331	
+332		}
+333	
+334		protected WeaponBuff passiveBuff() {
+335			return new ExplodeCharge();
+336		}
+337	
+338	}
+339	

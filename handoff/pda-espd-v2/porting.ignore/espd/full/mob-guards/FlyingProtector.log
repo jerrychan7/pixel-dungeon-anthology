@@ -1,0 +1,144 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java** — 142 lines, 15 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java, app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.effects.particles.SparkParticle;
+8	import com.github.epd.sprout.levels.Level;
+9	import com.github.epd.sprout.levels.traps.LightningTrap;
+10	import com.github.epd.sprout.mechanics.Ballistica;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.github.epd.sprout.sprites.CharSprite;
+14	import com.github.epd.sprout.sprites.FlyingProtectorSprite;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.github.epd.sprout.utils.Utils;
+17	import com.watabou.noosa.Camera;
+18	import com.watabou.utils.Callback;
+19	import com.watabou.utils.Random;
+20	
+21	import java.util.HashSet;
+22	
+23	public class FlyingProtector extends Mob implements Callback {
+24	
+25		private static final float TIME_TO_ZAP = 2f;
+26	
+27		private static final float SPAWN_DELAY = 0.2f;
+28	
+29	
+30		private static final String TXT_LIGHTNING_KILLED = Messages.get(FlyingProtector.class, "kill");
+31	
+32		{
+33			name = Messages.get(this, "name");
+34			spriteClass = FlyingProtectorSprite.class;
+35	
+36			EXP = 18;
+37			state = HUNTING;
+38			flying = true;
+39	
+40			HP = HT = 15 + Dungeon.depth * 4;
+41			defenseSkill = 4 + Dungeon.depth * 1;
+42		}
+43	
+44		@Override
+45		public int damageRoll() {
+46			return Random.NormalIntRange(20, 30);
+47		}
+48	
+49		@Override
+50		public int attackSkill(Char target) {
+51			return (9 + Dungeon.depth);
+52		}
+53	
+54		@Override
+55		public int dr() {
+56			return Dungeon.depth;
+57		}
+58	
+59		@Override
+60		protected boolean canAttack(Char enemy) {
+61			return (new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos)
+62					&& (Dungeon.level.distance(pos, enemy.pos) < 3);
+63		}
+64	
+65		@Override
+66		protected boolean doAttack(Char enemy) {
+67	
+68			if (Dungeon.level.distance(pos, enemy.pos) <= 1) {
+69	
+70				return super.doAttack(enemy);
+71	
+72			} else {
+73	
+74				boolean visible = Level.fieldOfView[pos]
+75						|| Level.fieldOfView[enemy.pos];
+76				if (visible) {
+77					sprite.zap(enemy.pos);
+78				}
+79	
+80				spend(TIME_TO_ZAP);
+81	
+82				if (hit(this, enemy, true)) {
+83					int dmg = Random.Int(25, 40);
+84					if (Level.water[enemy.pos] && !enemy.flying) {
+85						dmg *= 1.5f;
+86					}
+87					enemy.damage(dmg, LightningTrap.LIGHTNING);
+88	
+89					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+90					enemy.sprite.flash();
+91	
+92					if (enemy == Dungeon.hero) {
+93	
+94						Camera.main.shake(2, 0.3f);
+95	
+96						if (!enemy.isAlive()) {
+97							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+98									Utils.indefinite(name)));
+99							GLog.n(TXT_LIGHTNING_KILLED, name);
+100						}
+101					}
+102				} else {
+103					enemy.sprite
+104							.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+105				}
+106	
+107				return !visible;
+108			}
+109		}
+110	
+111		public static FlyingProtector spawnAt(int pos) {
+112	
+113			FlyingProtector b = new FlyingProtector();
+114	
+115			b.pos = pos;
+116			b.state = b.HUNTING;
+117			GameScene.add(b, SPAWN_DELAY);
+118			return b;
+119		}
+120	
+121		@Override
+122		public void call() {
+123			next();
+124		}
+125	
+126		@Override
+127		public String description() {
+128			return Messages.get(this, "desc");
+129		}
+130	
+131		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+132	
+133		static {
+134			RESISTANCES.add(LightningTrap.Electricity.class);
+135		}
+136	
+137		@Override
+138		public HashSet<Class<?>> resistances() {
+139			return RESISTANCES;
+140		}
+141	}
+142	

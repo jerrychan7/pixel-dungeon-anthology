@@ -1,0 +1,36 @@
+**teleportHero** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:50
+**Signature:** `void (Hero hero)`
+
+```java
+50		public static void teleportHero(Hero hero) {
+51	
+52			int count = 10;
+53			int pos;
+54			do {
+55				pos = Dungeon.level.randomRespawnCell();
+56				if (count-- <= 0) {
+57					break;
+58				}
+59			} while (pos == -1);
+60	
+61			if (pos == -1) {
+62	
+63				GLog.w(TXT_NO_TELEPORT);
+64	
+65			} else {
+66	
+67				WandOfBlink.appear(hero, pos);
+68				Dungeon.level.press(pos, hero);
+69				Dungeon.observe();
+70				GameScene.updateFog();
+71	
+72				GLog.i(TXT_TELEPORTED);
+73	
+74			}
+75		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** w (app/src/main/java/com/github/epd/sprout/utils/GLog.java:38), observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1263), updateFog (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:681), i (app/src/main/java/com/github/epd/sprout/utils/GLog.java:20), press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059), randomRespawnCell (app/src/main/java/com/github/epd/sprout/levels/Level.java:784), appear (app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:63), Hero (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:126), TXT_NO_TELEPORT (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:28), TXT_TELEPORTED (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:26)
+**Called by ←** doRead (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:44), activate (app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:30), onSelect (app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:199, 207), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:32)

@@ -1,0 +1,43 @@
+# 简单发芽：选角色时的进度、挑战、日志、快捷栏与遗骨
+
+选角色看到的不是完整存档，而是按职业缓存的摘要；同一局的日志和快捷栏跟着主存档走，遗骨则只有一份，能留给另一局、另一个职业。{GamesInProgress#check} {Dungeon#saveGame:938-940,saveGame:963-963,saveGame:987-987} {Bones#BONES_FILE,leave,get}
+
+## 选职业时为什么不一定读文件
+
+[职业进度](GamesInProgress#GamesInProgress,state)用职业作键；[摘要](GamesInProgress#Info,depth,level,challenges)只有楼层、英雄等级和是否开启挑战，不保留具体挑战位。{GamesInProgress#set}
+
+- [查询](GamesInProgress#check)先看键在不在，在就返回原对象或空值；只有没查过才按[职业选文件](Dungeon#gameFile)，战士、法师、女猎手各有分支，默认走盗贼，打开的是[私有文件](Dungeon#gameBundle)。[预览](Dungeon#preview)只取深度（恰为 −1 才退到 `maxDepth`）、挑战值是否非零，以及[英雄子容器里的等级](actors/hero/Hero#preview)，不需要创建英雄。
+- [读流失败](~Bundle#read:352-370)可以返回空，后续访问出错和打开文件出错一样被[查询](GamesInProgress#check:21-33)捕获并缓存为空；不是每次点新游戏都重试。缺数字键则是[取整数的默认值](~Bundle#getInt)，不能把所有缺字段都判为读档异常。
+- [切换职业](scenes/StartScene#updateClass:186-220)时有摘要才显示继续、楼层和等级，用挑战布尔值决定[副标题颜色](scenes/StartScene#secondary)，新建按钮提示会抹掉旧局；没有摘要则只显示全宽新建。再点已选职业直接看职业窗口。[新建回调](scenes/StartScene#L91-L121)再次查询，有摘要就等确认且只有第一项继续；[开始新局](scenes/StartScene#startNewGame)清英雄并选下行模式。继续则直接进继续模式，[实际恢复](scenes/InterlevelScene#restore)重新读整局；深度为 −1 时用统计中的最深层，不能拿预览值代替。
+- [存活时保存](Dungeon#saveAll)先校正时间，写主档、写楼层，才用[新摘要替换旧值](GamesInProgress#set)。[主档代码](Dungeon#saveGame:1000-1010)捕获输入输出异常后只[移除键](GamesInProgress#setUnknown)，因此若楼层保存正常返回，刚移除的键仍会被重填；[楼层写入](Dungeon#saveLevel)若抛出则到不了重填。两处都不检查[写入返回的真假](~Bundle#write,writeext)。[换层](Dungeon#switchLevel:780-789)会捕获保存的输入输出异常。
+- [删局](Dungeon#deleteGame)总尝试删主档；要求删层时从第一层连续删到失败，还会补扫 1 到 199，最后[把职业映射到空](GamesInProgress#delete)，不是移除键。比如[死亡时有待选复活道具](actors/hero/Hero#die:1694-1706)传假，先删主档而留层；[最终死亡](actors/hero/Hero#reallyDie:1762-1768)传真。
+
+## 挑战值是怎样传到下一局的
+
+[挑战定义](Challenges#L6-L15)依次为禁食、无甲、禁疗、禁草药、群体智能、黑暗、禁卷轴，各占独立一位；[名称和掩码](Challenges#NAMES,MASKS)按相同顺序对应，前者在类初始化时查消息，后者不是数组下标。[窗口](windows/WndChallenges#L24-L53)逐位与传入整数相与，非零就勾选，只允许可编辑模式操作；[返回](windows/WndChallenges#onBackPressed)只在可编辑时从零按位或重算并[写偏好](ShatteredPixelDungeon#challenges:269-271)，之后才调父类。这里描述的是窗口本身的行为：[标题页](scenes/TitleScene#L21-L21)有导入，但索引未找到构造调用；同样，[职业类](actors/hero/HeroClass#L6-L6,initWarrior)等导入不代表按七个位分别实现了限制，不能从常量名补写游戏规则。
+
+[读取设置](ShatteredPixelDungeon#challenges:273-275)默认零，以全部七位开启的值为上限；[越界会夹到边界并写回，类型错误会报告并写回默认值](Preferences#getInt:62-76)。[新局](Dungeon#init:185-203)取这个整数，[主档](Dungeon#saveGame:938-940,loadGame:1064-1068)则直接存取整数，不再夹取。[死亡后的重开按钮](windows/WndGame#L47-L60)先清英雄、把本局挑战写回偏好，再下行，[无英雄时初始化](scenes/InterlevelScene#descend:335-341)。
+
+不要把挑战值提前改成布尔量：例如构造挑战值 −1 的存档，[摘要](Dungeon#preview)高亮，[背包标题](windows/WndBag#L102-L106)却不走正数颜色；[留下遗骨](Bones#leave:36-46)的挑战条件不阻止这局，但[找遗骨](Bones#get:143-146)要求恰好为零，重开再从偏好读则会夹到零。{Preferences#getInt:62-76}
+
+## 日志记的是这一层的一类事物，不是某个对象
+
+[日志及特征枚举](Journal#L10-L20)把地点、雕像、任务各自的消息文本交给[枚举构造器](Journal#Feature:22-24)保存在 `desc`；[新局](Dungeon#init:197-201)调用[重置](Journal#records,reset)换成新列表。[添加](Journal#add)只在没有相同枚举和当前深度的记录时才[构造并追加](Journal#Record:38-41)，[移除](Journal#remove)只删第一个匹配项就返回。没有坐标或数量，同名特征在别层不受影响。
+
+### 观察和使用地点
+
+- [炼金](actors/blobs/Alchemy#evolve)在所在格可见时加；[花园](actors/blobs/Foliage#evolve:22-53)跨列累积浓度为正且可见的格子，每列末尾都可能调用添加，靠日志自身去重，不以英雄获得隐身为条件。
+- [井水](actors/blobs/WellWater#evolve)在可见时只为觉察、生命、转化三种加记录；[踩井处理](actors/blobs/WellWater#affectCell)还会尝试升级相关的第四种水，不能据此给它也加一条。生命与觉察作用于[英雄](actors/blobs/WaterOfHealth#affectHero)时[移除本层记录](actors/blobs/WaterOfAwareness#affectHero)；作用于物品分别要求[没满的露珠瓶](actors/blobs/WaterOfHealth#affectItem)和[未鉴定物品](actors/blobs/WaterOfAwareness#affectItem)，[转化井](actors/blobs/WaterOfTransmutation#affectItem:94-105)要求转换结果非空。井先试英雄，再试堆顶；物品不适用就随机弹到邻近可走或可避让格且保留井，成功才清水量、把地形改为空井并更新地图。{actors/blobs/WellWater#affect,affectCell}
+- [雕像](actors/mobs/Statue#act,destroy)和[哨卫](actors/mobs/Sentinel#act,destroy)行动时可见就加同一个雕像标记，销毁就删。两者同层时销毁其一可能让标记暂时消失，另一个再在可见时行动才加回。
+
+### 接任务与交任务
+
+[幽灵](actors/mobs/npcs/Ghost#interact:191-195)要任务怪物位置不是 −1 才标记已接并记日志；[小恶魔](actors/mobs/npcs/Imp#interact:106-110)首次交谈时设置已接、未完成并记日志。[制杖师](actors/mobs/npcs/Wandmaker#interact:102-110)尚未交付任务时先[放任务物品](actors/mobs/npcs/Wandmaker#placeItem)，即使没找到位置、`given` 仍为假，也只跳过对话而照记日志。领取奖励的窗口分别在[幽灵死亡](windows/WndSadGhost#L103-L106)、[小恶魔逃走](windows/WndImp#L75-L77)、[制杖师退场](windows/WndWandmaker#L107-L110)后调用各自的完成方法，清掉[幽灵装备](actors/mobs/npcs/Ghost#complete:349-354)、[恶魔奖励](actors/mobs/npcs/Imp#complete:223-228)、[两根法杖](actors/mobs/npcs/Wandmaker#complete:269-274)并移除对应记录。
+
+[铁匠](actors/mobs/npcs/Blacksmith#interact:57-78)显示任务窗后立即加巨魔标记，返回回调才设置已接、未完成，按分支放物品并发镐；[交付材料](actors/mobs/npcs/Blacksmith#interact:80-114)可以标记完成但不删这一条，要到[升级处理末尾](actors/mobs/npcs/Blacksmith#upgrade:198-204)才删。
+
+### 打开窗口也改变下次写档的顺序
+
+[窗口](windows/WndJournal#L43-L52,L71-L82)直接排序公用列表而不是副本，显示特征描述与深度并高亮当前层。[比较](Journal#compareTo)返回对方深度减自己的深度，故深层在前，同层保持先后；[主档存取](Dungeon#saveGame:986-988,loadGame:1174-1176)通过[日志键和集合](Journal#JOURNAL,storeInBundle:69-71,restoreFromBundle:73-78)按当前顺序写，恢复时新建列表逐项追加，不走去重。
+
+[记录](Journal#L27-L33)按[特征枚举名和深度写入](Journal#storeInBundle:54-58)，不是显示文本；经[无参构造](Journal#Record:35-36)后[按名字恢复](Journal#restoreFromBundle:48-52)。未知枚举名抛异常，[容器创建对象](~Bundle#get:85-104)捕获后返回空，[集合](~Bundle#getCollection)仍收下空项；缺集合键则得到空列表。前一种情况[恢复日志](Journal#restoreFromBundle:73-78)也照收，后续[添加](Journal#add)解引用空项或[再保存](~Bundle#put:337-347)取类名时可能失败，不能在读档时擅自清洗。

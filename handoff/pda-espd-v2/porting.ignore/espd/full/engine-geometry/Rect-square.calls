@@ -1,0 +1,126 @@
+{
+  "symbol": "square",
+  "targets": [
+    {
+      "name": "square",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 36,
+      "id": "method:e0443262bedd74e3b4438ca422154c23",
+      "qualifiedName": "com.watabou.utils::Rect::square",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "square",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 36,
+        "id": "method:e0443262bedd74e3b4438ca422154c23",
+        "qualifiedName": "com.watabou.utils::Rect::square",
+        "language": "java"
+      },
+      "roots": [
+        "method:e0443262bedd74e3b4438ca422154c23"
+      ],
+      "callers": [
+        {
+          "id": "method:d4add912ca0d9412119a32837a7beb08",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java",
+          "startLine": 16,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e805cdf34b6a0f5ff1b3413fb2f6b3c8",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:d4add912ca0d9412119a32837a7beb08",
+          "target": "method:e0443262bedd74e3b4438ca422154c23",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "square"
+          },
+          "line": 24,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:e805cdf34b6a0f5ff1b3413fb2f6b3c8",
+          "target": "method:e0443262bedd74e3b4438ca422154c23",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "room.square"
+          },
+          "line": 33,
+          "column": 11,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java",
+      "startLine": 16,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

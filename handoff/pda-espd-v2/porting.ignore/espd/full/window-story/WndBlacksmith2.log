@@ -1,0 +1,167 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java** — 165 lines, 36 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/watabou/noosa/ui/Component.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Chrome;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.Blacksmith2;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.scenes.PixelScene;
+12	import com.github.epd.sprout.ui.ItemSlot;
+13	import com.github.epd.sprout.ui.NewRedButton;
+14	import com.github.epd.sprout.ui.RenderedTextMultiline;
+15	import com.github.epd.sprout.ui.Window;
+16	import com.github.epd.sprout.utils.Utils;
+17	import com.watabou.noosa.NinePatch;
+18	import com.watabou.noosa.audio.Sample;
+19	import com.watabou.noosa.ui.Component;
+20	
+21	public class WndBlacksmith2 extends Window {
+22	
+23		private static final int BTN_SIZE = 36;
+24		private static final float GAP = 2;
+25		private static final float BTN_GAP = 10;
+26		private static final int WIDTH = 116;
+27	
+28		private ItemButton btnPressed;
+29	
+30		private ItemButton btnItem1;
+31		private ItemButton btnItem2;
+32		private NewRedButton btnReforge;
+33	
+34		private static final String TXT_PROMPT = Messages.get(WndBlacksmith2.class, "prompt");
+35	
+36		private static final String TXT_SELECT1 = Messages.get(WndBlacksmith2.class, "select1");
+37		private static final String TXT_SELECT2 = Messages.get(WndBlacksmith2.class, "select2");
+38		private static final String TXT_REFORGE = Messages.get(WndBlacksmith2.class, "reforge");
+39	
+40		public WndBlacksmith2(Blacksmith2 troll, Hero hero) {
+41	
+42			super();
+43	
+44			IconTitle titlebar = new IconTitle();
+45			titlebar.icon(troll.sprite());
+46			titlebar.label(Utils.capitalize(troll.name));
+47			titlebar.setRect(0, 0, WIDTH, 0);
+48			add(titlebar);
+49	
+50			RenderedTextMultiline message = PixelScene.renderMultiline(TXT_PROMPT, 6);
+51			message.maxWidth(WIDTH);
+52			message.setPos(0, titlebar.bottom() + GAP);
+53			add(message);
+54	
+55			btnItem1 = new ItemButton() {
+56				@Override
+57				protected void onClick() {
+58					btnPressed = btnItem1;
+59					GameScene.selectItem(itemSelector, WndBag.Mode.NOTREINFORCED,
+60							TXT_SELECT1);
+61				}
+62			};
+63			btnItem1.setRect((WIDTH - BTN_GAP) / 2 - BTN_SIZE,
+64					message.top() + message.height() + BTN_GAP, BTN_SIZE, BTN_SIZE);
+65			add(btnItem1);
+66	
+67			btnItem2 = new ItemButton() {
+68				@Override
+69				protected void onClick() {
+70					btnPressed = btnItem2;
+71					GameScene.selectItem(itemSelector, WndBag.Mode.ADAMANT,
+72							TXT_SELECT2);
+73				}
+74			};
+75			btnItem2.setRect(btnItem1.right() + BTN_GAP, btnItem1.top(), BTN_SIZE,
+76					BTN_SIZE);
+77			add(btnItem2);
+78	
+79			btnReforge = new NewRedButton(TXT_REFORGE) {
+80				@Override
+81				protected void onClick() {
+82					Blacksmith2.upgrade(btnItem1.item, btnItem2.item);
+83					hide();
+84				}
+85			};
+86			btnReforge.enable(false);
+87			btnReforge.setRect(0, btnItem1.bottom() + BTN_GAP, WIDTH, 20);
+88			add(btnReforge);
+89	
+90			resize(WIDTH, (int) btnReforge.bottom());
+91		}
+92	
+93		protected WndBag.Listener itemSelector = new WndBag.Listener() {
+94			@Override
+95			public void onSelect(Item item) {
+96				if (item != null) {
+97					btnPressed.item(item);
+98	
+99					if (btnItem1.item != null && btnItem2.item != null) {
+100						String result = Blacksmith2.verify(btnItem1.item, btnItem2.item);
+101						if (result != null) {
+102							GameScene.show(new WndMessage(result));
+103							btnReforge.enable(false);
+104						} else {
+105							btnReforge.enable(true);
+106						}
+107					}
+108				}
+109			}
+110		};
+111	
+112		public static class ItemButton extends Component {
+113	
+114			protected NinePatch bg;
+115			protected ItemSlot slot;
+116	
+117			public Item item = null;
+118	
+119			@Override
+120			protected void createChildren() {
+121				super.createChildren();
+122	
+123				bg = Chrome.get(Chrome.Type.BUTTON);
+124				add(bg);
+125	
+126				slot = new ItemSlot() {
+127					@Override
+128					protected void onTouchDown() {
+129						bg.brightness(1.2f);
+130						Sample.INSTANCE.play(Assets.SND_CLICK);
+131					}
+132	
+133					@Override
+134					protected void onTouchUp() {
+135						bg.resetColor();
+136					}
+137	
+138					@Override
+139					protected void onClick() {
+140						ItemButton.this.onClick();
+141					}
+142				};
+143				add(slot);
+144			}
+145	
+146			protected void onClick() {
+147			}
+148	
+149			@Override
+150			protected void layout() {
+151				super.layout();
+152	
+153				bg.x = x;
+154				bg.y = y;
+155				bg.size(width, height);
+156	
+157				slot.setRect(x + 2, y + 2, width - 4, height - 4);
+158			}
+159	
+160			public void item(Item item) {
+161				slot.item(this.item = item);
+162			}
+163		}
+164	}
+165	

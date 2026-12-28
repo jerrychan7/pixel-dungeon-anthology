@@ -1,0 +1,75 @@
+**2 definitions named "Random.chances"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**chances** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:41
+**Signature:** `int (float[] chances)`
+
+```java
+41		public static int chances(float[] chances) {
+42	
+43			int length = chances.length;
+44	
+45			float sum = chances[0];
+46			for (int i = 1; i < length; i++) {
+47				sum += chances[i];
+48			}
+49	
+50			float value = Float(sum);
+51			sum = 0;
+52			for (int i = 0; i < length; i++) {
+53				sum += chances[i];
+54				if (value < sum) {
+55					return i;
+56				}
+57			}
+58	
+59			return -1;
+60		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Float (app/src/main/java/com/watabou/utils/Random.java:17)
+**Called by ←** standardRooms (app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:38, 40, 42, +1 more), transmute (app/src/main/java/com/github/epd/sprout/items/Heap.java:633), randomArtifact (app/src/main/java/com/github/epd/sprout/items/Generator.java:482), standardRooms (app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:48, 50, 52, +1 more), specialRooms (app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:46, 48, 50, +1 more), standardRooms (app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:50), randomAdv (app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:401), Jupiter (app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:461), specialRooms (app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:62, 64, 66, +1 more), standardRooms (app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:45), UnstableSpellbook (app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:62, 68), standardRooms (app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:37, 39, 41, +1 more), +34 more
+
+---
+
+**chances** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:62
+**Signature:** `K (HashMap<K, Float> chances)`
+
+```java
+62		@SuppressWarnings("unchecked")
+63		public static <K> K chances(HashMap<K, Float> chances) {
+64	
+65			int size = chances.size();
+66	
+67			Object[] values = chances.keySet().toArray();
+68			float[] probs = new float[size];
+69			float sum = 0;
+70			for (int i = 0; i < size; i++) {
+71				probs[i] = chances.get(values[i]);
+72				sum += probs[i];
+73			}
+74	
+75			if (sum <= 0) {
+76				return null;
+77			}
+78	
+79			float value = Float(sum);
+80	
+81			sum = probs[0];
+82			for (int i = 0; i < size; i++) {
+83				if (value < sum) {
+84					return (K) values[i];
+85				}
+86				sum += probs[i + 1];
+87			}
+88	
+89			return null;
+90		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Float (app/src/main/java/com/watabou/utils/Random.java:17)
+**Called by ←** random (app/src/main/java/com/github/epd/sprout/items/Generator.java:382)

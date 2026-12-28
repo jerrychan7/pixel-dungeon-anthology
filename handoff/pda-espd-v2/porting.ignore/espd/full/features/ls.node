@@ -1,0 +1,11 @@
+**LIGHTNING** (constant)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:60
+**Signature:** `Electricity LIGHTNING`
+
+```java
+60		public static final Electricity LIGHTNING = new Electricity();
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Electricity (app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:62)
+**Called by ←** trigger (app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:26)

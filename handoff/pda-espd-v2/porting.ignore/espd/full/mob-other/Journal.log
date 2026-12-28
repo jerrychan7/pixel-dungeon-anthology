@@ -1,0 +1,105 @@
+**app/src/main/java/com/github/epd/sprout/Journal.java** — 103 lines, 32 symbols · used by 15 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java, +7 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.watabou.utils.Bundlable;
+6	import com.watabou.utils.Bundle;
+7	
+8	import java.util.ArrayList;
+9	
+10	public class Journal {
+11	
+12		public enum Feature {
+13			WELL_OF_HEALTH(Messages.get(Journal.class, "well_of_health")), WELL_OF_AWARENESS(Messages.get(Journal.class, "well_of_awareness")), WELL_OF_TRANSMUTATION(
+14					Messages.get(Journal.class, "well_of_transmutation")), ALCHEMY(Messages.get(Journal.class, "alchemy")), GARDEN(
+15					Messages.get(Journal.class, "garden")), STATUE(Messages.get(Journal.class, "statue")),
+16	
+17			GHOST(Messages.get(Journal.class, "ghost")), WANDMAKER(Messages.get(Journal.class, "wandmaker")), TROLL(
+18					Messages.get(Journal.class, "troll")), IMP(Messages.get(Journal.class, "imp"));
+19	
+20			public String desc;
+21	
+22			Feature(String desc) {
+23				this.desc = desc;
+24			}
+25		}
+26	
+27		public static class Record implements Comparable<Record>, Bundlable {
+28	
+29			private static final String FEATURE = "feature";
+30			private static final String DEPTH = "depth";
+31	
+32			public Feature feature;
+33			public int depth;
+34	
+35			public Record() {
+36			}
+37	
+38			public Record(Feature feature, int depth) {
+39				this.feature = feature;
+40				this.depth = depth;
+41			}
+42	
+43			@Override
+44			public int compareTo(Record another) {
+45				return another.depth - depth;
+46			}
+47	
+48			@Override
+49			public void restoreFromBundle(Bundle bundle) {
+50				feature = Feature.valueOf(bundle.getString(FEATURE));
+51				depth = bundle.getInt(DEPTH);
+52			}
+53	
+54			@Override
+55			public void storeInBundle(Bundle bundle) {
+56				bundle.put(FEATURE, feature.toString());
+57				bundle.put(DEPTH, depth);
+58			}
+59		}
+60	
+61		public static ArrayList<Record> records;
+62	
+63		public static void reset() {
+64			records = new ArrayList<Journal.Record>();
+65		}
+66	
+67		private static final String JOURNAL = "journal";
+68	
+69		public static void storeInBundle(Bundle bundle) {
+70			bundle.put(JOURNAL, records);
+71		}
+72	
+73		public static void restoreFromBundle(Bundle bundle) {
+74			records = new ArrayList<Record>();
+75			for (Bundlable rec : bundle.getCollection(JOURNAL)) {
+76				records.add((Record) rec);
+77			}
+78		}
+79	
+80		public static void add(Feature feature) {
+81			int size = records.size();
+82			for (int i = 0; i < size; i++) {
+83				Record rec = records.get(i);
+84				if (rec.feature == feature && rec.depth == Dungeon.depth) {
+85					return;
+86				}
+87			}
+88	
+89			records.add(new Record(feature, Dungeon.depth));
+90		}
+91	
+92		public static void remove(Feature feature) {
+93			int size = records.size();
+94			for (int i = 0; i < size; i++) {
+95				Record rec = records.get(i);
+96				if (rec.feature == feature && rec.depth == Dungeon.depth) {
+97					records.remove(i);
+98					return;
+99				}
+100			}
+101		}
+102	}
+103	

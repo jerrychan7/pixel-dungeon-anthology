@@ -1,0 +1,171 @@
+**app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java** — 169 lines, 22 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, +5 more
+
+1	
+2	package com.github.epd.sprout.levels.features;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.Statistics;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Cripple;
+10	import com.github.epd.sprout.actors.buffs.Invisibility;
+11	import com.github.epd.sprout.actors.hero.Hero;
+12	import com.github.epd.sprout.actors.mobs.Mob;
+13	import com.github.epd.sprout.items.consumables.Ankh;
+14	import com.github.epd.sprout.items.quest.SanChikarahTranscend;
+15	import com.github.epd.sprout.items.artifacts.DriedRose;
+16	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+17	import com.github.epd.sprout.levels.RegularLevel;
+18	import com.github.epd.sprout.levels.rooms.Room;
+19	import com.github.epd.sprout.levels.rooms.special.WeakFloorRoom;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.scenes.GameScene;
+22	import com.github.epd.sprout.scenes.InterlevelScene;
+23	import com.github.epd.sprout.sprites.MobSprite;
+24	import com.github.epd.sprout.utils.GLog;
+25	import com.github.epd.sprout.windows.WndOptions;
+26	import com.watabou.noosa.Camera;
+27	import com.watabou.noosa.Game;
+28	import com.watabou.noosa.audio.Sample;
+29	import com.watabou.utils.Random;
+30	
+31	public class Chasm {
+32	
+33		private static final String TXT_CHASM = Messages.get(Chasm.class, "chasm");
+34		private static final String TXT_YES = Messages.get(Chasm.class, "yes");
+35		private static final String TXT_NO = Messages.get(Chasm.class, "no");
+36		private static final String TXT_JUMP = Messages.get(Chasm.class, "jump");
+37		private static final String TXT_JUMPDANGER = Messages.get(Chasm.class, "jumpdanger");
+38		private static final String TXT_JUMPDANGER2 = Messages.get(Chasm.class, "jumpdanger2");
+39	
+40		public static boolean jumpConfirmed = false;
+41	
+42		public static void heroJump(final Hero hero) {
+43			if (Dungeon.depth != 33) {
+44				GameScene.show(new WndOptions(TXT_CHASM, TXT_JUMP, TXT_YES, TXT_NO) {
+45					@Override
+46					protected void onSelect(int index) {
+47						if (index == 0) {
+48							jumpConfirmed = true;
+49							hero.resume();
+50						}
+51					}
+52				});
+53			} else {
+54				GameScene.show(new WndOptions(TXT_CHASM, TXT_JUMPDANGER, TXT_YES, TXT_NO) {
+55					@Override
+56					protected void onSelect(int index) {
+57						if (index == 0) {
+58							confirmChasmLevel(hero);
+59						}
+60					}
+61				});
+62			}
+63		}
+64	
+65		private static void confirmChasmLevel(final Hero hero){
+66			GameScene.show(new WndOptions(TXT_CHASM, TXT_JUMPDANGER2, TXT_YES, TXT_NO) {
+67				@Override
+68				protected void onSelect(int index) {
+69					if (index == 0) {
+70						jumpConfirmed = true;
+71						hero.resume();
+72					}
+73				}
+74			});
+75		}
+76	
+77	
+78		public static void heroFall(int pos) {
+79	
+80			jumpConfirmed = false;
+81	
+82			Sample.INSTANCE.play(Assets.SND_FALLING);
+83	
+84			Buff buff = Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class);
+85			if (buff != null)
+86				buff.detach();
+87	
+88			Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+89			if (buffinv != null)
+90				buffinv.detach();
+91			Invisibility.dispel();
+92			Dungeon.hero.invisible = 0;
+93	
+94			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+95				if (mob instanceof DriedRose.GhostHero)
+96					mob.destroy();
+97	
+98			if (Dungeon.depth > 0 && Dungeon.depth < 25){
+99				if (!Dungeon.level.cleared){
+100					Statistics.prevfloormoves = 0;
+101				}
+102			}
+103	
+104			Ankh ankh = Dungeon.hero.belongings.getItem(Ankh.class);
+105			if (Dungeon.depth == 33) {
+106				if (ankh != null)
+107					ankh.detachAll(Dungeon.hero.belongings.backpack);
+108				Dungeon.hero.HP = 1;
+109			} else Dungeon.hero.petfollow = Dungeon.hero.haspet && Dungeon.hero.petfollow;
+110	
+111			SanChikarahTranscend san = Dungeon.hero.belongings.getItem(SanChikarahTranscend.class);
+112			if (Dungeon.depth == 33 && san != null) {
+113				san.detachAll(Dungeon.hero.belongings.backpack);
+114				Dungeon.sanchikarahtranscend = false;
+115			}
+116	
+117			/*if(Dungeon.depth==33){
+118			  for (Mob mob : Dungeon.level.mobs) {
+119				if(mob instanceof PET) {				 
+120					Dungeon.hero.haspet=false;
+121					Dungeon.hero.petCount++;
+122					mob.destroy();				
+123				}
+124			  }
+125			}*/
+126	
+127			if (Dungeon.hero.isAlive()) {
+128				Dungeon.hero.interrupt();
+129				InterlevelScene.mode = InterlevelScene.Mode.FALL;
+130				if (Dungeon.level instanceof RegularLevel) {
+131					Room room = ((RegularLevel) Dungeon.level).room(pos);
+132					InterlevelScene.fallIntoPit = room != null
+133							&& room instanceof WeakFloorRoom;
+134				} else {
+135					InterlevelScene.fallIntoPit = false;
+136				}
+137				Game.switchScene(InterlevelScene.class);
+138			} else {
+139				Dungeon.hero.sprite.visible = false;
+140			}
+141		}
+142	
+143	
+144		public static void heroLand() {
+145	
+146			Hero hero = Dungeon.hero;
+147	
+148			hero.sprite.burst(hero.sprite.blood(), 10);
+149			Camera.main.shake(4, 0.2f);
+150	
+151			Buff.prolong(hero, Cripple.class, Cripple.DURATION);
+152	
+153	
+154			hero.damage(Random.IntRange(hero.HT / 3, hero.HT / 2), new Hero.Doom() {
+155				@Override
+156				public void onDeath() {
+157					Dungeon.fail(ResultDescriptions.FALL);
+158					GLog.n(Messages.get(Chasm.class, "ondeath"));
+159				}
+160			});
+161		}
+162	
+163		public static void mobFall(Mob mob) {
+164			mob.die(null);
+165	
+166			((MobSprite) mob.sprite).fall();
+167		}
+168	}
+169	

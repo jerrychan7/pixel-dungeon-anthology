@@ -1,0 +1,95 @@
+**app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java** — 93 lines, 17 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/plants/Plant.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.plants.Plant;
+8	import com.watabou.noosa.Game;
+9	import com.watabou.noosa.Image;
+10	import com.watabou.noosa.TextureFilm;
+11	
+12	public class PlantSprite extends Image {
+13	
+14		private static final float DELAY = 0.2f;
+15	
+16		private enum State {
+17			GROWING, NORMAL, WITHERING
+18		}
+19	
+20		private State state = State.NORMAL;
+21		private float time;
+22	
+23		private static TextureFilm frames;
+24	
+25		private int pos = -1;
+26	
+27		public PlantSprite() {
+28			super(Assets.PLANTS);
+29	
+30			if (frames == null) {
+31				frames = new TextureFilm(texture, 16, 16);
+32			}
+33	
+34			origin.set(8, 12);
+35		}
+36	
+37		public PlantSprite(int image) {
+38			this();
+39			reset(image);
+40		}
+41	
+42		public void reset(Plant plant) {
+43	
+44			revive();
+45	
+46			reset(plant.image);
+47			alpha(1f);
+48	
+49			pos = plant.pos;
+50			x = (pos % Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+51			y = (pos / Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+52	
+53			state = State.GROWING;
+54			time = DELAY;
+55		}
+56	
+57		public void reset(int image) {
+58			frame(frames.get(image));
+59		}
+60	
+61		@Override
+62		public void update() {
+63			super.update();
+64	
+65			visible = pos == -1 || Dungeon.visible[pos];
+66	
+67			switch (state) {
+68				case GROWING:
+69					if ((time -= Game.elapsed) <= 0) {
+70						state = State.NORMAL;
+71						scale.set(1);
+72					} else {
+73						scale.set(1 - time / DELAY);
+74					}
+75					break;
+76				case WITHERING:
+77					if ((time -= Game.elapsed) <= 0) {
+78						super.kill();
+79					} else {
+80						alpha(time / DELAY);
+81					}
+82					break;
+83				default:
+84			}
+85		}
+86	
+87		@Override
+88		public void kill() {
+89			state = State.WITHERING;
+90			time = DELAY;
+91		}
+92	}
+93	

@@ -1,0 +1,17 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/ui-display/work.md sha256=8aa2f8b0b1005909434d24bf90c69f3f3fab4666bf9adddf61a74b1e7eae5f2f
+porting.ignore/espd/full/ui-display/targets.txt sha256=fea1e6f56a3bd676d61991b8991165b9ca121e5ce11ed1583cad8c299c6111b4
+
+检查了 1 份文档、0 份源码，共 158 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/ui/Archs.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/Banner.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/GameLog.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/Icons.java show=37 coverage=37 一致=true 已指到=37 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java show=31 coverage=31 一致=true 已指到=31 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java show=25 coverage=25 一致=true 已指到=25 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/Tag.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/Toast.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/Window.java show=28 coverage=28 一致=true 已指到=28 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=11

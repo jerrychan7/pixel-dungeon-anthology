@@ -1,0 +1,15 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java** — 129 lines, 11 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+84			boolean heroKilled = false;
+85			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+86				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+87				if (ch != null && ch.isAlive()) {
+88					int damage = Math.max(0,
+89							Random.NormalIntRange(3, 8) - Random.IntRange(0, ch.dr() / 2));
+90					ch.damage(damage, this);
+91					if (ch == Dungeon.hero && !ch.isAlive()) {
+92						heroKilled = true;
+93					}
+94				}
+95			}
+

@@ -1,0 +1,122 @@
+
+Callers of "operate" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels.features::AlchemyPot::operate (java) — app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:30 (1):
+
+method      actCook
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:698
+
+
+field com.github.epd.sprout.sprites::CharSprite::operate (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:51 (37):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:99, 115, 131, 147, 163
+
+method      actUnlock
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:892
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:85
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:401
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:89
+
+method      actCollect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:717, 734
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:147
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:99, 157
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:214
+
+method      actOpenChest
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:854
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:92
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:113
+
+method      inscribe
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:80
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:209
+
+method      growPlant
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:101
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:171
+
+method      prick
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:86
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:89
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:283
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:254
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:90
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1919
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:115
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:269
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:179, 215, 271
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:78, 85
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:66
+
+method      doSpecial
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:54
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:95
+
+method      drink
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:191
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:76
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:407
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:56, 82
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:182
+
+method      choose
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:117
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:45
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:44
+

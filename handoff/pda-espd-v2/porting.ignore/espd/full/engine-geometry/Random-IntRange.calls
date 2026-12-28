@@ -1,0 +1,3246 @@
+{
+  "symbol": "IntRange",
+  "targets": [
+    {
+      "name": "IntRange",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+      "startLine": 33,
+      "id": "method:b400bbcf97d97e247c278493fa3e8cc3",
+      "qualifiedName": "com.watabou.utils::Random::IntRange",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Random.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "IntRange",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+        "startLine": 33,
+        "id": "method:b400bbcf97d97e247c278493fa3e8cc3",
+        "qualifiedName": "com.watabou.utils::Random::IntRange",
+        "language": "java"
+      },
+      "roots": [
+        "method:b400bbcf97d97e247c278493fa3e8cc3"
+      ],
+      "callers": [
+        {
+          "id": "class:da585b6434f002aba22fd0f63a783a53",
+          "name": "Shell",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:000ebe9de337004295cb23bfa68718c3",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+          "startLine": 110,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:00ccffd16a5ca64360e20d5c4a1249b9",
+          "name": "random",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 108,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            109,
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+          "startLine": 18,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            59
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0367f09546ca5327cc0381ca1af6d5b4",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+          "startLine": 171,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            177,
+            178
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:07a6cd5f51e1119da78af16b6a5bf54c",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java",
+          "startLine": 35,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0b5f1a1ec64497016f1743b14449ca21",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java",
+          "startLine": 79,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            82
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1129b81a7b504a91b4fe0fc7b4c4c21e",
+          "name": "addChest",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/TownLevel.java",
+          "startLine": 314,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            337
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:130241bcd2e1bd65a5f5954a9544ee27",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+          "startLine": 36,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:131af88b828ee7c8e16e9f607309773b",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:16ab053784d9181aa1ca69c998c8ee05",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            54,
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "name": "createWalls",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            53,
+            61,
+            75,
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:236dc19f04b64260780479aa62faa0d3",
+          "name": "die",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:29ed78ce714f1955e9f15959c1715efd",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2e222c00b6ea327f7e390c7a4b4d2f19",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            50,
+            55,
+            72,
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:32fd46216fb4997a975fc9e48c92e9e2",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+          "startLine": 81,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84,
+            86
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:349477f56aa1cad0d86f93a74c756775",
+          "name": "trigger",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3732c9cb7588e53631f8ee1f54995d38",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            27,
+            45
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            279
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:416c4c2a7a0b9a40c39ffa0ae08e1f7e",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PillarsRoom.java",
+          "startLine": 25,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            44,
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4de9a49a2d6ed58c5b7c19d37815b644",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java",
+          "startLine": 63,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            97,
+            104
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:53cf40fb152722e3e7798e190b1f6550",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 139,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            175,
+            193
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:54e25fa5afdb5f7ac042373d3a411d98",
+          "name": "initForRun",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java",
+          "startLine": 52,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:58a58c52afa591b5013324401a184a97",
+          "name": "damageRoll",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 152,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            160,
+            168,
+            176
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5e3622099f74193c153b46e88575a3e4",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java",
+          "startLine": 23,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:62198d4abf056117cf94afaf05234cf0",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java",
+          "startLine": 15,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6e1e497a449ff8df90c36d508122284b",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 184,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            190,
+            191
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:72c5bbd5108b11726587c423d0f10609",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java",
+          "startLine": 12,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            23,
+            28,
+            33,
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:748caf8699f6f93086e218223d51441d",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java",
+          "startLine": 132,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            150
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7556839b562942c27f39a45ddec66ce9",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java",
+          "startLine": 133,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            160
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:78bef44306e5f98257557cf86970c3a1",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java",
+          "startLine": 26,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:79272a12e244033c35c672b16c7b2494",
+          "name": "attackProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7960f2a9f3a7309858b4c291b7faa586",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java",
+          "startLine": 102,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            118
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:79cd934eafa14c68a8627c544c613957",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+          "startLine": 141,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            147,
+            148
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7ad5ddefcb91d05abebbcf4eafc410b6",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java",
+          "startLine": 45,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            47
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:83447bef669f9f0e2af220f59219b110",
+          "name": "prick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java",
+          "startLine": 76,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:834b6ccdae999a26a2aab9487af8fcc9",
+          "name": "defenseProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java",
+          "startLine": 18,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8832e8b665f98e6e139e6772d35e3f1d",
+          "name": "die",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java",
+          "startLine": 59,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            89
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8bc55445199548921b4d5e519f823180",
+          "name": "randomDestination",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java",
+          "startLine": 124,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8bd88fcecc75dfdd921aa5606658c969",
+          "name": "trigger",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java",
+          "startLine": 26,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            51
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:93a41ad75217534aaeb2532c1f267a4f",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+          "startLine": 142,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            148,
+            149
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:95553bcde74d9567dba8e22a16568b13",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java",
+          "startLine": 27,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            50
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9922aa14880199b2cf4d30f9d6724984",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            44,
+            45
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:99e1131431ac7980b44f6a2d4e17b56a",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 124,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            133
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9b1210c8560bc4995fcad4f61ddcba25",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java",
+          "startLine": 62,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            64
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9bb80d602eca794e21682f2a2a9661ae",
+          "name": "die",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java",
+          "startLine": 44,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a43341a3f6e7fa1f56a746448b94fe70",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java",
+          "startLine": 63,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a6772cc258467187104c9b684cab9a4c",
+          "name": "splitPlatforms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java",
+          "startLine": 49,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            58,
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a94f2e9baa33e85b10bab6d0f416bf75",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java",
+          "startLine": 33,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b6f40d0fe1ebdbbf786ae7ae508ba9be",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java",
+          "startLine": 126,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            142
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b951423637fafd368a0d7caef7e6265a",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 141,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            147,
+            148
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bc7adde8dd709ff96dd7846fd87bb98f",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java",
+          "startLine": 132,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            150
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bf3ad962f733da31b61cf96d17c3a6e2",
+          "name": "addChest",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c2a74c02d6b13d25b6c123148cd37315",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+          "startLine": 128,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            131
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c4ce1c3f89abc8407d5ef26997d9ac1f",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java",
+          "startLine": 18,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            47
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c535c5122efd1b46f0c8e106ffc0318e",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c5faf2203e9070bb73dec9bf96c58b9f",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            69,
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c8d2ef527245b923933422379dbef5d9",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            77,
+            78,
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cb6d6a426ef90c7cc56934f732a648e3",
+          "name": "createItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+          "startLine": 136,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            142,
+            143
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d2dfc55b20331f5e12403d44dc46231e",
+          "name": "damage",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 256,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            272
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d9222d8ed3a20be9484fb9350eb48561",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java",
+          "startLine": 103,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            119
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dc5d9a2f1eacbda61335c63deb31e1e0",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java",
+          "startLine": 82,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84,
+            86
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e2004c6632a85c0d63aa821c1cf9d286",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java",
+          "startLine": 53,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ec1110562e9d786cc282a95118e636ae",
+          "name": "addChest",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java",
+          "startLine": 64,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            92
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:efa4365f621a49319b49f53eb46ee4a2",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            66,
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f1341400fabf98f62596f49d685c221d",
+          "name": "heroLand",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+          "startLine": 144,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            154
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f97d844cb1187df81884539c7b9b1279",
+          "name": "affectMap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+          "startLine": 75,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            99
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fb05c46bf1523385f2ffbff4d47683c0",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 116,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            119,
+            122
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "class:da585b6434f002aba22fd0f63a783a53",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 48,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:000ebe9de337004295cb23bfa68718c3",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 113,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:00ccffd16a5ca64360e20d5c4a1249b9",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 109,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:00ccffd16a5ca64360e20d5c4a1249b9",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 110,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 59,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:0367f09546ca5327cc0381ca1af6d5b4",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 177,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:0367f09546ca5327cc0381ca1af6d5b4",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 178,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:07a6cd5f51e1119da78af16b6a5bf54c",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 46,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:0b5f1a1ec64497016f1743b14449ca21",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 82,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:1129b81a7b504a91b4fe0fc7b4c4c21e",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 337,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:130241bcd2e1bd65a5f5954a9544ee27",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 66,
+          "column": 40,
+          "provenance": null
+        },
+        {
+          "source": "method:131af88b828ee7c8e16e9f607309773b",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 30,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:16ab053784d9181aa1ca69c998c8ee05",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 54,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:16ab053784d9181aa1ca69c998c8ee05",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 73,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 53,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 61,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 75,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 83,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:236dc19f04b64260780479aa62faa0d3",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 58,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 54,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:2e222c00b6ea327f7e390c7a4b4d2f19",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 50,
+          "column": 54,
+          "provenance": null
+        },
+        {
+          "source": "method:2e222c00b6ea327f7e390c7a4b4d2f19",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 55,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "method:2e222c00b6ea327f7e390c7a4b4d2f19",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 72,
+          "column": 57,
+          "provenance": null
+        },
+        {
+          "source": "method:2e222c00b6ea327f7e390c7a4b4d2f19",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 77,
+          "column": 52,
+          "provenance": null
+        },
+        {
+          "source": "method:32fd46216fb4997a975fc9e48c92e9e2",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 84,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:32fd46216fb4997a975fc9e48c92e9e2",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 86,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:349477f56aa1cad0d86f93a74c756775",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 18,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:3732c9cb7588e53631f8ee1f54995d38",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 27,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:3732c9cb7588e53631f8ee1f54995d38",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 45,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 279,
+          "column": 52,
+          "provenance": null
+        },
+        {
+          "source": "method:416c4c2a7a0b9a40c39ffa0ae08e1f7e",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 44,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:416c4c2a7a0b9a40c39ffa0ae08e1f7e",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 48,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:4de9a49a2d6ed58c5b7c19d37815b644",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 97,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:4de9a49a2d6ed58c5b7c19d37815b644",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 104,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:53cf40fb152722e3e7798e190b1f6550",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 175,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:53cf40fb152722e3e7798e190b1f6550",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 193,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:54e25fa5afdb5f7ac042373d3a411d98",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 56,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:58a58c52afa591b5013324401a184a97",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 160,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:58a58c52afa591b5013324401a184a97",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 168,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:58a58c52afa591b5013324401a184a97",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 176,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:5e3622099f74193c153b46e88575a3e4",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 31,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:62198d4abf056117cf94afaf05234cf0",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 24,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:6e1e497a449ff8df90c36d508122284b",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 190,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:6e1e497a449ff8df90c36d508122284b",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 191,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:72c5bbd5108b11726587c423d0f10609",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 23,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:72c5bbd5108b11726587c423d0f10609",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 28,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:72c5bbd5108b11726587c423d0f10609",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 33,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:72c5bbd5108b11726587c423d0f10609",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 38,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:748caf8699f6f93086e218223d51441d",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 150,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:7556839b562942c27f39a45ddec66ce9",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 160,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:78bef44306e5f98257557cf86970c3a1",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 35,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:79272a12e244033c35c672b16c7b2494",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 62,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:7960f2a9f3a7309858b4c291b7faa586",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 118,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:79cd934eafa14c68a8627c544c613957",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 147,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:79cd934eafa14c68a8627c544c613957",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 148,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:7ad5ddefcb91d05abebbcf4eafc410b6",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 47,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:83447bef669f9f0e2af220f59219b110",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 84,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:834b6ccdae999a26a2aab9487af8fcc9",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 21,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:8832e8b665f98e6e139e6772d35e3f1d",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 89,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:8bc55445199548921b4d5e519f823180",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 130,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:8bd88fcecc75dfdd921aa5606658c969",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 51,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:93a41ad75217534aaeb2532c1f267a4f",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 148,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:93a41ad75217534aaeb2532c1f267a4f",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 149,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:95553bcde74d9567dba8e22a16568b13",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 50,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:9922aa14880199b2cf4d30f9d6724984",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 44,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:9922aa14880199b2cf4d30f9d6724984",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 45,
+          "column": 38,
+          "provenance": null
+        },
+        {
+          "source": "method:99e1131431ac7980b44f6a2d4e17b56a",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 133,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:9b1210c8560bc4995fcad4f61ddcba25",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 64,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:9bb80d602eca794e21682f2a2a9661ae",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 54,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:a43341a3f6e7fa1f56a746448b94fe70",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 66,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 58,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 69,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:a94f2e9baa33e85b10bab6d0f416bf75",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 46,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:b6f40d0fe1ebdbbf786ae7ae508ba9be",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 142,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:b951423637fafd368a0d7caef7e6265a",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 147,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:b951423637fafd368a0d7caef7e6265a",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 148,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:bc7adde8dd709ff96dd7846fd87bb98f",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 150,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:bf3ad962f733da31b61cf96d17c3a6e2",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 73,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:c2a74c02d6b13d25b6c123148cd37315",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 131,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:c4ce1c3f89abc8407d5ef26997d9ac1f",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 47,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:c535c5122efd1b46f0c8e106ffc0318e",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 41,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:c5faf2203e9070bb73dec9bf96c58b9f",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 69,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:c5faf2203e9070bb73dec9bf96c58b9f",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 87,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:c8d2ef527245b923933422379dbef5d9",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 77,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:c8d2ef527245b923933422379dbef5d9",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 78,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:c8d2ef527245b923933422379dbef5d9",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 88,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:cb6d6a426ef90c7cc56934f732a648e3",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 142,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:cb6d6a426ef90c7cc56934f732a648e3",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 143,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:d2dfc55b20331f5e12403d44dc46231e",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 272,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:d9222d8ed3a20be9484fb9350eb48561",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 119,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:dc5d9a2f1eacbda61335c63deb31e1e0",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 84,
+          "column": 52,
+          "provenance": null
+        },
+        {
+          "source": "method:dc5d9a2f1eacbda61335c63deb31e1e0",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 86,
+          "column": 59,
+          "provenance": null
+        },
+        {
+          "source": "method:e2004c6632a85c0d63aa821c1cf9d286",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 62,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:ec1110562e9d786cc282a95118e636ae",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 92,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:efa4365f621a49319b49f53eb46ee4a2",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 66,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:efa4365f621a49319b49f53eb46ee4a2",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 84,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:f1341400fabf98f62596f49d685c221d",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 154,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:f97d844cb1187df81884539c7b9b1279",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 99,
+          "column": 54,
+          "provenance": null
+        },
+        {
+          "source": "method:fb05c46bf1523385f2ffbff4d47683c0",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 119,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:fb05c46bf1523385f2ffbff4d47683c0",
+          "target": "method:b400bbcf97d97e247c278493fa3e8cc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.IntRange"
+          },
+          "line": 122,
+          "column": 36,
+          "provenance": null
+        }
+      ],
+      "total": 68,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "Shell",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+      "startLine": 110,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 108,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        109,
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+      "startLine": 18,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        59
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+      "startLine": 171,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        177,
+        178
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java",
+      "startLine": 35,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java",
+      "startLine": 79,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        82
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addChest",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/TownLevel.java",
+      "startLine": 314,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        337
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+      "startLine": 36,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        54,
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createWalls",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        53,
+        61,
+        75,
+        83
+      ],
+      "recursive": false
+    },
+    {
+      "name": "die",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        50,
+        55,
+        72,
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+      "startLine": 81,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84,
+        86
+      ],
+      "recursive": false
+    },
+    {
+      "name": "trigger",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        27,
+        45
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 121,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        279
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PillarsRoom.java",
+      "startLine": 25,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        44,
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java",
+      "startLine": 63,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        97,
+        104
+      ],
+      "recursive": false
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 139,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        175,
+        193
+      ],
+      "recursive": false
+    },
+    {
+      "name": "initForRun",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java",
+      "startLine": 52,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "damageRoll",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 152,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        160,
+        168,
+        176
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java",
+      "startLine": 23,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java",
+      "startLine": 15,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 184,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        190,
+        191
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java",
+      "startLine": 12,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        23,
+        28,
+        33,
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java",
+      "startLine": 132,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        150
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java",
+      "startLine": 133,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        160
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java",
+      "startLine": 26,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attackProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java",
+      "startLine": 102,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        118
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+      "startLine": 141,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        147,
+        148
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java",
+      "startLine": 45,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        47
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java",
+      "startLine": 76,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "defenseProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java",
+      "startLine": 18,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "die",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java",
+      "startLine": 59,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        89
+      ],
+      "recursive": false
+    },
+    {
+      "name": "randomDestination",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java",
+      "startLine": 124,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "trigger",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java",
+      "startLine": 26,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        51
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+      "startLine": 142,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        148,
+        149
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java",
+      "startLine": 27,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        50
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        44,
+        45
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 124,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        133
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java",
+      "startLine": 62,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        64
+      ],
+      "recursive": false
+    },
+    {
+      "name": "die",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java",
+      "startLine": 44,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java",
+      "startLine": 63,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    },
+    {
+      "name": "splitPlatforms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java",
+      "startLine": 49,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        58,
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java",
+      "startLine": 33,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java",
+      "startLine": 126,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        142
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 141,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        147,
+        148
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java",
+      "startLine": 132,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        150
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addChest",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+      "startLine": 128,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        131
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java",
+      "startLine": 18,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        47
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        69,
+        87
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        77,
+        78,
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+      "startLine": 136,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        142,
+        143
+      ],
+      "recursive": false
+    },
+    {
+      "name": "damage",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 256,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        272
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java",
+      "startLine": 103,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        119
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java",
+      "startLine": 82,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84,
+        86
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java",
+      "startLine": 53,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addChest",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java",
+      "startLine": 64,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        92
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        66,
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "heroLand",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+      "startLine": 144,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        154
+      ],
+      "recursive": false
+    },
+    {
+      "name": "affectMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+      "startLine": 75,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        99
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 116,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        119,
+        122
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 68,
+  "limit": 5000,
+  "truncated": false
+}

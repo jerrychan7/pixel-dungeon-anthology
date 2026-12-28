@@ -1,0 +1,54 @@
+## 标题和物品说明如何复用
+
+[IconTitle 的组件和初值](w/IconTitle#L14-L24)包括图像、多行标签和血条，血量初始为 `NaN`。空构造依靠[父构造](e/ui/Component#Component:13-16)触发[建子控件](w/IconTitle#IconTitle:26-28,createChildren)，先有空图和默认标题色；[物品构造](w/IconTitle#IconTitle:30-34)把物品精灵与首字母大写的 `toString()` 交给[图像和字符串构造](w/IconTitle#IconTitle:36-41)，后者直接使用来文。[配重石](items/consumables/Weightstone#L127-L129)走物品重载，[带标题的消息](w/WndTitledMessage#L17-L30)走双参数重载，后者还允许直接传其他组件。
+
+[换图](w/IconTitle#icon)移除旧图再加入新图；[改字和改色](w/IconTitle#label:83-85,label:87-90,color)可分开做，单参数不恢复默认色，双参数的整数是颜色，不是字号。例如[宠物页](w/WndHero#L458-L462)传入数字后又调用 `color` 覆盖；[地格](w/WndInfoCell#L34-L42)、[状态](w/WndInfoBuff#L27-L36)、[铁匠](w/WndBlacksmith#L38-L41)用的图像也未必是物品。上述设置不主动重排标题容器，调用者再[设置矩形触发布局](e/ui/Component#setRect)。
+
+[布局](w/IconTitle#layout)把图放在左上，标签最大宽度是容器宽减去图的横坐标、显示宽度和间隔后向零取整；用原图高度字段与字高比较，图较高才按显示高度居中字，再对齐。无血条取图文高度较大者；[设血量](w/IconTitle#health:96-99)先保存并更新[血条](ui/HealthBar#level:54-56,level:58-62)，再重排，仅 `NaN` 隐藏，零也显示。显示时血条起点取文字下沿和图下沿减条高二者较低的位置，高度字段直接取血条底部坐标，并未减容器的纵坐标。
+
+[图鉴](w/WndCatalogus#L176-L180)仅已识别且点在条目内时传物品；[检查地面](ui/Toolbar#L326-L333)遇到单条正价待售堆进入只读报价，其余传堆。[WndInfoItem](w/WndInfoItem#L13-L17,WndInfoItem:19-41,WndInfoItem:43-56)对普通堆、待售堆用堆顶，与直接给物品一样按已知等级的正负区分升级色和降级色，未知或零用默认色。其他堆取堆本身的图、发光、名称和说明，不用内部物品的等级色。[取顶](items/Heap#peek)不移除且空时可能为空，普通空堆没有安全的空白说明分支。[填充](w/WndInfoItem#fillFields)按图号与发光造图，标题首字母大写，定宽多行说明从标题底部留间隔开始，窗口高度截到说明底，没有操作按钮。
+
+[WndItem](w/WndItem#L16-L23,WndItem:25-27,WndItem:29-53)改用物品对象建图，标题同样显等级色，标题文本走[物品字符串](items/Item#toString)而非仅名字。两参数时 `owner` 非空才请求操作；[排行榜两种格子](w/WndRanking#L332-L336,L377-L381)都传空窗口，只显示信息，但[露珠瓶选择模式](items/DewVial#L297-L303)明确传 `null, this, true`，没有父包也能出现操作。两种重载最终都先检查英雄存活，不是传空父窗就可省略英雄。
+
+[操作按钮](w/WndItem#WndItem:53-84)只在存活且允许时按物品返回顺序创建，宽度取最低宽与所需宽的较大者，超过行宽才换行，末行有内容才计按钮高；无按钮仍保留说明下方间隔。默认动作着色用 Java 字符串引用相同，卸下判断则用内容相等。[物品基础动作](items/Item#actions)未必有丢弃和投掷，[金币](items/Gold#actions)甚至返回空列表。
+
+[点击操作](w/WndItem#WndItem:56-65)先对当时的英雄执行捕获的动作，正常返回后才关操作页、关非空父包。若动作是卸下，无论是否成功都再开无监听的 `ALL` 主包。例如[装备执行](items/EquipableItem#execute,doUnequip:74-95,doUnequip:97-99)传回收为真，诅咒阻止卸下并提示，成功则耗时，回收失败还会清快捷栏并丢到英雄脚下；按钮并不接收布尔结果。不能用关闭当前最上层窗口代替按对象关闭，否则执行期间弹出的新选择窗可能被误关。[露珠瓶发起选择](items/DewVial#L294-L295)
+
+## 卖出后为什么又出现背包
+
+[店主交互](actors/mobs/npcs/Shopkeeper#interact,sell,L76-L84)请求 `FOR_SALE` 并返回假。监听收到非空物品时，原选择窗已经关闭；它先再调 `sell()` 打开另一个选择窗，拿这个返回值当 `owner`，再显示交易窗。收到空值则什么也不做。[交易窗隐藏](w/WndTradeItem#hide)先隐藏自身，若有 `owner` 则关闭它并再次请求出售，所以按钮取消、返回、成功卖出甚至卸下失败正常返回后都会刷新列表；要退出还可以在选择页返回。[选择时序](w/WndBag#onClick:440-443,onBackPressed)、[父类返回](ui/Window#onBackPressed)
+
+[交易窗的尺寸、文案和父窗](w/WndTradeItem#L24-L42)分别用于定宽、间隔、按钮高度，报价标题、买偷卖和取消按钮，以及三种成交日志。[说明区](w/WndTradeItem#createDescription)返回多行说明的底部，等级着色同操作页；卖自己物品时用首字母大写的物品字符串，看店货时用包含买价的格式串。[卖出页](w/WndTradeItem#WndTradeItem:44-105)从说明下方纵排按钮，到取消按钮底取整。数量等于一只给卖出和取消，否则给卖一件、卖全部和取消；单件显示价是整批价整除数量，数量零会在建窗时出错。取消只调隐藏，卖出先结算再隐藏。
+
+- [卖全部](w/WndTradeItem#sell)若已装备，先尝试 `doUnequip(hero, false)`，不回收到包，失败直接返回，不付钱。两参数卸下仍按单次操作计时；例如[杂项](items/KindofMisc#doUnequip)在[父方法](items/EquipableItem#doUnequip:74-95,doUnequip:97-99)成功后清相应装备位。接着[整件移出](items/Item#detachAll)先清快捷格并刷新，按引用向袋内找，找到才删除并调用脱离钩子；即使没找到也返回原对象，卖出代码并不检查是否真的从包里删掉。最后才按对象现价拾取金币并记卖出日志。
+- [卖一件](w/WndTradeItem#sellOne)点击时数量已降到一或更少就转整卖，否则按[单件分离](items/Item#detach:204-238)先减原数量、刷新快捷栏，再无参构造同类，通过内存中的存档容器复制状态，设数量一并触发脱离钩子。按新对象的价付钱，不复用按钮上的商。复制或钩子抛出的 `Exception` 会被分离代码转为空值，数量不回滚；这里随后取价会出错，未执行支付和按钮后续隐藏。[卖一件按钮](w/WndTradeItem#WndTradeItem:69-78)
+- [金币拾取](items/Gold#doPickUp)不仅加钱，若有盗窃状态还按[金额整除二充能](items/artifacts/MasterThievesArmband#collect)，通知拾取和飘字，执行[忙碌、耗时、交还行动权](actors/hero/Hero#spendAndNext)，再抽随机音高播放金币声。所以不能将带装备出售简化为一次库存删除和一次余额增加。
+
+## 买入和偷取的价格是否会变
+
+[英雄处理点格](actors/hero/Hero#handle:1445-1475)先考虑炼金、可见角色等；有可见敌人且点的不是脚下时不会从这段堆判断直接买货。进入待售分支也要堆大小为一且顶项价格为正才创建买入行动，否则是拾取。[实际买入行动](actors/hero/Hero#actBuy)不在同格或邻格先尝试靠近，能继续走返回真，走不了则就绪并返回假；到位先就绪，重查堆存在、仍待售且大小为一才开可买窗，不重查价格正负，随后返回假。
+
+[堆重载](w/WndTradeItem#WndTradeItem:107-135,WndTradeItem:169-183)用 `peek` 做带价说明，再单独算按钮价格；即使 `canBuy=false` 也算价，但高度只到说明底，无买、偷、取消按钮。可买时只在建窗时按价格小于等于余额启用购买；取消只隐藏。没有出售页的父窗，因此隐藏不重开出售列表。[价格](w/WndTradeItem#price)在 `shopCheaper` 为真时恒为一，否则是物品价乘五再乘 `trunc(depth / 5) + 1`，用当前深度而非最深层，卖给店主不乘这个系数。
+
+- [买入按钮](w/WndTradeItem#WndTradeItem:119-128)先隐藏，再[取走当下堆首、重算价格、扣钱、记日志、尝试拾取](w/WndTradeItem#buy)。不再验余额或比较对象；[堆首移除](items/Heap#pickUp,destroy)空堆调用会失败，取完最后一条销毁堆并清地图登记，否则有精灵就刷新图像。若点击前余额变化，建窗时通过不代表最终余额非负。
+- [偷取按钮](w/WndTradeItem#WndTradeItem:137-174)只在可买且有盗窃状态时出现，与是否买得起无关；夹在购买和取消之间，显示概率乘百向零截断且上限一百。点击用捕获的状态和报价，不用显示百分数，也不像买入那样重算货价。[盗窃](items/artifacts/MasterThievesArmband#stealChance,steal)充能够直接扣价并加经验，不抽随机；否则用当前充能加上等级奖励（等级乘百与价格乘等级整除二十取小）再除以报价，随机浮点数严格大于该概率才失败。成功时概率不超过一就清充能，超过一则扣充能除以概率的部分；加经验后按是否廉价逐次扣经验升级，达到上限停止。
+- [成功偷取](w/WndTradeItem#WndTradeItem:144-153)才移出堆首、记日志、隐藏，然后尝试拾取，不扣钱包。[失败](w/WndTradeItem#WndTradeItem:154-163)遍历当前层怪物，只让第一个店主喊话并[逃走](actors/mobs/npcs/Shopkeeper#flee)，后者遍历待售堆播放效果并销毁，销毁自己并移去精灵，随后退出查找并关窗。找不到店主也关窗，不取货。
+- 两条取得物品的路径都调对象自身的 `doPickUp`。按[默认拾取](items/Item#doPickUp,collect:149-188)，会优先转交匹配子袋、尝试合并、再看空位，成功才通知、播音，按自动收集设置以零或拾取时间交还行动；满包失败不走该耗时分支。[买入](w/WndTradeItem#buy)和[偷取](w/WndTradeItem#WndTradeItem:150-153)失败收纳时都以原堆位置请求掉落并播掉落动画，不退款、不撤销盗窃收益，也不恢复待售标志。[关卡掉落](levels/Level#drop:978-1028)可能改落点、落入深渊或触发地格，不能直接把物品塞回旧堆。
+
+## 网页版放在哪里、怎么拆
+
+以下是移植方案，不把 Java 窗口作为逻辑输入，也不要求其他变体照此共用。
+
+- `src/ui/windows/IconTitle.ts` 接受图像描述和文本，提供从物品生成标题、换图、改色、设置血量和布局的方法；`src/ui/windows/WndInfoItem.ts` 分 `fromHeap`、`fromItem`，只取说明，不提供取货接口。用网页控件显示图标、角标、按钮及多行文本，按内容数据取图和文案；游戏画面只负责地牢里的掉落、飘字等。这样[地格图像](w/WndInfoCell#L34-L42)不必伪装成物品，[只读报价](ui/Toolbar#L326-L333)也不用造英雄买入行动。
+- `src/ui/windows/WndBag.ts` 管窗口栈、记忆的袋子、标签、占位、格子顺序和按压；在 `src/logic/items/ItemSelection.ts` 定义模式、`eligible(item, mode, hero): boolean` 与场景选择请求（可空监听、模式、可空标题）。逻辑读取本局深度、装备、物品和袋子，按类型登记和继承关系筛选，基础物品类不反向导入具体子类或窗口。界面实现请求，先处理选格取消，再构造窗口；界面内部可返回窗口给父窗管理，逻辑只收到原物品引用或取消时的 `null`。关闭特定窗口与响应返回键分开，允许回调同步再打开选择窗。[记忆与切页](w/WndBag#lastBag:132-145,onClick:233-237)、[卷轴确认](items/scrolls/InventoryScroll#confirmCancelation)
+- `src/ui/windows/WndItem.ts` 保留可空父窗和独立的 `options`，读取逻辑提供的动作列表及默认动作标识；动作交给原物品的 `execute(hero, action)`，返回后再依序处理旧窗口。界面负责长按计时和快捷按钮刷新，快捷位置与物品归属留在逻辑。不能把待选物品复制成展示对象后回传，否则[点击复查](w/WndBag#onClick:434-449)和[递归移除](items/Item#detachAll)都会失效。
+- `src/ui/windows/WndTradeItem.ts` 分出售、查看店货两个入口，保留报价、可买标志、盗窃状态引用和特定父窗；界面内部负责重开出售页。`src/logic/items/Trade.ts` 提供 `price(item): number`、`sell(item, one): void`、`buy(heap): void` 和偷取结算。偷取由逻辑调用盗窃状态，失败处理店主，成功取货记日志后通过逻辑声明的同步通知让界面关窗，再继续拾取；不能统一在支付前或拾取后关窗。逻辑直接调堆、装备、金币、关卡与行动者，不经界面改余额。按[买入](w/WndTradeItem#buy)、[偷取](w/WndTradeItem#WndTradeItem:143-164)分别保留重算和捕获参数。
+- 逻辑只依赖只读内容、共享工具及自身声明的外部接口。由界面接入平台时钟和声音、游戏画面通知、本局随机源；盗窃判定和金币音高按原调用顺序取数。分离物品使用逻辑内存容器和类型登记，不做磁盘存档，最近袋子作为界面引用不写入英雄。等待选择只延后具体回调，不把所有弹窗都当作暂停调度；[游戏更新](scenes/GameScene#update:418-441)仍检查行动线程和英雄状态，[耗时和继续](actors/hero/Hero#spendAndNext)由具体动作触发。
+
+## 容易写错的地方
+
+1. 最深层为五、普通职业、五级可升级非神器：露珠升级应禁用，换法师才启用。若对浮点商四舍五入就会提前放行。商店另用当前层：四层到五层系数才从一变二，不能把小数直接相乘。[露珠](w/WndBag#item:391-400)、[商价](w/WndTradeItem#price)
+2. 用同类不同实例替换上次子袋，再以原模式开包，走最近袋子的入口应回主包；另测竖屏子袋前两格坐标、主包右下临时金币点击仅关窗。不能用类名相等、自动网格流式排版或按名字找物品。[回退](w/WndBag#lastBag:132-145)、[铺格和点击](w/WndBag#placeItems,onClick:434-450)
+3. TypeScript 派生类字段初始化不能抹掉父构造动态创建的底块；可显式分阶段建控件、绑定、定位。用未鉴定禁用格及角标编号零检查透明度和追加顺序；再测血量零可见、`NaN` 隐藏，不用真假值代替判空。[物品格](w/WndBag#createChildren,item:371-390,layout:347-369)、[血条](w/IconTitle#layout)
+4. 用内容相同但来源不同的两个动作字符串验证：Java `==` 不一定给默认色，网页原始字符串比较却会相等。保留动作来源标识供着色，卸下仍按内容；再用诅咒装备验证卸下失败也重开主包。[动作按钮](w/WndItem#WndItem:53-81)
+5. 用满包、不能合并的店货验证先扣款、旧堆销毁、新掉落不再待售；再以足额充能偷同类物品，检查没有判定随机调用，仍先记偷取再关窗和尝试拾取。卖一件时另测分离构造失败后数量已减，不要用可选链跳过故障再正常关窗。[交易顺序](w/WndTradeItem#buy,sellOne,WndTradeItem:143-153)、[分离](items/Item#detach:204-238)、[充能](items/artifacts/MasterThievesArmband#steal)

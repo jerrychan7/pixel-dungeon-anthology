@@ -1,0 +1,19 @@
+
+Callers of "Nut" (5):
+
+class com.github.epd.sprout.items.food::Nut (java) — app/src/main/java/com/github/epd/sprout/items/food/Nut.java:13
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:25
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:12
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:39
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:41
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:52
+

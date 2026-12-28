@@ -1,0 +1,85 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java** — 83 lines, 12 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Amok;
+7	import com.github.epd.sprout.actors.buffs.Terror;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.OniSprite;
+10	import com.watabou.utils.Random;
+11	
+12	import java.util.HashSet;
+13	
+14	public class Oni extends Mob {
+15	
+16		{
+17			name = Messages.get(this, "name");
+18			spriteClass = OniSprite.class;
+19			state = SLEEPING;
+20	
+21			HP = HT = 200 + (Dungeon.depth * 10);
+22			defenseSkill = 18 + (Math.round((Dungeon.depth) / 2));
+23	
+24			EXP = 22;
+25			maxLvl = 40;
+26	
+27			properties.add(Property.UNDEAD);
+28			properties.add(Property.EVIL);
+29		}
+30	
+31		@Override
+32		public int damageRoll() {
+33			return Random.NormalIntRange(50, 90);
+34		}
+35	
+36		@Override
+37		public int attackSkill(Char target) {
+38			return 35;
+39		}
+40	
+41		@Override
+42		protected float attackDelay() {
+43			return 1.5f;
+44		}
+45	
+46		@Override
+47		public int dr() {
+48			return 32;
+49		}
+50	
+51		@Override
+52		public String defenseVerb() {
+53			return Messages.get(this, "def");
+54		}
+55	
+56		@Override
+57		public String description() {
+58			return Messages.get(this, "desc");
+59		}
+60	
+61		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+62	
+63		static {
+64		}
+65	
+66		@Override
+67		public HashSet<Class<?>> resistances() {
+68			return RESISTANCES;
+69		}
+70	
+71		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+72	
+73		static {
+74			IMMUNITIES.add(Amok.class);
+75			IMMUNITIES.add(Terror.class);
+76		}
+77	
+78		@Override
+79		public HashSet<Class<?>> immunities() {
+80			return IMMUNITIES;
+81		}
+82	}
+83	

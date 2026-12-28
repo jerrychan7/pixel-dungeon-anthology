@@ -1,0 +1,1 @@
+scores|full/scores/round-03|1bc5e91676cdbaba9e026256b4bac8410af7ef71a66a806a06a3c8195d518d0b|说明统计、徽章与排名|简单发芽的单局统计与跨局徽章如何保存，胜负和复活怎样影响死因、排名与详情

@@ -1,0 +1,1645 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java** — 92 lines, 14 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/ImpShopkeeper.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.effects.CellEmitter;
+7	import com.github.epd.sprout.effects.particles.ElmoParticle;
+8	import com.github.epd.sprout.items.Heap;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.scenes.GameScene;
+12	import com.github.epd.sprout.sprites.ShopkeeperSprite;
+13	import com.github.epd.sprout.windows.WndBag;
+14	import com.github.epd.sprout.windows.WndTradeItem;
+15	
+16	public class Shopkeeper extends NPC {
+17	
+18		public static final String TXT_THIEF = Messages.get(Shopkeeper.class, "thief");
+19	
+20		{
+21			name = Messages.get(Shopkeeper.class, "name");
+22			spriteClass = ShopkeeperSprite.class;
+23	
+24			properties.add(Property.IMMOVABLE);
+25		}
+26	
+27		@Override
+28		protected boolean act() {
+29	
+30			throwItem();
+31	
+32			sprite.turnTo(pos, Dungeon.hero.pos);
+33			spend(TICK);
+34			return true;
+35		}
+36	
+37		@Override
+38		public void damage(int dmg, Object src) {
+39			//flee();
+40		}
+41	
+42		@Override
+43		public void add(Buff buff) {
+44			//flee();
+45		}
+46	
+47		public void flee() {
+48			for (Heap heap : Dungeon.level.heaps.values()) {
+49				if (heap.type == Heap.Type.FOR_SALE) {
+50					CellEmitter.get(heap.pos).burst(ElmoParticle.FACTORY, 4);
+51					heap.destroy();
+52				}
+53			}
+54	
+55			destroy();
+56	
+57			sprite.killAndErase();
+58			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+59		}
+60	
+61		@Override
+62		public boolean reset() {
+63			return true;
+64		}
+65	
+66		@Override
+67		public String description() {
+68			return Messages.get(Shopkeeper.class, "desc");
+69		}
+70	
+71		public static WndBag sell() {
+72			return GameScene.selectItem(itemSelector, WndBag.Mode.FOR_SALE,
+73					Messages.get(Shopkeeper.class, "sell"));
+74		}
+75	
+76		private static WndBag.Listener itemSelector = new WndBag.Listener() {
+77			@Override
+78			public void onSelect(Item item) {
+79				if (item != null) {
+80					WndBag parentWnd = sell();
+81					GameScene.show(new WndTradeItem(item, parentWnd));
+82				}
+83			}
+84		};
+85	
+86		@Override
+87		public boolean interact() {
+88			sell();
+89			return false;
+90		}
+91	}
+92	
+**app/src/main/java/com/github/epd/sprout/windows/WndBag.java** — 469 lines, 73 symbols · used by 36 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java, app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java, app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java, app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java, app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java, app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java, +28 more
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import android.graphics.RectF;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.Dungeon;
+8	import com.github.epd.sprout.ShatteredPixelDungeon;
+9	import com.github.epd.sprout.Statistics;
+10	import com.github.epd.sprout.actors.hero.Belongings;
+11	import com.github.epd.sprout.actors.hero.Hero;
+12	import com.github.epd.sprout.actors.hero.HeroClass;
+13	import com.github.epd.sprout.items.consumables.AdamantArmor;
+14	import com.github.epd.sprout.items.consumables.AdamantRing;
+15	import com.github.epd.sprout.items.consumables.AdamantWand;
+16	import com.github.epd.sprout.items.consumables.AdamantWeapon;
+17	import com.github.epd.sprout.items.teleporter.BookOfDead;
+18	import com.github.epd.sprout.items.teleporter.BookOfLife;
+19	import com.github.epd.sprout.items.teleporter.BookOfTranscendence;
+20	import com.github.epd.sprout.items.EquipableItem;
+21	import com.github.epd.sprout.items.Gold;
+22	import com.github.epd.sprout.items.Item;
+23	import com.github.epd.sprout.items.armor.Armor;
+24	import com.github.epd.sprout.items.artifacts.Artifact;
+25	import com.github.epd.sprout.items.bags.AnkhChain;
+26	import com.github.epd.sprout.items.bags.Bag;
+27	import com.github.epd.sprout.items.bags.KeyRing;
+28	import com.github.epd.sprout.items.bags.PotionBandolier;
+29	import com.github.epd.sprout.items.bags.ScrollHolder;
+30	import com.github.epd.sprout.items.bags.SeedPouch;
+31	import com.github.epd.sprout.items.bags.WandHolster;
+32	import com.github.epd.sprout.items.food.Food;
+33	import com.github.epd.sprout.items.potions.Potion;
+34	import com.github.epd.sprout.items.scrolls.Scroll;
+35	import com.github.epd.sprout.items.teleporter.JournalPage;
+36	import com.github.epd.sprout.items.teleporter.OtilukesJournal;
+37	import com.github.epd.sprout.items.wands.Wand;
+38	import com.github.epd.sprout.items.weapon.melee.MeleeWeapon;
+39	import com.github.epd.sprout.items.weapon.missiles.Boomerang;
+40	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+41	import com.github.epd.sprout.plants.Plant.Seed;
+42	import com.github.epd.sprout.scenes.GameScene;
+43	import com.github.epd.sprout.scenes.PixelScene;
+44	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+45	import com.github.epd.sprout.ui.Icons;
+46	import com.github.epd.sprout.ui.ItemSlot;
+47	import com.github.epd.sprout.ui.QuickSlotButton;
+48	import com.github.epd.sprout.utils.Utils;
+49	import com.watabou.gltextures.TextureCache;
+50	import com.watabou.noosa.ColorBlock;
+51	import com.watabou.noosa.Image;
+52	import com.watabou.noosa.RenderedText;
+53	import com.watabou.noosa.audio.Sample;
+54	public class WndBag extends WndTabbed {
+55	
+56		public enum Mode {
+57			ALL, UNIDENTIFED, UPGRADEABLE, QUICKSLOT, FOR_SALE, WEAPON, ARMOR, ENCHANTABLE,
+58			WAND, SEED, FOOD, POTION, SCROLL, EQUIPMENT, ADAMANT, REINFORCED, UPGRADEABLESIMPLE,
+59			NOTREINFORCED, UPGRADEDEW, JOURNALPAGES
+60		}
+61	
+62		protected static final int COLS_P = 4;
+63		protected static final int COLS_L = 6;
+64	
+65		protected static final int SLOT_SIZE = 26;
+66		protected static final int SLOT_MARGIN = 1;
+67	
+68		protected static final int TITLE_HEIGHT = 12;
+69	
+70		private Listener listener;
+71		private WndBag.Mode mode;
+72		private String title;
+73	
+74		private int nCols;
+75		private int nRows;
+76	
+77		protected int count;
+78		protected int col;
+79		protected int row;
+80	
+81		private static Mode lastMode;
+82		private static Bag lastBag;
+83	
+84		public WndBag(Bag bag, Listener listener, Mode mode, String title) {
+85	
+86			super();
+87	
+88			this.listener = listener;
+89			this.mode = mode;
+90			this.title = title;
+91	
+92			lastMode = mode;
+93			lastBag = bag;
+94	
+95			nCols = ShatteredPixelDungeon.landscape() ? COLS_L : COLS_P;
+96			nRows = (Belongings.BACKPACK_SIZE - 6 + 4 + 1) / nCols
+97					+ ((Belongings.BACKPACK_SIZE - 6 + 4 + 1) % nCols > 0 ? 1 : 0);
+98	
+99			int slotsWidth = SLOT_SIZE * nCols + SLOT_MARGIN * (nCols - 1);
+100			int slotsHeight = SLOT_SIZE * nRows + SLOT_MARGIN * (nRows - 1);
+101	
+102			RenderedText txtTitle = PixelScene.renderText(title != null ? title
+103					: Utils.capitalize(bag.name()), 9);
+104			txtTitle.hardlight(Dungeon.challenges > 0 ? EASY_COLOR : TITLE_COLOR);
+105			txtTitle.x = (int) (slotsWidth - txtTitle.width()) / 2;
+106			txtTitle.y = (int) (TITLE_HEIGHT - txtTitle.height()) / 2;
+107			add(txtTitle);
+108	
+109			placeItems(bag);
+110	
+111			resize(slotsWidth, slotsHeight + TITLE_HEIGHT);
+112	
+113			Belongings stuff = Dungeon.hero.belongings;
+114			Bag[] bags = {stuff.backpack, stuff.getItem(SeedPouch.class),
+115					stuff.getItem(ScrollHolder.class),
+116					stuff.getItem(PotionBandolier.class),
+117					stuff.getItem(WandHolster.class),
+118					stuff.getItem(KeyRing.class),
+119					stuff.getItem(AnkhChain.class)};
+120	
+121			for (Bag b : bags) {
+122				if (b != null) {
+123					BagTab tab = new BagTab(b);
+124					add(tab);
+125					tab.select(b == bag);
+126				}
+127			}
+128	
+129			layoutTabs();
+130		}
+131	
+132		public static WndBag lastBag(Listener listener, Mode mode, String title) {
+133	
+134			if (mode == lastMode && lastBag != null
+135					&& Dungeon.hero.belongings.backpack.contains(lastBag)) {
+136	
+137				return new WndBag(lastBag, listener, mode, title);
+138	
+139			} else {
+140	
+141				return new WndBag(Dungeon.hero.belongings.backpack, listener, mode,
+142						title);
+143	
+144			}
+145		}
+146	
+147		public static WndBag getBag(Class<? extends Bag> bagClass,
+148		                            Listener listener, Mode mode, String title) {
+149			Bag bag = Dungeon.hero.belongings.getItem(bagClass);
+150			return bag != null ? new WndBag(bag, listener, mode, title) : lastBag(
+151					listener, mode, title);
+152		}
+153	
+154		protected void placeItems(Bag container) {
+155	
+156			// Equipped items
+157			Belongings stuff = Dungeon.hero.belongings;
+158			placeItem(stuff.weapon != null ? stuff.weapon : new Placeholder(
+159					ItemSpriteSheet.WEAPON));
+160			placeItem(stuff.armor != null ? stuff.armor : new Placeholder(
+161					ItemSpriteSheet.ARMOR));
+162			placeItem(stuff.misc1 != null ? stuff.misc1 : new Placeholder(
+163					ItemSpriteSheet.RING));
+164			placeItem(stuff.misc2 != null ? stuff.misc2 : new Placeholder(
+165					ItemSpriteSheet.RING));
+166			placeItem(stuff.misc3 != null ? stuff.misc3 : new Placeholder(
+167					ItemSpriteSheet.RING));
+168			placeItem(stuff.misc4 != null ? stuff.misc4 : new Placeholder(
+169					ItemSpriteSheet.RING));
+170	
+171			boolean backpack = (container == Dungeon.hero.belongings.backpack);
+172			if (!backpack) {
+173				count = nCols;
+174				col = 0;
+175				row = 1;
+176			}
+177	
+178			// Items in the bag
+179			for (Item item : container.items) {
+180				if (!(item instanceof Bag))
+181					placeItem(item);
+182			}
+183	
+184			// Free Space
+185			if (container == Dungeon.hero.belongings.backpack) {
+186				while (count - (backpack ? 4 : nCols) < container.size - 4) {
+187					placeItem(null);
+188				}
+189			} else {
+190				while (count - (backpack ? 4 : nCols) < container.size) {
+191					placeItem(null);
+192				}
+193			}
+194	
+195			// Gold
+196			if (container == Dungeon.hero.belongings.backpack) {
+197				row = nRows - 1;
+198				col = nCols - 1;
+199				placeItem(new Gold(Dungeon.gold));
+200			}
+201		}
+202	
+203		protected void placeItem(final Item item) {
+204	
+205			int x = col * (SLOT_SIZE + SLOT_MARGIN);
+206			int y = TITLE_HEIGHT + row * (SLOT_SIZE + SLOT_MARGIN);
+207	
+208			add(new ItemButton(item).setPos(x, y));
+209	
+210			if (++col >= nCols) {
+211				col = 0;
+212				row++;
+213			}
+214	
+215			count++;
+216		}
+217	
+218		@Override
+219		public void onMenuPressed() {
+220			if (listener == null) {
+221				hide();
+222			}
+223		}
+224	
+225		@Override
+226		public void onBackPressed() {
+227			if (listener != null) {
+228				listener.onSelect(null);
+229			}
+230			super.onBackPressed();
+231		}
+232	
+233		@Override
+234		protected void onClick(Tab tab) {
+235			hide();
+236			GameScene.show(new WndBag(((BagTab) tab).bag, listener, mode, title));
+237		}
+238	
+239		@Override
+240		protected int tabHeight() {
+241			return 20;
+242		}
+243	
+244		private class BagTab extends Tab {
+245	
+246			private Image icon;
+247	
+248			private Bag bag;
+249	
+250			public BagTab(Bag bag) {
+251				super();
+252	
+253				this.bag = bag;
+254	
+255				icon = icon();
+256				add(icon);
+257			}
+258	
+259			@Override
+260			protected void select(boolean value) {
+261				super.select(value);
+262				icon.am = selected ? 1.0f : 0.6f;
+263			}
+264	
+265			@Override
+266			protected void layout() {
+267				super.layout();
+268	
+269				icon.copy(icon());
+270				icon.x = x + (width - icon.width) / 2;
+271				icon.y = y + (height - icon.height) / 2 - 2 - (selected ? 0 : 1);
+272				if (!selected && icon.y < y + CUT) {
+273					RectF frame = icon.frame();
+274					frame.top += (y + CUT - icon.y) / icon.texture.height;
+275					icon.frame(frame);
+276					icon.y = y + CUT;
+277				}
+278			}
+279	
+280			private Image icon() {
+281				if (bag instanceof SeedPouch) {
+282					return Icons.get(Icons.SEED_POUCH);
+283				} else if (bag instanceof ScrollHolder) {
+284					return Icons.get(Icons.SCROLL_HOLDER);
+285				} else if (bag instanceof WandHolster) {
+286					return Icons.get(Icons.WAND_HOLSTER);
+287				} else if (bag instanceof PotionBandolier) {
+288					return Icons.get(Icons.POTION_BANDOLIER);
+289				} else if (bag instanceof AnkhChain) {
+290					return Icons.get(Icons.ANKH_CHAIN);
+291				} else if (bag instanceof KeyRing) {
+292					return Icons.get(Icons.KEYRING);
+293				} else {
+294					return Icons.get(Icons.BACKPACK);
+295				}
+296			}
+297		}
+298	
+299		private static class Placeholder extends Item {
+300			{
+301				name = null;
+302			}
+303	
+304			public Placeholder(int image) {
+305				this.image = image;
+306			}
+307	
+308			@Override
+309			public boolean isIdentified() {
+310				return true;
+311			}
+312	
+313			@Override
+314			public boolean isEquipped(Hero hero) {
+315				return true;
+316			}
+317		}
+318	
+319		private class ItemButton extends ItemSlot {
+320	
+321			private static final int NORMAL = 0xFF4A4D44;
+322			private static final int EQUIPPED = 0xFF63665B;
+323	
+324			private Item item;
+325			private ColorBlock bg;
+326	
+327			public ItemButton(Item item) {
+328	
+329				super(item);
+330	
+331				this.item = item;
+332				if (item instanceof Gold) {
+333					bg.visible = false;
+334				}
+335	
+336				width = height = SLOT_SIZE;
+337			}
+338	
+339			@Override
+340			protected void createChildren() {
+341				bg = new ColorBlock(SLOT_SIZE, SLOT_SIZE, NORMAL);
+342				add(bg);
+343	
+344				super.createChildren();
+345			}
+346	
+347			@Override
+348			protected void layout() {
+349				bg.x = x;
+350				bg.y = y;
+351	
+352				Integer iconInt;
+353				if (item instanceof Scroll) {
+354					iconInt = ((Scroll) item).initials();
+355				} else if (item instanceof Potion) {
+356					iconInt = ((Potion) item).initials();
+357				} else {
+358					iconInt = null;
+359				}
+360				if (iconInt != null && iconVisible) {
+361					bottomRightIcon = new Image(Assets.CONS_ICONS);
+362					int left = iconInt * 7;
+363					int top = item instanceof Potion ? 0 : 8;
+364					bottomRightIcon.frame(left, top, 7, 8);
+365					add(bottomRightIcon);
+366				}
+367	
+368				super.layout();
+369			}
+370	
+371			@Override
+372			public void item(Item item) {
+373	
+374				super.item(item);
+375				if (item != null) {
+376	
+377					bg.texture(TextureCache.createSolid(item
+378							.isEquipped(Dungeon.hero) ? EQUIPPED : NORMAL));
+379					if (item.cursed && item.cursedKnown) {
+380						bg.ra = +0.2f;
+381						bg.ga = -0.1f;
+382					} else if (!item.isIdentified()) {
+383						bg.ra = 0.1f;
+384						bg.ba = 0.1f;
+385					}
+386	
+387					if (item.name() == null) {
+388						enable(false);
+389					} else {
+390	
+391						int levelLimit = Math.max(5, 5 + Math.round(Statistics.deepestFloor / 3));
+392						if (Dungeon.hero.heroClass == HeroClass.MAGE) {
+393							levelLimit++;
+394						}
+395	
+396						enable(mode == Mode.FOR_SALE && (item.price() > 0 && !(item instanceof BookOfTranscendence || item instanceof BookOfLife || item instanceof BookOfDead || item instanceof OtilukesJournal))
+397								&& (!item.isEquipped(Dungeon.hero) || !item.cursed)
+398								|| mode == Mode.UPGRADEABLE && ((item.isUpgradable() && item.level < 15 && !item.isReinforced()) || item.isUpgradable() && item.isReinforced())
+399								|| mode == Mode.UPGRADEDEW && (item.isUpgradable() && item.level < levelLimit && !(item instanceof Artifact))
+400								|| mode == Mode.UPGRADEABLESIMPLE && item.isUpgradable()
+401								|| mode == Mode.ADAMANT && (item instanceof AdamantArmor || item instanceof AdamantRing || item instanceof AdamantWand || item instanceof AdamantWeapon)
+402								|| mode == Mode.REINFORCED && item.isReinforced()
+403								|| mode == Mode.NOTREINFORCED && (!item.isReinforced() && item.isUpgradable())
+404								|| mode == Mode.UNIDENTIFED && !item.isIdentified()
+405								|| mode == Mode.QUICKSLOT && (item.defaultAction != null)
+406								|| mode == Mode.WEAPON && (item instanceof MeleeWeapon || item instanceof Boomerang || item instanceof JupitersWraith)
+407								|| mode == Mode.ARMOR && (item instanceof Armor)
+408								|| mode == Mode.ENCHANTABLE && (item instanceof MeleeWeapon || item instanceof Boomerang || item instanceof Armor)
+409								|| mode == Mode.JOURNALPAGES && (item instanceof JournalPage)
+410								|| mode == Mode.WAND && (item instanceof Wand)
+411								|| mode == Mode.SEED && (item instanceof Seed)
+412								|| mode == Mode.FOOD && (item instanceof Food)
+413								|| mode == Mode.POTION && (item instanceof Potion)
+414								|| mode == Mode.SCROLL && (item instanceof Scroll)
+415								|| mode == Mode.EQUIPMENT && (item instanceof EquipableItem)
+416								|| mode == Mode.ALL);
+417					}
+418				} else {
+419					bg.color(NORMAL);
+420				}
+421			}
+422	
+423			@Override
+424			protected void onTouchDown() {
+425				bg.brightness(1.5f);
+426				Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
+427			}
+428	
+429			@Override
+430			protected void onTouchUp() {
+431				bg.brightness(1.0f);
+432			}
+433	
+434			@Override
+435			protected void onClick() {
+436				if (!lastBag.contains(item) && !item.isEquipped(Dungeon.hero)) {
+437	
+438					hide();
+439	
+440				} else if (listener != null) {
+441	
+442					hide();
+443					listener.onSelect(item);
+444	
+445				} else {
+446	
+447					WndBag.this.add(new WndItem(WndBag.this, item));
+448	
+449				}
+450			}
+451	
+452			@Override
+453			protected boolean onLongClick() {
+454				if (listener == null && item.defaultAction != null) {
+455					hide();
+456					Dungeon.quickslot.setSlot(0, item);
+457					QuickSlotButton.refresh();
+458					return true;
+459				} else {
+460					return false;
+461				}
+462			}
+463		}
+464	
+465		public interface Listener {
+466			void onSelect(Item item);
+467		}
+468	}
+469	
+**app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java** — 157 lines, 32 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/watabou/noosa/ui/Component.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Chrome;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.Blacksmith;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.scenes.PixelScene;
+12	import com.github.epd.sprout.ui.ItemSlot;
+13	import com.github.epd.sprout.ui.NewRedButton;
+14	import com.github.epd.sprout.ui.RenderedTextMultiline;
+15	import com.github.epd.sprout.ui.Window;
+16	import com.github.epd.sprout.utils.Utils;
+17	import com.watabou.noosa.NinePatch;
+18	import com.watabou.noosa.audio.Sample;
+19	import com.watabou.noosa.ui.Component;
+20	
+21	public class WndBlacksmith extends Window {
+22	
+23		private static final int BTN_SIZE = 36;
+24		private static final float GAP = 2;
+25		private static final float BTN_GAP = 10;
+26		private static final int WIDTH = 116;
+27	
+28		private ItemButton btnPressed;
+29	
+30		private ItemButton btnItem1;
+31		private ItemButton btnItem2;
+32		private NewRedButton btnReforge;
+33	
+34		public WndBlacksmith(Blacksmith troll, Hero hero) {
+35	
+36			super();
+37	
+38			IconTitle titlebar = new IconTitle();
+39			titlebar.icon(troll.sprite());
+40			titlebar.label(Utils.capitalize(troll.name));
+41			titlebar.setRect(0, 0, WIDTH, 0);
+42			add(titlebar);
+43	
+44			RenderedTextMultiline message = PixelScene.renderMultiline(Messages.get(WndBlacksmith.class, "prompt"), 6);
+45			message.maxWidth(WIDTH);
+46			message.setPos(0, titlebar.bottom() + GAP);
+47			add(message);
+48	
+49			btnItem1 = new ItemButton() {
+50				@Override
+51				protected void onClick() {
+52					btnPressed = btnItem1;
+53					GameScene.selectItem(itemSelector, WndBag.Mode.UPGRADEABLESIMPLE, Messages.get(WndBlacksmith.class, "select1"));
+54				}
+55			};
+56			btnItem1.setRect((WIDTH - BTN_GAP) / 2 - BTN_SIZE, message.top() + message.height() + BTN_GAP, BTN_SIZE, BTN_SIZE);
+57			add(btnItem1);
+58	
+59			btnItem2 = new ItemButton() {
+60				@Override
+61				protected void onClick() {
+62					btnPressed = btnItem2;
+63					GameScene.selectItem(itemSelector, WndBag.Mode.UPGRADEABLESIMPLE,
+64							Messages.get(WndBlacksmith.class, "select2"));
+65				}
+66			};
+67			btnItem2.setRect(btnItem1.right() + BTN_GAP, btnItem1.top(), BTN_SIZE, BTN_SIZE);
+68			add(btnItem2);
+69	
+70			btnReforge = new NewRedButton(Messages.get(WndBlacksmith.class, "reforge")) {
+71				@Override
+72				protected void onClick() {
+73					Blacksmith.upgrade(btnItem1.item, btnItem2.item);
+74					hide();
+75				}
+76			};
+77			btnReforge.enable(false);
+78			btnReforge.setRect(0, btnItem1.bottom() + BTN_GAP, WIDTH, 20);
+79			add(btnReforge);
+80	
+81			resize(WIDTH, (int) btnReforge.bottom());
+82		}
+83	
+84		protected WndBag.Listener itemSelector = new WndBag.Listener() {
+85			@Override
+86			public void onSelect(Item item) {
+87				if (item != null) {
+88					btnPressed.item(item);
+89	
+90					if (btnItem1.item != null && btnItem2.item != null) {
+91						String result = Blacksmith.verify(btnItem1.item,
+92								btnItem2.item);
+93						if (result != null) {
+94							GameScene.show(new WndMessage(result));
+95							btnReforge.enable(false);
+96						} else {
+97							btnReforge.enable(true);
+98						}
+99					}
+100				}
+101			}
+102		};
+103	
+104		public static class ItemButton extends Component {
+105	
+106			protected NinePatch bg;
+107			protected ItemSlot slot;
+108	
+109			public Item item = null;
+110	
+111			@Override
+112			protected void createChildren() {
+113				super.createChildren();
+114	
+115				bg = Chrome.get(Chrome.Type.BUTTON);
+116				add(bg);
+117	
+118				slot = new ItemSlot() {
+119					@Override
+120					protected void onTouchDown() {
+121						bg.brightness(1.2f);
+122						Sample.INSTANCE.play(Assets.SND_CLICK);
+123					}
+124	
+125					@Override
+126					protected void onTouchUp() {
+127						bg.resetColor();
+128					}
+129	
+130					@Override
+131					protected void onClick() {
+132						ItemButton.this.onClick();
+133					}
+134				};
+135				add(slot);
+136			}
+137	
+138			protected void onClick() {
+139			}
+140	
+141			@Override
+142			protected void layout() {
+143				super.layout();
+144	
+145				bg.x = x;
+146				bg.y = y;
+147				bg.size(width, height);
+148	
+149				slot.setRect(x + 2, y + 2, width - 4, height - 4);
+150			}
+151	
+152			public void item(Item item) {
+153				slot.item(this.item = item);
+154			}
+155		}
+156	}
+157	
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java** — 330 lines, 33 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Challenges;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.Journal;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.items.EquipableItem;
+11	import com.github.epd.sprout.items.Heap;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.teleporter.SanChikarah;
+14	import com.github.epd.sprout.items.quest.SanChikarahDeath;
+15	import com.github.epd.sprout.items.quest.SanChikarahLife;
+16	import com.github.epd.sprout.items.quest.SanChikarahTranscend;
+17	import com.github.epd.sprout.items.artifacts.Artifact;
+18	import com.github.epd.sprout.items.quest.Anvil;
+19	import com.github.epd.sprout.items.quest.DarkGold;
+20	import com.github.epd.sprout.items.quest.Pickaxe;
+21	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+22	import com.github.epd.sprout.levels.rooms.Room;
+23	import com.github.epd.sprout.levels.rooms.standard.BlacksmithRoom;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.BlacksmithSprite;
+27	import com.github.epd.sprout.utils.GLog;
+28	import com.github.epd.sprout.windows.WndBlacksmith;
+29	import com.github.epd.sprout.windows.WndQuest;
+30	import com.watabou.noosa.audio.Sample;
+31	import com.watabou.utils.Bundle;
+32	import com.watabou.utils.Random;
+33	
+34	import java.util.ArrayList;
+35	
+36	public class Blacksmith extends NPC {
+37	
+38		{
+39			name = Messages.get(this, "name");
+40			spriteClass = BlacksmithSprite.class;
+41	
+42			properties.add(Property.IMMOVABLE);
+43		}
+44	
+45	
+46		@Override
+47		protected boolean act() {
+48			throwItem();
+49			return super.act();
+50		}
+51	
+52		@Override
+53		public boolean interact() {
+54	
+55			sprite.turnTo(pos, Dungeon.hero.pos);
+56	
+57			if (!Quest.given) {
+58	
+59				GameScene.show(new WndQuest(this, Quest.alternative ? Messages.get(Blacksmith.class, "bloodone")
+60						: Messages.get(Blacksmith.class, "goldone")) {
+61	
+62					@Override
+63					public void onBackPressed() {
+64						super.onBackPressed();
+65	
+66						Quest.given = true;
+67						Quest.completed = false;
+68	
+69						if (Quest.alternative) {
+70							Quest.placeItem();
+71						}
+72	
+73						Item.autocollect(new Pickaxe(), Dungeon.hero.pos);
+74	
+75					}
+76				});
+77	
+78				Journal.add(Journal.Feature.TROLL);
+79	
+80			} else if (!Quest.completed) {
+81	
+82				if (Quest.alternative) {
+83	
+84					Anvil dust = Dungeon.hero.belongings.getItem(Anvil.class);
+85					if (dust == null || dust.cursed) {
+86						tell(Messages.get(Blacksmith.class, "four"));
+87					} else {
+88						tell(Messages.get(this, "completed"));
+89						dust.detach(Dungeon.hero.belongings.backpack);
+90	
+91						Quest.completed = true;
+92						Quest.reforged = false;
+93					}
+94	
+95				} else {
+96					DarkGold gold = Dungeon.hero.belongings.getItem(DarkGold.class);
+97					if (gold == null || gold.quantity() < 30) {
+98						tell(Messages.get(Blacksmith.class, "three"));
+99					} else {
+100						tell(Messages.get(Blacksmith.class, "completed"));
+101						if (gold.quantity != 30)
+102							gold.detach(Dungeon.hero.belongings.backpack, 30);
+103						else gold.detachAll(Dungeon.hero.belongings.backpack);
+104	
+105						Quest.completed = true;
+106						Quest.reforged = false;
+107					}
+108				}
+109			} else if (checksan()) {
+110				tell(Messages.get(Blacksmith.class, "collected"));
+111				Item.autocollect(new SanChikarah(), Dungeon.hero.pos);
+112			} else if (!Quest.reforged) {
+113				GameScene.show(new WndBlacksmith(this, Dungeon.hero));
+114			} else if (Dungeon.questTweaks) {
+115				GameScene.show(new WndBlacksmith(this, Dungeon.hero));
+116			} else tell(Messages.get(Blacksmith.class, "lost"));
+117	
+118			return false;
+119		}
+120	
+121		private void tell(String text) {
+122			GameScene.show(new WndQuest(this, text));
+123		}
+124	
+125		public static String verify(Item item1, Item item2) {
+126	
+127			if (item1 == item2) {
+128				return Messages.get(Blacksmith.class, "sametwice");
+129			}
+130	
+131			if (!item1.isIdentified() || !item2.isIdentified()) {
+132				return Messages.get(Blacksmith.class, "identify");
+133			}
+134	
+135			if (item1.cursed || item2.cursed) {
+136				return Messages.get(Blacksmith.class, "cursed");
+137			}
+138	
+139			if (item1.level < 0 || item2.level < 1) {
+140				return Messages.get(Blacksmith.class, "junk");
+141			}
+142	
+143			if ((item1.level + item2.level > 15) && !item1.isReinforced()) {
+144				return Messages.get(Blacksmith.class, "reinforce");
+145			}
+146	
+147			if (!item1.isUpgradable() || !item2.isUpgradable()
+148					|| item1 instanceof Artifact || item2 instanceof Artifact) {
+149				return Messages.get(Blacksmith.class, "cant");
+150			}
+151	
+152			return null;
+153		}
+154	
+155		private static float upgradeChance = 0.5f;
+156	
+157		public static void upgrade(Item item1, Item item2) {
+158	
+159			Item first, second;
+160	
+161			first = item1;
+162			second = item2;
+163	
+164	
+165			Sample.INSTANCE.play(Assets.SND_EVOKE);
+166			ScrollOfUpgrade.upgrade(Dungeon.hero);
+167			Item.evoke(Dungeon.hero);
+168	
+169			if (first.isEquipped(Dungeon.hero)) {
+170				((EquipableItem) first).doUnequip(Dungeon.hero, true);
+171			}
+172	
+173			DarkGold gold = Dungeon.hero.belongings.getItem(DarkGold.class);
+174			if (gold != null) {
+175				upgradeChance = (upgradeChance + (gold.quantity() * 0.05f));
+176			}
+177			if (first != null) {
+178				for (int i = 0; i < second.level; i++) {
+179					if (i < 2) {
+180						Sample.INSTANCE.play(Assets.SND_EVOKE);
+181						first.upgrade();
+182					} else if (Random.Float() < upgradeChance) {
+183						first.upgrade();
+184						upgradeChance = Math.max(0.5f, upgradeChance - 0.1f);
+185					}
+186				}
+187			}
+188	
+189			Dungeon.hero.spendAndNext(2f);
+190	
+191			if (second.isEquipped(Dungeon.hero)) {
+192				((EquipableItem) second).doUnequip(Dungeon.hero, false);
+193			}
+194			second.detachAll(Dungeon.hero.belongings.backpack);
+195			if (gold != null) {
+196				gold.detachAll(Dungeon.hero.belongings.backpack);
+197			}
+198			Quest.reforged = true;
+199	
+200			if (Dungeon.questTweaks) {
+201				GLog.h(Messages.get(Blacksmith.class, "challenge"));
+202			}
+203	
+204			Journal.remove(Journal.Feature.TROLL);
+205		}
+206	
+207		public static boolean checksan() {
+208			SanChikarahDeath san1 = Dungeon.hero.belongings.getItem(SanChikarahDeath.class);
+209			SanChikarahLife san2 = Dungeon.hero.belongings.getItem(SanChikarahLife.class);
+210			SanChikarahTranscend san3 = Dungeon.hero.belongings.getItem(SanChikarahTranscend.class);
+211	
+212			if (san1 != null && san2 != null && san3 != null) {
+213				san1.detachAll(Dungeon.hero.belongings.backpack);
+214				san2.detachAll(Dungeon.hero.belongings.backpack);
+215				san3.detachAll(Dungeon.hero.belongings.backpack);
+216				return true;
+217			} else {
+218				return false;
+219			}
+220	
+221		}
+222	
+223		@Override
+224		public int defenseSkill(Char enemy) {
+225			return 1000;
+226		}
+227	
+228		@Override
+229		public void damage(int dmg, Object src) {
+230		}
+231	
+232		@Override
+233		public void add(Buff buff) {
+234		}
+235	
+236		@Override
+237		public boolean reset() {
+238			return true;
+239		}
+240	
+241		@Override
+242		public String description() {
+243			return Messages.get(this, "desc");
+244		}
+245	
+246		public static class Quest {
+247	
+248			private static boolean spawned;
+249	
+250			private static boolean alternative;
+251			private static boolean given;
+252			private static boolean completed;
+253			private static boolean reforged;
+254	
+255			public static void reset() {
+256				spawned = false;
+257				given = false;
+258				completed = false;
+259				reforged = false;
+260			}
+261	
+262			private static final String NODE = "blacksmith";
+263	
+264			private static final String SPAWNED = "spawned";
+265			private static final String ALTERNATIVE = "alternative";
+266			private static final String GIVEN = "given";
+267			private static final String COMPLETED = "completed";
+268			private static final String REFORGED = "reforged";
+269	
+270			public static void storeInBundle(Bundle bundle) {
+271	
+272				Bundle node = new Bundle();
+273	
+274				node.put(SPAWNED, spawned);
+275	
+276				if (spawned) {
+277					node.put(ALTERNATIVE, alternative);
+278					node.put(GIVEN, given);
+279					node.put(COMPLETED, completed);
+280					node.put(REFORGED, reforged);
+281				}
+282	
+283				bundle.put(NODE, node);
+284			}
+285	
+286			public static void restoreFromBundle(Bundle bundle) {
+287	
+288				Bundle node = bundle.getBundle(NODE);
+289	
+290				if (!node.isNull() && (spawned = node.getBoolean(SPAWNED))) {
+291					alternative = node.getBoolean(ALTERNATIVE);
+292					given = node.getBoolean(GIVEN);
+293					completed = node.getBoolean(COMPLETED);
+294					reforged = node.getBoolean(REFORGED);
+295				} else {
+296					reset();
+297				}
+298			}
+299	
+300			public static ArrayList<Room> spawn( ArrayList<Room> rooms ) {
+301				if (!spawned && Dungeon.depth == 11) {
+302	
+303					rooms.add(new BlacksmithRoom());
+304					spawned = true;
+305					alternative = Random.Int( 2 ) == 0;
+306	
+307					given = false;
+308	
+309				}
+310				return rooms;
+311			}
+312	
+313			public static void placeItem() {
+314	
+315				int pos = Dungeon.level.randomRespawnCell();
+316				while (Dungeon.level.heaps.get(pos) != null) {
+317					pos = Dungeon.level.randomRespawnCell();
+318				}
+319	
+320				if (pos != -1) {
+321					Heap heap = Dungeon.level.drop(new Anvil(), pos);
+322					heap.type = Heap.Type.HARD_TOMB;
+323					heap.sprite.link();
+324					given = true;
+325				}
+326	
+327			}
+328		}
+329	}
+330	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java** — 112 lines, 12 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.github.epd.sprout.sprites.MissileSprite;
+11	
+12	public class Boomerang extends MissileWeapon {
+13	
+14		{
+15			name = Messages.get(this, "name");
+16			image = ItemSpriteSheet.BOOMERANG;
+17	
+18			STR = 10;
+19	
+20			MIN = 1;
+21			MAX = 4;
+22	
+23			stackable = false;
+24			unique = true;
+25	
+26			bones = false;
+27		}
+28	
+29		@Override
+30		public boolean isUpgradable() {
+31			return true;
+32		}
+33	
+34		@Override
+35		public Item upgrade() {
+36			return upgrade(false);
+37		}
+38	
+39		@Override
+40		public Item upgrade(boolean enchant) {
+41			MIN += 1;
+42			MAX += 2;
+43			super.upgrade(enchant);
+44	
+45			updateQuickslot();
+46	
+47			return this;
+48		}
+49	
+50		@Override
+51		public Item degrade() {
+52			MIN -= 1;
+53			MAX -= 2;
+54			return super.degrade();
+55		}
+56	
+57		@Override
+58		public void proc(Char attacker, Char defender, int damage) {
+59			super.proc(attacker, defender, damage);
+60			if (attacker instanceof Hero && ((Hero) attacker).rangedWeapon == this) {
+61				circleBack(defender.pos, (Hero) attacker);
+62			}
+63		}
+64	
+65		@Override
+66		protected void miss(int cell) {
+67			circleBack(cell, curUser);
+68		}
+69	
+70		private void circleBack(int from, Hero owner) {
+71	
+72			((MissileSprite) curUser.sprite.parent.recycle(MissileSprite.class))
+73					.reset(from, curUser.pos, curItem, null);
+74	
+75			if (throwEquiped) {
+76				owner.belongings.weapon = this;
+77				owner.spend(-TIME_TO_EQUIP);
+78				Dungeon.quickslot.replaceSimilar(this);
+79				updateQuickslot();
+80			} else if (!collect(curUser.belongings.backpack)) {
+81				Dungeon.level.drop(this, owner.pos).sprite.drop();
+82			}
+83		}
+84	
+85		private boolean throwEquiped;
+86	
+87		@Override
+88		public void cast(Hero user, int dst) {
+89			throwEquiped = isEquipped(user);
+90			if (throwEquiped) Dungeon.quickslot.convertToPlaceholder(this);
+91			super.cast(user, dst);
+92		}
+93	
+94		@Override
+95		public String desc() {
+96			String info = Messages.get(this, "desc");
+97			switch (imbue) {
+98				case LIGHT:
+99					info += Messages.get(this, "lighter");
+100					break;
+101				case HEAVY:
+102					info += Messages.get(this, "heavier");
+103					break;
+104				case NONE:
+105			}
+106			if (reinforced) {
+107				info += Messages.get(this, "reinforced");
+108			}
+109			return info;
+110		}
+111	}
+112	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java** — 339 lines, 37 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/Item.java, +4 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Gullin;
+11	import com.github.epd.sprout.actors.mobs.Kupua;
+12	import com.github.epd.sprout.actors.mobs.MineSentinel;
+13	import com.github.epd.sprout.actors.mobs.Otiluke;
+14	import com.github.epd.sprout.actors.mobs.Zot;
+15	import com.github.epd.sprout.actors.mobs.ZotPhase;
+16	import com.github.epd.sprout.effects.CellEmitter;
+17	import com.github.epd.sprout.effects.Speck;
+18	import com.github.epd.sprout.items.Item;
+19	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+20	import com.github.epd.sprout.levels.Level;
+21	import com.github.epd.sprout.messages.Messages;
+22	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+23	import com.github.epd.sprout.sprites.MissileSprite;
+24	import com.github.epd.sprout.ui.BuffIndicator;
+25	import com.github.epd.sprout.utils.GLog;
+26	import com.watabou.noosa.Camera;
+27	import com.watabou.utils.Random;
+28	
+29	import java.util.ArrayList;
+30	
+31	public class JupitersWraith extends MissileWeapon {
+32	
+33		protected Buff passiveBuff;
+34		protected Buff activeBuff;
+35	
+36		// level is used internally to track upgrades to artifacts, size/logic
+37		// varies per artifact.
+38		// already inherited from item superclass
+39		// exp is used to count progress towards levels for some artifacts
+40		protected int exp = 0;
+41		// levelCap is the artifact's maximum level
+42		protected int levelCap = 0;
+43	
+44		// the current artifact charge
+45		public int charge = 0;
+46	
+47		// the maximum charge, varies per artifact, not all artifacts use this.
+48		public int chargeCap = 1000;
+49	
+50		// used by some artifacts to keep track of duration of effects or cooldowns
+51		// to use.
+52		protected int cooldown = 0;
+53	
+54	
+55		{
+56			name = Messages.get(this, "name");
+57			image = ItemSpriteSheet.JUPITERSWRAITH;
+58	
+59			STR = 10;
+60	
+61			MIN = 4;
+62			MAX = 8;
+63	
+64			stackable = false;
+65	
+66			reinforced = true;
+67	
+68			bones = false;
+69		}
+70	
+71	
+72		@Override
+73		public boolean doEquip(Hero hero) {
+74			activate(hero);
+75			return super.doEquip(hero);
+76		}
+77	
+78		@Override
+79		public void activate(Hero hero) {
+80			// GLog.i("W2");
+81			passiveBuff = passiveBuff();
+82			// GLog.i("W3");
+83			passiveBuff.attachTo(hero);
+84		}
+85	
+86		@Override
+87		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+88	
+89			if (super.doUnequip(hero, collect, single)) {
+90	
+91				if (passiveBuff != null) {
+92					passiveBuff.detach();
+93					passiveBuff = null;
+94				}
+95	
+96				hero.belongings.weapon = null;
+97				return true;
+98	
+99			} else {
+100	
+101				return false;
+102	
+103			}
+104		}
+105	
+106	
+107		public class WeaponBuff extends Buff {
+108	
+109			public int level() {
+110				return level;
+111			}
+112	
+113			public boolean isCursed() {
+114				return cursed;
+115			}
+116	
+117		}
+118	
+119	
+120		@Override
+121		public boolean isUpgradable() {
+122			return true;
+123		}
+124	
+125		@Override
+126		public Item upgrade() {
+127			return upgrade(false);
+128		}
+129	
+130		@Override
+131		public Item upgrade(boolean enchant) {
+132			MIN += 2;
+133			MAX += 4;
+134			if (enchant) {
+135				GLog.i(Messages.get(RelicMeleeWeapon.class, "refuse"));
+136			}
+137	
+138			super.upgrade(false);
+139	
+140			updateQuickslot();
+141	
+142			return this;
+143		}
+144	
+145		@Override
+146		public Item degrade() {
+147			MIN -= 1;
+148			MAX -= 2;
+149			return super.degrade();
+150		}
+151	
+152		@Override
+153		public void proc(Char attacker, Char defender, int damage) {
+154	
+155			if (defender instanceof Gullin
+156					|| defender instanceof Kupua
+157					|| defender instanceof MineSentinel
+158					|| defender instanceof Otiluke
+159					|| defender instanceof Zot
+160					|| defender instanceof ZotPhase) {
+161	
+162				damage *= 4;
+163			}
+164	
+165	
+166			super.proc(attacker, defender, damage);
+167			if (attacker instanceof Hero && ((Hero) attacker).rangedWeapon == this) {
+168				circleBack(defender.pos, (Hero) attacker);
+169			}
+170		}
+171	
+172		@Override
+173		protected void miss(int cell) {
+174			circleBack(cell, curUser);
+175		}
+176	
+177		private void circleBack(int from, Hero owner) {
+178	
+179			((MissileSprite) curUser.sprite.parent.recycle(MissileSprite.class))
+180					.reset(from, curUser.pos, curItem, null);
+181	
+182			if (throwEquiped) {
+183				owner.belongings.weapon = this;
+184				owner.spend(-TIME_TO_EQUIP);
+185				Dungeon.quickslot.replaceSimilar(this);
+186				updateQuickslot();
+187			} else if (!collect(curUser.belongings.backpack)) {
+188				Dungeon.level.drop(this, owner.pos).sprite.drop();
+189			}
+190		}
+191	
+192		private boolean throwEquiped;
+193	
+194		@Override
+195		public void cast(Hero user, int dst) {
+196			throwEquiped = isEquipped(user);
+197			if (throwEquiped) Dungeon.quickslot.convertToPlaceholder(this);
+198			super.cast(user, dst);
+199		}
+200	
+201		@Override
+202		public String desc() {
+203			String info = Messages.get(this, "desc");
+204			switch (imbue) {
+205				case LIGHT:
+206					info += Messages.get(RelicMeleeWeapon.class, "lighter");
+207					break;
+208				case HEAVY:
+209					info += Messages.get(RelicMeleeWeapon.class, "heavier");
+210					break;
+211				case NONE:
+212			}
+213			if (reinforced) {
+214				info += Messages.get(RelicMeleeWeapon.class, "reinforced");
+215			}
+216			if (charge >= chargeCap) {
+217				info += Messages.get(RelicMeleeWeapon.class, "fullcharge");
+218			} else {
+219				info += Messages.get(RelicMeleeWeapon.class, "charge", charge, chargeCap);
+220			}
+221	
+222			return info;
+223		}
+224	
+225	
+226		public static final String AC_EXPLODE = Messages.get(JupitersWraith.class, "ac_explode");
+227	
+228		@Override
+229		public ArrayList<String> actions(Hero hero) {
+230			ArrayList<String> actions = super.actions(hero);
+231			if (isEquipped(hero) && charge >= chargeCap)
+232				actions.add(AC_EXPLODE);
+233			return actions;
+234		}
+235	
+236		@Override
+237		public void execute(Hero hero, String action) {
+238			if (action.equals(AC_EXPLODE)) {
+239				int distance = distance();
+240				GLog.w(Messages.get(this, "effect"));
+241				explode(distance, hero);
+242			} else
+243				super.execute(hero, action);
+244		}
+245	
+246	
+247		private int distance() {
+248			return Math.round(level / 3) + 1;
+249		}
+250	
+251		private void explode(int distance, Hero hero) {
+252			charge = 0;
+253	
+254			int length = Dungeon.level.getLength();
+255			int width = Dungeon.level.getWidth();
+256			for (int i = width; i < length - width; i++) {
+257				int dist = Dungeon.level.distance(hero.pos, i);
+258				if (dist < distance) {
+259					doExplode(i);
+260				}
+261			}
+262	
+263		}
+264	
+265		public void doExplode(int cell) {
+266	
+267			Camera.main.shake(3, 0.7f);
+268	
+269			if (Dungeon.visible[cell] && Level.passable[cell]) {
+270				CellEmitter.center(cell).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+271			}
+272	
+273			Char ch = Actor.findChar(cell);
+274			if (ch != null && ch != Dungeon.hero) {
+275				// those not at the center of the blast take damage less
+276				// consistently.
+277				int minDamage = MIN * 2;
+278				int maxDamage = MAX * 4;
+279	
+280	
+281				int dmg = Random.NormalIntRange(minDamage, maxDamage) - Random.Int(ch.dr());
+282	
+283	
+284				if (dmg > 0) {
+285					ch.damage(dmg, this);
+286					if (Random.Int(3) == 1 && ch.isAlive()) {
+287						Buff.prolong(ch, Paralysis.class, 1);
+288					}
+289				}
+290	
+291			}
+292	
+293		}
+294	
+295	
+296		public class ExplodeCharge extends WeaponBuff {
+297	
+298			@Override
+299			public boolean act() {
+300				if (charge < chargeCap) {
+301					charge += level;
+302					if (charge >= chargeCap) {
+303						GLog.p(Messages.get(JupitersWraith.class, "ready"));
+304					}
+305					updateQuickslot();
+306				}
+307				spend(TICK);
+308				return true;
+309			}
+310	
+311	
+312			@Override
+313			public String toString() {
+314				return Messages.get(JupitersWraith.class, "buffname");
+315			}
+316	
+317			@Override
+318			public int icon() {
+319				if (cooldown == 0)
+320					return BuffIndicator.NONE;
+321				else
+322					return BuffIndicator.NONE;
+323			}
+324	
+325			@Override
+326			public void detach() {
+327				cooldown = 0;
+328				charge = 0;
+329				super.detach();
+330			}
+331	
+332		}
+333	
+334		protected WeaponBuff passiveBuff() {
+335			return new ExplodeCharge();
+336		}
+337	
+338	}
+339	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java** — 69 lines, 9 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.Fire;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.items.Item;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.watabou.utils.Random;
+16	
+17	public class IncendiaryDart extends MissileWeapon {
+18	
+19		{
+20			name = Messages.get(this, "name");
+21			image = ItemSpriteSheet.INCENDIARY_DART;
+22	
+23			STR = 12;
+24	
+25			MIN = 1;
+26			MAX = 2;
+27		}
+28	
+29		public IncendiaryDart() {
+30			this(1);
+31		}
+32	
+33		public IncendiaryDart(int number) {
+34			super();
+35			quantity = number;
+36		}
+37	
+38		@Override
+39		protected void onThrow(int cell) {
+40			Char enemy = Actor.findChar(cell);
+41			if ((enemy == null || enemy == curUser) && Level.flamable[cell])
+42				GameScene.add(Blob.seed(cell, 4, Fire.class));
+43			else
+44				super.onThrow(cell);
+45		}
+46	
+47		@Override
+48		public void proc(Char attacker, Char defender, int damage) {
+49			Buff.affect(defender, Burning.class).reignite(defender);
+50			super.proc(attacker, defender, damage);
+51		}
+52	
+53		@Override
+54		public String desc() {
+55			return Messages.get(this, "desc");
+56		}
+57	
+58		@Override
+59		public Item random() {
+60			quantity = Random.Int(3, 6);
+61			return this;
+62		}
+63	
+64		@Override
+65		public int price() {
+66			return 5 * quantity;
+67		}
+68	}
+69	
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java** — 61 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.Fire;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	
+15	public class IncendiaryShuriken extends MissileWeapon {
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			image = ItemSpriteSheet.SHURIKEN;
+20	
+21			STR = 13;
+22	
+23			MIN = 2;
+24			MAX = 6;
+25	
+26			DLY = 0.5f;
+27		}
+28	
+29		public IncendiaryShuriken() {
+30			this(1);
+31		}
+32	
+33		public IncendiaryShuriken(int number) {
+34			super();
+35			quantity = number;
+36		}
+37	
+38		@Override
+39		protected void onThrow(int cell) {
+40			Char enemy = Actor.findChar(cell);
+41			if ((enemy == null || enemy == curUser) && Level.flamable[cell])
+42				GameScene.add(Blob.seed(cell, 4, Fire.class));
+43	
+44			else
+45				super.onThrow(cell);
+46		}
+47	
+48		@Override
+49		public void proc(Char attacker, Char defender, int damage) {
+50			Buff.affect(defender, Burning.class).reignite(defender);
+51			super.proc(attacker, defender, damage);
+52		}
+53	
+54		@Override
+55		public String desc() {
+56			return Messages.get(Shuriken.class, "desc");
+57		}
+58	
+59	
+60	}
+61	

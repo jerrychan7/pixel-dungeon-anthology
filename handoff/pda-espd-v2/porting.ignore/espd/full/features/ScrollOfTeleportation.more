@@ -1,0 +1,143 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java** — 141 lines, 10 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java, app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java, +2 more
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Invisibility;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.npcs.SheepSokoban;
+11	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanCorner;
+12	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanSwitch;
+13	import com.github.epd.sprout.effects.particles.ShadowParticle;
+14	import com.github.epd.sprout.items.wands.WandOfBlink;
+15	import com.github.epd.sprout.items.wands.WandOfFlock.Sheep;
+16	import com.github.epd.sprout.levels.Level;
+17	import com.github.epd.sprout.levels.Terrain;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.scenes.GameScene;
+20	import com.github.epd.sprout.utils.GLog;
+21	import com.watabou.noosa.Camera;
+22	import com.watabou.noosa.audio.Sample;
+23	
+24	public class ScrollOfTeleportation extends Scroll {
+25	
+26		public static final String TXT_TELEPORTED = Messages.get(ScrollOfTeleportation.class, "tele");
+27	
+28		public static final String TXT_NO_TELEPORT = Messages.get(ScrollOfTeleportation.class, "no_tele");
+29	
+30		public static final String TXT_DEACTIVATE = Messages.get(ScrollOfTeleportation.class, "deact");
+31	
+32		{
+33			initials = 9;
+34			name = Messages.get(this, "name");
+35			consumedValue = 10;
+36		}
+37	
+38		@Override
+39		protected void doRead() {
+40	
+41			Sample.INSTANCE.play(Assets.SND_READ);
+42			Invisibility.dispel();
+43	
+44			teleportHero(curUser);
+45			setKnown();
+46	
+47			curUser.spendAndNext(TIME_TO_READ);
+48		}
+49	
+50		public static void teleportHero(Hero hero) {
+51	
+52			int count = 10;
+53			int pos;
+54			do {
+55				pos = Dungeon.level.randomRespawnCell();
+56				if (count-- <= 0) {
+57					break;
+58				}
+59			} while (pos == -1);
+60	
+61			if (pos == -1) {
+62	
+63				GLog.w(TXT_NO_TELEPORT);
+64	
+65			} else {
+66	
+67				WandOfBlink.appear(hero, pos);
+68				Dungeon.level.press(pos, hero);
+69				Dungeon.observe();
+70				GameScene.updateFog();
+71	
+72				GLog.i(TXT_TELEPORTED);
+73	
+74			}
+75		}
+76	
+77		public static void teleportHeroLocation(Hero hero, int spot) {
+78	
+79			Char ch = Actor.findChar(spot);
+80			boolean sheepchk = false;
+81	
+82			if (ch != null && (ch instanceof SheepSokoban || ch instanceof SheepSokobanSwitch || ch instanceof SheepSokobanCorner || ch instanceof Sheep)) {
+83				sheepchk = true;
+84			}
+85	
+86			if (Level.passable[spot] && (Actor.findChar(spot) == null || sheepchk)) {
+87	
+88				//GLog.i("clear");
+89	
+90				if (Actor.findChar(spot) != null && sheepchk) {
+91					Camera.main.shake(2, 0.3f);
+92					ch.destroy();
+93					ch.sprite.killAndErase();
+94					ch.sprite.emitter().burst(ShadowParticle.UP, 5);
+95					Level.set(spot, Terrain.WOOL_RUG);
+96					GameScene.updateMap(spot);
+97				}
+98	
+99				WandOfBlink.appear(hero, spot);
+100				Dungeon.level.press(spot, hero);
+101				Dungeon.observe();
+102	
+103				GLog.i(TXT_TELEPORTED);
+104			} else {
+105	
+106				int count = 10;
+107				int pos;
+108				do {
+109					pos = Dungeon.level.randomRespawnCell();
+110					if (count-- <= 0) {
+111						break;
+112					}
+113				} while (pos == -1);
+114	
+115				if (pos == -1) {
+116	
+117					GLog.w(TXT_DEACTIVATE);
+118	
+119				} else {
+120	
+121					WandOfBlink.appear(hero, pos);
+122					Dungeon.level.press(pos, hero);
+123					Dungeon.observe();
+124	
+125					GLog.i(TXT_TELEPORTED);
+126	
+127				}
+128			}
+129		}
+130	
+131		@Override
+132		public String desc() {
+133			return Messages.get(this, "desc");
+134		}
+135	
+136		@Override
+137		public int price() {
+138			return isKnown() ? 40 * quantity : super.price();
+139		}
+140	}
+141	

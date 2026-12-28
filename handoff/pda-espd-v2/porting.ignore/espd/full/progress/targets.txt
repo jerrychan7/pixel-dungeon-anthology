@@ -1,0 +1,5 @@
+app/src/main/java/com/github/epd/sprout/Bones.java
+app/src/main/java/com/github/epd/sprout/Challenges.java
+app/src/main/java/com/github/epd/sprout/GamesInProgress.java
+app/src/main/java/com/github/epd/sprout/Journal.java
+app/src/main/java/com/github/epd/sprout/QuickSlot.java

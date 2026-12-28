@@ -1,0 +1,55 @@
+
+Callers of "dr" (17):
+
+method com.github.epd.sprout.actors::Char::dr (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:228
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:139
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:58
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:281
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:50, 72
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java:18
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:241
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:136
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:162
+
+method      boneExplode
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:76
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:89
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:133
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:54
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:139
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:117
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:80
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:136
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:221
+

@@ -1,0 +1,29 @@
+**app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java** — 27 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/watabou/noosa/tweeners/Tweener.java
+
+1	
+2	package com.watabou.noosa.tweeners;
+3	
+4	import com.watabou.noosa.Visual;
+5	import com.watabou.utils.PointF;
+6	
+7	public class ScaleTweener extends Tweener {
+8	
+9		public Visual visual;
+10	
+11		public PointF start;
+12		public PointF end;
+13	
+14		public ScaleTweener(Visual visual, PointF scale, float time) {
+15			super(visual, time);
+16	
+17			this.visual = visual;
+18			start = visual.scale;
+19			end = scale;
+20		}
+21	
+22		@Override
+23		protected void updateValues(float progress) {
+24			visual.scale = PointF.inter(start, end, progress);
+25		}
+26	}
+27	

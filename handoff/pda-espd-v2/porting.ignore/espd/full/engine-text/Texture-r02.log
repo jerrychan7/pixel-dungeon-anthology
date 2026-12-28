@@ -1,0 +1,166 @@
+**app/src/main/java/com/watabou/glwrap/Texture.java** — 164 lines, 23 symbols · used by 14 files: app/src/main/java/com/watabou/gltextures/SmartTexture.java, app/src/main/java/com/github/epd/sprout/FogOfWar.java, app/src/main/java/com/github/epd/sprout/effects/Fireball.java, app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java, app/src/main/java/com/watabou/gltextures/TextureCache.java, app/src/main/java/com/watabou/noosa/RenderedText.java, app/src/main/java/com/watabou/noosa/SkinnedBlock.java, app/src/main/java/com/watabou/glwrap/Framebuffer.java, +6 more
+
+1	
+2	package com.watabou.glwrap;
+3	
+4	import android.graphics.Bitmap;
+5	import android.opengl.GLES20;
+6	import android.opengl.GLUtils;
+7	
+8	import java.nio.ByteBuffer;
+9	import java.nio.ByteOrder;
+10	import java.nio.IntBuffer;
+11	
+12	public class Texture {
+13	
+14		public static final int NEAREST = GLES20.GL_NEAREST;
+15		public static final int LINEAR = GLES20.GL_LINEAR;
+16	
+17		public static final int REPEAT = GLES20.GL_REPEAT;
+18		public static final int MIRROR = GLES20.GL_MIRRORED_REPEAT;
+19		public static final int CLAMP = GLES20.GL_CLAMP_TO_EDGE;
+20	
+21		public int id = -1;
+22		private static int bound_id = 0; //id of the currently bound texture
+23	
+24		public boolean premultiplied = false;
+25	
+26		protected void generate() {
+27			int[] ids = new int[1];
+28			GLES20.glGenTextures(1, ids, 0);
+29			id = ids[0];
+30		}
+31	
+32		public static void activate(int index) {
+33			GLES20.glActiveTexture(GLES20.GL_TEXTURE0 + index);
+34		}
+35	
+36		public void bind() {
+37			if (id == -1) {
+38				generate();
+39			}
+40			if (id != bound_id) {
+41				GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, id);
+42				bound_id = id;
+43			}
+44		}
+45	
+46		public void filter(int minMode, int maxMode) {
+47			bind();
+48			GLES20.glTexParameterf(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, minMode);
+49			GLES20.glTexParameterf(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, maxMode);
+50		}
+51	
+52		public void wrap(int s, int t) {
+53			bind();
+54			GLES20.glTexParameterf(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, s);
+55			GLES20.glTexParameterf(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, t);
+56		}
+57	
+58		public void delete() {
+59			int[] ids = {id};
+60			GLES20.glDeleteTextures(1, ids, 0);
+61		}
+62	
+63		public void bitmap(Bitmap bitmap) {
+64			bind();
+65			GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, bitmap, 0);
+66	
+67			premultiplied = true;
+68		}
+69	
+70		public void pixels(int w, int h, int[] pixels) {
+71	
+72			bind();
+73	
+74			IntBuffer imageBuffer = ByteBuffer.
+75					allocateDirect(w * h * 4).
+76					order(ByteOrder.nativeOrder()).
+77					asIntBuffer();
+78			imageBuffer.put(pixels);
+79			imageBuffer.position(0);
+80	
+81			GLES20.glTexImage2D(
+82					GLES20.GL_TEXTURE_2D,
+83					0,
+84					GLES20.GL_RGBA,
+85					w,
+86					h,
+87					0,
+88					GLES20.GL_RGBA,
+89					GLES20.GL_UNSIGNED_BYTE,
+90					imageBuffer);
+91		}
+92	
+93		public void pixels(int w, int h, byte[] pixels) {
+94	
+95			bind();
+96	
+97			ByteBuffer imageBuffer = ByteBuffer.
+98					allocateDirect(w * h).
+99					order(ByteOrder.nativeOrder());
+100			imageBuffer.put(pixels);
+101			imageBuffer.position(0);
+102	
+103			GLES20.glPixelStorei(GLES20.GL_UNPACK_ALIGNMENT, 1);
+104	
+105			GLES20.glTexImage2D(
+106					GLES20.GL_TEXTURE_2D,
+107					0,
+108					GLES20.GL_ALPHA,
+109					w,
+110					h,
+111					0,
+112					GLES20.GL_ALPHA,
+113					GLES20.GL_UNSIGNED_BYTE,
+114					imageBuffer);
+115		}
+116	
+117		// If getConfig returns null (unsupported format?), GLUtils.texImage2D works
+118		// incorrectly. In this case we need to load pixels manually
+119		public void handMade(Bitmap bitmap, boolean recode) {
+120	
+121			int w = bitmap.getWidth();
+122			int h = bitmap.getHeight();
+123	
+124			int[] pixels = new int[w * h];
+125			bitmap.getPixels(pixels, 0, w, 0, 0, w, h);
+126	
+127			// recode - components reordering is needed
+128			if (recode) {
+129				for (int i = 0; i < pixels.length; i++) {
+130					int color = pixels[i];
+131					int ag = color & 0xFF00FF00;
+132					int r = (color >> 16) & 0xFF;
+133					int b = color & 0xFF;
+134					pixels[i] = ag | (b << 16) | r;
+135				}
+136			}
+137	
+138			pixels(w, h, pixels);
+139	
+140			premultiplied = false;
+141		}
+142	
+143		public static Texture create(Bitmap bmp) {
+144			Texture tex = new Texture();
+145			tex.bitmap(bmp);
+146	
+147			return tex;
+148		}
+149	
+150		public static Texture create(int width, int height, int[] pixels) {
+151			Texture tex = new Texture();
+152			tex.pixels(width, height, pixels);
+153	
+154			return tex;
+155		}
+156	
+157		public static Texture create(int width, int height, byte[] pixels) {
+158			Texture tex = new Texture();
+159			tex.pixels(width, height, pixels);
+160	
+161			return tex;
+162		}
+163	}
+164	

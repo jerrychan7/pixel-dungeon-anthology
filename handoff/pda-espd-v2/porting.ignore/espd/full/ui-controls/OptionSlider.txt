@@ -1,0 +1,158 @@
+**app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java** — 156 lines, 25 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/windows/WndSettings.java, app/src/main/java/com/watabou/noosa/ui/Component.java, app/src/main/java/com/watabou/noosa/TouchArea.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Chrome;
+5	import com.github.epd.sprout.scenes.PixelScene;
+6	import com.watabou.input.Touchscreen;
+7	import com.watabou.noosa.ColorBlock;
+8	import com.watabou.noosa.NinePatch;
+9	import com.watabou.noosa.RenderedText;
+10	import com.watabou.noosa.TouchArea;
+11	import com.watabou.noosa.ui.Component;
+12	import com.watabou.utils.GameMath;
+13	import com.watabou.utils.PointF;
+14	
+15	public abstract class OptionSlider extends Component {
+16	
+17		private TouchArea touchArea;
+18	
+19		private RenderedText title;
+20		private RenderedText minTxt;
+21		private RenderedText maxTxt;
+22	
+23		//values are expressed internally as ints, but they can easily be interpreted as something else externally.
+24		private int minVal;
+25		private int maxVal;
+26		private int selectedVal;
+27	
+28		private NinePatch sliderNode;
+29		private NinePatch BG;
+30		private ColorBlock sliderBG;
+31		private ColorBlock[] sliderTicks;
+32		private float tickDist;
+33	
+34	
+35		public OptionSlider(String title, String minTxt, String maxTxt, int minVal, int maxVal) {
+36			super();
+37	
+38			//shouldn't function if this happens.
+39			if (minVal > maxVal) {
+40				minVal = maxVal;
+41				active = false;
+42			}
+43	
+44			this.title.text(title);
+45			this.minTxt.text(minTxt);
+46			this.maxTxt.text(maxTxt);
+47	
+48			this.minVal = minVal;
+49			this.maxVal = maxVal;
+50	
+51			sliderTicks = new ColorBlock[(maxVal - minVal) + 1];
+52			for (int i = 0; i < sliderTicks.length; i++) {
+53				add(sliderTicks[i] = new ColorBlock(1, 11, 0xFF222222));
+54			}
+55			add(sliderNode);
+56		}
+57	
+58		protected abstract void onChange();
+59	
+60		public int getSelectedValue() {
+61			return selectedVal;
+62		}
+63	
+64		public void setSelectedValue(int val) {
+65			this.selectedVal = val;
+66			sliderNode.x = (int) (x + tickDist * (selectedVal - minVal));
+67			sliderNode.y = sliderBG.y - 4;
+68		}
+69	
+70		@Override
+71		protected void createChildren() {
+72			super.createChildren();
+73	
+74			add(BG = Chrome.get(Chrome.Type.BUTTON));
+75			BG.alpha(0.5f);
+76	
+77			add(title = PixelScene.renderText(9));
+78			add(this.minTxt = PixelScene.renderText(6));
+79			add(this.maxTxt = PixelScene.renderText(6));
+80	
+81			add(sliderBG = new ColorBlock(1, 1, 0xFF222222));
+82			sliderNode = Chrome.get(Chrome.Type.BUTTON);
+83			sliderNode.size(5, 9);
+84	
+85			touchArea = new TouchArea(0, 0, 0, 0) {
+86				boolean pressed = false;
+87	
+88				@Override
+89				protected void onTouchDown(Touchscreen.Touch touch) {
+90					pressed = true;
+91					PointF p = camera().screenToCamera((int) touch.current.x, (int) touch.current.y);
+92					sliderNode.x = GameMath.gate(sliderBG.x - 2, p.x, sliderBG.x + sliderBG.width() - 2);
+93					sliderNode.brightness(1.5f);
+94				}
+95	
+96				@Override
+97				protected void onDrag(Touchscreen.Touch touch) {
+98					if (pressed) {
+99						PointF p = camera().screenToCamera((int) touch.current.x, (int) touch.current.y);
+100						sliderNode.x = GameMath.gate(sliderBG.x - 2, p.x, sliderBG.x + sliderBG.width() - 2);
+101					}
+102				}
+103	
+104				@Override
+105				protected void onTouchUp(Touchscreen.Touch touch) {
+106					if (pressed) {
+107						PointF p = camera().screenToCamera((int) touch.current.x, (int) touch.current.y);
+108						sliderNode.x = GameMath.gate(sliderBG.x - 2, p.x, sliderBG.x + sliderBG.width() - 2);
+109						sliderNode.resetColor();
+110	
+111						//sets the selected value
+112						selectedVal = minVal + Math.round(sliderNode.x / tickDist);
+113						sliderNode.x = (int) (x + tickDist * (selectedVal - minVal));
+114						onChange();
+115						pressed = false;
+116					}
+117				}
+118			};
+119			add(touchArea);
+120	
+121		}
+122	
+123		@Override
+124		protected void layout() {
+125			title.x = x + (width - title.width()) / 2;
+126			title.y = y + 2;
+127			PixelScene.align(title);
+128			sliderBG.y = y + height() - 8;
+129			sliderBG.x = x + 2;
+130			sliderBG.size(width - 5, 1);
+131			tickDist = sliderBG.width() / (maxVal - minVal);
+132			for (int i = 0; i < sliderTicks.length; i++) {
+133				sliderTicks[i].y = sliderBG.y - 5;
+134				sliderTicks[i].x = (int) (x + 2 + (tickDist * i));
+135			}
+136	
+137			minTxt.y = maxTxt.y = sliderBG.y - 6 - minTxt.baseLine();
+138			minTxt.x = x + 1;
+139			maxTxt.x = x + width() - maxTxt.width() - 1;
+140	
+141	
+142			sliderNode.x = (int) (x + tickDist * (selectedVal - minVal));
+143			sliderNode.y = sliderBG.y - 4;
+144	
+145			touchArea.x = x;
+146			touchArea.y = y;
+147			touchArea.width = width();
+148			touchArea.height = height();
+149	
+150			BG.size(width(), height());
+151			BG.x = x;
+152			BG.y = y;
+153	
+154		}
+155	}
+156	

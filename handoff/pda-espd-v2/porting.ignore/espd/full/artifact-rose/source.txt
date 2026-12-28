@@ -1,0 +1,39 @@
+# 简单发芽的干枯玫瑰、解离与冰霜戒指、自然凉鞋、预知护符和不稳定魔法书
+
+这六件都是神器。**装备决定谁在持续起作用，动作菜单不等于执行条件，成长上限也不是最终等级。** 例如满充的诅咒冰霜戒指不列出主动攻击，但快捷栏直接执行默认动作时只复查装备和充能；而解离戒指超过自身成长上限才有机会随攻击追加伤害。@F#RingOfFrost,actions,execute @ui/QuickSlotButton#L80-L85 @I#L138-L140 @C#attack:167-181
+
+## 从生成到重新装备
+
+- 六类都在神器表。按类别生成会先把该类别的全局权重减半；抽神器按当前表权重，无候选或构造等过程抛异常返回空，类别入口改抽普通戒指。构造成功后先将该项置零、记录短类名，再调用随机化（有机会诅咒），后段异常不撤销前面的写入。@G#L297-L306,random:385-408,randomArtifact @A#random
+- 表下标从零起。玫瑰在 12，初始权重零；幽灵任务满足已生成、已接、未处理且同层时设处理完成，写的却是 **10**，即解离戒指，能重新开放已经抽掉的戒指。重建表才按已生成且已处理开放 12；读档恢复任务后重建时还会按已生成名单再次清零。不能按注释把两处写成同一格。@G#INITIAL_ARTIFACT_PROBS,L297-L306,initArtifacts,restoreFromBundle @actors/mobs/npcs/Ghost#L338-L358 @Dungeon#L1106-L1114,L1176-L1176
+- 使用窗口遍历 `actions(hero)`，点按钮传回字符串；快捷栏可不经菜单。父类追加穿脱动作，四个杂物位按确切类阻止重复，满位先返回假，选中旧物并成功卸下才重试；有空位按顺序占位、从包移除、激活、处理诅咒并花穿戴时间交还行动，成功后鉴定。激活创建绑定该件物品的被动并尝试附着，未查附着结果；卸下成功才解除并清空被动和存在的主动。被动的等级、诅咒实时读外层，不是附着时的副本。@windows/WndItem#L54-L60 @A#actions,doEquip,activate,doUnequip,ArtifactBuff,level:211-213,isCursed @items/KindofMisc#doEquip,isEquipped @B#attachTo
+- 装备动作还保存原快捷位，调用穿戴后不看返回值就尝试复位。诅咒阻止卸下；单独卸下扣时并交还行动，换装拆旧只扣时。要求收回但背包放不下时清快捷位、落地，仍算成功，随后腾空原杂物位。@items/EquipableItem#execute,doUnequip:74-95,doUnequip:97-99 @items/KindofMisc#doUnequip
+- 所有六类都允许升级且初始已强化。背包普通升级筛选对强化物品不限 15 级，露珠升级模式却排除神器。升级卷轴先尝试解咒；低于本身上限或已达 50，提示并尝试收回新卷轴，否则按设置升一次或十次，最后才截到 50。每次无参升级解咒、标记诅咒已知、加一级、刷新快捷栏并返回原实例。@R#isUpgradable,L44-L52 @D#isUpgradable,L39-L48 @F#isUpgradable,L31-L40 @S#isUpgradable,L31-L37 @T#isUpgradable,L27-L36 @U#isUpgradable,L35-L46 @windows/WndBag#L398-L400 @items/scrolls/ScrollOfUpgrade#onItemSelected @I#upgrade:314-324,upgrade:326-332
+- 转化井直接抽神器，空就返回空；成功先复制诅咒与鉴定标志。旧等级不超自身上限时先整除换成十分制，再乘新上限除十四舍五入、逐级升级；超限时**直接写新上限**再逐级补差，跳过此前的外观和容量变化，升级也可能清掉刚复制的诅咒。遗骨另有陷阱：从可生成项移除成功后另造同类、设置诅咒并传入受深度限制的等级，却返回旧物；移除失败或构造等异常改给等价金币，临时实例的构造副作用仍在。@actors/blobs/WaterOfTransmutation#changeArtifact @A#transferUpgrade @I#upgrade @Bones#L148-L166
+- 存档先由物品保存基础字段，神器另存图像、经验、整点与小数充能。读档先构造，正等级逐次调用实际子类升级、负等级降级，随后恢复诅咒与强化，再恢复神器字段及各类额外数据。角色虽存状态集合，但绑定外层实例的内部类没有普通无参构造，反射失败返回空；装备栏读回和复活保留装备时另调激活，不可把新旧被动都排进回合。@I#storeInBundle,restoreFromBundle @A#storeInBundle,restoreFromBundle,activate @C#L96-L119 @Bundle#get:85-104,getCollection @actors/hero/Belongings#L81-L99,L199-L215
+
+### 选择物品和交还行动
+
+选种子、卷轴时优先打开对应专袋，窗口按类型过滤，返回物品或取消的空值。各自回调再判断，不重跑菜单条件。移除一份时数量非正返回空；一份按对象查包和子袋，即使找不到也返回本身；多份先减数量，再经存读复制出一份，异常返回空而不退数量。下文喂养和注入都不依赖返回值。@V#L756-L766 @windows/WndBag#L149-L155,L226-L231,L411-L414,L440-L444 @I#detach:204-238,detachAll
+
+下文英雄耗时指传给 `spend` 的值，时间冻结可先接管，否则再按减速或寒冷、速度和急速调整。`spend`、`busy` 和操作动画不能合并成 `spendAndNext`。通常操作动画完成通知英雄，处理当前动作、清空它，再由角色调用 `next`；只有自己是当前行动者时才释放。相反，花瓣拾取自己就调 `spendAndNext`，而解离光束同步回调。@H#spend,spendAndNext,busy @C#spend @sprites/CharSprite#L431-L440 @H#onOperateComplete @C#onOperateComplete @X#next @R#doPickUp @D#fx
+
+## 玫瑰：花瓣、召唤和幽灵消失
+
+初始零级、满百充能，默认召唤。每次构造都会重置**静态**的是否交谈、是否召唤过及是否在场，只有已安排的花瓣数属于实例；每件存读都在父类之后写回这四项，不能把在场标志改成实时数怪。装备后说明按诅咒显示警告或温暖和提示。@R#DriedRose:38-38,L40-L53,DriedRose:63-66,talkedTo,firstSummon,spawned,droppedPetals,AC_SUMMON,TALKEDTO,FIRSTSUMMON,SPAWNED,PETALS,storeInBundle,restoreFromBundle,desc
+
+非首领层创建时在随身物品中找到未诅咒玫瑰且计数小于 11，加入一片并立即计数，而不是等拾取。花瓣可堆叠，非售卖堆中放到末尾，说明直接取花瓣文本。英雄先从堆取物；无玫瑰警告并返回假，英雄重新丢下、恢复准备；已有十级或以上提示无位置但仍计拾取时间、返回真。否则只升一次，刚好达上限另有声音和提示，再放露珠声、花拾取时间交还行动；成功不进包也不报普通获得消息。升级按旧级至少 4、至少 9 换第二、第三张图，以旧级抬高计数下界后才调用父类。@L#create:189-227,addItemToSpawn @actors/hero/Belongings#getItem @R#Petal,L240-L244,info,doPickUp,upgrade @items/Heap#L215-L224 @H#actPickUp:772-796
+
+菜单要求装备、满充、无诅咒；执行依次拒绝已在场、未装备、非满、诅咒。遍历八邻，格子须无人且可通行或可避让，无候选只提示。先按玫瑰等级造幽灵，再随机落位，登记到怪物集合并延迟一单位调度，播光粒子；英雄花一单位时间、忙碌、操作。初次按英雄名问候并设已召唤，否则走登场台词；最后置在场、清整点、刷快捷栏。其他动作才交父类。@R#actions,execute @V#L615-L620 @X#addDelayed @PathFinder#L45-L46
+
+被动每次无诅咒且未满加 `10/75f`，严格超过一才进一并减一，刚满清余量并提示；即使幽灵在场也不阻止。诅咒则不论充能以百分之一机会按目标周围同样条件选格，非空才随机选并播诅咒声；红怨灵还要求可通行且空，只有避让标志时返回空，仍有声音。成功按深度调属性、切追猎、延迟加入。末尾无条件刷新、花一个状态刻并返回真。@R#passiveBuff,roseRecharge,act:197-235 @actors/mobs/RedWraith#spawnAt
+
+### 幽灵如何行动
+
+- 飞行友方非玩家角色，初始游荡无敌人。无参构造按当时英雄等级取双倍的「等级加四」作防御技能，有参再设当前和最大生命为十加四倍玫瑰等级。攻击技能取防御技能整除二再加五，伤害用最大生命减七至八加五倍超出十的生命作双随机取样，减伤是最大生命减十，绝非注释说的玫瑰等级。防御动词和描述各取自身消息。@R#GhostHero:282-282,L284-L294,GhostHero:296-301,GhostHero:303-306,attackSkill,damageRoll,dr,defenseVerb,description @Random#NormalIntRange
+- 每次先抽二十分之一自伤一，自己死亡就返回真；英雄已死则随机说死亡台词、精灵死亡、直接销毁并返回真。否则走怪物行动，更新共享视野后选敌。无敌、敌死或游荡时，从共享视野内敌对且非被动的怪物集合随机取一个，空则空；否则保留旧敌，实际能否看见还检查存活和隐形。游荡或目标格离英雄超过六时，把目标字段和传给父类寻路的格都改成英雄位置。@R#act:347-360,chooseEnemy,getCloser,sayHeroKilled,VOICE_HEROKILLED @M#act:159-186,getCloser @C#act:84-87 @L#distance
+- 附着状态先查免疫集合（毒气、灵能爆震、腐化气体、黏液、混乱和麻痹气体、缠绕），即使通过，幽灵的 `add` 也为空，集合里找不到即附着失败。伤害另用来源类查免疫，扣盾和生命，致死走 `die`，按首领层与否喊战败台词再交父类。销毁先清在场，父类移出行动队列和怪物集合。@R#IMMUNITIES,L448-L456,immunities,add,die,destroy,sayDefeated,VOICE_DEFEATED @B#attachTo @C#L268-L310 @M#L533-L540,L567-L570
+- 再召唤在深度小于 26 时按 `(深度−1)/5` 整除分组，先选敌（此时未主动重算视野），无敌抽环境台词，有敌按是否首领层再选；更深只播声音。复活护符及击败首领的台词方法分别随机取句、按是否第 25 层分组再取句，都播声音；未查到这两方法的调用，不据此新增触发。@R#saySpawned,VOICE_AMBIENT,VOICE_ENEMIES,sayAnkh,VOICE_BLESSEDANKH,sayBossBeaten,VOICE_BOSSBEATEN @Random#element:101-103,element:105-107,element:110-115
+- 英雄相邻交互把布尔结果传回。首次置交谈标志、显示介绍、返回假；以后先移动幽灵精灵及角色，再移动英雄精灵及角色到旧格，英雄花速度倒数时间、忙碌、返回真。@H#actInteract @R#interact,VOICE_INTRODUCE
+
+上下楼的清理分支、坠落、返回信标、城镇信标两处、日志和传送窗口都遍历怪物快照，对幽灵直接销毁，不走战败台词。监狱首领房改位置到固定坐标，洞穴和城市改到竞技场门，并从英雄位置播放移动，不能统一成换层带走。关卡存读则按怪物集合处理，角色恢复生命、位置等，不能重新套召唤的有参构造。@H#actDescend:974-976,actAscend:1042-1044,actAscend:1084-1086,actAscend:1132-1134 @levels/features/Chasm#L94-L96 @items/ReturnBeacon#L66-L68 @items/TownReturnBeacon#L108-L110,L132-L134 @items/teleporter/OtilukesJournal#L316-L318 @windows/WndOtiluke#L564-L566 @levels/PrisonBossLevel#L113-L115 @levels/CavesBossLevel#L260-L262 @levels/CityBossLevel#L199-L201 @L#L437-L443,L471-L471 @C#L96-L119 @M#storeInBundle,restoreFromBundle

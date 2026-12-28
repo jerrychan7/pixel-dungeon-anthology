@@ -1,0 +1,34 @@
+
+Callers of "onZapComplete" — 8 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::AdultDragonViolet::onZapComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:111 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Otiluke::onZapComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:166 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SpectralRat::onZapComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:110 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Warlock::onZapComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:111 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::BlueDragon::onZapComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:149 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::RedDragon::onZapComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:153 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::ShadowDragon::onZapComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:146 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::VioletDragon::onZapComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:152 (0):
+
+  (no callers)

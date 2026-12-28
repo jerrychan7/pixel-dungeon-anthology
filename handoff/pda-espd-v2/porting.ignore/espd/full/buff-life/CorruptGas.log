@@ -1,0 +1,76 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java** — 74 lines, 6 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java, app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, +2 more
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Bleeding;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Cripple;
+11	import com.github.epd.sprout.actors.buffs.Vertigo;
+12	import com.github.epd.sprout.actors.hero.Hero;
+13	import com.github.epd.sprout.effects.BlobEmitter;
+14	import com.github.epd.sprout.effects.Speck;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.watabou.utils.Random;
+18	
+19	public class CorruptGas extends Blob implements Hero.Doom {
+20	
+21		@Override
+22		protected void evolve() {
+23			super.evolve();
+24	
+25			int levelDamage = 5 + Dungeon.depth * 5;
+26			int bleedDamage = 5 + Dungeon.depth * 2;
+27	
+28			Char ch;
+29			int cell;
+30	
+31			for (int i = area.left; i < area.right; i++) {
+32				for (int j = area.top; j < area.bottom; j++) {
+33					cell = i + j * Dungeon.level.getWidth();
+34					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+35	
+36						if (!ch.immunities().contains(ConfusionGas.class) && Random.Int(3) == 0) {
+37							Buff.prolong(ch, Vertigo.class, 1);
+38						}
+39	
+40						if (!ch.immunities().contains(this.getClass())) {
+41							Buff.affect(ch, Bleeding.class).set(bleedDamage);
+42							Buff.prolong(ch, Cripple.class, Cripple.DURATION);
+43	
+44							int damage = (ch.HT + levelDamage) / 40;
+45							if (Random.Int(40) < (ch.HT + levelDamage) % 40) {
+46								damage++;
+47							}
+48	
+49							ch.damage(damage, this);
+50						}
+51					}
+52				}
+53			}
+54		}
+55	
+56		@Override
+57		public void use(BlobEmitter emitter) {
+58			super.use(emitter);
+59	
+60			emitter.pour(Speck.factory(Speck.CORRUPT), 0.4f);
+61		}
+62	
+63		@Override
+64		public String tileDesc() {
+65			return Messages.get(this, "desc");
+66		}
+67	
+68		@Override
+69		public void onDeath() {
+70			Dungeon.fail(ResultDescriptions.GAS);
+71			GLog.n(Messages.get(this, "die"));
+72		}
+73	}
+74	

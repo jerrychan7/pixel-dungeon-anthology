@@ -1,0 +1,51 @@
+**app/src/main/java/com/watabou/noosa/particles/PixelParticle.java** — 49 lines, 10 symbols · used by 33 files: app/src/main/java/com/github/epd/sprout/effects/Degradation.java, app/src/main/java/com/github/epd/sprout/effects/Identification.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java, +25 more
+
+1	
+2	package com.watabou.noosa.particles;
+3	
+4	import com.watabou.noosa.Game;
+5	import com.watabou.noosa.PseudoPixel;
+6	
+7	public class PixelParticle extends PseudoPixel {
+8	
+9		protected float size;
+10	
+11		protected float lifespan;
+12		protected float left;
+13	
+14		public PixelParticle() {
+15			super();
+16	
+17			origin.set(+0.5f);
+18		}
+19	
+20		public void reset(float x, float y, int color, float size, float lifespan) {
+21			revive();
+22	
+23			this.x = x;
+24			this.y = y;
+25	
+26			color(color);
+27			size(this.size = size);
+28	
+29			this.left = this.lifespan = lifespan;
+30		}
+31	
+32		@Override
+33		public void update() {
+34			super.update();
+35	
+36			if ((left -= Game.elapsed) <= 0) {
+37				kill();
+38			}
+39		}
+40	
+41		public static class Shrinking extends PixelParticle {
+42			@Override
+43			public void update() {
+44				super.update();
+45				size(size * left / lifespan);
+46			}
+47		}
+48	}
+49	

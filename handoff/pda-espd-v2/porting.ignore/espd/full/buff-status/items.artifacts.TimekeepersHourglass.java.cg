@@ -1,0 +1,378 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java** — 376 lines, 44 symbols · used by 22 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, +14 more
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Hunger;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.actors.mobs.Mob;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.scenes.GameScene;
+12	import com.github.epd.sprout.sprites.CharSprite;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	import com.github.epd.sprout.utils.GLog;
+15	import com.github.epd.sprout.windows.WndOptions;
+16	import com.watabou.noosa.Group;
+17	import com.watabou.noosa.audio.Sample;
+18	import com.watabou.utils.Bundle;
+19	import com.watabou.utils.Random;
+20	
+21	import java.util.ArrayList;
+22	
+23	public class TimekeepersHourglass extends Artifact {
+24	
+25		public static final String AC_ACTIVATE = Messages.get(TimekeepersHourglass.class, "ac_activate");
+26		private static final String TXT_HGLASS = Messages.get(TimekeepersHourglass.class, "name");
+27		private static final String TXT_STASIS = Messages.get(TimekeepersHourglass.class, "stasis");
+28		private static final String TXT_FREEZE = Messages.get(TimekeepersHourglass.class, "freeze");
+29		private static final String TXT_DESC = Messages.get(TimekeepersHourglass.class, "prompt");
+30	
+31		{
+32			name = Messages.get(this, "name");
+33			image = ItemSpriteSheet.ARTIFACT_HOURGLASS;
+34	
+35			level = 0;
+36			levelCap = 5;
+37			reinforced = true;
+38	
+39			charge = 10 + level * 3;
+40			partialCharge = 0;
+41			chargeCap = 10 + level * 3;
+42	
+43			defaultAction = AC_ACTIVATE;
+44		}
+45	
+46		// keeps track of generated sandbags.
+47		public int sandBags = 0;
+48	
+49		@Override
+50		public ArrayList<String> actions(Hero hero) {
+51			ArrayList<String> actions = super.actions(hero);
+52			if (isEquipped(hero) && charge > 0 && !cursed)
+53				actions.add(AC_ACTIVATE);
+54			return actions;
+55		}
+56	
+57		@Override
+58		public void execute(Hero hero, String action) {
+59			if (action.equals(AC_ACTIVATE)) {
+60	
+61				if (!isEquipped(hero))
+62					GLog.i(Messages.get(TimekeepersHourglass.class, "equip"));
+63				else if (activeBuff != null)
+64					GLog.i(Messages.get(TimekeepersHourglass.class, "in_use"));
+65				else if (charge <= 1)
+66					GLog.i(Messages.get(TimekeepersHourglass.class, "no_charge"));
+67				else if (cursed)
+68					GLog.i(Messages.get(TimekeepersHourglass.class, "cursed"));
+69				else
+70					GameScene.show(new WndOptions(TXT_HGLASS, TXT_DESC, TXT_STASIS,
+71							TXT_FREEZE) {
+72						@Override
+73						protected void onSelect(int index) {
+74							if (index == 0) {
+75								GLog.i(Messages.get(TimekeepersHourglass.class, "onstasis"));
+76								GameScene.flash(0xFFFFFF);
+77								Sample.INSTANCE.play(Assets.SND_TELEPORT);
+78	
+79								activeBuff = new timeStasis();
+80								activeBuff.attachTo(Dungeon.hero);
+81							} else if (index == 1) {
+82								GLog.i(Messages.get(TimekeepersHourglass.class, "onfreeze"));
+83								GameScene.flash(0xFFFFFF);
+84								Sample.INSTANCE.play(Assets.SND_TELEPORT);
+85	
+86								activeBuff = new timeFreeze();
+87								activeBuff.attachTo(Dungeon.hero);
+88							}
+89						}
+90					});
+91			} else
+92				super.execute(hero, action);
+93		}
+94	
+95		@Override
+96		public boolean isUpgradable() {
+97			return true;
+98		}
+99	
+100		@Override
+101		public void activate(Char ch) {
+102			super.activate(ch);
+103			if (activeBuff != null)
+104				activeBuff.attachTo(ch);
+105		}
+106	
+107		@Override
+108		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+109			if (super.doUnequip(hero, collect, single)) {
+110				if (activeBuff != null) {
+111					activeBuff.detach();
+112					activeBuff = null;
+113				}
+114				return true;
+115			} else
+116				return false;
+117		}
+118	
+119		@Override
+120		protected ArtifactBuff passiveBuff() {
+121			return new hourglassRecharge();
+122		}
+123	
+124		@Override
+125		public Item upgrade() {
+126			chargeCap += 2;
+127	
+128			// for artifact transmutation.
+129			while (level + 1 > sandBags)
+130				sandBags++;
+131	
+132			return super.upgrade();
+133		}
+134	
+135		@Override
+136		public String desc() {
+137			String desc = Messages.get(TimekeepersHourglass.class, "desc");
+138	
+139	
+140			if (isEquipped(Dungeon.hero)) {
+141				if (!cursed) {
+142					desc += "\n\n" + Messages.get(TimekeepersHourglass.class, "desc1");
+143	
+144					if (level < levelCap)
+145						desc += "\n\n" + Messages.get(TimekeepersHourglass.class, "desc2");
+146				} else
+147					desc += "\n\n" + Messages.get(TimekeepersHourglass.class, "desc_cursed");
+148	
+149			}
+150			return desc;
+151		}
+152	
+153		private static final String SANDBAGS = "sandbags";
+154		private static final String BUFF = "buff";
+155	
+156		@Override
+157		public void storeInBundle(Bundle bundle) {
+158			super.storeInBundle(bundle);
+159			bundle.put(SANDBAGS, sandBags);
+160	
+161			if (activeBuff != null)
+162				bundle.put(BUFF, activeBuff);
+163		}
+164	
+165		@Override
+166		public void restoreFromBundle(Bundle bundle) {
+167			super.restoreFromBundle(bundle);
+168			sandBags = bundle.getInt(SANDBAGS);
+169	
+170			// these buffs belong to hourglass, need to handle unbundling within the
+171			// hourglass class.
+172			if (bundle.contains(BUFF)) {
+173				Bundle buffBundle = bundle.getBundle(BUFF);
+174	
+175				if (buffBundle.contains(timeFreeze.PARTIALTIME))
+176					activeBuff = new timeFreeze();
+177				else
+178					activeBuff = new timeStasis();
+179	
+180				activeBuff.restoreFromBundle(buffBundle);
+181			}
+182		}
+183	
+184		public class hourglassRecharge extends ArtifactBuff {
+185			@Override
+186			public boolean act() {
+187				if (charge < chargeCap && !cursed) {
+188					partialCharge += 1 / (level > 18 ? 2f : (float)(20 - level));
+189	
+190					if (partialCharge >= 1) {
+191						partialCharge--;
+192						charge++;
+193	
+194						if (charge == chargeCap) {
+195							partialCharge = 0;
+196						}
+197					}
+198				} else if (cursed && Random.Int(10) == 0)
+199					((Hero) target).spend(TICK);
+200	
+201				updateQuickslot();
+202	
+203				spend(TICK);
+204	
+205				return true;
+206			}
+207		}
+208	
+209		public class timeStasis extends ArtifactBuff {
+210	
+211			@Override
+212			public boolean attachTo(Char target) {
+213	
+214				if (super.attachTo(target)) {
+215					spend(charge - 1);
+216					((Hero) target).spendAndNext(charge);
+217	
+218					//shouldn't punish the player for going into stasis frequently
+219					Hunger hunger = target.buff(Hunger.class);
+220					if (hunger != null && !hunger.isStarving())
+221						hunger.satisfy(charge);
+222	
+223					charge = 0;
+224	
+225					target.invisible++;
+226	
+227					updateQuickslot();
+228	
+229					Dungeon.observe();
+230	
+231					return true;
+232				} else {
+233					return false;
+234				}
+235			}
+236	
+237			@Override
+238			public boolean act() {
+239				detach();
+240				return true;
+241			}
+242	
+243			@Override
+244			public void detach() {
+245				if (target.invisible > 0)
+246					target.invisible--;
+247				super.detach();
+248				activeBuff = null;
+249				Dungeon.observe();
+250			}
+251		}
+252	
+253		public class timeFreeze extends ArtifactBuff {
+254	
+255			float partialTime = 0f;
+256	
+257			ArrayList<Integer> presses = new ArrayList<Integer>();
+258	
+259			public boolean processTime(float time) {
+260				partialTime += time;
+261	
+262				while (partialTime >= 1f) {
+263					partialTime--;
+264					charge--;
+265				}
+266	
+267				updateQuickslot();
+268	
+269				if (charge <= 0) {
+270					detach();
+271					return false;
+272				} else
+273					return true;
+274	
+275			}
+276	
+277			public void setDelayedPress(int cell) {
+278				if (!presses.contains(cell))
+279					presses.add(cell);
+280			}
+281	
+282			public void triggerPresses() {
+283				for (int cell : presses)
+284					Dungeon.level.press(cell, null);
+285	
+286				presses = new ArrayList<Integer>();
+287			}
+288	
+289			@Override
+290			public boolean attachTo(Char target) {
+291				if (Dungeon.level != null)
+292					for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+293						mob.sprite.add(CharSprite.State.PARALYSED);
+294				Group.freezeEmitters = true;
+295				return super.attachTo(target);
+296			}
+297	
+298			@Override
+299			public void detach() {
+300				triggerPresses();
+301				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+302					mob.sprite.remove(CharSprite.State.PARALYSED);
+303				Group.freezeEmitters = false;
+304	
+305				charge = 0;
+306				updateQuickslot();
+307				super.detach();
+308				activeBuff = null;
+309			}
+310	
+311			private static final String PRESSES = "presses";
+312			private static final String PARTIALTIME = "partialtime";
+313	
+314			@Override
+315			public void storeInBundle(Bundle bundle) {
+316				super.storeInBundle(bundle);
+317	
+318				int[] values = new int[presses.size()];
+319				for (int i = 0; i < values.length; i++)
+320					values[i] = presses.get(i);
+321				bundle.put(PRESSES, values);
+322	
+323				bundle.put(PARTIALTIME, partialTime);
+324			}
+325	
+326			@Override
+327			public void restoreFromBundle(Bundle bundle) {
+328				super.restoreFromBundle(bundle);
+329	
+330				int[] values = bundle.getIntArray(PRESSES);
+331				for (int value : values)
+332					presses.add(value);
+333	
+334				partialTime = bundle.getFloat(PARTIALTIME);
+335			}
+336		}
+337	
+338		public static class sandBag extends Item {
+339	
+340			{
+341				name = Messages.get(this, "name");
+342				image = ItemSpriteSheet.SANDBAG;
+343			}
+344	
+345			@Override
+346			public boolean doPickUp(Hero hero) {
+347				TimekeepersHourglass hourglass = hero.belongings
+348						.getItem(TimekeepersHourglass.class);
+349				if (hourglass != null && !hourglass.cursed) {
+350					hourglass.upgrade();
+351					Sample.INSTANCE.play(Assets.SND_DEWDROP);
+352					if (hourglass.level == hourglass.levelCap)
+353						GLog.p(Messages.get(this, "maxlevel"));
+354					else
+355						GLog.i(Messages.get(this, "levelup"));
+356					hero.spendAndNext(TIME_TO_PICK_UP);
+357					return true;
+358				} else {
+359					GLog.w(Messages.get(this, "no_hourglass"));
+360					return false;
+361				}
+362			}
+363	
+364			@Override
+365			public String desc() {
+366				return Messages.get(this, "desc");
+367			}
+368	
+369			@Override
+370			public int price() {
+371				return 20;
+372			}
+373		}
+374	
+375	}
+376	

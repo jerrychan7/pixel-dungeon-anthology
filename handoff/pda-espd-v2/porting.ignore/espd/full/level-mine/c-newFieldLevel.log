@@ -1,0 +1,7 @@
+
+Callers of "newFieldLevel" (1):
+
+method com.github.epd.sprout::Dungeon::newFieldLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:247
+method      portal
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:473
+

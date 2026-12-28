@@ -1,0 +1,25 @@
+
+Callers of "ShadowDragon" (7):
+
+class com.github.epd.sprout.actors.mobs.pets::ShadowDragon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:21
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:15
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:8
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java:7
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:31
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:129
+
+method      act [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:626
+
+method      petCall [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:172
+

@@ -1,0 +1,8 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/scene-change/work.md sha256=3d79fb4b079465e3c80b5a095e1644b778839ee667eacf1ce3d45a33c938c23c
+porting.ignore/espd/full/scene-change/targets.txt sha256=f124d06f47eff99b30648152a6aa9f048a04da239d826f620e3683510853aed5
+docs/research/espd/work.md:37:448  行段不在符号 loadGame 内部：loadGame:1045-1051  ← - [开始页读档](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/StartScene.java#L115-L121)和护符画面的[留下](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java#create:58-62)或[返回](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java#onBackPressed)请求 `CONTINUE`。[restore](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#restore)校时后按 `StartScene.curClass` 调[职业重载，完整加载](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#loadGame:1045-1051)，不是仅传文件名的重载。检查的是[恢复英雄和深度](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#loadGame:1129-1133)、[恢复统计](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#loadGame:1174-1179)后的值：深度 `-1` 改取最深层并传格号 `-1`，否则用已恢复的英雄位置。两次读取都用所选职业；[读层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#loadLevel)先清空当前层和行动集合，层对象为空抛读写异常，不恢复旧地图。
+
+检查了 1 份文档、0 份源码，共 124 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java show=81 coverage=81 一致=true 已指到=81 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=1

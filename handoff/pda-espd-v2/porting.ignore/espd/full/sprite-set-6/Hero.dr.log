@@ -1,0 +1,20 @@
+**dr** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:352
+**Signature:** `int ()`
+
+```java
+352		@Override
+353		public int dr() {
+354			int dr = belongings.armor != null ? Math.max(belongings.armor.DR, 0)
+355					: 0;
+356			Barkskin barkskin = buff(Barkskin.class);
+357			if (barkskin != null) {
+358				dr += barkskin.level();
+359			}
+360			return dr;
+361		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), level (app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java:44)
+**Called by ←** execute (app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:55, 77), prick (app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:84), dr (app/src/main/java/com/github/epd/sprout/actors/Char.java:228) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:352]

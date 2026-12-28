@@ -1,0 +1,476 @@
+{
+  "symbol": "buildDistanceMap",
+  "targets": [
+    {
+      "name": "buildDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 155,
+      "id": "method:57c28cc4d3b8b6122b9f2045ccfaac6c",
+      "qualifiedName": "com.watabou.utils::PathFinder::buildDistanceMap",
+      "language": "java"
+    },
+    {
+      "name": "buildDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 199,
+      "id": "method:23342f333149d32e656efe5964980d72",
+      "qualifiedName": "com.watabou.utils::PathFinder::buildDistanceMap",
+      "language": "java"
+    },
+    {
+      "name": "buildDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 235,
+      "id": "method:fa983eb4b54d6ef030ccb695ab43955d",
+      "qualifiedName": "com.watabou.utils::PathFinder::buildDistanceMap",
+      "language": "java"
+    },
+    {
+      "name": "buildDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 331,
+      "id": "method:17896797764cc916cfbf1db435a9e1a1",
+      "qualifiedName": "com.watabou.utils::PathFinder::buildDistanceMap",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PathFinder.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "buildDistanceMap",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+        "startLine": 155,
+        "id": "method:57c28cc4d3b8b6122b9f2045ccfaac6c",
+        "qualifiedName": "com.watabou.utils::PathFinder::buildDistanceMap",
+        "language": "java"
+      },
+      "roots": [
+        "method:57c28cc4d3b8b6122b9f2045ccfaac6c",
+        "method:23342f333149d32e656efe5964980d72",
+        "method:fa983eb4b54d6ef030ccb695ab43955d",
+        "method:17896797764cc916cfbf1db435a9e1a1"
+      ],
+      "callers": [
+        {
+          "id": "method:11ec801ec61fdfd43803ddfcf9c298a6",
+          "name": "find",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            72
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3caf71c04ee08363d9ac77ae96b064bf",
+          "name": "getStep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+          "startLine": 102,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            104
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:130241bcd2e1bd65a5f5954a9544ee27",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+          "startLine": 36,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8f0ee3546a4cdb0880ea3a6fd1147260",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a741b2315baf5df2f39ed580a7aa2921",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java",
+          "startLine": 37,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ba67f1a500df7b348cca460879f5738a",
+          "name": "summon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+          "startLine": 174,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            188
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:df4c792219dc2d338ce81a87a34d18b0",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Icecap.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e073d0fabdf13f0065429e43f10cc394",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5a38ede60a1849d14ca92318a166d4ca",
+          "name": "getStepBack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+          "startLine": 125,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            131
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:04913716b86b413b24f151bc6883f858",
+          "name": "setupPatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:11ec801ec61fdfd43803ddfcf9c298a6",
+          "target": "method:57c28cc4d3b8b6122b9f2045ccfaac6c",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "buildDistanceMap"
+          },
+          "line": 72,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:3caf71c04ee08363d9ac77ae96b064bf",
+          "target": "method:57c28cc4d3b8b6122b9f2045ccfaac6c",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "buildDistanceMap"
+          },
+          "line": 104,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:130241bcd2e1bd65a5f5954a9544ee27",
+          "target": "method:23342f333149d32e656efe5964980d72",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.buildDistanceMap"
+          },
+          "line": 44,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8f0ee3546a4cdb0880ea3a6fd1147260",
+          "target": "method:23342f333149d32e656efe5964980d72",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.buildDistanceMap"
+          },
+          "line": 48,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a741b2315baf5df2f39ed580a7aa2921",
+          "target": "method:23342f333149d32e656efe5964980d72",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.buildDistanceMap"
+          },
+          "line": 40,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ba67f1a500df7b348cca460879f5738a",
+          "target": "method:23342f333149d32e656efe5964980d72",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.buildDistanceMap"
+          },
+          "line": 188,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:df4c792219dc2d338ce81a87a34d18b0",
+          "target": "method:23342f333149d32e656efe5964980d72",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.buildDistanceMap"
+          },
+          "line": 28,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e073d0fabdf13f0065429e43f10cc394",
+          "target": "method:23342f333149d32e656efe5964980d72",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.buildDistanceMap"
+          },
+          "line": 27,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5a38ede60a1849d14ca92318a166d4ca",
+          "target": "method:fa983eb4b54d6ef030ccb695ab43955d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "buildDistanceMap"
+          },
+          "line": 131,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:04913716b86b413b24f151bc6883f858",
+          "target": "method:17896797764cc916cfbf1db435a9e1a1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.buildDistanceMap"
+          },
+          "line": 42,
+          "column": 4,
+          "provenance": null
+        }
+      ],
+      "total": 10,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "find",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        72
+      ],
+      "recursive": false
+    },
+    {
+      "name": "getStep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 102,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        104
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+      "startLine": 36,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java",
+      "startLine": 37,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "summon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+      "startLine": 174,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        188
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Icecap.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "getStepBack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 125,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        131
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setupPatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 10,
+  "limit": 5000,
+  "truncated": false
+}

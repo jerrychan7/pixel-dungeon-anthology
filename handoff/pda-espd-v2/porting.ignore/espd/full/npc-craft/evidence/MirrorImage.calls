@@ -1,0 +1,25 @@
+
+Callers of "MirrorImage" (7):
+
+class com.github.epd.sprout.actors.mobs.npcs::MirrorImage (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:22
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:8
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java:6
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:7
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:7
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:45
+
+method      doRead [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:62
+
+field       mirrorimage [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:27
+

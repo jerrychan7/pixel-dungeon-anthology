@@ -1,0 +1,223 @@
+/actors/blobs/WaterOfTransmutation.java
+149					n.upgrade(level);
+151					n.degrade(-level);
+176				n.upgrade(10);
+177				Dungeon.level.drop(new ScrollOfUpgrade().quantity(r.level - 10), pos);
+181					n.upgrade(level);
+183					n.degrade(-level);
+203					n.transferUpgrade((a.level * 10) / a.levelCap);
+206					n.upgrade(a.level - a.levelCap);
+222			n.upgrade(w.level);
+/actors/blobs/WellWater.java
+71						oldItem.quantity(oldItem.quantity() - 1);
+/actors/buffs/Burning.java
+56				Buff.detach(target, Chill.class);
+73						if (!steak.collect(hero.belongings.backpack)) {
+/actors/buffs/Chill.java
+26				Burning.detach(target, Burning.class);
+43						if (!carpaccio.collect(hero.belongings.backpack)) {
+/actors/buffs/Frost.java
+27				Buff.detach(target, Burning.class);
+28				Buff.detach(target, Chill.class);
+44						if (!carpaccio.collect(hero.belongings.backpack)) {
+/actors/buffs/PinCushion.java
+18					item.quantity(item.quantity() + projectile.quantity());
+/actors/hero/Hero.java
+391				Buff.detach(this, Strength.class);
+/actors/hero/HeroClass.java
+97				new TomeOfMastery().collect();
+105			new Food().identify().collect();
+106			new SeedPouch().identify().collect();
+107			new ScrollHolder().identify().collect();
+108			new PotionBandolier().identify().collect();
+109			new DewVial().identify().collect();
+110			new WandHolster().identify().collect();
+111			new AnkhChain().identify().collect();
+112			new OtilukesJournal().identify().collect();
+151			darts.identify().collect();
+156			keyring.collect();
+182			wand.identify().collect();
+185			keyring.collect();
+217			darts.identify().collect();
+220			keyring.collect();
+227			bomb.collect();
+250			boomerang.identify().collect();
+253			keyring.collect();
+263				//TomeOfMastery tome = new TomeOfMastery(); tome.collect();
+271					scroll.identify().collect();
+273					scroll2.identify().collect();
+276					scroll3.identify().collect();
+278					scroll4.identify().collect();
+280					scroll5.identify().collect();
+/actors/mobs/GoldThief.java
+126				if (thievery != null) thievery.collect(item.quantity);
+/actors/mobs/npcs/Blacksmith.java
+102							gold.detach(Dungeon.hero.belongings.backpack, 30);
+157		public static void upgrade(Item item1, Item item2) {
+166			ScrollOfUpgrade.upgrade(Dungeon.hero);
+/actors/mobs/npcs/Blacksmith2.java
+112		public static void upgrade(Item item1, Item item2) {
+122				gold.detach(Dungeon.hero.belongings.backpack, (Dungeon.questTweaks ? 1 : 50));
+/actors/mobs/npcs/Imp.java
+205					reward.upgrade(2);
+207						reward.upgrade(30);
+/Bones.java
+107							item.quantity(Random.NormalIntRange(1, item.quantity()));
+177								item.degrade(item.level - lvl);
+/items/armor/Armor.java
+145			return upgrade(false);
+148		public Item upgrade(boolean inscribe) {
+250					upgrade(n);
+252					degrade(n);
+/items/artifacts/Artifact.java
+115		public void transferUpgrade(int transferLvl) {
+116			upgrade(Math.round((float) (transferLvl * levelCap) / 10));
+/items/artifacts/RingOfDisintegration.java
+188				Buff.detach(Dungeon.hero, Strength.class);
+280					int scrollWorth = item.consumedValue;
+/items/artifacts/RingOfFrost.java
+179					int scrollWorth = item.consumedValue;
+/items/bags/Bag.java
+48			if (super.collect(container)) {
+55						item.collect(this);
+100					((Item) item).collect(this);
+/items/bombs/Bomb.java
+377				bomb.quantity(2);
+/items/bombs/ClusterBomb.java
+272				cbomb.quantity(2);
+/items/consumables/ArmorKit.java
+68		private void upgrade(Armor armor) {
+79			ClassArmor classArmor = ClassArmor.upgrade(curUser, armor);
+88				classArmor.collect(curUser.belongings.backpack);
+105					ArmorKit.this.upgrade((Armor) item);
+/items/consumables/Honeypot.java
+52				shatter(hero, hero.pos).collect();
+/items/consumables/SteelHoneypot.java
+55				shatter(hero, hero.pos).collect();
+/items/consumables/UpgradeBlobRed.java
+70		private void upgrade(Item item) {
+77					new UpgradeBlobRed().collect();
+85				item.upgrade(upgrades);
+87				item.upgrade(Math.min(upgrades, 15 - item.level));
+112					UpgradeBlobRed.this.upgrade(item);
+/items/consumables/UpgradeBlobViolet.java
+69		private void upgrade(Item item) {
+76					new UpgradeBlobViolet().collect();
+84				item.upgrade(upgrades);
+86				item.upgrade(Math.min(upgrades, 15 - item.level));
+111					UpgradeBlobViolet.this.upgrade(item);
+/items/consumables/UpgradeBlobYellow.java
+69		private void upgrade(Item item) {
+76					new UpgradeBlobYellow().collect();
+84				item.upgrade(upgrades);
+86				item.upgrade(Math.min(upgrades, 15 - item.level));
+110					UpgradeBlobYellow.this.upgrade(item);
+/items/DewVial.java
+350						item.upgrade(-item.level);
+369								bagItem.upgrade(-bagItem.level);
+396					upgrade(item);
+403		private void upgrade(Item item) {
+/items/food/Blandfruit.java
+129								Buff.detach(hero, Poison.class);
+130								Buff.detach(hero, Cripple.class);
+131								Buff.detach(hero, Weakness.class);
+132								Buff.detach(hero, Bleeding.class);
+/items/food/FrozenCarpaccio.java
+51						Buff.detach(hero, Poison.class);
+52						Buff.detach(hero, Cripple.class);
+53						Buff.detach(hero, Weakness.class);
+54						Buff.detach(hero, Bleeding.class);
+55						Buff.detach(hero, Drowsy.class);
+56						Buff.detach(hero, Slow.class);
+57						Buff.detach(hero, Vertigo.class);
+/items/Heap.java
+397						item.upgrade(-item.level);
+481						item.quantity(item.quantity() - 1);
+489						item.quantity(item.quantity() - 1);
+/items/Item.java
+61		public int consumedValue = 0;
+230					detached.quantity(1);
+240		public final Item detach(Bag container, Integer quant) {
+266					detached.quantity(quant);
+326		final public Item upgrade(int n) {
+341		final public Item degrade(int n) {
+432		public Item quantity(int value) {
+495				upgrade(level);
+497				degrade(-level);
+/items/keys/IronKey.java
+32			boolean result = super.collect(bag);
+/items/misc/Towel.java
+82				Buff.detach(hero, Bleeding.class);
+83				Buff.detach(hero, Ooze.class);
+99				Buff.detach(pet, Bleeding.class);
+100				Buff.detach(pet, Ooze.class);
+/items/potions/Potion.java
+290				Buff.detach(ch, Burning.class);
+291				Buff.detach(ch, Ooze.class);
+/items/scrolls/InventoryScroll.java
+76					curItem.collect(curUser.belongings.backpack);
+/items/scrolls/ScrollOfMultiUpgrade.java
+17			consumedValue = 10;
+29				upgrade(curUser);
+33		public static void upgrade(Hero hero) {
+/items/scrolls/ScrollOfRemoveCurse.java
+25			consumedValue = 15;
+43			Buff.detach(curUser, Weakness.class);
+69						item.upgrade((-item.level) * 2);
+80								bagItem.upgrade((-bagItem.level) * 2);
+/items/scrolls/ScrollOfUpgrade.java
+21			consumedValue = 15;
+34					new ScrollOfUpgrade().collect();
+40				item.upgrade(10);
+45			upgrade(curUser);
+52		public static void upgrade(Hero hero) {
+/items/wands/Wand.java
+116			if (super.collect(container)) {
+294			upgrade(n);
+/items/wands/WandOfMagicMissile.java
+66					Buff.detach(Dungeon.hero, Strength.class);
+122					ScrollOfUpgrade.upgrade(curUser);
+139							ScrollOfUpgrade.upgrade(curUser);
+145								ScrollOfUpgrade.upgrade(curUser);
+/items/wands/WandOfTransfusion.java
+107						item.upgrade(-lvldiffFromBase);
+/items/weapon/melee/MeleeWeapon.java
+39			return upgrade(false);
+43		public Item upgrade(boolean enchant) {
+48			return super.upgrade(enchant);
+52			return upgrade(enchantment != null);
+/items/weapon/melee/relic/RelicMeleeWeapon.java
+149			return upgrade(false);
+153		public Item upgrade(boolean enchant) {
+161			return super.upgrade(false);
+166			return upgrade(enchantment != null);
+/items/weapon/melee/ShortSword.java
+94							ScrollOfUpgrade.upgrade(curUser);
+100								ScrollOfUpgrade.upgrade(curUser);
+/items/weapon/missiles/Boomerang.java
+36			return upgrade(false);
+40		public Item upgrade(boolean enchant) {
+43			super.upgrade(enchant);
+/items/weapon/missiles/JupitersWraith.java
+127			return upgrade(false);
+131		public Item upgrade(boolean enchant) {
+138			super.upgrade(false);
+/items/weapon/missiles/MissileWeapon.java
+98					detach(null);
+/items/weapon/Weapon.java
+183		public Item upgrade(boolean enchant) {
+218					upgrade(n);
+220					degrade(n);
+/levels/rooms/special/VaultRoom.java
+73					item.upgrade(-item.level);
+/levels/TownLevel.java
+174					prize = new DarkGold().quantity(50);
+177					prize = new DarkGold().quantity(50);
+180					prize = new Sungrass.Seed().quantity(5);
+/windows/WndHero.java
+298						jn.collect();
+300						sk1.collect();
+302						sk2.collect();
+/windows/WndTinkerer2.java
+61						selectUpgrade(tinkerer);
+117		private void selectUpgrade(Tinkerer2 tinkerer) {

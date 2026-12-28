@@ -1,0 +1,29 @@
+**app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java** — 27 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java, app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java, app/src/main/java/com/watabou/noosa/tweeners/Tweener.java
+
+1	
+2	package com.watabou.noosa.tweeners;
+3	
+4	import com.watabou.noosa.Visual;
+5	import com.watabou.utils.PointF;
+6	
+7	public class PosTweener extends Tweener {
+8	
+9		public Visual visual;
+10	
+11		public PointF start;
+12		public PointF end;
+13	
+14		public PosTweener(Visual visual, PointF pos, float time) {
+15			super(visual, time);
+16	
+17			this.visual = visual;
+18			start = visual.point();
+19			end = pos;
+20		}
+21	
+22		@Override
+23		protected void updateValues(float progress) {
+24			visual.point(PointF.inter(start, end, progress));
+25		}
+26	}
+27	

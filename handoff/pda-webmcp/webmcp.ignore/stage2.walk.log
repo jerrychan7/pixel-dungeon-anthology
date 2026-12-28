@@ -1,0 +1,24 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial zh-CN
+read only
+read ready field near 8 choices undefined chars 352
+goal health done 0
+write [
+  'answer_dialog',
+  'choose_item',
+  'choose_target',
+  'observe',
+  'open_bag',
+  'pick_item',
+  'tap_neighbor',
+  'use_item',
+  'wait_once'
+]
+old after regrant NotFoundError
+read ready field near 8 choices undefined chars 352
+read ready field near 8 choices undefined chars 352
+tap_neighbor settled
+read ready field near 8 choices undefined chars 349
+goal wait-twice done 2
+error __ENTRY_FAILURE_TEXT__ is not defined
+downgrade/stop/reload OK

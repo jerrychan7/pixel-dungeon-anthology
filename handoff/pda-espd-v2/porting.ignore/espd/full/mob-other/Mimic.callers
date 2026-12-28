@@ -1,0 +1,13 @@
+
+Callers of "Mimic" (3):
+
+class com.github.epd.sprout.actors.mobs::Mimic (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:29
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:10
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:9
+
+method      spawnAt [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:109, 136
+

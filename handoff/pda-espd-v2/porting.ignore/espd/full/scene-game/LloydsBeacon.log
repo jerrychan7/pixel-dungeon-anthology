@@ -1,0 +1,314 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java** — 312 lines, 33 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.items.artifacts;
+3	//If it weren't super obvious, this is going to become an artifact soon.
+4	
+5	import com.github.epd.sprout.Assets;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Invisibility;
+11	import com.github.epd.sprout.actors.hero.Hero;
+12	import com.github.epd.sprout.actors.mobs.Mob;
+13	import com.github.epd.sprout.effects.MagicMissile;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+16	import com.github.epd.sprout.items.wands.WandOfBlink;
+17	import com.github.epd.sprout.mechanics.Ballistica;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.scenes.CellSelector;
+20	import com.github.epd.sprout.scenes.GameScene;
+21	import com.github.epd.sprout.scenes.InterlevelScene;
+22	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+23	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+24	import com.github.epd.sprout.ui.QuickSlotButton;
+25	import com.github.epd.sprout.utils.GLog;
+26	import com.github.epd.sprout.utils.Utils;
+27	import com.github.epd.sprout.windows.WndOtiluke2;
+28	import com.watabou.noosa.Game;
+29	import com.watabou.noosa.audio.Sample;
+30	import com.watabou.utils.Bundle;
+31	import com.watabou.utils.Callback;
+32	import com.watabou.utils.PathFinder;
+33	
+34	import java.util.ArrayList;
+35	
+36	public class LloydsBeacon extends Artifact {
+37	
+38		private static final String TXT_CREATURES = Messages.get(LloydsBeacon.class, "creatures");
+39		private static final String TXT_RETURN = Messages.get(LloydsBeacon.class, "return");
+40		private static final String TXT_INFO = Messages.get(LloydsBeacon.class, "info");
+41		private static final String TXT_SET = Messages.get(LloydsBeacon.class, "set");
+42	
+43		public static final float TIME_TO_USE = 1;
+44	
+45		public static final String AC_ZAP = Messages.get(LloydsBeacon.class, "ac_zap");
+46		public static final String AC_SET = Messages.get(LloydsBeacon.class, "ac_set");
+47		public static final String AC_RETURN = Messages.get(LloydsBeacon.class, "ac_return");
+48		public static final String AC_PORTREGULAR = Messages.get(LloydsBeacon.class, "ac_regular");
+49	
+50		private int returnDepth = -1;
+51		private int returnPos;
+52	
+53		{
+54			name = Messages.get(this, "name");
+55			image = ItemSpriteSheet.ARTIFACT_BEACON;
+56	
+57			levelCap = 3;
+58	
+59			charge = 0;
+60			chargeCap = 3 + level;
+61	
+62			defaultAction = AC_ZAP;
+63			usesTargeting = true;
+64		}
+65	
+66		private static final String DEPTH = "depth";
+67		private static final String POS = "pos";
+68	
+69		@Override
+70		public void storeInBundle(Bundle bundle) {
+71			super.storeInBundle(bundle);
+72			bundle.put(DEPTH, returnDepth);
+73			if (returnDepth != -1) {
+74				bundle.put(POS, returnPos);
+75			}
+76		}
+77	
+78		@Override
+79		public void restoreFromBundle(Bundle bundle) {
+80			super.restoreFromBundle(bundle);
+81			returnDepth = bundle.getInt(DEPTH);
+82			returnPos = bundle.getInt(POS);
+83		}
+84	
+85		@Override
+86		public ArrayList<String> actions(Hero hero) {
+87			ArrayList<String> actions = super.actions(hero);
+88			if (!Dungeon.bossLevel() && !((Dungeon.depth > 50 && Dungeon.depth < 56) || Dungeon.depth == 35)) {
+89				actions.add(AC_ZAP);
+90			}
+91			if (Dungeon.depth < 25 && !Dungeon.bossLevel()) {
+92				actions.add(AC_SET);
+93			}
+94			if (returnDepth != -1 && Dungeon.depth < 25 && !Dungeon.bossLevel()) {
+95				actions.add(AC_RETURN);
+96			}
+97			if (Dungeon.depth < 26 && !hero.petfollow && !Dungeon.bossLevel()) {
+98				actions.add(AC_PORTREGULAR);
+99			}
+100			return actions;
+101		}
+102	
+103		@Override
+104		public void execute(Hero hero, String action) {
+105	
+106			if (action == AC_PORTREGULAR) {
+107	
+108				GameScene.show(new WndOtiluke2());
+109	
+110			}
+111	
+112			if (action == AC_SET || action == AC_RETURN) {
+113				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+114					Char ch = Actor.findChar(hero.pos + PathFinder.NEIGHBOURS8[i]);
+115					if (ch != null && !(ch instanceof Mob && !((Mob) ch).hostile)) {
+116						GLog.w(TXT_CREATURES);
+117						return;
+118					}
+119				}
+120			}
+121	
+122			if (action == AC_ZAP) {
+123	
+124				curUser = hero;
+125				int chargesToUse = Dungeon.depth > 20 ? 2 : 1;
+126	
+127				if (!isEquipped(hero)) {
+128					GLog.i(Messages.get(Artifact.class, "need_to_equip"));
+129					QuickSlotButton.cancel();
+130	
+131				} else if (charge < chargesToUse) {
+132					GLog.i(Messages.get(this, "no_charge"));
+133					QuickSlotButton.cancel();
+134	
+135				} else {
+136					GameScene.selectCell(zapper);
+137				}
+138	
+139			} else if (action == AC_SET) {
+140	
+141				returnDepth = Dungeon.depth;
+142				returnPos = hero.pos;
+143	
+144				hero.spend(LloydsBeacon.TIME_TO_USE);
+145				hero.busy();
+146	
+147				hero.sprite.operate(hero.pos);
+148				Sample.INSTANCE.play(Assets.SND_BEACON);
+149	
+150				GLog.i(TXT_RETURN);
+151	
+152			} else if (action == AC_RETURN) {
+153	
+154				if (returnDepth == Dungeon.depth) {
+155					WandOfBlink.appear(hero, returnPos);
+156					Dungeon.level.press(returnPos, hero);
+157					Dungeon.observe();
+158					GameScene.updateFog();
+159				} else {
+160	
+161					Buff buff = Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class);
+162					if (buff != null) buff.detach();
+163	
+164					Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+165					if (buffinv != null)
+166						buffinv.detach();
+167					Invisibility.dispel();
+168					Dungeon.hero.invisible = 0;
+169	
+170					for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+171						if (mob instanceof DriedRose.GhostHero) mob.destroy();
+172	
+173					InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+174					InterlevelScene.returnDepth = returnDepth;
+175					InterlevelScene.returnPos = returnPos;
+176					Game.switchScene(InterlevelScene.class);
+177				}
+178	
+179	
+180			} else {
+181	
+182				super.execute(hero, action);
+183	
+184			}
+185		}
+186	
+187		protected CellSelector.Listener zapper = new CellSelector.Listener() {
+188	
+189			@Override
+190			public void onSelect(Integer target) {
+191	
+192				if (target == null) return;
+193	
+194				Invisibility.dispel();
+195				charge -= Dungeon.depth > 20 ? 2 : 1;
+196				updateQuickslot();
+197	
+198				if (Actor.findChar(target) == curUser) {
+199					ScrollOfTeleportation.teleportHero(curUser);
+200					Sample.INSTANCE.play(Assets.SND_TELEPORT);
+201					curUser.spendAndNext(1f);
+202				} else {
+203					final Ballistica bolt = new Ballistica(curUser.pos, target, Ballistica.MAGIC_BOLT);
+204					final Char ch = Actor.findChar(bolt.collisionPos);
+205	
+206					if (ch == curUser) {
+207						ScrollOfTeleportation.teleportHero(curUser);
+208						Sample.INSTANCE.play(Assets.SND_TELEPORT);
+209						curUser.spendAndNext(1f);
+210					} else {
+211						Sample.INSTANCE.play(Assets.SND_ZAP);
+212						curUser.sprite.zap(bolt.collisionPos);
+213						curUser.busy();
+214	
+215						MagicMissile.force(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, new Callback() {
+216							@Override
+217							public void call() {
+218								if (ch != null) {
+219	
+220									int count = 10;
+221									int pos;
+222									do {
+223										pos = Dungeon.level.randomRespawnCell();
+224										if (count-- <= 0) {
+225											break;
+226										}
+227									} while (pos == -1);
+228	
+229									if (pos == -1) {
+230	
+231										GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+232	
+233									} else if (ch.properties().contains(Char.Property.IMMOVABLE)) {
+234	
+235										GLog.w(Messages.get(LloydsBeacon.class, "tele_fail"));
+236	
+237									} else {
+238	
+239										ch.pos = pos;
+240										ch.sprite.place(ch.pos);
+241										ch.sprite.visible = Dungeon.visible[pos];
+242	
+243									}
+244								}
+245								curUser.spendAndNext(1f);
+246							}
+247						});
+248	
+249					}
+250	
+251	
+252				}
+253	
+254			}
+255	
+256			@Override
+257			public String prompt() {
+258				return Messages.get(LloydsBeacon.class, "prompt");
+259			}
+260		};
+261	
+262		@Override
+263		protected ArtifactBuff passiveBuff() {
+264			return new beaconRecharge();
+265		}
+266	
+267		@Override
+268		public Item upgrade() {
+269			chargeCap++;
+270	
+271			return super.upgrade();
+272		}
+273	
+274		@Override
+275		public String desc() {
+276			return TXT_INFO + (returnDepth == -1 ? "" : Utils.format(TXT_SET, returnDepth));
+277		}
+278	
+279		public void reset() {
+280			returnDepth = -1;
+281		}
+282	
+283		private static final Glowing WHITE = new Glowing(0xFFFFFF);
+284	
+285		@Override
+286		public Glowing glowing() {
+287			return returnDepth != -1 ? WHITE : null;
+288		}
+289	
+290		public class beaconRecharge extends ArtifactBuff {
+291			@Override
+292			public boolean act() {
+293				if (charge < chargeCap && !cursed) {
+294					partialCharge += 1 / (100f - (chargeCap - charge) * 10f);
+295	
+296					if (partialCharge >= 1) {
+297						partialCharge--;
+298						charge++;
+299	
+300						if (charge == chargeCap) {
+301							partialCharge = 0;
+302						}
+303					}
+304				}
+305	
+306				updateQuickslot();
+307				spend(TICK);
+308				return true;
+309			}
+310		}
+311	}
+312	

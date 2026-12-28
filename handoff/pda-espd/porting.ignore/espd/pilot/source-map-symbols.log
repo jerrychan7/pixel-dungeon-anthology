@@ -1,0 +1,137 @@
+**app/src/main/java/com/github/epd/sprout/levels/Level.java** — 132 symbols, used by 333 files: app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java, app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java, +325 more
+
+**Symbols**
+- `com.github.epd.sprout.levels` (namespace) — :2
+- `Level` (class) — :93
+- `Feeling` (enum) — :95
+- `WATER` (enum_member) — :96
+- `GRASS` (enum_member) — :96
+- `DARK` (enum_member) — :96
+- `CHASM` (enum_member) — :96
+- `NONE` (enum_member) — :96
+- `WIDTH` (field) int WIDTH — :105
+- `HEIGHT` (field) int HEIGHT — :106
+- `LENGTH` (field) int LENGTH — :107
+- `TIME_TO_RESPAWN` (constant) float TIME_TO_RESPAWN — :109
+- `REGROW_TIMER` (constant) int REGROW_TIMER — :110
+- `DROP_TIMER` (constant) int DROP_TIMER — :111
+- `PET_TICK` (constant) int PET_TICK — :112
+- `TXT_HIDDEN_PLATE_CLICKS` (constant) String TXT_HIDDEN_PLATE_CLICKS — :114
+- `first` (field) boolean first — :115
+- `map` (field) int[] map — :117
+- `visited` (field) boolean[] visited — :118
+- `mapped` (field) boolean[] mapped — :119
+- `movepar` (field) int movepar — :121
+- `currentmoves` (field) int currentmoves — :122
+- `genpetnext` (field) boolean genpetnext — :123
+- `viewDistance` (field) int viewDistance — :125
+- `fieldOfView` (field) boolean[] fieldOfView — :127
+- `passable` (field) boolean[] passable — :129
+- `losBlocking` (field) boolean[] losBlocking — :130
+- `flamable` (field) boolean[] flamable — :131
+- `secret` (field) boolean[] secret — :132
+- `solid` (field) boolean[] solid — :133
+- `avoid` (field) boolean[] avoid — :134
+- `water` (field) boolean[] water — :135
+- `pit` (field) boolean[] pit — :136
+- `discoverable` (field) boolean[] discoverable — :138
+- `feeling` (field) Feeling feeling — :140
+- `entrance` (field) int entrance — :143
+- `exit` (field) int exit — :144
+- `locked` (field) boolean locked — :147
+- `special` (field) boolean special — :148
+- `cleared` (field) boolean cleared — :149
+- `forcedone` (field) boolean forcedone — :150
+- `sealedlevel` (field) boolean sealedlevel — :151
+- `mobs` (field) HashSet<Mob> mobs — :153
+- `heaps` (field) SparseArray<Heap> heaps — :154
+- `blobs` (field) HashMap<Class<? extends Blob>, Blob> blobs — :155
+- `plants` (field) SparseArray<Plant> plants — :156
+- `itemsToSpawn` (field) ArrayList<Item> itemsToSpawn — :158
+- `color1` (field) int color1 — :160
+- `color2` (field) int color2 — :161
+- `pitRoomNeeded` (field) boolean pitRoomNeeded — :163
+- `weakFloorCreated` (field) boolean weakFloorCreated — :164
+- `reset` (field) boolean reset — :165
+- `MAP` (constant) String MAP — :167
+- `VISITED` (constant) String VISITED — :168
+- `MAPPED` (constant) String MAPPED — :169
+- `ENTRANCE` (constant) String ENTRANCE — :170
+- `EXIT` (constant) String EXIT — :171
+- `LOCKED` (constant) String LOCKED — :172
+- `HEAPS` (constant) String HEAPS — :173
+- `PLANTS` (constant) String PLANTS — :174
+- `MOBS` (constant) String MOBS — :175
+- `BLOBS` (constant) String BLOBS — :176
+- `FEELING` (constant) String FEELING — :177
+- `MOVES` (constant) String MOVES — :178
+- `CLEARED` (constant) String CLEARED — :179
+- `RESET` (constant) String RESET — :180
+- `FORCEDONE` (constant) String FORCEDONE — :181
+- `GENPETNEXT` (constant) String GENPETNEXT — :182
+- `SEALEDLEVEL` (constant) String SEALEDLEVEL — :183
+- `VIEW` (constant) String VIEW — :184
+- `create` (method) void () — :187
+- `setSize` (method) void (int w, int h) — :351
+- `reset` (method) void () — :379
+- `restoreFromBundle` (method) void (Bundle bundle) — :390
+- `storeInBundle` (method) void (Bundle bundle) — :459
+- `tunnelTile` (method) int () — :485
+- `tilesTex` (method) String () — :489
+- `waterTex` (method) String () — :493
+- `build` (method) boolean () — :497
+- `createMobs` (method) void () — :499
+- `createItems` (method) void () — :501
+- `addVisuals` (method) void (Scene scene) — :503
+- `nMobs` (method) int () — :514
+- `respawner` (method) Actor () — :518
+- `<Actor$anon@519>` (class) — :519
+- `act` (method) boolean () — :525
+- `respawnerPet` (method) Actor () — :546
+- `<Actor$anon@547>` (class) — :547
+- `act` (method) boolean () — :553
+- `checkpet` (method) PET () — :638
+- `spawnPet` (method) void (PET pet, Integer petpos, Integer heropos) — :647
+- `checkOriginalGenMobs` (method) boolean () — :661
+- `regrower` (method) Actor () — :670
+- `<Actor$anon@671>` (class) — :671
+- `act` (method) boolean () — :677
+- `randomRegrowthCell` (method) int () — :703
+- `floordropper` (method) Actor () — :713
+- `<Actor$anon@714>` (class) — :714
+- `act` (method) boolean () — :720
+- `randomChasmCell` (method) int () — :774
+- `randomRespawnCell` (method) int () — :784
+- `randomRespawnCellMob` (method) int () — :793
+- `randomRespawnCellSheep` (method) int (int start, int dist) — :802
+- `countFleeceTraps` (method) int (int start, int dist) — :811
+- `randomRespawnCellFish` (method) int () — :822
+- `randomDestination` (method) int () — :830
+- `addItemToSpawn` (method) void (Item item) — :838
+- `findPrizeItem` (method) Item () — :844
+- `findPrizeItem` (method) Item (Class<? extends Item> match) — :848
+- `buildFlagMaps` (method) void () — :868
+- `cleanWalls` (method) void () — :921
+- `set` (method) void (int cell, int terrain) — :953
+- `checkdew` (method) int () — :967
+- `drop` (method) Heap (Item item, int cell) — :978
+- `plant` (method) Plant (Plant.Seed seed, int pos) — :1030
+- `uproot` (method) void (int pos) — :1051
+- `pitCell` (method) int () — :1055
+- `press` (method) void (int cell, Char ch) — :1059
+- `mobPress` (method) void (Mob mob) — :1235
+- `updateFieldOfView` (method) void (Char c, boolean[] fieldOfView) — :1348
+- `distance` (method) int (int a, int b) — :1432
+- `adjacent` (method) boolean (int a, int b) — :1440
+- `insideMap` (method) boolean (int tile) — :1445
+- `insideMapPermissive` (method) boolean (int tile) — :1452
+- `tileName` (method) String (int tile) — :1457
+- `tileDesc` (method) String (int tile) — :1547
+- `getWidth` (method) int () — :1600
+- `getHeight` (method) int () — :1604
+- `getLength` (method) int () — :1608
+- `cellToPoint` (method) Point (int cell) — :1612
+- `pointToCell` (method) int (Point p) — :1616
+- `findMob` (method) Mob (int pos) — :1620
+
+> Drop `symbolsOnly` (or pass `offset`/`limit`) to read the source, like Read.

@@ -1,0 +1,43 @@
+# 简单发芽：特殊房间怎么选、怎么布置
+
+## 一局的次序和一层的名额
+
+[开局](D/Dungeon#init:218-218) 调 [SpecialRoom](S/SpecialRoom#SpecialRoom,ALL_SPEC,runSpecials,floorSpecials,pitNeededDepth,guaranteedWellDepth) 的 [initForRun](S/SpecialRoom#initForRun)：浅复制十三种可轮选的类，取消待生成的坑，先在第 6 至 14 层间抽出保证出现转换井的期限，再打乱整局次序；并不在这时刷新本层列表。[普通层](L/RegularLevel#initRooms,specialRooms) 先安排出入口、标准房间和可选商店，取子类决定的特殊房间数，即使是零也会 [先把实验室往前挪一位](S/SpecialRoom#initForFloor)（已排第一或缺席不动），然后复制整局列表供本层使用，每个名额调用一次创建方法。[构图失败返回空](L/RegularLevel#build) 时清空邻接和连接、浅复制同批房间再试，不重抽房型；若整个 `build` 返回假，[外层重试](L/Level#L322-L334) 才会重新进入选房流程，不能擅自回滚已经改变的队列。
+
+[首次构图前](L/RegularLevel#build:52-61) 另将初始房间列表洗牌一次，不在构图器每次返回空后重洗。房间先后会影响后续布置时谁先取走层预留物。[创建](S/SpecialRoom#createRoom) 依次判断：
+
+1. 恰好到预定坑层，清预定，直接给坑房，不动轮选次序；错过该层不会补坑。[优先条件](S/SpecialRoom#createRoom:81-84)
+2. 达到或超过井的期限，先按已用处理魔法井，给新实例指定转换水，期限改为最大整数；因此坑井同层且只有一个名额时，井可延到以后。[保证井](S/SpecialRoom#createRoom:85-91)
+3. 普通抽取前若下一层是首领层，只从本层删除薄地板房；在剩余列表独立抽四次下标取最小，允许重复，所以排前的更容易中。实例化薄地板房才预定下一深度的坑；[useType](S/SpecialRoom#useType) 只有成功从整局列表删除该类才从本层删一次并追加到整局末尾，不能拿集合去重。[抽取分支](S/SpecialRoom#createRoom:95-114) [首领判断](D/Dungeon#bossLevel:714-716)
+
+[保存](D/Dungeon#saveGame:984-984) 用 [三个键](S/SpecialRoom#ROOMS,PIT,WELL,storeRoomsInBundle) 写整局类数组及两项深度，不写本层副本。[按职业完整载入才恢复；文件名单参走非完整载入](D/Dungeon#L1045-L1055,L1083-L1083,L1119-L1120)。[恢复](S/SpecialRoom#restoreRoomsFromBundle) 清空整局列表，按原序保留非空类；[类数组](U/Bundle#getClassArray) 先解别名，找不到类报错并留空位，数组格式异常则返回空引用，外层遍历会失败而不是当缺键。缺列表键才重新初始化并报告异常，但随后仍读两个整数，[缺整数取零](U/Bundle#getInt)，可能让正深度立即满足保证井。空数组不会重新初始化：[Int(0)](U/Random#Int:25-27) 四次都给零，取类或构造失败虽被吞掉，随后 [对空对象取类](S/SpecialRoom#createRoom:99-114) 仍会失败。[载入](S/SpecialRoom#restoreRoomsFromBundle:124-128) 不按十三类白名单过滤，若存有已登记的 [普通空房](R/standard/EmptyRoom#EmptyRoom)，它可构造为房间，[先轮转再强转](S/SpecialRoom#createRoom:105-114) 时才因不是特殊房抛错。
+
+## 一扇门由谁确定
+
+[默认尺寸](S/SpecialRoom#minWidth,maxWidth,minHeight,maxHeight) 含墙，宽高各 5 到 10；[连接数](S/SpecialRoom#minConnections,maxConnections) 合计至少且至多一个，各方向最低零、最高一。[连接表](R/Room#connected) 保持插入顺序，[入口](S/SpecialRoom#entrance) 直接拿第一个值，空表会抛错。[定位门](P/RegularPainter#placeDoors) 时从两房都允许的交界点中抽一个，两边共用同一门对象；[逐房定位并调用 paint 后才统一写门，再处理水、草、陷阱和装饰](P/RegularPainter#paint:77-100)。[门型](R/Room#L319-L323,L333-L337) 只能按枚举声明顺序升高；[写门](P/RegularPainter#paintDoors,joinRooms) 时特殊房不满足两个空房拼接条件，普通门首层必明、以后可能暗，两侧都处理时可再次抽；隐藏、路障和锁门各写对应地形，最高的 `ONEWAY` 反而没有分支，不会自动凿开坑房的墙。[裂隙层](L/ChasmLevel#build) 和 [最后商店层](L/LastShopLevel#build) 在父类构图成功后都把全层暗门改明，因此井和小恶魔店即使抽到暗门也不会保留。
+
+[房间尺寸、随机点和中心](R/Room#width,height,random:104-106,random:108-111,center) 都按含两端的坐标算，默认随机点缩进一格，偶数边长的中心在该轴再随机选边；[向内画线](P/Painter#drawInside) 从墙内第一格起，值为 −1 只走不写，返回最后一格的下一点。以下的“投放”都是调用 [Level.drop](L/Level#drop)：炼金格对不适用物品改找邻近特殊地面；无堆时建堆，深渊或当前有活动层且坑标志成立时改送下层并通知画面丢弃，否则登记并通知新增；已有锁箱、水晶箱或硬墓就递归另找可走或可避邻格，其余合堆，加入物品后有活动层才 `press(cell,null)`，房间改的是返回堆的类型。
+
+[预留物品](L/Level#addItemToSpawn,findPrizeItem:844-846,findPrizeItem:848-866) 与投放不同：非空才入层列表；无参相当于空类型，随机移走一件，指定类型则移走第一件符合者（包括子类），没有返回空。[普通层后续](L/RegularLevel#createItems:318-334,randomRoom,randomDropCell) 把余项放到非入口的标准房间可通行格，卷轴重抽避开明暗火陷阱，取房还会原地打乱房间列表。按类别 [生成物品](I/Generator#random:385-408) 先减半该类别权重，神器用尽改抽戒指，异常可返回空，不能把所有调用当成保证得到指定类的纯查询。
+
+空物品不能一概跳过或重抽：[普通地面首次投放](L/Level#drop:995-1027) 可能先登记新堆、通知画面，再在 [堆内读取可叠放标志](I/Heap#drop:204-206) 时抛错；[水晶双箱](S/VaultRoom#paint:41-46) 在比较类时就会失败，[店中稀有品](S/ShopRoom#generateItems:230-250) 则在设等级或鉴定时失败。[神器抽取](I/Generator#randomArtifact) 在随机化前就清权重、记录已生成，双箱重抽不回滚。
+
+## 薄地板、落点和井
+
+深度 65 是例外：[矿层与矿区首领层的选择](D/Dungeon#newLevel:668-672) 不等于 [首领判定](D/Dungeon#bossLevel:714-716)。[矿层的特殊房名额](L/MineLevel#specialRooms) 仍走 [普通轮选](L/RegularLevel#initRooms:91-94)，下一深度 66 不在判定列表中，[仍可抽薄地板并预定坑房](S/SpecialRoom#createRoom:95-113)。但 [构图后、建通行标志前](L/Level#L336-L344)，下一层为首领或本层正好 65 会将所有深渊改为空地，并不取消预定；[从 65 层首次正常下行](C/InterlevelScene#L350-L351) 会 [专门创建 66 层](D/Dungeon#newMineBossLevel)，[矿区首领层](L/MinesBossLevel#MinesBossLevel) 直接继承基础层，不走普通选房，也就不消费这份预定。
+
+[薄地板房](S/WeakFloorRoom#WeakFloorRoom,paint) 先围墙填深渊，设普通门，从门所在边每行或每列分别向内画随机长度的特殊地板，最短一格，最长为垂直于该边的尺寸减三，远端仍有深渊。[相邻空坑确认跳下](A/hero/Hero#L1360-L1372) 传目标格，[英雄压到坑](L/Level#press:1059-1063) 传所压格，不能都用原站位。[英雄掉落](L/features/Chasm#heroFall:127-140) 时仅存活者切到下落场景；只有普通层按掉落格查到真正的薄地板房才置 `fallIntoPit`，边墙不算内部，旧类型字符串也不够。[查房](L/RegularLevel#room) [内部判断](R/Room#inside)
+
+[下落](C/InterlevelScene#fall,checkPetPort) 先检查宠物（进坑时不走复制宠物数值并销毁的分支，只收紧跟随标志），校时存档，再按是否到过更深处新建或加深一层载入；进坑才请求 [pitCell](L/RegularLevel#pitCell)，取第一个坑房或旧 `PIT` 房的随机内部点，不排井和物堆，找不到退回 [随机重生格](L/Level#pitCell)。[普通层](L/RegularLevel#randomRespawnCell) 最多尝试三十次，在非入口标准房找不可见、无角色、可走且非出口的格，失败返回 −1，[切层](D/Dungeon#switchLevel:743-767) 才把它替换为出口。[进入游戏场景](C/GameScene#L298-L300) 仍按下落 [施加残废并以最大生命整除三至整除二的闭区间随机伤害，死亡回调记下落失败](L/features/Chasm#heroLand)。[普通层读档](L/RegularLevel#storeInBundle,restoreFromBundle) 逐房通知，遇薄地板或旧 `WEAK_FLOOR` 写 `weakFloorCreated` 就中止遍历；这与 [生成时复制并清零的旧标志](L/Level#L322-L327) 和 [轮选器独立存的预定深度](S/SpecialRoom#pitNeededDepth) 不能合并。
+
+[坑房](S/PitRoom#PitRoom,paint) 设单向门，门对面两内角随机一个放空井，另抽非井点，以传送卷轴建骸骨堆，再投戒指、神器或武器与护甲二选一中的一类，随后投重生十字架、褪色草种和一至两次 [额外奖品](S/PitRoom#prize)（半数机会先试层预留，没拿到再从药水、卷轴、食物、金币中抽）。[禁止放陷阱](S/PitRoom#canPlaceTrap) 只会排除 [按房间收集候选点](R/Room#trapPlaceablePoints) 的 [绘制步骤](P/RegularPainter#paintTraps)，挡不住 [普通层另一次全图抽空地或水格](L/RegularLevel#placeTraps,createItems:334-334)。
+
+[魔法井房](S/MagicWellRoom#MagicWellRoom,WATERS,overrideWater,paint) 在中心写井，指定水优先，否则从觉察、生命、转换三种中抽；选中转换水立即 [取消保底](S/SpecialRoom#disableGuaranteedWell)，再按水类复用本层已有对象，缺失才构造。构造异常报告后立即返回，井已写、保底已取消、门还未设；成功在中心按当前层宽播种一单位，登记回该类并设普通门。[裂隙层](L/ChasmLevel#initRooms) 每个名额直接二选一造井或雕像，可以重复且不经轮选，但画出转换井仍会取消保底。
+
+## 商店在量尺寸时就可能改变英雄的物品
+
+[普通层](L/RegularLevel#initRooms:88-89) 依 [商店开关与深度](D/Dungeon#shopOnLevel) 额外加店，通常是 6、11、16 层，更多商店还覆盖其他非首领层但不包括 21。[构图分类](L/builders/RegularBuilder#L65-L76) 只把最大连接一的商店单列，[环形](L/builders/LoopBuilder#L106-L115) 尝试接入口，最多十一回都失败才返回空；[分支](L/builders/BranchesBuilder#L14-L34) 和 [直线](L/builders/LineBuilder#L28-L32,L50-L53) 也尝试接入口但不检查这里的返回值。[最后商店层](L/LastShopLevel#initRooms,builder) 用直线构图，小恶魔店因连接上限为二走多连接房主路径而非单店分支，放置结果同样未检查。[ShopRoom](S/ShopRoom#ShopRoom,itemsToSpawn,minWidth,minHeight) 第一次问最小宽或高时即生成并缓存整份货物，返回不低于七的 `trunc(sqrt(件数)+3)`；[量尺寸](R/Room#L56-L68) 的重复调用不能重复进货。
+
+- [进货开头](S/ShopRoom#generateItems:129-163) 按前三个常规店深度各配鉴定近战、数量按两次随机平均取整的投掷物和鉴定护甲；21 层改三支火把和三本书，其他深度跳过这批。[普通货](S/ShopRoom#generateItems:165-199) 顺序是治疗或过量治疗、三瓶随机药、鉴定和祛邪、再生或地图、随机卷轴、两次药卷二选一、随机炸弹，再可能追加普通或随机炸弹或蜜罐，也可能不加；6 层同时给十字架和磨刀石，其余二选一。
+- [找到英雄的沙漏](S/ShopRoom#generateItems:201-228) 才按四个指定深度各自比例乘剩余沙袋数并向上取整，每造一包就增加沙漏计数，不等买下；其他深度不加。[稀有货](S/ShopRoom#generateItems:230-258) 可能是直接设等级零的法杖、一级戒指、鉴定神器类别或刻笔，统一清诅咒和诅咒已知标记；超过 63 件先抛异常，否则原地洗牌返回。
+- [铺店](S/ShopRoom#paint,placeShopkeeper) 先围墙铺特殊地板，把普通店主加入中心，再 [摆货](S/ShopRoom#placeItems)，最后全门请求普通类型。若还没缓存就补生成，从入口复制坐标向内一步，每件先沿内圈顺时针走一格再尝试；只在该点已有堆时随机重抽至无堆也无怪，重抽不改沿墙游标，投放后设在售。[小恶魔店](R/standard/ImpShopRoom#minWidth,minHeight,maxWidth,maxHeight,maxConnections,paint,placeShopkeeper,entrance) 由 [最后商店层](L/LastShopLevel#initRooms) 单独加入，固定九格见方、最多两连接，铺水后先摆货再放小恶魔店主；空连接时入口退到左墙上起第三格。[读档](R/standard/ImpShopRoom#storeInBundle,restoreFromBundle,onLevelLoad) 只在任务完成且尚未生成时补货放店主；[另一个私有方法](R/standard/ImpShopRoom#spawnShop) 调父类铺店，不能用它代替读档分支。

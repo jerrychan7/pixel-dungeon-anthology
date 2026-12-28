@@ -1,0 +1,158 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java** — 156 lines, 11 symbols · used by 18 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, +10 more
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Journal;
+6	import com.github.epd.sprout.Journal.Feature;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.items.Heap;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.watabou.utils.Bundle;
+14	import com.watabou.utils.PathFinder;
+15	import com.watabou.utils.Random;
+16	
+17	public class WellWater extends Blob {
+18	
+19		public int pos;
+20	
+21		@Override
+22		public void restoreFromBundle(Bundle bundle) {
+23			super.restoreFromBundle(bundle);
+24	
+25			if (volume > 0)
+26				for (int i = 0; i < cur.length; i++) {
+27					if (cur[i] > 0) {
+28						pos = i;
+29						break;
+30					}
+31				}
+32		}
+33	
+34		@Override
+35		protected void evolve() {
+36			volume = off[pos] = cur[pos];
+37			area.union(pos % Dungeon.level.getWidth(), pos / Dungeon.level.getWidth());
+38	
+39			if (Dungeon.visible[pos]) {
+40				if (this instanceof WaterOfAwareness) {
+41					Journal.add(Feature.WELL_OF_AWARENESS);
+42				} else if (this instanceof WaterOfHealth) {
+43					Journal.add(Feature.WELL_OF_HEALTH);
+44				} else if (this instanceof WaterOfTransmutation) {
+45					Journal.add(Feature.WELL_OF_TRANSMUTATION);
+46				}
+47			}
+48		}
+49	
+50	
+51		protected boolean affect() {
+52	
+53			Heap heap;
+54	
+55			if (pos == Dungeon.hero.pos && affectHero(Dungeon.hero)) {
+56	
+57				volume = off[pos] = cur[pos] = 0;
+58				return true;
+59	
+60			} else if ((heap = Dungeon.level.heaps.get(pos)) != null) {
+61	
+62				Item oldItem = heap.peek();
+63				Item newItem = affectItem(oldItem);
+64	
+65				if (newItem != null) {
+66	
+67					if (newItem == oldItem) {
+68	
+69					} else if (oldItem.quantity() > 1) {
+70	
+71						oldItem.quantity(oldItem.quantity() - 1);
+72						heap.drop(newItem);
+73	
+74					} else {
+75						heap.replace(oldItem, newItem);
+76					}
+77	
+78					heap.sprite.link();
+79					volume = off[pos] = cur[pos] = 0;
+80	
+81					return true;
+82	
+83				} else {
+84	
+85					int newPlace;
+86					do {
+87						newPlace = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+88					} while (!Level.passable[newPlace] && !Level.avoid[newPlace]);
+89					Dungeon.level.drop(heap.pickUp(), newPlace).sprite.drop(pos);
+90	
+91					return false;
+92	
+93				}
+94	
+95			} else {
+96	
+97				return false;
+98	
+99			}
+100		}
+101	
+102		protected boolean affectHero(Hero hero) {
+103			return false;
+104		}
+105	
+106		protected Item affectItem(Item item) {
+107			return null;
+108		}
+109	
+110		@Override
+111		public void seed(Level level, int cell, int amount) {
+112			if (cur == null) cur = new int[level.getLength()];
+113			if (off == null) off = new int[cur.length];
+114			cur[pos] = 0;
+115			pos = cell;
+116			volume = cur[pos] = amount;
+117		}
+118	
+119		public static void affectCell(int cell) {
+120	
+121			Class<?>[] waters = {WaterOfHealth.class, WaterOfAwareness.class,
+122					WaterOfTransmutation.class, WaterOfUpgradeEating.class};
+123	
+124			for (Class<?> waterClass : waters) {
+125				WellWater water = (WellWater) Dungeon.level.blobs.get(waterClass);
+126				if (water != null && water.volume > 0 && water.pos == cell
+127						&& water.affect()) {
+128	
+129					Level.set(cell, Terrain.EMPTY_WELL);
+130					GameScene.updateMap(cell);
+131	
+132					return;
+133				}
+134			}
+135		}
+136	
+137		public static boolean affectCellPlant(int cell) {
+138	
+139			boolean transmuted = false;
+140	
+141			Class<?>[] waters = {WaterOfHealth.class, WaterOfAwareness.class,
+142					WaterOfTransmutation.class, WaterOfUpgradeEating.class};
+143	
+144			for (Class<?> waterClass : waters) {
+145				WellWater water = (WellWater) Dungeon.level.blobs.get(waterClass);
+146				if (water != null && water.volume > 0 && water.pos == cell
+147						&& water.affect()) {
+148	
+149					GameScene.updateMap(cell);
+150					transmuted = true;
+151				}
+152			}
+153			return transmuted;
+154		}
+155	}
+156	

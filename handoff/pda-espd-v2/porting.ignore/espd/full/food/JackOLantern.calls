@@ -1,0 +1,15 @@
+
+Callers of "JackOLantern" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::JackOLantern (java) — app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:16 (2):
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java:8
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:38
+
+
+method com.github.epd.sprout.items.food::JackOLantern::JackOLantern (java) — app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:90 (0):
+
+  (no callers)

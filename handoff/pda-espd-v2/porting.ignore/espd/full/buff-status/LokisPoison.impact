@@ -1,0 +1,29 @@
+
+Impact of changing "LokisPoison" — 17 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::LokisPoison (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:14
+app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java
+  class       LokisPoison:14
+  constant    LEFT:18
+  method      storeInBundle:20
+  method      restoreFromBundle:27
+  field       left:16
+  method      icon:37
+  method      act:52
+  method      desc:47
+  method      toString:42
+  method      durationFactor:72
+  method      set:33
+  method      onDeath:77
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+  method      icon:45
+  method      act:39
+  method      desc:49
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java
+  method      proc:32
+
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+  method      onDeath:1971
+

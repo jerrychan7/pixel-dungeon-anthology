@@ -1,0 +1,27 @@
+
+Callers of "Bestiary.mob" (13):
+
+method com.github.epd.sprout.actors.mobs::Bestiary::mob (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:11
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:207, 216
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:65
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:64
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:202
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:199
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:212
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:60
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:64

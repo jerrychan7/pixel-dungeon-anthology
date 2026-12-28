@@ -1,0 +1,141 @@
+
+Impact of changing "Invisibility" — 73 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Invisibility (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java:11
+app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java
+  class       Invisibility:11
+  constant    DURATION:13
+  method      toString:36
+  method      attachTo:15
+  method      desc:61
+  method      dispel:41
+  method      detach:25
+  method      icon:31
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java
+  method      attachTo:31
+  method      detach:43
+  class       Shadows:12
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java
+  method      doRead:29
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java
+  method      execute:83
+  namespace   com.github.epd.sprout.items.armor:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java
+  method      doRead:24
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java
+  method      doRead:31
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java
+  method      port:544
+  namespace   com.github.epd.sprout.windows:2
+
+app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java
+  method      execute:49
+  namespace   com.github.epd.sprout.items:2
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java
+  method      execute:103
+  method      onSelect:189
+  namespace   com.github.epd.sprout.items.artifacts:2
+
+app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java
+  method      execute:77
+  namespace   com.github.epd.sprout.items:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java
+  method      transport:133
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java
+  method      doRead:28
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java
+  method      doRead:38
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java
+  method      heroFall:78
+  namespace   com.github.epd.sprout.levels.features:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java
+  method      doRead:24
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+  method      actDescend:932
+  method      actAscend:993
+  method      onAttackComplete:1791
+  method      shoot:298
+  namespace   com.github.epd.sprout.actors.hero:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java
+  method      doRead:29
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java
+  method      execute:117
+  namespace   com.github.epd.sprout.items.teleporter:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java
+  method      doRead:21
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+  method      onSelect:353
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java
+  method      doRead:34
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java
+  method      doRead:26
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java
+  method      onSelect:60
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java
+  method      onZap:32
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java
+  namespace   com.github.epd.sprout.items.food:2
+  method      execute:31
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+  method      proc:25
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/items/DewVial.java
+  namespace   com.github.epd.sprout.items:2
+  method      execute:143
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java
+  namespace   com.github.epd.sprout.items.food:1
+  method      execute:88
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+  method      execute:56
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java
+  namespace   com.github.epd.sprout.items.potions:2
+  method      apply:27
+

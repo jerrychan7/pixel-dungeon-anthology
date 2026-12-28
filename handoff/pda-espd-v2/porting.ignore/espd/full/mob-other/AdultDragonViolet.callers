@@ -1,0 +1,7 @@
+
+Callers of "AdultDragonViolet" (1):
+
+class com.github.epd.sprout.actors.mobs::AdultDragonViolet (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:21
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java:5
+

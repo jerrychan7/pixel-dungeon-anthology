@@ -1,0 +1,301 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java** — 299 lines, 40 symbols · used by 30 files: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java, +22 more
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.CorruptGas;
+8	import com.github.epd.sprout.actors.blobs.StenchGas;
+9	import com.github.epd.sprout.actors.blobs.ToxicGas;
+10	import com.github.epd.sprout.actors.buffs.Bleeding;
+11	import com.github.epd.sprout.actors.buffs.Poison;
+12	import com.github.epd.sprout.actors.buffs.Roots;
+13	import com.github.epd.sprout.actors.buffs.Vertigo;
+14	import com.github.epd.sprout.actors.hero.Hero;
+15	import com.github.epd.sprout.actors.mobs.Mob;
+16	import com.github.epd.sprout.effects.CellEmitter;
+17	import com.github.epd.sprout.effects.particles.ElmoParticle;
+18	import com.github.epd.sprout.items.Heap;
+19	import com.github.epd.sprout.levels.Level;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.watabou.utils.Bundle;
+23	import com.watabou.utils.PathFinder;
+24	import com.watabou.utils.Random;
+25	
+26	import java.util.ArrayList;
+27	import java.util.HashSet;
+28	
+29	//TODO: 丰富宠物喂食系统，再次削弱宠物
+30	
+31	public abstract class PET extends Mob {
+32	
+33		{
+34			HP = HT = 1;
+35			EXP = 0;
+36	
+37			hostile = false;
+38			state = HUNTING;
+39			ally = true;
+40		}
+41	
+42		public int level;
+43		public int kills;
+44		public int type;
+45		public int experience;
+46		public int cooldown;
+47		public int goaways = 0;
+48		public boolean callback = false;
+49		public boolean stay = false;
+50	
+51		private static final String KILLS = "kills";
+52		private static final String LEVEL = "level";
+53		private static final String TYPE = "type";
+54		private static final String EXPERIENCE = "experience";
+55		private static final String COOLDOWN = "cooldown";
+56		private static final String GOAWAYS = "goaways";
+57		private static final String CALLBACK = "callback";
+58		private static final String STAY = "stay";
+59	
+60	
+61		@Override
+62		public void storeInBundle(Bundle bundle) {
+63			super.storeInBundle(bundle);
+64			bundle.put(KILLS, kills);
+65			bundle.put(LEVEL, level);
+66			bundle.put(TYPE, type);
+67			bundle.put(EXPERIENCE, experience);
+68			bundle.put(COOLDOWN, cooldown);
+69			bundle.put(GOAWAYS, goaways);
+70			bundle.put(CALLBACK, callback);
+71			bundle.put(STAY, stay);
+72		}
+73	
+74		@Override
+75		public void restoreFromBundle(Bundle bundle) {
+76			super.restoreFromBundle(bundle);
+77			kills = bundle.getInt(KILLS);
+78			level = bundle.getInt(LEVEL);
+79			type = bundle.getInt(TYPE);
+80			experience = bundle.getInt(EXPERIENCE);
+81			cooldown = bundle.getInt(COOLDOWN);
+82			goaways = bundle.getInt(GOAWAYS);
+83			callback = bundle.getBoolean(CALLBACK);
+84			stay = bundle.getBoolean(STAY);
+85			adjustStats(level);
+86		}
+87	
+88		protected void throwItem() {
+89			Heap heap = Dungeon.level.heaps.get(pos);
+90			if (heap != null) {
+91				int n;
+92				do {
+93					n = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+94				} while (!Level.passable[n] && !Level.avoid[n]);
+95				Dungeon.level.drop(heap.pickUp(), n).sprite.drop(pos);
+96			}
+97		}
+98	
+99		public void adjustStats(int level) {
+100		}
+101	
+102		public void spawn(int level) {
+103			this.level = level;
+104			adjustStats(level);
+105		}
+106	
+107		@Override
+108		protected boolean act() {
+109	
+110			assignPet(this);
+111			return super.act();
+112		}
+113	
+114	
+115		@Override
+116		public void damage(int dmg, Object src) {
+117	
+118			if (src instanceof Hero) {
+119				goaways++;
+120				GLog.n(Messages.get(PET.class, "warn", name));
+121			}
+122	
+123			if (goaways > 2) {
+124				flee();
+125			}
+126	
+127			super.damage(dmg, src);
+128	
+129		}
+130	
+131		@Override
+132		public int defenseProc(Char enemy, int damage) {
+133			//if attacked by something else than current target, and that thing is closer, switch targets
+134			if (this.enemy == null
+135					|| (enemy != this.enemy && (Dungeon.level.distance(pos, enemy.pos) < Dungeon.level.distance(pos, this.enemy.pos)))) {
+136				aggro(enemy);
+137				target = enemy.pos;
+138			}
+139			return damage;
+140		}
+141	
+142		@Override
+143		public void die(Object cause) {
+144	
+145			Dungeon.hero.haspet = false;
+146			Dungeon.hero.petCount++;
+147			GLog.n(Messages.get(PET.class, "die", name));
+148	
+149			super.die(cause);
+150	
+151		}
+152	
+153		@Override
+154		public float speed() {
+155	
+156			float speed = super.speed();
+157	
+158			int hasteLevel = Dungeon.petHasteLevel;
+159	
+160			if (hasteLevel > 10) {
+161				hasteLevel = 10;
+162			}
+163	
+164			if (hasteLevel != 0)
+165				speed *= Math.pow(1.2, hasteLevel);
+166	
+167			return speed;
+168		}
+169	
+170		public void flee() {
+171			Dungeon.hero.haspet = false;
+172			GLog.n(Messages.get(PET.class, "flee", name));
+173			destroy();
+174			sprite.killAndErase();
+175			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+176		}
+177	
+178		public void earnExp(int exp) {
+179			kills++;
+180			experience += exp;
+181	
+182			if (experience >= (5 + level * 5) && level < 100) {
+183				level++;
+184				GLog.p(Messages.get(PET.class, "levelup", name));
+185				adjustStats(level);
+186				experience = 0;
+187			}
+188		}
+189	
+190		@Override
+191		protected Char chooseEnemy() {
+192	
+193			if (enemy == null || !enemy.isAlive()) {
+194				HashSet<Mob> enemies = new HashSet<Mob>();
+195				for (Mob mob : Dungeon.level.mobs) {
+196					if (mob.hostile
+197							&& Level.fieldOfView[mob.pos]
+198							&& mob.state != mob.PASSIVE) {
+199						enemies.add(mob);
+200					}
+201				}
+202	
+203				//go for closest enemy
+204				Char closest = null;
+205				for (Char curr : enemies) {
+206					if (closest == null
+207							|| Dungeon.level.distance(pos, curr.pos) < Dungeon.level.distance(pos, closest.pos)) {
+208						closest = curr;
+209					}
+210				}
+211				return closest;
+212			}
+213	
+214			return enemy;
+215		}
+216	
+217		@Override
+218		protected boolean getCloser(int target) {
+219			if (enemy != null && !callback) {
+220				target = enemy.pos;
+221			} else if (checkNearbyHero()) {
+222				target =/* wanderLocation() != -1 ? wanderLocation() : */Dungeon.hero.pos;
+223				callback = false;
+224			} else if (Dungeon.hero.invisible == 0) {
+225				target = Dungeon.hero.pos;
+226			} else {
+227				target =/* wanderLocation() != -1 ? wanderLocation() : */Dungeon.hero.pos;
+228			}
+229	
+230			if (stay) {
+231	
+232				return false;
+233	
+234			}
+235	
+236			return super.getCloser(target);
+237		}
+238	
+239		protected boolean checkNearbyHero() {
+240			return Dungeon.level.adjacent(pos, Dungeon.hero.pos);
+241		}
+242	
+243		public int wanderLocation() {
+244			int newPos = -1;
+245			ArrayList<Integer> candidates = new ArrayList<Integer>();
+246			boolean[] passable = Level.passable;
+247	
+248			for (int n : PathFinder.NEIGHBOURS8) {
+249				int c = pos + n;
+250				if (passable[c] && Actor.findChar(c) == null) {
+251					candidates.add(c);
+252				}
+253			}
+254	
+255			newPos = candidates.size() > 0 ? Random.element(candidates) : -1;
+256	
+257			return newPos;
+258		}
+259	
+260		@Override
+261		public void aggro(Char ch) {
+262			if (ch != Dungeon.hero)
+263				enemy = ch;
+264		}
+265	
+266		@Override
+267		public void beckon(int cell) {
+268		}
+269	
+270	
+271		private void assignPet(PET pet) {
+272	
+273			Dungeon.hero.petType = pet.type;
+274			Dungeon.hero.petLevel = pet.level;
+275			Dungeon.hero.petKills = pet.kills;
+276			Dungeon.hero.petHP = pet.HP;
+277			Dungeon.hero.petExperience = pet.experience;
+278			Dungeon.hero.petCooldown = pet.cooldown;
+279		}
+280	
+281		abstract public boolean interact();
+282	
+283		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+284	
+285		static {
+286			IMMUNITIES.add(ToxicGas.class);
+287			IMMUNITIES.add(Poison.class);
+288			IMMUNITIES.add(StenchGas.class);
+289			IMMUNITIES.add(CorruptGas.class);
+290			IMMUNITIES.add(Bleeding.class);
+291			IMMUNITIES.add(Vertigo.class);
+292			IMMUNITIES.add(Roots.class);
+293		}
+294	
+295		@Override
+296		public HashSet<Class<?>> immunities() {
+297			return IMMUNITIES;
+298		}
+299	}

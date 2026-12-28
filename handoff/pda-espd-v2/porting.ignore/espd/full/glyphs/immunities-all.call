@@ -1,0 +1,265 @@
+
+Callers of "immunities" — 58 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors::Char::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:553 (10):
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:142
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:25
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java:26
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java:21
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java:19
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java:26
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java:25
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java:36, 40
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java:18
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:269
+
+
+field com.github.epd.sprout.actors.buffs::Buff::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:21 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.hero::Hero::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1955 (1):
+
+method      immunities
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:553
+
+
+method com.github.epd.sprout.actors.mobs::AlbinoPiranha::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:179 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Bee::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:150 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BrokenRobot::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:264 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Brute::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:89 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DM300::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:255 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DemonGoo::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:198 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Elemental::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:98 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Eye::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:186 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Golem::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:83 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Goo::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:264 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GreyOni::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyOni.java:76 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Gullin::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:110 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:253 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::Undead::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:344 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Kupua::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:88 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::LitTower::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:197 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MagicEye::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:185 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Mimic::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:181 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MineSentinel::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:252 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Monk::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:109 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MonsterBox::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:165 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:205 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:205 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Oni::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java:78 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:215 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Otiluke::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:212 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Piranha::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:146 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::PoisonGoo::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:245 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::RedWraith::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:174 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SeekingBomb::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:138 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SeekingClusterBomb::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:146 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Sentinel::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:160 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ShadowYog::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:188 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Shell::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:313 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand1::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:92 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand2::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:93 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonKing::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:127 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SokobanSentinel::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:180 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Spinner::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:104 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Statue::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:150 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SteelBee::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:129 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Succubus::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:136 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Tower::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:233 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Wraith::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:192 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:234 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::RottingFist::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:332 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::BurningFist::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:457 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::InfectingFist::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:552 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::PinningFist::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:679 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Zot::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:314 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:214 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::FetidRat::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:420 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::MirrorImage::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:159 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::PET::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:295 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::immunities (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:458 (0):
+
+  (no callers)

@@ -1,0 +1,41 @@
+**app/src/main/java/com/github/epd/sprout/sprites/RatKingSprite.java** — 39 lines, 4 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	import com.watabou.utils.Random;
+7	
+8	public class RatKingSprite extends MobSprite {
+9	
+10		public boolean festive;
+11	
+12		public RatKingSprite() {
+13			super();
+14	
+15			// Sometimes rat king just want to be a bit festive!
+16			festive = (Random.Int(5) == 0);
+17	
+18			final int c = festive ? 8 : 0;
+19	
+20			texture(Assets.RATKING);
+21	
+22			TextureFilm frames = new TextureFilm(texture, 16, 17);
+23	
+24			idle = new Animation(2, true);
+25			idle.frames(frames, c + 0, c + 0, c + 0, c + 1);
+26	
+27			run = new Animation(10, true);
+28			run.frames(frames, c + 2, c + 3, c + 4, c + 5, c + 6);
+29	
+30			attack = new Animation(15, false);
+31			attack.frames(frames, c + 0);
+32	
+33			die = new Animation(10, false);
+34			die.frames(frames, c + 0);
+35	
+36			play(idle);
+37		}
+38	}
+39	

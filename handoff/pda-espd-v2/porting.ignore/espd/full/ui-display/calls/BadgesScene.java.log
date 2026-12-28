@@ -1,0 +1,133 @@
+**app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java** — 131 lines, 12 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.Archs;
+7	import com.github.epd.sprout.ui.ExitButton;
+8	import com.github.epd.sprout.ui.NewRedButton;
+9	import com.github.epd.sprout.ui.RenderedTextMultiline;
+10	import com.watabou.noosa.Camera;
+11	import com.watabou.noosa.RenderedText;
+12	
+13	public class BadgesScene extends PixelScene {
+14	
+15		private NewRedButton btn;
+16		private NewRedButton btn2;
+17		private NewRedButton btn3;
+18		private NewRedButton btn4;
+19		private NewRedButton btn5;
+20		private NewRedButton btn6;
+21		private NewRedButton btn7;
+22		private NewRedButton btn8;
+23	
+24		@Override
+25		public void create() {
+26	
+27			String TXT1 = Messages.get(BadgesScene.class, "title");
+28	
+29			super.create();
+30	
+31			final float colWidth = Camera.main.width / (ShatteredPixelDungeon.landscape() ? 2 : 1);
+32			final float colTop = (Camera.main.height / 2) - (ShatteredPixelDungeon.landscape() ? 30 : 90);
+33	
+34			RenderedText title = renderText(TXT1, 8);
+35			title.hardlight(0xFFFF00);
+36			add(title);
+37	
+38			title.x = (colWidth - title.width()) / 2;
+39			title.y = colTop;
+40			align(title);
+41	
+42			RenderedTextMultiline text = renderMultiline("", 7);
+43			text.maxWidth((int) Math.min(colWidth, 120));
+44			//add( text );
+45	
+46			text.setPos((colWidth - text.width()) / 2, title.y + title.height() + 12);
+47			//	align(text);
+48	
+49	/*		btn = new NewRedButton(Messages.get(BadgesScene.class, "b1")) {
+50				@Override
+51				protected void onClick() {
+52					BadgesScene.this.add(new WndChallenges(ShatteredPixelDungeon
+53							.challenges(), true));
+54				}
+55			};
+56			btn.setRect(colWidth / 2 - 50, colTop + 30, 100, 18);
+57			add(btn);
+58	
+59			btn2 = new NewRedButton(Messages.get(BadgesScene.class, "b2")) {
+60				@Override
+61				protected void onClick() {
+62					Game.scene().add(new HelpIndex());
+63					Badges.validateSupporter2();
+64				}
+65			};
+66			btn2.setRect(colWidth / 2 - 50, colTop + 50, 100, 18);
+67			add(btn2);
+68	
+69			btn3= new NewRedButton("Game Settings #3 (Unavailable)") {
+70	            @Override
+71				protected void onClick() {
+72				}
+73			};
+74			btn3.setRect(colWidth / 2 - 50,colTop + 70,100,18);
+75			add (btn3);
+76	
+77			btn4= new NewRedButton("Game Settings #4 (Unavailable)") {
+78				@Override
+79				protected void onClick() {
+80				}
+81			};
+82			btn4.setRect(colWidth / 2 - 50,colTop + 90,100,18);
+83			add (btn4);
+84	
+85			btn5= new NewRedButton("Game Settings #5 (Unavailable)") {
+86				@Override
+87				protected void onClick() {
+88				}
+89			};
+90			btn5.setRect(colWidth / 2 - 50,colTop + 110,100,18);
+91			add (btn5);
+92	
+93			btn6= new NewRedButton("Game Settings #6 (Unavailable)") {
+94				@Override
+95				protected void onClick() {
+96				}
+97			};
+98			btn6.setRect(colWidth / 2 - 50,colTop + 130,100,18);
+99			add (btn6);
+100	
+101			btn7= new NewRedButton("Game Settings #7 (Unavailable)") {
+102				@Override
+103				protected void onClick() {
+104				}
+105			};
+106			btn7.setRect(colWidth / 2 - 50,colTop + 150,100,18);
+107			add (btn7);
+108	
+109			btn8= new NewRedButton("Game Settings #8 (Unavailable)") {
+110				@Override
+111				protected void onClick() {}
+112			};
+113			btn8.setRect(colWidth / 2 - 50,colTop + 170,100,18);
+114			add (btn8);
+115	*/
+116			Archs archs = new Archs();
+117			archs.setSize(Camera.main.width, Camera.main.height);
+118			addToBack(archs);
+119	
+120			ExitButton btnExit = new ExitButton();
+121			btnExit.setPos(Camera.main.width - btnExit.width(), 0);
+122			add(btnExit);
+123	
+124			fadeIn();
+125		}
+126	
+127		@Override
+128		protected void onBackPressed() {
+129			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+130		}
+131	}

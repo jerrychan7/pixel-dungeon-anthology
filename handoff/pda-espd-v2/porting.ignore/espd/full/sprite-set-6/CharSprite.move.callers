@@ -1,0 +1,6 @@
+
+Callers of "CharSprite.move" (34):
+
+method com.github.epd.sprout.sprites::CharSprite::move (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:125
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:100

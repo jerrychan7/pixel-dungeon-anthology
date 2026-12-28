@@ -1,0 +1,22 @@
+**app/src/main/java/com/github/epd/sprout/items/teleporter/HallsKey.java** — 20 lines, 3 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java, app/src/main/java/com/github/epd/sprout/items/teleporter/JournalPage.java
+
+1	
+2	package com.github.epd.sprout.items.teleporter;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+6	
+7	public class HallsKey extends JournalPage {
+8	
+9		{
+10			name = Messages.get(this, "name");
+11			image = ItemSpriteSheet.PAGE_12;
+12			room = 12;
+13		}
+14	
+15		@Override
+16		public String info() {
+17			return Messages.get(this, "desc");
+18		}
+19	}
+20	

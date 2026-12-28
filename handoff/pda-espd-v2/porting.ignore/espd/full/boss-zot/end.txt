@@ -1,0 +1,45 @@
+
+## 最后扣多少血取决于谁传入伤害
+
+Zot、分身和 Otiluke 遇到来源不是 `RelicMeleeWeapon` 或 `JupitersWraith` 实例的伤害，都先用四分之一伤害按 Java 单精度四舍五入作上界，再取 `Int(1, 上界)`。本体在召魔眼前换算，Otiluke 在检查哨兵后换算，分身直接换算。这里没有先检查是否还活着，也没有 `dmg > 0` 的保护。@Zot#damage @ZotPhase#damage @Otiluke#damage @Random#Int:29-31
+
+- 英雄攻击先在 `attackProc` 里调武器效果。遗物近战武器对这三者追加一次以武器为来源的伤害，抽取原值到两倍之间；电锯追加到四倍之间，但它继承普通近战武器，不享受豁免。两者之后仍可触发附魔。若效果已杀死目标，普通攻击不会再交主伤害；否则主伤害来源仍是英雄，仍需换算。@actors/hero/Hero#attackProc:1195-1200 @items/weapon/melee/relic/RelicMeleeWeapon#proc @items/weapon/melee/Chainsaw#Chainsaw,proc @actors/Char#attack:138-160
+- `JupitersWraith.proc` 对三者将局部整数乘四传父类，再按是否英雄远程使用回旋，不能把四倍写回普通攻击的实参；它的爆炸才明确把武器自身传给非英雄角色，减护甲后正伤才打，之后还可能麻痹幸存者。@items/weapon/missiles/JupitersWraith#proc:153-169,doExplode:273-290
+
+怪物父类处理恐惧恢复、睡眠转游荡、设警戒；进入角色层才拒绝已死目标，解除冰冻和魔法睡眠，用来源的**精确运行时类**先查免疫（归零）、否则查抗性（含零到原值随机），再试解除麻痹、扣盾后扣血，生命非正调用 `die(src)`。空来源通过前面的 `instanceof` 并不意味着这里安全：活目标调用 `src.getClass()` 会抛错。附加状态另在 `attachTo` 按状态类查免疫。@Mob#damage @actors/Char#damage,isAlive @actors/buffs/Buff#attachTo
+
+- 两眼各自返回共享的抗性、免疫集合，抗解离法杖、死亡及吸血附魔，免疫恐惧；宝珠不含解离抗性，另免疫毒气。@Eye#RESISTANCES,IMMUNITIES,resistances,immunities,L169-L173,L182-L184 @MagicEye#RESISTANCES,IMMUNITIES,resistances,immunities,L168-L172,L181-L183 @OrbOfZotMob#RESISTANCES,IMMUNITIES,resistances,immunities,L198-L201,L210-L213
+- Zot 和 Otiluke 各自返回本类静态集合，毒气、死亡附魔同时列在两边故按免疫处理；中毒仅有抗性。两者还免疫吸血附魔、恐惧、狂乱、魅惑、睡眠、燃烧、灵能冲击卷轴和眩晕。分身只覆盖抗性，抗闪电陷阱的电击类，继承空免疫集合。@Zot#RESISTANCES,IMMUNITIES,resistances,immunities,L293-L307 @Otiluke#RESISTANCES,IMMUNITIES,resistances,immunities,L191-L205 @ZotPhase#RESISTANCES,resistances,L145-L147 @actors/Char#immunities
+- 英雄汇总所带状态的免疫，抗性取元素戒指状态的判定结果或父类。普通眼怪在魔免和元素戒指完整抗性集合里，不能连带替魔眼或宝珠减伤；分身闪电则可命中魔免中的电击类。英雄另有时间静止直接返回、荆棘、坚韧、受伤后自动用药等处理，不能把调用 `damage` 等同于直接减生命。@actors/hero/Hero#immunities,resistances,damage @actors/buffs/MagicImmunity#L37-L49 @items/rings/RingOfElements#L43-L43,resistances
+
+英雄死亡可能消耗祝福十字架原地复活，普通十字架则可能打开复活窗口；各远程分支检查的是伤害调用**返回后**的生死。`fail` 写结果说明，背包没有十字架才提交失败排名，随后尝试 `saveAll` 并吞掉其异常；英雄已死且复活窗口实例存在时，后者会隐藏窗口并调用 `reallyDie`，不是照常写活人档。@actors/hero/Hero#die:1659-1707 @Dungeon#fail,saveAll @Otiluke#zap:153-160 @ZotPhase#doAttack:97-111 @Eye#attack:122-126
+
+## 清场、经验和恢复
+
+**Zot 的清场会重复发经验。** 先解锁，英雄活着才展示首领击杀横幅和声音；遍历本层怪物的浅副本，对所有分身和魔眼依次调用 `die(cause)`、`destroy()`、擦除精灵。没有按归属过滤，也不移除普通眼怪或宝珠。然后才走本体的父类死亡、喊话、尝试在死处创建友方 Otiluke。@Zot#die @scenes/GameScene#bossSlain
+
+- `Mob.die` 已经通过 `Char.die` 动态调用 `destroy`，清零生命、移出行动与查找集合、从层中删除。只要英雄还活着，敌对者记击杀，正经验发给英雄和找到的第一只宠物，不以集合删除成功或 `maxLvl` 为条件。故清场额外一次 `destroy` 会重复统计和发经验，不会再跑一次 `die` 的掉落；英雄可连续升级，宠物每次收经验都加击杀，达标且未满级升一级并清经验。非敌对宝珠也继承默认的一点经验，但不计敌对击杀。@Mob#die:567-580,destroy,EXP,maxLvl,hostile @actors/Char#die,destroy @actors/Actor#remove @actors/hero/Hero#checkpet,earnExp @actors/mobs/pets/PET#earnExp @OrbOfZotMob#L31-L40
+- 普通死亡另处理露珠、清层条件、盗贼臂章对掉率的调整；前一种掉落判定未过才抽后一种。药水和卷轴类别由生成器取物，已造好的物品直接用。这里的非露珠物品未开自动收集就落到死处，开了则尝试拾取、失败落到英雄格。最后刷新快捷栏，英雄活着且死处不可见才补死亡消息。@Mob#die:578-643,createLoot,createLootOther @items/Item#autocollect
+- 友方 Otiluke 和矿场首领不是同一类。死处不可通行或仍有人就返回空，本体没检查返回值也不重试。成功时延迟加入；英雄交谈时按救援徽章、首次交谈和是否已有信标选择对话和奖励，未取得时交付护符，最后置 `orbObtained`。不能在本体死亡时直接发护符。@Zot#die:137-139 @actors/mobs/npcs/OtilukeNPC#spawnAt,interact
+- 专用矿场首领层和 Zot 层分别设深度 66、99；上楼时深度 99 本就单独挡住，深度大于 55 的其他相应分支还看关卡锁，所以解锁不等于立即换层。@Dungeon#newMineBossLevel,newZotBossLevel @actors/hero/Hero#actAscend:1097-1105
+
+关卡保存锁和怪物集合；行动者保存时间和编号，角色保存位置、生命和上限、护盾、状态效果，怪物另存状态标签、看见敌人、目标格和原生标记，恢复标签时绑定本实例的状态。重新初始化调度会登记层中怪物。没有把敌人引用、射线缓存或跳跃倒计时存进去，新实例读档后需重选敌人、重新试攻，跳跃计数从十开始。@levels/Level#storeInBundle,restoreFromBundle @actors/Actor#storeInBundle,restoreFromBundle,init @actors/Char#storeInBundle,restoreFromBundle @Mob#storeInBundle,restoreFromBundle @Zot#timeToJump,JUMP_DELAY @Eye#beam @MagicEye#beam @OrbOfZotMob#beam
+
+本体读完父类就登记血条，Otiluke 只在恢复为非被动状态时登记。登记替换当前首领、关闭流血提示并在组件存在时显示；更新发现死亡或离开本层怪物集合就隐藏，否则直接按生命比缩放，低于四分之一打开流血提示，故超量回血也会反映在比例上。@Zot#restoreFromBundle @Otiluke#restoreFromBundle @ui/BossHealthBar#assignBoss,update
+
+## 网页版怎样拆、怎样验证
+
+以下是移植建议，不是已实现接口。六个类分别保留在 `src/logic/actors/mobs/` 的同名 TypeScript 文件；让关卡、物品、怪物状态和调度器通过逻辑接口调用，不让逻辑引用精灵、窗口或浏览器。具体约束如下：
+
+- `Eye`、`MagicEye`、`OrbOfZotMob` 仍是三个独立的怪物类，不互相继承。共用的 `gaze.ts` 只负责生成弹道、检查可见和逐格处理；`canAttack(enemy: Char): boolean` 每次刷新实例缓存，`doAttack(enemy: Char): boolean` 决定等待，`attack(enemy: Char): boolean` 消费该缓存。伤害取样、自损、文字和来源由各类传入。两眼的静态 `spawnAt(pos: number)` 可返回空，宝珠的不可；物品与怪物互造用延迟调用的工厂，避免模块初始化时互相实例化。
+- `Zot` 保留跳跃、数量检查和召唤，另抽 `zot-blast.ts` 放原精灵里的爆炸规则。`Mob.doAttack` 的可见分支留出启动攻击的虚方法，Zot 远攻在此排投射物并立即改地伤人，不能等画面通知才炸。给原精灵来源单独的非角色类型编号，不把渲染对象传回逻辑。`Otiluke` 和 `ZotPhase` 各自实现施法；三者只共用受伤数值换算函数，仍由各自的 `damage(dmg: number, src: DamageSource): void` 决定召唤、哨兵和父类调用位置。来源保留对象身份、可判断继承关系，抗性另按精确类型编号查。
+- `src/logic/outside.ts` 接入随机数、存档和输出。战斗时间由行动者推进，不读墙钟；角色 `spend` 先按减速或寒冷，再叠加速度与急速状态调整，文中拍数为传入值。随机数按原调用顺序抽，含满血回合、查看分身说明和可见粒子数；渲染内部随机独立。存档用同步容器和登记编号，不写类名、画面对象或待完成的动画。@actors/Char#spend @actors/Actor#spend
+- 逻辑 `notify` 只发角色编号、格子、效果参数和必要的等待编号；`src/render/` 画移动、光束、投射物和粒子，`src/ui/` 显示血条、对话和查看结果，`src/platform/` 承接声音和持久读写，日志仍走 `GLog`。攻击用 `waitFor` 保存续做步骤，画面经 `GameInput.finish` 报编号；射线与骷髅续做普通攻击完成入口，暗影弹续做 `onZapComplete`，闪电只续做 `call`。移动用 `waitForMove`，不把返回真的移动改成全局暂停；换层清旧等待。关卡加怪和推送的行动排队留在逻辑，不能交给画面决定何时占格。
+
+### 容易写错的例子
+
+1. 固定非豁免伤害为零，上界为零，双参 `Int(1,0)` 对负小数向零截断仍得一；换成向下取整就可能为零。用 `Math.fround` 保留单精度乘法、`Math.trunc` 保留截断，不交换上下界；女猎手已有 31 眼、10 分身且旁边有空位时，这次也要尝试造眼。@Random#Int:29-31 @Zot#damage,checkPhases,checkEyes
+2. 让 Zot 只缺一点生命且没有自动治疗状态，父类不改变生命。第一段后应超上限 99，后段仍抽随机数但不加；麻痹时只走后段。再用同样的速度比较两种跳跃，追近花两次、攻击替换花一次。浮点时间累加不能把 0.1、1.6 拍取整。@Zot#act,jump,doAttack,getCloser @Mob#act:926-930 @actors/Actor#spend
+3. 在水上给不飞行目标掷出奇数闪电伤害，例如 81 应得 121 而非 122；结束动画不再扣血。相反暗影弹完成前不动目标生命也不花施法时间。给射线只露出中间一格，动画期间换掉路径上的角色，完成时按新角色结算。@ZotPhase#doAttack:90-117 @Otiluke#doAttack,zap,onZapComplete @Eye#doAttack,attack:106-114
+4. 用两个不同实例的被动状态做哨兵比较；用浅副本遍历清场，验证一只分身产生两次经验而只有一次普通死亡。Java 哈希集合无固定先后，网页集合按插入顺序遍历时用固定候选顺序复测，不擅自改成距离优先。@Otiluke#damage:94-102 @Zot#die @Mob#destroy @OrbOfZotMob#chooseEnemy
+5. 构造 Yog 连续找位失败、怪物不足五只的情况，以显式数组边界检查重现负下标错误，不能让 JavaScript 的 `undefined` 静默跳过。没有合法跳点的地图用有限步测试观察重复抽样，不在正式行为里自行加保底落点；是否修正这些上游问题另议。@Yog#damage:118-136 @Eye#spawnAroundChance @Zot#jump:191-196

@@ -1,0 +1,12 @@
+$ node scripts/test-lock.ts -- vitest run --project node src/wiki/interface/category.test.ts src/ui/webmcp/receipts.test.ts
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ✓ |node| src/ui/webmcp/receipts.test.ts (21 tests) 85ms
+ ✓ |node| src/wiki/interface/category.test.ts (9 tests) 332ms
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  06:38:12
+   Duration  2.66s (transform 55%, import 35%, tests 11%)
+

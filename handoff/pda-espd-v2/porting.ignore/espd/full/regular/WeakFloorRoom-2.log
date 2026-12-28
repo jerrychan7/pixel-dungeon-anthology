@@ -1,0 +1,45 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java** — 43 lines, 3 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.levels.Level;
+5	import com.github.epd.sprout.levels.Terrain;
+6	import com.github.epd.sprout.levels.painters.Painter;
+7	import com.watabou.utils.Point;
+8	import com.watabou.utils.Random;
+9	
+10	public class WeakFloorRoom extends SpecialRoom {
+11	
+12		public void paint(Level level) {
+13	
+14			Painter.fill(level, this, Terrain.WALL);
+15			Painter.fill(level, this, 1, Terrain.CHASM);
+16	
+17			Door door = entrance();
+18			door.set(Door.Type.REGULAR);
+19	
+20			if (door.x == left) {
+21				for (int i = top + 1; i < bottom; i++) {
+22					Painter.drawInside(level, this, new Point(left, i),
+23							Random.IntRange(1, width() - 3), Terrain.EMPTY_SP);
+24				}
+25			} else if (door.x == right) {
+26				for (int i = top + 1; i < bottom; i++) {
+27					Painter.drawInside(level, this, new Point(right, i),
+28							Random.IntRange(1, width() - 3), Terrain.EMPTY_SP);
+29				}
+30			} else if (door.y == top) {
+31				for (int i = left + 1; i < right; i++) {
+32					Painter.drawInside(level, this, new Point(i, top),
+33							Random.IntRange(1, height() - 3), Terrain.EMPTY_SP);
+34				}
+35			} else if (door.y == bottom) {
+36				for (int i = left + 1; i < right; i++) {
+37					Painter.drawInside(level, this, new Point(i, bottom),
+38							Random.IntRange(1, height() - 3), Terrain.EMPTY_SP);
+39				}
+40			}
+41		}
+42	}
+43	

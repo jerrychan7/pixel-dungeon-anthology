@@ -1,0 +1,22 @@
+
+Callers of "damageRoll" (6):
+
+method com.github.epd.sprout.actors::Char::damageRoll (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:232
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:46
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:51
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java:34
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:29
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:135
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java:86
+

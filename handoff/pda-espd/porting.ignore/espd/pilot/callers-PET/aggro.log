@@ -1,0 +1,10 @@
+
+Callers of "aggro" (2):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::aggro (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:260
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:136
+
+method      aggro
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:491
+

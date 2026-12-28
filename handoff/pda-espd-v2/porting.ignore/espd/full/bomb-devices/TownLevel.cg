@@ -1,0 +1,389 @@
+2	package com.github.epd.sprout.levels;
+53	public class TownLevel extends Level {
+56		{
+57			color1 = 0x534f3e;
+58			color2 = 0xb9d661;
+59			special = false;
+60		}
+63		public int mineDepth = 0;
+65		public int[] scrollspots;
+66		public int[] storespots;
+67		//public int[] potionspots;
+70		private static final String MINEDEPTH = "mineDepth";
+71		private static final String SCROLLSPOTS = "scrollspots";
+72		private static final String STORESPOTS = "storespots";
+73		//private static final String POTIONSPOTS = "potionspots";
+75		@Override
+76		public void storeInBundle(Bundle bundle) {
+77			super.storeInBundle(bundle);
+78			bundle.put(MINEDEPTH, mineDepth);
+79			bundle.put(SCROLLSPOTS, scrollspots);
+80			bundle.put(STORESPOTS, storespots);
+81			//bundle.put(POTIONSPOTS, potionspots);
+82		}
+84		@Override
+85		public void restoreFromBundle(Bundle bundle) {
+86			super.restoreFromBundle(bundle);
+87			mineDepth = bundle.getInt(MINEDEPTH);
+88			scrollspots = bundle.getIntArray(SCROLLSPOTS);
+89			storespots = bundle.getIntArray(STORESPOTS);
+90			//if (Dungeon.version>134){
+91			//   potionspots = bundle.getIntArray(POTIONSPOTS);
+92			// }
+93			// storeStock();
+94		}
+96		private boolean checkOtiluke() {
+97			boolean check = false;
+98			for (Mob mob : mobs) {
+99				if (mob instanceof OtilukeNPC) {
+100					check = true;
+101				}
+102			}
+103			return check;
+104		}
+106		public void storeStock() {
+109			if (Actor.findChar(13 + getWidth() * 10) == null) {
+110				Mob shopkeeper = new Shopkeeper();
+111				shopkeeper.pos = 13 + getWidth() * 10;
+112				mobs.add(shopkeeper);
+113			}
+114			if (Actor.findChar(8 + getWidth() * 23) == null) {
+115				Mob shopkeeper2 = new Shopkeeper();
+116				shopkeeper2.pos = 8 + getWidth() * 23;
+117				mobs.add(shopkeeper2);
+119			}
+121			if (Badges.checkOtilukeRescued() && !checkOtiluke()) {
+122				if (Actor.findChar(32 + getWidth() * 15) == null) {
+123					Mob otiluke = new OtilukeNPC();
+124					otiluke.pos = 32 + getWidth() * 15;
+125					mobs.add(otiluke);
+126				}
+128				map[exit] = Terrain.STATUE;
+129			}
+131			if (storeRefresh()) {
+134				for (int i : scrollspots) {
+135					Heap heap = heaps.get(i);
+136					if (heap == null) {
+137						drop(new ScrollOfUpgrade(), i).type = Heap.Type.FOR_SALE;
+138					}
+139				}
+142				for (int i : storespots) {
+143					Heap heap = heaps.get(i);
+144					if (heap == null) {
+145						Item storeitem = storeItem();
+146						drop(storeitem, i).type = Heap.Type.FOR_SALE;
+147					}
+148				}
+149			}
+150		}
+152		public Item storeItem() {
+153			Item prize;
+154			switch (Random.Int(10)) {
+155				case 0:
+156					prize = new PotionOfHealing();
+157					break;
+158				case 1:
+159					prize = Generator.random(Generator.Category.SEEDRICH);
+160					break;
+161				case 2:
+162					prize = new PotionOfOverHealing();
+163					break;
+164				case 3:
+165					prize = new PotionOfOverHealing();
+166					break;
+167				case 5:
+168					prize = new ActiveMrDestructo2();
+169					break;
+170				case 6:
+171					prize = new SeekingClusterBombItem();
+172					break;
+173				case 7:
+174					prize = new DarkGold().quantity(50);
+175					break;
+176				case 8:
+177					prize = new DarkGold().quantity(50);
+178					break;
+179				case 9:
+180					prize = new Sungrass.Seed().quantity(5);
+181					break;
+182				default:
+183					prize = new PotionOfHealing();
+184					break;
+185			}
+187			return prize;
+189		}
+191		public boolean storeRefresh() {
+192			boolean check = false;
+193			if (Statistics.realdeepestFloor > mineDepth) {
+194				mineDepth = Statistics.realdeepestFloor;
+195				check = true;
+196			}
+197			return check;
+198		}
+201		@Override
+202		protected void createItems() {
+204			/* 6 + getWidth() * 25	to    10 + getWidth() *25  Magic
+205			 * 4 + getWidth() * 27   to    4 + getWidth() * 22
+206			 * 
+207			 * 7 + getWidth() * 10	to    7 + getWidth() * 7		Normal
+208			 * 12 + getWidth() * 13	to    12 + getWidth() * 8	
+209			 */
+210			//drop(new PotionOfLiquidFlame(), 9 + getWidth() * 24).type = Heap.Type.FOR_SALE;
+212			Mob shopkeeper = new Shopkeeper();
+213			shopkeeper.pos = 13 + getWidth() * 10;
+214			mobs.add(shopkeeper);
+216			Mob shopkeeper2 = new Shopkeeper();
+217			shopkeeper2.pos = 8 + getWidth() * 23;
+218			mobs.add(shopkeeper2);
+219		  /*
+220	      Mob shopkeeper3 =  new Shopkeeper();
+221	      shopkeeper3.pos = 22 + getWidth() * 8;
+222	      mobs.add(shopkeeper3);
+223	      */
+225			Mob bluecat = new BlueCat();
+226			bluecat.pos = 35 + getWidth() * 5;
+227			mobs.add(bluecat);
+230			Mob tinkerer1 = new Tinkerer4();
+231			tinkerer1.pos = 31 + getWidth() * 20;
+232			mobs.add(tinkerer1);
+234			Mob tinkerer2 = new Tinkerer5();
+235			tinkerer2.pos = 14 + getWidth() * 33;
+236			mobs.add(tinkerer2);
+239			scrollspots = new int[11];
+240			scrollspots[0] = 4 + getWidth() * 27;
+241			scrollspots[1] = 4 + getWidth() * 26;
+242			scrollspots[2] = 4 + getWidth() * 25;
+243			scrollspots[3] = 4 + getWidth() * 24;
+244			scrollspots[4] = 4 + getWidth() * 23;
+245			scrollspots[5] = 4 + getWidth() * 22;
+247			scrollspots[6] = 6 + getWidth() * 25;
+248			scrollspots[7] = 7 + getWidth() * 25;
+249			scrollspots[8] = 8 + getWidth() * 25;
+250			scrollspots[9] = 9 + getWidth() * 25;
+251			scrollspots[10] = 10 + getWidth() * 25;
+253			storespots = new int[9];
+254			storespots[0] = 7 + getWidth() * 10;
+255			storespots[1] = 7 + getWidth() * 9;
+256			storespots[2] = 7 + getWidth() * 8;
+257			storespots[3] = 7 + getWidth() * 7;
+259			storespots[4] = 12 + getWidth() * 13;
+260			storespots[5] = 12 + getWidth() * 12;
+261			storespots[6] = 12 + getWidth() * 11;
+262			storespots[7] = 12 + getWidth() * 10;
+263			storespots[8] = 12 + getWidth() * 9;
+265	     /*
+266	      potionspots = new int[10];
+267	      potionspots[0] =  20 + getWidth() * 6;
+268	      potionspots[1] =  20 + getWidth() * 7;
+269	      potionspots[2] =  20 + getWidth() * 8;
+270	      potionspots[3] =  20 + getWidth() * 9;
+272	      potionspots[4] =  20 + getWidth() * 10;
+273	      potionspots[5] =  20 + getWidth() * 11;
+274	      potionspots[6] =  21 + getWidth() * 6;
+275	      potionspots[7] =  22 + getWidth() * 6;
+276	      potionspots[8] =  23 + getWidth() * 6;
+277	      potionspots[9] =  24 + getWidth() * 6;
+278	        */
+280			storeStock();
+282			Alter alter = new Alter();
+283			alter.seed(this, 33 + getWidth() * 32, 1);
+284			blobs.put(Alter.class, alter);
+286			addChest(39 + getWidth() * 4);
+287			addChest(40 + getWidth() * 4);
+288			addChest(41 + getWidth() * 4);
+289			addChest(42 + getWidth() * 4);
+291			addChest(41 + getWidth() * 18);
+292			addChest(42 + getWidth() * 18);
+294			addChest(7 + getWidth() * 5);
+295			addChest(8 + getWidth() * 5);
+296			addChest(9 + getWidth() * 5);
+298			addChest(27 + getWidth() * 11);
+299			addChest(27 + getWidth() * 12);
+301			//Activate Bunny Rancher Mode
+302	      /*
+303	      for (int i = 0; i < LENGTH; i++) {
+304				if (Random.Int(10)<2 && map[i]==Terrain.EMPTY){
+305					Bunny pet = new Bunny();
+306					mobs.add(pet); pet.pos = i;
+307					Actor.occupyCell(pet);
+308				}
+309			}
+310			*/
+312		}
+314		private void addChest(int pos) {
+316			Item prize;
+317			switch (Random.Int(10)) {
+318				case 0:
+319					prize = new Egg();
+320					break;
+321				case 1:
+322					prize = new Phaseshift.Seed();
+323					break;
+324				case 2:
+325					prize = Generator.random(Generator.Category.BERRY);
+326					break;
+327				case 3:
+328					prize = new Starflower.Seed();
+329					break;
+330				case 5:
+331					prize = new ActiveMrDestructo();
+332					break;
+333				case 6:
+334					prize = new SeekingClusterBombItem();
+335					break;
+336				default:
+337					prize = new Gold(Random.IntRange(1, 5));
+338					break;
+339			}
+341			drop(prize, pos).type = Heap.Type.CHEST;
+342		}
+345		@Override
+346		public void press(int cell, Char ch) {
+348			if (!special) {
+349				storeStock();
+350				special = true;
+351			}
+353			if (pit[cell] && ch == Dungeon.hero) {
+354				Chasm.heroFall(cell);
+355				return;
+356			}
+358			TimekeepersHourglass.timeFreeze timeFreeze = null;
+360			if (ch != null)
+361				timeFreeze = ch.buff(TimekeepersHourglass.timeFreeze.class);
+363			boolean trap = false;
+364			boolean interrupt = false;
+366			switch (map[cell]) {
+369				case Terrain.HIGH_GRASS:
+370					HighGrass.trample(this, cell, ch);
+371					break;
+373				case Terrain.WELL:
+374					WellWater.affectCell(cell);
+375					break;
+377				case Terrain.ALCHEMY:
+378					if (ch == null) {
+379						Alchemy.transmute(cell);
+380					}
+381					break;
+383				case Terrain.PEDESTAL:
+384					if (ch == null) {
+385						Alter.transmute(cell);
+386					}
+387					break;
+390				case Terrain.DOOR:
+391					Door.enter(cell);
+392					break;
+393			}
+395			if (trap) {
+397				if (Dungeon.visible[cell])
+398					Sample.INSTANCE.play(Assets.SND_TRAP);
+400				if (ch == Dungeon.hero)
+401					Dungeon.hero.interrupt();
+403				set(cell, Terrain.INACTIVE_TRAP);
+404				GameScene.updateMap(cell);
+405			}
+407			if (interrupt) {
+409				Dungeon.hero.interrupt();
+410				GameScene.updateMap(cell);
+411			}
+413			Plant plant = plants.get(cell);
+414			if (plant != null) {
+415				plant.activate(ch);
+416			}
+417		}
+420		@Override
+421		public void mobPress(Mob mob) {
+423			int cell = mob.pos;
+425			if (pit[cell] && !mob.flying) {
+426				Chasm.mobFall(mob);
+427				return;
+428			}
+430			boolean trap = true;
+432			switch (map[cell]) {
+434				case Terrain.TOXIC_TRAP:
+435					ToxicTrap.trigger(cell, mob);
+436					break;
+438				case Terrain.FIRE_TRAP:
+439					FireTrap.trigger(cell, mob);
+440					break;
+442				case Terrain.PARALYTIC_TRAP:
+443					ParalyticTrap.trigger(cell, mob);
+444					break;
+447				case Terrain.POISON_TRAP:
+448					PoisonTrap.trigger(cell, mob);
+449					break;
+451				case Terrain.ALARM_TRAP:
+452					AlarmTrap.trigger(cell, mob);
+453					break;
+455				case Terrain.LIGHTNING_TRAP:
+456					LightningTrap.trigger(cell, mob);
+457					break;
+459				case Terrain.GRIPPING_TRAP:
+460					GrippingTrap.trigger(cell, mob);
+461					break;
+463				case Terrain.SUMMONING_TRAP:
+464					SummoningTrap.trigger(cell, mob);
+465					break;
+467				case Terrain.DOOR:
+468					Door.enter(cell);
+470				default:
+471					trap = false;
+472			}
+474			if (trap) {
+475				if (Dungeon.visible[cell]) {
+476					Sample.INSTANCE.play(Assets.SND_TRAP);
+477				}
+478				set(cell, Terrain.INACTIVE_TRAP);
+479				GameScene.updateMap(cell);
+480			}
+482			Plant plant = plants.get(cell);
+483			if (plant != null) {
+484				plant.activate(mob);
+485			}
+487			Dungeon.observe();
+488		}
+490		@Override
+491		public String tilesTex() {
+492			return Assets.TILES_TOWN;
+493		}
+495		@Override
+496		public String waterTex() {
+497			return Assets.WATER_PRISON;
+498		}
+500		@Override
+501		protected boolean build() {
+503			setSize(48, 48);
+505			map = TownLayouts.TOWN_LAYOUT.clone();
+507			buildFlagMaps();
+508			cleanWalls();
+510			entrance = 25 + getWidth() * 21;
+511			exit = 5 + getWidth() * 40;
+514			return true;
+515		}
+517		@Override
+518		protected void createMobs() {
+520		}
+523		@Override
+524		public String tileDesc(int tile) {
+525			switch (tile) {
+526				case Terrain.EMPTY_DECO:
+527					return Messages.get(TownLevel.class, "empty_desc");
+528				default:
+529					return super.tileDesc(tile);
+530			}
+531		}
+533		@Override
+534		public String tileName(int tile) {
+535			switch (tile) {
+536				case Terrain.WATER:
+537					return Messages.get(CityLevel.class, "water_desc");
+538				case Terrain.HIGH_GRASS:
+539					return Messages.get(CityLevel.class, "high_grass_desc");
+540				default:
+541					return super.tileName(tile);
+542			}
+543		}
+546		@Override
+547		public int randomRespawnCell() {
+548			return -1;
+549		}
+552	}

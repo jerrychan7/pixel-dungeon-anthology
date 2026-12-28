@@ -1,0 +1,126 @@
+{
+  "symbol": "getPoints",
+  "targets": [
+    {
+      "name": "getPoints",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 116,
+      "id": "method:f359fb4acb9c72f374aba3f2990eb130",
+      "qualifiedName": "com.watabou.utils::Rect::getPoints",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getPoints",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 116,
+        "id": "method:f359fb4acb9c72f374aba3f2990eb130",
+        "qualifiedName": "com.watabou.utils::Rect::getPoints",
+        "language": "java"
+      },
+      "roots": [
+        "method:f359fb4acb9c72f374aba3f2990eb130"
+      ],
+      "callers": [
+        {
+          "id": "method:32c2cc765123f6d00dc36b73293d7da4",
+          "name": "canConnect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 169,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            173
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:424a12eeb3667b17bac5602d1d36e915",
+          "name": "placeDoors",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 105,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:32c2cc765123f6d00dc36b73293d7da4",
+          "target": "method:f359fb4acb9c72f374aba3f2990eb130",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "i.getPoints"
+          },
+          "line": 173,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:424a12eeb3667b17bac5602d1d36e915",
+          "target": "method:f359fb4acb9c72f374aba3f2990eb130",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "i.getPoints"
+          },
+          "line": 112,
+          "column": 19,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "canConnect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 169,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        173
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeDoors",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 105,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

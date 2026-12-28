@@ -1,0 +1,64 @@
+**app/src/main/java/com/github/epd/sprout/plants/Icecap.java** — 62 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	
+2	package com.github.epd.sprout.plants;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Fire;
+7	import com.github.epd.sprout.actors.blobs.Freezing;
+8	import com.github.epd.sprout.items.potions.PotionOfFrost;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.github.epd.sprout.utils.BArray;
+13	import com.watabou.utils.PathFinder;
+14	
+15	public class Icecap extends Plant {
+16	
+17		private static final String TXT_DESC = Messages.get(Icecap.class, "desc");
+18	
+19		{
+20			image = 1;
+21			plantName = Messages.get(this, "name");
+22		}
+23	
+24		@Override
+25		public void activate(Char ch) {
+26			super.activate(ch);
+27	
+28			PathFinder
+29					.buildDistanceMap(pos, BArray.not(Level.losBlocking, null), 1);
+30	
+31			Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+32	
+33			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+34				if (PathFinder.distance[i] < Integer.MAX_VALUE) {
+35					Freezing.affect(i, fire);
+36				}
+37			}
+38		}
+39	
+40		@Override
+41		public String desc() {
+42			return TXT_DESC;
+43		}
+44	
+45		public static class Seed extends Plant.Seed {
+46			{
+47				plantName = Messages.get(Icecap.class, "name");
+48	
+49				name = Messages.get(this, "name");
+50				image = ItemSpriteSheet.SEED_ICECAP;
+51	
+52				plantClass = Icecap.class;
+53				alchemyClass = PotionOfFrost.class;
+54			}
+55	
+56			@Override
+57			public String desc() {
+58				return Messages.get(Plant.class, "seeddesc", plantName);
+59			}
+60		}
+61	}
+62	

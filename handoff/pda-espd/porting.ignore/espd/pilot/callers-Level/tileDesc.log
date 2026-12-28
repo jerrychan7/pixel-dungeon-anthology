@@ -1,0 +1,106 @@
+
+Callers of "tileDesc" (34):
+
+method com.github.epd.sprout.levels::Level::tileDesc (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1547
+method      WndInfoCell
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:49
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:129
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:178
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:158
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:157
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:275
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:139
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:318
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:452
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:529
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:125
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:119
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:180
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:578
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:139
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:236
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:190
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:156
+
+method      tileDesc (calls itself)
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1591, 1594
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:258
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:167
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:133
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:147
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:327
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:179
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:530
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:264
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:249
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:183
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:293
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:171
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:153
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:160
+
+method      tileDesc
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:229
+

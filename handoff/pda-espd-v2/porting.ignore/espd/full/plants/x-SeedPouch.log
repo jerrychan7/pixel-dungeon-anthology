@@ -1,0 +1,4 @@
+**app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java** — 44 lines, 4 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/bags/Bag.java
+15	import com.github.epd.sprout.plants.Plant;
+18	public class SeedPouch extends Bag {
+35					|| item instanceof Plant.Seed

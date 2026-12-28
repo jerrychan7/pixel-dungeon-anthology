@@ -1,0 +1,76 @@
+
+Callers of "storeInBundle" (24):
+
+method com.github.epd.sprout.actors::Actor::storeInBundle (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:57
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java:37
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:141
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:22
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java:16
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:36
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java:16
+
+method      storeInBundle
+  app/src/main/java/com/watabou/utils/Bundlable.java:8
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java:20
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:72
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:22
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java:19
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:185
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:123
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java:18
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java:20
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:22
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java:20
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:33
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:24
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:316
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:23
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java:16
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:29
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:98
+

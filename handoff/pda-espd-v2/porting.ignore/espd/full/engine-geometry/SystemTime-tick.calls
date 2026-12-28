@@ -1,0 +1,86 @@
+{
+  "symbol": "tick",
+  "targets": [
+    {
+      "name": "tick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/SystemTime.java",
+      "startLine": 8,
+      "id": "method:fa9a11b65a183b57c2d22b6a4aa5175d",
+      "qualifiedName": "com.watabou.utils::SystemTime::tick",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/SystemTime.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "tick",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/SystemTime.java",
+        "startLine": 8,
+        "id": "method:fa9a11b65a183b57c2d22b6a4aa5175d",
+        "qualifiedName": "com.watabou.utils::SystemTime::tick",
+        "language": "java"
+      },
+      "roots": [
+        "method:fa9a11b65a183b57c2d22b6a4aa5175d"
+      ],
+      "callers": [
+        {
+          "id": "method:50c8137d73290f3469234ec32318a0b2",
+          "name": "onDrawFrame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 190,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            197
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:50c8137d73290f3469234ec32318a0b2",
+          "target": "method:fa9a11b65a183b57c2d22b6a4aa5175d",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SystemTime.tick"
+          },
+          "line": 197,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "onDrawFrame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 190,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        197
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

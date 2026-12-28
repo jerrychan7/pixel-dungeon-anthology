@@ -1,0 +1,72 @@
+
+Callers of "painter" — 12 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::CatacombLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:90 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::CavesLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:68 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::ChasmLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:103 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::CityLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:65 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::FortressLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:98 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::HallsLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:82 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::LastShopLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:75 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::MineLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:62 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::PrisonLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:56 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+method com.github.epd.sprout.levels::RegularLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114 (1):
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:65
+
+
+method com.github.epd.sprout.levels::SewerLevel::painter (java) — app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:62 (1):
+
+method      painter
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+
+field com.watabou.noosa::RenderedText::painter (java) — app/src/main/java/com/watabou/noosa/RenderedText.java:21 (0):
+
+  (no callers)

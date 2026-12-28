@@ -1,0 +1,25 @@
+
+Callers of "VioletDragon" (7):
+
+class com.github.epd.sprout.actors.mobs.pets::VioletDragon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:22
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:19
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:35
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:15
+
+method      act [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:602
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:161
+
+method      petCall [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:148
+

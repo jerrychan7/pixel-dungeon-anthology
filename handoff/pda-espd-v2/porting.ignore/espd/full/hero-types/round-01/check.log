@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/hero-types/round-01/hero-types.md sha256=f49f2c9c64300c6a66f7a1e856c3d073f0060835e5c667c8052954d333135055
+porting.ignore/espd/full/hero-types/targets.txt sha256=2c14df81820f99cdf7cba72f4b6255c5e25bbeba3373f6f40c6ccd3b1621ecb2
+
+检查了 1 份文档、0 份源码，共 234 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java show=38 coverage=38 一致=true 已指到=38 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java show=29 coverage=29 一致=true 已指到=29 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/HeroSubClass.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=4

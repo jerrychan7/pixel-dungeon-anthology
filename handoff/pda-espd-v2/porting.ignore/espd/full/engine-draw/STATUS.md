@@ -1,0 +1,6 @@
+# engine-draw
+
+tree-d786b6d5fe7665da / task-79 / task-202，写者 espd-v2/engine-draw。输入 c2e4500d；ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。北京时间 2026-12-27 05:02:23 开始，范围 targets.txt，未通过，待完成源码调研、work.md、自检和独立审核。恢复：在 pda-espd-v2/pd.ignore/espd 执行 `../../node_modules/.bin/codegraph.cmd node Tilemap`；重读 ../START.md 后再继续。
+05:02–05:13 CodeGraph 核查五主文件及关联调用；05:13–05:16:30 写作及自检，写者与提交同上。source-01.md 为路径展开前底稿，work.md 为当前稿。round-01/engine-draw.md SHA256 8b550d01019cfbd4bd2bbc5448bce68f8c476b19baf39b4af2812f948afa1e77。round-01/check.log 记录 108 引用 0 错警，5 个主文件 72 成员覆盖双零。复核：`node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/engine-draw/round-01/engine-draw.md porting.ignore/espd/full/engine-draw/targets.txt`。05:16 拟派 draw-r01 初审上述快照全篇与 targets.txt 源码，创建只读任务报 Team task limit 256 reached，已报主管，等指示，尚未通过。
+2026-12-27T05:17:40.0234792+08:00 主管批准复用 task-202，拟派 espd-v2/engine-draw/draw-r01，编号 task-202-r01，high，只读审核 round-01/engine-draw.md 上述哈希全文、targets.txt 五主文件与调用，待结论。
+2026-12-27T06:50:16.4468758+08:00 原审 draw-r01 已于05:17登记后实际派出，有 subagent started 回执。06:49:54 起按 handoff-0632/RECOVER-WRITER.md 恢复，task-202 revision 2 进行中，已向原审发送定点取回请求，有送达回执。未收到审结前保持隔离。索引建议：色块与粒子的缩放和着色、绘图程序切换、地牢地图的增量更新与相机裁剪。

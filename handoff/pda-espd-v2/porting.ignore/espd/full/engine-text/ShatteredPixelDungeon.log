@@ -1,0 +1,425 @@
+**app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java** — 423 lines, 74 symbols · used by 56 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java, +48 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import android.annotation.SuppressLint;
+5	import android.content.pm.ActivityInfo;
+6	import android.os.Bundle;
+7	import android.util.DisplayMetrics;
+8	import android.util.Log;
+9	import android.view.View;
+10	
+11	import com.github.epd.sprout.messages.Languages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.github.epd.sprout.scenes.PixelScene;
+14	import com.github.epd.sprout.scenes.TitleScene;
+15	import com.watabou.noosa.Game;
+16	import com.watabou.noosa.RenderedText;
+17	import com.watabou.noosa.audio.Music;
+18	import com.watabou.noosa.audio.Sample;
+19	
+20	import java.util.Locale;
+21	
+22	import javax.microedition.khronos.opengles.GL10;
+23	
+24	public class ShatteredPixelDungeon extends Game {
+25	
+26		public ShatteredPixelDungeon() {
+27			super(TitleScene.class);
+28	
+29			com.watabou.utils.Bundle
+30					.addAlias(
+31							com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion.class,
+32							"com.github.epd.sprout.items.scrolls.ScrollOfWeaponUpgrade");
+33	
+34		}
+35	
+36		@SuppressWarnings("deprecation")
+37		@Override
+38		protected void onCreate(Bundle savedInstanceState) {
+39			super.onCreate(savedInstanceState);
+40	
+41			updateImmersiveMode();
+42	
+43			DisplayMetrics metrics = new DisplayMetrics();
+44			instance.getWindowManager().getDefaultDisplay().getMetrics(metrics);
+45			boolean landscape = metrics.widthPixels > metrics.heightPixels;
+46	
+47			if (Preferences.INSTANCE.getBoolean(Preferences.KEY_LANDSCAPE, false) != landscape) {
+48				landscape(!landscape);
+49			}
+50	
+51			Music.INSTANCE.enable(music());
+52			Sample.INSTANCE.enable(soundFx());
+53	
+54			Sample.INSTANCE.load(Assets.SND_CLICK, Assets.SND_GOLD,
+55	
+56					Assets.SND_STEP, Assets.SND_WATER, Assets.SND_OPEN,
+57					Assets.SND_UNLOCK, Assets.SND_ITEM, Assets.SND_DEWDROP,
+58					Assets.SND_HIT, Assets.SND_MISS,
+59	
+60					Assets.SND_DESCEND, Assets.SND_EAT, Assets.SND_READ,
+61					Assets.SND_LULLABY, Assets.SND_DRINK, Assets.SND_SHATTER,
+62					Assets.SND_ZAP, Assets.SND_LIGHTNING, Assets.SND_LEVELUP,
+63					Assets.SND_DEATH, Assets.SND_CHALLENGE, Assets.SND_CURSED,
+64					Assets.SND_EVOKE, Assets.SND_TRAP, Assets.SND_TOMB,
+65					Assets.SND_ALERT, Assets.SND_MELD, Assets.SND_BOSS,
+66					Assets.SND_BLAST, Assets.SND_PLANT, Assets.SND_RAY,
+67					Assets.SND_BEACON, Assets.SND_TELEPORT, Assets.SND_CHARMS,
+68					Assets.SND_MASTERY, Assets.SND_PUFF, Assets.SND_ROCKS,
+69					Assets.SND_BURNING, Assets.SND_FALLING, Assets.SND_GHOST,
+70					Assets.SND_SECRET, Assets.SND_BONES, Assets.SND_BEE,
+71					Assets.SND_MIMIC);
+72	
+73			if (classicFont()) {
+74				RenderedText.setFont("pixelfont.ttf");
+75			} else {
+76				RenderedText.setFont(null);
+77			}
+78		}
+79	
+80	
+81		@Override
+82		public void onWindowFocusChanged(boolean hasFocus) {
+83	
+84			super.onWindowFocusChanged(hasFocus);
+85	
+86			if (hasFocus) {
+87				updateImmersiveMode();
+88			}
+89		}
+90	
+91		public static void switchNoFade(Class<? extends PixelScene> c) {
+92			PixelScene.noFade = true;
+93			switchScene(c);
+94		}
+95	
+96		/*
+97		 * ---> Prefernces
+98		 */
+99	
+100		public static void landscape(boolean value) {
+101			Game.instance
+102					.setRequestedOrientation(value ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+103							: ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+104			Preferences.INSTANCE.put(Preferences.KEY_LANDSCAPE, value);
+105		}
+106	
+107		public static boolean landscape() {
+108			return width > height;
+109		}
+110	
+111		public static void scale(int value) {
+112			Preferences.INSTANCE.put(Preferences.KEY_SCALE, value);
+113			switchScene(TitleScene.class);
+114		}
+115	
+116		// *** IMMERSIVE MODE ****
+117	
+118		private static boolean immersiveModeChanged = false;
+119	
+120		@SuppressLint("NewApi")
+121		public static void immerse(boolean value) {
+122			Preferences.INSTANCE.put(Preferences.KEY_IMMERSIVE, value);
+123	
+124			instance.runOnUiThread(new Runnable() {
+125				@Override
+126				public void run() {
+127					updateImmersiveMode();
+128					immersiveModeChanged = true;
+129				}
+130			});
+131		}
+132	
+133		@Override
+134		public void onSurfaceChanged(GL10 gl, int width, int height) {
+135			super.onSurfaceChanged(gl, width, height);
+136	
+137			if (immersiveModeChanged) {
+138				requestedReset = true;
+139				immersiveModeChanged = false;
+140			}
+141		}
+142	
+143		@SuppressLint("NewApi")
+144		public static void updateImmersiveMode() {
+145			if (android.os.Build.VERSION.SDK_INT >= 19) {
+146				try {
+147					// Sometime NullPointerException happens here
+148					instance.getWindow()
+149							.getDecorView()
+150							.setSystemUiVisibility(
+151									immersed() ? View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+152											| View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+153											| View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+154											| View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+155											| View.SYSTEM_UI_FLAG_FULLSCREEN
+156											| View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+157											: 0);
+158				} catch (Exception e) {
+159					reportException(e);
+160				}
+161			}
+162		}
+163	
+164		public static boolean immersed() {
+165			return Preferences.INSTANCE
+166					.getBoolean(Preferences.KEY_IMMERSIVE, false);
+167		}
+168	
+169		// *****************************
+170	
+171		public static int scale() {
+172			return Preferences.INSTANCE.getInt(Preferences.KEY_SCALE, 0);
+173		}
+174	
+175		public static void zoom(int value) {
+176			Preferences.INSTANCE.put(Preferences.KEY_ZOOM, value);
+177		}
+178	
+179		public static int zoom() {
+180			return Preferences.INSTANCE.getInt(Preferences.KEY_ZOOM, 0);
+181		}
+182	
+183		public static void music(boolean value) {
+184			Music.INSTANCE.enable(value);
+185			Preferences.INSTANCE.put(Preferences.KEY_MUSIC, value);
+186		}
+187	
+188		public static boolean music() {
+189			return Preferences.INSTANCE.getBoolean(Preferences.KEY_MUSIC, false);
+190		}
+191	
+192		public static void autocollect(boolean value) {
+193			Preferences.INSTANCE.put(Preferences.KEY_AUTOCOLLECT, value);
+194		}
+195	
+196		public static boolean autocollect() {
+197			return Preferences.INSTANCE.getBoolean(Preferences.KEY_AUTOCOLLECT, false);
+198		}
+199	
+200		public static void soundFx(boolean value) {
+201			Sample.INSTANCE.enable(value);
+202			Preferences.INSTANCE.put(Preferences.KEY_SOUND_FX, value);
+203		}
+204	
+205		public static boolean soundFx() {
+206			return Preferences.INSTANCE.getBoolean(Preferences.KEY_SOUND_FX, false);
+207		}
+208	
+209		public static void brightness(int value) {
+210			Preferences.INSTANCE.put(Preferences.KEY_BRIGHTNESS, value);
+211			GameScene.updateFog();
+212		}
+213	
+214		public static int brightness() {
+215			return Preferences.INSTANCE.getInt(Preferences.KEY_BRIGHTNESS, 2, -2, 2);
+216		}
+217	
+218		public static void mapSize(int value) {
+219			Preferences.INSTANCE.put(Preferences.KEY_MAPSIZE, value);
+220		}
+221	
+222		public static int mapSize() {
+223			return Preferences.INSTANCE.getInt(Preferences.KEY_MAPSIZE, 1, 1, 3);
+224		}
+225	
+226		public static void dewmode(int value) {
+227			Preferences.INSTANCE.put(Preferences.KEY_DEWMODE, value);
+228		}
+229	
+230		public static int dewmode() {
+231			return Preferences.INSTANCE.getInt(Preferences.KEY_DEWMODE, 0);
+232		}
+233	
+234		public static void language(Languages lang) {
+235			Preferences.INSTANCE.put(Preferences.KEY_LANG, lang.code());
+236		}
+237	
+238		public static Languages language() {
+239			String code = Preferences.INSTANCE.getString(Preferences.KEY_LANG, null);
+240			if (code == null){
+241				return Languages.matchLocale(Locale.getDefault());
+242			} else {
+243				return Languages.matchCode(code);
+244			}
+245		}
+246	
+247		public static void classicFont(boolean classic) {
+248			Preferences.INSTANCE.put(Preferences.KEY_CLASSICFONT, classic);
+249			if (classic) {
+250				RenderedText.setFont("pixelfont.ttf");
+251			} else {
+252				RenderedText.setFont(null);
+253			}
+254		}
+255	
+256		public static boolean classicFont() {
+257			return Preferences.INSTANCE.getBoolean(Preferences.KEY_CLASSICFONT,
+258					(language() != Languages.CHINESE));
+259		}
+260	
+261		public static void lastClass(int value) {
+262			Preferences.INSTANCE.put(Preferences.KEY_LAST_CLASS, value);
+263		}
+264	
+265		public static int lastClass() {
+266			return Preferences.INSTANCE.getInt(Preferences.KEY_LAST_CLASS, 0, 0, 3);
+267		}
+268	
+269		public static void challenges(int value) {
+270			Preferences.INSTANCE.put(Preferences.KEY_CHALLENGES, value);
+271		}
+272	
+273		public static int challenges() {
+274			return Preferences.INSTANCE.getInt(Preferences.KEY_CHALLENGES, 0, 0, Challenges.MAX_VALUE);
+275		}
+276	
+277		public static void quickSlots(int value) {
+278			Preferences.INSTANCE.put(Preferences.KEY_QUICKSLOTS, value);
+279		}
+280	
+281		public static int quickSlots() {
+282			return Preferences.INSTANCE.getInt(Preferences.KEY_QUICKSLOTS, 3, 0, 4);
+283		}
+284	
+285		public static void flipToolbar(boolean value) {
+286			Preferences.INSTANCE.put(Preferences.KEY_FLIPTOOLBAR, value);
+287		}
+288	
+289		public static boolean flipToolbar() {
+290			return Preferences.INSTANCE.getBoolean(Preferences.KEY_FLIPTOOLBAR, false);
+291		}
+292	
+293		public static void flipTags(boolean value) {
+294			Preferences.INSTANCE.put(Preferences.KEY_FLIPTAGS, value);
+295		}
+296	
+297		public static boolean flipTags() {
+298			return Preferences.INSTANCE.getBoolean(Preferences.KEY_FLIPTAGS, false);
+299		}
+300	
+301		public static void toolbarMode(String value) {
+302			Preferences.INSTANCE.put(Preferences.KEY_BARMODE, value);
+303		}
+304	
+305		public static String toolbarMode() {
+306			return Preferences.INSTANCE.getString(Preferences.KEY_BARMODE, !landscape() ? "SPLIT" : "GROUP");
+307		}
+308	
+309		public static void intro(boolean value) {
+310			Preferences.INSTANCE.put(Preferences.KEY_INTRO, value);
+311		}
+312	
+313		public static boolean intro() {
+314			return Preferences.INSTANCE.getBoolean(Preferences.KEY_INTRO, true);
+315		}
+316	
+317		public static void version(int value) {
+318			Preferences.INSTANCE.put(Preferences.KEY_VERSION, value);
+319		}
+320	
+321		public static int version() {
+322			return Preferences.INSTANCE.getInt(Preferences.KEY_VERSION, 0);
+323		}
+324	
+325		/*
+326		 * <--- Preferences
+327		 */
+328	
+329		public static void reportException(Throwable tr) {
+330			Log.e("PD", Log.getStackTraceString(tr));
+331		}
+332	
+333	
+334		/* Easy Options */
+335	
+336		public static void moreHeroHP(boolean value) {
+337			Preferences.INSTANCE.put(Preferences.KEY_HEROHP, value);
+338		}
+339	
+340		public static boolean moreHeroHP() {
+341			return Preferences.INSTANCE.getBoolean(Preferences.KEY_HEROHP, false);
+342		}
+343	
+344		public static void moreHeroAtk(boolean value) {
+345			Preferences.INSTANCE.put(Preferences.KEY_HEROATK, value);
+346		}
+347	
+348		public static boolean moreHeroAtk() {
+349			return Preferences.INSTANCE.getBoolean(Preferences.KEY_HEROATK, false);
+350		}
+351	
+352		public static void moreHeroDef(boolean value) {
+353			Preferences.INSTANCE.put(Preferences.KEY_HERODEF, value);
+354		}
+355	
+356		public static boolean moreHeroDef() {
+357			return Preferences.INSTANCE.getBoolean(Preferences.KEY_HERODEF, false);
+358		}
+359	
+360		public static void moreHeroStr(boolean value) {
+361			Preferences.INSTANCE.put(Preferences.KEY_HEROSTR, value);
+362		}
+363	
+364		public static boolean moreHeroStr() {
+365			return Preferences.INSTANCE.getBoolean(Preferences.KEY_HEROSTR, false);
+366		}
+367	
+368		public static void moreShops(boolean value) {
+369			Preferences.INSTANCE.put(Preferences.KEY_MORESHOPS, value);
+370		}
+371	
+372		public static boolean moreShops() {
+373			return Preferences.INSTANCE.getBoolean(Preferences.KEY_MORESHOPS, false);
+374		}
+375	
+376		public static void ShopCheaper(boolean value) {
+377			Preferences.INSTANCE.put(Preferences.KEY_SHOPCHEAPER, value);
+378		}
+379	
+380		public static boolean ShopCheaper() {
+381			return Preferences.INSTANCE.getBoolean(Preferences.KEY_SHOPCHEAPER, false);
+382		}
+383	
+384		public static void VialUnLimit(boolean value) {
+385			Preferences.INSTANCE.put(Preferences.KEY_VIALUNLIMIT, value);
+386		}
+387	
+388		public static boolean VialUnLimit() {
+389			return Preferences.INSTANCE.getBoolean(Preferences.KEY_VIALUNLIMIT, false);
+390		}
+391	
+392		public static void SuperDew(boolean value) {
+393			Preferences.INSTANCE.put(Preferences.KEY_SUPERDEW, value);
+394		}
+395	
+396		public static boolean SuperDew() {
+397			return Preferences.INSTANCE.getBoolean(Preferences.KEY_SUPERDEW, false);
+398		}
+399	
+400		public static void UpgradeTweaks(boolean value) {
+401			Preferences.INSTANCE.put(Preferences.KEY_UPGRADETWEAKS, value);
+402		}
+403	
+404		public static boolean UpgradeTweaks() {
+405			return Preferences.INSTANCE.getBoolean(Preferences.KEY_UPGRADETWEAKS, false);
+406		}
+407	
+408		public static void MoreLoots(boolean value) {
+409			Preferences.INSTANCE.put(Preferences.KEY_MORELOOTS, value);
+410		}
+411	
+412		public static boolean MoreLoots() {
+413			return Preferences.INSTANCE.getBoolean(Preferences.KEY_MORELOOTS, false);
+414		}
+415	
+416		public static void QuestTweaks(boolean value) {
+417			Preferences.INSTANCE.put(Preferences.KEY_QUESTTWEAKS, value);
+418		}
+419	
+420		public static boolean QuestTweaks() {
+421			return Preferences.INSTANCE.getBoolean(Preferences.KEY_QUESTTWEAKS, false);
+422		}
+423	}

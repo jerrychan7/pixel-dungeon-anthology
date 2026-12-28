@@ -1,0 +1,245 @@
+{
+  "symbol": "Bundle.write",
+  "targets": [
+    {
+      "name": "write",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 384,
+      "id": "method:0531eaed1730e7a2fa852736ea4be0af",
+      "qualifiedName": "com.watabou.utils::Bundle::write",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "write",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 384,
+        "id": "method:0531eaed1730e7a2fa852736ea4be0af",
+        "qualifiedName": "com.watabou.utils::Bundle::write",
+        "language": "java"
+      },
+      "roots": [
+        "method:0531eaed1730e7a2fa852736ea4be0af"
+      ],
+      "callers": [
+        {
+          "id": "method:07bb971b9a79a42d7aed1687f78fbaab",
+          "name": "saveLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1014,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1021
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6d0c741123067f4dfc020787ee108b90",
+          "name": "leave",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            55
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:78f9cffb0e83b8848b75648e61a1e22b",
+          "name": "saveGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 918,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1002
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8d68ff72464e04186f99fca7d1d737d0",
+          "name": "save",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 100,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d3b8aaf5287cf3ba4cdee6491a2d9d51",
+          "name": "saveGlobal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+          "startLine": 104,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:07bb971b9a79a42d7aed1687f78fbaab",
+          "target": "method:0531eaed1730e7a2fa852736ea4be0af",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.write"
+          },
+          "line": 1021,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:6d0c741123067f4dfc020787ee108b90",
+          "target": "method:0531eaed1730e7a2fa852736ea4be0af",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.write"
+          },
+          "line": 55,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:78f9cffb0e83b8848b75648e61a1e22b",
+          "target": "method:0531eaed1730e7a2fa852736ea4be0af",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.write"
+          },
+          "line": 1002,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:8d68ff72464e04186f99fca7d1d737d0",
+          "target": "method:0531eaed1730e7a2fa852736ea4be0af",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.write"
+          },
+          "line": 110,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:d3b8aaf5287cf3ba4cdee6491a2d9d51",
+          "target": "method:0531eaed1730e7a2fa852736ea4be0af",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.write"
+          },
+          "line": 113,
+          "column": 4,
+          "provenance": null
+        }
+      ],
+      "total": 5,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "saveLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1014,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1021
+      ],
+      "recursive": false
+    },
+    {
+      "name": "leave",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        55
+      ],
+      "recursive": false
+    },
+    {
+      "name": "saveGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 918,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1002
+      ],
+      "recursive": false
+    },
+    {
+      "name": "save",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 100,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "saveGlobal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+      "startLine": 104,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 5,
+  "limit": 5000,
+  "truncated": false
+}

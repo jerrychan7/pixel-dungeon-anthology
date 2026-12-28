@@ -1,0 +1,187 @@
+{
+  "file": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+  "lines": 156,
+  "parsed": true,
+  "types": 1,
+  "methods": 10,
+  "fields": 1,
+  "constants": 4,
+  "enumMembers": 0,
+  "anonymousClasses": 0,
+  "anonymousMethods": 0,
+  "items": [
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#Hunger",
+      "kind": "class",
+      "name": "Hunger",
+      "owner": null,
+      "startLine": 16,
+      "endLine": 156,
+      "declEndLine": 16,
+      "fields": 1,
+      "constants": 4,
+      "enumMembers": 0,
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#STEP@18",
+      "kind": "constant",
+      "name": "STEP",
+      "owner": "Hunger",
+      "startLine": 18,
+      "endLine": 18
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#HUNGRY@20",
+      "kind": "constant",
+      "name": "HUNGRY",
+      "owner": "Hunger",
+      "startLine": 20,
+      "endLine": 20
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#STARVING@21",
+      "kind": "constant",
+      "name": "STARVING",
+      "owner": "Hunger",
+      "startLine": 21,
+      "endLine": 21
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#level@23",
+      "kind": "field",
+      "name": "level",
+      "owner": "Hunger",
+      "startLine": 23,
+      "endLine": 23
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#LEVEL@25",
+      "kind": "constant",
+      "name": "LEVEL",
+      "owner": "Hunger",
+      "startLine": 25,
+      "endLine": 25
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#storeInBundle@27",
+      "kind": "method",
+      "name": "storeInBundle",
+      "owner": "Hunger",
+      "startLine": 27,
+      "endLine": 31,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Bundle bundle)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#restoreFromBundle@33",
+      "kind": "method",
+      "name": "restoreFromBundle",
+      "owner": "Hunger",
+      "startLine": 33,
+      "endLine": 37,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Bundle bundle)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#act@39",
+      "kind": "method",
+      "name": "act",
+      "owner": "Hunger",
+      "startLine": 39,
+      "endLine": 90,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#satisfy@92",
+      "kind": "method",
+      "name": "satisfy",
+      "owner": "Hunger",
+      "startLine": 92,
+      "endLine": 107,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (float energy)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#isStarving@109",
+      "kind": "method",
+      "name": "isStarving",
+      "owner": "Hunger",
+      "startLine": 109,
+      "endLine": 111,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#hungerLevel@113",
+      "kind": "method",
+      "name": "hungerLevel",
+      "owner": "Hunger",
+      "startLine": 113,
+      "endLine": 115,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#icon@117",
+      "kind": "method",
+      "name": "icon",
+      "owner": "Hunger",
+      "startLine": 117,
+      "endLine": 126,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#toString@128",
+      "kind": "method",
+      "name": "toString",
+      "owner": "Hunger",
+      "startLine": 128,
+      "endLine": 135,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "String ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#desc@137",
+      "kind": "method",
+      "name": "desc",
+      "owner": "Hunger",
+      "startLine": 137,
+      "endLine": 149,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "String ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java#onDeath@151",
+      "kind": "method",
+      "name": "onDeath",
+      "owner": "Hunger",
+      "startLine": 151,
+      "endLine": 155,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void ()",
+      "anonymous": 0
+    }
+  ]
+}

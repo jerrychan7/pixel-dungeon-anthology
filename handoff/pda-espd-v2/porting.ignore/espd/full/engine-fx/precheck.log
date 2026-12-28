@@ -1,0 +1,17 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/engine-fx/work.md sha256=b0d6f67dad292c00e467dccce61416b2a5d09674e5b29e833a292b8e257480c4
+porting.ignore/espd/full/engine-fx/targets.txt sha256=7709a2a5fc4f4360ebb498a2228ec9a4b6e9c560ea60d65fb34ac778762533e8
+
+检查了 1 份文档、0 份源码，共 155 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/noosa/audio/Music.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/audio/Sample.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/particles/Emitter.java show=27 coverage=27 一致=true 已指到=27 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/particles/PixelParticle.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/tweeners/Delayer.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/tweeners/Tweener.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=11

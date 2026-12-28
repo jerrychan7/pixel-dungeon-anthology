@@ -1,0 +1,26 @@
+$ node scripts/test-lock.ts -- vitest run --project node scripts/licenses.plugin.test.ts scripts/wiki/load.test.ts scripts/lib/i18n/glossary-column.test.ts scripts/lib/refs/check-refs.index.test.ts
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pixel-dungeon-anthology
+
+ ✓ |node| scripts/licenses.plugin.test.ts (4 tests) 9ms
+ ✓ |node| scripts/lib/i18n/glossary-column.test.ts (8 tests) 166ms
+ ✓ |node| scripts/wiki/load.test.ts (1 test) 564ms
+   ✓ 显示不出来的对象抛错，文字、数和组件照常 563ms
+ ✓ |node| scripts/lib/refs/check-refs.index.test.ts (10 tests) 30546ms
+   ✓ 索引与钉住提交的内容对不对得上（真实的 CodeGraph 索引） (10)
+     ✓ 索引是按钉住提交的内容建的：带符号项的引用照常核对，不报哈希问题 1034ms
+     ✓ 建好索引以后文件改了并提交，钉住的提交换成新的（工作区在钉住的提交上）：原因只写哪些文件对不上，做法是同步索引，符号项不再核对；照提示里的命令同步以后恢复 3008ms
+     ✓ codegraph init 对已经建好的索引是空操作：索引过期时光跑它恢复不了，所以过期时的做法是 sync 3626ms
+     ✓ 索引不是按钉住的提交建的、工作区又不在钉住的提交上：原因句末尾写工作区现在在哪个提交，做法先检出再同步索引；照做以后恢复 2888ms
+     ✓ 索引里查不到这个文件的内容哈希：报无法核对，做法是删掉旧索引重建（sync 补不上哈希），符号项不再核对；照做法重建以后恢复 2806ms
+     ✓ 没有 .codegraph 目录：索引不存在，做法是建索引（init）；照做法做以后恢复 2835ms
+     ✓ .codegraph 目录在、里面没有 codegraph.db：原因是我们自己的一句话，不转述 codegraph 的原话；做法是建索引，照做法做以后恢复 2702ms
+     ✓ codegraph.db 在、内容却是乱码：索引打不开，做法是删掉旧索引再重建；照做法做以后恢复 2732ms
+     ✓ 同一个文件被多条引用指到时，哈希问题只报一次 645ms
+     ✓ 同一个索引里一个文件对不上、另一个文件对得上：只报对不上的那个，对得上的照常核对符号 710ms
+
+ Test Files  4 passed (4)
+      Tests  23 passed (23)
+   Start at  01:51:21
+   Duration  30.75s (tests 99%, import 1%)
+

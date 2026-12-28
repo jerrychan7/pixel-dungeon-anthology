@@ -1,0 +1,6 @@
+
+Callers of "Mob.sprite" (9):
+
+method com.github.epd.sprout.actors.mobs::Mob::sprite (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147
+method      WndBlacksmith2
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:45

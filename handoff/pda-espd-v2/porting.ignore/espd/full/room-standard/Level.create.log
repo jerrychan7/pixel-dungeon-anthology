@@ -1,0 +1,173 @@
+**create** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:187
+**Signature:** `void ()`
+
+```java
+187		public void create() {
+188	
+189			if (!Dungeon.bossLevel()) {
+190	
+191				addItemToSpawn(Generator.random(Generator.Category.FOOD));
+192	
+193				if (Dungeon.mapSize >= 2)
+194					addItemToSpawn(Generator.random(Generator.Category.FOOD));
+195				if (Dungeon.mapSize == 3)
+196					addItemToSpawn(Generator.random(Generator.Category.FOOD));
+197				if (Dungeon.posNeeded()) {
+198					addItemToSpawn(new PotionOfStrength());
+199					Dungeon.limitedDrops.strengthPotions.count++;
+200				}
+201				if (Dungeon.souNeeded()) {
+202					addItemToSpawn(new ScrollOfUpgrade());
+203					Dungeon.limitedDrops.upgradeScrolls.count++;
+204				}
+205				if (Dungeon.asNeeded()) {
+206					addItemToSpawn(new Stylus());
+207					Dungeon.limitedDrops.arcaneStyli.count++;
+208				}
+209	
+210				int bonus = 0;
+211				for (Buff buff : Dungeon.hero.buffs(MasterThievesArmband.Thievery.class)) {
+212					bonus += ((MasterThievesArmband.Thievery) buff).level();
+213				}
+214				if (Random.Float() > Math.pow(0.99, bonus)) {
+215					if (Random.Int(2) == 0)
+216						addItemToSpawn(new ScrollOfMagicalInfusion());
+217					else
+218						addItemToSpawn(new PotionOfMight());
+219				}
+220	
+221				DriedRose rose = Dungeon.hero.belongings.getItem(DriedRose.class);
+222				if (rose != null && !rose.cursed) {
+223					if (rose.droppedPetals < 11) {
+224						addItemToSpawn(new DriedRose.Petal());
+225						rose.droppedPetals++;
+226					}
+227				}
+228	
+229				if (Dungeon.depth > 1 && Dungeon.depth < 6) {
+230					if (Dungeon.depth == 4) {
+231						feeling = Feeling.GRASS;
+232					} else {
+233						switch (Random.Int(10)) {
+234							case 0:
+235								if (!Dungeon.bossLevel(Dungeon.depth + 1)) {
+236									feeling = Feeling.CHASM;
+237								}
+238								break;
+239							case 1:
+240								feeling = Feeling.WATER;
+241								break;
+242							case 2:
+243							case 3:
+244							case 4:
+245								feeling = Feeling.GRASS;
+246								break;
+247						}
+248					}
+249				} else if (Dungeon.depth > 5 && Dungeon.depth < 22) {
+250					switch (Random.Int(10)) {
+251						case 0:
+252							if (!Dungeon.bossLevel(Dungeon.depth + 1)) {
+253								feeling = Feeling.CHASM;
+254							}
+255							break;
+256						case 1:
+257							feeling = Feeling.WATER;
+258							break;
+259						case 2:
+260							feeling = Feeling.GRASS;
+261							break;
+262						case 3:
+263							feeling = Feeling.DARK;
+264							addItemToSpawn(new Torch());
+265							addItemToSpawn(new Torch());
+266							addItemToSpawn(new Torch());
+267							viewDistance = (int) Math.ceil(viewDistance / 3f);
+268							break;
+269					}
+270				} else if (Dungeon.depth > 21 && Dungeon.depth < 27) {
+271					switch (Random.Int(10)) {
+272						case 1:
+273							feeling = Feeling.WATER;
+274							break;
+275						case 2:
+276							feeling = Feeling.GRASS;
+277							break;
+278						case 3:
+279						case 0:
+280							feeling = Feeling.DARK;
+281							addItemToSpawn(new Torch());
+282							addItemToSpawn(new Torch());
+283							addItemToSpawn(new Torch());
+284							viewDistance = (int) Math.ceil(viewDistance / 3f);
+285							break;
+286					}
+287				} else if (Dungeon.depth == 29) {
+288					feeling = Feeling.WATER;
+289				} else if (Dungeon.depth == 31) {
+290					feeling = Feeling.DARK;
+291					addItemToSpawn(new Torch());
+292					addItemToSpawn(new Torch());
+293					addItemToSpawn(new Torch());
+294					if (Dungeon.mapSize >= 2){
+295						addItemToSpawn(new Torch());
+296						addItemToSpawn(new Torch());
+297					}
+298					viewDistance = (int) Math.ceil(viewDistance / 3f);
+299				} else if (Dungeon.depth > 55) {
+300					addItemToSpawn(new StoneOre());
+301					addItemToSpawn(new StoneOre());
+302					addItemToSpawn(new StoneOre());
+303					addItemToSpawn(new StoneOre());
+304					addItemToSpawn(new StoneOre());
+305					addItemToSpawn(new StoneOre());
+306					addItemToSpawn(new StoneOre());
+307					addItemToSpawn(new StoneOre());
+308					addItemToSpawn(new StoneOre());
+309					if (Dungeon.mapSize >= 2){
+310						if (Random.Int(2) == 0)
+311						addItemToSpawn(Generator.random(Generator.Category.NORNSTONE));
+312					}
+313					viewDistance = (int) Math.ceil(viewDistance / 3f);
+314				} else if (Dungeon.depth == 32) {
+315					feeling = Feeling.WATER;
+316				} else if (Dungeon.depth == 33) {
+317					feeling = Feeling.CHASM;
+318				}
+319	
+320			}
+321	
+322			boolean pitNeeded = Dungeon.depth > 1 && weakFloorCreated;
+323	
+324			do {
+325	
+326				pitRoomNeeded = pitNeeded;
+327				weakFloorCreated = false;
+328	
+329				mobs = new HashSet<>();
+330				heaps = new SparseArray<>();
+331				blobs = new HashMap<>();
+332				plants = new SparseArray<>();
+333	
+334			} while (!build());
+335	
+336			if (Dungeon.bossLevel(Dungeon.depth + 1) || Dungeon.depth == 65) {
+337				for (int i = 0; i < getLength(); i++) {
+338					if (map[i] == Terrain.CHASM) {
+339						map[i] = Terrain.EMPTY;
+340					}
+341				}
+342			}
+343	
+344			buildFlagMaps();
+345			cleanWalls();
+346	
+347			createMobs();
+348			createItems();
+349		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** create (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:116) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:116], buffs (app/src/main/java/com/github/epd/sprout/actors/Char.java:339), cleanWalls (app/src/main/java/com/github/epd/sprout/levels/Level.java:921), create (app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:187) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:187], create (app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:116) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:116], Float (app/src/main/java/com/watabou/utils/Random.java:21), buildFlagMaps (app/src/main/java/com/github/epd/sprout/levels/Level.java:868), addItemToSpawn (app/src/main/java/com/github/epd/sprout/levels/Level.java:838), getItem (app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:102), random (app/src/main/java/com/github/epd/sprout/items/Generator.java:385), create (app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:115) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:115], asNeeded (app/src/main/java/com/github/epd/sprout/Dungeon.java:827), +26 more
+**Called by ←** create (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:125), newSkeletonBossLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:448), create (app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:196), newZotBossLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:520), create (app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:125), newCrabBossLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:466), newChasmLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:389), newHallsBossLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:333), newTenguHideoutLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:430), newBattleLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:278), create (app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:124), newThiefBossLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:484), +13 more

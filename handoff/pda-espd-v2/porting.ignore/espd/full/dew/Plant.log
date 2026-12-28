@@ -1,0 +1,227 @@
+**app/src/main/java/com/github/epd/sprout/plants/Plant.java** — 225 lines, 28 symbols · used by 41 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java, app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java, app/src/main/java/com/github/epd/sprout/plants/Blindweed.java, app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java, app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java, app/src/main/java/com/github/epd/sprout/plants/Earthroot.java, app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java, app/src/main/java/com/github/epd/sprout/plants/Firebloom.java, +33 more
+
+1	
+2	package com.github.epd.sprout.plants;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.WaterOfAwareness;
+9	import com.github.epd.sprout.actors.blobs.WaterOfHealth;
+10	import com.github.epd.sprout.actors.blobs.WaterOfTransmutation;
+11	import com.github.epd.sprout.actors.blobs.WaterOfUpgradeEating;
+12	import com.github.epd.sprout.actors.buffs.Barkskin;
+13	import com.github.epd.sprout.actors.buffs.Buff;
+14	import com.github.epd.sprout.actors.hero.Hero;
+15	import com.github.epd.sprout.actors.hero.HeroSubClass;
+16	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+17	import com.github.epd.sprout.effects.CellEmitter;
+18	import com.github.epd.sprout.effects.particles.LeafParticle;
+19	import com.github.epd.sprout.items.Dewdrop;
+20	import com.github.epd.sprout.items.Generator;
+21	import com.github.epd.sprout.items.Item;
+22	import com.github.epd.sprout.items.artifacts.SandalsOfNature;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.levels.Terrain;
+25	import com.github.epd.sprout.messages.Messages;
+26	import com.github.epd.sprout.sprites.PlantSprite;
+27	import com.github.epd.sprout.utils.GLog;
+28	import com.github.epd.sprout.utils.Utils;
+29	import com.watabou.noosa.audio.Sample;
+30	import com.watabou.utils.Bundlable;
+31	import com.watabou.utils.Bundle;
+32	import com.watabou.utils.Random;
+33	
+34	import java.util.ArrayList;
+35	//import com.github.epd.sprout.effects.SpellSprite;
+36	//import com.github.epd.sprout.items.food.Food;
+37	
+38	public class Plant implements Bundlable {
+39	
+40		public String plantName;
+41	
+42		public int image;
+43		public int pos;
+44	
+45		public PlantSprite sprite;
+46	
+47		//private static final float TIME_TO_EAT = 3f;
+48	
+49		public void activate(Char ch) {
+50	
+51			if (ch instanceof Hero && ((Hero) ch).subClass == HeroSubClass.WARDEN) {
+52				Buff.affect(ch, Barkskin.class).level(20);
+53			}
+54	
+55			wither();
+56		}
+57	
+58		public static boolean checkPhase(int cell) {
+59			Plant plant = Dungeon.level.plants.get(cell);
+60			return plant instanceof Phaseshift || plant instanceof Flytrap;
+61		}
+62	
+63		public void wither() {
+64			Dungeon.level.uproot(pos);
+65	
+66			sprite.kill();
+67			if (Dungeon.visible[pos]) {
+68				CellEmitter.get(pos).burst(LeafParticle.GENERAL, 6);
+69			}
+70	
+71			if (Dungeon.hero.subClass == HeroSubClass.WARDEN) {
+72	
+73				int naturalismLevel = 0;
+74				SandalsOfNature.Naturalism naturalism = Dungeon.hero
+75						.buff(SandalsOfNature.Naturalism.class);
+76				if (naturalism != null) {
+77					naturalismLevel = naturalism.level() + 1;
+78				}
+79	
+80				if (Random.Int(5 - (naturalismLevel / 2)) == 0) {
+81					Item seed = Generator.random(Generator.Category.SEED);
+82	
+83					Dungeon.level.drop(seed, pos).sprite.drop();
+84				}
+85				if (Random.Int(5 - naturalismLevel) == 0) {
+86					Dungeon.level.drop(new Dewdrop(), pos).sprite.drop();
+87				}
+88			}
+89		}
+90	
+91		private static final String POS = "pos";
+92	
+93		@Override
+94		public void restoreFromBundle(Bundle bundle) {
+95			pos = bundle.getInt(POS);
+96		}
+97	
+98		@Override
+99		public void storeInBundle(Bundle bundle) {
+100			bundle.put(POS, pos);
+101		}
+102	
+103		public String desc() {
+104			return null;
+105		}
+106	
+107		public static class Seed extends Item {
+108	
+109			public static final String AC_PLANT = Messages.get(Plant.class, "ac_plant");
+110	
+111			private static final String TXT_INFO = Messages.get(Plant.class, "info");
+112	
+113			private static final float TIME_TO_PLANT = 1f;
+114	
+115			{
+116				stackable = true;
+117				defaultAction = AC_THROW;
+118			}
+119	
+120			protected Class<? extends Plant> plantClass;
+121			protected String plantName;
+122	
+123			public Class<? extends Item> alchemyClass;
+124	
+125			@Override
+126			public ArrayList<String> actions(Hero hero) {
+127				ArrayList<String> actions = super.actions(hero);
+128				actions.add(AC_PLANT);
+129				//	actions.add(Food.AC_EAT);
+130				return actions;
+131			}
+132	
+133			@Override
+134			protected void onThrow(int cell) {
+135				WaterOfUpgradeEating wateru = (WaterOfUpgradeEating) Dungeon.level.blobs.get(WaterOfUpgradeEating.class);
+136				WaterOfAwareness watera = (WaterOfAwareness) Dungeon.level.blobs.get(WaterOfAwareness.class);
+137				WaterOfHealth waterh = (WaterOfHealth) Dungeon.level.blobs.get(WaterOfHealth.class);
+138				WaterOfTransmutation watert = (WaterOfTransmutation) Dungeon.level.blobs.get(WaterOfTransmutation.class);
+139				if (wateru != null && wateru.pos == cell) {
+140					super.onThrow(cell);
+141				} else if (watera != null && watera.pos == cell) {
+142					super.onThrow(cell);
+143				} else if (waterh != null && waterh.pos == cell) {
+144					super.onThrow(cell);
+145				} else if (watert != null && watert.pos == cell) {
+146					super.onThrow(cell);
+147				} else if (Actor.findChar(cell) != null && (Actor.findChar(cell) instanceof NPC)) {
+148					super.onThrow(cell);
+149				} else if (this instanceof Phaseshift.Seed && Phaseshift.checkWater()) {
+150					GLog.w(Messages.get(Plant.class, "prevent1"));
+151					super.onThrow(cell);
+152				} else if (this instanceof Flytrap.Seed && Flytrap.checkWater()) {
+153					GLog.w(Messages.get(Plant.class, "prevent2"));
+154					super.onThrow(cell);
+155				} else if (Dungeon.level.map[cell] == Terrain.ALCHEMY || Level.pit[cell] || Dungeon.level.map[cell] == Terrain.ENTRANCE
+156						|| Dungeon.level.map[cell] == Terrain.EXIT) {
+157					super.onThrow(cell);
+158				} else {
+159					Dungeon.level.plant(this, cell);
+160				}
+161			}
+162	
+163			@Override
+164			public void execute(Hero hero, String action) {
+165				if (action.equals(AC_PLANT)) {
+166	
+167					hero.spend(TIME_TO_PLANT);
+168					hero.busy();
+169					((Seed) detach(hero.belongings.backpack)).onThrow(hero.pos);
+170	
+171					hero.sprite.operate(hero.pos);
+172	
+173					//	} else if (action.equals(Food.AC_EAT)) {
+174					//	detach(hero.belongings.backpack);
+175	//
+176					//			hero.sprite.operate(hero.pos);
+177					//		hero.busy();
+178					//	SpellSprite.show(hero, SpellSprite.FOOD);
+179					//	Sample.INSTANCE.play(Assets.SND_EAT);
+180	
+181					//	hero.spend(TIME_TO_EAT);
+182	
+183	
+184				} else {
+185	
+186					super.execute(hero, action);
+187	
+188				}
+189			}
+190	
+191			public Plant couch(int pos) {
+192				try {
+193					if (Dungeon.visible[pos]) {
+194						Sample.INSTANCE.play(Assets.SND_PLANT);
+195					}
+196					Plant plant = plantClass.newInstance();
+197					plant.pos = pos;
+198					return plant;
+199				} catch (Exception e) {
+200					return null;
+201				}
+202			}
+203	
+204			@Override
+205			public boolean isUpgradable() {
+206				return false;
+207			}
+208	
+209			@Override
+210			public boolean isIdentified() {
+211				return true;
+212			}
+213	
+214			@Override
+215			public int price() {
+216				return 10 * quantity;
+217			}
+218	
+219			@Override
+220			public String info() {
+221				return String.format(TXT_INFO, Utils.indefinite(plantName), desc());
+222			}
+223		}
+224	}
+225	

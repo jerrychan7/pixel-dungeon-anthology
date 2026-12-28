@@ -1,0 +1,13 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/relic/work.md sha256=47b2cc84f6ae2f69e38fb8fd87c8c80c2eff233b7a626148135b96538f3fb709
+porting.ignore/espd/full/relic/targets.txt sha256=9635e23c1ab0de9a349db71d829df645bb990121ab8dfbcc282fcf783b0d76e9
+docs/research/espd/work.md:20:253  行段不在符号 doUnequip 内部：doUnequip:74-99  ← 2. 父类随后从背包移除新武器；空手或旧武器能卸下时写入武器栏，**再激活一次**，刷新快捷栏、揭示诅咒，若有诅咒发特效、音效和日志，最后耗时并交还行动权。用的是父类自己的 `TIME_TO_EQUIP`，不是遗物同名私有常量。旧武器卸不下时尝试收回新武器并返回假，不撤销第一次激活。[父类流程](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java#TIME_TO_EQUIP,doEquip) [诅咒](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/EquipableItem.java#equipCursed,doUnequip:74-99) [遗物常量](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java#TIME_TO_EQUIP)
+docs/research/espd/work.md:70:485  找不到符号：info  ← - 非标准延迟先说快慢，精度也非标准时按快与准是否同向选连接词，否则可单述精度；再接轻重、附魔、强化、已满或当前与上限。等级已知时对比实际力量要求，不要求在背包里；已装备直接按诅咒值提示，未装备只有明知被诅咒才提示。普通近战、链锯和投掷遗物也借用该类的文本键，不代表有相同继承关系。[信息后半](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java#info:205-267) [普通近战](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java#info:80-88) [链锯](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java#info:140-143) [投掷遗物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java#info:203-220)
+
+检查了 1 份文档、0 份源码，共 154 条引用（跳过 0 条外链）：2 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java show=32 coverage=32 一致=true 已指到=32 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=5

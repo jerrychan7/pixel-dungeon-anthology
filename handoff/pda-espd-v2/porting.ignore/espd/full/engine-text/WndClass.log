@@ -1,0 +1,159 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndClass.java** — 157 lines, 23 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/StartScene.java, app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Badges;
+5	import com.github.epd.sprout.actors.hero.HeroClass;
+6	import com.github.epd.sprout.actors.hero.HeroSubClass;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.scenes.PixelScene;
+9	import com.github.epd.sprout.ui.RenderedTextMultiline;
+10	import com.watabou.noosa.BitmapText;
+11	import com.watabou.noosa.Group;
+12	
+13	public class WndClass extends WndTabbed {
+14	
+15		private static final int WIDTH = 110;
+16	
+17		private static final int TAB_WIDTH = 50;
+18	
+19		private HeroClass cl;
+20	
+21		private PerksTab tabPerks;
+22		private MasteryTab tabMastery;
+23	
+24		public WndClass(HeroClass cl) {
+25	
+26			super();
+27	
+28			this.cl = cl;
+29	
+30			tabPerks = new PerksTab();
+31			add(tabPerks);
+32	
+33			Tab tab = new RankingTab(cl.title().toUpperCase(), tabPerks);
+34			tab.setSize(TAB_WIDTH, tabHeight());
+35			add(tab);
+36	
+37			if (Badges.isUnlocked(cl.masteryBadge())) {
+38				tabMastery = new MasteryTab();
+39				add(tabMastery);
+40	
+41				tab = new RankingTab(Messages.get(this, "mastery"), tabMastery);
+42				add(tab);
+43	
+44				resize(
+45						(int) Math.max(tabPerks.width, tabMastery.width),
+46						(int) Math.max(tabPerks.height, tabMastery.height));
+47			} else {
+48				resize((int) tabPerks.width, (int) tabPerks.height);
+49			}
+50	
+51			layoutTabs();
+52	
+53			select(0);
+54		}
+55	
+56		private class RankingTab extends LabeledTab {
+57	
+58			private Group page;
+59	
+60			public RankingTab(String label, Group page) {
+61				super(label);
+62				this.page = page;
+63			}
+64	
+65			@Override
+66			protected void select(boolean value) {
+67				super.select(value);
+68				if (page != null) {
+69					page.visible = page.active = selected;
+70				}
+71			}
+72		}
+73	
+74		private class PerksTab extends Group {
+75	
+76			private static final int MARGIN = 4;
+77			private static final int GAP = 4;
+78	
+79			public float height;
+80			public float width;
+81	
+82			public PerksTab() {
+83				super();
+84	
+85				float dotWidth = 0;
+86	
+87				String[] items = cl.perks();
+88				float pos = MARGIN;
+89	
+90				for (int i = 0; i < items.length; i++) {
+91	
+92					if (i > 0) {
+93						pos += GAP;
+94					}
+95	
+96					BitmapText dot = PixelScene.createText("-", 6);
+97					dot.x = MARGIN;
+98					dot.y = pos;
+99					if (dotWidth == 0) {
+100						dot.measure();
+101						dotWidth = dot.width();
+102					}
+103					add(dot);
+104	
+105					RenderedTextMultiline item = PixelScene.renderMultiline(items[i], 6);
+106					item.maxWidth((int) (WIDTH - MARGIN * 2 - dotWidth));
+107					item.setPos(dot.x + dotWidth, pos);
+108					add(item);
+109	
+110					pos += item.height();
+111					float w = item.width();
+112					if (w > width) {
+113						width = w;
+114					}
+115				}
+116	
+117				width += MARGIN + dotWidth;
+118				height = pos + MARGIN;
+119			}
+120		}
+121	
+122		private class MasteryTab extends Group {
+123	
+124			private static final int MARGIN = 4;
+125	
+126			public float height;
+127			public float width;
+128	
+129			public MasteryTab() {
+130				super();
+131	
+132				String message = null;
+133				switch (cl) {
+134					case WARRIOR:
+135						message = HeroSubClass.GLADIATOR.desc() + "\n\n" + HeroSubClass.BERSERKER.desc();
+136						break;
+137					case MAGE:
+138						message = HeroSubClass.BATTLEMAGE.desc() + "\n\n" + HeroSubClass.WARLOCK.desc();
+139						break;
+140					case ROGUE:
+141						message = HeroSubClass.FREERUNNER.desc() + "\n\n" + HeroSubClass.ASSASSIN.desc();
+142						break;
+143					case HUNTRESS:
+144						message = HeroSubClass.SNIPER.desc() + "\n\n" + HeroSubClass.WARDEN.desc();
+145						break;
+146				}
+147	
+148				RenderedTextMultiline text = PixelScene.renderMultiline(6);
+149				text.text(message, WIDTH - MARGIN * 2);
+150				text.setPos(MARGIN, MARGIN);
+151				add(text);
+152	
+153				height = text.bottom() + MARGIN;
+154				width = text.right() + MARGIN;
+155			}
+156		}
+157	}

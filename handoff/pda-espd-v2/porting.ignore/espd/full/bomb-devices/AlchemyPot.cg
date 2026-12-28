@@ -1,0 +1,49 @@
+2	package com.github.epd.sprout.levels.features;
+16	public class AlchemyPot {
+18		private static final String TXT_SELECT_SEED = Messages.get(AlchemyPot.class, "select_seed");
+19		private static final String TXT_POT = Messages.get(AlchemyPot.class, "pot");
+20		private static final String TXT_FRUIT = Messages.get(AlchemyPot.class, "fruit");
+21		private static final String TXT_POTION = Messages.get(AlchemyPot.class, "potion");
+22		private static final String TXT_OPTIONS = Messages.get(AlchemyPot.class, "options");
+24		public static Hero hero;
+25		public static int pos;
+27		public static boolean foundFruit;
+28		public static Item curItem = null;
+30		public static void operate(Hero hero, int pos) {
+32			AlchemyPot.hero = hero;
+33			AlchemyPot.pos = pos;
+35			Iterator<Item> items = hero.belongings.iterator();
+36			foundFruit = false;
+37			Heap heap = Dungeon.level.heaps.get(pos);
+39			if (heap == null)
+40				while (items.hasNext() && !foundFruit) {
+41					curItem = items.next();
+42					if (curItem instanceof Blandfruit
+43							&& ((Blandfruit) curItem).potionAttrib == null) {
+44						GameScene.show(new WndOptions(TXT_POT, TXT_OPTIONS,
+45								TXT_FRUIT, TXT_POTION) {
+46							@Override
+47							protected void onSelect(int index) {
+48								if (index == 0) {
+49									curItem.cast(AlchemyPot.hero, AlchemyPot.pos);
+50								} else
+51									GameScene.selectItem(itemSelector,
+52											WndBag.Mode.SEED, TXT_SELECT_SEED);
+53							}
+54						});
+55						foundFruit = true;
+56					}
+57				}
+59			if (!foundFruit)
+60				GameScene.selectItem(itemSelector, WndBag.Mode.SEED,
+61						TXT_SELECT_SEED);
+62		}
+64		private static final WndBag.Listener itemSelector = new WndBag.Listener() {
+65			@Override
+66			public void onSelect(Item item) {
+67				if (item != null) {
+68					item.cast(hero, pos);
+69				}
+70			}
+71		};
+72	}

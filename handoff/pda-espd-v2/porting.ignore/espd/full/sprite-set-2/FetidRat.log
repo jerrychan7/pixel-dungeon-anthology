@@ -1,0 +1,67 @@
+**app/src/main/java/com/github/epd/sprout/sprites/FetidRatSprite.java** — 65 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.effects.Speck;
+7	import com.watabou.noosa.TextureFilm;
+8	import com.watabou.noosa.particles.Emitter;
+9	
+10	public class FetidRatSprite extends MobSprite {
+11	
+12		private Emitter cloud;
+13	
+14		public FetidRatSprite() {
+15			super();
+16	
+17			texture(Assets.RAT);
+18	
+19			TextureFilm frames = new TextureFilm(texture, 16, 15);
+20	
+21			idle = new Animation(2, true);
+22			idle.frames(frames, 32, 32, 32, 33);
+23	
+24			run = new Animation(10, true);
+25			run.frames(frames, 38, 39, 40, 41, 42);
+26	
+27			attack = new Animation(15, false);
+28			attack.frames(frames, 34, 35, 36, 37, 32);
+29	
+30			die = new Animation(10, false);
+31			die.frames(frames, 43, 44, 45, 46);
+32	
+33			play(idle);
+34		}
+35	
+36		@Override
+37		public void link(Char ch) {
+38			super.link(ch);
+39	
+40			if (cloud == null) {
+41				cloud = emitter();
+42				cloud.pour(Speck.factory(Speck.STENCH), 0.7f);
+43			}
+44		}
+45	
+46		@Override
+47		public void update() {
+48	
+49			super.update();
+50	
+51			if (cloud != null) {
+52				cloud.visible = visible;
+53			}
+54		}
+55	
+56		@Override
+57		public void die() {
+58			super.die();
+59	
+60			if (cloud != null) {
+61				cloud.on = false;
+62			}
+63		}
+64	}
+65	

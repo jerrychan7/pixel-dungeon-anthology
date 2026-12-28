@@ -1,0 +1,915 @@
+90	public class Dungeon {
+92		// enum of items which have limited spawns, records how many have spawned
+93		// could all be their own separate numbers, but this allows iterating, much
+94		// nicer for bundling/initializing.
+95		public enum limitedDrops {
+96			// limited world drops
+97			strengthPotions, upgradeScrolls, arcaneStyli, berries, upgradeEaterSeed,
+99			//Norn Stones
+100			nornstones,
+102			// doesn't use Generator, so we have to enforce one armband drop here
+103			armband, spork, royalspork, vaultpage, caveskey,
+104			conchshell, ancientcoin, tengukey, bone, safespotpage, dragoncave;
+106			public int count = 0;
+108			// for items which can only be dropped once, should directly access
+109			// count otherwise.
+110			public boolean dropped() {
+111				return count != 0;
+112			}
+114			public void drop() {
+115				count = 1;
+116			}
+117		}
+119		public static int[] pars;
+121		/* Easy Settings */
+122		public static boolean moreHeroHP = false;
+123		public static boolean moreHeroATK = false;
+124		public static boolean moreHeroDEF = false;
+125		public static boolean moreHeroSTR = false;
+126		public static boolean moreShops = false;
+127		public static boolean shopCheaper = false;
+128		public static boolean vialUnlimit = false;
+129		public static boolean superDew = false;
+130		public static boolean upgradeTweaks = false;
+131		public static boolean moreLoots = false;
+132		public static boolean questTweaks = false;
+135		public static boolean playtest = false;
+136		public static boolean sanchikarahtranscend = false;
+137		public static boolean shadowyogkilled = false;
+138		public static boolean crabkingkilled = false;
+139		public static boolean banditkingkilled = false;
+140		public static boolean skeletonkingkilled = false;
+141		public static boolean tengukilled = false;
+142		public static boolean tengudenkilled = false;
+143		public static boolean dewWater = false;
+145		public static int challenges;
+146		public static int mapSize;
+148		public static int ratChests = 0;
+149		public static int petHasteLevel = 0;
+150		public static int shellCharge = 20;
+151		public static boolean sporkAvail = false;
+153		public static Hero hero;
+154		public static Level level;
+156		public static QuickSlot quickslot = new QuickSlot();
+158		public static int depth;
+159		public static int gold;
+160		// Reason of death
+161		public static String resultDescription;
+163		public static HashSet<Integer> chapters;
+165		// Hero's field of view
+166		public static boolean[] visible;
+168		public static SparseArray<ArrayList<Item>> droppedItems;
+170		public static int version;
+172		public static void init() {
+174			/* Easy Settings */
+175			moreHeroHP = ShatteredPixelDungeon.moreHeroHP();
+176			moreHeroHP = ShatteredPixelDungeon.moreHeroAtk();
+177			moreHeroDEF = ShatteredPixelDungeon.moreHeroDef();
+178			moreHeroSTR = ShatteredPixelDungeon.moreHeroStr();
+179			moreShops = ShatteredPixelDungeon.moreShops();
+180			shopCheaper = ShatteredPixelDungeon.ShopCheaper();
+181			vialUnlimit = ShatteredPixelDungeon.VialUnLimit();
+182			superDew = ShatteredPixelDungeon.SuperDew();
+183			upgradeTweaks = ShatteredPixelDungeon.UpgradeTweaks();
+184			moreLoots = ShatteredPixelDungeon.MoreLoots();
+185			questTweaks = ShatteredPixelDungeon.QuestTweaks();
+187			challenges = ShatteredPixelDungeon.challenges();
+188			mapSize = ShatteredPixelDungeon.mapSize();
+190			Actor.clear();
+191			Actor.resetNextID();
+193			Scroll.initLabels();
+194			Potion.initColors();
+195			Ring.initGems();
+197			Statistics.reset();
+198			Journal.reset();
+200			quickslot.reset();
+201			QuickSlotButton.reset();
+203			depth = 0;
+204			gold = 0;
+206			droppedItems = new SparseArray<>();
+208			for (limitedDrops a : limitedDrops.values())
+209				a.count = 0;
+211			chapters = new HashSet<>();
+213			Ghost.Quest.reset();
+214			Wandmaker.Quest.reset();
+215			Blacksmith.Quest.reset();
+216			Imp.Quest.reset();
+218			SpecialRoom.initForRun();
+220			Generator.initArtifacts();
+222			hero = new Hero();
+223			hero.live();
+225			Badges.reset();
+227			StartScene.curClass.initHero(hero);
+229			playtest = false;
+230			sanchikarahtranscend = false;
+231			shadowyogkilled = false;
+232			crabkingkilled = false;
+233			banditkingkilled = false;
+234			tengukilled = false;
+235			tengudenkilled = false;
+236			skeletonkingkilled = false;
+237			petHasteLevel = 0;
+238			ratChests = 0;
+239			shellCharge = 20;
+240			sporkAvail = false;
+241			dewWater = false;
+243			pars = new int[100];
+245		}
+247		public static Level newFieldLevel() {
+249			Dungeon.level = null;
+250			Actor.clear();
+251			depth = 27;
+252			if (depth > Statistics.realdeepestFloor) {
+253				Statistics.realdeepestFloor = depth;
+254			}
+256			Level level;
+257			level = new FieldLevel();
+260			level.create();
+262			return level;
+263		}
+265		public static Level newBattleLevel() {
+267			Dungeon.level = null;
+268			Actor.clear();
+269			depth = 28;
+270			if (depth > Statistics.realdeepestFloor) {
+271				Statistics.realdeepestFloor = depth;
+272			}
+274			Level level;
+275			level = new BattleLevel();
+278			level.create();
+280			return level;
+281		}
+283		public static Level newFishLevel() {
+285			Dungeon.level = null;
+286			Actor.clear();
+287			depth = 29;
+288			if (depth > Statistics.realdeepestFloor) {
+289				Statistics.realdeepestFloor = depth;
+290			}
+292			Level level;
+293			level = new FishingLevel();
+296			level.create();
+298			return level;
+299		}
+301		public static Level newVaultLevel() {
+303			Dungeon.level = null;
+304			Actor.clear();
+305			depth = 30;
+306			if (depth > Statistics.realdeepestFloor) {
+307				Statistics.realdeepestFloor = depth;
+308			}
+310			Level level;
+311			level = new VaultLevel();
+314			level.create();
+316			return level;
+317		}
+319		public static Level newHallsBossLevel() {
+322			Dungeon.level = null;
+323			Actor.clear();
+324			depth = 25;
+325			if (depth > Statistics.realdeepestFloor) {
+326				Statistics.realdeepestFloor = depth;
+327			}
+329			Level level;
+330			level = new HallsBossLevel();
+333			level.create();
+335			return level;
+336		}
+339		public static Level newCatacombLevel() {
+342			Dungeon.level = null;
+343			Actor.clear();
+344			depth = 31;
+345			if (depth > Statistics.realdeepestFloor) {
+346				Statistics.realdeepestFloor = depth;
+347			}
+349			Level level;
+350			level = new CatacombLevel();
+353			level.create();
+355			return level;
+356		}
+358		public static Level newFortressLevel() {
+360			Dungeon.level = null;
+361			Actor.clear();
+362			depth = 32;
+363			if (depth > Statistics.realdeepestFloor) {
+364				Statistics.realdeepestFloor = depth;
+365			}
+367			Level level;
+368			level = new FortressLevel();
+371			level.create();
+373			return level;
+374		}
+376		public static Level newChasmLevel() {
+378			Dungeon.level = null;
+379			Actor.clear();
+380			depth = 33;
+381			if (depth > Statistics.realdeepestFloor) {
+382				Statistics.realdeepestFloor = depth;
+383			}
+385			Level level;
+386			level = new ChasmLevel();
+389			level.create();
+391			return level;
+392		}
+394		public static Level newInfestLevel() {
+396			Dungeon.level = null;
+397			Actor.clear();
+398			depth = 35;
+399			if (depth > Statistics.realdeepestFloor) {
+400				Statistics.realdeepestFloor = depth;
+401			}
+403			Level level;
+404			level = new InfestBossLevel();
+407			level.create();
+409			if (Statistics.deepestFloor > 24) {
+410				Statistics.deepestFloor = depth;
+411			}
+413			return level;
+414		}
+417		public static Level newTenguHideoutLevel() {
+419			Dungeon.level = null;
+420			Actor.clear();
+421			depth = 36;
+422			if (depth > Statistics.realdeepestFloor) {
+423				Statistics.realdeepestFloor = depth;
+424			}
+426			Level level;
+427			level = new TenguDenLevel();
+430			level.create();
+432			return level;
+433		}
+435		public static Level newSkeletonBossLevel() {
+437			Dungeon.level = null;
+438			Actor.clear();
+439			depth = 37;
+440			if (depth > Statistics.realdeepestFloor) {
+441				Statistics.realdeepestFloor = depth;
+442			}
+444			Level level;
+445			level = new SkeletonBossLevel();
+448			level.create();
+450			return level;
+451		}
+453		public static Level newCrabBossLevel() {
+455			Dungeon.level = null;
+456			Actor.clear();
+457			depth = 38;
+458			if (depth > Statistics.realdeepestFloor) {
+459				Statistics.realdeepestFloor = depth;
+460			}
+462			Level level;
+463			level = new CrabBossLevel();
+466			level.create();
+468			return level;
+469		}
+471		public static Level newThiefBossLevel() {
+473			Dungeon.level = null;
+474			Actor.clear();
+475			depth = 40;
+476			if (depth > Statistics.realdeepestFloor) {
+477				Statistics.realdeepestFloor = depth;
+478			}
+480			Level level;
+481			level = new ThiefBossLevel();
+484			level.create();
+486			return level;
+487		}
+489		public static Level newMineBossLevel() {
+491			Dungeon.level = null;
+492			Actor.clear();
+493			depth = 66;
+494			if (depth > Statistics.realdeepestFloor) {
+495				Statistics.realdeepestFloor = depth;
+496			}
+498			Level level;
+499			level = new MinesBossLevel();
+502			level.create();
+504			return level;
+505		}
+507		public static Level newZotBossLevel() {
+509			Dungeon.level = null;
+510			Actor.clear();
+511			depth = 99;
+512			if (depth > Statistics.realdeepestFloor) {
+513				Statistics.realdeepestFloor = depth;
+514			}
+516			Level level;
+517			level = new ZotBossLevel();
+520			level.create();
+522			return level;
+523		}
+525		public static Level newJournalLevel(int page, Boolean first) {
+527			Dungeon.level = null;
+528			Actor.clear();
+530			depth = 50 + page;
+532			if (page == 6) {
+533				depth = 68;
+534			}
+536			if (page == 7) {
+537				depth = 69;
+538			}
+540			if (depth > Statistics.realdeepestFloor && depth < 68) {
+541				Statistics.realdeepestFloor = depth;
+542			}
+544			Level level;
+545			switch (page) {
+546				case 0:
+547					level = new SafeLevel();
+548					break;
+549				case 1:
+550					level = new SokobanIntroLevel();
+551					break;
+552				case 2:
+553					level = new SokobanCastle();
+554					break;
+555				case 3:
+556					level = new SokobanTeleportLevel();
+557					break;
+558				case 4:
+559					level = new SokobanPuzzlesLevel();
+560					break;
+561				case 5:
+562					level = new TownLevel();
+563					break;
+564				case 6:
+565					level = new SokobanVaultLevel();
+566					break;
+567				case 7:
+568					level = new DragonCaveLevel();
+569					break;
+570				default:
+571					level = Dungeon.newLevel();
+572			}
+575			Level.first = first;
+576			level.create();
+578			return level;
+579		}
+582		public static Level newLevel() {
+584			Dungeon.level = null;
+585			Actor.clear();
+587			depth++;
+588			if (depth > Statistics.realdeepestFloor) {
+589				Statistics.realdeepestFloor = depth;
+590			}
+592			if (depth > Statistics.deepestFloor && depth < 27) {
+593				Statistics.deepestFloor = depth;
+594			}
+596			Level level;
+597			switch (depth) {
+598				case 1:
+599					level = new SewerLevel();
+600					break;
+601				case 2:
+602					level = new SewerLevel();
+603					Statistics.prevfloormoves = 500;
+604					Buff.prolong(Dungeon.hero, Dewcharge.class, Dewcharge.DURATION + 50);
+605					break;
+606				case 3:
+607				case 4:
+608					level = new SewerLevel();
+609					break;
+610				case 5:
+611					level = new SewerBossLevel();
+612					break;
+613				case 6:
+615				case 7:
+616				case 8:
+617				case 9:
+618					level = new PrisonLevel();
+619					break;
+620				case 10:
+621					level = new PrisonBossLevel();
+622					break;
+623				case 11:
+624				case 12:
+625				case 13:
+626				case 14:
+627					level = new CavesLevel();
+628					break;
+629				case 15:
+630					level = new CavesBossLevel();
+631					break;
+632				case 16:
+633				case 17:
+634				case 18:
+635				case 19:
+636					level = new CityLevel();
+637					break;
+638				case 20:
+639					level = new CityBossLevel();
+640					break;
+641				case 21:
+642					level = new LastShopLevel();
+643					break;
+644				case 22:
+645				case 23:
+646				case 24:
+647					level = new HallsLevel();
+648					break;
+649				case 25:
+650					level = new HallsBossLevel();
+651					break;
+652				case 26:
+653					Dungeon.dewWater = true;
+654					level = new LastLevel();
+655					break;
+656				case 41:
+657					level = new ThiefCatchLevel();
+658					break;
+659				case 56:
+660				case 57:
+661				case 58:
+662				case 59:
+663				case 60:
+664				case 61:
+665				case 62:
+666				case 63:
+667				case 64:
+668				case 65:
+669					level = new MineLevel();
+670					break;
+671				case 66:
+672					level = new MinesBossLevel();
+673					break;
+674				default:
+675					level = new DeadEndLevel();
+676					if (depth < 27) {
+677						Statistics.deepestFloor--;
+678					}
+679			}
+682			level.create();
+684			if (depth < 25 && depth != 21 && !Dungeon.bossLevel(depth)) {
+685				Buff.prolong(Dungeon.hero, Dewcharge.class, Dewcharge.DURATION + (Math.max(Statistics.prevfloormoves, 1)));
+686			}
+687			GLog.p(Messages.get(Dungeon.class, "dewcharge"));
+689			return level;
+690		}
+692		public static void resetLevel() {
+694			Actor.clear();
+696			level.reset();
+697			switchLevel(level, level.entrance);
+698		}
+700		public static boolean shopOnLevel() {
+701			if (Dungeon.moreShops) {
+702				return depth == 6 || depth == 11 || depth == 16 || depth == 1 || depth == 2 || depth == 3 || depth == 4 ||
+703						depth == 7 || depth == 8 || depth == 9 || depth == 12 || depth == 13 || depth == 14 ||
+704						depth == 17 || depth == 18 || depth == 19 || depth == 22 || depth == 23 || depth == 24;
+705			} else {
+706				return depth == 6 || depth == 11 || depth == 16;
+707			}
+708		}
+710		public static boolean bossLevel() {
+711			return bossLevel(depth);
+712		}
+714		public static boolean bossLevel(int depth) {
+715			return depth == 5 || depth == 10 || depth == 15 || depth == 20
+716					|| depth == 25 || depth == 36 || depth == 41;
+717		}
+720		public static boolean notClearableLevel(int depth) {
+721			return depth == 1 || depth == 2 || depth == 5 || depth == 10 || depth == 15 || depth == 20 || depth == 21
+722					 || depth == 24 || depth == 25 || depth > 25;
+723		}
+725		public static boolean townCheck(int depth) {
+726			return depth > 54 && depth < 66;
+727		}
+729		public static boolean growLevel(int depth) {
+730			return depth == 27 || depth == 28 || depth == 32 || depth == 30 || depth == 55;
+731		}
+733		public static boolean sokobanLevel(int depth) {
+734			return depth == 51 || depth == 52 || depth == 53 || depth == 54;
+735		}
+737		public static boolean dropLevel(int depth) {
+738			return depth == 40;
+739		}
+742		@SuppressWarnings("deprecation")
+743		public static void switchLevel(final Level level, int pos) {
+745			PathFinder.setMapSize(level.getWidth(), level.getHeight());
+747			Dungeon.level = level;
+748			Actor.init();
+750			visible = new boolean[level.getLength()];
+752			Actor respawner = level.respawner();
+753			if (respawner != null) {
+754				Actor.add(level.respawner());
+755			}
+757			Actor regrower = level.regrower();
+758			if (regrower != null && growLevel(depth)) {
+759				Actor.add(level.regrower());
+760			}
+762			Actor floordropper = level.floordropper();
+763			if (floordropper != null && dropLevel(depth)) {
+764				Actor.add(level.floordropper());
+765			}
+767			hero.pos = pos != -1 ? pos : level.exit;
+769			Light light = hero.buff(Light.class);
+770			hero.viewDistance = light == null ? level.viewDistance : Math.max(
+771					Light.DISTANCE, level.viewDistance);
+773			Actor respawnerPet = level.respawnerPet();
+774			if (respawnerPet != null) {
+775				Actor.add(level.respawnerPet());
+776			}
+778			hero.curAction = hero.lastAction = null;
+780			observe();
+781			try {
+782				saveAll();
+783			} catch (IOException e) {
+784			    /*
+785	             * This only catches IO errors. Yes, this means things can go wrong,
+786				 * and they can go wrong catastrophically. But when they do the user
+787				 * will get a nice 'report this issue' dialogue, and I can fix the
+788				 * bug.
+789				 */
+790			}
+791		}
+793		public static void dropToChasm(Item item) {
+794			int depth = Dungeon.depth + 1;
+795			ArrayList<Item> dropped = Dungeon.droppedItems
+796					.get(depth);
+797			if (dropped == null) {
+798				Dungeon.droppedItems.put(depth, dropped = new ArrayList<>());
+799			}
+800			dropped.add(item);
+801		}
+803		public static boolean posNeeded() {
+804			int[] quota = {4, 2, 9, 4, 14, 6, 19, 8, 24, 9};
+805			return chance(quota, limitedDrops.strengthPotions.count);
+806		}
+808		public static boolean souNeeded() {
+809			int[] quota = {5, 3, 10, 6, 15, 9, 20, 12, 25, 13};
+810			return chance(quota, limitedDrops.upgradeScrolls.count);
+811		}
+813		private static boolean chance(int[] quota, int number) {
+815			for (int i = 0; i < quota.length; i += 2) {
+816				int qDepth = quota[i];
+817				if (depth <= qDepth) {
+818					int qNumber = quota[i + 1];
+819					return Random.Float() < (float) (qNumber - number)
+820							/ (qDepth - depth + 1);
+821				}
+822			}
+824			return false;
+825		}
+827		public static boolean asNeeded() {
+828			return Random.Int(12 * (1 + limitedDrops.arcaneStyli.count)) < depth;
+829		}
+831		private static final String RG_GAME_FILE = "game.dat";
+832		private static final String RG_DEPTH_FILE = "depth%d.dat";
+834		private static final String WR_GAME_FILE = "warrior.dat";
+835		private static final String WR_DEPTH_FILE = "warrior%d.dat";
+837		private static final String MG_GAME_FILE = "mage.dat";
+838		private static final String MG_DEPTH_FILE = "mage%d.dat";
+840		private static final String RN_GAME_FILE = "ranger.dat";
+841		private static final String RN_DEPTH_FILE = "ranger%d.dat";
+843		private static final String VERSION = "version";
+844		private static final String CHALLENGES = "challenges";
+845		private static final String MAPSIZE = "mapsize";
+846		private static final String HERO = "hero";
+847		private static final String GOLD = "gold";
+848		private static final String DEPTH = "depth";
+849		private static final String DROPPED = "dropped%d";
+850		private static final String LEVEL = "level";
+851		private static final String LIMDROPS = "limiteddrops";
+852		private static final String CHAPTERS = "chapters";
+853		private static final String QUESTS = "quests";
+854		private static final String BADGES = "badges";
+857		private static final String RATCHESTS = "ratChests";
+858		private static final String PETHASTELEVEL = "petHasteLevel";
+859		private static final String GNOLLSPAWN = "gnollspawned";
+860		private static final String SKELETONSPAWN = "skeletonspawned";
+861		private static final String THIEFSPAWN = "goldthiefspawned";
+862		private static final String STRIT = "sanchikarahtranscend";
+863		private static final String SYOGKILL = "shadowyogkilled";
+864		private static final String CRABKILL = "crabkingkilled";
+865		private static final String TENGUKILL = "tengukilled";
+866		private static final String TENGUDENKILL = "tengudenkilled";
+867		private static final String SKELETONKILL = "skeletonkingkilled";
+868		private static final String BANDITKILL = "banditkingkilled";
+869		private static final String SPORK = "sporkAvail";
+870		private static final String DEWWATER = "dewWater";
+871		private static final String SHELLCHARGE = "shellCharge";
+872		private static final String PLAYTEST = "playtest";
+873		private static final String PARS = "pars";
+875		private static final String POS = "potionsOfStrength";
+876		private static final String SOU = "scrollsOfEnhancement";
+877		private static final String AS = "arcaneStyli";
+879		/* Easy Settings */
+880		private static final String MOREHEROHP = "moreherohp";
+881		private static final String MOREHEROATK = "moreheroatk";
+882		private static final String MOREHERODEF = "moreherodef";
+883		private static final String MOREHEROSTR = "moreherostr";
+884		private static final String MORESHOPS = "moreshops";
+885		private static final String SHOPCHEAPER = "shopcheaper";
+886		private static final String VIALUNLIMIT = "vialunlimit";
+887		private static final String SUPERDEW = "superdew";
+888		private static final String UPGRADETWEAKS = "upgradetweaks";
+889		private static final String MORELOOTS = "moreloots";
+890		private static final String QUESTTWEAKS = "questtweaks";
+892		public static String gameFile(HeroClass cl) {
+893			switch (cl) {
+894				case WARRIOR:
+895					return WR_GAME_FILE;
+896				case MAGE:
+897					return MG_GAME_FILE;
+898				case HUNTRESS:
+899					return RN_GAME_FILE;
+900				default:
+901					return RG_GAME_FILE;
+902			}
+903		}
+905		public static String depthFile(HeroClass cl) {
+906			switch (cl) {
+907				case WARRIOR:
+908					return WR_DEPTH_FILE;
+909				case MAGE:
+910					return MG_DEPTH_FILE;
+911				case HUNTRESS:
+912					return RN_DEPTH_FILE;
+913				default:
+914					return RG_DEPTH_FILE;
+915			}
+916		}
+918		public static void saveGame(String fileName) throws IOException {
+919			try {
+920				Bundle bundle = new Bundle();
+922				bundle.put(VERSION, Game.versionCode);
+924				/* Easy Settings */
+925				bundle.put(MOREHEROHP, moreHeroHP);
+926				bundle.put(MOREHEROATK, moreHeroATK);
+927				bundle.put(MOREHERODEF, moreHeroDEF);
+928				bundle.put(MOREHEROSTR, moreHeroSTR);
+929				bundle.put(MORESHOPS, moreShops);
+930				bundle.put(SHOPCHEAPER, shopCheaper);
+931				bundle.put(VIALUNLIMIT, vialUnlimit);
+932				bundle.put(SUPERDEW, superDew);
+933				bundle.put(UPGRADETWEAKS, upgradeTweaks);
+934				bundle.put(MORELOOTS, moreLoots);
+935				bundle.put(QUESTTWEAKS, questTweaks);
+938				bundle.put(CHALLENGES, challenges);
+939				bundle.put(MAPSIZE, mapSize);
+940				bundle.put(HERO, hero);
+941				bundle.put(GOLD, gold);
+942				bundle.put(DEPTH, depth);
+944				bundle.put(PETHASTELEVEL, petHasteLevel);
+945				bundle.put(RATCHESTS, ratChests);
+946				bundle.put(STRIT, sanchikarahtranscend);
+947				bundle.put(SYOGKILL, shadowyogkilled);
+948				bundle.put(CRABKILL, crabkingkilled);
+949				bundle.put(TENGUKILL, tengukilled);
+950				bundle.put(TENGUDENKILL, tengudenkilled);
+951				bundle.put(BANDITKILL, banditkingkilled);
+952				bundle.put(SKELETONKILL, skeletonkingkilled);
+953				bundle.put(SPORK, sporkAvail);
+954				bundle.put(DEWWATER, dewWater);
+955				bundle.put(SHELLCHARGE, shellCharge);
+956				bundle.put(PLAYTEST, playtest);
+957				bundle.put(PARS, pars);
+959				for (int d : droppedItems.keyArray()) {
+960					bundle.put(String.format(DROPPED, d), droppedItems.get(d));
+961				}
+963				quickslot.storePlaceholders(bundle);
+965				int[] dropValues = new int[limitedDrops.values().length];
+966				for (limitedDrops value : limitedDrops.values())
+967					dropValues[value.ordinal()] = value.count;
+968				bundle.put(LIMDROPS, dropValues);
+970				int count = 0;
+971				int ids[] = new int[chapters.size()];
+972				for (Integer id : chapters) {
+973					ids[count++] = id;
+974				}
+975				bundle.put(CHAPTERS, ids);
+977				Bundle quests = new Bundle();
+978				Ghost.Quest.storeInBundle(quests);
+979				Wandmaker.Quest.storeInBundle(quests);
+980				Blacksmith.Quest.storeInBundle(quests);
+981				Imp.Quest.storeInBundle(quests);
+982				bundle.put(QUESTS, quests);
+984				SpecialRoom.storeRoomsInBundle(bundle);
+986				Statistics.storeInBundle(bundle);
+987				Journal.storeInBundle(bundle);
+988				Generator.storeInBundle(bundle);
+990				Scroll.save(bundle);
+991				Potion.save(bundle);
+992				Ring.save(bundle);
+994				Actor.storeNextID(bundle);
+996				Bundle badges = new Bundle();
+997				Badges.saveLocal(badges);
+998				bundle.put(BADGES, badges);
+1000				OutputStream output = Game.instance.openFileOutput(fileName,
+1001						Context.MODE_PRIVATE);
+1002				Bundle.write(bundle, output);
+1003				File file = new File(TextureCache.context.getExternalFilesDir(null), fileName);
+1004				Bundle.writeext(bundle, file);
+1005				output.close();
+1007			} catch (IOException e) {
+1009				GamesInProgress.setUnknown(hero.heroClass);
+1010			}
+1011		}
+1014		public static void saveLevel() throws IOException {
+1015			Bundle bundle = new Bundle();
+1016			bundle.put(LEVEL, level);
+1018			OutputStream output = Game.instance.openFileOutput(
+1019					Utils.format(depthFile(hero.heroClass), depth),
+1020					Context.MODE_PRIVATE);
+1021			Bundle.write(bundle, output);
+1022			File file = new File(TextureCache.context.getExternalFilesDir(null), Utils.format(depthFile(hero.heroClass), depth));
+1023			Bundle.writeext(bundle, file);
+1024			output.close();
+1025		}
+1027		public static void saveAll() throws IOException {
+1028			if (hero != null && hero.isAlive()) {
+1030				Actor.fixTime();
+1031				saveGame(gameFile(hero.heroClass));
+1032				saveLevel();
+1034				GamesInProgress.set(hero.heroClass, depth, hero.lvl,
+1035						challenges != 0);
+1037			} else if (WndResurrect.instance != null) {
+1039				WndResurrect.instance.hide();
+1040				Hero.reallyDie(WndResurrect.causeOfDeath);
+1042			}
+1043		}
+1045		public static void loadGame(HeroClass cl) throws IOException {
+1046			loadGame(gameFile(cl), true);
+1047		}
+1049		public static void loadGame(String fileName) throws IOException {
+1050			loadGame(fileName, false);
+1051		}
+1053		public static void loadGame(String fileName, boolean fullLoad)
+1054				throws IOException {
+1056			Bundle bundle = gameBundle(fileName);
+1058			version = bundle.getInt(VERSION);
+1060			Generator.reset();
+1062			Actor.restoreNextID(bundle);
+1064			quickslot.reset();
+1065			QuickSlotButton.reset();
+1067			Dungeon.challenges = bundle.getInt(CHALLENGES);
+1068			if (bundle.contains(MAPSIZE)) {
+1069				Dungeon.mapSize = bundle.getInt(MAPSIZE);
+1070			} else {
+1071				Dungeon.mapSize = 1;
+1072			}
+1074			Dungeon.level = null;
+1075			Dungeon.depth = -1;
+1077			Scroll.restore(bundle);
+1078			Potion.restore(bundle);
+1079			Ring.restore(bundle);
+1081			quickslot.restorePlaceholders(bundle);
+1083			if (fullLoad) {
+1085				if (bundle.contains(LIMDROPS)) {
+1086					int[] dropValues = bundle.getIntArray(LIMDROPS);
+1087					for (limitedDrops value : limitedDrops.values())
+1088						value.count = value.ordinal() < dropValues.length ? dropValues[value
+1089								.ordinal()] : 0;
+1090				} else {
+1091					for (limitedDrops value : limitedDrops.values())
+1092						value.count = 0;
+1093					limitedDrops.strengthPotions.count = bundle.getInt(POS);
+1094					limitedDrops.upgradeScrolls.count = bundle.getInt(SOU);
+1095					limitedDrops.arcaneStyli.count = bundle.getInt(AS);
+1096				}
+1098				chapters = new HashSet<>();
+1099				int ids[] = bundle.getIntArray(CHAPTERS);
+1100				if (ids != null) {
+1101					for (int id : ids) {
+1102						chapters.add(id);
+1103					}
+1104				}
+1106				Bundle quests = bundle.getBundle(QUESTS);
+1107				if (!quests.isNull()) {
+1108					Ghost.Quest.restoreFromBundle(quests);
+1109					Wandmaker.Quest.restoreFromBundle(quests);
+1110					Blacksmith.Quest.restoreFromBundle(quests);
+1111					Imp.Quest.restoreFromBundle(quests);
+1112				} else {
+1113					Ghost.Quest.reset();
+1114					Wandmaker.Quest.reset();
+1115					Blacksmith.Quest.reset();
+1116					Imp.Quest.reset();
+1117				}
+1119				SpecialRoom.restoreRoomsFromBundle(bundle);
+1120			}
+1122			Bundle badges = bundle.getBundle(BADGES);
+1123			if (!badges.isNull()) {
+1124				Badges.loadLocal(badges);
+1125			} else {
+1126				Badges.reset();
+1127			}
+1129			hero = null;
+1130			hero = (Hero) bundle.get(HERO);
+1132			gold = bundle.getInt(GOLD);
+1133			depth = bundle.getInt(DEPTH);
+1135			ratChests = bundle.getInt(RATCHESTS);
+1136			petHasteLevel = bundle.getInt(PETHASTELEVEL);
+1137			shellCharge = bundle.getInt(SHELLCHARGE);
+1138			sanchikarahtranscend = bundle.getBoolean(STRIT);
+1139			shadowyogkilled = bundle.getBoolean(SYOGKILL);
+1140			crabkingkilled = bundle.getBoolean(CRABKILL);
+1141			tengukilled = bundle.getBoolean(TENGUKILL);
+1142			tengudenkilled = bundle.getBoolean(TENGUDENKILL);
+1143			banditkingkilled = bundle.getBoolean(BANDITKILL);
+1144			skeletonkingkilled = bundle.getBoolean(SKELETONKILL);
+1145			sporkAvail = bundle.getBoolean(SPORK);
+1146			dewWater = bundle.getBoolean(DEWWATER);
+1147			playtest = bundle.getBoolean(PLAYTEST);
+1148			pars = bundle.getIntArray(PARS);
+1150			/* Easy Settings */
+1151				moreHeroHP = bundle.getBoolean(MOREHEROHP);
+1153				moreHeroATK = bundle.getBoolean(MOREHEROATK);
+1155				moreHeroDEF = bundle.getBoolean(MOREHERODEF);
+1157				moreHeroSTR = bundle.getBoolean(MOREHEROSTR);
+1159				moreShops = bundle.getBoolean(MORESHOPS);
+1161				shopCheaper = bundle.getBoolean(SHOPCHEAPER);
+1163				vialUnlimit = bundle.getBoolean(VIALUNLIMIT);
+1165				superDew = bundle.getBoolean(SUPERDEW);
+1167				upgradeTweaks = bundle.getBoolean(UPGRADETWEAKS);
+1169				moreLoots = bundle.getBoolean(MORELOOTS);
+1171				questTweaks = bundle.getBoolean(QUESTTWEAKS);
+1174			Statistics.restoreFromBundle(bundle);
+1175			Journal.restoreFromBundle(bundle);
+1176			Generator.restoreFromBundle(bundle);
+1178			droppedItems = new SparseArray<>();
+1179			for (int i = 2; i <= Statistics.realdeepestFloor + 1; i++) {
+1180				ArrayList<Item> dropped = new ArrayList<>();
+1181				for (Bundlable b : bundle.getCollection(String.format(DROPPED, i))) {
+1182					dropped.add((Item) b);
+1183				}
+1184				if (!dropped.isEmpty()) {
+1185					droppedItems.put(i, dropped);
+1186				}
+1187			}
+1188		}
+1190		public static Level loadLevel(HeroClass cl) throws IOException {
+1192			Dungeon.level = null;
+1193			Actor.clear();
+1195			InputStream input = Game.instance.openFileInput(Utils.format(
+1196					depthFile(cl), depth));
+1197			Bundle bundle = Bundle.read(input);
+1198			input.close();
+1200			Level level = (Level) bundle.get("level");
+1202			if (level == null) {
+1203				throw new IOException();
+1204			} else {
+1205				return level;
+1206			}
+1207		}
+1209		public static void deleteGame(HeroClass cl, boolean deleteLevels) {
+1211			Game.instance.deleteFile(gameFile(cl));
+1213			if (deleteLevels) {
+1214				int depth = 1;
+1215				while (Game.instance.deleteFile(Utils.format(depthFile(cl), depth))) {
+1216					depth++;
+1217				}
+1218				for (int i = 1; i < 200; i++) {
+1219					Game.instance.deleteFile(Utils.format(depthFile(cl), i));
+1220				}
+1221			}
+1223			GamesInProgress.delete(cl);
+1224		}
+1226		public static Bundle gameBundle(String fileName) throws IOException {
+1228			InputStream input = Game.instance.openFileInput(fileName);
+1229			Bundle bundle = Bundle.read(input);
+1230			input.close();
+1232			return bundle;
+1233		}
+1235		public static void preview(GamesInProgress.Info info, Bundle bundle) {
+1236			info.depth = bundle.getInt(DEPTH);
+1237			info.challenges = (bundle.getInt(CHALLENGES) != 0);
+1238			if (info.depth == -1) {
+1239				info.depth = bundle.getInt("maxDepth");
+1240			}
+1241			Hero.preview(info, bundle.getBundle(HERO));
+1242		}
+1244		public static void fail(String desc) {
+1245			resultDescription = desc;
+1246			if (hero.belongings.getItem(Ankh.class) == null) {
+1247				Rankings.INSTANCE.submit(false);
+1248			}
+1249			try {
+1250				saveAll();
+1251			} catch (Exception e) {
+1252			}
+1253		}
+1255		public static void win(String desc) {
+1257			hero.belongings.identify();
+1259			resultDescription = desc;
+1260			Rankings.INSTANCE.submit(true);
+1261		}
+1263		public static void observe() {
+1264			observe(hero.viewDistance + 1);
+1265		}
+1267		public static void observe(int dist) {
+1269			if (level == null) {
+1270				return;
+1271			}
+1273			level.updateFieldOfView(hero, visible);
+1275			int cx = hero.pos % Dungeon.level.getWidth();
+1276			int cy = hero.pos / Dungeon.level.getWidth();
+1278			int ax = Math.max(0, cx - dist);
+1279			int bx = Math.min(cx + dist, Dungeon.level.getWidth() - 1);
+1280			int ay = Math.max(0, cy - dist);
+1281			int by = Math.min(cy + dist, Dungeon.level.getHeight() - 1);
+1283			int len = bx - ax + 1;
+1284			int pos = ax + ay * Dungeon.level.getWidth();
+1285			for (int y = ay; y <= by; y++, pos += Dungeon.level.getWidth()) {
+1286				BArray.or(level.visited, visible, pos, len, level.visited);
+1287			}
+1288			if (hero.buff(MindVision.class) != null || hero.buff(Awareness.class) != null
+1289					|| (hero.buff(TalismanOfForesight.Foresight.class) != null && hero.buff(TalismanOfForesight.Foresight.class).level() > 35))

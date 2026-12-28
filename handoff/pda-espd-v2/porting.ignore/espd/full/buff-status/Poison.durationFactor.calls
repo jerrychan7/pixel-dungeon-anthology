@@ -1,0 +1,61 @@
+
+Callers of "durationFactor" (19):
+
+method com.github.epd.sprout.actors.buffs::Poison::durationFactor (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:72
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:45
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Meat.java:34
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:103
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:143
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:58
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:476
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java:20
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:37
+
+method      steal
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java:31
+
+method      steal
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:80
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:65
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:95
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:42
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:507
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:87
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:142
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java:30
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:86, 90
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:67
+

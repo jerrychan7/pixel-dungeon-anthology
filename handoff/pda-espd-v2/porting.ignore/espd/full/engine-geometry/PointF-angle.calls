@@ -1,0 +1,86 @@
+{
+  "symbol": "angle",
+  "targets": [
+    {
+      "name": "angle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 125,
+      "id": "method:b2c73aa8f6185f383f2f87a0b96c654e",
+      "qualifiedName": "com.watabou.utils::PointF::angle",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "angle",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 125,
+        "id": "method:b2c73aa8f6185f383f2f87a0b96c654e",
+        "qualifiedName": "com.watabou.utils::PointF::angle",
+        "language": "java"
+      },
+      "roots": [
+        "method:b2c73aa8f6185f383f2f87a0b96c654e"
+      ],
+      "callers": [
+        {
+          "id": "method:e8a60edc1c371f999e853c01d28824bd",
+          "name": "bloodBurstA",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 224,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            228
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:e8a60edc1c371f999e853c01d28824bd",
+          "target": "method:b2c73aa8f6185f383f2f87a0b96c654e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PointF.angle"
+          },
+          "line": 228,
+          "column": 16,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "bloodBurstA",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 224,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        228
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

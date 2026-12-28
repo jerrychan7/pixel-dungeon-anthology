@@ -1,0 +1,77 @@
+2	package com.github.epd.sprout.actors.mobs.npcs;
+17	public class SeekingClusterBombNPC extends NPC {
+19		{
+20			name = Messages.get(SeekingBombNPC.class, "name");
+21			spriteClass = SeekingBombSprite.class;
+23			state = HUNTING;
+25		}
+27		private static final float SPAWN_DELAY = 0.1f;
+30		@Override
+31		public int attackSkill(Char target) {
+32			return 99;
+33		}
+35		@Override
+36		public int attackProc(Char enemy, int damage) {
+37			int dmg = super.attackProc(enemy, damage);
+39			ClusterBomb cbomb = new ClusterBomb();
+40			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+41				int c = pos + n;
+42				if (Random.Int(3) == 0) {
+43					cbomb.explode(c);
+44					//spend(2f);
+45				}
+46			}
+48			yell(Messages.get(SeekingBombNPC.class, "yelltwo"));
+51			destroy();
+52			sprite.die();
+54			return dmg;
+55		}
+57		@Override
+58		protected Char chooseEnemy() {
+60			if (enemy == null || !enemy.isAlive()) {
+61				HashSet<Mob> enemies = new HashSet<Mob>();
+62				for (Mob mob : Dungeon.level.mobs) {
+63					if (mob.hostile && Level.fieldOfView[mob.pos]) {
+64						enemies.add(mob);
+65					}
+66				}
+68				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+69			}
+71			return enemy;
+72		}
+74		@Override
+75		public String description() {
+76			return Messages.get(SeekingBombNPC.class, "desc");
+77		}
+80		@Override
+81		public boolean interact() {
+83			int curPos = pos;
+85			moveSprite(pos, Dungeon.hero.pos);
+86			move(Dungeon.hero.pos);
+88			Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+89			Dungeon.hero.move(curPos);
+91			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+92			Dungeon.hero.busy();
+94			return true;
+95		}
+97		public static SeekingClusterBombNPC spawnAt(int pos) {
+99			SeekingClusterBombNPC b = new SeekingClusterBombNPC();
+101			b.pos = pos;
+102			b.state = b.HUNTING;
+103			GameScene.add(b, SPAWN_DELAY);
+105			return b;
+107		}
+109		@Override
+110		public void die(Object cause) {
+111			ClusterBomb cbomb = new ClusterBomb();
+112			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+113				int c = pos + n;
+114				if (Random.Int(3) == 0) {
+115					cbomb.explode(c);
+116					//spend(2f);
+117				}
+118			}
+120			yell("KA-BOOM!!! KA-BOOM!!! KA-BOOM!!!");
+123			super.die(cause);
+124		}
+126	}

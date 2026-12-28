@@ -1,0 +1,15 @@
+
+Callers of "WndClass" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndClass (java) — app/src/main/java/com/github/epd/sprout/windows/WndClass.java:13 (2):
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:17
+
+method      updateClass [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:189
+
+
+method com.github.epd.sprout.windows::WndClass::WndClass (java) — app/src/main/java/com/github/epd/sprout/windows/WndClass.java:24 (0):
+
+  (no callers)

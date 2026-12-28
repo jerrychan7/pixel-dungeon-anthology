@@ -1,0 +1,98 @@
+**app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java** — 96 lines, 10 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.bombs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.MrDestructo;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.watabou.utils.PathFinder;
+13	import com.watabou.utils.Random;
+14	
+15	import java.util.ArrayList;
+16	
+17	public class ActiveMrDestructo extends Item {
+18	
+19		{
+20			name = Messages.get(this, "name");
+21			image = ItemSpriteSheet.ACTIVEMRD;
+22			defaultAction = AC_ACTIVATETHROW;
+23			stackable = true;
+24			usesTargeting = true;
+25		}
+26	
+27	
+28		private static boolean activate = false;
+29	
+30		private static final String AC_ACTIVATETHROW = Messages.get(ActiveMrDestructo.class, "ac");
+31	
+32	
+33		@Override
+34		public ArrayList<String> actions(Hero hero) {
+35			ArrayList<String> actions = super.actions(hero);
+36			actions.add(AC_ACTIVATETHROW);
+37			return actions;
+38		}
+39	
+40		@Override
+41		public void execute(Hero hero, String action) {
+42			if (action.equals(AC_ACTIVATETHROW)) {
+43				activate = true;
+44				action = AC_THROW;
+45			} else
+46				activate = false;
+47	
+48			super.execute(hero, action);
+49		}
+50	
+51		@Override
+52		protected void onThrow(int cell) {
+53	
+54			if (Actor.findChar(cell) != null) {
+55				ArrayList<Integer> candidates = new ArrayList<>();
+56				for (int i : PathFinder.NEIGHBOURS8)
+57					if (Level.passable[cell + i])
+58						candidates.add(cell + i);
+59				int newCell = candidates.isEmpty() ? cell : Random
+60						.element(candidates);
+61	
+62				if (!Level.pit[newCell] && activate) {
+63					MrDestructo.spawnAt(newCell);
+64				} else {
+65					Dungeon.level.drop(this, newCell).sprite.drop(cell);
+66				}
+67	
+68			} else if (!Level.pit[cell] && activate) {
+69				MrDestructo.spawnAt(cell);
+70			} else {
+71	
+72				super.onThrow(cell);
+73			}
+74	
+75		}
+76	
+77	
+78		@Override
+79		public boolean isUpgradable() {
+80			return false;
+81		}
+82	
+83		@Override
+84		public boolean isIdentified() {
+85			return true;
+86		}
+87	
+88	
+89		@Override
+90		public String info() {
+91			return Messages.get(this, "desc");
+92		}
+93	
+94	
+95	}
+96	

@@ -1,0 +1,424 @@
+
+Callers of "drop" (140):
+
+method com.github.epd.sprout.levels::Level::drop (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:978
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:47, 50, 52, 54, 57, 58, 61
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:105, 121, 137, 153, 169
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:87
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:88
+
+method      storeStock
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:137, 146
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:65
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:42, 51, 57, 63, 72
+
+method      doUnequip
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:91
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:673, 675, 700
+
+method      addChest
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:341
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:190
+
+method      explodeDew
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:743, 744, 754, 755
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:45
+
+method      dropDew
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:176, 178
+
+method      transmute
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java:58
+
+method      dropItems
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:164
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:105
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:510, 512
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:86
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java:44
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:61
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:205, 206
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:99
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:37
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:305
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:423
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:194
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:291
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:592, 595, 597
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:66
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:34, 45
+
+method      throwItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java:29
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:328
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java:22
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:109, 110
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:354, 357
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:360
+
+method      actPickUp
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:794
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:52
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:77
+
+method      circleBack
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:188
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:717, 719
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:202, 204, 208
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:117, 124, 133
+
+method      createLootOther
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:718
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:202
+
+method      transmute
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java:54
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:127
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:151
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:147
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/Item.java:143
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:421
+
+method      circleBack
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:81
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:221
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:132
+
+method      transport
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:159
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:74
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:31, 34
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:593, 595
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:321
+
+method      selectReward
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:81, 86, 104
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:60, 63
+
+method      selectRecharge
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:178, 185
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:97
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:629, 635
+
+method      selectUpgrade
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:131
+
+method      throwItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:95
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:421
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:190
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:292
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:52
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:207
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:89
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:95
+
+method      lit
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:482, 485, 490, 493
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:93
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:109, 119
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:109, 114, 121
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:63
+
+method      wither
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:83, 86
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:153
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:97
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:81
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:84
+
+method      affect
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:89
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:247
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:65
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:69
+
+method      throwItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:95
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:145, 146
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GrassyGraveRoom.java:34
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:74
+
+method      genBomb
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:263
+
+method      selectNew
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:207
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:88
+
+method      selectReward
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:96
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:204
+
+method      selectUpgradePlus
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:153
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:89
+
+method      placeItems
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:124
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:71
+
+method      addChest
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:77
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:180
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:54
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:48
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:149
+
+method      drop (calls itself)
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1018
+
+method      explodeDewHigh
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:779, 780, 790, 791
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:85
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:315, 326, 331
+
+method      explodeDew
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:82, 83, 93, 94, 104, 105
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:359
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:118
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:55
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:65
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:654
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:647, 649, 671
+
+method      autocollect
+  app/src/main/java/com/github/epd/sprout/items/Item.java:199, 201
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:122
+
+method      detach
+  app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java:28
+
+method      changeRing
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:177
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:87
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:66
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:31, 45, 46, 51
+
+method      addChest
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:96
+
+method      takeReward
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:68
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:641, 643, 648
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:237
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:141
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:212
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:313, 314
+
+method      buy
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:270
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:63, 89
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:106
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:227
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:62, 64
+
+method      reallyDie
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1758
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:180
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:679
+
+method      doDrop
+  app/src/main/java/com/github/epd/sprout/items/Item.java:110
+

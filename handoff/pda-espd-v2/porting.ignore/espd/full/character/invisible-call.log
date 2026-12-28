@@ -1,0 +1,5 @@
+
+Callers of "invisible" (0):
+
+field com.github.epd.sprout.actors::Char::invisible (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:77
+[i] No callers found for "invisible"

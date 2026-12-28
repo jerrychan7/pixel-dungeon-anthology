@@ -1,0 +1,5 @@
+
+Callers of "cooldown" (0):
+
+field com.github.epd.sprout.actors.mobs.pets::PET::cooldown (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:46
+[i] No callers found for "cooldown"

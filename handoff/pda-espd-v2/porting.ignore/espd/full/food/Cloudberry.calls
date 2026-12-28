@@ -1,0 +1,33 @@
+
+Callers of "Cloudberry" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::Cloudberry (java) — app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:17 (8):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:19
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:8
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:20
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:25
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:13
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:33
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:90
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:175
+
+
+method com.github.epd.sprout.items.food::Cloudberry::Cloudberry (java) — app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:83 (0):
+
+  (no callers)

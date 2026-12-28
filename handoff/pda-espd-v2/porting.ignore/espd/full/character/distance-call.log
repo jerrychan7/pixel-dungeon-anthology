@@ -1,0 +1,16 @@
+
+Callers of "distance" (4):
+
+method com.github.epd.sprout.actors::Char::distance (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:532
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:842
+
+method      checkVisibleMobs
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1319
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:877
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:100
+

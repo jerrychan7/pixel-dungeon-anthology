@@ -1,0 +1,29 @@
+**affectHero** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:23
+**Signature:** `boolean (Hero hero)`
+
+```java
+23		@Override
+24		protected boolean affectHero(Hero hero) {
+25	
+26			Sample.INSTANCE.play(Assets.SND_DRINK);
+27	
+28			PotionOfHealing.heal(hero);
+29			hero.belongings.uncurseEquipped();
+30			hero.buff(Hunger.class).satisfy(Hunger.STARVING);
+31	
+32			CellEmitter.get(pos).start(ShaftParticle.FACTORY, 0.2f, 3);
+33	
+34			Dungeon.hero.interrupt();
+35	
+36			GLog.p(Messages.get(this, "proc"));
+37	
+38			Journal.remove(Feature.WELL_OF_HEALTH);
+39	
+40			return true;
+41		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** uncurseEquipped (app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:168), interrupt (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:595), remove (app/src/main/java/com/github/epd/sprout/Journal.java:92), start (app/src/main/java/com/watabou/noosa/particles/Emitter.java:66), buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), play (app/src/main/java/com/watabou/noosa/audio/Sample.java:97), get (app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:11), p (app/src/main/java/com/github/epd/sprout/utils/GLog.java:30), get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82), heal (app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:30), ShaftParticle (app/src/main/java/com/github/epd/sprout/effects/particles/ShaftParticle.java:9), Hero (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:126), +3 more
+**Called by ←** affectHero (app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:102) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:23]

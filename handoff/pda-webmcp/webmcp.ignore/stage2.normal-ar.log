@@ -1,0 +1,19 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/ ar
+read only
+read ready field near 8 choices undefined chars 353
+write [
+  'answer_dialog',
+  'choose_item',
+  'choose_target',
+  'observe',
+  'open_bag',
+  'pick_item',
+  'tap_neighbor',
+  'use_item',
+  'wait_once'
+]
+old after regrant NotFoundError
+read ready field near 8 choices undefined chars 353
+error __ENTRY_FAILURE_TEXT__ is not defined
+downgrade/stop/reload OK

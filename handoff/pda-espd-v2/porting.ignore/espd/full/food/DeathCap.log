@@ -1,0 +1,99 @@
+**app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java** — 97 lines, 9 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Blindness;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Hunger;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.actors.mobs.Mob;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.watabou.utils.Random;
+14	
+15	public class DeathCap extends Food {
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			image = ItemSpriteSheet.MUSHROOM_DEATHCAP;
+20			energy = (Hunger.STARVING - Hunger.HUNGRY) / 10;
+21			message = Messages.get(BlueMilk.class, "eat");
+22			bones = false;
+23		}
+24	
+25		private static final String TXT_PREVENTING = Messages.get(BlueMilk.class, "prevent");
+26		private static final String TXT_EFFECT = Messages.get(DeathCap.class, "effect");
+27	
+28		@Override
+29		public void execute(Hero hero, String action) {
+30	
+31			if (action.equals(AC_EAT)) {
+32	
+33				if (Dungeon.bossLevel()) {
+34					GLog.w(TXT_PREVENTING);
+35					return;
+36				}
+37	
+38			}
+39	
+40			if (action.equals(AC_EAT)) {
+41	
+42	
+43				GLog.w(TXT_EFFECT);
+44	
+45				switch (Random.Int(10)) {
+46					case 1:
+47						for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+48							if (mob.hostile)
+49								mob.damage(Math.max(5, Math.round(mob.HP / 2)), this);
+50						}
+51						hero.damage(Math.max(1, Math.round(hero.HP / 4)), this);
+52						Buff.prolong(hero, Blindness.class, Random.Int(5, 7));
+53						break;
+54					case 0:
+55					case 2:
+56					case 3:
+57					case 4:
+58					case 5:
+59					case 6:
+60					case 7:
+61					case 8:
+62					case 9:
+63					case 10:
+64						for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+65							if (mob.hostile) {
+66								mob.damage(Math.max(3, Math.round(mob.HP / 2)), this);
+67								mob.aggro(hero);
+68							}
+69						}
+70						hero.damage(Math.max(1, Math.round(hero.HP / 4)), this);
+71						Buff.prolong(hero, Blindness.class, Random.Int(6, 9));
+72						break;
+73				}
+74			}
+75	
+76			super.execute(hero, action);
+77		}
+78	
+79		@Override
+80		public String info() {
+81			return Messages.get(this, "desc");
+82		}
+83	
+84		@Override
+85		public int price() {
+86			return 20 * quantity;
+87		}
+88	
+89		public DeathCap() {
+90			this(1);
+91		}
+92	
+93		public DeathCap(int value) {
+94			this.quantity = value;
+95		}
+96	}
+97	

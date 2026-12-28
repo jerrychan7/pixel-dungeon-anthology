@@ -1,0 +1,93 @@
+**2 definitions named "WndCatalogus"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndCatalogus** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:20
+
+**Members (16):**
+
+- WIDTH_P (constant):22 — `int WIDTH_P`
+- HEIGHT_P (constant):23 — `int HEIGHT_P`
+- WIDTH_L (constant):25 — `int WIDTH_L`
+- HEIGHT_L (constant):26 — `int HEIGHT_L`
+- ITEM_HEIGHT (constant):28 — `int ITEM_HEIGHT`
+- TAB_WIDTH (constant):30 — `int TAB_WIDTH`
+- TXT_POTIONS (constant):32 — `String TXT_POTIONS`
+- TXT_SCROLLS (constant):33 — `String TXT_SCROLLS`
+- TXT_TITLE (constant):34 — `String TXT_TITLE`
+- txtTitle (field):36 — `RenderedText txtTitle`
+- list (field):37 — `ScrollPane list`
+- items (field):39 — `ArrayList<ListItem> items`
+- showPotions (field):41 — `boolean showPotions`
+- WndCatalogus (method):43 — `()`
+- updateList (method):96 — `void ()`
+- ListItem (class):133
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:18), onClick (app/src/main/java/com/github/epd/sprout/windows/WndHero.java:287), onLongClick (app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:114), onClick (app/src/main/java/com/github/epd/sprout/windows/WndHero.java:193)
+
+---
+
+**WndCatalogus** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:43
+**Signature:** `()`
+
+```java
+43		public WndCatalogus() {
+44	
+45			super();
+46	
+47			if (ShatteredPixelDungeon.landscape()) {
+48				resize(WIDTH_L, HEIGHT_L);
+49			} else {
+50				resize(WIDTH_P, HEIGHT_P);
+51			}
+52	
+53			txtTitle = PixelScene.renderText(TXT_TITLE, 9);
+54			txtTitle.hardlight(Window.TITLE_COLOR);
+55			add(txtTitle);
+56	
+57			list = new ScrollPane(new Component()) {
+58				@Override
+59				public void onClick(float x, float y) {
+60					int size = items.size();
+61					for (int i = 0; i < size; i++) {
+62						if (items.get(i).onClick(x, y)) {
+63							break;
+64						}
+65					}
+66				}
+67			};
+68			add(list);
+69			list.setRect(0, txtTitle.height(), width, height - txtTitle.height());
+70	
+71			boolean showPotions = WndCatalogus.showPotions;
+72			Tab[] tabs = {new LabeledTab(TXT_POTIONS) {
+73				@Override
+74				protected void select(boolean value) {
+75					super.select(value);
+76					WndCatalogus.showPotions = value;
+77					updateList();
+78				}
+79			}, new LabeledTab(TXT_SCROLLS) {
+80				@Override
+81				protected void select(boolean value) {
+82					super.select(value);
+83					WndCatalogus.showPotions = !value;
+84					updateList();
+85				}
+86			}};
+87			for (Tab tab : tabs) {
+88				add(tab);
+89			}
+90	
+91			layoutTabs();
+92	
+93			select(showPotions ? 0 : 1);
+94		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** select (app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:83), select (app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:76), WndCatalogus (app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:71, calls itself)

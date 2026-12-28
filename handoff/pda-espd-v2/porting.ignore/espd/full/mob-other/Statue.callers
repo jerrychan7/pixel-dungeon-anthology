@@ -1,0 +1,21 @@
+
+Callers of "Statue" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.actors.mobs::Statue (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:23 (4):
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:5
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:20
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:17
+
+method      paint [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:54
+
+
+method com.github.epd.sprout.actors.mobs::Statue::Statue (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:35 (0):
+
+  (no callers)

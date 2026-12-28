@@ -1,0 +1,248 @@
+**app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java** — 246 lines, 23 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java, app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java
+
+1	
+2	package com.github.epd.sprout.items.bombs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.blobs.ConfusionGas;
+10	import com.github.epd.sprout.actors.buffs.Buff;
+11	import com.github.epd.sprout.actors.buffs.Vertigo;
+12	import com.github.epd.sprout.actors.hero.Hero;
+13	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+14	import com.github.epd.sprout.effects.CellEmitter;
+15	import com.github.epd.sprout.effects.particles.BlastParticle;
+16	import com.github.epd.sprout.effects.particles.SmokeParticle;
+17	import com.github.epd.sprout.items.Heap;
+18	import com.github.epd.sprout.items.Item;
+19	import com.github.epd.sprout.levels.Level;
+20	import com.github.epd.sprout.levels.Terrain;
+21	import com.github.epd.sprout.messages.Messages;
+22	import com.github.epd.sprout.scenes.GameScene;
+23	import com.github.epd.sprout.sprites.ItemSprite;
+24	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+25	import com.github.epd.sprout.utils.GLog;
+26	import com.github.epd.sprout.utils.Utils;
+27	import com.watabou.noosa.audio.Sample;
+28	import com.watabou.utils.Bundle;
+29	import com.watabou.utils.PathFinder;
+30	import com.watabou.utils.Random;
+31	
+32	import java.util.ArrayList;
+33	
+34	public class DizzyBomb extends Item {
+35	
+36		{
+37			name = Messages.get(this, "name");
+38			image = ItemSpriteSheet.DIZZY_BOMB;
+39			defaultAction = AC_LIGHTTHROW;
+40			stackable = true;
+41			usesTargeting = true;
+42		}
+43	
+44		public Fuse fuse;
+45	
+46		private static boolean lightingFuse = false;
+47	
+48		private static final String AC_LIGHTTHROW = Messages.get(DizzyBomb.class, "ac");
+49	
+50	
+51		@Override
+52		public boolean isSimilar(Item item) {
+53			return item instanceof DizzyBomb && this.fuse == ((DizzyBomb) item).fuse;
+54		}
+55	
+56		@Override
+57		public ArrayList<String> actions(Hero hero) {
+58			ArrayList<String> actions = super.actions(hero);
+59			actions.add(AC_LIGHTTHROW);
+60			return actions;
+61		}
+62	
+63		@Override
+64		public void execute(Hero hero, String action) {
+65			if (action.equals(AC_LIGHTTHROW)) {
+66				lightingFuse = true;
+67				action = AC_THROW;
+68			} else {
+69				lightingFuse = false;
+70			}
+71	
+72			super.execute(hero, action);
+73		}
+74	
+75		@Override
+76		protected void onThrow(int cell) {
+77			if (!Level.pit[cell] && lightingFuse) {
+78				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+79			}
+80			if (Actor.findChar(cell) != null
+81					&& !(Actor.findChar(cell) instanceof Hero)) {
+82				ArrayList<Integer> candidates = new ArrayList<>();
+83				for (int i : PathFinder.NEIGHBOURS8)
+84					if (Level.passable[cell + i])
+85						candidates.add(cell + i);
+86				int newCell = candidates.isEmpty() ? cell : Random
+87						.element(candidates);
+88				Dungeon.level.drop(this, newCell).sprite.drop(cell);
+89			} else
+90				super.onThrow(cell);
+91		}
+92	
+93		@Override
+94		public boolean doPickUp(Hero hero) {
+95			if (fuse != null) {
+96				GLog.w(Messages.get(DizzyBomb.class, "sniff"));
+97				fuse = null;
+98			}
+99			return super.doPickUp(hero);
+100		}
+101	
+102		public void explode(int cell) {
+103			// We're blowing up, so no need for a fuse anymore.
+104			this.fuse = null;
+105	
+106			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+107	
+108			if (Dungeon.visible[cell]) {
+109				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+110			}
+111	
+112			boolean terrainAffected = false;
+113			for (int n : PathFinder.NEIGHBOURS9) {
+114				int c = cell + n;
+115				if (c >= 0 && c < Dungeon.level.getLength()) {
+116					if (Dungeon.visible[c]) {
+117						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+118					}
+119	
+120					if (Level.flamable[c]) {
+121						Level.set(c, Terrain.EMBERS);
+122						GameScene.updateMap(c);
+123						terrainAffected = true;
+124					}
+125	
+126					// destroys items / triggers bombs caught in the blast.
+127					Heap heap = Dungeon.level.heaps.get(c);
+128					if (heap != null)
+129						heap.explode();
+130	
+131					Char ch = Actor.findChar(c);
+132					if (ch != null) {
+133						// those not at the center of the blast take damage less
+134						// consistently.
+135						int minDamage = c == cell ? Dungeon.depth * 4 : Dungeon.depth * 2;
+136						int maxDamage = 5 + Dungeon.depth * 10;
+137	
+138						int dmg = Random.NormalIntRange(minDamage, maxDamage)
+139								- Random.Int(ch.dr());
+140						if (dmg > 0) {
+141							ch.damage(dmg, this);
+142							if (!ch.immunities().contains(ConfusionGas.class) && !(ch instanceof NPC)) {
+143								Buff.affect(ch, Vertigo.class, Vertigo.duration(ch));
+144							}
+145						}
+146	
+147	
+148						if (ch == Dungeon.hero && !ch.isAlive())
+149							// constant is used here in the rare instance a player
+150							// is killed by a double bomb.
+151							Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+152									"bomb"));
+153					}
+154				}
+155			}
+156	
+157			if (terrainAffected) {
+158				Dungeon.observe();
+159			}
+160	
+161		}
+162	
+163	
+164		@Override
+165		public boolean isUpgradable() {
+166			return false;
+167		}
+168	
+169		@Override
+170		public boolean isIdentified() {
+171			return true;
+172		}
+173	
+174	
+175		@Override
+176		public ItemSprite.Glowing glowing() {
+177			return fuse != null ? new ItemSprite.Glowing(0xFF0000, 0.6f) : null;
+178		}
+179	
+180		@Override
+181		public int price() {
+182			return 20 * quantity;
+183		}
+184	
+185		@Override
+186		public String info() {
+187			return fuse != null ? Messages.get(this, "desc1") : Messages.get(this, "desc2");
+188		}
+189	
+190		private static final String FUSE = "fuse";
+191	
+192		@Override
+193		public void storeInBundle(Bundle bundle) {
+194			super.storeInBundle(bundle);
+195			bundle.put(FUSE, fuse);
+196		}
+197	
+198		@Override
+199		public void restoreFromBundle(Bundle bundle) {
+200			super.restoreFromBundle(bundle);
+201			if (bundle.contains(FUSE))
+202				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+203		}
+204	
+205		public static class Fuse extends Actor {
+206	
+207			{
+208				actPriority = 3; //as if it were a buff
+209			}
+210	
+211			private DizzyBomb bomb;
+212	
+213			public Fuse ignite(DizzyBomb bomb) {
+214				this.bomb = bomb;
+215				return this;
+216			}
+217	
+218			@Override
+219			protected boolean act() {
+220	
+221				// something caused our bomb to explode early, or be defused. Do
+222				// nothing.
+223				if (bomb.fuse != this) {
+224					Actor.remove(this);
+225					return true;
+226				}
+227	
+228				// look for our bomb, remove it from its heap, and blow it up.
+229				for (Heap heap : Dungeon.level.heaps.values()) {
+230					if (heap.items.contains(bomb)) {
+231						heap.items.remove(bomb);
+232	
+233						bomb.explode(heap.pos);
+234						Actor.remove(this);
+235						return true;
+236					}
+237				}
+238				bomb.fuse = null;
+239				Actor.remove(this);
+240				return true;
+241			}
+242		}
+243	
+244	
+245	}
+246	

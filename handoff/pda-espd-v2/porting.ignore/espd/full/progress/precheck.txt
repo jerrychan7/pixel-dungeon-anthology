@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/progress/work.md sha256=6e19fb538ea38d42b6bcbc1ac0409cc19e5861b439b0546f8ce9934d96462a69
+porting.ignore/espd/full/progress/targets.txt sha256=be382cb77328d3ada0aa47cf3f0cf7e3737f1d4e213918936837c3bd821e0e89
+docs/research/espd/work.md:89:565  行段不在符号 get 内部：get:85-108  ← [取物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Bones.java#get:125-147)在深度为 −1 时才打开私有文件、读容器、关流、赋深度和物品，再递归调用自己。这个分支捕获异常返回空，不尝试外部副本；例如[读容器失败](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Bundle.java#read:352-370)返回空后访问失败，下次仍可尝试。已缓存时[不同层或挑战不为零](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Bones.java#get:143-147,get:183-188)直接返回空并保留；匹配就先尝试删除私有文件、把深度置零，再处理物品，不能等到成功投放才消费。零不是 −1，不触发重新读取；若人为在零层再调仍可能匹配。若物品恢复成空，匹配后[解引用](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Bones.java#get:148-169)出错，首次从文件递归进入时受外层捕获保护，先缓存、换层后才匹配时则没有这层保护。[Bundle.java](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Bundle.java#get:85-108)
+
+检查了 1 份文档、0 份源码，共 205 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/Bones.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/Challenges.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/GamesInProgress.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/Journal.java show=31 coverage=31 一致=true 已指到=31 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/QuickSlot.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=5

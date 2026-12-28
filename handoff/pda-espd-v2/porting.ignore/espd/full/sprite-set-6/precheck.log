@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/sprite-set-6/work.md sha256=3f56a00d4d98c69b0eff74f7fb243a30f50e23dbcf5bd75623aae95c33ecedcb
+porting.ignore/espd/full/sprite-set-6/targets.txt sha256=df701ae0a15bd6c81f517fbf02350b486f2afc47740a7bb2a429324478233b01
+docs/research/espd/work.md:43:121  行段不在符号 play 内部：play:101-109  ← - [起爆](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java#explode:90-101) 总先尝试播放爆炸声，参数 `2` 是[双声道音量而不是次数](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/audio/Sample.java#play:101-109)。只有中心在 `Dungeon.visible` 中可见才发中心粒子；这个数组在范围检查之前就读，非法中心不是静默忽略。周围是否可见不影响规则。
+
+检查了 1 份文档、0 份源码，共 100 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/sprites/YogSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/ZotPhaseSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=3

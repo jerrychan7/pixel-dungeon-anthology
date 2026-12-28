@@ -1,0 +1,451 @@
+app/src/main/java/com/github/epd/sprout/effects/FloatingText.java
+69				PixelScene.chooseFont(9, cameraZoom);
+77			this.x = PixelScene.align(x - width() / 2);
+app/src/main/java/com/github/epd/sprout/effects/Halo.java
+52			PixelScene.align(this);
+app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java
+131				RenderedTextMultiline tfMesage = PixelScene.renderMultiline(Messages.get(Weightstone.class, "choice"), 8);
+app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java
+24	public class AboutScene extends PixelScene {
+60				align(shpx);
+65				RenderedText shpxtitle = renderText(TTL_SHPX, 8);
+71				align(shpxtitle);
+73				RenderedTextMultiline shpxtext = renderMultiline(TXT_SHPX, 8);
+78				align(shpxtext);
+80				RenderedTextMultiline shpxlink = renderMultiline(LNK_SHPX, 8);
+86				align(shpxlink);
+102				align(wata);
+107				RenderedText wataTitle = renderText(TTL_WATA, 8);
+113				align(wataTitle);
+115				RenderedTextMultiline wataText = renderMultiline(TXT_WATA, 8);
+120				align(wataText);
+122				RenderedTextMultiline wataLink = renderMultiline(LNK_WATA, 8);
+128				align(wataLink);
+148				fadeIn();
+161				RenderedText title = renderText(TXT1, 8);
+167				align(title);
+181				RenderedTextMultiline text = renderMultiline(TXT2, 7);
+186				//	align(text);
+236				fadeIn();
+242			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java
+17	public class AmuletScene extends PixelScene {
+38				text = renderMultiline(Messages.get(this, "text"), 7);
+51					Game.switchScene(noText ? TitleScene.class
+73				align(amulet);
+83				align(amulet);
+86				align(text);
+94			fadeIn();
+app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java
+13	public class BadgesScene extends PixelScene {
+34			RenderedText title = renderText(TXT1, 8);
+40			align(title);
+42			RenderedTextMultiline text = renderMultiline("", 7);
+47			//	align(text);
+124			fadeIn();
+129			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java
+23			dragThreshold = PixelScene.defaultZoom * DungeonTilemap.SIZE / 2;
+88				ShatteredPixelDungeon.zoom(zoom - PixelScene.defaultZoom);
+110				camera.zoom(GameMath.gate(PixelScene.minZoom, startZoom * curSpan
+111						/ startSpan, PixelScene.maxZoom));
+148				ShatteredPixelDungeon.zoom(zoom - PixelScene.defaultZoom);
+app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java
+17	public class ChangesScene extends PixelScene {
+28			RenderedText title = PixelScene.renderText(Messages.get(this, "title"), 9);
+32			align(title);
+39			RenderedTextMultiline text = renderMultiline(TXT_Update, 6);
+49			align(panel);
+75			fadeIn();
+80			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+app/src/main/java/com/github/epd/sprout/scenes/GameScene.java
+75	public class GameScene extends PixelScene {
+130			Camera.main.zoom(GameMath.gate(minZoom, defaultZoom + ShatteredPixelDungeon.zoom(), maxZoom));
+225			sb.camera = uiCamera;
+226			sb.setSize(uiCamera.width, 0);
+230			toolbar.camera = uiCamera;
+231			toolbar.setRect(0, uiCamera.height - toolbar.height(), uiCamera.width,
+236			attack.camera = uiCamera;
+240			loot.camera = uiCamera;
+244			action.camera = uiCamera;
+248			resume.camera = uiCamera;
+252			log.camera = uiCamera;
+285			busy.camera = uiCamera;
+366			fadeIn();
+478			float tagLeft = ShatteredPixelDungeon.flipTags() ? 0 : uiCamera.width - scene.attack.width();
+481				scene.log.setRect(scene.attack.width(), scene.toolbar.top(), uiCamera.width - scene.attack.width(), 0);
+483				scene.log.setRect(0, scene.toolbar.top(), uiCamera.width - scene.attack.width(), 0);
+568				prompt.camera = uiCamera;
+569				prompt.setPos((uiCamera.width - prompt.width()) / 2,
+570						uiCamera.height - 60);
+576			banner.camera = uiCamera;
+577			banner.x = align(uiCamera, (uiCamera.width - banner.width) / 2);
+578			banner.y = align(uiCamera, (uiCamera.height - banner.height) / 3);
+702			scene.fadeIn(0xFF000000 | color, true);
+app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java
+26	public class InterlevelScene extends PixelScene {
+164			message = PixelScene.renderText(text, 9);
+167			align(message);
+321								Game.switchScene(StartScene.class);
+427			Dungeon.loadGame(StartScene.curClass);
+430				Dungeon.switchLevel(Dungeon.loadLevel(StartScene.curClass), -1);
+432				Level level = Dungeon.loadLevel(StartScene.curClass);
+app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java
+8	public class IntroScene extends PixelScene {
+10		private static final String TEXT = Messages.get(IntroScene.class, "text");
+24			fadeIn();
+app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java
+24	public class PixelScene extends Scene {
+34		public static int defaultZoom = 0;
+35		public static int maxDefaultZoom = 0;
+40		public static Camera uiCamera;
+66			maxDefaultZoom = (int) Math.min(Game.width / minWidth, Game.height / minHeight);
+69			maxDefaultZoom = (int) Math.min(Game.width / minWidth, Game.height / minHeight);
+70			defaultZoom = ShatteredPixelDungeon.scale();
+71			if (defaultZoom < Math.ceil(Game.density * 2) || defaultZoom > maxDefaultZoom) {
+72				defaultZoom = (int) Math.ceil(Game.density * 2.5);
+74						Game.width / defaultZoom < minWidth ||
+75								Game.height / defaultZoom < minHeight
+76										&& defaultZoom > 1)) {
+78					defaultZoom--;
+83			maxZoom = defaultZoom * 2;
+85			Camera.reset(new PixelCamera(defaultZoom));
+87			float uiZoom = defaultZoom;
+88			uiCamera = Camera.createFullscreen(uiZoom);
+89			Camera.add(uiCamera);
+134		public static void chooseFont(float size) {
+135			chooseFont(size, defaultZoom);
+138		public static void chooseFont(float size, float zoom) {
+200		public static BitmapText createText(float size) {
+201			return createText(null, size);
+204		public static BitmapText createText(String text, float size) {
+206			chooseFont(size);
+214		public static BitmapTextMultiline createMultiline(float size) {
+215			return createMultiline(null, size);
+218		public static BitmapTextMultiline createMultiline(String text, float size) {
+220			chooseFont(size);
+229		public static RenderedText renderText(int size) {
+230			return renderText("", size);
+233		public static RenderedText renderText(String text, int size) {
+234			RenderedText result = new RenderedText(text, size * defaultZoom);
+235			result.scale.set(1 / (float) defaultZoom);
+239		public static RenderedTextMultiline renderMultiline(int size) {
+240			return renderMultiline("", size);
+243		public static RenderedTextMultiline renderMultiline(String text, int size) {
+244			RenderedTextMultiline result = new RenderedTextMultiline(text, size * defaultZoom);
+245			result.zoom(1 / (float) defaultZoom);
+249		public static float align(float pos) {
+250			return Math.round(pos * defaultZoom) / (float) defaultZoom;
+253		public static float align(Camera camera, float pos) {
+257		public static void align(Visual v) {
+258			v.x = align(v.x);
+259			v.y = align(v.y);
+262		public static void align(Component c) {
+263			c.setPos(align(c.left()), align(c.top()));
+268		protected void fadeIn() {
+272				fadeIn(0xFF000000, false);
+276		protected void fadeIn(int color, boolean light) {
+289				super(uiCamera.width, uiCamera.height, color);
+293				camera = uiCamera;
+341				float sx = align(this, scroll.x + shakeX);
+342				float sy = align(this, scroll.y + shakeY);
+app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java
+24	public class RankingsScene extends PixelScene {
+46			uiCamera.visible = false;
+57			RenderedText title = PixelScene.renderText(TXT_TITLE, 9);
+59			title.x = align((w - title.width()) / 2);
+60			title.y = align(GAP);
+68						(uiCamera.height - 26) / Rankings.INSTANCE.records.size(),
+72				float top = align((h - rowHeight * Rankings.INSTANCE.records.size()) / 2);
+88					RenderedText label = PixelScene.renderText(TXT_TOTAL, 8);
+92					RenderedText won = PixelScene.renderText(
+97					RenderedText total = PixelScene.renderText("/"
+100					total.x = align((w - total.width()) / 2);
+101					total.y = align(top + pos * rowHeight + GAP);
+105					label.x = align((w - tw) / 2);
+108					label.y = won.y = total.y = align(h - label.height() - GAP);
+114				RenderedText noRec = PixelScene.renderText(TXT_NO_GAMES, 8);
+116				noRec.x = align((w - noRec.width()) / 2);
+117				noRec.y = align((h - noRec.height()) / 2);
+126			fadeIn();
+131			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+217				position = new BitmapText(PixelScene.font1x);
+221				desc = renderMultiline(7);
+224				depth = new BitmapText(PixelScene.font1x);
+232				level = new BitmapText(PixelScene.font1x);
+244				position.x = align(shield.x + (shield.width - position.width()) / 2);
+245				position.y = align(shield.y + (shield.height - position.height())
+257				align(level);
+264				align(depth);
+268				align(desc);
+app/src/main/java/com/github/epd/sprout/scenes/StartScene.java
+31	public class StartScene extends PixelScene {
+61			uiCamera.visible = false;
+84			title.x = align((w - title.width()) / 2);
+85			title.y = align(top);
+95						StartScene.this.add(new WndOptions(
+96								Messages.get(StartScene.class, "really"),
+97								Messages.get(StartScene.class, "warning"),
+98								Messages.get(StartScene.class, "yes"),
+99								Messages.get(StartScene.class, "no")) {
+164			fadeIn();
+169					if (Game.scene() == StartScene.this) {
+170						ShatteredPixelDungeon.switchNoFade(StartScene.class);
+232				Game.switchScene(IntroScene.class);
+240			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+260				secondary = renderText(6);
+269					text.y = align(y
+272					secondary.x = align(x + (width - secondary.width()) / 2);
+273					secondary.y = align(text.y + text.height());
+275					text.y = align(y + (height - text.baseLine()) / 2);
+341				name = PixelScene.renderText(9);
+353				avatar.x = align(x + (width - avatar.width()) / 2);
+354				avatar.y = align(y + (height - avatar.height() - name.height()) / 2);
+356				name.x = align(x + (width - name.width()) / 2);
+app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java
+32	public class SurfaceScene extends PixelScene {
+55			uiCamera.visible = false;
+65			float vx = align((w - SKY_WIDTH) / 2);
+66			float vy = align((h - SKY_HEIGHT - BUTTON_HEIGHT) / 2);
+69			viewport = new Camera(s.x, s.y, SKY_WIDTH, SKY_HEIGHT, defaultZoom);
+113			a.x = PixelScene.align((SKY_WIDTH - a.width) / 2);
+154					Game.switchScene(TitleScene.class);
+161			fadeIn();
+app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java
+35	public class TitleScene extends PixelScene {
+43			uiCamera.visible = false;
+62			align(title);
+91			RenderedTextMultiline hint = renderMultiline("请先查看设定->帮助后再开始游戏！\n前面加星号的为推荐阅读项目。", 7);
+96			align(hint);
+117					ShatteredPixelDungeon.switchNoFade(StartScene.class);
+200			fadeIn();
+234				label = renderText(9);
+244				align(image);
+248				align(label);
+app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java
+27			super(TitleScene.class);
+91		public static void switchNoFade(Class<? extends PixelScene> c) {
+92			PixelScene.noFade = true;
+113			switchScene(TitleScene.class);
+app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java
+37				PixelScene.align(icon);
+app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java
+51				PixelScene.align(sprite);
+130				PixelScene.align(sprite);
+app/src/main/java/com/github/epd/sprout/ui/CheckBox.java
+22			text.x = PixelScene.align(PixelScene.uiCamera, x + margin);
+23			text.y = PixelScene.align(PixelScene.uiCamera, y + margin);
+27			icon.x = PixelScene.align(PixelScene.uiCamera, x + width - margin
+29			icon.y = PixelScene.align(PixelScene.uiCamera, y + margin);
+app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java
+34			number = new BitmapText(PixelScene.font1x);
+53			number.y = PixelScene.align(y + (height - number.baseLine()) / 2);
+app/src/main/java/com/github/epd/sprout/ui/ExitButton.java
+52			if (Game.scene() instanceof TitleScene) {
+55				ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+app/src/main/java/com/github/epd/sprout/ui/GameLog.java
+33				lastEntry = PixelScene.renderMultiline(entry.text, 6);
+75				lastEntry = PixelScene.renderMultiline(text, 6);
+app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java
+22			tf = new BitmapText(PixelScene.font1x);
+app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java
+103			topLeft = new BitmapText(PixelScene.font1x);
+106			topRight = new BitmapText(PixelScene.font1x);
+109			bottomRight = new BitmapText(PixelScene.font1x);
+123					topLeft.scale.set(PixelScene.align(0.8f));
+app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java
+26			text = PixelScene.renderText(size);
+50			PixelScene.align(text);
+55				PixelScene.align(icon);
+app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java
+77			add(title = PixelScene.renderText(9));
+78			add(this.minTxt = PixelScene.renderText(6));
+79			add(this.maxTxt = PixelScene.renderText(6));
+127			PixelScene.align(title);
+app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java
+185			crossB.x = PixelScene.align(x + (width - crossB.width) / 2);
+186			crossB.y = PixelScene.align(y + (height - crossB.height) / 2);
+240					crossB.x = PixelScene.align(x + (width - crossB.width) / 2);
+241					crossB.y = PixelScene.align(y + (height - crossB.height) / 2);
+app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java
+170					PixelScene.align(word);
+app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java
+32			icon.x = PixelScene.align(PixelScene.uiCamera, x + 1
+34			icon.y = PixelScene.align(PixelScene.uiCamera, y
+app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java
+31			content.camera = new Camera(0, 0, 1, 1, PixelScene.defaultZoom);
+80				dragThreshold = PixelScene.defaultZoom * 8;
+app/src/main/java/com/github/epd/sprout/ui/SpellButton.java
+36			text = PixelScene.renderText(9);
+app/src/main/java/com/github/epd/sprout/ui/StatusPane.java
+91			level = new BitmapText(PixelScene.font1x);
+96					PixelScene.font1x);
+102			keys = new BitmapText(PixelScene.font1x);
+120			avatar.x = PixelScene.align(camera(), bg.x + 15 - avatar.width / 2);
+121			avatar.y = PixelScene
+122					.align(camera(), bg.y + 16 - avatar.height / 2);
+180				level.x = PixelScene.align(27.0f - level.width() / 2);
+181				level.y = PixelScene.align(27.5f - level.baseLine() / 2);
+app/src/main/java/com/github/epd/sprout/ui/Toast.java
+43			text = PixelScene.renderMultiline(8);
+58			PixelScene.align(close);
+61			PixelScene.align(text);
+app/src/main/java/com/github/epd/sprout/ui/Window.java
+46			blocker = new TouchArea(0, 0, PixelScene.uiCamera.width,
+47					PixelScene.uiCamera.height) {
+57			blocker.camera = PixelScene.uiCamera;
+67			shadow.camera = PixelScene.uiCamera.visible ? PixelScene.uiCamera
+78					PixelScene.defaultZoom);
+app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java
+26			RenderedTextMultiline info = PixelScene.renderMultiline(item.info(), 6);
+app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java
+29			RenderedTextMultiline message = PixelScene
+30					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/IconTitle.java
+48			tfLabel = PixelScene.renderMultiline(FONT_SIZE);
+68			PixelScene.align(tfLabel);
+app/src/main/java/com/github/epd/sprout/windows/WndAscend.java
+35			RenderedTextMultiline message = PixelScene
+36					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+102			RenderedText txtTitle = PixelScene.renderText(title != null ? title
+app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java
+44			RenderedTextMultiline message = PixelScene.renderMultiline(Messages.get(WndBlacksmith.class, "prompt"), 6);
+app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java
+50			RenderedTextMultiline message = PixelScene.renderMultiline(TXT_PROMPT, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java
+53			txtTitle = PixelScene.renderText(TXT_TITLE, 9);
+100			txtTitle.x = PixelScene.align(PixelScene.uiCamera,
+164				label = PixelScene.renderText(8);
+170				sprite.y = PixelScene.align(y + (height - sprite.height) / 2);
+173				label.y = PixelScene.align(y + (height - label.baseLine()) / 2);
+app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java
+30			RenderedText title = PixelScene.renderText(Messages.get(this, "title"), 9);
+32			title.x = PixelScene.align(camera, (WIDTH - title.width()) / 2);
+33			title.y = PixelScene.align(camera, (TTL_HEIGHT - title.height()) / 2);
+34			PixelScene.align(title);
+app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java
+34			RenderedTextMultiline hl = PixelScene.renderMultiline(6);
+app/src/main/java/com/github/epd/sprout/windows/WndClass.java
+96					BitmapText dot = PixelScene.createText("-", 6);
+105					RenderedTextMultiline item = PixelScene.renderMultiline(items[i], 6);
+148				RenderedTextMultiline text = PixelScene.renderMultiline(6);
+app/src/main/java/com/github/epd/sprout/windows/WndDescend.java
+36			RenderedTextMultiline message = PixelScene
+37					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java
+44			RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE, 6);
+49			RenderedTextMultiline message2 = PixelScene.renderMultiline(TXT_MESSAGE2, 6);
+54			RenderedTextMultiline message3 = PixelScene.renderMultiline(TXT_MESSAGE3, 6);
+59			RenderedTextMultiline message4 = PixelScene.renderMultiline(TXT_MESSAGE4, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java
+56			RenderedTextMultiline message = PixelScene
+57					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndGame.java
+84							Game.switchScene(TitleScene.class);
+app/src/main/java/com/github/epd/sprout/windows/WndHero.java
+240				RenderedText txt = PixelScene.renderText(label, 8);
+244				txt = PixelScene.renderText(value, 8);
+245				txt.x = PixelScene.align(WIDTH * 0.65f);
+340				RenderedText txt = PixelScene.renderText(label, 8);
+344				txt = PixelScene.renderText(value, 8);
+345				txt.x = PixelScene.align(WIDTH * 0.65f);
+398					txt = PixelScene.renderText(buff.toString(), 8);
+443				name = PixelScene.renderText(Utils.capitalize(heropet.name), 9);
+529				RenderedText txt = PixelScene.renderText(label, 8);
+533				txt = PixelScene.renderText(value, 8);
+534				txt.x = PixelScene.align(WIDTH * 0.65f);
+app/src/main/java/com/github/epd/sprout/windows/WndImp.java
+39			RenderedTextMultiline message = PixelScene
+40					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java
+40			RenderedTextMultiline txtInfo = PixelScene.renderMultiline(buff.desc(), 6);
+app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java
+46			RenderedTextMultiline info = PixelScene.renderMultiline(6);
+app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java
+67			RenderedTextMultiline txtInfo = PixelScene.renderMultiline(info, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java
+41				name = PixelScene.renderText(Messages.titleCase(mob.name), 9);
+app/src/main/java/com/github/epd/sprout/windows/WndItem.java
+45			RenderedTextMultiline info = PixelScene.renderMultiline(item.info(), 6);
+app/src/main/java/com/github/epd/sprout/windows/WndJournal.java
+37			txtTitle = PixelScene.renderText(TXT_TITLE, 9);
+39			txtTitle.x = PixelScene.align(PixelScene.uiCamera,
+87				feature = PixelScene.renderText(9);
+90				depth = new BitmapText(PixelScene.font1x);
+103				depth.y = PixelScene.align(y + (height - depth.height()) / 2);
+107				feature.y = PixelScene.align(depth.y + depth.baseLine()
+app/src/main/java/com/github/epd/sprout/windows/WndLangs.java
+52						ShatteredPixelDungeon.switchScene(TitleScene.class);
+88			RenderedText title = PixelScene.renderText(Messages.titleCase(currLang.nativeName()), 9);
+92			PixelScene.align(title);
+97				RenderedTextMultiline info = PixelScene.renderMultiline(6);
+104				RenderedTextMultiline info = PixelScene.renderMultiline(6);
+149						RenderedTextMultiline title = PixelScene.renderMultiline(9);
+155						RenderedTextMultiline text = PixelScene.renderMultiline(6);
+168				RenderedTextMultiline transifex_text = PixelScene.renderMultiline(6);
+app/src/main/java/com/github/epd/sprout/windows/WndList.java
+31				BitmapText dot = PixelScene.createText(DOT, 6);
+40				BitmapTextMultiline item = PixelScene.createMultiline(items[i], 6);
+app/src/main/java/com/github/epd/sprout/windows/WndMessage.java
+19			RenderedTextMultiline info = PixelScene.renderMultiline(text, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndOptions.java
+23			RenderedTextMultiline tfTitle = PixelScene.renderMultiline(title, 9);
+29			RenderedTextMultiline tfMesage = PixelScene.renderMultiline(6);
+app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java
+74			RenderedTextMultiline message = PixelScene.renderMultiline(Messages.get(WndOtiluke.class, "where"), 6);
+app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java
+30			RenderedTextMultiline message = PixelScene
+31					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java
+34			RenderedTextMultiline message = PixelScene
+35					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java
+39			RenderedTextMultiline message = PixelScene
+40					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndRanking.java
+189				RenderedText txt = PixelScene.renderText(label, 7);
+193				txt = PixelScene.renderText(value, 7);
+194				txt.x = PixelScene.align(WIDTH * 0.65f);
+293				name = PixelScene.renderText("?", 7);
+app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java
+42			RenderedTextMultiline message = PixelScene
+43					.renderMultiline(TXT_MESSAGE, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java
+43					message = PixelScene.renderMultiline(TXT_RAT + TXT_GIVEITEM, 6);
+48					message = PixelScene.renderMultiline(TXT_GNOLL + TXT_GIVEITEM, 6);
+53					message = PixelScene.renderMultiline(TXT_CRAB + TXT_GIVEITEM, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndSettings.java
+43		private int setScale = PixelScene.defaultZoom;
+92						PixelScene.maxDefaultZoom + "X",
+94						PixelScene.maxDefaultZoom) {
+105							Game.switchScene(TitleScene.class);
+109				scale.setSelectedValue(PixelScene.defaultZoom);
+110				if ((int) Math.ceil(2 * Game.density) < PixelScene.maxDefaultZoom) {
+153						Game.switchScene(TitleScene.class);
+244				RenderedText barDesc = PixelScene.renderText(Messages.get(WndSettings.class, "toolbar_mode"), 9);
+352			if (setScale != PixelScene.defaultZoom) {
+354				ShatteredPixelDungeon.switchScene(TitleScene.class);
+app/src/main/java/com/github/epd/sprout/windows/WndStory.java
+91			tf = PixelScene.renderMultiline(text, 7);
+app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java
+187				btLabel = PixelScene.renderText(9);
+195				btLabel.x = PixelScene.align(x + (width - btLabel.width()) / 2);
+196				btLabel.y = PixelScene.align(y + (height - btLabel.baseLine()) / 2);
+app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java
+30			RenderedTextMultiline message = PixelScene
+31					.renderMultiline("", 6);
+app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java
+53				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE1, 6);
+80				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE2, 6);
+97				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE3, 6);
+app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java
+29			RenderedTextMultiline message = PixelScene
+30					.renderMultiline("", 6);
+app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java
+32			RenderedTextMultiline text = PixelScene.renderMultiline(6);
+app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java
+214			RenderedTextMultiline info = PixelScene.renderMultiline(item.info(), 6);
+app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java
+46			RenderedTextMultiline message = PixelScene
+47					.renderMultiline(TXT_MESSAGE, 6);

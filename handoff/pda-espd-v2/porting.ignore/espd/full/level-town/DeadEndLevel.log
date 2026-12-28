@@ -1,0 +1,82 @@
+**app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java** — 80 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.messages.Messages;
+6	
+7	import java.util.Arrays;
+8	
+9	public class DeadEndLevel extends Level {
+10	
+11		private static final int SIZE = 5;
+12	
+13		{
+14			color1 = 0x534f3e;
+15			color2 = 0xb9d661;
+16		}
+17	
+18		@Override
+19		public String tilesTex() {
+20			return Assets.TILES_CAVES;
+21		}
+22	
+23		@Override
+24		public String waterTex() {
+25			return Assets.WATER_HALLS;
+26		}
+27	
+28		@Override
+29		protected boolean build() {
+30	
+31			setSize(7, 7);
+32	
+33			Arrays.fill(map, Terrain.WALL);
+34	
+35			for (int i = 2; i < SIZE; i++) {
+36				for (int j = 2; j < SIZE; j++) {
+37					map[i * getWidth() + j] = Terrain.EMPTY;
+38				}
+39			}
+40	
+41			for (int i = 1; i <= SIZE; i++) {
+42				map[getWidth() + i] = map[getWidth() * SIZE + i] = map[getWidth() * i + 1] = map[getWidth()
+43						* i + SIZE] = Terrain.WATER;
+44			}
+45	
+46			entrance = SIZE * getWidth() + SIZE / 2 + 1;
+47			map[entrance] = Terrain.ENTRANCE;
+48	
+49			exit = 0;
+50	
+51			return true;
+52		}
+53	
+54		@Override
+55		public String tileName(int tile) {
+56			switch (tile) {
+57				case Terrain.WATER:
+58					return Messages.get(CityLevel.class, "water_name");
+59				case Terrain.HIGH_GRASS:
+60					return Messages.get(CityLevel.class, "high_grass_name");
+61				default:
+62					return super.tileName(tile);
+63			}
+64		}
+65	
+66		@Override
+67		protected void createMobs() {
+68		}
+69	
+70		@Override
+71		protected void createItems() {
+72		}
+73	
+74		@Override
+75		public int randomRespawnCell() {
+76			return entrance - getWidth();
+77		}
+78	
+79	}
+80	

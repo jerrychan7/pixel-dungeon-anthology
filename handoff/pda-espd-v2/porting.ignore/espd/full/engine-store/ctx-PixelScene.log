@@ -1,0 +1,355 @@
+**app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java** — 353 lines, 49 symbols · used by 77 files: app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java, app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, +69 more
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.ShatteredPixelDungeon;
+8	import com.github.epd.sprout.ui.RenderedTextMultiline;
+9	import com.watabou.input.Touchscreen;
+10	import com.watabou.noosa.BitmapText;
+11	import com.watabou.noosa.BitmapText.Font;
+12	import com.watabou.noosa.BitmapTextMultiline;
+13	import com.watabou.noosa.Camera;
+14	import com.watabou.noosa.ColorBlock;
+15	import com.watabou.noosa.Game;
+16	import com.watabou.noosa.RenderedText;
+17	import com.watabou.noosa.Scene;
+18	import com.watabou.noosa.Visual;
+19	import com.watabou.noosa.ui.Component;
+20	import com.watabou.utils.BitmapCache;
+21	
+22	import javax.microedition.khronos.opengles.GL10;
+23	
+24	public class PixelScene extends Scene {
+25	
+26		// Minimum virtual display size for portrait orientation
+27		public static final float MIN_WIDTH_P = 135;
+28		public static final float MIN_HEIGHT_P = 225;
+29	
+30		// Minimum virtual display size for landscape orientation
+31		public static final float MIN_WIDTH_L = 224;
+32		public static final float MIN_HEIGHT_L = 160;
+33	
+34		public static int defaultZoom = 0;
+35		public static int maxDefaultZoom = 0;
+36		public static int maxScreenZoom = 0;
+37		public static int minZoom;
+38		public static int maxZoom;
+39	
+40		public static Camera uiCamera;
+41	
+42		public static BitmapText.Font font1x;
+43		public static BitmapText.Font font15x;
+44		public static BitmapText.Font font2x;
+45		public static BitmapText.Font font25x;
+46		public static BitmapText.Font font3x;
+47	
+48		public static BitmapText.Font pixelFont;
+49	
+50		@Override
+51		public void create() {
+52	
+53			super.create();
+54	
+55			GameScene.scene = null;
+56	
+57			float minWidth, minHeight;
+58			if (ShatteredPixelDungeon.landscape()) {
+59				minWidth = MIN_WIDTH_L;
+60				minHeight = MIN_HEIGHT_L;
+61			} else {
+62				minWidth = MIN_WIDTH_P;
+63				minHeight = MIN_HEIGHT_P;
+64			}
+65	
+66			maxDefaultZoom = (int) Math.min(Game.width / minWidth, Game.height / minHeight);
+67			maxScreenZoom = (int) Math.min(Game.dispWidth / minWidth, Game.dispHeight / minHeight);
+68	
+69			maxDefaultZoom = (int) Math.min(Game.width / minWidth, Game.height / minHeight);
+70			defaultZoom = ShatteredPixelDungeon.scale();
+71			if (defaultZoom < Math.ceil(Game.density * 2) || defaultZoom > maxDefaultZoom) {
+72				defaultZoom = (int) Math.ceil(Game.density * 2.5);
+73				while ((
+74						Game.width / defaultZoom < minWidth ||
+75								Game.height / defaultZoom < minHeight
+76										&& defaultZoom > 1)) {
+77	
+78					defaultZoom--;
+79				}
+80			}
+81	
+82			minZoom = 1;
+83			maxZoom = defaultZoom * 2;
+84	
+85			Camera.reset(new PixelCamera(defaultZoom));
+86	
+87			float uiZoom = defaultZoom;
+88			uiCamera = Camera.createFullscreen(uiZoom);
+89			Camera.add(uiCamera);
+90	
+91			if (font1x == null) {
+92	
+93				// 3x5 (6)
+94				font1x = Font.colorMarked(BitmapCache.get(Assets.FONTS1X),
+95						0x00000000, BitmapText.Font.LATIN_FULL);
+96				font1x.baseLine = 6;
+97				font1x.tracking = -1;
+98	
+99				// 5x8 (10)
+100				font15x = Font.colorMarked(BitmapCache.get(Assets.FONTS15X), 12,
+101						0x00000000, BitmapText.Font.LATIN_FULL);
+102				font15x.baseLine = 9;
+103				font15x.tracking = -1;
+104	
+105				// 6x10 (12)
+106				font2x = Font.colorMarked(BitmapCache.get(Assets.FONTS2X), 14,
+107						0x00000000, BitmapText.Font.LATIN_FULL);
+108				font2x.baseLine = 11;
+109				font2x.tracking = -1;
+110	
+111				// 7x12 (15)
+112				font25x = Font.colorMarked(BitmapCache.get(Assets.FONTS25X), 17,
+113						0x00000000, BitmapText.Font.LATIN_FULL);
+114				font25x.baseLine = 13;
+115				font25x.tracking = -1;
+116	
+117				// 9x15 (18)
+118				font3x = Font.colorMarked(BitmapCache.get(Assets.FONTS3X), 22,
+119						0x00000000, BitmapText.Font.LATIN_FULL);
+120				font3x.baseLine = 17;
+121				font3x.tracking = -2;
+122			}
+123		}
+124	
+125		@Override
+126		public void destroy() {
+127			super.destroy();
+128			Touchscreen.event.removeAll();
+129		}
+130	
+131		public static BitmapText.Font font;
+132		public static float scale;
+133	
+134		public static void chooseFont(float size) {
+135			chooseFont(size, defaultZoom);
+136		}
+137	
+138		public static void chooseFont(float size, float zoom) {
+139	
+140			float pt = size * zoom;
+141	
+142			if (pt >= 19) {
+143	
+144				scale = pt / 19;
+145				if (1.5 <= scale && scale < 2) {
+146					font = font25x;
+147					scale = (int) (pt / 14);
+148				} else {
+149					font = font3x;
+150					scale = (int) scale;
+151				}
+152	
+153			} else if (pt >= 14) {
+154	
+155				scale = pt / 14;
+156				if (1.8 <= scale && scale < 2) {
+157					font = font2x;
+158					scale = (int) (pt / 12);
+159				} else {
+160					font = font25x;
+161					scale = (int) scale;
+162				}
+163	
+164			} else if (pt >= 12) {
+165	
+166				scale = pt / 12;
+167				if (1.7 <= scale && scale < 2) {
+168					font = font15x;
+169					scale = (int) (pt / 10);
+170				} else {
+171					font = font2x;
+172					scale = (int) scale;
+173				}
+174	
+175			} else if (pt >= 10) {
+176	
+177				scale = pt / 10;
+178				if (1.4 <= scale && scale < 2) {
+179					font = font1x;
+180					scale = (int) (pt / 7);
+181				} else {
+182					font = font15x;
+183					scale = (int) scale;
+184				}
+185	
+186			} else {
+187	
+188				font = pixelFont;
+189				scale = 1f;
+190	
+191				//font = font1x;
+192				//scale = Math.max(1, (int) (pt / 7));
+193	
+194			}
+195	
+196	
+197			scale /= zoom;
+198		}
+199	
+200		public static BitmapText createText(float size) {
+201			return createText(null, size);
+202		}
+203	
+204		public static BitmapText createText(String text, float size) {
+205	
+206			chooseFont(size);
+207	
+208			BitmapText result = new BitmapText(text, font);
+209			result.scale.set(scale);
+210	
+211			return result;
+212		}
+213	
+214		public static BitmapTextMultiline createMultiline(float size) {
+215			return createMultiline(null, size);
+216		}
+217	
+218		public static BitmapTextMultiline createMultiline(String text, float size) {
+219	
+220			chooseFont(size);
+221	
+222			BitmapTextMultiline result = new BitmapTextMultiline(text, font);
+223			result.scale.set(scale);
+224	
+225			return result;
+226		}
+227	
+228	
+229		public static RenderedText renderText(int size) {
+230			return renderText("", size);
+231		}
+232	
+233		public static RenderedText renderText(String text, int size) {
+234			RenderedText result = new RenderedText(text, size * defaultZoom);
+235			result.scale.set(1 / (float) defaultZoom);
+236			return result;
+237		}
+238	
+239		public static RenderedTextMultiline renderMultiline(int size) {
+240			return renderMultiline("", size);
+241		}
+242	
+243		public static RenderedTextMultiline renderMultiline(String text, int size) {
+244			RenderedTextMultiline result = new RenderedTextMultiline(text, size * defaultZoom);
+245			result.zoom(1 / (float) defaultZoom);
+246			return result;
+247		}
+248	
+249		public static float align(float pos) {
+250			return Math.round(pos * defaultZoom) / (float) defaultZoom;
+251		}
+252	
+253		public static float align(Camera camera, float pos) {
+254			return Math.round(pos * camera.zoom) / camera.zoom;
+255		}
+256	
+257		public static void align(Visual v) {
+258			v.x = align(v.x);
+259			v.y = align(v.y);
+260		}
+261	
+262		public static void align(Component c) {
+263			c.setPos(align(c.left()), align(c.top()));
+264		}
+265	
+266		public static boolean noFade = false;
+267	
+268		protected void fadeIn() {
+269			if (noFade) {
+270				noFade = false;
+271			} else {
+272				fadeIn(0xFF000000, false);
+273			}
+274		}
+275	
+276		protected void fadeIn(int color, boolean light) {
+277			add(new Fader(color, light));
+278		}
+279	
+280		protected static class Fader extends ColorBlock {
+281	
+282			private static float FADE_TIME = 1f;
+283	
+284			private boolean light;
+285	
+286			private float time;
+287	
+288			public Fader(int color, boolean light) {
+289				super(uiCamera.width, uiCamera.height, color);
+290	
+291				this.light = light;
+292	
+293				camera = uiCamera;
+294	
+295				alpha(1f);
+296				time = FADE_TIME;
+297			}
+298	
+299			@Override
+300			public void update() {
+301	
+302				super.update();
+303	
+304				if ((time -= Game.elapsed) <= 0) {
+305					alpha(0f);
+306					parent.remove(this);
+307				} else {
+308					alpha(time / FADE_TIME);
+309				}
+310			}
+311	
+312			@Override
+313			public void draw() {
+314				if (light) {
+315					GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+316					super.draw();
+317					GLES20.glBlendFunc(GL10.GL_SRC_ALPHA,
+318							GL10.GL_ONE_MINUS_SRC_ALPHA);
+319				} else {
+320					try {
+321						super.draw();
+322					} catch (Exception e) {
+323					}
+324				}
+325			}
+326		}
+327	
+328		private static class PixelCamera extends Camera {
+329	
+330			public PixelCamera(float zoom) {
+331				super(
+332						(int) (Game.width - Math.ceil(Game.width / zoom) * zoom) / 2,
+333						(int) (Game.height - Math.ceil(Game.height / zoom) * zoom) / 2,
+334						(int) Math.ceil(Game.width / zoom), (int) Math
+335								.ceil(Game.height / zoom), zoom);
+336				fullScreen = true;
+337			}
+338	
+339			@Override
+340			protected void updateMatrix() {
+341				float sx = align(this, scroll.x + shakeX);
+342				float sy = align(this, scroll.y + shakeY);
+343	
+344				matrix[0] = +zoom * invW2;
+345				matrix[5] = -zoom * invH2;
+346	
+347				matrix[12] = -1 + x * invW2 - sx * matrix[0];
+348				matrix[13] = +1 - y * invH2 - sy * matrix[5];
+349	
+350			}
+351		}
+352	}
+353	

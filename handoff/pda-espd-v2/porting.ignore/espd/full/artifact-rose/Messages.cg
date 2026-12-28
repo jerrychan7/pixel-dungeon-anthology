@@ -1,0 +1,153 @@
+**app/src/main/java/com/github/epd/sprout/messages/Messages.java** — 151 lines, 14 symbols · used by 593 files: app/src/main/java/com/github/epd/sprout/Challenges.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/Journal.java, app/src/main/java/com/github/epd/sprout/ResultDescriptions.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, +585 more
+
+1	
+2	package com.github.epd.sprout.messages;
+3	
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	
+6	import java.util.Arrays;
+7	import java.util.Enumeration;
+8	import java.util.HashMap;
+9	import java.util.HashSet;
+10	import java.util.Locale;
+11	import java.util.ResourceBundle;
+12	
+13	/*
+14	    Simple wrapper class for java resource bundles.
+15	
+16		The core idea here is that each string resource's key is a combination of the class definition and a local value.
+17		An object or static method would usually call this with an object/class reference (usually its own) and a local key.
+18		This means that an object can just ask for "name" rather than, say, "items.weapon.enchantments.death.name"
+19	 */
+20	public class Messages {
+21	
+22		/*
+23			use hashmap for two reasons. Firstly because android 2.2 doesn't support resourcebundle.containskey(),
+24			secondly so I can read in and combine multiple properties files,
+25			resulting in a more clean structure for organizing all the strings, instead of one big file.
+26	
+27			..Yes R.string would do this for me, but that's not multiplatform
+28		 */
+29		private static HashMap<String, String> strings;
+30		private static Languages lang;
+31	
+32		public static Languages lang() {
+33			return lang;
+34		}
+35	
+36	
+37		/**
+38		 * Setup Methods
+39		 */
+40	
+41		private static String[] prop_files = new String[]{
+42				"com.github.epd.sprout.messages.actors.actors",
+43				"com.github.epd.sprout.messages.items.items",
+44				"com.github.epd.sprout.messages.levels.levels",
+45				"com.github.epd.sprout.messages.plants.plants",
+46				"com.github.epd.sprout.messages.scenes.scenes",
+47				"com.github.epd.sprout.messages.ui.ui",
+48				"com.github.epd.sprout.messages.windows.windows",
+49				"com.github.epd.sprout.messages.misc.misc"
+50		};
+51	
+52		static {
+53			setup(ShatteredPixelDungeon.language());
+54		}
+55	
+56		public static void setup(Languages lang) {
+57			strings = new HashMap<>();
+58			Messages.lang = lang;
+59			Locale locale = new Locale(lang.code());
+60	
+61			for (String file : prop_files) {
+62				ResourceBundle bundle = ResourceBundle.getBundle(file, locale);
+63				Enumeration<String> keys = bundle.getKeys();
+64				while (keys.hasMoreElements()) {
+65					String key = keys.nextElement();
+66					String value = bundle.getString(key);
+67	
+68					strings.put(key, value);
+69				}
+70			}
+71		}
+72	
+73	
+74		/**
+75		 * Resource grabbing methods
+76		 */
+77	
+78		public static String get(String key, Object... args) {
+79			return get(null, key, args);
+80		}
+81	
+82		public static String get(Object o, String k, Object... args) {
+83			return get(o.getClass(), k, args);
+84		}
+85	
+86		public static String get(Class c, String k, Object... args) {
+87			String key;
+88			if (c != null) {
+89				key = c.getName().replace("com.github.epd.sprout.", "");
+90				key += "." + k;
+91			} else
+92				key = k;
+93	
+94			if (strings.containsKey(key.toLowerCase(Locale.ENGLISH))) {
+95				if (args.length > 0) return format(strings.get(key.toLowerCase(Locale.ENGLISH)), args);
+96				else return strings.get(key.toLowerCase(Locale.ENGLISH));
+97			} else {
+98				//this is so child classes can inherit properties from their parents.
+99				//in cases where text is commonly grabbed as a utility from classes that aren't mean to be instantiated
+100				//(e.g. flavourbuff.dispTurns()) using .class directly is probably smarter to prevent unnecessary recursive calls.
+101				if (c != null && c.getSuperclass() != null) {
+102					return get(c.getSuperclass(), k, args);
+103				} else {
+104					return "!!!NO TEXT FOUND!!!";
+105				}
+106			}
+107		}
+108	
+109	
+110		/**
+111		 * String Utility Methods
+112		 */
+113	
+114		public static String format(String format, Object... args) {
+115			return String.format(Locale.ENGLISH, format, args);
+116		}
+117	
+118		public static String capitalize(String str) {
+119			if (str.length() == 0) return str;
+120			else return Character.toTitleCase(str.charAt(0)) + str.substring(1);
+121		}
+122	
+123		//Words which should not be capitalized in title case, mostly prepositions which appear ingame
+124		//This list is not comprehensive!
+125		private static final HashSet<String> noCaps = new HashSet<>(
+126				Arrays.asList(new String[]{
+127						//English
+128						"a", "of", "by", "to", "the", "x"
+129				})
+130		);
+131	
+132		public static String titleCase(String str) {
+133			//English capitalizes every word except for a few exceptions
+134			if (lang == Languages.ENGLISH) {
+135				String result = "";
+136				//split by any unicode space character
+137				for (String word : str.split("(?<=\\p{Zs})")) {
+138					if (noCaps.contains(word.trim().toLowerCase(Locale.ENGLISH).replaceAll(":|[0-9]", ""))) {
+139						result += word;
+140					} else {
+141						result += capitalize(word);
+142					}
+143				}
+144				//first character is always capitalized.
+145				return capitalize(result);
+146			}
+147	
+148			//Otherwise, use sentence case
+149			return capitalize(str);
+150		}
+151	}

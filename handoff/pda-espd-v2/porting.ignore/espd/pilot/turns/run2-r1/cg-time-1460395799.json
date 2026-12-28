@@ -1,0 +1,43 @@
+{
+  "symbol": "time",
+  "targets": [
+    {
+      "name": "time",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 22,
+      "id": "field:21809de32d20eee9eb17de29dc3b72d1",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::time",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "time",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 22,
+        "id": "field:21809de32d20eee9eb17de29dc3b72d1",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::time",
+        "language": "java"
+      },
+      "roots": [
+        "field:21809de32d20eee9eb17de29dc3b72d1"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 100000,
+  "truncated": false
+}

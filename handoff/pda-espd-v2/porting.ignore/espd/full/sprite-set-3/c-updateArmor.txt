@@ -1,0 +1,20 @@
+
+Callers of "updateArmor" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.sprites::HeroSprite::updateArmor (java) — app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:41 (2):
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:215
+
+method      HeroSprite
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:35
+
+
+method com.github.epd.sprout.sprites::MirrorSprite::updateArmor (java) — app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java:28 (2):
+
+method      MirrorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java:18
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java:25
+

@@ -1,0 +1,55 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java** — 129 lines, 11 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+44	
+45			properties.add(Property.UNDEAD);
+46		}
+47	
+48		@Override
+49		public int damageRoll() {
+50			return Random.NormalIntRange(20 + Math.round(Statistics.skeletonsKilled / 10), 45 + Math.round(Statistics.skeletonsKilled / 5));
+51	
+52		}
+53	
+54		@Override
+55		protected float attackDelay() {
+56			return 2f - (Math.min(1.5f, Statistics.skeletonsKilled / 50));
+57		}
+58	
+59		@Override
+60		public void die(Object cause) {
+61	
+62			super.die(cause);
+63	
+64			Statistics.skeletonsKilled++;
+65			GLog.h(TXT_KILLCOUNT, Statistics.skeletonsKilled);
+66	
+67			if (Dungeon.depth < 27) {
+68				Item.autocollect(new PrisonKey(), pos);
+69				explodeDew(pos);
+70			} else {
+71				explodeDew(pos);
+72			}
+73	
+74			if (!Dungeon.limitedDrops.bone.dropped() && Statistics.skeletonsKilled > 30 && Random.Int(10) == 0) {
+75				Dungeon.limitedDrops.bone.drop();
+76				Item.autocollect(new Bone(), pos);
+77			}
+78	
+79			if (!Dungeon.limitedDrops.bone.dropped() && Statistics.skeletonsKilled > 50) {
+80				Dungeon.limitedDrops.bone.drop();
+81				Item.autocollect(new Bone(), pos);
+82			}
+83	
+84			boolean heroKilled = false;
+85			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+86				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+87				if (ch != null && ch.isAlive()) {
+88					int damage = Math.max(0,
+89							Random.NormalIntRange(3, 8) - Random.IntRange(0, ch.dr() / 2));
+90					ch.damage(damage, this);
+91					if (ch == Dungeon.hero && !ch.isAlive()) {
+92						heroKilled = true;
+93					}
+94				}
+
+(lines 44–94 of 129 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : DE583210756C4819CA44930716A96DE834C55AE5B5D141602E229C819028F10B
+Path      : C:\Users\mao-sta\Documents\git\pda-espd-v2\porting.ignore\espd\full\room-standard\round-02\room-standard.md
+

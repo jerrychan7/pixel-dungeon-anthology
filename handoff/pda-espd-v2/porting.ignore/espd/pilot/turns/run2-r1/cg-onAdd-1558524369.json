@@ -1,0 +1,141 @@
+{
+  "symbol": "onAdd",
+  "targets": [
+    {
+      "name": "onAdd",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 48,
+      "id": "method:c78d8da9e728ee49a8f93e030549707b",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::onAdd",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "onAdd",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 48,
+        "id": "method:c78d8da9e728ee49a8f93e030549707b",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::onAdd",
+        "language": "java"
+      },
+      "roots": [
+        "method:c78d8da9e728ee49a8f93e030549707b"
+      ],
+      "callers": [
+        {
+          "id": "method:0e904eabc26927dce6872cdec4f87d2c",
+          "name": "add",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 250,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            260,
+            267
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dcb5e436d8d1e80df2c6509147faace7",
+          "name": "onAdd",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+          "startLine": 274,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            277
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0e904eabc26927dce6872cdec4f87d2c",
+          "target": "method:c78d8da9e728ee49a8f93e030549707b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "actor.onAdd"
+          },
+          "line": 260,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:0e904eabc26927dce6872cdec4f87d2c",
+          "target": "method:c78d8da9e728ee49a8f93e030549707b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "buff.onAdd"
+          },
+          "line": 267,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:dcb5e436d8d1e80df2c6509147faace7",
+          "target": "method:c78d8da9e728ee49a8f93e030549707b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "onAdd"
+          },
+          "line": 277,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "add",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 250,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        260,
+        267
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onAdd",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+      "startLine": 274,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        277
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 100000,
+  "truncated": false
+}

@@ -1,0 +1,7 @@
+
+Callers of "invert" (1):
+
+method com.github.epd.sprout.ui::RenderedTextMultiline::invert (java) — app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:130
+method      WndStory
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:95
+

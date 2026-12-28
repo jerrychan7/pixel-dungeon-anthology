@@ -1,0 +1,91 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java** — 89 lines, 6 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.blobs.Blob;
+10	import com.github.epd.sprout.actors.blobs.Fire;
+11	import com.github.epd.sprout.actors.buffs.Buff;
+12	import com.github.epd.sprout.actors.buffs.Burning;
+13	import com.github.epd.sprout.actors.buffs.Strength;
+14	import com.github.epd.sprout.effects.MagicMissile;
+15	import com.github.epd.sprout.effects.particles.FlameParticle;
+16	import com.github.epd.sprout.levels.Level;
+17	import com.github.epd.sprout.mechanics.Ballistica;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.scenes.GameScene;
+20	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.github.epd.sprout.utils.Utils;
+23	import com.watabou.noosa.audio.Sample;
+24	import com.watabou.utils.Callback;
+25	import com.watabou.utils.Random;
+26	
+27	public class WandOfFirebolt extends Wand {
+28	
+29		{
+30			name = Messages.get(this, "name");
+31			image = ItemSpriteSheet.WAND_FIREBOLT;
+32		}
+33	
+34		@Override
+35		protected void onZap(Ballistica bolt) {
+36	
+37			for (int c : bolt.subPath(0, bolt.dist)) {
+38				if (Level.flamable[c]) {
+39					GameScene.add(Blob.seed(c, 1, Fire.class));
+40				}
+41			}
+42	
+43			int cell = bolt.collisionPos;
+44	
+45			GameScene.add(Blob.seed(cell, 1, Fire.class));
+46	
+47			Char ch = Actor.findChar(cell);
+48			if (ch != null) {
+49	
+50				int damage = Random.Int(1, 8 + level() * 4);
+51				if (Dungeon.hero.buff(Strength.class) != null) {
+52					damage *= (int) 4f;
+53					Buff.detach(Dungeon.hero, Strength.class);
+54				}
+55				ch.damage(damage, this);
+56	
+57				Buff.affect(ch, Burning.class).reignite(ch);
+58	
+59				ch.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+60	
+61				if (ch == curUser && !ch.isAlive()) {
+62					Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+63					GLog.n(Messages.get(this, "kill"));
+64				}
+65			}
+66		}
+67	
+68		@Override
+69		protected void fx(Ballistica bolt, Callback callback) {
+70			MagicMissile.fire(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+71			Sample.INSTANCE.play(Assets.SND_ZAP);
+72		}
+73	
+74		@Override
+75		public String desc() {
+76			return Messages.get(this, "desc", 1, 8 + level() * level());
+77		}
+78	
+79		@Override
+80		public void proc(Char attacker, Char defender, int damage) {
+81			if (defender.isAlive())
+82				if (level > Random.IntRange(0, 50)) {
+83					Buff.affect(defender, Burning.class).reignite(defender);
+84					defender.damage(Random.Int(1, level + 2), this);
+85					defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+86				}
+87		}
+88	}
+89	

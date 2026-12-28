@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/window-hero/round-01/window-hero.md sha256=b9490094d6a1607d178be25a812bd2283f242c47a3ce0b2ea4216fe800a1fa74
+porting.ignore/espd/full/window-hero/targets.txt sha256=86234f3be92e2ba0934e9660c02ba63c4eab45d291fc7ced9298dfcec52a6b3c
+
+检查了 1 份文档、0 份源码，共 128 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndClass.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndHero.java show=85 coverage=85 一致=true 已指到=85 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=4

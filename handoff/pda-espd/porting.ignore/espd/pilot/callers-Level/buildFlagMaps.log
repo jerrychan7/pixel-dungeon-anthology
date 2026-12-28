@@ -1,0 +1,43 @@
+
+Callers of "buildFlagMaps" (13):
+
+method com.github.epd.sprout.levels::Level::buildFlagMaps (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:868
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:552
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:556
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:554
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:257
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:456
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:555
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:507
+
+method      placeTraps
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:156
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:486
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:66
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:429
+
+method      create
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:344
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:455
+

@@ -1,0 +1,6 @@
+Dungeon.java findPath 1310
+WandOfFlock.java onZap 43
+Dungeon.java findStep 1333
+Dungeon.java flee 1352
+Dungeon.java observe 1286
+BArray.java or 32

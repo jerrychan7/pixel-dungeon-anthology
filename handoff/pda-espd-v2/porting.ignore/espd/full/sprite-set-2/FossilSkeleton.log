@@ -1,0 +1,48 @@
+**app/src/main/java/com/github/epd/sprout/sprites/FossilSkeletonSprite.java** — 46 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.effects.Speck;
+7	import com.watabou.noosa.TextureFilm;
+8	
+9	public class FossilSkeletonSprite extends MobSprite {
+10	
+11		public FossilSkeletonSprite() {
+12			super();
+13	
+14			texture(Assets.FOSSILSKELETON);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 15);
+17	
+18			idle = new Animation(12, true);
+19			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3);
+20	
+21			run = new Animation(15, true);
+22			run.frames(frames, 4, 5, 6, 7, 8, 9);
+23	
+24			attack = new Animation(15, false);
+25			attack.frames(frames, 14, 15, 16);
+26	
+27			die = new Animation(12, false);
+28			die.frames(frames, 10, 11, 12, 13);
+29	
+30			play(idle);
+31		}
+32	
+33		@Override
+34		public void die() {
+35			super.die();
+36			if (Dungeon.visible[ch.pos]) {
+37				emitter().burst(Speck.factory(Speck.BONE), 6);
+38			}
+39		}
+40	
+41		@Override
+42		public int blood() {
+43			return 0xFFcccccc;
+44		}
+45	}
+46	

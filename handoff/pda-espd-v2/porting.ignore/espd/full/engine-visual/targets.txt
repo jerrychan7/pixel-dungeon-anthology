@@ -1,0 +1,4 @@
+app/src/main/java/com/watabou/noosa/Gizmo.java
+app/src/main/java/com/watabou/noosa/Group.java
+app/src/main/java/com/watabou/noosa/Resizable.java
+app/src/main/java/com/watabou/noosa/Visual.java

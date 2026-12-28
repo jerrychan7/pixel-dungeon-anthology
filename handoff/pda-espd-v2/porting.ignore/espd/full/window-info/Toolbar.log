@@ -1,0 +1,357 @@
+36	public class Toolbar extends Component {
+38		private Tool btnWait;
+39		private Tool btnSearch;
+40		private Tool btnInventory;
+41		private QuickslotTool[] btnQuick;
+43		private PickedUpItem pickedUp;
+45		private boolean lastEnabled = true;
+46		public boolean examining = false;
+48		private static Toolbar instance;
+50		public enum Mode {
+51			SPLIT,
+52			GROUP,
+53			CENTER
+54		}
+56		public Toolbar() {
+57			super();
+59			instance = this;
+61			height = btnInventory.height();
+62		}
+64		@Override
+65		protected void createChildren() {
+67			add(btnWait = new Tool(24, 0, 20, 26) {
+68				@Override
+69				protected void onClick() {
+70					examining = false;
+71					Dungeon.hero.rest(false);
+72				}
+74				protected boolean onLongClick() {
+75					examining = false;
+76					Dungeon.hero.rest(true);
+77					return true;
+78				}
+80			});
+82			add(btnSearch = new Tool(44, 0, 20, 26) {
+83				@Override
+84				protected void onClick() {
+85					if (!examining) {
+86						GameScene.selectCell(informer);
+87						examining = true;
+88					} else {
+89						informer.onSelect(null);
+90						Dungeon.hero.search(true);
+91					}
+92				}
+93			});
+95			btnQuick = new QuickslotTool[4];
+97			add(btnQuick[3] = new QuickslotTool(64, 0, 22, 24, 3));
+99			add(btnQuick[2] = new QuickslotTool(64, 0, 22, 24, 2));
+101			add(btnQuick[1] = new QuickslotTool(64, 0, 22, 24, 1));
+103			add(btnQuick[0] = new QuickslotTool(64, 0, 22, 24, 0));
+105			add(btnInventory = new Tool(0, 0, 24, 26) {
+106				private GoldIndicator gold;
+108				@Override
+109				protected void onClick() {
+110					GameScene.show(new WndBag(Dungeon.hero.belongings.backpack, null, WndBag.Mode.ALL, null));
+111				}
+113				protected boolean onLongClick() {
+114					GameScene.show(new WndCatalogus());
+115					return true;
+116				}
+118				;
+120				@Override
+121				protected void createChildren() {
+122					super.createChildren();
+123					gold = new GoldIndicator();
+124					add(gold);
+125				}
+127				;
+129				@Override
+130				protected void layout() {
+131					super.layout();
+132					gold.fill(this);
+133				}
+135				;
+136			});
+138			add(pickedUp = new PickedUpItem());
+139		}
+141		@Override
+142		protected void layout() {
+144			int[] visible = new int[4];
+145			int slots = ShatteredPixelDungeon.quickSlots();
+147			for (int i = 0; i <= 3; i++)
+148				visible[i] = (int) ((slots > i) ? y + 2 : y + 25);
+150			for (int i = 0; i <= 3; i++) {
+151				btnQuick[i].visible = btnQuick[i].active = slots > i;
+152				//decides on quickslot layout, depending on available screen size.
+153				if (slots == 4 && width < 150) {
+154					if (width < 139) {
+155						if ((ShatteredPixelDungeon.flipToolbar() && i == 3) ||
+156								(!ShatteredPixelDungeon.flipToolbar() && i == 0)) {
+157							btnQuick[i].border(0, 0);
+158							btnQuick[i].frame(88, 0, 17, 24);
+159						} else {
+160							btnQuick[i].border(0, 1);
+161							btnQuick[i].frame(88, 0, 18, 24);
+162						}
+163					} else {
+164						if (i == 0 && !ShatteredPixelDungeon.flipToolbar() ||
+165								i == 3 && ShatteredPixelDungeon.flipToolbar()) {
+166							btnQuick[i].border(0, 2);
+167							btnQuick[i].frame(106, 0, 19, 24);
+168						} else if (i == 0 && ShatteredPixelDungeon.flipToolbar() ||
+169								i == 3 && !ShatteredPixelDungeon.flipToolbar()) {
+170							btnQuick[i].border(2, 1);
+171							btnQuick[i].frame(86, 0, 20, 24);
+172						} else {
+173							btnQuick[i].border(0, 1);
+174							btnQuick[i].frame(88, 0, 18, 24);
+175						}
+176					}
+177				} else {
+178					btnQuick[i].border(2, 2);
+179					btnQuick[i].frame(64, 0, 22, 24);
+180				}
+182			}
+184			float right = width;
+185			switch (Mode.valueOf(ShatteredPixelDungeon.toolbarMode())) {
+186				case SPLIT:
+187					btnWait.setPos(x, y);
+188					btnSearch.setPos(btnWait.right(), y);
+190					btnInventory.setPos(right - btnInventory.width(), y);
+192					btnQuick[0].setPos(btnInventory.left() - btnQuick[0].width(), visible[0]);
+193					btnQuick[1].setPos(btnQuick[0].left() - btnQuick[1].width(), visible[1]);
+194					btnQuick[2].setPos(btnQuick[1].left() - btnQuick[2].width(), visible[2]);
+195					btnQuick[3].setPos(btnQuick[2].left() - btnQuick[3].width(), visible[3]);
+196					break;
+198				//center = group but.. well.. centered, so all we need to do is pre-emptively set the right side further in.
+199				case CENTER:
+200					right = width - (width - btnWait.width() - btnSearch.width() - btnInventory.width() -
+201							btnQuick[0].width() - btnQuick[1].width() - btnQuick[2].width() - btnQuick[3].width()) / 2;
+203				case GROUP:
+204					btnWait.setPos(right - btnWait.width(), y);
+205					btnSearch.setPos(btnWait.left() - btnSearch.width(), y);
+206					btnInventory.setPos(btnSearch.left() - btnInventory.width(), y);
+208					btnQuick[0].setPos(btnInventory.left() - btnQuick[0].width(), visible[0]);
+209					btnQuick[1].setPos(btnQuick[0].left() - btnQuick[1].width(), visible[1]);
+210					btnQuick[2].setPos(btnQuick[1].left() - btnQuick[2].width(), visible[2]);
+211					btnQuick[3].setPos(btnQuick[2].left() - btnQuick[3].width(), visible[3]);
+212					break;
+213			}
+214			right = width;
+216			if (ShatteredPixelDungeon.flipToolbar()) {
+218				btnWait.setPos((right - btnWait.right()), y);
+219				btnSearch.setPos((right - btnSearch.right()), y);
+220				btnInventory.setPos((right - btnInventory.right()), y);
+222				for (int i = 0; i <= 3; i++) {
+223					btnQuick[i].setPos(right - btnQuick[i].right(), visible[i]);
+224				}
+226			}
+228		}
+230		public static void updateLayout() {
+231			if (instance != null) instance.layout();
+232		}
+234		@Override
+235		public void update() {
+236			super.update();
+238			if (lastEnabled != Dungeon.hero.ready) {
+239				lastEnabled = Dungeon.hero.ready;
+241				for (Gizmo tool : members) {
+242					if (tool instanceof Tool) {
+243						((Tool) tool).enable(lastEnabled);
+244					}
+245				}
+246			}
+248			if (!Dungeon.hero.isAlive()) {
+249				btnInventory.enable(true);
+250			}
+251		}
+253		public void pickup(Item item) {
+254			pickedUp.reset(item, btnInventory.centerX(), btnInventory.centerY());
+255		}
+257		private static CellSelector.Listener informer = new CellSelector.Listener() {
+258			@Override
+259			public void onSelect(Integer cell) {
+261				instance.examining = false;
+263				if (cell == null) {
+264					return;
+265				}
+267				if (cell < 0
+268						|| cell > Dungeon.level.getLength()
+269						|| (!Dungeon.level.visited[cell] && !Dungeon.level.mapped[cell])) {
+270					GameScene.show(new WndMessage(Messages.get(Toolbar.class, "dont_know")));
+271					return;
+272				}
+274				if (!Dungeon.visible[cell]) {
+275					GameScene.show(new WndInfoCell(cell));
+276					return;
+277				}
+278				ArrayList<String> names = new ArrayList<>();
+279				final ArrayList<Object> objects = new ArrayList<>();
+281				if (cell == Dungeon.hero.pos) {
+282					objects.add(Dungeon.hero);
+283					names.add(Dungeon.hero.className().toUpperCase(Locale.ENGLISH));
+284				} else {
+285					if (Dungeon.visible[cell]) {
+286						Mob mob = (Mob) Actor.findChar(cell);
+287						if (mob != null) {
+288							objects.add(mob);
+289							names.add(Messages.titleCase(mob.name));
+290						}
+291					}
+292				}
+294				Heap heap = Dungeon.level.heaps.get(cell);
+295				if (heap != null) {
+296					objects.add(heap);
+297					names.add(Messages.titleCase(heap.toString()));
+298				}
+300				Plant plant = Dungeon.level.plants.get(cell);
+301				if (plant != null) {
+302					objects.add(plant);
+303					names.add(Messages.titleCase(plant.plantName));
+304				}
+306				if (objects.isEmpty()) {
+307					GameScene.show(new WndInfoCell(cell));
+308				} else if (objects.size() == 1) {
+309					examineObject(objects.get(0));
+310				} else {
+311					GameScene.show(new WndOptions(Messages.get(GameScene.class, "choose_examine"),
+312							Messages.get(GameScene.class, "multiple_examine"), names.toArray(new String[names.size()])) {
+313						@Override
+314						protected void onSelect(int index) {
+315							examineObject(objects.get(index));
+316						}
+317					});
+318				}
+319			}
+321			public void examineObject(Object o) {
+322				if (o == Dungeon.hero) {
+323					GameScene.show(new WndHero());
+324				} else if (o instanceof Mob) {
+325					GameScene.show(new WndInfoMob((Mob) o));
+326				} else if (o instanceof Heap) {
+327					Heap heap = (Heap) o;
+328					if (heap.type == Heap.Type.FOR_SALE && heap.size() == 1 && heap.peek().price() > 0) {
+329						GameScene.show(new WndTradeItem(heap, false));
+330					} else {
+331						GameScene.show(new WndInfoItem(heap));
+332					}
+333				} else if (o instanceof Plant) {
+334					GameScene.show(new WndInfoPlant((Plant) o));
+335				} else {
+336					GameScene.show(new WndMessage(Messages.get(GameScene.class, "dont_know")));
+337				}
+338			}
+340			@Override
+341			public String prompt() {
+342				return Messages.get(Toolbar.class, "examine_prompt");
+343			}
+344		};
+346		private static class Tool extends Button {
+348			private static final int BGCOLOR = 0x7B8073;
+350			private Image base;
+352			public Tool(int x, int y, int width, int height) {
+353				super();
+355				frame(x, y, width, height);
+356			}
+358			public void frame(int x, int y, int width, int height) {
+359				base.frame(x, y, width, height);
+361				this.width = width;
+362				this.height = height;
+363			}
+365			@Override
+366			protected void createChildren() {
+367				super.createChildren();
+369				base = new Image(Assets.TOOLBAR);
+370				add(base);
+371			}
+373			@Override
+374			protected void layout() {
+375				super.layout();
+377				base.x = x;
+378				base.y = y;
+379			}
+381			@Override
+382			protected void onTouchDown() {
+383				base.brightness(1.4f);
+384			}
+386			@Override
+387			protected void onTouchUp() {
+388				if (active) {
+389					base.resetColor();
+390				} else {
+391					base.tint(BGCOLOR, 0.7f);
+392				}
+393			}
+395			public void enable(boolean value) {
+396				if (value != active) {
+397					if (value) {
+398						base.resetColor();
+399					} else {
+400						base.tint(BGCOLOR, 0.7f);
+401					}
+402					active = value;
+403				}
+404			}
+405		}
+407		private static class QuickslotTool extends Tool {
+409			private QuickSlotButton slot;
+410			private int borderLeft = 2;
+411			private int borderRight = 2;
+413			public QuickslotTool(int x, int y, int width, int height, int slotNum) {
+414				super(x, y, width, height);
+416				slot = new QuickSlotButton(slotNum);
+417				add(slot);
+418			}
+420			public void border(int left, int right) {
+421				borderLeft = left;
+422				borderRight = right;
+423				layout();
+424			}
+426			@Override
+427			protected void layout() {
+428				super.layout();
+429				slot.setRect(x + borderLeft, y + 2, width - borderLeft - borderRight, height - 4);
+430			}
+432			@Override
+433			public void enable(boolean value) {
+434				super.enable(value);
+435				slot.enable(value);
+436			}
+437		}
+439		private static class PickedUpItem extends ItemSprite {
+441			private static final float DISTANCE = DungeonTilemap.SIZE;
+442			private static final float DURATION = 0.2f;
+444			private float dstX;
+445			private float dstY;
+446			private float left;
+448			public PickedUpItem() {
+449				super();
+451				originToCenter();
+453				active = visible = false;
+454			}
+456			public void reset(Item item, float dstX, float dstY) {
+457				view(item);
+459				active = visible = true;
+461				this.dstX = dstX - ItemSprite.SIZE / 2;
+462				this.dstY = dstY - ItemSprite.SIZE / 2;
+463				left = DURATION;
+465				x = this.dstX - DISTANCE;
+466				y = this.dstY - DISTANCE;
+467				alpha(1);
+468			}
+470			@Override
+471			public void update() {
+472				super.update();
+474				if ((left -= Game.elapsed) <= 0) {
+476					visible = active = false;
+478				} else {
+479					float p = left / DURATION;
+480					scale.set((float) Math.sqrt(p));
+481					float offset = DISTANCE * p;
+482					x = dstX - offset;
+483					y = dstY - offset;
+484				}
+485			}
+486		}
+487	}

@@ -1,0 +1,8 @@
+
+Callers of "playtest" (2):
+
+method com.github.epd.sprout.actors.hero::HeroClass::playtest (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:260
+method      onLongClick
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:293
+
+method      onLongClick

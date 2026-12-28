@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-26T22:46:19.140Z",
+  "commit": "76ee6be12a925eb2a89df50ad87a9ddd4c82fbab",
+  "units": 119,
+  "files": 1004,
+  "members": 12850,
+  "newUnits": 115,
+  "withSnapshot": 107,
+  "verifiedCheck": 105,
+  "withOpinionFile": 32,
+  "issues": [
+    "mob-robots: round-02 日志须人工核验",
+    "glyphs: round-02 日志须人工核验"
+  ]
+}

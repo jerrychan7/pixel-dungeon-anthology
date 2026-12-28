@@ -1,0 +1,89 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndItem.java** — 87 lines, 10 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/windows/WndRanking.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.EquipableItem;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.scenes.GameScene;
+8	import com.github.epd.sprout.scenes.PixelScene;
+9	import com.github.epd.sprout.sprites.ItemSprite;
+10	import com.github.epd.sprout.ui.ItemSlot;
+11	import com.github.epd.sprout.ui.NewRedButton;
+12	import com.github.epd.sprout.ui.RenderedTextMultiline;
+13	import com.github.epd.sprout.ui.Window;
+14	import com.github.epd.sprout.utils.Utils;
+15	
+16	public class WndItem extends Window {
+17	
+18		private static final float BUTTON_WIDTH = 36;
+19		private static final float BUTTON_HEIGHT = 16;
+20	
+21		private static final float GAP = 2;
+22	
+23		private static final int WIDTH = 120;
+24	
+25		public WndItem(final WndBag owner, final Item item) {
+26			this(owner, item, owner != null);
+27		}
+28	
+29		public WndItem(final WndBag owner, final Item item, final boolean options) {
+30	
+31			super();
+32	
+33			IconTitle titlebar = new IconTitle();
+34			titlebar.icon(new ItemSprite(item));
+35			titlebar.label(Utils.capitalize(item.toString()));
+36			titlebar.setRect(0, 0, WIDTH, 0);
+37			add(titlebar);
+38	
+39			if (item.levelKnown && item.level > 0) {
+40				titlebar.color(ItemSlot.UPGRADED);
+41			} else if (item.levelKnown && item.level < 0) {
+42				titlebar.color(ItemSlot.DEGRADED);
+43			}
+44	
+45			RenderedTextMultiline info = PixelScene.renderMultiline(item.info(), 6);
+46			info.maxWidth(WIDTH);
+47			info.setPos(titlebar.left(), titlebar.bottom() + GAP);
+48			add(info);
+49	
+50			float y = info.top() + info.height() + GAP;
+51			float x = 0;
+52	
+53			if (Dungeon.hero.isAlive() && options) {
+54				for (final String action : item.actions(Dungeon.hero)) {
+55	
+56					NewRedButton btn = new NewRedButton(action) {
+57						@Override
+58						protected void onClick() {
+59							item.execute(Dungeon.hero, action);
+60							hide();
+61							if (owner != null) owner.hide();
+62							if (action.equals(EquipableItem.AC_UNEQUIP)) {
+63								GameScene.show(new WndBag(Dungeon.hero.belongings.backpack, null, WndBag.Mode.ALL, null));
+64							}
+65						}
+66					};
+67					btn.setSize(Math.max(BUTTON_WIDTH, btn.reqWidth()),
+68							BUTTON_HEIGHT);
+69					if (x + btn.width() > WIDTH) {
+70						x = 0;
+71						y += BUTTON_HEIGHT + GAP;
+72					}
+73					btn.setPos(x, y);
+74					add(btn);
+75	
+76					if (action == item.defaultAction) {
+77						btn.textColor(TITLE_COLOR);
+78					}
+79	
+80					x += btn.width() + GAP;
+81				}
+82			}
+83	
+84			resize(WIDTH, (int) (y + (x > 0 ? BUTTON_HEIGHT : 0)));
+85		}
+86	}
+87	

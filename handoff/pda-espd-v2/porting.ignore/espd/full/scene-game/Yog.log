@@ -1,0 +1,723 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java** — 721 lines, 78 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.Blob;
+9	import com.github.epd.sprout.actors.blobs.Fire;
+10	import com.github.epd.sprout.actors.blobs.ToxicGas;
+11	import com.github.epd.sprout.actors.buffs.Amok;
+12	import com.github.epd.sprout.actors.buffs.Buff;
+13	import com.github.epd.sprout.actors.buffs.Burning;
+14	import com.github.epd.sprout.actors.buffs.Charm;
+15	import com.github.epd.sprout.actors.buffs.Ooze;
+16	import com.github.epd.sprout.actors.buffs.Poison;
+17	import com.github.epd.sprout.actors.buffs.Roots;
+18	import com.github.epd.sprout.actors.buffs.Sleep;
+19	import com.github.epd.sprout.actors.buffs.Terror;
+20	import com.github.epd.sprout.actors.buffs.Vertigo;
+21	import com.github.epd.sprout.effects.CellEmitter;
+22	import com.github.epd.sprout.effects.Pushing;
+23	import com.github.epd.sprout.effects.Speck;
+24	import com.github.epd.sprout.effects.particles.ShadowParticle;
+25	import com.github.epd.sprout.items.keys.SkeletonKey;
+26	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+27	import com.github.epd.sprout.items.weapon.enchantments.Death;
+28	import com.github.epd.sprout.levels.Level;
+29	import com.github.epd.sprout.mechanics.Ballistica;
+30	import com.github.epd.sprout.messages.Messages;
+31	import com.github.epd.sprout.scenes.GameScene;
+32	import com.github.epd.sprout.sprites.BurningFistSprite;
+33	import com.github.epd.sprout.sprites.CharSprite;
+34	import com.github.epd.sprout.sprites.InfectingFistSprite;
+35	import com.github.epd.sprout.sprites.LarvaSprite;
+36	import com.github.epd.sprout.sprites.PinningFistSprite;
+37	import com.github.epd.sprout.sprites.RottingFistSprite;
+38	import com.github.epd.sprout.sprites.YogSprite;
+39	import com.github.epd.sprout.ui.BossHealthBar;
+40	import com.github.epd.sprout.utils.GLog;
+41	import com.github.epd.sprout.utils.Utils;
+42	import com.watabou.utils.Bundle;
+43	import com.watabou.utils.PathFinder;
+44	import com.watabou.utils.Random;
+45	
+46	import java.util.ArrayList;
+47	import java.util.HashSet;
+48	
+49	public class Yog extends Mob {
+50	
+51		{
+52			name = Messages.get(this, "name");
+53			spriteClass = YogSprite.class;
+54	
+55			HP = HT = 2000;
+56	
+57			EXP = 50;
+58	
+59			state = PASSIVE;
+60			properties.add(Property.IMMOVABLE);
+61			properties.add(Property.UNDEAD);
+62			properties.add(Property.BOSS);
+63		}
+64	
+65		private static final int REGENERATION = 200;
+66	
+67		private static final String TXT_DESC = Messages.get(Yog.class, "desc");
+68	
+69		private static int fistsCount = 0;
+70	
+71		public Yog() {
+72			super();
+73		}
+74	
+75		public void spawnFists() {
+76			RottingFist fist1 = new RottingFist();
+77			BurningFist fist2 = new BurningFist();
+78			PinningFist fist3 = new PinningFist();
+79			InfectingFist fist4 = new InfectingFist();
+80	
+81	
+82			fist1.pos = Dungeon.level.randomRespawnCellMob();
+83			fist2.pos = Dungeon.level.randomRespawnCellMob();
+84			fist3.pos = Dungeon.level.randomRespawnCellMob();
+85			fist4.pos = Dungeon.level.randomRespawnCellMob();
+86	
+87			GameScene.add(fist1);
+88			GameScene.add(fist2);
+89			GameScene.add(fist3);
+90			GameScene.add(fist4);
+91	
+92			notice();
+93		}
+94	
+95		@Override
+96		public int dr() {
+97	
+98			int checkFists = 0;
+99	
+100			for (Mob mob : Dungeon.level.mobs) {
+101				if (mob instanceof BurningFist || mob instanceof RottingFist || mob instanceof PinningFist || mob instanceof InfectingFist) {
+102					checkFists++;
+103				}
+104			}
+105	
+106			return 10 + (30 * checkFists);
+107		}
+108	
+109		@Override
+110		public int damageRoll() {
+111			return Random.NormalIntRange(54, 96);
+112		}
+113	
+114		@Override
+115		public void damage(int dmg, Object src) {
+116	
+117	
+118			if (HP < (HT / 8) && Random.Float() < 0.50f && dmg < HP) {
+119				int newPos = -1;
+120				for (int i = 0; i < 20; i++) {
+121					newPos = Dungeon.level.randomRespawnCellMob();
+122					if (newPos != -1) {
+123						break;
+124					}
+125				}
+126				if (newPos != -1) {
+127					CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+128					pos = newPos;
+129					sprite.place(pos);
+130					sprite.visible = Dungeon.visible[pos];
+131					GLog.n(Messages.get(this, "vanish"));
+132				}
+133	
+134				if (Dungeon.level.mobs.size() < 5) {
+135					Eye.spawnAroundChance(newPos);
+136				}
+137	
+138				if (fistsCount == 0) {
+139					spawnFists();
+140					sprite.emitter().burst(ShadowParticle.UP, 2);
+141					HP += REGENERATION;
+142				}
+143			}
+144	
+145			super.damage(dmg, src);
+146		}
+147	
+148		@Override
+149		public int defenseProc(Char enemy, int damage) {
+150	
+151			ArrayList<Integer> spawnPoints = new ArrayList<Integer>();
+152	
+153			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+154				int p = pos + PathFinder.NEIGHBOURS8[i];
+155				if (Actor.findChar(p) == null
+156						&& (Level.passable[p] || Level.avoid[p])) {
+157					spawnPoints.add(p);
+158				}
+159			}
+160	
+161			if (spawnPoints.size() > 0) {
+162				Larva larva = new Larva();
+163				larva.pos = Random.element(spawnPoints);
+164	
+165				GameScene.add(larva);
+166				Actor.addDelayed(new Pushing(larva, pos, larva.pos), -1);
+167			}
+168	
+169			for (Mob mob : Dungeon.level.mobs) {
+170				if (mob instanceof BurningFist || mob instanceof RottingFist || mob instanceof InfectingFist || mob instanceof PinningFist
+171						|| mob instanceof Larva) {
+172					mob.aggro(enemy);
+173				}
+174			}
+175	
+176			return super.defenseProc(enemy, damage);
+177		}
+178	
+179		@Override
+180		public void beckon(int cell) {
+181		}
+182	
+183		@SuppressWarnings("unchecked")
+184		@Override
+185		public void die(Object cause) {
+186	
+187			for (Mob mob : (Iterable<Mob>) Dungeon.level.mobs.clone()) {
+188				if (mob instanceof BurningFist || mob instanceof RottingFist || mob instanceof Eye || mob instanceof PinningFist || mob instanceof InfectingFist) {
+189					mob.die(cause);
+190				}
+191			}
+192	
+193			GameScene.bossSlain();
+194			Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+195			super.die(cause);
+196	
+197			yell(Messages.get(this, "die"));
+198		}
+199	
+200		@Override
+201		public void notice() {
+202			super.notice();
+203			BossHealthBar.assignBoss(this);
+204			yell(Messages.get(this, "notice"));
+205		}
+206	
+207		@Override
+208		public void restoreFromBundle(Bundle bundle) {
+209			super.restoreFromBundle(bundle);
+210			BossHealthBar.assignBoss(this);
+211		}
+212	
+213		@Override
+214		public String description() {
+215			return TXT_DESC;
+216	
+217		}
+218	
+219		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+220	
+221		static {
+222	
+223			IMMUNITIES.add(Death.class);
+224			IMMUNITIES.add(Terror.class);
+225			IMMUNITIES.add(Amok.class);
+226			IMMUNITIES.add(Charm.class);
+227			IMMUNITIES.add(Sleep.class);
+228			IMMUNITIES.add(Burning.class);
+229			IMMUNITIES.add(ToxicGas.class);
+230			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+231			IMMUNITIES.add(Vertigo.class);
+232		}
+233	
+234		@Override
+235		public HashSet<Class<?>> immunities() {
+236			return IMMUNITIES;
+237		}
+238	
+239		public static class RottingFist extends Mob {
+240	
+241			private static final int REGENERATION = 50;
+242	
+243			{
+244				name = Messages.get(Yog.class, "name1");
+245				spriteClass = RottingFistSprite.class;
+246	
+247				HP = HT = 2000;
+248				defenseSkill = 25;
+249	
+250				EXP = 0;
+251	
+252				state = WANDERING;
+253			}
+254	
+255			public RottingFist() {
+256				super();
+257				fistsCount++;
+258			}
+259	
+260			@Override
+261			public void die(Object cause) {
+262				super.die(cause);
+263				fistsCount--;
+264			}
+265	
+266			@Override
+267			public int attackSkill(Char target) {
+268				return 36;
+269			}
+270	
+271			@Override
+272			public int damageRoll() {
+273				return Random.NormalIntRange(44, 86);
+274			}
+275	
+276			@Override
+277			public int dr() {
+278				return 35;
+279			}
+280	
+281			@Override
+282			public int attackProc(Char enemy, int damage) {
+283				if (Random.Int(3) == 0) {
+284					Buff.affect(enemy, Ooze.class);
+285					enemy.sprite.burst(0xFF000000, 5);
+286				}
+287	
+288				return damage;
+289			}
+290	
+291			@Override
+292			public boolean act() {
+293	
+294				if (Level.water[pos] && HP < HT) {
+295					sprite.emitter().burst(ShadowParticle.UP, 2);
+296					HP += REGENERATION;
+297				}
+298	
+299				return super.act();
+300			}
+301	
+302			@Override
+303			public String description() {
+304				return TXT_DESC;
+305	
+306			}
+307	
+308			private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+309	
+310			static {
+311				RESISTANCES.add(ToxicGas.class);
+312				RESISTANCES.add(Death.class);
+313				RESISTANCES.add(ScrollOfPsionicBlast.class);
+314			}
+315	
+316			@Override
+317			public HashSet<Class<?>> resistances() {
+318				return RESISTANCES;
+319			}
+320	
+321			private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+322	
+323			static {
+324				IMMUNITIES.add(Amok.class);
+325				IMMUNITIES.add(Sleep.class);
+326				IMMUNITIES.add(Terror.class);
+327				IMMUNITIES.add(Poison.class);
+328				IMMUNITIES.add(Vertigo.class);
+329				IMMUNITIES.add(ToxicGas.class);
+330			}
+331	
+332			@Override
+333			public HashSet<Class<?>> immunities() {
+334				return IMMUNITIES;
+335			}
+336		}
+337	
+338		public static class BurningFist extends Mob {
+339	
+340			{
+341				name = Messages.get(Yog.class, "name2");
+342				spriteClass = BurningFistSprite.class;
+343	
+344				HP = HT = 1000;
+345				defenseSkill = 25;
+346	
+347				EXP = 0;
+348	
+349				state = WANDERING;
+350			}
+351	
+352			public BurningFist() {
+353				super();
+354				fistsCount++;
+355			}
+356	
+357			@Override
+358			public void die(Object cause) {
+359				super.die(cause);
+360				fistsCount--;
+361			}
+362	
+363			@Override
+364			public int attackSkill(Char target) {
+365				return 36;
+366			}
+367	
+368			@Override
+369			public int damageRoll() {
+370				return Random.NormalIntRange(40, 52);
+371			}
+372	
+373			@Override
+374			public int dr() {
+375				return 25;
+376			}
+377	
+378			@Override
+379			protected boolean canAttack(Char enemy) {
+380				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+381			}
+382	
+383			@Override
+384			public boolean attack(Char enemy) {
+385	
+386				if (!Dungeon.level.adjacent(pos, enemy.pos)) {
+387					spend(attackDelay());
+388	
+389					if (hit(this, enemy, true)) {
+390	
+391						int dmg = damageRoll();
+392						enemy.damage(dmg, this);
+393	
+394						enemy.sprite.bloodBurstA(sprite.center(), dmg);
+395						enemy.sprite.flash();
+396	
+397						if (!enemy.isAlive() && enemy == Dungeon.hero) {
+398							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+399									name));
+400							GLog.n(Messages.get(Char.class, "kill"), name);
+401						}
+402						return true;
+403	
+404					} else {
+405	
+406						enemy.sprite.showStatus(CharSprite.NEUTRAL,
+407								enemy.defenseVerb());
+408						return false;
+409					}
+410				} else {
+411					return super.attack(enemy);
+412				}
+413			}
+414	
+415			@Override
+416			public boolean act() {
+417	
+418				for (int i = 0; i < PathFinder.NEIGHBOURS9.length; i++) {
+419					GameScene.add(Blob.seed(pos + PathFinder.NEIGHBOURS9[i], 2,
+420							Fire.class));
+421				}
+422	
+423				return super.act();
+424			}
+425	
+426			@Override
+427			public String description() {
+428				return TXT_DESC;
+429	
+430			}
+431	
+432			private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+433	
+434			static {
+435				RESISTANCES.add(ToxicGas.class);
+436				RESISTANCES.add(Death.class);
+437	
+438			}
+439	
+440			@Override
+441			public HashSet<Class<?>> resistances() {
+442				return RESISTANCES;
+443			}
+444	
+445			private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+446	
+447			static {
+448				IMMUNITIES.add(Amok.class);
+449				IMMUNITIES.add(Sleep.class);
+450				IMMUNITIES.add(Terror.class);
+451				IMMUNITIES.add(Burning.class);
+452				IMMUNITIES.add(ScrollOfPsionicBlast.class);
+453				IMMUNITIES.add(Vertigo.class);
+454				IMMUNITIES.add(ToxicGas.class);
+455			}
+456	
+457			@Override
+458			public HashSet<Class<?>> immunities() {
+459				return IMMUNITIES;
+460			}
+461		}
+462	
+463		public static class InfectingFist extends Mob {
+464	
+465	
+466			{
+467				name = Messages.get(Yog.class, "name4");
+468				spriteClass = InfectingFistSprite.class;
+469	
+470				HP = HT = 2000;
+471				defenseSkill = 25;
+472	
+473				EXP = 0;
+474	
+475				state = WANDERING;
+476			}
+477	
+478			public InfectingFist() {
+479				super();
+480				fistsCount++;
+481			}
+482	
+483			@Override
+484			public void die(Object cause) {
+485				super.die(cause);
+486				fistsCount--;
+487			}
+488	
+489			@Override
+490			public int attackSkill(Char target) {
+491				return 36;
+492			}
+493	
+494			@Override
+495			public int damageRoll() {
+496				return Random.NormalIntRange(44, 86);
+497			}
+498	
+499			@Override
+500			public int dr() {
+501				return 35;
+502			}
+503	
+504			@Override
+505			public int attackProc(Char enemy, int damage) {
+506				if (Random.Int(2) == 0) {
+507					Buff.affect(enemy, Poison.class).set(Random.Int(7, 9) * Poison.durationFactor(enemy));
+508					state = FLEEING;
+509				}
+510	
+511				return damage;
+512			}
+513	
+514			@Override
+515			public boolean act() {
+516	
+517				GameScene.add(Blob.seed(pos, 30, ToxicGas.class));
+518	
+519				return super.act();
+520			}
+521	
+522			@Override
+523			public String description() {
+524				return TXT_DESC;
+525	
+526			}
+527	
+528			private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+529	
+530			static {
+531				RESISTANCES.add(ToxicGas.class);
+532				RESISTANCES.add(Death.class);
+533				RESISTANCES.add(ScrollOfPsionicBlast.class);
+534			}
+535	
+536			@Override
+537			public HashSet<Class<?>> resistances() {
+538				return RESISTANCES;
+539			}
+540	
+541			private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+542	
+543			static {
+544				IMMUNITIES.add(Amok.class);
+545				IMMUNITIES.add(Sleep.class);
+546				IMMUNITIES.add(Terror.class);
+547				IMMUNITIES.add(Poison.class);
+548				IMMUNITIES.add(Vertigo.class);
+549				IMMUNITIES.add(ToxicGas.class);
+550			}
+551	
+552			@Override
+553			public HashSet<Class<?>> immunities() {
+554				return IMMUNITIES;
+555			}
+556		}
+557	
+558	
+559		public static class PinningFist extends Mob {
+560	
+561			{
+562				name = Messages.get(Yog.class, "name5");
+563				spriteClass = PinningFistSprite.class;
+564	
+565				HP = HT = 1000;
+566				defenseSkill = 25;
+567	
+568				EXP = 0;
+569	
+570				state = WANDERING;
+571			}
+572	
+573			public PinningFist() {
+574				super();
+575				fistsCount++;
+576			}
+577	
+578			@Override
+579			public void die(Object cause) {
+580				super.die(cause);
+581				fistsCount--;
+582			}
+583	
+584			@Override
+585			public int attackSkill(Char target) {
+586				return 36;
+587			}
+588	
+589			@Override
+590			public int damageRoll() {
+591				return Random.NormalIntRange(30, 42);
+592			}
+593	
+594			@Override
+595			public int dr() {
+596				return 25;
+597			}
+598	
+599			@Override
+600			protected boolean canAttack(Char enemy) {
+601				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+602			}
+603	
+604			@Override
+605			protected boolean getCloser(int target) {
+606				if (state == HUNTING) {
+607					return enemySeen && getFurther(target);
+608				} else {
+609					return super.getCloser(target);
+610				}
+611			}
+612	
+613			@Override
+614			public boolean attack(Char enemy) {
+615	
+616				if (!Dungeon.level.adjacent(pos, enemy.pos)) {
+617					spend(attackDelay());
+618	
+619					if (hit(this, enemy, true)) {
+620	
+621						int dmg = damageRoll();
+622						enemy.damage(dmg, this);
+623	
+624						if (Random.Int(10) == 0) {
+625							Buff.prolong(enemy, Roots.class, 20);
+626						}
+627	
+628						enemy.sprite.bloodBurstA(sprite.center(), dmg);
+629						enemy.sprite.flash();
+630	
+631						if (!enemy.isAlive() && enemy == Dungeon.hero) {
+632							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+633									name));
+634							GLog.n(Messages.get(Char.class, "kill"), name);
+635						}
+636						return true;
+637	
+638					} else {
+639	
+640						enemy.sprite.showStatus(CharSprite.NEUTRAL,
+641								enemy.defenseVerb());
+642						return false;
+643					}
+644				} else {
+645					return super.attack(enemy);
+646				}
+647			}
+648	
+649			@Override
+650			public String description() {
+651				return TXT_DESC;
+652	
+653			}
+654	
+655			private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+656	
+657			static {
+658				RESISTANCES.add(ToxicGas.class);
+659				RESISTANCES.add(Death.class);
+660	
+661			}
+662	
+663			@Override
+664			public HashSet<Class<?>> resistances() {
+665				return RESISTANCES;
+666			}
+667	
+668			private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+669	
+670			static {
+671				IMMUNITIES.add(Amok.class);
+672				IMMUNITIES.add(Sleep.class);
+673				IMMUNITIES.add(Terror.class);
+674				IMMUNITIES.add(Burning.class);
+675				IMMUNITIES.add(ScrollOfPsionicBlast.class);
+676				IMMUNITIES.add(Vertigo.class);
+677			}
+678	
+679			@Override
+680			public HashSet<Class<?>> immunities() {
+681				return IMMUNITIES;
+682			}
+683		}
+684	
+685		public static class Larva extends Mob {
+686	
+687			{
+688				name = Messages.get(Yog.class, "name3");
+689				spriteClass = LarvaSprite.class;
+690	
+691				HP = HT = 25;
+692				defenseSkill = 20;
+693	
+694				EXP = 0;
+695	
+696				state = HUNTING;
+697			}
+698	
+699			@Override
+700			public int attackSkill(Char target) {
+701				return 30;
+702			}
+703	
+704			@Override
+705			public int damageRoll() {
+706				return Random.NormalIntRange(15, 20);
+707			}
+708	
+709			@Override
+710			public int dr() {
+711				return 8;
+712			}
+713	
+714			@Override
+715			public String description() {
+716				return TXT_DESC;
+717	
+718			}
+719		}
+720	}
+721	

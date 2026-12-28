@@ -1,0 +1,7 @@
+
+Callers of "innerHeight" (1):
+
+method com.watabou.noosa::NinePatch::innerHeight (java) — app/src/main/java/com/watabou/noosa/NinePatch.java:151
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:68
+

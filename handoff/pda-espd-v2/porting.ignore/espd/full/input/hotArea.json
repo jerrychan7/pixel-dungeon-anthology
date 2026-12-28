@@ -1,0 +1,43 @@
+{
+  "symbol": "hotArea",
+  "targets": [
+    {
+      "name": "hotArea",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 12,
+      "id": "field:06a9b438aace7738df8525f963403627",
+      "qualifiedName": "com.watabou.noosa.ui::Button::hotArea",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Button.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "hotArea",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+        "startLine": 12,
+        "id": "field:06a9b438aace7738df8525f963403627",
+        "qualifiedName": "com.watabou.noosa.ui::Button::hotArea",
+        "language": "java"
+      },
+      "roots": [
+        "field:06a9b438aace7738df8525f963403627"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

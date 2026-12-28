@@ -1,0 +1,56 @@
+## 范围伤害与推移
+
+[落石](~Avalanche#WandOfAvalanche,L30-L34,fx,desc)发土弹，只看地形，说明传二和 `7+L/3`。[命中](~Avalanche#onZap)先播岩石音，以撞点为中心，非 solid 为可扩展格，半径 `r=1+L/3`。[限距搜索](!PathFinder#buildDistanceMap:199-233)不管中心标志先置零，沿八向扩展，超过上限停，不可达仍为最大整数。落石按格号升序处理所有有限距离 d 的格子，每格落石、震屏；有人先闪光，抽 `Int(2,6+2×(r−d))`，若英雄还有 Strength 就四倍并消耗，**先遇到的角色**才吃到这次增强，未必是中心或敌人。打完还活且 `Int(1+d)` 为零才用二至六的闭区间抽样延长麻痹。循环完使用者死亡才记物品致死并提示。[近战](~Avalanche#proc)对活目标过常规判定后只落粒子并按同范围延长麻痹。
+
+[冲击波](~BlastWave#WandOfBlastWave,L28-L33,fx,desc)用 PROJECTILE 和迟缓弹，说明传一和 `6+截断(L²/4.0)`。[爆开](~BlastWave#onZap)播爆音和波纹，只抽一次 `NormalIntRange(L/2,6+4L)`；先按[九格顺序](!PathFinder#setMapSize)从中心开始逐格传当时角色或空给 [press](~levels/Level#press)，可能触发陷阱、植物、英雄落坑。再逐个重查八邻，打同一基础伤害；存活才沿该偏移向外造魔法弹道，推力 `1+(L+1)/3`。最后重查中心，伤后存活并通过路径长度判断才取原路下一格定向，推力 `L+3`。结尾检查使用者死亡并记录提示。[近战](~BlastWave#proc)对活目标过常规判定，按防守者位置再加攻守位置差定向，推力在 `b/2` 至 `2b` 间闭区间抽取，不附带上述九格伤害。
+
+[推人](~BlastWave#throwChar)取碰撞距离和推力较小者，零或不可移动就退；落点有人只退一格，回到原位就退。先以延迟负一登记 Pushing，再直接写位置并 `press`；用触发后的实际位置与弹道撞点比较，相同则分别抽两次 `NormalIntRange((实际推距+1)/2,实际推距)` 用于伤害、延长麻痹，中间没有存活检查。最后再按当前位置 `press`，英雄还要观察。这里的推距是退格后的路径下标，不因机关又移动而重算。[角色登记](~actors/Actor#L246-L270,findChar)按当前时间加延迟，写位置会立刻影响后续找人；[Pushing](~effects/Pushing#act,L55-L68,L71-L87)有精灵才创建表现，先移除自身，有同时就绪的推移就继续，否则返回假；表现结束定位、移除、调用 `next`，不是等它结束才踩地。无精灵或无父节点时此处没有另设完成回调。[next](~actors/Actor#next)只清除调用者自己的当前行动。
+
+[波纹类与构造](~BlastWave#BlastWave:126-126,BlastWave:132-135)取 RIPPLE 图并把原点设在中心。[blast 和 reset](~BlastWave#blast,reset)从英雄精灵父组复用、置前、复活，按当前层宽把图居中并重设剩余时间；[计时与更新](~BlastWave#TIME_TO_FADE,time,update)每帧减真实耗时，剩余比例控制透明度，已过比例乘三控制双轴缩放，耗尽即杀掉，不阻塞下一步。
+
+## 传送和念力
+
+[闪现](~Blink#WandOfBlink,L24-L28,TXT_PREVENTING,fx,desc)用 PROJECTILE、白光和固定说明，只有非推箱层发射后才隐藏使用者精灵。[落地](~Blink#onZap)重新检查推箱层，禁止时警告并再次解隐，仍回到扣费；否则先显示精灵。撞点空就去撞点，有人且距离大于一退到路径前一格，紧邻则在英雄原位也执行出现，最后观察并更新雾。[近战距离](~Blink#reachFactor)从[基类](~items/KindOfWeapon#reachFactor)的一起算，战斗法师加一；[攻击选择](~actors/hero/Hero#actAttack)和[攻击指示](~ui/AttackIndicator#checkEnemies)都用它判范围，前者还查存活、魅惑，不满足可改为靠近，后者从可见候选更新目标。它未另加近战特效，沿用[空实现](~Wand#proc)。
+
+[appear](~Blink#appear)接角色和格号，不检验能否落地。先打断移动，调用动态 `move`，再把精灵放在**传入格**；隐身计数为零才渐显，总会发光并播传送音。[角色移动](~actors/Char#move)相邻且眩晕可能改道甚至不动，处理门并为非英雄更新可见性；[英雄](~actors/hero/Hero#move)和[怪物](~actors/mobs/Mob#move)非飞行时分别按实际位置 `press`、`mobPress`。因此调用者显式加的一次踩地不能合并，画面指定位置也不必等于逻辑位置。
+
+- [复活与返回](~scenes/GameScene#L291-L297)分别传入口与英雄当前位置；[盗贼护甲](~items/armor/RogueArmor#L81-L87)传所选格；[信标同层返回](~items/artifacts/LloydsBeacon#L154-L158)传记录点，[位移刻印](~items/armor/glyphs/Displacement#L43-L45)传防守者和落点，后两者还显式踩地。
+- [镜像卷轴](~items/scrolls/ScrollOfMirrorImage#L64-L67)、[分身刻印](~items/armor/glyphs/Multiplicity#L47-L50)、[召唤陷阱](~levels/traps/SummoningTrap#L66-L68)先加入怪物，再按候选点出现，其中陷阱延迟加入；[国王](~actors/mobs/King#L202-L204)传亡灵和格号，[魅魔](~actors/mobs/Succubus#L97-L99)传自己且跳过坑。
+- [传送卷轴](~items/scrolls/ScrollOfTeleportation#teleportHero,teleportHeroLocation)随机成功后出现、再踩、观察、更新雾并提示；指定格可走且空或是认可的羊才直达，羊先销毁、抹掉精灵并铺羊毛毯，否则回退随机。指定版两条成功路径都另踩并观察，不显式更新雾；失败提示也和普通版不同。
+
+[传送杖](~Teleportation#WandOfTeleportation,fx,desc)发冷光，固定说明。[结算](~Teleportation#onZap)重新取人，若恰是使用者则走上述卷轴随机函数（正常选自己已被拦），空格或非玩家角色 NPC 借毒杖提示；其余不查不可移动属性。每次先求重生格再判断计数器的旧值是否不大于零，故连续失败最多调用十一回，第十一回成功仍算；只认负一为失败并警告。成功直接写位置、精灵位置和可见性，提示双方名字，不走移动、踩地或观察。[普通关卡](~levels/RegularLevel#randomRespawnCell)会返回负一，但[基类](~levels/Level#randomRespawnCell)内部一直抽到不可见、可走且空的格，外层次数不能防止内部无解。
+
+[念力](~Telekinesis#WandOfTelekinesis,L40-L44,fx,desc)只拦角色与 solid，力弹先飞到原撞点。[结算](~Telekinesis#onZap)才把 `dist` 截至 `L+4`，不重写撞点，从下标一走到截后终点。每格记原地形，再依次做三件事：
+
+1. 有人时看的是 `path[dist+1]`。该格可走或 avoid 且无人就登记负一延迟推移，五种推箱羊遇剪毛或变羊陷阱只省动画，照样改位置。商人判断体为空；五种羊转 NPC，其余怪物按 Mob 调 [mobPress](~levels/Level#mobPress)，非怪物调普通踩地。阻挡时改打 `L+4−1−dist`，在射程尽头可能是负一；[基础受伤](~actors/Char#damage:284-291)对非负护盾反而会加盾。
+2. [首次找到的堆](~Telekinesis#onZap:98-108)才处理，其他类型也占用这次机会。[普通箱](~Telekinesis#open)仅改普通堆、重连精灵并播掉落；[普通堆搬运](~Telekinesis#transport,TXT_PREVENTING,TXT_YOU_NOW_HAVE)深度超过五十则警告、解隐并返回外层循环。否则[取首件](~items/Heap#pickUp)再调其拾取，失败在使用者脚下重新掉落，成功的露珠不报持有，已知升级卷轴或力量药水用正面消息，其余普通消息。[一般拾取](~items/Item#doPickUp)成功按自动收集设置花拾取时间或零并交回行动，[露珠](~items/Dewdrop#doPickUp)有自己的花时；这些都发生在施法扣费之前。
+3. [再传空踩原格](~Telekinesis#onZap:110-130)，原来是开门且现无人就关门并更新地图，否则水格起涟漪。只要有遍历格的最终地形不同于记录值，结束时才观察、更新雾。
+
+[念力近战](~Telekinesis#proc)和[传送近战](~Teleportation#proc)都新建不稳定附魔，传杖本身、攻守双方与伤害，丢弃布尔结果。[法杖重载](~items/weapon/enchantments/Instability#proc:24-27)再抽附魔并调用同类重载，不是遗物武器直接返回假的分支；[抽取表与构造](~items/weapon/Weapon#L320-L327,L389-L396)也可能再次抽中不稳定，构造异常返回空而调用方没判空。
+
+## 羊群如何占格和消失
+
+[羊群](~Flock#WandOfFlock,fx,desc,proc)发羊毛弹，固定说明，近战变羊只是待办。[召唤](~Flock#onZap)取 `n=L+2`，用可走或 avoid 的副本排除现有角色位置，从撞点做限距 n 的搜索。中心有人就把该距离改回最大整数，从一开始找，否则从零。外层执行 n 次，每次从格号零重扫当前距离，找到第一个就造羊、写寿命与位置、[登记到层和调度并挂精灵](~scenes/GameScene#L609-L619)、立即按怪物踩地、喷羊毛、把该格距离置最大，再开始下一次。扫空才增加距离；内层 `do…while` 只在增加后仍小于 n 时重复，若还有外层次数，下一次会先扫一遍已经到 n 的距离。不能简单排序截取，也不能因本轮没找到就退出。
+
+[深度 51 至 54](~Flock#onZap:81-88)不论造出几只羊都另求怪物重生格，严格大于零才[生成追猎中的飞行守卫](~actors/mobs/FlyingProtector#spawnAt)并报两条警告。[基类取格](~levels/Level#randomRespawnCellMob)不断重抽不可走、可见或已占格。
+
+[羊](~Flock#Sheep,L112-L115,lifespan,initialized)继承[被动 NPC](~actors/mobs/npcs/NPC#L12-L20)，用自己的名字和羊精灵。[首次行动](~Flock#act)标记已初始化，花 `min(L+3,20)` 的传入寿命加小于二的随机浮点时间；下一次清生命、[销毁并移出怪物集合](~actors/mobs/Mob#destroy)、播死亡，两次都返回真。[伤害与加状态](~Flock#damage,add)为空，不能靠普通伤害杀掉；[说明和交互](~Flock#description,QUOTES,interact)取羊说明，从四句中随机喊一句并返回假。[继承的存取](~actors/mobs/Mob#storeInBundle,restoreFromBundle)及[行动时间](~actors/Actor#storeInBundle,restoreFromBundle)没有这两个羊专用字段，重新构造后标志为假、寿命为零，已排定时间到了还会再走一次首次行动。
+
+[剪毛陷阱](~levels/traps/FleecingTrap#L33-L38)能直接销毁羊。不能把这种羊替换成纯特效，也不能在所有关卡照搬[基类的羊种判断](~levels/Level#L1144-L1157,L1260-L1280)：[矿井](~levels/MinesBossLevel#L99-L102,L171-L175)有专门判断，[龙洞](~levels/DragonCaveLevel#L341-L371)、[安全层](~levels/SafeLevel#L286-L315)以及推箱的[城堡](~levels/SokobanCastle#L402-L432)、[入门](~levels/SokobanIntroLevel#L309-L339)、[谜题](~levels/SokobanPuzzlesLevel#L402-L432)、[传送](~levels/SokobanTeleportLevel#L404-L434)、[金库](~levels/SokobanVaultLevel#L340-L370)还让这种羊参与变羊、生成奖品和启动传送门等判断。
+
+## 输血按撞点对象决定代价
+
+[输血](~Transfusion#WandOfTransfusion,L38-L43,fx,proc,desc)用 PROJECTILE，画生命光束立刻回调，说明固定；近战免费充能整段被注释掉。[施法](~Transfusion#onZap)从起点到撞点撒血，再查撞点角色和堆，以下分支互斥：
+
+- [怪物优先](~Transfusion#onZap:59-91)，含 NPC。盟友即使是亡灵也先治，按英雄当前生命整数除十，目标加到上限，显示和代价都按原治疗量。其余亡灵按目标当前生命乘 `0.1+0.01b` 后向上取整，b 从 41 起换成一半向上取整，打完才取英雄当前生命十分之一。[代价](~Transfusion#damageHero)都走英雄受伤接口，零也传，检查使用者是否死亡并记物品致死和消息。其他怪物只加魅惑，时间为目标系数乘 `5+b/5`，写入使用者编号供[魅惑判断](~actors/Char#isCharmedBy)，没有代价。
+- [否则普通堆](~Transfusion#onZap:94-111)只看[首件](~items/Heap#peek)，非空才抽浮点数，不大于 `0.3+0.1b` 时有诅咒就清标志、放暗影和燃烧音；另按戒指一级、其他零级补足负差，放升级粒子和声音，不要求先有诅咒。空堆或抽失败也不继续改草。
+- [否则草变高草](~Transfusion#onZap:113-135)，余烬则以浮点数不大于 `0.3+0.03b` 为条件从 SEED 类别抽种子交关卡种植，失败分支变高草；两路更新地图和叶粒子，其他格无额外效果。
+
+## 网页版放在哪里，怎样验证
+
+以下是移植建议，不是现成实现。
+
+- `src/logic/items/wands/` 下这十五个 WandOf 类各保留同名文件，继承公共 Wand，保留两条入口和不同的 `desc` 参数。狂乱、迟缓、毒、寒霜、火焰和毒气通过逻辑的状态、伤害和气体接口操作，不把显示数字当效果。再生、棱光、输血分别持有自己的地形顺序和判定；落石、冲击波、羊群共用当前层的格子与寻路服务，不预收集命中对象。闪现的 `appear` 提为逻辑内独立函数供卷轴、怪物等复用；传送和念力不要复用它，二者近战明确选法杖重载。羊作为独立逻辑类型放 `src/logic/actors/mobs/npcs/Sheep.ts`，通过稳定类编号登记构造、存取和关卡判断；生成器和附魔、气体、状态按登记表取类，避免在模块初始化时相互导入。气体和怪物的[加入](~scenes/GameScene#L590-L595,L609-L619)先在逻辑调度，再通知画面。
+- 选格由 `src/ui/`、`src/render/` 经 `GameInput` 回传格号或取消，逻辑保留弹道、用量和回合时钟。[花时后交回](~actors/hero/Hero#spendAndNext)不得由动画再做一次。普通飞弹发 `notify` 带 `waitFor` 编号，画面在处理循环返回后经 `GameInput.finish` 交还一次，失去可见性也要完成，关闭关卡清等待；两束光只通知，逻辑同步继续。Pushing 仍用逻辑行动者负责先后，表现另发等待；波纹放 `src/render/effects/BlastWave.ts` 用帧时钟，无等待。粒子、雾、精灵、镜头由画面处理，声音由画面转平台，消息键、图标取 `src/content/`；存档由逻辑提供数据、平台读写，既不存等待编号也不补羊字段。逻辑只依赖内部模块、内容和共享工具。
+- 固定注入随机序列，记录取值次序和回调前后状态。用已经冻结且脚下有药水的目标验证寒霜仍消耗两次伤害抽样、药水不碎、照扣充能；用空格加火和药水验证灭火与碎瓶。让英雄和敌人同时处在落石范围且英雄格号更小，验证增强先给英雄。用已剩更长残废的角色接棱光近战，验证两次延期都不累加。让零伤战斗法师挥再生杖，验证治疗量可覆盖为零且不回充；特造 b 为负六时整数除零应显式报错，不能静默产生无穷大。
+- 对冲击波构造中心存活、`path.size()==dist+1` 的弹道：[长度判断](~BlastWave#onZap:63-70)仍成立，访问下一格却越界；[念力](~Telekinesis#onZap:62-65)也直接取下一格。TypeScript 要保留越界失败，不能让 `undefined` 当墙。用连续十次负一、第十一次有效的替身查传送；用满血盟友站在有诅咒物品的草地查输血，只付治疗代价不解咒不长草。再以 b 为 40 和 41、目标生命接近取整边界复核浮点乘法后向上取整，不能先截成整数百分比。

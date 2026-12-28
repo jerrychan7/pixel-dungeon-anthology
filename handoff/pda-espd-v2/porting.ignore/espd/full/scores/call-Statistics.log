@@ -1,0 +1,325 @@
+
+Callers of "Statistics" (107):
+
+class com.github.epd.sprout::Statistics (java) — app/src/main/java/com/github/epd/sprout/Statistics.java:8
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:8
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:6
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:6
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:7
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:7
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:6
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:5
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:6
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:6
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:6
+
+namespace   com.github.epd.sprout.items.quest [imports]
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:9
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:8
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Shield.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:6
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:7
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:7
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:6
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:9
+
+field       hits [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Shield.java:12
+
+field       hits [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java:13
+
+method      LevelStatsTab [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:327
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:225
+
+method      newSkeletonBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:440, 441
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java:72
+
+method      newZotBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:512, 513
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:236
+
+method      fall [references]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:371
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:207
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:59, 60, 61, 62, 64
+
+method      newCrabBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:458, 459
+
+method      StatsTab [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:165, 170, 172, 177, 181, 183
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:26
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:539
+
+method      spawn [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:58
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:258
+
+method      WndOtiluke2 [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:49, 65, 81, 97, 113, 129, 145, 161, 177, 193, +14 more
+
+method      newJournalLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:540, 541
+
+method      newChasmLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:381, 382
+
+method      attackDelay [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:56
+
+method      newHallsBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:325, 326
+
+method      destroy [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:542
+
+method      newTenguHideoutLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:422, 423
+
+method      newBattleLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:270, 271
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:90, 95, 100, 105, 110, 111
+
+method      loadGame [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1179
+
+method      restore [references]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:429
+
+method      leave [references]
+  app/src/main/java/com/github/epd/sprout/Bones.java:40
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1689
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:586, 587, 588, 589, 591
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:364
+
+method      returnToSave [references]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:414, 415, 417
+
+method      heroFall [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:100
+
+method      nMobs [references]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:173, 175
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:477
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:230
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:87
+
+method      dr [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:138
+
+method      newThiefBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:476, 477
+
+method      actDescend [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:950
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:64, 65, 74, 79
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:108, 115, 120, 124
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:108, 113, 118, 125, 126
+
+method      newFishLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:288, 289
+
+method      damageRoll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:47
+
+method      newFortressLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:363, 364
+
+method      newInfestLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:399, 400, 409, 410
+
+method      fixTime [references]
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:103
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:142, 146, 155, 159, 163, 172, 185, 190, 191, 199, +1 more
+
+method      item [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:391
+
+method      storeRefresh [references]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:193, 194
+
+method      damageRoll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:50
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:135
+
+method      descend [references]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:350, 352, 354
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:84
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:225
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:640, 641, 651, 656, 661, 666
+
+method      damageRoll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:620
+
+method      onClick [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:47
+
+method      newVaultLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:306, 307
+
+method      newCatacombLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:345, 346
+
+method      newMineBossLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:494, 495
+
+method      onClick [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:53
+
+method      newFieldLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:252, 253
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:61, 64, 68, 71, 73, 87, 90, 94, 97, 99
+
+method      uncurse [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:333
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:83
+
+method      newLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:588, 589, 592, 593, 603, 677, 685
+

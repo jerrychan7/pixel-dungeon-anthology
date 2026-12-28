@@ -1,0 +1,7 @@
+
+Callers of "updateAnimation" (1):
+
+method com.watabou.noosa::MovieClip::updateAnimation (java) — app/src/main/java/com/watabou/noosa/MovieClip.java:33
+method      update
+  app/src/main/java/com/watabou/noosa/MovieClip.java:29
+

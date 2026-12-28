@@ -1,0 +1,178 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java** — 176 lines, 18 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Poison;
+10	import com.github.epd.sprout.effects.CellEmitter;
+11	import com.github.epd.sprout.effects.Speck;
+12	import com.github.epd.sprout.items.consumables.AdamantArmor;
+13	import com.github.epd.sprout.items.Gold;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+16	import com.github.epd.sprout.items.weapon.enchantments.Death;
+17	import com.github.epd.sprout.levels.Level;
+18	import com.github.epd.sprout.mechanics.Ballistica;
+19	import com.github.epd.sprout.messages.Messages;
+20	import com.github.epd.sprout.scenes.GameScene;
+21	import com.github.epd.sprout.sprites.CrabKingSprite;
+22	import com.github.epd.sprout.ui.BossHealthBar;
+23	import com.github.epd.sprout.utils.GLog;
+24	import com.watabou.noosa.audio.Sample;
+25	import com.watabou.utils.Bundle;
+26	import com.watabou.utils.Random;
+27	
+28	import java.util.HashSet;
+29	
+30	public class CrabKing extends Mob {
+31	
+32		private static final int JUMP_DELAY = 5;
+33	
+34		{
+35			name = Messages.get(this, "name");
+36			spriteClass = CrabKingSprite.class;
+37			baseSpeed = 2f;
+38	
+39			HP = HT = 300;
+40			EXP = 20;
+41			defenseSkill = 30;
+42	
+43			properties.add(Property.BOSS);
+44		}
+45	
+46		private int timeToJump = JUMP_DELAY;
+47	
+48	
+49		@Override
+50		public int damageRoll() {
+51			return Random.NormalIntRange(20, 50);
+52		}
+53	
+54		@Override
+55		public int attackSkill(Char target) {
+56			return 35;
+57		}
+58	
+59		@Override
+60		public int dr() {
+61			return 10;
+62		}
+63	
+64		@Override
+65		protected boolean act() {
+66			boolean result = super.act();
+67	
+68			int regen = Math.round(Dungeon.shellCharge / 10);
+69			if (HP + regen > HT)
+70				regen = HT - HP;
+71	
+72			if (HP < HT && Dungeon.shellCharge > 10) {
+73				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+74				HP = HP + regen;
+75				Dungeon.shellCharge -= regen;
+76				GLog.n(Messages.get(CrabKing.class, "heal"));
+77			}
+78			return result;
+79		}
+80	
+81		@Override
+82		public void die(Object cause) {
+83	
+84	
+85			GameScene.bossSlain();
+86	
+87			Dungeon.level.drop(new Gold(Random.Int(1900, 4000)), pos).sprite.drop();
+88			Item.autocollect(new AdamantArmor(), pos);
+89			Dungeon.crabkingkilled = true;
+90	
+91			super.die(cause);
+92	
+93			yell(Messages.get(CrabKing.class, "die"));
+94	
+95		}
+96	
+97		@Override
+98		protected boolean getCloser(int target) {
+99			if (Level.fieldOfView[target]) {
+100				jump();
+101				return true;
+102			} else {
+103				return super.getCloser(target);
+104			}
+105		}
+106	
+107		@Override
+108		protected boolean canAttack(Char enemy) {
+109			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+110		}
+111	
+112		@Override
+113		protected boolean doAttack(Char enemy) {
+114			timeToJump--;
+115			if (timeToJump <= 0 && Dungeon.level.adjacent(pos, enemy.pos)) {
+116				jump();
+117				return true;
+118			} else {
+119				return super.doAttack(enemy);
+120			}
+121		}
+122	
+123		private void jump() {
+124			timeToJump = JUMP_DELAY;
+125	
+126			int newPos;
+127			do {
+128				newPos = Random.Int(Dungeon.level.getLength());
+129			} while (!Level.fieldOfView[newPos] || !Level.passable[newPos]
+130					|| Dungeon.level.adjacent(newPos, enemy.pos)
+131					|| Actor.findChar(newPos) != null);
+132	
+133			sprite.move(pos, newPos);
+134			move(newPos);
+135	
+136			if (Dungeon.visible[newPos]) {
+137				CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+138				Sample.INSTANCE.play(Assets.SND_PUFF);
+139			}
+140	
+141			spend(1 / speed());
+142		}
+143	
+144		@Override
+145		public void notice() {
+146			super.notice();
+147			BossHealthBar.assignBoss(this);
+148			yell(Messages.get(CrabKing.class, "notice", Dungeon.hero.givenName()));
+149		}
+150	
+151		@Override
+152		public String description() {
+153			return Messages.get(this, "desc");
+154		}
+155	
+156		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+157	
+158		static {
+159			RESISTANCES.add(ToxicGas.class);
+160			RESISTANCES.add(Poison.class);
+161			RESISTANCES.add(Death.class);
+162			RESISTANCES.add(ScrollOfPsionicBlast.class);
+163		}
+164	
+165		@Override
+166		public HashSet<Class<?>> resistances() {
+167			return RESISTANCES;
+168		}
+169	
+170		@Override
+171		public void restoreFromBundle(Bundle bundle) {
+172			super.restoreFromBundle(bundle);
+173			BossHealthBar.assignBoss(this);
+174		}
+175	}
+176	

@@ -1,0 +1,65 @@
+**app/src/main/java/com/github/epd/sprout/items/rings/RingOfEvasion.java** — 63 lines, 9 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/rings/Ring.java
+
+1	
+2	package com.github.epd.sprout.items.rings;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.mobs.Mob;
+7	import com.github.epd.sprout.messages.Messages;
+8	
+9	public class RingOfEvasion extends Ring {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13		}
+14	
+15		@Override
+16		protected RingBuff buff() {
+17			return new Evasion();
+18		}
+19	
+20		@Override
+21		public String desc() {
+22			return isKnown() ? Messages.get(this, "desc")
+23					: super.desc();
+24		}
+25	
+26		// yup, the only ring in the game with logic inside of its class
+27		public class Evasion extends RingBuff {
+28			public int effectiveLevel;
+29			private int pos;
+30	
+31			@Override
+32			public boolean attachTo(Char target) {
+33	
+34				pos = target.pos;
+35				effectiveLevel = Math.min(0, level);
+36				return super.attachTo(target);
+37			}
+38	
+39			@Override
+40			public boolean act() {
+41	
+42				boolean seen = false;
+43	
+44				for (Mob enemy : Dungeon.level.mobs.toArray(new Mob[0])) {
+45					if (enemy.focusingHero()) {
+46						seen = true;
+47						break;
+48					}
+49				}
+50	
+51				if (level < 1) {
+52					effectiveLevel = level;
+53				} else if (seen) {
+54					effectiveLevel = Math.max(effectiveLevel - 1, 0);
+55				} else {
+56					effectiveLevel = Math.min(effectiveLevel + 1, level);
+57				}
+58	
+59				return super.act();
+60			}
+61		}
+62	}
+63	

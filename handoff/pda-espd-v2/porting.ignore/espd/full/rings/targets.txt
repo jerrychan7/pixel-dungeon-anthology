@@ -1,0 +1,12 @@
+app/src/main/java/com/github/epd/sprout/items/rings/Ring.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfAccuracy.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfEvasion.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfForce.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfFuror.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfMagic.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfMight.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfSharpshooting.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfTenacity.java
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfWealth.java

@@ -1,0 +1,34 @@
+
+Callers of "hardlight" (10):
+
+method com.github.epd.sprout.ui::RenderedTextMultiline::hardlight (java) — app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:123
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:82, 124
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:92
+
+method      WndOptions
+  app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:24
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:151
+
+method      onSignal
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:76
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:49
+
+method      color
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:93
+
+method      Record
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:180, 185
+
+method      label
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:89
+
+method      recreateLines
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:34
+

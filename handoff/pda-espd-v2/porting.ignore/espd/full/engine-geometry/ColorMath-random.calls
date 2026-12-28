@@ -1,0 +1,326 @@
+{
+  "symbol": "random",
+  "targets": [
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+      "startLine": 41,
+      "id": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+      "qualifiedName": "com.watabou.utils::ColorMath::random",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/ColorMath.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "random",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+        "startLine": 41,
+        "id": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+        "qualifiedName": "com.watabou.utils::ColorMath::random",
+        "language": "java"
+      },
+      "roots": [
+        "method:6141ce9f5bdff2b02d8fe47433014f6a"
+      ],
+      "callers": [
+        {
+          "id": "method:0b6d4cfea0e59edb4365d458105aa17f",
+          "name": "EarthParticle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 235,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            240
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2042f5371cd819de5a4b47a29cc18ea5",
+          "name": "emit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:75c6d10222e447cc86a2801cbb62474e",
+          "name": "WoolParticle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java",
+          "startLine": 19,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:990fa6a313bb3b4ab4376525de110a52",
+          "name": "emit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java",
+          "startLine": 27,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bf91782f07505b171f8300d11faa94d0",
+          "name": "WaterParticle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 193,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            199
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e2a50dabef42f5f1c7557d7adfa1a01a",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+          "startLine": 80,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ecd2a1ef519caa331b202b5f1758a226",
+          "name": "EarthParticle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java",
+          "startLine": 19,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0b6d4cfea0e59edb4365d458105aa17f",
+          "target": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.random"
+          },
+          "line": 240,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:2042f5371cd819de5a4b47a29cc18ea5",
+          "target": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.random"
+          },
+          "line": 21,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:75c6d10222e447cc86a2801cbb62474e",
+          "target": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.random"
+          },
+          "line": 22,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:990fa6a313bb3b4ab4376525de110a52",
+          "target": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.random"
+          },
+          "line": 31,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:bf91782f07505b171f8300d11faa94d0",
+          "target": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.random"
+          },
+          "line": 199,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:e2a50dabef42f5f1c7557d7adfa1a01a",
+          "target": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.random"
+          },
+          "line": 88,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:ecd2a1ef519caa331b202b5f1758a226",
+          "target": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.random"
+          },
+          "line": 22,
+          "column": 8,
+          "provenance": null
+        }
+      ],
+      "total": 7,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "EarthParticle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 235,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        240
+      ],
+      "recursive": false
+    },
+    {
+      "name": "emit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WoolParticle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java",
+      "startLine": 19,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "emit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java",
+      "startLine": 27,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WaterParticle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 193,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        199
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+      "startLine": 80,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "EarthParticle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java",
+      "startLine": 19,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 7,
+  "limit": 5000,
+  "truncated": false
+}

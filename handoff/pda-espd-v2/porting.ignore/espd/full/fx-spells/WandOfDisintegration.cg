@@ -1,0 +1,121 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java** — 119 lines, 7 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Strength;
+10	import com.github.epd.sprout.effects.Beam;
+11	import com.github.epd.sprout.effects.CellEmitter;
+12	import com.github.epd.sprout.effects.particles.PurpleParticle;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.levels.Terrain;
+15	import com.github.epd.sprout.mechanics.Ballistica;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.watabou.utils.Callback;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.ArrayList;
+23	
+24	public class WandOfDisintegration extends Wand {
+25	
+26		{
+27			name = Messages.get(this, "name");
+28			collisionProperties = Ballistica.WONT_STOP;
+29			image = ItemSpriteSheet.WAND_DISINTEGRATION;
+30		}
+31	
+32		@Override
+33		protected void onZap(Ballistica beam) {
+34	
+35			boolean terrainAffected = false;
+36	
+37			int level = level();
+38	
+39			int maxDistance = Math.min(distance(), beam.dist);
+40	
+41			ArrayList<Char> chars = new ArrayList<Char>();
+42	
+43			int terrainPassed = 2, terrainBonus = 0;
+44	
+45			for (int c : beam.subPath(1, maxDistance)) {
+46	
+47				//we don't want to count passed terrain after the last enemy hit. That would be a lot of bonus levels.
+48				//terrainPassed starts at 2, equivalent of rounding up when /3 for integer arithmetic.
+49				terrainBonus += terrainPassed / 3;
+50				terrainPassed = 1;
+51	
+52				Char ch;
+53				if ((ch = Actor.findChar(c)) != null) {
+54					chars.add(ch);
+55				}
+56	
+57				if (Level.flamable[c]) {
+58	
+59					Level.set(c, Terrain.EMBERS);
+60					GameScene.updateMap(c);
+61					terrainAffected = true;
+62	
+63				}
+64	
+65				if (!Level.passable[c])
+66					terrainPassed++;
+67	
+68				CellEmitter.center(c).burst(PurpleParticle.BURST,
+69						Random.IntRange(1, 2));
+70			}
+71	
+72			if (terrainAffected) {
+73				Dungeon.observe();
+74			}
+75	
+76			int lvl = level + chars.size() + terrainBonus;
+77			int dmgMin = lvl;
+78			int dmgMax = 8 + lvl * 4;
+79			if (Dungeon.hero.buff(Strength.class) != null) {
+80				dmgMin *= (int) 4f;
+81				dmgMax *= (int) 4f;
+82				Buff.detach(Dungeon.hero, Strength.class);
+83			}
+84			for (Char ch : chars) {
+85				ch.damage(Random.NormalIntRange(dmgMin, dmgMax), this);
+86				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+87						Random.IntRange(1, 2));
+88				ch.sprite.flash();
+89			}
+90		}
+91	
+92		private int distance() {
+93			return level() + 4;
+94		}
+95	
+96		@Override
+97		protected void fx(Ballistica beam, Callback callback) {
+98	
+99			int cell = beam.path.get(Math.min(beam.dist, distance()));
+100			curUser.sprite.parent.add(new Beam.DeathRay(curUser.sprite.center(),
+101					DungeonTilemap.tileCenterToWorld(cell)));
+102			callback.call();
+103		}
+104	
+105		@Override
+106		public String desc() {
+107			return Messages.get(this, "desc", level, 8 + level() * level() / 3);
+108		}
+109	
+110		@Override
+111		public void proc(Char attacker, Char defender, int damage) {
+112			if (defender.isAlive())
+113				if (level > Random.IntRange(0, 50)) {
+114					attacker.sprite.parent.add(new Beam.DeathRay(attacker.sprite.center(), DungeonTilemap.tileCenterToWorld(defender.pos)));
+115					defender.damage(Random.NormalIntRange(level, 2 * level), this);
+116				}
+117		}
+118	}
+119	

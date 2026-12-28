@@ -1,0 +1,42 @@
+13	public class WndInfoMob extends WndTitledMessage {
+15		public WndInfoMob(Mob mob) {
+17			super(new MobTitle(mob), desc(mob));
+19		}
+21		private static String desc(Mob mob) {
+23			StringBuilder builder = new StringBuilder(mob.description());
+25			builder.append("\n\n" + mob.state.status());
+27			return builder.toString();
+28		}
+30		private static class MobTitle extends Component {
+32			private static final int GAP = 2;
+34			private CharSprite image;
+35			private RenderedText name;
+36			private HealthBar health;
+37			private BuffIndicator buffs;
+39			public MobTitle(Mob mob) {
+41				name = PixelScene.renderText(Messages.titleCase(mob.name), 9);
+42				name.hardlight(TITLE_COLOR);
+43				add(name);
+45				image = mob.sprite();
+46				add(image);
+48				health = new HealthBar();
+49				health.level(mob);
+50				add(health);
+52				buffs = new BuffIndicator(mob);
+53				add(buffs);
+54			}
+56			@Override
+57			protected void layout() {
+59				image.x = 0;
+60				image.y = Math.max(0, name.height() + GAP + health.height() - image.height);
+62				name.x = image.width + GAP;
+63				name.y = image.height - health.height() - GAP - name.baseLine();
+65				float w = width - image.width - GAP;
+67				health.setRect(image.width + GAP, image.height - health.height(), w, health.height());
+69				buffs.setPos(
+70						name.x + name.width() + GAP - 1,
+71						name.y + name.baseLine() - BuffIndicator.SIZE - 2);
+73				height = health.bottom();
+74			}
+75		}
+76	}

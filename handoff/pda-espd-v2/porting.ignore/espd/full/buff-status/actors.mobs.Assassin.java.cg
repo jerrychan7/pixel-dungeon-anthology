@@ -1,0 +1,100 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java** — 98 lines, 12 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.ToxicGas;
+7	import com.github.epd.sprout.actors.buffs.Poison;
+8	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+9	import com.github.epd.sprout.items.weapon.enchantments.Death;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.mechanics.Ballistica;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.AssassinSprite;
+15	import com.watabou.utils.Random;
+16	
+17	import java.util.HashSet;
+18	
+19	public class Assassin extends Mob {
+20	
+21		protected static final float SPAWN_DELAY = 2f;
+22	
+23		{
+24			name = Messages.get(this, "name");
+25			spriteClass = AssassinSprite.class;
+26			baseSpeed = 2f;
+27	
+28			HP = HT = 25 + (5 * Random.NormalIntRange(2, 5));
+29			EXP = 10;
+30			defenseSkill = 15;
+31		}
+32	
+33	
+34		@Override
+35		public int damageRoll() {
+36			return Random.NormalIntRange(10, 23);
+37		}
+38	
+39		@Override
+40		public int attackSkill(Char target) {
+41			return 25;
+42		}
+43	
+44		@Override
+45		public int dr() {
+46			return 5;
+47		}
+48	
+49		@Override
+50		protected float attackDelay() {
+51			return 0.75f;
+52		}
+53	
+54	
+55		@Override
+56		protected boolean canAttack(Char enemy) {
+57			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+58		}
+59	
+60		public static Assassin spawnAt(int pos) {
+61			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+62	
+63				Assassin w = new Assassin();
+64				w.pos = pos;
+65				w.state = w.HUNTING;
+66				GameScene.add(w, SPAWN_DELAY);
+67	
+68				//w.sprite.alpha(0);
+69				//w.sprite.parent.add(new AlphaTweener(w.sprite, 1, 0.5f));
+70	
+71				return w;
+72	
+73			} else {
+74				return null;
+75			}
+76		}
+77	
+78	
+79		@Override
+80		public String description() {
+81			return Messages.get(this, "desc");
+82		}
+83	
+84		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+85	
+86		static {
+87			RESISTANCES.add(ToxicGas.class);
+88			RESISTANCES.add(Poison.class);
+89			RESISTANCES.add(Death.class);
+90			RESISTANCES.add(ScrollOfPsionicBlast.class);
+91		}
+92	
+93		@Override
+94		public HashSet<Class<?>> resistances() {
+95			return RESISTANCES;
+96		}
+97	}
+98	

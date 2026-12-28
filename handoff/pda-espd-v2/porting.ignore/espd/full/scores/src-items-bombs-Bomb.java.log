@@ -1,0 +1,389 @@
+**app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java** — 387 lines, 34 symbols · used by 16 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java, app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, +8 more
+
+1	
+2	package com.github.epd.sprout.items.bombs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.hero.HeroClass;
+11	import com.github.epd.sprout.effects.CellEmitter;
+12	import com.github.epd.sprout.effects.particles.BlastParticle;
+13	import com.github.epd.sprout.effects.particles.SmokeParticle;
+14	import com.github.epd.sprout.items.Heap;
+15	import com.github.epd.sprout.items.Item;
+16	import com.github.epd.sprout.levels.Level;
+17	import com.github.epd.sprout.levels.Terrain;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.scenes.GameScene;
+20	import com.github.epd.sprout.sprites.CharSprite;
+21	import com.github.epd.sprout.sprites.ItemSprite;
+22	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+23	import com.github.epd.sprout.utils.GLog;
+24	import com.github.epd.sprout.utils.Utils;
+25	import com.watabou.noosa.audio.Sample;
+26	import com.watabou.utils.Bundle;
+27	import com.watabou.utils.PathFinder;
+28	import com.watabou.utils.Random;
+29	
+30	import java.util.ArrayList;
+31	
+32	public class Bomb extends Item {
+33	
+34		{
+35			name = Messages.get(this, "name");
+36			image = ItemSpriteSheet.BOMB;
+37			defaultAction = AC_LIGHTTHROW;
+38			usesTargeting = true;
+39			stackable = true;
+40		}
+41	
+42		public Fuse fuse;
+43	
+44	
+45		private static boolean lightingFuse = false;
+46	
+47		private static final String AC_LIGHTTHROW = Messages.get(Bomb.class, "ac_lightthrow");
+48	
+49		public static final String AC_DIZZYBOMB = Messages.get(Bomb.class, "dizzy");
+50		public static final String AC_SMARTBOMB = Messages.get(Bomb.class, "smart");
+51		public static final String AC_SEEKINGBOMB = Messages.get(Bomb.class, "seeking");
+52		public static final String AC_CLUSTERBOMB = Messages.get(Bomb.class, "cluster");
+53		public static final String AC_SEEKINGCLUSTERBOMB = Messages.get(Bomb.class, "sc");
+54	
+55		public static final float TIME_TO_COOK_BOMB = 4;
+56	
+57		@Override
+58		public boolean isSimilar(Item item) {
+59			return item instanceof Bomb && this.fuse == ((Bomb) item).fuse;
+60		}
+61	
+62		@Override
+63		public ArrayList<String> actions(Hero hero) {
+64			ArrayList<String> actions = super.actions(hero);
+65			actions.add(AC_LIGHTTHROW);
+66			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Dungeon.hero.lvl > 4) {
+67				actions.add(AC_DIZZYBOMB);
+68			}
+69			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Dungeon.hero.lvl > 9) {
+70				actions.add(AC_SMARTBOMB);
+71			}
+72			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Dungeon.hero.lvl > 14) {
+73				actions.add(AC_SEEKINGBOMB);
+74			}
+75			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Dungeon.hero.lvl > 19) {
+76				actions.add(AC_CLUSTERBOMB);
+77			}
+78			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Dungeon.hero.lvl > 29) {
+79				actions.add(AC_SEEKINGCLUSTERBOMB);
+80			}
+81	
+82			return actions;
+83		}
+84	
+85		@Override
+86		public void execute(Hero hero, String action) {
+87			if (action.equals(AC_LIGHTTHROW)) {
+88				lightingFuse = true;
+89				action = AC_THROW;
+90			} else {
+91				lightingFuse = false;
+92			}
+93	
+94			if (action.equals(AC_DIZZYBOMB)) {
+95	
+96				hero.spend(TIME_TO_COOK_BOMB);
+97				hero.busy();
+98	
+99				hero.sprite.operate(hero.pos);
+100	
+101				DizzyBomb dbomb = new DizzyBomb();
+102				if (dbomb.doPickUp(Dungeon.hero)) {
+103					GLog.i(Messages.get(Hero.class, "have"), dbomb.name());
+104				} else {
+105					Dungeon.level.drop(dbomb, Dungeon.hero.pos).sprite.drop();
+106				}
+107				detach(Dungeon.hero.belongings.backpack);
+108			}
+109	
+110			if (action.equals(AC_SMARTBOMB)) {
+111	
+112				hero.spend(TIME_TO_COOK_BOMB);
+113				hero.busy();
+114	
+115				hero.sprite.operate(hero.pos);
+116	
+117				SmartBomb smbomb = new SmartBomb();
+118				if (smbomb.doPickUp(Dungeon.hero)) {
+119					GLog.i(Messages.get(Hero.class, "have"), smbomb.name());
+120				} else {
+121					Dungeon.level.drop(smbomb, Dungeon.hero.pos).sprite.drop();
+122				}
+123				detach(Dungeon.hero.belongings.backpack);
+124			}
+125	
+126			if (action.equals(AC_SEEKINGBOMB)) {
+127	
+128				hero.spend(TIME_TO_COOK_BOMB);
+129				hero.busy();
+130	
+131				hero.sprite.operate(hero.pos);
+132	
+133				SeekingBombItem sbomb = new SeekingBombItem();
+134				if (sbomb.doPickUp(Dungeon.hero)) {
+135					GLog.i(Messages.get(Hero.class, "have"), sbomb.name());
+136				} else {
+137					Dungeon.level.drop(sbomb, Dungeon.hero.pos).sprite.drop();
+138				}
+139				detach(Dungeon.hero.belongings.backpack);
+140			}
+141	
+142			if (action.equals(AC_CLUSTERBOMB)) {
+143	
+144				hero.spend(TIME_TO_COOK_BOMB);
+145				hero.busy();
+146	
+147				hero.sprite.operate(hero.pos);
+148	
+149				ClusterBomb cbomb = new ClusterBomb();
+150				if (cbomb.doPickUp(Dungeon.hero)) {
+151					GLog.i(Messages.get(Hero.class, "have"), cbomb.name());
+152				} else {
+153					Dungeon.level.drop(cbomb, Dungeon.hero.pos).sprite.drop();
+154				}
+155				detach(Dungeon.hero.belongings.backpack);
+156			}
+157	
+158			if (action.equals(AC_SEEKINGCLUSTERBOMB)) {
+159	
+160				hero.spend(TIME_TO_COOK_BOMB);
+161				hero.busy();
+162	
+163				hero.sprite.operate(hero.pos);
+164	
+165				SeekingClusterBombItem scbomb = new SeekingClusterBombItem();
+166				if (scbomb.doPickUp(Dungeon.hero)) {
+167					GLog.i(Messages.get(Hero.class, "have"), scbomb.name());
+168				} else {
+169					Dungeon.level.drop(scbomb, Dungeon.hero.pos).sprite.drop();
+170				}
+171				detach(Dungeon.hero.belongings.backpack);
+172			}
+173	
+174			super.execute(hero, action);
+175		}
+176	
+177		@Override
+178		protected void onThrow(int cell) {
+179			if (!Level.pit[cell] && lightingFuse) {
+180				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+181			}
+182			if (Actor.findChar(cell) != null
+183					&& !(Actor.findChar(cell) instanceof Hero)) {
+184				ArrayList<Integer> candidates = new ArrayList<>();
+185				for (int i : PathFinder.NEIGHBOURS8)
+186					if (Level.passable[cell + i])
+187						candidates.add(cell + i);
+188				int newCell = candidates.isEmpty() ? cell : Random
+189						.element(candidates);
+190				Dungeon.level.drop(this, newCell).sprite.drop(cell);
+191			} else
+192				super.onThrow(cell);
+193		}
+194	
+195		@Override
+196		public boolean doPickUp(Hero hero) {
+197			if (fuse != null) {
+198				GLog.w(Messages.get(this, "snuff_fuse"));
+199				fuse = null;
+200			}
+201			return super.doPickUp(hero);
+202		}
+203	
+204		public void explode(int cell) {
+205			// We're blowing up, so no need for a fuse anymore.
+206			this.fuse = null;
+207	
+208			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+209	
+210			if (Dungeon.visible[cell]) {
+211				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+212			}
+213	
+214			boolean terrainAffected = false;
+215			for (int n : PathFinder.NEIGHBOURS9) {
+216				int c = cell + n;
+217				if (c >= 0 && c < Dungeon.level.getLength()) {
+218					if (Dungeon.visible[c]) {
+219						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+220					}
+221	
+222					if (Level.flamable[c]) {
+223						Level.set(c, Terrain.EMBERS);
+224						GameScene.updateMap(c);
+225						terrainAffected = true;
+226					}
+227	
+228					// destroys items / triggers bombs caught in the blast.
+229					Heap heap = Dungeon.level.heaps.get(c);
+230					if (heap != null)
+231						heap.explode();
+232	
+233					Char ch = Actor.findChar(c);
+234					if (ch != null) {
+235						// those not at the center of the blast take damage less
+236						// consistently.
+237						int minDamage = c == cell ? Dungeon.depth * 6 : Dungeon.depth * 3;
+238						int maxDamage = 5 + Dungeon.depth * 15;
+239	
+240						int dmg = Random.NormalIntRange(minDamage, maxDamage)
+241								- Random.Int(ch.dr());
+242						if (dmg > 0) {
+243							ch.damage(dmg, this);
+244						}
+245	
+246						if (ch == Dungeon.hero && !ch.isAlive())
+247							// constant is used here in the rare instance a player
+248							// is killed by a double bomb.
+249							Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+250									"bomb"));
+251					}
+252				}
+253			}
+254	
+255			if (terrainAffected) {
+256				Dungeon.observe();
+257			}
+258	
+259		}
+260	
+261		public void genBomb() {
+262			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(1) == 0) {
+263				Dungeon.level.drop(new Bomb(), Dungeon.level.randomDestination()).sprite.drop();
+264			}
+265		}
+266	
+267		@Override
+268		public boolean isUpgradable() {
+269			return false;
+270		}
+271	
+272		@Override
+273		public boolean isIdentified() {
+274			return true;
+275		}
+276	
+277		@Override
+278		public Item random() {
+279			switch (Random.Int(2)) {
+280				case 0:
+281				default:
+282					return this;
+283				case 1:
+284					return new DoubleBomb();
+285			}
+286		}
+287	
+288		@Override
+289		public ItemSprite.Glowing glowing() {
+290			return fuse != null ? new ItemSprite.Glowing(0xFF0000, 0.6f) : null;
+291		}
+292	
+293		@Override
+294		public int price() {
+295			return 20 * quantity;
+296		}
+297	
+298		@Override
+299		public String info() {
+300			return (fuse != null ? Messages.get(this, "desc_burning")
+301					: Messages.get(this, "desc"));
+302		}
+303	
+304		private static final String FUSE = "fuse";
+305	
+306		@Override
+307		public void storeInBundle(Bundle bundle) {
+308			super.storeInBundle(bundle);
+309			bundle.put(FUSE, fuse);
+310		}
+311	
+312		@Override
+313		public void restoreFromBundle(Bundle bundle) {
+314			super.restoreFromBundle(bundle);
+315			if (bundle.contains(FUSE))
+316				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+317		}
+318	
+319		public static class Fuse extends Actor {
+320	
+321			{
+322				actPriority = 3; //as if it were a buff
+323			}
+324	
+325			private Bomb bomb;
+326	
+327			public Fuse ignite(Bomb bomb) {
+328				this.bomb = bomb;
+329				return this;
+330			}
+331	
+332			@Override
+333			protected boolean act() {
+334	
+335				// something caused our bomb to explode early, or be defused. Do
+336				// nothing.
+337				if (bomb.fuse != this) {
+338					Actor.remove(this);
+339					return true;
+340				}
+341	
+342				// look for our bomb, remove it from its heap, and blow it up.
+343				for (Heap heap : Dungeon.level.heaps.values()) {
+344					if (heap.items.contains(bomb)) {
+345						heap.items.remove(bomb);
+346	
+347						bomb.explode(heap.pos);
+348						bomb.genBomb();
+349	
+350						Actor.remove(this);
+351						return true;
+352					}
+353				}
+354	
+355				bomb.fuse = null;
+356				Actor.remove(this);
+357				return true;
+358			}
+359		}
+360	
+361		public static class DoubleBomb extends Bomb {
+362	
+363			{
+364				name = Messages.get(this, "name");
+365				image = ItemSpriteSheet.DBL_BOMB;
+366				stackable = false;
+367			}
+368	
+369			@Override
+370			public String info() {
+371				return Messages.get(this, "desc");
+372			}
+373	
+374			@Override
+375			public boolean doPickUp(Hero hero) {
+376				Bomb bomb = new Bomb();
+377				bomb.quantity(2);
+378				if (bomb.doPickUp(hero)) {
+379					// isaaaaac....
+380					hero.sprite.showStatus(CharSprite.NEUTRAL, Messages.get(Bomb.class, "free"));
+381					return true;
+382				}
+383				return false;
+384			}
+385		}
+386	}
+387	

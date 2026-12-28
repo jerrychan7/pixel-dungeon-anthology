@@ -1,0 +1,229 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java** — 227 lines, 22 symbols · used by 62 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java, +54 more
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.effects.BlobEmitter;
+8	import com.github.epd.sprout.levels.Level;
+9	import com.watabou.utils.Bundle;
+10	import com.watabou.utils.Rect;
+11	
+12	public class Blob extends Actor {
+13	
+14		{
+15			actPriority = 1; //take prioerity over mobs, but not the hero
+16		}
+17	
+18		public int volume = 0;
+19	
+20		public int[] cur;
+21		protected int[] off;
+22	
+23		public BlobEmitter emitter;
+24	
+25		public Rect area = new Rect();
+26	
+27		private static final String CUR = "cur";
+28		private static final String START = "start";
+29		private static final String LENGTH	= "length";
+30	
+31		@Override
+32		public void storeInBundle(Bundle bundle) {
+33			super.storeInBundle(bundle);
+34	
+35			if (volume > 0) {
+36	
+37				int start;
+38				for (start = 0; start < Dungeon.level.getLength(); start++) {
+39					if (cur[start] > 0) {
+40						break;
+41					}
+42				}
+43				int end;
+44				for (end = Dungeon.level.getLength() - 1; end > start; end--) {
+45					if (cur[end] > 0) {
+46						break;
+47					}
+48				}
+49	
+50				bundle.put(START, start);
+51				bundle.put( LENGTH, cur.length );
+52				bundle.put(CUR, trim(start, end + 1));
+53	
+54			}
+55		}
+56	
+57		private int[] trim(int start, int end) {
+58			int len = end - start;
+59			int[] copy = new int[len];
+60			System.arraycopy(cur, start, copy, 0, len);
+61			return copy;
+62		}
+63	
+64		@Override
+65		public void restoreFromBundle( Bundle bundle ) {
+66	
+67			super.restoreFromBundle( bundle );
+68	
+69			if (bundle.contains( CUR )) {
+70	
+71				if (bundle.contains(LENGTH)) {
+72					cur = new int[bundle.getInt(LENGTH)];
+73				} else {
+74					//compatability with pre-0.4.2
+75					cur = new int[1024];
+76				}
+77				off = new int[cur.length];
+78	
+79				int[] data = bundle.getIntArray(CUR);
+80				int start = bundle.getInt(START);
+81				for (int i = 0; i < data.length; i++) {
+82					cur[i + start] = data[i];
+83					volume += data[i];
+84				}
+85	
+86			}
+87		}
+88	
+89		@Override
+90		public boolean act() {
+91	
+92			spend(TICK);
+93	
+94			if (volume > 0) {
+95	
+96				if (area.isEmpty())
+97					setupArea();
+98	
+99				volume = 0;
+100				evolve();
+101	
+102				int[] tmp = off;
+103				off = cur;
+104				cur = tmp;
+105	
+106			} else {
+107				area.setEmpty();
+108			}
+109	
+110			return true;
+111		}
+112	
+113		public void setupArea() {
+114			for (int cell = 0; cell < cur.length; cell++) {
+115				if (cur[cell] != 0) {
+116					area.union(cell % Dungeon.level.getWidth(), cell / Dungeon.level.getWidth());
+117				}
+118			}
+119		}
+120	
+121		public void use(BlobEmitter emitter) {
+122			this.emitter = emitter;
+123		}
+124	
+125		protected void evolve() {
+126	
+127			boolean[] blocking = Level.solid;
+128			int cell;
+129			for (int i = area.top - 1; i <= area.bottom; i++) {
+130				for (int j = area.left - 1; j <= area.right; j++) {
+131					cell = j + i * Dungeon.level.getWidth();
+132					if (Dungeon.level.insideMap(cell)) {
+133						if (!blocking[cell]) {
+134	
+135							int count = 1;
+136							int sum = cur[cell];
+137	
+138							if (j > area.left && !blocking[cell - 1]) {
+139								sum += cur[cell - 1];
+140								count++;
+141							}
+142							if (j < area.right && !blocking[cell + 1]) {
+143								sum += cur[cell + 1];
+144								count++;
+145							}
+146							if (i > area.top && !blocking[cell - Dungeon.level.getWidth()]) {
+147								sum += cur[cell - Dungeon.level.getWidth()];
+148								count++;
+149							}
+150							if (i < area.bottom && !blocking[cell + Dungeon.level.getWidth()]) {
+151								sum += cur[cell + Dungeon.level.getWidth()];
+152								count++;
+153							}
+154	
+155							int value = sum >= count ? (sum / count) - 1 : 0;
+156							off[cell] = value;
+157	
+158							if (value > 0) {
+159								if (i < area.top)
+160									area.top = i;
+161								else if (i >= area.bottom)
+162									area.bottom = i + 1;
+163								if (j < area.left)
+164									area.left = j;
+165								else if (j >= area.right)
+166									area.right = j + 1;
+167							}
+168	
+169							volume += value;
+170						} else {
+171							off[cell] = 0;
+172						}
+173					}
+174				}
+175			}
+176		}
+177	
+178		public void seed( Level level, int cell, int amount ) {
+179			if (cur == null) cur = new int[level.getLength()];
+180			if (off == null) off = new int[cur.length];
+181	
+182			cur[cell] += amount;
+183			volume += amount;
+184	
+185			area.union(cell%level.getWidth(), cell/level.getWidth());
+186		}
+187	
+188		public void clear( int cell ) {
+189			if (volume == 0) return;
+190			volume -= cur[cell];
+191			cur[cell] = 0;
+192		}
+193	
+194		public String tileDesc() {
+195			return null;
+196		}
+197	
+198		@SuppressWarnings("unchecked")
+199		public static <T extends Blob> T seed(int cell, int amount, Class<T> type) {
+200			try {
+201	
+202				T gas = (T) Dungeon.level.blobs.get(type);
+203				if (gas == null) {
+204					gas = type.newInstance();
+205					Dungeon.level.blobs.put(type, gas);
+206				}
+207	
+208				gas.seed(Dungeon.level, cell, amount);
+209	
+210				return gas;
+211	
+212			} catch (Exception e) {
+213				ShatteredPixelDungeon.reportException(e);
+214				return null;
+215			}
+216		}
+217	
+218		public static int volumeAt( int cell, Class<? extends Blob> type){
+219			Blob gas = Dungeon.level.blobs.get( type );
+220			if (gas == null || gas.volume == 0) {
+221				return 0;
+222			} else {
+223				return gas.cur[cell];
+224			}
+225		}
+226	}
+227	

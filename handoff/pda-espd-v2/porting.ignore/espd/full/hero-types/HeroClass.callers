@@ -1,0 +1,8 @@
+
+Callers of "HeroClass" — 2 distinct definitions (narrow with --file):
+
+enum com.github.epd.sprout.actors.hero::HeroClass (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:58 (92):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:5
+

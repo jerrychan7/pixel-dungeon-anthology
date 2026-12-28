@@ -1,0 +1,39 @@
+
+## Zot 何时出现、召唤和跳跃
+
+关卡装饰时把入口地形改成基座并上锁。踩格先走父类，英雄首次越过入口房间外扩一格的边界才置进入标志并生成游荡的 Zot；反复随机选可通行、在边界外、玩家不可见的格子，不另查占用。随后加入场景、更新门格和观察，播放落石效果；此处把门改墙的语句已注释。进入标记写进关卡存档。@levels/ZotBossLevel#decorate:148-155,press,outsideEntraceRoom,storeInBundle,restoreFromBundle
+
+本体是亡灵、邪恶、首领，速度基数为二，测试开关开启时初始生命为通常的十分之一；攻击技能和护甲固定，普通伤害用双随机数。`notice` 先显示警戒，再登记首领血条并喊的是 `die` 文本；说明取 `desc`。@Zot#Zot,L45-L57,attackSkill,dr,damageRoll,notice,description @Mob#notice,yell
+
+### 一个回合可能回两次血
+
+1. 麻痹计数为零时才先喊话，检查魔眼数量，未超限就尝试在**英雄**周围造一只；之后若生命低于上限，播放治疗粒子并加一百，不封顶。即使仍在游荡、看不见英雄也如此。@Zot#act:80-107,checkEyes
+2. 保存父类行动结果，再看英雄是否带自动治疗药水状态：有就取一，否则抽 `Int(25,50)`，即使此时满血也抽。仍低于上限才再次播放治疗并加上这个数，同样不封顶，最后原样返回父类结果。麻痹会跳过第一段但不会跳过第二段；父类返回假也不用等攻击完成才执行第二段。@Zot#act:110-119 @items/misc/AutoPotion#AutoHealPotion @Mob#act:166-169 @Random#Int:29-31
+3. 两种数量检查都是遍历当前层所有对应实例，不按来源、位置或存活标志再筛。非女猎手已有 21 只魔眼或 7 个分身时分别停止相应常规召唤，女猎手则为 31 和 11。**女猎手打到本体时另有一路**：在父类受伤前只查分身数，未到 11 就尝试在英雄旁再造魔眼，不查魔眼数、不要求正伤害或英雄本人是来源。@Zot#checkEyes,checkPhases,damage:249-269
+
+这两路魔眼和跳跃时的分身都把中心八邻中无人且可通行或可避让的格放入列表，空表不造；先构造再随机选位置，立即加入，没有主动改掉默认睡眠。再以延迟 `-1` 排入从本体位置到新格的推送效果，提前的是效果而不是新怪。推送行动创建视觉效果后移除自己，仍有同刻推送就继续调度，否则暂停，视觉结束定位并 `next`。@Zot#act:83-101,damage:249-267,jump:171-189 @Mob#state @scenes/GameScene#add:609-613 @actors/Actor#addDelayed @effects/Pushing#act,L71-L87
+
+### 两条跳跃路径花的时间不同
+
+- `canAttack` 用静态 `cast(pos, enemy.pos, false, true)`，会重写全局轨迹和距离；不可走也不可避让返回前格，遇阻视或角色返回该格，只有返回敌人格才可攻。每次 `doAttack` 先减倒计时，非正且与敌人相邻才跳并返回真，否则普通攻击。远攻也递减，所以可能带着负数等到首次相邻。@Zot#canAttack,doAttack,timeToJump,JUMP_DELAY @mechanics/Ballistica#cast @levels/Level#adjacent,distance
+- `getCloser` 看的是**目标格**是否在当前视野内；在就直接跳并报成功，不查计时、定身或相邻，否则走父类寻路。跳跃先把计时重置为十，按分身上限尝试在**本体原格**周围造分身，再在全层重抽，要求视野内、可通行、不与当前敌人相邻、无人。没有符合条件的格子就一直重试，缺召唤位也不会取消跳跃。@Zot#getCloser,jump @Mob#getCloser:302-315
+- 先让精灵移动，再走角色换格和非飞行怪踩格；落点玩家可见才播烟团和音效，最后花 `1 / speed()`。游荡或追猎通过 `getCloser` 进来还会在外层再花一次并调 `moveSprite`；从 `doAttack` 跳就没有这第二次。精灵直接放到终点、转向播跑动，水格起涟漪，跑完解除移动等待。@Zot#jump:198-206 @Mob#move,moveSprite,act:890-893,act:926-930 @actors/Char#move,speed @levels/Level#mobPress @sprites/ZotSprite#move,onComplete
+
+### 可见的远攻还会炸地
+
+普通攻击若攻击者不可见直接结算，不经过精灵爆炸。可见且相邻走普通攻击动画；可见且不相邻，精灵发射骷髅、转身施法并立即在目标格爆炸。飞行结束由投射物回调 `onAttackComplete`，仍按普通攻击而不是魔法结算；本体的第二段回血在启动动画的回合内，不能放到这个回调之后。@Mob#doAttack,onAttackComplete @Zot#act:110-119,doAttack @sprites/ZotSprite#attack @sprites/MissileSprite#onComplete
+
+爆炸发声，中心可见才出粒子，但地形和伤害不检查中心可见性。按含中心的九格偏移做一维范围检查，易燃地形改余烬并刷新；只伤格上查到的英雄，中心的伤害下界高于周边，扣 `Int(dr)` 后为正才以 **ZotSprite 而非 Zot** 为来源伤害。英雄死亡按物品 `bomb` 记败；有地形变化才重新观察。英雄受击时荆棘只把角色来源当成可反伤对象，爆炸传入的就不是本体。@sprites/ZotSprite#explode @actors/hero/Hero#damage:1270-1273 @items/artifacts/CapeOfThorns#proc:69-85
+
+## Otiluke 和分身怎样施法
+
+矿场创建怪物时先按标记放哨兵和塔，再在第 10 行第 33 列（从零算）放 Otiluke；英雄第一次按格时置进入标记、锁层、弹出消息，进入标记可恢复。Otiluke 有亡灵、首领、邪恶属性，初始生命包含一次随机增量，防御、攻击、普通伤害上界和护甲用前述 `adj`，预设药水掉落；说明查本类。初始被动状态每轮只清掉看见敌人的记录并花一拍。@levels/MinesBossLevel#createMobs,press:72-78,storeInBundle,restoreFromBundle @Otiluke#Otiluke,L43-L61,damageRoll,attackSkill,dr,description @Mob#act:988-991
+
+- Otiluke 在 `damage` 入口若被动就转追猎并登记血条；接下来是独立的第二个判断，所以本次也会遍历哨兵。追猎时每遇一个哨兵抽一次 `Int(20)`，首次为零就停止，不论内层是否出手。内层比较的是哨兵的状态和 **Otiluke 自己的** `PASSIVE`；普通新建的被动哨兵使用另一个对象，比较不成立。若人为令引用相同，才以 Otiluke 为来源打它一点并写入 Otiluke 的追猎对象。把状态改成全局枚举会让本来不醒的哨兵被唤醒。@Otiluke#damage:87-103 @Mob#PASSIVE,HUNTING @MineSentinel#L46-L46,damage
+- `notice` 只先走父类再喊召唤文本。警报或卷轴经 `beckon` 能让非追猎者转游荡，故不能假定非被动一定已通过受伤登记血条。Otiluke 死亡先解锁再走普通死亡，并没有本体 Zot 那段清场。@Otiluke#notice,die @Mob#notice,beckon @levels/traps/AlarmTrap#trigger @items/scrolls/ScrollOfRage#doRead:29-34
+- 分身借用 Zot 的名字，属性有亡灵、邪恶但不加首领，速度基数同本体，防御、普通伤害上界、攻击技能取自己的调整值，护甲固定，可掉卷轴。查看怪物窗口调用说明时每次抽 `Int(10)`，大于二才给本体说明，否则显示 `???`，不能缓存成固定文案。@ZotPhase#ZotPhase,L31-L47,damageRoll,attackSkill,dr,description @windows/WndInfoMob#L23-L23
+
+两者试攻都要求 `MAGIC_BOLT` 首碰格正是敌人格，其他角色可挡。Otiluke 判断相邻，分身判断距离不超过一，距离取横纵差的较大者；通过近战判断就交普通攻击，分身近战延迟半拍，Otiluke 沿用一拍。两者的远程动画判据是 `Level.fieldOfView` 内有任一端，**不是** `Dungeon.visible`；正常追猎已要求敌人在前者内。@Otiluke#canAttack,doAttack @ZotPhase#canAttack,doAttack,attackDelay @mechanics/Ballistica#MAGIC_BOLT,build:89-96 @levels/Level#adjacent,distance @Mob#attackDelay,act:914-918
+
+- **暗影弹**：满足动画条件则启动精灵、返回假，暗影弹到达后匿名回调调 `onZapComplete`，先 `zap` 再 `next`；精灵自己的施法动画结束只是回待机，本类另一个 `call` 也只是 `next`。无动画才同步 `zap` 返回真。`zap` 花一拍，对当时的 `enemy` 做魔法命中，若命中英雄先半数概率延长虚弱（时长受元素戒指影响），再抽伤害，以 Otiluke 自己为来源。未中显示防御用语，命中致英雄死亡则按怪物记败并报暗影弹击杀。@Otiluke#doAttack,onZapComplete,call,zap,TIME_TO_ZAP,TXT_SHADOWBOLT_KILLED @sprites/OtilukeSprite#zap,onComplete @effects/MagicMissile#shadow,update:175-179 @actors/buffs/Weakness#duration @actors/buffs/Buff#prolong @actors/Actor#postpone
+- **闪电**：满足条件先启动闪电，但不论是否启动都在 `doAttack` 内花两拍、做魔法命中；命中抽伤害，敌人在水上且不飞才乘 1.5 并向零截断。来源是闪电陷阱的 `Electricity` 单例。命中出火花和闪光，英雄额外震屏，若死亡则记败并报闪电击杀；未中显示防御用语。返回动画条件的反值；特效结束回调分身的 `call` 只 `next`，不可再伤一次。@ZotPhase#doAttack,TIME_TO_ZAP,TXT_LIGHTNING_KILLED,call @levels/traps/LightningTrap#LIGHTNING @sprites/ZotPhaseSprite#zap @effects/Lightning#update:65-70

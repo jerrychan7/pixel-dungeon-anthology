@@ -1,0 +1,4 @@
+app/src/main/java/com/github/epd/sprout/Badges.java
+app/src/main/java/com/github/epd/sprout/Rankings.java
+app/src/main/java/com/github/epd/sprout/ResultDescriptions.java
+app/src/main/java/com/github/epd/sprout/Statistics.java

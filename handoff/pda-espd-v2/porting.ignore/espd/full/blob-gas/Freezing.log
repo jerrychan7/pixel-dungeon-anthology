@@ -1,0 +1,50 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java** — 48 lines, 3 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java, app/src/main/java/com/github/epd/sprout/plants/Icecap.java
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Frost;
+9	import com.github.epd.sprout.effects.CellEmitter;
+10	import com.github.epd.sprout.effects.particles.SnowParticle;
+11	import com.github.epd.sprout.items.Heap;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.watabou.utils.Random;
+14	
+15	public class Freezing {
+16	
+17		// Returns true, if this cell is visible
+18		public static boolean affect(int cell, Fire fire) {
+19	
+20			Char ch = Actor.findChar(cell);
+21			if (ch != null) {
+22				if (Level.water[ch.pos]) {
+23					Buff.prolong(ch, Frost.class,
+24							Frost.duration(ch) * Random.Float(5f, 7.5f));
+25				} else {
+26					Buff.prolong(ch, Frost.class,
+27							Frost.duration(ch) * Random.Float(1.0f, 1.5f));
+28				}
+29			}
+30	
+31			if (fire != null) {
+32				fire.clear(cell);
+33			}
+34	
+35			Heap heap = Dungeon.level.heaps.get(cell);
+36			if (heap != null) {
+37				heap.freeze();
+38			}
+39	
+40			if (Dungeon.visible[cell]) {
+41				CellEmitter.get(cell).start(SnowParticle.FACTORY, 0.2f, 6);
+42				return true;
+43			} else {
+44				return false;
+45			}
+46		}
+47	}
+48	

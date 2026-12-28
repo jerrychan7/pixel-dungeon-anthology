@@ -1,0 +1,258 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java** — 256 lines, 15 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Awareness;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.MindVision;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.effects.SpellSprite;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.github.epd.sprout.ui.BuffIndicator;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.watabou.noosa.audio.Sample;
+18	
+19	import java.util.ArrayList;
+20	
+21	public class TalismanOfForesight extends Artifact {
+22	
+23		{
+24			name = Messages.get(TalismanOfForesight.class, "name");
+25			image = ItemSpriteSheet.ARTIFACT_TALISMAN;
+26	
+27			level = 0;
+28			exp = 0;
+29			levelCap = 10;
+30	
+31			charge = 0;
+32			partialCharge = 0;
+33			chargeCap = 100;
+34			reinforced = true;
+35	
+36			defaultAction = AC_SCRY;
+37		}
+38	
+39		public static final String AC_SCRY = Messages.get(TalismanOfForesight.class, "ac_scry");
+40	
+41		@Override
+42		public ArrayList<String> actions(Hero hero) {
+43			ArrayList<String> actions = super.actions(hero);
+44			if (isEquipped(hero) && charge == 100 && !cursed)
+45				actions.add(AC_SCRY);
+46			return actions;
+47		}
+48	
+49		@Override
+50		public boolean isUpgradable() {
+51			return true;
+52		}
+53	
+54		@Override
+55		public void execute(Hero hero, String action) {
+56			super.execute(hero, action);
+57			if (action.equals(AC_SCRY)) {
+58	
+59				if (!isEquipped(hero))
+60					GLog.i(Messages.get(TalismanOfForesight.class, "equip"));
+61				else if (charge != chargeCap)
+62					GLog.i(Messages.get(TalismanOfForesight.class, "no_charge"));
+63				else if (Dungeon.depth > 50 && level < 50)
+64					GLog.i(Messages.get(TalismanOfForesight.class, "sokoban"));
+65				else {
+66					hero.sprite.operate(hero.pos);
+67					hero.busy();
+68					Sample.INSTANCE.play(Assets.SND_BEACON);
+69					charge = 0;
+70					for (int i = 0; i < Dungeon.level.getLength(); i++) {
+71						int terr = Dungeon.level.map[i];
+72						if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+73							GameScene.updateMap(i);
+74							if (Dungeon.visible[i]) {
+75								GameScene.discoverTile(i, terr);
+76							}
+77						}
+78					}
+79					if (level > 10 && Dungeon.depth <= 50) {
+80						//Magic mapping normal
+81						int length = Dungeon.level.getLength();
+82						int[] map = Dungeon.level.map;
+83						boolean[] mapped = Dungeon.level.mapped;
+84						boolean[] discoverable = Level.discoverable;
+85						for (int i = 0; i < length; i++) {
+86							int terr = map[i];
+87							if (discoverable[i]) {
+88								mapped[i] = true;
+89								if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+90									Level.set(i, Terrain.discover(terr));
+91									GameScene.updateMap(i);
+92									if (Dungeon.visible[i]) {
+93										GameScene.discoverTile(i, terr);
+94									}
+95								}
+96							}
+97						}
+98						GameScene.updateFog();
+99						SpellSprite.show(curUser, SpellSprite.MAP);
+100					}
+101					if (level > 24) {
+102						Buff.affect(hero, MindVision.class, (float) level);
+103					}
+104					if (level > 48 && Dungeon.depth > 50) {
+105						//Magic mapping with sokoban
+106						int length = Dungeon.level.getLength();
+107						int[] map = Dungeon.level.map;
+108						boolean[] mapped = Dungeon.level.mapped;
+109						boolean[] discoverable = Level.discoverable;
+110						for (int i = 0; i < length; i++) {
+111							int terr = map[i];
+112							if (discoverable[i]) {
+113								mapped[i] = true;
+114								if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+115									Level.set(i, Terrain.discover(terr));
+116									GameScene.updateMap(i);
+117									if (Dungeon.visible[i]) {
+118										GameScene.discoverTile(i, terr);
+119									}
+120								}
+121							}
+122						}
+123						GameScene.updateFog();
+124						SpellSprite.show(curUser, SpellSprite.MAP);
+125					}
+126	
+127					GLog.p(Messages.get(TalismanOfForesight.class, "scry"));
+128					updateQuickslot();
+129	
+130					Buff.affect(hero, Awareness.class, Awareness.DURATION);
+131					Dungeon.observe();
+132				}
+133			}
+134		}
+135	
+136		@Override
+137		protected ArtifactBuff passiveBuff() {
+138			return new Foresight();
+139		}
+140	
+141		@Override
+142		public String desc() {
+143			String desc = Messages.get(this, "desc");
+144			if (isEquipped(Dungeon.hero)) {
+145				if (!cursed) {
+146					desc += "\n\n" + Messages.get(this, "desc_worn");
+147					if (charge == 100)
+148						desc += "\n\n" + Messages.get(this, "full");
+149				} else {
+150					desc += "\n\n" + Messages.get(this, "desc_cursed");
+151				}
+152			}
+153	
+154			return desc;
+155		}
+156	
+157		public class Foresight extends ArtifactBuff {
+158			private int warn = 0;
+159	
+160			@Override
+161			public boolean act() {
+162				spend(TICK);
+163	
+164				boolean smthFound = false;
+165	
+166				int distance = 3;
+167	
+168				int cx = target.pos % Dungeon.level.getWidth();
+169				int cy = target.pos / Dungeon.level.getWidth();
+170				int ax = cx - distance;
+171				if (ax < 0) {
+172					ax = 0;
+173				}
+174				int bx = cx + distance;
+175				if (bx >= Dungeon.level.getWidth()) {
+176					bx = Dungeon.level.getWidth() - 1;
+177				}
+178				int ay = cy - distance;
+179				if (ay < 0) {
+180					ay = 0;
+181				}
+182				int by = cy + distance;
+183				if (by >= Dungeon.level.getHeight()) {
+184					by = Dungeon.level.getHeight() - 1;
+185				}
+186	
+187				for (int y = ay; y <= by; y++) {
+188					for (int x = ax, p = ax + y * Dungeon.level.getWidth(); x <= bx; x++, p++) {
+189						if (Dungeon.visible[p] && Level.secret[p])
+190							smthFound = true;
+191					}
+192				}
+193	
+194				if (smthFound && !cursed) {
+195					if (warn == 0) {
+196						GLog.w(Messages.get(this, "uneasy"));
+197						if (target instanceof Hero) {
+198							((Hero) target).interrupt();
+199						}
+200					}
+201					warn = 3;
+202				} else {
+203					if (warn > 0) {
+204						warn--;
+205					}
+206				}
+207				BuffIndicator.refreshHero();
+208	
+209				// fully charges in 2500 turns at lvl=0, scaling to 1000 turns at
+210				// lvl = 10.
+211				if (charge < 100 && !cursed) {
+212					partialCharge += 0.04 + (level * 0.006);
+213	
+214					if (partialCharge > 1 && charge < 100) {
+215						partialCharge--;
+216						charge++;
+217						updateQuickslot();
+218					} else if (charge >= 100) {
+219						partialCharge = 0;
+220						GLog.p(Messages.get(this, "full_charge"));
+221					}
+222				}
+223	
+224				return true;
+225			}
+226	
+227			public void charge() {
+228				charge = Math.min(charge + (2 + (level / 3)), chargeCap);
+229				exp++;
+230				if (exp >= 4 && level < levelCap) {
+231					upgrade();
+232					GLog.p(Messages.get(this, "levelup"));
+233					exp -= 4;
+234				}
+235			}
+236	
+237			@Override
+238			public String toString() {
+239				return Messages.get(this, "name");
+240			}
+241	
+242			@Override
+243			public int icon() {
+244				if (warn == 0)
+245					return BuffIndicator.NONE;
+246				else
+247					return BuffIndicator.FORESIGHT;
+248			}
+249	
+250			@Override
+251			public String desc() {
+252				return Messages.get(this, "desc");
+253			}
+254		}
+255	}
+256	

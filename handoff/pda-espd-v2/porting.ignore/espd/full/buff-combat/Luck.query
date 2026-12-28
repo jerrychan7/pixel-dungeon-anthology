@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:b37827718669cc2c36681671ad60d74d",
+    "kind": "class",
+    "name": "Luck",
+    "qualifiedName": "com.github.epd.sprout.items.weapon.enchantments::Luck",
+    "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java",
+    "language": "java",
+    "startLine": 12,
+    "endLine": 66,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293148129
+  },
+  "score": 117.46262795599908
+}

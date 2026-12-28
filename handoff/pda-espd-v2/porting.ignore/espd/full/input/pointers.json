@@ -1,0 +1,43 @@
+{
+  "symbol": "pointers",
+  "targets": [
+    {
+      "name": "pointers",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+      "startLine": 16,
+      "id": "field:2847e3057816f147f85877c90bdc1bae",
+      "qualifiedName": "com.watabou.input::Touchscreen::pointers",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "input/Touchscreen.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "pointers",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+        "startLine": 16,
+        "id": "field:2847e3057816f147f85877c90bdc1bae",
+        "qualifiedName": "com.watabou.input::Touchscreen::pointers",
+        "language": "java"
+      },
+      "roots": [
+        "field:2847e3057816f147f85877c90bdc1bae"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

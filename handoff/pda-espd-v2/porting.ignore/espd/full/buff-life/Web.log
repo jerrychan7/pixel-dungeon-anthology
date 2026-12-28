@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java** — 61 lines, 6 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Roots;
+9	import com.github.epd.sprout.effects.BlobEmitter;
+10	import com.github.epd.sprout.effects.particles.WebParticle;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	
+14	public class Web extends Blob {
+15	
+16		@Override
+17		protected void evolve() {
+18	
+19			int cell;
+20	
+21			for (int i = area.left; i < area.right; i++) {
+22				for (int j = area.top; j < area.bottom; j++) {
+23					cell = i + j * Dungeon.level.getWidth();
+24					off[cell] = cur[cell] > 0 ? cur[cell] - 1 : 0;
+25	
+26					if (off[cell] > 0) {
+27	
+28						volume += off[cell];
+29	
+30						Char ch = Actor.findChar(cell);
+31						if (ch != null) {
+32							Buff.prolong(ch, Roots.class, TICK);
+33						}
+34					}
+35				}
+36			}
+37		}
+38	
+39		@Override
+40		public void use(BlobEmitter emitter) {
+41			super.use(emitter);
+42	
+43			emitter.pour(WebParticle.FACTORY, 0.4f);
+44		}
+45	
+46		public void seed(Level level, int cell, int amount ) {
+47			if (cur == null) cur = new int[level.getLength()];
+48			if (off == null) off = new int[cur.length];
+49			int diff = amount - cur[cell];
+50			if (diff > 0) {
+51				cur[cell] = amount;
+52				volume += diff;
+53			}
+54		}
+55	
+56		@Override
+57		public String tileDesc() {
+58			return Messages.get(this, "desc");
+59		}
+60	}
+61	

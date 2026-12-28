@@ -1,0 +1,5 @@
+
+Callers of "wanderLocation" (0):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::wanderLocation (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:243
+[i] No callers found for "wanderLocation"

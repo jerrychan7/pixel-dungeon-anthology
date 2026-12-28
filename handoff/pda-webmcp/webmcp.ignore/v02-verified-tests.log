@@ -1,0 +1,2525 @@
+$ node scripts/test-lock.ts -- vitest run
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 en
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 en
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 en
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 en
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 en
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 en
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 en
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 en
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 en
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 en
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 en
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 en
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 zh-Hans
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 zh-Hans
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 zh-Hans
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 zh-Hans
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 zh-Hans
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 zh-Hans
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 zh-Hans
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 zh-Hans
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 zh-Hans
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 zh-Hans
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 zh-Hans
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 zh-Hans
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 zh-Hant
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 zh-Hant
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 zh-Hant
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 zh-Hant
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 zh-Hant
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 zh-Hant
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 zh-Hant
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 zh-Hant
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 zh-Hant
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 zh-Hant
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 zh-Hant
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 zh-Hant
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ja
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ja
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ja
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ja
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ja
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ja
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ja
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ja
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ja
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ja
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ja
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ja
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ko
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ko
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ko
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ko
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ko
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ko
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ko
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ko
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ko
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ko
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ko
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ko
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ru
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ru
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ru
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ru
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ru
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ru
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ru
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ru
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ru
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ru
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ru
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ru
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 de
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 de
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 de
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 de
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 de
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 de
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 de
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 de
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 de
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 de
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 de
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 de
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 fr
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 fr
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 fr
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 fr
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 fr
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 fr
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 fr
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 fr
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 fr
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 fr
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 fr
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 fr
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 es
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 es
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 es
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 es
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 es
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 es
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 es
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 es
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 es
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 es
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 es
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 es
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 pt-BR
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 pt-BR
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 pt-BR
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 pt-BR
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 pt-BR
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 pt-BR
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 pt-BR
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 pt-BR
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 pt-BR
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 pt-BR
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 pt-BR
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 pt-BR
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 it
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 it
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 it
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 it
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 it
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 it
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 it
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 it
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 it
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 it
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 it
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 it
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 nl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 nl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 nl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 nl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 nl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 nl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 nl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 nl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 nl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 nl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 nl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 nl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 pl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 pl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 pl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 pl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 pl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 pl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 pl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 pl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 pl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 pl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 pl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 pl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 uk
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 uk
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 uk
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 uk
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 uk
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 uk
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 uk
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 uk
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+ ✓ |ui| src/ui/bottom-notices.ui.test.tsx (57 tests) 31679ms
+   ✓ 有新版本：游戏的外框、红色按钮和像素字体 1005ms
+   ✓ 死后的界面上提示、横幅、重开按钮互不遮挡：宽 320 zh-Hans 788ms
+   ✓ 死后的界面上提示、横幅、重开按钮互不遮挡：宽 320 ar 624ms
+   ✓ 死后的界面上提示、横幅、重开按钮互不遮挡：宽 1280 en 362ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（zh-Hant） 1561ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（ja） 633ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（ko） 1184ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（ru） 1050ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（fr） 1069ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（es） 1282ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（pt-BR） 1017ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（it） 1232ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（nl） 1883ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（pl） 636ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（uk） 1614ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（tr） 883ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（el） 2017ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（hu） 567ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（id） 1733ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（ms） 1117ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（vi） 1200ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（cs） 2134ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（sv） 1083ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（be） 1701ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（eo） 1634ms
+   ✓ 窄屏标题页上的提示不盖住四个入口和它们的名字（he） 568ms
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 uk
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 uk
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 uk
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 uk
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 tr
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 tr
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 tr
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 tr
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 tr
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 tr
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 tr
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 tr
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 tr
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 tr
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 tr
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 tr
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 el
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 el
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 el
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 el
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 el
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 el
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 el
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 el
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 el
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 el
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 el
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 el
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 hu
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 hu
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 hu
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 hu
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 hu
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 hu
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 hu
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 hu
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 hu
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 hu
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 hu
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 hu
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 id
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 id
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 id
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 id
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 id
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 id
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 id
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 id
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 id
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 id
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 id
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 id
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ms
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ms
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ms
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ms
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ms
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ms
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ms
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ms
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ms
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ms
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ms
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ms
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 vi
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 vi
+[Error: 满了]
+ ✓ |app| src/ui/webmcp/webmcp.browser.test.tsx (10 tests) 92034ms
+   ✓ 默认不注册。真人打开授权；Esc 只关授权；只读可停止。 816ms
+   ✓ 丢失指针捕获或漏掉抬起后仍可观察；游戏收到独立菜单事件之前先作废旧工具 2051ms
+   ✓ 只在切入允许操作时确认，连续两个真实地牢等待无需额外弹窗，降档不再注册写工具 3590ms
+   ✓ 真人按住空格暂停工具；失焦清掉按键后，切回时收到空格连发也要暂停到松开 4356ms
+   ✓ 从游戏菜单进入三档设置，普通局仅观察也能看真人打开的背包并在窗口内停止 8509ms
+   ✓ 背包上按下停止即作废整批，不等指针松开或按钮收到点击 3444ms
+   ✓ 工具打开背包、选择口粮、投掷、另选目标，真实游戏动作串行，点格不能代替选目标 6102ms
+   ✓ 游戏提问时只答当前窗口的可用选项，新问题中断原动作，旧编号不能答第二个问题 4314ms
+   ✓ 用规则的换层通知触发真实过场和建层；沿用上层设置，不沿用上层工具、版本或编号 5196ms
+   ✓ 允许操作在同局持续，前后台与焦点切换作废旧状态，主菜单重开后关闭 4468ms
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 vi
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 vi
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 vi
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 vi
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 vi
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 vi
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 vi
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 vi
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 vi
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 vi
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 cs
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 cs
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 cs
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 cs
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 cs
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 cs
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 cs
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 cs
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 cs
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 cs
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 cs
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 cs
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 sv
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 sv
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 sv
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 sv
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 sv
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 sv
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 sv
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 sv
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 sv
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 sv
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 sv
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 sv
+[Error: licenses/npm/seroval.txt]
+ ✓ |ui| src/ui/site/hub.ui.test.tsx (16 tests) 15478ms
+   ✓ 320×568 上每种语言都放得下 3062ms
+   ✓ 390×844 上每种语言都放得下 2479ms
+   ✓ 844×390 上每种语言都放得下 2299ms
+   ✓ 1280×720 上每种语言都放得下 2296ms
+   ✓ 1920×1080 上每种语言都放得下 3658ms
+   ✓ 在列表里选语言，存进和游戏共用的设置 459ms
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 be
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 be
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 be
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 be
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 be
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 be
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 be
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 be
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 be
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 be
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 be
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 be
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 eo
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 eo
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 eo
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 eo
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 eo
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 eo
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 eo
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 eo
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 eo
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 eo
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 eo
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 eo
+[Error: licenses/npm/seroval.txt]
+ ✓ |app| src/ui/trial.browser.test.tsx (3 tests) 9743ms
+   ✓ 首页忽略游戏的试用参数，地址或列表里选的语言仍存到普通设置 787ms
+   ✓ 普通局持锁时可试用；语言过期刷新、手动刷新、后退缓存恢复后均为空，常规记录和备份不变 8423ms
+   ✓ 启动、改地址、写进度、徽章和排行不访问浏览器存储和锁 532ms
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ar
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ar
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ar
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ar
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ar
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ar
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ar
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ar
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ar
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ar
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ar
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ar
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 he
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 he
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 he
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 he
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 he
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 he
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 he
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 he
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 he
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 he
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 he
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 he
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 mirror-rtl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 mirror-rtl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 mirror-rtl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 mirror-rtl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 mirror-rtl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 mirror-rtl
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 mirror-rtl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 mirror-rtl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 mirror-rtl
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 mirror-rtl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 mirror-rtl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 mirror-rtl
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ar-long
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ar-long
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ar-long
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ar-long
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ar-long
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ar-long
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ar-long
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ar-long
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 ar-long
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 ar-long
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 ar-long
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 ar-long
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 he-long
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 he-long
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 he-long
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 he-long
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 he-long
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 he-long
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 he-long
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 he-long
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 he-long
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 he-long
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 he-long
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 he-long
+[Error: licenses/npm/seroval.txt]
+ ✓ |ui| src/ui/windows/language-list.ui.test.tsx (20 tests) 13336ms
+   ✓ 语言按钮打开的窗口，按钮写着 Close，点了关窗 424ms
+   ✓ 语言按钮打开的语言列表：320×568 上每种语言都放得下 4913ms
+   ✓ 语言按钮打开的语言列表：390×844 上每种语言都放得下 1054ms
+   ✓ 语言按钮打开的语言列表：844×390 上每种语言都放得下 999ms
+   ✓ 语言按钮打开的语言列表：1280×720 上每种语言都放得下 892ms
+   ✓ 语言列表：320×568 上每种语言都放得下 1062ms
+   ✓ 语言列表：390×844 上每种语言都放得下 1068ms
+   ✓ 语言列表：844×390 上每种语言都放得下 1097ms
+   ✓ 语言列表：1280×720 上每种语言都放得下 971ms
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 从右往左时左右对称
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 从右往左时左右对称
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 从右往左时左右对称
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 从右往左时左右对称
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 从右往左时左右对称
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 从右往左时左右对称
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 从右往左时左右对称
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 从右往左时左右对称
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 从右往左时左右对称
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 从右往左时左右对称
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 从右往左时左右对称
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 从右往左时左右对称
+[Error: 满了]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 从右往左时左右对称
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 从右往左时左右对称
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 从右往左时左右对称
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 从右往左时左右对称
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 从右往左时左右对称
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 1280×720@1 从右往左时左右对称
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 从右往左时左右对称
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/testing/screens.sweep.tsx > 320×568@2 从右往左时左右对称
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 从右往左时左右对称
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 390×844@3 从右往左时左右对称
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 从右往左时左右对称
+[Error: licenses/npm/seroval.txt]
+stderr | src/ui/testing/screens.sweep.tsx > 844×390@3 从右往左时左右对称
+[Error: licenses/npm/seroval.txt]
+ ✓ |screens 320×568@2| src/ui/testing/screens.sweep.tsx (30 tests) 64498ms
+   ✓ 320×568@2 en 2121ms
+   ✓ 320×568@2 zh-Hans 1872ms
+   ✓ 320×568@2 zh-Hant 2262ms
+   ✓ 320×568@2 ja 2215ms
+   ✓ 320×568@2 ko 2508ms
+   ✓ 320×568@2 ru 2268ms
+   ✓ 320×568@2 de 2238ms
+   ✓ 320×568@2 fr 2544ms
+   ✓ 320×568@2 es 2391ms
+   ✓ 320×568@2 pt-BR 2187ms
+   ✓ 320×568@2 it 2083ms
+   ✓ 320×568@2 nl 2727ms
+   ✓ 320×568@2 pl 2181ms
+   ✓ 320×568@2 uk 2140ms
+   ✓ 320×568@2 tr 2210ms
+   ✓ 320×568@2 el 2226ms
+   ✓ 320×568@2 hu 1978ms
+   ✓ 320×568@2 id 1896ms
+   ✓ 320×568@2 ms 1908ms
+   ✓ 320×568@2 vi 1740ms
+   ✓ 320×568@2 cs 1885ms
+   ✓ 320×568@2 sv 1838ms
+   ✓ 320×568@2 be 1994ms
+   ✓ 320×568@2 eo 3733ms
+   ✓ 320×568@2 ar 2300ms
+   ✓ 320×568@2 he 1593ms
+   ✓ 320×568@2 mirror-rtl 1446ms
+   ✓ 320×568@2 ar-long 1712ms
+   ✓ 320×568@2 he-long 1887ms
+   ✓ 320×568@2 从右往左时左右对称 2416ms
+ ✓ |screens 1280×720@1| src/ui/testing/screens.sweep.tsx (30 tests) 64549ms
+   ✓ 1280×720@1 en 2167ms
+   ✓ 1280×720@1 zh-Hans 1799ms
+   ✓ 1280×720@1 zh-Hant 2276ms
+   ✓ 1280×720@1 ja 2238ms
+   ✓ 1280×720@1 ko 2515ms
+   ✓ 1280×720@1 ru 2106ms
+   ✓ 1280×720@1 de 2363ms
+   ✓ 1280×720@1 fr 2522ms
+   ✓ 1280×720@1 es 2411ms
+   ✓ 1280×720@1 pt-BR 2225ms
+   ✓ 1280×720@1 it 2069ms
+   ✓ 1280×720@1 nl 2680ms
+   ✓ 1280×720@1 pl 2225ms
+   ✓ 1280×720@1 uk 2155ms
+   ✓ 1280×720@1 tr 2348ms
+   ✓ 1280×720@1 el 2001ms
+   ✓ 1280×720@1 hu 2055ms
+   ✓ 1280×720@1 id 1861ms
+   ✓ 1280×720@1 ms 1788ms
+   ✓ 1280×720@1 vi 1895ms
+   ✓ 1280×720@1 cs 2002ms
+   ✓ 1280×720@1 sv 1668ms
+   ✓ 1280×720@1 be 2142ms
+   ✓ 1280×720@1 eo 3617ms
+   ✓ 1280×720@1 ar 2376ms
+   ✓ 1280×720@1 he 1540ms
+   ✓ 1280×720@1 mirror-rtl 1458ms
+   ✓ 1280×720@1 ar-long 1769ms
+   ✓ 1280×720@1 he-long 1736ms
+   ✓ 1280×720@1 从右往左时左右对称 2544ms
+ ✓ |screens 390×844@3| src/ui/testing/screens.sweep.tsx (30 tests) 64963ms
+   ✓ 390×844@3 en 2240ms
+   ✓ 390×844@3 zh-Hans 1857ms
+   ✓ 390×844@3 zh-Hant 2205ms
+   ✓ 390×844@3 ja 2345ms
+   ✓ 390×844@3 ko 2378ms
+   ✓ 390×844@3 ru 2272ms
+   ✓ 390×844@3 de 2326ms
+   ✓ 390×844@3 fr 2381ms
+   ✓ 390×844@3 es 2643ms
+   ✓ 390×844@3 pt-BR 1898ms
+   ✓ 390×844@3 it 2333ms
+   ✓ 390×844@3 nl 2548ms
+   ✓ 390×844@3 pl 2363ms
+   ✓ 390×844@3 uk 2032ms
+   ✓ 390×844@3 tr 2355ms
+   ✓ 390×844@3 el 2023ms
+   ✓ 390×844@3 hu 2178ms
+   ✓ 390×844@3 id 1723ms
+   ✓ 390×844@3 ms 1818ms
+   ✓ 390×844@3 vi 1866ms
+   ✓ 390×844@3 cs 1912ms
+   ✓ 390×844@3 sv 1903ms
+   ✓ 390×844@3 be 1880ms
+   ✓ 390×844@3 eo 3870ms
+   ✓ 390×844@3 ar 2174ms
+   ✓ 390×844@3 he 1623ms
+   ✓ 390×844@3 mirror-rtl 1569ms
+   ✓ 390×844@3 ar-long 1820ms
+   ✓ 390×844@3 he-long 1797ms
+   ✓ 390×844@3 从右往左时左右对称 2629ms
+ ✓ |screens 844×390@3| src/ui/testing/screens.sweep.tsx (30 tests) 65141ms
+   ✓ 844×390@3 en 2195ms
+   ✓ 844×390@3 zh-Hans 1851ms
+   ✓ 844×390@3 zh-Hant 2225ms
+   ✓ 844×390@3 ja 2331ms
+   ✓ 844×390@3 ko 2354ms
+   ✓ 844×390@3 ru 2327ms
+   ✓ 844×390@3 de 2244ms
+   ✓ 844×390@3 fr 2558ms
+   ✓ 844×390@3 es 2368ms
+   ✓ 844×390@3 pt-BR 2116ms
+   ✓ 844×390@3 it 2232ms
+   ✓ 844×390@3 nl 2658ms
+   ✓ 844×390@3 pl 2213ms
+   ✓ 844×390@3 uk 2114ms
+   ✓ 844×390@3 tr 2276ms
+   ✓ 844×390@3 el 2148ms
+   ✓ 844×390@3 hu 2018ms
+   ✓ 844×390@3 id 1880ms
+   ✓ 844×390@3 ms 1774ms
+   ✓ 844×390@3 vi 2052ms
+   ✓ 844×390@3 cs 1707ms
+   ✓ 844×390@3 sv 1810ms
+   ✓ 844×390@3 be 2007ms
+   ✓ 844×390@3 eo 3943ms
+   ✓ 844×390@3 ar 2013ms
+   ✓ 844×390@3 he 1896ms
+   ✓ 844×390@3 mirror-rtl 1467ms
+   ✓ 844×390@3 ar-long 1818ms
+   ✓ 844×390@3 he-long 1908ms
+   ✓ 844×390@3 从右往左时左右对称 2640ms
+ ✓ |app| src/ui/testing/wiki-operations.browser.test.tsx (25 tests) 14997ms
+   ✓ touch-pan 779ms
+   ✓ touch-zoom 332ms
+   ✓ touch-hold 1517ms
+   ✓ touch-close 536ms
+   ✓ mouse-pan 420ms
+   ✓ mouse-zoom 1643ms
+   ✓ mouse-hold 1490ms
+   ✓ mouse-close 416ms
+   ✓ key-walk 690ms
+   ✓ key-zoom 985ms
+   ✓ key-close 1411ms
+   ✓ key-bag 392ms
+   ✓ key-focus 641ms
+stderr | src/ui/app-language.ui.test.tsx > 换语言不刷新页面，图片和画图的东西只做一次
+音乐 theme.mp3 没有载入成功。 [EncodingError: Unable to decode audio data]
+ ✓ |ui| src/ui/webmcp/windows.ui.test.tsx (15 tests) 1942ms
+   ✓ 单倍像素密度 390×844 的 en 背包和首件短剑详情都有完整选项 533ms
+   ✓ 背包按真实格子顺序列装备和物品，详情只给显示的译名，按原回调收起两窗再用 414ms
+stderr | src/ui/app-language.ui.test.tsx > 换语言不刷新页面，图片和画图的东西只做一次
+音乐 game.mp3 没有载入成功。 [EncodingError: Unable to decode audio data]
+ ✓ |app| src/ui/app-newer-running.browser.test.tsx (1 test) 1741ms
+   ✓ 进地牢以后别处写进新版本存档，再存档时只剩要玩家刷新的窗口 1558ms
+ ✓ |app| src/ui/startup-language.browser.test.tsx (1 test) 215ms
+ ✓ |app| src/ui/app.browser.test.tsx (5 tests) 5516ms
+   ✓ 标题页能打开，图片和字体都载好，火把在画 407ms
+   ✓ 窗口开着时 Tab 不离开窗口；Esc 关窗，焦点回到打开它的按钮 631ms
+   ✓ 换语言：文字换掉，页面不重载，图片和声音不重新下载 533ms
+   ✓ 开新局进地牢后，画布上有画面 865ms
+stderr | src/ui/app-language.ui.test.tsx > 换语言不刷新页面，图片和画图的东西只做一次
+[Error: 语言文件 /lang/de.json 返回 500。]
+ ✓ |ui| src/ui/hud/status-frame.ui.test.tsx (8 tests) 1551ms
+   ✓ 状态栏顶上的灰边从左到右不断开：320×568@2 en 491ms
+stderr | src/ui/app-language.ui.test.tsx > 换语言不刷新页面，图片和画图的东西只做一次
+[Error: 语言文件 /lang/zh-Hans.json 不在了。]
+ ✓ |ui| src/ui/app-language.ui.test.tsx (1 test) 2611ms
+   ✓ 换语言不刷新页面，图片和画图的东西只做一次 2610ms
+ ✓ |app| src/ui/app-newer-save.browser.test.tsx (4 tests) 6927ms
+   ✓ 启动时只出现要玩家刷新的窗口，读屏软件能读到，外框和游戏字体载好 312ms
+   ✓ 标题页的音乐不放 3010ms
+   ✓ Esc、连按 Esc、点外面、Tab、游戏快捷键、脚本直接关：窗口都还在 710ms
+ ✓ |ui| src/ui/layout-regressions.ui.test.tsx (15 tests) 1175ms
+   ✓ 背包里长按物品只放进快捷栏，不把它用掉 320ms
+ ✓ |ui| src/ui/widgets/tabs.ui.test.tsx (6 tests) 1448ms
+   ✓ 1280×720：标签的顶边、高、宽和起点照原版 599ms
+   ✓ 844×390：标签的顶边、高、宽和起点照原版 321ms
+ ✓ |ui| src/ui/windows/window-size.ui.test.tsx (30 tests) 1307ms
+ ✓ |ui| src/ui/pages/title-exit.ui.test.tsx (15 tests) 1463ms
+   ✓ 跳转被打断时过一阵放开按钮 303ms
+stderr | src/ui/windows/language-switch.ui.test.tsx > 失败时上面再开一个窗口，写着哪种语言和原因，重试成功就换过去
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/windows/language-switch.ui.test.tsx > 重试又失败时再开一次失败窗口
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/windows/language-switch.ui.test.tsx > 重试又失败时再开一次失败窗口
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/windows/language-switch.ui.test.tsx > 失败窗口上按不换语言：回到列表，语言不变，焦点在刚才那种语言上
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/windows/language-switch.ui.test.tsx > 失败窗口上按返回键：回到列表，语言不变，焦点在刚才那种语言上
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/windows/language-switch.ui.test.tsx > 失败窗口上点外面：回到列表，语言不变，焦点在刚才那种语言上
+[Error: 语言文件 /lang/zh-Hans.json 返回 500。]
+stderr | src/ui/windows/language-switch.ui.test.tsx > 文件不在了时给刷新页面
+[Error: 语言文件 /lang/zh-Hans.json 不在了。]
+ ✓ |ui| src/ui/windows/language-switch.ui.test.tsx (8 tests) 865ms
+   ✓ 加载时点中的按钮标着忙和小图标，别的语言点不了，返回键和点外面都关不掉 332ms
+ ✓ |ui| src/ui/back-gesture.ui.test.tsx (17 tests) 883ms
+   ✓ 没开窗口的标题页不接返回；开了窗口时返回只关窗口 380ms
+ ✓ |ui| src/ui/windows/licenses.ui.test.tsx (3 tests) 915ms
+   ✓ Esc 一次关一层，窗口关完以后才离开关于页 705ms
+ ✓ |ui| src/ui/hud/tag-color.ui.test.tsx (24 tests) 17812ms
+   ✓ #ff4c4c ltr 每个原版像素画成 1 个：边框染上标签色，透明的角不画 898ms
+   ✓ #ff4c4c ltr 每个原版像素画成 2 个：边框染上标签色，透明的角不画 786ms
+   ✓ #ff4c4c ltr 每个原版像素画成 3 个：边框染上标签色，透明的角不画 753ms
+   ✓ #ff4c4c ltr 每个原版像素画成 4 个：边框染上标签色，透明的角不画 1484ms
+   ✓ #ff4c4c rtl 每个原版像素画成 1 个：边框染上标签色，透明的角不画 1784ms
+   ✓ #ff4c4c rtl 每个原版像素画成 2 个：边框染上标签色，透明的角不画 1310ms
+   ✓ #ff4c4c rtl 每个原版像素画成 3 个：边框染上标签色，透明的角不画 865ms
+   ✓ #ff4c4c rtl 每个原版像素画成 4 个：边框染上标签色，透明的角不画 383ms
+   ✓ #1f75cc ltr 每个原版像素画成 1 个：边框染上标签色，透明的角不画 446ms
+   ✓ #1f75cc ltr 每个原版像素画成 2 个：边框染上标签色，透明的角不画 369ms
+   ✓ #1f75cc ltr 每个原版像素画成 3 个：边框染上标签色，透明的角不画 449ms
+   ✓ #1f75cc ltr 每个原版像素画成 4 个：边框染上标签色，透明的角不画 385ms
+   ✓ #1f75cc rtl 每个原版像素画成 1 个：边框染上标签色，透明的角不画 597ms
+   ✓ #1f75cc rtl 每个原版像素画成 2 个：边框染上标签色，透明的角不画 310ms
+   ✓ #1f75cc rtl 每个原版像素画成 3 个：边框染上标签色，透明的角不画 586ms
+   ✓ #1f75cc rtl 每个原版像素画成 4 个：边框染上标签色，透明的角不画 497ms
+   ✓ #cdd5c0 ltr 每个原版像素画成 1 个：边框染上标签色，透明的角不画 458ms
+   ✓ #cdd5c0 ltr 每个原版像素画成 2 个：边框染上标签色，透明的角不画 427ms
+   ✓ #cdd5c0 ltr 每个原版像素画成 3 个：边框染上标签色，透明的角不画 711ms
+   ✓ #cdd5c0 ltr 每个原版像素画成 4 个：边框染上标签色，透明的角不画 366ms
+   ✓ #cdd5c0 rtl 每个原版像素画成 1 个：边框染上标签色，透明的角不画 318ms
+   ✓ #cdd5c0 rtl 每个原版像素画成 2 个：边框染上标签色，透明的角不画 537ms
+   ✓ #cdd5c0 rtl 每个原版像素画成 3 个：边框染上标签色，透明的角不画 1789ms
+   ✓ #cdd5c0 rtl 每个原版像素画成 4 个：边框染上标签色，透明的角不画 1307ms
+ ✓ |ui| src/ui/wiki-link.ui.test.tsx (4 tests) 1035ms
+   ✓ 物品窗口：链接在新标签页打开，焦点在第一个动作按钮上，链接和动作按钮不在一行 775ms
+ ✓ |ui| src/ui/hud/a11y.ui.test.tsx (2 tests) 488ms
+   ✓ 头像、菜单、工具栏、标签和提示条关闭按钮的焦点框和快捷栏的一样 475ms
+ ✓ |ui| src/ui/pages/intro-page.ui.test.tsx (3 tests) 711ms
+   ✓ 点故事：介绍页上没有选职业页，关掉以后开局 619ms
+ ✓ |ui| src/ui/testing/wiki-picture.ui.test.tsx (2 tests) 524ms
+   ✓ ltr 图里各部分的位置和现在的界面一样 443ms
+ ✓ |ui| src/ui/widgets/fit-content.ui.test.tsx (3 tests) 1336ms
+   ✓ 标签：放得下不加属性；放不下先加宽；屏幕加宽后去掉属性 672ms
+   ✓ 标签换行时外框停在屏幕宽，第一行挂在原处，后面的行在屏幕里 482ms
+ ✓ |ui| src/ui/pages/version.ui.test.tsx (3 tests) 1369ms
+   ✓ en：两处都带 upstream.lock.json 里 ported 的版本 716ms
+   ✓ ar：两处都带 upstream.lock.json 里 ported 的版本 445ms
+ ✓ |ui| src/ui/testing/checks.ui.test.tsx (7 tests) 1032ms
+   ✓ 裁掉超出部分的区域里放不下，也算横向放不下 1014ms
+ ✓ |ui| src/ui/button-text.ui.test.tsx (1 test) 625ms
+   ✓ 德语的选职业页两个按钮上的字不伸出、不叠在一起 625ms
+ ✓ |ui| src/ui/windows/settings-language.ui.test.tsx (6 tests) 1786ms
+   ✓ en 界面写这种语言自己的名字 654ms
+   ✓ zh-Hans 界面写这种语言自己的名字 421ms
+   ✓ he 界面写这种语言自己的名字 362ms
+ ✓ |ui| src/ui/pages/about-link.ui.test.tsx (2 tests) 667ms
+   ✓ en：显示原域名，链接指向 GitHub 614ms
+ ✓ |ui| src/ui/testing/screens.ui.test.tsx (2 tests) 1ms
+ ✓ |ui| src/ui/windows/catalogus-count.ui.test.tsx (1 test) 546ms
+   ✓ 身上有的种类画数量，一位和两位数都画；没有的不画 546ms
+ ✓ |ui| src/ui/testing/wiki-menus.ui.test.tsx (4 tests) 521ms
+   ✓ 游戏菜单里能出现的项和列表一样 498ms
+ ✓ |node| scripts/wiki/levels.test.ts (1 test) 136073ms
+   ✓ 关卡统计和存下的相同 136072ms
+ ✓ |node| scripts/lib/i18n-match/variants.test.ts (6 tests) 185808ms
+   ✓ pixel-dungeon (1)
+     ✓ 配出来的简体中文过得了出处核对 82502ms
+   ✓ shattered (1)
+     ✓ 配出来的简体中文过得了出处核对 19793ms
+   ✓ remixed (1)
+     ✓ 配出来的简体中文过得了出处核对 19990ms
+   ✓ espd (1)
+     ✓ 配出来的简体中文过得了出处核对 23506ms
+   ✓ sprouted (1)
+     ✓ 配出来的简体中文过得了出处核对 17781ms
+   ✓ yet-another (1)
+     ✓ 配出来的简体中文过得了出处核对 22233ms
+ ✓ |node| src/platform/save-newer.test.ts (52 tests) 32837ms
+   ✓ 数据库里 warrior.dat 是新版本写的：不打开，什么都不改 1014ms
+   ✓ 数据库里 depth1.dat 是新版本写的：不打开，什么都不改 1013ms
+   ✓ 数据库里 badges.dat 是新版本写的：不打开，什么都不改 1017ms
+   ✓ 数据库里 rankings.dat 是新版本写的：不打开，什么都不改 1034ms
+   ✓ 数据库里 bones.dat 是新版本写的：不打开，什么都不改 1005ms
+   ✓ 备份里 warrior.dat 是新版本写的：不并进数据库，备份留着 926ms
+   ✓ 备份里 depth1.dat 是新版本写的：不并进数据库，备份留着 929ms
+   ✓ 备份里 badges.dat 是新版本写的：不并进数据库，备份留着 956ms
+   ✓ 备份里 rankings.dat 是新版本写的：不并进数据库，备份留着 957ms
+   ✓ 备份里 bones.dat 是新版本写的：不并进数据库，备份留着 972ms
+   ✓ 数据库是新版本的：可以并的旧备份和读不出来的备份都不动 945ms
+   ✓ 数据库里只有新版本写的备份、库里没有文件：不并 953ms
+   ✓ 新版本改过数据库的版本号：当作新版本，不当作打不开 923ms
+   ✓ 版本号一样新：照常打开 507ms
+   ✓ 版本号更旧：照常打开 541ms
+   ✓ 版本号没有版本号：照常打开 541ms
+   ✓ 版本号版本号不是整数：照常打开 529ms
+   ✓ 版本号内容坏了：照常打开 496ms
+   ✓ 另存的坏文件是新版本写的：游戏不读它，照常打开 493ms
+   ✓ 打开以后别处写进了新版本的文件：这一次和以后都不写 1448ms
+   ✓ 打开以后别处写过、版本没变新：照常写 583ms
+   ✓ 连接断开（发了事件：true）以后数据库里换成了新版本的内容：重新打开时不写，不留备份 1508ms
+   ✓ 连接断开（发了事件：false）以后数据库里换成了新版本的内容：重新打开时不写，不留备份 1513ms
+   ✓ 数据库被删掉、新版本重建过：重新打开时不写回内存里的旧内容 1437ms
+   ✓ 重新打开时数据库版本号变大了：不写，不留备份 1429ms
+   ✓ 备份是完整的 JSON、写法认不出：当作新版本，不删 {"stamp":{"session":"new","seq":1},"base":null,"full":true,"files":{"warrior.dat":"{\"value\":2,\"saveFormat\":2}"}} 958ms
+   ✓ 备份是完整的 JSON、写法认不出：当作新版本，不删 {"version":2,"entries":[]} 972ms
+   ✓ 备份是完整的 JSON、写法认不出：当作新版本，不删 [["warrior.dat","{\"value\":2,\"saveFormat\":2}"]] 954ms
+   ✓ 备份是完整的 JSON、写法认不出：当作新版本，不删 null 953ms
+   ✓ 不完整的备份照旧删掉 492ms
+   ✓ 备份第一次读出错：不会并进没查过版本的备份 497ms
+   ✓ 连接断过（发了事件：true）、重新连上后还在检查时离开：离开时不写数据库 1000ms
+   ✓ 连接断过（发了事件：false）、重新连上后还在检查时离开：离开时不写数据库 868ms
+   ✓ 页面隐藏（true）时写事务当场提交（true） 476ms
+   ✓ 页面隐藏（false）时写事务当场提交（false） 541ms
+   ✓ 页面隐藏但连接断过：照样先查 1453ms
+stderr | src/platform/SaveOpener.test.ts > 并进数据库以后备份没删掉，别的页面又存过：旧内容不盖掉新的
+Error: 删不掉
+    at FakeStorage.removeItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:457:13)
+    at Leftovers.remove (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:194:19)
+    at IndexedDbBackend.merge (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:335:22)
+    at async IndexedDbBackend.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:189:17)
+    at async SaveStorage.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:128:20)
+    at async SaveOpener.start (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:96:7)
+
+stderr | src/platform/SaveOpener.test.ts > 并进数据库以后备份没删掉，别的页面又存过：旧内容不盖掉新的
+Error: 删不掉
+    at FakeStorage.removeItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:457:13)
+    at Leftovers.remove (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:194:19)
+    at IndexedDbBackend.merge (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:335:22)
+    at async IndexedDbBackend.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:189:17)
+    at async SaveStorage.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:128:20)
+    at async SaveOpener.start (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:96:7)
+
+stderr | src/platform/SaveOpener.test.ts > 空间不够、备份并不进数据库：照常进游戏，读到备份里的内容，提示写失败；有空间以后写进去
+存档的备份没能并进数据库 Error: 存档的事务失败：满了
+    at toError (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:64:10)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:90:14
+    at FakeTransaction.emit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:17:7)
+    at Timeout._onTimeout (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:121:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  [cause]: DOMException [QuotaExceededError]: 满了
+      at new DOMException (node:internal/per_context/domexception:79:18)
+      at quota (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:600:21)
+      at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:605:29
+      at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+}
+
+stderr | src/platform/SaveOpener.test.ts > 一直写不进时接着玩再离开：新备份换掉旧备份，内容包含旧的
+存档的备份没能并进数据库 Error: 存档的事务失败：满了
+    at toError (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:64:10)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:90:14
+    at FakeTransaction.emit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:17:7)
+    at Timeout._onTimeout (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:121:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  [cause]: DOMException [QuotaExceededError]: 满了
+      at new DOMException (node:internal/per_context/domexception:79:18)
+      at quota (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:600:21)
+      at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:625:29
+      at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+}
+
+ ✓ |node| scripts/lib/i18n/tables.test.ts (1504 tests) 214111ms
+   ✓ src/content/i18n (3)
+     ✓ 各语言的 JSON 里参数名和英文一致，没有多出的键 1187ms
+     ✓ 英文和原版逐字一致 727ms
+   ✓ src/logic/actors/blobs/i18n (3)
+     ✓ 各语言的 JSON 里参数名和英文一致，没有多出的键 421ms
+   ✓ src/logic/actors/buffs/i18n (3)
+     ✓ 英文和原版逐字一致 3138ms
+   ✓ src/logic/actors/hero/i18n (3)
+     ✓ 各语言的 JSON 里参数名和英文一致，没有多出的键 350ms
+     ✓ 英文和原版逐字一致 431ms
+   ✓ src/logic/actors/i18n (3)
+     ✓ 各语言的 JSON 里参数名和英文一致，没有多出的键 418ms
+     ✓ 英文和原版逐字一致 328ms
+   ✓ src/logic/actors/mobs/i18n (3)
+     ✓ 英文和原版逐字一致 1908ms
+   ✓ src/logic/actors/mobs/npcs/i18n (3)
+     ✓ 各语言的 JSON 里参数名和英文一致，没有多出的键 499ms
+   ✓ 译文和登记的出处一致，没照抄的写了原因 (1326)
+     ✓ src/content/i18n zh-Hans 1008ms
+     ✓ src/content/i18n ja 575ms
+     ✓ src/content/i18n ko 586ms
+     ✓ src/content/i18n ru 597ms
+     ✓ src/content/i18n de 699ms
+     ✓ src/content/i18n fr 582ms
+     ✓ src/content/i18n es 764ms
+     ✓ src/content/i18n pt-BR 361ms
+     ✓ src/content/i18n it 503ms
+     ✓ src/content/i18n nl 451ms
+     ✓ src/content/i18n uk 582ms
+     ✓ src/content/i18n tr 511ms
+     ✓ src/content/i18n el 595ms
+     ✓ src/content/i18n hu 547ms
+     ✓ src/content/i18n id 472ms
+     ✓ src/content/i18n vi 303ms
+     ✓ src/content/i18n ar 301ms
+     ✓ src/logic/actors/hero/i18n zh-Hans 626ms
+     ✓ src/logic/actors/hero/i18n ru 322ms
+     ✓ src/logic/actors/hero/i18n de 303ms
+     ✓ src/logic/actors/hero/i18n fr 329ms
+     ✓ src/logic/actors/hero/i18n el 531ms
+     ✓ src/logic/actors/i18n zh-Hans 424ms
+     ✓ src/logic/actors/i18n nl 822ms
+     ✓ src/logic/actors/mobs/i18n zh-Hans 583ms
+     ✓ src/logic/actors/mobs/i18n zh-Hant 505ms
+     ✓ src/logic/actors/mobs/i18n ja 526ms
+     ✓ src/logic/actors/mobs/i18n ko 330ms
+     ✓ src/logic/actors/mobs/i18n ru 592ms
+     ✓ src/logic/actors/mobs/i18n es 478ms
+     ✓ src/logic/actors/mobs/i18n pt-BR 425ms
+     ✓ src/logic/actors/mobs/i18n nl 422ms
+     ✓ src/logic/actors/mobs/i18n el 509ms
+     ✓ src/logic/actors/mobs/npcs/i18n zh-Hans 753ms
+     ✓ src/logic/actors/mobs/npcs/i18n zh-Hant 330ms
+     ✓ src/logic/actors/mobs/npcs/i18n ja 854ms
+     ✓ src/logic/actors/mobs/npcs/i18n ko 788ms
+     ✓ src/logic/actors/mobs/npcs/i18n ru 457ms
+     ✓ src/logic/actors/mobs/npcs/i18n de 621ms
+     ✓ src/logic/actors/mobs/npcs/i18n fr 470ms
+     ✓ src/logic/actors/mobs/npcs/i18n es 497ms
+     ✓ src/logic/actors/mobs/npcs/i18n pt-BR 345ms
+     ✓ src/logic/actors/mobs/npcs/i18n nl 474ms
+     ✓ src/logic/actors/mobs/npcs/i18n pl 680ms
+     ✓ src/logic/actors/mobs/npcs/i18n tr 826ms
+     ✓ src/logic/actors/mobs/npcs/i18n el 1248ms
+     ✓ src/logic/actors/mobs/npcs/i18n id 832ms
+     ✓ src/logic/actors/mobs/npcs/i18n vi 318ms
+     ✓ src/logic/actors/mobs/npcs/i18n cs 301ms
+     ✓ src/logic/i18n zh-Hans 844ms
+     ✓ src/logic/i18n ko 804ms
+     ✓ src/logic/i18n ru 330ms
+     ✓ src/logic/i18n de 715ms
+     ✓ src/logic/i18n fr 320ms
+     ✓ src/logic/i18n es 312ms
+     ✓ src/logic/i18n pt-BR 507ms
+     ✓ src/logic/i18n it 462ms
+     ✓ src/logic/i18n nl 657ms
+     ✓ src/logic/i18n el 569ms
+     ✓ src/logic/i18n hu 543ms
+     ✓ src/logic/i18n ms 669ms
+     ✓ src/logic/i18n he 1383ms
+     ✓ src/logic/items/armor/glyphs/i18n ko 305ms
+     ✓ src/logic/items/armor/glyphs/i18n ru 535ms
+     ✓ src/logic/items/armor/glyphs/i18n fr 733ms
+     ✓ src/logic/items/armor/glyphs/i18n it 724ms
+     ✓ src/logic/items/armor/glyphs/i18n uk 820ms
+     ✓ src/logic/items/armor/glyphs/i18n hu 410ms
+     ✓ src/logic/items/armor/glyphs/i18n sv 680ms
+     ✓ src/logic/items/armor/glyphs/i18n be 651ms
+     ✓ src/logic/items/armor/glyphs/i18n eo 303ms
+     ✓ src/logic/items/armor/i18n zh-Hans 1305ms
+     ✓ src/logic/items/armor/i18n zh-Hant 494ms
+     ✓ src/logic/items/armor/i18n ru 1130ms
+     ✓ src/logic/items/armor/i18n de 880ms
+     ✓ src/logic/items/armor/i18n fr 342ms
+     ✓ src/logic/items/armor/i18n es 1197ms
+     ✓ src/logic/items/armor/i18n pt-BR 493ms
+     ✓ src/logic/items/armor/i18n tr 483ms
+     ✓ src/logic/items/armor/i18n el 589ms
+     ✓ src/logic/items/armor/i18n hu 448ms
+     ✓ src/logic/items/armor/i18n vi 444ms
+     ✓ src/logic/items/armor/i18n cs 457ms
+     ✓ src/logic/items/armor/i18n eo 369ms
+     ✓ src/logic/items/bags/i18n zh-Hant 585ms
+     ✓ src/logic/items/bags/i18n ja 545ms
+     ✓ src/logic/items/bags/i18n ko 386ms
+     ✓ src/logic/items/bags/i18n de 791ms
+     ✓ src/logic/items/bags/i18n fr 445ms
+     ✓ src/logic/items/bags/i18n es 317ms
+     ✓ src/logic/items/bags/i18n pt-BR 310ms
+     ✓ src/logic/items/bags/i18n it 314ms
+     ✓ src/logic/items/bags/i18n nl 333ms
+     ✓ src/logic/items/bags/i18n pl 348ms
+     ✓ src/logic/items/bags/i18n uk 445ms
+     ✓ src/logic/items/bags/i18n el 319ms
+     ✓ src/logic/items/bags/i18n hu 659ms
+     ✓ src/logic/items/bags/i18n cs 367ms
+     ✓ src/logic/items/food/i18n zh-Hans 891ms
+     ✓ src/logic/items/food/i18n zh-Hant 432ms
+     ✓ src/logic/items/food/i18n ja 325ms
+     ✓ src/logic/items/food/i18n ru 749ms
+     ✓ src/logic/items/food/i18n de 322ms
+     ✓ src/logic/items/food/i18n es 601ms
+     ✓ src/logic/items/food/i18n pt-BR 520ms
+     ✓ src/logic/items/food/i18n it 352ms
+     ✓ src/logic/items/food/i18n nl 584ms
+     ✓ src/logic/items/food/i18n uk 1543ms
+     ✓ src/logic/items/food/i18n tr 355ms
+     ✓ src/logic/items/food/i18n vi 515ms
+     ✓ src/logic/items/food/i18n cs 389ms
+     ✓ src/logic/items/i18n zh-Hans 1397ms
+     ✓ src/logic/items/i18n zh-Hant 824ms
+     ✓ src/logic/items/i18n ja 1255ms
+     ✓ src/logic/items/i18n ko 1163ms
+     ✓ src/logic/items/i18n ru 1230ms
+     ✓ src/logic/items/i18n de 643ms
+     ✓ src/logic/items/i18n fr 657ms
+     ✓ src/logic/items/i18n es 1192ms
+     ✓ src/logic/items/i18n pt-BR 573ms
+     ✓ src/logic/items/i18n tr 367ms
+     ✓ src/logic/items/i18n el 516ms
+     ✓ src/logic/items/i18n id 330ms
+     ✓ src/logic/items/i18n vi 635ms
+     ✓ src/logic/items/potions/i18n zh-Hans 500ms
+     ✓ src/logic/items/potions/i18n zh-Hant 391ms
+     ✓ src/logic/items/potions/i18n ja 524ms
+     ✓ src/logic/items/potions/i18n ko 413ms
+     ✓ src/logic/items/potions/i18n ru 518ms
+     ✓ src/logic/items/potions/i18n de 511ms
+     ✓ src/logic/items/potions/i18n fr 477ms
+     ✓ src/logic/items/potions/i18n es 399ms
+     ✓ src/logic/items/potions/i18n pt-BR 305ms
+     ✓ src/logic/items/potions/i18n nl 416ms
+     ✓ src/logic/items/potions/i18n uk 306ms
+     ✓ src/logic/items/potions/i18n el 519ms
+     ✓ src/logic/items/potions/i18n vi 482ms
+     ✓ src/logic/items/quest/i18n zh-Hant 327ms
+     ✓ src/logic/items/quest/i18n ja 337ms
+     ✓ src/logic/items/quest/i18n ru 467ms
+     ✓ src/logic/items/quest/i18n pt-BR 307ms
+     ✓ src/logic/items/quest/i18n it 416ms
+     ✓ src/logic/items/rings/i18n zh-Hans 807ms
+     ✓ src/logic/items/rings/i18n zh-Hant 452ms
+     ✓ src/logic/items/rings/i18n ja 324ms
+     ✓ src/logic/items/rings/i18n ko 448ms
+     ✓ src/logic/items/rings/i18n ru 468ms
+     ✓ src/logic/items/rings/i18n de 302ms
+     ✓ src/logic/items/rings/i18n es 385ms
+     ✓ src/logic/items/rings/i18n pt-BR 501ms
+     ✓ src/logic/items/rings/i18n nl 386ms
+     ✓ src/logic/items/rings/i18n tr 308ms
+     ✓ src/logic/items/rings/i18n el 535ms
+     ✓ src/logic/items/scrolls/i18n zh-Hans 440ms
+     ✓ src/logic/items/scrolls/i18n el 339ms
+     ✓ src/logic/items/wands/i18n zh-Hans 503ms
+     ✓ src/logic/items/wands/i18n zh-Hant 315ms
+     ✓ src/logic/items/wands/i18n ja 526ms
+     ✓ src/logic/items/wands/i18n ko 425ms
+     ✓ src/logic/items/wands/i18n ru 469ms
+     ✓ src/logic/items/wands/i18n de 349ms
+     ✓ src/logic/items/wands/i18n fr 388ms
+     ✓ src/logic/items/wands/i18n es 418ms
+     ✓ src/logic/items/wands/i18n pt-BR 422ms
+     ✓ src/logic/items/wands/i18n el 391ms
+     ✓ src/logic/items/weapon/missiles/i18n be 335ms
+     ✓ src/logic/levels/features/i18n zh-Hans 312ms
+   ✓ 每种语言在登记的仓库里都读得到译文 1114ms
+stderr | src/platform/SaveOpener.test.ts > 写不进时新备份放不进 localStorage：旧备份原样留着
+存档的备份没能并进数据库 Error: 存档的事务失败：满了
+    at toError (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:64:10)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:90:14
+    at FakeTransaction.emit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:17:7)
+    at Timeout._onTimeout (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:121:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  [cause]: DOMException [QuotaExceededError]: 满了
+      at new DOMException (node:internal/per_context/domexception:79:18)
+      at quota (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:600:21)
+      at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:643:29
+      at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+}
+
+stderr | src/platform/SaveOpener.test.ts > 写不进时新备份放不进 localStorage：旧备份原样留着
+离开页面时没能在 localStorage 里留存档的备份 DOMException [QuotaExceededError]: 满了
+    at new DOMException (node:internal/per_context/domexception:79:18)
+    at FakeStorage.setItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:449:13)
+    at Leftovers.save (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:145:18)
+    at save (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:465:29)
+    at IndexedDbBackend.keep (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:467:10)
+    at IndexedDbBackend.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:446:10)
+    at SaveStorage.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:202:18)
+    at SaveOpener.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:136:18)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:649:17
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+
+stderr | src/platform/SaveOpener.test.ts > 全部文件放不进 localStorage：退回只留改过的
+离开页面时没能在 localStorage 里留存档的备份 DOMException [QuotaExceededError]: 满了
+    at new DOMException (node:internal/per_context/domexception:79:18)
+    at FakeStorage.setItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:449:13)
+    at Leftovers.save (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:145:18)
+    at save (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:465:29)
+    at IndexedDbBackend.keep (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:467:10)
+    at IndexedDbBackend.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:446:10)
+    at SaveStorage.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:202:18)
+    at SaveOpener.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:136:18)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:724:10
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+
+ ✓ |node| scripts/wiki.plugin.test.ts (9 tests) 221048ms
+   ✓ 开发服务器 (4)
+     ✓ 页面按请求生成，带 Vite 的客户端，改了源文件能自己刷新 51949ms
+     ✓ 页面要的样式、脚本、搜索数据、图片和标题字体都取得到 114099ms
+     ✓ 页面里的图用游戏的那张大图，不另给一份原版图片 322ms
+   ✓ 开发服务器不读地址里写的磁盘路径 54536ms
+stderr | src/platform/SaveOpener.test.ts > 留着备份的页面以后，别的页面删了存档：旧备份不把它写回来
+Error: 删不掉
+    at FakeStorage.removeItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:457:13)
+    at Leftovers.remove (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:194:19)
+    at IndexedDbBackend.merge (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:335:22)
+    at async IndexedDbBackend.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:189:17)
+    at async SaveStorage.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:128:20)
+    at async SaveOpener.start (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:96:7)
+
+stderr | src/platform/SaveOpener.test.ts > localStorage 满了：离开时照样写数据库、放锁，不抛错
+离开页面时没能在 localStorage 里留存档的备份 DOMException [QuotaExceededError]: 满了
+    at new DOMException (node:internal/per_context/domexception:79:18)
+    at FakeStorage.setItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:449:13)
+    at Leftovers.save (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:145:18)
+    at save (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:465:29)
+    at IndexedDbBackend.keep (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:467:10)
+    at IndexedDbBackend.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:446:10)
+    at SaveStorage.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:202:18)
+    at SaveOpener.leave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:136:18)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:804:10
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+
+stderr | src/platform/SaveOpener.test.ts > 备份被截断：删掉，用数据库里的内容
+存档的备份不完整，删掉：pixel-dungeon-anthology:original:backup:0ac637a8-c295-4b06-a61e-94829d5f5d96
+
+ ✓ |node| scripts/wiki/looks.test.ts (29 tests) 70306ms
+   ✓ 三种外观 (29)
+     ✓ 没有选过时是走进地牢，存着不认识的名字时也是 350ms
+     ✓ 用键盘换：打开时焦点在选中的一项上，方向键立刻换，按 Esc 收起后焦点回到按钮 306ms
+     ✓ 选过以后刷新、换页、换语言、到目录页都是它 646ms
+     ✓ 正文还没传来时就已经换好，不会先画一遍默认的外观 375ms
+     ✓ 别的标签页跟着换，清掉存的数据以后回到默认 400ms
+     ✓ 后退、前进回来的页面是后来选的那种，浏览器原样恢复的也是 634ms
+     ✓ 不许存数据时是默认的外观，换了只管这一页 381ms
+     ✓ 没有脚本时是默认的外观，页首没有按钮和页面列表，两个链接走得到全部页面和语言 365ms
+     ✓ 共用文件取不到时和没有脚本一样，别的脚本照常运行，页面不抛错 313ms
+     ✓ 共用文件晚到时，第一次画面里就有页首 1425ms
+     ✓ wiki-client.js 取不到时语言那一栏里仍是全部语言的链接 31372ms
+     ✓ 分类页的语言列表用键盘按 Tab 走到第一项 468ms
+     ✓ 换了以后正在看的那一段留在原处 421ms
+     ✓ 宽屏时也留在原处：夜读的目录停在旁边，不能拿它当参照 1466ms
+     ✓ 别的标签页里换了外观，这一页也留在原处 417ms
+     ✓ 宽屏时页面列表停在旁边，不用打开 354ms
+     ✓ 总表格子里的标签各占一行，390 像素宽时整张表不用横向滚动 403ms
+     ✓ 条目的数值：名称里链接前面的空格还在，值太长时排到名称下面，不把名称挤成几行 994ms
+     ✓ 夜读的宽屏上目录总是展开，用 Tab 走不到收起它的那一行 473ms
+     ✓ 点编号或截图上的一个部分，说明和图上的部分一起亮起来；点别处取消，页面不滚动 1093ms
+     ✓ 不认识 ::details-content 的浏览器里，夜读宽屏的目录点得开 553ms
+     ✓ 不认识 popover 的浏览器里，摊开的几栏不盖住正文，页首不停在顶上 647ms
+     ✓ 读者把字号调大一倍：标题跟着变大，仍是整数倍，窄屏不用横向滚动 548ms
+     ✓ 320 像素宽时三种都不用横向滚动，从右往左的页面也是 709ms
+stderr | src/platform/SaveOpener.test.ts > 读存档的途中离开：放锁，不再写，一直不给结果
+存档的备份没能并进数据库 Error: 页面已经离开过，不再写存档。
+    at IndexedDbBackend.refuseAfterLeave (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:584:13)
+    at IndexedDbBackend.transaction (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:560:12)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:644:9)
+    at process.processTimers (node:internal/timers:618:7)
+    at async IndexedDbBackend.bounded (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:356:5)
+    at async IndexedDbBackend.merge (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:309:5)
+    at async IndexedDbBackend.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:189:17)
+    at async SaveStorage.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:128:20)
+    at async SaveOpener.start (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:96:7)
+
+stderr | src/platform/SaveOpener.test.ts > 并进内存的旧备份写进数据库以后删掉：库丢了，删掉的一局不会回来
+存档的备份没能并进数据库 Error: 存档的事务失败：满了
+    at toError (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:64:10)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:90:14
+    at FakeTransaction.emit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:17:7)
+    at Timeout._onTimeout (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:121:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  [cause]: DOMException [QuotaExceededError]: 满了
+      at new DOMException (node:internal/per_context/domexception:79:18)
+      at quota (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:600:21)
+      at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:927:29
+      at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+}
+
+stderr | src/platform/SaveOpener.test.ts > 离开时还在写的那一次后来成功了：不删离开时写在旧键上的新备份
+存档的备份没能并进数据库 Error: 存档的事务失败：满了
+    at toError (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:64:10)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:90:14
+    at FakeTransaction.emit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:17:7)
+    at Timeout._onTimeout (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:121:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  [cause]: DOMException [QuotaExceededError]: 满了
+      at new DOMException (node:internal/per_context/domexception:79:18)
+      at quota (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:600:21)
+      at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:943:29
+      at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+}
+
+stderr | src/platform/SaveOpener.test.ts > 合并失败时，数据库里已经有更新内容的旧备份当场删掉
+存档的备份没能并进数据库 Error: 存档的事务失败：满了
+    at toError (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:64:10)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:90:14
+    at FakeTransaction.emit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:17:7)
+    at Timeout._onTimeout (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:121:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  [cause]: DOMException [QuotaExceededError]: 满了
+      at new DOMException (node:internal/per_context/domexception:79:18)
+      at quota (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:600:21)
+      at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:977:29
+      at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+}
+
+stderr | src/platform/SaveOpener.test.ts > 空库上有两份全部文件的备份、又写不进：没并进内存的那份不删
+存档的备份没能并进数据库 Error: 存档的事务失败：满了
+    at toError (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:64:10)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:90:14
+    at FakeTransaction.emit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:17:7)
+    at Timeout._onTimeout (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:121:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  [cause]: DOMException [QuotaExceededError]: 满了
+      at new DOMException (node:internal/per_context/domexception:79:18)
+      at quota (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:600:21)
+      at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:1002:29
+      at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+}
+
+stderr | src/platform/SaveOpener.test.ts > 旧备份没删掉、库又丢了，后来只有一部分文件的备份：那个页面写成过别的内容，不叠上去
+Error: 删不掉
+    at FakeStorage.removeItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:457:13)
+    at Leftovers.remove (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:194:19)
+    at IndexedDbBackend.merge (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:335:22)
+    at async IndexedDbBackend.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:189:17)
+    at async SaveStorage.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:128:20)
+    at async SaveOpener.start (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:96:7)
+
+stderr | src/platform/SaveOpener.test.ts > 旧备份没删掉、库又丢了，后来只有一部分文件的备份：那个页面还没写成过，叠上去
+Error: 删不掉
+    at FakeStorage.removeItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:457:13)
+    at Leftovers.remove (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:194:19)
+    at IndexedDbBackend.merge (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:335:22)
+    at async IndexedDbBackend.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:189:17)
+    at async SaveStorage.loadAll (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:128:20)
+    at async SaveOpener.start (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.ts:96:7)
+
+stderr | src/platform/SaveOpener.test.ts > 写进数据库以后旧备份删不掉：离开时的新备份写在它的键上
+存档的备份没能并进数据库 Error: 存档的事务失败：满了
+    at toError (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:64:10)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:90:14
+    at FakeTransaction.emit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:17:7)
+    at Timeout._onTimeout (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/testing/saves.ts:121:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  [cause]: DOMException [QuotaExceededError]: 满了
+      at new DOMException (node:internal/per_context/domexception:79:18)
+      at quota (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:600:21)
+      at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:1040:29
+      at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+}
+
+stderr | src/platform/SaveOpener.test.ts > 写进数据库以后旧备份删不掉：离开时的新备份写在它的键上
+Error: 删不掉
+    at FakeStorage.removeItem (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:457:13)
+    at Leftovers.remove (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/leftovers.ts:194:19)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:412:69
+    at Array.filter (<anonymous>)
+    at IndexedDbBackend.commit (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/IndexedDbBackend.ts:412:37)
+    at async SaveStorage.run (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:270:9)
+    at async SaveStorage.flush (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveStorage.ts:213:7)
+    at async C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/SaveOpener.test.ts:1045:3
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20
+
+ ✓ |node| src/platform/SaveOpener.test.ts (63 tests) 32420ms
+   ✓ 离开时的写入丢了：下次打开先把备份并进数据库再读，然后删掉备份 682ms
+   ✓ 备份写在 localStorage 里，键带游戏编号 520ms
+   ✓ 离开时的事务先发出，再放锁 478ms
+   ✓ 离开时没有没写成的内容：不留备份，不开事务 507ms
+   ✓ 离开时的写入成功了：备份的编号已经记过，下次只删不并 617ms
+   ✓ 并进数据库以后备份没删掉，别的页面又存过：旧内容不盖掉新的 1000ms
+   ✓ 备份比数据库里的旧（别的标签页后来存过）：删掉，不并 755ms
+   ✓ 空间不够、备份并不进数据库：照常进游戏，读到备份里的内容，提示写失败；有空间以后写进去 1283ms
+   ✓ 一直写不进时接着玩再离开：新备份换掉旧备份，内容包含旧的 2215ms
+   ✓ 写不进时新备份放不进 localStorage：旧备份原样留着 1581ms
+   ✓ 数据库被删，重建后第一次写失败就离开：备份里的全部文件并进空库 366ms
+   ✓ 数据库被删、还没重新打开就离开（有没有事件：true）：备份是全部文件 740ms
+   ✓ 数据库被删、还没重新打开就离开（有没有事件：false）：备份是全部文件 741ms
+   ✓ 别处删了数据库，没有没写成的内容时离开：也留全部文件的备份 306ms
+   ✓ 只有改过的文件的备份遇到空库：不并，也不删 605ms
+   ✓ 第一次玩、一次都没写成就离开：备份是全部文件，并进空库 572ms
+   ✓ 删档以后离开，这一局不会回来 615ms
+   ✓ 删档时上一次写入还没结束以后离开，这一局不会回来 1050ms
+   ✓ 留着备份的页面以后，别的页面删了存档：旧备份不把它写回来 824ms
+   ✓ localStorage 满了：离开时照样写数据库、放锁，不抛错 459ms
+   ✓ 浏览器禁止存储：离开时照样写数据库、放锁，不抛错 492ms
+   ✓ 备份被截断：删掉，用数据库里的内容 588ms
+   ✓ 离开以后回来的页面写什么都不进数据库，也不改备份 1138ms
+   ✓ 离开时一个事务在写、另一个排队：排队的不再自己接着写 494ms
+   ✓ 离开时正在重新打开数据库：打开以后也不写，靠备份 586ms
+   ✓ 读存档的途中离开：放锁，不再写，一直不给结果 973ms
+   ✓ 并进内存的旧备份写进数据库以后删掉：库丢了，删掉的一局不会回来 1705ms
+   ✓ 离开时还在写的那一次后来成功了：不删离开时写在旧键上的新备份 1658ms
+   ✓ 合并失败时，数据库里已经有更新内容的旧备份当场删掉 775ms
+   ✓ 空库上有两份全部文件的备份、又写不进：没并进内存的那份不删 1604ms
+   ✓ 旧备份没删掉、库又丢了，后来只有一部分文件的备份：那个页面写成过别的内容，不叠上去 1209ms
+   ✓ 旧备份没删掉、库又丢了，后来只有一部分文件的备份：那个页面还没写成过，叠上去 1082ms
+   ✓ 写进数据库以后旧备份删不掉：离开时的新备份写在它的键上 1680ms
+   ✓ 写到一半别处删了数据库，接着离开：留全部文件的备份 322ms
+ ✓ |node| scripts/lib/refs/check-refs.index.test.ts (10 tests) 57365ms
+   ✓ 索引与钉住提交的内容对不对得上（真实的 CodeGraph 索引） (10)
+     ✓ 索引是按钉住提交的内容建的：带符号项的引用照常核对，不报哈希问题 1807ms
+     ✓ 建好索引以后文件改了并提交，钉住的提交换成新的（工作区在钉住的提交上）：原因只写哪些文件对不上，做法是同步索引，符号项不再核对；照提示里的命令同步以后恢复 5329ms
+     ✓ codegraph init 对已经建好的索引是空操作：索引过期时光跑它恢复不了，所以过期时的做法是 sync 6511ms
+     ✓ 索引不是按钉住的提交建的、工作区又不在钉住的提交上：原因句末尾写工作区现在在哪个提交，做法先检出再同步索引；照做以后恢复 6429ms
+     ✓ 索引里查不到这个文件的内容哈希：报无法核对，做法是删掉旧索引重建（sync 补不上哈希），符号项不再核对；照做法重建以后恢复 6103ms
+     ✓ 没有 .codegraph 目录：索引不存在，做法是建索引（init）；照做法做以后恢复 5426ms
+     ✓ .codegraph 目录在、里面没有 codegraph.db：原因是我们自己的一句话，不转述 codegraph 的原话；做法是建索引，照做法做以后恢复 7755ms
+     ✓ codegraph.db 在、内容却是乱码：索引打不开，做法是删掉旧索引再重建；照做法做以后恢复 11693ms
+     ✓ 同一个文件被多条引用指到时，哈希问题只报一次 1563ms
+     ✓ 同一个索引里一个文件对不上、另一个文件对得上：只报对不上的那个，对得上的照常核对符号 1723ms
+ ✓ |node| scripts/wiki/spoiler.test.ts (19 tests) 54836ms
+   ✓ 含剧透的页面 (19)
+     ✓ 直接打开、点导航、点首页的格子、点搜索结果、别处带锚点的链接、别的网站过来 1657ms
+     ✓ 按回车显示内容，焦点移到锚点指的那一节，并滚到它 317ms
+     ✓ 带徽章锚点进徽章页，显示内容以后到那个徽章 534ms
+     ✓ 没有锚点时焦点移到内容上，页面停在开头 321ms
+     ✓ 选过以后直接显示，换语言也是；点“收起内容”以后又提示 689ms
+     ✓ 页面还没传完时：没选过的看不到已经传到的内容，选过的直接看到 360ms
+     ✓ 页面还没传完时点“显示内容”：传完以后到锚点那一节 313ms
+     ✓ 页面还没传完时点“显示内容”又滚动过：传完以后不再滚到锚点 429ms
+     ✓ 停在提示上时点本页的搜索结果：滚到提示，焦点在“显示内容”上 455ms
+     ✓ 没有上一页、地址换过锚点时，“回 Wiki 首页”照样去首页 2891ms
+     ✓ 去过别的页面又后退到第一条记录时，“返回”不是点了没反应 689ms
+     ✓ 点过“返回”以后目录链接照常 3500ms
+     ✓ 从别的网站过来的，“返回”回到那个网站，本页换过锚点也一样 366ms
+     ✓ “返回”回到上一页；没有上一页时去 wiki 首页 1137ms
+     ✓ 浏览器原样恢复页面时，别处已经选过的直接显示 352ms
+     ✓ 不许网站存数据时照样能看，只是不记 552ms
+     ✓ 没有脚本时先提示，勾上“显示内容”后看得到，键盘用空格 405ms
+     ✓ 打印：没选显示时只印提示，选了以后印内容 323ms
+ ✓ |node| scripts/wiki/atlas.test.ts (1 test) 70372ms
+   ✓ 首页和各分类页里的图块切到的就是原版图片里那一块 70370ms
+ ✓ |node| scripts/lib/pixel-font/pixel-font.test.ts (17 tests) 21380ms
+   ✓ 源字体装得下现在的全部词条 12140ms
+   ✓ 希伯来语：27 个字母都有，连接号是补的，隔离符不算缺字 598ms
+   ✓ 希伯来语字体里希伯来文取 Pixelated Elegance，数字、符号和拉丁字母取缝合像素字体 1052ms
+   ✓ 希伯来语字体声明基线上 8 个、基线下 2 个像素，和一行的高一样 952ms
+   ✓ 工作线程里切出的字体和直接切的字节相同 3219ms
+   ✓ 缺字时生成器抛错，报出缺哪些字 358ms
+   ✓ 几千个字也生成得出来 2896ms
+ ✓ |node| scripts/lib/pixel-font/arabic.test.ts (7 tests) 21898ms
+   ✓ 相连的两个字母在接缝两侧有同一行的笔画 3376ms
+   ✓ 任何字形的描边都不盖住别的字形的笔画，整段文字外面的黑边几乎是完整的 8430ms
+   ✓ 变音符号和别的笔画之间不粘在一起 2486ms
+   ✓ 笔画和描边都在画布上留的行列里 4465ms
+   ✓ 任何两个能连写的字母挨在一起，接笔处的两行都不被描边盖住 1076ms
+ ✓ |node| scripts/lib/porting/cli.test.ts (30 tests) 26677ms
+   ✓ 用法 (6)
+     ✓ 不带参数、子命令不认识、带多余的参数都打印用法并退出 2 1751ms
+     ✓ help、--help、-h、-- help 都把用法打到 stdout 并退出 0 2162ms
+     ✓ 用法里五条子命令各有一行，选项、退出码、示例都写着 567ms
+     ✓ 用法里写着 status 会互查已移植或已验证的条目有没有被调研文档指到；退出码 1 的那行写着互查不通过的几种情况 624ms
+     ✓ 只是看用法的时候不跑 git：在不是仓库的目录里也能看 2166ms
+     ✓ argv 开头的一个 -- 去掉以后照常分派：-- status 与 status 一样 1071ms
+   ✓ generate (7)
+     ✓ upstream.lock.json 的 commit 不是 40 位小写十六进制时退出 1，报错里带着条目的键，不写清单 2049ms
+     ✓ upstream.lock.json 里没有 original/ 开头的仓库时退出 1，不写清单 1360ms
+   ✓ status (17)
+     ✓ --all 不把缺清单的变体报成已完成，也不把参考仓库当移植目标 1209ms
+     ✓ --all --scope 部分变体为空时只统计命中的变体，全部为空才报错 2329ms
+     ✓ 没有清单时退出 1，并说先跑 generate 827ms
+     ✓ 清单里的提交和 upstream.lock.json 不一样时退出 1，说清单过期了 895ms
+     ✓ 清单的形状不对时退出 1，并列出位置 1102ms
+     ✓ exclude.json 缺了、条目没命中清单、缺 reason 都退出 1 1942ms
+     ✓ exclude.json 里有不认识的字段时退出 1，报错里指出是第几条的哪个字段 784ms
+     ✓ 排除的条目不算进分母；排除的条目又有声明时退出 1 321ms
+     ✓ 字段也是条目：exclude.json 的 name 能排除它，「对应」写 #STR 接到它上面 1429ms
+     ✓ 接不上的引用逐条列出位置，退出 1 802ms
+     ✓ 条目只有测试的「覆盖：」声明、没有任何源文件的「对应」声明时报出来，退出 1 912ms
+     ✓ 声明写在文件头之外的不采信，列出来但不影响退出码 921ms
+ ✓ |node| scripts/lib/refs/check-refs.test.ts (18 tests) 22644ms
+   ✓ check-refs.ts 的命令行入口 (2)
+     ✓ 认不出的子命令打印用法，退出码 2 647ms
+     ✓ 不带参数是全量核对，不是用法错误：读不到 upstream.lock.json 时退出码 2 并说明原因 870ms
+   ✓ Java 引用要不要索引 (3)
+     ✓ 只写行号段的 Java 引用不需要索引：没有 .codegraph 也不报错，行号照常核对 1377ms
+     ✓ 片段里有符号项时仍然要索引：pd.ignore/ 之外的 .java 没有索引，照样报错 788ms
+     ✓ pd.ignore/ 下的 Java 钉在真实 git 仓库的提交上：只写行号段不报错，带符号项时报没有索引 3941ms
+   ✓ 文档整篇检查 (8)
+     ✓ docs/ 下的文档缺一级标题时报错 939ms
+     ✓ docs/ 下的文档有多个一级标题时，报在每一条多出来的标题所在行 1014ms
+     ✓ 围栏代码和 HTML 注释里的 # 不算标题 2203ms
+     ✓ docs/ 下多出一份没列入索引的文档时报错 744ms
+     ✓ 索引表的行指向 docs/ 之外的文件时报错 947ms
+     ✓ 索引表列了不存在的 docs/ 文档时只报目标不存在，不重复报索引问题 997ms
+     ✓ 合法仓库通过：索引表完整且 docs/ 下每份文档恰好一个一级标题（./、URL 编码、锚点都认） 1051ms
+     ✓ 仓库根目录的文档没有一级标题时不报错 975ms
+   ✓ check：只核对给定的几个文件 (5)
+     ✓ 只报给定文件里的问题，每一行都和全量核对里的相同；没给的文件和索引表不报 1478ms
+     ✓ 给定的文件没有问题时退出码 0，别的文件有错也不影响；同一个文件写两次只核对一次 767ms
+     ✓ 给的是 docs/README.md 时，索引表按仓库里的全部文档核对 772ms
+     ✓ 文件不存在或不在检查范围里：每个都说明，什么都不核对，退出码 1 869ms
+     ✓ 不给文件、给了 --strict 或不支持的选项：用法不对，退出码 2 2262ms
+ ✓ |node| src/wiki/layout/category.test.ts (126 tests) 111768ms
+ ✓ |node| scripts/lib/pixel-font/own-name.test.ts (26 tests) 13595ms
+   ✓ zh-Hans 的每个像素字号都有自己名字、百分比和星号的字 794ms
+   ✓ zh-Hant 的每个像素字号都有自己名字、百分比和星号的字 597ms
+   ✓ ja 的每个像素字号都有自己名字、百分比和星号的字 703ms
+   ✓ ko 的每个像素字号都有自己名字、百分比和星号的字 781ms
+   ✓ ru 的每个像素字号都有自己名字、百分比和星号的字 646ms
+   ✓ de 的每个像素字号都有自己名字、百分比和星号的字 651ms
+   ✓ fr 的每个像素字号都有自己名字、百分比和星号的字 536ms
+   ✓ es 的每个像素字号都有自己名字、百分比和星号的字 517ms
+   ✓ pt-BR 的每个像素字号都有自己名字、百分比和星号的字 500ms
+   ✓ it 的每个像素字号都有自己名字、百分比和星号的字 422ms
+   ✓ nl 的每个像素字号都有自己名字、百分比和星号的字 376ms
+   ✓ pl 的每个像素字号都有自己名字、百分比和星号的字 393ms
+   ✓ uk 的每个像素字号都有自己名字、百分比和星号的字 403ms
+   ✓ tr 的每个像素字号都有自己名字、百分比和星号的字 350ms
+   ✓ el 的每个像素字号都有自己名字、百分比和星号的字 487ms
+   ✓ hu 的每个像素字号都有自己名字、百分比和星号的字 763ms
+   ✓ id 的每个像素字号都有自己名字、百分比和星号的字 586ms
+   ✓ ms 的每个像素字号都有自己名字、百分比和星号的字 627ms
+   ✓ vi 的每个像素字号都有自己名字、百分比和星号的字 517ms
+   ✓ cs 的每个像素字号都有自己名字、百分比和星号的字 476ms
+   ✓ sv 的每个像素字号都有自己名字、百分比和星号的字 561ms
+   ✓ be 的每个像素字号都有自己名字、百分比和星号的字 539ms
+   ✓ eo 的每个像素字号都有自己名字、百分比和星号的字 427ms
+   ✓ ar 的每个像素字号都有自己名字、百分比和星号的字 459ms
+   ✓ he 的每个像素字号都有自己名字、百分比和星号的字 479ms
+ ✓ |node| scripts/lib/pixel-font/hub.test.ts (29 tests) 13680ms
+   ✓ 首页的词条单独打包 (2)
+     ✓ 不进游戏的语言 JSON 和游戏的像素字体 12930ms
+ ✓ |node| scripts/lib/generated-assets/atlas.test.ts (7 tests | 2 skipped) 8357ms
+   ✓ 生成的大图 (5)
+     ✓ 大图里的像素和原图逐字节相同，连透明像素下的颜色 681ms
+ ✓ |node| src/wiki/effects/category.test.ts (40 tests) 17159ms
+   ✓ effects (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 912ms
+     ✓ 负责的条目都有自己的一节 988ms
+   ✓ 来源 (13)
+     ✓ 每一处给角色挂状态的代码，负责的分类都交出了来源 430ms
+     ✓ 交够时不报 828ms
+     ✓ 少交一条 actors.blobs.SacrificialFire.Marked（null levels）查得出 708ms
+     ✓ 少交一条 actors.buffs.Barkskin（null levels）查得出 738ms
+     ✓ 少交一条 actors.buffs.Barkskin（null misc-items）查得出 861ms
+     ✓ 少交一条 actors.buffs.Cripple（null levels）查得出 958ms
+     ✓ 少交一条 actors.buffs.Roots（null levels）查得出 894ms
+     ✓ 少交一条 actors.buffs.Blindness（items.scrolls.ScrollOfPsionicBlast undefined）查得出 887ms
+     ✓ 少交一条 actors.buffs.Cripple（actors.mobs.Acidic undefined）查得出 1052ms
+     ✓ 只有状态分类自己的来源时，别的分类缺的都报出来 580ms
+     ✓ 别的分类交来的来源按强化等级、强度和概率列出来 1157ms
+     ✓ 重复挂上的算法和元素戒指 482ms
+   ✓ 气体和火的来源 (3)
+     ✓ 放出 ParalyticGas 的每一处都有一行 435ms
+     ✓ 放出 ConfusionGas 的每一处都有一行 436ms
+   ✓ 条目开头的数值表 (2)
+     ✓ 燃烧、狂暴和发光 4393ms
+ ✓ |node| src/wiki/core/anchors.test.ts (8 tests) 17520ms
+ ✓ |node| scripts/lib/i18n/glossary.test.ts (13 tests) 16603ms
+   ✓ 仓库里的表 (3)
+     ✓ 写成词条的出处都有这一条，译文里用着这个词 16590ms
+ ✓ |node| src/wiki/levels/category.test.ts (15 tests) 9291ms
+   ✓ levels (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 2288ms
+     ✓ 负责的条目都有自己的一节 532ms
+   ✓ 配额累计数 (1)
+     ✓ 楼层页和药水卷轴页一致，整局升级卷轴 11 到 13 张 2586ms
+   ✓ 新怪物与夜晚 (1)
+     ✓ 补怪间隔、夜里的钟点和不补怪的层 1764ms
+   ✓ 楼层开头的数值表 (1)
+     ✓ 第 22 层的怪物数和视野 2039ms
+ ✓ |node| src/wiki/bosses-characters/category.test.ts (18 tests) 10103ms
+   ✓ bosses-characters (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 5483ms
+     ✓ 负责的条目都有自己的一节 369ms
+   ✓ 幽灵的奖励和力量药剂数 (1)
+     ✓ 出过力量药剂以后布甲更少 701ms
+   ✓ 任务种类和几样固定的数 (6)
+     ✓ 幽灵奖励带附魔和刻印的概率 3480ms
+ ✓ |node| scripts/lib/refs/lock.test.ts (15 tests) 7982ms
+   ✓ 钉住提交的文件树和文件内容（临时目录里现建的 git 仓库） (7)
+     ✓ 文件清单来自提交里的树，不来自工作区：提交以后在工作区里删掉的照样列，没提交的不列 566ms
+     ✓ 一次读出几个文件：提交里没有的、内容不是 UTF-8 的都是 null，不按替换字符解析成别的内容 438ms
+     ✓ 内容里的中文按字节算长度，读出来不被截断 881ms
+     ✓ 仓库里没有这个提交：文件树是 null，文件内容都读不到 612ms
+     ✓ 一次查多个路径，和逐个查的结果相同：文件、目录、不存在的路径、坏字节、BOM、空文件 2030ms
+     ✓ 路径里有换行、回车、空字符的不一起查，也不影响别的路径；git 跑不成时一项都不给 635ms
+     ✓ 工作区现在在哪个提交上：就是 HEAD 指向的那个提交 521ms
+   ✓ git 调用的参数 (1)
+     ✓ 读钉住提交、看仓库状态的调用都带 --no-optional-locks，位置在 -C 前面：只读的调用不去写仓库的 index.lock 1846ms
+ ✓ |node| src/ui/app-fonts-wiring.test.ts (3 tests) 3594ms
+   ✓ 语言定下来就载字体，按定下来的语言载，不等图片 3585ms
+ ✓ |node| src/wiki/tactics/category.test.ts (18 tests) 16672ms
+   ✓ tactics (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 2951ms
+     ✓ 负责的条目都有自己的一节 13604ms
+ ✓ |node| src/wiki/wands-rings/category.test.ts (24 tests) 5139ms
+   ✓ wands-rings (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 1300ms
+   ✓ 法杖的数和真的施放很多次相符 (4)
+     ✓ 解离：三个目标排成一线，射程是等级加三格 753ms
+     ✓ 雪崩：中心的伤害和麻痹概率 917ms
+   ✓ 条目开头的数值表 (1)
+     ✓ 火球法杖的随机占比 1305ms
+ ✓ |node| scripts/lib/logic-imports/logic-imports.test.ts (67 tests) 3106ms
+ ✓ |node| src/wiki/mechanics/combat/category.test.ts (39 tests) 2901ms
+   ✓ 一次攻击的伤害 (6)
+     ✓ 护甲 0，狂怒 false，多出力量 0 626ms
+     ✓ 护甲 4，狂怒 false，多出力量 3 509ms
+     ✓ 护甲 6，狂怒 true，多出力量 2 527ms
+     ✓ 护甲 20，狂怒 false，多出力量 0 508ms
+ ✓ |node| src/wiki/enchantments/category.test.ts (73 tests) 4028ms
+   ✓ enchantments (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 2693ms
+ ✓ |node| scripts/lib/porting/query.test.ts (46 tests) 2235ms
+   ✓ 入口 scripts/porting.ts (4)
+     ✓ 用法里列着三条查询子命令，没有 schema 371ms
+     ✓ show --json：stdout 只有那个文件对象的 JSON 486ms
+     ✓ pnpm 传下来的 -- 被忽略；用在不支持它的命令上的选项退出 2 806ms
+     ✓ schema 子命令已经去掉：在不是 git 仓库的目录里也是打印用法、退出 2 301ms
+ ✓ |node| src/wiki/misc-items/category.test.ts (17 tests) 2550ms
+   ✓ misc-items (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 1919ms
+     ✓ 负责的条目都有自己的一节 495ms
+ ✓ |node| src/wiki/mechanics/hunger/category.test.ts (29 tests) 2042ms
+   ✓ mechanics/hunger (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 374ms
+   ✓ 食物 (3)
+     ✓ 怪肉的坏结果按固定种子吃很多次 1521ms
+ ✓ |node| src/logic/whole-run-language.test.ts (4 tests) 2161ms
+   ✓ WARRIOR 用中文走完各层，种子 1 672ms
+   ✓ MAGE 用中文走完各层，种子 2 531ms
+   ✓ ROGUE 用中文走完各层，种子 3 485ms
+   ✓ HUNTRESS 用中文走完各层，种子 4 472ms
+ ✓ |node| scripts/lan-access.plugin.test.ts (22 tests | 14 skipped) 2250ms
+   ✓ 开发服务器不给读的文件 (3)
+     ✓ 项目的 vite.config.ts 配上了 1667ms
+     ✓ 各种写法的网址都读不到，项目里别的文件照常读 2244ms
+ ✓ |node| src/wiki/example/category.test.ts (13 tests) 1780ms
+   ✓ example (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 1642ms
+ ✓ |node| src/logic/original-baseline.test.ts (15 tests) 1666ms
+   ✓ 四个职业开局后逐层生成全部 26 层 365ms
+   ✓ 四个职业按固定的办法从第 1 层玩起，最后死掉 583ms
+ ✓ |node| scripts/lib/refs/query-cli.coverage.test.ts (42 tests) 1465ms
+ ✓ |node| src/logic/levels/painters/room-painters.test.ts (144 tests) 1562ms
+ ✓ |node| src/logic/whole-run.test.ts (4 tests) 1167ms
+   ✓ WARRIOR 跑一局，种子 1 370ms
+   ✓ MAGE 跑一局，种子 2 310ms
+ ✓ |node| src/logic/levels/generation.test.ts (231 tests) 1368ms
+ ✓ |node| src/wiki/monsters/category.test.ts (25 tests) 2295ms
+   ✓ monsters (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 1126ms
+     ✓ 负责的条目都有自己的一节 751ms
+ ✓ |node| src/platform/SaveStorage.test.ts (36 tests) 841ms
+ ✓ |node| scripts/lib/site-address.test.ts (2 tests) 1754ms
+   ✓ 进版本库的文件里，除了 project-url.ts 和文档，没有写网站的域名 1749ms
+ ✓ |node| scripts/lib/bitmap-font/png.test.ts (5 tests) 2409ms
+   ✓ 原版的图片全部能解码 601ms
+   ✓ 原版的图片解出的像素和 sharp 解的逐字节相同 1801ms
+ ✓ |node| src/wiki/badges/category.test.ts (15 tests) 4159ms
+   ✓ badges (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 362ms
+     ✓ 负责的条目都有自己的一节 1852ms
+   ✓ 挑战 (4)
+     ✓ 列出的无法得到的徽章和换成金币的物品一致 575ms
+   ✓ 徽章页 (1)
+     ✓ 每个有图的徽章出现一次，有自己的锚点 1269ms
+ ✓ |node| src/wiki/equipment/category.test.ts (29 tests) 2075ms
+   ✓ equipment (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 1155ms
+     ✓ 负责的条目都有自己的一节 787ms
+ ✓ |node| src/logic/log-language.test.ts (14 tests) 1572ms
+   ✓ en 里写下的每一条日志，换语言以后和直接写一样 358ms
+   ✓ ar 里写下的每一条日志，换语言以后和直接写一样 308ms
+ ✓ |node| scripts/lib/bitmap-font/woff2.test.ts (18 tests) 1149ms
+ ✓ |node| scripts/lib/pixel-font/names.test.ts (6 tests) 933ms
+   ✓ 10 像素的字体有每个语言名字的每个字 369ms
+   ✓ 12 像素的字体有每个语言名字的每个字 370ms
+ ✓ |node| scripts/lib/refs/coverage.test.ts (47 tests) 742ms
+ ✓ |node| src/logic/LevelChange.test.ts (58 tests) 794ms
+ ✓ |node| scripts/wiki/load.test.ts (1 test) 1220ms
+   ✓ 显示不出来的对象抛错，文字、数和组件照常 1218ms
+ ✓ |node| src/wiki/potions-scrolls/category.test.ts (23 tests) 1184ms
+   ✓ potions-scrolls (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 714ms
+     ✓ 负责的条目都有自己的一节 310ms
+ ✓ |node| scripts/lib/porting/crosscheck-input.test.ts (29 tests) 873ms
+ ✓ |node| src/wiki/mechanics/identification/category.test.ts (20 tests) 709ms
+ ✓ |node| src/render/scenes/visible-cells.test.ts (29 tests) 375ms
+ ✓ |node| src/wiki/core/boundaries.test.ts (3 tests) 760ms
+   ✓ 哪些部分能互相 import (3)
+     ✓ src/wiki/ 以外的代码不 import 它 606ms
+ ✓ |node| scripts/lib/generated-assets/icons.test.ts (4 tests) 485ms
+ ✓ |node| src/wiki/mechanics/levelling/category.test.ts (18 tests) 505ms
+ ✓ |node| scripts/lib/generated-assets/original.test.ts (3 tests) 532ms
+   ✓ 界面字体由字体图生成 354ms
+ ✓ |node| src/render/renderer-contract.test.ts (23 tests) 485ms
+   ✓ RecordingRenderer 加参考画法：一帧画五千个四边形，一个不少、次序不乱 428ms
+ ✓ |node| src/wiki/interface/category.test.ts (9 tests) 437ms
+ ✓ |node| scripts/pages.plugin.test.ts (10 tests) 498ms
+ ✓ |node| src/render/scenes/GameScene.test.ts (27 tests) 326ms
+ ✓ |node| src/platform/Music.test.ts (9 tests) 279ms
+ ✓ |node| scripts/lib/test-projects.test.ts (4 tests) 384ms
+   ✓ 测试分成哪几个项目 (4)
+     ✓ 有浏览器时加上界面测试的几个项目 378ms
+ ✓ |node| src/shared/webp.test.ts (5 tests | 1 skipped) 378ms
+   ✓ 编出的图解回原来的像素 308ms
+ ✓ |node| scripts/entry-failure.plugin.test.ts (41 tests) 260ms
+ ✓ |node| src/platform/offline.test.ts (8 tests) 242ms
+ ✓ |node| scripts/generated-assets.plugin.test.ts (7 tests) 447ms
+ ✓ |node| scripts/wiki/look-art.test.ts (20 tests) 291ms
+ ✓ |node| scripts/lib/refs/repo-members.test.ts (31 tests) 271ms
+ ✓ |node| scripts/lib/i18n/glossary-column.test.ts (8 tests) 275ms
+ ✓ |node| src/wiki/heroes/category.test.ts (25 tests) 378ms
+ ✓ |node| src/logic/levels/boss-levels.test.ts (63 tests) 232ms
+ ✓ |node| scripts/lib/refs/query.test.ts (28 tests) 217ms
+ ✓ |node| src/wiki/tactics/rules.test.ts (5 tests) 204ms
+ ✓ |node| scripts/unwatched-paths.test.ts (2 tests) 220ms
+ ✓ |node| scripts/lib/generated-assets/audio.test.ts (5 tests) 178ms
+ ✓ |node| src/logic/actors/mobs/mobs-list.test.ts (123 tests) 223ms
+ ✓ |node| src/wiki/core/scan.test.ts (7 tests) 221ms
+ ✓ |node| src/platform/web-audio.test.ts (11 tests) 115ms
+ ✓ |node| scripts/lib/mdg/refs.test.ts (19 tests) 224ms
+ ✓ |node| src/logic/actors/mobs/mob-traits.test.ts (94 tests) 188ms
+ ✓ |node| src/logic/actors/mobs/mob-attacks.test.ts (96 tests) 154ms
+ ✓ |node| src/ui/site/site-pages.test.ts (41 tests) 371ms
+ ✓ |node| src/wiki/badges/rules.test.ts (6 tests) 138ms
+ ✓ |node| src/logic/result-cause.test.ts (41 tests) 297ms
+ ✓ |node| src/wiki/core/render.test.tsx (42 tests) 178ms
+ ✓ |node| src/ui/webmcp/receipts.test.ts (21 tests) 97ms
+ ✓ |node| src/logic/actors/mobs/bosses.test.ts (71 tests) 136ms
+ ✓ |node| src/logic/actors/hero/Hero.test.ts (56 tests) 123ms
+ ✓ |node| src/logic/levels/level-details.test.ts (48 tests) 121ms
+ ✓ |node| scripts/lib/porting/headers.test.ts (26 tests) 153ms
+ ✓ |node| src/logic/DungeonSaves.test.ts (14 tests) 126ms
+ ✓ |node| scripts/lib/generated-assets/cache.test.ts (7 tests) 70ms
+ ✓ |node| scripts/offline.plugin.test.ts (8 tests) 91ms
+ ✓ |node| src/logic/items/armor/glyphs/glyph-chances.test.ts (39 tests) 87ms
+ ✓ |node| scripts/lib/refs/scan.test.ts (17 tests) 113ms
+ ✓ |node| src/ui/trial.test.ts (15 tests) 13ms
+ ✓ |node| scripts/lib/project-version.test.ts (7 tests) 140ms
+ ✓ |node| src/ui/hud/danger-name.test.ts (3 tests) 278ms
+ ✓ |node| src/ui/main.test.ts (1 test) 179ms
+stderr | src/ui/webmcp/actions.test.ts > 同一种子下，读取再等待与真人短按一次的事件次序、生命、位置、用时、随机序列和下次输入时机一致
+[SERVER_WRITE] Writing a signal on the server is deprecated and will become an error. Server render is pure: state changes flow from async sources (promises, async iterables), never setters — this write landed as inert data (nothing re-renders). If you are bridging a subscription, make it the async source itself instead of pushing writes from its callback.
+[SERVER_WRITE] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/server-write
+[SERVER_WRITE] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#server_write — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#server_write
+
+ ✓ |node| src/ui/webmcp/actions.test.ts (21 tests) 90ms
+ ✓ |node| src/wiki/core/walk.test.ts (23 tests) 106ms
+ ✓ |node| src/wiki/core/measure.test.ts (39 tests) 120ms
+stderr | src/ui/hud/hud-state.test.ts > 攻击目标 > 没有相邻敌人以后忘掉旧目标，再出现时随机挑
+[SERVER_WRITE] Writing a signal on the server is deprecated and will become an error. Server render is pure: state changes flow from async sources (promises, async iterables), never setters — this write landed as inert data (nothing re-renders). If you are bridging a subscription, make it the async source itself instead of pushing writes from its callback.
+[SERVER_WRITE] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/server-write
+[SERVER_WRITE] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#server_write — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#server_write
+
+ ✓ |node| src/logic/items/equipment-texts.test.ts (7 tests) 93ms
+ ✓ |node| src/ui/hud/hud-state.test.ts (6 tests) 74ms
+ ✓ |node| src/shared/languages.test.ts (4 tests) 92ms
+ ✓ |node| src/ui/wiki-href.test.ts (28 tests) 130ms
+ ✓ |node| src/logic/items/item-actions.test.ts (47 tests) 123ms
+ ✓ |node| scripts/lib/test-coverage/test-coverage.test.ts (4 tests) 132ms
+ ✓ |node| src/ui/language-session.test.ts (13 tests) 179ms
+ ✓ |node| src/logic/actors/hero/hero-hooks.test.ts (55 tests) 146ms
+ ✓ |node| src/logic/items/wands/wand-range.test.ts (42 tests) 149ms
+ ✓ |node| src/logic/actors/blobs/blobs-list.test.ts (45 tests) 100ms
+stderr | src/ui/hud/log-retell.test.ts > en 里写下的日志换到 en，和直接用它写的一样，不超过三行
+[SERVER_WRITE] Writing a signal on the server is deprecated and will become an error. Server render is pure: state changes flow from async sources (promises, async iterables), never setters — this write landed as inert data (nothing re-renders). If you are bridging a subscription, make it the async source itself instead of pushing writes from its callback.
+[SERVER_WRITE] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/server-write
+[SERVER_WRITE] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#server_write — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#server_write
+
+ ✓ |node| src/ui/hud/log-retell.test.ts (24 tests) 99ms
+ ✓ |node| src/logic/actors/mobs/npcs/Wandmaker.test.ts (22 tests) 104ms
+ ✓ |node| scripts/webmcp/client.test.ts (69 tests) 103ms
+ ✓ |node| src/platform/refresh.test.ts (9 tests) 79ms
+ ✓ |node| src/platform/service-worker.test.ts (19 tests) 131ms
+ ✓ |node| src/logic/items/wands/wand-damage.test.ts (26 tests) 107ms
+stderr | src/platform/atlas-images.test.ts > 坐标表结构不对时抛错，重试能成功
+Error: 图片坐标表的结构不对：image。
+    at wrong (C:/Users/mao-sta/Documents/git/pda-webmcp/src/shared/atlas.ts:38:11)
+    at parseAtlasManifest (C:/Users/mao-sta/Documents/git/pda-webmcp/src/shared/atlas.ts:45:12)
+    at AtlasImages.fetchManifest (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/atlas-images.ts:139:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async AtlasImages.fetchAtlas (C:/Users/mao-sta/Documents/git/pda-webmcp/src/platform/atlas-images.ts:147:22)
+
+ ✓ |node| src/ui/audio-order.test.ts (6 tests) 140ms
+ ✓ |node| src/platform/atlas-images.test.ts (13 tests) 110ms
+ ✓ |node| scripts/lib/mdg/commands.test.ts (19 tests) 84ms
+ ✓ |node| src/logic/items/rings/Ring.test.ts (42 tests) 105ms
+ ✓ |node| src/logic/actors/mobs/Mob.test.ts (39 tests) 113ms
+ ✓ |node| src/logic/GameQueries.test.ts (22 tests) 85ms
+ ✓ |node| src/logic/items/wands/Wand.test.ts (44 tests) 119ms
+ ✓ |node| src/ui/text-style.test.ts (19 tests) 96ms
+ ✓ |node| src/logic/actors/mobs/npcs/quest-npcs.test.ts (17 tests) 76ms
+ ✓ |node| src/logic/items/tools.test.ts (15 tests) 57ms
+ ✓ |node| src/logic/items/weapon/melee/melee.test.ts (43 tests) 72ms
+ ✓ |node| src/logic/actors/buffs/Disguise.test.ts (10 tests) 66ms
+ ✓ |node| src/logic/items/wands/wand-effects.test.ts (29 tests) 72ms
+stderr | src/logic/records.test.ts > 排行榜 > 整个文件读不出来时另存一份，再从空的开始
+排行榜文件读不出来，另存一份以后重新开始 Error: 内容坏了
+    at MemoryFiles.<anonymous> (C:/Users/mao-sta/Documents/git/pda-webmcp/src/logic/records.test.ts:262:15)
+    at MemoryFiles.read (file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/spy.BO0hTE3G.js:377:25)
+    at readFile (C:/Users/mao-sta/Documents/git/pda-webmcp/src/logic/Rankings.ts:102:18)
+    at Rankings.load (C:/Users/mao-sta/Documents/git/pda-webmcp/src/logic/Rankings.ts:190:20)
+    at C:/Users/mao-sta/Documents/git/pda-webmcp/src/logic/records.test.ts:267:14
+    at file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35
+    at file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26
+    at file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///C:/Users/mao-sta/Documents/git/pda-webmcp/node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)
+
+ ✓ |node| src/logic/records.test.ts (32 tests) 72ms
+ ✓ |node| scripts/lib/refs/ts-comments.test.ts (2 tests) 74ms
+ ✓ |node| src/logic/items/misc-items.test.ts (25 tests) 70ms
+ ✓ |node| src/logic/actors/mobs/npcs/Blacksmith.test.ts (17 tests) 58ms
+ ✓ |node| src/logic/items/wands/wand-merge.test.ts (23 tests) 71ms
+ ✓ |node| src/logic/actors/mobs/npcs/MirrorImage.test.ts (14 tests) 49ms
+ ✓ |node| scripts/lib/porting/load.test.ts (13 tests) 37ms
+ ✓ |node| src/logic/actors/mobs/mob-moves.test.ts (21 tests) 71ms
+ ✓ |node| src/ui/save-format.test.ts (1 test) 49ms
+ ✓ |node| scripts/lib/porting/upstream.test.ts (11 tests) 31ms
+ ✓ |node| src/logic/actors/hero/HeroActions.test.ts (21 tests) 52ms
+ ✓ |node| src/logic/actors/hero/hero-formulas.test.ts (29 tests) 51ms
+ ✓ |node| src/logic/items/item-texts.test.ts (89 tests) 42ms
+ ✓ |node| src/logic/items/scrolls/scrolls-on-mobs.test.ts (21 tests) 44ms
+ ✓ |node| scripts/lib/i18n-match/match.test.ts (23 tests) 49ms
+ ✓ |node| src/logic/items/potions/shattered-potions.test.ts (25 tests) 50ms
+ ✓ |node| src/logic/actors/mobs/npcs/npc-leaks.test.ts (11 tests) 56ms
+ ✓ |node| src/ui/logical-css.test.ts (5 tests) 34ms
+ ✓ |node| src/logic/actors/buffs/buffs-list.test.ts (42 tests) 28ms
+ ✓ |node| src/logic/items/wands/flock-chain.test.ts (10 tests) 34ms
+ ✓ |node| scripts/lib/mdg/edges.test.ts (9 tests) 112ms
+ ✓ |node| src/logic/items/quest-and-bags.test.ts (14 tests) 42ms
+ ✓ |node| src/ui/game-session.test.ts (36 tests) 66ms
+ ✓ |node| src/logic/actors/hero/hero-turn.test.ts (17 tests) 44ms
+ ✓ |node| src/ui/notice-messages.test.ts (26 tests) 27ms
+ ✓ |node| src/logic/items/weapon/enchantments/enchantments.test.ts (50 tests) 44ms
+ ✓ |node| src/wiki/core/hit-chance.test.ts (8 tests) 45ms
+ ✓ |node| src/logic/actors/mobs/npcs/Shopkeeper.test.ts (10 tests) 43ms
+ ✓ |node| src/logic/levels/features/features.test.ts (19 tests) 40ms
+ ✓ |node| src/logic/items/armor/glyphs/glyphs.test.ts (51 tests) 40ms
+ ✓ |node| src/logic/actors/Char.test.ts (52 tests) 38ms
+ ✓ |node| src/logic/items/potions/drunk-potions.test.ts (17 tests) 50ms
+ ✓ |node| src/logic/actors/blobs/waters.test.ts (10 tests) 47ms
+ ✓ |node| src/logic/items/food-effects.test.ts (15 tests) 33ms
+ ✓ |node| src/logic/actors/actor-leaks.test.ts (3 tests) 51ms
+ ✓ |node| src/logic/items/armor/ClassArmor.test.ts (20 tests) 44ms
+ ✓ |node| src/logic/items/rings/ring-effects.test.ts (31 tests) 41ms
+ ✓ |node| src/wiki/interface/picture.test.ts (6 tests) 26ms
+ ✓ |node| src/logic/Badges.test.ts (57 tests) 33ms
+ ✓ |node| src/logic/actors/buffs/Burning.test.ts (23 tests) 41ms
+ ✓ |node| src/logic/items/weapon/missiles/missiles.test.ts (33 tests) 52ms
+ ✓ |node| src/logic/levels/Level.test.ts (17 tests) 30ms
+ ✓ |node| src/logic/actors/blobs/Blob.test.ts (14 tests) 31ms
+ ✓ |node| scripts/lib/refs/unused-case.test.ts (5 tests) 56ms
+ ✓ |node| src/shared/encode-png.test.ts (1 test) 36ms
+ ✓ |node| scripts/webmcp/loop.test.ts (125 tests) 34ms
+ ✓ |node| src/logic/items/scrolls/scrolls-on-items.test.ts (14 tests) 45ms
+ ✓ |node| scripts/lib/porting/types.test.ts (3 tests) 44ms
+ ✓ |node| scripts/lib/mdg/source.test.ts (15 tests) 15ms
+ ✓ |node| src/ui/windows/license-text.test.ts (3 tests) 40ms
+ ✓ |node| src/logic/actors/hero/hero-death.test.ts (8 tests) 33ms
+ ✓ |node| src/logic/items/scroll-potion-texts.test.ts (28 tests) 41ms
+ ✓ |node| src/logic/items/Item.test.ts (49 tests) 49ms
+ ✓ |node| src/ui/load-fonts.test.ts (6 tests) 25ms
+ ✓ |node| src/logic/items/item-leaks.test.ts (1 test) 30ms
+ ✓ |node| scripts/lib/porting/resolve.test.ts (35 tests) 35ms
+ ✓ |node| src/logic/actors/hero/hero-events.test.ts (19 tests) 60ms
+ ✓ |node| src/content/sheets.test.ts (7 tests) 40ms
+ ✓ |node| src/logic/actors/hero/init-hero.test.ts (9 tests) 28ms
+ ✓ |node| scripts/lib/porting/crosscheck.test.ts (49 tests) 31ms
+ ✓ |node| src/wiki/layout/style/style.test.ts (28 tests | 2 skipped) 22ms
+ ✓ |node| src/logic/plants/plants-list.test.ts (38 tests) 48ms
+ ✓ |node| src/logic/items/Heap.test.ts (35 tests) 43ms
+ ✓ |node| src/logic/actors/blobs/WellWater.test.ts (14 tests) 29ms
+ ✓ |node| src/logic/items/armor/Armor.test.ts (24 tests) 45ms
+ ✓ |node| scripts/lib/i18n/wiki-body.test.ts (22 tests) 27ms
+ ✓ |node| src/ui/webmcp/chrome.test.ts (6 tests) 19ms
+ ✓ |node| src/render/sprites/sprites.test.ts (15 tests) 34ms
+ ✓ |node| src/logic/actors/blobs/Fire.test.ts (11 tests) 29ms
+ ✓ |node| scripts/wiki-links.plugin.test.ts (3 tests) 39ms
+ ✓ |node| src/logic/items/scrolls/scrolls-on-map.test.ts (17 tests) 53ms
+ ✓ |node| src/logic/items/EquipableItem.test.ts (8 tests) 38ms
+ ✓ |node| src/logic/actors/Actor.test.ts (26 tests) 26ms
+ ✓ |node| src/logic/items/weapon/missiles/missiles-melee.test.ts (8 tests) 23ms
+ ✓ |node| src/logic/items/trade.test.ts (12 tests) 34ms
+ ✓ |node| src/render/recording-renderer.test.ts (26 tests) 24ms
+ ✓ |node| src/render/scenes/PixelScene.test.ts (17 tests) 14ms
+ ✓ |node| scripts/lib/i18n/check.test.ts (63 tests) 39ms
+ ✓ |node| src/logic/items/scrolls/reading-and-drinking.test.ts (11 tests) 29ms
+ ✓ |node| src/logic/levels-language.test.ts (2 tests) 24ms
+ ✓ |node| src/logic/levels/RegularLevel.test.ts (28 tests) 18ms
+ ✓ |node| src/logic/items/bags/Bag.test.ts (8 tests) 24ms
+ ✓ |node| src/platform/sound-fetcher.test.ts (11 tests) 24ms
+ ✓ |node| src/logic/plants/Plant.test.ts (11 tests) 36ms
+ ✓ |node| scripts/lib/porting/status.test.ts (24 tests) 48ms
+ ✓ |node| src/logic/levels/Room.test.ts (12 tests) 27ms
+ ✓ |node| src/render/effects/effects.test.ts (10 tests) 24ms
+ ✓ |node| src/logic/levels/Patch.test.ts (21 tests) 23ms
+ ✓ |node| src/platform/browser-input.test.ts (30 tests) 23ms
+ ✓ |node| src/logic/items/Dewdrop.test.ts (5 tests) 14ms
+ ✓ |node| src/ui/hud/look-name.test.ts (2 tests) 22ms
+ ✓ |node| src/logic/levels/level-kinds.test.ts (16 tests) 14ms
+ ✓ |node| src/logic/items/weapon/weapon-formulas.test.ts (16 tests) 34ms
+ ✓ |node| src/logic/PathFinder.test.ts (48 tests) 25ms
+ ✓ |node| src/logic/levels/traps/traps.test.ts (25 tests) 37ms
+ ✓ |node| src/logic/actors/hero/HeroSearch.test.ts (12 tests) 37ms
+ ✓ |node| src/logic/actors/death-reason.test.ts (1 test) 29ms
+ ✓ |node| scripts/lib/refs/paths.test.ts (12 tests) 20ms
+ ✓ |node| src/logic/plants/plants-traps.test.ts (8 tests) 31ms
+ ✓ |node| src/render/effects/new-effects.test.ts (13 tests) 26ms
+ ✓ |node| src/ui/webmcp/views.test.ts (7 tests) 26ms
+ ✓ |node| src/logic/levels/Terrain.test.ts (53 tests) 21ms
+ ✓ |node| src/platform/save-lock.test.ts (2 tests) 40ms
+ ✓ |node| src/render/noosa/BitmapText.test.ts (16 tests) 13ms
+ ✓ |node| src/logic/Dungeon.test.ts (22 tests) 29ms
+ ✓ |node| scripts/lib/porting/build.test.ts (10 tests) 25ms
+ ✓ |node| src/logic/register-all.test.ts (3 tests) 21ms
+ ✓ |node| src/logic/items/pickup-badges.test.ts (3 tests) 18ms
+ ✓ |node| src/wiki/core/site.test.ts (8 tests) 122ms
+ ✓ |node| src/render/sprites/CharSprite.test.ts (17 tests) 16ms
+ ✓ |node| scripts/wiki/normalize.test.ts (10 tests) 22ms
+ ✓ |node| src/logic/levels/LevelGrid.test.ts (6 tests) 20ms
+ ✓ |node| scripts/lib/porting/ledger.test.ts (22 tests) 23ms
+ ✓ |node| src/logic/items/bag-mode.test.ts (4 tests) 21ms
+ ✓ |node| scripts/lib/refs/select.test.ts (37 tests) 7ms
+ ✓ |node| src/logic/items/item-name-direction.test.ts (3 tests) 7ms
+ ✓ |node| src/logic/items/food/Food.test.ts (5 tests) 16ms
+ ✓ |node| src/ui/window-shadow.test.ts (4 tests) 21ms
+ ✓ |node| src/render/noosa/Tilemap.test.ts (17 tests) 18ms
+ ✓ |node| scripts/wiki/minify.test.ts (17 tests) 16ms
+ ✓ |node| src/logic/items/unequip.test.ts (4 tests) 20ms
+ ✓ |node| src/logic/QuickSlot.test.ts (14 tests) 26ms
+ ✓ |node| src/ui/prepare-logic.test.ts (1 test) 12ms
+ ✓ |node| src/render/scene-loop.test.ts (17 tests) 15ms
+ ✓ |node| src/render/effects/Fireball.test.ts (5 tests) 14ms
+ ✓ |node| src/logic/items/ItemStatusHandler.test.ts (15 tests) 14ms
+ ✓ |node| src/logic/items/Generator.test.ts (8 tests | 1 todo) 19ms
+ ✓ |node| src/logic/mechanics/ShadowCaster.test.ts (30 tests) 29ms
+ ✓ |node| src/ui/widgets/widgets.test.ts (22 tests) 14ms
+ ✓ |node| src/logic/actors/buffs/Buff.test.ts (8 tests) 12ms
+ ✓ |node| src/render/noosa/particles/Emitter.test.ts (20 tests) 13ms
+ ✓ |node| src/logic/levels/painters/Painter.test.ts (10 tests) 11ms
+ ✓ |node| src/logic/items/potions/potion-language.test.ts (5 tests) 34ms
+ ✓ |node| src/render/noosa/MovieClip.test.ts (23 tests) 16ms
+ ✓ |node| scripts/lib/porting/shape.test.ts (38 tests) 10ms
+ ✓ |node| src/logic/mechanics/Ballistica.test.ts (22 tests) 25ms
+ ✓ |node| src/ui/apply-language.test.ts (9 tests) 17ms
+ ✓ |node| src/logic/questions.test.ts (15 tests) 13ms
+ ✓ |node| scripts/licenses.plugin.test.ts (4 tests) 24ms
+ ✓ |node| src/render/noosa/Image.test.ts (13 tests) 15ms
+ ✓ |node| src/logic/items/keys/Key.test.ts (2 tests) 5ms
+ ✓ |node| src/render/noosa/Font.test.ts (15 tests) 9ms
+ ✓ |node| src/render/scenes/fonts.test.ts (9 tests) 17ms
+ ✓ |node| src/render/DungeonTilemap.test.ts (14 tests) 27ms
+ ✓ |node| scripts/lib/variants.test.ts (39 tests) 6ms
+ ✓ |node| scripts/lib/refs/markdown.test.ts (15 tests) 19ms
+ ✓ |node| scripts/lib/generated-assets/code-files.test.ts (4 tests) 19ms
+ ✓ |node| src/wiki/core/png.test.ts (2 tests) 11ms
+ ✓ |node| src/platform/Random.test.ts (24 tests) 5ms
+ ✓ |node| src/render/FogOfWar.test.ts (9 tests) 12ms
+ ✓ |node| src/logic/items/name-transition.test.ts (3 tests) 13ms
+ ✓ |node| src/logic/actors/CharSprite.test.ts (9 tests) 13ms
+ ✓ |node| src/ui/hud/hud.test.ts (15 tests) 15ms
+ ✓ |node| scripts/lib/refs/doc-checks.test.ts (11 tests) 14ms
+ ✓ |node| src/logic/items/potions/potion-leaks.test.ts (1 test) 19ms
+ ✓ |node| scripts/lib/porting/json.test.ts (9 tests) 15ms
+ ✓ |node| scripts/lib/refs/query-cli.test.ts (26 tests) 15ms
+ ✓ |node| src/logic/effects/Swap.test.ts (4 tests) 9ms
+ ✓ |node| scripts/lib/mdg/search.test.ts (14 tests) 13ms
+ ✓ |node| src/render/noosa/Visual.test.ts (17 tests) 12ms
+ ✓ |node| src/shared/i18n.test.ts (11 tests) 9ms
+ ✓ |node| src/ui/prepare-logic-alias.test.ts (1 test) 9ms
+ ✓ |node| src/ui/prepare-logic-badges.test.ts (1 test) 13ms
+ ✓ |node| scripts/lib/mdg/sections.test.ts (13 tests) 20ms
+ ✓ |node| scripts/wiki/page-diff.test.ts (7 tests) 10ms
+ ✓ |node| src/ui/audio.test.ts (4 tests) 13ms
+ ✓ |node| scripts/language-icon.test.ts (2 tests) 28ms
+ ✓ |node| src/platform/Sample.test.ts (6 tests) 8ms
+ ✓ |node| src/logic/testing/reset-logic.test.ts (6 tests) 14ms
+ ✓ |node| src/platform/Bundle.test.ts (33 tests) 17ms
+ ✓ |node| src/render/noosa/Group.test.ts (31 tests) 17ms
+ ✓ |node| src/render/sprites/ItemSprite.test.ts (4 tests) 14ms
+ ✓ |node| scripts/lib/refs/items.test.ts (25 tests) 8ms
+ ✓ |node| src/render/noosa/Camera.test.ts (21 tests) 30ms
+ ✓ |node| src/logic/effects/Pushing.test.ts (5 tests) 15ms
+ ✓ |node| src/platform/game-host.test.ts (17 tests) 13ms
+ ✓ |node| src/render/noosa/SkinnedBlock.test.ts (9 tests) 9ms
+ ✓ |node| src/logic/GameScene.test.ts (6 tests) 9ms
+ ✓ |node| src/shared/Graph.test.ts (15 tests) 9ms
+ ✓ |node| src/ui/widgets/split-words.test.ts (17 tests) 8ms
+ ✓ |node| scripts/webmcp/debug.test.ts (12 tests) 10ms
+ ✓ |node| src/ui/statistics-subclass-bundle.test.ts (15 tests) 11ms
+ ✓ |node| src/render/noosa/TextureFilm.test.ts (14 tests) 7ms
+ ✓ |node| src/logic/leaving.test.ts (10 tests) 11ms
+ ✓ |node| src/ui/startup.test.ts (10 tests) 8ms
+ ✓ |node| src/ui/damaged-game.test.ts (2 tests) 5ms
+ ✓ |node| src/content/ItemSpriteSheet.test.ts (3 tests) 10ms
+ ✓ |node| src/render/webgl2/gpu.test.ts (7 tests) 8ms
+ ✓ |node| src/ui/hud/BadgeBanner.test.ts (1 test) 8ms
+ ✓ |node| src/platform/trial-saves.test.ts (1 test) 2ms
+ ✓ |node| src/ui/load-language.test.ts (7 tests) 8ms
+ ✓ |node| src/wiki/core/translations.test.ts (3 tests) 7ms
+ ✓ |node| src/render/scenes/Fader.test.ts (5 tests) 6ms
+ ✓ |node| src/wiki/layout/page-seo.test.ts (2 tests) 9ms
+ ✓ |node| src/ui/bitmap-font-css.test.ts (10 tests) 4ms
+ ✓ |node| src/platform/Touchscreen.test.ts (7 tests) 12ms
+ ✓ |node| src/render/noosa/GlyphFont.test.ts (3 tests) 6ms
+ ✓ |node| src/logic/class-ids.test.ts (6 tests) 6ms
+ ✓ |node| src/render/effects/fades.test.ts (7 tests) 12ms
+ ✓ |node| src/ui/dungeon-diagnostics.test.ts (1 test) 8ms
+ ✓ |node| src/ui/hud/tag-press.test.ts (3 tests) 7ms
+ ✓ |node| src/content/Badge.test.ts (2 tests) 9ms
+ ✓ |node| scripts/lib/refs/java-members.test.ts (17 tests) 13ms
+ ✓ |node| src/ui/windows/settings-state.test.ts (6 tests) 8ms
+ ✓ |node| src/ui/save-wait.test.ts (3 tests) 4ms
+ ✓ |node| src/platform/leftovers.test.ts (18 tests) 7ms
+ ✓ |node| src/ui/leave-dungeon.test.ts (4 tests) 7ms
+ ✓ |node| scripts/lib/test-browser.test.ts (7 tests) 8ms
+ ✓ |node| src/ui/start-toast-layout.test.ts (4 tests) 9ms
+ ✓ |node| src/render/scenes/PixelCamera.test.ts (5 tests) 4ms
+ ✓ |node| src/wiki/layout/shell-file.test.ts (4 tests) 4ms
+ ✓ |node| src/render/scenes/CellSelector.test.ts (14 tests) 7ms
+ ✓ |node| src/ui/pages/page-data.test.ts (5 tests) 7ms
+ ✓ |node| src/logic/waits.test.ts (8 tests) 6ms
+ ✓ |node| src/ui/pages/scene-data.test.ts (6 tests) 5ms
+ ✓ |node| src/shared/sound-pack.test.ts (4 tests) 11ms
+ ✓ |node| src/platform/Game.test.ts (7 tests) 8ms
+ ✓ |node| src/shared/pixel-font.test.ts (4 tests) 3ms
+ ✓ |node| src/logic/item-refs.test.ts (3 tests) 3ms
+ ✓ |node| src/logic/classes.test.ts (7 tests) 4ms
+ ✓ |node| src/ui/windows/bag-layout.test.ts (4 tests) 4ms
+ ✓ |node| src/render/webgl2/quad-data.test.ts (6 tests) 6ms
+ ✓ |node| scripts/lib/mdg/display.test.ts (9 tests) 6ms
+ ✓ |node| src/ui/widgets/words.test.ts (3 tests) 9ms
+ ✓ |node| src/shared/Point.test.ts (13 tests) 6ms
+ ✓ |node| src/shared/at.test.ts (6 tests) 6ms
+ ✓ |node| src/shared/SparseArray.test.ts (7 tests) 4ms
+ ✓ |node| src/render/noosa/Gizmo.test.ts (7 tests) 6ms
+ ✓ |node| scripts/lib/refs/codegraph.test.ts (4 tests) 6ms
+ ✓ |node| src/ui/pages/navigation.test.ts (3 tests) 6ms
+ ✓ |node| src/render/webgl2/cache.test.ts (10 tests) 5ms
+ ✓ |node| scripts/lib/test-lock/processes.test.ts (6 tests) 5ms
+ ✓ |node| src/ui/hud/mob-frame.test.ts (3 tests) 7ms
+ ✓ |node| src/platform/Settings.test.ts (7 tests) 3ms
+ ✓ |node| src/content/ResultDescriptions.test.ts (2 tests) 10ms
+ ✓ |node| src/shared/Rect.test.ts (19 tests) 4ms
+ ✓ |node| src/render/noosa/TouchArea.test.ts (14 tests) 13ms
+ ✓ |node| scripts/lib/refs/errors.test.ts (10 tests) 5ms
+ ✓ |node| src/ui/windows/window-stack.test.ts (10 tests) 10ms
+ ✓ |node| src/ui/windows/info-layout.test.ts (3 tests) 3ms
+ ✓ |node| src/render/noosa/tweeners/ScaleTweener.test.ts (2 tests) 5ms
+ ✓ |node| src/render/textures/SmartTexture.test.ts (3 tests) 5ms
+ ✓ |node| src/content/item-chances.test.ts (2 tests) 2ms
+ ✓ |node| src/ui/webmcp/observation.test.ts (1 test) 9ms
+ ✓ |node| scripts/lib/i18n/punctuation.test.ts (3 tests) 6ms
+ ✓ |node| src/content/Challenges.test.ts (2 tests) 7ms
+ ✓ |node| src/logic/outside.test.ts (4 tests) 7ms
+ ✓ |node| src/ui/pages/start-state.test.ts (4 tests) 2ms
+ ✓ |node| src/ui/game-output.test.ts (2 tests) 6ms
+ ✓ |node| scripts/lib/i18n/wiki.test.ts (5 tests) 4ms
+ ✓ |node| src/platform/leave-page.test.ts (9 tests) 6ms
+ ✓ |node| src/ui/image-names.test.ts (2 tests) 10ms
+ ✓ |node| src/content/Assets.test.ts (3 tests) 7ms
+ ✓ |node| src/shared/BArray.test.ts (30 tests) 10ms
+ ✓ |node| src/shared/PointF.test.ts (24 tests) 8ms
+ ✓ |node| src/ui/leave-site.test.ts (2 tests) 8ms
+ ✓ |node| src/render/textures/Bitmap.test.ts (10 tests) 5ms
+ ✓ |node| src/ui/watch-density.test.ts (1 test) 4ms
+ ✓ |node| src/ui/report-throws.test.ts (1 test) 9ms
+ ✓ |node| src/logic/reset.test.ts (1 test) 4ms
+ ✓ |node| src/render/scenes/wait-returns.test.ts (13 tests) 9ms
+ ✓ |node| scripts/lib/refs/java-source.test.ts (20 tests) 7ms
+ ✓ |node| src/shared/RectF.test.ts (4 tests) 5ms
+ ✓ |node| src/render/textures/ImageStore.test.ts (3 tests) 11ms
+ ✓ |node| src/content/story-texts.test.ts (2 tests) 5ms
+ ✓ |node| src/ui/windows/language-label.test.ts (3 tests) 3ms
+ ✓ |node| src/render/noosa/Scene.test.ts (2 tests) 8ms
+ ✓ |node| src/logic/Statistics.test.ts (1 test) 5ms
+ ✓ |node| src/render/noosa/tweeners/AlphaTweener.test.ts (1 test) 2ms
+ ✓ |node| src/shared/Signal.test.ts (11 tests) 7ms
+ ✓ |node| src/ui/bundle-interface.test.ts (1 test) 4ms
+ ✓ |node| src/content/BuffIcon.test.ts (2 tests) 4ms
+ ✓ |node| src/shared/GameMath.test.ts (4 tests) 5ms
+ ✓ |node| src/render/textures/TextureCache.test.ts (7 tests) 4ms
+ ✓ |node| src/render/HealthIndicator.test.ts (5 tests) 8ms
+ ✓ |node| scripts/lib/test-lock/queue.test.ts (1 test) 5ms
+ ✓ |node| scripts/seo/sitemap.test.ts (1 test) 4ms
+ ✓ |node| src/ui/load-interface-fonts.test.ts (1 test) 5ms
+ ✓ |node| src/ui/widgets/status-rtl.test.ts (1 test) 6ms
+ ✓ |node| src/platform/SystemTime.test.ts (1 test) 5ms
+ ✓ |node| src/render/noosa/Matrix.test.ts (6 tests) 4ms
+ ✓ |node| src/ui/snap-text.test.ts (2 tests) 6ms
+ ✓ |node| src/ui/test-language.test.ts (3 tests) 6ms
+ ✓ |node| src/logic/actors/hero/HeroSubClass.test.ts (11 tests) 7ms
+ ✓ |node| src/shared/Callback.test.ts (1 test) 2ms
+ ✓ |node| src/platform/Keys.test.ts (1 test) 5ms
+ ✓ |node| src/logic/GLog.test.ts (5 tests) 5ms
+ ✓ |node| src/wiki/core/english.test.ts (2 tests) 6ms
+ ✓ |node| src/platform/input-queue.test.ts (3 tests) 6ms
+ ✓ |node| src/render/noosa/particles/PixelParticle.test.ts (4 tests) 5ms
+ ✓ |node| src/shared/Utils.test.ts (12 tests) 6ms
+ ✓ |node| src/ui/smoke.test.ts (1 test) 4ms
+ ✓ |node| src/ui/windows/outside-click.test.ts (2 tests) 3ms
+ ✓ |node| src/platform/browser-glyphs.test.ts (2 tests) 5ms
+ ✓ |node| src/ui/windows/dialog-text.test.ts (1 test) 2ms
+ ✓ |node| src/render/noosa/tweeners/Tweener.test.ts (6 tests) 5ms
+ ✓ |node| src/ui/saves-interface.test.ts (1 test) 2ms
+ ✓ |node| src/render/noosa/PseudoPixel.test.ts (3 tests) 5ms
+ ✓ |node| src/shared/ColorMath.test.ts (7 tests) 6ms
+ ✓ |node| src/logic/testing/register-stored.test.ts (2 tests) 5ms
+ ✓ |node| src/render/noosa/ColorBlock.test.ts (3 tests) 4ms
+ ✓ |node| src/render/noosa/tweeners/PosTweener.test.ts (2 tests) 5ms
+ ✓ |node| src/render/webgl2/renderer.test.ts (2 tests) 4ms
+ ✓ |node| scripts/full-reload.test.ts (7 tests) 4ms
+ ✓ |node| scripts/languages.test.ts (1 test) 5ms
+ ✓ |node| scripts/lib/test-workers.test.ts (2 tests) 4ms
+ ↓ |node| scripts/test-lock.test.ts (13 tests | 13 skipped)
+ ✓ |node| src/wiki/core/found.test.ts (2 tests) 3ms
+ ↓ |node| scripts/lib/porting/repo-members.test.ts (1 test | 1 skipped)
+ ✓ |node| scripts/wiki/built.test.ts (65 tests) 506081ms
+   ✓ 完好的产物没有问题 6175ms
+   ✓ 省掉结束标签和引号的页面照样查得出 15262ms
+   ✓ 正文再大也不算进外壳 6231ms
+   ✓ 不是原版图片的图可以带，例如界面截图 6713ms
+   ✓ 弄坏一处 (61)
+     ✓ 删一页 6862ms
+     ✓ 留下 Solid 的编号 7877ms
+     ✓ 留下 Solid 的注释 7026ms
+     ✓ 删字体 11604ms
+     ✓ 删页首图标 21365ms
+     ✓ 页首图标里没有要的图形 17655ms
+     ✓ 删大图 17654ms
+     ✓ 删坐标表 11151ms
+     ✓ 图块超出原图 11109ms
+     ✓ 坐标表里原图的位置变了 6242ms
+     ✓ 原图的位置写错 5379ms
+     ✓ 原图不在大图里 4238ms
+     ✓ 样式表里的大图地址错 5156ms
+     ✓ 背景大小错 6067ms
+     ✓ 换算公式改了 7039ms
+     ✓ 放大倍数不是那个数 4967ms
+     ✓ 没有放大倍数的规则 4729ms
+     ✓ 图块没有规则 6139ms
+     ✓ 页面里的图块样式表里没有 5692ms
+     ✓ 多出没用到的图块规则 9716ms
+     ✓ 同一种图块两条规则 9135ms
+     ✓ 别的规则给宽写了 !important 4388ms
+     ✓ 别的规则用简写盖背景 4837ms
+     ✓ 别的规则改了换算用的变量 6608ms
+     ✓ 图块另写了 style 6949ms
+     ✓ 图块写法认不出 6924ms
+     ✓ 带了原版图片 8695ms
+     ✓ 带了转了格式的原版图片 8421ms
+     ✓ 删搜索文件 12075ms
+     ✓ 换成另一种语言的页面 11026ms
+     ✓ 搜索数据是空的 7151ms
+     ✓ 搜索数据只剩几项 6725ms
+     ✓ 一页没有样式表链接 6199ms
+     ✓ 一页没有脚本 6763ms
+     ✓ 删页首脚本 11341ms
+     ✓ 多出内联脚本 9116ms
+     ✓ 那一行调用改了 6011ms
+     ✓ 脚本是空文件 9600ms
+     ✓ 样式表里的 @font-face 没了 10948ms
+     ✓ 大图是 0 字节 8984ms
+     ✓ 图标的链接坏了 6998ms
+     ✓ 图标文件没了 5380ms
+     ✓ 多出旧的 wiki- 文件 4313ms
+     ✓ 脚本引入别的文件 4948ms
+     ✓ 锚点不在 5814ms
+     ✓ 链接的页面不在 11371ms
+     ✓ 从域名根写起的地址 5859ms
+     ✓ 多写了默认值 4417ms
+     ✓ 没有回首页的链接 4317ms
+     ✓ 页面太大 4659ms
+     ✓ 页面外壳太大 6542ms
+     ✓ 字体太大 5818ms
+     ✓ 删共用文件 4439ms
+     ✓ 引用了别的语言的共用文件 6363ms
+     ✓ 共用文件里有死链接 5083ms
+     ✓ 页面列表少一页 4918ms
+     ✓ 缺插入页首的调用 5584ms
+     ✓ 插入页首的调用写了两次 5089ms
+     ✓ 首页缺语言列表 4839ms
+     ✓ 共用文件太大 4796ms
+     ✓ 进了离线清单 3695ms
+ ✓ |node| scripts/seo/check.test.ts (143 tests) 629853ms
+   ✓ 生成器生成的小网站没有问题 12143ms
+   ✓ Search Console 的验证文件不当页面查 2603ms
+   ✓ 弄坏一处 (139)
+     ✓ page-missing:file 2582ms
+     ✓ page-extra:html 3129ms
+     ✓ page-extra:htm 3435ms
+     ✓ page-extra:verification 3048ms
+     ✓ core-indexed:robots 3218ms
+     ✓ core-indexed:not-indexed 2855ms
+     ✓ indexed-languages:unlisted 3526ms
+     ✓ indexed-languages:incomplete 3899ms
+     ✓ no-robots-txt:file 4512ms
+     ✓ title-single:count 3375ms
+     ✓ title-single:empty 2780ms
+     ✓ title-frame:home 2619ms
+     ✓ title-frame:start 2576ms
+     ✓ title-frame:end 2792ms
+     ✓ title-frame:repeated 3424ms
+     ✓ title-width:chinese 3037ms
+     ✓ title-width:other 3061ms
+     ✓ title-unique:same 3501ms
+     ✓ description-single:count 3228ms
+     ✓ description-single:empty 2954ms
+     ✓ description-single:line-break 2998ms
+     ✓ description-single:tag 3478ms
+     ✓ description-width:short 4431ms
+     ✓ description-width:long 3902ms
+     ✓ description-unique:same 3661ms
+     ✓ description-unique:title 3930ms
+     ✓ text-placeholder:braces 4350ms
+     ✓ text-placeholder:underscores 4518ms
+     ✓ text-placeholder:undefined 4272ms
+     ✓ text-placeholder:null 4356ms
+     ✓ text-placeholder:object 4015ms
+     ✓ text-placeholder:escaped 3916ms
+     ✓ text-language:chinese 2943ms
+     ✓ text-language:english 3506ms
+     ✓ text-untranslated:title 3520ms
+     ✓ text-untranslated:description 3252ms
+     ✓ text-spoiler:name 2950ms
+     ✓ canonical:count 3153ms
+     ✓ canonical:value 4706ms
+     ✓ canonical-form:https 4727ms
+     ✓ canonical-form:slash 4717ms
+     ✓ canonical-form:query 4070ms
+     ✓ og-url:value 3565ms
+     ✓ noindex:missing 2929ms
+     ✓ noindex:other-crawler 3316ms
+     ✓ robots-absent:robots 3871ms
+     ✓ robots-absent:other-crawler 4458ms
+     ✓ alternates-complete:list 4565ms
+     ✓ alternates-reciprocal:back 4299ms
+     ✓ alternates-default:count 3952ms
+     ✓ alternates-default:target 3942ms
+     ✓ alternates-target:indexed 3741ms
+     ✓ alternates-target:canonical 3568ms
+     ✓ alternates-code:unknown 3058ms
+     ✓ alternates-code:duplicate 2868ms
+     ✓ alternates-none:listed 2903ms
+     ✓ sitemap-pages:no-file 2546ms
+     ✓ sitemap-pages:extra 2504ms
+     ✓ sitemap-pages:duplicate 2870ms
+     ✓ sitemap-pages:missing 2601ms
+     ✓ sitemap-canonical:differs 2777ms
+     ✓ sitemap-xml:format 3311ms
+     ✓ sitemap-size:urls 5001ms
+     ✓ sitemap-size:bytes 4160ms
+     ✓ breadcrumb-single:count 3228ms
+     ✓ breadcrumb-single:json 2928ms
+     ✓ breadcrumb-single:context 2905ms
+     ✓ breadcrumb-single:type 2589ms
+     ✓ breadcrumb-single:item-type 2668ms
+     ✓ breadcrumb-items:length 2940ms
+     ✓ breadcrumb-items:position 2714ms
+     ✓ breadcrumb-names:root 3033ms
+     ✓ breadcrumb-names:wiki 3377ms
+     ✓ breadcrumb-urls:root 3307ms
+     ✓ breadcrumb-urls:wiki 2855ms
+     ✓ breadcrumb-urls:self 2585ms
+     ✓ breadcrumb-urls:item-url 2657ms
+     ✓ breadcrumb-heading:differs 2822ms
+     ✓ script-balance:count 2903ms
+     ✓ breadcrumb-none:not-indexed 2689ms
+     ✓ breadcrumb-none:not-wiki 2726ms
+     ✓ share-tags:missing 2736ms
+     ✓ share-tags:duplicate 2863ms
+     ✓ share-tags:empty 2891ms
+     ✓ share-same:title 2856ms
+     ✓ share-same:description 2837ms
+     ✓ share-same:site-name 2799ms
+     ✓ share-same:card 2636ms
+     ✓ image-file:url 2598ms
+     ✓ image-file:missing 2605ms
+     ✓ image-file:type 2434ms
+     ✓ image-file:format 2377ms
+     ✓ image-file:size 2365ms
+     ✓ image-size:width 2446ms
+     ✓ image-size:height 2427ms
+     ✓ image-size:bytes 2276ms
+     ✓ image-size:wide 2341ms
+     ✓ image-size:tall 2479ms
+     ✓ language-attributes:lang 2377ms
+     ✓ language-attributes:dir 2506ms
+     ✓ heading-single:count 2253ms
+     ✓ heading-single:empty 2261ms
+     ✓ charset-viewport:charset 2238ms
+     ✓ charset-viewport:charset-late 2300ms
+     ✓ charset-viewport:viewport 2503ms
+     ✓ charset-viewport:viewport-width 2406ms
+     ✓ no-base-refresh:base 2294ms
+     ✓ no-base-refresh:refresh 2203ms
+     ✓ links:missing 2371ms
+     ✓ links:index-html 2299ms
+     ✓ links:anchor 2349ms
+     ✓ resources:link 2206ms
+     ✓ resources:img 2410ms
+     ✓ resources:script 2112ms
+     ✓ resources:use 2146ms
+     ✓ resources:style-url 2232ms
+     ✓ resources:css-url 2253ms
+     ✓ reachable:unreached 2283ms
+     ✓ link-name:empty 2307ms
+     ✓ dev-address:localhost 2472ms
+     ✓ dev-address:ipv4 2622ms
+     ✓ dev-address:ipv6 2632ms
+     ✓ dev-address:any-address 2340ms
+     ✓ nosnippet:contents 2332ms
+     ✓ nosnippet:content 2211ms
+     ✓ nosnippet:section 2144ms
+     ✓ html-validate:structure 2219ms
+     ✓ stale-exception:unused 3189ms
+     ✓ 数据里混进 </script> 2730ms
+     ✓ 共用文件里有开发用的地址 2659ms
+     ✓ 页首画面里的剧透图没有挡住摘录 2432ms
+     ✓ bingbot 的 noindex 2579ms
+     ✓ 大写的 Robots 2254ms
+     ✓ 404 页写了指到首页的规范网址 2367ms
+     ✓ 游戏页有两个 h1 2325ms
+     ✓ 小写的剧透名字 2146ms
+     ✓ og: 标签写成 name= 2191ms
+     ✓ 中文页的图片说明是英文 2167ms
+     ✓ 只剩不收录的页面链到药剂页 3793ms
+   ✓ 各语言都收录时 (2)
+     ✓ 没有问题，分类页文件里没有语言链接，wiki 首页是静态列表 2966ms
+     ✓ 去掉 wiki 首页里的语言链接，另一种语言走不到 1169ms
+
+ Test Files  483 passed | 2 skipped (485)
+      Tests  9601 passed | 33 skipped | 1 todo (9635)
+   Start at  06:56:12
+   Duration  641.94s (tests 81%, import 16%, transform 3%)
+

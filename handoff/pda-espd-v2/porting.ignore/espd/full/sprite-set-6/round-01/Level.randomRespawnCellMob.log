@@ -1,0 +1,18 @@
+**randomRespawnCellMob** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:793
+**Signature:** `int ()`
+
+```java
+793		public int randomRespawnCellMob() {
+794			int cell;
+795			do {
+796				cell = Random.Int(getLength());
+797			} while (!passable[cell] || Dungeon.visible[cell]
+798					|| Actor.findChar(cell) != null);
+799			return cell;
+800		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Int (app/src/main/java/com/watabou/utils/Random.java:25), findChar (app/src/main/java/com/github/epd/sprout/actors/Actor.java:285), getLength (app/src/main/java/com/github/epd/sprout/levels/Level.java:1608), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90)
+**Called by ←** act (app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:219), act (app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:201), createMobs (app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:204), act (app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:132), spawnFists (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:82, 83, 84, +1 more), act (app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:358), act (app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:224), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:82), explode (app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:143), damage (app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:96), createMobs (app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:181), createMobs (app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:199), +2 more

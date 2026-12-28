@@ -1,0 +1,57 @@
+
+Callers of "CellSelector" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.scenes::CellSelector (java) — app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:11 (16):
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:19
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:19
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:17
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:14
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:19
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:17
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:222
+
+constant    defaultCellListener [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:791
+
+field       leaper [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:64
+
+field       thrower [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:554
+
+field       teleporter [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:60
+
+field       zapper [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:351
+
+field       cellSelector [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:97
+
+field       informer [references]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:257
+
+field       zapper [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:187
+
+method      selectCell [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:738
+
+
+method com.github.epd.sprout.scenes::CellSelector::CellSelector (java) — app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:19 (0):
+
+  (no callers)

@@ -1,0 +1,12 @@
+**getBoolean** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Bundle.java:65
+**Signature:** `boolean (String key)`
+
+```java
+65		public boolean getBoolean(String key) {
+66			return data.optBoolean(key);
+67		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:70, 71), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:72, 73), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/Item.java:490, 491, 500, +1 more), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:83, 84), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:71), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:177, 178, 180, +1 more), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:66, 67), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:90), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:48), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:162), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:71, 72), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:70, 71), +22 more

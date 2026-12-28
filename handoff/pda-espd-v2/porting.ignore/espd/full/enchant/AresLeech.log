@@ -1,0 +1,99 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java** — 97 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.mobs.Mob;
+7	import com.github.epd.sprout.effects.Speck;
+8	import com.github.epd.sprout.items.wands.Wand;
+9	import com.github.epd.sprout.items.weapon.Weapon;
+10	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.CharSprite;
+14	import com.github.epd.sprout.sprites.ItemSprite;
+15	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.watabou.utils.Random;
+18	
+19	public class AresLeech extends Weapon.Enchantment {
+20	
+21		private static final String TXT_DRAWING = Messages.get(AresLeech.class, "drawing");
+22	
+23		private static ItemSprite.Glowing PURPLE = new ItemSprite.Glowing(0x660066);
+24	
+25		@Override
+26		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+27			return false;
+28		}
+29	
+30		@Override
+31		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+32			return false;
+33		}
+34	
+35		@Override
+36		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+37	
+38			int level = Math.max(0, weapon.level);
+39	
+40			int drains = 0;
+41	
+42			boolean procced = false;
+43			int distance = 1 + level * 2;
+44	
+45			int maxValue = damage * (level + 2) / (level + 6);
+46			int effValue = Math.min(Random.IntRange(0, maxValue), attacker.HT - attacker.HP);
+47	
+48			for (Mob mob : Dungeon.level.mobs) {
+49	
+50				boolean visible = Level.fieldOfView[mob.pos];
+51	
+52				if (Dungeon.level.distance(attacker.pos, mob.pos) < distance && mob.isAlive() && !mob.isPassive()) {
+53					if (effValue < mob.HP) {
+54						mob.damage(effValue, weapon);
+55						weapon.charge++;
+56						drains++;
+57					}
+58				}
+59			}
+60	
+61			if (drains > 0) {
+62				GLog.i(Messages.get(AresLeech.class, "effect", drains));
+63			}
+64			// lvl 0 - 33%
+65			// lvl 1 - 43%
+66			// lvl 2 - 50%
+67	
+68	
+69			if (effValue > 0) {
+70	
+71				attacker.HP += effValue;
+72				attacker.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f,
+73						1);
+74				attacker.sprite.showStatus(CharSprite.POSITIVE,
+75						Integer.toString(effValue));
+76	
+77				return true;
+78	
+79			} else {
+80				return false;
+81			}
+82	
+83	
+84		}
+85	
+86		@Override
+87		public Glowing glowing() {
+88			return PURPLE;
+89		}
+90	
+91		@Override
+92		public String name(String weaponName) {
+93			return String.format(TXT_DRAWING, weaponName);
+94		}
+95	
+96	}
+97	

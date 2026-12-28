@@ -1,0 +1,421 @@
+**app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java** — 419 lines, 30 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java
+
+1	
+2	package com.github.epd.sprout.items.teleporter;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Invisibility;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.actors.mobs.pets.PET;
+12	import com.github.epd.sprout.effects.particles.ElmoParticle;
+13	import com.github.epd.sprout.items.artifacts.DriedRose;
+14	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+15	import com.github.epd.sprout.items.bombs.FishingBomb;
+16	import com.github.epd.sprout.items.bombs.HolyHandGrenade;
+17	import com.github.epd.sprout.items.Item;
+18	import com.github.epd.sprout.items.food.Blackberry;
+19	import com.github.epd.sprout.items.food.Blueberry;
+20	import com.github.epd.sprout.items.food.Cloudberry;
+21	import com.github.epd.sprout.items.food.FullMoonberry;
+22	import com.github.epd.sprout.items.food.GoldenNut;
+23	import com.github.epd.sprout.items.food.Moonberry;
+24	import com.github.epd.sprout.items.keys.IronKey;
+25	import com.github.epd.sprout.items.keys.SkeletonKey;
+26	import com.github.epd.sprout.items.quest.SanChikarahDeath;
+27	import com.github.epd.sprout.items.quest.SanChikarahLife;
+28	import com.github.epd.sprout.items.quest.SanChikarahTranscend;
+29	import com.github.epd.sprout.items.weapon.missiles.ForestDart;
+30	import com.github.epd.sprout.messages.Messages;
+31	import com.github.epd.sprout.scenes.GameScene;
+32	import com.github.epd.sprout.scenes.InterlevelScene;
+33	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+34	import com.github.epd.sprout.utils.GLog;
+35	import com.github.epd.sprout.windows.WndBag;
+36	import com.github.epd.sprout.windows.WndOtiluke;
+37	import com.watabou.noosa.Game;
+38	import com.watabou.noosa.audio.Sample;
+39	import com.watabou.utils.Bundle;
+40	
+41	import java.util.ArrayList;
+42	
+43	// TODO: 也许应该将所有的传送功能和钥匙保存移动至单独的位置，至少应该增加自动拾取书页的功能
+44	
+45	public class OtilukesJournal extends Item {
+46	
+47		public final float TIME_TO_USE = 1;
+48	
+49		public static final String AC_RETURN = Messages.get(OtilukesJournal.class, "ac_return");
+50		public static final String AC_ADD = Messages.get(OtilukesJournal.class, "ac_add");
+51		public static final String AC_PORT = Messages.get(OtilukesJournal.class, "ac_read");
+52	
+53		protected String inventoryTitle = Messages.get(OtilukesJournal.class, "title");
+54		protected WndBag.Mode mode = WndBag.Mode.JOURNALPAGES;
+55	
+56	
+57		public int returnDepth = -1;
+58		public int returnPos;
+59	
+60		public boolean[] rooms = new boolean[22];
+61		public boolean[] firsts = new boolean[22];
+62	
+63		{
+64			name = Messages.get(this, "name");
+65			image = ItemSpriteSheet.OTILUKES_JOURNAL;
+66	
+67			unique = true;
+68	
+69		}
+70	
+71		private static final String DEPTH = "depth";
+72		private static final String POS = "pos";
+73		private static final String ROOMS = "rooms";
+74		private static final String FIRSTS = "firsts";
+75	
+76		@Override
+77		public void storeInBundle(Bundle bundle) {
+78			super.storeInBundle(bundle);
+79			bundle.put(DEPTH, returnDepth);
+80			bundle.put(ROOMS, rooms);
+81			bundle.put(FIRSTS, firsts);
+82			if (returnDepth != -1) {
+83				bundle.put(POS, returnPos);
+84			}
+85		}
+86	
+87		@Override
+88		public void restoreFromBundle(Bundle bundle) {
+89			super.restoreFromBundle(bundle);
+90			returnDepth = bundle.getInt(DEPTH);
+91			returnPos = bundle.getInt(POS);
+92			rooms = bundle.getBooleanArray(ROOMS);
+93			firsts = bundle.getBooleanArray(FIRSTS);
+94		}
+95	
+96		@Override
+97		public ArrayList<String> actions(Hero hero) {
+98			ArrayList<String> actions = super.actions(hero);
+99			actions.add(AC_ADD);
+100			if (returnDepth > 0 && (Dungeon.depth < 56 || Dungeon.depth == 68 || Dungeon.depth == 69)
+101					&& Dungeon.depth > 49 && !hero.petfollow) {
+102				actions.add(AC_RETURN);
+103			}
+104			if (returnDepth > 0 && !hero.petfollow && (Dungeon.depth >= 27 && Dungeon.depth <= 40)) {
+105				actions.add(AC_RETURN);
+106			}
+107			if (returnDepth > 0 && !hero.petfollow && (Dungeon.depth == 25 || Dungeon.depth == 26)) {
+108				actions.add(AC_RETURN);
+109			}
+110			if (Dungeon.depth < 26 && !hero.petfollow && !Dungeon.bossLevel()) {
+111				actions.add(AC_PORT);
+112			}
+113	
+114			return actions;
+115		}
+116	
+117		@Override
+118		public void execute(Hero hero, String action) {
+119	
+120			if (action == AC_PORT) {
+121	
+122				if (Dungeon.bossLevel()) {
+123					hero.spend(TIME_TO_USE);
+124					GLog.w(Messages.get(OtilukesJournal.class, "prevent"));
+125					return;
+126				}
+127	
+128				GameScene.show(new WndOtiluke(rooms, this));
+129	
+130			}
+131	
+132			if (action == AC_RETURN) {
+133	
+134				hero.spend(TIME_TO_USE);
+135	
+136				switch (Dungeon.depth){
+137					case 27: {
+138						ForestDart dart = Dungeon.hero.belongings.getItem(ForestDart.class);
+139						if (dart != null) {
+140							dart.detachAll(Dungeon.hero.belongings.backpack);
+141						}
+142						if (Statistics.archersKilled > 49) {
+143							ForestDart newdart = new ForestDart(30);
+144							newdart.doPickUp(Dungeon.hero);
+145						}
+146						Statistics.archersKilled = 0;
+147						break;
+148					}
+149	
+150					case 28: {
+151						HolyHandGrenade bomb = Dungeon.hero.belongings.getItem(HolyHandGrenade.class);
+152						if (bomb != null) {
+153							bomb.detachAll(Dungeon.hero.belongings.backpack);
+154						}
+155						if (Statistics.skeletonsKilled > 49) {
+156							HolyHandGrenade newbomb = new HolyHandGrenade(20);
+157							newbomb.doPickUp(Dungeon.hero);
+158						}
+159						if (Statistics.skeletonsKilled > 79) {
+160							FullMoonberry berry = new FullMoonberry();
+161							berry.doPickUp(Dungeon.hero);
+162						}
+163						Statistics.skeletonsKilled = 0;
+164						break;
+165					}
+166	
+167					case 29: {
+168						FishingBomb bomb = Dungeon.hero.belongings.getItem(FishingBomb.class);
+169						if (bomb != null) {
+170							bomb.detachAll(Dungeon.hero.belongings.backpack);
+171						}
+172						if (Statistics.albinoPiranhasKilled > 49) {
+173							Moonberry berry1 = new Moonberry(10);
+174							berry1.doPickUp(Dungeon.hero);
+175							Cloudberry berry2 = new Cloudberry(10);
+176							berry2.doPickUp(Dungeon.hero);
+177							Blueberry berry3 = new Blueberry(10);
+178							berry3.doPickUp(Dungeon.hero);
+179							Blackberry berry4 = new Blackberry(10);
+180							berry4.doPickUp(Dungeon.hero);
+181							FullMoonberry berry = new FullMoonberry();
+182							berry.doPickUp(Dungeon.hero);
+183	
+184						}
+185						Statistics.albinoPiranhasKilled = 0;
+186						break;
+187					}
+188	
+189					case 30: {
+190						if (Statistics.goldThievesKilled > 49 && Statistics.skeletonsKilled > 49
+191								&& Statistics.albinoPiranhasKilled > 49 && Statistics.archersKilled > 49) {
+192							GoldenNut nut = new GoldenNut();
+193							nut.doPickUp(Dungeon.hero);
+194						}
+195						break;
+196					}
+197	
+198					case 25: {
+199						if (Statistics.amuletObtained) {
+200							rooms[12] = false;
+201						}
+202						SkeletonKey key = Dungeon.hero.belongings.getItem(SkeletonKey.class);
+203						if (key != null) {
+204							key.detachAll(Dungeon.hero.belongings.backpack);
+205						}
+206						break;
+207					}
+208	
+209					case 26: {
+210						if (Statistics.amuletObtained) {
+211							rooms[12] = false;
+212						}
+213						SkeletonKey key = Dungeon.hero.belongings.getItem(SkeletonKey.class);
+214						if (key != null) {
+215							key.detachAll(Dungeon.hero.belongings.backpack);
+216						}
+217						break;
+218					}
+219	
+220					case 40: {
+221						if (!Dungeon.banditkingkilled){
+222							GLog.w(Messages.get(AncientCoin.class, "prevent"));
+223							return;
+224						} else {
+225							rooms[13] = false;
+226						}
+227						break;
+228					}
+229	
+230					case 37: {
+231						if (!Dungeon.skeletonkingkilled){
+232							GLog.w(Messages.get(Bone.class,"prevent"));
+233							return;
+234						} else {
+235							rooms[14] = false;
+236						}
+237						break;
+238					}
+239	
+240					case 38: {
+241						if (!Dungeon.crabkingkilled){
+242							GLog.w(Messages.get(ConchShell.class,"prevent"));
+243							return;
+244						} else {
+245							rooms[15] = false;
+246						}
+247						break;
+248					}
+249	
+250					case 36: {
+251						if (!Dungeon.tengudenkilled) {
+252							GLog.w(Messages.get(TenguKey.class, "prevent"));
+253							return;
+254						} else {
+255							rooms[16] = false;
+256						}
+257						break;
+258					}
+259	
+260					case 31: {
+261						SanChikarahDeath sdeath = hero.belongings.getItem(SanChikarahDeath.class);
+262						if (sdeath == null){
+263							GLog.w(Messages.get(BookOfDead.class,"prevent"));
+264							return;
+265						} else {
+266							rooms[17] = false;
+267						}
+268						break;
+269					}
+270	
+271					case 32: {
+272						SanChikarahLife slife = hero.belongings.getItem(SanChikarahLife.class);
+273						if (slife == null){
+274							GLog.w(Messages.get(BookOfLife.class,"prevent"));
+275							return;
+276						} else {
+277							rooms[18] = false;
+278						}
+279						break;
+280					}
+281	
+282					case 33: {
+283						SanChikarahTranscend stra = hero.belongings.getItem(SanChikarahTranscend.class);
+284						if (stra == null){
+285							GLog.w(Messages.get(BookOfTranscendence.class,"prevent"));
+286							return;
+287						} else {
+288							rooms[19] = false;
+289						}
+290						break;
+291					}
+292	
+293					case 35: {
+294						if (!Dungeon.shadowyogkilled){
+295							GLog.w(Messages.get(SanChikarah.class,"prevent"));
+296							return;
+297						} else {
+298							rooms[20] = false;
+299						}
+300						break;
+301					}
+302				}
+303	
+304	
+305				Buff buff = Dungeon.hero
+306						.buff(TimekeepersHourglass.timeFreeze.class);
+307				if (buff != null)
+308					buff.detach();
+309	
+310				Buff buffinv = Dungeon.hero.buff(Invisibility.class);
+311				if (buffinv != null)
+312					buffinv.detach();
+313				Invisibility.dispel();
+314				Dungeon.hero.invisible = 0;
+315	
+316				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0]))
+317					if (mob instanceof DriedRose.GhostHero)
+318						mob.destroy();
+319	
+320				IronKey key = hero.belongings.getKey(IronKey.class, Dungeon.depth);
+321				if (key != null) {
+322					key.detachAll(Dungeon.hero.belongings.backpack);
+323				}
+324	
+325				updateQuickslot();
+326				checkPetPort();
+327	
+328				InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+329				InterlevelScene.returnDepth = returnDepth;
+330				InterlevelScene.returnPos = returnPos;
+331				Game.switchScene(InterlevelScene.class);
+332				returnDepth = -1;
+333			}
+334	
+335			if (action == AC_ADD) {
+336	
+337				GameScene.selectItem(itemSelector, mode, inventoryTitle);
+338	
+339			} else {
+340	
+341				super.execute(hero, action);
+342	
+343			}
+344		}
+345	
+346		@Override
+347		public int price() {
+348			return 300 * quantity;
+349		}
+350	
+351		public void reset() {
+352			returnDepth = -1;
+353		}
+354	
+355		@Override
+356		public boolean isUpgradable() {
+357			return false;
+358		}
+359	
+360		@Override
+361		public boolean isIdentified() {
+362			return true;
+363		}
+364	
+365		private PET checkpet() {
+366			for (Mob mob : Dungeon.level.mobs) {
+367				if (mob instanceof PET) {
+368					return (PET) mob;
+369				}
+370			}
+371			return null;
+372		}
+373	
+374		private void checkPetPort() {
+375			PET pet = checkpet();
+376			if (pet != null) {
+377				Dungeon.hero.petType = pet.type;
+378				Dungeon.hero.petLevel = pet.level;
+379				Dungeon.hero.petKills = pet.kills;
+380				Dungeon.hero.petHP = pet.HP;
+381				Dungeon.hero.petExperience = pet.experience;
+382				Dungeon.hero.petCooldown = pet.cooldown;
+383				pet.destroy();
+384				Dungeon.hero.petfollow = true;
+385			} else Dungeon.hero.petfollow = Dungeon.hero.haspet && Dungeon.hero.petfollow;
+386	
+387		}
+388	
+389		@Override
+390		public String info() {
+391			return Messages.get(OtilukesJournal.class, "desc1");
+392		}
+393	
+394		protected WndBag.Listener itemSelector = new WndBag.Listener() {
+395			@Override
+396			public void onSelect(Item item) {
+397				if (item != null && item instanceof JournalPage) {
+398					Hero hero = Dungeon.hero;
+399					int room = ((JournalPage) item).room;
+400	
+401					hero.sprite.operate(hero.pos);
+402					hero.busy();
+403					hero.spend(2f);
+404					Sample.INSTANCE.play(Assets.SND_BURNING);
+405					hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+406	
+407					item.detach(hero.belongings.backpack);
+408					GLog.h(Messages.get(OtilukesJournal.class, "add"));
+409	
+410					rooms[room] = true;
+411					firsts[room] = true;
+412	
+413				}
+414			}
+415		};
+416	
+417	
+418	}
+419	

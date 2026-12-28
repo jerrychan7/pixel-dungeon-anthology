@@ -1,0 +1,379 @@
+
+Callers of "texture" (125):
+
+field com.watabou.noosa::Image::texture (java) — app/src/main/java/com/watabou/noosa/Image.java:15
+method      SkeletonKingSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SkeletonKingSprite.java:12
+
+method      LitTowerSprite
+  app/src/main/java/com/github/epd/sprout/sprites/LitTowerSprite.java:14
+
+method      KingSprite
+  app/src/main/java/com/github/epd/sprout/sprites/KingSprite.java:12
+
+method      SokobanSheepSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSprite.java:13
+
+method      MirrorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java:17
+
+method      ShieldedSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ShieldedSprite.java:12
+
+method      SuccubusSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java:14
+
+method      FairySprite
+  app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:22
+
+method      SheepSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SheepSprite.java:13
+
+method      DemonGooSprite
+  app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:20
+
+method      ShadowDragonSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java:26
+
+method      MrDestructoSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java:17
+
+method      OrbOfZotSprite
+  app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java:17
+
+method      SkeletonHand1Sprite
+  app/src/main/java/com/github/epd/sprout/sprites/SkeletonHand1Sprite.java:13
+
+method      BlueDragonSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:24
+
+method      SokobanBlackSheepSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SokobanBlackSheepSprite.java:13
+
+method      SkeletonSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SkeletonSprite.java:14
+
+method      BrownBatSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BrownBatSprite.java:12
+
+method      AssassinSprite
+  app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:22
+
+method      ShopkeeperSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ShopkeeperSprite.java:15
+
+method      BurningFistSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java:15
+
+method      VioletDragonSprite
+  app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:24
+
+method      DM300Sprite
+  app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java:15
+
+method      SeekingClusterBombSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SeekingClusterBombSprite.java:12
+
+method      BatSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BatSprite.java:12
+
+method      TowerSprite
+  app/src/main/java/com/github/epd/sprout/sprites/TowerSprite.java:13
+
+method      ForestProtectorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ForestProtectorSprite.java:14
+
+method      BruteSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BruteSprite.java:12
+
+method      BrokenRobotSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java:17
+
+method      SokobanSentinelSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SokobanSentinelSprite.java:12
+
+method      VillagerSprite
+  app/src/main/java/com/github/epd/sprout/sprites/VillagerSprite.java:12
+
+method      OniSprite
+  app/src/main/java/com/github/epd/sprout/sprites/OniSprite.java:15
+
+method      PoisonGooSprite
+  app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:20
+
+method      VaultProtectorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java:14
+
+method      SugarplumFairySprite
+  app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:22
+
+method      SpinnerSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SpinnerSprite.java:12
+
+method      GreyOniSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GreyOniSprite.java:15
+
+method      EyeSprite
+  app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java:17
+
+method      YogSprite
+  app/src/main/java/com/github/epd/sprout/sprites/YogSprite.java:13
+
+method      RedWraithSprite
+  app/src/main/java/com/github/epd/sprout/sprites/RedWraithSprite.java:12
+
+method      HeroSprite
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:34
+
+method      BlacksmithSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java:19
+
+method      GoldThiefSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GoldThiefSprite.java:12
+
+method      FossilSkeletonSprite
+  app/src/main/java/com/github/epd/sprout/sprites/FossilSkeletonSprite.java:14
+
+method      GnollArcherSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java:16
+
+method      GnollSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GnollSprite.java:12
+
+method      BlueWraithSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BlueWraithSprite.java:12
+
+method      GreatCrabSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GreatCrabSprite.java:12
+
+method      SkeletonHand2Sprite
+  app/src/main/java/com/github/epd/sprout/sprites/SkeletonHand2Sprite.java:12
+
+method      Image
+  app/src/main/java/com/watabou/noosa/Image.java:41
+
+method      HermitCrabSprite
+  app/src/main/java/com/github/epd/sprout/sprites/HermitCrabSprite.java:14
+
+method      SpiderSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java:19
+
+method      ShadowYogSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowYogSprite.java:14
+
+method      WarlockSprite
+  app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java:16
+
+method      OtilukeSprite
+  app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java:16
+
+method      RatBossSprite
+  app/src/main/java/com/github/epd/sprout/sprites/RatBossSprite.java:12
+
+method      RatSprite
+  app/src/main/java/com/github/epd/sprout/sprites/RatSprite.java:12
+
+method      GnollTricksterSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:17
+
+method      ZotPhaseSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ZotPhaseSprite.java:14
+
+method      SpectralRatSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java:16
+
+method      TinkererSprite
+  app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:23
+
+method      UndeadSprite
+  app/src/main/java/com/github/epd/sprout/sprites/UndeadSprite.java:14
+
+method      GhostSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java:18
+
+method      CrabSprite
+  app/src/main/java/com/github/epd/sprout/sprites/CrabSprite.java:12
+
+method      StatueSprite
+  app/src/main/java/com/github/epd/sprout/sprites/StatueSprite.java:12
+
+method      FlyingProtectorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java:14
+
+method      FishProtectorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java:14
+
+method      ShellSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ShellSprite.java:14
+
+method      RatKingSprite
+  app/src/main/java/com/github/epd/sprout/sprites/RatKingSprite.java:20
+
+method      AdultDragonVioletSprite
+  app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java:19
+
+method      WandmakerSprite
+  app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:23
+
+method      DewProtectorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:14
+
+method      BanditSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BanditSprite.java:12
+
+method      ScorpionSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java:19
+
+method      ImpSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ImpSprite.java:15
+
+method      FetidRatSprite
+  app/src/main/java/com/github/epd/sprout/sprites/FetidRatSprite.java:17
+
+method      ZotSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:29
+
+method      GreenDragonSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:22
+
+method      InfectingFistSprite
+  app/src/main/java/com/github/epd/sprout/sprites/InfectingFistSprite.java:15
+
+method      BeeSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BeeSprite.java:12
+
+method      SteelBeeSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java:19
+
+method      MonkSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MonkSprite.java:15
+
+method      AlbinoPiranhaSprite
+  app/src/main/java/com/github/epd/sprout/sprites/AlbinoPiranhaSprite.java:13
+
+method      item
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:377
+
+method      SeniorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SeniorSprite.java:15
+
+method      BanditKingSprite
+  app/src/main/java/com/github/epd/sprout/sprites/BanditKingSprite.java:13
+
+method      Speck
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:62
+
+method      MimicSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MimicSprite.java:12
+
+method      SwarmSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SwarmSprite.java:12
+
+method      VelociroosterSprite
+  app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java:19
+
+method      TenguSprite
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:26
+
+method      CrabKingSprite
+  app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:20
+
+method      PiranhaSprite
+  app/src/main/java/com/github/epd/sprout/sprites/PiranhaSprite.java:13
+
+method      PinningFistSprite
+  app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java:15
+
+method      RottingFistSprite
+  app/src/main/java/com/github/epd/sprout/sprites/RottingFistSprite.java:15
+
+method      MonsterBoxSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MonsterBoxSprite.java:12
+
+method      MossySkeletonSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MossySkeletonSprite.java:14
+
+method      ShamanSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ShamanSprite.java:14
+
+method      GraveProtectorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java:14
+
+method      MrDestructo2dot0Sprite
+  app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java:17
+
+method      DwarfLichSprite
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:27
+
+method      ScorpioSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:17
+
+method      OtilukeNPCSprite
+  app/src/main/java/com/github/epd/sprout/sprites/OtilukeNPCSprite.java:12
+
+method      KupuaSprite
+  app/src/main/java/com/github/epd/sprout/sprites/KupuaSprite.java:12
+
+method      SeekingBombSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SeekingBombSprite.java:12
+
+method      ThiefKingSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:27
+
+method      SokobanCornerSheepSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SokobanCornerSheepSprite.java:13
+
+method      Halo
+  app/src/main/java/com/github/epd/sprout/effects/Halo.java:37
+
+method      GolemSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GolemSprite.java:13
+
+method      AcidicSprite
+  app/src/main/java/com/github/epd/sprout/sprites/AcidicSprite.java:12
+
+method      ThiefSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefSprite.java:12
+
+method      FogOfWar
+  app/src/main/java/com/github/epd/sprout/FogOfWar.java:65
+
+method      AlbinoSprite
+  app/src/main/java/com/github/epd/sprout/sprites/AlbinoSprite.java:12
+
+method      MagicEyeSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java:17
+
+method      WraithSprite
+  app/src/main/java/com/github/epd/sprout/sprites/WraithSprite.java:12
+
+method      DwarfKingTombSprite
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfKingTombSprite.java:13
+
+method      GooSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:20
+
+method      SentinelSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SentinelSprite.java:12
+
+method      GreyRatSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GreyRatSprite.java:12
+
+method      ElementalSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ElementalSprite.java:13
+
+method      BunnySprite
+  app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java:22
+
+method      GullinSprite
+  app/src/main/java/com/github/epd/sprout/sprites/GullinSprite.java:12
+
+method      RedDragonSprite
+  app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:24
+
+method      LarvaSprite
+  app/src/main/java/com/github/epd/sprout/sprites/LarvaSprite.java:13
+
+method      SokobanSheepSwitchSprite
+  app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSwitchSprite.java:13
+

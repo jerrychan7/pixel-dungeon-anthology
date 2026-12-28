@@ -1,0 +1,26 @@
+**app/src/main/java/com/github/epd/sprout/levels/traps/HeapGenTrap.java** — 24 lines, 5 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java
+
+1	
+2	package com.github.epd.sprout.levels.traps;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.mobs.npcs.SheepSokoban;
+6	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanCorner;
+7	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanSwitch;
+8	import com.github.epd.sprout.messages.Messages;
+9	
+10	public class HeapGenTrap {
+11	
+12		private static final String name = Messages.get(HeapGenTrap.class, "name");
+13		public static boolean gen = false;
+14	
+15		// 00x66CCEE
+16	
+17		public static void trigger(int pos, Char ch) {
+18	
+19			if (ch instanceof SheepSokoban || ch instanceof SheepSokobanCorner || ch instanceof SheepSokobanSwitch) {
+20				gen = true;
+21			}
+22		}
+23	}
+24	

@@ -1,0 +1,109 @@
+Dungeon.java:1300 if (passable == null || passable.length != Dungeon.level.getLength())
+Dungeon.java:1301 passable = new boolean[Dungeon.level.getLength()];
+Dungeon.java:1310 BArray.or(pass, Level.avoid, passable);
+Dungeon.java:1312 System.arraycopy(pass, 0, passable, 0, Dungeon.level.getLength());
+Dungeon.java:1327 if (level.adjacent(from, to)) {
+Dungeon.java:1328 return Actor.findChar(to) == null && (pass[to] || Level.avoid[to]) ? to : -1;
+Dungeon.java:1333 BArray.or(pass, Level.avoid, passable);
+Dungeon.java:1335 System.arraycopy(pass, 0, passable, 0, Dungeon.level.getLength());
+Dungeon.java:1352 BArray.or(pass, Level.avoid, passable);
+Dungeon.java:1354 System.arraycopy(pass, 0, passable, 0, Dungeon.level.getLength());
+levels/Level.java:1235 public void mobPress(Mob mob) {
+levels/Level.java:1348 public void updateFieldOfView(Char c, boolean[] fieldOfView) {
+levels/Level.java:1369 if (c.buff(TalismanOfForesight.Foresight.class).level() > 35)
+levels/Level.java:1370 sense = (c.buff(TalismanOfForesight.Foresight.class).level() < 48) ? 2 : 3;
+levels/Level.java:1454 return !(tile < 0 || tile >= LENGTH);
+levels/Level.java:1470 return Messages.get(Level.class, "chasm_name");
+levels/Level.java:1480 return Messages.get(Level.class, "floor_name");
+levels/Level.java:1482 return Messages.get(Level.class, "grass_name");
+levels/Level.java:1484 return Messages.get(Level.class, "water_name");
+levels/Level.java:1488 return Messages.get(Level.class, "wall_name");
+levels/Level.java:1490 return Messages.get(Level.class, "closed_door_name");
+levels/Level.java:1492 return Messages.get(Level.class, "open_door_name");
+levels/Level.java:1494 return Messages.get(Level.class, "entrance_name");
+levels/Level.java:1496 return Messages.get(Level.class, "exit_name");
+levels/Level.java:1498 return Messages.get(Level.class, "embers_name");
+levels/Level.java:1500 return Messages.get(Level.class, "locked_door_name");
+levels/Level.java:1502 return Messages.get(Level.class, "pedestal_name");
+levels/Level.java:1504 return Messages.get(Level.class, "barricade_name");
+levels/Level.java:1506 return Messages.get(Level.class, "high_grass_name");
+levels/Level.java:1508 return Messages.get(Level.class, "locked_exit_name");
+levels/Level.java:1510 return Messages.get(Level.class, "unlocked_exit_name");
+levels/Level.java:1512 return Messages.get(Level.class, "well_name");
+levels/Level.java:1514 return Messages.get(Level.class, "empty_well_name");
+levels/Level.java:1517 return Messages.get(Level.class, "statue_name");
+levels/Level.java:1535 return Messages.get(Level.class, "inactive_trap_name");
+levels/Level.java:1537 return Messages.get(Level.class, "bookshelf_name");
+levels/Level.java:1539 return Messages.get(Level.class, "alchemy_name");
+levels/Level.java:1541 return Messages.get(Level.class, "shrub_name");
+levels/Level.java:1551 return Messages.get(Level.class, "chasm_desc");
+levels/Level.java:1553 return Messages.get(Level.class, "water_desc");
+levels/Level.java:1555 return Messages.get(Level.class, "entrance_desc");
+levels/Level.java:1558 return Messages.get(Level.class, "exit_desc");
+levels/Level.java:1560 return Messages.get(Level.class, "embers_desc");
+levels/Level.java:1562 return Messages.get(Level.class, "high_grass_desc");
+levels/Level.java:1564 return Messages.get(Level.class, "shrub_desc");
+levels/Level.java:1566 return Messages.get(Level.class, "locked_door_desc");
+levels/Level.java:1568 return Messages.get(Level.class, "locked_exit_desc");
+levels/Level.java:1570 return Messages.get(Level.class, "barricade_desc");
+levels/Level.java:1579 return Messages.get(Level.class, "actrap_desc");
+levels/Level.java:1581 return Messages.get(Level.class, "inactive_trap_desc");
+levels/Level.java:1584 return Messages.get(Level.class, "statue_desc");
+levels/Level.java:1586 return Messages.get(Level.class, "alchemy_desc");
+levels/Level.java:1588 return Messages.get(Level.class, "empty_well_desc");
+levels/Level.java:1601 return WIDTH;
+levels/Level.java:1605 return HEIGHT;
+levels/Level.java:1609 return WIDTH * HEIGHT;
+actors/hero/Hero.java:1277 tenacity += ((RingOfTenacity.Tenacity) buff).level;
+actors/hero/Hero.java:1286 && HP <= HT * Fury.LEVEL) {
+actors/hero/Hero.java:1310 for (Mob m : Dungeon.level.mobs) {
+actors/hero/Hero.java:1311 if (Level.fieldOfView[m.pos] && m.hostile) {
+actors/hero/Hero.java:1360 if (Dungeon.level.adjacent(pos, target)) {
+actors/hero/Hero.java:1365 if (Level.pit[target] && !flying && !Level.solid[target]) {
+actors/hero/Hero.java:1374 if (Level.passable[target] || Level.avoid[target]) {
+actors/hero/Hero.java:1382 if (path == null || path.isEmpty() || !Dungeon.level.adjacent(pos, path.getFirst()))
+actors/hero/Hero.java:1387 //looks ahead for path validity, up to length-1 or 2.
+actors/hero/Hero.java:1392 if (!Level.passable[cell] || (Dungeon.visible[cell] && Actor.findChar(cell) != null)) {
+actors/hero/Hero.java:1401 int len = Dungeon.level.getLength();
+actors/hero/Hero.java:1402 boolean[] p = Level.passable;
+actors/hero/Hero.java:1403 boolean[] v = Dungeon.level.visited;
+actors/hero/Hero.java:1404 boolean[] m = Dungeon.level.mapped;
+actors/hero/Hero.java:1410 path = Dungeon.findPath(this, pos, target, passable, Level.fieldOfView);
+actors/hero/Hero.java:1445 if (Dungeon.level.map[cell] == Terrain.ALCHEMY && cell != pos) {
+actors/hero/Hero.java:1449 } else if (Level.fieldOfView[cell]
+actors/hero/Hero.java:1460 } else if ((heap = Dungeon.level.heaps.get(cell)) != null
+actors/hero/Hero.java:1478 } else if (Dungeon.level.map[cell] == Terrain.LOCKED_DOOR
+actors/hero/Hero.java:1479 || Dungeon.level.map[cell] == Terrain.LOCKED_EXIT) {
+actors/hero/Hero.java:1483 } else if (cell == Dungeon.level.exit && (Dungeon.depth < 26 || Dungeon.townCheck(Dungeon.depth))) {
+actors/hero/Hero.java:1487 } else if (cell == Dungeon.level.entrance) {
+actors/hero/Hero.java:1491 } else if ((Dungeon.level.map[cell] == Terrain.SHRUB && Dungeon.depth == 27)
+actors/hero/Hero.java:1492 || Dungeon.level.map[cell] == Terrain.BOOKSHELF){
+actors/hero/Hero.java:1563 if (buff(HornOfPlenty.hornRecharge.class).level() > 30) {
+actors/hero/Hero.java:1619 if (((RingOfMight.Might) buff).level > 0) {
+actors/hero/Hero.java:1620 HT += ((RingOfMight.Might) buff).level * 5;
+actors/hero/Hero.java:1640 if (((RingOfMight.Might) buff).level > 0) {
+actors/hero/Hero.java:1641 HT -= ((RingOfMight.Might) buff).level * 5;
+actors/hero/Hero.java:1712 int length = Dungeon.level.getLength();
+actors/hero/Hero.java:1713 int[] map = Dungeon.level.map;
+actors/hero/Hero.java:1714 boolean[] visited = Dungeon.level.visited;
+actors/hero/Hero.java:1715 boolean[] discoverable = Level.discoverable;
+actors/hero/Hero.java:1717 for (int i = 0; i < length; i++) {
+actors/hero/Hero.java:1725 Level.set(i, Terrain.discover(terr));
+actors/hero/Hero.java:1743 if ((Level.passable[cell] || Level.avoid[cell])
+actors/hero/Hero.java:1744 && Dungeon.level.heaps.get(cell) == null) {
+actors/hero/Hero.java:1758 Dungeon.level.drop(item, cell).sprite.drop(pos);
+actors/hero/Hero.java:1777 if (Level.water[pos]) {
+actors/hero/Hero.java:1783 Dungeon.level.press(pos, this);
+actors/hero/Hero.java:1815 int door = Dungeon.level.map[doorCell];
+actors/hero/Hero.java:1817 Level.set(doorCell, door == Terrain.LOCKED_DOOR ? Terrain.DOOR
+actors/hero/Hero.java:1831 Heap heap = Dungeon.level.heaps
+actors/hero/Hero.java:1859 int cx = pos % Dungeon.level.getWidth();
+actors/hero/Hero.java:1860 int cy = pos / Dungeon.level.getWidth();
+actors/hero/Hero.java:1866 if (bx >= Dungeon.level.getWidth()) {
+actors/hero/Hero.java:1867 bx = Dungeon.level.getWidth() - 1;
+actors/hero/Hero.java:1874 if (by >= Dungeon.level.getHeight()) {
+actors/hero/Hero.java:1875 by = Dungeon.level.getHeight() - 1;
+actors/hero/Hero.java:1887 for (int x = ax, p = ax + y * Dungeon.level.getWidth(); x <= bx; x++, p++) {
+actors/hero/Hero.java:1895 if (Level.secret[p]
+actors/hero/Hero.java:1898 int oldValue = Dungeon.level.map[p];
+actors/hero/Hero.java:1902 Level.set(p, Terrain.discover(oldValue));

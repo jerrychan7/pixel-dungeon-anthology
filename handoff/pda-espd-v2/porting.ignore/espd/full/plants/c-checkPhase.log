@@ -1,0 +1,7 @@
+
+Callers of "checkPhase" (1):
+
+method com.github.epd.sprout.plants::Plant::checkPhase (java) — app/src/main/java/com/github/epd/sprout/plants/Plant.java:58
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:196
+

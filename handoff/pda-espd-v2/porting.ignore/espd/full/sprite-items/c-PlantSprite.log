@@ -1,0 +1,24 @@
+
+Callers of "PlantSprite" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.sprites::PlantSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:12 (5):
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:26
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java:5
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:40
+
+method      WndInfoPlant [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java:11
+
+field       sprite [references]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:45
+
+
+method com.github.epd.sprout.sprites::PlantSprite::PlantSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:27 (0):
+
+  (no callers)

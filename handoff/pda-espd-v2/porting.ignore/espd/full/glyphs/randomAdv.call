@@ -1,0 +1,5 @@
+
+Callers of "randomAdv" (0):
+
+method com.github.epd.sprout.items.armor::Armor::Glyph::randomAdv (java) — app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:391
+[i] No callers found for "randomAdv"

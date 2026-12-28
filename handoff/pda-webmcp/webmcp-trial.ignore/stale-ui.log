@@ -1,0 +1,18 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/trial.browser.test.tsx
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ✓ |app| src/ui/trial.browser.test.tsx (3 tests) 51542ms
+   ✓ 首页忽略游戏的试用参数，地址或列表里选的语言仍存到普通设置 8056ms
+   ✓ 普通局持锁时可试用；语言过期刷新、手动刷新、后退缓存恢复后均为空，常规记录和备份不变 43074ms
+   ✓ 启动、改地址、写进度、徽章和排行不访问浏览器存储和锁 410ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  05:02:22
+   Duration  54.01s (tests 98%, worker 2%)
+
+The browser did not close within 30000ms. The browser process will be killed when the process exits.
+close timed out after 10000ms
+Tests closed successfully but something prevents 2 Vite servers from exiting
+You can try to identify the cause by enabling "hanging-process" reporter. See https://vitest.dev/guide/reporters.html#hanging-process-reporter

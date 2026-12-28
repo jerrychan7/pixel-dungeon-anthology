@@ -1,0 +1,44 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java** — 42 lines, 9 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.ui.BuffIndicator;
+6	import com.watabou.utils.Bundle;
+7	
+8	public class SnipersMark extends FlavourBuff {
+9	
+10		public int object = 0;
+11	
+12		private static final String OBJECT = "object";
+13	
+14		@Override
+15		public void storeInBundle(Bundle bundle) {
+16			super.storeInBundle(bundle);
+17			bundle.put(OBJECT, object);
+18	
+19		}
+20	
+21		@Override
+22		public void restoreFromBundle(Bundle bundle) {
+23			super.restoreFromBundle(bundle);
+24			object = bundle.getInt(OBJECT);
+25		}
+26	
+27		@Override
+28		public int icon() {
+29			return BuffIndicator.MARK;
+30		}
+31	
+32		@Override
+33		public String toString() {
+34			return Messages.get(this, "name");
+35		}
+36	
+37		@Override
+38		public String desc() {
+39			return Messages.get(this, "desc");
+40		}
+41	}
+42	

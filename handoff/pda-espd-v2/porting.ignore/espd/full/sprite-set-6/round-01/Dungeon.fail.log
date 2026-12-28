@@ -1,0 +1,20 @@
+**fail** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:1244
+**Signature:** `void (String desc)`
+
+```java
+1244		public static void fail(String desc) {
+1245			resultDescription = desc;
+1246			if (hero.belongings.getItem(Ankh.class) == null) {
+1247				Rankings.INSTANCE.submit(false);
+1248			}
+1249			try {
+1250				saveAll();
+1251			} catch (Exception e) {
+1252			}
+1253		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** submit (app/src/main/java/com/github/epd/sprout/Rankings.java:36), getItem (app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:102), saveAll (app/src/main/java/com/github/epd/sprout/Dungeon.java:1027)
+**Called by ←** damageHero (app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:145), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:76), onDeath (app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:79), zap (app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:157), explode (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:151), die (app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:71), doRead (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:71), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:135), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:97), act (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:120), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:107), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:98), +45 more

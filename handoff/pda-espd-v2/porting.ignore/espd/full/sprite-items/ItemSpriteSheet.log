@@ -1,0 +1,370 @@
+**app/src/main/java/com/github/epd/sprout/sprites/ItemSpriteSheet.java** — 368 lines, 305 symbols · used by 229 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/Dewdrop.java, app/src/main/java/com/github/epd/sprout/items/EasterEgg.java, app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/Gold.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java, +221 more
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	public class ItemSpriteSheet {
+5	
+6		private static final int WIDTH = 16;
+7	
+8		private static int xy(int x, int y){
+9			x -= 1; y -= 1;
+10			return x + WIDTH*y;
+11		}
+12	
+13		private static final int PLACEHOLDERS   =                           xy(1, 1);
+14		private static final int UNCOLLECTABLE  =                           xy(7, 1);
+15		private static final int KEYS           =                           xy(14, 1);
+16	
+17		public static final int NULLWARN                = PLACEHOLDERS + 0;
+18		public static final int WEAPON                  = PLACEHOLDERS + 1;
+19		public static final int ARMOR                   = PLACEHOLDERS + 2;
+20		public static final int RING                    = PLACEHOLDERS + 3;
+21		public static final int SMTH                    = PLACEHOLDERS + 4;
+22		public static final int DEWDROP                 = UNCOLLECTABLE + 0;
+23		public static final int YELLOWDEWDROP           = UNCOLLECTABLE + 1;
+24		public static final int REDDEWDROP              = UNCOLLECTABLE + 2;
+25		public static final int VIOLETDEWDROP           = UNCOLLECTABLE + 3;
+26		public static final int PETAL                   = UNCOLLECTABLE + 4;
+27		public static final int SANDBAG                 = UNCOLLECTABLE + 5;
+28		public static final int GOLD                    = UNCOLLECTABLE + 6;
+29		public static final int IRON_KEY                = KEYS + 0;
+30		public static final int GOLDEN_KEY              = KEYS + 1;
+31		public static final int SKELETON_KEY            = KEYS + 2;
+32	
+33		private static final int HEAPS          =                           xy(1, 2);
+34	
+35		public static final int BONES                   = HEAPS + 0;
+36		public static final int REMAINS                 = HEAPS + 1;
+37		public static final int TOMB                    = HEAPS + 2;
+38		public static final int GRAVE                   = HEAPS + 3;
+39		public static final int CHEST                   = HEAPS + 4;
+40		public static final int LOCKED_CHEST            = HEAPS + 5;
+41		public static final int CRYSTAL_CHEST           = HEAPS + 6;
+42	
+43		private static final int WEAPONS        =                           xy(1, 3);
+44	
+45		public static final int KNUCKLEDUSTER           = WEAPONS + 0;
+46		public static final int DAGGER                  = WEAPONS + 1;
+47		public static final int SHORT_SWORD             = WEAPONS + 2;
+48		public static final int QUARTERSTAFF            = WEAPONS + 3;
+49		public static final int SPEAR                   = WEAPONS + 4;
+50		public static final int MACE                    = WEAPONS + 5;
+51		public static final int SWORD                   = WEAPONS + 6;
+52		public static final int BATTLE_AXE              = WEAPONS + 7;
+53		public static final int LONG_SWORD              = WEAPONS + 8;
+54		public static final int WAR_HAMMER              = WEAPONS + 9;
+55		public static final int GLAIVE                  = WEAPONS + 10;
+56	
+57		private static final int MISSILES       =                           xy(1, 4);
+58	
+59		public static final int DART                    = MISSILES + 0;
+60		public static final int BOOMERANG               = MISSILES + 1;
+61		public static final int INCENDIARY_DART         = MISSILES + 2;
+62		public static final int SHURIKEN                = MISSILES + 3;
+63		public static final int CURARE_DART             = MISSILES + 4;
+64		public static final int JAVELIN                 = MISSILES + 5;
+65		public static final int TOMAHAWK                = MISSILES + 6;
+66		public static final int WAVE                    = MISSILES + 7;
+67		public static final int SKULLWEP                = MISSILES + 8;
+68		public static final int RICEBALL                = MISSILES + 9;
+69	
+70		private static final int ARMORS         =                           xy(1, 5);
+71	
+72		public static final int ARMOR_CLOTH             = ARMORS + 0;
+73		public static final int ARMOR_LEATHER           = ARMORS + 1;
+74		public static final int ARMOR_MAIL              = ARMORS + 2;
+75		public static final int ARMOR_SCALE             = ARMORS + 3;
+76		public static final int ARMOR_PLATE             = ARMORS + 4;
+77		public static final int ARMOR_WARRIOR           = ARMORS + 5;
+78		public static final int ARMOR_MAGE              = ARMORS + 6;
+79		public static final int ARMOR_ROGUE             = ARMORS + 7;
+80		public static final int ARMOR_HUNTRESS          = ARMORS + 8;
+81	
+82		private static final int RINGS          =                           xy(1, 7);
+83	
+84		public static final int RING_GARNET             = RINGS + 0;
+85		public static final int RING_RUBY               = RINGS + 1;
+86		public static final int RING_TOPAZ              = RINGS + 2;
+87		public static final int RING_EMERALD            = RINGS + 3;
+88		public static final int RING_ONYX               = RINGS + 4;
+89		public static final int RING_OPAL               = RINGS + 5;
+90		public static final int RING_TOURMALINE         = RINGS + 6;
+91		public static final int RING_SAPPHIRE           = RINGS + 7;
+92		public static final int RING_AMETHYST           = RINGS + 8;
+93		public static final int RING_QUARTZ             = RINGS + 9;
+94		public static final int RING_AGATE              = RINGS + 10;
+95		public static final int RING_DIAMOND            = RINGS + 11;
+96	
+97		private static final int WANDS          =                           xy(1, 8);
+98	
+99		public static final int WAND_MAGIC_MISSILE      = WANDS + 0;
+100		public static final int WAND_AVALANCHE          = WANDS + 1;
+101		public static final int WAND_TELEPORTATION      = WANDS + 2;
+102		public static final int WAND_FIREBOLT           = WANDS + 3;
+103		public static final int WAND_TELEKINESIS        = WANDS + 4;
+104		public static final int WAND_REGROWTH           = WANDS + 5;
+105		public static final int WAND_AMOK               = WANDS + 6;
+106		public static final int WAND_VENOM              = WANDS + 7;
+107		public static final int WAND_BLINK              = WANDS + 8;
+108		public static final int WAND_SLOWNESS           = WANDS + 9;
+109		public static final int WAND_LIGHTNING          = WANDS + 10;
+110		public static final int WAND_DISINTEGRATION     = WANDS + 11;
+111		public static final int WAND_FLOCK              = WANDS + 12;
+112		public static final int WAND_PRISMATIC          = WANDS + 13;
+113		public static final int WAND_FROST              = WANDS + 14;
+114		public static final int WAND_BLASTWAVE          = WANDS + 15;
+115	
+116		private static final int WANDS2         =                           xy(1, 9);
+117	
+118		public static final int WAND_POISON             = WANDS2 + 0;
+119		public static final int WAND_TRANSFUTION        = WANDS2 + 1;
+120	
+121		private static final int ARTIFACTS_S    =                           xy(1, 10);
+122	
+123		public static final int ARTIFACT_CLOAK          = ARTIFACTS_S + 0;
+124		public static final int ARTIFACT_ARMBAND        = ARTIFACTS_S + 1;
+125		public static final int ARTIFACT_CAPE           = ARTIFACTS_S + 2;
+126		public static final int ARTIFACT_TALISMAN       = ARTIFACTS_S + 3;
+127		public static final int ARTIFACT_HOURGLASS      = ARTIFACTS_S + 4;
+128		public static final int ARTIFACT_TOOLKIT        = ARTIFACTS_S + 5;
+129		public static final int ARTIFACT_SPELLBOOK      = ARTIFACTS_S + 6;
+130		public static final int ARTIFACT_BEACON         = ARTIFACTS_S + 7;
+131		public static final int TOWEL                   = ARTIFACTS_S + 8;
+132		public static final int OTILUKES_SPECS          = ARTIFACTS_S + 9;
+133		public static final int AUTOPOTION              = ARTIFACTS_S + 10;
+134		public static final int WHISTLE                 = ARTIFACTS_S + 11;
+135		public static final int RING_DISINTEGRATION     = ARTIFACTS_S + 12;
+136		public static final int RING_FROST              = ARTIFACTS_S + 13;
+137	
+138		private static final int WEAPONS_SP     =                           xy(1, 11);
+139	
+140		public static final int TRIDENT                 = WEAPONS_SP + 0;
+141		public static final int ARESSWORD               = WEAPONS_SP + 1;
+142		public static final int JUPITERSWRAITH          = WEAPONS_SP + 2;
+143		public static final int CROMAXE                 = WEAPONS_SP + 3;
+144		public static final int LOKISFLAIL              = WEAPONS_SP + 4;
+145		public static final int CHAINSAW                = WEAPONS_SP + 5;
+146		public static final int SPORK                   = WEAPONS_SP + 6;
+147		public static final int ROYALSPORK              = WEAPONS_SP + 7;
+148	
+149	
+150		private static final int EXPLOSIVES     =                           xy(1, 12);
+151	
+152		public static final int ACTIVEMRD               = EXPLOSIVES + 0;
+153		public static final int INACTIVEMRD             = EXPLOSIVES + 1;
+154		public static final int ACTIVEMRD2              = EXPLOSIVES + 2;
+155		public static final int INACTIVEMRD2            = EXPLOSIVES + 3;
+156		public static final int ORBOFZOT                = EXPLOSIVES + 4;
+157		public static final int CLUSTER_BOMB            = EXPLOSIVES + 5;
+158		public static final int SEEKING_BOMB            = EXPLOSIVES + 6;
+159		public static final int DIZZY_BOMB              = EXPLOSIVES + 7;
+160		public static final int SMART_BOMB              = EXPLOSIVES + 8;
+161		public static final int SEEKING_CLUSTER_BOMB    = EXPLOSIVES + 9;
+162		public static final int HOLY_HAND_GRENADE       = EXPLOSIVES + 10;
+163		public static final int RICEBOMB                = EXPLOSIVES + 11;
+164		public static final int BOMB                    = EXPLOSIVES + 12;
+165		public static final int DBL_BOMB                = EXPLOSIVES + 13;
+166	
+167		private static final int ONETIME        =                           xy(1, 13);
+168	
+169		public static final int MASTERY                 = ONETIME + 0;
+170		public static final int KIT                     = ONETIME + 1;
+171		public static final int AMULET                  = ONETIME + 2;
+172		public static final int WEIGHT                  = ONETIME + 3;
+173		public static final int HONEYPOT                = ONETIME + 4;
+174		public static final int SHATTPOT                = ONETIME + 5;
+175		public static final int STL_HONEYPOT            = ONETIME + 6;
+176		public static final int STL_SHATTPOT            = ONETIME + 7;
+177		public static final int UPGRADEGOO_YELLOW       = ONETIME + 8;
+178		public static final int UPGRADEGOO_RED          = ONETIME + 9;
+179		public static final int UPGRADEGOO_VIOLET       = ONETIME + 10;
+180		public static final int DWARFHAMMER             = ONETIME + 11;
+181		public static final int TORCH                   = ONETIME + 12;
+182		public static final int STYLUS                  = ONETIME + 13;
+183		public static final int ANKH                    = ONETIME + 14;
+184	
+185		private static final int ONETIME2       =                           xy(1, 14);
+186	
+187		public static final int EGG                     = ONETIME2 + 0;
+188		public static final int EASTEREGG               = ONETIME2 + 1;
+189		public static final int STONE                   = ONETIME2 + 2;
+190		public static final int NORNGREEN               = ONETIME2 + 3;
+191		public static final int NORNBLUE                = ONETIME2 + 4;
+192		public static final int NORNORANGE              = ONETIME2 + 5;
+193		public static final int NORNPURPLE              = ONETIME2 + 6;
+194		public static final int NORNYELLOW              = ONETIME2 + 7;
+195		public static final int BEACON                  = ONETIME2 + 8;
+196		public static final int ADAMANT_WEAPON          = ONETIME2 + 9;
+197		public static final int ARMOR_ADAMANT           = ONETIME2 + 10;
+198		public static final int RING_ADAMANT            = ONETIME2 + 11;
+199		public static final int WAND_ADAMANT            = ONETIME2 + 12;
+200	
+201		private static final int CONTAINERS     =                           xy(1, 15);
+202	
+203		public static final int VIAL                    = CONTAINERS + 0;
+204		public static final int POUCH                   = CONTAINERS + 1;
+205		public static final int HOLDER                  = CONTAINERS + 2;
+206		public static final int BANDOLIER               = CONTAINERS + 3;
+207		public static final int HOLSTER                 = CONTAINERS + 4;
+208		public static final int CHAIN                   = CONTAINERS + 5;
+209		public static final int KEYRING                 = CONTAINERS + 6;
+210	
+211		private static final int QUEST          =                           xy(1, 16);
+212	
+213		public static final int DUST                    = QUEST + 0;
+214		public static final int PICKAXE                 = QUEST + 1;
+215		public static final int ORE                     = QUEST + 2;
+216		public static final int TOKEN                   = QUEST + 3;
+217		public static final int ANVIL                   = QUEST + 4;
+218	
+219		private static final int FOOD           =                           xy(1, 18);  //16 slots
+220	
+221		public static final int MEAT                    = FOOD + 0;
+222		public static final int STEAK                   = FOOD + 1;
+223		public static final int OVERPRICED              = FOOD + 2;
+224		public static final int CARPACCIO               = FOOD + 3;
+225		public static final int BLANDFRUIT              = FOOD + 4;
+226		public static final int RATION                  = FOOD + 5;
+227		public static final int PASTY                   = FOOD + 6;
+228		public static final int MYSTERYMEAT             = FOOD + 7;
+229	
+230		private static final int SCROLLS        =                           xy(1, 20);  //16 slots
+231	
+232		public static final int SCROLL_KAUNAN           = SCROLLS + 0;
+233		public static final int SCROLL_SOWILO           = SCROLLS + 1;
+234		public static final int SCROLL_LAGUZ            = SCROLLS + 2;
+235		public static final int SCROLL_YNGVI            = SCROLLS + 3;
+236		public static final int SCROLL_GYFU             = SCROLLS + 4;
+237		public static final int SCROLL_RAIDO            = SCROLLS + 5;
+238		public static final int SCROLL_ISAZ             = SCROLLS + 6;
+239		public static final int SCROLL_MANNAZ           = SCROLLS + 7;
+240		public static final int SCROLL_NAUDIZ           = SCROLLS + 8;
+241		public static final int SCROLL_BERKANAN         = SCROLLS + 9;
+242		public static final int SCROLL_NCOSRANE         = SCROLLS + 10;
+243		public static final int SCROLL_TIWAZ            = SCROLLS + 11;
+244		public static final int SCROLL_NENDIL           = SCROLLS + 12;
+245	
+246		private static final int POTIONS        =                           xy(1, 21);  //16 slots
+247	
+248		public static final int POTION_CRIMSON          = POTIONS + 0;
+249		public static final int POTION_AMBER            = POTIONS + 1;
+250		public static final int POTION_GOLDEN           = POTIONS + 2;
+251		public static final int POTION_JADE             = POTIONS + 3;
+252		public static final int POTION_TURQUOISE        = POTIONS + 4;
+253		public static final int POTION_AZURE            = POTIONS + 5;
+254		public static final int POTION_INDIGO           = POTIONS + 6;
+255		public static final int POTION_MAGENTA          = POTIONS + 7;
+256		public static final int POTION_BISTRE           = POTIONS + 8;
+257		public static final int POTION_CHARCOAL         = POTIONS + 9;
+258		public static final int POTION_SILVER           = POTIONS + 10;
+259		public static final int POTION_IVORY            = POTIONS + 11;
+260		public static final int POTION_AQUA             = POTIONS + 12;
+261		public static final int POTION_HONEY            = POTIONS + 13;
+262		public static final int POTION_VIOLET           = POTIONS + 14;
+263	
+264		// Row Twelve: Seeds
+265		private static final int SEEDS        =                             xy(1, 23);  //16 slots
+266	
+267		public static final int SEED_ROTBERRY           = SEEDS + 0;
+268		public static final int SEED_FIREBLOOM          = SEEDS + 1;
+269		public static final int SEED_BLINDWEED          = SEEDS + 2;
+270		public static final int SEED_SUNGRASS           = SEEDS + 3;
+271		public static final int SEED_ICECAP             = SEEDS + 4;
+272		public static final int SEED_STORMVINE          = SEEDS + 5;
+273		public static final int SEED_SORROWMOSS         = SEEDS + 6;
+274		public static final int SEED_DREAMFOIL          = SEEDS + 7;
+275		public static final int SEED_EARTHROOT          = SEEDS + 8;
+276		public static final int SEED_FADELEAF           = SEEDS + 9;
+277		public static final int SEED_BLANDFRUIT         = SEEDS + 10;
+278	
+279		private static final int SEEDS2        =                             xy(1, 24);  //16 slots
+280	
+281		public static final int SEED_FLYTRAP            = SEEDS2 + 0;
+282		public static final int SEED_DEWCATCHER         = SEEDS2 + 1;
+283		public static final int SEED_STARFLOWER         = SEEDS2 + 2;
+284		public static final int SEED_PHASEPITCHER       = SEEDS2 + 3;
+285		public static final int SEED_DUNGEONNUT         = SEEDS2 + 4;
+286		public static final int SEED_TOASTEDDUNGEONNUT  = SEEDS2 + 5;
+287		public static final int SEED_GOLDENDUNGEONNUT   = SEEDS2 + 6;
+288		public static final int SEED_RICE               = SEEDS2 + 7;
+289	
+290		private static final int BERRY        =                              xy(1, 25);  //16 slots
+291	
+292		public static final int SEED_CLOUDBERRY         = BERRY + 0;
+293		public static final int SEED_BLUEBERRY          = BERRY + 1;
+294		public static final int SEED_MOONBERRY          = BERRY + 2;
+295		public static final int SEED_FULLMOONBERRY      = BERRY + 3;
+296		public static final int SEED_BLACKBERRY         = BERRY + 4;
+297	
+298		private static final int MUSHROOMS        =                      xy(1, 26);  //16 slots
+299	
+300		public static final int MUSHROOM                = MUSHROOMS + 0;
+301		public static final int MUSHROOM_LANTERN        = MUSHROOMS + 1;
+302		public static final int MUSHROOM_EARTHSTAR      = MUSHROOMS + 2;
+303		public static final int MUSHROOM_LICHEN         = MUSHROOMS + 3;
+304		public static final int MUSHROOM_DEATHCAP       = MUSHROOMS + 4;
+305		public static final int MUSHROOM_BLUEMILK       = MUSHROOMS + 5;
+306		public static final int MUSHROOM_GOLDENJELLY    = MUSHROOMS + 6;
+307		public static final int MUSHROOM_PIXIEPARASOL   = MUSHROOMS + 7;
+308	
+309		private static final int TELEPORTER =                               xy(1, 29);
+310	
+311		public static final int BOOKOFDEAD              = TELEPORTER + 0;
+312		public static final int BOOKOFLIFE              = TELEPORTER + 1;
+313		public static final int BOOKOFTRANSCENDENCE     = TELEPORTER + 2;
+314		public static final int PALANTIR                = TELEPORTER + 3;
+315		public static final int COIN                    = TELEPORTER + 4;
+316		public static final int BONE                    = TELEPORTER + 5;
+317		public static final int SHELL                   = TELEPORTER + 6;
+318		public static final int ANCIENTKEY              = TELEPORTER + 7;
+319		public static final int OTILUKES_JOURNAL        = TELEPORTER + 8;
+320		public static final int SANCHIKARAH             = TELEPORTER + 9;
+321		public static final int PAGE_0                  = TELEPORTER + 10;
+322		public static final int PAGE_1                  = TELEPORTER + 11;
+323		public static final int PAGE_2                  = TELEPORTER + 12;
+324		public static final int PAGE_3                  = TELEPORTER + 13;
+325		public static final int PAGE_4                  = TELEPORTER + 14;
+326		public static final int PAGE_5                  = TELEPORTER + 15;
+327		public static final int PAGE_6                  = TELEPORTER + 16;
+328		public static final int PAGE_7                  = TELEPORTER + 17;
+329		public static final int PAGE_8                  = TELEPORTER + 18;
+330		public static final int PAGE_9                  = TELEPORTER + 19;
+331		public static final int PAGE_10                 = TELEPORTER + 20;
+332		public static final int PAGE_11                 = TELEPORTER + 21;
+333		public static final int PAGE_12                 = TELEPORTER + 22;
+334		public static final int PAGE_13                 = TELEPORTER + 23;
+335		public static final int PAGE_14                 = TELEPORTER + 24;
+336		public static final int PAGE_15                 = TELEPORTER + 25;
+337		public static final int PAGE_16                 = TELEPORTER + 26;
+338		public static final int PAGE_17                 = TELEPORTER + 27;
+339		public static final int PAGE_18                 = TELEPORTER + 28;
+340		public static final int PAGE_19                 = TELEPORTER + 29;
+341		public static final int PAGE_20                 = TELEPORTER + 30;
+342		public static final int PAGE_21                 = TELEPORTER + 31;
+343	
+344	
+345		private static final int ARTIFACT_D        =                        xy(1, 31);  //16 slots
+346	
+347		public static final int ARTIFACT_HORN1          = ARTIFACT_D + 0;
+348		public static final int ARTIFACT_HORN2          = ARTIFACT_D + 1;
+349		public static final int ARTIFACT_HORN3          = ARTIFACT_D + 2;
+350		public static final int ARTIFACT_HORN4          = ARTIFACT_D + 3;
+351		public static final int ARTIFACT_CHALICE1       = ARTIFACT_D + 4;
+352		public static final int ARTIFACT_CHALICE2       = ARTIFACT_D + 5;
+353		public static final int ARTIFACT_CHALICE3       = ARTIFACT_D + 6;
+354		public static final int ARTIFACT_SANDALS        = ARTIFACT_D + 7;
+355		public static final int ARTIFACT_SHOES          = ARTIFACT_D + 8;
+356		public static final int ARTIFACT_BOOTS          = ARTIFACT_D + 9;
+357		public static final int ARTIFACT_GREAVES        = ARTIFACT_D + 10;
+358		public static final int ARTIFACT_ROSE1          = ARTIFACT_D + 11;
+359		public static final int ARTIFACT_ROSE2          = ARTIFACT_D + 12;
+360		public static final int ARTIFACT_ROSE3          = ARTIFACT_D + 13;
+361	
+362		private static final int UNKNOWN    =                                xy(1, 32);
+363	
+364		public static final int PUDDING_CUP             = UNKNOWN + 0;
+365		public static final int SKULL                   = UNKNOWN + 4;
+366		
+367	}
+368	

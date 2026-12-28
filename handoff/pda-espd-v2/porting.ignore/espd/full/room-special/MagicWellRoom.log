@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java** — 55 lines, 5 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.special;
+2	
+3	import com.github.epd.sprout.ShatteredPixelDungeon;
+4	import com.github.epd.sprout.actors.blobs.WaterOfAwareness;
+5	import com.github.epd.sprout.actors.blobs.WaterOfHealth;
+6	import com.github.epd.sprout.actors.blobs.WaterOfTransmutation;
+7	import com.github.epd.sprout.actors.blobs.WellWater;
+8	import com.github.epd.sprout.levels.Level;
+9	import com.github.epd.sprout.levels.Terrain;
+10	import com.github.epd.sprout.levels.painters.Painter;
+11	import com.watabou.utils.Point;
+12	import com.watabou.utils.Random;
+13	
+14	public class MagicWellRoom extends SpecialRoom {
+15	
+16		private static final Class<?>[] WATERS =
+17				{WaterOfAwareness.class, WaterOfHealth.class, WaterOfTransmutation.class};
+18	
+19		public Class<?extends WellWater> overrideWater = null;
+20	
+21		public void paint( Level level ) {
+22	
+23			Painter.fill( level, this, Terrain.WALL );
+24			Painter.fill( level, this, 1, Terrain.EMPTY );
+25	
+26			Point c = center();
+27			Painter.set( level, c.x, c.y, Terrain.WELL );
+28	
+29			@SuppressWarnings("unchecked")
+30			Class<? extends WellWater> waterClass =
+31					overrideWater != null ?
+32							overrideWater :
+33							(Class<? extends WellWater>)Random.element( WATERS );
+34	
+35			if (waterClass == WaterOfTransmutation.class) {
+36				SpecialRoom.disableGuaranteedWell();
+37			}
+38	
+39			WellWater water = (WellWater)level.blobs.get( waterClass );
+40			if (water == null) {
+41				try {
+42					water = waterClass.newInstance();
+43				} catch (Exception e) {
+44					ShatteredPixelDungeon.reportException(e);
+45					return;
+46				}
+47			}
+48	
+49			water.seed(level, c.x + level.getWidth() * c.y, 1);
+50			level.blobs.put(waterClass, water);
+51	
+52			entrance().set( Door.Type.REGULAR );
+53		}
+54	}
+55	

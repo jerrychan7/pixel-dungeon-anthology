@@ -1,0 +1,12 @@
+
+Callers of "MagicParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::MagicMissile::MagicParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:184 (1):
+
+method      blueLight [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:61
+
+
+method com.github.epd.sprout.effects::MagicMissile::MagicParticle::MagicParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:199 (0):
+
+  (no callers)

@@ -1,0 +1,184 @@
+**app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java** — 182 lines, 26 symbols · used by 43 files: app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java, app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java, app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, +35 more
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.scenes.PixelScene;
+5	import com.watabou.noosa.RenderedText;
+6	import com.watabou.noosa.ui.Component;
+7	
+8	import java.util.ArrayList;
+9	import java.util.Arrays;
+10	import java.util.List;
+11	
+12	public class RenderedTextMultiline extends Component {
+13	
+14		public int maxWidth = Integer.MAX_VALUE;
+15		public int nLines;
+16	
+17		private String text;
+18		private List<String> tokens;
+19		private ArrayList<RenderedText> words = new ArrayList<>();
+20	
+21		private int size;
+22		private float zoom;
+23		private int color = -1;
+24	
+25		private static final String SPACE = " ";
+26		private static final String NEWLINE = "\n";
+27		private static final String UNDERSCORE = "_";
+28	
+29		private boolean chinese = false;
+30	
+31		public RenderedTextMultiline(int size) {
+32			this.size = size;
+33		}
+34	
+35		public RenderedTextMultiline(String text, int size) {
+36			this.size = size;
+37			text(text);
+38		}
+39	
+40		public void text(String text) {
+41			this.text = text;
+42	
+43			if (text != null && !text.equals("")) {
+44				//conversion for chinese text
+45	
+46				chinese = text.replaceAll("\\p{Han}", "").length() != text.length();
+47	
+48				if (chinese) {
+49					tokens = Arrays.asList(text.split(""));
+50				} else {
+51					tokens = Arrays.asList(text.split("(?<= )|(?= )|(?<=\n)|(?=\n)"));
+52				}
+53				build();
+54			}
+55		}
+56	
+57		public void text(String text, int maxWidth) {
+58			this.maxWidth = maxWidth;
+59			text(text);
+60		}
+61	
+62		public String text() {
+63			return text;
+64		}
+65	
+66		public void maxWidth(int maxWidth) {
+67			if (this.maxWidth != maxWidth) {
+68				this.maxWidth = maxWidth;
+69				layout();
+70			}
+71		}
+72	
+73		public int maxWidth() {
+74			return maxWidth;
+75		}
+76	
+77		private synchronized void build() {
+78			clear();
+79			words = new ArrayList<>();
+80			boolean highlighting = false;
+81			for (String str : tokens) {
+82				if (str.equals(UNDERSCORE)) {
+83					highlighting = !highlighting;
+84				} else if (str.equals(NEWLINE)) {
+85					words.add(null);
+86				} else if (!str.equals(SPACE)) {
+87					RenderedText word;
+88					if (str.startsWith(UNDERSCORE) && str.endsWith(UNDERSCORE)) {
+89						word = new RenderedText(str.substring(1, str.length() - 1), size);
+90						word.hardlight(0xFFFF44);
+91					} else {
+92						if (str.startsWith(UNDERSCORE)) {
+93							highlighting = !highlighting;
+94							word = new RenderedText(str.substring(1, str.length()), size);
+95						} else if (str.endsWith(UNDERSCORE)) {
+96							word = new RenderedText(str.substring(0, str.length() - 1), size);
+97						} else {
+98							word = new RenderedText(str, size);
+99						}
+100						if (highlighting) word.hardlight(0xFFFF44);
+101						else if (color != -1) word.hardlight(color);
+102	
+103						if (str.endsWith(UNDERSCORE)) highlighting = !highlighting;
+104					}
+105					word.scale.set(zoom);
+106					words.add(word);
+107					add(word);
+108	
+109					if (height < word.baseLine()) height = word.baseLine();
+110	
+111				}
+112			}
+113			layout();
+114		}
+115	
+116		public synchronized void zoom(float zoom) {
+117			this.zoom = zoom;
+118			for (RenderedText word : words) {
+119				if (word != null) word.scale.set(zoom);
+120			}
+121		}
+122	
+123		public synchronized void hardlight(int color) {
+124			this.color = color;
+125			for (RenderedText word : words) {
+126				if (word != null) word.hardlight(color);
+127			}
+128		}
+129	
+130		public synchronized void invert() {
+131			if (words != null) {
+132				for (RenderedText word : words) {
+133					if (word != null) {
+134						word.ra = 0.77f;
+135						word.ga = 0.73f;
+136						word.ba = 0.62f;
+137						word.rm = -0.77f;
+138						word.gm = -0.73f;
+139						word.bm = -0.62f;
+140					}
+141				}
+142			}
+143		}
+144	
+145		@Override
+146		protected synchronized void layout() {
+147			super.layout();
+148			float x = this.x;
+149			float y = this.y;
+150			float height = 0;
+151			nLines = 1;
+152	
+153			for (RenderedText word : words) {
+154				if (word == null) {
+155					//newline
+156					y += height + 0.5f;
+157					x = this.x;
+158					nLines++;
+159				} else {
+160					if (word.height() > height) height = word.baseLine();
+161	
+162					if ((x - this.x) + word.width() > maxWidth) {
+163						y += height + 0.5f;
+164						x = this.x;
+165						nLines++;
+166					}
+167	
+168					word.x = x;
+169					word.y = y;
+170					PixelScene.align(word);
+171					x += word.width();
+172					if (!chinese) x++;
+173					else x--;
+174	
+175					if ((x - this.x) > width) width = (x - this.x);
+176	
+177				}
+178			}
+179			this.height = (y - this.y) + height + 0.5f;
+180		}
+181	}
+182	

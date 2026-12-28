@@ -1,0 +1,10 @@
+app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/GreyOni.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java

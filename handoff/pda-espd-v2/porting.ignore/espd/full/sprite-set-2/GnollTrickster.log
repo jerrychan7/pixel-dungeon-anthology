@@ -1,0 +1,62 @@
+**app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java** — 60 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	package com.github.epd.sprout.sprites;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.weapon.missiles.CurareDart;
+6	import com.watabou.noosa.MovieClip;
+7	import com.watabou.noosa.TextureFilm;
+8	import com.watabou.utils.Callback;
+9	
+10	public class GnollTricksterSprite extends MobSprite {
+11	
+12		private Animation cast;
+13	
+14		public GnollTricksterSprite() {
+15			super();
+16	
+17			texture(Assets.GNOLL);
+18	
+19			TextureFilm frames = new TextureFilm(texture, 12, 15);
+20	
+21			idle = new MovieClip.Animation(2, true);
+22			idle.frames(frames, 21, 21, 21, 22, 21, 21, 22, 22);
+23	
+24			run = new MovieClip.Animation(12, true);
+25			run.frames(frames, 25, 26, 27, 28);
+26	
+27			attack = new MovieClip.Animation(12, false);
+28			attack.frames(frames, 23, 24, 21);
+29	
+30			cast = attack.clone();
+31	
+32			die = new MovieClip.Animation(12, false);
+33			die.frames(frames, 29, 30, 31);
+34	
+35			play(idle);
+36		}
+37	
+38		@Override
+39		public void attack(int cell) {
+40			if (!Dungeon.level.adjacent(cell, ch.pos)) {
+41	
+42				((MissileSprite) parent.recycle(MissileSprite.class)).reset(ch.pos,
+43						cell, new CurareDart(), new Callback() {
+44							@Override
+45							public void call() {
+46								ch.onAttackComplete();
+47							}
+48						});
+49	
+50				play(cast);
+51				turnTo(ch.pos, cell);
+52	
+53			} else {
+54	
+55				super.attack(cell);
+56	
+57			}
+58		}
+59	}
+60	

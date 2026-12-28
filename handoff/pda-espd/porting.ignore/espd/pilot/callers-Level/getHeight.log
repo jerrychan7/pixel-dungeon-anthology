@@ -1,0 +1,67 @@
+
+Callers of "getHeight" (21):
+
+method com.github.epd.sprout.levels::Level::getHeight (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1604
+field       trace
+  app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java:124
+
+method      observe
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1281
+
+method      setupPatch
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java:52
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:97, 133
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:91
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:96
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:202
+
+method      switchLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:745
+
+method      paintGrass
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:241
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:66, 96
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:66
+
+method      scanSector
+  app/src/main/java/com/github/epd/sprout/mechanics/ShadowCaster.java:59
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1874, 1875
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:66
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:251, 252
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:106
+
+method      updateFieldOfView
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1379
+
+method      screenToTile
+  app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:29
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:66
+
+method      paintWater
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:219
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:183, 184
+

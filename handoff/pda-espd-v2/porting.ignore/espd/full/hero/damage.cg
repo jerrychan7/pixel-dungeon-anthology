@@ -1,0 +1,298 @@
+
+Callers of "damage" (98):
+
+method com.github.epd.sprout.actors::Char::damage (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:256
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:115
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:50
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:52
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:84
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:39
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:62
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:31
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:56
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:154
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:141
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:59
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:125
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:285
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:87
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:56
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:137
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:116
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:138
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:97
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:88
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:78
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:101
+
+method      throwChar
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:99
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java:26
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java:38
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java:46
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:99
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:243
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:140
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:99
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:191
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:140
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:74
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:55
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:138
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:48
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:143
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:152
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:144
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java:35
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:392
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:113
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:136
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:144
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:164
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:55
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java:23
+
+method      boneExplode
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:80
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:90
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:529
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:622
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:33
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:64
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:29
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java:33, 35
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:200
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:53
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:50
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:160, 171
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:55
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:55
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:141, 147
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java:49
+
+method      uncommonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:196
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:62, 64
+
+method      zapAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:235, 264
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:42
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:58
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:155
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:98
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:119
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java:45
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:93
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:137
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:88
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:143
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1283
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:126
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:108
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:85
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:52, 65
+
+method      affectTarget
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:66, 70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:86
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:68
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:114
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java:90
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:34
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:84
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:138
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java:85
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:82
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:223
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:139
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:158
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:50
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:87
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:94
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:99
+

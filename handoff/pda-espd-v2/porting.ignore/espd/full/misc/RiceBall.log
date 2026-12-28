@@ -1,0 +1,128 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java** — 126 lines, 9 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/misc/Rice.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Drowsy;
+8	import com.github.epd.sprout.actors.mobs.BlueWraith;
+9	import com.github.epd.sprout.actors.mobs.DwarfLich;
+10	import com.github.epd.sprout.actors.mobs.FlyingProtector;
+11	import com.github.epd.sprout.actors.mobs.Golem;
+12	import com.github.epd.sprout.actors.mobs.RedWraith;
+13	import com.github.epd.sprout.actors.mobs.Sentinel;
+14	import com.github.epd.sprout.actors.mobs.ShadowYog;
+15	import com.github.epd.sprout.actors.mobs.Skeleton;
+16	import com.github.epd.sprout.actors.mobs.SpectralRat;
+17	import com.github.epd.sprout.actors.mobs.Statue;
+18	import com.github.epd.sprout.actors.mobs.Wraith;
+19	import com.github.epd.sprout.actors.mobs.Yog;
+20	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+21	import com.github.epd.sprout.effects.Speck;
+22	import com.github.epd.sprout.items.Item;
+23	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+26	import com.github.epd.sprout.utils.GLog;
+27	import com.watabou.utils.Random;
+28	
+29	public class RiceBall extends MissileWeapon {
+30	
+31		public static final float DURATION = 10f;
+32	
+33		{
+34			name = Messages.get(this, "name");
+35			image = ItemSpriteSheet.RICEBALL;
+36	
+37			MIN = 1;
+38			MAX = 2;
+39	
+40			DLY = 0.25f;
+41	
+42			bones = false;
+43		}
+44	
+45		public RiceBall() {
+46			this(1);
+47		}
+48	
+49		public RiceBall(int number) {
+50			super();
+51			quantity = number;
+52		}
+53	
+54		@Override
+55		public String desc() {
+56			return Messages.get(this, "desc");
+57		}
+58	
+59		@Override
+60		public void proc(Char attacker, Char defender, int damage) {
+61	
+62	
+63			if (defender != null
+64					&& !(defender instanceof NPC)
+65					&& !(defender instanceof BlueWraith)
+66					&& !(defender instanceof Wraith)
+67					&& !(defender instanceof RedWraith)
+68					&& !(defender instanceof Sentinel)
+69					&& !(defender instanceof FlyingProtector)
+70					&& !(defender instanceof Golem)
+71					&& !(defender instanceof Skeleton)
+72					&& !(defender instanceof DwarfLich)
+73					&& !(defender instanceof Statue)
+74					&& !(defender instanceof Yog)
+75					&& !(defender instanceof ShadowYog)
+76					&& !(defender instanceof SpectralRat)
+77					) {
+78	
+79				Buff.affect(defender, Drowsy.class);
+80				defender.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+81	
+82				if (defender.HP / defender.HT > 0.01f) {
+83					int count = 20;
+84					int pos;
+85					do {
+86						pos = Dungeon.level.randomRespawnCell();
+87						if (count-- <= 0) {
+88							break;
+89						}
+90					} while (pos == -1);
+91	
+92					if (pos == -1) {
+93	
+94						GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+95	
+96					} else {
+97	
+98						defender.pos = pos;
+99						defender.sprite.place(defender.pos);
+100						defender.sprite.visible = Dungeon.visible[pos];
+101						GLog.i(Messages.get(this, "tele", curUser.name, defender.name));
+102	
+103					}
+104	
+105				} else {
+106	
+107					GLog.i(Messages.get(this, "nothing"));
+108	
+109				}
+110			}
+111	
+112			super.proc(attacker, defender, damage);
+113		}
+114	
+115		@Override
+116		public Item random() {
+117			quantity = Random.Int(5, 15);
+118			return this;
+119		}
+120	
+121		@Override
+122		public int price() {
+123			return quantity * 2;
+124		}
+125	}
+126	

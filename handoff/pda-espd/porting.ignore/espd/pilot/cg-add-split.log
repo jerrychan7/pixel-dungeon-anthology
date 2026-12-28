@@ -1,0 +1,50 @@
+**2 definitions named "add"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**add** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Actor.java:242
+**Signature:** `void (Actor actor)`
+
+```java
+242		public static void add(Actor actor) {
+243			add(actor, now);
+244		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** add (app/src/main/java/com/github/epd/sprout/actors/Actor.java:250), Actor (app/src/main/java/com/github/epd/sprout/actors/Actor.java:18)
+**Called by ←** restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:198), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:197), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:611), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:184), init (app/src/main/java/com/github/epd/sprout/actors/Actor.java:123, 127), switchLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:754, 759, 764, +1 more), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:204), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:316), add (app/src/main/java/com/github/epd/sprout/actors/Char.java:373), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:591), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:207), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:202)
+
+---
+
+**add** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Actor.java:250
+**Signature:** `void (Actor actor, float time)`
+
+```java
+250		private static synchronized void add(Actor actor, float time) {
+251	
+252			if (all.contains(actor)) {
+253				return;
+254			}
+255	
+256			ids.put(actor.id(), actor);
+257	
+258			all.add(actor);
+259			actor.time += time;
+260			actor.onAdd();
+261	
+262			if (actor instanceof Char) {
+263				Char ch = (Char) actor;
+264				chars.add( ch );
+265				for (Buff buff : ch.buffs()) {
+266					all.add(buff);
+267					buff.onAdd();
+268				}
+269			}
+270		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** id (app/src/main/java/com/github/epd/sprout/actors/Actor.java:71), onAdd (app/src/main/java/com/github/epd/sprout/actors/Actor.java:48), buffs (app/src/main/java/com/github/epd/sprout/actors/Char.java:335), Actor (app/src/main/java/com/github/epd/sprout/actors/Actor.java:18)
+**Called by ←** addDelayed (app/src/main/java/com/github/epd/sprout/actors/Actor.java:247), add (app/src/main/java/com/github/epd/sprout/actors/Actor.java:243)

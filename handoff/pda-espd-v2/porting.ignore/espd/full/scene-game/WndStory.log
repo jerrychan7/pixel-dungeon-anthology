@@ -1,0 +1,140 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndStory.java** — 138 lines, 28 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/watabou/noosa/TouchArea.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Chrome;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ShatteredPixelDungeon;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.scenes.PixelScene;
+9	import com.github.epd.sprout.ui.RenderedTextMultiline;
+10	import com.github.epd.sprout.ui.Window;
+11	import com.watabou.input.Touchscreen.Touch;
+12	import com.watabou.noosa.Game;
+13	import com.watabou.noosa.TouchArea;
+14	import com.watabou.utils.SparseArray;
+15	
+16	public class WndStory extends Window {
+17	
+18		private static final int WIDTH_P = 120;
+19		private static final int WIDTH_L = 144;
+20		private static final int MARGIN = 6;
+21	
+22		private static final float bgR = 0.77f;
+23		private static final float bgG = 0.73f;
+24		private static final float bgB = 0.62f;
+25	
+26		public static final int ID_SEWERS = 0;
+27		public static final int ID_PRISON = 1;
+28		public static final int ID_CAVES = 2;
+29		public static final int ID_METROPOLIS = 3;
+30		public static final int ID_HALLS = 4;
+31		public static final int ID_SOKOBAN1 = 5;
+32		public static final int ID_SOKOBAN2 = 6;
+33		public static final int ID_SOKOBAN3 = 7;
+34		public static final int ID_SOKOBAN4 = 8;
+35		public static final int ID_SAFELEVEL = 9;
+36		public static final int ID_TOWN = 10;
+37		public static final int ID_ZOT = 11;
+38	
+39		private static final SparseArray<String> CHAPTERS = new SparseArray<String>();
+40	
+41		static {
+42			CHAPTERS.put(
+43					ID_SEWERS,
+44					Messages.get(WndStory.class, "sewers"));
+45	
+46			CHAPTERS.put(
+47					ID_PRISON,
+48					Messages.get(WndStory.class, "prison"));
+49	
+50			CHAPTERS.put(
+51					ID_CAVES,
+52					Messages.get(WndStory.class, "caves"));
+53	
+54			CHAPTERS.put(
+55					ID_METROPOLIS,
+56					Messages.get(WndStory.class, "city"));
+57	
+58			CHAPTERS.put(
+59					ID_HALLS,
+60					Messages.get(WndStory.class, "halls"));
+61			CHAPTERS.put(
+62					ID_SOKOBAN1,
+63					Messages.get(WndStory.class, "s1"));
+64			CHAPTERS.put(
+65					ID_SOKOBAN2,
+66					Messages.get(WndStory.class, "s2"));
+67			CHAPTERS.put(
+68					ID_SOKOBAN3,
+69					Messages.get(WndStory.class, "s3"));
+70			CHAPTERS.put(
+71					ID_SOKOBAN4,
+72					Messages.get(WndStory.class, "s4"));
+73			CHAPTERS.put(
+74					ID_SAFELEVEL,
+75					Messages.get(WndStory.class, "s5"));
+76			CHAPTERS.put(
+77					ID_TOWN,
+78					Messages.get(WndStory.class, "s6"));
+79			CHAPTERS.put(
+80					ID_ZOT,
+81					Messages.get(WndStory.class, "s7"));
+82		}
+83	
+84		private RenderedTextMultiline tf;
+85	
+86		private float delay;
+87	
+88		public WndStory(String text) {
+89			super(0, 0, Chrome.get(Chrome.Type.SCROLL));
+90	
+91			tf = PixelScene.renderMultiline(text, 7);
+92			tf.maxWidth(ShatteredPixelDungeon.landscape() ?
+93					WIDTH_L - MARGIN * 2 :
+94					WIDTH_P - MARGIN * 2);
+95			tf.invert();
+96			tf.setPos(MARGIN, 0);
+97			add(tf);
+98	
+99			add(new TouchArea(chrome) {
+100				@Override
+101				protected void onClick(Touch touch) {
+102					hide();
+103				}
+104			});
+105	
+106			resize((int) (tf.width() + MARGIN * 2),
+107					(int) Math.min(tf.height(), 180));
+108		}
+109	
+110		@Override
+111		public void update() {
+112			super.update();
+113	
+114			if (delay > 0 && (delay -= Game.elapsed) <= 0) {
+115				shadow.visible = chrome.visible = tf.visible = true;
+116			}
+117		}
+118	
+119		public static void showChapter(int id) {
+120	
+121			if (Dungeon.chapters.contains(id)) {
+122				return;
+123			}
+124	
+125			String text = CHAPTERS.get(id);
+126			if (text != null) {
+127				WndStory wnd = new WndStory(text);
+128				if ((wnd.delay = 0.6f) > 0) {
+129					wnd.shadow.visible = wnd.chrome.visible = wnd.tf.visible = false;
+130				}
+131	
+132				Game.scene().add(wnd);
+133	
+134				Dungeon.chapters.add(id);
+135			}
+136		}
+137	}
+138	

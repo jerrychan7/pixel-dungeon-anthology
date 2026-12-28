@@ -1,0 +1,36 @@
+**app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java** — 177 lines, 14 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+
+112			if (item != null) {
+113				int pos;
+114				do {
+115					pos = pointToCell(roomEntrance.random());
+116				} while (pos == entrance);
+117				drop(item, pos).type = Heap.Type.REMAINS;
+118			}
+119	
+120			int ricepos;
+121			do {
+122				ricepos = pointToCell(roomEntrance.random());
+123			} while (ricepos == entrance);
+124			drop(new Rice(), ricepos);
+125	
+126			for (int i = 0; i < getLength(); i++) {
+127	
+128				if (map[i] == Terrain.ENTRANCE) {
+129					map[i] = Terrain.PEDESTAL;
+130				}
+131				if (map[i] == Terrain.EXIT) {
+132					map[i] = Terrain.PEDESTAL;
+133					drop(new SanChikarahLife(), i);
+134				}
+135				if (map[i] == Terrain.CHASM) {
+136					map[i] = Terrain.EMPTY;
+137				}
+138	
+139			}
+140		}
+141	
+142		@Override
+143		public String tileName(int tile) {
+
+(lines 112–143 of 177 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

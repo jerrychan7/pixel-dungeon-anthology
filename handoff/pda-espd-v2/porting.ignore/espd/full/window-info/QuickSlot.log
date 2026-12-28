@@ -1,0 +1,96 @@
+11	public class QuickSlot {
+13		/**
+14		 * Slots contain objects which are also in a player's inventory. The one
+15		 * exception to this is when quantity is 0, which can happen for a stackable
+16		 * item that has been 'used up', these are refered to a placeholders.
+17		 */
+19		// note that the current max size is coded at 4, due to UI constraints, but
+20		// it could be much much bigger with no issue.
+21		public static int SIZE = 4;
+22		private Item[] slots = new Item[SIZE];
+24		// direct array interaction methods, everything should build from these
+25		// methods.
+26		public void setSlot(int slot, Item item) {
+27			clearItem(item); // we don't want to allow the same item in multiple
+28			// slots.
+29			slots[slot] = item;
+30		}
+32		public void clearSlot(int slot) {
+33			slots[slot] = null;
+34		}
+36		public void reset() {
+37			slots = new Item[SIZE];
+38		}
+40		public Item getItem(int slot) {
+41			return slots[slot];
+42		}
+44		// utility methods, for easier use of the internal array.
+45		public int getSlot(Item item) {
+46			for (int i = 0; i < SIZE; i++)
+47				if (getItem(i) == item)
+48					return i;
+49			return -1;
+50		}
+52		public Boolean isPlaceholder(int slot) {
+53			return getItem(slot) != null && getItem(slot).quantity() == 0;
+54		}
+56		public Boolean isNonePlaceholder(int slot) {
+57			return getItem(slot) != null && getItem(slot).quantity() > 0;
+58		}
+60		public void clearItem(Item item) {
+61			if (contains(item))
+62				clearSlot(getSlot(item));
+63		}
+65		public boolean contains(Item item) {
+66			return getSlot(item) != -1;
+67		}
+69		public void replaceSimilar(Item item) {
+70			for (int i = 0; i < SIZE; i++)
+71				if (getItem(i) != null && item.isSimilar(getItem(i)))
+72					setSlot(i, item);
+73		}
+75		public void convertToPlaceholder(Item item) {
+76			Item placeholder = Item.virtual(item.getClass());
+78			if (placeholder != null && contains(item))
+79				for (int i = 0; i < SIZE; i++)
+80					if (getItem(i) == item)
+81						setSlot(i, placeholder);
+82		}
+84		public Item randomNonePlaceholder() {
+86			ArrayList<Item> result = new ArrayList<Item>();
+87			for (int i = 0; i < SIZE; i++)
+88				if (getItem(i) != null && !isPlaceholder(i))
+89					result.add(getItem(i));
+91			return Random.element(result);
+92		}
+94		private final String PLACEHOLDERS = "placeholders";
+95		private final String PLACEMENTS = "placements";
+97		/**
+98		 * Placements array is used as order is preserved while bundling, but exact
+99		 * index is not, so if we bundle both the placeholders (which preserves
+100		 * their order) and an array telling us where the placeholders are, we can
+101		 * reconstruct them perfectly.
+102		 */
+104		public void storePlaceholders(Bundle bundle) {
+105			ArrayList<Item> placeholders = new ArrayList<Item>(SIZE);
+106			boolean[] placements = new boolean[SIZE];
+108			for (int i = 0; i < SIZE; i++)
+109				if (isPlaceholder(i)) {
+110					placeholders.add(getItem(i));
+111					placements[i] = true;
+112				}
+113			bundle.put(PLACEHOLDERS, placeholders);
+114			bundle.put(PLACEMENTS, placements);
+115		}
+117		public void restorePlaceholders(Bundle bundle) {
+118			Collection<Bundlable> placeholders = bundle.getCollection(PLACEHOLDERS);
+119			boolean[] placements = bundle.getBooleanArray(PLACEMENTS);
+121			int i = 0;
+122			for (Bundlable item : placeholders) {
+123				while (!placements[i])
+124					i++;
+125				setSlot(i, (Item) item);
+126				i++;
+127			}
+129		}
+131	}

@@ -1,0 +1,31 @@
+
+Callers of "ScrollOfRegrowth" (9):
+
+class com.github.epd.sprout.items.scrolls::ScrollOfRegrowth (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:19
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:27
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:23
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:22
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:8
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:86
+
+class       RatBoss [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:27
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:738
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:668
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:171
+

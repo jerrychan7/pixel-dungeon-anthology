@@ -1,0 +1,1070 @@
+{
+  "symbol": "Bundlable",
+  "depth": 1,
+  "targets": [
+    {
+      "name": "Bundlable",
+      "kind": "interface",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+      "startLine": 4,
+      "id": "interface:a3a602f09a39a1309f951c376604f319",
+      "qualifiedName": "com.watabou.utils::Bundlable",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Bundlable",
+        "kind": "interface",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+        "startLine": 4,
+        "id": "interface:a3a602f09a39a1309f951c376604f319",
+        "qualifiedName": "com.watabou.utils::Bundlable",
+        "language": "java"
+      },
+      "roots": [
+        "interface:a3a602f09a39a1309f951c376604f319"
+      ],
+      "nodeCount": 39,
+      "edgeCount": 41,
+      "affected": [
+        {
+          "id": "interface:a3a602f09a39a1309f951c376604f319",
+          "name": "Bundlable",
+          "kind": "interface",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+          "startLine": 4
+        },
+        {
+          "id": "method:2b80afcfa02b09334367264f58f83dd8",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+          "startLine": 8
+        },
+        {
+          "id": "method:d79819efe56305b3c195744d7aa3b346",
+          "name": "put",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+          "startLine": 243
+        },
+        {
+          "id": "method:ff846796c3ec28dc90bf5bc422f6a05a",
+          "name": "put",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+          "startLine": 337
+        },
+        {
+          "id": "method:86d0dbebb3579f33521fa705b62c5b88",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+          "startLine": 6
+        },
+        {
+          "id": "method:0de389d4538c11e813e37cc737b5e45c",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+          "startLine": 85
+        },
+        {
+          "id": "class:054e00fc90c4d5772e82023a3b1b0315",
+          "name": "Enchantment",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 318
+        },
+        {
+          "id": "class:1a70c0aae3eb6d60da40733ca83eda39",
+          "name": "Record",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 155
+        },
+        {
+          "id": "class:2dc844e8116b606358c3d91b5cbd885b",
+          "name": "Heap",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+          "startLine": 66
+        },
+        {
+          "id": "class:3ce6a1b5200008e54360ae5691e9d885",
+          "name": "Actor",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 18
+        },
+        {
+          "id": "class:808d42ebd9d61aca687538d9caafd1da",
+          "name": "Level",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 93
+        },
+        {
+          "id": "class:841c1622094a5158af6d0430e15ceffb",
+          "name": "Record",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Journal.java",
+          "startLine": 27
+        },
+        {
+          "id": "class:88fb21d73c4b0f5074e77b0a0b568ad7",
+          "name": "Glyph",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+          "startLine": 328
+        },
+        {
+          "id": "class:92efe6e73c0d15c84c8e023c1060c214",
+          "name": "Item",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+          "startLine": 35
+        },
+        {
+          "id": "class:c7bd3e6e56c8740c8e5483b4fbeefa28",
+          "name": "Plant",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Plant.java",
+          "startLine": 38
+        },
+        {
+          "id": "class:df93a01bd46475f4e492215c0344ddd5",
+          "name": "Room",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 16
+        },
+        {
+          "id": "namespace:07174b07008d2fbd60e648776f3791c0",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:14dbc189431fd527514754de8634fb86",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:2bcbd0267db8b63005fb9bd124c5ebcc",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:3244e9cf3da632d53d0b4f01f4745b38",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:3803f5205cbcbd27cef873f547f5f203",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:3f0e455cdb529c4df368365f72a8b659",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:46b98f81f225dee56e0f476b84a39313",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:54f8a0d13a26aee8c4ec7002069f5258",
+          "name": "com.github.epd.sprout.plants",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Plant.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:60016d09eec1f810d87af47654473fe3",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:77ae464c8bf9689a7bc379f97d4847c9",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/QuickSlot.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:7a949b78c33e95f94380a8f27b6d1ece",
+          "name": "com.github.epd.sprout.actors",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a0d12069788478912f81c9c87a10dbbf",
+          "name": "com.github.epd.sprout.levels.rooms",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a3551849ed53ddbe74345d25943b8277",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a42b7a7c5e96e78ad77bd1cd8de62e73",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a91052176fdd8d9ef10793ed97ec10e0",
+          "name": "com.github.epd.sprout.items.bags",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bags/Bag.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:b1402c135f7173a74be7f32c4dc2dde3",
+          "name": "com.github.epd.sprout.items.weapon",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:bdd10b94f9cee8a26b30098945b06c4a",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Journal.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:c5687a47adc9255d0c1b465c7c6eaf3e",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:d3f399dc465fcd86822da5e3198da7ca",
+          "name": "com.github.epd.sprout.actors",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:df9b67d4ac417ccc3385bc13b5285ab6",
+          "name": "com.github.epd.sprout.items.armor",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+          "startLine": 2
+        },
+        {
+          "id": "method:b5d3d8595246057b276e9a4ecf67a89c",
+          "name": "getCollection",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+          "startLine": 175
+        },
+        {
+          "id": "method:f1ae01d298de34545598bc518bb66d54",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+          "startLine": 106
+        }
+      ],
+      "edges": [
+        {
+          "source": "interface:a3a602f09a39a1309f951c376604f319",
+          "target": "method:2b80afcfa02b09334367264f58f83dd8",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:d79819efe56305b3c195744d7aa3b346",
+          "target": "method:2b80afcfa02b09334367264f58f83dd8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "object.storeInBundle"
+          },
+          "line": 248,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:ff846796c3ec28dc90bf5bc422f6a05a",
+          "target": "method:2b80afcfa02b09334367264f58f83dd8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "object.storeInBundle"
+          },
+          "line": 342,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "interface:a3a602f09a39a1309f951c376604f319",
+          "target": "method:86d0dbebb3579f33521fa705b62c5b88",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:0de389d4538c11e813e37cc737b5e45c",
+          "target": "method:86d0dbebb3579f33521fa705b62c5b88",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "object.restoreFromBundle"
+          },
+          "line": 95,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "class:054e00fc90c4d5772e82023a3b1b0315",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 318,
+          "column": 53,
+          "provenance": null
+        },
+        {
+          "source": "class:1a70c0aae3eb6d60da40733ca83eda39",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 155,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "class:2dc844e8116b606358c3d91b5cbd885b",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 66,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "class:3ce6a1b5200008e54360ae5691e9d885",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 18,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "class:808d42ebd9d61aca687538d9caafd1da",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 93,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "class:841c1622094a5158af6d0430e15ceffb",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 27,
+          "column": 59,
+          "provenance": null
+        },
+        {
+          "source": "class:88fb21d73c4b0f5074e77b0a0b568ad7",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 328,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "class:92efe6e73c0d15c84c8e023c1060c214",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 35,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "class:c7bd3e6e56c8740c8e5483b4fbeefa28",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 38,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "class:df93a01bd46475f4e492215c0344ddd5",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundlable"
+          },
+          "line": 16,
+          "column": 54,
+          "provenance": null
+        },
+        {
+          "source": "namespace:07174b07008d2fbd60e648776f3791c0",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 27,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:14dbc189431fd527514754de8634fb86",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 76,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2bcbd0267db8b63005fb9bd124c5ebcc",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3244e9cf3da632d53d0b4f01f4745b38",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 43,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3803f5205cbcbd27cef873f547f5f203",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 49,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3f0e455cdb529c4df368365f72a8b659",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 43,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:46b98f81f225dee56e0f476b84a39313",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 50,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:54f8a0d13a26aee8c4ec7002069f5258",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 30,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:60016d09eec1f810d87af47654473fe3",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 48,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 80,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:77ae464c8bf9689a7bc379f97d4847c9",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7a949b78c33e95f94380a8f27b6d1ece",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 51,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a0d12069788478912f81c9c87a10dbbf",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a3551849ed53ddbe74345d25943b8277",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 41,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a42b7a7c5e96e78ad77bd1cd8de62e73",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 58,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a91052176fdd8d9ef10793ed97ec10e0",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b1402c135f7173a74be7f32c4dc2dde3",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 37,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bdd10b94f9cee8a26b30098945b06c4a",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c5687a47adc9255d0c1b465c7c6eaf3e",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 42,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d3f399dc465fcd86822da5e3198da7ca",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:df9b67d4ac417ccc3385bc13b5285ab6",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Bundlable"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:0de389d4538c11e813e37cc737b5e45c",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Bundlable"
+          },
+          "line": 85,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:b5d3d8595246057b276e9a4ecf67a89c",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Bundlable"
+          },
+          "line": 175,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:d79819efe56305b3c195744d7aa3b346",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Bundlable"
+          },
+          "line": 243,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:f1ae01d298de34545598bc518bb66d54",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Bundlable"
+          },
+          "line": 106,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:ff846796c3ec28dc90bf5bc422f6a05a",
+          "target": "interface:a3a602f09a39a1309f951c376604f319",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Bundlable"
+          },
+          "line": 337,
+          "column": 50,
+          "provenance": null
+        }
+      ]
+    }
+  ],
+  "nodeCount": 39,
+  "edgeCount": 41,
+  "affected": [
+    {
+      "name": "Bundlable",
+      "kind": "interface",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+      "startLine": 4
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+      "startLine": 8
+    },
+    {
+      "name": "put",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 243
+    },
+    {
+      "name": "put",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 337
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+      "startLine": 6
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 85
+    },
+    {
+      "name": "Enchantment",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 318
+    },
+    {
+      "name": "Record",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 155
+    },
+    {
+      "name": "Heap",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+      "startLine": 66
+    },
+    {
+      "name": "Actor",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 18
+    },
+    {
+      "name": "Level",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 93
+    },
+    {
+      "name": "Record",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Journal.java",
+      "startLine": 27
+    },
+    {
+      "name": "Glyph",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+      "startLine": 328
+    },
+    {
+      "name": "Item",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+      "startLine": 35
+    },
+    {
+      "name": "Plant",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Plant.java",
+      "startLine": 38
+    },
+    {
+      "name": "Room",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 16
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.plants",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Plant.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/QuickSlot.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.actors",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Heap.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.bags",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bags/Bag.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.weapon",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Journal.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+      "startLine": 2
+    },
+    {
+      "name": "getCollection",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 175
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 106
+    }
+  ]
+}

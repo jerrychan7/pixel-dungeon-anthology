@@ -1,0 +1,15 @@
+
+Callers of "WndRanking" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndRanking (java) — app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:27 (2):
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:16
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:274
+
+
+method com.github.epd.sprout.windows::WndRanking::WndRanking (java) — app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:42 (0):
+
+  (no callers)

@@ -1,0 +1,42 @@
+{
+  "symbol": "Bundle.fields",
+  "targets": [
+    {
+      "name": "fields",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 49,
+      "id": "method:70c30d67cb98e8d5389c55ffa6599130",
+      "qualifiedName": "com.watabou.utils::Bundle::fields",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "fields",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 49,
+        "id": "method:70c30d67cb98e8d5389c55ffa6599130",
+        "qualifiedName": "com.watabou.utils::Bundle::fields",
+        "language": "java"
+      },
+      "roots": [
+        "method:70c30d67cb98e8d5389c55ffa6599130"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

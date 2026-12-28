@@ -1,0 +1,5 @@
+
+Callers of "relic" (0):
+
+field com.github.epd.sprout.ui::ItemSlot::relic (java) — app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:146
+[i] No callers found for "relic"

@@ -1,0 +1,29 @@
+# 简单发芽：十五种法杖的施法和近战效果
+
+同一根杖有两条互不替代的调用路径。选格施法先确定弹道，效果结束后才由公共代码扣充能；战斗法师拿它打人时则先触发杖的附加效果，再决定是否**补**充能。[施法回调](~Wand#L380-L398) [攻击处理](~actors/hero/Hero#attackProc)
+
+## 从生成到结算
+
+- 十五类都在 [WAND 类表](~items/Generator#L244-L261)里有正权重。按类别抽取时走普通分支，按类直接生成时不抽类别内下标；两者都无参构造再调 `random()`，异常返回空。[生成](~items/Generator#L385-L419) [法杖随机升级](~Wand#random)先判一次，成功才再判一次，最后即使零级也传升级次数。各子类初始化名称和图标，`desc` 只负责消息参数，[info](~Wand#info)另附法师武器和强化信息；不能反推实伤。
+- 下文用 **L** 表示 [level()](~Wand#level)，**b** 表示原字段 `level`。只有充能器目标带 Magic 时才把附加等级计入 L 并保底零；无此状态时 L 也可能为负。容量、近战基础范围看 b，升级还补一点充能，降级只按新上限截断；这些杖沿用初始两点、每次一点。[升级与伤害](~Wand#upgrade,degrade,updateLevel,initialCharges,chargesPerCast,calculateDamage) [装备、收集和脱离](~Wand#activate,collect,charge,onDetach,stopCharging)管理充能器，缺量影响每次积累，满一点才兑换；[存取](~Wand#storeInBundle,restoreFromBundle,L422-L443)保留鉴定剩余用量、上限、当前量、是否已知和零碎进度，剩余用量读到零重置。
+- [动作和执行](~Wand#actions,execute)只给法师保留装备操作，充能未知时空杖也能选施法。记录当前使用者和物品再选格；[监听器](~Wand#zapper)遇取消或当前物品不再是杖直接返回。先造弹道，再排除点自己或撞回自己；精灵朝撞点施法，快捷栏优先锁定所点格的角色，否则取撞点，可为空。充能不足仍花一个施法时间并提示，但不调用效果、不扣次数、不走这里的解隐。
+- [弹道](~mechanics/Ballistica#L13-L37,build,collide,subPath)按当前宽度走线，只登记第一次碰撞，仍把后续路径写完；地形阻挡时不可走且不可绕行的格子取前格，挡视线可停本格，左右边列另有停止条件。未撞取末格，`dist` 是路径下标；`subPath` 含两端、截短过大的终点，异常返回空。默认 [MAGIC_BOLT](~Wand#collisionProperties)看角色和地形，不停在空目标；PROJECTILE 另停目标。取人时 [findChar](~actors/Actor#findChar)遍历现有角色比较此刻的位置，不是按发射时缓存。
+- 充能够就置忙，调 `fx`，它返回后解隐。除棱光与输血外下文所列飞弹都从起点飞向撞点、播放施法音，[飞弹更新](~effects/MagicMissile#update:171-180)按帧耗时到点才关掉开关并回调；两束光则现场回调，所以效果和扣费都早于外层解隐。[回调](~Wand#L380-L391)抓住该杖与弹道，先 `onZap` 后 [wandUsed](~Wand#wandUsed)，即使效果正常提前返回也扣鉴定用量和充能，达到条件鉴定并提示，否则刷新快捷栏，最后使用者花时并交回行动。没有 `finally`，异常不能当成正常空发。
+- [攻击命中](~actors/Char#attack:129-160)先扣防御减伤并保底零；[英雄](~actors/hero/Hero#attackProc)优先取远程武器，否则取装备，普通武器分支排除法杖。仅战斗法师持杖时传自己、敌人、此时伤害给无返回值 `proc`，零伤也调。正伤且未满才补一点、按是否在快捷栏刷新并放充能效果；无论补没补都加上当前充能，再走敌方防御处理，敌人已死就不打主伤害。下文说“常规判定”指各杖自己用 b 严格大于闭区间 0 至 50 的随机整数，不是公共入口额外抽一次。[例](~Amok#proc)
+
+[随机实现](!Random#L13-L39)里单参数 `Int` 对非正上界直接给零，两参数 `Int` 正常不含上界，`IntRange` 含上界，`NormalIntRange` 用两次抽样的均值再缩放截断；不要把后两者合成一次抽样。下文整数除法向零截断。[状态](~actors/buffs/Buff#L23-L33,L58-L96)的 `affect` 复用已有实例，带时长时累加行动时间；`prolong` 只把时间推到不早于现在加指定时长。[postpone](~actors/Actor#postpone) 新建附着可能被免疫拒绝但仍返回实例，构造或附着异常则返回空，后续链式调用没有统一空值保护。[受伤](~actors/Char#damage)按来源实例的类判免疫或抗性，再处理麻痹、护盾、生命和死亡；这也是不能把所有伤害来源换成公共法杖类的原因。
+
+## 改角色状态和沿途地形
+
+- [狂乱](~Amok#WandOfAmok,fx,desc)发紫光，说明无额外参数。[命中](~Amok#onZap)加 `3+L` 狂乱，空格用自己的效果提示；[近战](~Amok#proc)先要防守者活着，常规判定过后才在 `L/2` 至 `2b` 间取时长。[怪物](~actors/mobs/Mob#L199-L231,L273-L280)进入追猎，重新选敌时先找视野内其他敌对怪，再找友方怪，最后才是英雄。
+- [迟缓](~Slowness#WandOfSlowness,fx,desc)用迟缓弹和固定说明。[命中](~Slowness#onZap)取[抗性调整后的浮点时长](~actors/buffs/Slow#duration)除三再加 L；空格借用毒杖的无效提示。[近战](~Slowness#proc)不查存活，改用 b 严格大于 0 至 25 的闭区间抽样，时长直接用 b。[角色花时](~actors/Char#spend)先看迟缓，时间倍率减半，此时不再叠寒冷。
+- [毒杖](~Poison#WandOfPoison,fx,desc)用毒弹，说明传 `3+L`。[命中](~Poison#onZap)才检查英雄 Strength，有则只把基础五乘四并移除状态，再加 `2L`，乘目标时长系数，交给[中毒](~actors/buffs/Poison#set,act)覆盖剩余时间，后续按剩余量扣血；空格只提示。[近战](~Poison#proc)常规判定后改用 `min(b,20)` 乘系数并喷毒粒子，不另查存活。
+- [毒气](~Venom#WandOfVenom,L17-L22,fx,desc,proc)同样用毒弹，但只停目标和地形，穿过中间角色，固定说明，近战为空。[落点](~Venom#onZap)注入 `40+20L` 毒气。[气体](~actors/blobs/VenomGas#evolve)演化时查 `cur` 非零正值格，对不免疫该气体的角色设两单位 Venom；[毒伤](~actors/buffs/Venom#act)按深度递增并封顶，行动比一拍略慢，不是普通 Poison。
+- [火焰](~Firebolt#WandOfFirebolt,fx,desc)用火弹，说明传一和 `8+L²`。[施法](~Firebolt#onZap)从起点到撞点每个可燃格播一份火，撞点无条件再播一份；[播种](~actors/blobs/Blob#L178-L184,L199-L215)向同类实例累加格值和总量，异常报告后返回空。[火场](~actors/blobs/Fire#evolve,burn)以后还会烧格子和角色。撞点有人才抽 `Int(1,8+4L)`，英雄有 Strength 就四倍并移除；先伤害再重燃并喷火，不检查受害者是否还活着，若死的是使用者则记物品致死并提示。[近战](~Firebolt#proc)对活目标通过常规判定后反过来先重燃再打 `Int(1,b+2)`，粒子数最多十。直接伤害的来源类列在[元素](~actors/mobs/Elemental#L94-L96)、[骷髅王](~actors/mobs/SkeletonKing#L123-L125)及[一](~actors/mobs/SkeletonHand1#L88-L90)、[二](~actors/mobs/SkeletonHand2#L89-L91)号手的免疫集合，不能因此跳过整段效果。
+- [再生](~Regrowth#WandOfRegrowth,fx,desc)用枝叶弹、固定说明。[沿途](~Regrowth#onZap)从下标一开始把空地、余烬、装饰空地变成草，再读撞点；上述地形或草、高草可播 `(L+2)×20` 的再生场，否则借毒杖提示。[演化](~actors/blobs/Regrowth#evolve)按新旧浓度改草、缠根、刷新地图和观察。[近战](~Regrowth#proc)在零至 `伤害×(b+2)/(b+6)` 间闭区间取整，再受攻击者缺血量限制，覆盖阳光草治疗量；不是立刻回血。[Health](~plants/Sungrass#L73-L110)附着记位置，移动会脱离，计数达到五才结算，脱离语句本身不提前返回。
+
+### 寒霜和棱光
+
+[寒霜](~Frost#WandOfFrost,fx,desc)发蓝光，说明传 `5+L` 和 `10+L²/3`。[撞到角色](~Frost#onZap)先抽 `NormalIntRange(L,8+4L)`，已有 Frost 则直接结束，连堆也不冻。已有 Chill 按[速度系数](~actors/buffs/Chill#speedFactor)缩伤并四舍五入，否则喷冰粒子。伤后存活才看当前脚下：在水中且 `Int(10)≥8−L` 则施加基础冻结时长乘二到四的浮点随机数，否则水中延长寒冷至 `6+L`，陆地至 `4+L`。最后即使死了也检查原撞点的堆。[空格冻结](~actors/blobs/Freezing#affect)则传本层可能为空的火场，清该格的火、冻堆、可见才飘雪；返回值未使用。[冻堆](~items/Heap#freeze)可唤醒并冻结宝箱怪；普通堆按快照处理肉、药瓶、蛋和炸弹，药瓶移除后碎裂，不能直接遍历正在删的列表。[近战](~Frost#proc)无存活门槛，按有无 Chill 只走相应的常规判定：无则加 b 时长寒冷，有则加一单位麻痹。
+
+[棱光](~PrismaticLight#WandOfPrismaticLight,L31-L36,fx,desc)明确用魔法弹道，画光线立即回调，说明传 L 和截断的 `8+L×(L/5.0)`。[结算](~PrismaticLight#onZap)有人先处理人，不论有无再处理地图，最后使用者视距小于四才延长照明至 `10+5L`。[角色](~PrismaticLight#affectTarget)先按寒霜相同范围抽伤害，再判 `Int(5+L)≥5` 延长失明至 `2+0.5L` 并发光；亡灵冒暗影、播燃烧音并按一点五倍截断，其余喷彩粒子打原值。[地图](~PrismaticLight#affectMap)从起点到撞点逐格扫[含中心的二格范围]( !PathFinder#setMapSize)，先过滤地图外，能探索才写 mapped，秘密地形的检查独立，改地形、更新格子、显示原地形揭露并调用测绘卷轴的发现效果。每个路径格另抽一至二颗彩粒子，发现过秘密只播一次音，最后总是观察。[近战](~PrismaticLight#proc)连续两次以 `1+b` 延长残废，不是翻倍；[移速](~actors/Char#speed)有残废先减半。

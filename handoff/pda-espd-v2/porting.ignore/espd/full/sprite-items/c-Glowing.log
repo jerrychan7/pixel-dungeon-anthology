@@ -1,0 +1,243 @@
+
+Callers of "Glowing" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.sprites::ItemSprite::Glowing (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:206 (78):
+
+constant    GREEN [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:86
+
+constant    WHITE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:283
+
+constant    WHITE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:208
+
+constant    WHITE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:98
+
+constant    WHITE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/keys/GoldenSkeletonKey.java:24
+
+field       BLUE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:20
+
+field       GREEN [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:16
+
+field       GREEN [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:22
+
+field       GREY [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java:21
+
+field       GREEN [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java:17
+
+field       RED [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java:19
+
+field       RED [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:22
+
+field       YELLOW [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Paralysis.java:18
+
+field       PINK [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:25
+
+field       BLUE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:23
+
+field       BLACK [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:18
+
+field       PURPLE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:18
+
+field       RED [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:20
+
+field       PINK [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:21
+
+field       RED [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:21
+
+field       PURPLE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:24
+
+field       PURPLE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java:20
+
+field       BLUE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java:19
+
+field       GREY [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:27
+
+field       RED [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java:16
+
+field       GREEN [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:22
+
+field       ORANGE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:20
+
+field       BLUE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:21
+
+field       PURPLE [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:23
+
+method      imbuePotion [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:212, 217, 222, 227, 232, 237, 242, 247, 252, 257, +3 more
+
+method      glowing [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:176, 177
+
+method      glowing [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:170, 171
+
+method      glowing [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:158, 159
+
+method      glowing [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:178, 179
+
+method      glowing [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:289, 290
+
+method      glowing [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:171, 172
+
+method      glowing [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:181, 182
+
+field       glowing [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:35
+
+field       potionGlow [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:62
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:62
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java:103
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:55
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:364
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:416
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:85
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:96
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:46
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:78
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:384
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:59
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java:51
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:89
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:286
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:69
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java:67
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:101
+
+method      ItemSprite [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:54
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:53
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java:81
+
+method      view [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:139
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:134
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java:63
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:342
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:49
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:63
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:68
+
+method      fillFields [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:58
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:49
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/keys/GoldenSkeletonKey.java:27
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:65
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:324
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java:73
+
+method      reset [references]
+  app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:30
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:87
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:68
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:60
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:314
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Paralysis.java:66
+
+
+method com.github.epd.sprout.sprites::ItemSprite::Glowing::Glowing (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:215 (0):
+
+  (no callers)

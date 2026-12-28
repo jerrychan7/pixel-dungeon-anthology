@@ -1,0 +1,25 @@
+
+Callers of "Blandfruit" (7):
+
+class com.github.epd.sprout.items.food::Blandfruit (java) — app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:56
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:8
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java:5
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:51
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:34
+
+method      transmute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:590
+
+method      activate [instantiates]
+  app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java:22
+

@@ -1,0 +1,103 @@
+**app/src/main/java/com/github/epd/sprout/windows/IconTitle.java** — 101 lines, 18 symbols · used by 27 files: app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java, app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java, app/src/main/java/com/github/epd/sprout/windows/WndAscend.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java, app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java, app/src/main/java/com/github/epd/sprout/windows/WndDescend.java, app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java, +19 more
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.scenes.PixelScene;
+6	import com.github.epd.sprout.sprites.ItemSprite;
+7	import com.github.epd.sprout.ui.HealthBar;
+8	import com.github.epd.sprout.ui.RenderedTextMultiline;
+9	import com.github.epd.sprout.ui.Window;
+10	import com.github.epd.sprout.utils.Utils;
+11	import com.watabou.noosa.Image;
+12	import com.watabou.noosa.ui.Component;
+13	
+14	public class IconTitle extends Component {
+15	
+16		private static final int FONT_SIZE = 9;
+17	
+18		private static final float GAP = 2;
+19	
+20		protected Image imIcon;
+21		protected RenderedTextMultiline tfLabel;
+22		protected HealthBar health;
+23	
+24		private float healthLvl = Float.NaN;
+25	
+26		public IconTitle() {
+27			super();
+28		}
+29	
+30		public IconTitle(Item item) {
+31			this(new ItemSprite(item), Utils
+32					.capitalize(item.toString()));
+33	
+34		}
+35	
+36		public IconTitle(Image icon, String label) {
+37			super();
+38	
+39			icon(icon);
+40			label(label);
+41		}
+42	
+43		@Override
+44		protected void createChildren() {
+45			imIcon = new Image();
+46			add(imIcon);
+47	
+48			tfLabel = PixelScene.renderMultiline(FONT_SIZE);
+49			tfLabel.hardlight(Window.TITLE_COLOR);
+50			add(tfLabel);
+51	
+52			health = new HealthBar();
+53			add(health);
+54		}
+55	
+56		@Override
+57		protected void layout() {
+58	
+59			health.visible = !Float.isNaN(healthLvl);
+60	
+61			imIcon.x = x;
+62			imIcon.y = y;
+63	
+64			tfLabel.maxWidth((int) (width - (imIcon.x + imIcon.width() + GAP)));
+65			tfLabel.setPos(imIcon.x + imIcon.width() + GAP, imIcon.height > tfLabel.height() ?
+66					imIcon.y + (imIcon.height() - tfLabel.height()) / 2 :
+67					imIcon.y);
+68			PixelScene.align(tfLabel);
+69	
+70			if (health.visible) {
+71				health.setRect(tfLabel.left(), Math.max(tfLabel.top() + tfLabel.height(), imIcon.y + imIcon.height() - health.height()), tfLabel.maxWidth(), 0);
+72				height = health.bottom();
+73			} else {
+74				height = Math.max(imIcon.height(), tfLabel.height());
+75			}
+76		}
+77	
+78		public void icon(Image icon) {
+79			remove(imIcon);
+80			add(imIcon = icon);
+81		}
+82	
+83		public void label(String label) {
+84			tfLabel.text(label);
+85		}
+86	
+87		public void label(String label, int color) {
+88			tfLabel.text(label);
+89			tfLabel.hardlight(color);
+90		}
+91	
+92		public void color(int color) {
+93			tfLabel.hardlight(color);
+94		}
+95	
+96		public void health(float value) {
+97			health.level(healthLvl = value);
+98			layout();
+99		}
+100	}
+101	

@@ -1,0 +1,7 @@
+
+Callers of "damage" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::damage (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:115
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:519
+

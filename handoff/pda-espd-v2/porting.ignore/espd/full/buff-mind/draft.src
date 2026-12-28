@@ -1,0 +1,56 @@
+# 简单发芽：选敌、视野与按行动生效的状态
+
+这组状态不都是倒数到零就消失。恐惧把施加者的编号交给怪物选敌，照明在移除自己之前就刷新视野；满月力量则靠**另一个状态**尝试解除时消耗次数。[恐惧来源](@actors/mobs/Mob#chooseEnemy:190-196) [照明](@actors/buffs/Light#detach) [力量](@actors/buffs/Strength#detach)
+
+## 挂上、续时与到期
+
+调用方先要分清三件事：有没有造出实例、实例有没有挂上、重复施加时怎样改时间。
+
+- `append` 新建对象，`attachTo` 按具体类检查免疫；免疫时连 `target` 都不赋。否则先记目标再调用其 `add`，以集合中是否真的有自己为结果。英雄已有时间静止会直接拒绝 `add`，此时对象有目标却不在集合里。[Buff](@actors/buffs/Buff#attachTo,append:58-66) [Hero](@actors/hero/Hero#add:1583-1590)
+- `append` 忽略这个布尔值，免疫时仍能在返回物上写编号；只有创建或挂载抛出被捕获的异常才返回 `null`，带时间的重载和链式赋值没有替它兜底。`affect` 先查可赋给该类型的第一个实例，有就复用，否则走新建；带时长的 `affect` 和 `append` 都是给原时间**加**时长，`prolong` 则只在原时间早于「现在＋时长」时推迟到该时刻。[Buff](@actors/buffs/Buff#append:58-66,append:68-73,affect:75-82,affect:84-89,prolong) [查找](@actors/Char#buff:351-358) [时间](@actors/Actor#spend,postpone,cooldown)
+- 正常 `Char.add` 先入集合再调度，新加入时在已有时间上加当前时刻。`FlavourBuff.act` 到点调用虚方法 `detach` 后返回真；普通 `Buff.act` 却把时间置为最大浮点数后返回真。虽然状态设置了 `actPriority`，调度同刻实际优先英雄、再其他角色，并不按此字段排序；即使状态返回真，英雄已死也停下。[Char](@actors/Char#add:370-375) [Actor](@actors/Actor#add:242-244,add:250-260,diactivate,process:163-179,process:202-211) [Buff](@actors/buffs/Buff#L11-L15,act) [FlavourBuff](@actors/buffs/FlavourBuff#act)
+- 静态 `Buff.detach(角色, 类)` 查一个，缺失就不做事；实例默认调用角色的 `remove`。反过来直接 `remove(类)` 是取筛选副本逐个删除，不走子类 `detach`；角色自身离开调度时却对原集合的数组快照逐个 `detach`。不能用清空集合代替。[Buff](@actors/buffs/Buff#detach:35-37,detach:98-102,detach:104-106) [Char](@actors/Char#buffs:340-348,remove:445-449,remove:466-470,onRemove) [Actor](@actors/Actor#remove:272-282)
+
+存档把状态集合写在角色里，状态继承行动者的时间和编号；恢复先读对象再对非空项重新 `attachTo`，不按默认持续时间重施。[角色存取](@actors/Char#storeInBundle:100-105,restoreFromBundle:107-122) [行动者存取](@actors/Actor#storeInBundle,restoreFromBundle,id) 以下额外的整数都在父类存取后写入或读出；缺键按 `optInt` 得零，不沿用构造时算出的次数。[整数读取](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Bundle.java#getInt)
+
+## 怪物为什么换目标，又为什么不出手
+
+### 狂乱和恐惧分别改了什么
+
+狂乱卷轴先逐只招引怪物，只对行动视野内的怪物 `prolong` 五回合；法杖射线按碰撞格找角色，空格只提示，命中用 `affect(3 + level())`。法杖的 `proc` 另看防守者存活和等级随机判定，通过才从 `level()/2` 到 `2*level` 取整数累加；一级时下界可为零，不要自动补一回合。[卷轴](@items/scrolls/ScrollOfRage#L29-L34) [法杖](@items/wands/WandOfAmok#onZap,proc)
+
+[Amok](@actors/buffs/Amok#Amok,detach) 新挂到怪物时，角色有精灵就飘负面状态名，怪物还会另报愤怒并转追猎；到期先从角色和调度中删除，再仅对怪物调用 `aggro(null)`。普通怪物清掉敌人，除被动状态外转追猎；宠物重写只在传入者不是英雄时改敌人，正常传空会清空而不改状态。[角色](@actors/Char#add:375-383) [怪物](@actors/mobs/Mob#add:272-281,aggro) [宠物](@actors/mobs/pets/PET#aggro)
+
+普通怪物选敌按这个顺序走，不能每回合无条件随机：[选敌](@actors/mobs/Mob#chooseEnemy) [交给当前行为](@actors/mobs/Mob#act:172-185)
+
+1. 有恐惧先按 `object` 找行动者，能转成非空角色就直接返回，尚未检查生死和可见性；查不到才继续。命中非角色不是查不到，Java 强转会失败。[编号查询](@actors/Actor#findById) [选敌开头](@actors/mobs/Mob#chooseEnemy:190-204)
+2. 旧敌已死、正在游荡，或狂乱中仍盯着英雄，才清掉旧敌。缺敌时，狂乱先从视野内除自己外的敌对怪物中随机挑，再试友方，最后退回英雄；通常则在可见友方怪物和英雄中选最近者，同距优先英雄。宠物等重写选敌的类不能强套这个算法。[普通选敌](@actors/mobs/Mob#chooseEnemy:202-255) [宠物](@actors/mobs/pets/PET#chooseEnemy)
+3. 选择结果还要活着、在视野里且未隐身才算看见。逃跑行为仅看见时更新目标格，能远离已有目标就花移动时间并移动精灵，否则花一拍并调用 `nowhereToRun`，基类什么也不做。[判断](@actors/mobs/Mob#act:183-185,act:952-972,nowhereToRun)
+
+[Terror](@actors/buffs/Terror#Terror,DURATION,object,OBJECT,storeInBundle,restoreFromBundle) 默认来源编号零，用 `object` 键保存；新挂时进入逃跑，移除时先做父类删除，再用精灵显示愤怒并转追猎，这里没有添加时那样的精灵判空。`Mob.damage` 一开始调用 [recover](@actors/buffs/Terror#recover)，只有 `cooldown() < DURATION` 才直接 `target.remove(terror)`，与本次伤害大小无关；刚施加整十回合、或重复累加后仍有十回合以上，都不解除。[怪物增删和伤害](@actors/mobs/Mob#add:275-285,remove:289-296,damage:519-530) [攻击先后](@actors/Char#attack:129-139,attack:160-160)
+
+- 恐惧卷轴遍历怪物数组快照，对可见者累加标准时长并写使用者编号，随后**重新查身上的状态**才计数，分别报无、一只（带名字）或多只。神圣手雷对指定目标的两个伤害分支都先写使用者编号，正伤害才调 `damage`。[卷轴](@items/scrolls/ScrollOfTerror#L33-L54) [手雷](@items/bombs/HolyHandGrenade#L133-L148)
+- `Horror` 的法杖和普通武器重载、`JupitersHorror` 的普通武器重载在 `Random.Int(max(0, level)+5) >= 4` 时，对英雄改加眩晕，其他防守者恐惧来源为攻击者；遗物近战重载和后者法杖重载直接失败。后者非英雄分支即使爆炸被注释，仍多抽一次随机数。[Horror](@items/weapon/enchantments/Horror#proc:23-26,proc:28-42,proc:50-64) [JupitersHorror](@items/weapon/enchantments/JupitersHorror#proc:29-32,proc:34-37,proc:39-56)
+- 普通和蓝色幽灵攻击以十分之一、红色以四分之一概率先加眩晕，再把恐惧来源写成**受击者自己**。免疫按施加的类分别判断，例如红色幽灵自身免疫恐惧、狂乱、魅惑和眩晕，不能因攻击有这两个效果就跳过免疫检查。[普通](@actors/mobs/Wraith#attackProc) [蓝色](@actors/mobs/BlueWraith#attackProc) [红色](@actors/mobs/RedWraith#attackProc,L159-L168)
+
+逃跑不等于恐惧。盗贼、金贼、蓝猫无路时若仍恐惧就走父类空实现，否则报愤怒并追猎；蜘蛛和毒胶怪也用这个判断，但无恐惧时直接追猎。后两者在父类行动后还会检查逃跑中、无恐惧、看见敌人且敌人已无毒；骷髅王及两只手对应检查虚弱、燃烧、缠绕是否消失，满足才转追猎。[盗贼](@actors/mobs/Thief#nowhereToRun) [金贼](@actors/mobs/GoldThief#nowhereToRun) [蓝猫](@actors/mobs/BlueCat#nowhereToRun) [蜘蛛](@actors/mobs/Spinner#act:54-60,nowhereToRun) [毒胶怪](@actors/mobs/PoisonGoo#act:65-72,nowhereToRun) [王](@actors/mobs/SkeletonKing#act:62-68) [手一](@actors/mobs/SkeletonHand1#L59-L63) [手二](@actors/mobs/SkeletonHand2#L60-L64)
+
+### 魅惑只拦针对特定角色的攻击
+
+[Charm](@actors/buffs/Charm#Charm,object,OBJECT,storeInBundle,restoreFromBundle,durationFactor) 也以零初始化并用 `object` 保存编号，但 `isCharmedBy(ch)` 取 `ch.id()`，遍历自身所有魅惑比对，不查当前行动者表。对同一受害者再次 `affect` 会累加时长后改写原实例的编号，而非同时保留两个来源。[比对](@actors/Char#isCharmedBy) [复用](@actors/buffs/Buff#affect:75-82,affect:84-89)
+
+施加前按受害者第一个元素抵抗状态取系数；没有或等级负时为一，否则为 `(1+0.5×等级)/(1+等级)`。[系数](@actors/buffs/Charm#durationFactor) [戒指](@items/rings/RingOfElements#durationFactor) 魅魔攻击三分之一概率用三至七的随机整数乘系数，写自己编号；爱慕刻印要相邻且通过等级随机判定，用相同范围魅惑攻击者，写防守者编号，反向施加被注释。输血法杖先分流友方和亡灵，剩余怪物用 `5 + level/5` 的整数结果乘系数，写使用者编号。[魅魔](@actors/mobs/Succubus#attackProc) [刻印](@items/armor/glyphs/Affection#proc:28-43) [法杖](@items/wands/WandOfTransfusion#onZap:59-90)
+
+英雄在射程内面对活敌且未被其魅惑才花攻击时间、启动动画并返回假；否则视野内尝试接近，不成就就绪。怪物追猎也在攻击前检查，失败改尝试接近，再失败花一拍游荡并换目的地。它不是 `Char.attack` 中所有伤害的通用免疫。[英雄](@actors/hero/Hero#actAttack,getCloser:1360-1365) [追猎](@actors/mobs/Mob#act:913-939) [实际攻击](@actors/Char#attack:124-139)
+
+## 眩晕可能让角色留在原格
+
+[Vertigo](@actors/buffs/Vertigo#Vertigo,DURATION,duration) 的标准十回合按同一种戒指系数缩短，只有显式调用 `duration(ch)` 的入口才算。除上述附魔和幽灵外，风暴藤对非空角色这样累加；眩晕炸弹先伤害，再排除免疫混乱气体者和非玩家角色类 `NPC` 才施加。宠物免疫眩晕，灰鼠列在抗性里，不能把伤害的随机减免当成状态免疫。[藤](@plants/Stormvine#L23-L25) [炸弹](@items/bombs/DizzyBomb#L141-L145) [宠物](@actors/mobs/pets/PET#L289-L293) [灰鼠](@actors/mobs/GreyRat#L101-L105) [伤害](@actors/Char#damage:268-273)
+
+混乱气体对不免疫该气体的占格者 `prolong` 两拍；腐化气体查的也是混乱气体免疫，另以三分之一概率推迟一拍。金色果冻的不同分支直接 `affect` 一或三拍，精灵伞有五拍分支，都不套系数。冰冻肉片和梦箔草的清除分支按类调用 `Buff.detach`。[混乱](@actors/blobs/ConfusionGas#L25-L28) [腐化](@actors/blobs/CorruptGas#L36-L43) [果冻](@items/food/GoldenJelly#L50-L53,L66-L69) [伞](@items/food/PixieParasol#L77-L79) [肉片](@items/food/FrozenCarpaccio#L55-L58) [草](@plants/Dreamfoil#L43-L46)
+
+英雄有精灵时新挂眩晕会警告并中断当前行动；真正走路时，只有请求相邻格才打断精灵移动并从八邻格随机取一次。新格既不可走也不可避让，或已有角色，就立即返回，不重抽；否则让精灵向新格移动，换掉 `step` 再处理旧门、更新位置和飞行开门等。[英雄添加](@actors/hero/Hero#add:1591-1594,add:1622-1630,interrupt) [移动](@actors/Char#move) [占格](@actors/Actor#findChar)
+
+这里的 `move` 没有失败返回值。英雄接近时已经让精灵朝原定目标移动；即使父类没改位置，非飞行者仍按实际位置发声、踩格，外层仍花移动时间并搜索；怪物非飞行时也仍调用 `mobPress`。[英雄](@actors/hero/Hero#getCloser:1418-1426,move) [怪物](@actors/mobs/Mob#move)
+
+[LichenDrop](@actors/buffs/LichenDrop#LichenDrop,DURATION) 只声明五回合，当前查到的是英雄移动末尾查有无该状态，未找到正常施加入口，不据此新增道具。检查在飞行分支外，按此刻位置遍历四邻格，先筛可通行且没人，再每格独立以四分之一概率生成追猎中的苔藓、延迟加入并提示；可一次生成多只。[移动尾部](@actors/hero/Hero#move:1772-1789) [生成](@actors/mobs/Lichen#spawnAroundChance,spawnAt)

@@ -1,0 +1,19 @@
+
+Callers of "destroy" (5):
+
+method com.github.epd.sprout.actors::Char::destroy (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:302
+method      teleportHeroLocation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:92
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:535
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:308
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:35
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java:25, 32, 40
+

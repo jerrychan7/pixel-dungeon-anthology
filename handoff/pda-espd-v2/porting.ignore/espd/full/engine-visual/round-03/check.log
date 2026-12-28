@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/engine-visual/round-03/engine-visual.md sha256=341744f5500a209534f999dbed307d8413a888e8929343e3cbd4e6b273e02b76
+porting.ignore/espd/full/engine-visual/targets.txt sha256=8cfb7a282872909e009a87142d22f1ae070e295f51ff0b3545e8bf9d55e05be4
+
+检查了 1 份文档、0 份源码，共 148 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/noosa/Gizmo.java show=18 coverage=18 一致=true 已指到=18 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/Group.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/Resizable.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/Visual.java show=54 coverage=54 一致=true 已指到=54 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=4

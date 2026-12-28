@@ -1,0 +1,257 @@
+**app/src/main/java/com/watabou/noosa/Visual.java** — 255 lines, 55 symbols · used by 130 files: app/src/main/java/com/github/epd/sprout/effects/Flare.java, app/src/main/java/com/github/epd/sprout/effects/Pushing.java, app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java, app/src/main/java/com/watabou/noosa/BitmapText.java, app/src/main/java/com/watabou/noosa/Image.java, app/src/main/java/com/watabou/noosa/NinePatch.java, app/src/main/java/com/watabou/noosa/Tilemap.java, app/src/main/java/com/watabou/noosa/TouchArea.java, +122 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import com.watabou.glwrap.Matrix;
+5	import com.watabou.utils.Point;
+6	import com.watabou.utils.PointF;
+7	
+8	public class Visual extends Gizmo {
+9	
+10		public float x;
+11		public float y;
+12		public float width;
+13		public float height;
+14	
+15		public PointF scale;
+16		public PointF origin;
+17	
+18		protected float[] matrix;
+19	
+20		public float rm;
+21		public float gm;
+22		public float bm;
+23		public float am;
+24		public float ra;
+25		public float ga;
+26		public float ba;
+27		public float aa;
+28	
+29		public PointF speed;
+30		public PointF acc;
+31	
+32		public float angle;
+33		public float angularSpeed;
+34	
+35		private float lastX, lastY, lastW, lastH, lastA;
+36		private PointF lastScale = new PointF(), lastOrigin = new PointF();
+37	
+38		public Visual(float x, float y, float width, float height) {
+39			this.x = x;
+40			this.y = y;
+41			this.width = width;
+42			this.height = height;
+43	
+44			scale = new PointF(1, 1);
+45			origin = new PointF();
+46	
+47			matrix = new float[16];
+48	
+49			resetColor();
+50	
+51			speed = new PointF();
+52			acc = new PointF();
+53		}
+54	
+55		@Override
+56		public void update() {
+57			updateMotion();
+58		}
+59	
+60		@Override
+61		public void draw() {
+62			if (lastX != x ||
+63					lastY != y ||
+64					lastW != width ||
+65					lastH != height ||
+66					lastA != angle ||
+67					lastScale.x != scale.x ||
+68					lastScale.y != scale.y ||
+69					lastOrigin.x != origin.x ||
+70					lastOrigin.y != origin.y) {
+71	
+72				lastX = x;
+73				lastY = y;
+74				lastW = width;
+75				lastH = height;
+76				lastA = angle;
+77				lastScale.x = scale.x;
+78				lastScale.y = scale.y;
+79				lastOrigin.x = origin.x;
+80				lastOrigin.y = origin.y;
+81	
+82				updateMatrix();
+83			}
+84		}
+85	
+86		protected void updateMatrix() {
+87			Matrix.setIdentity(matrix);
+88			Matrix.translate(matrix, x, y);
+89			if (origin.x != 0 || origin.y != 0)
+90				Matrix.translate(matrix, origin.x, origin.y);
+91			if (angle != 0) {
+92				Matrix.rotate(matrix, angle);
+93			}
+94			if (scale.x != 1 || scale.y != 1) {
+95				Matrix.scale(matrix, scale.x, scale.y);
+96			}
+97			if (origin.x != 0 || origin.y != 0)
+98				Matrix.translate(matrix, -origin.x, -origin.y);
+99		}
+100	
+101		public PointF point() {
+102			return new PointF(x, y);
+103		}
+104	
+105		public PointF point(PointF p) {
+106			x = p.x;
+107			y = p.y;
+108			return p;
+109		}
+110	
+111		public Point point(Point p) {
+112			x = p.x;
+113			y = p.y;
+114			return p;
+115		}
+116	
+117		public PointF center() {
+118			return new PointF(x + width / 2, y + height / 2);
+119		}
+120	
+121		public PointF center(PointF p) {
+122			x = p.x - width / 2;
+123			y = p.y - height / 2;
+124			return p;
+125		}
+126	
+127		public float width() {
+128			return width * scale.x;
+129		}
+130	
+131		public float height() {
+132			return height * scale.y;
+133		}
+134	
+135		protected void updateMotion() {
+136	
+137			if (acc.x != 0)
+138				speed.x += acc.x * Game.elapsed;
+139			if (speed.x != 0)
+140				x += speed.x * Game.elapsed;
+141	
+142			if (acc.y != 0)
+143				speed.y += acc.y * Game.elapsed;
+144			if (speed.y != 0)
+145				y += speed.y * Game.elapsed;
+146	
+147			if (angularSpeed != 0)
+148				angle += angularSpeed * Game.elapsed;
+149		}
+150	
+151		public void alpha(float value) {
+152			am = value;
+153			aa = 0;
+154		}
+155	
+156		public float alpha() {
+157			return am + aa;
+158		}
+159	
+160		public void invert() {
+161			rm = gm = bm = -1f;
+162			ra = ga = ba = +1f;
+163		}
+164	
+165		public void lightness(float value) {
+166			if (value < 0.5f) {
+167				rm = gm = bm = value * 2f;
+168				ra = ga = ba = 0;
+169			} else {
+170				rm = gm = bm = 2f - value * 2f;
+171				ra = ga = ba = value * 2f - 1f;
+172			}
+173		}
+174	
+175		public void brightness(float value) {
+176			rm = gm = bm = value;
+177		}
+178	
+179		public void tint(float r, float g, float b, float strength) {
+180			rm = gm = bm = 1f - strength;
+181			ra = r * strength;
+182			ga = g * strength;
+183			ba = b * strength;
+184		}
+185	
+186		public void tint(int color, float strength) {
+187			rm = gm = bm = 1f - strength;
+188			ra = ((color >> 16) & 0xFF) / 255f * strength;
+189			ga = ((color >> 8) & 0xFF) / 255f * strength;
+190			ba = (color & 0xFF) / 255f * strength;
+191		}
+192	
+193		public void color(float r, float g, float b) {
+194			rm = gm = bm = 0;
+195			ra = r;
+196			ga = g;
+197			ba = b;
+198		}
+199	
+200		public void color(int color) {
+201			color(((color >> 16) & 0xFF) / 255f, ((color >> 8) & 0xFF) / 255f, (color & 0xFF) / 255f);
+202		}
+203	
+204		public void hardlight(float r, float g, float b) {
+205			ra = ga = ba = 0;
+206			rm = r;
+207			gm = g;
+208			bm = b;
+209		}
+210	
+211		public void hardlight(int color) {
+212			hardlight((color >> 16) / 255f, ((color >> 8) & 0xFF) / 255f, (color & 0xFF) / 255f);
+213		}
+214	
+215		public void resetColor() {
+216			rm = gm = bm = am = 1;
+217			ra = ga = ba = aa = 0;
+218		}
+219	
+220		public boolean overlapsPoint(float x, float y) {
+221			return x >= this.x && x < this.x + width * scale.x && y >= this.y && y < this.y + height * scale.y;
+222		}
+223	
+224		public boolean overlapsScreenPoint(int x, int y) {
+225			Camera c = camera();
+226			if (c != null) {
+227				PointF p = c.screenToCamera(x, y);
+228				return overlapsPoint(p.x, p.y);
+229			} else {
+230				return false;
+231			}
+232		}
+233	
+234		// true if its bounding box intersects its camera's bounds
+235		public boolean isVisible() {
+236			Camera c = camera();
+237	
+238			if (c == null || !visible) return false;
+239	
+240			//x coord
+241			if (x > c.scroll.x + c.width)
+242				return false;
+243			else if (!(x >= c.scroll.x || x + width() >= c.scroll.x))
+244				return false;
+245	
+246			//y coord
+247			if (y > c.scroll.y + c.height)
+248				return false;
+249			else if (!(y >= c.scroll.y || y + height() >= c.scroll.y))
+250				return false;
+251	
+252			return true;
+253		}
+254	}
+255	

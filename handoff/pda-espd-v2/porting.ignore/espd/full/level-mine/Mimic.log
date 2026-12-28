@@ -1,0 +1,188 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java** — 186 lines, 18 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.effects.CellEmitter;
+9	import com.github.epd.sprout.effects.Pushing;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.items.Generator;
+12	import com.github.epd.sprout.items.Gold;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.MimicSprite;
+19	import com.watabou.noosa.audio.Sample;
+20	import com.watabou.utils.Bundle;
+21	import com.watabou.utils.PathFinder;
+22	import com.watabou.utils.Random;
+23	
+24	import java.util.ArrayList;
+25	import java.util.Collection;
+26	import java.util.HashSet;
+27	import java.util.List;
+28	
+29	public class Mimic extends Mob {
+30	
+31		private int level;
+32	
+33		{
+34			name = Messages.get(this, "name");
+35			spriteClass = MimicSprite.class;
+36	
+37			properties.add(Property.UNDEAD);
+38		}
+39	
+40		public ArrayList<Item> items;
+41	
+42		private static final String LEVEL = "level";
+43		private static final String ITEMS = "items";
+44	
+45		@Override
+46		public void storeInBundle(Bundle bundle) {
+47			super.storeInBundle(bundle);
+48			bundle.put(ITEMS, items);
+49			bundle.put(LEVEL, level);
+50		}
+51	
+52		@SuppressWarnings("unchecked")
+53		@Override
+54		public void restoreFromBundle(Bundle bundle) {
+55			items = new ArrayList<Item>(
+56					(Collection<Item>) ((Collection<?>) bundle.getCollection(ITEMS)));
+57			adjustStats(bundle.getInt(LEVEL));
+58			super.restoreFromBundle(bundle);
+59		}
+60	
+61		@Override
+62		public int damageRoll() {
+63			return Random.NormalIntRange(HT / 10, HT / 4);
+64		}
+65	
+66		@Override
+67		public int attackSkill(Char target) {
+68			return 9 + level;
+69		}
+70	
+71		@Override
+72		public int attackProc(Char enemy, int damage) {
+73			return super.attackProc(enemy, damage);
+74		}
+75	
+76		public void adjustStats(int level) {
+77			this.level = level;
+78	
+79			HT = (3 + level) * 5;
+80			EXP = 2 + 2 * (level - 1) / 5;
+81			defenseSkill = attackSkill(null) / 2;
+82	
+83			enemySeen = true;
+84		}
+85	
+86		@Override
+87		public void die(Object cause) {
+88	
+89			super.die(cause);
+90	
+91			if (items != null) {
+92				for (Item item : items) {
+93					Dungeon.level.drop(item, pos).sprite.drop();
+94				}
+95			}
+96		}
+97	
+98		@Override
+99		public boolean reset() {
+100			state = WANDERING;
+101			return true;
+102		}
+103	
+104		@Override
+105		public String description() {
+106			return Messages.get(this, "desc");
+107		}
+108	
+109		public static Mimic spawnAt(int pos, List<Item> items) {
+110			Char ch = Actor.findChar(pos);
+111			if (ch != null) {
+112				ArrayList<Integer> candidates = new ArrayList<Integer>();
+113				for (int n : PathFinder.NEIGHBOURS8) {
+114					int cell = pos + n;
+115					if ((Level.passable[cell] || Level.avoid[cell])
+116							&& Actor.findChar(cell) == null) {
+117						candidates.add(cell);
+118					}
+119				}
+120				if (candidates.size() > 0) {
+121					int newPos = Random.element(candidates);
+122					Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+123	
+124					ch.pos = newPos;
+125	
+126					if (ch instanceof Mob) {
+127						Dungeon.level.mobPress((Mob) ch);
+128					} else {
+129						Dungeon.level.press(newPos, ch);
+130					}
+131				} else {
+132					return null;
+133				}
+134			}
+135	
+136			Mimic m = new Mimic();
+137			m.items = new ArrayList<Item>(items);
+138			m.adjustStats(Dungeon.depth);
+139			m.HP = m.HT;
+140			m.pos = pos;
+141			m.state = m.HUNTING;
+142			GameScene.add(m, 1);
+143	
+144			m.sprite.turnTo(pos, Dungeon.hero.pos);
+145	
+146			if (Dungeon.visible[m.pos]) {
+147				CellEmitter.get(pos).burst(Speck.factory(Speck.STAR), 10);
+148				Sample.INSTANCE.play(Assets.SND_MIMIC);
+149			}
+150	
+151	
+152			//generate an extra reward for killing the mimic
+153			switch (Random.Int(6)) {
+154				case 0:
+155				case 1:
+156					m.items.add(new Gold().random());
+157					break;
+158				case 2:
+159					m.items.add(Generator.randomArmor().identify());
+160					break;
+161				case 3:
+162					m.items.add(Generator.randomWeapon().identify());
+163					break;
+164				case 4:
+165					m.items.add(Generator.random(Generator.Category.RING).identify());
+166					break;
+167				case 5:
+168					m.items.add(Generator.random(Generator.Category.WAND).identify());
+169					break;
+170			}
+171	
+172			return m;
+173		}
+174	
+175		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+176	
+177		static {
+178			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+179		}
+180	
+181		@Override
+182		public HashSet<Class<?>> immunities() {
+183			return IMMUNITIES;
+184		}
+185	}
+186	

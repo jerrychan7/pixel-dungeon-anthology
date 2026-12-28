@@ -1,0 +1,486 @@
+{
+  "symbol": "fixTime",
+  "targets": [
+    {
+      "name": "fixTime",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 100,
+      "id": "method:a77120ef7b339a03b0fcc0649cc0d081",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::fixTime",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "fixTime",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 100,
+        "id": "method:a77120ef7b339a03b0fcc0649cc0d081",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::fixTime",
+        "language": "java"
+      },
+      "roots": [
+        "method:a77120ef7b339a03b0fcc0649cc0d081"
+      ],
+      "callers": [
+        {
+          "id": "method:05545e8a992017bd413d08dcdd7af157",
+          "name": "portal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 452,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            455
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1a90375c62a19accf11cda6c1dce7f90",
+          "name": "fall",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 363,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            367
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6c154a8f860ec2af31d2fc6d74f491b3",
+          "name": "restore",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 423,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            425
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7075a08ac12489ca7f59389a7f49e6a6",
+          "name": "die",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1658,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1694
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7749f216a4d191d232630314dbf71728",
+          "name": "returnToSave",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 408,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            411
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:93f0ac961bb423a7e61aafe27952fc90",
+          "name": "returnTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 398,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            400
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b8e7ab80ca79e65aaea168aad7bedbdb",
+          "name": "descend",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 335,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            337
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c9cc55e9bd296c960f2e6aeac023a8f2",
+          "name": "journalPortal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 508,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            513
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d114a9ff616b174fb89764155ff48de9",
+          "name": "ascend",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 380,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            381
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e1f34cb173fa19b7845fa79491f326a3",
+          "name": "saveAll",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1027,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1030
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f49a44760bd472e9c6a37fb19ae7fd6b",
+          "name": "resurrect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 437,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            439
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:05545e8a992017bd413d08dcdd7af157",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 455,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:1a90375c62a19accf11cda6c1dce7f90",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 367,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:6c154a8f860ec2af31d2fc6d74f491b3",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 425,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7075a08ac12489ca7f59389a7f49e6a6",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 1694,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7749f216a4d191d232630314dbf71728",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 411,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:93f0ac961bb423a7e61aafe27952fc90",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 400,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b8e7ab80ca79e65aaea168aad7bedbdb",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 337,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c9cc55e9bd296c960f2e6aeac023a8f2",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 513,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d114a9ff616b174fb89764155ff48de9",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 381,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e1f34cb173fa19b7845fa79491f326a3",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 1030,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:f49a44760bd472e9c6a37fb19ae7fd6b",
+          "target": "method:a77120ef7b339a03b0fcc0649cc0d081",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.fixTime"
+          },
+          "line": 439,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 11,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "portal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 452,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        455
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fall",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 363,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        367
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restore",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 423,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        425
+      ],
+      "recursive": false
+    },
+    {
+      "name": "die",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1658,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1694
+      ],
+      "recursive": false
+    },
+    {
+      "name": "returnToSave",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 408,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        411
+      ],
+      "recursive": false
+    },
+    {
+      "name": "returnTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 398,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        400
+      ],
+      "recursive": false
+    },
+    {
+      "name": "descend",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 335,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        337
+      ],
+      "recursive": false
+    },
+    {
+      "name": "journalPortal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 508,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        513
+      ],
+      "recursive": false
+    },
+    {
+      "name": "ascend",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 380,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        381
+      ],
+      "recursive": false
+    },
+    {
+      "name": "saveAll",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1027,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1030
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resurrect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 437,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        439
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 11,
+  "limit": 100000,
+  "truncated": false
+}

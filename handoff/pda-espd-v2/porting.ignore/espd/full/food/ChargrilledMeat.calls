@@ -1,0 +1,28 @@
+
+Callers of "ChargrilledMeat" (8):
+
+class com.github.epd.sprout.items.food::ChargrilledMeat (java) — app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:8
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:18
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:10
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:14
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:35
+
+class       Elemental [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:38
+
+method      cook [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:34
+
+method      act [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:72
+
+method      cook [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:28
+

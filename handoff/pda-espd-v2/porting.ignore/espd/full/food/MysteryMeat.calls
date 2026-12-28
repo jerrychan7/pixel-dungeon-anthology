@@ -1,0 +1,55 @@
+
+Callers of "MysteryMeat" (17):
+
+class com.github.epd.sprout.items.food::MysteryMeat (java) — app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:17
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:24
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java:9
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:29
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:15
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:38
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:40
+
+class       Spinner [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:31
+
+class       Crab [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:35
+
+class       Scorpio [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:37
+
+method      die [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:572
+
+method      createLoot [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:89
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:27
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:80
+

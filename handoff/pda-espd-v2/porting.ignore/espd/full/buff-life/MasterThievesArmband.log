@@ -1,0 +1,100 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/MasterThievesArmband.java** — 98 lines, 11 symbols · used by 15 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, +7 more
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Challenges;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	import com.watabou.utils.Random;
+8	
+9	// TODO: 在触发效果时应该消耗充能，应增加破碎地牢中的财富之戒的效果，更新说明
+10	
+11	public class MasterThievesArmband extends Artifact {
+12	
+13		{
+14			name = Messages.get(this, "name");
+15			image = ItemSpriteSheet.ARTIFACT_ARMBAND;
+16	
+17			level = 0;
+18			levelCap = 10;
+19			reinforced = true;
+20	
+21			charge = 0;
+22		}
+23	
+24		private int exp = 0;
+25	
+26		@Override
+27		public boolean isUpgradable() {
+28			return true;
+29		}
+30	
+31		@Override
+32		protected ArtifactBuff passiveBuff() {
+33			return new Thievery();
+34		}
+35	
+36		@Override
+37		public String desc() {
+38			String desc = Messages.get(this, "desc");
+39	
+40			if (isEquipped(Dungeon.hero))
+41				desc += Messages.get(this, "desc_worn");
+42	
+43			return desc;
+44		}
+45	
+46		public class Thievery extends ArtifactBuff {
+47	
+48			public void collect(int gold) {
+49				charge += gold / 2;
+50			}
+51	
+52			@Override
+53			public void detach() {
+54				charge *= 0.95;
+55				super.detach();
+56			}
+57	
+58			public boolean steal(int value) {
+59				if (value <= charge) {
+60					charge -= value;
+61					exp += value;
+62				} else {
+63					float chance = stealChance(value);
+64					if (Random.Float() > chance)
+65						return false;
+66					else {
+67						if (chance <= 1)
+68							charge = 0;
+69						else
+70							// removes the charge it took you to reach 100%
+71							charge -= charge / chance;
+72						exp += value;
+73					}
+74				}
+75				if (!Dungeon.shopCheaper){
+76					while (exp >= 600 && level < levelCap) {
+77						exp -= 600;
+78						upgrade();
+79					}
+80				} else {
+81					while (exp >= 1 && level < levelCap) {
+82						exp -= 1;
+83						upgrade();
+84					}
+85				}
+86				return true;
+87			}
+88	
+89			public float stealChance(int value) {
+90				// get lvl*100 gold or lvl*5% item value of free charge, whichever
+91				// is less.
+92				int chargeBonus = Math.min(level * 100, (value * level) / 20);
+93	
+94				return (((float) charge + chargeBonus) / value);
+95			}
+96		}
+97	}
+98	

@@ -1,0 +1,25 @@
+
+Callers of "duration" (7):
+
+method com.github.epd.sprout.actors.buffs::Slow::duration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Slow.java:28
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:49
+
+method      flood
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:81
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:75
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java:30
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:91
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:51, 68
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:58
+

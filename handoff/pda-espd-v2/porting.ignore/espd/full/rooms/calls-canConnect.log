@@ -1,0 +1,22 @@
+
+Callers of "canConnect" (6):
+
+method com.github.epd.sprout.levels.rooms::Room::canConnect (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:158
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:174, 182, 184, 186, 188
+
+method      placeDoors
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:113
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:34
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:22
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:26
+
+method      connect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:209
+

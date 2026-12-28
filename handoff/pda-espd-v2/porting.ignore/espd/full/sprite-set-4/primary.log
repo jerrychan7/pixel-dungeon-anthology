@@ -1,0 +1,677 @@
+**sprites/RedDragonSprite.java** — 102 lines, 13 symbols · used by 2 files: actors/mobs/pets/RedDragon.java, app/src/main/java/com/watabou/utils/Callback.java
+
+15 public class RedDragonSprite extends MobSprite {
+17 public HealthBar hpBar;
+21 public RedDragonSprite() {
+22 super();
+24 texture(Assets.PETDRAGON);
+26 TextureFilm frames = new TextureFilm(texture, 16, 16);
+28 idle = new Animation(2, true);
+29 idle.frames(frames, 0, 1, 2, 3);
+31 run = new Animation(8, true);
+32 run.frames(frames, 4, 5, 6, 7);
+34 attack = new Animation(8, false);
+35 attack.frames(frames, 8, 9, 10, 11);
+37 zap = attack.clone();
+39 die = new Animation(8, false);
+40 die.frames(frames, 12, 13, 14, 15);
+42 play(idle);
+43 }
+45 @Override
+46 public void zap(int cell) {
+48 turnTo(ch.pos, cell);
+49 play(zap);
+51 MagicMissile.fire(parent, ch.pos, cell, new Callback() {
+52 @Override
+53 public void call() {
+54 ((RedDragon) ch).onZapComplete();
+55 }
+56 });
+57 Sample.INSTANCE.play(Assets.SND_ZAP);
+58 }
+60 @Override
+61 public void link(Char ch) {
+62 super.link(ch);
+63 if (ch instanceof RedDragon) {
+64 final Char finalCH = ch;
+65 hpBar = new HealthBar() {
+66 @Override
+67 public synchronized void update() {
+68 super.update();
+69 hpBar.setRect(finalCH.sprite.x, finalCH.sprite.y - 3, finalCH.sprite.width, hpBar.height());
+70 hpBar.level(finalCH);
+71 visible = finalCH.sprite.visible;
+72 }
+73 };
+74 ((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+75 }
+76 }
+78 @Override
+79 public int blood() {
+80 return 0xFFcdcdb7;
+81 }
+83 @Override
+84 public void die() {
+85 super.die();
+87 if (hpBar != null) {
+88 hpBar.killAndErase();
+89 }
+90 }
+92 @Override
+93 public void killAndErase(){
+95 if (hpBar != null) {
+96 hpBar.killAndErase();
+97 }
+99 super.killAndErase();
+100 }
+101 }
+**sprites/RedWraithSprite.java** — 36 lines, 4 symbols · used by 1 file: actors/mobs/RedWraith.java
+
+7 public class RedWraithSprite extends MobSprite {
+9 public RedWraithSprite() {
+10 super();
+12 texture(Assets.REDWRAITH);
+14 TextureFilm frames = new TextureFilm(texture, 14, 15);
+16 idle = new Animation(5, true);
+17 idle.frames(frames, 0, 1);
+19 run = new Animation(10, true);
+20 run.frames(frames, 0, 1);
+22 attack = new Animation(10, false);
+23 attack.frames(frames, 0, 2, 3);
+25 die = new Animation(8, false);
+26 die.frames(frames, 0, 4, 5, 6, 7);
+28 play(idle);
+29 }
+31 @Override
+32 public int blood() {
+33 return 0x88000000;
+34 }
+35 }
+**sprites/RottingFistSprite.java** — 54 lines, 6 symbols · used by 2 files: actors/mobs/Yog.java, sprites/MobSprite.java
+
+8 public class RottingFistSprite extends MobSprite {
+10 private static final float FALL_SPEED = 64;
+12 public RottingFistSprite() {
+13 super();
+15 texture(Assets.ROTTING);
+17 TextureFilm frames = new TextureFilm(texture, 24, 17);
+19 idle = new Animation(2, true);
+20 idle.frames(frames, 0, 0, 1);
+22 run = new Animation(3, true);
+23 run.frames(frames, 0, 1);
+25 attack = new Animation(2, false);
+26 attack.frames(frames, 0);
+28 die = new Animation(10, false);
+29 die.frames(frames, 0, 2, 3, 4);
+31 play(idle);
+32 }
+34 @Override
+35 public void attack(int cell) {
+36 super.attack(cell);
+38 speed.set(0, -FALL_SPEED);
+39 acc.set(0, FALL_SPEED * 4);
+40 }
+42 @Override
+43 public void onComplete(Animation anim) {
+44 super.onComplete(anim);
+45 if (anim == attack) {
+46 speed.set(0);
+47 acc.set(0);
+48 place(ch.pos);
+50 Camera.main.shake(4, 0.2f);
+51 }
+52 }
+53 }
+**sprites/ScorpioSprite.java** — 75 lines, 9 symbols · used by 4 files: sprites/AcidicSprite.java, actors/mobs/Scorpio.java, sprites/MobSprite.java, app/src/main/java/com/watabou/utils/Callback.java
+
+10 public class ScorpioSprite extends MobSprite {
+12 private int cellToAttack;
+14 public ScorpioSprite() {
+15 super();
+17 texture(Assets.SCORPIO);
+19 TextureFilm frames = new TextureFilm(texture, 18, 17);
+21 idle = new Animation(12, true);
+22 idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 1, 2);
+24 run = new Animation(8, true);
+25 run.frames(frames, 5, 5, 6, 6);
+27 attack = new Animation(15, false);
+28 attack.frames(frames, 0, 3, 4);
+30 zap = attack.clone();
+32 die = new Animation(12, false);
+33 die.frames(frames, 0, 7, 8, 9, 10);
+35 play(idle);
+36 }
+38 @Override
+39 public int blood() {
+40 return 0xFF44FF22;
+41 }
+43 @Override
+44 public void attack(int cell) {
+45 if (!Dungeon.level.adjacent(cell, ch.pos)) {
+47 cellToAttack = cell;
+48 turnTo(ch.pos, cell);
+49 play(zap);
+51 } else {
+53 super.attack(cell);
+55 }
+56 }
+58 @Override
+59 public void onComplete(Animation anim) {
+60 if (anim == zap) {
+61 idle();
+63 ((MissileSprite) parent.recycle(MissileSprite.class)).reset(ch.pos,
+64 cellToAttack, new Dart(), new Callback() {
+65 @Override
+66 public void call() {
+67 ch.onAttackComplete();
+68 }
+69 });
+70 } else {
+71 super.onComplete(anim);
+72 }
+73 }
+74 }
+**sprites/ScorpionSprite.java** — 81 lines, 10 symbols · used by 1 file: actors/mobs/pets/Scorpion.java
+
+12 public class ScorpionSprite extends MobSprite {
+14 public HealthBar hpBar;
+16 public ScorpionSprite() {
+17 super();
+19 texture(Assets.SCORPIO);
+21 TextureFilm frames = new TextureFilm(texture, 18, 17);
+23 idle = new Animation(12, true);
+24 idle.frames(frames, 28, 28, 28, 28, 28, 28, 28, 28, 29, 30, 29, 30, 29, 30);
+26 run = new Animation(8, true);
+27 run.frames(frames, 33, 33, 34, 34);
+29 attack = new Animation(15, false);
+30 attack.frames(frames, 28, 31, 32);
+32 die = new Animation(12, false);
+33 die.frames(frames, 28, 35, 36, 37, 38);
+35 play(idle);
+36 }
+38 @Override
+39 public void link(Char ch) {
+40 super.link(ch);
+41 if (ch instanceof Scorpion) {
+42 final Char finalCH = ch;
+43 hpBar = new HealthBar() {
+44 @Override
+45 public synchronized void update() {
+46 super.update();
+47 hpBar.setRect(finalCH.sprite.x, finalCH.sprite.y - 3, finalCH.sprite.width, hpBar.height());
+48 hpBar.level(finalCH);
+49 visible = finalCH.sprite.visible;
+50 }
+51 };
+52 ((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+53 }
+54 }
+56 @Override
+57 public int blood() {
+58 return 0xFF44FF22;
+59 }
+61 @Override
+62 public void die() {
+63 super.die();
+65 if (hpBar != null) {
+66 hpBar.killAndErase();
+67 }
+68 }
+70 @Override
+71 public void killAndErase(){
+73 if (hpBar != null) {
+74 hpBar.killAndErase();
+75 }
+77 super.killAndErase();
+78 }
+80 }
+**sprites/SeekingBombSprite.java** — 36 lines, 4 symbols · used by 3 files: actors/mobs/SeekingBomb.java, actors/mobs/npcs/SeekingBombNPC.java, actors/mobs/npcs/SeekingClusterBombNPC.java
+
+7 public class SeekingBombSprite extends MobSprite {
+9 public SeekingBombSprite() {
+10 super();
+12 texture(Assets.SEEKINGBOMB);
+14 TextureFilm frames = new TextureFilm(texture, 16, 16);
+16 idle = new Animation(5, true);
+17 idle.frames(frames, 0, 0, 0, 0);
+19 run = new Animation(15, true);
+20 run.frames(frames, 1, 2, 3, 4);
+22 attack = new Animation(12, false);
+23 attack.frames(frames, 1, 2, 3);
+25 die = new Animation(12, false);
+26 die.frames(frames, 4, 4, 4, 4);
+28 play(idle);
+29 }
+31 @Override
+32 public int blood() {
+33 return 0xFFFFEA80;
+34 }
+35 }
+**sprites/SeekingClusterBombSprite.java** — 36 lines, 4 symbols · used by 1 file: actors/mobs/SeekingClusterBomb.java
+
+7 public class SeekingClusterBombSprite extends MobSprite {
+9 public SeekingClusterBombSprite() {
+10 super();
+12 texture(Assets.SEEKINGBOMB);
+14 TextureFilm frames = new TextureFilm(texture, 16, 16);
+16 idle = new Animation(5, true);
+17 idle.frames(frames, 16, 16, 16, 16);
+19 run = new Animation(15, true);
+20 run.frames(frames, 17, 18, 19, 20);
+22 attack = new Animation(12, false);
+23 attack.frames(frames, 17, 18, 19);
+25 die = new Animation(12, false);
+26 die.frames(frames, 20, 20, 20, 20);
+28 play(idle);
+29 }
+31 @Override
+32 public int blood() {
+33 return 0xFFFFEA80;
+34 }
+35 }
+**sprites/SeniorSprite.java** — 50 lines, 6 symbols · used by 2 files: actors/mobs/Senior.java, sprites/MobSprite.java
+
+8 public class SeniorSprite extends MobSprite {
+10 private Animation kick;
+12 public SeniorSprite() {
+13 super();
+15 texture(Assets.MONK);
+17 TextureFilm frames = new TextureFilm(texture, 15, 14);
+19 idle = new Animation(6, true);
+20 idle.frames(frames, 18, 17, 18, 19);
+22 run = new Animation(15, true);
+23 run.frames(frames, 28, 29, 30, 31, 32, 33);
+25 attack = new Animation(12, false);
+26 attack.frames(frames, 20, 21, 20, 21);
+28 kick = new Animation(10, false);
+29 kick.frames(frames, 22, 23, 22);
+31 die = new Animation(15, false);
+32 die.frames(frames, 18, 24, 25, 25, 26, 27);
+34 play(idle);
+35 }
+37 @Override
+38 public void attack(int cell) {
+39 super.attack(cell);
+40 if (Random.Float() < 0.3f) {
+41 play(kick);
+42 }
+43 }
+45 @Override
+46 public void onComplete(Animation anim) {
+47 super.onComplete(anim == kick ? attack : anim);
+48 }
+49 }
+**sprites/SentinelSprite.java** — 36 lines, 4 symbols · used by 2 files: actors/mobs/MineSentinel.java, actors/mobs/Sentinel.java
+
+7 public class SentinelSprite extends MobSprite {
+9 public SentinelSprite() {
+10 super();
+12 texture(Assets.SENTINEL);
+14 TextureFilm frames = new TextureFilm(texture, 12, 15);
+16 idle = new Animation(2, true);
+17 idle.frames(frames, 0, 0, 0, 0, 0, 1, 1);
+19 run = new Animation(15, true);
+20 run.frames(frames, 2, 3, 4, 5, 6, 7);
+22 attack = new Animation(12, false);
+23 attack.frames(frames, 8, 9, 10);
+25 die = new Animation(5, false);
+26 die.frames(frames, 11, 12, 13, 14, 15, 15);
+28 play(idle);
+29 }
+31 @Override
+32 public int blood() {
+33 return 0xFFcdcdb7;
+34 }
+35 }
+**sprites/ShadowDragonSprite.java** — 104 lines, 14 symbols · used by 2 files: actors/mobs/pets/ShadowDragon.java, app/src/main/java/com/watabou/utils/Callback.java
+
+15 public class ShadowDragonSprite extends MobSprite {
+17 public HealthBar hpBar;
+21 private int[] points = new int[2];
+23 public ShadowDragonSprite() {
+24 super();
+26 texture(Assets.PETDRAGON);
+28 TextureFilm frames = new TextureFilm(texture, 16, 16);
+30 idle = new Animation(2, true);
+31 idle.frames(frames, 64, 65, 66, 67);
+33 run = new Animation(8, true);
+34 run.frames(frames, 68, 69, 70, 71);
+36 attack = new Animation(8, false);
+37 attack.frames(frames, 72, 73, 74, 75);
+39 zap = attack.clone();
+41 die = new Animation(8, false);
+42 die.frames(frames, 76, 77, 78, 79);
+44 play(idle);
+45 }
+47 @Override
+48 public void zap(int cell) {
+50 turnTo(ch.pos, cell);
+51 play(zap);
+53 MagicMissile.shadow(parent, ch.pos, cell, new Callback() {
+54 @Override
+55 public void call() {
+56 ((ShadowDragon) ch).onZapComplete();
+57 }
+58 });
+59 Sample.INSTANCE.play(Assets.SND_ZAP);
+60 }
+62 @Override
+63 public void link(Char ch) {
+64 super.link(ch);
+65 if (ch instanceof ShadowDragon) {
+66 final Char finalCH = ch;
+67 hpBar = new HealthBar() {
+68 @Override
+69 public synchronized void update() {
+70 super.update();
+71 hpBar.setRect(finalCH.sprite.x, finalCH.sprite.y - 3, finalCH.sprite.width, hpBar.height());
+72 hpBar.level(finalCH);
+73 visible = finalCH.sprite.visible;
+74 }
+75 };
+76 ((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+77 }
+78 }
+80 @Override
+81 public int blood() {
+82 return 0xFFcdcdb7;
+83 }
+85 @Override
+86 public void die() {
+87 super.die();
+89 if (hpBar != null) {
+90 hpBar.killAndErase();
+91 }
+92 }
+94 @Override
+95 public void killAndErase(){
+97 if (hpBar != null) {
+98 hpBar.killAndErase();
+99 }
+101 super.killAndErase();
+102 }
+103 }
+**sprites/ShadowYogSprite.java** — 43 lines, 4 symbols · used by 1 file: actors/mobs/ShadowYog.java
+
+8 public class ShadowYogSprite extends MobSprite {
+11 public ShadowYogSprite() {
+12 super();
+14 texture(Assets.SHADOWYOG);
+16 TextureFilm frames = new TextureFilm(texture, 20, 19);
+18 idle = new Animation(10, true);
+19 idle.frames(frames, 0, 1, 2, 2, 1, 0, 3, 4, 4, 3, 0, 5, 6, 6, 5);
+21 run = new Animation(12, true);
+22 run.frames(frames, 0);
+24 attack = new Animation(12, false);
+25 attack.frames(frames, 0);
+27 zap = attack.clone();
+29 die = new Animation(10, false);
+30 die.frames(frames, 0, 7, 8, 9);
+32 play(idle);
+33 }
+36 @Override
+37 public void die() {
+38 super.die();
+40 Splash.at(center(), blood(), 12);
+41 }
+42 }
+**sprites/ShamanSprite.java** — 44 lines, 4 symbols · used by 1 file: actors/mobs/Shaman.java
+
+9 public class ShamanSprite extends MobSprite {
+11 public ShamanSprite() {
+12 super();
+14 texture(Assets.SHAMAN);
+16 TextureFilm frames = new TextureFilm(texture, 12, 15);
+18 idle = new Animation(2, true);
+19 idle.frames(frames, 0, 0, 0, 1, 0, 0, 1, 1);
+21 run = new Animation(12, true);
+22 run.frames(frames, 4, 5, 6, 7);
+24 attack = new Animation(12, false);
+25 attack.frames(frames, 2, 3, 0);
+27 zap = attack.clone();
+29 die = new Animation(12, false);
+30 die.frames(frames, 8, 9, 10);
+32 play(idle);
+33 }
+35 @Override
+36 public void zap(int pos) {
+38 parent.add(new Lightning(ch.pos, pos, (Shaman) ch));
+40 turnTo(ch.pos, pos);
+41 play(zap);
+42 }
+43 }
+**sprites/SheepSprite.java** — 30 lines, 3 symbols · used by 2 files: actors/mobs/npcs/SheepSokobanStop.java, items/wands/WandOfFlock.java
+
+8 public class SheepSprite extends MobSprite {
+10 public SheepSprite() {
+11 super();
+13 texture(Assets.SHEEP);
+15 TextureFilm frames = new TextureFilm(texture, 16, 15);
+17 idle = new Animation(8, true);
+18 idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 0);
+20 run = idle.clone();
+21 attack = idle.clone();
+23 die = new Animation(20, false);
+24 die.frames(frames, 0);
+26 play(idle);
+27 curFrame = Random.Int(curAnim.frames.length);
+28 }
+29 }
+**sprites/ShellSprite.java** — 39 lines, 4 symbols · used by 1 file: actors/mobs/Shell.java
+
+9 public class ShellSprite extends MobSprite {
+11 public ShellSprite() {
+12 super();
+14 texture(Assets.SHELL);
+15 TextureFilm frames = new TextureFilm(texture, 16, 16);
+17 idle = new Animation(10, true);
+18 idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+20 run = idle.clone();
+21 die = idle.clone();
+22 attack = idle.clone();
+24 zap = attack.clone();
+26 idle();
+27 }
+29 @Override
+30 public void zap(int pos) {
+32 parent.add(new Lightning(ch.pos, pos, (Shell) ch));
+34 turnTo(ch.pos, pos);
+35 play(zap);
+36 }
+38 }
+**sprites/ShieldedSprite.java** — 31 lines, 3 symbols · used by 1 file: actors/mobs/Shielded.java
+
+7 public class ShieldedSprite extends MobSprite {
+9 public ShieldedSprite() {
+10 super();
+12 texture(Assets.BRUTE);
+14 TextureFilm frames = new TextureFilm(texture, 12, 16);
+16 idle = new Animation(2, true);
+17 idle.frames(frames, 21, 21, 21, 22, 21, 21, 22, 22);
+19 run = new Animation(12, true);
+20 run.frames(frames, 25, 26, 27, 28);
+22 attack = new Animation(12, false);
+23 attack.frames(frames, 23, 24);
+25 die = new Animation(12, false);
+26 die.frames(frames, 29, 30, 31);
+28 play(idle);
+29 }
+30 }
+**sprites/ShopkeeperSprite.java** — 43 lines, 5 symbols · used by 2 files: actors/mobs/npcs/Shopkeeper.java, sprites/MobSprite.java
+
+8 public class ShopkeeperSprite extends MobSprite {
+10 private PixelParticle coin;
+12 public ShopkeeperSprite() {
+13 super();
+15 texture(Assets.KEEPER);
+16 TextureFilm film = new TextureFilm(texture, 14, 14);
+18 idle = new Animation(10, true);
+19 idle.frames(film, 1, 1, 1, 1, 1, 0, 0, 0, 0);
+21 run = idle.clone();
+22 die = idle.clone();
+23 attack = idle.clone();
+25 idle();
+26 }
+28 @Override
+29 public void onComplete(Animation anim) {
+30 super.onComplete(anim);
+32 if (visible && anim == idle) {
+33 if (coin == null) {
+34 coin = new PixelParticle();
+35 parent.add(coin);
+36 }
+37 coin.reset(x + (flipHorizontal ? 0 : 13), y + 7, 0xFFFF00, 1, 0.5f);
+38 coin.speed.y = -40;
+39 coin.acc.y = +160;
+40 }
+41 }
+42 }
+**sprites/SkeletonHand1Sprite.java** — 45 lines, 5 symbols · used by 1 file: actors/mobs/SkeletonHand1.java
+
+8 public class SkeletonHand1Sprite extends MobSprite {
+10 public SkeletonHand1Sprite() {
+11 super();
+13 texture(Assets.SKELETONHAND1);
+15 TextureFilm frames = new TextureFilm(texture, 16, 16);
+17 idle = new Animation(2, true);
+18 idle.frames(frames, 0, 1);
+20 run = new Animation(4, true);
+21 run.frames(frames, 0, 1);
+23 attack = new Animation(5, false);
+24 attack.frames(frames, 2, 3, 4, 5);
+26 die = new Animation(5, false);
+27 die.frames(frames, 6, 7, 8, 9);
+29 play(idle);
+30 }
+32 @Override
+33 public void link(Char ch) {
+34 super.link(ch);
+35 add(State.BURNING);
+36 }
+38 @Override
+39 public void die() {
+40 super.die();
+41 remove(State.BURNING);
+42 }
+44 }
+**sprites/SkeletonHand2Sprite.java** — 32 lines, 3 symbols · used by 1 file: actors/mobs/SkeletonHand2.java
+
+7 public class SkeletonHand2Sprite extends MobSprite {
+9 public SkeletonHand2Sprite() {
+10 super();
+12 texture(Assets.SKELETONHAND1);
+14 TextureFilm frames = new TextureFilm(texture, 16, 16);
+16 idle = new Animation(2, true);
+17 idle.frames(frames, 0, 1);
+19 run = new Animation(4, true);
+20 run.frames(frames, 0, 1);
+22 attack = new Animation(5, false);
+23 attack.frames(frames, 2, 3, 4, 5);
+25 die = new Animation(5, false);
+26 die.frames(frames, 6, 7, 8, 9);
+28 play(idle);
+29 }
+31 }
+**sprites/SkeletonKingSprite.java** — 32 lines, 3 symbols · used by 1 file: actors/mobs/SkeletonKing.java
+
+7 public class SkeletonKingSprite extends MobSprite {
+9 public SkeletonKingSprite() {
+10 super();
+12 texture(Assets.SKELETONKING);
+14 TextureFilm frames = new TextureFilm(texture, 16, 16);
+16 idle = new Animation(5, true);
+17 idle.frames(frames, 0, 1, 2);
+19 run = new Animation(6, true);
+20 run.frames(frames, 3, 4);
+22 attack = new Animation(5, false);
+23 attack.frames(frames, 5, 6, 7);
+25 die = new Animation(5, false);
+26 die.frames(frames, 8, 9, 10, 11, 12, 13);
+28 play(idle);
+29 }
+31 }
+**sprites/SkeletonSprite.java** — 46 lines, 5 symbols · used by 1 file: actors/mobs/Skeleton.java
+
+9 public class SkeletonSprite extends MobSprite {
+11 public SkeletonSprite() {
+12 super();
+14 texture(Assets.SKELETON);
+16 TextureFilm frames = new TextureFilm(texture, 12, 15);
+18 idle = new Animation(12, true);
+19 idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3);
+21 run = new Animation(15, true);
+22 run.frames(frames, 4, 5, 6, 7, 8, 9);
+24 attack = new Animation(15, false);
+25 attack.frames(frames, 14, 15, 16);
+27 die = new Animation(12, false);
+28 die.frames(frames, 10, 11, 12, 13);
+30 play(idle);
+31 }
+33 @Override
+34 public void die() {
+35 super.die();
+36 if (Dungeon.visible[ch.pos]) {
+37 emitter().burst(Speck.factory(Speck.BONE), 6);
+38 }
+39 }
+41 @Override
+42 public int blood() {
+43 return 0xFFcccccc;
+44 }
+45 }
+**sprites/SokobanBlackSheepSprite.java** — 30 lines, 3 symbols · used by 1 file: actors/mobs/npcs/SheepSokobanBlack.java
+
+8 public class SokobanBlackSheepSprite extends MobSprite {
+10 public SokobanBlackSheepSprite() {
+11 super();
+13 texture(Assets.SOKOBANSHEEP);
+15 TextureFilm frames = new TextureFilm(texture, 16, 15);
+17 idle = new Animation(8, true);
+18 idle.frames(frames, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 14, 15, 12);
+20 run = idle.clone();
+21 attack = idle.clone();
+23 die = new Animation(20, false);
+24 die.frames(frames, 8);
+26 play(idle);
+27 curFrame = Random.Int(curAnim.frames.length);
+28 }
+29 }
+**sprites/SokobanCornerSheepSprite.java** — 30 lines, 3 symbols · used by 1 file: actors/mobs/npcs/SheepSokobanCorner.java
+
+8 public class SokobanCornerSheepSprite extends MobSprite {
+10 public SokobanCornerSheepSprite() {
+11 super();
+13 texture(Assets.SOKOBANSHEEP);
+15 TextureFilm frames = new TextureFilm(texture, 16, 15);
+17 idle = new Animation(8, true);
+18 idle.frames(frames, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 6, 7, 4);
+20 run = idle.clone();
+21 attack = idle.clone();
+23 die = new Animation(20, false);
+24 die.frames(frames, 4);
+26 play(idle);
+27 curFrame = Random.Int(curAnim.frames.length);
+28 }
+29 }
+**sprites/SokobanSentinelSprite.java** — 36 lines, 4 symbols · used by 1 file: actors/mobs/SokobanSentinel.java
+
+7 public class SokobanSentinelSprite extends MobSprite {
+9 public SokobanSentinelSprite() {
+10 super();
+12 texture(Assets.SENTINEL);
+14 TextureFilm frames = new TextureFilm(texture, 12, 15);
+16 idle = new Animation(2, true);
+17 idle.frames(frames, 0, 0, 0, 0, 0, 1, 1);
+19 run = new Animation(15, true);
+20 run.frames(frames, 2, 3, 4, 5, 6, 7);
+22 attack = new Animation(4, false);
+23 attack.frames(frames, 8, 9, 10);
+25 die = new Animation(5, false);
+26 die.frames(frames, 11, 12, 13, 14, 15, 15);
+28 play(idle);
+29 }
+31 @Override
+32 public int blood() {
+33 return 0xFFcdcdb7;
+34 }
+35 }

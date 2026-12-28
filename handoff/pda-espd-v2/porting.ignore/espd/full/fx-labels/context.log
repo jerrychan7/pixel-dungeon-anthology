@@ -1,0 +1,767 @@
+scenes/GameScene
+  12	import com.github.epd.sprout.Statistics;
+  13	import com.github.epd.sprout.actors.Actor;
+  14	import com.github.epd.sprout.actors.blobs.Blob;
+  15	import com.github.epd.sprout.actors.mobs.Mob;
+> 16	import com.github.epd.sprout.effects.BannerSprites;
+> 17	import com.github.epd.sprout.effects.BlobEmitter;
+> 18	import com.github.epd.sprout.effects.EmoIcon;
+> 19	import com.github.epd.sprout.effects.Flare;
+> 20	import com.github.epd.sprout.effects.FloatingText;
+> 21	import com.github.epd.sprout.effects.Ripple;
+> 22	import com.github.epd.sprout.effects.SpellSprite;
+  23	import com.github.epd.sprout.items.Heap;
+  24	import com.github.epd.sprout.items.consumables.Honeypot;
+  25	import com.github.epd.sprout.items.Item;
+  26	import com.github.epd.sprout.items.bags.PotionBandolier;
+  27	import com.github.epd.sprout.items.bags.ScrollHolder;
+  105		private Group effects;
+  106		private Group gases;
+  107		private Group spells;
+  108		private Group statuses;
+> 109		private Group emoicons;
+  110	
+  111		private Toolbar toolbar;
+  112		private Toast prompt;
+  113	
+  114		private AttackIndicator attack;
+  176			}
+  177	
+  178			emitters = new Group();
+  179			effects = new Group();
+> 180			emoicons = new Group();
+  181	
+  182			mobs = new Group();
+  183			add(mobs);
+  184	
+  185			ghostHP = new Group();
+  207	
+  208			statuses = new Group();
+  209			add(statuses);
+  210	
+> 211			add(emoicons);
+  212	
+  213			hero = new HeroSprite();
+  214			hero.place(Dungeon.hero.pos);
+  215			hero.updateArmor();
+  216			mobs.add(hero);
+  617			Actor.addDelayed(mob, delay);
+  618			scene.addMobSprite(mob);
+  619		}
+  620	
+> 621		public static void add(EmoIcon icon) {
+> 622			scene.emoicons.add(icon);
+  623		}
+  624	
+  625		public static void effect(Visual effect) {
+> 626			scene.effects.add(effect);
+  627		}
+  628	
+  629		public static Ripple ripple(int pos) {
+  630			Ripple ripple = (Ripple) scene.ripples.recycle(Ripple.class);
+  631			ripple.reset(pos);
+  632			return ripple;
+  633		}
+  634	
+> 635		public static SpellSprite spellSprite() {
+> 636			return (SpellSprite) scene.spells.recycle(SpellSprite.class);
+  637		}
+  638	
+  639		public static Emitter emitter() {
+  640			if (scene != null) {
+  641				Emitter emitter = (Emitter) scene.emitters.recycle(Emitter.class);
+  645				return null;
+  646			}
+  647		}
+  648	
+> 649		public static FloatingText status() {
+> 650			return scene != null ? (FloatingText) scene.statuses
+> 651					.recycle(FloatingText.class) : null;
+  652		}
+  653	
+  654		public static void pickUp(Item item) {
+  655			scene.toolbar.pickup(item);
+  656		}
+  703		}
+  704	
+  705		public static void gameOver() {
+  706			Banner gameOver = new Banner(
+> 707					BannerSprites.get(BannerSprites.Type.GAME_OVER));
+  708			gameOver.show(0x000000, 1f);
+  709			scene.showBanner(gameOver);
+  710	
+  711			Sample.INSTANCE.play(Assets.SND_DEATH);
+  712		}
+  713	
+  714		public static void bossSlain() {
+  715			if (Dungeon.hero.isAlive()) {
+  716				Banner bossSlain = new Banner(
+> 717						BannerSprites.get(BannerSprites.Type.BOSS_SLAIN));
+  718				bossSlain.show(0xFFFFFF, 0.3f, 5f);
+  719				scene.showBanner(bossSlain);
+  720	
+  721				Sample.INSTANCE.play(Assets.SND_BOSS);
+  722			}
+  724	
+  725		public static void levelCleared() {
+  726			if (Dungeon.hero.isAlive()) {
+  727				Banner levelCleared = new Banner(
+> 728						BannerSprites.get(BannerSprites.Type.CLEARED));
+  729				levelCleared.show(0xFFFFFF, 0.3f, 5f);
+  730				scene.showBanner(levelCleared);
+  731			}
+  732		}
+  733	
+scenes/StartScene
+  6	import com.github.epd.sprout.Dungeon;
+  7	import com.github.epd.sprout.GamesInProgress;
+  8	import com.github.epd.sprout.ShatteredPixelDungeon;
+  9	import com.github.epd.sprout.actors.hero.HeroClass;
+> 10	import com.github.epd.sprout.effects.BannerSprites;
+> 11	import com.github.epd.sprout.effects.BannerSprites.Type;
+> 12	import com.github.epd.sprout.effects.Speck;
+  13	import com.github.epd.sprout.messages.Messages;
+  14	import com.github.epd.sprout.ui.Archs;
+  15	import com.github.epd.sprout.ui.ExitButton;
+  16	import com.github.epd.sprout.ui.NewRedButton;
+  17	import com.github.epd.sprout.windows.WndClass;
+  79			Archs archs = new Archs();
+  80			archs.setSize(w, h);
+  81			add(archs);
+  82	
+> 83			Image title = BannerSprites.get(Type.SELECT_YOUR_HERO);
+  84			title.x = align((w - title.width()) / 2);
+  85			title.y = align(top);
+  86			add(title);
+  87	
+  88			buttonX = left;
+scenes/TitleScene
+  5	
+  6	import com.github.epd.sprout.Assets;
+  7	import com.github.epd.sprout.Badges;
+  8	import com.github.epd.sprout.ShatteredPixelDungeon;
+> 9	import com.github.epd.sprout.effects.BannerSprites;
+> 10	import com.github.epd.sprout.effects.Fireball;
+  11	import com.github.epd.sprout.messages.Languages;
+  12	import com.github.epd.sprout.messages.Messages;
+  13	import com.github.epd.sprout.ui.Archs;
+  14	import com.github.epd.sprout.ui.DonateButton;
+  15	import com.github.epd.sprout.ui.ExitButton;
+  48			Archs archs = new Archs();
+  49			archs.setSize(w, h);
+  50			add(archs);
+  51	
+> 52			Image title = BannerSprites.get(BannerSprites.Type.PIXEL_DUNGEON);
+  53	
+  54			float topRegion = Math.max(95f, h * 0.45f);
+  55	
+  56			title.x = (w - title.width()) / 2f;
+  57			if (ShatteredPixelDungeon.landscape())
+  60				title.y = 16 + (topRegion - title.height() - 16) / 2f;
+  61	
+  62			align(title);
+  63	
+> 64			Image signs = new Image(BannerSprites.get(BannerSprites.Type.PIXEL_DUNGEON_SIGNS)) {
+  65				private float time = 0;
+  66	
+  67				@Override
+  68				public void update() {
+  69					super.update();
+actors/hero/Hero
+  37	import com.github.epd.sprout.actors.mobs.Lichen;
+  38	import com.github.epd.sprout.actors.mobs.Mob;
+  39	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+  40	import com.github.epd.sprout.actors.mobs.pets.PET;
+> 41	import com.github.epd.sprout.effects.CellEmitter;
+> 42	import com.github.epd.sprout.effects.CheckedCell;
+> 43	import com.github.epd.sprout.effects.Flare;
+> 44	import com.github.epd.sprout.effects.Speck;
+  45	import com.github.epd.sprout.items.Generator;
+  46	import com.github.epd.sprout.items.misc.Spectacles;
+  47	import com.github.epd.sprout.items.quest.Amulet;
+  48	import com.github.epd.sprout.items.consumables.Ankh;
+  49	import com.github.epd.sprout.items.Dewdrop;
+actors/mobs/Mob
+  16	import com.github.epd.sprout.actors.hero.Hero;
+  17	import com.github.epd.sprout.actors.hero.HeroSubClass;
+  18	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+  19	import com.github.epd.sprout.actors.mobs.npcs.Shopkeeper;
+> 20	import com.github.epd.sprout.effects.Surprise;
+> 21	import com.github.epd.sprout.effects.Wound;
+  22	import com.github.epd.sprout.items.DewVial;
+  23	import com.github.epd.sprout.items.Dewdrop;
+  24	import com.github.epd.sprout.items.Generator;
+  25	import com.github.epd.sprout.items.Gold;
+  26	import com.github.epd.sprout.items.Item;
+  467		public int defenseProc(Char enemy, int damage) {
+  468			if (!enemySeen && enemy == Dungeon.hero) {
+  469				if (((Hero) enemy).subClass == HeroSubClass.ASSASSIN) {
+  470					damage *= 1.34f;
+> 471					Wound.hit(this);
+  472				} else if (enemy.buff(CloakOfShadows.cloakStealth.class) != null) {
+  473					float damagebonus = enemy.buff(CloakOfShadows.cloakStealth.class) == null ? 0
+  474							: (enemy.buff(CloakOfShadows.cloakStealth.class).level() - 10) / 20f;
+  475					damage *= (1f + damagebonus);
+> 476					Wound.hit(this);
+  477				} else {
+> 478					Surprise.hit(this);
+  479				}
+  480			}
+  481	
+  482			//if attacked by something else than current target, and that thing is closer, switch targets
+  483			if (this.enemy == null
+levels/traps/GrippingTrap
+  5	import com.github.epd.sprout.actors.Char;
+  6	import com.github.epd.sprout.actors.buffs.Bleeding;
+  7	import com.github.epd.sprout.actors.buffs.Buff;
+  8	import com.github.epd.sprout.actors.buffs.Cripple;
+> 9	import com.github.epd.sprout.effects.Wound;
+  10	import com.watabou.utils.Random;
+  11	
+  12	public class GrippingTrap {
+  13	
+  14		public static void trigger(int pos, Char c) {
+  17				int damage = Math.max(0,
+  18						(Dungeon.depth + 3) - Random.IntRange(0, c.dr() / 2));
+  19				Buff.affect(c, Bleeding.class).set(damage);
+  20				Buff.prolong(c, Cripple.class, Cripple.DURATION);
+> 21				Wound.hit(c);
+  22			} else {
+> 23				Wound.hit(pos);
+  24			}
+  25	
+  26		}
+  27	}
+  28	
+actors/blobs/WaterOfAwareness
+  8	import com.github.epd.sprout.Journal.Feature;
+  9	import com.github.epd.sprout.actors.buffs.Awareness;
+  10	import com.github.epd.sprout.actors.buffs.Buff;
+  11	import com.github.epd.sprout.actors.hero.Hero;
+> 12	import com.github.epd.sprout.effects.BlobEmitter;
+> 13	import com.github.epd.sprout.effects.Identification;
+> 14	import com.github.epd.sprout.effects.Speck;
+  15	import com.github.epd.sprout.items.Item;
+  16	import com.github.epd.sprout.levels.Level;
+  17	import com.github.epd.sprout.levels.Terrain;
+  18	import com.github.epd.sprout.messages.Messages;
+  19	import com.github.epd.sprout.scenes.GameScene;
+  25		@Override
+  26		protected boolean affectHero(Hero hero) {
+  27	
+  28			Sample.INSTANCE.play(Assets.SND_DRINK);
+> 29			emitter.parent.add(new Identification(DungeonTilemap
+  30					.tileCenterToWorld(pos)));
+  31	
+  32			hero.belongings.observe();
+  33	
+  34			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+  62			if (item.isIdentified()) {
+  63				return null;
+  64			} else {
+  65				item.identify();
+> 66				emitter.parent.add(new Identification(DungeonTilemap
+  67						.tileCenterToWorld(pos)));
+  68	
+  69				Journal.remove(Feature.WELL_OF_AWARENESS);
+  70	
+  71				return item;
+items/scrolls/ScrollOfIdentify
+  
+  1	
+  2	package com.github.epd.sprout.items.scrolls;
+  3	
+> 4	import com.github.epd.sprout.effects.Identification;
+  5	import com.github.epd.sprout.items.Item;
+  6	import com.github.epd.sprout.messages.Messages;
+  7	import com.github.epd.sprout.utils.GLog;
+  8	import com.github.epd.sprout.windows.WndBag;
+  9	
+  21	
+  22		@Override
+  23		protected void onItemSelected(Item item) {
+  24	
+> 25			curUser.sprite.parent.add(new Identification(curUser.sprite.center()
+  26					.offset(0, -16)));
+  27	
+  28			item.identify();
+  29			GLog.i(Messages.get(this, "it_is", item));
+  30		}
+sprites/CharSprite
+  4	import com.github.epd.sprout.Assets;
+  5	import com.github.epd.sprout.Dungeon;
+  6	import com.github.epd.sprout.DungeonTilemap;
+  7	import com.github.epd.sprout.actors.Char;
+> 8	import com.github.epd.sprout.effects.EmoIcon;
+> 9	import com.github.epd.sprout.effects.FloatingText;
+> 10	import com.github.epd.sprout.effects.IceBlock;
+> 11	import com.github.epd.sprout.effects.Speck;
+> 12	import com.github.epd.sprout.effects.Splash;
+> 13	import com.github.epd.sprout.effects.TorchHalo;
+> 14	import com.github.epd.sprout.effects.particles.FlameParticle;
+> 15	import com.github.epd.sprout.effects.particles.SnowParticle;
+  16	import com.github.epd.sprout.items.potions.PotionOfInvisibility;
+  17	import com.github.epd.sprout.levels.Level;
+  18	import com.github.epd.sprout.scenes.GameScene;
+  19	import com.github.epd.sprout.utils.Utils;
+  20	import com.watabou.noosa.Game;
+  62	
+  63		protected IceBlock iceBlock;
+  64		protected TorchHalo halo;
+  65	
+> 66		protected EmoIcon emo;
+  67	
+  68		private Tweener jumpTweener;
+  69		private Callback jumpCallback;
+  70	
+  71		private float flashTime = 0;
+  102		public void place(int cell) {
+  103			point(worldToCamera(cell));
+  104		}
+  105	
+> 106		public void showStatus(int color, String text, Object... args) {
+  107			if (visible) {
+  108				if (args.length > 0) {
+  109					text = Utils.format(text, args);
+  110				}
+  111				if (ch != null) {
+> 112					FloatingText.show(x + width * 0.5f, y, ch.pos, text, color);
+  113				} else {
+> 114					FloatingText.show(x + width * 0.5f, y, text, color);
+  115				}
+  116			}
+  117		}
+  118	
+  119		public void idle() {
+  191		public void die() {
+  192			sleeping = false;
+  193			play(die);
+  194	
+> 195			if (emo != null) {
+> 196				emo.killAndErase();
+  197			}
+  198		}
+  199	
+  200		public Emitter emitter() {
+  201			Emitter emitter = GameScene.emitter();
+  340				showSleep();
+  341			} else {
+  342				hideSleep();
+  343			}
+> 344			if (emo != null && emo.alive) {
+> 345				emo.visible = visible;
+  346			}
+  347		}
+  348	
+  349		public synchronized void showSleep() {
+> 350			if (emo instanceof EmoIcon.Sleep) {
+  351	
+  352			} else {
+> 353				if (emo != null) {
+> 354					emo.killAndErase();
+  355				}
+> 356				emo = new EmoIcon.Sleep(this);
+> 357				emo.visible = visible;
+  358			}
+  359			idle();
+  360		}
+  361	
+  362		public synchronized void hideSleep() {
+> 363			if (emo instanceof EmoIcon.Sleep) {
+> 364				emo.killAndErase();
+> 365				emo = null;
+  366			}
+  367		}
+  368	
+  369		public synchronized void showAlert() {
+> 370			if (emo instanceof EmoIcon.Alert) {
+  371	
+  372			} else {
+> 373				if (emo != null) {
+> 374					emo.killAndErase();
+  375				}
+> 376				emo = new EmoIcon.Alert(this);
+> 377				emo.visible = visible;
+  378			}
+  379		}
+  380	
+  381		public synchronized void hideAlert() {
+> 382			if (emo instanceof EmoIcon.Alert) {
+> 383				emo.killAndErase();
+> 384				emo = null;
+  385			}
+  386		}
+  387	
+  388		@Override
+  389		public void kill() {
+  390			super.kill();
+  391	
+> 392			if (emo != null) {
+> 393				emo.killAndErase();
+  394			}
+  395		}
+  396	
+  397		@Override
+  398		public void onComplete(Tweener tweener) {
+Badges
+windows/WndBadge
+scenes/BadgesScene
+items/wands/WandOfBlastWave
+  6	import com.github.epd.sprout.ResultDescriptions;
+  7	import com.github.epd.sprout.actors.Actor;
+  8	import com.github.epd.sprout.actors.Char;
+  9	import com.github.epd.sprout.actors.buffs.Paralysis;
+> 10	import com.github.epd.sprout.effects.Effects;
+> 11	import com.github.epd.sprout.effects.MagicMissile;
+> 12	import com.github.epd.sprout.effects.Pushing;
+  13	import com.github.epd.sprout.mechanics.Ballistica;
+  14	import com.github.epd.sprout.messages.Messages;
+  15	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+  16	import com.github.epd.sprout.utils.GLog;
+  17	import com.github.epd.sprout.utils.Utils;
+  129	
+  130			private float time;
+  131	
+  132			public BlastWave() {
+> 133				super(Effects.get(Effects.Type.RIPPLE));
+  134				origin.set(width / 2, height / 2);
+  135			}
+  136	
+  137			public void reset(int pos) {
+  138				revive();
+effects/Beam
+  18		private float duration;
+  19	
+  20		private float timeLeft;
+  21	
+> 22		private Beam(PointF s, PointF e, Effects.Type asset, float duration) {
+> 23			super(Effects.get(asset));
+  24	
+  25			origin.set(0, height / 2);
+  26	
+  27			x = s.x - origin.x;
+  28			y = s.y - origin.y;
+  38		}
+  39	
+  40		public static class DeathRay extends Beam {
+  41			public DeathRay(PointF s, PointF e) {
+> 42				super(s, e, Effects.Type.DEATH_RAY, 0.5f);
+  43			}
+  44		}
+  45	
+  46		public static class LightRay extends Beam {
+  47			public LightRay(PointF s, PointF e) {
+> 48				super(s, e, Effects.Type.LIGHT_RAY, 1f);
+  49			}
+  50		}
+  51	
+  52		public static class HealthRay extends Beam{
+  53			public HealthRay(PointF s, PointF e){
+> 54				super(s, e, Effects.Type.HEALTH_RAY, 0.75f);
+  55			}
+  56		}
+  57	
+  58		@Override
+  59		public void update() {
+effects/Ripple
+  12	
+  13		private float time;
+  14	
+  15		public Ripple() {
+> 16			super(Effects.get(Effects.Type.RIPPLE));
+  17		}
+  18	
+  19		public void reset(int p) {
+  20			revive();
+  21	
+effects/Lightning
+  114			public Arc(PointF from, PointF to){
+  115				start = from;
+  116				end = to;
+  117	
+> 118				arc1 = new Image(Effects.get(Effects.Type.LIGHTNING));
+  119				arc1.x = start.x - arc1.origin.x;
+  120				arc1.y = start.y - arc1.origin.y;
+  121				arc1.origin.set( 0, arc1.height()/2 );
+  122				add( arc1 );
+  123	
+> 124				arc2 = new Image(Effects.get(Effects.Type.LIGHTNING));
+  125				arc2.origin.set( 0, arc2.height()/2 );
+  126				add( arc2 );
+  127			}
+  128	
+  129			public void alpha(float alpha) {
+items/scrolls/ScrollOfRegrowth
+  5	import com.github.epd.sprout.Dungeon;
+  6	import com.github.epd.sprout.actors.blobs.Blob;
+  7	import com.github.epd.sprout.actors.blobs.Water;
+  8	import com.github.epd.sprout.actors.buffs.Invisibility;
+> 9	import com.github.epd.sprout.effects.CellEmitter;
+> 10	import com.github.epd.sprout.effects.Speck;
+> 11	import com.github.epd.sprout.effects.SpellSprite;
+  12	import com.github.epd.sprout.levels.Level;
+  13	import com.github.epd.sprout.levels.Terrain;
+  14	import com.github.epd.sprout.messages.Messages;
+  15	import com.github.epd.sprout.scenes.GameScene;
+  16	import com.github.epd.sprout.utils.GLog;
+  65			if (noticed) {
+  66				Sample.INSTANCE.play(Assets.SND_SECRET);
+  67			}
+  68	
+> 69			SpellSprite.show(curUser, SpellSprite.MAP);
+  70			Sample.INSTANCE.play(Assets.SND_READ);
+  71			Invisibility.dispel();
+  72	
+  73			setKnown();
+  74	
+items/food/Blandfruit
+  14	import com.github.epd.sprout.actors.buffs.ToxicImbue;
+  15	import com.github.epd.sprout.actors.buffs.Weakness;
+  16	import com.github.epd.sprout.actors.hero.Hero;
+  17	import com.github.epd.sprout.actors.mobs.npcs.Wandmaker;
+> 18	import com.github.epd.sprout.effects.Speck;
+> 19	import com.github.epd.sprout.effects.SpellSprite;
+  20	import com.github.epd.sprout.items.Item;
+  21	import com.github.epd.sprout.items.potions.Potion;
+  22	import com.github.epd.sprout.items.potions.PotionOfExperience;
+  23	import com.github.epd.sprout.items.potions.PotionOfFrost;
+  24	import com.github.epd.sprout.items.potions.PotionOfHealing;
+  97					GLog.i(message);
+  98	
+  99					hero.sprite.operate(hero.pos);
+  100					hero.busy();
+> 101					SpellSprite.show(hero, SpellSprite.FOOD);
+  102					Sample.INSTANCE.play(Assets.SND_EAT);
+  103	
+  104					hero.spend(1f);
+  105	
+  106				} else {
+  152					} else
+  153						potionAttrib.apply(hero);
+  154	
+  155					Sample.INSTANCE.play(Assets.SND_EAT);
+> 156					SpellSprite.show(hero, SpellSprite.FOOD);
+  157					hero.sprite.operate(hero.pos);
+  158	
+  159					switch (hero.heroClass) {
+  160						case WARRIOR:
+  161							if (hero.HP < hero.HT) {
+items/artifacts/HornOfPlenty
+  3	import com.github.epd.sprout.Assets;
+  4	import com.github.epd.sprout.Dungeon;
+  5	import com.github.epd.sprout.actors.buffs.Hunger;
+  6	import com.github.epd.sprout.actors.hero.Hero;
+> 7	import com.github.epd.sprout.effects.Speck;
+> 8	import com.github.epd.sprout.effects.SpellSprite;
+  9	import com.github.epd.sprout.items.Item;
+  10	import com.github.epd.sprout.items.food.Blandfruit;
+  11	import com.github.epd.sprout.items.food.Food;
+  12	import com.github.epd.sprout.items.scrolls.ScrollOfRecharging;
+  13	import com.github.epd.sprout.messages.Messages;
+  111					charge = 0;
+  112	
+  113					hero.sprite.operate(hero.pos);
+  114					hero.busy();
+> 115					SpellSprite.show(hero, SpellSprite.FOOD);
+  116					Sample.INSTANCE.play(Assets.SND_EAT);
+  117					GLog.i(Messages.get(this, "eat"));
+  118	
+  119					hero.spend(TIME_TO_EAT);
+  120					image = ItemSpriteSheet.ARTIFACT_HORN1;
+items/scrolls/ScrollOfMagicMapping
+  3	
+  4	import com.github.epd.sprout.Assets;
+  5	import com.github.epd.sprout.Dungeon;
+  6	import com.github.epd.sprout.actors.buffs.Invisibility;
+> 7	import com.github.epd.sprout.effects.CellEmitter;
+> 8	import com.github.epd.sprout.effects.Speck;
+> 9	import com.github.epd.sprout.effects.SpellSprite;
+  10	import com.github.epd.sprout.items.misc.Spectacles.MagicSight;
+  11	import com.github.epd.sprout.levels.Level;
+  12	import com.github.epd.sprout.levels.Terrain;
+  13	import com.github.epd.sprout.messages.Messages;
+  14	import com.github.epd.sprout.scenes.GameScene;
+  30		protected void doRead() {
+  31	
+  32			if (Dungeon.depth > 50 && Dungeon.hero.buff(MagicSight.class) == null) {
+  33				GLog.w(TXT_PREVENTING);
+> 34				SpellSprite.show(curUser, SpellSprite.MAP);
+  35				Sample.INSTANCE.play(Assets.SND_READ);
+  36				Invisibility.dispel();
+  37	
+  38				setKnown();
+  39	
+  75			if (noticed) {
+  76				Sample.INSTANCE.play(Assets.SND_SECRET);
+  77			}
+  78	
+> 79			SpellSprite.show(curUser, SpellSprite.MAP);
+  80			Sample.INSTANCE.play(Assets.SND_READ);
+  81			Invisibility.dispel();
+  82	
+  83			setKnown();
+  84	
+items/wands/RandomWand
+  14	import com.github.epd.sprout.actors.blobs.VenomGas;
+  15	import com.github.epd.sprout.actors.buffs.Buff;
+  16	import com.github.epd.sprout.actors.buffs.Burning;
+  17	import com.github.epd.sprout.actors.buffs.Frost;
+> 18	import com.github.epd.sprout.effects.MagicMissile;
+> 19	import com.github.epd.sprout.effects.Speck;
+> 20	import com.github.epd.sprout.effects.SpellSprite;
+> 21	import com.github.epd.sprout.effects.particles.ShadowParticle;
+  22	import com.github.epd.sprout.items.bombs.Bomb;
+  23	import com.github.epd.sprout.items.Generator;
+  24	import com.github.epd.sprout.items.scrolls.ScrollOfRecharging;
+  25	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+  26	import com.github.epd.sprout.items.weapon.enchantments.Instability;
+  209				//recharge
+  210				case 3:
+  211					curUser.belongings.charge(true);
+  212					ScrollOfRecharging.charge(Dungeon.hero);
+> 213					SpellSprite.show(Dungeon.hero, SpellSprite.CHARGE);
+  214					break;
+  215			}
+  216	
+  217		}
+  218	
+items/weapon/enchantments/Nomnom
+  2	package com.github.epd.sprout.items.weapon.enchantments;
+  3	
+  4	import com.github.epd.sprout.actors.Char;
+  5	import com.github.epd.sprout.actors.buffs.Hunger;
+> 6	import com.github.epd.sprout.effects.Speck;
+> 7	import com.github.epd.sprout.effects.SpellSprite;
+  8	import com.github.epd.sprout.items.wands.Wand;
+  9	import com.github.epd.sprout.items.weapon.Weapon;
+  10	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+  11	import com.github.epd.sprout.messages.Messages;
+  12	import com.github.epd.sprout.sprites.CharSprite;
+  52					attacker.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(effValue));
+  53				}
+  54	
+  55				attacker.buff(Hunger.class).satisfy(maxValue);
+> 56				SpellSprite.show(attacker, SpellSprite.FOOD);
+  57	
+  58	
+  59				return true;
+  60	
+  61			} else {
+items/scrolls/ScrollOfRecharging
+  3	
+  4	import com.github.epd.sprout.Assets;
+  5	import com.github.epd.sprout.actors.buffs.Invisibility;
+  6	import com.github.epd.sprout.actors.hero.Hero;
+> 7	import com.github.epd.sprout.effects.SpellSprite;
+> 8	import com.github.epd.sprout.effects.particles.EnergyParticle;
+  9	import com.github.epd.sprout.messages.Messages;
+  10	import com.github.epd.sprout.utils.GLog;
+  11	import com.watabou.noosa.audio.Sample;
+  12	
+  13	public class ScrollOfRecharging extends Scroll {
+  28			Invisibility.dispel();
+  29	
+  30			if (count > 0) {
+  31				GLog.i(Messages.get(this, "surge"));
+> 32				SpellSprite.show(curUser, SpellSprite.CHARGE);
+  33			} else {
+  34				GLog.i(Messages.get(this, "surge"));
+  35			}
+  36			setKnown();
+  37	
+items/wands/WandOfMagicMissile
+  7	import com.github.epd.sprout.actors.Char;
+  8	import com.github.epd.sprout.actors.buffs.Buff;
+  9	import com.github.epd.sprout.actors.buffs.Strength;
+  10	import com.github.epd.sprout.actors.hero.Hero;
+> 11	import com.github.epd.sprout.effects.SpellSprite;
+  12	import com.github.epd.sprout.items.Item;
+  13	import com.github.epd.sprout.items.quest.DarkGold;
+  14	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+  15	import com.github.epd.sprout.mechanics.Ballistica;
+  16	import com.github.epd.sprout.messages.Messages;
+  102	
+  103		@Override
+  104		public void proc(Char attacker, Char defender, int damage) {
+  105			if (curCharges < maxCharges){
+> 106				SpellSprite.show(attacker, SpellSprite.CHARGE);
+  107				curCharges++;
+  108			}
+  109		}
+  110	
+  111		@Override
+items/artifacts/TalismanOfForesight
+  5	import com.github.epd.sprout.actors.buffs.Awareness;
+  6	import com.github.epd.sprout.actors.buffs.Buff;
+  7	import com.github.epd.sprout.actors.buffs.MindVision;
+  8	import com.github.epd.sprout.actors.hero.Hero;
+> 9	import com.github.epd.sprout.effects.SpellSprite;
+  10	import com.github.epd.sprout.levels.Level;
+  11	import com.github.epd.sprout.levels.Terrain;
+  12	import com.github.epd.sprout.messages.Messages;
+  13	import com.github.epd.sprout.scenes.GameScene;
+  14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+  95								}
+  96							}
+  97						}
+  98						GameScene.updateFog();
+> 99						SpellSprite.show(curUser, SpellSprite.MAP);
+  100					}
+  101					if (level > 24) {
+  102						Buff.affect(hero, MindVision.class, (float) level);
+  103					}
+  104					if (level > 48 && Dungeon.depth > 50) {
+  120								}
+  121							}
+  122						}
+  123						GameScene.updateFog();
+> 124						SpellSprite.show(curUser, SpellSprite.MAP);
+  125					}
+  126	
+  127					GLog.p(Messages.get(TalismanOfForesight.class, "scry"));
+  128					updateQuickslot();
+  129	
+items/food/Food
+  3	
+  4	import com.github.epd.sprout.Assets;
+  5	import com.github.epd.sprout.actors.buffs.Hunger;
+  6	import com.github.epd.sprout.actors.hero.Hero;
+> 7	import com.github.epd.sprout.effects.Speck;
+> 8	import com.github.epd.sprout.effects.SpellSprite;
+  9	import com.github.epd.sprout.items.Item;
+  10	import com.github.epd.sprout.items.artifacts.HornOfPlenty;
+  11	import com.github.epd.sprout.items.scrolls.ScrollOfRecharging;
+  12	import com.github.epd.sprout.messages.Messages;
+  13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+  93				}
+  94	
+  95				hero.sprite.operate(hero.pos);
+  96				hero.busy();
+> 97				SpellSprite.show(hero, SpellSprite.FOOD);
+  98				Sample.INSTANCE.play(Assets.SND_EAT);
+  99	
+  100				hero.spend(TIME_TO_EAT);
+  101	
+  102			} else {
+items/consumables/TomeOfMastery
+  7	import com.github.epd.sprout.actors.buffs.Buff;
+  8	import com.github.epd.sprout.actors.buffs.Fury;
+  9	import com.github.epd.sprout.actors.hero.Hero;
+  10	import com.github.epd.sprout.actors.hero.HeroSubClass;
+> 11	import com.github.epd.sprout.effects.Speck;
+> 12	import com.github.epd.sprout.effects.SpellSprite;
+  13	import com.github.epd.sprout.items.Item;
+  14	import com.github.epd.sprout.messages.Messages;
+  15	import com.github.epd.sprout.scenes.GameScene;
+  16	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+  17	import com.github.epd.sprout.utils.GLog;
+  116	
+  117			curUser.sprite.operate(curUser.pos);
+  118			Sample.INSTANCE.play(Assets.SND_MASTERY);
+  119	
+> 120			SpellSprite.show(curUser, SpellSprite.MASTERY);
+  121			curUser.sprite.emitter().burst(Speck.factory(Speck.MASTERY), 12);
+  122			GLog.w(Messages.get(this, "way"),
+  123					Utils.capitalize(way.title()));
+  124	
+  125			if (way == HeroSubClass.BERSERKER

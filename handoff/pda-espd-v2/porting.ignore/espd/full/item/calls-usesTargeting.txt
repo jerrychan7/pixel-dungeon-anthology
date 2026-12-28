@@ -1,0 +1,2 @@
+Callers of "usesTargeting" (0):
+field com.github.epd.sprout.items::Item::usesTargeting (java) — items/Item.java:52

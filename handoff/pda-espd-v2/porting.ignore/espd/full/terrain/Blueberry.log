@@ -1,0 +1,168 @@
+**app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java** — 166 lines, 9 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.buffs.Awareness;
+7	import com.github.epd.sprout.actors.buffs.BerryRegeneration;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Hunger;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.effects.CellEmitter;
+12	import com.github.epd.sprout.effects.Speck;
+13	import com.github.epd.sprout.items.misc.Spectacles.MagicSight;
+14	import com.github.epd.sprout.levels.Level;
+15	import com.github.epd.sprout.levels.Terrain;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.watabou.noosa.audio.Sample;
+21	import com.watabou.utils.Random;
+22	
+23	public class Blueberry extends Food {
+24	
+25		{
+26			name = Messages.get(this, "name");
+27			image = ItemSpriteSheet.SEED_BLUEBERRY;
+28			energy = (Hunger.STARVING - Hunger.HUNGRY) / 10;
+29			message = Messages.get(Blackberry.class, "eat");
+30			bones = false;
+31		}
+32	
+33	
+34		private static final String TXT_PREVENTING = Messages.get(Blueberry.class, "prevent");
+35	
+36		@Override
+37		public void execute(Hero hero, String action) {
+38	
+39			super.execute(hero, action);
+40	
+41			if (action.equals(AC_EAT)) {
+42	
+43				if (Dungeon.depth > 50 && Dungeon.hero.buff(MagicSight.class) == null) {
+44					GLog.w(TXT_PREVENTING);
+45					return;
+46				}
+47	
+48			}
+49	
+50			if (action.equals(AC_EAT)) {
+51	
+52				if (Random.Float() < 0.75f) {
+53	
+54					int length = Dungeon.level.getLength();
+55					int[] map = Dungeon.level.map;
+56					boolean[] mapped = Dungeon.level.mapped;
+57					boolean[] discoverable = Level.discoverable;
+58	
+59					boolean noticed = false;
+60	
+61					for (int i = 0; i < length; i++) {
+62	
+63						int terr = map[i];
+64	
+65						if (discoverable[i]) {
+66	
+67							mapped[i] = true;
+68							if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+69	
+70								Level.set(i, Terrain.discover(terr));
+71								GameScene.updateMap(i);
+72	
+73								if (Dungeon.visible[i]) {
+74									GameScene.discoverTile(i, terr);
+75									discover(i);
+76	
+77									noticed = true;
+78								}
+79							}
+80						}
+81					}
+82					GameScene.updateFog();
+83	
+84					if (noticed) {
+85						Sample.INSTANCE.play(Assets.SND_SECRET);
+86					}
+87	
+88					GLog.p(Messages.get(this, "eat"));
+89	
+90					Buff.affect(hero, Awareness.class, 10f);
+91					Dungeon.observe();
+92	
+93	
+94				} else {
+95	
+96					GLog.p(Messages.get(Blackberry.class, "eat3"));
+97					Buff.affect(hero, BerryRegeneration.class).level(hero.HT + hero.HT);
+98	
+99					int length = Dungeon.level.getLength();
+100					int[] map = Dungeon.level.map;
+101					boolean[] mapped = Dungeon.level.mapped;
+102					boolean[] discoverable = Level.discoverable;
+103	
+104					boolean noticed = false;
+105	
+106					for (int i = 0; i < length; i++) {
+107	
+108						int terr = map[i];
+109	
+110						if (discoverable[i]) {
+111	
+112							mapped[i] = true;
+113							if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+114	
+115								Level.set(i, Terrain.discover(terr));
+116								GameScene.updateMap(i);
+117	
+118								if (Dungeon.visible[i]) {
+119									GameScene.discoverTile(i, terr);
+120									discover(i);
+121	
+122									noticed = true;
+123								}
+124							}
+125						}
+126					}
+127					Dungeon.observe();
+128	
+129					if (noticed) {
+130						Sample.INSTANCE.play(Assets.SND_SECRET);
+131					}
+132	
+133					GLog.p(Messages.get(this, "eat"));
+134	
+135					Buff.affect(hero, Awareness.class, 10f);
+136					Dungeon.observe();
+137	
+138	
+139				}
+140			}
+141		}
+142	
+143		public static void discover(int cell) {
+144			CellEmitter.get(cell).start(Speck.factory(Speck.DISCOVER), 0.1f, 4);
+145		}
+146	
+147		@Override
+148		public String info() {
+149			return Messages.get(this, "desc");
+150		}
+151	
+152		@Override
+153		public int price() {
+154			return 20 * quantity;
+155		}
+156	
+157		public Blueberry() {
+158			this(1);
+159		}
+160	
+161		public Blueberry(int value) {
+162			this.quantity = value;
+163		}
+164	
+165	}
+166	

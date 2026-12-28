@@ -1,0 +1,75 @@
+
+Callers of "ItemSlot" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.ui::ItemSlot (java) — app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:18 (22):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:13
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:46
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:17
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:8
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:118
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:69
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:27
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:126
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:290
+
+field       slot [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:264
+
+field       slot [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:107
+
+field       slot [references]
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:10
+
+field       slot [references]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:36
+
+field       slot [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:115
+
+method      WndItem [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:40, 42
+
+method      WndInfoItem [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:49, 51
+
+method      WndInfoItem [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:29, 31
+
+method      createDescription [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:208, 210
+
+method      update [references]
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:55, 56, 57, 58, 59, 60, 61
+
+
+method com.github.epd.sprout.ui::ItemSlot::ItemSlot (java) — app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:86 (0):
+
+  (no callers)

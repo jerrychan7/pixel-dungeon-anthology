@@ -1,0 +1,7 @@
+
+Callers of "nMobs" (1):
+
+method com.github.epd.sprout.levels::Level::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:514
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:527, 528, 529
+

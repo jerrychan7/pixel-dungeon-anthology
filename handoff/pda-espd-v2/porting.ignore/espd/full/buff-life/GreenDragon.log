@@ -1,0 +1,223 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java** — 221 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+9	import com.github.epd.sprout.actors.buffs.Paralysis;
+10	import com.github.epd.sprout.actors.mobs.Bee;
+11	import com.github.epd.sprout.effects.particles.SparkParticle;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.levels.Terrain;
+14	import com.github.epd.sprout.levels.traps.LightningTrap;
+15	import com.github.epd.sprout.mechanics.Ballistica;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.sprites.CharSprite;
+18	import com.github.epd.sprout.sprites.GreenDragonSprite;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.github.epd.sprout.utils.Utils;
+21	import com.watabou.noosa.Camera;
+22	import com.watabou.utils.Callback;
+23	import com.watabou.utils.Random;
+24	
+25	import java.util.HashSet;
+26	
+27	public class GreenDragon extends PET implements Callback {
+28	
+29		{
+30			name = Messages.get(GreenDragon.class, "name");
+31			spriteClass = GreenDragonSprite.class;
+32			flying = true;
+33			state = HUNTING;
+34			level = 1;
+35			type = 5;
+36			cooldown = 1000;
+37		}
+38	
+39		private static final float TIME_TO_ZAP = 2f;
+40		private static final String TXT_LIGHTNING_KILLED = Messages.get(GreenDragon.class, "kill");
+41	
+42		@Override
+43		protected float attackDelay() {
+44			return 0.8f;
+45		}
+46	
+47	
+48		@Override
+49		public int dr() {
+50			return level * 3;
+51		}
+52	
+53		@Override
+54		public void flee() {
+55			((GreenDragonSprite) sprite).hpBar.killAndErase();
+56			super.flee();
+57		}
+58	
+59		//Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death
+60	
+61		//flame on!
+62		//spits fire
+63		//feed meat
+64	
+65		protected int regen = 1;
+66		protected float regenChance = 0.2f;
+67	
+68	
+69		@Override
+70		public void adjustStats(int level) {
+71			this.level = level;
+72			HT = (3 + level) * 8;
+73			defenseSkill = 5 + (level * level) / 2;
+74		}
+75	
+76	
+77		@Override
+78		public int attackSkill(Char target) {
+79			return defenseSkill;
+80		}
+81	
+82		@Override
+83		public int damageRoll() {
+84			return Random.NormalIntRange(HT / 5, HT / 2);
+85		}
+86	
+87		@Override
+88		protected boolean act() {
+89	
+90			if (cooldown > 0) {
+91				cooldown = Math.max(cooldown - (level * level), 0);
+92				if (level < 50 && cooldown == 0) {
+93					GLog.p(Messages.get(GreenDragon.class, "ready"));
+94				}
+95			}
+96	
+97			if (Random.Float() < regenChance && HP < HT) {
+98				HP += regen;
+99			}
+100	
+101			return super.act();
+102		}
+103	
+104	
+105		@Override
+106		protected boolean canAttack(Char enemy) {
+107			if (cooldown > 0) {
+108				return Dungeon.level.adjacent(pos, enemy.pos);
+109			} else {
+110				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+111			}
+112		}
+113	
+114	
+115		@Override
+116		protected boolean doAttack(Char enemy) {
+117	
+118			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+119	
+120				return super.doAttack(enemy);
+121	
+122			} else {
+123	
+124				boolean visible = Level.fieldOfView[pos]
+125						|| Level.fieldOfView[enemy.pos];
+126				if (visible) {
+127					sprite.zap(enemy.pos);
+128				}
+129	
+130				spend(TIME_TO_ZAP);
+131				cooldown = 1000;
+132				if (level < 50)
+133					yell(Messages.get(GreenDragon.class, "atk"));
+134	
+135				if (hit(this, enemy, true)) {
+136					int dmg = damageRoll() * 2;
+137					if (Level.water[enemy.pos] && !enemy.flying) {
+138						dmg *= 1.5f;
+139					}
+140					enemy.damage(dmg, LightningTrap.LIGHTNING);
+141	
+142					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+143					enemy.sprite.flash();
+144	
+145					if (enemy == Dungeon.hero) {
+146	
+147						Camera.main.shake(2, 0.3f);
+148	
+149						if (!enemy.isAlive()) {
+150							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+151									Utils.indefinite(name)));
+152							GLog.n(TXT_LIGHTNING_KILLED, name);
+153						}
+154					}
+155				} else {
+156					enemy.sprite
+157							.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+158				}
+159	
+160				return !visible;
+161			}
+162		}
+163	
+164	
+165		@Override
+166		public void call() {
+167			next();
+168		}
+169	
+170	
+171		@Override
+172		public boolean interact() {
+173	
+174			if (this.buff(MagicalSleep.class) != null) {
+175				Buff.detach(this, MagicalSleep.class);
+176			}
+177	
+178			if (state == SLEEPING) {
+179				state = HUNTING;
+180			}
+181			if (buff(Paralysis.class) != null) {
+182				Buff.detach(this, Paralysis.class);
+183				GLog.i(Messages.get(Bee.class, "shake"), name);
+184			}
+185	
+186			int curPos = pos;
+187	
+188			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+189	
+190				moveSprite(pos, Dungeon.hero.pos);
+191				move(Dungeon.hero.pos);
+192	
+193				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+194				Dungeon.hero.move(curPos);
+195	
+196				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+197				Dungeon.hero.busy();
+198	
+199			}
+200	
+201			return true;
+202		}
+203	
+204	
+205		@Override
+206		public String description() {
+207			return Messages.get(GreenDragon.class, "desc");
+208		}
+209	
+210		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+211	
+212		static {
+213			RESISTANCES.add(LightningTrap.Electricity.class);
+214		}
+215	
+216		@Override
+217		public HashSet<Class<?>> resistances() {
+218			return RESISTANCES;
+219		}
+220	
+221	}

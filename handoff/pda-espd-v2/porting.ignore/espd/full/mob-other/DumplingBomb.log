@@ -1,0 +1,254 @@
+**app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java** — 252 lines, 23 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/misc/Rice.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java
+
+1	
+2	package com.github.epd.sprout.items.bombs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Drowsy;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.actors.mobs.BlueWraith;
+12	import com.github.epd.sprout.actors.mobs.DwarfLich;
+13	import com.github.epd.sprout.actors.mobs.FlyingProtector;
+14	import com.github.epd.sprout.actors.mobs.Golem;
+15	import com.github.epd.sprout.actors.mobs.RedWraith;
+16	import com.github.epd.sprout.actors.mobs.Sentinel;
+17	import com.github.epd.sprout.actors.mobs.ShadowYog;
+18	import com.github.epd.sprout.actors.mobs.Skeleton;
+19	import com.github.epd.sprout.actors.mobs.SpectralRat;
+20	import com.github.epd.sprout.actors.mobs.Statue;
+21	import com.github.epd.sprout.actors.mobs.Wraith;
+22	import com.github.epd.sprout.actors.mobs.Yog;
+23	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+24	import com.github.epd.sprout.effects.CellEmitter;
+25	import com.github.epd.sprout.effects.Speck;
+26	import com.github.epd.sprout.effects.particles.SmokeParticle;
+27	import com.github.epd.sprout.items.Heap;
+28	import com.github.epd.sprout.items.Item;
+29	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+30	import com.github.epd.sprout.levels.Level;
+31	import com.github.epd.sprout.messages.Messages;
+32	import com.github.epd.sprout.sprites.ItemSprite;
+33	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+34	import com.github.epd.sprout.utils.GLog;
+35	import com.watabou.noosa.audio.Sample;
+36	import com.watabou.utils.Bundle;
+37	import com.watabou.utils.PathFinder;
+38	import com.watabou.utils.Random;
+39	
+40	import java.util.ArrayList;
+41	
+42	public class DumplingBomb extends Item {
+43	
+44		{
+45			name = Messages.get(this, "name");
+46			image = ItemSpriteSheet.RICEBOMB;
+47			defaultAction = AC_LIGHTTHROW;
+48			stackable = true;
+49			usesTargeting = true;
+50		}
+51	
+52		public Fuse fuse;
+53	
+54	
+55		private static boolean lightingFuse = false;
+56	
+57		private static final String AC_LIGHTTHROW = Messages.get(DumplingBomb.class, "ac");
+58	
+59		@Override
+60		public boolean isSimilar(Item item) {
+61			return item instanceof DumplingBomb && this.fuse == ((DumplingBomb) item).fuse;
+62		}
+63	
+64		@Override
+65		public ArrayList<String> actions(Hero hero) {
+66			ArrayList<String> actions = super.actions(hero);
+67			actions.add(AC_LIGHTTHROW);
+68			return actions;
+69		}
+70	
+71		@Override
+72		public void execute(Hero hero, String action) {
+73			if (action.equals(AC_LIGHTTHROW)) {
+74				lightingFuse = true;
+75				action = AC_THROW;
+76			} else
+77				lightingFuse = false;
+78	
+79			super.execute(hero, action);
+80		}
+81	
+82		@Override
+83		protected void onThrow(int cell) {
+84			if (!Level.pit[cell] && lightingFuse) {
+85				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+86			}
+87			if (Actor.findChar(cell) != null
+88					&& !(Actor.findChar(cell) instanceof Hero)) {
+89				ArrayList<Integer> candidates = new ArrayList<>();
+90				for (int i : PathFinder.NEIGHBOURS8)
+91					if (Level.passable[cell + i])
+92						candidates.add(cell + i);
+93				int newCell = candidates.isEmpty() ? cell : Random
+94						.element(candidates);
+95				Dungeon.level.drop(this, newCell).sprite.drop(cell);
+96			} else
+97				super.onThrow(cell);
+98		}
+99	
+100		@Override
+101		public boolean doPickUp(Hero hero) {
+102			if (fuse != null) {
+103				GLog.w(Messages.get(DumplingBomb.class, "sniff"));
+104				fuse = null;
+105			}
+106			return super.doPickUp(hero);
+107		}
+108	
+109		public void explode(int cell) {
+110			// We're blowing up, so no need for a fuse anymore.
+111			this.fuse = null;
+112			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+113	
+114			//if (Dungeon.visible[cell]) {
+115			//	CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+116			//}
+117	
+118			for (int n : PathFinder.NEIGHBOURS9) {
+119				int c = cell + n;
+120				if (c >= 0 && c < Dungeon.level.getLength()) {
+121					if (Dungeon.visible[c]) {
+122						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+123					}
+124	
+125					Heap heap = Dungeon.level.heaps.get(c);
+126					if (heap != null)
+127						heap.dumpexplode();
+128	
+129					Char ch = Actor.findChar(c);
+130					if (ch != null && !(ch instanceof NPC) && !(ch instanceof BlueWraith) &&
+131							!(ch instanceof Wraith) && !(ch instanceof RedWraith) && !(ch instanceof Sentinel) &&
+132							!(ch instanceof FlyingProtector) && !(ch instanceof Golem) && !(ch instanceof Skeleton) &&
+133							!(ch instanceof DwarfLich) && !(ch instanceof Statue) && !(ch instanceof Yog) &&
+134							!(ch instanceof ShadowYog) && !(ch instanceof SpectralRat) && ch != Dungeon.hero) {
+135	
+136						Buff.affect(ch, Drowsy.class);
+137						ch.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+138	
+139						if (ch.HP / ch.HT > 0.05f) {
+140							int count = 10;
+141							int pos;
+142							do {
+143								pos = Dungeon.level.randomRespawnCellMob();
+144								if (count-- <= 0) {
+145									break;
+146								}
+147							} while (pos == -1);
+148	
+149							if (pos == -1) {
+150	
+151								GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+152	
+153							} else {
+154	
+155								ch.pos = pos;
+156								ch.sprite.place(ch.pos);
+157								ch.sprite.visible = Dungeon.visible[pos];
+158								GLog.i(Messages.get(DumplingBomb.class, "tele", curUser.name, ch.name));
+159	
+160							}
+161	
+162						}
+163					}
+164				}
+165			}
+166	
+167		}
+168	
+169		@Override
+170		public boolean isUpgradable() {
+171			return false;
+172		}
+173	
+174		@Override
+175		public boolean isIdentified() {
+176			return true;
+177		}
+178	
+179	
+180		@Override
+181		public ItemSprite.Glowing glowing() {
+182			return fuse != null ? new ItemSprite.Glowing(0xFF0000, 0.6f) : null;
+183		}
+184	
+185		@Override
+186		public int price() {
+187			return 20 * quantity;
+188		}
+189	
+190		@Override
+191		public String info() {
+192			return fuse != null ? Messages.get(this, "desc1") : Messages.get(this, "desc2");
+193		}
+194	
+195		private static final String FUSE = "fuse";
+196	
+197		@Override
+198		public void storeInBundle(Bundle bundle) {
+199			super.storeInBundle(bundle);
+200			bundle.put(FUSE, fuse);
+201		}
+202	
+203		@Override
+204		public void restoreFromBundle(Bundle bundle) {
+205			super.restoreFromBundle(bundle);
+206			if (bundle.contains(FUSE))
+207				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+208		}
+209	
+210		public static class Fuse extends Actor {
+211	
+212			{
+213				actPriority = 3; //as if it were a buff
+214			}
+215	
+216			private DumplingBomb bomb;
+217	
+218			public Fuse ignite(DumplingBomb bomb) {
+219				this.bomb = bomb;
+220				return this;
+221			}
+222	
+223			@Override
+224			protected boolean act() {
+225	
+226				// something caused our bomb to explode early, or be defused. Do
+227				// nothing.
+228				if (bomb.fuse != this) {
+229					Actor.remove(this);
+230					return true;
+231				}
+232	
+233				// look for our bomb, remove it from its heap, and blow it up.
+234				for (Heap heap : Dungeon.level.heaps.values()) {
+235					if (heap.items.contains(bomb)) {
+236						heap.items.remove(bomb);
+237	
+238						bomb.explode(heap.pos);
+239	
+240						Actor.remove(this);
+241						return true;
+242					}
+243				}
+244				bomb.fuse = null;
+245				Actor.remove(this);
+246				return true;
+247			}
+248		}
+249	
+250	
+251	}
+252	

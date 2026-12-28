@@ -1,0 +1,846 @@
+{
+  "symbol": "clear",
+  "targets": [
+    {
+      "name": "clear",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 90,
+      "id": "method:1cfa764da60d20717ee6de499b6d9ad5",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::clear",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "clear",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 90,
+        "id": "method:1cfa764da60d20717ee6de499b6d9ad5",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::clear",
+        "language": "java"
+      },
+      "roots": [
+        "method:1cfa764da60d20717ee6de499b6d9ad5"
+      ],
+      "callers": [
+        {
+          "id": "method:08508e94182354f823ea08c750c0da7d",
+          "name": "newSkeletonBossLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 435,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            438
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:19b72859c50f45fe671ad1a3a6910703",
+          "name": "newZotBossLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 507,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            510
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:31a412d16b292e2dfe859266fe1b7e39",
+          "name": "newCrabBossLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 453,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            456
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3db31f192c798afe41f6ffca0d1e10e2",
+          "name": "newJournalLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 525,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            528
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3faa2698dc760ba2f3d1e074170d112d",
+          "name": "newChasmLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 376,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            379
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:40b2460696306f0301c0717fa6b1a816",
+          "name": "init",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 172,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            190
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:522369def1d6e4432ac43d27b6853112",
+          "name": "newHallsBossLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 319,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            323
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:53c1a016fa6a848be15f71b06230ef92",
+          "name": "newTenguHideoutLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 417,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            420
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:583ed204138bac56629ac52d3fb52eee",
+          "name": "newBattleLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 265,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            268
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:867da99ae95128a11916abc8178c0f6e",
+          "name": "newThiefBossLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 471,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            474
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:91d1020acd76d5a9615edc59f3396eb5",
+          "name": "resetLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 692,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            694
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9da965022fb4b1e68d7a3c5c3fbe8113",
+          "name": "newFishLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 283,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            286
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a166c73b484822b496fec3d0dd0cc045",
+          "name": "loadLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1190,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1193
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a715d7fd6a6701a61e50bea9b7ba5039",
+          "name": "newFortressLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 358,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            361
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a7279fd948a2bbe6607734f024468006",
+          "name": "newInfestLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 394,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            397
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e3f592231f92c8ee30ec3f82580a9849",
+          "name": "newVaultLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 301,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            304
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6fe62972ee26448b1426b5440d6cd79",
+          "name": "newCatacombLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 339,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            343
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e87b0be16bbd8cdb54ece3bad2b205cc",
+          "name": "newMineBossLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 489,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            492
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:eaf6f1a5f9c6a6aacad05e505a0c2bc7",
+          "name": "newFieldLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 247,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            250
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ff95b99dd0edd1b778e725a8cb33d66c",
+          "name": "newLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 582,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            585
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:08508e94182354f823ea08c750c0da7d",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 438,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:19b72859c50f45fe671ad1a3a6910703",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 510,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:31a412d16b292e2dfe859266fe1b7e39",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 456,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3db31f192c798afe41f6ffca0d1e10e2",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 528,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3faa2698dc760ba2f3d1e074170d112d",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 379,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:40b2460696306f0301c0717fa6b1a816",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 190,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:522369def1d6e4432ac43d27b6853112",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 323,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:53c1a016fa6a848be15f71b06230ef92",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 420,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:583ed204138bac56629ac52d3fb52eee",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 268,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:867da99ae95128a11916abc8178c0f6e",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 474,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:91d1020acd76d5a9615edc59f3396eb5",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 694,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9da965022fb4b1e68d7a3c5c3fbe8113",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 286,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a166c73b484822b496fec3d0dd0cc045",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 1193,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a715d7fd6a6701a61e50bea9b7ba5039",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 361,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a7279fd948a2bbe6607734f024468006",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 397,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e3f592231f92c8ee30ec3f82580a9849",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 304,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e6fe62972ee26448b1426b5440d6cd79",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 343,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e87b0be16bbd8cdb54ece3bad2b205cc",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 492,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:eaf6f1a5f9c6a6aacad05e505a0c2bc7",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 250,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ff95b99dd0edd1b778e725a8cb33d66c",
+          "target": "method:1cfa764da60d20717ee6de499b6d9ad5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.clear"
+          },
+          "line": 585,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 20,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "newSkeletonBossLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 435,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        438
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newZotBossLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 507,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        510
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newCrabBossLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 453,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        456
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newJournalLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 525,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        528
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newChasmLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 376,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        379
+      ],
+      "recursive": false
+    },
+    {
+      "name": "init",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 172,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        190
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newHallsBossLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 319,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        323
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newTenguHideoutLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 417,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        420
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newBattleLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 265,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        268
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newThiefBossLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 471,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        474
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resetLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 692,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        694
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newFishLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 283,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        286
+      ],
+      "recursive": false
+    },
+    {
+      "name": "loadLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1190,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1193
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newFortressLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 358,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        361
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newInfestLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 394,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        397
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newVaultLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 301,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        304
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newCatacombLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 339,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        343
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newMineBossLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 489,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        492
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newFieldLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 247,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        250
+      ],
+      "recursive": false
+    },
+    {
+      "name": "newLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 582,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        585
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 20,
+  "limit": 100000,
+  "truncated": false
+}

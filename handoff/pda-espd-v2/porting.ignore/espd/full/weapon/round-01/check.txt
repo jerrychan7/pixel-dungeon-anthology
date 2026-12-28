@@ -1,0 +1,7 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/weapon/round-01/weapon.md sha256=57ee5877f93dcd0b2f469acad1ccea27ac597e79edc82f066b1d478790964adb
+porting.ignore/espd/full/weapon/targets.txt sha256=c5ed966473214d2a944a06defeba54e439c1809dd38fe28156296267e7c145bf
+
+检查了 1 份文档、0 份源码，共 143 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java show=72 coverage=72 一致=true 已指到=72 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=1

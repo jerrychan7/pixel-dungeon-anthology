@@ -1,0 +1,125 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java** — 123 lines, 13 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.melee.relic;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Invisibility;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.items.potions.PotionOfInvisibility;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.github.epd.sprout.ui.BuffIndicator;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.noosa.audio.Sample;
+15	
+16	import java.util.ArrayList;
+17	
+18	public class LokisFlail extends RelicMeleeWeapon {
+19	
+20		public LokisFlail() {
+21			super(6, 1f, 1f);
+22	
+23		}
+24	
+25	
+26		{
+27			name = Messages.get(this, "name");
+28			image = ItemSpriteSheet.LOKISFLAIL;
+29	
+30			level = 0;
+31			exp = 0;
+32			levelCap = 15;
+33	
+34			charge = 0;
+35			chargeCap = 1000;
+36	
+37			cooldown = 0;
+38			bones = false;
+39	
+40			defaultAction = AC_STEALTH;
+41	
+42		}
+43	
+44		private static final String TXT_PREVENTING = Messages.get(LokisFlail.class, "prevent");
+45	
+46		public static final String AC_STEALTH = Messages.get(LokisFlail.class, "ac_stealth");
+47	
+48		@Override
+49		public ArrayList<String> actions(Hero hero) {
+50			ArrayList<String> actions = super.actions(hero);
+51			if (isEquipped(hero) && charge >= chargeCap)
+52				actions.add(AC_STEALTH);
+53			return actions;
+54		}
+55	
+56		@Override
+57		public void execute(Hero hero, String action) {
+58			if (action.equals(AC_STEALTH)) {
+59	
+60				if (Dungeon.depth == 29) {
+61					GLog.w(TXT_PREVENTING);
+62					return;
+63	
+64				}
+65				GLog.p(Messages.get(this, "ready"));
+66				charge = 0;
+67				Buff.affect(hero, Invisibility.class, Invisibility.DURATION);
+68				GLog.i(Messages.get(PotionOfInvisibility.class, "invisible"));
+69				Sample.INSTANCE.play(Assets.SND_MELD);
+70	
+71			} else
+72				super.execute(hero, action);
+73		}
+74	
+75	
+76		public class StealthCounter extends WeaponBuff {
+77	
+78			@Override
+79			public boolean act() {
+80				if (charge < chargeCap) {
+81					charge += level;
+82					if (charge >= chargeCap) {
+83						charge = chargeCap;
+84						GLog.p(Messages.get(LokisFlail.class, "buffdesc"));
+85					}
+86					updateQuickslot();
+87				}
+88				spend(TICK);
+89				return true;
+90			}
+91	
+92			@Override
+93			public String toString() {
+94				return Messages.get(LokisFlail.class, "buffname");
+95			}
+96	
+97			@Override
+98			public int icon() {
+99				if (cooldown == 0)
+100					return BuffIndicator.NONE;
+101				else
+102					return BuffIndicator.NONE;
+103			}
+104	
+105			@Override
+106			public void detach() {
+107				cooldown = 0;
+108				charge = 0;
+109				super.detach();
+110			}
+111	
+112		}
+113	
+114	
+115		@Override
+116		protected WeaponBuff passiveBuff() {
+117			return new StealthCounter();
+118		}
+119	
+120	}
+121	
+122	
+123	

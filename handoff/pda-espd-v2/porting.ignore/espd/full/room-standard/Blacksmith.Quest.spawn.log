@@ -1,0 +1,22 @@
+**spawn** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:300
+**Signature:** `ArrayList<Room> ( ArrayList<Room> rooms )`
+
+```java
+300			public static ArrayList<Room> spawn( ArrayList<Room> rooms ) {
+301				if (!spawned && Dungeon.depth == 11) {
+302	
+303					rooms.add(new BlacksmithRoom());
+304					spawned = true;
+305					alternative = Random.Int( 2 ) == 0;
+306	
+307					given = false;
+308	
+309				}
+310				return rooms;
+311			}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Int (app/src/main/java/com/watabou/utils/Random.java:25), BlacksmithRoom (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:13), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Room (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:16)
+**Called by ←** initRooms (app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:36)

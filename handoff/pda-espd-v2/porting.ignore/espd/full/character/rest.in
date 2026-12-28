@@ -1,0 +1,43 @@
+
+## 状态怎样挂载和恢复
+
+[每个角色的状态集合](C#buffs:81-81) 按对象保存。[无参查询](C#buffs:335-337) 返回浅拷贝，[传类型](C#buffs:340-348) 返回所有匹配项的新集合，[单个查询](C#buff:351-358) 取首个匹配或空，都认子类，如 [阴影继承隐身](B/Shadows#Shadows)。这与受伤时比较精确类型不同；[魅惑判断](C#isCharmedBy) 甚至不只取第一个，而是先向对方要 [必要时才分配的编号](A#id:71-76)，再查任一魅惑记录的编号是否相等。[输血法杖](items/wands/WandOfTransfusion#onZap:59-89) 对友军直接加生命、对非友军亡灵造成伤害，其余怪物可被写入施法者编号；[魅惑存档](B/Charm#storeInBundle) 保存的是这个值，不是格号。
+
+[挂载](B/Buff#attachTo) 先查免疫，再写目标并动态调用 `add`，以快照里是否真有本对象为准；[英雄时间静止](H#add:1586-1589) 能拒绝添加。[追加](B/Buff#append:58-65) 会捕获构造或挂载异常返回空，却不检查挂载的布尔值，因此有返回对象不代表状态已生效。[基类添加](C#add:370-375) 先放集合，再交 [行动者调度](A#add:242-244,add:250-267)，调度若已有对象就返回，否则登记编号、加当前时间、调用加入钩子。同步调用可重入，不要跨帧再写状态。
+
+- [有精灵才给添加提示](C#add:375-425)：中毒有额外粒子；狂乱、迟缓、恐惧、扎根、残废、流血、眩晕和急速都用负面提示，心灵视野用正面；寒冷先提示再加视觉状态，麻痹顺序相反。[睡眠](C#add:427-442) 让精灵待机，燃烧、漂浮、冰冻分别加效果；隐身或斗篷潜行都加隐藏效果，阴影不显示隐身提示。[怪物](M#add) 另因狂乱、恐惧或睡眠改行动状态，睡眠还推迟行动。[英雄](H#add:1591-1630,remove:1634-1646) 加状态时有精灵才执行部分中断、力量戒增生命上限和照明；移除正等级力量戒时扣上限、截当前生命并刷新状态栏。
+- [按实例移除](C#remove:445-464) 先删集合、退调度，再清燃烧、漂浮、麻痹、冰冻或寒冷的效果；隐身或斗篷潜行要等计数非正才清，处理这些视觉分支不像添加那样先判精灵为空。[按类型移除](C#remove:466-470) 对匹配快照逐个调用实例移除，不调用各自 `detach`；[Buff.detach](B/Buff#detach:104-105,detach:98-101,detach:35-37) 却只取首个，非空才走它自己的卸载逻辑。[恐惧恢复](B/Terror#recover) 直接删实例时还会进入 [怪物的覆盖方法](M#remove)，转回追猎。
+- [麻痹与隐身](C#paralysed,invisible) 是计数。[麻痹](B/Paralysis#attachTo,detach) 和 [冰冻](B/Frost#attachTo:24-28,detach) 成功时都加麻痹，卸载先调父再视正值减一；[隐身](B/Invisibility#attachTo,detach) 在父卸载前减，才能正确决定是否清视觉效果。[扎根与飞行](C#rooted,flying) 是布尔量；[扎根](B/Roots#attachTo,detach) 拒绝飞行目标，[漂浮](B/Levitation#attachTo) 成功则解根。规则不能从精灵效果反推，例如 [怪物重建显示](M#updateSpriteState) 还会因英雄冻结时间加麻痹外观。
+
+### 存的是哪些量
+
+[位置、生命上下限和盾](C#pos,HP,HT,SHLD) 中 `HP` 是当前生命、`HT` 是上限，位置初始为零。[写入](C#storeInBundle) 先让 [父类](A#storeInBundle,restoreFromBundle) 写时间和编号，再按 [固定键](C#POS,TAG_HP,TAG_HT,TAG_SHLD,BUFFS) 写位置、当前生命、上限、护盾和状态集合。[读取](C#restoreFromBundle) 同序恢复标量，然后跳过空对象，逐个转为状态并重新挂载，不清旧集合，也不查挂载返回值。缺护盾键用 [可选整数](~utils/Bundle#getInt) 得零；[集合读取](~utils/Bundle#getCollection) 遇到数组结构异常停止并返回已读部分，[单对象解码](~utils/Bundle#get:85-103) 查别名、构造和恢复时遇到异常返回空。若元素能解码却不是状态，强转仍可能让外层角色解码失败。
+
+[加载英雄](Dungeon#loadGame:1129-1130) 与 [加载关卡](Dungeon#loadLevel) 不能假定精灵已就绪，后者还会清调度，关卡解码为空会抛出读写异常。[换层](Dungeon#switchLevel:748-771) 经 [初始化](A#init) 重加角色；[随角色加入的已有状态](A#add:262-268) 直接加入总集合并调用加入钩子，不再逐个偏移时间、登记编号。随后按入口或出口改英雄位置。[精灵绑定](sprites/CharSprite#link) 双向关联、定位、随机转向再 [重建状态外观](C#updateSpriteState)，只补长期效果（包括照明），不重放中毒粒子等一次性提示。基类不另存 [精灵和名字](C#sprite,name)、路径、速率、标志或属性；如 [机器首领](actors/mobs/DM300#L51-L61) 初始化时就另设姓名、生命和首领属性。
+
+## 走一步要多久，到哪一格
+
+[基础速度](C#baseSpeed) 默认一，[速度查询](C#speed) 残废优先减半，否则急速翻倍。[英雄](H#speed) 随后还算急速戒、负重和疾跑，其中 [精灵疾跑](sprites/HeroSprite#sprint) 返回传入的开关，不需要读取画面。花时间另算：[spend](C#spend) 让迟缓把时间倍率减半，否则用 [寒冷按冷却算出的倍率](B/Chill#speedFactor)，之后 `Speed`、`Haste` 各再乘二；时间除以倍率传给 [父类累加](A#spend)。[英雄](H#spend:460-464) 先让 [沙漏](items/artifacts/TimekeepersHourglass#processTime) 按累计整拍耗电，仍有电就不走父方法，耗尽则卸载且原时间整个传下去。移动常花速度倒数，[攻击耗时](H#attackDelay) 则另按武器或空手计算。
+
+1. [路径缓存](C#path) 由子类管理。[英雄靠近](H#getCloser) 拒绝原地和扎根，近邻处理占格和深坑，远处按已探索或已标记的通路重算，向前检查至多两步；取到步子先播移动，再移角色、花时间、搜索。[怪物靠近](M#getCloser) 还会修剪或延长旧路线、向前检查至多四步，先改位置；[追猎成功](M#act:926-930) 才花时间、按实际终点 [播移动或直接摆放](M#moveSprite)。[距离](C#distance) 交给关卡取 [横纵差较大者](levels/Level#distance,adjacent)，距离一含对角。[潜行](C#stealth) 默认零，[英雄](H#stealth) 叠加闪避戒有效等级，影响 [怪物游荡时发现敌人的随机上限](M#act:875-884)。
+2. [基类移动](C#move:504-515) 只有原请求相邻且有眩晕才打断动画，在八邻中随机选一次。新格必须可走或允许冒险进入，且 [按当前位置查人](A#findChar) 为空，否则当场返回，不重抽、不离门。成功才播替代移动并改目的格；其他请求不在这里验证通行和占用。[英雄](H#move:1772-1788) 和 [怪物](M#move:417-423) 的覆盖方法仍会在父方法返回后按实际位置处理落地踩格，不飞时即使没动也能踩旧格；英雄还检查苔藓。上层看不到失败返回值，仍可花时间。
+3. [离开开门格](C#move:517-529) 先调 [关门](levels/features/Door#leave)，有物堆则不关；写位置后飞行者到关闭的门上要 [开门](levels/features/Door#enter)。门变化会更新地图，可见时重新观察，开门还播放声音。非英雄最后按新格更新精灵可见性。[闪现](items/wands/WandOfBlink#appear) 调角色移动后仍按请求位置摆精灵；[信标](items/artifacts/LloydsBeacon#L229-L241) 却在允许传送时直接写位置和精灵，绕过移动的门与踩格逻辑。
+4. [移动精灵](sprites/CharSprite#move) 设移动中；[打断](sprites/CharSprite#interruptMotion) 只让 [补间动画](~noosa/tweeners/Tweener#stop,update,onComplete) 下次更新不落到终点就通知完成。[完成处理](sprites/CharSprite#onComplete:408-418) 只接受当前移动对象，清移动标记和引用，调 [空的角色移动完成方法](C#onMotionComplete) 后唤醒等待者，不是攻击式的 `next`。因此 [已选中的角色](A#process:188-206) 要等自己移动结束再行动，若被中断则清当前而非执行本次行动。
+
+[每个角色的属性集合](C#properties:557-557,properties:559-561) 直接返回原对象，不像状态查询返回副本。[属性枚举](C#Property,BOSS,UNDEAD,EVIL,IMMOVABLE) 可组合：[犹格](actors/mobs/Yog#L59-L62) 同为不可移动、亡灵和首领；[冲击波](items/wands/WandOfBlastWave#throwChar:83-95) 不推不可移动者，但 [反弹刻印](items/armor/glyphs/Bounce#proc:25-36) 检查的是防守者属性、尝试推攻击者。[棱光](items/wands/WandOfPrismaticLight#affectTarget:62-70) 对亡灵增伤，[叉勺](items/weapon/melee/Spork#proc:44-45) 对邪恶目标额外造成伤害。不能在通用移动里按首领或不可移动统一拒绝。
+
+## 网页版怎样拆和验证
+
+下面是移植方案，不是现有实现。
+
+- `src/logic/actors/Char.ts` 保留抽象类和上述执行次序，继承 `Actor`，由 `Hero`、`Mob` 等覆盖。嵌套枚举单放 `src/logic/actors/Property.ts`，让物品只为查属性时不必载入整个角色类。字段用 `buffsValue`、`propertiesValue` 避开同名方法；状态类的识别保留继承关系，伤害来源另按精确运行时类型判断，类对象用显式标记。不要在模块顶层读取 `Hero` 等子类，类型依赖只导入类型，运行期判别延迟到方法内。
+- 对战斗方提供 `attack(enemy): boolean`、静态 `hit(attacker, defender, magic): boolean`，双方技巧、减伤、掷伤和前后处理都返回数字。`attackSkill(target: Char | null)` 要容许 [宠物面板传空](windows/WndHero#L504-L507)，但 [英雄持远程武器](H#attackSkill:309-313) 会读目标位置，不应擅自补默认目标。`damage(amount, source)`、`destroy()`、`die(cause)` 都无返回，保留来源对象到最终死亡回调，只有死亡原因允许空。
+- 状态方用 `add(buff)`、`remove(buff)`、`removeOf(type)`，查询用 `buffs()`、`buffsOf(type)` 返回新集合，`buff(type)` 可空；编号、调度登记和相对时间由行动者提供，地图提供视野、通行、格距和踩格。`move(cell)` 不承诺真的换格，调用方读回 `pos`。同步读写传入的存档容器，类名映射用稳定登记值；`src/ui/` 入口通过 `src/logic/outside.ts` 接入 `src/platform/` 的存档服务、随机源和输出，不用系统时钟推算回合。
+- 去掉规则里的精灵对象。逻辑记录是否已进入 [绑定阶段](sprites/CharSprite#link)，以免读档时重复增加 [力量戒上限](H#add:1591-1620)。用 `notify` 给 `src/render/` 发送角色引用、格号、提示颜色、状态、声音、光束和震屏参数，日志走 `GLog`，文本由 `src/content/` 提供；复活选择由逻辑发问、`src/ui/` 显示并回传。保留 [命中音高](C#attack:141-144) 这次有条件的规则随机取样，事件携带结果；新增画面粒子随机单独取，不反过来改变战斗抽取次序。
+- 攻击和操作以 `waitFor` 登记一次完成回调，画面调用 `GameInput.finish` 后按自定义或普通回调二选一。移动用 `waitForMove`、`isMoving` 保存等待，打断时用 `interruptMove` 区分旧编号和替代移动；不能让迟来的旧完成通知解除新等待。无画面测试按相同编号驱动完成，不直接假定每次返回假都要调用 `next`。
+
+### 建议的对照用例
+
+1. [震幅](C#attack:153-160)：英雄上限 19、有效伤害 7 时整数商为一，不震；改为 8 就震，哪怕盾全吸收。两次都向零截断，上限不足四时内层为零要保留整数除零异常，不能让无穷大进入限幅。命中随机浮点并列时按 [大于等于](C#hit) 判中，临界值按 Java 单精度检查。
+2. [移动与时间](C#speed,spend)：基础速度一、只有急速、无子类修正时走一步按半拍再除二，只花四分之一拍；同时有残废则速度减半但花费仍除二，结果一拍。眩晕抽到有人格时验证旧位置仍被压、时间仍变；[邻格数组读取](C#move:506-510) 越界要报错而不是得到未定义后当成不可走。
+3. [集合遍历](C#buffs:340-348,buff:351-358,onRemove)：挂两个同类实例和一个子类，修改查询副本不改变成员，按类型移除与单次卸载应得到不同计数和副作用。Java 散列集合不保证顺序，网页版可固定集合插入顺序用于重现，但对比首个匹配或同拍选人要同时记录遍历次序，不能假定上游总挑最早加入的对象。读档再绑定时检查 [隐身计数](B/Invisibility#attachTo,detach) 和 [外观重建](C#updateSpriteState) 各发生在正确阶段。

@@ -1,0 +1,102 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java** — 100 lines, 6 symbols · used by 17 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java, app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java, app/src/main/java/com/github/epd/sprout/items/potions/Potion.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java, +9 more
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Burning;
+9	import com.github.epd.sprout.effects.BlobEmitter;
+10	import com.github.epd.sprout.effects.particles.FlameParticle;
+11	import com.github.epd.sprout.items.Heap;
+12	import com.github.epd.sprout.items.misc.Spectacles.MagicSight;
+13	import com.github.epd.sprout.items.teleporter.DragonCave;
+14	import com.github.epd.sprout.items.teleporter.Vault;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.levels.Terrain;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.watabou.utils.Random;
+20	
+21	public class Fire extends Blob {
+22	
+23		@Override
+24		protected void evolve() {
+25	
+26			boolean[] flamable = Level.flamable;
+27	
+28			int cell;
+29			int fire;
+30	
+31			boolean observe = false;
+32	
+33			for (int i = area.left - 1; i <= area.right; i++) {
+34				for (int j = area.top - 1; j <= area.bottom; j++) {
+35					cell = i + j * Dungeon.level.getWidth();
+36					if (cur[cell] > 0) {
+37	
+38						burn(cell);
+39	
+40						fire = cur[cell] - 1;
+41						if (fire <= 0 && flamable[cell]) {
+42	
+43							int oldTile = Dungeon.level.map[cell];
+44							Level.set(cell, Terrain.EMBERS);
+45	
+46							observe = true;
+47							GameScene.updateMap(cell);
+48							if (Dungeon.visible[cell]) {
+49								GameScene.discoverTile(cell, oldTile);
+50							}
+51						}
+52	
+53					} else {
+54	
+55						if (flamable[cell]
+56								&& (cur[cell - 1] > 0 || cur[cell + 1] > 0
+57								|| cur[cell - Dungeon.level.getWidth()] > 0 || cur[cell + Dungeon.level.getWidth()] > 0)) {
+58							fire = 4;
+59							burn(cell);
+60							area.union(i, j);
+61						} else {
+62							fire = 0;
+63						}
+64	
+65					}
+66	
+67					volume += (off[cell] = fire);
+68	
+69				}
+70	
+71				if (observe) {
+72					Dungeon.observe();
+73				}
+74			}
+75		}
+76	
+77		private void burn(int pos) {
+78			Char ch = Actor.findChar(pos);
+79			if (ch != null) {
+80				Buff.affect(ch, Burning.class).reignite(ch);
+81			}
+82	
+83			Heap heap = Dungeon.level.heaps.get(pos);
+84			if (heap != null) {
+85				heap.burn();
+86			}
+87		}
+88	
+89		@Override
+90		public void use(BlobEmitter emitter) {
+91			super.use(emitter);
+92			emitter.start(FlameParticle.FACTORY, 0.03f, 0);
+93		}
+94	
+95		@Override
+96		public String tileDesc() {
+97			return Messages.get(this, "desc");
+98		}
+99	}
+100	

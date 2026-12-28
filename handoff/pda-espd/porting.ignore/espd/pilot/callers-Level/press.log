@@ -1,0 +1,79 @@
+
+Callers of "press" (25):
+
+method com.github.epd.sprout.levels::Level::press (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:163
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:158
+
+method      teleportHeroLocation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:100, 122
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:164
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:156
+
+method      throwChar
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:96, 103
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:205
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:89
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:193
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:177
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:87
+
+method      detach
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java:27
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:129
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:44
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:44
+
+method      teleportHero
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:68
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:133
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1783
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:89, 110
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:44
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1024
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:166
+
+method      triggerPresses
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:284
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:88
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:163
+

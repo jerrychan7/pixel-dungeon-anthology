@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/sprite-items/round-01/sprite-items.md sha256=f44af27b9fa1d236d5263fe47ba9ddcd61418319b43f689d335b35388da2c729
+porting.ignore/espd/full/sprite-items/targets.txt sha256=704630393f41f7387034c6472ab367a2d8e504a11abc09943741f4aa7a9eae78
+
+检查了 1 份文档、0 份源码，共 142 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java show=32 coverage=32 一致=true 已指到=32 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/ItemSpriteSheet.java show=304 coverage=304 一致=true 已指到=304 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

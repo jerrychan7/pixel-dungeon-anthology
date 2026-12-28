@@ -1,0 +1,8 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/boss-yog/work.md sha256=b6c96c93156e83013290c1bbff1a7837e67f3be5a1a4227fa218c326128f8e3a
+porting.ignore/espd/full/boss-yog/targets.txt sha256=a3e3e549caa6dca0e6d58d987214cfa2328563a6d7906d2074c79b00d604cfe5
+
+检查了 1 份文档、0 份源码，共 197 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java show=77 coverage=77 一致=true 已指到=77 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=2

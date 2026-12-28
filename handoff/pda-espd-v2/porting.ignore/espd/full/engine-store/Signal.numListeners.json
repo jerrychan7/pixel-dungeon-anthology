@@ -1,0 +1,42 @@
+{
+  "symbol": "Signal.numListeners",
+  "targets": [
+    {
+      "name": "numListeners",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 45,
+      "id": "method:57aabd2384273f4146f0f866cf24e156",
+      "qualifiedName": "com.watabou.utils::Signal::numListeners",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "numListeners",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+        "startLine": 45,
+        "id": "method:57aabd2384273f4146f0f866cf24e156",
+        "qualifiedName": "com.watabou.utils::Signal::numListeners",
+        "language": "java"
+      },
+      "roots": [
+        "method:57aabd2384273f4146f0f866cf24e156"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

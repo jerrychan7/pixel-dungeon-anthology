@@ -1,0 +1,4 @@
+tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79 / task-198；espd-v2/sprite-set-4 写作修订；基线 c2e4500d，ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。时间均为北京 2026-12-27。
+05:02:22 开工，targets.txt 23 文件，尚待调研和审核。恢复：在 pda-espd-v2 下 Set-Location pd.ignore/espd; ../../node_modules/.bin/codegraph.cmd node RedDragonSprite。限时按 ../START.md。
+05:02:22–05:23:55 首稿完成。CodeGraph 证据 primary.log 及各依赖同名 .log，正文 work.md，预检 preflight.log。05:25:12–05:25:20 第一轮快照 round-01/sprite-set-4.md，SHA256 c813b2bcc1029dd9dba486c6cdb41507495e5972dbfbcf46e6c27e42f9a98b13，round-01/check.log 记录 149 引用、0 错误警告、23 文件 88 成员逐项一致、缺漏双零。复核命令（仅供另获授权后恢复，在 pda-espd-v2）：node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/sprite-set-4/round-01/sprite-set-4.md porting.ignore/espd/full/sprite-set-4/targets.txt
+07:03:24 按 espd-relief 要求停工，task-198 未完。第一轮独立初审尚未派出，无审核回执，不算通过；恢复时从该快照登记并派全新初审人，未做新测试、未提交。

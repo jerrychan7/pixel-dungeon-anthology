@@ -1,0 +1,26 @@
+**doPickUp** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/Item.java:91
+**Signature:** `boolean (Hero hero)`
+
+```java
+91		public boolean doPickUp(Hero hero) {
+92			if (collect(hero.belongings.backpack)) {
+93	
+94				GameScene.pickUp(this);
+95				Sample.INSTANCE.play(Assets.SND_ITEM);
+96				if (!ShatteredPixelDungeon.autocollect()) {
+97					hero.spendAndNext(TIME_TO_PICK_UP);
+98				} else {
+99					hero.spendAndNext(0);
+100				}
+101				return true;
+102	
+103			} else {
+104				return false;
+105			}
+106		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** autocollect (app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:196), doPickUp (app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:345) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:345], doPickUp (app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:25) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:25], collect (app/src/main/java/com/github/epd/sprout/items/Item.java:149), doPickUp (app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:88) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:88], doPickUp (app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:115) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:115], doPickUp (app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:24) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:24], doPickUp (app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:151) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:151], doPickUp (app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:100) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:100], doPickUp (app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:89) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:89], doPickUp (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:93) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:93], doPickUp (app/src/main/java/com/github/epd/sprout/items/Gold.java:46) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/Gold.java:46], +21 more
+**Called by ←** execute (app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:134, 166), doPickUp (app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:98), doPickUp (app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:125), dropItems (app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:161), call (app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:83), doPickUp (app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java:27), doPickUp (app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:153), actPickUp (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:773), doPickUp (app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:106), doPickUp (app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:91), doPickUp (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:99), doPickUp (app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:48), +23 more

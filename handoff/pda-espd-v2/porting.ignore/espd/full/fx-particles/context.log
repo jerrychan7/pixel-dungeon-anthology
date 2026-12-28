@@ -1,0 +1,600 @@
+levels/Level
+500	
+501		abstract protected void createItems();
+502	
+503		public void addVisuals(Scene scene) {
+504			for (int i = 0; i < getLength(); i++) {
+505				if (pit[i]) {
+506					scene.add(new WindParticle.Wind(i));
+507					if (i >= getWidth() && water[i - getWidth()]) {
+503		public void addVisuals(Scene scene) {
+504			for (int i = 0; i < getLength(); i++) {
+505				if (pit[i]) {
+506					scene.add(new WindParticle.Wind(i));
+507					if (i >= getWidth() && water[i - getWidth()]) {
+508						scene.add(new FlowParticle.Flow(i - getWidth()));
+509					}
+510				}
+505				if (pit[i]) {
+506					scene.add(new WindParticle.Wind(i));
+507					if (i >= getWidth() && water[i - getWidth()]) {
+508						scene.add(new FlowParticle.Flow(i - getWidth()));
+509					}
+510				}
+511			}
+512		}
+items/bombs/Bomb
+208			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+209	
+210			if (Dungeon.visible[cell]) {
+211				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+212			}
+213	
+214			boolean terrainAffected = false;
+215			for (int n : PathFinder.NEIGHBOURS9) {
+216				int c = cell + n;
+217				if (c >= 0 && c < Dungeon.level.getLength()) {
+218					if (Dungeon.visible[c]) {
+219						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+220					}
+221	
+222					if (Level.flamable[c]) {
+223						Level.set(c, Terrain.EMBERS);
+ui/BossHealthBar
+45			add(skull);
+46	
+47			blood = new Emitter();
+48			blood.pos(skull);
+49			blood.pour(BloodParticle.FACTORY, 0.3f);
+50			blood.autoKill = false;
+51			blood.on = false;
+52			add(blood);
+46	
+47			blood = new Emitter();
+48			blood.pos(skull);
+49			blood.pour(BloodParticle.FACTORY, 0.3f);
+50			blood.autoKill = false;
+51			blood.on = false;
+52			add(blood);
+53		}
+47			blood = new Emitter();
+48			blood.pos(skull);
+49			blood.pour(BloodParticle.FACTORY, 0.3f);
+50			blood.autoKill = false;
+51			blood.on = false;
+52			add(blood);
+53		}
+54	
+48			blood.pos(skull);
+49			blood.pour(BloodParticle.FACTORY, 0.3f);
+50			blood.autoKill = false;
+51			blood.on = false;
+52			add(blood);
+53		}
+54	
+55		@Override
+75					hp.scale.x = (float) boss.HP / boss.HT;
+76					if (hp.scale.x < 0.25f) bleed(true);
+77	
+78					if (bleeding != blood.on) {
+79						if (bleeding) skull.tint(0xcc0000, 0.6f);
+80						else skull.resetColor();
+81						blood.on = bleeding;
+82					}
+78					if (bleeding != blood.on) {
+79						if (bleeding) skull.tint(0xcc0000, 0.6f);
+80						else skull.resetColor();
+81						blood.on = bleeding;
+82					}
+83				}
+84			}
+85		}
+items/wands/WandOfTransfusion
+46		protected void onZap(Ballistica beam) {
+47	
+48			for (int c : beam.subPath(0, beam.dist))
+49				CellEmitter.center(c).burst( BloodParticle.BURST, 1 );
+50	
+51			int cell = beam.collisionPos;
+52	
+53			Char ch = Actor.findChar(cell);
+76						damage = (int) Math.ceil(ch.HP*0.5);
+77					}
+78					ch.damage(damage, this);
+79					ch.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10 + level);
+80					Sample.INSTANCE.play(Assets.SND_BURNING);
+81					damageHero(Dungeon.hero.HP / 10);
+82	
+83					//charms an enemy
+98				if (item != null && Random.Float() <= 0.3f+level*0.1f){
+99					if (item.cursed){
+100						item.cursed = false;
+101						CellEmitter.get(cell).start( ShadowParticle.UP, 0.05f, 10 );
+102						Sample.INSTANCE.play(Assets.SND_BURNING);
+103					}
+104	
+105					int lvldiffFromBase = item.level - (item instanceof Ring ? 1 : 0);
+116				//regrow one grass tile, suuuuuper useful...
+117				Level.set(cell, Terrain.HIGH_GRASS);
+118				GameScene.updateMap(cell);
+119				CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+120	
+121				//If we find embers...
+122			} else if (Dungeon.level.map[cell] == Terrain.EMBERS) {
+123	
+124				//30% + 3%*lvl chance to grow a random plant, or just regrow grass.
+125				if (Random.Float() <= 0.3f+level*0.03f) {
+126					Dungeon.level.plant((Plant.Seed) Generator.random(Generator.Category.SEED), cell);
+127					CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 8);
+128					GameScene.updateMap(cell);
+129				} else{
+130					Level.set(cell, Terrain.HIGH_GRASS);
+131					GameScene.updateMap(cell);
+129				} else{
+130					Level.set(cell, Terrain.HIGH_GRASS);
+131					GameScene.updateMap(cell);
+132					CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+133				}
+134	
+135			}
+136	
+161				//grants a free use of the staff
+162				freeCharge = true;
+163				GLog.p( Messages.get(this, "charged") );
+164				attacker.sprite.emitter().burst(BloodParticle.BURST, 20);
+165			}*/
+166		}
+167	
+168		@Override
+levels/features/HighGrass
+65	
+66			QuickSlotButton.refresh();
+67	
+68			int leaves = 4;
+69	
+70			// Barkskin
+71			if (ch instanceof Hero && ((Hero) ch).subClass == HeroSubClass.WARDEN) {
+72				Buff.affect(ch, Barkskin.class).level(5);
+70			// Barkskin
+71			if (ch instanceof Hero && ((Hero) ch).subClass == HeroSubClass.WARDEN) {
+72				Buff.affect(ch, Barkskin.class).level(5);
+73				leaves = 8;
+74			}
+75	
+76			CellEmitter.get(pos).burst(LeafParticle.LEVEL_SPECIFIC, leaves);
+77			if (Dungeon.visible[pos])
+73				leaves = 8;
+74			}
+75	
+76			CellEmitter.get(pos).burst(LeafParticle.LEVEL_SPECIFIC, leaves);
+77			if (Dungeon.visible[pos])
+78			Dungeon.observe();
+79		}
+80	
+levels/traps/LightningTrap
+47				ch.sprite.parent.add(new Lightning(arcs, null));
+48			}
+49	
+50			CellEmitter.center(pos).burst(SparkParticle.FACTORY,
+51					Random.IntRange(3, 4));
+52	
+53			Heap heap = Dungeon.level.heaps.get(pos);
+54			if (heap != null) {
+actors/mobs/BrokenRobot
+138	
+139					if (Dungeon.visible[pos]) {
+140						ch.sprite.flash();
+141						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+142								Random.IntRange(1, 2));
+143					}
+144	
+145					if (!ch.isAlive() && ch == Dungeon.hero) {
+188			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+189	
+190			if (Dungeon.visible[cell]) {
+191				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+192			}
+193	
+194			boolean terrainAffected = false;
+195			for (int n : PathFinder.NEIGHBOURS9) {
+196				int c = cell + n;
+197				if (c >= 0 && c < Dungeon.level.getLength()) {
+198					if (Dungeon.visible[c]) {
+199						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+200					}
+201	
+202					if (Level.flamable[c]) {
+203						Level.set(c, Terrain.EMBERS);
+items/artifacts/RingOfDisintegration
+171	
+172				}
+173	
+174				CellEmitter.center(c).burst(PurpleParticle.BURST,
+175						Random.IntRange(1, 2));
+176			}
+177	
+178			if (terrainAffected) {
+189			}
+190			for (Char ch : chars) {
+191				ch.damage(Random.NormalIntRange(dmgMin, dmgMax), this);
+192				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+193						Random.IntRange(1, 2));
+194				ch.sprite.flash();
+195	
+196			}
+284					hero.busy();
+285					hero.spend(2f);
+286					Sample.INSTANCE.play(Assets.SND_BURNING);
+287					hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+288	
+289					item.detach(hero.belongings.backpack);
+290					GLog.i(Messages.get(RingOfDisintegration.class, "points", consumedpts));
+291	
+items/wands/WandOfDisintegration
+65				if (!Level.passable[c])
+66					terrainPassed++;
+67	
+68				CellEmitter.center(c).burst(PurpleParticle.BURST,
+69						Random.IntRange(1, 2));
+70			}
+71	
+72			if (terrainAffected) {
+83			}
+84			for (Char ch : chars) {
+85				ch.damage(Random.NormalIntRange(dmgMin, dmgMax), this);
+86				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+87						Random.IntRange(1, 2));
+88				ch.sprite.flash();
+89			}
+90		}
+items/wands/WandOfDisintegration2
+62	
+63				}
+64	
+65				CellEmitter.center(c).burst(PurpleParticle.BURST,
+66						Random.IntRange(1, 2));
+67			}
+68	
+69			if (terrainAffected) {
+80			}
+81			for (Char ch : chars) {
+82				ch.damage(Random.NormalIntRange(dmgMin, dmgMax), this);
+83				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+84						Random.IntRange(1, 2));
+85				ch.sprite.flash();
+86			}
+87		}
+actors/mobs/Eye
+115	
+116					if (Dungeon.visible[pos]) {
+117						ch.sprite.flash();
+118						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+119								Random.IntRange(1, 2));
+120					}
+121	
+122					if (!ch.isAlive() && ch == Dungeon.hero) {
+actors/mobs/MagicEye
+114	
+115					if (Dungeon.visible[pos]) {
+116						ch.sprite.flash();
+117						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+118								Random.IntRange(1, 2));
+119					}
+120	
+121					if (!ch.isAlive() && ch == Dungeon.hero) {
+actors/mobs/MrDestructo
+146	
+147					if (Dungeon.visible[pos]) {
+148						ch.sprite.flash();
+149						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+150								Random.IntRange(1, 2));
+151					}
+152	
+153					if (!ch.isAlive() && ch == Dungeon.hero) {
+actors/mobs/MrDestructo2dot0
+146	
+147					if (Dungeon.visible[pos]) {
+148						ch.sprite.flash();
+149						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+150								Random.IntRange(1, 2));
+151					}
+152	
+153					if (!ch.isAlive() && ch == Dungeon.hero) {
+actors/mobs/OrbOfZotMob
+156	
+157					if (Dungeon.visible[pos]) {
+158						ch.sprite.flash();
+159						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+160								Random.IntRange(1, 2));
+161					}
+162	
+163					if (!ch.isAlive() && ch == Dungeon.hero) {
+items/artifacts/DriedRose
+105						ghost.pos = Random.element(spawnPoints);
+106	
+107						GameScene.add(ghost, 1f);
+108						CellEmitter.get(ghost.pos).start(ShaftParticle.FACTORY,
+109								0.3f, 4);
+110						CellEmitter.get(ghost.pos).start(
+111								Speck.factory(Speck.LIGHT), 0.2f, 3);
+112	
+items/artifacts/SandalsOfNature
+78					GLog.i(Messages.get(SandalsOfNature.class, "no_charge"));
+79				else {
+80					Buff.affect(hero, Barkskin.class).level(charge);
+81					CellEmitter.bottom(hero.pos).start(EarthParticle.FACTORY,
+82							0.05f, 8);
+83					charge = 0;
+84					updateQuickslot();
+85				}
+items/armor/glyphs/Entanglement
+31	
+32				Buff.prolong(defender, Roots.class, 5 - levelRoots);
+33				Buff.affect(defender, Earthroot.Armor.class).level(5 * (level + 1));
+34				CellEmitter.bottom(defender.pos).start(EarthParticle.FACTORY,
+35						0.05f, 8);
+36				Camera.main.shake(1, 0.4f);
+37	
+38			}
+sprites/CharSprite
+197			}
+198		}
+199	
+200		public Emitter emitter() {
+201			Emitter emitter = GameScene.emitter();
+202			emitter.pos(this);
+203			return emitter;
+204		}
+198		}
+199	
+200		public Emitter emitter() {
+201			Emitter emitter = GameScene.emitter();
+202			emitter.pos(this);
+203			return emitter;
+204		}
+205	
+203			return emitter;
+204		}
+205	
+206		public Emitter centerEmitter() {
+207			Emitter emitter = GameScene.emitter();
+208			emitter.pos(center());
+209			return emitter;
+210		}
+204		}
+205	
+206		public Emitter centerEmitter() {
+207			Emitter emitter = GameScene.emitter();
+208			emitter.pos(center());
+209			return emitter;
+210		}
+211	
+210		}
+211	
+212		public Emitter bottomEmitter() {
+213			Emitter emitter = GameScene.emitter();
+214			emitter.pos(x, y + height, width, 0);
+215			return emitter;
+216		}
+217	
+242			switch (state) {
+243				case BURNING:
+244					burning = emitter();
+245					burning.pour(FlameParticle.FACTORY, 0.06f);
+246					if (visible) {
+247						Sample.INSTANCE.play(Assets.SND_BURNING);
+248					}
+249					break;
+266					break;
+267				case CHILLED:
+268					chilled = emitter();
+269					chilled.pour(SnowParticle.FACTORY, 0.1f);
+270					break;
+271			}
+272		}
+273	
+275			switch (state) {
+276				case BURNING:
+277					if (burning != null) {
+278						burning.on = false;
+279						burning = null;
+280					}
+281					break;
+282				case LEVITATING:
+305					break;
+306				case CHILLED:
+307					if (chilled != null) {
+308						chilled.on = false;
+309						chilled = null;
+310					}
+311			}
+312		}
+325			}
+326	
+327			if (burning != null) {
+328				burning.visible = visible;
+329			}
+330			if (levitation != null) {
+331				levitation.visible = visible;
+332			}
+334				iceBlock.visible = visible;
+335			}
+336			if (chilled != null) {
+337				chilled.visible = visible;
+338			}
+339			if (sleeping) {
+340				showSleep();
+341			} else {
+levels/PrisonLevel
+121		}
+122	
+123		@Override
+124		public void addVisuals(Scene scene) {
+125			super.addVisuals(scene);
+126			addVisuals(this, scene);
+127		}
+128	
+122	
+123		@Override
+124		public void addVisuals(Scene scene) {
+125			super.addVisuals(scene);
+126			addVisuals(this, scene);
+127		}
+128	
+129		public static void addVisuals(Level level, Scene scene) {
+123		@Override
+124		public void addVisuals(Scene scene) {
+125			super.addVisuals(scene);
+126			addVisuals(this, scene);
+127		}
+128	
+129		public static void addVisuals(Level level, Scene scene) {
+130			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+126			addVisuals(this, scene);
+127		}
+128	
+129		public static void addVisuals(Level level, Scene scene) {
+130			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+131				if (level.map[i] == Terrain.WALL_DECO) {
+132					scene.add(new Torch(i));
+133				}
+146				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+147				pos(p.x - 1, p.y + 3, 2, 0);
+148	
+149				pour(FlameParticle.FACTORY, 0.15f);
+150	
+151				add(new Halo(16, 0xFFFFCC, 0.2f).point(p.x, p.y));
+152			}
+153	
+items/wands/WandOfFirebolt
+54				}
+55				ch.damage(damage, this);
+56	
+57				Buff.affect(ch, Burning.class).reignite(ch);
+58	
+59				ch.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+60	
+61				if (ch == curUser && !ch.isAlive()) {
+56	
+57				Buff.affect(ch, Burning.class).reignite(ch);
+58	
+59				ch.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+60	
+61				if (ch == curUser && !ch.isAlive()) {
+62					Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+63					GLog.n(Messages.get(this, "kill"));
+80		public void proc(Char attacker, Char defender, int damage) {
+81			if (defender.isAlive())
+82				if (level > Random.IntRange(0, 50)) {
+83					Buff.affect(defender, Burning.class).reignite(defender);
+84					defender.damage(Random.Int(1, level + 2), this);
+85					defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+86				}
+87		}
+82				if (level > Random.IntRange(0, 50)) {
+83					Buff.affect(defender, Burning.class).reignite(defender);
+84					defender.damage(Random.Int(1, level + 2), this);
+85					defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+86				}
+87		}
+88	}
+89	
+items/weapon/enchantments/Fire
+34			if (Random.Int(level + 3) >= 2) {
+35	
+36				if (Random.Int(2) == 0) {
+37					Buff.affect(defender, Burning.class).reignite(defender);
+38				}
+39				defender.damage(Random.Int(1, level + 2), this);
+40	
+41				defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+38				}
+39				defender.damage(Random.Int(1, level + 2), this);
+40	
+41				defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+42	
+43				return true;
+44	
+45			} else {
+59			if (Random.Int(level + 3) >= 2) {
+60	
+61				if (Random.Int(2) == 0) {
+62					Buff.affect(defender, Burning.class).reignite(defender);
+63				}
+64				defender.damage(Random.Int(1, level + 2), this);
+65	
+66				defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+63				}
+64				defender.damage(Random.Int(1, level + 2), this);
+65	
+66				defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+67	
+68				return true;
+69	
+70			} else {
+items/wands/WandOfPrismaticLight
+60			}
+61	
+62			if (ch.properties().contains(Char.Property.UNDEAD)){
+63				ch.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10 + level());
+64				Sample.INSTANCE.play(Assets.SND_BURNING);
+65	
+66				ch.damage((int) (dmg * 1.5), this);
+67			} else {
+65	
+66				ch.damage((int) (dmg * 1.5), this);
+67			} else {
+68				ch.sprite.centerEmitter().burst(RainbowParticle.BURST, 10 + level());
+69	
+70				ch.damage(dmg, this);
+71			}
+72	
+96					}
+97				}
+98	
+99				CellEmitter.center(c).burst(RainbowParticle.BURST, Random.IntRange(1, 2));
+100			}
+101			if (noticed)
+102				Sample.INSTANCE.play(Assets.SND_SECRET);
+103	
+scenes/GameScene
+157			ripples = new Group();
+158			terrain.add(ripples);
+159	
+160			Dungeon.level.addVisuals(this);
+161	
+162			plants = new Group();
+163			add(plants);
+164	
+390				}
+391			}
+392	
+393			freezeEmitters = false;
+394	
+395			scene = null;
+396			Badges.saveGlobal();
+397	
+423	
+424			super.update();
+425	
+426			if (!freezeEmitters)
+427				water.offset(0, -5 * Game.elapsed);
+428	
+429			if (!Actor.processing() && Dungeon.hero.isAlive()) {
+430				if (!actorThread.isAlive()) {
+636			return (SpellSprite) scene.spells.recycle(SpellSprite.class);
+637		}
+638	
+639		public static Emitter emitter() {
+640			if (scene != null) {
+641				Emitter emitter = (Emitter) scene.emitters.recycle(Emitter.class);
+642				emitter.revive();
+643				return emitter;
+638	
+639		public static Emitter emitter() {
+640			if (scene != null) {
+641				Emitter emitter = (Emitter) scene.emitters.recycle(Emitter.class);
+642				emitter.revive();
+643				return emitter;
+644			} else {
+645				return null;

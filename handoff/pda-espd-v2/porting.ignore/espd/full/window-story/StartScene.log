@@ -1,0 +1,402 @@
+**app/src/main/java/com/github/epd/sprout/scenes/StartScene.java** — 400 lines, 59 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java, app/src/main/java/com/watabou/noosa/ui/Button.java
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Badges;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.GamesInProgress;
+8	import com.github.epd.sprout.ShatteredPixelDungeon;
+9	import com.github.epd.sprout.actors.hero.HeroClass;
+10	import com.github.epd.sprout.effects.BannerSprites;
+11	import com.github.epd.sprout.effects.BannerSprites.Type;
+12	import com.github.epd.sprout.effects.Speck;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.ui.Archs;
+15	import com.github.epd.sprout.ui.ExitButton;
+16	import com.github.epd.sprout.ui.NewRedButton;
+17	import com.github.epd.sprout.windows.WndClass;
+18	import com.github.epd.sprout.windows.WndOptions;
+19	import com.watabou.noosa.Camera;
+20	import com.watabou.noosa.Game;
+21	import com.watabou.noosa.Group;
+22	import com.watabou.noosa.Image;
+23	import com.watabou.noosa.RenderedText;
+24	import com.watabou.noosa.audio.Sample;
+25	import com.watabou.noosa.particles.Emitter;
+26	import com.watabou.noosa.ui.Button;
+27	import com.watabou.utils.Callback;
+28	
+29	import java.util.HashMap;
+30	
+31	public class StartScene extends PixelScene {
+32	
+33		private static final float BUTTON_HEIGHT = 24;
+34		private static final float GAP = 2;
+35	
+36		private static final float WIDTH_P = 116;
+37		private static final float HEIGHT_P = 220;
+38	
+39		private static final float WIDTH_L = 224;
+40		private static final float HEIGHT_L = 124;
+41	
+42		private static HashMap<HeroClass, ClassShield> shields = new HashMap<HeroClass, ClassShield>();
+43	
+44		private float buttonX;
+45		private float buttonY;
+46	
+47		private GameButton btnLoad;
+48		private GameButton btnNewGame;
+49	
+50		private Group unlock;
+51	
+52		public static HeroClass curClass;
+53	
+54		@Override
+55		public void create() {
+56	
+57			super.create();
+58	
+59			Badges.loadGlobal();
+60	
+61			uiCamera.visible = false;
+62	
+63			int w = Camera.main.width;
+64			int h = Camera.main.height;
+65	
+66			float width, height;
+67			if (ShatteredPixelDungeon.landscape()) {
+68				width = WIDTH_L;
+69				height = HEIGHT_L;
+70			} else {
+71				width = WIDTH_P;
+72				height = HEIGHT_P;
+73			}
+74	
+75			float left = (w - width) / 2;
+76			float top = (h - height) / 2;
+77			float bottom = h - top;
+78	
+79			Archs archs = new Archs();
+80			archs.setSize(w, h);
+81			add(archs);
+82	
+83			Image title = BannerSprites.get(Type.SELECT_YOUR_HERO);
+84			title.x = align((w - title.width()) / 2);
+85			title.y = align(top);
+86			add(title);
+87	
+88			buttonX = left;
+89			buttonY = bottom - BUTTON_HEIGHT;
+90	
+91			btnNewGame = new GameButton(Messages.get(this, "new")) {
+92				@Override
+93				protected void onClick() {
+94					if (GamesInProgress.check(curClass) != null) {
+95						StartScene.this.add(new WndOptions(
+96								Messages.get(StartScene.class, "really"),
+97								Messages.get(StartScene.class, "warning"),
+98								Messages.get(StartScene.class, "yes"),
+99								Messages.get(StartScene.class, "no")) {
+100							@Override
+101							protected void onSelect(int index) {
+102								if (index == 0) {
+103									startNewGame();
+104								}
+105							}
+106						});
+107	
+108					} else {
+109						startNewGame();
+110					}
+111				}
+112			};
+113			add(btnNewGame);
+114	
+115			btnLoad = new GameButton(Messages.get(this, "load")) {
+116				@Override
+117				protected void onClick() {
+118					InterlevelScene.mode = InterlevelScene.Mode.CONTINUE;
+119					Game.switchScene(InterlevelScene.class);
+120				}
+121			};
+122			add(btnLoad);
+123	
+124			float centralHeight = buttonY - title.y - title.height();
+125	
+126			HeroClass[] classes = {HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.HUNTRESS};
+127			for (HeroClass cl : classes) {
+128				ClassShield shield = new ClassShield(cl);
+129				shields.put(cl, shield);
+130				add(shield);
+131			}
+132			if (ShatteredPixelDungeon.landscape()) {
+133				float shieldW = width / 4;
+134				float shieldH = Math.min(centralHeight, shieldW);
+135				top = title.y + title.height + (centralHeight - shieldH) / 2;
+136				for (int i = 0; i < classes.length; i++) {
+137					ClassShield shield = shields.get(classes[i]);
+138					shield.setRect(left + i * shieldW, top, shieldW, shieldH);
+139				}
+140	
+141			} else {
+142				float shieldW = width / 2;
+143				float shieldH = Math.min(centralHeight / 2, shieldW * 1.2f);
+144				top = title.y + title.height() + centralHeight / 2 - shieldH;
+145				for (int i = 0; i < classes.length; i++) {
+146					ClassShield shield = shields.get(classes[i]);
+147					shield.setRect(left + (i % 2) * shieldW, top + (i / 2)
+148							* shieldH, shieldW, shieldH);
+149				}
+150	
+151			}
+152	
+153			unlock = new Group();
+154			add(unlock);
+155	
+156	
+157			ExitButton btnExit = new ExitButton();
+158			btnExit.setPos(Camera.main.width - btnExit.width(), 0);
+159			add(btnExit);
+160	
+161			curClass = null;
+162			updateClass(HeroClass.values()[ShatteredPixelDungeon.lastClass()]);
+163	
+164			fadeIn();
+165	
+166			Badges.loadingListener = new Callback() {
+167				@Override
+168				public void call() {
+169					if (Game.scene() == StartScene.this) {
+170						ShatteredPixelDungeon.switchNoFade(StartScene.class);
+171					}
+172				}
+173			};
+174		}
+175	
+176		@Override
+177		public void destroy() {
+178	
+179			Badges.saveGlobal();
+180			Badges.loadingListener = null;
+181	
+182			super.destroy();
+183	
+184		}
+185	
+186		private void updateClass(HeroClass cl) {
+187	
+188			if (curClass == cl) {
+189				add(new WndClass(cl));
+190				return;
+191			}
+192	
+193			if (curClass != null) {
+194				shields.get(curClass).highlight(false);
+195			}
+196			shields.get(curClass = cl).highlight(true);
+197	
+198			unlock.visible = false;
+199	
+200			GamesInProgress.Info info = GamesInProgress.check(curClass);
+201			if (info != null) {
+202	
+203				btnLoad.visible = true;
+204				btnLoad.secondary(Messages.format(Messages.get(this, "depth_level"), info.depth, info.level), info.challenges);
+205				btnNewGame.visible = true;
+206				btnNewGame.secondary(Messages.get(this, "erase"), false);
+207	
+208				float w = (Camera.main.width - GAP) / 2 - buttonX;
+209	
+210				btnLoad.setRect(
+211						buttonX, buttonY, w, BUTTON_HEIGHT);
+212				btnNewGame.setRect(
+213						btnLoad.right() + GAP, buttonY, w, BUTTON_HEIGHT);
+214	
+215			} else {
+216				btnLoad.visible = false;
+217	
+218				btnNewGame.visible = true;
+219				btnNewGame.secondary(null, false);
+220				btnNewGame.setRect(buttonX, buttonY, Camera.main.width - buttonX * 2, BUTTON_HEIGHT);
+221			}
+222	
+223		}
+224	
+225		private void startNewGame() {
+226	
+227			Dungeon.hero = null;
+228			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+229	
+230			if (ShatteredPixelDungeon.intro()) {
+231				ShatteredPixelDungeon.intro(false);
+232				Game.switchScene(IntroScene.class);
+233			} else {
+234				Game.switchScene(InterlevelScene.class);
+235			}
+236		}
+237	
+238		@Override
+239		protected void onBackPressed() {
+240			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+241		}
+242	
+243		private static class GameButton extends NewRedButton {
+244	
+245			private static final int SECONDARY_COLOR_N = 0xCACFC2;
+246			private static final int SECONDARY_COLOR_H = 0xFFFF88;
+247	
+248			private RenderedText secondary;
+249	
+250			public GameButton(String primary) {
+251				super(primary);
+252	
+253				this.secondary.text(null);
+254			}
+255	
+256			@Override
+257			protected void createChildren() {
+258				super.createChildren();
+259	
+260				secondary = renderText(6);
+261				add(secondary);
+262			}
+263	
+264			@Override
+265			protected void layout() {
+266				super.layout();
+267	
+268				if (secondary.text().length() > 0) {
+269					text.y = align(y
+270							+ (height - text.height() - secondary.baseLine()) / 2);
+271	
+272					secondary.x = align(x + (width - secondary.width()) / 2);
+273					secondary.y = align(text.y + text.height());
+274				} else {
+275					text.y = align(y + (height - text.baseLine()) / 2);
+276				}
+277			}
+278	
+279			public void secondary(String text, boolean highlighted) {
+280				secondary.text(text);
+281				secondary.hardlight(highlighted ? SECONDARY_COLOR_H : SECONDARY_COLOR_N);
+282			}
+283		}
+284	
+285		private class ClassShield extends Button {
+286	
+287			private static final float MIN_BRIGHTNESS = 0.6f;
+288	
+289			private static final int BASIC_NORMAL = 0x444444;
+290			private static final int BASIC_HIGHLIGHTED = 0xCACFC2;
+291	
+292			private static final int MASTERY_NORMAL = 0x666644;
+293			private static final int MASTERY_HIGHLIGHTED = 0xFFFF88;
+294	
+295			private static final int WIDTH = 24;
+296			private static final int HEIGHT = 32;
+297			private static final float SCALE = 1.75f;
+298	
+299			private HeroClass cl;
+300	
+301			private Image avatar;
+302			private RenderedText name;
+303			private Emitter emitter;
+304	
+305			private float brightness;
+306	
+307			private int normal;
+308			private int highlighted;
+309	
+310			public ClassShield(HeroClass cl) {
+311				super();
+312	
+313				this.cl = cl;
+314	
+315				avatar.frame(cl.ordinal() * WIDTH, 0, WIDTH, HEIGHT);
+316				avatar.scale.set(SCALE);
+317	
+318				if (Badges.isUnlocked(cl.masteryBadge())) {
+319					normal = MASTERY_NORMAL;
+320					highlighted = MASTERY_HIGHLIGHTED;
+321				} else {
+322					normal = BASIC_NORMAL;
+323					highlighted = BASIC_HIGHLIGHTED;
+324				}
+325	
+326				name.text(cl.title().toUpperCase());
+327				name.hardlight(normal);
+328	
+329				brightness = MIN_BRIGHTNESS;
+330				updateBrightness();
+331			}
+332	
+333			@Override
+334			protected void createChildren() {
+335	
+336				super.createChildren();
+337	
+338				avatar = new Image(Assets.AVATARS);
+339				add(avatar);
+340	
+341				name = PixelScene.renderText(9);
+342				add(name);
+343	
+344				emitter = new Emitter();
+345				add(emitter);
+346			}
+347	
+348			@Override
+349			protected void layout() {
+350	
+351				super.layout();
+352	
+353				avatar.x = align(x + (width - avatar.width()) / 2);
+354				avatar.y = align(y + (height - avatar.height() - name.height()) / 2);
+355	
+356				name.x = align(x + (width - name.width()) / 2);
+357				name.y = avatar.y + avatar.height() + SCALE;
+358	
+359				emitter.pos(avatar.x, avatar.y, avatar.width(), avatar.height());
+360			}
+361	
+362			@Override
+363			protected void onTouchDown() {
+364	
+365				emitter.revive();
+366				emitter.start(Speck.factory(Speck.LIGHT), 0.05f, 7);
+367	
+368				Sample.INSTANCE.play(Assets.SND_CLICK, 1, 1, 1.2f);
+369				updateClass(cl);
+370			}
+371	
+372			@Override
+373			public void update() {
+374				super.update();
+375	
+376				if (brightness < 1.0f && brightness > MIN_BRIGHTNESS) {
+377					if ((brightness -= Game.elapsed) <= MIN_BRIGHTNESS) {
+378						brightness = MIN_BRIGHTNESS;
+379					}
+380					updateBrightness();
+381				}
+382			}
+383	
+384			public void highlight(boolean value) {
+385				if (value) {
+386					brightness = 1.0f;
+387					name.hardlight(highlighted);
+388				} else {
+389					brightness = 0.999f;
+390					name.hardlight(normal);
+391				}
+392	
+393				updateBrightness();
+394			}
+395	
+396			private void updateBrightness() {
+397				avatar.gm = avatar.bm = avatar.rm = avatar.am = brightness;
+398			}
+399		}
+400	}

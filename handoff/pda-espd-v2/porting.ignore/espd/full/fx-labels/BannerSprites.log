@@ -1,0 +1,40 @@
+**app/src/main/java/com/github/epd/sprout/effects/BannerSprites.java** — 38 lines, 10 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/StartScene.java, app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.Image;
+6	
+7	public class BannerSprites {
+8	
+9		public enum Type {
+10			PIXEL_DUNGEON, BOSS_SLAIN, GAME_OVER, SELECT_YOUR_HERO, PIXEL_DUNGEON_SIGNS, CLEARED
+11		}
+12	
+13		public static Image get(Type type) {
+14			Image icon = new Image(Assets.BANNERS);
+15			switch (type) {
+16				case PIXEL_DUNGEON:
+17					icon.frame(icon.texture.uvRect(0, 0, 128, 70));
+18					break;
+19				case BOSS_SLAIN:
+20					icon.frame(icon.texture.uvRect(0, 70, 128, 105));
+21					break;
+22				case GAME_OVER:
+23					icon.frame(icon.texture.uvRect(0, 105, 128, 140));
+24					break;
+25				case SELECT_YOUR_HERO:
+26					icon.frame(icon.texture.uvRect(0, 140, 128, 161));
+27					break;
+28				case PIXEL_DUNGEON_SIGNS:
+29					icon.frame(icon.texture.uvRect(0, 161, 128, 218));
+30					break;
+31				case CLEARED:
+32					icon.frame(icon.texture.uvRect(0, 230, 128, 250));
+33					break;
+34			}
+35			return icon;
+36		}
+37	}
+38	

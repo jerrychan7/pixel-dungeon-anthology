@@ -1,0 +1,15 @@
+
+Callers of "GoldenJelly" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::GoldenJelly (java) — app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java:16 (2):
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:37
+
+
+method com.github.epd.sprout.items.food::GoldenJelly::GoldenJelly (java) — app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java:85 (0):
+
+  (no callers)

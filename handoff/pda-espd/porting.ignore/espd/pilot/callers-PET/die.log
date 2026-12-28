@@ -1,0 +1,7 @@
+
+Callers of "die" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::die (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:142
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:566
+

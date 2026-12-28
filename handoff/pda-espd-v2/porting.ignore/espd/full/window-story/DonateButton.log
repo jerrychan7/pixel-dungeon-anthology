@@ -1,0 +1,60 @@
+**app/src/main/java/com/github/epd/sprout/ui/DonateButton.java** — 58 lines, 9 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/watabou/noosa/ui/Button.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.windows.WndEasySettings;
+6	import com.github.epd.sprout.windows.WndMessage;
+7	import com.watabou.noosa.Image;
+8	import com.watabou.noosa.audio.Sample;
+9	import com.watabou.noosa.ui.Button;
+10	
+11	public class DonateButton extends Button {
+12	
+13		private Image image;
+14	
+15		public DonateButton() {
+16			super();
+17	
+18			width = image.width;
+19			height = image.height;
+20		}
+21	
+22		@Override
+23		protected void createChildren() {
+24			super.createChildren();
+25	
+26			image = Icons.get(Icons.DONATE);
+27			add(image);
+28		}
+29	
+30		@Override
+31		protected void layout() {
+32			super.layout();
+33	
+34			image.x = x;
+35			image.y = y;
+36		}
+37	
+38		@Override
+39		protected void onTouchDown() {
+40			image.brightness(1.5f);
+41			Sample.INSTANCE.play(Assets.SND_CLICK);
+42		}
+43	
+44		@Override
+45		protected void onTouchUp() {
+46			image.resetColor();
+47		}
+48	
+49		@Override
+50		protected void onClick() {
+51			parent.add(new WndMessage("_捐赠_\n\n" + "本游戏的翻译处理过程耗时两个多月，我在将相关代码移植到此版本的时候耗费了大量的精力，同时还花了很多时间来提升游戏体验。\n\n" +
+52					"因此，如果您认为我的工作有用，并且有多余的零花钱的话，可以考虑适当地对我进行捐赠。捐赠的数额不限，重要的是您的一片心意。\n\n" +
+53					"支付宝账户：_3529858533@qq.com_\n\n" +
+54					"请注意，捐赠只是用来肯定我在过去为这个游戏做出的努力，如果不出意外，本游戏并不会更新。感谢您的理解！"));
+55		}
+56	
+57	}
+58	

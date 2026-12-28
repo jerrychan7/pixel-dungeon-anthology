@@ -1,0 +1,55 @@
+**app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java** — 53 lines, 6 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+
+1	
+2	package com.github.epd.sprout.items.potions;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Bleeding;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Cripple;
+8	import com.github.epd.sprout.actors.buffs.Poison;
+9	import com.github.epd.sprout.actors.buffs.Weakness;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.effects.Speck;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.utils.GLog;
+14	
+15	public class PotionOfMending extends Potion {
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			initials = 12;
+20			bones = true;
+21		}
+22	
+23		@Override
+24		public void apply(Hero hero) {
+25			setKnown();
+26			heal(Dungeon.hero);
+27			GLog.p(Messages.get(this, "effect"));
+28		}
+29	
+30		public static void heal(Hero hero) {
+31	
+32			if (Dungeon.hero.HP < Dungeon.hero.HT) {
+33				hero.HP = hero.HP + Math.min((hero.HT / 4), hero.HT - hero.HP);
+34				hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 4);
+35			}
+36	
+37			Buff.detach(hero, Poison.class);
+38			Buff.detach(hero, Cripple.class);
+39			Buff.detach(hero, Weakness.class);
+40			Buff.detach(hero, Bleeding.class);
+41		}
+42	
+43		@Override
+44		public String desc() {
+45			return Messages.get(this, "desc");
+46		}
+47	
+48		@Override
+49		public int price() {
+50			return isKnown() ? 20 * quantity : super.price();
+51		}
+52	}
+53	

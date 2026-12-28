@@ -1,0 +1,305 @@
+**app/src/main/java/com/github/epd/sprout/actors/Actor.java** — 303 lines, 42 symbols · used by 216 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java, app/src/main/java/com/github/epd/sprout/effects/Pushing.java, app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, +208 more
+
+1	
+2	package com.github.epd.sprout.actors;
+3	
+4	import android.util.SparseArray;
+5	
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.Statistics;
+8	import com.github.epd.sprout.actors.blobs.Blob;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.actors.mobs.Mob;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.watabou.utils.Bundlable;
+14	import com.watabou.utils.Bundle;
+15	
+16	import java.util.HashSet;
+17	
+18	public abstract class Actor implements Bundlable {
+19	
+20		public static final float TICK = 1f;
+21	
+22		private float time;
+23	
+24		private int id = 0;
+25	
+26		protected int actPriority = Integer.MAX_VALUE;
+27	
+28		protected abstract boolean act();
+29	
+30		protected void spend(float time) {
+31			this.time += time;
+32		}
+33	
+34		protected void postpone(float time) {
+35			if (this.time < now + time) {
+36				this.time = now + time;
+37			}
+38		}
+39	
+40		protected float cooldown() {
+41			return time - now;
+42		}
+43	
+44		protected void diactivate() {
+45			time = Float.MAX_VALUE;
+46		}
+47	
+48		protected void onAdd() {
+49		}
+50	
+51		protected void onRemove() {
+52		}
+53	
+54		private static final String TIME = "time";
+55		private static final String ID = "id";
+56	
+57		@Override
+58		public void storeInBundle(Bundle bundle) {
+59			bundle.put(TIME, time);
+60			bundle.put(ID, id);
+61		}
+62	
+63		@Override
+64		public void restoreFromBundle(Bundle bundle) {
+65			time = bundle.getFloat(TIME);
+66			id = bundle.getInt(ID);
+67		}
+68	
+69		private static int nextID = 1;
+70	
+71		public int id() {
+72			if (id > 0) {
+73				return id;
+74			} else {
+75				return (id = nextID++);
+76			}
+77		}
+78	
+79		// **********************
+80		// *** Static members ***
+81	
+82		private static HashSet<Actor> all = new HashSet<>();
+83		private static HashSet<Char> chars = new HashSet<>();
+84		private static volatile Actor current;
+85	
+86		private static SparseArray<Actor> ids = new SparseArray<Actor>();
+87	
+88		private static float now = 0;
+89	
+90		public static synchronized void clear() {
+91	
+92			now = 0;
+93	
+94			all.clear();
+95			chars.clear();
+96	
+97			ids.clear();
+98		}
+99	
+100		public static synchronized void fixTime() {
+101	
+102			if (Dungeon.hero != null && all.contains(Dungeon.hero)) {
+103				Statistics.duration += now;
+104			}
+105	
+106			float min = Float.MAX_VALUE;
+107			for (Actor a : all) {
+108				if (a.time < min) {
+109					min = a.time;
+110				}
+111			}
+112			for (Actor a : all) {
+113				a.time -= min;
+114			}
+115			now = 0;
+116		}
+117	
+118		public static void init() {
+119	
+120			addDelayed(Dungeon.hero, -Float.MIN_VALUE);
+121	
+122			for (Mob mob : Dungeon.level.mobs) {
+123				add(mob);
+124			}
+125	
+126			for (Blob blob : Dungeon.level.blobs.values()) {
+127				add(blob);
+128			}
+129	
+130			current = null;
+131		}
+132	
+133		private static final String NEXTID = "nextid";
+134	
+135		public static void storeNextID(Bundle bundle) {
+136			bundle.put(NEXTID, nextID);
+137		}
+138	
+139		public static void restoreNextID(Bundle bundle) {
+140			nextID = bundle.getInt(NEXTID);
+141		}
+142	
+143		public static void resetNextID() {
+144			nextID = 1;
+145		}
+146	
+147		/* protected */
+148		public void next() {
+149			if (current == this) {
+150				current = null;
+151			}
+152		}
+153	
+154		public static boolean processing() {
+155			return current != null;
+156		}
+157	
+158		public static void process() {
+159	
+160			boolean doNext;
+161			boolean interrupted = false;
+162	
+163			do {
+164	
+165				current = null;
+166	
+167				if (!interrupted) {
+168					now = Float.MAX_VALUE;
+169					for (Actor actor : all) {
+170						//Order of actions when time is equal:
+171						//1. Hero
+172						//2. Other Chars
+173						//3. Other Actors (e.g. blobs)
+174						if (actor.time < now || (actor instanceof Hero && actor.time == now)
+175								|| (actor instanceof Char && actor.time == now && !(current instanceof Hero))) {
+176							now = actor.time;
+177							current = actor;
+178						}
+179					}
+180				}
+181	
+182				if (current != null) {
+183	
+184					Actor acting = current;
+185	
+186					if (acting instanceof Char && ((Char) acting).sprite != null) {
+187						// If it's character's turn to act, but its sprite
+188						// is moving, wait till the movement is over
+189						try {
+190							synchronized (((Char) acting).sprite) {
+191								if (((Char) acting).sprite.isMoving) {
+192									((Char) acting).sprite.wait();
+193								}
+194							}
+195						} catch (InterruptedException e) {
+196							interrupted = true;
+197						}
+198					}
+199	
+200					interrupted = interrupted || Thread.interrupted();
+201	
+202					if (interrupted) {
+203						doNext = false;
+204						current = null;
+205					} else {
+206						doNext = acting.act();
+207						if (doNext && !Dungeon.hero.isAlive()) {
+208							doNext = false;
+209							current = null;
+210						}
+211					}
+212				} else {
+213					doNext = false;
+214				}
+215	
+216				if (!doNext) {
+217					synchronized (Thread.currentThread()) {
+218	
+219						interrupted = interrupted || Thread.interrupted();
+220	
+221						if (interrupted) {
+222							current = null;
+223							interrupted = false;
+224						}
+225	
+226						synchronized (GameScene.class) {
+227							//signals to the gamescene that actor processing is finished for now
+228							GameScene.class.notify();
+229						}
+230	
+231						try {
+232							Thread.currentThread().wait();
+233						} catch (InterruptedException e) {
+234							interrupted = true;
+235						}
+236					}
+237				}
+238	
+239			} while (true);
+240		}
+241	
+242		public static void add(Actor actor) {
+243			add(actor, now);
+244		}
+245	
+246		public static void addDelayed(Actor actor, float delay) {
+247			add(actor, now + delay);
+248		}
+249	
+250		private static synchronized void add(Actor actor, float time) {
+251	
+252			if (all.contains(actor)) {
+253				return;
+254			}
+255	
+256			ids.put(actor.id(), actor);
+257	
+258			all.add(actor);
+259			actor.time += time;
+260			actor.onAdd();
+261	
+262			if (actor instanceof Char) {
+263				Char ch = (Char) actor;
+264				chars.add( ch );
+265				for (Buff buff : ch.buffs()) {
+266					all.add(buff);
+267					buff.onAdd();
+268				}
+269			}
+270		}
+271	
+272		public static synchronized void remove(Actor actor) {
+273	
+274			if (actor != null) {
+275				all.remove(actor);
+276				chars.remove( actor );
+277				actor.onRemove();
+278	
+279				if (actor.id > 0) {
+280					ids.remove(actor.id);
+281				}
+282			}
+283		}
+284	
+285		public static Char findChar( int pos ) {
+286			for (Char ch : chars){
+287				if (ch.pos == pos)
+288					return ch;
+289			}
+290			return null;
+291		}
+292	
+293		public static synchronized Actor findById(int id) {
+294			return ids.get(id);
+295		}
+296	
+297		public static synchronized HashSet<Actor> all() {
+298			return new HashSet<Actor>(all);
+299		}
+300	
+301		public static HashSet<Char> chars() { return chars; }
+302	}
+303	

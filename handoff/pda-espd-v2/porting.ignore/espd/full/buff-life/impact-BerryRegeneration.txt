@@ -1,0 +1,40 @@
+
+Impact of changing "BerryRegeneration" — 20 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::BerryRegeneration (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java:8
+app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java
+  class       BerryRegeneration:8
+  constant    REGENLEFT:12
+  method      storeInBundle:14
+  method      restoreFromBundle:20
+  field       regenleft:10
+  method      level:30
+  method      desc:46
+  method      act:51
+  method      level:26
+  method      icon:36
+  method      toString:41
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+  method      desc:49
+  method      act:39
+  method      icon:45
+
+app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java
+  namespace   com.github.epd.sprout.items.food:2
+

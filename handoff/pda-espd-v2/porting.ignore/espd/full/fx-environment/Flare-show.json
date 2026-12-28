@@ -1,0 +1,43 @@
+{
+  "symbol": "show",
+  "targets": [
+    {
+      "name": "show",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+      "startLine": 92,
+      "id": "method:586e4e1662828f2317b1f0fc9d17af69",
+      "qualifiedName": "com.github.epd.sprout.effects::Flare::show",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Flare.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "show",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/Flare.java",
+        "startLine": 92,
+        "id": "method:586e4e1662828f2317b1f0fc9d17af69",
+        "qualifiedName": "com.github.epd.sprout.effects::Flare::show",
+        "language": "java"
+      },
+      "roots": [
+        "method:586e4e1662828f2317b1f0fc9d17af69"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

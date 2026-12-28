@@ -1,0 +1,53 @@
+**app/src/main/java/com/github/epd/sprout/effects/Effects.java** — 51 lines, 12 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java, app/src/main/java/com/github/epd/sprout/effects/Beam.java, app/src/main/java/com/github/epd/sprout/effects/Lightning.java, app/src/main/java/com/github/epd/sprout/effects/Ripple.java, app/src/main/java/com/github/epd/sprout/effects/Surprise.java, app/src/main/java/com/github/epd/sprout/effects/Wound.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.Image;
+6	
+7	public class Effects {
+8	
+9		public enum Type {
+10			RIPPLE,
+11			LIGHTNING,
+12			WOUND,
+13			EXCLAMATION,
+14			CHAIN,
+15			DEATH_RAY,
+16			LIGHT_RAY,
+17			HEALTH_RAY
+18		}
+19	
+20		public static Image get(Type type) {
+21			Image icon = new Image(Assets.EFFECTS);
+22			switch (type) {
+23				case RIPPLE:
+24					icon.frame(icon.texture.uvRect(0, 0, 16, 16));
+25					break;
+26				case LIGHTNING:
+27					icon.frame(icon.texture.uvRect(16, 0, 32, 8));
+28					break;
+29				case WOUND:
+30					icon.frame(icon.texture.uvRect(16, 8, 32, 16));
+31					break;
+32				case EXCLAMATION:
+33					icon.frame(icon.texture.uvRect(0, 16, 6, 25));
+34					break;
+35				case CHAIN:
+36					icon.frame(icon.texture.uvRect(6, 16, 11, 22));
+37					break;
+38				case DEATH_RAY:
+39					icon.frame(icon.texture.uvRect(16, 16, 32, 24));
+40					break;
+41				case LIGHT_RAY:
+42					icon.frame(icon.texture.uvRect(16, 23, 32, 31));
+43					break;
+44				case HEALTH_RAY:
+45					icon.frame(icon.texture.uvRect(16, 23, 32, 31));
+46					break;
+47			}
+48			return icon;
+49		}
+50	}
+51	

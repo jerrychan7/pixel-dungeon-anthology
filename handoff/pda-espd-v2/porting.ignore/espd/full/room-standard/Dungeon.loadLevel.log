@@ -1,0 +1,28 @@
+**loadLevel** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:1190
+**Signature:** `Level (HeroClass cl)`
+
+```java
+1190		public static Level loadLevel(HeroClass cl) throws IOException {
+1191	
+1192			Dungeon.level = null;
+1193			Actor.clear();
+1194	
+1195			InputStream input = Game.instance.openFileInput(Utils.format(
+1196					depthFile(cl), depth));
+1197			Bundle bundle = Bundle.read(input);
+1198			input.close();
+1199	
+1200			Level level = (Level) bundle.get("level");
+1201	
+1202			if (level == null) {
+1203				throw new IOException();
+1204			} else {
+1205				return level;
+1206			}
+1207		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** depthFile (app/src/main/java/com/github/epd/sprout/Dungeon.java:905), clear (app/src/main/java/com/github/epd/sprout/actors/Actor.java:90), read (app/src/main/java/com/watabou/utils/Bundle.java:352), format (app/src/main/java/com/github/epd/sprout/utils/Utils.java:15), get (app/src/main/java/com/watabou/utils/Bundle.java:106), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93), HeroClass (app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:58)
+**Called by ←** fall (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:375), restore (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:430, 432), returnToSave (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:419), returnTo (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:404), descend (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:358), journalPortal (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:521, 529), ascend (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:385, 389, 393)

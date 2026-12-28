@@ -1,0 +1,78 @@
+[!] no definition of "charge" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "charge" — 8 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.hero::Belongings::charge (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:217 (5):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:167
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:86
+
+method      uncommonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:211
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:24
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:64
+
+
+field com.github.epd.sprout.items.artifacts::Artifact::charge (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::SandalsOfNature::Naturalism::charge (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:191 (1):
+
+method      trample
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:51
+
+
+method com.github.epd.sprout.items.artifacts::TalismanOfForesight::Foresight::charge (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:227 (1):
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1911
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfRecharging::charge (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:46 (6):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:168
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:87
+
+method      uncommonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:212
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:25
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Food.java:65
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1220
+
+
+method com.github.epd.sprout.items.wands::Wand::charge (java) — app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:126 (3):
+
+method      collect
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:118
+
+method      charge
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:132
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:94
+
+
+field com.github.epd.sprout.items.weapon.melee.relic::RelicMeleeWeapon::charge (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:40 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.weapon.missiles::JupitersWraith::charge (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:45 (0):
+
+  (no callers)

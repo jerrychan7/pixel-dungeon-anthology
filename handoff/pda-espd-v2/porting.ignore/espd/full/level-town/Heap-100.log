@@ -1,0 +1,404 @@
+**app/src/main/java/com/github/epd/sprout/items/Heap.java** — 824 lines, 53 symbols · used by 77 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, +69 more
+
+100				case SKELETON:
+101					return ItemSpriteSheet.BONES;
+102				case REMAINS:
+103					return ItemSpriteSheet.REMAINS;
+104				case HARD_TOMB:
+105					return ItemSpriteSheet.GRAVE;
+106				//case MONSTERBOX:
+107				//	return ItemSpriteSheet.LOCKED_CHEST;
+108				default:
+109					return 0;
+110			}
+111		}
+112	
+113	
+114		public boolean chestCheck() {
+115			switch (type) {
+116				case HEAP:
+117				case FOR_SALE:
+118				case TOMB:
+119				case SKELETON:
+120				case REMAINS:
+121					return false;
+122				case CRYSTAL_CHEST:
+123				case LOCKED_CHEST:
+124				case MIMIC:
+125				case CHEST:
+126				case HARD_TOMB:
+127					return true;
+128				default:
+129					return false;
+130			}
+131		}
+132	
+133	
+134		public ItemSprite.Glowing glowing() {
+135			return (type == Type.HEAP || type == Type.FOR_SALE) && items.size() > 0 ? items
+136					.peek().glowing() : null;
+137		}
+138	
+139		public void open(Hero hero) {
+140			switch (type) {
+141				//case MONSTERBOX:
+142				//	if (MonsterBox.spawnAt(pos, items) != null) {
+143				//		GLog.n(TXT_MONSTERBOX);
+144				//		destroy();
+145				//	} else {
+146				//		type = Type.CHEST;
+147				//	}
+148				case MIMIC:
+149					if (Mimic.spawnAt(pos, items) != null) {
+150						GLog.n(TXT_MIMIC);
+151						destroy();
+152					} else {
+153						type = Type.CHEST;
+154					}
+155					break;
+156				case TOMB:
+157					Wraith.spawnAround(hero.pos);
+158					break;
+159				case SKELETON:
+160				case REMAINS:
+161					CellEmitter.center(pos).start(Speck.factory(Speck.RATTLE), 0.1f, 3);
+162					for (Item item : items) {
+163						if (item.cursed) {
+164							if (RedWraith.spawnAt(pos) == null) {
+165								hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+166								hero.damage(hero.HP / 2, this);
+167							}
+168							Sample.INSTANCE.play(Assets.SND_CURSED);
+169							break;
+170						}
+171					}
+172					break;
+173				default:
+174			}
+175	
+176			//if (type != Type.MIMIC && type != Type.MONSTERBOX) {
+177			if (type != Type.MIMIC) {
+178				type = Type.HEAP;
+179				sprite.link();
+180				sprite.drop();
+181			}
+182		}
+183	
+184		public int size() {
+185			return items.size();
+186		}
+187	
+188		public Item pickUp() {
+189	
+190			Item item = items.removeFirst();
+191			if (items.isEmpty()) {
+192				destroy();
+193			} else if (sprite != null) {
+194				sprite.view(image(), glowing());
+195			}
+196	
+197			return item;
+198		}
+199	
+200		public Item peek() {
+201			return items.peek();
+202		}
+203	
+204		public void drop(Item item) {
+205	
+206			if (item.stackable && type != Type.FOR_SALE) {
+207	
+208				for (Item i : items) {
+209					if (i.isSimilar(item)) {
+210						i.quantity += item.quantity;
+211						item = i;
+212						break;
+213					}
+214				}
+215				items.remove(item);
+216	
+217			}
+218	
+219			if ((item instanceof Dewdrop || item instanceof YellowDewdrop || item instanceof RedDewdrop
+220					|| item instanceof VioletDewdrop || item instanceof DriedRose.Petal) && type != Type.FOR_SALE) {
+221				items.add(item);
+222			} else {
+223				items.addFirst(item);
+224			}
+225	
+226			if (sprite != null) {
+227				sprite.view(image(), glowing());
+228			}
+229		}
+230	
+231		public void replace(Item a, Item b) {
+232			int index = items.indexOf(a);
+233			if (index != -1) {
+234				items.remove(index);
+235				items.add(index, b);
+236			}
+237		}
+238	
+239		public void burn() {
+240	
+241			if (type == Type.MIMIC) {
+242				Mimic m = Mimic.spawnAt(pos, items);
+243				if (m != null) {
+244					Buff.affect(m, Burning.class).reignite(m);
+245					m.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+246					destroy();
+247				}
+248			}
+249	
+250			if (type != Type.HEAP) {
+251				return;
+252			}
+253	
+254			boolean burnt = false;
+255			boolean evaporated = false;
+256	
+257			for (Item item : items.toArray(new Item[0])) {
+258				if (item instanceof Scroll) {
+259					items.remove(item);
+260					burnt = true;
+261				} else if (item instanceof Dewdrop) {
+262					items.remove(item);
+263					evaporated = true;
+264				} else if (item instanceof Egg) {
+265					((Egg) item).burns++;
+266					burnt = true;
+267				} else if (item instanceof EasterEgg) {
+268					((EasterEgg) item).burns++;
+269					burnt = true;
+270				} else if (item instanceof MysteryMeat) {
+271					replace(item, ChargrilledMeat.cook((MysteryMeat) item));
+272					burnt = true;
+273				} else if (item instanceof Meat) {
+274					replace(item, ChargrilledMeat.cook((Meat) item));
+275					burnt = true;
+276				} else if (item instanceof Nut) {
+277					replace(item, ToastedNut.cook((Nut) item));
+278					burnt = true;
+279				} else if (item instanceof Bomb) {
+280					items.remove(item);
+281					((Bomb) item).explode(pos);
+282					// stop processing the burning, it will be replaced by the
+283					// explosion.
+284					return;
+285				}
+286			}
+287	
+288			if (burnt || evaporated) {
+289	
+290				if (Dungeon.visible[pos]) {
+291					if (burnt) {
+292						burnFX(pos);
+293					} else {
+294						evaporateFX(pos);
+295					}
+296				}
+297	
+298				if (isEmpty()) {
+299					destroy();
+300				} else if (sprite != null) {
+301					sprite.view(image(), glowing());
+302				}
+303	
+304			}
+305		}
+306	
+307		public void removeSeekingBomb() {
+308			for (Item item : items.toArray(new Item[0])) {
+309				if (item instanceof SeekingBombItem) {
+310					items.remove(item);
+311				}
+312	
+313			}
+314		}
+315	
+316		// Note: should not be called to initiate an explosion, but rather by an
+317		// explosion that is happening.
+318		public void explode() {
+319	
+320			// breaks open most standard containers, mimics die.
+321			if (type == Type.MIMIC || type == Type.CHEST || type == Type.SKELETON) {
+322				type = Type.HEAP;
+323				sprite.link();
+324				sprite.drop();
+325				return;
+326			}
+327	
+328			if (type != Type.HEAP) {
+329	
+330				return;
+331	
+332			} else {
+333	
+334				for (Item item : items.toArray(new Item[0])) {
+335	
+336					if (item instanceof Potion && Random.Float() < 0.10f) {
+337						items.remove(item);
+338						((Potion) item).shatter(pos);
+339	
+340					} else if (item instanceof Bomb) {
+341						items.remove(item);
+342						((Bomb) item).explode(pos);
+343						// stop processing current explosion, it will be replaced by
+344						// the new one.
+345						return;
+346					} else if (item instanceof DizzyBomb) {
+347						items.remove(item);
+348						((DizzyBomb) item).explode(pos);
+349						// stop processing current explosion, it will be replaced by
+350						// the new one.
+351						return;
+352					} else if (item instanceof SmartBomb) {
+353						items.remove(item);
+354						((SmartBomb) item).explode(pos);
+355						// stop processing current explosion, it will be replaced by
+356						// the new one.
+357						return;
+358					} else if (item instanceof SeekingBombItem) {
+359						items.remove(item);
+360						((Bomb) item).explode(pos);
+361						// stop processing current explosion, it will be replaced by
+362						// the new one.
+363						return;
+364					} else if (item instanceof SeekingClusterBombItem) {
+365						items.remove(item);
+366						((ClusterBomb) item).explode(pos);
+367						// stop processing current explosion, it will be replaced by
+368						// the new one.
+369						return;
+370					} else if (item instanceof ClusterBomb) {
+371						items.remove(item);
+372						((ClusterBomb) item).explode(pos);
+373						// stop processing current explosion, it will be replaced by
+374						// the new one.
+375						return;
+376	
+377						// unique and upgraded items can endure the blast
+378					} else if (!(item.level > 0 || item.unique) && Random.Float() < 0.10f)
+379						items.remove(item);
+380	
+381				}
+382	
+383				if (items.isEmpty())
+384					destroy();
+385			}
+386		}
+387	
+388		// Note: should not be called to initiate an explosion, but rather by an
+389		// explosion that is happening.
+390		public void holyexplode() {
+391	
+392			for (Item item : items.toArray(new Item[0])) {
+393	
+394				if (item.cursed) {
+395					item.cursed = false;
+396					if (item.isUpgradable() && item.level < 0) {
+397						item.upgrade(-item.level);
+398					} //upgrade to even
+399				}
+400	
+401				if (item instanceof HolyHandGrenade) {
+402					items.remove(item);
+403					((HolyHandGrenade) item).explode(pos);
+404					// stop processing current explosion, it will be replaced by
+405					// the new one.
+406					return;
+407					// unique and upgraded items can endure the blast
+408				}
+409	
+410			}
+411	
+412	
+413			if (items.isEmpty())
+414				destroy();
+415		}
+416	
+417		// Note: should not be called to initiate an explosion, but rather by an
+418		// explosion that is happening.
+419		public void dumpexplode() {
+420	
+421	
+422			if (type != Type.HEAP) {
+423	
+424				return;
+425	
+426			} else {
+427	
+428				for (Item item : items.toArray(new Item[0])) {
+429	
+430	
+431					if (item instanceof DumplingBomb) {
+432						items.remove(item);
+433						((DumplingBomb) item).explode(pos);
+434						// stop processing current explosion, it will be replaced by
+435						// the new one.
+436						return;
+437						// unique and upgraded items can endure the blast
+438					}
+439				}
+440	
+441				if (items.isEmpty())
+442					destroy();
+443			}
+444		}
+445	
+446		public int dewdrops() {
+447	
+448			if (type != Type.HEAP) {
+449				return 0;
+450			}
+451	
+452			int drops = 0;
+453	
+454			for (Item item : items.toArray(new Item[0])) {
+455				if (item instanceof Dewdrop) {
+456					drops++;
+457				} else if (item instanceof VioletDewdrop) {
+458					drops++;
+459				} else if (item instanceof RedDewdrop) {
+460					drops++;
+461				} else if (item instanceof YellowDewdrop) {
+462					drops++;
+463				}
+464			}
+465	
+466			return drops;
+467		}
+468	
+469	
+470		public void lit() {
+471			if (type != Type.HEAP) {
+472				return;
+473			}
+474			for (Item item : items.toArray(new Item[0])) {
+475				if (item instanceof Egg) {
+476					((Egg) item).lits++;
+477				} else if (item instanceof EasterEgg) {
+478					((EasterEgg) item).lits++;
+479				} else if (item instanceof InactiveMrDestructo) {
+480					if (item.quantity > 1){
+481						item.quantity(item.quantity() - 1);
+482						Dungeon.level.drop(new ActiveMrDestructo(), pos).sprite.drop();
+483					} else {
+484						items.remove(item);
+485						Dungeon.level.drop(new ActiveMrDestructo(), pos).sprite.drop();
+486					}
+487				} else if (item instanceof InactiveMrDestructo2) {
+488					if (item.quantity > 1){
+489						item.quantity(item.quantity() - 1);
+490						Dungeon.level.drop(new ActiveMrDestructo2(), pos).sprite.drop();
+491					} else {
+492						items.remove(item);
+493						Dungeon.level.drop(new ActiveMrDestructo2(), pos).sprite.drop();
+494					}
+495				}
+496			}
+497		}
+498	
+499	
+
+(lines 100–499 of 824 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

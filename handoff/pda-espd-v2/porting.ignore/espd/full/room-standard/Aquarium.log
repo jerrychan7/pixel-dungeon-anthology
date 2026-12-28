@@ -1,0 +1,53 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java** — 51 lines, 6 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.actors.mobs.Piranha;
+4	import com.github.epd.sprout.levels.Level;
+5	import com.github.epd.sprout.levels.Terrain;
+6	import com.github.epd.sprout.levels.painters.Painter;
+7	
+8	public class AquariumRoom extends StandardRoom {
+9	
+10		@Override
+11		public int minWidth() {
+12			return Math.max(super.minWidth(), 7);
+13		}
+14	
+15		@Override
+16		public int minHeight() {
+17			return Math.max(super.minHeight(), 7);
+18		}
+19	
+20		@Override
+21		public float[] sizeCatProbs() {
+22			return new float[]{3, 1, 0};
+23		}
+24	
+25		@Override
+26		public void paint(Level level) {
+27			Painter.fill( level, this, Terrain.WALL );
+28			Painter.fill( level, this, 1, Terrain.EMPTY );
+29			Painter.fill( level, this, 2, Terrain.EMPTY_SP );
+30			Painter.fill( level, this, 3, Terrain.WATER );
+31	
+32			int minDim = Math.min(width(), height());
+33			int numFish = (minDim - 4)/3; //1-3 fish, depending on room size
+34	
+35			for (int i=0; i < numFish; i++) {
+36				Piranha piranha = new Piranha();
+37				do {
+38					piranha.pos = level.pointToCell(random(3));
+39				} while (level.map[piranha.pos] != Terrain.WATER|| level.findMob( piranha.pos ) != null);
+40				level.mobs.add( piranha );
+41			}
+42	
+43			for (Door door : connected.values()) {
+44				door.set( Door.Type.REGULAR );
+45			}
+46	
+47			super.paint(level);
+48		}
+49	
+50	}
+51	

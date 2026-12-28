@@ -1,0 +1,87 @@
+**app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java** — 85 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import com.github.epd.sprout.Chrome;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.ui.Archs;
+8	import com.github.epd.sprout.ui.ExitButton;
+9	import com.github.epd.sprout.ui.RenderedTextMultiline;
+10	import com.github.epd.sprout.ui.ScrollPane;
+11	import com.github.epd.sprout.ui.Window;
+12	import com.watabou.noosa.Camera;
+13	import com.watabou.noosa.NinePatch;
+14	import com.watabou.noosa.RenderedText;
+15	import com.watabou.noosa.ui.Component;
+16	
+17	public class ChangesScene extends PixelScene {
+18	
+19		private static final String TXT_Update = Messages.get(ChangesScene.class, "update1");
+20	
+21		@Override
+22		public void create() {
+23			super.create();
+24	
+25			int w = Camera.main.width;
+26			int h = Camera.main.height;
+27	
+28			RenderedText title = PixelScene.renderText(Messages.get(this, "title"), 9);
+29			title.hardlight(Window.TITLE_COLOR);
+30			title.x = (w - title.width()) / 2;
+31			title.y = 4;
+32			align(title);
+33			add(title);
+34	
+35			ExitButton btnExit = new ExitButton();
+36			btnExit.setPos(Camera.main.width - btnExit.width(), 0);
+37			add(btnExit);
+38	
+39			RenderedTextMultiline text = renderMultiline(TXT_Update, 6);
+40	
+41			NinePatch panel = Chrome.get(Chrome.Type.TOAST);
+42	
+43			int pw = 135 + panel.marginLeft() + panel.marginRight() - 2;
+44			int ph = h - 16;
+45	
+46			panel.size(pw, ph);
+47			panel.x = (w - pw) / 2f;
+48			panel.y = title.y + title.height();
+49			align(panel);
+50			add(panel);
+51	
+52			ScrollPane list = new ScrollPane(new Component());
+53			add(list);
+54	
+55			Component content = list.content();
+56			content.clear();
+57	
+58			text.maxWidth((int) panel.innerWidth());
+59	
+60			content.add(text);
+61	
+62			content.setSize(panel.innerWidth(), (int) Math.ceil(text.height()));
+63	
+64			list.setRect(
+65					panel.x + panel.marginLeft(),
+66					panel.y + panel.marginTop() - 1,
+67					panel.innerWidth(),
+68					panel.innerHeight() + 2);
+69			list.scrollTo(0, 0);
+70	
+71			Archs archs = new Archs();
+72			archs.setSize(Camera.main.width, Camera.main.height);
+73			addToBack(archs);
+74	
+75			fadeIn();
+76		}
+77	
+78		@Override
+79		protected void onBackPressed() {
+80			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+81		}
+82	}
+83	
+84	
+85	

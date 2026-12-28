@@ -1,0 +1,19 @@
+
+Callers of "shadow" (5):
+
+method com.github.epd.sprout.effects::MagicMissile::shadow (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:162
+method      zap
+  app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java:43
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java:43
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java:47
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java:53
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java:43
+

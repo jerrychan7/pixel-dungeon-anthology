@@ -1,0 +1,22 @@
+
+Callers of "onAttackComplete" (6):
+
+method com.github.epd.sprout.actors::Char::onAttackComplete (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:539
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:434
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:108
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:108
+
+method      onAttackComplete
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:447
+
+method      onAttackComplete
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1801
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:108
+

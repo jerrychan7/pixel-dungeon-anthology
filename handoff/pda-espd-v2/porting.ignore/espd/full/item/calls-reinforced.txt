@@ -1,0 +1,2 @@
+Callers of "reinforced" (0):
+field com.github.epd.sprout.items::Item::reinforced (java) — items/Item.java:66

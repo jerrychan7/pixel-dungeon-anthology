@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/scene-ends/round-01/scene-ends.md sha256=5737467bdd013ece267b1cf6106f6b6bf84e8b8988f74009190fe47e58fc785a
+porting.ignore/espd/full/scene-ends/targets.txt sha256=18ecd64f161054c534c1184fb1238c4426a20cd87422d5b279eb26c0312a44d2
+
+检查了 1 份文档、0 份源码，共 147 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java show=31 coverage=31 一致=true 已指到=31 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java show=43 coverage=43 一致=true 已指到=43 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

@@ -1,0 +1,46 @@
+
+Callers of "add" (14):
+
+method com.github.epd.sprout.actors::Actor::add (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:242
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:198
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:197
+
+method      add
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:611
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:184
+
+method      init
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:123, 127
+
+method      switchLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:754, 759, 764, 775
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:204
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:316
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:373
+
+method      add
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:591
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:207
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:202
+
+method      addDelayed
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:247
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:243
+

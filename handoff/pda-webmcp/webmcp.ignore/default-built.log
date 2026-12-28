@@ -1,0 +1,4 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+Version 158.0.8127.108 flag false API [ 'undefined', 'undefined', 'undefined' ]
+after HUD 1
+default mode: wait button + game menu OK

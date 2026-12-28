@@ -1,0 +1,52 @@
+**app/src/main/java/com/github/epd/sprout/levels/builders/BranchesBuilder.java** — 50 lines, 3 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/MineLevel.java
+
+1	package com.github.epd.sprout.levels.builders;
+2	
+3	import com.github.epd.sprout.levels.rooms.Room;
+4	import com.watabou.utils.Random;
+5	
+6	import java.util.ArrayList;
+7	
+8	//A builder that creates only branches, very simple and very random
+9	public class BranchesBuilder extends RegularBuilder {
+10	
+11		@Override
+12		public ArrayList<Room> build(ArrayList<Room> rooms) {
+13	
+14			setupRooms( rooms );
+15	
+16			if (entrance == null){
+17				return null;
+18			}
+19	
+20			ArrayList<Room> branchable = new ArrayList<>();
+21	
+22			entrance.setSize();
+23			entrance.setPos(0, 0);
+24			branchable.add(entrance);
+25	
+26			if (shop != null){
+27				placeRoom(branchable, entrance, shop, Random.Float(360f));
+28			}
+29	
+30			ArrayList<Room> roomsToBranch = new ArrayList<>();
+31			roomsToBranch.addAll(multiConnections);
+32			if (exit != null) roomsToBranch.add(exit);
+33			roomsToBranch.addAll(singleConnections);
+34			createBranches(rooms, branchable, roomsToBranch, branchTunnelChances);
+35	
+36			findNeighbours(rooms);
+37	
+38			for (Room r : rooms){
+39				for (Room n : r.neigbours){
+40					if (!n.connected.containsKey(r)
+41							&& Random.Float() < extraConnectionChance){
+42						r.connect(n);
+43					}
+44				}
+45			}
+46	
+47			return rooms;
+48		}
+49	}
+50	

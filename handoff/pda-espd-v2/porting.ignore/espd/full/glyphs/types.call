@@ -1,0 +1,952 @@
+
+Search Results for "Glyph":
+
+class       Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:328
+
+constant    GLYPH
+  app/src/main/java/com/github/epd/sprout/ResultDescriptions.java:10
+  String GLYPH
+
+field       glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:52
+  Glyph glyph
+
+constant    GLYPH
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:63
+  String GLYPH
+
+constant    glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:330
+  Class<?>[] glyphs
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:2
+
+namespace   com.github.epd.sprout.items.armor.glyphs
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:2
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:10
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:11
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:10
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:10
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:10
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:8
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:9
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:8
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:11
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+import      com.github.epd.sprout.items.armor.Armor.Glyph
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:9
+  import com.github.epd.sprout.items.armor.Armor.Glyph;
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:54
+  Glowing ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:48
+  Glowing ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:61
+  Glowing ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:48
+  Glowing ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:58
+  Glowing ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:64
+  Glowing ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:52
+  Glowing ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:45
+  Glowing ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:59
+  Glowing ()
+
+method      icon
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:97
+  int ()
+
+method      toString
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:102
+  String ()
+
+method      desc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:107
+  String ()
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:112
+  boolean ()
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:49
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:43
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:57
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:56
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:43
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:53
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:59
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:47
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:40
+  String (String weaponName)
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:54
+  String (String weaponName)
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:70
+  void (Bundle bundle)
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:77
+  void (Bundle bundle)
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:83
+  boolean (Char target)
+
+method      prolong
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:93
+  void (int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:23
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:23
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:20
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:25
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:24
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:22
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:27
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:22
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:24
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:26
+  int (Armor armor, Char attacker, Char defender, int damage)
+
+class       Affection
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:17
+
+class       AntiEntropy
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:17
+
+class       Bounce
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:16
+
+class       Displacement
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:19
+
+class       Entanglement
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:18
+
+class       Metabolism
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:16
+
+class       Multiplicity
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:21
+
+class       Potential
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:16
+
+class       Stench
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:18
+
+class       Viscosity
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:20
+
+class       DeferedDamage
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:64
+
+import      com.github.epd.sprout.items.armor.glyphs.Viscosity
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:57
+  import com.github.epd.sprout.items.armor.glyphs.Viscosity;
+
+import      com.github.epd.sprout.items.armor.glyphs.Affection
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:10
+  import com.github.epd.sprout.items.armor.glyphs.Affection;
+
+import      com.github.epd.sprout.items.armor.glyphs.AntiEntropy
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:11
+  import com.github.epd.sprout.items.armor.glyphs.AntiEntropy;
+
+import      com.github.epd.sprout.items.armor.glyphs.Bounce
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:12
+  import com.github.epd.sprout.items.armor.glyphs.Bounce;
+
+import      com.github.epd.sprout.items.armor.glyphs.Displacement
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:13
+  import com.github.epd.sprout.items.armor.glyphs.Displacement;
+
+import      com.github.epd.sprout.items.armor.glyphs.Entanglement
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:14
+  import com.github.epd.sprout.items.armor.glyphs.Entanglement;
+
+import      com.github.epd.sprout.items.armor.glyphs.Metabolism
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:15
+  import com.github.epd.sprout.items.armor.glyphs.Metabolism;
+
+import      com.github.epd.sprout.items.armor.glyphs.Multiplicity
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:16
+  import com.github.epd.sprout.items.armor.glyphs.Multiplicity;
+
+import      com.github.epd.sprout.items.armor.glyphs.Potential
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:17
+  import com.github.epd.sprout.items.armor.glyphs.Potential;
+
+import      com.github.epd.sprout.items.armor.glyphs.Stench
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:18
+  import com.github.epd.sprout.items.armor.glyphs.Stench;
+
+import      com.github.epd.sprout.items.armor.glyphs.Viscosity
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:19
+  import com.github.epd.sprout.items.armor.glyphs.Viscosity;
+
+method      random
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:381
+  Glyph ()
+
+method      randomAdv
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:391
+  Glyph ()
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:344
+  String ()
+
+method      desc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:352
+  String ()
+
+method      glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:364
+  ItemSprite.Glowing ()
+
+method      name
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:348
+  String (String armorName)
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:356
+  void (Bundle bundle)
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:360
+  void (Bundle bundle)
+
+method      checkOwner
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:368
+  boolean (Char owner)
+
+method      inscribe
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:294
+  Armor (Glyph glyph)
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+  int (Armor armor, Char attacker, Char defender,
+		                         int damage)
+
+field       PINK
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:21
+  ItemSprite.Glowing PINK
+
+field       BLUE
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:21
+  ItemSprite.Glowing BLUE
+
+field       BLUE
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:23
+  ItemSprite.Glowing BLUE
+
+field       GREEN
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:22
+  ItemSprite.Glowing GREEN
+
+field       RED
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:20
+  ItemSprite.Glowing RED
+
+field       PINK
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:25
+  ItemSprite.Glowing PINK
+
+field       BLUE
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:20
+  ItemSprite.Glowing BLUE
+
+field       GREEN
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:22
+  ItemSprite.Glowing GREEN
+
+field       PURPLE
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:24
+  ItemSprite.Glowing PURPLE
+
+field       damage
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:66
+  int damage
+
+constant    DAMAGE
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:68
+  String DAMAGE
+
+constant    TXT_AFFECTION
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:19
+  String TXT_AFFECTION
+
+constant    TXT_BOUNCE
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:18
+  String TXT_BOUNCE
+
+constant    TXT_DISPLACEMENT
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:21
+  String TXT_DISPLACEMENT
+
+constant    TXT_ENTANGLEMENT
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:20
+  String TXT_ENTANGLEMENT
+
+constant    TXT_METABOLISM
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:18
+  String TXT_METABOLISM
+
+constant    TXT_MULTIPLICITY
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:23
+  String TXT_MULTIPLICITY
+
+constant    TXT_POTENTIAL
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:18
+  String TXT_POTENTIAL
+
+constant    TXT_STENCH
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:20
+  String TXT_STENCH
+
+constant    TXT_VISCOSITY
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:22
+  String TXT_VISCOSITY
+
+constant    TXT_ANTI_ENTROPY
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:19
+  String TXT_ANTI_ENTROPY
+
+import      java.util.ArrayList
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:19
+  import java.util.ArrayList;
+
+import      com.watabou.utils.GameMath
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:14
+  import com.watabou.utils.GameMath;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:15
+  import com.watabou.utils.Random;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:15
+  import com.watabou.utils.Random;
+
+import      com.watabou.utils.PathFinder
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:13
+  import com.watabou.utils.PathFinder;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:14
+  import com.watabou.utils.Random;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:17
+  import com.watabou.utils.Random;
+
+import      com.watabou.noosa.Camera
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:15
+  import com.watabou.noosa.Camera;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:16
+  import com.watabou.utils.Random;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:14
+  import com.watabou.utils.Random;
+
+import      com.watabou.utils.PathFinder
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:16
+  import com.watabou.utils.PathFinder;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:17
+  import com.watabou.utils.Random;
+
+import      com.watabou.noosa.Camera
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:13
+  import com.watabou.noosa.Camera;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:14
+  import com.watabou.utils.Random;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:16
+  import com.watabou.utils.Random;
+
+import      com.watabou.utils.Bundle
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:17
+  import com.watabou.utils.Bundle;
+
+import      com.watabou.utils.Random
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:18
+  import com.watabou.utils.Random;
+
+import      com.github.epd.sprout.Dungeon
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:4
+  import com.github.epd.sprout.Dungeon;
+
+import      com.github.epd.sprout.Dungeon
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:4
+  import com.github.epd.sprout.Dungeon;
+
+import      com.github.epd.sprout.Dungeon
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:4
+  import com.github.epd.sprout.Dungeon;
+
+import      com.github.epd.sprout.Dungeon
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:4
+  import com.github.epd.sprout.Dungeon;
+
+import      com.github.epd.sprout.Dungeon
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:4
+  import com.github.epd.sprout.Dungeon;
+
+import      com.github.epd.sprout.Dungeon
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:4
+  import com.github.epd.sprout.Dungeon;
+
+import      com.github.epd.sprout.Dungeon
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:4
+  import com.github.epd.sprout.Dungeon;
+
+import      com.github.epd.sprout.ResultDescriptions
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:5
+  import com.github.epd.sprout.ResultDescriptions;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:5
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.effects.Speck
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:8
+  import com.github.epd.sprout.effects.Speck;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:11
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:12
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:5
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.effects.CellEmitter
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:8
+  import com.github.epd.sprout.effects.CellEmitter;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:12
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:13
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.actors.Actor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:5
+  import com.github.epd.sprout.actors.Actor;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:6
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.effects.Pushing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:8
+  import com.github.epd.sprout.effects.Pushing;
+
+import      com.github.epd.sprout.levels.Level
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:11
+  import com.github.epd.sprout.levels.Level;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:12
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.actors.Actor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:5
+  import com.github.epd.sprout.actors.Actor;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:6
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.levels.Level
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:12
+  import com.github.epd.sprout.levels.Level;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:13
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.scenes.GameScene
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:14
+  import com.github.epd.sprout.scenes.GameScene;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:15
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:4
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.effects.CellEmitter
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:7
+  import com.github.epd.sprout.effects.CellEmitter;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:11
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.plants.Earthroot
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:12
+  import com.github.epd.sprout.plants.Earthroot;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:13
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:4
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.effects.Speck
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:6
+  import com.github.epd.sprout.effects.Speck;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:9
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.sprites.CharSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:10
+  import com.github.epd.sprout.sprites.CharSprite;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:11
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.ui.BuffIndicator
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:13
+  import com.github.epd.sprout.ui.BuffIndicator;
+
+import      com.github.epd.sprout.actors.Actor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:4
+  import com.github.epd.sprout.actors.Actor;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:5
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.levels.Level
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:11
+  import com.github.epd.sprout.levels.Level;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:12
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.scenes.GameScene
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:13
+  import com.github.epd.sprout.scenes.GameScene;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:14
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:5
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:10
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:11
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:5
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:12
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.scenes.GameScene
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:13
+  import com.github.epd.sprout.scenes.GameScene;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:14
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.actors.Char
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:6
+  import com.github.epd.sprout.actors.Char;
+
+import      com.github.epd.sprout.messages.Messages
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:10
+  import com.github.epd.sprout.messages.Messages;
+
+import      com.github.epd.sprout.sprites.CharSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:11
+  import com.github.epd.sprout.sprites.CharSprite;
+
+import      com.github.epd.sprout.sprites.ItemSprite
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:12
+  import com.github.epd.sprout.sprites.ItemSprite;
+
+import      com.github.epd.sprout.ui.BuffIndicator
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:14
+  import com.github.epd.sprout.ui.BuffIndicator;
+
+import      com.github.epd.sprout.utils.GLog
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:15
+  import com.github.epd.sprout.utils.GLog;
+
+import      com.github.epd.sprout.utils.Utils
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:16
+  import com.github.epd.sprout.utils.Utils;
+
+import      com.github.epd.sprout.actors.buffs.Buff
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:6
+  import com.github.epd.sprout.actors.buffs.Buff;
+
+import      com.github.epd.sprout.actors.buffs.Charm
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:7
+  import com.github.epd.sprout.actors.buffs.Charm;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:9
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:13
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.actors.buffs.Buff
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:6
+  import com.github.epd.sprout.actors.buffs.Buff;
+
+import      com.github.epd.sprout.actors.buffs.Frost
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:7
+  import com.github.epd.sprout.actors.buffs.Frost;
+
+import      com.github.epd.sprout.effects.particles.SnowParticle
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:9
+  import com.github.epd.sprout.effects.particles.SnowParticle;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:10
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:14
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.actors.mobs.Mob
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:7
+  import com.github.epd.sprout.actors.mobs.Mob;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:9
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.actors.buffs.Buff
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:7
+  import com.github.epd.sprout.actors.buffs.Buff;
+
+import      com.github.epd.sprout.actors.buffs.Invisibility
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:8
+  import com.github.epd.sprout.actors.buffs.Invisibility;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:9
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.items.wands.WandOfBlink
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:11
+  import com.github.epd.sprout.items.wands.WandOfBlink;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:16
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.actors.buffs.Buff
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:5
+  import com.github.epd.sprout.actors.buffs.Buff;
+
+import      com.github.epd.sprout.actors.buffs.Roots
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:6
+  import com.github.epd.sprout.actors.buffs.Roots;
+
+import      com.github.epd.sprout.effects.particles.EarthParticle
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:8
+  import com.github.epd.sprout.effects.particles.EarthParticle;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:9
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:14
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.actors.buffs.Hunger
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:5
+  import com.github.epd.sprout.actors.buffs.Hunger;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:7
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:12
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.actors.hero.Hero
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:6
+  import com.github.epd.sprout.actors.hero.Hero;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:8
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.items.wands.WandOfBlink
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:10
+  import com.github.epd.sprout.items.wands.WandOfBlink;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:15
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:7
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:9
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:12
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.actors.blobs.Blob
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:6
+  import com.github.epd.sprout.actors.blobs.Blob;
+
+import      com.github.epd.sprout.actors.blobs.ToxicGas
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:7
+  import com.github.epd.sprout.actors.blobs.ToxicGas;
+
+import      com.github.epd.sprout.actors.buffs.Buff
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:8
+  import com.github.epd.sprout.actors.buffs.Buff;
+
+import      com.github.epd.sprout.actors.buffs.GasesImmunity
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:9
+  import com.github.epd.sprout.actors.buffs.GasesImmunity;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:10
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:15
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.actors.buffs.Buff
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:7
+  import com.github.epd.sprout.actors.buffs.Buff;
+
+import      com.github.epd.sprout.items.armor.Armor
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:8
+  import com.github.epd.sprout.items.armor.Armor;
+
+import      com.github.epd.sprout.sprites.ItemSprite.Glowing
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:13
+  import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+
+import      com.github.epd.sprout.actors.mobs.npcs.MirrorImage
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:7
+  import com.github.epd.sprout.actors.mobs.npcs.MirrorImage;
+
+file        Affection.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:1
+
+file        AntiEntropy.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:1
+
+file        Bounce.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:1
+
+file        Displacement.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:1
+
+file        Entanglement.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:1
+
+file        Metabolism.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:1
+
+file        Multiplicity.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:1
+
+file        Potential.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:1
+
+file        Stench.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:1
+
+file        Viscosity.java
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:1
+
+constant    chances
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:335
+  float[] chances
+
+constant    chancesAdv
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:338
+  float[] chancesAdv
+

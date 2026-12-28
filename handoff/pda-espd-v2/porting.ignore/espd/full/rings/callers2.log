@@ -1,0 +1,122 @@
+
+Callers of "RingOfAccuracy" (2):
+
+class com.github.epd.sprout.items.rings::RingOfAccuracy (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfAccuracy.java:6
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:33
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:66
+
+
+Callers of "RingOfElements" (2):
+
+class com.github.epd.sprout.items.rings::RingOfElements (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java:16
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:67
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:75
+
+
+Callers of "RingOfEvasion" (2):
+
+class com.github.epd.sprout.items.rings::RingOfEvasion (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfEvasion.java:9
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:68
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:76
+
+
+Callers of "RingOfForce" (2):
+
+class com.github.epd.sprout.items.rings::RingOfForce (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfForce.java:6
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:69
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:77
+
+
+Callers of "RingOfFuror" (3):
+
+class com.github.epd.sprout.items.rings::RingOfFuror (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfFuror.java:5
+namespace   com.github.epd.sprout.items.weapon [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:70
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:78
+
+
+Callers of "RingOfHaste" (6):
+
+class com.github.epd.sprout.items.rings::RingOfHaste (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:14
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:37
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:6
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:16
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:71
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:79
+
+method      WndPetHaste [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:29
+
+
+Callers of "RingOfMagic" (1):
+
+class com.github.epd.sprout.items.rings::RingOfMagic (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfMagic.java:6
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:72
+
+
+Callers of "RingOfMight" (2):
+
+class com.github.epd.sprout.items.rings::RingOfMight (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfMight.java:5
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:73
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:80
+
+
+Callers of "RingOfSharpshooting" (3):
+
+class com.github.epd.sprout.items.rings::RingOfSharpshooting (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfSharpshooting.java:5
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:12
+
+namespace   com.github.epd.sprout.items.weapon [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:74
+
+
+Callers of "RingOfTenacity" (2):
+
+class com.github.epd.sprout.items.rings::RingOfTenacity (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfTenacity.java:5
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:75
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:81
+
+
+Callers of "RingOfWealth" (1):
+
+class com.github.epd.sprout.items.rings::RingOfWealth (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfWealth.java:5
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:76
+

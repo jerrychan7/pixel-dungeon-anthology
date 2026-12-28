@@ -1,0 +1,22 @@
+diff --git a/porting.ignore/espd/full/terrain-view/round-02/terrain-view.md b/porting.ignore/espd/full/terrain-view/round-03/terrain-view.md
+index 8873edf2..7c42c3a5 100644
+--- a/porting.ignore/espd/full/terrain-view/round-02/terrain-view.md
++++ b/porting.ignore/espd/full/terrain-view/round-03/terrain-view.md
+@@ -12,7 +12,7 @@
+ 
+ 不能只监听 `Level.set`。[矮人锤解封](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java#execute:60-77)直接把出口格写成空地再写成出口，每次写完都单格通知并观察；[三叉戟淹水](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java#flood:51-88)先直接写水和水标志，再按四邻拼出各格编号、逐格通知，最后观察。
+ 
+-[父类更新顶点](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#updateVertices:103-128)时，已分到缓冲位置的格子即使现在不满足筛选，仍按新编号取帧，不释放旧位置。[绘制时](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#draw:178-195,draw:197-247)才更新缓冲；相机按格换算出的范围没变时可沿用上次裁剪，否则从首尾跳过未分配位置，按两端的缓冲位置之差加一画连续一段，长度非正时跳过。
++[父类更新顶点](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#updateVertices:103-128)时，已分到缓冲位置的格子即使现在不满足筛选，仍按新编号取帧，不释放旧位置。[绘制时](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#draw:178-195,draw:197-247)才更新缓冲；相机按格换算出的范围没变时可沿用上次裁剪。[重新计算裁剪长度](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#draw:217-238)时从首尾跳过未分配位置，若起始格号 `topLeft >= bufferPositions.length` 或结束格号 `bottomRight <= 0`，长度置零；其余才取两端缓冲位置之差加一。长度非正时不画。
+ 
+ 另有一个比[注释所担心的裁剪错误](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#updateVertices:107-114)更早的失败。可构造首帧仅分配 N 格，有一格 `discoverable` 为真但为 `WATER`；首帧后改为 `EMPTY` 并通知该格。[首绘把浮点缓冲的 limit 设为 16N，下次又先更新顶点再设上限](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#draw:178-181)。[为该格追加位置 N、定位到 16N 再写 16 项](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#updateVertices:114-127,updateVertices:153-153)时剩余可写长度为零，即使[分配容量足够](/pd.ignore/espd/app/src/main/java/com/watabou/glwrap/Quad.java#L52-L57)，标准浮点缓冲也会抛 `BufferOverflowException`。这是按源码推导的测试输入，不断言正常游玩必遇到。
+ 
+@@ -75,7 +75,7 @@
+ ## 网页版放在哪里、怎么拆
+ 
+ - `src/render/DungeonTilemap.ts` 对应地形图。构造接本层纹理、地图数组和宽度，绑定场景相机；提供 `screenToTile(x,y): number`、`tileToWorld(pos)` 和 `tileCenterToWorld(pos)`（返回独立可变点）、`tile(index)`（新图）、`discover(pos,oldValue)`、整图和单格更新。保留最近地图供信息窗取图，换层重建而不是把旧地图标成全刷。界面和画面可用格宽，规则侧只传格号和旧编号，不能导入画面类；角色射线等由画面把格号换成世界坐标。粒子沿用外部提供的随机数与帧时间，不让换算或重画多抽一次；搜索命中仍由逻辑决定。
+-- 地图、当前视野、探索和测绘数组由公开的 `GameQueries` 提供只读访问，选择与取消经 `GameInput` 交给逻辑。等待命中的投掷与魔弹由逻辑保留续做函数，发给画面的只是等待编号和普通参数，完成时按编号恢复；立即回调的光束与淡出不等动画。画面随机与逻辑随机分开。现有 [TileGrid](/src/render/Renderer.ts#TileGrid) 按地图顺序给每格存坐标，不能直接表达上述稀疏位置。画面自行维护分配顺序、上限检查和裁剪范围，越界显式报错，正常时按选中的连续段逐格提交 [drawQuad](/src/render/Renderer.ts#Renderer)。
++- 地图、当前视野、探索和测绘数组由公开的 `GameQueries` 提供只读访问，选择与取消经 `GameInput` 交给逻辑。等待命中的投掷与魔弹由逻辑保留续做函数，发给画面的只是等待编号和普通参数，完成时按编号恢复；立即回调的光束与淡出不等动画。画面随机与逻辑随机分开。现有 [TileGrid](/src/render/Renderer.ts#TileGrid) 按地图顺序给每格存坐标，不能直接表达上述稀疏位置。画面自行维护分配顺序与缓冲上限，写入超限显式报错；裁剪时先按上述条件置零或计算长度，仅对正长度的连续段逐格提交 [drawQuad](/src/render/Renderer.ts#Renderer)。验证时让首帧镜头覆盖全图，只有第 0 格为 `CHASM`，其余全是 `WATER`；[仅第 0 格分配位置](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/DungeonTilemap.java#needsRender)，[结束格号等于 0 也要置零](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Tilemap.java#draw:224-238)，地形图不提交任何格子。
+ - `src/render/FogOfWar.ts` 保留外层图和私有 `FogTexture`，输入本层尺寸，提供全刷、局部刷新和逐帧绘制。画面保留完整像素缓冲，整图或局部改写后将 [pixels 的 version](/src/render/Renderer.ts#TextureSource) 加一；现有接口重读整张，由绘制实现负责上传、资源重建与释放。按行上传只是上游的优化，若要保留还需扩展绘制接口，具体图形操作只在 `src/render/webgl2/` 实现。逻辑按原次序发地图变更、旧图淡出、雾区域或全图、观察结束通知，无场景时不积压重放。场景按帧处理矩形交换和动画；逻辑自己存读探索、测绘数组，不存纹理或动画。平台提供设置读写、图像解码和帧时间，界面调亮度后通知画面，不让画面反向依赖设置窗口。
+ - `src/ui/Chrome.ts` 保留枚举与 `get(type)` 工厂，切片矩形与四边距放 `src/content/` 的只读表。用网页元素和样式表达九宫格，返回带独立尺寸、透明度、边距、水平翻转和颜色乘加参数的实例，支持逐帧改色与重置；可共享图集，不能共享已布局的背景。窗口负责点击与布局，画面不引用界面工厂。三份文件都不自行读写游戏存档。
+ 

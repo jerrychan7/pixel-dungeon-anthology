@@ -1,0 +1,92 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java** — 90 lines, 12 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.items.armor;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.actors.hero.HeroClass;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.weapon.missiles.Shuriken;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	import com.github.epd.sprout.sprites.MissileSprite;
+14	import com.github.epd.sprout.utils.GLog;
+15	import com.watabou.utils.Callback;
+16	
+17	import java.util.HashMap;
+18	
+19	public class HuntressArmor extends ClassArmor {
+20	
+21		private static final String TXT_NO_ENEMIES = Messages.get(HuntressArmor.class, "no_enemies");
+22		private static final String TXT_NOT_HUNTRESS = Messages.get(HuntressArmor.class, "not_huntress");
+23	
+24		private static final String AC_SPECIAL = Messages.get(HuntressArmor.class, "ac_special");
+25	
+26		{
+27			name = Messages.get(this, "name");
+28			image = ItemSpriteSheet.ARMOR_HUNTRESS;
+29		}
+30	
+31		private HashMap<Callback, Mob> targets = new HashMap<Callback, Mob>();
+32	
+33		@Override
+34		public String special() {
+35			return AC_SPECIAL;
+36		}
+37	
+38		@Override
+39		public void doSpecial() {
+40	
+41			Item proto = new Shuriken();
+42	
+43			for (Mob mob : Dungeon.level.mobs) {
+44				if (Level.fieldOfView[mob.pos] && mob.hostile) {
+45	
+46					Callback callback = new Callback() {
+47						@Override
+48						public void call() {
+49							curUser.attack(targets.get(this));
+50							targets.remove(this);
+51							if (targets.isEmpty()) {
+52								curUser.spendAndNext(curUser.attackDelay());
+53							}
+54						}
+55					};
+56	
+57					((MissileSprite) curUser.sprite.parent
+58							.recycle(MissileSprite.class)).reset(curUser.pos,
+59							mob.pos, proto, callback);
+60	
+61					targets.put(callback, mob);
+62				}
+63			}
+64	
+65			if (targets.size() == 0) {
+66				GLog.w(TXT_NO_ENEMIES);
+67				return;
+68			}
+69	
+70			curUser.HP -= (curUser.HP / 3);
+71	
+72			curUser.sprite.zap(curUser.pos);
+73			curUser.busy();
+74		}
+75	
+76		@Override
+77		public boolean doEquip(Hero hero) {
+78			if (hero.heroClass == HeroClass.HUNTRESS) {
+79				return super.doEquip(hero);
+80			} else {
+81				GLog.w(TXT_NOT_HUNTRESS);
+82				return false;
+83			}
+84		}
+85	
+86		@Override
+87		public String desc() {
+88			return Messages.get(this, "desc");
+89		}
+90	}

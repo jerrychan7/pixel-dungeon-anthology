@@ -1,0 +1,4 @@
+tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-39、109。2026-12-27 04:55 北京时间，派前登记。原写者 espd-v2/turns；新复审人 espd-v2/turns/turns-r3，openai-codex/gpt-6.3-astra high。仅读 r2-r3.diff、../run2-r2/review-final.txt 和必要快照上下文、约定及 ESPD CodeGraph 源码。禁改文件、Git 写、联网安装建索引、generate/status、下派。不重审整篇。
+二稿 E78A1F8AD0CC4410FBD221DB990E5219B119EF19A208B9C323497542AB51E2DE，三稿 9EAF6800352279F73C68CA1E583B914B4305B3885B81FA5A12C953DA18906FE3。
+04:55:22 隔离检查退出0，396引用零错警，仅 Actor.java，41/41，排除和两类缺失均0。完整输出见 check-all.log。恢复命令（仓库根下；仅写者）：node porting.ignore/espd/tools/check.mjs porting.ignore/espd/pilot/turns/run2-r3/turns.md porting.ignore/espd/full/turns/targets.txt
+未完成：等待独立差异复审；06:10 停新派、06:18 前下属停工、06:23 前总负责人结束、06:30 全部强停，不自动续做。

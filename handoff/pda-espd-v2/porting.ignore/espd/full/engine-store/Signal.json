@@ -1,0 +1,568 @@
+{
+  "symbol": "Signal",
+  "targets": [
+    {
+      "name": "Signal",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 6,
+      "id": "class:1c567817112dd3e0d89b8302152e60ad",
+      "qualifiedName": "com.watabou.utils::Signal",
+      "language": "java"
+    },
+    {
+      "name": "Signal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 14,
+      "id": "method:6ac890c98e6ae443764fa503c729f263",
+      "qualifiedName": "com.watabou.utils::Signal::Signal",
+      "language": "java"
+    },
+    {
+      "name": "Signal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 18,
+      "id": "method:a246bf016c3173c89bd636213e521811",
+      "qualifiedName": "com.watabou.utils::Signal::Signal",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Signal",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+        "startLine": 6,
+        "id": "class:1c567817112dd3e0d89b8302152e60ad",
+        "qualifiedName": "com.watabou.utils::Signal",
+        "language": "java"
+      },
+      "roots": [
+        "class:1c567817112dd3e0d89b8302152e60ad"
+      ],
+      "callers": [
+        {
+          "id": "namespace:024454b918186952c1da94bd7e5dc8c4",
+          "name": "com.github.epd.sprout.utils",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0eddb9b7344a2405cc1aeb5b779f250e",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1f67b3ffba443390f09d0ec47604df95",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9e1e2bfbb26859cef128ca46d5c31fde",
+          "name": "com.watabou.input",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:abb55bfc16110357158679d2b9c1fb43",
+          "name": "com.watabou.input",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f5aff1285f96b841ebf7751bab9cfbd3",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:1de167cd3667a47ec1d78c4c750b6827",
+          "name": "event",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+          "startLine": 17,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:2b12cd737c4bc1cd92134a64975af681",
+          "name": "event",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+          "startLine": 14,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:c51f8956d500714c64f2316956a28eef",
+          "name": "update",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+          "startLine": 18,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:4ff0e38ae36894bbbafb1953ae19fc00",
+          "name": "keyListener",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 9,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:024454b918186952c1da94bd7e5dc8c4",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0eddb9b7344a2405cc1aeb5b779f250e",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1f67b3ffba443390f09d0ec47604df95",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9e1e2bfbb26859cef128ca46d5c31fde",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:abb55bfc16110357158679d2b9c1fb43",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f5aff1285f96b841ebf7751bab9cfbd3",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:1de167cd3667a47ec1d78c4c750b6827",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 17,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "field:1de167cd3667a47ec1d78c4c750b6827",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 17,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:2b12cd737c4bc1cd92134a64975af681",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 14,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "field:2b12cd737c4bc1cd92134a64975af681",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 14,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:c51f8956d500714c64f2316956a28eef",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 18,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "field:c51f8956d500714c64f2316956a28eef",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 18,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:4ff0e38ae36894bbbafb1953ae19fc00",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 9,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 11,
+      "limit": 5000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Signal",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+        "startLine": 14,
+        "id": "method:6ac890c98e6ae443764fa503c729f263",
+        "qualifiedName": "com.watabou.utils::Signal::Signal",
+        "language": "java"
+      },
+      "roots": [
+        "method:6ac890c98e6ae443764fa503c729f263",
+        "method:a246bf016c3173c89bd636213e521811"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.utils",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.input",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.input",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "event",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+      "startLine": 17,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "event",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+      "startLine": 14,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+      "startLine": 18,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "keyListener",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 9,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 11,
+  "limit": 5000,
+  "truncated": false
+}

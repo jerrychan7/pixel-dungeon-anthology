@@ -1,0 +1,35 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+Version 158.0.8127.108 flag true API [ 'function', 'function', 'function' ]
+after HUD 1
+tools [ 'observe' ]
+observe ready 80
+old reference NotFoundError
+tools [ 'observe', 'wait_once' ]
+observe ready 80
+old reference after regrant NotFoundError
+wait_once settled 203 121
+observe ready 80
+manual takeover OK
+tools [ 'observe', 'wait_once' ]
+observe ready 80
+cancel before confirm AbortError
+console.error WebMCP tool execution failed: Uncaught 
+observe ready 80
+keyboard takeover OK
+tools [ 'observe', 'wait_once' ]
+observe ready 80
+lost after submit { status: 'unknown' }
+tools [ 'observe' ]
+observe ready 80
+restore OK
+tools [ 'observe', 'wait_once' ]
+observe ready 80
+C:\Users\mao-sta\Documents\git\pda-webmcp\node_modules\.pnpm\playwright-core@1.66.1\node_modules\playwright-core\lib\coreBundle.js:65490
+          throw new Error("Please use browser.newContext()");
+                ^
+
+Error: Please use browser.newContext()
+    at _BrowserContext.newPage (C:\Users\mao-sta\Documents\git\pda-webmcp\node_modules\.pnpm\playwright-core@1.66.1\node_modules\playwright-core\lib\coreBundle.js:65490:17)
+    at file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/native.mjs:68:38
+
+Node.js v26.15.1

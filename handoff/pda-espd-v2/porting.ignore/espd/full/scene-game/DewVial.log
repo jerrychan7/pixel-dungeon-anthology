@@ -1,0 +1,535 @@
+**app/src/main/java/com/github/epd/sprout/items/DewVial.java** — 533 lines, 49 symbols · used by 20 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java, app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java, app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, +12 more
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Challenges;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.ShatteredPixelDungeon;
+8	import com.github.epd.sprout.Statistics;
+9	import com.github.epd.sprout.actors.blobs.Blob;
+10	import com.github.epd.sprout.actors.blobs.Water;
+11	import com.github.epd.sprout.actors.buffs.Barkskin;
+12	import com.github.epd.sprout.actors.buffs.Buff;
+13	import com.github.epd.sprout.actors.buffs.Haste;
+14	import com.github.epd.sprout.actors.buffs.Invisibility;
+15	import com.github.epd.sprout.actors.buffs.Levitation;
+16	import com.github.epd.sprout.actors.hero.Hero;
+17	import com.github.epd.sprout.actors.hero.HeroClass;
+18	import com.github.epd.sprout.effects.Speck;
+19	import com.github.epd.sprout.effects.particles.ShadowParticle;
+20	import com.github.epd.sprout.items.artifacts.Artifact;
+21	import com.github.epd.sprout.items.bags.Bag;
+22	import com.github.epd.sprout.items.potions.PotionOfLevitation;
+23	import com.github.epd.sprout.levels.Terrain;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.CharSprite;
+27	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+28	import com.github.epd.sprout.utils.GLog;
+29	import com.github.epd.sprout.utils.Utils;
+30	import com.github.epd.sprout.windows.WndBag;
+31	import com.github.epd.sprout.windows.WndItem;
+32	import com.watabou.noosa.audio.Sample;
+33	import com.watabou.utils.Bundle;
+34	import com.watabou.utils.Random;
+35	
+36	import java.util.ArrayList;
+37	
+38	public class DewVial extends Item {
+39	
+40		private static final int BLESS_VOLUME = 10;
+41	
+42	
+43		public static int MAX_VOLUME() {
+44			if (!Dungeon.vialUnlimit) {
+45				return Dungeon.dewWater ? 300 : 100;
+46			} else {
+47				return 999999999;
+48			}
+49		}
+50	
+51		private static final String AC_SIP = Messages.get(DewVial.class, "ac_sip");
+52		private static final String AC_DRINK = Messages.get(DewVial.class, "ac_drink");
+53		private static final String AC_WATER = Messages.get(DewVial.class, "ac_water");
+54		private static final String AC_SPLASH = Messages.get(DewVial.class, "ac_splash");
+55		private static final String AC_BLESS = Messages.get(DewVial.class, "ac_bless");
+56		private static final String AC_CHOOSE = "Choose";
+57	
+58		private static final float TIME_TO_DRINK = 1f;
+59		private static final float TIME_TO_WATER = 3f;
+60	
+61		private static final String TXT_VALUE = Messages.get(DewVial.class, "value");
+62		private static final String TXT_STATUS = "%d";
+63	
+64		private static final String TXT_COLLECTED = Messages.get(DewVial.class, "collected");
+65		private static final String TXT_WATERED = Messages.get(DewVial.class, "watered");
+66		private static final String TXT_REFRESHED = Messages.get(DewVial.class, "refreshed");
+67		private static final String TXT_BLESSED = Messages.get(DewVial.class, "blessed");
+68		private static final String TXT_PROCEED = Messages.get(DewVial.class, "proceed");
+69		private static final String TXT_FULL = Messages.get(DewVial.class, "full");
+70		private static final String TXT_EMPTY = Messages.get(DewVial.class, "empty");
+71		private static final String TXT_SELECT = Messages.get(DewVial.class, "select");
+72	
+73		{
+74			name = Messages.get(this, "name");
+75			image = ItemSpriteSheet.VIAL;
+76	
+77			defaultAction = AC_CHOOSE;
+78	
+79			unique = true;
+80		}
+81	
+82		public int volume = 0;
+83	
+84		public int checkVol() {
+85			return volume;
+86		}
+87	
+88		public void setVol(int vol) {
+89			volume = vol;
+90		}
+91	
+92		private static final String VOLUME = "volume";
+93	
+94		@Override
+95		public void storeInBundle(Bundle bundle) {
+96			super.storeInBundle(bundle);
+97			bundle.put(VOLUME, volume);
+98		}
+99	
+100		@Override
+101		public void restoreFromBundle(Bundle bundle) {
+102			super.restoreFromBundle(bundle);
+103			volume = bundle.getInt(VOLUME);
+104		}
+105	
+106	
+107		@Override
+108		public ArrayList<String> actions(Hero hero) {
+109			ArrayList<String> actions = super.actions(hero);
+110			if (volume > 99) {
+111				actions.add(AC_DRINK);
+112	
+113				if (Dungeon.dewWater) {
+114					actions.add(AC_WATER);
+115				} else {
+116					actions.add(AC_SIP);
+117				}
+118	
+119				actions.add(AC_SPLASH);
+120				actions.add(AC_BLESS);
+121			} else if (volume > 49) {
+122				actions.add(AC_DRINK);
+123				if (Dungeon.dewWater) {
+124					actions.add(AC_WATER);
+125				} else {
+126					actions.add(AC_SIP);
+127				}
+128				actions.add(AC_SPLASH);
+129			} else if (volume > 29) {
+130				actions.add(AC_DRINK);
+131				actions.add(AC_SIP);
+132				actions.add(AC_SPLASH);
+133			} else if (volume > 2) {
+134				actions.add(AC_DRINK);
+135				actions.add(AC_SIP);
+136			} else if (volume > 0) {
+137				actions.add(AC_SIP);
+138	
+139			}
+140			return actions;
+141		}
+142	
+143		@Override
+144		public void execute(final Hero hero, String action) {
+145	
+146			if (action.equals(AC_SIP)) {
+147	
+148				if (volume > 0) {
+149	
+150					int value = 1 + (Dungeon.depth - 1) / 5;
+151					if (hero.heroClass == HeroClass.HUNTRESS) {
+152						value++;
+153					}
+154					if (volume < 3) {
+155						value *= volume;
+156					} else {
+157						value *= 3;
+158					}
+159					int effect = Math.min(hero.HT - hero.HP, value);
+160					if (effect > 0) {
+161						hero.HP += effect;
+162						hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+163						hero.sprite.showStatus(CharSprite.POSITIVE, TXT_VALUE, effect);
+164					}
+165	
+166					if (volume < 3) {
+167	
+168						volume = 0;
+169	
+170					} else {
+171	
+172						volume = volume - 3;
+173					}
+174	
+175					hero.spend(TIME_TO_DRINK);
+176					hero.busy();
+177	
+178					Sample.INSTANCE.play(Assets.SND_DRINK);
+179					hero.sprite.operate(hero.pos);
+180	
+181					updateQuickslot();
+182	
+183				} else {
+184					GLog.w(TXT_EMPTY);
+185				}
+186	
+187	
+188			} else if (action.equals(AC_DRINK)) {
+189	
+190				if (volume > 0) {
+191	
+192					int effect = Math.min(hero.HT - hero.HP, hero.HT);
+193					if (effect > 0) {
+194						hero.HP += effect;
+195						hero.sprite.emitter().burst(Speck.factory(Speck.HEALING),
+196								volume > 5 ? 2 : 1);
+197						hero.sprite.showStatus(CharSprite.POSITIVE, TXT_VALUE,
+198								effect);
+199	
+200					}
+201	
+202					if (volume < 10) {
+203	
+204						volume = 0;
+205	
+206					} else {
+207	
+208						volume = volume - 10;
+209					}
+210	
+211					hero.spend(TIME_TO_DRINK);
+212					hero.busy();
+213	
+214					Sample.INSTANCE.play(Assets.SND_DRINK);
+215					hero.sprite.operate(hero.pos);
+216	
+217					updateQuickslot();
+218	
+219				} else {
+220					GLog.w(TXT_EMPTY);
+221				}
+222	
+223			} else if (action.equals(AC_WATER)) {
+224	
+225				Statistics.waters++;
+226				int positive = 0;
+227				int negative = 0;
+228	
+229				int distance = 1 + positive + negative;
+230	
+231				if (distance <= 0) {
+232					level /= 2 - distance;
+233					distance = 1;
+234				}
+235	
+236				int cx = hero.pos % Dungeon.level.getWidth();
+237				int cy = hero.pos / Dungeon.level.getWidth();
+238				int ax = cx - distance;
+239				if (ax < 0) {
+240					ax = 0;
+241				}
+242				int bx = cx + distance;
+243				if (bx >= Dungeon.level.getWidth()) {
+244					bx = Dungeon.level.getWidth() - 1;
+245				}
+246				int ay = cy - distance;
+247				if (ay < 0) {
+248					ay = 0;
+249				}
+250				int by = cy + distance;
+251				if (by >= Dungeon.level.getHeight()) {
+252					by = Dungeon.level.getHeight() - 1;
+253				}
+254	
+255	
+256				for (int y = ay; y <= by; y++) {
+257					for (int x = ax, p = ax + y * Dungeon.level.getWidth(); x <= bx; x++, p++) {
+258	
+259						if (Dungeon.visible[p]) {
+260							int c = Dungeon.level.map[p];
+261	
+262							if (c == Terrain.GRASS) {
+263								GameScene.add(Blob.seed(p, (2) * 20, Water.class));
+264							}
+265						}
+266					}
+267				}
+268				volume = volume - 2;
+269				GLog.i(TXT_WATERED);
+270				Buff.affect(hero, Barkskin.class).level(13);
+271				hero.sprite.operate(hero.pos);
+272				hero.busy();
+273				hero.spend(TIME_TO_WATER);
+274				updateQuickslot();
+275	
+276			} else if (action.equals(AC_SPLASH)) {
+277				Buff.affect(hero, Haste.class, Haste.DURATION);
+278				Buff.affect(hero, Invisibility.class, Invisibility.DURATION);
+279				if (Dungeon.depth == 33){
+280					GLog.w(Messages.get(PotionOfLevitation.class, "prevent2"));
+281				} else if (Dungeon.dewWater && Dungeon.depth < 51) {
+282					Buff.affect(hero, Levitation.class, Levitation.DURATION);
+283					GLog.i(Messages.get(DewVial.class, "float"));
+284				}
+285				GLog.i(TXT_REFRESHED);
+286				GLog.i(Messages.get(DewVial.class, "inv"));
+287				GLog.i(Messages.get(DewVial.class, "haste"));
+288				volume = volume - 10;
+289				updateQuickslot();
+290	
+291			} else if (action.equals(AC_BLESS)) {
+292	
+293				curUser = hero;
+294				GameScene.selectItem(itemSelector, WndBag.Mode.UPGRADEDEW, TXT_SELECT);
+295				updateQuickslot();
+296	
+297			} else if (action.equals(AC_CHOOSE)) {
+298	
+299				if (ShatteredPixelDungeon.dewmode() == 0) {
+300					GameScene.show(new WndItem(null, this, true));
+301				} else if (ShatteredPixelDungeon.dewmode() == 1) {
+302					execute(hero, AC_DRINK);
+303				} else if (ShatteredPixelDungeon.dewmode() == 2) {
+304					if (Dungeon.dewWater) {
+305						if (volume > 50)
+306							execute(hero, AC_WATER);
+307						else GLog.w(Messages.get(DewVial.class, "not_enough"));
+308					} else {
+309						if (volume > 0)
+310							execute(hero, AC_SIP);
+311						else GLog.w(Messages.get(DewVial.class, "not_enough"));
+312					}
+313				} else if (ShatteredPixelDungeon.dewmode() == 3) {
+314					if (volume > 29)
+315						execute(hero, AC_SPLASH);
+316					else GLog.w(Messages.get(DewVial.class, "not_enough"));
+317				} else if (ShatteredPixelDungeon.dewmode() == 4) {
+318					if (volume > 99)
+319						execute(hero, AC_BLESS);
+320					else GLog.w(Messages.get(DewVial.class, "not_enough"));
+321				}
+322	
+323			} else {
+324	
+325				super.execute(hero, action);
+326	
+327			}
+328		}
+329	
+330		public static boolean uncurse(Hero hero, Item... items) {
+331	
+332	
+333			int levelLimit = Math.max(5, 5 + Math.round(Statistics.deepestFloor / 3));
+334			if (hero.heroClass == HeroClass.MAGE) {
+335				levelLimit++;
+336			}
+337	
+338			float lvlchance = 0.33f;
+339			if (hero.heroClass == HeroClass.MAGE) {
+340				lvlchance = 0.38f;
+341			}
+342	
+343			boolean procced = false;
+344			boolean proccedUp = false;
+345			for (int i = 0; i < items.length; i++) {
+346				Item item = items[i];
+347				if (item != null && item.cursed) {
+348					item.uncurse();
+349					if (item.level < 0) {
+350						item.upgrade(-item.level);
+351					} //upgrade to even
+352					if (!item.cursed) {
+353						procced = true;
+354					}
+355					hero.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+356				}
+357	
+358				if (item != null && Random.Float() < lvlchance && item.isUpgradable() && item.level < levelLimit && !(item instanceof Artifact)) {
+359					item.upgrade();
+360					proccedUp = true;
+361					hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 2);
+362				}
+363	
+364				if (item instanceof Bag) {
+365					for (Item bagItem : ((Bag) item).items) {
+366						if (bagItem != null && bagItem.cursed) {
+367							bagItem.uncurse();
+368							if (bagItem.level < 0) {
+369								bagItem.upgrade(-bagItem.level);
+370							}
+371							if (!bagItem.cursed) {
+372								procced = true;
+373							}
+374						}
+375	
+376						if (bagItem != null && Random.Float() < lvlchance && bagItem.isUpgradable() && bagItem.level < levelLimit) {
+377							bagItem.upgrade();
+378							proccedUp = true;
+379							hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+380						}
+381					}
+382				}
+383			}
+384	
+385			if (proccedUp) {
+386				GLog.i(TXT_BLESSED);
+387			}
+388	
+389			return procced;
+390		}
+391	
+392		private final WndBag.Listener itemSelector = new WndBag.Listener() {
+393			@Override
+394			public void onSelect(Item item) {
+395				if (item != null) {
+396					upgrade(item);
+397					volume = volume - 50;
+398					updateQuickslot();
+399				}
+400			}
+401		};
+402	
+403		private void upgrade(Item item) {
+404	
+405			item.upgrade();
+406	
+407			curUser.sprite.operate(curUser.pos);
+408			curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+409	
+410			curUser.busy();
+411	
+412		}
+413	
+414	
+415		public void empty() {
+416			volume = volume - 10;
+417			updateQuickslot();
+418		}
+419	
+420		public void sip() {
+421			volume = volume - 1;
+422			updateQuickslot();
+423		}
+424	
+425		@Override
+426		public boolean isUpgradable() {
+427			return false;
+428		}
+429	
+430		@Override
+431		public boolean isIdentified() {
+432			return true;
+433		}
+434	
+435		public boolean isFullBless() {
+436			return volume >= BLESS_VOLUME;
+437		}
+438	
+439	
+440		public boolean isFull() {
+441			return volume >= MAX_VOLUME();
+442		}
+443	
+444		public void collectDew(Dewdrop dew) {
+445	
+446			GLog.i(TXT_COLLECTED);
+447			if (Dungeon.superDew) {
+448				volume += (dew.quantity * 10);
+449			} else {
+450				volume += dew.quantity;
+451			}
+452			if (volume >= MAX_VOLUME()) {
+453				volume = MAX_VOLUME();
+454				GLog.p(TXT_FULL);
+455			}
+456	
+457			updateQuickslot();
+458		}
+459	
+460		public void collectDew(RedDewdrop dew) {
+461	
+462			GLog.i(TXT_COLLECTED);
+463			if (Dungeon.superDew) {
+464				volume += (dew.quantity * 50);
+465			} else {
+466				volume += (dew.quantity * 5);
+467			}
+468			if (volume >= MAX_VOLUME()) {
+469				volume = MAX_VOLUME();
+470				GLog.p(TXT_FULL);
+471			}
+472	
+473			updateQuickslot();
+474		}
+475	
+476		public void collectDew(YellowDewdrop dew) {
+477	
+478			GLog.i(TXT_COLLECTED);
+479			if (Dungeon.superDew) {
+480				volume += (dew.quantity * 20);
+481			} else {
+482				volume += (dew.quantity * 2);
+483			}
+484			if (volume >= MAX_VOLUME()) {
+485				volume = MAX_VOLUME();
+486				GLog.p(TXT_FULL);
+487			}
+488	
+489			updateQuickslot();
+490		}
+491	
+492		public void collectDew(VioletDewdrop dew) {
+493	
+494			GLog.i(TXT_COLLECTED);
+495			if (Dungeon.superDew) {
+496				volume += (dew.quantity * 200);
+497			} else {
+498				volume += (dew.quantity * 50);
+499			}
+500			if (volume >= MAX_VOLUME()) {
+501				volume = MAX_VOLUME();
+502				GLog.p(TXT_FULL);
+503			}
+504	
+505			updateQuickslot();
+506		}
+507	
+508	
+509		public void fill() {
+510			volume = volume + 50;
+511			if (volume >= MAX_VOLUME()) {
+512				volume = MAX_VOLUME();
+513				GLog.p(TXT_FULL);
+514			}
+515			updateQuickslot();
+516		}
+517	
+518		@Override
+519		public String status() {
+520			return Utils.format(TXT_STATUS, volume);
+521		}
+522	
+523		@Override
+524		public String info() {
+525			return Messages.get(this, "desc");
+526		}
+527	
+528		@Override
+529		public String toString() {
+530			return super.toString() + " (" + status() + (MAX_VOLUME() > 1000 ? "" : Utils.format("/%d", MAX_VOLUME())) + ")";
+531		}
+532	}
+533	

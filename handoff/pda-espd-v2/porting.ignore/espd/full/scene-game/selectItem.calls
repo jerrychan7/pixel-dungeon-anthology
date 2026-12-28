@@ -1,0 +1,94 @@
+
+Callers of "selectItem" (30):
+
+method com.github.epd.sprout.scenes::GameScene::selectItem (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:754
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:86
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:59
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:469
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:48
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:191
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:88
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:126
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:53
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:53
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:160
+
+method      sell
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java:72
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:50
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:76
+
+method      operate
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:60
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:49
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:45
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:71
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:72
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:337
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:93
+
+method      onLongClick
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:197
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:294
+
+method      onMenuPressed
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:516
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:63
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:49
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:51
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:121
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:32
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:52
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:71
+

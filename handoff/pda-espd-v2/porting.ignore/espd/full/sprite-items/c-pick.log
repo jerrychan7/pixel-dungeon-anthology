@@ -1,0 +1,7 @@
+
+Callers of "pick" (1):
+
+method com.github.epd.sprout.sprites::ItemSprite::pick (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:198
+method      splash
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:281
+

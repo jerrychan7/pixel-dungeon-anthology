@@ -1,0 +1,26 @@
+Callers of "collect" (24):
+method com.github.epd.sprout.items::Item::collect (java) — items/Item.java:149
+  items/Item.java:159
+  items/EquipableItem.java:87
+  actors/buffs/Frost.java:44
+  items/keys/IronKey.java:32
+  items/Item.java:92
+  items/consumables/UpgradeBlobYellow.java:76
+  actors/buffs/Chill.java:43
+  items/weapon/missiles/JupitersWraith.java:187
+  items/consumables/ArmorKit.java:88
+  items/armor/Armor.java:111
+  items/weapon/missiles/Boomerang.java:80
+  actors/buffs/Burning.java:73
+  items/weapon/melee/ShortSword.java:125
+  items/KindOfWeapon.java:57
+  items/consumables/UpgradeBlobViolet.java:76
+  items/wands/Wand.java:116
+  items/consumables/UpgradeBlobRed.java:77
+  actors/hero/HeroClass.java:97
+  items/Item.java:191
+  items/scrolls/ScrollOfUpgrade.java:34
+  items/scrolls/InventoryScroll.java:76
+  items/bags/Bag.java:48, 55
+  windows/WndHero.java:298, 300, 302
+  actors/hero/HeroClass.java:227

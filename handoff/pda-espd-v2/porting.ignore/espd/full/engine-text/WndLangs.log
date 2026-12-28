@@ -1,0 +1,180 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndLangs.java** — 178 lines, 12 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	import com.github.epd.sprout.messages.Languages;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.scenes.PixelScene;
+8	import com.github.epd.sprout.scenes.TitleScene;
+9	import com.github.epd.sprout.ui.NewRedButton;
+10	import com.github.epd.sprout.ui.RenderedTextMultiline;
+11	import com.github.epd.sprout.ui.Window;
+12	import com.watabou.noosa.ColorBlock;
+13	import com.watabou.noosa.RenderedText;
+14	
+15	import java.util.ArrayList;
+16	import java.util.Arrays;
+17	import java.util.Locale;
+18	
+19	public class WndLangs extends Window {
+20	
+21		private int WIDTH_P = 120;
+22		private int WIDTH_L = 171;
+23	
+24		private int MIN_HEIGHT = 110;
+25	
+26		private int BTN_WIDTH = 50;
+27		private int BTN_HEIGHT = 14;
+28	
+29		public WndLangs() {
+30			super();
+31	
+32			final ArrayList<Languages> langs = new ArrayList<>(Arrays.asList(Languages.values()));
+33	
+34			Languages nativeLang = Languages.matchLocale(Locale.getDefault());
+35			langs.remove(nativeLang);
+36			//move the native language to the top.
+37			langs.add(0, nativeLang);
+38	
+39			final Languages currLang = Messages.lang();
+40	
+41			//language buttons layout
+42			int y = 0;
+43			for (int i = 0; i < langs.size(); i++) {
+44				final int langIndex = i;
+45				NewRedButton btn = new NewRedButton(Messages.titleCase(langs.get(i).nativeName())) {
+46					@Override
+47					protected void onClick() {
+48						super.onClick();
+49						Messages.setup(langs.get(langIndex));
+50						ShatteredPixelDungeon.language(langs.get(langIndex));
+51						RenderedText.clearCache();
+52						ShatteredPixelDungeon.switchScene(TitleScene.class);
+53					}
+54				};
+55				if (currLang == langs.get(i)) {
+56					btn.textColor(TITLE_COLOR);
+57				} else {
+58					switch (langs.get(i).status()) {
+59						case INCOMPLETE:
+60							btn.textColor(0x999999);
+61							break;
+62						case UNREVIEWED:
+63							btn.textColor(0xCCCCCC);
+64							break;
+65					}
+66				}
+67				btn.setSize(BTN_WIDTH, BTN_HEIGHT);
+68				if (ShatteredPixelDungeon.landscape() && i % 2 == 1) {
+69					btn.setPos(BTN_WIDTH + 1, y - 15);
+70				} else {
+71					btn.setPos(0, y);
+72					y += 15;
+73				}
+74	
+75				add(btn);
+76			}
+77			y = Math.max(MIN_HEIGHT, y + 1);
+78			resize(ShatteredPixelDungeon.landscape() ? WIDTH_L : WIDTH_P, y);
+79	
+80			int textLeft = width - 65;
+81			int textWidth = width - textLeft;
+82	
+83			ColorBlock separator = new ColorBlock(1, y, 0xFF000000);
+84			separator.x = textLeft - 2.5f;
+85			add(separator);
+86	
+87			//language info layout.
+88			RenderedText title = PixelScene.renderText(Messages.titleCase(currLang.nativeName()), 9);
+89			title.x = textLeft + (textWidth - title.width()) / 2f;
+90			title.y = 0;
+91			title.hardlight(TITLE_COLOR);
+92			PixelScene.align(title);
+93			add(title);
+94	
+95			if (currLang == Languages.ENGLISH) {
+96	
+97				RenderedTextMultiline info = PixelScene.renderMultiline(6);
+98				info.text("This is the source language, written by the developer.", width - textLeft);
+99				info.setPos(textLeft, title.height() + 2);
+100				add(info);
+101	
+102			} else {
+103	
+104				RenderedTextMultiline info = PixelScene.renderMultiline(6);
+105				switch (currLang.status()) {
+106					case REVIEWED:
+107						info.text(Messages.get(this, "completed"), width - textLeft);
+108						break;
+109					case UNREVIEWED:
+110						info.text(Messages.get(this, "unreviewed"), width - textLeft);
+111						break;
+112					case INCOMPLETE:
+113						info.text(Messages.get(this, "unfinished"), width - textLeft);
+114						break;
+115				}
+116				info.setPos(textLeft, title.height() + 2);
+117				add(info);
+118	
+119				NewRedButton creditsBtn = new NewRedButton(Messages.titleCase(Messages.get(this, "credits"))) {
+120					@Override
+121					protected void onClick() {
+122						super.onClick();
+123						String creds = "";
+124						String[] reviewers = currLang.reviewers();
+125						String[] translators = currLang.translators();
+126						if (reviewers.length > 0) {
+127							creds += "_" + Messages.titleCase(Messages.get(WndLangs.class, "reviewers")) + "_\n";
+128							for (String reviewer : reviewers) {
+129								creds += "-" + reviewer + "\n";
+130							}
+131							creds += "\n";
+132						}
+133	
+134						if (reviewers.length > 0 || translators.length > 0) {
+135							creds += "_" + Messages.titleCase(Messages.get(WndLangs.class, "translators")) + "_";
+136							//reviewers are also translators
+137							for (String reviewer : reviewers) {
+138								if (ShatteredPixelDungeon.language() != Languages.CHINESE) {
+139									creds += "\n-" + reviewer;
+140								}
+141							}
+142							for (String translator : translators) {
+143								creds += "\n-" + translator;
+144							}
+145						}
+146	
+147						Window credits = new Window();
+148	
+149						RenderedTextMultiline title = PixelScene.renderMultiline(9);
+150						title.text(Messages.titleCase(Messages.get(WndLangs.class, "credits")), 65);
+151						title.hardlight(SHPX_COLOR);
+152						title.setPos((65 - title.width()) / 2, 0);
+153						credits.add(title);
+154	
+155						RenderedTextMultiline text = PixelScene.renderMultiline(6);
+156						text.text(creds, 80);
+157						text.setPos(0, title.bottom() + 2);
+158						credits.add(text);
+159	
+160						credits.resize(80, (int) text.bottom());
+161						parent.add(credits);
+162					}
+163				};
+164				creditsBtn.setSize(creditsBtn.reqWidth() + 2, 16);
+165				creditsBtn.setPos(textLeft + (textWidth - creditsBtn.width()) / 2f, y - 18);
+166				add(creditsBtn);
+167	
+168				RenderedTextMultiline transifex_text = PixelScene.renderMultiline(6);
+169				transifex_text.text(Messages.get(this, "transifex"), width - textLeft);
+170				transifex_text.setPos(textLeft, creditsBtn.top() - 2 - transifex_text.height());
+171				add(transifex_text);
+172	
+173			}
+174	
+175		}
+176	
+177	}
+178	

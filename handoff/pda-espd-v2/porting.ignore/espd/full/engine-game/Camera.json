@@ -1,0 +1,4399 @@
+{
+  "symbol": "Camera",
+  "targets": [
+    {
+      "name": "Camera",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 11,
+      "id": "class:086c45b4b738b98e41d23f0c1f9189f0",
+      "qualifiedName": "com.watabou.noosa::Camera",
+      "language": "java"
+    },
+    {
+      "name": "Camera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 94,
+      "id": "method:6034f9c09e0ca4919fc44e415885eb6f",
+      "qualifiedName": "com.watabou.noosa::Camera::Camera",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Camera",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 11,
+        "id": "class:086c45b4b738b98e41d23f0c1f9189f0",
+        "qualifiedName": "com.watabou.noosa::Camera",
+        "language": "java"
+      },
+      "roots": [
+        "class:086c45b4b738b98e41d23f0c1f9189f0"
+      ],
+      "callers": [
+        {
+          "id": "namespace:0251f49a48d16ecf12e6a1548132587e",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:03a3b058caaef6ccd15994f15092ee80",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0a31020044159ceaf8fd8eb8dadd5db4",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:13995c1da5b1ad432a62dd255a1a82bc",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:2095bbac6159da8e2cd74e0509c0aeb8",
+          "name": "com.github.epd.sprout.items.weapon.missiles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:22b4d3c09365d2ed94c40dcece193644",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:25f9fe62419692165401b26a8356e57c",
+          "name": "com.github.epd.sprout.items.armor.glyphs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:2686c40b8c22038b946b89b736aa9480",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:27735b44e9153bcfb271a17af6cfb857",
+          "name": "com.github.epd.sprout.levels.features",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:27ec681a89b6f9ff4abf583f24129b84",
+          "name": "com.github.epd.sprout.items.scrolls",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:30d54a97aa8de5c597ca802cc1d50d00",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:38dc758bae41a4c1c201c9711e8e0644",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3b4eee35669d4ff3fb653b544ea8959b",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4bbd01664f3f26864e20cc5db3aa7f84",
+          "name": "com.github.epd.sprout.items.armor",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:54939e406557a08fafa9076c3b17a655",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:559fb0047f128c4f8df5213265755c86",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5a69d74190ff270a0a9843225964bd67",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5da27f23b4e15ab40a7f891e37fe9808",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5f497871df1f4e14b15db81e2441c7b8",
+          "name": "com.github.epd.sprout.levels.traps",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:654b7d01f6773c59ae82dab61c75e23b",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6827c16aaa8146c8c94f26eb6a7d1476",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6a46b2eb583e351546c4ffe2282c5dfe",
+          "name": "com.github.epd.sprout.plants",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7a2b7d6f9e0e144ca9426146f7ede425",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7a949b78c33e95f94380a8f27b6d1ece",
+          "name": "com.github.epd.sprout.actors",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7ba8b01bfed7ec35acfdf29071bbdc56",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7ef2d0aeb0b3537d40ec6e11059c541b",
+          "name": "com.watabou.noosa.tweeners",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7fe0a7d95478aa07c88f049135a64783",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RottingFistSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:84cb4141cb885b7dd6e76f843c78ff0d",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9074970a0d249b62b52f7228be786344",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:94a0aad3af12c26cbfa48b9b738de2e5",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:98bccec88e8916393ae30e533a58731b",
+          "name": "com.github.epd.sprout.items.weapon.enchantments",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:99465e73c90bd8484376e9058434c5f8",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9c9b5a211d4efa23da55d93b646f0fb9",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9f30091d002184caff01f24128f1896f",
+          "name": "com.github.epd.sprout.items.armor.glyphs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a127fe26ed29d8cde34f7e0dbf4a6c25",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a57033801e8f112306a0750e6c03da22",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a6d510cdea47451ced4434e40f4f8b9c",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b1562ae64a12b8285b9ad3cc27bca4ea",
+          "name": "com.github.epd.sprout.items.weapon.enchantments",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b19557bf7770552ab00b24ff7ce6d8c7",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b2f45c7410917e1dcc559cc9e15e3e1a",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:bbd148a77c760b51df8417cfa406b4b0",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/InfectingFistSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c3537377b85a3e3afa5d39338dc2b493",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c9eee5158104bb75ce03369212ef272c",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            59
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e598f5af65d5ac13ef920e50daf111a9",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ec1de142a8265adc9f8d75978cc82145",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ee67f2dc2a4a46c261088aa05553e7bb",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:eead766f3e89aca3ea6f62e399ce668a",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ef07d46e0b66380cc14472c6c3dd9b3e",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f3dab91bd3cb411d6b682701a36fda3c",
+          "name": "com.github.epd.sprout.levels.traps",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f83a752847cec5357b4e4b390db086ff",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "name": "com.github.epd.sprout.actors.hero",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:fac2dcfae1233e1b971f66b0f9c8699e",
+          "name": "com.github.epd.sprout.items.quest",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "name": "createFullscreen",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 83,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            86
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:645b0fad508bcb22eeff53e52613bcd8",
+          "name": "ScrollPane",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+          "startLine": 22,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "name": "Window",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 43,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            68,
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 50,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            57,
+            58,
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:3682c177b75287c39d346dbb7877aa83",
+          "name": "uiCamera",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 40,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:408ffa90609094eb9890a3bf70d08fe3",
+          "name": "lastCamera",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/NoosaScript.java",
+          "startLine": 25,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:4d6eb751f17bb2136a114c9e8ce10ad8",
+          "name": "viewport",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 48,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:5e2768de37337a671b3d3b3fe64ce573",
+          "name": "camera",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+          "startLine": 9,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:77e55f64f3f044e2fad0d3b48e48eb0b",
+          "name": "camera",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Gizmo.java",
+          "startLine": 13,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:e631f6ec2ba2e241ce15ca38d8a02123",
+          "name": "all",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 13,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:ff67ae47c581dcfc241e4d293134e837",
+          "name": "main",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 18,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0b509f2574ca37d7eb6a3faffc712e73",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 89,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            165,
+            166
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:10184a313a41406f4a205ae78ac2f803",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 49,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1b40767717996c967366df16eb1f07c2",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 46,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            53,
+            54,
+            141,
+            145,
+            157,
+            158,
+            229,
+            233
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1c9121b78c7a2ee9e10e395416338333",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 41,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            48,
+            49,
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 37,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            45,
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            365
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3c66e6a455f7c31f3843d43ef8fddb5e",
+          "name": "place",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+          "startLine": 67,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            70
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5350817f8b7042e95bb6a8252f178b2e",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 45,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            45
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:536cfd292f81884861f32cb92a242f31",
+          "name": "move",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+          "startLine": 73,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            79
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:58ba1709d42545f9723e95b357f7db1c",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 32,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            71,
+            72,
+            75,
+            81,
+            82,
+            85,
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5cae9002a8815c1a434fbdf328fbe12f",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+          "startLine": 63,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            67,
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:74f84442bc988e655bb0019c2d5184a4",
+          "name": "draw",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 173,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            197
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:788f633e65a6913913ed2934c417512e",
+          "name": "camera",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/NoosaScript.java",
+          "startLine": 138,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            138,
+            140
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:946c473ea3f72907e9e48a7668311356",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java",
+          "startLine": 24,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            31,
+            32,
+            117,
+            121
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 54,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            63,
+            64,
+            158
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a9f297335e517058c207363671c07b04",
+          "name": "align",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 253,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            253
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ac3d075bde9a7ef03e2d1a5e74db73a9",
+          "name": "camera",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Gizmo.java",
+          "startLine": 43,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            43
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b1b9c17e14451bb9b4e85fa4309e8f16",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java",
+          "startLine": 78,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            89
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c9ea1d1c8cf33deb98130161ddb664b2",
+          "name": "CameraScrollTweener",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+          "startLine": 14,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e7261b08ee57dadb9900c7cad2e7ab49",
+          "name": "updateClass",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 186,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            208,
+            220
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+          "startLine": 21,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            25,
+            26,
+            36,
+            72
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f384a4a0f07d1356ae792ecf4c0723b4",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+          "startLine": 31,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fc473b794600d955c0d13e3ad1421367",
+          "name": "camera",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 48,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            49,
+            50
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:0251f49a48d16ecf12e6a1548132587e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:03a3b058caaef6ccd15994f15092ee80",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0a31020044159ceaf8fd8eb8dadd5db4",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13995c1da5b1ad432a62dd255a1a82bc",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2095bbac6159da8e2cd74e0509c0aeb8",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:22b4d3c09365d2ed94c40dcece193644",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:25f9fe62419692165401b26a8356e57c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2686c40b8c22038b946b89b736aa9480",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:27735b44e9153bcfb271a17af6cfb857",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:27ec681a89b6f9ff4abf583f24129b84",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:30d54a97aa8de5c597ca802cc1d50d00",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:38dc758bae41a4c1c201c9711e8e0644",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3b4eee35669d4ff3fb653b544ea8959b",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4bbd01664f3f26864e20cc5db3aa7f84",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:54939e406557a08fafa9076c3b17a655",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:559fb0047f128c4f8df5213265755c86",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5a69d74190ff270a0a9843225964bd67",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5da27f23b4e15ab40a7f891e37fe9808",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 36,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5f497871df1f4e14b15db81e2441c7b8",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:654b7d01f6773c59ae82dab61c75e23b",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 31,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6827c16aaa8146c8c94f26eb6a7d1476",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6a46b2eb583e351546c4ffe2282c5dfe",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7a2b7d6f9e0e144ca9426146f7ede425",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7a949b78c33e95f94380a8f27b6d1ece",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 49,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7ba8b01bfed7ec35acfdf29071bbdc56",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7ef2d0aeb0b3537d40ec6e11059c541b",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7fe0a7d95478aa07c88f049135a64783",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:84cb4141cb885b7dd6e76f843c78ff0d",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9074970a0d249b62b52f7228be786344",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:94a0aad3af12c26cbfa48b9b738de2e5",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:98bccec88e8916393ae30e533a58731b",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:99465e73c90bd8484376e9058434c5f8",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9c9b5a211d4efa23da55d93b646f0fb9",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9f30091d002184caff01f24128f1896f",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a127fe26ed29d8cde34f7e0dbf4a6c25",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a57033801e8f112306a0750e6c03da22",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a6d510cdea47451ced4434e40f4f8b9c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b1562ae64a12b8285b9ad3cc27bca4ea",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b19557bf7770552ab00b24ff7ce6d8c7",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b2f45c7410917e1dcc559cc9e15e3e1a",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bbd148a77c760b51df8417cfa406b4b0",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c3537377b85a3e3afa5d39338dc2b493",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c9eee5158104bb75ce03369212ef272c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 59,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e598f5af65d5ac13ef920e50daf111a9",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ec1de142a8265adc9f8d75978cc82145",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ee67f2dc2a4a46c261088aa05553e7bb",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:eead766f3e89aca3ea6f62e399ce668a",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ef07d46e0b66380cc14472c6c3dd9b3e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f3dab91bd3cb411d6b682701a36fda3c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f83a752847cec5357b4e4b390db086ff",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 113,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fac2dcfae1233e1b971f66b0f9c8699e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Camera"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 86,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:645b0fad508bcb22eeff53e52613bcd8",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 31,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 77,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 68,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 69,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 57,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 58,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "field:3682c177b75287c39d346dbb7877aa83",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 40,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:408ffa90609094eb9890a3bf70d08fe3",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 25,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:4d6eb751f17bb2136a114c9e8ce10ad8",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 48,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:5e2768de37337a671b3d3b3fe64ce573",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 9,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "field:77e55f64f3f044e2fad0d3b48e48eb0b",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 13,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "field:e631f6ec2ba2e241ce15ca38d8a02123",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 13,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "field:ff67ae47c581dcfc241e4d293134e837",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 18,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:0b509f2574ca37d7eb6a3faffc712e73",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 165,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:0b509f2574ca37d7eb6a3faffc712e73",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 166,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:10184a313a41406f4a205ae78ac2f803",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 49,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:10184a313a41406f4a205ae78ac2f803",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 49,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 53,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 54,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 141,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 141,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 145,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 157,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 158,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 229,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 229,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 233,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:1c9121b78c7a2ee9e10e395416338333",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 48,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:1c9121b78c7a2ee9e10e395416338333",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 49,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:1c9121b78c7a2ee9e10e395416338333",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 123,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 45,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 46,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 365,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3c66e6a455f7c31f3843d43ef8fddb5e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 70,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5350817f8b7042e95bb6a8252f178b2e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 45,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:536cfd292f81884861f32cb92a242f31",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 79,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 71,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 72,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 75,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 81,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 82,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 85,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 88,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:5cae9002a8815c1a434fbdf328fbe12f",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 67,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:5cae9002a8815c1a434fbdf328fbe12f",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 68,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:74f84442bc988e655bb0019c2d5184a4",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 197,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:788f633e65a6913913ed2934c417512e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 138,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:788f633e65a6913913ed2934c417512e",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 140,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:946c473ea3f72907e9e48a7668311356",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 31,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:946c473ea3f72907e9e48a7668311356",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 32,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:946c473ea3f72907e9e48a7668311356",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 117,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:946c473ea3f72907e9e48a7668311356",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 117,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:946c473ea3f72907e9e48a7668311356",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 121,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 63,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 64,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 158,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:a9f297335e517058c207363671c07b04",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 253,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:ac3d075bde9a7ef03e2d1a5e74db73a9",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 43,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:b1b9c17e14451bb9b4e85fa4309e8f16",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 89,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:c9ea1d1c8cf33deb98130161ddb664b2",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 14,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:e7261b08ee57dadb9900c7cad2e7ab49",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 208,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:e7261b08ee57dadb9900c7cad2e7ab49",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 220,
+          "column": 40,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 25,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 26,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 36,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 72,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 72,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:f384a4a0f07d1356ae792ecf4c0723b4",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera"
+          },
+          "line": 40,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:fc473b794600d955c0d13e3ad1421367",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 49,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:fc473b794600d955c0d13e3ad1421367",
+          "target": "class:086c45b4b738b98e41d23f0c1f9189f0",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 50,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 91,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Camera",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 94,
+        "id": "method:6034f9c09e0ca4919fc44e415885eb6f",
+        "qualifiedName": "com.watabou.noosa::Camera::Camera",
+        "language": "java"
+      },
+      "roots": [
+        "method:6034f9c09e0ca4919fc44e415885eb6f"
+      ],
+      "callers": [
+        {
+          "id": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "name": "createFullscreen",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 83,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3cb2df0ed275b18be99ef8cdd3e72373",
+          "name": "remove",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 68,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e991b053a943fb09ed071410b1a7384b",
+          "name": "add",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 63,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            63
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "target": "method:6034f9c09e0ca4919fc44e415885eb6f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 83,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:3cb2df0ed275b18be99ef8cdd3e72373",
+          "target": "method:6034f9c09e0ca4919fc44e415885eb6f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 68,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:3cb2df0ed275b18be99ef8cdd3e72373",
+          "target": "method:6034f9c09e0ca4919fc44e415885eb6f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 68,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:e991b053a943fb09ed071410b1a7384b",
+          "target": "method:6034f9c09e0ca4919fc44e415885eb6f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 63,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e991b053a943fb09ed071410b1a7384b",
+          "target": "method:6034f9c09e0ca4919fc44e415885eb6f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Camera"
+          },
+          "line": 63,
+          "column": 26,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.weapon.missiles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor.glyphs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.features",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.scrolls",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndSettings.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.traps",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.plants",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa.tweeners",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RottingFistSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.weapon.enchantments",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor.glyphs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.weapon.enchantments",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/InfectingFistSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        59
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.traps",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.hero",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.quest",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createFullscreen",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 83,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        83,
+        86
+      ],
+      "recursive": false
+    },
+    {
+      "name": "ScrollPane",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+      "startLine": 22,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Window",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 43,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        68,
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 50,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        57,
+        58,
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "uiCamera",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 40,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "lastCamera",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/NoosaScript.java",
+      "startLine": 25,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "viewport",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 48,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "camera",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+      "startLine": 9,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "camera",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Gizmo.java",
+      "startLine": 13,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "all",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 13,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "main",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 18,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 89,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        165,
+        166
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 49,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 46,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        53,
+        54,
+        141,
+        145,
+        157,
+        158,
+        229,
+        233
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 41,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        48,
+        49,
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 37,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        45,
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 121,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        365
+      ],
+      "recursive": false
+    },
+    {
+      "name": "place",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+      "startLine": 67,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        70
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 45,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        45
+      ],
+      "recursive": false
+    },
+    {
+      "name": "move",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+      "startLine": 73,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        79
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 32,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        71,
+        72,
+        75,
+        81,
+        82,
+        85,
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+      "startLine": 63,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        67,
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "draw",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 173,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        197
+      ],
+      "recursive": false
+    },
+    {
+      "name": "camera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/NoosaScript.java",
+      "startLine": 138,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        138,
+        140
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java",
+      "startLine": 24,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        31,
+        32,
+        117,
+        121
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 54,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        63,
+        64,
+        158
+      ],
+      "recursive": false
+    },
+    {
+      "name": "align",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 253,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        253
+      ],
+      "recursive": false
+    },
+    {
+      "name": "camera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Gizmo.java",
+      "startLine": 43,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        43
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java",
+      "startLine": 78,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        89
+      ],
+      "recursive": false
+    },
+    {
+      "name": "CameraScrollTweener",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+      "startLine": 14,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateClass",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 186,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        208,
+        220
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+      "startLine": 21,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        25,
+        26,
+        36,
+        72
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+      "startLine": 31,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "camera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 48,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        49,
+        50
+      ],
+      "recursive": false
+    },
+    {
+      "name": "remove",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 68,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "add",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 63,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        63
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 93,
+  "limit": 3000,
+  "truncated": false
+}

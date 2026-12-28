@@ -1,0 +1,61 @@
+$ node scripts/test-lock.ts -- vitest run src/ui/webmcp src/ui/testing/screens.ui.test.tsx src/render/scene-loop.test.ts src/render/webgl2/renderer.test.ts src/ui/hud/hud-state.test.ts --coverage '--coverage.include=src/ui/webmcp/*.{ts,tsx}' --coverage.include=src/render/scene-loop.ts --coverage.include=src/render/webgl2/renderer.ts --coverage.include=src/ui/game-view.ts --coverage.include=src/ui/pages/DungeonPage.tsx --coverage.include=src/ui/hud/hud-state.ts --coverage.reportsDirectory=webmcp.ignore/coverage
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+      Coverage enabled with v8
+
+ ✓ |node| src/ui/webmcp/chrome.test.ts (5 tests) 11ms
+ ✓ |node| src/ui/webmcp/observation.test.ts (1 test) 4ms
+ ✓ |node| src/render/webgl2/renderer.test.ts (2 tests) 3ms
+ ✓ |node| src/render/scene-loop.test.ts (17 tests) 10ms
+stderr | src/ui/hud/hud-state.test.ts > 攻击目标 > 没有相邻敌人以后忘掉旧目标，再出现时随机挑
+[SERVER_WRITE] Writing a signal on the server is deprecated and will become an error. Server render is pure: state changes flow from async sources (promises, async iterables), never setters — this write landed as inert data (nothing re-renders). If you are bridging a subscription, make it the async source itself instead of pushing writes from its callback.
+[SERVER_WRITE] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/server-write
+[SERVER_WRITE] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#server_write — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#server_write
+
+stderr | src/ui/webmcp/actions.test.ts > 同一种子下，读取再等待与真人短按一次的事件次序、生命、位置、用时、随机序列和下次输入时机一致
+[SERVER_WRITE] Writing a signal on the server is deprecated and will become an error. Server render is pure: state changes flow from async sources (promises, async iterables), never setters — this write landed as inert data (nothing re-renders). If you are bridging a subscription, make it the async source itself instead of pushing writes from its callback.
+[SERVER_WRITE] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/server-write
+[SERVER_WRITE] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#server_write — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#server_write
+
+ ✓ |node| src/ui/webmcp/actions.test.ts (20 tests) 84ms
+ ✓ |node| src/ui/hud/hud-state.test.ts (6 tests) 152ms
+ ✓ |ui| src/ui/testing/screens.ui.test.tsx (2 tests) 3ms
+ ✓ |app| src/ui/webmcp/webmcp.browser.test.tsx (4 tests) 26527ms
+   ✓ 丢失指针捕获或漏掉抬起后仍可授权；独立菜单事件在游戏处理之前撤权 369ms
+   ✓ 待确认不能重复输入；只认可真人确认，走一次真实地牢等待再复读 332ms
+   ✓ 取消不写入，切后台立即撤权，回到页面不重开，键盘和页面离开也撤权 1285ms
+
+ Test Files  8 passed (8)
+      Tests  57 passed (57)
+   Start at  03:26:31
+   Duration  31.20s (transform 36%, tests 32%, import 31%, worker 2%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 85.26% ( 833/977 )
+Branches     : 81.99% ( 419/511 )
+Functions    : 80.24% ( 195/243 )
+Lines        : 85.51% ( 738/863 )
+================================================================================
+------------------|---------|----------|---------|---------|---------------------------------------------------------------------------------------------------
+File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                 
+------------------|---------|----------|---------|---------|---------------------------------------------------------------------------------------------------
+All files         |   85.26 |    81.99 |   80.24 |   85.51 |                                                                                                   
+ render           |     100 |      100 |     100 |     100 |                                                                                                   
+  scene-loop.ts   |     100 |      100 |     100 |     100 |                                                                                                   
+ render/webgl2    |   85.53 |    78.57 |    87.5 |   85.53 |                                                                                                   
+  renderer.ts     |   85.53 |    78.57 |    87.5 |   85.53 | 104,167,178,189,220-234,252,270,278,285,370                                                       
+ ui               |   66.12 |       50 |   57.62 |   67.03 |                                                                                                   
+  game-view.ts    |   66.12 |       50 |   57.62 |   67.03 | 88-90,101-103,134-136,152-165,190,214-215,247-248,278-289,308-335,341-356,452-453,469-471,476-477 
+ ui/hud           |   68.46 |    50.81 |   54.05 |   68.46 |                                                                                                   
+  hud-state.ts    |   68.46 |    50.81 |   54.05 |   68.46 | 57-58,99-101,142,145-146,152-154,188-193,205,207,215-220,227-257                                  
+ ui/pages         |   85.41 |      100 |   90.32 |   85.36 |                                                                                                   
+  DungeonPage.tsx |   85.41 |      100 |   90.32 |   85.36 | 45-46,69-71,109                                                                                   
+ ui/webmcp        |    97.5 |    93.44 |     100 |   99.68 |                                                                                                   
+  WebMcp.tsx      |     100 |    91.66 |     100 |     100 | 78-91                                                                                             
+  actions.ts      |   97.24 |    94.78 |     100 |     100 | 88,121,153,183,209,262                                                                            
+  chrome.ts       |    98.7 |    97.01 |     100 |     100 | 151,162                                                                                           
+  lifecycle.ts    |   94.25 |    89.69 |     100 |   98.52 | 149                                                                                               
+  observation.ts  |     100 |      100 |     100 |     100 |                                                                                                   
+------------------|---------|----------|---------|---------|---------------------------------------------------------------------------------------------------

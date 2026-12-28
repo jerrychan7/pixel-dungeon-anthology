@@ -1,0 +1,7 @@
+
+Callers of "icon" (1):
+
+method com.github.epd.sprout.actors.buffs::Hunger::icon (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:117
+method      icon
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:45
+

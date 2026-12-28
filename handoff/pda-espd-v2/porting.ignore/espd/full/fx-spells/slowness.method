@@ -1,0 +1,10 @@
+
+Callers of "slowness" (2):
+
+method com.github.epd.sprout.effects::MagicMissile::slowness (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:138
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java:41
+
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:112
+

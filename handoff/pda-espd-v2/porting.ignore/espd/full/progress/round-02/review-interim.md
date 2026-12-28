@@ -1,0 +1,1 @@
+tree-d786b6d5fe7665da / drafts / task-79 / task-102-r02，06:55:11+08 开始。六项初审必改的主体改动已核，均与对应源码及约定相符。有一处新增时机表述需注意：新稿55（diff 37）‘拖动设置滑杆即写偏好并更新布局’，OptionSlider.java:97–101 拖动中只移滑块；105–115 松手才算 selectedVal 并 onChange，WndSettings.java:214–221 才写偏好和更新布局。正在核对其余改动，稍后发最终判定。

@@ -1,0 +1,52 @@
+**app/src/main/java/com/github/epd/sprout/sprites/OniSprite.java** — 50 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	import com.watabou.utils.Random;
+7	
+8	public class OniSprite extends MobSprite {
+9	
+10		private Animation kick;
+11	
+12		public OniSprite() {
+13			super();
+14	
+15			texture(Assets.ONI);
+16	
+17			TextureFilm frames = new TextureFilm(texture, 15, 14);
+18	
+19			idle = new Animation(6, true);
+20			idle.frames(frames, 1, 0, 1, 2);
+21	
+22			run = new Animation(15, true);
+23			run.frames(frames, 11, 12, 13, 14, 15, 16);
+24	
+25			attack = new Animation(12, false);
+26			attack.frames(frames, 3, 4, 3, 4);
+27	
+28			kick = new Animation(10, false);
+29			kick.frames(frames, 5, 6, 5);
+30	
+31			die = new Animation(15, false);
+32			die.frames(frames, 1, 7, 8, 8, 9, 10);
+33	
+34			play(idle);
+35		}
+36	
+37		@Override
+38		public void attack(int cell) {
+39			super.attack(cell);
+40			if (Random.Float() < 0.5f) {
+41				play(kick);
+42			}
+43		}
+44	
+45		@Override
+46		public void onComplete(Animation anim) {
+47			super.onComplete(anim == kick ? attack : anim);
+48		}
+49	}
+50	

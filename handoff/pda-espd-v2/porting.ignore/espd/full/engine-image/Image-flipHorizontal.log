@@ -1,0 +1,5 @@
+
+Callers of "flipHorizontal" (0):
+
+field com.watabou.noosa::Image::flipHorizontal (java) — app/src/main/java/com/watabou/noosa/Image.java:18
+[i] No callers found for "flipHorizontal"

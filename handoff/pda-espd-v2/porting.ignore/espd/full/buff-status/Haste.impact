@@ -1,0 +1,30 @@
+
+Impact of changing "Haste" — 14 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Haste (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Haste.java:9
+app/src/main/java/com/github/epd/sprout/actors/buffs/Haste.java
+  class       Haste:9
+  constant    DURATION:11
+  method      duration:28
+  method      toString:18
+  method      desc:23
+  method      icon:13
+
+app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java
+  namespace   com.github.epd.sprout.items.potions:2
+  method      apply:22
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java
+  namespace   com.github.epd.sprout.items.food:2
+  method      execute:29
+
+app/src/main/java/com/github/epd/sprout/items/DewVial.java
+  namespace   com.github.epd.sprout.items:2
+  method      execute:143
+

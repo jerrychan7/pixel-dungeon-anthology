@@ -1,0 +1,1754 @@
+{
+  "symbol": "AlphaTweener",
+  "targets": [
+    {
+      "name": "AlphaTweener",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java",
+      "startLine": 6,
+      "id": "class:e897c5736e36ca995b3e112c76440119",
+      "qualifiedName": "com.watabou.noosa.tweeners::AlphaTweener",
+      "language": "java"
+    },
+    {
+      "name": "AlphaTweener",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java",
+      "startLine": 13,
+      "id": "method:b6073c0d8a5385eedcebba983ecf1eee",
+      "qualifiedName": "com.watabou.noosa.tweeners::AlphaTweener::AlphaTweener",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "AlphaTweener.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "AlphaTweener",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java",
+        "startLine": 6,
+        "id": "class:e897c5736e36ca995b3e112c76440119",
+        "qualifiedName": "com.watabou.noosa.tweeners::AlphaTweener",
+        "language": "java"
+      },
+      "roots": [
+        "class:e897c5736e36ca995b3e112c76440119"
+      ],
+      "callers": [
+        {
+          "id": "namespace:1c456e50904ec02fc50dee475087a871",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1df7dd0bf4a66baa209b5ef40fdf1ee3",
+          "name": "com.github.epd.sprout.items.consumables",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:208ad66ba0a2f62f1e9e78356786c1db",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:2d8ca120ddd6b95a1a5aa9b8565d7777",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4047bbcd09d5db3f8eaeaafd7884955d",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:412f8610cd2e8f9c037f6f128bab1e40",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:55fb0e0e2ec0a213577fd84572b0f80a",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:589718514a3b22ec9b143a51561a764b",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:62177500f54f52c2b0d4ed99add5106d",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6600fd878de62b23947aeddbc068d686",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6b8338f2f5e18840d8536d53612a6046",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8c774a70d4d669d338ffc8a6e46ad6df",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:968fdf6cee96b1e1c5f793984e2802b4",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:99a7f26f9bcd4322ee4948e8eef3015b",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a6c4b2a8477fe4c54f97804814316c89",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ac35419b37fabfd27eb88ccae562f84f",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c8c60a9ecbdebb35e1f73196de88cfb4",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:dce84a81e1871b186f7848ba5111aa30",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e08c2b0445cfb7cd5a4f4603be050983",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f3bf9649534cf47827d7ebf8b2108338",
+          "name": "com.github.epd.sprout.items.potions",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f70e36fdb6c3417781536cdd8af6596c",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:012820bdb9d8e508e10a0ea3b1d3aa4a",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+          "startLine": 160,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            192
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:08aed2b76576242a5781a611bc93e18e",
+          "name": "spawnAt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java",
+          "startLine": 74,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:14aa1bda11964f431229576544f83caf",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+          "startLine": 161,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            205
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:26cc53b9754e98f6a67e4927054b02f8",
+          "name": "spawnAt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java",
+          "startLine": 144,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            153
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2e4b7cdac8d6db0a9d75baea6dca1dc3",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+          "startLine": 272,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            286
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2efa3de7d0bd6d638ee2320e3a8740f3",
+          "name": "spawnAt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java",
+          "startLine": 154,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            164
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33a079526a15540dd9cab9d9adae754a",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+          "startLine": 22,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:40c924ee29486b2a061df6cb5135c13a",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+          "startLine": 183,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            197
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:55a9baf280a94681be53a7070ad9dabb",
+          "name": "discover",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 39,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5a9eceb1f2ffcc3adae20fe7281aa623",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+          "startLine": 190,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            225
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6f0fad8c8a9b0b7b7e31f1792af7ae8e",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+          "startLine": 213,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            227
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:75d7bbd4b0f9f8b1bbef93f33cbf5b87",
+          "name": "melt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java",
+          "startLine": 40,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9a7a1286ad02cc09717ec1a05d1098e8",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java",
+          "startLine": 116,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            132
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9dcc5864d258181dd82f2f060647c674",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+          "startLine": 70,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a4fe4eacdb1e5c34a25b5afab97f03c9",
+          "name": "spawnAt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java",
+          "startLine": 136,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            146
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c5f7f992dd3ad32b6755bbeac69adec5",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+          "startLine": 52,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cd4088ae9aa21a943170fd25b8bc13eb",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+          "startLine": 73,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            106
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cf0b2b56597dad883fce564ed6c180aa",
+          "name": "melt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java",
+          "startLine": 60,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d27ef6cb13dd778fae2dd466b0f51f3d",
+          "name": "spawnAt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java",
+          "startLine": 143,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            152
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:edfe04adf641f9b3d05373b26a73bfa5",
+          "name": "press",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 160,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            186
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fff76a7cd4f004a970e020ed813b6aea",
+          "name": "appear",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+          "startLine": 63,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            72
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:1c456e50904ec02fc50dee475087a871",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1df7dd0bf4a66baa209b5ef40fdf1ee3",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:208ad66ba0a2f62f1e9e78356786c1db",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2d8ca120ddd6b95a1a5aa9b8565d7777",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4047bbcd09d5db3f8eaeaafd7884955d",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:412f8610cd2e8f9c037f6f128bab1e40",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:55fb0e0e2ec0a213577fd84572b0f80a",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:589718514a3b22ec9b143a51561a764b",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:62177500f54f52c2b0d4ed99add5106d",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6600fd878de62b23947aeddbc068d686",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6b8338f2f5e18840d8536d53612a6046",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 28,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8c774a70d4d669d338ffc8a6e46ad6df",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:968fdf6cee96b1e1c5f793984e2802b4",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:99a7f26f9bcd4322ee4948e8eef3015b",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a6c4b2a8477fe4c54f97804814316c89",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ac35419b37fabfd27eb88ccae562f84f",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c8c60a9ecbdebb35e1f73196de88cfb4",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:dce84a81e1871b186f7848ba5111aa30",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e08c2b0445cfb7cd5a4f4603be050983",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f3bf9649534cf47827d7ebf8b2108338",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f70e36fdb6c3417781536cdd8af6596c",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.AlphaTweener"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:012820bdb9d8e508e10a0ea3b1d3aa4a",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 192,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:08aed2b76576242a5781a611bc93e18e",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 83,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:14aa1bda11964f431229576544f83caf",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 205,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:26cc53b9754e98f6a67e4927054b02f8",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 153,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:2e4b7cdac8d6db0a9d75baea6dca1dc3",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 286,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:2efa3de7d0bd6d638ee2320e3a8740f3",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 164,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:33a079526a15540dd9cab9d9adae754a",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 28,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:40c924ee29486b2a061df6cb5135c13a",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 197,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:55a9baf280a94681be53a7070ad9dabb",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 49,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:5a9eceb1f2ffcc3adae20fe7281aa623",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 225,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:6f0fad8c8a9b0b7b7e31f1792af7ae8e",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 227,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:75d7bbd4b0f9f8b1bbef93f33cbf5b87",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 42,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:9a7a1286ad02cc09717ec1a05d1098e8",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 132,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:9dcc5864d258181dd82f2f060647c674",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 103,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:a4fe4eacdb1e5c34a25b5afab97f03c9",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 146,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:c5f7f992dd3ad32b6755bbeac69adec5",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 73,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:cd4088ae9aa21a943170fd25b8bc13eb",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 106,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:cf0b2b56597dad883fce564ed6c180aa",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 62,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:d27ef6cb13dd778fae2dd466b0f51f3d",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 152,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:edfe04adf641f9b3d05373b26a73bfa5",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 186,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:fff76a7cd4f004a970e020ed813b6aea",
+          "target": "class:e897c5736e36ca995b3e112c76440119",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "AlphaTweener"
+          },
+          "line": 72,
+          "column": 24,
+          "provenance": null
+        }
+      ],
+      "total": 42,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "AlphaTweener",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java",
+        "startLine": 13,
+        "id": "method:b6073c0d8a5385eedcebba983ecf1eee",
+        "qualifiedName": "com.watabou.noosa.tweeners::AlphaTweener::AlphaTweener",
+        "language": "java"
+      },
+      "roots": [
+        "method:b6073c0d8a5385eedcebba983ecf1eee"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.consumables",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.potions",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+      "startLine": 160,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        192
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnAt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java",
+      "startLine": 74,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        83
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+      "startLine": 161,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        205
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnAt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java",
+      "startLine": 144,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        153
+      ],
+      "recursive": false
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+      "startLine": 272,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        286
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnAt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java",
+      "startLine": 154,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        164
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+      "startLine": 22,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+      "startLine": 183,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        197
+      ],
+      "recursive": false
+    },
+    {
+      "name": "discover",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 39,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+      "startLine": 190,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        225
+      ],
+      "recursive": false
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+      "startLine": 213,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        227
+      ],
+      "recursive": false
+    },
+    {
+      "name": "melt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java",
+      "startLine": 40,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java",
+      "startLine": 116,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        132
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+      "startLine": 70,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnAt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java",
+      "startLine": 136,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        146
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+      "startLine": 52,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+      "startLine": 73,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        106
+      ],
+      "recursive": false
+    },
+    {
+      "name": "melt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java",
+      "startLine": 60,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnAt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java",
+      "startLine": 143,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        152
+      ],
+      "recursive": false
+    },
+    {
+      "name": "press",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 160,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        186
+      ],
+      "recursive": false
+    },
+    {
+      "name": "appear",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+      "startLine": 63,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        72
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 42,
+  "limit": 3000,
+  "truncated": false
+}

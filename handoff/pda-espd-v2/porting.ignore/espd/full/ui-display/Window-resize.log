@@ -1,0 +1,133 @@
+
+Callers of "resize" (43):
+
+method com.github.epd.sprout.ui::Window::resize (java) — app/src/main/java/com/github/epd/sprout/ui/Window.java:90
+method      WndBlacksmith2
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:90
+
+method      WndMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndMessage.java:24
+
+method      WndItem
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:84
+
+method      WndHlpCatTS
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java:38
+
+method      WndTradeItem
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:104
+
+method      WndSadGhost
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:85
+
+method      WndInfoCell
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:64
+
+method      WndHlpCatIntro
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java:42
+
+method      WndDewDrawInfo
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:76
+
+method      WndDewVial
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:128
+
+method      WndOtiluke2
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:420
+
+method      WndChooseWay
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:69
+
+method      WndInfoBuff
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:45
+
+method      WndOptions
+  app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:51
+
+method      WndAscend
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:52
+
+method      WndHlpCatItem
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java:35
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:78
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:160
+
+method      WndChallenges
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:56
+
+method      WndRecoverSave
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:63
+
+method      WndHelp
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java:34
+
+method      WndJournal
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:35
+
+method      WndStory
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:106
+
+method      WndPetHaste
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:68
+
+method      WndTinkerer
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:65
+
+method      WndHlpCatMec
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java:27
+
+method      WndGame
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:103
+
+method      WndTinkerer3
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:46
+
+method      fillFields
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:72
+
+method      WndList
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:54
+
+method      WndBalance
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:178
+
+method      WndTradeItem
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:176, 180
+
+method      WndOtilukeMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:50
+
+method      WndResurrect
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:74
+
+method      WndWandmaker
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:71
+
+method      WndBlacksmith
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:81
+
+method      WndTitledMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:37
+
+method      HelpIndex
+  app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java:48
+
+method      WndTinkerer2
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:76, 94, 111
+
+method      WndDescend
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:56
+
+method      WndHlpCatItemMisc
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java:45
+
+method      WndImp
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:55
+
+method      WndOtiluke
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:537, 539
+

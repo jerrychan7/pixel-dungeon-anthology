@@ -1,0 +1,38 @@
+**trigger** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java:22
+**Signature:** `void (int pos, Char ch)`
+
+00x66CCEE
+
+```java
+22		public static void trigger(int pos, Char ch) {
+23	
+24			if (ch instanceof SheepSokoban) {
+25				ch.destroy();
+26				ch.sprite.killAndErase();
+27				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+28				SheepSokobanCorner s = new SheepSokobanCorner();
+29				s.pos = pos;
+30				GameScene.add(s, SPAWN_DELAY);
+31			} else if (ch instanceof SheepSokobanCorner) {
+32				ch.destroy();
+33				ch.sprite.killAndErase();
+34				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+35				SheepSokobanStop s = new SheepSokobanStop();
+36				s.pos = pos;
+37				GameScene.add(s, SPAWN_DELAY);
+38	
+39			} else if (ch instanceof SheepSokobanSwitch) {
+40				ch.destroy();
+41				ch.sprite.killAndErase();
+42				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+43				SheepSokoban s = new SheepSokoban();
+44				s.pos = pos;
+45				GameScene.add(s, SPAWN_DELAY);
+46			}
+47		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** burst (app/src/main/java/com/watabou/noosa/particles/Emitter.java:58), destroy (app/src/main/java/com/github/epd/sprout/actors/Char.java:302), get (app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:11), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:615), killAndErase (app/src/main/java/com/watabou/noosa/Gizmo.java:69), SheepSokoban (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:13), SheepSokobanCorner (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:13), SheepSokobanStop (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanStop.java:10), ElmoParticle (app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java:8), SPAWN_DELAY (app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java:18)
+**Called by ←** mobPress (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:297), press (app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:101), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:415), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:320), mobPress (app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:352), press (app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:263), press (app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:265), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:413), press (app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:199), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:413), press (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:194), press (app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:264), +5 more

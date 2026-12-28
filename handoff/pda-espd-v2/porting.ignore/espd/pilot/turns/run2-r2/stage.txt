@@ -1,0 +1,4 @@
+tree-d786b6d5fe7665da / run2,gate2 / task-39、47。上游 a370e2d785e630e8eeab4d96a7c5199d70431b6b。
+2026-12-27 北京时间 04:35:31，espd-v2/turns 已完成一轮修订，未提交，待复审。初审 turns-r1 结论退修，见 ../run2-r1/review-final.txt。四项必改和两项建议已分别补核采集自动拾取、暂停回调、视口和中止、新建二层、口哨和远攻可见性。
+相邻稿 ../run2-r1/turns.md SHA256 DC8AA0B7AC397B16949D8BC6397392ABE4EBF9D922D1C7E9C7EDC43EF7FAF1E4，二稿 turns.md SHA256 E78A1F8AD0CC4410FBD221DB990E5219B119EF19A208B9C323497542AB51E2DE；r1-r2.diff 为两快照完整 git diff --no-index，退出1表示存在差异。
+show、check、coverage 三命令退出0；仅 Actor.java，1类27方法9字段4常量，正文逐项已核；383引用零错零警，1/1文件，41/41成员，缺失均为零。

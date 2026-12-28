@@ -1,0 +1,12 @@
+
+Callers of "spawnAround2x" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::RedWraith::spawnAround2x (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:127 (1):
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:117
+
+
+method com.github.epd.sprout.actors.mobs::Wraith::spawnAround2x (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:145 (0):
+
+  (no callers)

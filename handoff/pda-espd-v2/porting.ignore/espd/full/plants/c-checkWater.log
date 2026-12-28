@@ -1,0 +1,14 @@
+
+Callers of "checkWater" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.plants::Flytrap::checkWater (java) — app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:61 (1):
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:152
+
+
+method com.github.epd.sprout.plants::Phaseshift::checkWater (java) — app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:61 (1):
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:149
+

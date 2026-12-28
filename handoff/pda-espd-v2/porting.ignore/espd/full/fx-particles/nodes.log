@@ -1,0 +1,1140 @@
+**app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java** — 47 lines, 9 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java, app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java, app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, +1 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.Random;
+8	
+9	public class BlastParticle extends PixelParticle.Shrinking {
+10	
+11		public static final Factory FACTORY = new Factory() {
+12			@Override
+13			public void emit(Emitter emitter, int index, float x, float y) {
+14				((BlastParticle) emitter.recycle(BlastParticle.class)).reset(x, y);
+15			}
+16	
+17			@Override
+18			public boolean lightMode() {
+19				return true;
+20			}
+21		};
+22	
+23		public BlastParticle() {
+24			super();
+25	
+26			color(0xEE7722);
+27			acc.set(0, +50);
+28		}
+29	
+30		public void reset(float x, float y) {
+31			revive();
+32	
+33			this.x = x;
+34			this.y = y;
+35	
+36			left = lifespan = Random.Float();
+37	
+38			size = 8;
+39			speed.polar(-Random.Float(3.1415926f), Random.Float(32, 64));
+40		}
+41	
+42		@Override
+43		public void update() {
+44			super.update();
+45			am = left > 0.8f ? (1 - left) * 5 : 1;
+46		}
+47	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java** — 69 lines, 13 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java, app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.PointF;
+8	import com.watabou.utils.Random;
+9	
+10	public class BloodParticle extends PixelParticle.Shrinking {
+11	
+12		public static final Emitter.Factory FACTORY = new Factory() {
+13			@Override
+14			public void emit(Emitter emitter, int index, float x, float y) {
+15				((BloodParticle) emitter.recycle(BloodParticle.class)).reset(x, y);
+16			}
+17		};
+18	
+19		public static final Emitter.Factory BURST = new Factory() {
+20			@Override
+21			public void emit( Emitter emitter, int index, float x, float y ) {
+22				((BloodParticle)emitter.recycle( BloodParticle.class )).resetBurst( x, y );
+23			}
+24			@Override
+25			public boolean lightMode() {
+26				return true;
+27			}
+28		};
+29	
+30		public BloodParticle() {
+31			super();
+32	
+33			color(0xFFFFFF);
+34			lifespan = 0.8f;
+35	
+36			acc.set(0, +40);
+37		}
+38	
+39		public void reset(float x, float y) {
+40			revive();
+41	
+42			this.x = x;
+43			this.y = y;
+44	
+45			left = lifespan;
+46	
+47			size = 4;
+48			speed.set(0);
+49		}
+50	
+51		public void resetBurst( float x, float y ) {
+52			revive();
+53	
+54			this.x = x;
+55			this.y = y;
+56	
+57			speed.polar( Random.Float(PointF.PI2), Random.Float( 16, 32 ) );
+58			size = 5;
+59	
+60			left = 0.5f;
+61		}
+62	
+63		@Override
+64		public void update() {
+65			super.update();
+66			float p = left / lifespan;
+67			am = p > 0.6f ? (1 - p) * 2.5f : 1;
+68		}
+69	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java** — 44 lines, 8 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java, app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java, app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java, app/src/main/java/com/github/epd/sprout/plants/Earthroot.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.Random;
+9	
+10	public class EarthParticle extends PixelParticle {
+11	
+12		public static final Emitter.Factory FACTORY = new Factory() {
+13			@Override
+14			public void emit(Emitter emitter, int index, float x, float y) {
+15				((EarthParticle) emitter.recycle(EarthParticle.class)).reset(x, y);
+16			}
+17		};
+18	
+19		public EarthParticle() {
+20			super();
+21	
+22			color(ColorMath.random(0x444444, 0x777766));
+23			angle = Random.Float(-30, 30);
+24	
+25			lifespan = 0.5f;
+26		}
+27	
+28		public void reset(float x, float y) {
+29			revive();
+30	
+31			this.x = x;
+32			this.y = y;
+33	
+34			left = lifespan;
+35		}
+36	
+37		@Override
+38		public void update() {
+39			super.update();
+40	
+41			float p = left / lifespan;
+42			size((p < 0.5f ? p : 1 - p) * 16);
+43		}
+44	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java** — 49 lines, 9 symbols · used by 20 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, +12 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	
+8	public class ElmoParticle extends PixelParticle.Shrinking {
+9	
+10		public static final Emitter.Factory FACTORY = new Factory() {
+11			@Override
+12			public void emit(Emitter emitter, int index, float x, float y) {
+13				((ElmoParticle) emitter.recycle(ElmoParticle.class)).reset(x, y);
+14			}
+15	
+16			@Override
+17			public boolean lightMode() {
+18				return true;
+19			}
+20		};
+21	
+22		public ElmoParticle() {
+23			super();
+24	
+25			color(0x22EE66);
+26			lifespan = 0.6f;
+27	
+28			acc.set(0, -80);
+29		}
+30	
+31		public void reset(float x, float y) {
+32			revive();
+33	
+34			this.x = x;
+35			this.y = y;
+36	
+37			left = lifespan;
+38	
+39			size = 4;
+40			speed.set(0);
+41		}
+42	
+43		@Override
+44		public void update() {
+45			super.update();
+46			float p = left / lifespan;
+47			am = p > 0.8f ? (1 - p) * 5 : 1;
+48		}
+49	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java** — 51 lines, 9 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.PointF;
+8	import com.watabou.utils.Random;
+9	
+10	public class EnergyParticle extends PixelParticle {
+11	
+12		public static final Emitter.Factory FACTORY = new Factory() {
+13			@Override
+14			public void emit(Emitter emitter, int index, float x, float y) {
+15				((EnergyParticle) emitter.recycle(EnergyParticle.class))
+16						.reset(x, y);
+17			}
+18	
+19			@Override
+20			public boolean lightMode() {
+21				return true;
+22			}
+23		};
+24	
+25		public EnergyParticle() {
+26			super();
+27	
+28			lifespan = 1f;
+29			color(0xFFFFAA);
+30	
+31			speed.polar(Random.Float(PointF.PI2), Random.Float(24, 32));
+32		}
+33	
+34		public void reset(float x, float y) {
+35			revive();
+36	
+37			left = lifespan;
+38	
+39			this.x = x - speed.x * lifespan;
+40			this.y = y - speed.y * lifespan;
+41		}
+42	
+43		@Override
+44		public void update() {
+45			super.update();
+46	
+47			float p = left / lifespan;
+48			am = p < 0.5f ? p * p * 4 : (1 - p) * 2;
+49			size(Random.Float(5 * left / lifespan));
+50		}
+51	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/FlameParticle.java** — 49 lines, 9 symbols · used by 15 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java, app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java, +7 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	
+8	public class FlameParticle extends PixelParticle.Shrinking {
+9	
+10		public static final Emitter.Factory FACTORY = new Factory() {
+11			@Override
+12			public void emit(Emitter emitter, int index, float x, float y) {
+13				((FlameParticle) emitter.recycle(FlameParticle.class)).reset(x, y);
+14			}
+15	
+16			@Override
+17			public boolean lightMode() {
+18				return true;
+19			}
+20		};
+21	
+22		public FlameParticle() {
+23			super();
+24	
+25			color(0xEE7722);
+26			lifespan = 0.6f;
+27	
+28			acc.set(0, -80);
+29		}
+30	
+31		public void reset(float x, float y) {
+32			revive();
+33	
+34			this.x = x;
+35			this.y = y;
+36	
+37			left = lifespan;
+38	
+39			size = 4;
+40			speed.set(0);
+41		}
+42	
+43		@Override
+44		public void update() {
+45			super.update();
+46			float p = left / lifespan;
+47			am = p > 0.8f ? (1 - p) * 5 : 1;
+48		}
+49	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java** — 93 lines, 16 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java, app/src/main/java/com/watabou/noosa/Group.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.watabou.noosa.Game;
+7	import com.watabou.noosa.Group;
+8	import com.watabou.noosa.particles.Emitter;
+9	import com.watabou.noosa.particles.Emitter.Factory;
+10	import com.watabou.noosa.particles.PixelParticle;
+11	import com.watabou.utils.PointF;
+12	import com.watabou.utils.Random;
+13	
+14	public class FlowParticle extends PixelParticle {
+15	
+16		public static final Emitter.Factory FACTORY = new Factory() {
+17			@Override
+18			public void emit(Emitter emitter, int index, float x, float y) {
+19				((FlowParticle) emitter.recycle(FlowParticle.class)).reset(x, y);
+20			}
+21		};
+22	
+23		public FlowParticle() {
+24			super();
+25	
+26			lifespan = 0.6f;
+27			acc.set(0, 32);
+28			angularSpeed = Random.Float(-360, +360);
+29		}
+30	
+31		public void reset(float x, float y) {
+32			revive();
+33	
+34			left = lifespan;
+35	
+36			this.x = x;
+37			this.y = y;
+38	
+39			am = 0;
+40			size(0);
+41			speed.set(0);
+42		}
+43	
+44		@Override
+45		public void update() {
+46			super.update();
+47	
+48			float p = left / lifespan;
+49			am = (p < 0.5f ? p : 1 - p) * 0.6f;
+50			size((1 - p) * 4);
+51		}
+52	
+53		public static class Flow extends Group {
+54	
+55			private static final float DELAY = 0.1f;
+56	
+57			private int pos;
+58	
+59			private float x;
+60			private float y;
+61	
+62			private float delay;
+63	
+64			public Flow(int pos) {
+65				super();
+66	
+67				this.pos = pos;
+68	
+69				PointF p = DungeonTilemap.tileToWorld(pos);
+70				x = p.x;
+71				y = p.y + DungeonTilemap.SIZE - 1;
+72	
+73				delay = Random.Float(DELAY);
+74			}
+75	
+76			@Override
+77			public void update() {
+78	
+79				if (visible = Dungeon.visible[pos]) {
+80	
+81					super.update();
+82	
+83					if ((delay -= Game.elapsed) <= 0) {
+84	
+85						delay = Random.Float(DELAY);
+86	
+87						((FlowParticle) recycle(FlowParticle.class)).reset(x
+88								+ Random.Float(DungeonTilemap.SIZE), y);
+89					}
+90				}
+91			}
+92		}
+93	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java** — 55 lines, 12 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.watabou.noosa.particles.Emitter;
+6	import com.watabou.noosa.particles.Emitter.Factory;
+7	import com.watabou.noosa.particles.PixelParticle;
+8	import com.watabou.utils.ColorMath;
+9	import com.watabou.utils.Random;
+10	
+11	public class LeafParticle extends PixelParticle.Shrinking {
+12	
+13		public static int color1;
+14		public static int color2;
+15	
+16		public static final Emitter.Factory GENERAL = new Factory() {
+17			@Override
+18			public void emit(Emitter emitter, int index, float x, float y) {
+19				LeafParticle p = ((LeafParticle) emitter
+20						.recycle(LeafParticle.class));
+21				p.color(ColorMath.random(0x004400, 0x88CC44));
+22				p.reset(x, y);
+23			}
+24		};
+25	
+26		public static final Emitter.Factory LEVEL_SPECIFIC = new Factory() {
+27			@Override
+28			public void emit(Emitter emitter, int index, float x, float y) {
+29				LeafParticle p = ((LeafParticle) emitter
+30						.recycle(LeafParticle.class));
+31				p.color(ColorMath
+32						.random(Dungeon.level.color1, Dungeon.level.color2));
+33				p.reset(x, y);
+34			}
+35		};
+36	
+37		public LeafParticle() {
+38			super();
+39	
+40			lifespan = 1.2f;
+41			acc.set(0, 25);
+42		}
+43	
+44		public void reset(float x, float y) {
+45			revive();
+46	
+47			this.x = x;
+48			this.y = y;
+49	
+50			speed.set(Random.Float(-8, +8), -20);
+51	
+52			left = lifespan;
+53			size = Random.Float(2, 3);
+54		}
+55	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java** — 76 lines, 14 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java, app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java, app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.Random;
+9	
+10	public class PoisonParticle extends PixelParticle {
+11	
+12		public static final Emitter.Factory MISSILE = new Factory() {
+13			@Override
+14			public void emit(Emitter emitter, int index, float x, float y) {
+15				((PoisonParticle) emitter.recycle(PoisonParticle.class))
+16						.resetMissile(x, y);
+17			}
+18	
+19			@Override
+20			public boolean lightMode() {
+21				return true;
+22			}
+23		};
+24	
+25		public static final Emitter.Factory SPLASH = new Factory() {
+26			@Override
+27			public void emit(Emitter emitter, int index, float x, float y) {
+28				((PoisonParticle) emitter.recycle(PoisonParticle.class))
+29						.resetSplash(x, y);
+30			}
+31	
+32			@Override
+33			public boolean lightMode() {
+34				return true;
+35			}
+36		};
+37	
+38		public PoisonParticle() {
+39			super();
+40	
+41			lifespan = 0.6f;
+42	
+43			acc.set(0, +30);
+44		}
+45	
+46		public void resetMissile(float x, float y) {
+47			revive();
+48	
+49			this.x = x;
+50			this.y = y;
+51	
+52			left = lifespan;
+53	
+54			speed.polar(-Random.Float(3.1415926f), Random.Float(6));
+55		}
+56	
+57		public void resetSplash(float x, float y) {
+58			revive();
+59	
+60			this.x = x;
+61			this.y = y;
+62	
+63			left = lifespan;
+64	
+65			speed.polar(Random.Float(3.1415926f), Random.Float(10, 20));
+66		}
+67	
+68		@Override
+69		public void update() {
+70			super.update();
+71			// alpha: 1 -> 0; size: 1 -> 4
+72			size(4 - (am = left / lifespan) * 3);
+73			// color: 0x8844FF -> 0x00FF00
+74			color(ColorMath.interpolate(0x00FF00, 0x8844FF, am));
+75		}
+76	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java** — 70 lines, 13 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java, app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java, +5 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.PointF;
+9	import com.watabou.utils.Random;
+10	
+11	public class PurpleParticle extends PixelParticle {
+12	
+13		public static final Emitter.Factory MISSILE = new Factory() {
+14			@Override
+15			public void emit(Emitter emitter, int index, float x, float y) {
+16				((PurpleParticle) emitter.recycle(PurpleParticle.class))
+17						.reset(x, y);
+18			}
+19		};
+20	
+21		public static final Emitter.Factory BURST = new Factory() {
+22			@Override
+23			public void emit(Emitter emitter, int index, float x, float y) {
+24				((PurpleParticle) emitter.recycle(PurpleParticle.class))
+25						.resetBurst(x, y);
+26			}
+27	
+28			@Override
+29			public boolean lightMode() {
+30				return true;
+31			}
+32		};
+33	
+34		public PurpleParticle() {
+35			super();
+36	
+37			lifespan = 0.5f;
+38		}
+39	
+40		public void reset(float x, float y) {
+41			revive();
+42	
+43			this.x = x;
+44			this.y = y;
+45	
+46			speed.set(Random.Float(-5, +5), Random.Float(-5, +5));
+47	
+48			left = lifespan;
+49		}
+50	
+51		public void resetBurst(float x, float y) {
+52			revive();
+53	
+54			this.x = x;
+55			this.y = y;
+56	
+57			speed.polar(Random.Float(PointF.PI2), Random.Float(16, 32));
+58	
+59			left = lifespan;
+60		}
+61	
+62		@Override
+63		public void update() {
+64			super.update();
+65			// alpha: 1 -> 0; size: 1 -> 5
+66			size(5 - (am = left / lifespan) * 4);
+67			// color: 0xFF0044 -> 0x220066
+68			color(ColorMath.interpolate(0x220066, 0xFF0044, am));
+69		}
+70	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java** — 59 lines, 10 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	package com.github.epd.sprout.effects.particles;
+2	
+3	import com.watabou.noosa.particles.Emitter;
+4	import com.watabou.noosa.particles.PixelParticle;
+5	import com.watabou.utils.PointF;
+6	import com.watabou.utils.Random;
+7	
+8	public class RainbowParticle extends PixelParticle {
+9	
+10		public static final Emitter.Factory BURST = new Emitter.Factory() {
+11			@Override
+12			public void emit(Emitter emitter, int index, float x, float y) {
+13				((RainbowParticle) emitter.recycle(RainbowParticle.class)).resetBurst(x, y);
+14			}
+15	
+16			@Override
+17			public boolean lightMode() {
+18				return true;
+19			}
+20		};
+21	
+22	
+23		public RainbowParticle() {
+24			super();
+25			color(Random.Int(0x1000000));
+26			lifespan = 0.5f;
+27		}
+28	
+29	
+30		public void reset(float x, float y) {
+31			revive();
+32	
+33			this.x = x;
+34			this.y = y;
+35	
+36			speed.set(Random.Float(-5, +5), Random.Float(-5, +5));
+37	
+38			left = lifespan;
+39		}
+40	
+41		public void resetBurst(float x, float y) {
+42			revive();
+43	
+44			this.x = x;
+45			this.y = y;
+46	
+47			speed.polar(Random.Float(PointF.PI2), Random.Float(16, 32));
+48	
+49			left = lifespan;
+50		}
+51	
+52		@Override
+53		public void update() {
+54			super.update();
+55			// alpha: 1 -> 0; size: 1 -> 5
+56			size(5 - (am = left / lifespan) * 4);
+57		}
+58	}
+59	
+**app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java** — 80 lines, 15 symbols · used by 21 files: app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, +13 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.PointF;
+9	import com.watabou.utils.Random;
+10	
+11	public class ShadowParticle extends PixelParticle.Shrinking {
+12	
+13		public static final Emitter.Factory MISSILE = new Factory() {
+14			@Override
+15			public void emit(Emitter emitter, int index, float x, float y) {
+16				((ShadowParticle) emitter.recycle(ShadowParticle.class))
+17						.reset(x, y);
+18			}
+19		};
+20	
+21		public static final Emitter.Factory CURSE = new Factory() {
+22			@Override
+23			public void emit(Emitter emitter, int index, float x, float y) {
+24				((ShadowParticle) emitter.recycle(ShadowParticle.class))
+25						.resetCurse(x, y);
+26			}
+27		};
+28	
+29		public static final Emitter.Factory UP = new Factory() {
+30			@Override
+31			public void emit(Emitter emitter, int index, float x, float y) {
+32				((ShadowParticle) emitter.recycle(ShadowParticle.class)).resetUp(x,
+33						y);
+34			}
+35		};
+36	
+37		public void reset(float x, float y) {
+38			revive();
+39	
+40			this.x = x;
+41			this.y = y;
+42	
+43			speed.set(Random.Float(-5, +5), Random.Float(-5, +5));
+44	
+45			size = 6;
+46			left = lifespan = 0.5f;
+47		}
+48	
+49		public void resetCurse(float x, float y) {
+50			revive();
+51	
+52			size = 8;
+53			left = lifespan = 0.5f;
+54	
+55			speed.polar(Random.Float(PointF.PI2), Random.Float(16, 32));
+56			this.x = x - speed.x * lifespan;
+57			this.y = y - speed.y * lifespan;
+58		}
+59	
+60		public void resetUp(float x, float y) {
+61			revive();
+62	
+63			speed.set(Random.Float(-8, +8), Random.Float(-32, -48));
+64			this.x = x;
+65			this.y = y;
+66	
+67			size = 6;
+68			left = lifespan = 1f;
+69		}
+70	
+71		@Override
+72		public void update() {
+73			super.update();
+74	
+75			float p = left / lifespan;
+76			// alpha: 0 -> 1 -> 0; size: 6 -> 0; color: 0x660044 -> 0x000000
+77			color(ColorMath.interpolate(0x000000, 0x440044, p));
+78			am = p < 0.5f ? p * p * 4 : (1 - p) * 2;
+79		}
+80	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/ShaftParticle.java** — 51 lines, 10 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java, app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java, app/src/main/java/com/github/epd/sprout/plants/Sungrass.java, app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.Random;
+8	
+9	public class ShaftParticle extends PixelParticle {
+10	
+11		public static final Emitter.Factory FACTORY = new Factory() {
+12			@Override
+13			public void emit(Emitter emitter, int index, float x, float y) {
+14				((ShaftParticle) emitter.recycle(ShaftParticle.class)).reset(x, y);
+15			}
+16	
+17			@Override
+18			public boolean lightMode() {
+19				return true;
+20			}
+21		};
+22	
+23		public ShaftParticle() {
+24			super();
+25	
+26			lifespan = 1.2f;
+27			speed.set(0, -6);
+28		}
+29	
+30		private float offs;
+31	
+32		public void reset(float x, float y) {
+33			revive();
+34	
+35			this.x = x;
+36			this.y = y;
+37	
+38			offs = -Random.Float(lifespan);
+39			left = lifespan - offs;
+40		}
+41	
+42		@Override
+43		public void update() {
+44			super.update();
+45	
+46			float p = left / lifespan;
+47			am = p < 0.5f ? p : 1 - p;
+48			scale.x = (1 - p) * 4;
+49			scale.y = 16 + (1 - p) * 16;
+50		}
+51	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/SmokeParticle.java** — 44 lines, 8 symbols · used by 11 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java, app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, +3 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.Random;
+8	
+9	public class SmokeParticle extends PixelParticle {
+10	
+11		public static final Factory FACTORY = new Factory() {
+12			@Override
+13			public void emit(Emitter emitter, int index, float x, float y) {
+14				((SmokeParticle) emitter.recycle(SmokeParticle.class)).reset(x, y);
+15			}
+16		};
+17	
+18		public SmokeParticle() {
+19			super();
+20	
+21			color(0x222222);
+22	
+23			acc.set(0, -40);
+24		}
+25	
+26		public void reset(float x, float y) {
+27			revive();
+28	
+29			this.x = x;
+30			this.y = y;
+31	
+32			left = lifespan = Random.Float(0.6f, 1f);
+33			speed.set(Random.Float(-4, +4), Random.Float(-8, +8));
+34		}
+35	
+36		@Override
+37		public void update() {
+38			super.update();
+39	
+40			float p = left / lifespan;
+41			am = p > 0.8f ? 2 - 2 * p : p * 0.5f;
+42			size(16 - p * 8);
+43		}
+44	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/SnowParticle.java** — 39 lines, 8 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java, app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java, app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java, app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.Random;
+8	
+9	public class SnowParticle extends PixelParticle {
+10	
+11		public static final Emitter.Factory FACTORY = new Factory() {
+12			@Override
+13			public void emit(Emitter emitter, int index, float x, float y) {
+14				((SnowParticle) emitter.recycle(SnowParticle.class)).reset(x, y);
+15			}
+16		};
+17	
+18		public SnowParticle() {
+19			super();
+20			speed.set(0, Random.Float(5, 8));
+21			lifespan = 1.2f;
+22		}
+23	
+24		public void reset(float x, float y) {
+25			revive();
+26	
+27			this.x = x;
+28			this.y = y - speed.y * lifespan;
+29	
+30			left = lifespan;
+31		}
+32	
+33		@Override
+34		public void update() {
+35			super.update();
+36			float p = left / lifespan;
+37			am = (p < 0.5f ? p : 1 - p) * 1.5f;
+38		}
+39	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java** — 47 lines, 9 symbols · used by 23 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java, app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java, +15 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.Random;
+8	
+9	public class SparkParticle extends PixelParticle {
+10	
+11		public static final Emitter.Factory FACTORY = new Factory() {
+12			@Override
+13			public void emit(Emitter emitter, int index, float x, float y) {
+14				((SparkParticle) emitter.recycle(SparkParticle.class)).reset(x, y);
+15			}
+16	
+17			@Override
+18			public boolean lightMode() {
+19				return true;
+20			}
+21		};
+22	
+23		public SparkParticle() {
+24			super();
+25	
+26			size(2);
+27	
+28			acc.set(0, +50);
+29		}
+30	
+31		public void reset(float x, float y) {
+32			revive();
+33	
+34			this.x = x;
+35			this.y = y;
+36	
+37			left = lifespan = Random.Float(0.5f, 1.0f);
+38	
+39			speed.polar(-Random.Float(3.1415926f), Random.Float(20, 40));
+40		}
+41	
+42		@Override
+43		public void update() {
+44			super.update();
+45			size(Random.Float(5 * left / lifespan));
+46		}
+47	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java** — 45 lines, 8 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.Random;
+8	
+9	public class WebParticle extends PixelParticle {
+10	
+11		public static final Emitter.Factory FACTORY = new Factory() {
+12			@Override
+13			public void emit(Emitter emitter, int index, float x, float y) {
+14				for (int i = 0; i < 3; i++) {
+15					((WebParticle) emitter.recycle(WebParticle.class)).reset(x, y);
+16				}
+17			}
+18		};
+19	
+20		public WebParticle() {
+21			super();
+22	
+23			color(0xCCCCCC);
+24			lifespan = 2f;
+25		}
+26	
+27		public void reset(float x, float y) {
+28			revive();
+29	
+30			this.x = x;
+31			this.y = y;
+32	
+33			left = lifespan;
+34			angle = Random.Float(360);
+35		}
+36	
+37		@Override
+38		public void update() {
+39			super.update();
+40	
+41			float p = left / lifespan;
+42			am = p < 0.5f ? p : 1 - p;
+43			scale.y = 16 + p * 8;
+44		}
+45	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java** — 96 lines, 17 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java, app/src/main/java/com/watabou/noosa/Group.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.watabou.noosa.Game;
+7	import com.watabou.noosa.Group;
+8	import com.watabou.noosa.particles.Emitter;
+9	import com.watabou.noosa.particles.Emitter.Factory;
+10	import com.watabou.noosa.particles.PixelParticle;
+11	import com.watabou.utils.PointF;
+12	import com.watabou.utils.Random;
+13	
+14	public class WindParticle extends PixelParticle {
+15	
+16		public static final Emitter.Factory FACTORY = new Factory() {
+17			@Override
+18			public void emit(Emitter emitter, int index, float x, float y) {
+19				((WindParticle) emitter.recycle(WindParticle.class)).reset(x, y);
+20			}
+21		};
+22	
+23		private static float angle = Random.Float(PointF.PI2);
+24		private static PointF speed = new PointF().polar(angle, 5);
+25	
+26		public WindParticle() {
+27			super();
+28	
+29			lifespan = Random.Float(1, 2);
+30			scale.set(size = Random.Float(3));
+31		}
+32	
+33		public void reset(float x, float y) {
+34			revive();
+35	
+36			left = lifespan;
+37	
+38			super.speed.set(WindParticle.speed);
+39			super.speed.scale(size);
+40	
+41			this.x = x - super.speed.x * lifespan / 2;
+42			this.y = y - super.speed.y * lifespan / 2;
+43	
+44			angle += Random.Float(-0.1f, +0.1f);
+45			speed = new PointF().polar(angle, 5);
+46	
+47			am = 0;
+48		}
+49	
+50		@Override
+51		public void update() {
+52			super.update();
+53	
+54			float p = left / lifespan;
+55			am = (p < 0.5f ? p : 1 - p) * size * 0.2f;
+56		}
+57	
+58		public static class Wind extends Group {
+59	
+60			private int pos;
+61	
+62			private float x;
+63			private float y;
+64	
+65			private float delay;
+66	
+67			public Wind(int pos) {
+68				super();
+69	
+70				this.pos = pos;
+71				PointF p = DungeonTilemap.tileToWorld(pos);
+72				x = p.x;
+73				y = p.y;
+74	
+75				delay = Random.Float(5);
+76			}
+77	
+78			@Override
+79			public void update() {
+80	
+81				if (visible = Dungeon.visible[pos]) {
+82	
+83					super.update();
+84	
+85					if ((delay -= Game.elapsed) <= 0) {
+86	
+87						delay = Random.Float(5);
+88	
+89						((WindParticle) recycle(WindParticle.class)).reset(x
+90										+ Random.Float(DungeonTilemap.SIZE),
+91								y + Random.Float(DungeonTilemap.SIZE));
+92					}
+93				}
+94			}
+95		}
+96	}
+**app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java** — 38 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.Random;
+9	
+10	public class WoolParticle extends PixelParticle.Shrinking {
+11	
+12		public static final Emitter.Factory FACTORY = new Factory() {
+13			@Override
+14			public void emit(Emitter emitter, int index, float x, float y) {
+15				((WoolParticle) emitter.recycle(WoolParticle.class)).reset(x, y);
+16			}
+17		};
+18	
+19		public WoolParticle() {
+20			super();
+21	
+22			color(ColorMath.random(0x999999, 0xEEEEE0));
+23	
+24			acc.set(0, -40);
+25		}
+26	
+27		public void reset(float x, float y) {
+28			revive();
+29	
+30			this.x = x;
+31			this.y = y;
+32	
+33			left = lifespan = Random.Float(0.6f, 1f);
+34			size = 5;
+35	
+36			speed.set(Random.Float(-10, +10), Random.Float(-10, +10));
+37		}
+38	}

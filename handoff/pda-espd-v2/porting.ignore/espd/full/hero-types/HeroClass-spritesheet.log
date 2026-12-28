@@ -1,0 +1,13 @@
+
+Callers of "spritesheet" (3):
+
+method com.github.epd.sprout.actors.hero::HeroClass::spritesheet (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:291
+method      MirrorSprite
+  app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java:17
+
+method      avatar
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:116
+
+method      HeroSprite
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:34
+

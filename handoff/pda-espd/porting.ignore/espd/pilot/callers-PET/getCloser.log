@@ -1,0 +1,7 @@
+
+Callers of "getCloser" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:217
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+

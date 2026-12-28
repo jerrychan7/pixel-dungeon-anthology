@@ -1,0 +1,31 @@
+55	public class WndHero extends WndTabbed {
+93			for (Mob mob : Dungeon.level.mobs) {
+95					return (PET) mob;
+98			return null;
+199						if (Level.water[heroToBuff.pos] && heroToBuff.belongings.armor == null) {
+202						return true;
+227				if (Dungeon.hero.buff(Hunger.class) != null) {
+229							(100 - Math.round(((float) Dungeon.hero.buff(Hunger.class).hungerLevel()) / 7f)) + "%");
+257				return pos;
+298						jn.collect();
+300						sk1.collect();
+302						sk2.collect();
+303						return true;
+325					statSlot(TXT_MOVES2, Dungeon.level.currentmoves);
+328					if (Dungeon.hero.buff(Dewcharge.class) != null) {
+329						int dewration = Dungeon.hero.buff(Dewcharge.class).dispTurnsInt();
+357				return pos;
+380				return pos;
+451				health.level((float) heropet.HP / heropet.HT);
+460				title.label(Utils.format(TXT_TITLE, heropet.level, heropet.name).toUpperCase(Locale.ENGLISH), 9);
+507				statSlot(TXT_EXP, heropet.level < 100 ? heropet.experience + "/" + (5 + heropet.level * 5) : Messages.get(WndHero.class, "max"));
+546				return pos;
+561				int c = Dungeon.hero.pos + n;
+563					return true;
+566			return false;
+586				item.detach(Dungeon.hero.belongings.backpack);
+616				if (item instanceof Plant.Seed
+636						|| item instanceof Plant.Seed
+664						|| item instanceof Plant.Seed
+713						|| item instanceof Plant.Seed
+726			return nomnom;

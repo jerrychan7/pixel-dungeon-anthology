@@ -1,0 +1,126 @@
+{
+  "symbol": "fill",
+  "targets": [
+    {
+      "name": "fill",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+      "startLine": 48,
+      "id": "method:5381a271c6abf111e2339176b3dc5a96",
+      "qualifiedName": "com.watabou.noosa.ui::Component::fill",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Component.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "fill",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+        "startLine": 48,
+        "id": "method:5381a271c6abf111e2339176b3dc5a96",
+        "qualifiedName": "com.watabou.noosa.ui::Component::fill",
+        "language": "java"
+      },
+      "roots": [
+        "method:5381a271c6abf111e2339176b3dc5a96"
+      ],
+      "callers": [
+        {
+          "id": "method:0ce23da5d793538e4524d78f85339ffe",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 129,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            132
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5f8184a565507e2490071deb412aed40",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+          "startLine": 179,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            183
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0ce23da5d793538e4524d78f85339ffe",
+          "target": "method:5381a271c6abf111e2339176b3dc5a96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "gold.fill"
+          },
+          "line": 132,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:5f8184a565507e2490071deb412aed40",
+          "target": "method:5381a271c6abf111e2339176b3dc5a96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "slot.fill"
+          },
+          "line": 183,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 129,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        132
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+      "startLine": 179,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        183
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 2000,
+  "truncated": false
+}

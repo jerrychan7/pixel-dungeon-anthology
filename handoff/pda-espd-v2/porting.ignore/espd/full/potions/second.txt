@@ -1,0 +1,47 @@
+## 喝下后，是直接改英雄还是在脚下碎裂
+
+[基类 apply](@P#apply)调用的是当前药水的 `shatter(hero.pos)`，不重走 `onThrow`，所以站在井上喝液火仍在脚下点火。下面几组覆盖了喝下时的行为；各类初始化块写真名与标记，说明方法从消息资源读取描述，标价则区分鉴定前后。[基价](@P#price)按数量计，未知一律回退到它，已知用各类的单价乘堆叠数量（修复的单价恰好不变）。[待售堆](@actors/hero/Hero#L1470-L1472)只有一项且价格为正才走购买，[交易窗口](@windows/WndTradeItem#L231-L233,L247-L248,L255-L256)卖一件先拆出再定价，买价另算商店折扣或层数倍率。
+
+### 补血和增加属性
+
+[治疗](@Healing#PotionOfHealing,apply,heal,desc,price)、[修复](@Mending#PotionOfMending,apply,heal,desc,price)、[过量治疗](@OverHealing#PotionOfOverHealing,apply,heal,desc,price)都先登记，再把**全局英雄**传给各自的静态 `heal`，而不是直接用 `apply` 的形参。三个方法都在尝试回血之后按顺序移除中毒、残废、虚弱、流血，即使原已满血；[按类解除](@actors/buffs/Buff#L98-L106)对不存在的状态无操作。
+
+- [治疗](@Healing#L23-L41)只把不足上限的生命补满，不削超额。修复的判断看全局英雄是否未满，实际给参数英雄加上限四分之一与缺口的较小者；两者进入回血分支才发粒子，喝下的正面提示却在 `heal` 外，不以回血成功为条件。[修复](@Mending#L23-L41)
+- [过量治疗](@OverHealing#L23-L46)比较全局英雄当前生命与参数英雄「上限加两倍等级」。不足才把参数英雄补到该值，发两条日志和粒子；报告的是超出上限多少而非本次增加多少，不改上限。
+- [受到伤害](@actors/hero/Hero#L1283-L1299)在父类伤害和狂战士检查之后，若有 `AutoHealPotion` 且浮点生命比例严格低于一成，找普通治疗药；找到则用[带数量的分离](@items/Item#L240-L273)取一瓶、提示、对原瓶 `apply(this)`，没有则报警。这里不再走喝药时间和动画，也没有另加存活判定。反过来[治疗井](@actors/blobs/WaterOfHealth#affectHero)只调用静态治疗，然后解装备诅咒、满足饥饿、打断英雄等，不登记药水。
+- [力量](@Strength#PotionOfStrength,apply,desc,price)和[强力](@Might#PotionOfMight,apply,desc,price)都登记、加一点力量并显示状态与日志；强力另给生命上限和当前生命各加五，不是按新上限补满。[经验](@Experience#PotionOfExperience,apply,desc,price)登记后把当前升级缺口传给[英雄经验结算](@actors/hero/Hero#L1506-L1571)，不是直接加等级。正常经验下恰够一次升级，扣阈值、加等级和生命攻防，低等级更新感知，再提示并补足欠血；术士另有超额生命与饱食，号角充能等级超过门槛还按传入经验增加饱食。
+
+### 有持续时间的效果
+
+[状态工具](@actors/buffs/Buff#L23-L33,L58-L65,L75-L96)查到已有状态就复用，否则构造并尝试挂上；目标免疫可拒绝，`append` 并不以挂上成功为返回对象的条件，构造或挂接异常则返回空，后续有时长的调用直接解引用。[时间操作](@actors/Actor#L30-L38)区分 `affect` 在原到期时间上加时和 `prolong` 只把到期时间推到至少「现在加时长」；[限时状态](@actors/buffs/FlavourBuff#act)轮到时解除。
+
+- [隐身](@Invisibility#PotionOfInvisibility,TXT_PREVENTING,execute,apply,desc,price)在第 29 层只阻止喝的动作，警告后连扣瓶都不做。直接 `apply` 不受此限，先登记，再看全局英雄有无自动治疗状态决定是否用双倍时长，对参数英雄附加隐身，提示并发声。[隐身状态](@actors/buffs/Invisibility#attachTo,detach,dispel)成功挂上才加隐身计数，移除时正数才减；[角色](@actors/Char#L439-L440,L454-L456)和[精灵](@sprites/CharSprite#L254-L255,L288-L289)负责显示及撤销，[淡化](@Invisibility#ALPHA,melt)有父容器才渐变，否则直接设透明度。
+- [漂浮](@Levitation#PotionOfLevitation,TXT_PREVENTING,TXT_PREVENTING2,execute,apply,desc,price)在深度大于 50 或等于 33 时分别警告并拒喝；实际应用登记、加漂浮、提示。[状态](@actors/buffs/Levitation#attachTo,detach)挂上成功置飞行并解缠绕，解除先取消飞行，按当前位置压格，再交父类清理。掷出不是给人漂浮，而是[制造混乱气体](@Levitation#shatter)。
+- [心灵视野](@MindVision#PotionOfMindVision,TXT_PREVENTING,apply,desc,price)把限制放在 `apply` 且在登记之后：锁层、深度大于 50、全局英雄无 `MagicSight` 三项同时满足才警告返回。因此从背包喝已经扣瓶耗时，仍继续饮用声和动画。有该状态则用四倍时长，否则正常；附加后立即[刷新观察](@Dungeon#L1263-L1275)，[视野计算](@levels/Level#L1389-L1401)对存活英雄记录原本看不见的怪并照亮每只周围九格，药水提示判断的是全层怪物集合是否为空，不是新发现的数量。
+- [加速](@Haste#PotionOfHaste,apply,desc,price)的方法体会登记，按 `Haste.DURATION` 加时、提示、发声；[角色速度与耗时](@actors/Char#L244-L251,L317-L333)中残废优先于加速的移速加倍，但耗时里的加速仍独立生效。[淡化辅助](@Haste#ALPHA,melt)也区分是否有父容器，并非 `apply` 调用。该类不在[颜色表](@P#potions)或[生成表](@items/Generator#L227-L242)，不能据方法体推断游戏会正常发放它。[构造时的取图](@P#syncVisuals)先于子类初始化。
+- [净化](@Purity#PotionOfPurity,TXT_NO_SMELL,apply,desc,price)先警告闻不到气味，用 `prolong` 给气体免疫，再登记。其[免疫集合](@actors/buffs/GasesImmunity#L27-L33)没有下文投掷能清掉的 `CorruptGas`，不能把投掷清单当饮用免疫清单。
+
+## 怎么碎裂，视野是否影响实际效果
+
+[普通碎裂](@P#shatter)只有落点可见才按颜色记录文字、发碎裂声、调用[飞溅](@P#splash)。飞溅按物品图采色发粒子，还会在有火时[扣该格强度并清零](@actors/blobs/Blob#clear)，找到角色就解除燃烧和黏液；普通碎裂本身不鉴定。可见性在这里连灭火也会改变，不能只在画面层过滤。
+
+### 毒气、麻痹、混乱和火
+
+[毒气](@ToxicGas#PotionOfToxicGas,shatter,desc,price)、[麻痹气体](@ParalyticGas#PotionOfParalyticGas,shatter,desc,price)和[掷出的漂浮药](@Levitation#shatter)都只在中心可见时依次登记、飞溅、发声，但不论可见与否都在中心注入各自气体。前两种喝下也如此，漂浮则有单独的喝法。[基类喝下效果](@P#apply) [漂浮喝下效果](@Levitation#apply)
+
+[液火](@LiquidFlame#PotionOfLiquidFlame,shatter,desc,price)的可见分支也相同；随后遍历[含中心的九个偏移](@!PathFinder#L45-L48)，可燃、有角色、有物品堆满足任一才注入火，否则只发火星。因此中心的旧火可能刚被飞溅清掉，又因有人重新点火；邻格没有这次飞溅。
+
+[注入](@actors/blobs/Blob#L178-L186,L199-L216)按具体类型查本层已有对象，缺时构造入表，加到本格当前浓度和总体积，扩展范围；异常时返回空。[场景添加](@scenes/GameScene#L590-L595)先交给[调度器](@actors/Actor#L242-L244,L250-L260)按当前时间加入，再考虑画面；重复对象不会重排时间，空对象却没有在药水端被跳过。[后续行动](@actors/blobs/Blob#act)花一拍，体积为正才重算并交换两张浓度数组；[毒气](@actors/blobs/ToxicGas#evolve)按生命上限和层深整除后用余数随机补一点伤害，交给[角色免疫判断](@actors/Char#L256-L273)；[麻痹气体](@actors/blobs/ParalyticGas#evolve)和[混乱气体](@actors/blobs/ConfusionGas#evolve)对未免疫者分别延长麻痹、眩晕。[火](@actors/blobs/Fire#evolve,burn)重燃角色、烧物品堆，沿正交方向向可燃处蔓延，燃尽的可燃地形改成余烬。这些都不是掷出时直接给附近角色结算一次伤害。
+
+### 冰霜和净化按哪些格子处理
+
+两者都把阻挡视线数组取反传给[带距离上限的寻路](@!PathFinder#L199-L233)，不是按可行走或当前可见格筛选。它重用全局距离数组，先重置，再将中心直接记为零并入队，按邻格扩展到指定步数；外围只处理距离不是最大整数的格。[冰霜](@Frost#DISTANCE,shatter) [净化](@Purity#DISTANCE,shatter)
+
+- [冰霜](@Frost#PotionOfFrost,shatter,desc,price)以两步为限，取一次本层的火，从小到大逐格调用[冻结](@actors/blobs/Freezing#affect)。先对角色按是否在水中选择随机倍率延长冰冻（水中更久），再清火、冻物品堆，可见才发雪花并返回真。判断写作「本格结果或此前结果」，即使已经看见一格也继续执行。任一格可见就对**中心**飞溅、发声、登记，即使中心不可见、可见格上什么都没有。
+- [净化](@Purity#TXT_FRESHNESS,shatter)以五步为限，按毒、麻痹、混乱、恶臭、腐化、毒液的顺序遍历六种对象，跳过不存在或体积为零的。逐格只清正浓度，扣相同体积，清掉的格可见才出发现粒子。实际清过任何气体：中心可见才飞溅发声，但一定尝试登记，英雄在范围内才给正面清新提示。完全没清到：先走普通碎裂，仅当英雄在范围内才给普通清新提示并尝试登记；看得到中心本身并不能保证鉴定。
+
+### 不是主动投掷也能碎裂
+
+[物品堆冻结](@items/Heap#L526-L552)单独处理宝箱怪，只有普通堆继续，遍历副本，遇药水先移除整项再碎一次。[爆炸](@items/Heap#L318-L345,L377-L385)先把特定容器转成普通堆就返回；普通堆中药水第一次随机判定命中才移除并碎裂，没命中还可能落进末尾非升级、非独特物品的第二次移除判定，这次不碎。不能把两次抽取并成一次。
+
+[冰冻状态](@actors/buffs/Frost#attachTo)成功附着时增加麻痹计数、解除燃烧和寒冷，对英雄随机抽[背包顶层的一项](@actors/hero/Belongings#randomUnequipped)，抽中药水分离一瓶提示并在英雄脚下碎；[寒冷](@actors/buffs/Chill#attachTo,speedFactor)先拒绝已冰冻者，附着成功解除燃烧，随机值大于速度因子才对英雄抽取。两者遇携带药水的窃贼均直接在贼脚下碎，之后才清掉赃物。这些路径可以在冰霜的逐格处理之中再次触发冰霜或净化，内层会重写同一张[距离数组](@!PathFinder#L199-L208)，外层随后的格子读取的不是副本。[外层循环](@Frost#L30-L37)

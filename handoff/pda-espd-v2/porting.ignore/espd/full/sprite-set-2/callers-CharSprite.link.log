@@ -1,0 +1,76 @@
+
+Callers of "CharSprite.link" (24):
+
+method com.github.epd.sprout.sprites::CharSprite::link (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:84
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java:37
+
+method      addMobSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:551
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/ElementalSprite.java:34
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/FetidRatSprite.java:38
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:42
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/SkeletonHand1Sprite.java:34
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java:40
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:62
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java:41
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:54
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/BanditKingSprite.java:33
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:45
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/ImpSprite.java:35
+
+method      HeroSprite
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:32
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java:40
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:51
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java:40
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:62
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:62
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java:64
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java:45
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:42
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:45
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java:24
+

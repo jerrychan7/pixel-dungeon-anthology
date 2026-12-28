@@ -1,0 +1,1700 @@
+
+Callers of "act" — 7 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::Mob::act (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:156 (46):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:53
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:68
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:40
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:58
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:92
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:66
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:68
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:73
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:29
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:62
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:54
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:28
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:32
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:147
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:299
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:85
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:83
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:53
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:54
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:131
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:60
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:145
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:57
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:36
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:64
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:49
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:94
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:359
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:35
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:110
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:519
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:95
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:35
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanStop.java:25
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:111
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:60
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:66
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:63
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:85
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:87
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:118
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:30
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:36
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:42
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:26
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:423
+
+
+method com.github.epd.sprout.actors.mobs::Mob::AiState::act (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:830 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:185
+
+
+method com.github.epd.sprout.actors.mobs::Mob::Sleeping::act (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:839 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:830
+
+
+method com.github.epd.sprout.actors.mobs::Mob::Wandering::act (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:874 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:830
+
+
+method com.github.epd.sprout.actors.mobs::Mob::Hunting::act (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:913 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:830
+
+
+method com.github.epd.sprout.actors.mobs::Mob::Fleeing::act (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:952 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:830
+
+
+method com.github.epd.sprout.actors.mobs::Mob::Passive::act (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:987 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:830
+
+
+Callers of "chooseEnemy" (4):
+
+method com.github.epd.sprout.actors.mobs::Mob::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:126
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:172
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:49
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:65
+
+
+Callers of "moveSprite" (27):
+
+method com.github.epd.sprout.actors.mobs::Mob::moveSprite (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:260
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:97
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:124
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:963
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:205
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:893
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:140
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:138
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:60
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:135
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:115
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:930
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:194
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:77
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:182
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:76
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:85
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:115
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:47
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:176
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:71
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:417
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:190
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:89
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:179
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:81
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:81
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:183
+
+
+Callers of "getCloser" (20):
+
+method com.github.epd.sprout.actors.mobs::Mob::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:148
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:103
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:96, 97
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:83
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:181
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:542
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:122
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:78
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:609
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:236
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:891
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:86
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:629
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:94
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:927
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:135
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:113
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:69
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:488
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:367
+
+
+Callers of "getFurther" (6):
+
+method com.github.epd.sprout.actors.mobs::Mob::getFurther (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:398
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:960
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:76
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:607
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:627
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:67
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:486
+
+
+Callers of "canAttack" (2):
+
+method com.github.epd.sprout.actors.mobs::Mob::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:916
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:100
+
+
+Callers of "doAttack" (27):
+
+method com.github.epd.sprout.actors.mobs::Mob::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:113
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:102
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:73
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:106
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:80
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:71
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:164
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:112
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:120
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:75
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:138
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:74
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:110
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:124
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:918
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:119
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:135
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:71
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:91
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:69
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:129
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:77
+
+
+Callers of "attackDelay" (4):
+
+method com.github.epd.sprout.actors.mobs::Mob::attackDelay (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:425
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:128, 144, 165
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:387
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:617
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:439
+
+
+Callers of "notice" (28):
+
+method com.github.epd.sprout.actors.mobs::Mob::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:847
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java:68
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:118
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:220
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:80
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:274
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:68
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:216
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:50
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:162
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:882
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:213
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:179
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:119
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:117
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:87
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:162
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:202
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java:54
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:102
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:119
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:153
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:804
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:146
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:222
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:99
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:184
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:167
+
+
+Callers of "yell" (82):
+
+method com.github.epd.sprout.actors.mobs::Mob::yell (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:820
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java:69, 70, 73, 77, 79, 82
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:121
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:189
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:119
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:138
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:222
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:81
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:276
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:61
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:40
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:197
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:132
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:97, 103
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:53
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:96
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:211
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:217
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:133
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:206
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:51
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:157
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:163
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:135
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:48
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:54
+
+method      selectReward
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:80, 85, 107
+
+method      selectRecharge
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:188
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:175
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:144
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:145
+
+method      selectUpgrade
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:134
+
+method      sayAnkh
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:323
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:215
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:81
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:131
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:137
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:181
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:120
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:95
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:118
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:89
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:78
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:152
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:163
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:204
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java:55, 59
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:83
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:75
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:78
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:74, 76
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:104
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:71
+
+method      zapAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:214
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:148
+
+method      selectNew
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:210
+
+method      sayBossBeaten
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:338
+
+method      selectReward
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:103
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:76
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:120
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:215
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:156
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:155
+
+method      selectUpgradePlus
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:156
+
+method      summon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:215
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:144
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:118
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:103
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:179
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:149
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:151
+
+method      sayDefeated
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:328
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:148
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:224
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:93
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:46
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:120
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:134
+
+method      sayHeroKilled
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:333
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:143
+
+method      saySpawned
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:312, 314
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:168
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:179
+
+
+Callers of "reset" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::reset (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:798
+method      reset
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:382
+
+
+Callers of "destroy" (35):
+
+method com.github.epd.sprout.actors.mobs::Mob::destroy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:532
+method      act
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:126
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:123
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:77
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:132
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:577
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:173
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:43
+
+method      port
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:566
+
+method      checkPetPort
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:383
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:68
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:171
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:110, 134
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:302
+
+method      petCall
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:123
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:121
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:51
+
+method      selectUpgrade
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:70
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:56
+
+method      selectReward
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:108
+
+method      selectRecharge
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:189
+
+method      selectUpgrade
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:135
+
+method      heroFall
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:96
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:130
+
+method      selectUpgrade
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:51
+
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:961, 976
+
+method      checkPetPort
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:560
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1028, 1044, 1070, 1086, 1118, 1134
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:72
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:82
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:318
+
+method      selectNew
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:211
+
+method      selectUpgradePlus
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:157
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java:55
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:438
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:48
+
+
+Callers of "die" (65):
+
+method com.github.epd.sprout.actors.mobs::Mob::die (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:566
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:485
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:99
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:137
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:110
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:191
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:149
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:494
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:131, 137
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:85
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:139
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:51
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:124
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:180
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:190
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:59
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:76
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java:28
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:189, 195
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:568
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:103, 112
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:289
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:188
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:75
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:115
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:187
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:580
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java:31
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:118
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:91
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:112
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:106
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:214
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:174
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:262
+
+method      die
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:432
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:73
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:93
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:93
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:62
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:89
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:78
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:93
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:123
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:47
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:66
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:76
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:307
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Albino.java:27
+
+method      selectReward
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:104
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:193
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:129, 152
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:315
+
+method      mobFall
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:164
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:181
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:166
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:643
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:57
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:404
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:91
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:123
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:227
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:359
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:108
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:181
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:80
+
+
+Callers of "damage" (33):
+
+method com.github.epd.sprout.actors.mobs::Mob::damage (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:519
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:98
+
+method      blast
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:103
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:54
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:70, 72
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:41
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:99
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:97, 110
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:196
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:67
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:94
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:67
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:350
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:145
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:146
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:129
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:269
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:171
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:562
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:113
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:86
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:307
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:77
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:127
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:57
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:49, 66
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:145
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:90
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:69
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:256
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:103
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:85
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:145
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:77, 79
+
+
+Callers of "move" (38):
+
+method com.github.epd.sprout.actors.mobs::Mob::move (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:416
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:98
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:125
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:145
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:206
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:199
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:141
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:153
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:504
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:79
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:136
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:391
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:116
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:195
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:96
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:78
+
+method      getFurther
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:157
+
+method      getFurther
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:402
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:81
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:183
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:86
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:116
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:113
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:134
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:48
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:177
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:72
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:117
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:418
+
+method      getFurther
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:124
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:129
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:166
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:191
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:90
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:180
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:82
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:82
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:112
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:184
+
+
+Callers of "add" (2):
+
+method com.github.epd.sprout.actors.mobs::Mob::add (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:272
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:370
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:81
+
+
+Callers of "remove" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::remove (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:289
+method      remove
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:445
+
+
+Callers of "defenseSkill" (1):
+
+field com.github.epd.sprout.actors.mobs::Mob::defenseSkill (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:72
+method      defenseSkill
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:220
+
+
+Callers of "defenseProc" (5):
+
+method com.github.epd.sprout.actors.mobs::Mob::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:399
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java:26
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:118
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:240
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:176
+
+
+Callers of "sprite" (9):
+
+method com.github.epd.sprout.actors.mobs::Mob::sprite (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147
+method      WndBlacksmith2
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:45
+
+method      addMobSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:548
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:284
+
+method      WndQuest
+  app/src/main/java/com/github/epd/sprout/windows/WndQuest.java:10
+
+method      WndPetHaste
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:34
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:447
+
+method      MobTitle
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:45
+
+method      WndBlacksmith
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:39
+
+method      sprite
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:117
+
+
+Callers of "description" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::description (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:812
+method      desc
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:23
+
+
+Callers of "updateSpriteState" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::updateSpriteState (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:409
+method      updateSpriteState
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:479
+
+
+Callers of "storeInBundle" (25):
+
+method com.github.epd.sprout.actors.mobs::Mob::storeInBundle (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:101
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:72
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:77
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:116
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:54
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:41
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:58
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:43
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:53
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:51
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:46
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:51
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:508
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:59
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:41
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:56
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:232
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:56
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:50
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:43
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:92
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:61
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:63
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:95
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:47
+
+method      storeInBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:63
+
+
+Callers of "restoreFromBundle" (34):
+
+method com.github.epd.sprout.actors.mobs::Mob::restoreFromBundle (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:122
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:62
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:109
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:76
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:69
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:47
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:209
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:281
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:62
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:60
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:115
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:56
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:65
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:54
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:59
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:83
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:122
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:57
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:107
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:58
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:67
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:186
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:57
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:64
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:514
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:262
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:51
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:98
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:51
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:49
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:78
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:172
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:94
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:240
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:41
+
+
+Callers of "checkOriginalGenMobs" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::checkOriginalGenMobs (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:557
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:582
+
+
+Callers of "nowhereToRun" (6):
+
+method com.github.epd.sprout.actors.mobs::Mob::Fleeing::nowhereToRun (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:974
+method      nowhereToRun
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:182
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:968
+
+method      nowhereToRun
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:256
+
+method      nowhereToRun
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:166
+
+method      nowhereToRun
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:185
+
+method      nowhereToRun
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:115
+
+
+Callers of "onAttackComplete" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::onAttackComplete (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:444
+method      onAttackComplete
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:539
+
+
+Callers of "originalgen" (0):
+
+field com.github.epd.sprout.actors.mobs::Mob::originalgen (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:86
+[i] No callers found for "originalgen"
+
+Callers of "enemySeen" (0):
+
+field com.github.epd.sprout.actors.mobs::Mob::enemySeen (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:79
+[i] No callers found for "enemySeen"
+
+Callers of "hostile" (0):
+
+field com.github.epd.sprout.actors.mobs::Mob::hostile (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:84
+[i] No callers found for "hostile"
+
+Callers of "TXT_NOTICE1" (0):
+
+constant com.github.epd.sprout.actors.mobs::Mob::TXT_NOTICE1 (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:57
+[i] No callers found for "TXT_NOTICE1"
+
+Callers of "dewLvl" (0):
+
+field com.github.epd.sprout.actors.mobs::Mob::dewLvl (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:76
+[i] No callers found for "dewLvl"
+
+Callers of "maxLvl" (0):
+
+field com.github.epd.sprout.actors.mobs::Mob::maxLvl (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:75
+[i] No callers found for "maxLvl"
+
+Callers of "target" (0):
+
+field com.github.epd.sprout.actors.mobs::Mob::target (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:70
+[i] No callers found for "target"
+
+Callers of "state" (0):
+
+field com.github.epd.sprout.actors.mobs::Mob::state (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:66
+[i] No callers found for "state"

@@ -1,0 +1,99 @@
+**app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java** — 97 lines, 6 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, +1 more
+
+1	
+2	package com.github.epd.sprout.levels.traps;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.actors.mobs.npcs.SheepSokoban;
+9	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanBlack;
+10	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanCorner;
+11	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanSwitch;
+12	import com.github.epd.sprout.effects.particles.ShadowParticle;
+13	import com.github.epd.sprout.items.consumables.Ankh;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.bags.Bag;
+16	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+17	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+18	import com.github.epd.sprout.items.wands.WandOfFlock.Sheep;
+19	import com.github.epd.sprout.messages.Messages;
+20	import com.github.epd.sprout.utils.GLog;
+21	import com.github.epd.sprout.utils.Utils;
+22	import com.watabou.noosa.Camera;
+23	import com.watabou.utils.Random;
+24	
+25	public class FleecingTrap {
+26	
+27		private static final String name = Messages.get(FleecingTrap.class, "name");
+28	
+29		// 00x66CCEE
+30	
+31		public static void trigger(int pos, Char ch) {
+32	
+33			if (ch instanceof SheepSokoban || ch instanceof SheepSokobanCorner || ch instanceof SheepSokobanSwitch || ch instanceof Sheep || ch instanceof SheepSokobanBlack) {
+34				Camera.main.shake(2, 0.3f);
+35				ch.destroy();
+36				ch.sprite.killAndErase();
+37				ch.sprite.emitter().burst(ShadowParticle.UP, 5);
+38	
+39			} else if (ch != null) {
+40	
+41				int dmg = ch.HP;
+42				boolean port = true;
+43	
+44				if (ch == Dungeon.hero) {
+45	
+46					Hero hero = Dungeon.hero;
+47	
+48					Item item = hero.belongings.randomUnequipped();
+49					Bag bag = hero.belongings.backpack;
+50					//bags do not protect against this trap
+51					if (item instanceof Bag) {
+52						bag = (Bag) item;
+53						item = Random.element(bag.items);
+54					}
+55					if (!(item == null || item.level > 5 || item.unique)) {
+56						if (!item.stackable) {
+57							item.detachAll(bag);
+58							GLog.w(Messages.get(FleecingTrap.class, "one", item.name()));
+59						} else {
+60							int n = Random.NormalIntRange(1, (item.quantity() + 1) / 2);
+61							if (!((item instanceof Ankh || item instanceof ScrollOfUpgrade || item instanceof ScrollOfMagicalInfusion) && item.quantity() > 1)) {
+62								for (int i = 1; i <= n; i++)
+63									item.detach(bag);
+64								GLog.w(Messages.get(FleecingTrap.class, "some", item.name()));
+65							} else {
+66								item.detach(bag);
+67								GLog.w(Messages.get(FleecingTrap.class, "one", item.name()));
+68							}
+69						}
+70						port = false;
+71					}
+72				}
+73	
+74				Camera.main.shake(2, 0.3f);
+75				ch.sprite.emitter().burst(ShadowParticle.UP, 5);
+76	
+77				if (ch == Dungeon.hero && port) {
+78					Dungeon.hero.damage(Math.round(0.95f * (float)ch.HP), FLEECE);
+79	
+80					if (!Dungeon.hero.isAlive()) {
+81						Dungeon.fail(Utils.format(ResultDescriptions.TRAP, name));
+82						GLog.n(Messages.get(FleecingTrap.class, "kill"));
+83					}
+84				}
+85			}
+86	
+87			Dungeon.hero.next();
+88	
+89		}
+90	
+91		public static final Fleece FLEECE = new Fleece();
+92	
+93		public static class Fleece {
+94		}
+95	
+96	}
+97	

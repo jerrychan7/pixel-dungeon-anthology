@@ -1,0 +1,15 @@
+
+Callers of "WndInfoCell" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndInfoCell (java) — app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:15 (2):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:20
+
+method      onSelect [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:275, 307
+
+
+method com.github.epd.sprout.windows::WndInfoCell::WndInfoCell (java) — app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:23 (0):
+
+  (no callers)

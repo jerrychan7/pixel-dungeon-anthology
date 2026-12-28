@@ -1,0 +1,19 @@
+**turnTo** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:169
+**Signature:** `void (int from, int to)`
+
+```java
+169		public void turnTo(int from, int to) {
+170			int fx = from % Dungeon.level.getWidth();
+171			int tx = to % Dungeon.level.getWidth();
+172			if (tx > fx) {
+173				flipHorizontal = false;
+174			} else if (tx < fx) {
+175				flipHorizontal = true;
+176			}
+177		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** getWidth (app/src/main/java/com/github/epd/sprout/levels/Level.java:1600)
+**Called by ←** move (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:127), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:64), attack (app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:48), operate (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:160), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java:66), zap (app/src/main/java/com/github/epd/sprout/sprites/ForestProtectorSprite.java:40), attack (app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:51), zap (app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java:40), zap (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:165), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:55), zap (app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java:40), attack (app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:83), +49 more

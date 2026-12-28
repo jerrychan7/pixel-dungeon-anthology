@@ -1,0 +1,397 @@
+
+Search Results for "LIGHTNING":
+
+method      Lightning
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:47
+  ( List<Arc> arcs, Callback callback )
+
+method      Lightning
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:31
+  (int from, int to, Callback callback)
+
+method      Lightning
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:35
+  (PointF from, int to, Callback callback)
+
+method      Lightning
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:39
+  (int from, PointF to, Callback callback)
+
+method      Lightning
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:43
+  (PointF from, PointF to, Callback callback)
+
+class       Lightning
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:21
+
+constant    LIGHTNING
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:60
+  Electricity LIGHTNING
+
+enum_member LIGHTNING
+  app/src/main/java/com/github/epd/sprout/effects/Effects.java:11
+
+class       LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:20
+
+file        Lightning.java
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:1
+
+file        LightningTrap.java
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:1
+
+constant    LIGHTNING_TRAP
+  app/src/main/java/com/github/epd/sprout/levels/Terrain.java:48
+  int LIGHTNING_TRAP
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:9
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:9
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:13
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:64
+  void ()
+
+method      draw
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:85
+  void ()
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:133
+  void ()
+
+method      alpha
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:129
+  void (float alpha)
+
+method      Arc
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:101
+  (int from, int to)
+
+method      Arc
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:106
+  (PointF from, int to)
+
+method      Arc
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:110
+  (int from, PointF to)
+
+method      Arc
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:114
+  (PointF from, PointF to)
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:26
+  void (int pos, Char ch)
+
+class       Electricity
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:62
+
+class       Arc
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:94
+
+constant    DURATION
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:23
+  float DURATION
+
+field       life
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:25
+  float life
+
+field       callback
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:29
+  Callback callback
+
+constant    A
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:62
+  double A
+
+field       arcs
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:27
+  List<Arc> arcs
+
+field       arc1
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:96
+  Image arc1
+
+field       arc2
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:96
+  Image arc2
+
+constant    name
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:22
+  String name
+
+field       start
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:99
+  PointF start
+
+field       end
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:99
+  PointF end
+
+constant    SND_LIGHTNING
+  app/src/main/java/com/github/epd/sprout/Assets.java:179
+  String SND_LIGHTNING
+
+constant    WAND_LIGHTNING
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSpriteSheet.java:109
+  int WAND_LIGHTNING
+
+constant    SECRET_LIGHTNING_TRAP
+  app/src/main/java/com/github/epd/sprout/levels/Terrain.java:49
+  int SECRET_LIGHTNING_TRAP
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:48
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:28
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:30
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:28
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:28
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:29
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:33
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:29
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:34
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:27
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:29
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:40
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:40
+  String TXT_LIGHTNING_KILLED
+
+constant    TXT_LIGHTNING_KILLED
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:40
+  String TXT_LIGHTNING_KILLED
+
+field       arcs
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:35
+  ArrayList<Lightning.Arc> arcs
+
+field       arcs2
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:126
+  ArrayList<Lightning.Arc> arcs2
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:8
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/ForestProtectorSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:8
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/HermitCrabSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/LitTowerSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/ShamanSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/ShellSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:8
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/sprites/ZotPhaseSprite.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:8
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.effects.Lightning
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:6
+  import com.github.epd.sprout.effects.Lightning;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:13
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:19
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:32
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:66
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:29
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:32
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:36
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:32
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:36
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:35
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:32
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:38
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:13
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:27
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:11
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:9
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:11
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:11
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:12
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:18
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:12
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:16
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:10
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:25
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:10
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:12
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+import      com.github.epd.sprout.levels.traps.LightningTrap
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java:10
+  import com.github.epd.sprout.levels.traps.LightningTrap;
+
+Results truncated at 100; pass --limit to widen.

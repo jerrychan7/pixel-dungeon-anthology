@@ -1,0 +1,25 @@
+**app/src/main/java/com/github/epd/sprout/ui/BusyIndicator.java** — 23 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.watabou.noosa.Image;
+6	
+7	public class BusyIndicator extends Image {
+8	
+9		public BusyIndicator() {
+10			super();
+11			copy(Icons.BUSY.get());
+12	
+13			origin.set(width / 2, height / 2);
+14			angularSpeed = 720;
+15		}
+16	
+17		@Override
+18		public void update() {
+19			super.update();
+20			visible = Dungeon.hero.isAlive() && !Dungeon.hero.ready;
+21		}
+22	}
+23	

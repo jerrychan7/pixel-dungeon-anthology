@@ -1,0 +1,69 @@
+**app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java** — 67 lines, 13 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java
+
+1	
+2	package com.github.epd.sprout.windows.help;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.scenes.PixelScene;
+6	import com.github.epd.sprout.ui.NewRedButton;
+7	import com.github.epd.sprout.ui.RenderedTextMultiline;
+8	import com.github.epd.sprout.ui.Window;
+9	import com.github.epd.sprout.windows.WndMessage;
+10	import com.watabou.gltextures.TextureCache;
+11	import com.watabou.noosa.Game;
+12	import com.watabou.utils.FileOperations;
+13	
+14	public class WndRecoverSave extends Window {
+15	
+16		private static final String TXT_MESSAGE = Messages.get(WndRecoverSave.class, "msg");
+17	
+18		private static final String TXT_YES = Messages.get(WndRecoverSave.class, "yes");
+19		private static final String TXT_NO = Messages.get(WndRecoverSave.class, "no");
+20	
+21		private static final int WIDTH = 120;
+22		private static final int BTN_HEIGHT = 20;
+23		private static final float GAP = 2;
+24	
+25		public WndRecoverSave() {
+26	
+27			super();
+28	
+29			RenderedTextMultiline message = PixelScene
+30					.renderMultiline(TXT_MESSAGE, 6);
+31			message.maxWidth(WIDTH);
+32			message.setPos(0, GAP);
+33			add(message);
+34	
+35			NewRedButton btnYes = new NewRedButton(TXT_YES) {
+36				@Override
+37				protected void onClick() {
+38					FileOperations.delete(TextureCache.context.getFilesDir());
+39					try {
+40						FileOperations.copyDirectiory(TextureCache.context.getExternalFilesDir(null).getAbsolutePath(), TextureCache.context.getFilesDir().getAbsolutePath());
+41					} catch (Exception e) {
+42						parent.add(new WndMessage(Messages.get(WndRecoverSave.class, "fail")));
+43						return;
+44					}
+45					Game.instance.finish();
+46				}
+47			};
+48			btnYes.setRect(0, message.top() + message.height() + GAP, WIDTH,
+49					BTN_HEIGHT);
+50			add(btnYes);
+51	
+52			NewRedButton btnNo = new NewRedButton(TXT_NO) {
+53				@Override
+54				protected void onClick() {
+55					hide();
+56				}
+57			};
+58	
+59			btnNo.setRect(0, btnYes.bottom() + GAP, WIDTH, BTN_HEIGHT);
+60			add(btnNo);
+61	
+62	
+63			resize(WIDTH, (int) btnNo.bottom());
+64		}
+65	
+66	}
+67	

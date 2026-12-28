@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/GamesInProgress.java** — 61 lines, 11 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/scenes/StartScene.java, app/src/main/java/com/github/epd/sprout/Dungeon.java
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import com.github.epd.sprout.actors.hero.HeroClass;
+5	import com.watabou.utils.Bundle;
+6	
+7	import java.util.HashMap;
+8	
+9	public class GamesInProgress {
+10	
+11		private static HashMap<HeroClass, Info> state = new HashMap<HeroClass, Info>();
+12	
+13		public static Info check(HeroClass cl) {
+14	
+15			if (state.containsKey(cl)) {
+16	
+17				return state.get(cl);
+18	
+19			} else {
+20	
+21				Info info;
+22				try {
+23	
+24					Bundle bundle = Dungeon.gameBundle(Dungeon.gameFile(cl));
+25					info = new Info();
+26					Dungeon.preview(info, bundle);
+27	
+28				} catch (Exception e) {
+29					info = null;
+30				}
+31	
+32				state.put(cl, info);
+33				return info;
+34	
+35			}
+36		}
+37	
+38		public static void set(HeroClass cl, int depth, int level,
+39		                       boolean challenges) {
+40			Info info = new Info();
+41			info.depth = depth;
+42			info.level = level;
+43			info.challenges = challenges;
+44			state.put(cl, info);
+45		}
+46	
+47		public static void setUnknown(HeroClass cl) {
+48			state.remove(cl);
+49		}
+50	
+51		public static void delete(HeroClass cl) {
+52			state.put(cl, null);
+53		}
+54	
+55		public static class Info {
+56			public int depth;
+57			public int level;
+58			public boolean challenges;
+59		}
+60	}
+61	

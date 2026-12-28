@@ -1,0 +1,63 @@
+## 金币不是普通入包物品
+
+[Gold#L19-L31,Gold:33-35,Gold:37-39,actions,isUpgradable,isIdentified] 金币有专用名称和图像、可堆叠、无操作、不可升级、始终已鉴定。默认一枚，传整数则照写数量，不限正数；[WndBag#L199-L199] 直接用余额造展示对象，所以零也有意义。[Gold#info,TXT_INFO,TXT_INFO_1,TXT_COLLECT] 零只显示收集说明，一枚用单数，其余对一般说明调用 [Utils#format]，没传数量参数。[Gold#random] 在原对象上用深度决定数量，返回自身；[Random#Int:29-31] 通常下界含、上界不含。固定数额如 [TreasuryRoom#L45-L45] 不再随机化。存读都先走父类，再用独立的 `value` 写入或覆盖数量；即使父类已恢复数量，缺这个键仍由 `optInt` 读成零。[Gold#VALUE,storeInBundle,restoreFromBundle] [Item#L474-L491] [Bundle#getInt]
+
+[Gold#doPickUp,TXT_VALUE] 拾取先加全局余额，有盗窃状态就再按数量充能；[MasterThievesArmband#collect] 用整数除二。然后通知 [GameScene#pickUp] 工具栏、显示带正负号的数值、花拾取时间并交出行动，最后随机音调播放金币声并返回真，不查背包容量，也不走 [Item#doPickUp] 自动拾取的零耗时分支。[WndTradeItem#sell,sellOne,buy] 卖价也经金币拾取，因此能充能；买入则先取堆顶再扣余额，入包失败原地落下，不退钱。[WndTradeItem#L138-L163] 偷到手也可能因满包落地，偷失败则让店主逃离，[Shopkeeper#L47-L55] 会销毁在售堆。
+
+[Mob#L625-L637,createLoot,createLootOther] 普通怪物先试第一路掉落，不中才试第二路。自动收金直接改余额和臂章，不走拾取时间、飘字和金币声；非自动则交关卡落地。第二路先判非空，第一路空值反而进入落地分支，在 [Heap#drop:204-209] 解引用时有风险。外层只再落下四种露珠，不会把返回的任意物品都放下。[GoldThief#createLoot] 自己算失金相关数额，非自动时丢在英雄处；[Thief#createLoot] 和 [BlueCat#createLoot] 直接返回新金币的分支不能当成已经收款。
+
+## 物品落地以后
+
+[Heap#Heap,type,pos,sprite,seen,items,Type,L74-L74] 一堆记录格号、是否见过、外观类型、精灵和有顺序的物品链表。默认是格零、未见的空普通堆。[Level#drop:980-1027] 炼金格不接受的材料会改投随机邻接的特殊空地；已有锁箱、水晶箱或硬墓时随机找能通行或可避让的邻格递归放置，两个重试都没有次数上限。新堆从当前可见性初始化，深坑走跨层掉落和丢弃显示而不进本层表，其余按位置登记并通知场景。随后仍调用堆的 `drop`，有当前层才 `press(cell,null)`，最后返回该堆，因此返回对象可能已经被格子效果销毁。[RegularLevel#L315-L315] 和 [VaultRoom#L31-L48] 在返回后才写容器类型；[Blacksmith#L321-L323] 放铁砧后另改硬墓并重新关联画面。
+
+[Heap#drop] 只在非卖品且传入物可叠时，找首个由旧物判定相似的对象，加数量、沿用旧对象，移除它原来的位置再重排；同一对象重复传入也可能自己加自己。[Item#isSimilar] 默认按精确类，[Bomb#isSimilar] 比引信身份，[Blandfruit#isSimilar] 还看是否烹调及药剂类。非卖品的普通、黄、红、紫露珠及玫瑰花瓣放尾，其余放头；卖品不合并，总是放头。有精灵才刷新。[Heap#size,peek,isEmpty,pickUp,replace,destroy] 大小算条目不算数量，空堆看顶是空值，取顶却会抛错；取走整个首项后有剩余就按需刷新，否则销毁。判空也接受空引用，销毁却要求有链表：按格号从**当前层**移除、杀掉存在的精灵并清空原链表，不比对表内对象。替换只改首个匹配位置，未找到不做事，不刷新、不重新合并。[WellWater#L60-L93] 井水变换成功时同物不换，多件减一再向堆放新品，单件替换，重新关联精灵并耗尽井水；失败则取顶送到邻格。
+
+[Heap#image,glowing,toString,info] 普通堆和卖品取顶图及发光，空时给零和空值，名字和详情却要求顶物存在；容器不用物品发光，宝箱怪伪装成普通箱，锁箱、水晶箱、墓、骨架、遗物及硬墓分别取对应图文。水晶箱看顶物先判神器、再法杖、其他都称戒指。[WndInfoItem#L19-L38] 普通堆和卖品直接展示物品，其他展示容器；[LootIndicator#L54-L62] 也用替代图隐藏内容。[Heap#chestCheck] 仅普通箱、锁箱、水晶箱、宝箱怪和硬墓算箱，普通墓不算；[RatKing#L52-L75] 按全层剩余箱数与初始记录比较，参与决定是否可得叉勺。
+
+[Level#L1415-L1428] 感知状态可照亮物品堆周围，英雄视野覆盖后把未见改为已见；[GameScene#L173-L175,L520-L533] 入场重新建精灵，[ItemSprite#L72-L75,L101-L116,L151-L151] 根据 `seen` 显示，空堆跳过掉落动画，可见的顶层金币另有粒子和随机音调。[Heap#POS,SEEN,TYPE,ITEMS,storeInBundle,restoreFromBundle] 存格号、已见、枚举名字和有序物品，不存精灵；恢复按名字查枚举，重建链表并删掉所有空项。[Bundle#get:85-104,getCollection] 单个对象构造或恢复异常给空，读取数组遇到结构异常只能得到已读部分。[Level#L424-L429,L469-L469] 保存取表值，恢复只放回非空堆；非法类型名会让整堆恢复失败，关卡对空堆对象直接调用 `isEmpty()`，并没有判对象本身为空。
+
+### 取物与开箱不是同一行动
+
+[Hero#L1460-L1476,L670-L688,actPickUp] 有可见敌人时，远处普通堆或卖品不触发这里的自动拾取分支。卖品仅在单条且价格为正时转购买，交易时再查类型和大小；其他散物走到同格先取顶再调物品拾取，成功按物品决定提示并清动作，失败落回脚下并准备输入。[NPC#L22-L31]、[PET#L88-L97] 和 [LitTower#L88-L97] 也会把取出的条目移到邻格而不是入包。[WandOfTelekinesis#L98-L108,transport,open] 只处理射线上遇到的首堆：普通堆在深度超过 50 时拒绝搬运，否则尝试拾取，失败丢在施法者脚下；普通箱直接改散物并刷新，不调开箱规则。
+
+[Hero#actOpenChest,ready] 其他容器相邻或同格再操作。锁箱、水晶箱要本层金钥匙或按深度零找的金骷髅钥匙，均无则提示并返回；墓有声音和震动，遗骨不立即播解锁声。花开锁时间后等操作动画。[CharSprite#L439-L439] 回调 [Hero#onOperateComplete]，仅仍是开箱动作时优先消耗普通金钥匙、否则消耗替代钥匙，按动作目标重取堆，遗骨先播声再 `open`，随后清动作，由 [Char#onOperateComplete] 调 [Actor#next]，仅当前行动者能清当前引用。硬墓特殊：提示并 `ready()` 清动作，却没提前返回，仍花时、播操作，正常回调不再开它；[Pickaxe#L104-L128] 另有挖掘回调直接改散物、召红怨灵、刷新并完成操作。
+
+- [Heap#open:148-158,open:177-181,TXT_MIMIC] 宝箱怪调用 [Mimic#spawnAt]；有占位者先找可通行或可避让且无人的邻格，随机推开并触地，无处推则失败。成功复制物品列表、加入追击怪、另抽奖励，提示并销毁旧堆；失败改普通箱，随即和其他非宝箱怪一样变散物、关联精灵并掉落，不用再开一次。[ScrollOfRage#L36-L44] 也可直接唤醒并销毁成功的堆。
+- [Heap#open:156-174] 普通墓在英雄而非墓的四邻尝试召唤 [Wraith#spawnAround,spawnAt]。骨架和遗物先播粒子，只看第一件诅咒物，在堆格调用 [RedWraith#spawnAt]，不可通行或已占用就改为让英雄承受当前生命整数除二的伤害输入，来源是堆；两种结果都播诅咒声并停止检查。
+
+### 火、冰、雷和爆炸改变哪些东西
+
+[Fire#L85-L85]、[Freezing#L37-L37]、[WandOfFrost#L63-L63] 触发 [Heap#burn:239-253,freeze:526-541]。先单独处理宝箱怪，生成成功才分别点燃或按随机倍数延长冰冻并销毁堆，失败仍是宝箱怪。其余非普通堆不处理。普通堆按条目快照遍历，改的是原表：
+
+- [Heap#burn:254-305,burnFX,evaporateFX] 移除卷轴和普通露珠，两类蛋加受热次数，两种肉和坚果原位烤熟并保留数量。[ChargrilledMeat#L27-L36] [ToastedNut#cook] 遇普通炸弹先删再引爆并立即返回。否则有改变时仅可见格播效果，烧毁粒子和声音优先于水汽；不论可见性都清空堆或刷新剩余物。[Burning#L67-L78] 身上物品着火也直接调用烧毁效果。彩色露珠各自继承物品，并不是普通露珠的子类。[YellowDewdrop#YellowDewdrop] [RedDewdrop#RedDewdrop] [VioletDewdrop#VioletDewdrop]
+- [Heap#freeze:542-574] 两种肉换成等量冻肉，[FrozenCarpaccio#L80-L91]；药剂先移除再碎裂，两类蛋加冰冻次数，普通炸弹清引信。彩蛋单独增加次数却没设刷新标志，其他改变才触发末尾销毁或刷新。[Bomb#L332-L355] 旧引信轮到行动发现引用失配就移除自己，否则按对象查堆、直接从列表移除并引爆。
+- [LightningTrap#L55-L55]、[WandOfLightning#L59-L59] 调 [Heap#lit] 给两种蛋加雷击次数；两型未激活机器各按条目扣一件，剩一件或更少则删条目，再在同格掉落对应激活型，不在本轮重扫新物。[SummoningTrap#L72-L72] 调 [Heap#summon] 加召唤次数，[PoisonTrap#L26-L26] 和 [Sorrowmoss#L38-L38] 调 [Heap#poison] 加毒次数；都只对普通堆。[Level#checkdew] 汇总 [Heap#dewdrops] 时仅普通堆的四种露珠按条目计数。
+
+[BrokenRobot#L211-L211] 和 [Bomb#explode:204-235] 等向受影响格的堆传递爆炸；普通炸弹逐格先处理地形、堆，再看角色。[Heap#explode:318-339] 宝箱怪、普通箱、骨架只变散物并显示，立即返回，不召怪也不再炸内容；其他非普通堆不变。普通堆里每件药剂先有一成概率移除并碎裂，没中又符合非正等级且不唯一时，还能走末尾一成的直接删除，两次判定不能合并。[Heap#explode:340-385] 普通、眩晕、智能、集束炸弹先移除再递归引爆并返回，不续扫外层；两个追踪分支也先移除，但 [SeekingBombItem#SeekingBombItem] 和 [SeekingClusterBombItem#SeekingClusterBombItem] 都直接继承物品，不是 [Bomb#Bomb] 和 [ClusterBomb#ClusterBomb]，对应强转会抛错。正常遍历完只销毁空堆，不主动刷新非空堆。[Heap#removeSeekingBomb] 独立方法遍历副本删除普通追踪炸弹，不删追踪集束型，也不负责清空堆；未查到直接调用。
+
+[HolyHandGrenade#L129-L129] 调 [Heap#holyexplode] 不限容器，逐件先解除诅咒，仅原本诅咒且可升级的负等级物品升到零，碰到圣雷移除引爆并返回。[DumplingBomb#L127-L127] 与 [FishingBomb#L113-L113] 都调 [Heap#dumpexplode]，只对普通堆的饺子炸弹连爆；两种遍历正常结束都只清理空堆。
+
+### 炼金和祭坛什么时候消耗原料
+
+[AlchemyPot#operate,L64-L71] 空锅有生果才先问是否投果，否则选种子；通过投掷进入 [Level#drop:980-993,L1168-L1172]，生果要求原先无堆，煮过的果、无味果树种、非种非果或带诅咒工具效果会被移开。落地触发空角色踩格，[TownLevel#L377-L387] 除锅还检查台座。[Alchemy#transmute] 和 [Alter#transmute] 取堆调用对应配方，只在非空结果时重走关卡掉落并播动画，返回空不保证原料还在。
+
+1. [Heap#transmute:576-608] 先播泡泡和水花。恰两条且头为种子、尾为无味果时，造新果调用 [Blandfruit#cook,imbuePotion]，即使构造药剂失败返回空也不检查，毁堆、返回新果。其他组合累计各堆种子数量作权重，遇非种子总数归零并停止。
+2. [Heap#SEEDS_TO_POTION,transmute:610-631] 无工具效果或等级为负一要求至少三粒，否则调用 [AlchemistsToolkit#tryCook,L197-L197,L211-L211]，只在门槛为零时按等级抽一至三粒的要求，不够就保留并可存档，达到才清零。未达不毁堆；达到后先抽 `Int(总数+加成)`，无工具的加成是负一。抽到零先毁堆再随机取药剂类别，可能得到蛋。
+3. [Heap#transmute:633-659] 否则按数量选种子，先记其药剂类再毁堆；类为空改用随机药剂，指定类则直接构造不再随机化，异常立即返回空。正加成还会用 `Int(1000 / 加成)` 为零的结果替换成经验药剂，包括先前随机类别返回空的情况。[Random#Int:25-27] 非正上限直接返回零。
+4. [Heap#consecrate] 祭坛先播锻造效果，逐条累加诺恩石数量，有杂物则归零，未到同一门槛不消耗。当前类型为零就赋当前石型，否则每条用 `Int(3) < 该条数量` 决定是否覆盖，不是按总量加权。成功先毁堆，再按类型一至五分别造并附魔朱庇特投射物、阿瑞斯剑、克罗姆斧、洛基连枷、海神三叉戟，其他值回退到阿瑞斯剑。[Weapon#enchantJupiter,enchantAres,enchantLuck,enchantLoki,enchantNeptune]
+
+## 网页版怎样拆，接口由谁使用
+
+以下是移植方案，不改变上述先后关系。规则放 `src/logic/items/`，不依赖界面、画布或平台实现。物品名和提示在同目录 `i18n/`，图号和枚举顺序从 `src/content/` 取。
+
+- `EquipableItem.ts` 继承物品，保留 `execute(hero, action)`、`doEquip(hero): boolean`、`doUnequip(hero, collect, single = true): boolean` 和 `activateChar(ch)`；`KindOfWeapon.ts` 独立定义 `activateHero(hero)`，战斗接口按原参数传英雄，`proc(attacker, defender, damage): void` 接任意角色。`KindofMisc.ts` 保留四槽及选择后再执行动作的规则。背包、快捷栏和装备槽持有同一个实例。界面经 `GameInput` 传物品编号，逻辑查在身物品，失效不执行；用 `ask` 保存选项和后续函数，取消传空不卸下，宠物提示与满槽选择不能互相覆盖。交易放逻辑的 `trade.ts`，由界面回传选择，金额和装备检查不由按钮重算。
+- `Generator.ts` 区分 `random()`、`randomCategory(cat)`、`randomClass(id)`，均返回 `Item | null`；武器和护甲助手用可省略的目标力量，显式零不是缺省。`randomArtifact(): Artifact | null` 和 `removeArtifact(a): boolean` 供井和遗物规则直接用。`src/content/ItemCategory.ts` 只给大类名和次序，物品自己的 `category()` 复现首次匹配；生成表用稳定类编号找已登记工厂，保留权重数组的可写身份与克隆时机，勿在物品基类反向引用各子类。在首次需要生成表时才取本局设置建立静态表，独立执行换层重置及新局神器初始化；以原 Java 简单名读写神器历史，不用打包后的构造函数名。
+- `Gold.ts` 负责数量、说明、随机化、拾取和存读，不让背包展示触发收款。`Heap.ts` 保留类型、位置、可见历史、有序条目和存读；`peek(): Item | null` 不同于 `pickUp(): Item`。`drop(item)` 与 `replace(old, next)` 只管堆内操作，关卡的 `drop(item, cell): Heap` 才能改位置、登记和触发格子。把燃烧、爆炸、冰冻和蛋的反应拆到 `heap-effects.ts`，配方拆到 `heap-recipes.ts`，参数都是原堆而非复制后的堆，分别返回 `void`、`Item | null` 或 `Weapon | null`。由堆方法转调，辅助文件只导入堆类型；具体物品、怪物通过登记表构造和判型，按旧类层次区分匹配子类和精确比较。
+- 由 `src/logic/outside.ts` 接收规则随机源、同步存档容器和输出；平台负责实际读写。行动时间归英雄和调度器，不读墙钟。画面在 `src/render/` 用独立随机源处理声调、粒子及掉落；逻辑通过 `notify` 发消息，用 `changed()`、`dropped(from)` 取代精灵访问，空堆、未登记或场景关闭时不发普通堆事件，深坑丢弃另行显示。销毁按格通知移除。投掷、开箱、挖墓用 `waitFor` 把后续登记为编号，画面通过 `GameInput.finish` 交还一次；投掷保存预先算好的延迟，开箱重新看当前动作。离层清等待与问题，不存回调。
+
+## 对照时容易写错的地方
+
+- 给旧武器加诅咒，新武器放快捷栏零号。换装失败后要找回新品并恢复零号，不能用下标真假测试；换成诅咒法杖作旧件还要检查停充。四槽全满、背包也满时，换杂物要先看到旧物落地，再看到新品出包，不能预先释放容量。[QuickSlot#getSlot,setSlot] [EquipableItem#execute,doUnequip:74-95] [Wand#doUnequip] [KindofMisc#onSelect]
+- 固定两把武器与目标等距，核对先构造两件、依次随机化、取第二件。把神器权重全清零，比较指定神器池和直接取神器：仅前者消耗戒指权重。数组和映射分开实现抽签，显式保留数组越界错误，不把 Java 的空值当作 `undefined` 参与除法。[Generator#randomWeapon:457-475,random:385-409,randomArtifact] [Random#chances:41-60,chances:62-90]
+- 同堆按顺序放两卷轴、一炸弹和肉，烧时遍历快照，验证两卷都消失且连爆后不回头烤肉；删除没找到的对象不能 `splice(-1,1)`。换成追踪炸弹再引爆要检查异常前已删除，不能用 TypeScript 类型断言替代运行时检查。[Heap#burn,explode:334-385]
+- 金币三枚应只充一点，遗骨召唤失败且英雄生命为五时传入两点伤害，整数除法向零截断。三粒种子无工具时首抽上限是二，不是三；改用指定药剂构造失败，验证堆已销毁且不再抽经验药剂。[MasterThievesArmband#collect] [Heap#open:162-169,transmute:612-655]

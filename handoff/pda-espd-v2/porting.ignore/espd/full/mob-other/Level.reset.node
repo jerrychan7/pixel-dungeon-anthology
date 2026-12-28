@@ -1,0 +1,34 @@
+**2 definitions named "Level.reset"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**reset** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:379
+**Signature:** `void ()`
+
+```java
+379		public void reset() {
+380	
+381			for (Mob mob : mobs.toArray(new Mob[0])) {
+382				if (!mob.reset()) {
+383					mobs.remove(mob);
+384				}
+385			}
+386			createMobs();
+387			reset = true;
+388		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** reset (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:798), createMobs (app/src/main/java/com/github/epd/sprout/levels/Level.java:499)
+**Called by ←** resetLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:696)
+
+---
+
+**reset** (field)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:165
+**Signature:** `boolean reset`
+
+```java
+165		public boolean reset = false;
+```

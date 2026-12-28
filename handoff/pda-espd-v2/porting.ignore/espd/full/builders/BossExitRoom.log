@@ -1,0 +1,27 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BossExitRoom.java** — 25 lines, 3 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.standard;
+3	
+4	import com.github.epd.sprout.levels.Level;
+5	import com.github.epd.sprout.levels.Terrain;
+6	import com.github.epd.sprout.levels.painters.Painter;
+7	import com.github.epd.sprout.levels.rooms.Room;
+8	
+9	public class BossExitRoom extends StandardRoom {
+10	
+11		public void paint(Level level) {
+12	
+13			Painter.fill(level, this, Terrain.WALL);
+14			Painter.fill(level, this, 1, Terrain.EMPTY);
+15	
+16			for (Room.Door door : connected.values()) {
+17				door.set(Room.Door.Type.REGULAR);
+18			}
+19	
+20			level.exit = top * level.getWidth() + (left + right) / 2;
+21			Painter.set(level, level.exit, Terrain.LOCKED_EXIT);
+22		}
+23	
+24	}
+25	

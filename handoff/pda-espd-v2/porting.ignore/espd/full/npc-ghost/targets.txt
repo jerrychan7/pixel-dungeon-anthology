@@ -1,0 +1,3 @@
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java

@@ -1,0 +1,56 @@
+**app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java** — 54 lines, 14 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java
+
+1	package com.github.epd.sprout.windows.help;
+2	
+3	import com.github.epd.sprout.items.help.item.HelpAdamant;
+4	import com.github.epd.sprout.items.help.item.HelpMrdestructo;
+5	import com.github.epd.sprout.items.help.item.HelpPortalItem;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.ui.NewRedButton;
+8	import com.github.epd.sprout.ui.Window;
+9	import com.watabou.noosa.Game;
+10	
+11	public class WndHlpCatItemMisc extends Window {
+12		private static final int WIDTH = 120;
+13		private static final int BTN_HEIGHT = 20;
+14		private static final int GAP = 2;
+15		private int pos;
+16	
+17		public WndHlpCatItemMisc() {
+18	
+19			super();
+20	
+21			addButton(new NewRedButton(Messages.get(WndHlpCatItemMisc.class, "mrdestructo")) {
+22				@Override
+23				protected void onClick() {
+24					hide();
+25					Game.scene().add(new WndHelp(new HelpMrdestructo()));
+26				}
+27			});
+28	
+29			addButton(new NewRedButton(Messages.get(WndHlpCatItemMisc.class, "adamant")) {
+30				@Override
+31				protected void onClick() {
+32					hide();
+33					Game.scene().add(new WndHelp(new HelpAdamant()));
+34				}
+35			});
+36	
+37			addButton(new NewRedButton(Messages.get(WndHlpCatItemMisc.class, "portalitem")) {
+38				@Override
+39				protected void onClick() {
+40					hide();
+41					Game.scene().add(new WndHelp(new HelpPortalItem()));
+42				}
+43			});
+44	
+45			resize(WIDTH, pos);
+46		}
+47	
+48		private void addButton(NewRedButton btn) {
+49			add(btn);
+50			btn.setRect(0, pos > 0 ? pos += GAP : 0, WIDTH, BTN_HEIGHT);
+51			pos += BTN_HEIGHT;
+52		}
+53	}
+54	

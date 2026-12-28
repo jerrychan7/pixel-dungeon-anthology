@@ -1,0 +1,43 @@
+diff --git a/porting.ignore/espd/full/engine-image/round-01/engine-image.md b/porting.ignore/espd/full/engine-image/round-02/engine-image.md
+index d09077a8..84362fdd 100644
+--- a/porting.ignore/espd/full/engine-image/round-01/engine-image.md
++++ b/porting.ignore/espd/full/engine-image/round-02/engine-image.md
+@@ -40,6 +40,16 @@
+ 
+ [怪物精灵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java#L22-L36)在父类回调后另判死亡动画，添加淡出，淡出完成才移除自己和渐变对象。[羊](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/SheepSprite.java#L17-L28)及推箱子的[普通羊](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSprite.java#L26-L27)、[黑羊](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/SokobanBlackSheepSprite.java#L26-L27)、[角羊](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/SokobanCornerSheepSprite.java#L26-L27)、[开关羊](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSwitchSprite.java#L26-L27)在播放待机后按帧数组长度[随机取下标](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L25-L27)，只改帧号，不立即换掉已显示的首帧。[店主](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/ShopkeeperSprite.java#L37-L37)还直接读水平翻转标志选择金币出现在哪一侧。
+ 
++### 有些动作不等当前动画
++
++不能从动画名推断要执行哪条规则。[用镐凿墙](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java#L62-L103)和[开硬墓](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java#L104-L128)都先扣时并置忙，再以目标格和额外回调请求攻击。前者回调改墙、按楼层处理奖励，存在饥饿状态且尚未挨饿时再增加饥饿；后者改堆、生成红幽灵并更新显示。两者最终都调用操作完成而非攻击完成。反过来，[开箱](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L853-L860)和[开门](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L889-L901)成功分支扣时后播操作并等待，[主动搜索](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1917-L1926)对自己所在格播操作却直接 `spendAndNext`，预知受诅咒时耗时三倍。
++
++同一动作名也不意味着同一对象。[英雄精灵构造](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java#L29-L65)已建立动作并播放待机或死亡，[场景创建](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#L213-L216)在定位后又调用 `updateArmor`；它创建新的一套动画却不重新播放，当前动画仍指向先前的对象。
++
++[DM300 远攻](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java#L105-L146)在自己或对方格子处于视野时才发出闪电，随后扣时、判命中和伤害，返回是否双方都不可见；近身才交给普通怪物。[精灵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java#L12-L41)先加闪电、转向，再播[未赋值的 zap](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L48-L53)，即 `play(null)`，并不产生动画完成通知。[闪电寿命扣到严格小于零](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/effects/Lightning.java#L64-L71)才移除并回调 [DM300.call](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java#L225-L228) 执行 `next()`，不能把伤害也推迟到这里。若此时[暂停更新](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L317-L321)主动传入空动画，[该精灵仍转交父类](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java#L43-L51)，[身份比较](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L423-L444)不排空；没有额外回调、攻击动画非空且操作动画也为空时，会匹配操作分支。
++
++[天狗跳转](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java#L158-L174)先请精灵移动，再移动角色、扣时。精灵[构造时播非循环跑步动画的副本，移动时直接定位、播放原件、转身并标为移动中](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java#L33-L59)，[只有原件完成](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java#L92-L103)才清移动、待机并唤醒在[精灵上等待的行动线程](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#L186-L198)。这不同于 `next()`，也不同于[普通移动](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L125-L140)由[运动补间结束](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L408-L420)清标志、移除补间、通知角色并唤醒线程。[天狗远攻](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java#L62-L89)则与蝎子次序不同：先发手里剑，独立判定减速和麻痹，然后播施法并转身，手里剑回调才通知攻击完成。
++
+ ## 九块边框如何参与布局
+ 
+ [NinePatch](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/NinePatch.java#L13-L35) 直接继承 Visual。[统一边距](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/NinePatch.java#L37-L39)展开成[四个边距](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/NinePatch.java#L41-L43)，默认源区全零；[指定源区和统一边距](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/NinePatch.java#L45-L47)也展开为四边。[完整构造](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/NinePatch.java#L49-L71)按左、上、右、下接收边距，源宽高各自为零时替换为整张纹理的对应尺寸，不减起点；记录初始尺寸 `nWidth/nHeight` 和当前尺寸，用源区及内缩后的源区算出 `outterF`、`innerF`。例如[状态栏](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/ui/StatusPane.java#L56-L56)用全图和不对称边距，[界面皮肤](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Chrome.java#L12-L34)既有等边也有上下不同的子图。[阴影](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java#L8-L30)用统一边距，纹理尚未生成时设线性过滤，调整整体缩放，扩大目标框后再除以缩放交给父类。
+@@ -64,10 +74,20 @@
+ - `src/render/TextureFilm.ts` 保留运行时的矩形表，提供按整图、格子、子区创建的独立入口；`add(key, rect)` 和 `get(key): Rect | null` 允许空键和字符键，字体可扩展，像素尺寸由纹理服务给出。只读的帧号、字符序列等内容可由 `src/content/` 提供，那里不持有纹理和可变矩形。
+ - `src/render/Image.ts` 区分按纹理创建、从图像复制、按像素设帧、按矩形设帧与读取副本，避免用运行时对象猜 Java 重载。`src/render/SkinnedBlock.ts` 继承它，采样缩放方法与 Visual 的几何缩放字段分名；在子类状态初始化后显式完成首次设纹理，避免 TypeScript 字段初始化覆盖父构造期间虚调用写入的缩放。`src/render/NinePatch.ts` 单独继承 Visual，保留九块计算和局部边距查询，供 `src/ui/` 窗口、标签等复用，界面自己负责布局与点击。
+ - 上述绘制类只依赖画图接口，提交四点或九组四点、纹理、相机、矩阵、颜色和混合方式。`src/render/webgl2/` 负责缓冲的创建、上传与释放，以及重复采样、过滤和无光照程序；不把底层句柄交给逻辑。界面若用网页元素显示，仍按同样的内外框计算尺寸。
+-- `src/render/MovieClip.ts` 同放 Animation 与监听接口，`play(animation | null, force)`、`update(elapsedSeconds)` 和同步 `onComplete(animation)` 保持可重入。由画面逐帧传时，不另设定时器。角色精灵在画面层按动作身份和投射物进度通知完成；`src/logic/` 定义动作请求和恢复入口，`src/ui/` 装配监听及响应，规则自己决定是否等待、扣时、攻击与放行，不依赖绘制类。父类不反向导入角色精灵；不把绘制缓冲或帧计时当作游戏存档，也不为换帧另取随机数。
++- `src/render/MovieClip.ts` 同放 Animation 与监听接口，`play(animation | null, force)`、`update(elapsedSeconds)` 和同步 `onComplete(animation | null)` 保持可重入。由画面逐帧传时，不另设定时器。角色精灵在画面层按动作身份和投射物进度通知完成；`src/logic/` 定义动作请求和恢复入口，`src/ui/` 装配监听及响应，规则自己决定是否等待、扣时、攻击与放行，不依赖绘制类。父类不反向导入角色精灵；不把绘制缓冲或帧计时当作游戏存档，也不为换帧另取随机数。
+ 
+ - [英雄速度计算](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L423-L434)在护甲力量不足的分支直接返回，否则把是否为自由跑者且未挨饿传给 [sprint](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java#L99-L102)，其返回值就是入参，真时隐身与否还决定不同速度倍率。网页版由逻辑自己保存该布尔结果并计算速度，同时通知画面改变跑步间隔，不等精灵回传速度条件。羊的随机起帧和遮罩抽点由画面调用平台随机服务，保留调用时机，不把它们并入通用动画更新。
+ 
++### 同步动画监听与交还行动编号
++
++镐子的攻击等待登记专用操作回调，不再另登记普通攻击；开箱、开门使用等待操作，主动搜索用 `operateWithoutWaiting`，不额外交还编号。
++
++画面内部的监听可同步换帧、重播、接收空动画，不能把每次监听通知都当作一次攻击结算。按[等待约定](../../architecture/logic-core.md#要等画面放完的地方)，建议如下：
++
++- `src/logic/actors/CharSprite.ts` 只发普通数据。需等待的攻击或操作由逻辑用 `waitFor` 登记后续规则，事件只带角色编号、动作、目标格和等待编号，不传函数或图像实例。结算时再读 `enemy` 或 `curAction`；天狗减速、麻痹的随机判定留在逻辑，在请求发射后、请求施法前执行。移动使用独立等待记录，天狗按原跑步动画、普通角色按运动补间完成，不把移动误作攻击放行。
++- 界面按编号跟踪真正的完成来源：蝎子的等待延续到飞镖落地，DM300 等闪电而不是空动画；没请求等待的动作不另造编号。画面可多次通知，但同一编号只入队和交还一次。对已发出的等待，即使精灵不可见、被移除、动画被替换或因麻痹、冰冻暂停，也必须安排交还，不能只依赖末帧。
++- `notify`、`ask`、`withdraw` 内不能调用 `GameInput`。在 `process()` 内发出的编号等本次返回，其他地方（包括 `finish`、`answer`）发出的等下一次 `process()` 返回，再交给 `GameInput.finish(id)`；这样怪物不会先结算再扣时。离层 `closeLevel()` 清除未完成等待而不执行后续规则，界面丢弃旧编号，编号不进存档。
++
+ ## 可验证的差异
+ 
+ - 用宽十像素的图切四像素宽的格，只有两列；[整图网格](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/TextureFilm.java#L41-L50)若给零宽，Java 整除报错，不能让网页端按无穷多列循环。[子区](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/TextureFilm.java#L59-L69)则是浮点除法后转整数，不能共用整除检查。查不到的键要显式返回空值，不能用零号图替补；[动画键列表](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/MovieClip.java#L103-L109)能暂存空引用，到[设帧](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Image.java#L54-L62)读宽时才会失败；空数组则在[播放时](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/MovieClip.java#L80-L84)已越界。

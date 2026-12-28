@@ -1,0 +1,112 @@
+
+Impact of changing "FlavourBuff" — 52 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::FlavourBuff (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java:7
+app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java
+  class       FlavourBuff:7
+  method      dispTurns:16
+  method      dispTurnsInt:22
+  method      act:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java
+  method      desc:89
+  class       Frost:18
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Slow.java
+  method      desc:23
+  class       Slow:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java
+  method      desc:28
+  class       EarthImbue:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Blindness.java
+  method      desc:26
+  class       Blindness:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java
+  method      desc:76
+  class       Chill:18
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java
+  method      desc:25
+  class       Weakness:11
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java
+  method      desc:34
+  class       GasesImmunity:12
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java
+  method      desc:43
+  class       Charm:10
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java
+  method      desc:41
+  class       Levitation:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java
+  method      desc:61
+  class       Invisibility:11
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Haste.java
+  method      desc:23
+  class       Haste:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Roots.java
+  method      desc:36
+  class       Roots:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Cripple.java
+  method      desc:21
+  class       Cripple:7
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Vertigo.java
+  method      desc:23
+  class       Vertigo:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/MindVision.java
+  method      desc:32
+  class       MindVision:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Light.java
+  method      desc:45
+  class       Light:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java
+  method      desc:39
+  class       Terror:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Amok.java
+  method      desc:27
+  class       Amok:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java
+  method      desc:31
+  class       MagicImmunity:17
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+  method      dispTurns:54
+  method      act:39
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java
+  method      desc:40
+  class       Paralysis:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java
+  class       SnipersMark:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Dewcharge.java
+  class       Dewcharge:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Awareness.java
+  class       Awareness:7
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Sleep.java
+  class       Sleep:4
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Speed.java
+  class       Speed:4
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/LichenDrop.java
+  class       LichenDrop:5
+

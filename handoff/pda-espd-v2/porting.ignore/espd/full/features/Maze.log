@@ -1,0 +1,126 @@
+**app/src/main/java/com/github/epd/sprout/levels/features/Maze.java** — 124 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java
+
+1	package com.github.epd.sprout.levels.features;
+2	
+3	import com.github.epd.sprout.levels.rooms.Room;
+4	import com.watabou.utils.Random;
+5	import com.watabou.utils.Rect;
+6	
+7	public class Maze {
+8	
+9		public static boolean EMPTY     = false;
+10		public static boolean FILLED    = true;
+11	
+12		public static boolean[][] generate(Room r){
+13			boolean[][] maze = new boolean[r.width()][r.height()];
+14	
+15			for (int x = 0; x < maze.length; x++) {
+16				for (int y = 0; y < maze[0].length; y++) {
+17					if (x == 0 || x == maze.length - 1 ||
+18							y == 0 || y == maze[0].length - 1) {
+19	
+20						maze[x][y] = FILLED;
+21	
+22					}
+23				}
+24			}
+25	
+26			//set spaces where there are doors
+27			for (Room.Door d : r.connected.values()) {
+28				maze[d.x - r.left][d.y - r.top] = EMPTY;
+29			}
+30	
+31			return generate(maze);
+32		}
+33	
+34		public static boolean[][] generate(Rect r){
+35			return generate(r.width()+1, r.height()+1);
+36		}
+37	
+38		public static boolean[][] generate(int width, int height){
+39			return generate(new boolean[width][height]);
+40		}
+41	
+42		public static boolean[][] generate(boolean[][] maze){
+43			int fails = 0;
+44			int x, y, moves;
+45			int[] mov;
+46			while (fails < 2500) {
+47	
+48				//find a random wall point
+49				do {
+50					x = Random.Int(maze.length);
+51					y = Random.Int(maze[0].length);
+52				} while (!maze[x][y]);
+53	
+54				//decide on how we're going to move
+55				mov = decideDirection(maze, x, y);
+56				if (mov == null) {
+57					fails++;
+58				} else {
+59	
+60					fails = 0;
+61					moves = 0;
+62					do {
+63						x += mov[0];
+64						y += mov[1];
+65						maze[x][y] = FILLED;
+66						moves++;
+67					} while (Random.Int(moves+1) == 0 && checkValidMove(maze, x, y, mov));
+68	
+69				}
+70	
+71			}
+72	
+73			return maze;
+74		}
+75	
+76		private static int[] decideDirection(boolean[][] maze, int x, int y){
+77	
+78			//attempts to move up
+79			if (Random.Int(4) == 0 && //1 in 4 chance
+80					checkValidMove(maze, x, y, new int[]{0, -1})){
+81				return new int[]{0, -1};
+82			}
+83	
+84			//attempts to move right
+85			if (Random.Int(3) == 0 && //1 in 3 chance
+86					checkValidMove(maze, x, y, new int[]{1, 0})){
+87				return new int[]{1, 0};
+88			}
+89	
+90			//attempts to move down
+91			if (Random.Int(2) == 0 && //1 in 2 chance
+92					checkValidMove(maze, x, y, new int[]{0, 1})){
+93				return new int[]{0, 1};
+94			}
+95	
+96			//attempts to move left
+97			if (
+98					checkValidMove(maze, x, y, new int[]{-1, 0})){
+99				return new int[]{-1, 0};
+100			}
+101	
+102			return null;
+103		}
+104	
+105		private static boolean checkValidMove( boolean[][] maze, int x, int y, int[] mov){
+106			int sideX = 1 - Math.abs(mov[0]);
+107			int sideY = 1 - Math.abs(mov[1]);
+108	
+109			//checking two tiles forward in the movement, and the tiles to their left/right
+110			for (int i = 0; i < 2; i ++) {
+111				x += mov[0];
+112				y += mov[1];
+113				//checks if tiles we're examining are valid and open
+114				if ( x > 0 && x < maze.length-1 && y > 0 && y < maze[0].length-1 &&
+115						!maze[x][y] && !maze[x + sideX][y+ sideY] && !maze[x - sideX][y - sideY]){
+116					continue;
+117				} else {
+118					return false;
+119				}
+120			}
+121			return true;
+122		}
+123	}
+124	

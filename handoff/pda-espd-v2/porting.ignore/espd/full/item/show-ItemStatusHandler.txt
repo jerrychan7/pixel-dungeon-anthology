@@ -1,0 +1,20 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/items/ItemStatusHandler.java：行数 160；类型 1、方法 10、属性 7；字段 4、常量 3、枚举常量 0；匿名类 0、匿名方法 0。
+类 `ItemStatusHandler` L13–160；字段 4、常量 3
+  字段 `items` L15
+  字段 `images` L17
+  字段 `labels` L18
+  字段 `known` L19
+  构造器 L21–47 `(Class<? extends T>[] items, String[] allLabels, Integer[] allImages)`
+  构造器 L49–59 `(Class<? extends T>[] items, String[] labels, Integer[] images, Bundle bundle)`
+  常量 `PFX_IMAGE` L61
+  常量 `PFX_LABEL` L62
+  常量 `PFX_KNOWN` L63
+  `save` L65–72 `void (Bundle bundle)`
+  `restore` L74–119 `void (Bundle bundle, String[] allLabels, Integer[] allImages)`
+  `image` L121–123 `int (T item)`
+  `label` L125–127 `String (T item)`
+  `isKnown` L129–131 `boolean (T item)`
+  `know` L133–145 `void (T item)`
+  `known` L147–149 `HashSet<Class<? extends T>> ()`
+  `unknown` L151–159 `HashSet<Class<? extends T>> ()`

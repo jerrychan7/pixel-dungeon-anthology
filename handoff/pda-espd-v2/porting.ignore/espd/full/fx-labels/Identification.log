@@ -1,0 +1,81 @@
+**app/src/main/java/com/github/epd/sprout/effects/Identification.java** — 79 lines, 11 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfIdentify.java, app/src/main/java/com/watabou/noosa/Group.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.watabou.noosa.Group;
+7	import com.watabou.noosa.particles.PixelParticle;
+8	import com.watabou.utils.PointF;
+9	import com.watabou.utils.Random;
+10	
+11	import javax.microedition.khronos.opengles.GL10;
+12	
+13	public class Identification extends Group {
+14	
+15		private static int[] DOTS = {-1, -3, 0, -3, +1, -3, -1, -2, +1, -2, +1,
+16				-1, 0, 0, +1, 0, 0, +1, 0, +3};
+17	
+18		public Identification(PointF p) {
+19	
+20			for (int i = 0; i < DOTS.length; i += 2) {
+21				add(new Speck(p.x, p.y, DOTS[i], DOTS[i + 1]));
+22				add(new Speck(p.x, p.y, DOTS[i], DOTS[i + 1]));
+23			}
+24		}
+25	
+26		@Override
+27		public void update() {
+28			super.update();
+29			if (countLiving() == 0) {
+30				killAndErase();
+31			}
+32		}
+33	
+34		@Override
+35		public void draw() {
+36			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+37			super.draw();
+38			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+39		}
+40	
+41		public static class Speck extends PixelParticle {
+42	
+43			private static final int COLOR = 0x4488CC;
+44			private static final int SIZE = 3;
+45	
+46			public Speck(float x0, float y0, int mx, int my) {
+47	
+48				super();
+49				color(COLOR);
+50	
+51				float x1 = x0 + mx * SIZE;
+52				float y1 = y0 + my * SIZE;
+53	
+54				PointF p = new PointF().polar(Random.Float(2 * PointF.PI), 8);
+55				x0 += p.x;
+56				y0 += p.y;
+57	
+58				float dx = x1 - x0;
+59				float dy = y1 - y0;
+60	
+61				x = x0;
+62				y = y0;
+63				speed.set(dx, dy);
+64				acc.set(-dx / 4, -dy / 4);
+65	
+66				left = lifespan = 2f;
+67			}
+68	
+69			@Override
+70			public void update() {
+71				super.update();
+72	
+73				am = 1 - Math.abs(left / lifespan - 0.5f) * 2;
+74				am *= am;
+75				size(am * SIZE);
+76			}
+77		}
+78	}
+79	

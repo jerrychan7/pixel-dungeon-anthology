@@ -1,0 +1,51 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java** — 49 lines, 8 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	package com.github.epd.sprout.actors.buffs;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.items.weapon.missiles.MissileWeapon;
+6	import com.watabou.utils.Bundle;
+7	
+8	import java.util.ArrayList;
+9	import java.util.Collection;
+10	
+11	public class PinCushion extends Buff {
+12	
+13		private ArrayList<MissileWeapon> items = new ArrayList<>();
+14	
+15		public void stick(MissileWeapon projectile) {
+16			for (Item item : items) {
+17				if (item.isSimilar(projectile)) {
+18					item.quantity(item.quantity() + projectile.quantity());
+19					return;
+20				}
+21			}
+22			items.add(projectile);
+23		}
+24	
+25		@Override
+26		public void detach() {
+27			for (Item item : items)
+28				Dungeon.level.drop(item, target.pos).sprite.drop();
+29			super.detach();
+30		}
+31	
+32		private static final String ITEMS = "items";
+33	
+34		@Override
+35		public void storeInBundle(Bundle bundle) {
+36			bundle.put(ITEMS, items);
+37			super.storeInBundle(bundle);
+38		}
+39	
+40		@Override
+41		public void restoreFromBundle(Bundle bundle) {
+42			items = new ArrayList<>(
+43					(Collection<MissileWeapon>) ((Collection<?>) bundle
+44							.getCollection(ITEMS)));
+45			super.restoreFromBundle(bundle);
+46		}
+47	
+48	}
+49	

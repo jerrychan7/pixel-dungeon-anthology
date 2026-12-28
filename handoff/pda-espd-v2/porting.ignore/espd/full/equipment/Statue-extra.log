@@ -1,0 +1,157 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java** — 155 lines, 23 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Journal;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Poison;
+9	import com.github.epd.sprout.items.Generator;
+10	import com.github.epd.sprout.items.Item;
+11	import com.github.epd.sprout.items.weapon.Weapon;
+12	import com.github.epd.sprout.items.weapon.Weapon.Enchantment;
+13	import com.github.epd.sprout.items.weapon.enchantments.Death;
+14	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+15	import com.github.epd.sprout.items.weapon.melee.MeleeWeapon;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.sprites.StatueSprite;
+18	import com.watabou.utils.Bundle;
+19	import com.watabou.utils.Random;
+20	
+21	import java.util.HashSet;
+22	
+23	public class Statue extends Mob {
+24	
+25		{
+26			name = Messages.get(this, "name");
+27			spriteClass = StatueSprite.class;
+28	
+29			EXP = 5 + Dungeon.depth * 2;
+30			state = PASSIVE;
+31		}
+32	
+33		private Weapon weapon;
+34	
+35		public Statue() {
+36			super();
+37	
+38			do {
+39				weapon = (Weapon) Generator.random(Generator.Category.WEAPON);
+40			} while (!(weapon instanceof MeleeWeapon) || weapon.level < 0);
+41	
+42			weapon.identify();
+43			weapon.enchant(Enchantment.random());
+44	
+45			HP = HT = 15 + Dungeon.depth * 5;
+46			defenseSkill = 4 + Dungeon.depth * 2;
+47		}
+48	
+49		private static final String WEAPON = "weapon";
+50	
+51		@Override
+52		public void storeInBundle(Bundle bundle) {
+53			super.storeInBundle(bundle);
+54			bundle.put(WEAPON, weapon);
+55		}
+56	
+57		@Override
+58		public void restoreFromBundle(Bundle bundle) {
+59			super.restoreFromBundle(bundle);
+60			weapon = (Weapon) bundle.get(WEAPON);
+61		}
+62	
+63		@Override
+64		protected boolean act() {
+65			if (Dungeon.visible[pos]) {
+66				Journal.add(Journal.Feature.STATUE);
+67			}
+68			return super.act();
+69		}
+70	
+71		@Override
+72		public int damageRoll() {
+73			return Random.NormalIntRange(weapon.MIN, weapon.MAX);
+74		}
+75	
+76		@Override
+77		public int attackSkill(Char target) {
+78			return (int) ((9 + Dungeon.depth) * weapon.ACU);
+79		}
+80	
+81		@Override
+82		protected float attackDelay() {
+83			return weapon.DLY;
+84		}
+85	
+86		@Override
+87		public int dr() {
+88			return Dungeon.depth;
+89		}
+90	
+91		@Override
+92		public void damage(int dmg, Object src) {
+93	
+94			if (state == PASSIVE) {
+95				state = HUNTING;
+96			}
+97	
+98			super.damage(dmg, src);
+99		}
+100	
+101		@Override
+102		public int attackProc(Char enemy, int damage) {
+103			weapon.proc(this, enemy, damage);
+104			return damage;
+105		}
+106	
+107		@Override
+108		public void beckon(int cell) {
+109			// Do nothing
+110		}
+111	
+112		@Override
+113		public void die(Object cause) {
+114			Item.autocollect(weapon, pos);
+115			super.die(cause);
+116		}
+117	
+118		@Override
+119		public void destroy() {
+120			Journal.remove(Journal.Feature.STATUE);
+121			super.destroy();
+122		}
+123	
+124		@Override
+125		public boolean reset() {
+126			state = PASSIVE;
+127			return true;
+128		}
+129	
+130		@Override
+131		public String description() {
+132			return Messages.get(this, "desc", weapon.name());
+133		}
+134	
+135		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+136		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+137	
+138		static {
+139			RESISTANCES.add(ToxicGas.class);
+140			RESISTANCES.add(Poison.class);
+141			RESISTANCES.add(Death.class);
+142			IMMUNITIES.add(Leech.class);
+143		}
+144	
+145		@Override
+146		public HashSet<Class<?>> resistances() {
+147			return RESISTANCES;
+148		}
+149	
+150		@Override
+151		public HashSet<Class<?>> immunities() {
+152			return IMMUNITIES;
+153		}
+154	}
+155	

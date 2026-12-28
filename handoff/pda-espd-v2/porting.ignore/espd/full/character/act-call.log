@@ -1,0 +1,13 @@
+
+Callers of "act" (3):
+
+method com.github.epd.sprout.actors::Char::act (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:83
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:28
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:159
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:475
+

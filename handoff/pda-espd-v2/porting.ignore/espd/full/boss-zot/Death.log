@@ -1,0 +1,80 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java** — 78 lines, 9 symbols · used by 36 files: app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, +28 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.effects.particles.ShadowParticle;
+6	import com.github.epd.sprout.items.wands.Wand;
+7	import com.github.epd.sprout.items.weapon.Weapon;
+8	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.ItemSprite;
+11	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+12	import com.watabou.utils.Random;
+13	
+14	public class Death extends Weapon.Enchantment {
+15	
+16		private static final String TXT_GRIM = Messages.get(Death.class, "name");
+17	
+18		private static ItemSprite.Glowing BLACK = new ItemSprite.Glowing(0x000000);
+19	
+20		@Override
+21		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+22			return false;
+23		}
+24	
+25		@Override
+26		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+27			// lvl 0 - 8%
+28			// lvl 1 ~ 9%
+29			// lvl 2 ~ 10%
+30			int level = Math.max(0, weapon.level);
+31	
+32			if (Random.Int(level + 100) >= 92) {
+33	
+34				defender.damage(defender.HP, this);
+35				defender.sprite.emitter().burst(ShadowParticle.UP, 5);
+36	
+37				return true;
+38	
+39			} else {
+40	
+41				return false;
+42	
+43			}
+44		}
+45	
+46		@Override
+47		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+48			// lvl 0 - 8%
+49			// lvl 1 ~ 9%
+50			// lvl 2 ~ 10%
+51			int level = Math.max(0, weapon.level);
+52	
+53			if (Random.Int(level + 100) >= 92) {
+54	
+55				defender.damage(defender.HP, this);
+56				defender.sprite.emitter().burst(ShadowParticle.UP, 5);
+57	
+58				return true;
+59	
+60			} else {
+61	
+62				return false;
+63	
+64			}
+65		}
+66	
+67		@Override
+68		public Glowing glowing() {
+69			return BLACK;
+70		}
+71	
+72		@Override
+73		public String name(String weaponName) {
+74			return String.format(TXT_GRIM, weaponName);
+75		}
+76	
+77	}
+78	

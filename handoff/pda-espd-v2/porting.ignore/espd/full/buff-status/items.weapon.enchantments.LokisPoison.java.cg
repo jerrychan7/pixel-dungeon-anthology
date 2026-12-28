@@ -1,0 +1,79 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java** — 77 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.items.wands.Wand;
+9	import com.github.epd.sprout.items.weapon.Weapon;
+10	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSprite;
+13	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+14	import com.watabou.utils.Random;
+15	
+16	public class LokisPoison extends Weapon.Enchantment {
+17	
+18		private static final String TXT_VENOMOUS = Messages.get(LokisPoison.class, "name");
+19	
+20		private static ItemSprite.Glowing PURPLE = new ItemSprite.Glowing(0x4400AA);
+21	
+22		@Override
+23		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+24			return false;
+25		}
+26	
+27		@Override
+28		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+29			return false;
+30		}
+31	
+32		@Override
+33		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+34			// lvl 0 - 33%
+35			// lvl 1 - 50%
+36			// lvl 2 - 60%
+37			int level = Math.max(0, weapon.level);
+38			int distance = 1 + level * 2;
+39	
+40			for (Mob mob : Dungeon.level.mobs) {
+41	
+42				if (Dungeon.level.distance(attacker.pos, mob.pos) < distance && Random.Int(level + 3) >= 2) {
+43	
+44					Buff.affect(
+45							defender,
+46							com.github.epd.sprout.actors.buffs.LokisPoison.class)
+47							.set(com.github.epd.sprout.actors.buffs.LokisPoison
+48									.durationFactor(defender) * (level + 1));
+49				}
+50			}
+51	
+52			if (Random.Int(level + 3) >= 2) {
+53	
+54				Buff.affect(
+55						defender,
+56						com.github.epd.sprout.actors.buffs.LokisPoison.class)
+57						.set(com.github.epd.sprout.actors.buffs.LokisPoison
+58								.durationFactor(defender) * (level + 1));
+59	
+60				return true;
+61			} else {
+62				return false;
+63			}
+64		}
+65	
+66		@Override
+67		public Glowing glowing() {
+68			return PURPLE;
+69		}
+70	
+71		@Override
+72		public String name(String weaponName) {
+73			return String.format(TXT_VENOMOUS, weaponName);
+74		}
+75	
+76	}
+77	

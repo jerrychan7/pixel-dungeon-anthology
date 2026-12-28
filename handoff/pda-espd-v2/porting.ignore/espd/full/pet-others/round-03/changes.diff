@@ -1,0 +1,13 @@
+diff --git a/porting.ignore/espd/full/pet-others/round-02/pet-others.md b/porting.ignore/espd/full/pet-others/round-03/pet-others.md
+index fb5ab5c2..90e4a793 100644
+--- a/porting.ignore/espd/full/pet-others/round-02/pet-others.md
++++ b/porting.ignore/espd/full/pet-others/round-03/pet-others.md
+@@ -100,7 +100,7 @@
+ 
+ 以下为移植方案，不是已完成的实现。
+ 
+-- 同层存档由稳定的类编号和别名查构造器，和换层时英雄记录的整数 `petType` 分开。宠物的冷却字段改名 `petCooldown`，仍读写原键 `cooldown`，不要遮蔽计算调度余时的 `Actor.cooldown()`。[PET.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#cooldown,COOLDOWN,storeInBundle,restoreFromBundle) [Actor.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#cooldown)
++- 同层存档由稳定的类编号和别名查构造器，和换层时英雄记录的整数 `petType` 分开。宠物的冷却字段改名 `cooldownValue`，仍读写原键 `cooldown`，不要遮蔽计算调度余时的 `Actor.cooldown()`。[PET.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#cooldown,COOLDOWN,storeInBundle,restoreFromBundle) [Actor.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#cooldown)
+ - 逻辑先登记行动者，再请求画面绑定；网与宠物保留各自对空对象和空场景的处理次序。移动完成通知只解除调度对该角色移动的等待，与近战完成、闪电完成分开处理。
+ 
+ - 在 `src/logic/actors/mobs/pets/` 保留 `Bunny.ts`、`Velocirooster.ts` 各自有副作用的掷伤害方法；`Spider.ts` 和 `Scorpion.ts` 分别调用状态、关卡网或英雄治疗接口；`Fairy.ts` 和 `SugarplumFairy.ts` 分开保留支援顺序及闪电回调；`bee.ts` 单列读档覆盖，登记独立于 `SteelBee` 的稳定类型编号。每个文件对应一个同名 Java 类，不从打包后的类名推算英雄记录中的类型。七个类共同的换位步骤可提成同目录函数，仍由各自的 `interact(): boolean` 返回结果。

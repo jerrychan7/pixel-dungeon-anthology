@@ -1,0 +1,81 @@
+**app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java** — 58 lines, 12 symbols · used by 121 files: app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java, app/src/main/java/com/github/epd/sprout/sprites/AlbinoPiranhaSprite.java, app/src/main/java/com/github/epd/sprout/sprites/AlbinoSprite.java, app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java, app/src/main/java/com/github/epd/sprout/sprites/BanditKingSprite.java, app/src/main/java/com/github/epd/sprout/sprites/BanditSprite.java, app/src/main/java/com/github/epd/sprout/sprites/BatSprite.java, app/src/main/java/com/github/epd/sprout/sprites/BeeSprite.java, +113 more
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.DungeonTilemap;
+5	import com.github.epd.sprout.actors.mobs.Mob;
+6	import com.watabou.noosa.tweeners.AlphaTweener;
+7	import com.watabou.noosa.tweeners.ScaleTweener;
+8	import com.watabou.utils.PointF;
+9	import com.watabou.utils.Random;
+10	
+11	public class MobSprite extends CharSprite {
+12	
+13		private static final float FADE_TIME = 3f;
+14		private static final float FALL_TIME = 1f;
+15	
+16		@Override
+17		public void update() {
+18			sleeping = ch != null && ((Mob) ch).state == ((Mob) ch).SLEEPING;
+19			super.update();
+20		}
+21	
+22		@Override
+23		public void onComplete(Animation anim) {
+24	
+25			super.onComplete(anim);
+26	
+27			if (anim == die) {
+28				parent.add(new AlphaTweener(this, 0, FADE_TIME) {
+29					@Override
+30					protected void onComplete() {
+31						MobSprite.this.killAndErase();
+32						parent.erase(this);
+33					}
+34				});
+35			}
+36		}
+37	
+38		public void fall() {
+39	
+40			origin.set(width / 2, height - DungeonTilemap.SIZE / 2);
+41			angularSpeed = Random.Int(2) == 0 ? -720 : 720;
+42	
+43			parent.add(new ScaleTweener(this, new PointF(0, 0), FALL_TIME) {
+44				@Override
+45				protected void onComplete() {
+46					MobSprite.this.killAndErase();
+47					parent.erase(this);
+48				}
+49	
+50				@Override
+51				protected void updateValues(float progress) {
+52					super.updateValues(progress);
+53					am = 1 - progress;
+54				}
+55			});
+56		}
+57	}
+58	
+
+Callers of "CharSprite.showSleep" (1):
+
+method com.github.epd.sprout.sprites::CharSprite::showSleep (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:349
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:340
+
+
+Callers of "CharSprite.hideSleep" (1):
+
+method com.github.epd.sprout.sprites::CharSprite::hideSleep (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:362
+method      update
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:342
+
+
+  92		@Override
+  93		public void update() {
+> 94			sleeping = ((Hero) ch).resting;
+  95	
+  96			super.update();
+

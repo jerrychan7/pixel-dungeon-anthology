@@ -1,0 +1,72 @@
+# 简单发芽：地形、战争迷雾与界面边框
+
+改地形、揭开秘密时的淡出和刷新雾是三件事。[场景分别转交请求](g:scenes/GameScene#updateMap:658-662,updateMap:664-668,discoverTile,updateFog:681-684,updateFog:686-690)，没有场景就不处理；即使三件事都发生了，也不能靠重读当前地图找回淡出用的旧图。[搜索秘密时先传旧值](g:actors/hero/Hero#search:1895-1906)，[魔法地图却在写入新地形之后才传旧值](g:items/scrolls/ScrollOfMagicMapping#doRead:53-69)。
+
+## 哪些格子画在水面上
+
+[场景创建地形组](g:scenes/GameScene#create:134-158)时，先铺满本层尺寸的水面，不混合背景，画完恢复透明混合；接着放地形图，再放涟漪。水面在[场景更新](g:scenes/GameScene#update:420-427)时按帧时间偏移，冻结发射器时不动。[DungeonTilemap](g:DungeonTilemap#L12-L16) 继承引擎的瓦片地图，`SIZE` 是每格边长（16），私有静态 `instance` 指向[最近构造完的地图](g:DungeonTilemap#DungeonTilemap:18-24)：本层的 `tilesTex()` 分别用来取纹理和[按行切出完整方格，编号从零开始](w:noosa/TextureFilm#L34-L52)，再按当前宽度绑定本层 `map` 数组。
+
+[父类初始化](w:noosa/Tilemap#L39-L73)用第零帧确定格子大小，持有数组本身，以数组长度整除列数求行数；每格的缓冲位置初值为 −1，第一次要求全图更新。[整图更新](w:noosa/Tilemap#updateMap)标记整个矩形、设置全量更新标志并使相机缓存失效；[单格更新](w:noosa/Tilemap#updateMapCell)只把列、行并入矩形。两者都不重新绑定数组：例如[草生长选到位置后要求整图更新并观察](g:levels/Level#L688-L694)，[开门只改一格并通知，能看见时才观察和播放开门声；关门还要求没有物品堆](g:levels/features/Door#enter,leave)。
+
+[是否需要画](g:DungeonTilemap#needsRender)取决于 `Level.discoverable[pos]` 或地形恰为 `CHASM`，再排除恰为 `WATER` 的格子。这里的[静态数组](g:levels/Level#discoverable,cleanWalls)不是英雄视野：在九个偏移内须有非普通墙且非装饰墙的格子，还须有非坑格，两者可以不是同一格，检查的是线性下标是否在范围内。[改地形](g:levels/Level#set:953-965)更新坑、水等标志但不重算该数组，而且水标志还包括一段其他地形编号，不能拿它代替精确比较。
+
+更容易漏的是[父类更新顶点的第二个条件](w:noosa/Tilemap#updateVertices:103-128)：已经分到缓冲位置的格子即使现在不满足筛选，仍按新地形编号取帧，不释放旧位置。新出现的格子追加到末尾，并不插回地图顺序。[绘制时](w:noosa/Tilemap#draw:178-195,draw:197-247)才更新缓冲；相机按格换算出的范围没变时可沿用上次裁剪，否则从首尾跳过未分配位置，按两端的缓冲位置之差画连续一段，长度非正时跳过。这就是[引擎注释所说的限制](w:noosa/Tilemap#updateVertices:107-114)：原来不画的中间格后来才追加，可能落在这段以外。
+
+## 点击、特效和查看格子
+
+[场景把地图交给选择器](g:scenes/GameScene#create:222-222)，[选择器用地图的相机，拖动阈值按默认缩放乘半格算](g:scenes/CellSelector#L19-L24)。地图的[世界和屏幕命中判断](g:DungeonTilemap#overlapsPoint,overlapsScreenPoint)都恒真；[触摸区](w:noosa/TouchArea#onSignal:35-64)仍会检查激活状态和是不是原来的触摸，不能把命中当作选中了合法格子。
+
+[点击](g:scenes/CellSelector#onClick,select)若刚拖过，只清拖动标志；否则先把触点坐标转整数，再调用 [screenToTile](g:DungeonTilemap#screenToTile)。它先[减相机原点、除缩放、加滚动量](w:noosa/Camera#screenToCamera)，减地图位置，除以格宽，再用 [PointF.floor](w:utils/PointF#floor) **向零截断**。横纵分别在本层宽高内才返回 `列 + 行 × 宽`，否则返回 −1。[选择器启用、有监听且不是 −1](g:scenes/CellSelector#select)才把格号交给监听并恢复默认选择；[默认监听](g:scenes/GameScene#ready,defaultCellListener)在英雄 `handle` 返回真时才让英雄 `next`。失败走[取消](g:scenes/GameScene#cancel,cancelCellSelector)：优先清掉当前行动和休息，否则只取消非默认监听，[传 null 再回到默认选择](g:scenes/CellSelector#cancel)。
+
+反向换算不检查边界，也不加相机偏移：[tileToWorld](g:DungeonTilemap#tileToWorld)用格号对当前宽度取余和整除，乘格宽得到新左上角坐标；[tileCenterToWorld](g:DungeonTilemap#tileCenterToWorld)在乘法前给两个分量各加半格。调用方决定用哪一个：
+
+- [投掷物取起止格左上角](g:sprites/MissileSprite#L38-L39)，[快捷栏瞄准标记](g:ui/QuickSlotButton#useTargeting:239-239)也取左上角；[粒子发射器](g:effects/CellEmitter#get,center,bottom)再分别构造整格、中心点或底边。[水流粒子](g:effects/particles/FlowParticle#L69-L73,L83-L88)还用格宽限定随机横向位置，延迟由帧时间推进；随机数不由坐标换算消耗。
+- [闪电的三个重载](g:effects/Lightning#Arc:101-104,Arc:106-108,Arc:110-112)只把整数端点转为格心，已有浮点端点不动；[角色攻击](g:actors/Char#attack:170-170)和[棱光魔杖](g:items/wands/WandOfPrismaticLight#fx:108-112)从精灵中心射向敌人或碰撞格中心，后者加完光束立刻回调。[指南针](g:ui/StatusPane#createChildren:76-77)缓存出口的[格心](g:ui/Compass#L20-L28,update)，探索或测绘后显示，滚动变化时重算角度。不要把[精灵脚底对齐格底](g:sprites/CharSprite#worldToCamera:96-99)也替换成格心。
+- [tile](g:DungeonTilemap#tile)收的是**帧编号**而非格号，从 `instance` 的纹理创建新图并指定帧。[格子信息窗](g:windows/WndInfoCell#L27-L42)先按水、其次坑的标志归并编号，水另裁 `waterTex()` 左上角一格，其他才走 `tile`，包括用 `CHASM` 表示的坑。[帧查找](w:noosa/TextureFilm#get)找不到返回 null，[设置帧时直接读宽高](w:noosa/Image#frame:54-61)，没有空图兜底；在首次构造地图前取图也会解引用空实例。
+
+## 为什么要单独传旧地形
+
+[主动或被动搜索](g:actors/hero/Hero#search:1886-1911)只查可见的非自身格；秘密格在主动搜索时直接命中，否则由随机判定。先要求显示旧图，再改地形、通知重画和显示发现效果；[主动搜索另花时间，发现后提示、发声并中断](g:actors/hero/Hero#search:1917-1935)。[魔法地图](g:items/scrolls/ScrollOfMagicMapping#doRead:51-76)先标记能测绘的格子，秘密格先改、再重画，仅可见时淡出旧图并记为注意到了秘密，循环后整图刷新雾；[火烧成余烬](g:actors/blobs/Fire#evolve:41-50)也只在可见时淡出，但不要求秘密格。
+
+不要在绘制层补统一的可见性或新旧值检查。[棱光魔杖](g:items/wands/WandOfPrismaticLight#affectMap:75-104)沿路径查邻格，跳过地图外；能测绘才写 `mapped`，发现秘密却不再查可见性，最后调用观察。[预见护符](g:items/artifacts/TalismanOfForesight#execute:70-98)第一遍对秘密格通知重画，可见时传当前地形，**这一遍没改地形**；进入后面的测绘分支时，同一格可能再收到一次淡出。
+
+[discover 的旧图和匿名完成回调](g:DungeonTilemap#discover:39-55)把旧编号的图放在格子左上角，三个颜色乘数都取地图的红色乘数，三个加数都取红色加数；旧图和从当前透明度向零变化的动画都加到地图父组。动画[线性插值](w:noosa/tweeners/AlphaTweener#L13-L24)，按[帧时间](w:noosa/Game#L295-L295)累计，正常到 0.6 秒时[先写终值再完成](w:noosa/tweeners/Tweener#update,stop)，强制 `stop(false)` 则下一次更新跳过终值也走完成。完成时先移走旧图再移走动画，不回调英雄，也不等它结束才改地形。[场景销毁](g:scenes/GameScene#L393-L399)清的是场景引用，而非地图的静态实例。
+
+## 雾什么时候改变
+
+[场景](g:scenes/GameScene#create:182-208,create:213-216)把雾放在怪物组、特效和气体之后，法术和状态之前；英雄虽稍后创建，也加入雾下的怪物组。[FogOfWar](g:FogOfWar#L17-L17,pWidth,pHeight,width2,height2) 是一张图，两个尺寸不能混用：[构造时](g:FogOfWar#FogOfWar:44-74)有效宽高各为地图尺寸加一，纹理宽高分别向上取到二的幂。构造中临时写的宽高会被 [Image.texture 设置整帧](w:noosa/Image#texture,frame:54-61)重新设成纹理尺寸，然后每像素缩放到一格，左上角向左、向上各移半格，使像素中心落在格子的交点。初始待更新范围覆盖有效区，不包括补齐部分。
+
+[本层的 visited 和 mapped](g:levels/Level#visited,mapped,L361-L362,L404-L405,L464-L465)新建时全假，存读档时保留；[观察](g:Dungeon#observe:1263-1265,observe:1267-1294)没有关卡就返回，否则先算英雄当前视野 `visible`，再在以英雄为中心、裁到地图内的闭区间逐行把可见位并入 `visited`，默认半径是视距加一。心灵视野、察觉或等级严格大于 35 的预见触发整图刷新，否则只传 `(ax, ay, bx-ax+1, by-ay)`；之后[同步怪物精灵的可见性](g:scenes/GameScene#afterObserve)，不等雾绘制。全刷不等于把整层写成已访问：[心灵视野解除](g:actors/buffs/MindVision#detach)、[传送](g:items/scrolls/ScrollOfTeleportation#teleportHero:69-70)会在观察后另要求全刷，[英雄真正死亡](g:actors/hero/Hero#reallyDie:1714-1734)则先把能发现的格子标成去过并揭开秘密，观察后再全刷。
+
+[updated 和 updating](g:FogOfWar#updated,updating)分别记待处理和正在处理的矩形。[全刷](g:FogOfWar#updateFog)覆盖待处理范围；[局部刷新](g:FogOfWar#updateFogArea)把起点和 `(x+w,y+h)` 两点并进去，不另裁边。[矩形并点](w:utils/Rect#union:82-98)包含点本身，右下界存的是点坐标加一。因此观察的实际覆盖为列 `ax…bx+1`、行 `ay…by`，不是两个方向都多一行；多次通知取外接矩形。[绘制](g:FogOfWar#draw)仅在有待处理区域时才读此刻的三张布尔表，[复制矩形并清空待处理区](g:FogOfWar#moveToUpdating,updateTexture:90-101)，算完上传再清正在处理区；上述三个改矩形的方法同步执行，新通知不能被本轮结束时清掉。没有变化也继续调用父类绘制。
+
+[雾的四组颜色](g:FogOfWar#VISIBLE,VISITED,MAPPED,INVISIBLE)以[亮度设置加二](g:FogOfWar#updateTexture:94-96)为下标。[写设置即要求全刷，读取默认 +2、限制在 −2 到 +2](g:ShatteredPixelDungeon#brightness:209-212,brightness:214-216)；[偏好读取](g:Preferences#getInt:62-75)会写回夹紧的值，类型错误则报告异常、写回并返回默认值。
+
+[每个交点怎样取色](g:FogOfWar#updateTexture:98-122)：行 `i` 列 `j` 对应格号 `c = i × 地图宽 + j`，写入缓冲却用纹理宽作步长。`c < pWidth`、`c >= 本层长度` 或首末列强制不可见；其余检查 `c`、上、左、左上四格。先问是否**全都**可见，再问是否全都去过，最后问是否全都测绘过，都不满足就不可见。可见在负亮度下仍有黑雾，去过是半透明黑，测绘与去过的透明度相同但有色，不可见始终不透明黑。[雾的绘制脚本](g:FogOfWar#script)选用[直接取纹理颜色的着色器](w:noosa/NoosaScriptNoLighting#L11-L19,L44-L44)，不再做光照变换。
+
+## 纹理怎样上传和恢复
+
+[内部类 FogTexture 和 pixels](g:FogOfWar#L131-L133)继承智能纹理并保留整数缓冲。[构造](g:FogOfWar#FogTexture:135-145)按补齐宽高、每像素四字节分配直接缓冲，用本机字节序，以外层类为键[写入纹理缓存](w:gltextures/TextureCache#add)，下一张雾会替换这个键的值。[绑定](w:glwrap/Texture#bind)时编号为 −1 才调用[生成纹理编号](g:FogOfWar#generate)。
+
+[上传选择](g:FogOfWar#updateTexture:124-127)只看矩形宽高是否都等于有效宽高。相等时[从缓冲头上传整张补齐后的纹理](g:FogOfWar#update:160-174)，否则[从 top × 纹理宽开始上传到 bottom 之前的整行](g:FogOfWar#update:177-190)，并非只传重算的列；两条路径都先绑定，放大缩小都线性过滤，数据按红、绿、蓝、透明度四个无符号字节解释。[游戏重载缓存](w:noosa/Game#L226-L227)时[遍历缓存项](w:gltextures/TextureCache#reload)，[雾纹理重建编号并全传旧缓冲](g:FogOfWar#reload)，不是重算视野。[删除](g:FogOfWar#delete)交给[父类释放纹理并处理非空位图](w:gltextures/SmartTexture#delete)，不同于[图像销毁时只删自身顶点缓冲的步骤](w:noosa/Image#destroy)。
+
+## 窗口边框由谁决定
+
+[Chrome 和 Type](g:Chrome#Chrome,Type)按用途选图。[get](g:Chrome#get)总从同一张 `Assets.CHROME` 图集裁出新九宫格：四角固定、边和中心随目标尺寸伸缩；[一种构造把相同边距分给四边，另一种按左、上、右、下接收独立边距](w:noosa/NinePatch#L45-L69,L75-L117)。当前十种枚举都匹配；`default` 返回 null，并不意味着能传 null，Java 枚举 `switch` 在空值处分派失败。
+
+- [WINDOW 和 SCROLL](g:Chrome#WINDOW,SCROLL,get:15-16,get:27-28)分别用于[默认窗口的两个构造入口](g:ui/Window#L35-L41)和[故事卷轴](g:windows/WndStory#L89-L89)，卷轴上下留边比左右大。[窗口](g:ui/Window#L43-L84)以负的左、上边距放边框，按内容加边距确定相机尺寸和阴影范围，点击框外才触发该遮挡层的返回操作。
+- [TAB_SET、TAB_SELECTED 和 TAB_UNSELECTED](g:Chrome#TAB_SET,TAB_SELECTED,TAB_UNSELECTED,get:29-34)分开提供[标签窗口底框](g:windows/WndTabbed#L22-L22)和页签两种状态；两种页签边距一致但上、下不等。[切换时](g:windows/WndTabbed#select:150-163)选中项不活动，移除旧背景、按状态新建并放到底层，再布局。
+- [TOAST、TOAST_TR、BUTTON、TAG、GEM](g:Chrome#TOAST,TOAST_TR,BUTTON,TAG,GEM,get:17-26)使用统一四边距的构造。[更新记录面板](g:scenes/ChangesScene#create:41-41)选 `TOAST`，[提示条](g:ui/Toast#createChildren:32-32)反而选 `TOAST_TR`；[标签](g:ui/Tag#createChildren:31-31)用 `TAG`，[按钮](g:ui/NewRedButton#createChildren:35-35)和[滑条](g:ui/OptionSlider#createChildren:74-83)用 `BUTTON`，后者背景改透明度、滑块另改尺寸。现有调用中未见请求 `GEM`，仍保留其切片。不是所有九宫格都经过这套选择：[状态栏](g:ui/StatusPane#createChildren:56-57)直接用状态图，[阴影](g:effects/ShadowBox#L8-L23)用自己的资源和缩放。
+
+## 网页版放在哪里、怎么拆
+
+- `src/render/DungeonTilemap.ts` 对应地形图。构造接本层纹理、地图数组和宽度，绑定场景相机；提供 `screenToTile(x,y): number`、`tileToWorld(pos)` 和 `tileCenterToWorld(pos)`（返回独立可变点）、`tile(index)`（新图）、`discover(pos,oldValue)`、整图和单格更新。保留最近地图供信息窗取图，换层重建而不是把旧地图标成全刷。界面和画面可用格宽，规则侧只传格号和旧编号，不能导入画面类；角色射线等由画面把格号换成世界坐标。粒子沿用外部提供的随机数与帧时间，不让换算或重画多抽一次；搜索命中仍由逻辑决定。
+- `src/render/FogOfWar.ts` 保留外层图和私有 `FogTexture`，输入本层尺寸，提供全刷、局部刷新和逐帧绘制，内部把两个 `update` 分为整图上传和按行上传。画面读取逻辑的当前视野与本层探索、测绘数组；逻辑只按原次序发普通数据通知（地图变更、旧图淡出、雾区域或全图、观察结束），无场景时不积压重放。场景按帧处理矩形交换和动画，淡出不申请回合等待；逻辑自己存读探索、测绘数组，不存纹理或动画。平台提供设置读写、图像解码和帧时间，画面管理纹理缓存、重建与释放，界面调亮度后通知画面，不让画面反向依赖设置窗口。
+- `src/ui/Chrome.ts` 保留枚举与 `get(type)` 工厂，切片矩形与四边距放 `src/content/` 的只读表。用网页元素和样式表达九宫格，返回带独立尺寸、透明度和边距的实例；可共享图集，不能共享已布局的背景。窗口负责点击与布局，画面不引用界面工厂。三份文件都不自行读写游戏存档。
+
+## 对照验证
+
+1. 地图左边一像素、纵坐标在首行，[向零截断](w:utils/PointF#floor)会点中第零格；左边整一格才返回 −1。把 `floor` 直接译为向下取整会错误取消第一次点击。宽为 5、格号 6 时[格心](g:DungeonTilemap#tileCenterToWorld)为 `(24,24)`，行号不先整除就会向下偏移。
+2. 没有额外视野状态时，单独测试一次[范围半径为零的观察](g:Dungeon#observe:1278-1293)：等首帧全刷完成，再在内部格观察，传宽 1、高 0，[并点后](g:FogOfWar#updateFogArea)仍须写同一行两个交点。不要按空矩形丢弃。四个格中两格只去过、两格只测绘过时，[交点仍全黑](g:FogOfWar#updateTexture:105-119)，不能先逐格把两种标记合并。
+3. 用宽 5 高 3 的地图核对[有效区与补齐区](g:FogOfWar#FogOfWar:48-65)：有效 6 × 4，缓冲 8 × 4；局刷第 2 行应从第 16 个偏移量开始而不是 12。按[本机序写入](g:FogOfWar#FogTexture:139-142)再[分字节读取](g:FogOfWar#update:164-173)，以小端设备为对照，测绘色最低字节才是红色，直接把整数当网页颜色会颠倒通道。验证局刷后重建纹理，未重算的列也应保留。
+4. 对同一秘密格分别走[搜索](g:actors/hero/Hero#search:1898-1906)和[地图卷轴](g:items/scrolls/ScrollOfMagicMapping#doRead:58-66)，两次画的都应是旧帧；再并排放[两个按钮切片](g:ui/OptionSlider#createChildren:74-83)，改变滑块尺寸不能影响半透明背景。两项都能检查把可变图像误当成可共享资源的问题。

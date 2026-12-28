@@ -1,0 +1,14 @@
+
+Search Results for "Electricity":
+
+class       Electricity
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:62
+
+constant    LIGHTNING
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:60
+  Electricity LIGHTNING
+
+method      defenseVerb
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:120
+  String ()
+

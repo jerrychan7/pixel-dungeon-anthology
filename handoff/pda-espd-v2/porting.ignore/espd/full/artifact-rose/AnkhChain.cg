@@ -1,0 +1,37 @@
+**app/src/main/java/com/github/epd/sprout/items/bags/AnkhChain.java** — 35 lines, 4 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/bags/Bag.java
+
+1	
+2	package com.github.epd.sprout.items.bags;
+3	
+4	import com.github.epd.sprout.items.consumables.AdamantRing;
+5	import com.github.epd.sprout.items.consumables.Ankh;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.artifacts.RingOfDisintegration;
+8	import com.github.epd.sprout.items.artifacts.RingOfFrost;
+9	import com.github.epd.sprout.items.rings.Ring;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	
+13	public class AnkhChain extends Bag {
+14	
+15		{
+16			name = Messages.get(this, "name");
+17			image = ItemSpriteSheet.CHAIN;
+18	
+19			size = 24;
+20		}
+21	
+22	
+23		@Override
+24		public boolean grab(Item item) {
+25			return item instanceof Ankh || item instanceof Ring || item instanceof RingOfDisintegration
+26					|| item instanceof AdamantRing || item instanceof RingOfFrost;
+27		}
+28	
+29		@Override
+30		public String info() {
+31			return Messages.get(this, "desc");
+32		}
+33	}
+34	
+35	

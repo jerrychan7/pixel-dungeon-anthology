@@ -1,0 +1,89 @@
+**app/src/main/java/com/github/epd/sprout/ui/Banner.java** — 87 lines, 16 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.watabou.noosa.Game;
+5	import com.watabou.noosa.Image;
+6	
+7	public class Banner extends Image {
+8	
+9		private enum State {
+10			FADE_IN, STATIC, FADE_OUT
+11		}
+12	
+13		private State state;
+14	
+15		private float time;
+16	
+17		private int color;
+18		private float fadeTime;
+19		private float showTime;
+20	
+21		public Banner(Image sample) {
+22			super();
+23			copy(sample);
+24			alpha(0);
+25		}
+26	
+27		public Banner(Object tx) {
+28			super(tx);
+29			alpha(0);
+30		}
+31	
+32		public void show(int color, float fadeTime, float showTime) {
+33	
+34			this.color = color;
+35			this.fadeTime = fadeTime;
+36			this.showTime = showTime;
+37	
+38			state = State.FADE_IN;
+39	
+40			time = fadeTime;
+41		}
+42	
+43		public void show(int color, float fadeTime) {
+44			show(color, fadeTime, Float.MAX_VALUE);
+45		}
+46	
+47		@Override
+48		public void update() {
+49			super.update();
+50	
+51			time -= Game.elapsed;
+52			if (time >= 0) {
+53	
+54				float p = time / fadeTime;
+55	
+56				switch (state) {
+57					case FADE_IN:
+58						tint(color, p);
+59						alpha(1 - p);
+60						break;
+61					case STATIC:
+62						break;
+63					case FADE_OUT:
+64						alpha(p);
+65						break;
+66				}
+67	
+68			} else {
+69	
+70				switch (state) {
+71					case FADE_IN:
+72						time = showTime;
+73						state = State.STATIC;
+74						break;
+75					case STATIC:
+76						time = fadeTime;
+77						state = State.FADE_OUT;
+78						break;
+79					case FADE_OUT:
+80						killAndErase();
+81						break;
+82				}
+83	
+84			}
+85		}
+86	}
+87	

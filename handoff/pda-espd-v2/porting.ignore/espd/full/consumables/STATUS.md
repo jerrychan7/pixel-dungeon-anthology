@@ -1,0 +1,6 @@
+# consumables
+
+2026-12-27 北京时间。tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79 → task-156。基线 c2e4500d；ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。各阶段沿用该输入和本目录 targets.txt。05:00:35 espd-v2/consumables 开始查证，尚未通过；待写 work.md、按轮保存和送审。仓库根恢复：`$d='porting.ignore/espd/full/consumables'; node porting.ignore/espd/tools/check.mjs $d/round-01/consumables.md $d/targets.txt`（快照生成后）。
+05:00:35–05:20:14 task-156 espd-v2/consumables 完成查证、撰写和首稿自检，前稿 source-01.txt、source-02.txt 及 precheck.txt 保留，最后稿 work.md → round-01/consumables.md，SHA256 1465efe03acaabad7d81f6064eeb35cc2a3ed765f54dc9b54708689d8f949616；round-01/check.txt 记录 190 引用零错警，5 文件单独命中，成员 19+27+27+11+9=93，双零。上游复查：`Push-Location pd.ignore/espd; ../../node_modules/.bin/codegraph.cmd callers Honeypot --limit 200; ../../node_modules/.bin/codegraph.cmd node -f app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java --limit 500; Pop-Location`，同理替换其余四类；各调用证据见快照链接。
+05:20 起拟派 espd-v2/consumables/consumables-r01 只读初审上述快照全文和 targets.txt 范围；team_task_create 被 Team task limit 256 reached 阻塞，未获独立任务号，已报主管，等待协调，不能算审结。
+07:02:32–2026-12-27T07:02:46.6118350+08:00 espd-v2/consumables 核查 task-156 原审回执：未实派，无回执。已有首稿哈希复核一致，round-01/check.txt 仅为自检。按 espd-relief 指示停止，不新派、不登记通过。再次获准恢复时先运行上文仓库根恢复命令核验 round-01/consumables.md，再按 START.md 以 task-156-r01 登记并派全新独立全文初审，不能直接复审。

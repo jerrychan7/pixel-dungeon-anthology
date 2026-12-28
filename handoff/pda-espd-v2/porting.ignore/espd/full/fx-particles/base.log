@@ -1,0 +1,1316 @@
+**app/src/main/java/com/watabou/noosa/particles/Emitter.java** — 136 lines, 28 symbols · used by 143 files: app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java, app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java, app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java, app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java, app/src/main/java/com/github/epd/sprout/effects/Fireball.java, +135 more
+
+1	
+2	package com.watabou.noosa.particles;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.watabou.noosa.Game;
+7	import com.watabou.noosa.Group;
+8	import com.watabou.noosa.Visual;
+9	import com.watabou.utils.PointF;
+10	import com.watabou.utils.Random;
+11	
+12	import javax.microedition.khronos.opengles.GL10;
+13	
+14	public class Emitter extends Group {
+15	
+16		protected boolean lightMode = false;
+17	
+18		public float x;
+19		public float y;
+20		public float width;
+21		public float height;
+22	
+23		protected Visual target;
+24	
+25		protected float interval;
+26		protected int quantity;
+27	
+28		public boolean on = false;
+29	
+30		public boolean autoKill = true;
+31	
+32		protected int count;
+33		protected float time;
+34	
+35		protected Factory factory;
+36	
+37		public void pos(float x, float y) {
+38			pos(x, y, 0, 0);
+39		}
+40	
+41		public void pos(PointF p) {
+42			pos(p.x, p.y, 0, 0);
+43		}
+44	
+45		public void pos(float x, float y, float width, float height) {
+46			this.x = x;
+47			this.y = y;
+48			this.width = width;
+49			this.height = height;
+50	
+51			target = null;
+52		}
+53	
+54		public void pos(Visual target) {
+55			this.target = target;
+56		}
+57	
+58		public void burst(Factory factory, int quantity) {
+59			start(factory, 0, quantity);
+60		}
+61	
+62		public void pour(Factory factory, float interval) {
+63			start(factory, interval, 0);
+64		}
+65	
+66		public void start(Factory factory, float interval, int quantity) {
+67	
+68			this.factory = factory;
+69			this.lightMode = factory.lightMode();
+70	
+71			this.interval = interval;
+72			this.quantity = quantity;
+73	
+74			count = 0;
+75			time = Random.Float(interval);
+76	
+77			on = true;
+78		}
+79	
+80		@Override
+81		public void update() {
+82	
+83			if (on) {
+84				time += Game.elapsed;
+85				while (time > interval) {
+86					time -= interval;
+87					emit(count++);
+88					if (quantity > 0 && count >= quantity) {
+89						on = false;
+90						break;
+91					}
+92				}
+93			} else if (autoKill && countLiving() == 0) {
+94				kill();
+95			}
+96	
+97			super.update();
+98		}
+99	
+100		protected void emit(int index) {
+101			if (target == null) {
+102				factory.emit(
+103						this,
+104						index,
+105						x + Random.Float(width),
+106						y + Random.Float(height));
+107			} else {
+108				factory.emit(
+109						this,
+110						index,
+111						target.x + Random.Float(target.width),
+112						target.y + Random.Float(target.height));
+113			}
+114		}
+115	
+116		@Override
+117		public void draw() {
+118			if (lightMode) {
+119				GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+120				super.draw();
+121				GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+122			} else {
+123				super.draw();
+124			}
+125		}
+126	
+127		abstract public static class Factory {
+128	
+129			abstract public void emit(Emitter emitter, int index, float x, float y);
+130	
+131			public boolean lightMode() {
+132				return false;
+133			}
+134		}
+135	}
+136	
+**app/src/main/java/com/watabou/noosa/particles/PixelParticle.java** — 49 lines, 10 symbols · used by 33 files: app/src/main/java/com/github/epd/sprout/effects/Degradation.java, app/src/main/java/com/github/epd/sprout/effects/Identification.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java, +25 more
+
+1	
+2	package com.watabou.noosa.particles;
+3	
+4	import com.watabou.noosa.Game;
+5	import com.watabou.noosa.PseudoPixel;
+6	
+7	public class PixelParticle extends PseudoPixel {
+8	
+9		protected float size;
+10	
+11		protected float lifespan;
+12		protected float left;
+13	
+14		public PixelParticle() {
+15			super();
+16	
+17			origin.set(+0.5f);
+18		}
+19	
+20		public void reset(float x, float y, int color, float size, float lifespan) {
+21			revive();
+22	
+23			this.x = x;
+24			this.y = y;
+25	
+26			color(color);
+27			size(this.size = size);
+28	
+29			this.left = this.lifespan = lifespan;
+30		}
+31	
+32		@Override
+33		public void update() {
+34			super.update();
+35	
+36			if ((left -= Game.elapsed) <= 0) {
+37				kill();
+38			}
+39		}
+40	
+41		public static class Shrinking extends PixelParticle {
+42			@Override
+43			public void update() {
+44				super.update();
+45				size(size * left / lifespan);
+46			}
+47		}
+48	}
+49	
+**app/src/main/java/com/watabou/noosa/Group.java** — 258 lines, 24 symbols · used by 146 files: app/src/main/java/com/github/epd/sprout/effects/Degradation.java, app/src/main/java/com/github/epd/sprout/effects/Identification.java, app/src/main/java/com/github/epd/sprout/effects/Lightning.java, app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java, app/src/main/java/com/github/epd/sprout/levels/MineLevel.java, +138 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import java.util.ArrayList;
+5	
+6	public class Group extends Gizmo {
+7	
+8		protected ArrayList<Gizmo> members;
+9	
+10		// Accessing it is a little faster,
+11		// than calling memebers.getSize()
+12		public int length;
+13	
+14		public static boolean freezeEmitters = false;
+15	
+16		public Group() {
+17			members = new ArrayList<Gizmo>();
+18			length = 0;
+19		}
+20	
+21		@Override
+22		public synchronized void destroy() {
+23			for (int i = 0; i < length; i++) {
+24				Gizmo g = members.get(i);
+25				if (g != null) {
+26					g.destroy();
+27				}
+28			}
+29	
+30			members.clear();
+31			members = null;
+32			length = 0;
+33		}
+34	
+35		@Override
+36		public synchronized void update() {
+37			for (int i = 0; i < length; i++) {
+38				Gizmo g = members.get(i);
+39				if (g != null && g.exists && g.active) {
+40					g.update();
+41				}
+42			}
+43		}
+44	
+45		@Override
+46		public synchronized void draw() {
+47			for (int i = 0; i < length; i++) {
+48				Gizmo g = members.get(i);
+49				if (g != null && g.exists && g.isVisible()) {
+50					g.draw();
+51				}
+52			}
+53		}
+54	
+55		@Override
+56		public synchronized void kill() {
+57			// A killed group keeps all its members,
+58			// but they get killed too
+59			for (int i = 0; i < length; i++) {
+60				Gizmo g = members.get(i);
+61				if (g != null && g.exists) {
+62					g.kill();
+63				}
+64			}
+65	
+66			super.kill();
+67		}
+68	
+69		public synchronized int indexOf(Gizmo g) {
+70			return members.indexOf(g);
+71		}
+72	
+73		public synchronized Gizmo add(Gizmo g) {
+74	
+75			if (g.parent == this) {
+76				return g;
+77			}
+78	
+79			if (g.parent != null) {
+80				g.parent.remove(g);
+81			}
+82	
+83			// Trying to find an empty space for a new member
+84			for (int i = 0; i < length; i++) {
+85				if (members.get(i) == null) {
+86					members.set(i, g);
+87					g.parent = this;
+88					return g;
+89				}
+90			}
+91	
+92			members.add(g);
+93			g.parent = this;
+94			length++;
+95			return g;
+96		}
+97	
+98		public synchronized Gizmo addToBack(Gizmo g) {
+99	
+100			if (g.parent == this) {
+101				sendToBack(g);
+102				return g;
+103			}
+104	
+105			if (g.parent != null) {
+106				g.parent.remove(g);
+107			}
+108	
+109			if (members.get(0) == null) {
+110				members.set(0, g);
+111				g.parent = this;
+112				return g;
+113			}
+114	
+115			members.add(0, g);
+116			g.parent = this;
+117			length++;
+118			return g;
+119		}
+120	
+121		public synchronized Gizmo recycle(Class<? extends Gizmo> c) {
+122	
+123			Gizmo g = getFirstAvailable(c);
+124			if (g != null) {
+125	
+126				return g;
+127	
+128			} else if (c == null) {
+129	
+130				return null;
+131	
+132			} else {
+133	
+134				try {
+135					return add(c.newInstance());
+136				} catch (Exception e) {
+137					e.printStackTrace();
+138				}
+139			}
+140	
+141			return null;
+142		}
+143	
+144		// Fast removal - replacing with null
+145		public synchronized Gizmo erase(Gizmo g) {
+146			int index = members.indexOf(g);
+147			if (index != -1) {
+148				members.set(index, null);
+149				g.parent = null;
+150				return g;
+151			} else {
+152				return null;
+153			}
+154		}
+155	
+156		// Real removal
+157		public synchronized Gizmo remove(Gizmo g) {
+158			if (members.remove(g)) {
+159				length--;
+160				g.parent = null;
+161				return g;
+162			} else {
+163				return null;
+164			}
+165		}
+166	
+167		public synchronized Gizmo replace(Gizmo oldOne, Gizmo newOne) {
+168			int index = members.indexOf(oldOne);
+169			if (index != -1) {
+170				members.set(index, newOne);
+171				newOne.parent = this;
+172				oldOne.parent = null;
+173				return newOne;
+174			} else {
+175				return null;
+176			}
+177		}
+178	
+179		public synchronized Gizmo getFirstAvailable(Class<? extends Gizmo> c) {
+180	
+181			for (int i = 0; i < length; i++) {
+182				Gizmo g = members.get(i);
+183				if (g != null && !g.exists && ((c == null) || g.getClass() == c)) {
+184					return g;
+185				}
+186			}
+187	
+188			return null;
+189		}
+190	
+191		public synchronized int countLiving() {
+192	
+193			int count = 0;
+194	
+195			for (int i = 0; i < length; i++) {
+196				Gizmo g = members.get(i);
+197				if (g != null && g.exists && g.alive) {
+198					count++;
+199				}
+200			}
+201	
+202			return count;
+203		}
+204	
+205		public synchronized int countDead() {
+206	
+207			int count = 0;
+208	
+209			for (int i = 0; i < length; i++) {
+210				Gizmo g = members.get(i);
+211				if (g != null && !g.alive) {
+212					count++;
+213				}
+214			}
+215	
+216			return count;
+217		}
+218	
+219		public synchronized Gizmo random() {
+220			if (length > 0) {
+221				return members.get((int) (Math.random() * length));
+222			} else {
+223				return null;
+224			}
+225		}
+226	
+227		public synchronized void clear() {
+228			for (int i = 0; i < length; i++) {
+229				Gizmo g = members.get(i);
+230				if (g != null) {
+231					g.parent = null;
+232				}
+233			}
+234			members.clear();
+235			length = 0;
+236		}
+237	
+238		public synchronized Gizmo bringToFront(Gizmo g) {
+239			if (members.contains(g)) {
+240				members.remove(g);
+241				members.add(g);
+242				return g;
+243			} else {
+244				return null;
+245			}
+246		}
+247	
+248		public synchronized Gizmo sendToBack(Gizmo g) {
+249			if (members.contains(g)) {
+250				members.remove(g);
+251				members.add(0, g);
+252				return g;
+253			} else {
+254				return null;
+255			}
+256		}
+257	}
+258	
+**app/src/main/java/com/watabou/noosa/Visual.java** — 255 lines, 55 symbols · used by 130 files: app/src/main/java/com/github/epd/sprout/effects/Flare.java, app/src/main/java/com/github/epd/sprout/effects/Pushing.java, app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java, app/src/main/java/com/watabou/noosa/BitmapText.java, app/src/main/java/com/watabou/noosa/Image.java, app/src/main/java/com/watabou/noosa/NinePatch.java, app/src/main/java/com/watabou/noosa/Tilemap.java, app/src/main/java/com/watabou/noosa/TouchArea.java, +122 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import com.watabou.glwrap.Matrix;
+5	import com.watabou.utils.Point;
+6	import com.watabou.utils.PointF;
+7	
+8	public class Visual extends Gizmo {
+9	
+10		public float x;
+11		public float y;
+12		public float width;
+13		public float height;
+14	
+15		public PointF scale;
+16		public PointF origin;
+17	
+18		protected float[] matrix;
+19	
+20		public float rm;
+21		public float gm;
+22		public float bm;
+23		public float am;
+24		public float ra;
+25		public float ga;
+26		public float ba;
+27		public float aa;
+28	
+29		public PointF speed;
+30		public PointF acc;
+31	
+32		public float angle;
+33		public float angularSpeed;
+34	
+35		private float lastX, lastY, lastW, lastH, lastA;
+36		private PointF lastScale = new PointF(), lastOrigin = new PointF();
+37	
+38		public Visual(float x, float y, float width, float height) {
+39			this.x = x;
+40			this.y = y;
+41			this.width = width;
+42			this.height = height;
+43	
+44			scale = new PointF(1, 1);
+45			origin = new PointF();
+46	
+47			matrix = new float[16];
+48	
+49			resetColor();
+50	
+51			speed = new PointF();
+52			acc = new PointF();
+53		}
+54	
+55		@Override
+56		public void update() {
+57			updateMotion();
+58		}
+59	
+60		@Override
+61		public void draw() {
+62			if (lastX != x ||
+63					lastY != y ||
+64					lastW != width ||
+65					lastH != height ||
+66					lastA != angle ||
+67					lastScale.x != scale.x ||
+68					lastScale.y != scale.y ||
+69					lastOrigin.x != origin.x ||
+70					lastOrigin.y != origin.y) {
+71	
+72				lastX = x;
+73				lastY = y;
+74				lastW = width;
+75				lastH = height;
+76				lastA = angle;
+77				lastScale.x = scale.x;
+78				lastScale.y = scale.y;
+79				lastOrigin.x = origin.x;
+80				lastOrigin.y = origin.y;
+81	
+82				updateMatrix();
+83			}
+84		}
+85	
+86		protected void updateMatrix() {
+87			Matrix.setIdentity(matrix);
+88			Matrix.translate(matrix, x, y);
+89			if (origin.x != 0 || origin.y != 0)
+90				Matrix.translate(matrix, origin.x, origin.y);
+91			if (angle != 0) {
+92				Matrix.rotate(matrix, angle);
+93			}
+94			if (scale.x != 1 || scale.y != 1) {
+95				Matrix.scale(matrix, scale.x, scale.y);
+96			}
+97			if (origin.x != 0 || origin.y != 0)
+98				Matrix.translate(matrix, -origin.x, -origin.y);
+99		}
+100	
+101		public PointF point() {
+102			return new PointF(x, y);
+103		}
+104	
+105		public PointF point(PointF p) {
+106			x = p.x;
+107			y = p.y;
+108			return p;
+109		}
+110	
+111		public Point point(Point p) {
+112			x = p.x;
+113			y = p.y;
+114			return p;
+115		}
+116	
+117		public PointF center() {
+118			return new PointF(x + width / 2, y + height / 2);
+119		}
+120	
+121		public PointF center(PointF p) {
+122			x = p.x - width / 2;
+123			y = p.y - height / 2;
+124			return p;
+125		}
+126	
+127		public float width() {
+128			return width * scale.x;
+129		}
+130	
+131		public float height() {
+132			return height * scale.y;
+133		}
+134	
+135		protected void updateMotion() {
+136	
+137			if (acc.x != 0)
+138				speed.x += acc.x * Game.elapsed;
+139			if (speed.x != 0)
+140				x += speed.x * Game.elapsed;
+141	
+142			if (acc.y != 0)
+143				speed.y += acc.y * Game.elapsed;
+144			if (speed.y != 0)
+145				y += speed.y * Game.elapsed;
+146	
+147			if (angularSpeed != 0)
+148				angle += angularSpeed * Game.elapsed;
+149		}
+150	
+151		public void alpha(float value) {
+152			am = value;
+153			aa = 0;
+154		}
+155	
+156		public float alpha() {
+157			return am + aa;
+158		}
+159	
+160		public void invert() {
+161			rm = gm = bm = -1f;
+162			ra = ga = ba = +1f;
+163		}
+164	
+165		public void lightness(float value) {
+166			if (value < 0.5f) {
+167				rm = gm = bm = value * 2f;
+168				ra = ga = ba = 0;
+169			} else {
+170				rm = gm = bm = 2f - value * 2f;
+171				ra = ga = ba = value * 2f - 1f;
+172			}
+173		}
+174	
+175		public void brightness(float value) {
+176			rm = gm = bm = value;
+177		}
+178	
+179		public void tint(float r, float g, float b, float strength) {
+180			rm = gm = bm = 1f - strength;
+181			ra = r * strength;
+182			ga = g * strength;
+183			ba = b * strength;
+184		}
+185	
+186		public void tint(int color, float strength) {
+187			rm = gm = bm = 1f - strength;
+188			ra = ((color >> 16) & 0xFF) / 255f * strength;
+189			ga = ((color >> 8) & 0xFF) / 255f * strength;
+190			ba = (color & 0xFF) / 255f * strength;
+191		}
+192	
+193		public void color(float r, float g, float b) {
+194			rm = gm = bm = 0;
+195			ra = r;
+196			ga = g;
+197			ba = b;
+198		}
+199	
+200		public void color(int color) {
+201			color(((color >> 16) & 0xFF) / 255f, ((color >> 8) & 0xFF) / 255f, (color & 0xFF) / 255f);
+202		}
+203	
+204		public void hardlight(float r, float g, float b) {
+205			ra = ga = ba = 0;
+206			rm = r;
+207			gm = g;
+208			bm = b;
+209		}
+210	
+211		public void hardlight(int color) {
+212			hardlight((color >> 16) / 255f, ((color >> 8) & 0xFF) / 255f, (color & 0xFF) / 255f);
+213		}
+214	
+215		public void resetColor() {
+216			rm = gm = bm = am = 1;
+217			ra = ga = ba = aa = 0;
+218		}
+219	
+220		public boolean overlapsPoint(float x, float y) {
+221			return x >= this.x && x < this.x + width * scale.x && y >= this.y && y < this.y + height * scale.y;
+222		}
+223	
+224		public boolean overlapsScreenPoint(int x, int y) {
+225			Camera c = camera();
+226			if (c != null) {
+227				PointF p = c.screenToCamera(x, y);
+228				return overlapsPoint(p.x, p.y);
+229			} else {
+230				return false;
+231			}
+232		}
+233	
+234		// true if its bounding box intersects its camera's bounds
+235		public boolean isVisible() {
+236			Camera c = camera();
+237	
+238			if (c == null || !visible) return false;
+239	
+240			//x coord
+241			if (x > c.scroll.x + c.width)
+242				return false;
+243			else if (!(x >= c.scroll.x || x + width() >= c.scroll.x))
+244				return false;
+245	
+246			//y coord
+247			if (y > c.scroll.y + c.height)
+248				return false;
+249			else if (!(y >= c.scroll.y || y + height() >= c.scroll.y))
+250				return false;
+251	
+252			return true;
+253		}
+254	}
+255	
+**app/src/main/java/com/watabou/utils/Random.java** — 147 lines, 20 symbols · used by 407 files: app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/QuickSlot.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java, +399 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import java.util.Collection;
+5	import java.util.Collections;
+6	import java.util.HashMap;
+7	import java.util.List;
+8	
+9	public class Random {
+10	
+11		private static java.util.Random rand = new java.util.Random();
+12	
+13		public static float Float(float min, float max) {
+14			return (float) (min + Math.random() * (max - min));
+15		}
+16	
+17		public static float Float(float max) {
+18			return (float) (Math.random() * max);
+19		}
+20	
+21		public static float Float() {
+22			return (float) Math.random();
+23		}
+24	
+25		public static int Int(int max) {
+26			return max > 0 ? (int) (Math.random() * max) : 0;
+27		}
+28	
+29		public static int Int(int min, int max) {
+30			return min + (int) (Math.random() * (max - min));
+31		}
+32	
+33		public static int IntRange(int min, int max) {
+34			return min + (int) (Math.random() * (max - min + 1));
+35		}
+36	
+37		public static int NormalIntRange(int min, int max) {
+38			return min + (int) ((Math.random() + Math.random()) * (max - min + 1) / 2f);
+39		}
+40	
+41		public static int chances(float[] chances) {
+42	
+43			int length = chances.length;
+44	
+45			float sum = chances[0];
+46			for (int i = 1; i < length; i++) {
+47				sum += chances[i];
+48			}
+49	
+50			float value = Float(sum);
+51			sum = 0;
+52			for (int i = 0; i < length; i++) {
+53				sum += chances[i];
+54				if (value < sum) {
+55					return i;
+56				}
+57			}
+58	
+59			return -1;
+60		}
+61	
+62		@SuppressWarnings("unchecked")
+63		public static <K> K chances(HashMap<K, Float> chances) {
+64	
+65			int size = chances.size();
+66	
+67			Object[] values = chances.keySet().toArray();
+68			float[] probs = new float[size];
+69			float sum = 0;
+70			for (int i = 0; i < size; i++) {
+71				probs[i] = chances.get(values[i]);
+72				sum += probs[i];
+73			}
+74	
+75			if (sum <= 0) {
+76				return null;
+77			}
+78	
+79			float value = Float(sum);
+80	
+81			sum = probs[0];
+82			for (int i = 0; i < size; i++) {
+83				if (value < sum) {
+84					return (K) values[i];
+85				}
+86				sum += probs[i + 1];
+87			}
+88	
+89			return null;
+90		}
+91	
+92		public static int index(Collection<?> collection) {
+93			return (int) (Math.random() * collection.size());
+94		}
+95	
+96		@SafeVarargs
+97		public static <T> T oneOf(T... array) {
+98			return array[(int) (Math.random() * array.length)];
+99		}
+100	
+101		public static <T> T element(T[] array) {
+102			return element(array, array.length);
+103		}
+104	
+105		public static <T> T element(T[] array, int max) {
+106			return array[(int) (Math.random() * max)];
+107		}
+108	
+109		@SuppressWarnings("unchecked")
+110		public static <T> T element(Collection<? extends T> collection) {
+111			int size = collection.size();
+112			return size > 0 ?
+113					(T) collection.toArray()[Int(size)] :
+114					null;
+115		}
+116	
+117		public static<T> void shuffle( List<?extends T> list){
+118			Collections.shuffle(list, rand);
+119		}
+120	
+121		public static <T> void shuffle(T[] array) {
+122			for (int i = 0; i < array.length - 1; i++) {
+123				int j = Int(i, array.length);
+124				if (j != i) {
+125					T t = array[i];
+126					array[i] = array[j];
+127					array[j] = t;
+128				}
+129			}
+130		}
+131	
+132		public static <U, V> void shuffle(U[] u, V[] v) {
+133			for (int i = 0; i < u.length - 1; i++) {
+134				int j = Int(i, u.length);
+135				if (j != i) {
+136					U ut = u[i];
+137					u[i] = u[j];
+138					u[j] = ut;
+139	
+140					V vt = v[i];
+141					v[i] = v[j];
+142					v[j] = vt;
+143				}
+144			}
+145		}
+146	}
+147	
+**app/src/main/java/com/watabou/noosa/Game.java** — 316 lines, 46 symbols · used by 101 files: app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/Badges.java, app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/Preferences.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java, +93 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import android.annotation.SuppressLint;
+5	import android.app.Activity;
+6	import android.content.pm.PackageManager.NameNotFoundException;
+7	import android.media.AudioManager;
+8	import android.opengl.GLES20;
+9	import android.opengl.GLSurfaceView;
+10	import android.os.Bundle;
+11	import android.os.SystemClock;
+12	import android.util.DisplayMetrics;
+13	import android.view.KeyEvent;
+14	import android.view.MotionEvent;
+15	import android.view.SurfaceHolder;
+16	import android.view.View;
+17	
+18	import com.watabou.glscripts.Script;
+19	import com.watabou.gltextures.TextureCache;
+20	import com.watabou.glwrap.Vertexbuffer;
+21	import com.watabou.input.Keys;
+22	import com.watabou.input.Touchscreen;
+23	import com.watabou.noosa.audio.Music;
+24	import com.watabou.noosa.audio.Sample;
+25	import com.watabou.utils.BitmapCache;
+26	import com.watabou.utils.SystemTime;
+27	
+28	import java.util.ArrayList;
+29	
+30	import javax.microedition.khronos.egl.EGLConfig;
+31	import javax.microedition.khronos.opengles.GL10;
+32	
+33	public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTouchListener {
+34	
+35		public static Game instance;
+36	
+37		// Actual size of the screen
+38		public static int width;
+39		public static int height;
+40		public static int dispWidth;
+41		public static int dispHeight;
+42	
+43		protected SceneChangeCallback onChange;
+44	
+45		// Density: mdpi=1, hdpi=1.5, xhdpi=2...
+46		public static float density = 1;
+47	
+48		public static String version;
+49		public static int versionCode;
+50	
+51		// Current scene
+52		protected Scene scene;
+53		// New scene we are going to switch to
+54		protected Scene requestedScene;
+55		// true if scene switch is requested
+56		protected boolean requestedReset = true;
+57		// New scene class
+58		protected Class<? extends Scene> sceneClass;
+59	
+60		// Current time in milliseconds
+61		protected long now;
+62		// Milliseconds passed since previous update
+63		protected long step;
+64	
+65		public static float timeScale = 1f;
+66		public static float elapsed = 0f;
+67	
+68		protected GLSurfaceView view;
+69		protected SurfaceHolder holder;
+70	
+71		// Accumulated touch events
+72		protected ArrayList<MotionEvent> motionEvents = new ArrayList<MotionEvent>();
+73	
+74		// Accumulated key events
+75		protected ArrayList<KeyEvent> keysEvents = new ArrayList<KeyEvent>();
+76	
+77		public Game(Class<? extends Scene> c) {
+78			super();
+79			sceneClass = c;
+80		}
+81	
+82		@Override
+83		protected void onCreate(Bundle savedInstanceState) {
+84			super.onCreate(savedInstanceState);
+85	
+86			BitmapCache.context = TextureCache.context = instance = this;
+87	
+88			DisplayMetrics m = new DisplayMetrics();
+89			getWindowManager().getDefaultDisplay().getMetrics(m);
+90			density = m.density;
+91			dispHeight = m.heightPixels;
+92			dispWidth = m.widthPixels;
+93	
+94			try {
+95				version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+96			} catch (NameNotFoundException e) {
+97				version = "???";
+98			}
+99	
+100			try {
+101				versionCode = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+102			} catch (NameNotFoundException e) {
+103				versionCode = 0;
+104			}
+105	
+106			setVolumeControlStream(AudioManager.STREAM_MUSIC);
+107	
+108			view = new GLSurfaceView(this);
+109			view.setEGLContextClientVersion(2);
+110			view.setEGLConfigChooser(false);
+111			view.setRenderer(this);
+112			view.setOnTouchListener(this);
+113			setContentView(view);
+114		}
+115	
+116		@Override
+117		public void onResume() {
+118			super.onResume();
+119	
+120			now = 0;
+121			view.onResume();
+122	
+123			Music.INSTANCE.resume();
+124			Sample.INSTANCE.resume();
+125		}
+126	
+127		@Override
+128		public void onPause() {
+129			super.onPause();
+130	
+131			if (scene != null) {
+132				scene.pause();
+133			}
+134	
+135			view.onPause();
+136			Script.reset();
+137	
+138			Music.INSTANCE.pause();
+139			Sample.INSTANCE.pause();
+140		}
+141	
+142		@Override
+143		public void onDestroy() {
+144			super.onDestroy();
+145			destroyGame();
+146	
+147			Music.INSTANCE.mute();
+148			Sample.INSTANCE.reset();
+149		}
+150	
+151		@SuppressLint({"Recycle", "ClickableViewAccessibility"})
+152		@Override
+153		public boolean onTouch(View view, MotionEvent event) {
+154			synchronized (motionEvents) {
+155				motionEvents.add(MotionEvent.obtain(event));
+156			}
+157			return true;
+158		}
+159	
+160		@Override
+161		public boolean onKeyDown(int keyCode, KeyEvent event) {
+162	
+163			if (keyCode == Keys.VOLUME_DOWN ||
+164					keyCode == Keys.VOLUME_UP) {
+165	
+166				return false;
+167			}
+168	
+169			synchronized (motionEvents) {
+170				keysEvents.add(event);
+171			}
+172			return true;
+173		}
+174	
+175		@Override
+176		public boolean onKeyUp(int keyCode, KeyEvent event) {
+177	
+178			if (keyCode == Keys.VOLUME_DOWN ||
+179					keyCode == Keys.VOLUME_UP) {
+180	
+181				return false;
+182			}
+183	
+184			synchronized (motionEvents) {
+185				keysEvents.add(event);
+186			}
+187			return true;
+188		}
+189	
+190		@Override
+191		public void onDrawFrame(GL10 gl) {
+192	
+193			if (width == 0 || height == 0) {
+194				return;
+195			}
+196	
+197			SystemTime.tick();
+198			long rightNow = SystemClock.elapsedRealtime();
+199			step = (now == 0 ? 0 : rightNow - now);
+200			now = rightNow;
+201	
+202			step();
+203	
+204			NoosaScript.get().resetCamera();
+205			NoosaScriptNoLighting.get().resetCamera();
+206			GLES20.glDisable(GLES20.GL_SCISSOR_TEST);
+207			GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
+208			draw();
+209		}
+210	
+211		@Override
+212		public void onSurfaceChanged(GL10 gl, int width, int height) {
+213	
+214			GLES20.glViewport(0, 0, width, height);
+215	
+216			Game.width = width;
+217			Game.height = height;
+218	
+219		}
+220	
+221		@Override
+222		public void onSurfaceCreated(GL10 gl, EGLConfig config) {
+223			GLES20.glEnable(GL10.GL_BLEND);
+224			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+225	
+226			TextureCache.reload();
+227			RenderedText.reloadCache();
+228			Vertexbuffer.refreshAllBuffers();
+229		}
+230	
+231		protected void destroyGame() {
+232			if (scene != null) {
+233				scene.destroy();
+234				scene = null;
+235			}
+236	
+237			instance = null;
+238		}
+239	
+240		public static void resetScene() {
+241			switchScene(instance.sceneClass);
+242		}
+243	
+244		public static void switchScene(Class<? extends Scene> c) {
+245			instance.sceneClass = c;
+246			instance.requestedReset = true;
+247		}
+248	
+249		public static void switchScene(Class<? extends Scene> c, SceneChangeCallback callback) {
+250			instance.sceneClass = c;
+251			instance.requestedReset = true;
+252			instance.onChange = callback;
+253		}
+254	
+255		public static Scene scene() {
+256			return instance.scene;
+257		}
+258	
+259		protected void step() {
+260	
+261			if (requestedReset) {
+262				requestedReset = false;
+263				try {
+264					requestedScene = sceneClass.newInstance();
+265					switchScene();
+266				} catch (InstantiationException e) {
+267					e.printStackTrace();
+268				} catch (IllegalAccessException e) {
+269					e.printStackTrace();
+270				}
+271			}
+272	
+273			update();
+274		}
+275	
+276		protected void draw() {
+277			scene.draw();
+278		}
+279	
+280		protected void switchScene() {
+281	
+282			Camera.reset();
+283	
+284			if (scene != null) {
+285				scene.destroy();
+286			}
+287			scene = requestedScene;
+288			scene.create();
+289	
+290			Game.elapsed = 0f;
+291			Game.timeScale = 1f;
+292		}
+293	
+294		protected void update() {
+295			Game.elapsed = Game.timeScale * step * 0.001f;
+296	
+297			synchronized (motionEvents) {
+298				Touchscreen.processTouchEvents(motionEvents);
+299				motionEvents.clear();
+300			}
+301			synchronized (keysEvents) {
+302				Keys.processTouchEvents(keysEvents);
+303				keysEvents.clear();
+304			}
+305	
+306			scene.update();
+307			Camera.updateAll();
+308		}
+309	
+310		public interface SceneChangeCallback {
+311			void beforeCreate();
+312	
+313			void afterCreate();
+314		}
+315	}
+316	
+**app/src/main/java/com/watabou/utils/PointF.java** — 141 lines, 31 symbols · used by 81 files: app/src/main/java/com/github/epd/sprout/DungeonTilemap.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java, app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java, app/src/main/java/com/github/epd/sprout/effects/Beam.java, app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java, app/src/main/java/com/github/epd/sprout/effects/Degradation.java, app/src/main/java/com/github/epd/sprout/effects/Identification.java, app/src/main/java/com/github/epd/sprout/effects/Lightning.java, +73 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import android.annotation.SuppressLint;
+5	
+6	@SuppressLint("FloatMath")
+7	public class PointF {
+8	
+9		public static final float PI = 3.1415926f;
+10		public static final float PI2 = PI * 2;
+11		public static final float G2R = PI / 180;
+12	
+13		public float x;
+14		public float y;
+15	
+16		public PointF() {
+17		}
+18	
+19		public PointF(float x, float y) {
+20			this.x = x;
+21			this.y = y;
+22		}
+23	
+24		public PointF(PointF p) {
+25			this.x = p.x;
+26			this.y = p.y;
+27		}
+28	
+29		public PointF(Point p) {
+30			this.x = p.x;
+31			this.y = p.y;
+32		}
+33	
+34		public PointF clone() {
+35			return new PointF(this);
+36		}
+37	
+38		public PointF scale(float f) {
+39			this.x *= f;
+40			this.y *= f;
+41			return this;
+42		}
+43	
+44		public PointF invScale(float f) {
+45			this.x /= f;
+46			this.y /= f;
+47			return this;
+48		}
+49	
+50		public PointF set(float x, float y) {
+51			this.x = x;
+52			this.y = y;
+53			return this;
+54		}
+55	
+56		public PointF set(PointF p) {
+57			this.x = p.x;
+58			this.y = p.y;
+59			return this;
+60		}
+61	
+62		public PointF set(float v) {
+63			this.x = v;
+64			this.y = v;
+65			return this;
+66		}
+67	
+68		public PointF polar(float a, float l) {
+69			this.x = l * (float) Math.cos(a);
+70			this.y = l * (float) Math.sin(a);
+71			return this;
+72		}
+73	
+74		public PointF offset(float dx, float dy) {
+75			x += dx;
+76			y += dy;
+77			return this;
+78		}
+79	
+80		public PointF offset(PointF p) {
+81			x += p.x;
+82			y += p.y;
+83			return this;
+84		}
+85	
+86		public PointF negate() {
+87			x = -x;
+88			y = -y;
+89			return this;
+90		}
+91	
+92		public PointF normalize() {
+93			float l = length();
+94			x /= l;
+95			y /= l;
+96			return this;
+97		}
+98	
+99		public Point floor() {
+100			return new Point((int) x, (int) y);
+101		}
+102	
+103		public float length() {
+104			return (float) Math.sqrt(x * x + y * y);
+105		}
+106	
+107		public static PointF sum(PointF a, PointF b) {
+108			return new PointF(a.x + b.x, a.y + b.y);
+109		}
+110	
+111		public static PointF diff(PointF a, PointF b) {
+112			return new PointF(a.x - b.x, a.y - b.y);
+113		}
+114	
+115		public static PointF inter(PointF a, PointF b, float d) {
+116			return new PointF(a.x + (b.x - a.x) * d, a.y + (b.y - a.y) * d);
+117		}
+118	
+119		public static float distance(PointF a, PointF b) {
+120			float dx = a.x - b.x;
+121			float dy = a.y - b.y;
+122			return (float) Math.sqrt(dx * dx + dy * dy);
+123		}
+124	
+125		public static float angle(PointF start, PointF end) {
+126			return (float) Math.atan2(end.y - start.y, end.x - start.x);
+127		}
+128	
+129		@Override
+130		public String toString() {
+131			return "" + x + ", " + y;
+132		}
+133	
+134		@Override
+135		public boolean equals(Object o) {
+136			if (super.equals(o))
+137				return true;
+138			return o instanceof PointF && (((PointF) o).x == x && ((PointF) o).y == y);
+139		}
+140	}
+141	

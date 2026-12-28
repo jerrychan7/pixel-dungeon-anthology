@@ -1,0 +1,15 @@
+**ripple** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:629
+**Signature:** `Ripple (int pos)`
+
+```java
+629		public static Ripple ripple(int pos) {
+630			Ripple ripple = (Ripple) scene.ripples.recycle(Ripple.class);
+631			ripple.reset(pos);
+632			return ripple;
+633		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** reset (app/src/main/java/com/github/epd/sprout/effects/Ripple.java:19), recycle (app/src/main/java/com/watabou/noosa/Group.java:121), Ripple (app/src/main/java/com/github/epd/sprout/effects/Ripple.java:9)
+**Called by ←** move (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:138), onComplete (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:402), update (app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:163), move (app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:177), move (app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:58), onComplete (app/src/main/java/com/github/epd/sprout/sprites/PiranhaSprite.java:37), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:118), move (app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:72), move (app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:52), move (app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:62), onComplete (app/src/main/java/com/github/epd/sprout/sprites/AlbinoPiranhaSprite.java:37), update (app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:184), +1 more

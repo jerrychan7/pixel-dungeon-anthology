@@ -1,0 +1,37 @@
+
+## 谁还会创建或消耗食物
+
+### 生成、拾取与收纳
+
+英雄初始化直接鉴定并收入口粮；安全层安排固定格口粮，奥提鲁克窗口也能把鉴定口粮作为奖品扔在英雄格。非首领层根据地图大小额外安排食物。食物类别用口粮、馅饼和零权重的神秘肉，不要据类名添加昂贵口粮；此版本的调用查询没有找到直接构造昂贵口粮的外部入口，这不能排除旧档读入。@HeroClass#initCommon:105-105@ @SafeLevel#L519-L519@ @WndOtiluke#L647-L654@ @Level#create:189-196@ @Generator#L283-L284@ @OverpricedRation#OverpricedRation@ @Bundle#L85-L103@
+
+类别抽取会先减半该类后续权重，按类内权重选无参构造器，再调物品 `random()`；异常返回空，关卡待生成队列忽略空项。下水道首层直接安排四种普通浆果。高草既有额外抽取蘑菇、浆果及直接造满月莓的路径，也会从种子类别抽出坚果或四种普通浆果；后一路对浆果再按已掉次数判定并计数，普通蘑菇抽取另查生长层与自然等级。高草自动拾取关闭或拾取失败就掉在草格；日记奖励则逐件 `doPickUp`，未处理失败返回值。@Generator#random:385-408,L308-L317,L361-L365@ @Item#random,doPickUp@ @Level#addItemToSpawn@ @SewerLevel#createItems:87-92@ @HighGrass#createItemsExtra,createItems:116-143,dropItems@ @OtilukesJournal#L159-L195@
+
+怪物把食物实例放主掉落或备用掉落，主判定失败才抽备用，基类生成函数本身就会自动拾取或在怪物位置掉落；自动拾取失败则在英雄处落地。例子有僧侣的口粮和肉、老鼠的肉、螃蟹的神秘肉、巫妖的黑莓、元素的烤肉。食人鱼死亡和幽灵任务怪也有直接 `autocollect` 的肉和神秘肉。蝎子的 `createLoot` 中 `Int(5) <= 4` 恒真，不能因注释再从这个分支掉神秘肉；其备用掉落另有神秘肉。@Mob#L625-L637,createLoot,createLootOther@ @Item#autocollect@ @Monk#L35-L38@ @Rat#L36-L36@ @Crab#L35-L35@ @DwarfLich#L37-L37@ @Elemental#L38-L38@ @Piranha#die:84-86@ @Ghost#L572-L572@ @Scorpio#L37-L37,createLoot@ @Random#Int:25-27@
+
+种子袋接受坚果家族和五种浆果，药带接受六种蘑菇；`collect` 发现接收它的子袋就直接返回递归结果，袋满也不回到外包重试。普通物品靠精确类型合并，因此同为坚果不能混堆，果子的药水比较是另一个规则。@SeedPouch#grab@ @PotionBandolier#grab@ @Item#collect:149-188,isSimilar@ @Blandfruit#isSimilar@
+
+### 喂宠物与给号角存食物
+
+宠物窗口选的是全部物品，不是 `Food` 列表。取消不动；选中后找本层第一只宠物判断口味，另查英雄八邻有没有任意宠物，不要求两次是同一个。适口且靠近时，缺血才补满并提示治疗，但即使已满仍把冷却设为 1、拆一份并提示；否则优先提示太远，再提示拒吃。不执行食物动作，也不收英雄进食时间。@WndHero#L467-L470,L550-L557,checkpet,checkpetNear,feed@
+
+按宠物类型，蜘蛛吃坚果，钢蜂和两种仙子吃五种浆果，迅猛鸡吃种子或坚果；红龙、蝎子和兔子吃四种肉，紫龙另吃坚果。绿龙吃普通肉、烤肉、种子、坚果和浆果，蓝龙吃除神秘肉外的三种肉与种子，暗影龙接受上述各组。`Nut` 检查包含金坚果，即使该分支没有列出它。@WndHero#checkFood:596-726@ @GoldenNut#GoldenNut@
+
+号角装备、未诅咒且等级低于 10 时菜单提供存食物；背包按 `Food` 筛选，回调忽略空和非食物，拒绝没药的生果。接受后让全局英雄操作、忙碌、花号角规定的时间，升级当前物品并把等级封顶到 10，提示后才拆食物；不使用能量，不触发吃的效果。号角自己用充能进食是另一动作。@HornOfPlenty#mode,actions,execute:64-75,execute:125-126,L205-L229@ @WndBag#L411-L412@
+
+## 网页版放在哪里、怎么拆
+
+以下是移植建议，不改变上面的先后次序。按[架构边界](../../architecture/boundaries.md)和[游戏逻辑约定](../../architecture/logic-core.md)，规则放 `src/logic/items/food/`，以下文件都在这个目录；类名保留为登记表的稳定编号，不拿打包后的函数名读写存档。
+
+- `Food.ts` 继承物品，保留公开 `energy`、消息、默认动作，提供 `actions(hero): string[]`、`execute(hero, action): void`、`info(): string`、`price(): number` 和两个鉴定、升级布尔查询。单参数入口放在物品层，显式转给带动作入口，不能用真假值判断是否传参。普通口粮本身可构造；`Pasty` 与 `OverpricedRation` 各放同名文件，重写初始化、说明和定价。父类对英雄只作类型导入，具体状态和卷轴等经 `classOf` 取，不在模块加载时实例化子类或调用平台。
+- `Meat`、`MysteryMeat`、`ChargrilledMeat`、`FrozenCarpaccio` 各放同名文件。两种新肉的静态 `cook(ingredient: Meat | MysteryMeat): Food` 各自合并行为一致的两个重载；`Nut.ts` 仍是父类，`GoldenNut.ts`、`ToastedNut.ts` 不跳过它，后者保留 `cook(ingredient: Nut): Food`。由堆持有位置并替换，燃烧和寒冷状态自行拆一份。`PotionOfConstitution.ts` 直接继承食物，不能在药水表中代造。
+- `Blackberry`、`Blueberry`、`Cloudberry`、`Moonberry`、`FullMoonberry` 和 `BlueMilk`、`DeathCap`、`Earthstar`、`GoldenJelly`、`JackOLantern`、`PixieParasol` 都各放同名文件，数量用默认参数 1。保留种子袋、药带和宠物按类判断的能力。蓝莓可把两次扫描的相同循环提成返回「有可见秘密」的函数，扫描时仍逐格写地图并通知；`discover(cell): void` 只发粒子事件。蘑菇可以共用首领判定和复制怪物集合的函数，但在各分支原位调用；怪物受伤、火焰登记和行动者调度留在逻辑。
+- `Blandfruit.ts` 保留 `isSimilar(item): boolean`、`cook(seed): Item | null`、`imbuePotion(potion): Item`、`cast(user,dst): void` 以及存读方法。用 `rawMessage` 和 `descriptionText` 区别被遮蔽的父字段及同名方法，药水引用允许为空，发光查询返回颜色等普通数据而非画面对象。存档容器负责对象类型和兼容键，平台只接收序列化结果；合堆、拆分、投掷都应能在无界面条件下运行。
+- 物品窗、快捷栏、选锅、喂食和存食物的按钮在界面层，向逻辑传动作、格号或物品选择（可取消）。宠物口味和喂食结算移到逻辑的宠物模块，号角、锅、投掷分别持有自己的选择处理。逻辑用本局注入的随机数与行动者时间，不读系统时间；文本与图片编号来自内容数据，日志走 `GLog`，声音、粒子、地图和雾通知交给画面。操作动画与飞行用逻辑 `waitFor` 返回的编号，画面经 `GameInput.finish` 交回；只延后对应完成处理，不暂停整个 `execute`。投掷先保存碰撞格与延迟；普通操作完成时再读当前动作。没有当前行动者且英雄活着时，原场景才启动或唤醒行动线程，网页版按同样条件恢复推进。@Item#cast@ @CharSprite#onComplete:424-441@ @Hero#onOperateComplete@ @GameScene#L410-L440@ @Actor#processing@
+
+## 容易写错的地方与验证办法
+
+- 给盗贼留两点缺血，固定第一次治疗为 1 应再抽一次，改为 2 应少抽一次。再让他吃烤坚果，核对后面先十选一再二选一；把缺失的 `break` 补上会让后续所有抽样错位。@Food#execute:71-81@ @Nut#execute@ @ToastedNut#execute@
+- 用满血英雄分别在 51 层无魔法视力吃蓝莓、在 41 层吃蓝乳菇，前者已经少一份并登记操作，后者连操作都没有。再在普通层比较无其他加减速时的云莓和蓝乳菇，一个先花 3，另一个先加速只花 1.5；不要在发事件后立即回调。@Blueberry#execute:37-52@ @Dungeon#bossLevel:714-717@ @BlueMilk#execute@ @Cloudberry#execute@ @Char#spend@
+- 死亡帽普通分支面对 9 血无盾、无抗的普通敌人，传入伤害是 4 而非 5：Java 先整数除法再 `round`。地星的 `IntRange` 含上界，多个敌人必须保持抽样和伤害相对顺序；第一个死亡即使从集合移除，也不能漏掉下一个。@DeathCap#execute:64-71@ @Earthstar#execute:48-58@ @Random#IntRange@ @Char#damage:268-299@
+- 取两枚冰霜熟果存读后合堆，再投一枚：飞行前果子数量已减，飞行后才施冻并交回合，药水仍不因果子而鉴定。换成两枚治疗果，飞行前不减，落地应是一枚带药的果子。另用不含药水键、只含旧名的存档核对重建，防止把存档类型相同误写成对象引用相同。@Blandfruit#isSimilar,cast,restoreFromBundle@ @Item#cast,detach:220-235@ @Potion#setKnown@ @PotionOfFrost#shatter@

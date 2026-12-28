@@ -1,0 +1,369 @@
+**app/src/main/java/com/watabou/utils/PathFinder.java** — 367 lines, 26 symbols · used by 83 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java, +75 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import java.util.Arrays;
+5	import java.util.LinkedList;
+6	
+7	public class PathFinder {
+8	
+9		public static int[] distance;
+10		private static int[] maxVal;
+11	
+12		private static boolean[] goals;
+13		private static int[] queue;
+14	
+15		private static int size = 0;
+16		private static int width = 0;
+17	
+18		private static int[] dir;
+19		private static int[] dirLR;
+20	
+21		public static int[] NEIGHBOURS4;
+22		public static int[] NEIGHBOURS8;
+23		public static int[] NEIGHBOURS9;
+24		public static int[] NEIGHBOURS8DIST2;
+25		public static int[] NEIGHBOURS9DIST2;
+26	
+27		public static int[] CIRCLE;
+28	
+29		public static void setMapSize(int width, int height) {
+30	
+31			PathFinder.width = width;
+32			PathFinder.size = width * height;
+33	
+34			distance = new int[size];
+35			goals = new boolean[size];
+36			queue = new int[size];
+37	
+38			maxVal = new int[size];
+39			Arrays.fill(maxVal, Integer.MAX_VALUE);
+40	
+41			dir = new int[]{-1, +1, -width, +width, -width - 1, -width + 1, +width - 1, +width + 1};
+42			dirLR = new int[]{-1-width, -1, -1+width, -width, +width, +1-width, +1, +1+width};
+43	
+44			NEIGHBOURS4 = new int[]{-width, +1, +width, -1};
+45			NEIGHBOURS8 = new int[]{+1, -1, +width, -width,
+46					+1 + width, +1 - width, -1 + width, -1 - width};
+47			NEIGHBOURS9 = new int[]{0, +1, -1, +width, -width,
+48					+1 + width, +1 - width, -1 + width, -1 - width};
+49	
+50			// Note that use of these without checking values is unsafe, mobs can be
+51			// within 2 tiles of the
+52			// edge of the map, unsafe use in that case will cause an array out of
+53			// bounds exception.
+54			NEIGHBOURS8DIST2 = new int[]{+2 + 2 * width,
+55					+1 + 2 * width, 2 * width, -1 + 2 * width, -2 + 2 * width,
+56					+2 + width, +1 + width, +width, -1 + width, -2 + width, +2, +1, -1,
+57					-2, +2 - width, +1 - width, -width, -1 - width, -2 - width,
+58					+2 - 2 * width, +1 - 2 * width, -2 * width, -1 - 2 * width,
+59					-2 - 2 * width};
+60			NEIGHBOURS9DIST2 = new int[]{+2 + 2 * width,
+61					+1 + 2 * width, 2 * width, -1 + 2 * width, -2 + 2 * width,
+62					+2 + width, +1 + width, +width, -1 + width, -2 + width, +2, +1, 0,
+63					-1, -2, +2 - width, +1 - width, -width, -1 - width, -2 - width,
+64					+2 - 2 * width, +1 - 2 * width, -2 * width, -1 - 2 * width,
+65					-2 - 2 * width};
+66	
+67			CIRCLE = new int[]{-width - 1, -width, -width + 1, +1, +width + 1, +width, +width - 1, -1};
+68		}
+69	
+70		public static Path find(int from, int to, boolean[] passable) {
+71	
+72			if (!buildDistanceMap(from, to, passable)) {
+73				return null;
+74			}
+75	
+76			Path result = new Path();
+77			int s = from;
+78	
+79			// From the starting position we are moving downwards,
+80			// until we reach the ending point
+81			do {
+82				int minD = distance[s];
+83				int mins = s;
+84	
+85				for (int i = 0; i < dir.length; i++) {
+86	
+87					int n = s + dir[i];
+88	
+89					int thisD = distance[n];
+90					if (thisD < minD) {
+91						minD = thisD;
+92						mins = n;
+93					}
+94				}
+95				s = mins;
+96				result.add(s);
+97			} while (s != to);
+98	
+99			return result;
+100		}
+101	
+102		public static int getStep(int from, int to, boolean[] passable) {
+103	
+104			if (!buildDistanceMap(from, to, passable)) {
+105				return -1;
+106			}
+107	
+108			// From the starting position we are making one step downwards
+109			int minD = distance[from];
+110			int best = from;
+111	
+112			int step, stepD;
+113	
+114			for (int i = 0; i < dir.length; i++) {
+115	
+116				if ((stepD = distance[step = from + dir[i]]) < minD) {
+117					minD = stepD;
+118					best = step;
+119				}
+120			}
+121	
+122			return best;
+123		}
+124	
+125		public static int getStepBack(int cur, int from, boolean[] passable) {
+126	
+127			int d = buildEscapeDistanceMap(cur, from, 2f, passable);
+128			for (int i = 0; i < size; i++) {
+129				goals[i] = distance[i] == d;
+130			}
+131			if (!buildDistanceMap(cur, goals, passable)) {
+132				return -1;
+133			}
+134	
+135			int s = cur;
+136	
+137			// From the starting position we are making one step downwards
+138			int minD = distance[s];
+139			int mins = s;
+140	
+141			for (int i = 0; i < dir.length; i++) {
+142	
+143				int n = s + dir[i];
+144				int thisD = distance[n];
+145	
+146				if (thisD < minD) {
+147					minD = thisD;
+148					mins = n;
+149				}
+150			}
+151	
+152			return mins;
+153		}
+154	
+155		private static boolean buildDistanceMap(int from, int to, boolean[] passable) {
+156	
+157			if (from == to) {
+158				return false;
+159			}
+160	
+161			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+162	
+163			boolean pathFound = false;
+164	
+165			int head = 0;
+166			int tail = 0;
+167	
+168			// Add to queue
+169			queue[tail++] = to;
+170			distance[to] = 0;
+171	
+172			while (head < tail) {
+173	
+174				// Remove from queue
+175				int step = queue[head++];
+176				if (step == from) {
+177					pathFound = true;
+178					break;
+179				}
+180				int nextDistance = distance[step] + 1;
+181	
+182				int start = (step % width == 0 ? 3 : 0);
+183				int end   = ((step+1) % width == 0 ? 3 : 0);
+184				for (int i = start; i < dirLR.length - end; i++) {
+185	
+186					int n = step + dirLR[i];
+187					if (n == from || (n >= 0 && n < size && passable[n] && (distance[n] > nextDistance))) {
+188						// Add to queue
+189						queue[tail++] = n;
+190						distance[n] = nextDistance;
+191					}
+192	
+193				}
+194			}
+195	
+196			return pathFound;
+197		}
+198	
+199		public static void buildDistanceMap(int to, boolean[] passable, int limit) {
+200	
+201			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+202	
+203			int head = 0;
+204			int tail = 0;
+205	
+206			// Add to queue
+207			queue[tail++] = to;
+208			distance[to] = 0;
+209	
+210			while (head < tail) {
+211	
+212				// Remove from queue
+213				int step = queue[head++];
+214	
+215				int nextDistance = distance[step] + 1;
+216				if (nextDistance > limit) {
+217					return;
+218				}
+219	
+220				int start = (step % width == 0 ? 3 : 0);
+221				int end   = ((step+1) % width == 0 ? 3 : 0);
+222				for (int i = start; i < dirLR.length - end; i++) {
+223	
+224					int n = step + dirLR[i];
+225					if (n >= 0 && n < size && passable[n] && (distance[n] > nextDistance)) {
+226						// Add to queue
+227						queue[tail++] = n;
+228						distance[n] = nextDistance;
+229					}
+230	
+231				}
+232			}
+233		}
+234	
+235		private static boolean buildDistanceMap(int from, boolean[] to, boolean[] passable) {
+236	
+237			if (to[from]) {
+238				return false;
+239			}
+240	
+241			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+242	
+243			boolean pathFound = false;
+244	
+245			int head = 0;
+246			int tail = 0;
+247	
+248			// Add to queue
+249			for (int i = 0; i < size; i++) {
+250				if (to[i]) {
+251					queue[tail++] = i;
+252					distance[i] = 0;
+253				}
+254			}
+255	
+256			while (head < tail) {
+257	
+258				// Remove from queue
+259				int step = queue[head++];
+260				if (step == from) {
+261					pathFound = true;
+262					break;
+263				}
+264				int nextDistance = distance[step] + 1;
+265	
+266				int start = (step % width == 0 ? 3 : 0);
+267				int end   = ((step+1) % width == 0 ? 3 : 0);
+268				for (int i = start; i < dirLR.length - end; i++) {
+269	
+270					int n = step + dirLR[i];
+271					if (n == from || (n >= 0 && n < size && passable[n] && (distance[n] > nextDistance))) {
+272						// Add to queue
+273						queue[tail++] = n;
+274						distance[n] = nextDistance;
+275					}
+276	
+277				}
+278			}
+279	
+280			return pathFound;
+281		}
+282	
+283		private static int buildEscapeDistanceMap(int cur, int from, float factor, boolean[] passable) {
+284	
+285			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+286	
+287			int destDist = Integer.MAX_VALUE;
+288	
+289			int head = 0;
+290			int tail = 0;
+291	
+292			// Add to queue
+293			queue[tail++] = from;
+294			distance[from] = 0;
+295	
+296			int dist = 0;
+297	
+298			while (head < tail) {
+299	
+300				// Remove from queue
+301				int step = queue[head++];
+302				dist = distance[step];
+303	
+304				if (dist > destDist) {
+305					return destDist;
+306				}
+307	
+308				if (step == cur) {
+309					destDist = (int) (dist * factor) + 1;
+310				}
+311	
+312				int nextDistance = dist + 1;
+313	
+314				int start = (step % width == 0 ? 3 : 0);
+315				int end   = ((step+1) % width == 0 ? 3 : 0);
+316				for (int i = start; i < dirLR.length - end; i++) {
+317	
+318					int n = step + dirLR[i];
+319					if (n >= 0 && n < size && passable[n] && distance[n] > nextDistance) {
+320						// Add to queue
+321						queue[tail++] = n;
+322						distance[n] = nextDistance;
+323					}
+324	
+325				}
+326			}
+327	
+328			return dist;
+329		}
+330	
+331		public static void buildDistanceMap( int to, boolean[] passable ) {
+332	
+333			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+334	
+335			int head = 0;
+336			int tail = 0;
+337	
+338			// Add to queue
+339			queue[tail++] = to;
+340			distance[to] = 0;
+341	
+342			while (head < tail) {
+343	
+344				// Remove from queue
+345				int step = queue[head++];
+346				int nextDistance = distance[step] + 1;
+347	
+348				int start = (step % width == 0 ? 3 : 0);
+349				int end   = ((step+1) % width == 0 ? 3 : 0);
+350				for (int i = start; i < dirLR.length - end; i++) {
+351	
+352					int n = step + dirLR[i];
+353					if (n >= 0 && n < size && passable[n] && (distance[n] > nextDistance)) {
+354						// Add to queue
+355						queue[tail++] = n;
+356						distance[n] = nextDistance;
+357					}
+358	
+359				}
+360			}
+361		}
+362	
+363		@SuppressWarnings("serial")
+364		public static class Path extends LinkedList<Integer> {
+365		}
+366	}
+367	

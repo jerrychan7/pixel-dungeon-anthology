@@ -1,0 +1,29 @@
+**app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java** — 27 lines, 7 symbols · used by 1 file: app/src/main/java/com/watabou/noosa/tweeners/Tweener.java
+
+1	
+2	package com.watabou.noosa.tweeners;
+3	
+4	import com.watabou.noosa.Camera;
+5	import com.watabou.utils.PointF;
+6	
+7	public class CameraScrollTweener extends Tweener {
+8	
+9		public Camera camera;
+10	
+11		public PointF start;
+12		public PointF end;
+13	
+14		public CameraScrollTweener(Camera camera, PointF pos, float time) {
+15			super(camera, time);
+16	
+17			this.camera = camera;
+18			start = camera.scroll;
+19			end = pos;
+20		}
+21	
+22		@Override
+23		protected void updateValues(float progress) {
+24			camera.scroll = PointF.inter(start, end, progress);
+25		}
+26	}
+27	

@@ -1,0 +1,4 @@
+app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/MasterThievesArmband.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java

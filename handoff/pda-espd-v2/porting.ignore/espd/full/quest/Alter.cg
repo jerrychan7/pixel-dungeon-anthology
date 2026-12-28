@@ -1,0 +1,67 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java** — 65 lines, 8 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.effects.BlobEmitter;
+6	import com.github.epd.sprout.effects.Speck;
+7	import com.github.epd.sprout.items.Heap;
+8	import com.github.epd.sprout.items.weapon.Weapon;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.watabou.utils.Bundle;
+11	
+12	public class Alter extends Blob {
+13	
+14		protected int pos;
+15	
+16		@Override
+17		public void restoreFromBundle(Bundle bundle) {
+18			super.restoreFromBundle(bundle);
+19	
+20			if (volume > 0)
+21				for (int i = 0; i < cur.length; i++) {
+22					if (cur[i] > 0) {
+23						pos = i;
+24						break;
+25					}
+26				}
+27		}
+28	
+29		@Override
+30		protected void evolve() {
+31			volume = off[pos] = cur[pos];
+32			area.union(pos % Dungeon.level.getWidth(), pos / Dungeon.level.getWidth());
+33		}
+34	
+35		@Override
+36		public void seed( Level level, int cell, int amount ) {
+37			super.seed(level, cell, amount);
+38	
+39			cur[pos] = 0;
+40			pos = cell;
+41			volume = cur[pos] = amount;
+42	
+43			area.setEmpty();
+44			area.union(cell%level.getWidth(), cell/level.getWidth());
+45		}
+46	
+47	
+48		public static void transmute(int cell) {
+49			Heap heap = Dungeon.level.heaps.get(cell);
+50			if (heap != null) {
+51	
+52				Weapon result = heap.consecrate();
+53				if (result != null) {
+54					Dungeon.level.drop(result, cell).sprite.drop(cell);
+55				}
+56			}
+57		}
+58	
+59		@Override
+60		public void use(BlobEmitter emitter) {
+61			super.use(emitter);
+62			emitter.start(Speck.factory(Speck.LIGHT), 0.4f, 0);
+63		}
+64	}
+65	

@@ -1,0 +1,107 @@
+**app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java** — 105 lines, 10 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java, app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Paralysis;
+10	import com.github.epd.sprout.actors.buffs.Slow;
+11	import com.github.epd.sprout.items.weapon.missiles.Shuriken;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.watabou.noosa.TextureFilm;
+15	import com.watabou.utils.Callback;
+16	import com.watabou.utils.Random;
+17	
+18	public class TenguSprite extends MobSprite {
+19	
+20		private static final float DURATION = 2f;
+21		private Animation cast;
+22	
+23		public TenguSprite() {
+24			super();
+25	
+26			texture(Assets.TENGU);
+27	
+28			TextureFilm frames = new TextureFilm(texture, 14, 16);
+29	
+30			idle = new Animation(2, true);
+31			idle.frames(frames, 0, 0, 0, 1);
+32	
+33			run = new Animation(15, false);
+34			run.frames(frames, 2, 3, 4, 5, 0);
+35	
+36			attack = new Animation(15, false);
+37			attack.frames(frames, 6, 7, 7, 0);
+38	
+39			cast = attack.clone();
+40	
+41			die = new Animation(8, false);
+42			die.frames(frames, 8, 9, 10, 10, 10, 10, 10, 10);
+43	
+44			play(run.clone());
+45		}
+46	
+47		@Override
+48		public void move(int from, int to) {
+49	
+50			place(to);
+51	
+52			play(run);
+53			turnTo(from, to);
+54	
+55			isMoving = true;
+56	
+57			if (Level.water[to]) {
+58				GameScene.ripple(to);
+59			}
+60		}
+61	
+62		@Override
+63		public void attack(int cell) {
+64			if (!Dungeon.level.adjacent(cell, ch.pos)) {
+65				Char enemy = Actor.findChar(cell);
+66				((MissileSprite) parent.recycle(MissileSprite.class)).reset(ch.pos,
+67						cell, new Shuriken(), new Callback() {
+68							@Override
+69							public void call() {
+70								ch.onAttackComplete();
+71							}
+72						});
+73	
+74				if (Random.Int(10) == 0) {
+75					Buff.affect(enemy, Slow.class, Slow.duration(enemy) / 2);
+76				}
+77	
+78				if (Random.Int(20) == 0) {
+79					Buff.prolong(enemy, Paralysis.class, DURATION);
+80				}
+81	
+82				play(cast);
+83				turnTo(ch.pos, cell);
+84	
+85			} else {
+86	
+87				super.attack(cell);
+88	
+89			}
+90		}
+91	
+92		@Override
+93		public void onComplete(Animation anim) {
+94			if (anim == run) {
+95				synchronized (this) {
+96					isMoving = false;
+97					idle();
+98					notifyAll();
+99				}
+100			} else {
+101				super.onComplete(anim);
+102			}
+103		}
+104	}
+105	

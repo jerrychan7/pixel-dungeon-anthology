@@ -1,0 +1,8 @@
+[!] no definition of "teleportHeroLocation" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "teleportHeroLocation" (1):
+
+method com.github.epd.sprout.items.scrolls::ScrollOfTeleportation::teleportHeroLocation (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:77
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java:20
+

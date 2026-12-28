@@ -1,0 +1,231 @@
+{
+  "symbol": "shift",
+  "targets": [
+    {
+      "name": "shift",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 56,
+      "id": "method:1bc9b9eba2ab37e2861230d028769d91",
+      "qualifiedName": "com.watabou.utils::Rect::shift",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "shift",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 56,
+        "id": "method:1bc9b9eba2ab37e2861230d028769d91",
+        "qualifiedName": "com.watabou.utils::Rect::shift",
+        "language": "java"
+      },
+      "roots": [
+        "method:1bc9b9eba2ab37e2861230d028769d91"
+      ],
+      "callers": [
+        {
+          "id": "method:d88960bae434d19f48e92ddd1f491aec",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "name": "placeRoom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 138,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            212,
+            213,
+            215,
+            216,
+            218,
+            219,
+            221,
+            222
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:d88960bae434d19f48e92ddd1f491aec",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "r.shift"
+          },
+          "line": 58,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.shift"
+          },
+          "line": 212,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.shift"
+          },
+          "line": 213,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.shift"
+          },
+          "line": 215,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.shift"
+          },
+          "line": 216,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.shift"
+          },
+          "line": 218,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.shift"
+          },
+          "line": 219,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.shift"
+          },
+          "line": 221,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "next.shift"
+          },
+          "line": 222,
+          "column": 39,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeRoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 138,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        212,
+        213,
+        215,
+        216,
+        218,
+        219,
+        221,
+        222
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

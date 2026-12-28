@@ -1,0 +1,79 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java** — 77 lines, 4 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.Generator;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.keys.IronKey;
+8	import com.github.epd.sprout.items.scrolls.Scroll;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.levels.painters.Painter;
+12	import com.watabou.utils.Point;
+13	import com.watabou.utils.Random;
+14	
+15	public class LibraryRoom extends SpecialRoom {
+16	
+17		public void paint(Level level) {
+18	
+19			Painter.fill(level, this, Terrain.WALL);
+20			Painter.fill(level, this, 1, Terrain.EMPTY);
+21	
+22			Door entrance = entrance();
+23			Point a = null;
+24			Point b = null;
+25	
+26			if (entrance.x == left) {
+27				a = new Point(left + 1, entrance.y - 1);
+28				b = new Point(left + 1, entrance.y + 1);
+29				Painter.fill(level, right - 1, top + 1, 1, height() - 2,
+30						Terrain.BOOKSHELF);
+31			} else if (entrance.x == right) {
+32				a = new Point(right - 1, entrance.y - 1);
+33				b = new Point(right - 1, entrance.y + 1);
+34				Painter.fill(level, left + 1, top + 1, 1, height() - 2,
+35						Terrain.BOOKSHELF);
+36			} else if (entrance.y == top) {
+37				a = new Point(entrance.x + 1, top + 1);
+38				b = new Point(entrance.x - 1, top + 1);
+39				Painter.fill(level, left + 1, bottom - 1, width() - 2, 1,
+40						Terrain.BOOKSHELF);
+41			} else if (entrance.y == bottom) {
+42				a = new Point(entrance.x + 1, bottom - 1);
+43				b = new Point(entrance.x - 1, bottom - 1);
+44				Painter.fill(level, left + 1, top + 1, width() - 2, 1,
+45						Terrain.BOOKSHELF);
+46			}
+47			if (a != null && level.map[a.x + a.y * level.getWidth()] == Terrain.EMPTY) {
+48				Painter.set(level, a, Terrain.STATUE);
+49			}
+50			if (b != null && level.map[b.x + b.y * level.getWidth()] == Terrain.EMPTY) {
+51				Painter.set(level, b, Terrain.STATUE);
+52			}
+53	
+54			int n = Random.IntRange(4, 5);
+55			for (int i = 0; i < n; i++) {
+56				int pos;
+57				do {
+58					pos = level.pointToCell(random());
+59				} while (level.map[pos] != Terrain.EMPTY
+60						|| level.heaps.get(pos) != null);
+61				level.drop(prize(level), pos);
+62			}
+63	
+64			entrance.set(Door.Type.LOCKED);
+65			level.addItemToSpawn(new IronKey(Dungeon.depth));
+66		}
+67	
+68		private static Item prize(Level level) {
+69	
+70			Item prize = level.findPrizeItem(Scroll.class);
+71			if (prize == null)
+72				prize = Generator.random(Generator.Category.SCROLL);
+73	
+74			return prize;
+75		}
+76	}
+77	

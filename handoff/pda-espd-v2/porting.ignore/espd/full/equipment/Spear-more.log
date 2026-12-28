@@ -1,0 +1,31 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spear.java** — 29 lines, 5 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.melee;
+3	
+4	import com.github.epd.sprout.actors.hero.Hero;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	
+8	public class Spear extends MeleeWeapon {
+9	
+10		{
+11			name = Messages.get(this, "name");
+12			image = ItemSpriteSheet.SPEAR;
+13		}
+14	
+15		public Spear() {
+16			super(2, 1f, 1.5f);
+17		}
+18	
+19		@Override
+20		public int reachFactor(Hero hero) {
+21			return 2;
+22		}
+23	
+24		@Override
+25		public String desc() {
+26			return Messages.get(this, "desc");
+27		}
+28	}
+29	

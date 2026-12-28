@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:f28529ed468a481aba6fec2c15b019f7",
+    "kind": "class",
+    "name": "Boomerang",
+    "qualifiedName": "com.github.epd.sprout.items.weapon.missiles::Boomerang",
+    "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java",
+    "language": "java",
+    "startLine": 12,
+    "endLine": 111,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293148148
+  },
+  "score": 116.2306865109659
+}

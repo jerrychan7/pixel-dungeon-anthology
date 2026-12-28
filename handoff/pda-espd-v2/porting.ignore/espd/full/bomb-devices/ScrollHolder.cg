@@ -1,0 +1,28 @@
+2	package com.github.epd.sprout.items.bags;
+21	public class ScrollHolder extends Bag {
+23		{
+24			name = Messages.get(this, "name");
+25			image = ItemSpriteSheet.HOLDER;
+27			size = 24;
+28		}
+30		@Override
+31		public boolean grab(Item item) {
+32			return item instanceof Scroll
+33					|| item instanceof Bomb
+34					|| item instanceof DizzyBomb
+35					|| item instanceof SmartBomb
+36					|| item instanceof SeekingBombItem
+37					|| item instanceof ClusterBomb
+38					|| item instanceof SeekingClusterBombItem
+39					|| item instanceof ActiveMrDestructo
+40					|| item instanceof ActiveMrDestructo2
+41					|| item instanceof InactiveMrDestructo
+42					|| item instanceof InactiveMrDestructo2
+43					|| item instanceof OrbOfZot
+44					|| item instanceof HolyHandGrenade;
+45		}
+47		@Override
+48		public String info() {
+49			return Messages.get(this, "desc");
+50		}
+51	}

@@ -1,0 +1,36 @@
+10	public class WndOptions extends Window {
+12		private static final int MARGIN = 2;
+13		private static final int BUTTON_HEIGHT = 20;
+15		private static final int WIDTH_P = 120;
+16		private static final int WIDTH_L = 144;
+18		public WndOptions(String title, String message, String... options) {
+19			super();
+21			int width = ShatteredPixelDungeon.landscape() ? WIDTH_L : WIDTH_P;
+23			RenderedTextMultiline tfTitle = PixelScene.renderMultiline(title, 9);
+24			tfTitle.hardlight(TITLE_COLOR);
+25			tfTitle.setPos(MARGIN, MARGIN);
+26			tfTitle.maxWidth(width - MARGIN * 2);
+27			add(tfTitle);
+29			RenderedTextMultiline tfMesage = PixelScene.renderMultiline(6);
+30			tfMesage.text(message, width - MARGIN * 2);
+31			tfMesage.setPos(MARGIN, tfTitle.top() + tfTitle.height() + MARGIN);
+32			add(tfMesage);
+34			float pos = tfMesage.bottom() + MARGIN;
+36			for (int i = 0; i < options.length; i++) {
+37				final int index = i;
+38				NewRedButton btn = new NewRedButton(options[i]) {
+39					@Override
+40					protected void onClick() {
+41						hide();
+42						onSelect(index);
+43					}
+44				};
+45				btn.setRect(MARGIN, pos, width - MARGIN * 2, BUTTON_HEIGHT);
+46				add(btn);
+48				pos += BUTTON_HEIGHT + MARGIN;
+49			}
+51			resize(width, (int) pos);
+52		}
+54		protected void onSelect(int index) {
+55		}
+56	}

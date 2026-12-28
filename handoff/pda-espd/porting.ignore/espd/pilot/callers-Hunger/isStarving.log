@@ -1,0 +1,19 @@
+
+Callers of "isStarving" (5):
+
+method com.github.epd.sprout.actors.buffs::Hunger::isStarving (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:109
+method      call
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:94
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:45
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:35
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1016, 1058, 1106
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:220
+

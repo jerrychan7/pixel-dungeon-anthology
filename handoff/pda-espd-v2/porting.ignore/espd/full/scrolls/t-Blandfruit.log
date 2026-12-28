@@ -1,0 +1,349 @@
+**app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java** — 347 lines, 17 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java, app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	package com.github.epd.sprout.items.food;
+2	
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.buffs.Barkskin;
+6	import com.github.epd.sprout.actors.buffs.Bleeding;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Cripple;
+9	import com.github.epd.sprout.actors.buffs.EarthImbue;
+10	import com.github.epd.sprout.actors.buffs.FireImbue;
+11	import com.github.epd.sprout.actors.buffs.Hunger;
+12	import com.github.epd.sprout.actors.buffs.Invisibility;
+13	import com.github.epd.sprout.actors.buffs.Poison;
+14	import com.github.epd.sprout.actors.buffs.ToxicImbue;
+15	import com.github.epd.sprout.actors.buffs.Weakness;
+16	import com.github.epd.sprout.actors.hero.Hero;
+17	import com.github.epd.sprout.actors.mobs.npcs.Wandmaker;
+18	import com.github.epd.sprout.effects.Speck;
+19	import com.github.epd.sprout.effects.SpellSprite;
+20	import com.github.epd.sprout.items.Item;
+21	import com.github.epd.sprout.items.potions.Potion;
+22	import com.github.epd.sprout.items.potions.PotionOfExperience;
+23	import com.github.epd.sprout.items.potions.PotionOfFrost;
+24	import com.github.epd.sprout.items.potions.PotionOfHealing;
+25	import com.github.epd.sprout.items.potions.PotionOfInvisibility;
+26	import com.github.epd.sprout.items.potions.PotionOfLevitation;
+27	import com.github.epd.sprout.items.potions.PotionOfLiquidFlame;
+28	import com.github.epd.sprout.items.potions.PotionOfMight;
+29	import com.github.epd.sprout.items.potions.PotionOfMindVision;
+30	import com.github.epd.sprout.items.potions.PotionOfOverHealing;
+31	import com.github.epd.sprout.items.potions.PotionOfParalyticGas;
+32	import com.github.epd.sprout.items.potions.PotionOfPurity;
+33	import com.github.epd.sprout.items.potions.PotionOfStrength;
+34	import com.github.epd.sprout.items.potions.PotionOfToxicGas;
+35	import com.github.epd.sprout.items.scrolls.ScrollOfRecharging;
+36	import com.github.epd.sprout.messages.Messages;
+37	import com.github.epd.sprout.plants.Blindweed;
+38	import com.github.epd.sprout.plants.Dreamfoil;
+39	import com.github.epd.sprout.plants.Earthroot;
+40	import com.github.epd.sprout.plants.Fadeleaf;
+41	import com.github.epd.sprout.plants.Firebloom;
+42	import com.github.epd.sprout.plants.Flytrap;
+43	import com.github.epd.sprout.plants.Icecap;
+44	import com.github.epd.sprout.plants.Phaseshift;
+45	import com.github.epd.sprout.plants.Plant.Seed;
+46	import com.github.epd.sprout.plants.Sorrowmoss;
+47	import com.github.epd.sprout.plants.Stormvine;
+48	import com.github.epd.sprout.plants.Sungrass;
+49	import com.github.epd.sprout.sprites.ItemSprite;
+50	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+51	import com.github.epd.sprout.utils.GLog;
+52	import com.watabou.noosa.audio.Sample;
+53	import com.watabou.utils.Bundle;
+54	import com.watabou.utils.Random;
+55	
+56	public class Blandfruit extends Food {
+57	
+58		public String message = Messages.get(Blandfruit.class, "raw");
+59		public String info = Messages.get(Blandfruit.class, "desc");
+60	
+61		public Potion potionAttrib = null;
+62		public ItemSprite.Glowing potionGlow = null;
+63	
+64		{
+65			name = Messages.get(this, "name");
+66			stackable = true;
+67			image = ItemSpriteSheet.BLANDFRUIT;
+68			energy = (Hunger.STARVING - Hunger.HUNGRY) / 2;
+69	
+70			bones = true;
+71		}
+72	
+73		@Override
+74		public boolean isSimilar(Item item) {
+75			if (item instanceof Blandfruit) {
+76				if (potionAttrib == null) {
+77					if (((Blandfruit) item).potionAttrib == null)
+78						return true;
+79				} else if (((Blandfruit) item).potionAttrib != null) {
+80					if (((Blandfruit) item).potionAttrib.getClass() == potionAttrib
+81							.getClass())
+82						return true;
+83				}
+84			}
+85			return false;
+86		}
+87	
+88		@Override
+89		public void execute(Hero hero, String action) {
+90			if (action.equals(AC_EAT)) {
+91	
+92				if (potionAttrib == null) {
+93	
+94					detach(hero.belongings.backpack);
+95	
+96					hero.buff(Hunger.class).satisfy(energy);
+97					GLog.i(message);
+98	
+99					hero.sprite.operate(hero.pos);
+100					hero.busy();
+101					SpellSprite.show(hero, SpellSprite.FOOD);
+102					Sample.INSTANCE.play(Assets.SND_EAT);
+103	
+104					hero.spend(1f);
+105	
+106				} else {
+107	
+108					hero.buff(Hunger.class).satisfy(Hunger.HUNGRY);
+109	
+110					detach(hero.belongings.backpack);
+111	
+112					hero.spend(1f);
+113					hero.busy();
+114	
+115					if (potionAttrib instanceof PotionOfFrost) {
+116						GLog.i(Messages.get(Blandfruit.class, "ice_msg"));
+117						switch (Random.Int(5)) {
+118							case 0:
+119								GLog.i(Messages.get(PotionOfInvisibility.class, "invisible"));
+120								Buff.affect(hero, Invisibility.class,
+121										Invisibility.DURATION);
+122								break;
+123							case 1:
+124								GLog.i(Messages.get(FrozenCarpaccio.class, "hard"));
+125								Buff.affect(hero, Barkskin.class).level(hero.HT / 4);
+126								break;
+127							case 2:
+128								GLog.i(Messages.get(FrozenCarpaccio.class, "refresh"));
+129								Buff.detach(hero, Poison.class);
+130								Buff.detach(hero, Cripple.class);
+131								Buff.detach(hero, Weakness.class);
+132								Buff.detach(hero, Bleeding.class);
+133								break;
+134							case 3:
+135								GLog.i(Messages.get(FrozenCarpaccio.class, "better"));
+136								if (hero.HP < hero.HT) {
+137									hero.HP = Math.min(hero.HP + hero.HT / 4, hero.HT);
+138									hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+139								}
+140								break;
+141						}
+142					} else if (potionAttrib instanceof PotionOfLiquidFlame) {
+143						GLog.i(Messages.get(Blandfruit.class, "fire_msg"));
+144						Buff.affect(hero, FireImbue.class).set(FireImbue.DURATION);
+145					} else if (potionAttrib instanceof PotionOfToxicGas) {
+146						GLog.i(Messages.get(Blandfruit.class, "toxic_msg"));
+147						Buff.affect(hero, ToxicImbue.class)
+148								.set(ToxicImbue.DURATION);
+149					} else if (potionAttrib instanceof PotionOfParalyticGas) {
+150						GLog.i(Messages.get(Blandfruit.class, "para_msg"));
+151						Buff.affect(hero, EarthImbue.class, EarthImbue.DURATION);
+152					} else
+153						potionAttrib.apply(hero);
+154	
+155					Sample.INSTANCE.play(Assets.SND_EAT);
+156					SpellSprite.show(hero, SpellSprite.FOOD);
+157					hero.sprite.operate(hero.pos);
+158	
+159					switch (hero.heroClass) {
+160						case WARRIOR:
+161							if (hero.HP < hero.HT) {
+162								hero.HP = Math.min(hero.HP + 5, hero.HT);
+163								hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+164							}
+165							break;
+166						case MAGE:
+167							hero.belongings.charge(false);
+168							ScrollOfRecharging.charge(hero);
+169							break;
+170						case ROGUE:
+171						case HUNTRESS:
+172							break;
+173					}
+174				}
+175			} else {
+176				super.execute(hero, action);
+177			}
+178		}
+179	
+180		@Override
+181		public String info() {
+182			return info;
+183		}
+184	
+185		@Override
+186		public int price() {
+187			return 20 * quantity;
+188		}
+189	
+190		public Item cook(Seed seed) {
+191	
+192			try {
+193				return imbuePotion((Potion) seed.alchemyClass.newInstance());
+194			} catch (Exception e) {
+195				return null;
+196			}
+197	
+198		}
+199	
+200		public Item imbuePotion(Potion potion) {
+201	
+202			potionAttrib = potion;
+203			potionAttrib.ownedByFruit = true;
+204	
+205			potionAttrib.image = ItemSpriteSheet.BLANDFRUIT;
+206	
+207			info = Messages.get(this, "desc_cooked");
+208	
+209			if (potionAttrib instanceof PotionOfHealing) {
+210	
+211				name = Messages.get(this, "sunfruit");
+212				potionGlow = new ItemSprite.Glowing(0x2EE62E);
+213	
+214			} else if (potionAttrib instanceof PotionOfStrength) {
+215	
+216				name = Messages.get(this, "powerfruit");
+217				potionGlow = new ItemSprite.Glowing(0xCC0022);
+218	
+219			} else if (potionAttrib instanceof PotionOfMight) {
+220	
+221				name = Messages.get(this, "mightyfruit");
+222				potionGlow = new ItemSprite.Glowing(0xFF3300);
+223	
+224			} else if (potionAttrib instanceof PotionOfParalyticGas) {
+225	
+226				name = Messages.get(this, "earthfruit");
+227				potionGlow = new ItemSprite.Glowing(0x67583D);
+228	
+229			} else if (potionAttrib instanceof PotionOfInvisibility) {
+230	
+231				name = Messages.get(this, "blindfruit");
+232				potionGlow = new ItemSprite.Glowing(0xE5D273);
+233	
+234			} else if (potionAttrib instanceof PotionOfLiquidFlame) {
+235	
+236				name = Messages.get(this, "firefruit");
+237				potionGlow = new ItemSprite.Glowing(0xFF7F00);
+238	
+239			} else if (potionAttrib instanceof PotionOfFrost) {
+240	
+241				name = Messages.get(this, "icefruit");
+242				potionGlow = new ItemSprite.Glowing(0x66B3FF);
+243	
+244			} else if (potionAttrib instanceof PotionOfMindVision) {
+245	
+246				name = Messages.get(this, "fadefruit");
+247				potionGlow = new ItemSprite.Glowing(0xB8E6CF);
+248	
+249			} else if (potionAttrib instanceof PotionOfToxicGas) {
+250	
+251				name = Messages.get(this, "sorrowfruit");
+252				potionGlow = new ItemSprite.Glowing(0xA15CE5);
+253	
+254			} else if (potionAttrib instanceof PotionOfLevitation) {
+255	
+256				name = Messages.get(this, "stormfruit");
+257				potionGlow = new ItemSprite.Glowing(0x1C3A57);
+258	
+259			} else if (potionAttrib instanceof PotionOfPurity) {
+260	
+261				name = Messages.get(this, "dreamfruit");
+262				potionGlow = new ItemSprite.Glowing(0x8E2975);
+263	
+264			} else if (potionAttrib instanceof PotionOfExperience) {
+265	
+266				name = Messages.get(this, "starfruit");
+267				potionGlow = new ItemSprite.Glowing(0xA79400);
+268	
+269			} else if (potionAttrib instanceof PotionOfOverHealing) {
+270	
+271				name = Messages.get(this, "heartfruit");
+272				potionGlow = new ItemSprite.Glowing(0xB20000);
+273	
+274			}
+275	
+276			return this;
+277		}
+278	
+279		public static final String POTIONATTRIB = "potionattrib";
+280	
+281		@Override
+282		public void cast(final Hero user, int dst) {
+283			if (potionAttrib instanceof PotionOfLiquidFlame
+284					|| potionAttrib instanceof PotionOfToxicGas
+285					|| potionAttrib instanceof PotionOfParalyticGas
+286					|| potionAttrib instanceof PotionOfFrost
+287					|| potionAttrib instanceof PotionOfLevitation
+288					|| potionAttrib instanceof PotionOfPurity) {
+289				potionAttrib.cast(user, dst);
+290				detach(user.belongings.backpack);
+291			} else {
+292				super.cast(user, dst);
+293			}
+294	
+295		}
+296	
+297		@Override
+298		public void storeInBundle(Bundle bundle) {
+299			super.storeInBundle(bundle);
+300			bundle.put(POTIONATTRIB, potionAttrib);
+301		}
+302	
+303		@Override
+304		public void restoreFromBundle(Bundle bundle) {
+305			super.restoreFromBundle(bundle);
+306			if (bundle.contains(POTIONATTRIB)) {
+307				imbuePotion((Potion) bundle.get(POTIONATTRIB));
+308	
+309	
+310			} else if (bundle.contains("name")) {
+311				name = bundle.getString("name");
+312	
+313				if (name.equals("Healthfruit"))
+314					cook(new Sungrass.Seed());
+315				else if (name.equals("Powerfruit"))
+316					cook(new Wandmaker.Rotberry.Seed());
+317				else if (name.equals("Paralyzefruit"))
+318					cook(new Earthroot.Seed());
+319				else if (name.equals("Invisifruit"))
+320					cook(new Blindweed.Seed());
+321				else if (name.equals("Flamefruit"))
+322					cook(new Firebloom.Seed());
+323				else if (name.equals("Frostfruit"))
+324					cook(new Icecap.Seed());
+325				else if (name.equals("Visionfruit"))
+326					cook(new Fadeleaf.Seed());
+327				else if (name.equals("Toxicfruit"))
+328					cook(new Sorrowmoss.Seed());
+329				else if (name.equals("Floatfruit"))
+330					cook(new Stormvine.Seed());
+331				else if (name.equals("Purefruit"))
+332					cook(new Dreamfoil.Seed());
+333				else if (name.equals("Mightyfruit"))
+334					cook(new Phaseshift.Seed());
+335				else if (name.equals("Heartfruit"))
+336					cook(new Flytrap.Seed());
+337			}
+338	
+339		}
+340	
+341		@Override
+342		public ItemSprite.Glowing glowing() {
+343			return potionGlow;
+344		}
+345	
+346	}
+347	

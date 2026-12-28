@@ -1,0 +1,44 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfIdentify.java** — 42 lines, 5 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.effects.Identification;
+5	import com.github.epd.sprout.items.Item;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.utils.GLog;
+8	import com.github.epd.sprout.windows.WndBag;
+9	
+10	public class ScrollOfIdentify extends InventoryScroll {
+11	
+12		{
+13			name = Messages.get(this, "name");
+14			inventoryTitle = Messages.get(this, "inv_title");
+15			mode = WndBag.Mode.UNIDENTIFED;
+16			consumedValue = 10;
+17			initials = 0;
+18	
+19			bones = true;
+20		}
+21	
+22		@Override
+23		protected void onItemSelected(Item item) {
+24	
+25			curUser.sprite.parent.add(new Identification(curUser.sprite.center()
+26					.offset(0, -16)));
+27	
+28			item.identify();
+29			GLog.i(Messages.get(this, "it_is", item));
+30		}
+31	
+32		@Override
+33		public String desc() {
+34			return Messages.get(this, "desc");
+35		}
+36	
+37		@Override
+38		public int price() {
+39			return isKnown() ? 30 * quantity : super.price();
+40		}
+41	}
+42	

@@ -1,0 +1,18 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndError.java** — 16 lines, 4 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, app/src/main/java/com/github/epd/sprout/windows/WndRanking.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.ui.Icons;
+6	
+7	public class WndError extends WndTitledMessage {
+8	
+9		private static final String TXT_TITLE = Messages.get(WndError.class, "title");
+10	
+11		public WndError(String message) {
+12			super(Icons.WARNING.get(), TXT_TITLE, message);
+13		}
+14	
+15	}
+16	

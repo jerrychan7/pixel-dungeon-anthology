@@ -1,0 +1,15 @@
+[!] no definition of "proc" matches file "items/armor/glyphs/" — showing all definitions instead.
+
+Callers of "proc" — 71 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.buffs::EarthImbue::proc (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java:13 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.buffs::FireImbue::proc (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items::KindOfWeapon::proc (java) — app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:95 (1):
+
+method      attackProc

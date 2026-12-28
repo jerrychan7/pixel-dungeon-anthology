@@ -1,0 +1,56 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Combo.java** — 54 lines, 9 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.BuffIndicator;
+7	import com.github.epd.sprout.utils.GLog;
+8	
+9	public class Combo extends Buff {
+10	
+11		private static String TXT_COMBO = Messages.get(Combo.class, "combo");
+12	
+13		public int count = 0;
+14	
+15		@Override
+16		public int icon() {
+17			return BuffIndicator.COMBO;
+18		}
+19	
+20		@Override
+21		public String toString() {
+22			return Messages.get(this, "name");
+23		}
+24	
+25		@Override
+26		public String desc() {
+27			return Messages.get(this, "desc");
+28		}
+29	
+30		public int hit(Char enemy, int damage) {
+31	
+32			count++;
+33	
+34			if (count >= 3) {
+35				GLog.p(TXT_COMBO, count);
+36				postpone(1.41f - count / 10f);
+37				return (int) (damage * (count - 2) / 5f);
+38	
+39			} else {
+40	
+41				postpone(1.1f);
+42				return 0;
+43	
+44			}
+45		}
+46	
+47		@Override
+48		public boolean act() {
+49			detach();
+50			return true;
+51		}
+52	
+53	}
+54	

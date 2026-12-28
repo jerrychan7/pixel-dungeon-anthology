@@ -1,0 +1,216 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java** — 214 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.Fire;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+11	import com.github.epd.sprout.actors.buffs.Paralysis;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.levels.Terrain;
+14	import com.github.epd.sprout.mechanics.Ballistica;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.scenes.GameScene;
+17	import com.github.epd.sprout.sprites.CharSprite;
+18	import com.github.epd.sprout.sprites.RedDragonSprite;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.watabou.utils.Callback;
+21	import com.watabou.utils.Random;
+22	
+23	import java.util.HashSet;
+24	
+25	public class RedDragon extends PET implements Callback {
+26	
+27		{
+28			name = Messages.get(RedDragon.class, "name");
+29			spriteClass = RedDragonSprite.class;
+30			flying = true;
+31			state = HUNTING;
+32			level = 1;
+33			type = 4;
+34			cooldown = 1000;
+35	
+36		}
+37	
+38		private static final float TIME_TO_ZAP = 1f;
+39	
+40		//Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death
+41	
+42		//flame on!
+43		//spits fire
+44		//feed meat
+45	
+46	
+47		@Override
+48		public int dr() {
+49			return level * 3;
+50		}
+51	
+52		protected int regen = 1;
+53		protected float regenChance = 0.1f;
+54	
+55	
+56		@Override
+57		public void adjustStats(int level) {
+58			this.level = level;
+59			HT = (3 + level) * 8;
+60			defenseSkill = 1 + (level * level) / 2;
+61		}
+62	
+63	
+64		@Override
+65		public int attackSkill(Char target) {
+66			return defenseSkill;
+67		}
+68	
+69		@Override
+70		public int damageRoll() {
+71			return Random.NormalIntRange(HT / 5, HT / 2);
+72		}
+73	
+74		@Override
+75		public void flee() {
+76			((RedDragonSprite) sprite).hpBar.killAndErase();
+77			super.flee();
+78		}
+79	
+80		@Override
+81		protected boolean act() {
+82	
+83			if (cooldown > 0) {
+84				cooldown = Math.max(cooldown - (level * level), 0);
+85				if (level < 50 && cooldown == 0) {
+86					GLog.p(Messages.get(RedDragon.class, "ready"));
+87				}
+88			}
+89	
+90			if (Random.Float() < regenChance && HP < HT) {
+91				HP += regen;
+92			}
+93	
+94			return super.act();
+95		}
+96	
+97	
+98		@Override
+99		protected boolean canAttack(Char enemy) {
+100			if (cooldown > 0) {
+101				return Dungeon.level.adjacent(pos, enemy.pos);
+102			} else {
+103				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+104			}
+105		}
+106	
+107		@Override
+108		protected boolean doAttack(Char enemy) {
+109	
+110			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+111	
+112				return super.doAttack(enemy);
+113	
+114			} else {
+115	
+116				boolean visible = Level.fieldOfView[pos]
+117						|| Level.fieldOfView[enemy.pos];
+118				if (visible) {
+119					sprite.zap(enemy.pos);
+120				} else {
+121					zap();
+122				}
+123	
+124				return !visible;
+125			}
+126		}
+127	
+128	
+129		private void zap() {
+130			spend(TIME_TO_ZAP);
+131	
+132			cooldown = 1000;
+133			if (level < 50)
+134				yell(Messages.get(GreenDragon.class, "atk"));
+135	
+136			if (hit(this, enemy, true)) {
+137	
+138				int dmg = damageRoll() * 2;
+139				enemy.damage(dmg, this);
+140	
+141				if (enemy.isAlive()) {
+142					if (Random.Int(dmg) < level) {
+143						GameScene.add(Blob.seed(enemy.pos, 1, Fire.class));
+144					}
+145				}
+146	
+147			} else {
+148				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+149			}
+150	
+151		}
+152	
+153		public void onZapComplete() {
+154			zap();
+155			next();
+156		}
+157	
+158		@Override
+159		public void call() {
+160			next();
+161		}
+162	
+163	
+164		@Override
+165		public boolean interact() {
+166	
+167			if (this.buff(MagicalSleep.class) != null) {
+168				Buff.detach(this, MagicalSleep.class);
+169			}
+170	
+171			if (state == SLEEPING) {
+172				state = HUNTING;
+173			}
+174			if (buff(Paralysis.class) != null) {
+175				Buff.detach(this, Paralysis.class);
+176				GLog.i(Messages.get(bee.class, "shake"), name);
+177			}
+178	
+179			int curPos = pos;
+180	
+181			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+182	
+183				moveSprite(pos, Dungeon.hero.pos);
+184				move(Dungeon.hero.pos);
+185	
+186				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+187				Dungeon.hero.move(curPos);
+188	
+189				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+190				Dungeon.hero.busy();
+191	
+192			}
+193	
+194			return true;
+195		}
+196	
+197	
+198		@Override
+199		public String description() {
+200			return Messages.get(RedDragon.class, "desc");
+201		}
+202	
+203		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+204	
+205		static {
+206			RESISTANCES.add(Burning.class);
+207		}
+208	
+209		@Override
+210		public HashSet<Class<?>> resistances() {
+211			return RESISTANCES;
+212		}
+213	
+214	}

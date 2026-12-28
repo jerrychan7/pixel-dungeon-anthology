@@ -1,0 +1,114 @@
+**app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java** — 112 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Bones;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.mobs.Bestiary;
+8	import com.github.epd.sprout.actors.mobs.Mob;
+9	import com.github.epd.sprout.items.Generator;
+10	import com.github.epd.sprout.items.Heap;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+13	import com.github.epd.sprout.levels.builders.Builder;
+14	import com.github.epd.sprout.levels.builders.LoopBuilder;
+15	import com.github.epd.sprout.levels.rooms.Room;
+16	import com.github.epd.sprout.levels.rooms.standard.EmptyRoom;
+17	import com.github.epd.sprout.levels.rooms.standard.SewerBossEntranceRoom;
+18	import com.github.epd.sprout.levels.rooms.standard.StandardRoom;
+19	import com.watabou.utils.Random;
+20	
+21	import java.util.ArrayList;
+22	
+23	public class ThiefCatchLevel extends CavesLevel {
+24	
+25		{
+26			color1 = 0x48763c;
+27			color2 = 0x59994a;
+28		}
+29	
+30		@Override
+31		protected ArrayList<Room> initRooms() {
+32			ArrayList<Room> initRooms = new ArrayList<>();
+33			initRooms.add ( roomEntrance = roomExit = new SewerBossEntranceRoom());
+34	
+35			int standards = standardRooms();
+36			for (int i = 0; i < standards; i++) {
+37				initRooms.add(new EmptyRoom());
+38			}
+39			return initRooms;
+40		}
+41	
+42		@Override
+43		protected int standardRooms() {
+44			//2 to 4, average 3
+45			return 4+Random.chances(new float[]{1, 1, 1});
+46		}
+47	
+48		protected Builder builder(){
+49			return new LoopBuilder()
+50					.setPathLength(1f, new float[]{1})
+51					.setTunnelLength(new float[]{1}, new float[]{1});
+52		}
+53	
+54		protected int nTraps() {
+55			return 0;
+56		}
+57	
+58		@Override
+59		protected void createMobs() {
+60			Mob mob = Bestiary.mob( Dungeon.depth );
+61			Room room;
+62			do {
+63				room = randomRoom(StandardRoom.class);
+64			} while (room == roomEntrance);
+65			mob.pos = pointToCell(room.random());
+66			mobs.add( mob );
+67		}
+68	
+69		@Override
+70		public Actor respawner() {
+71			return null;
+72		}
+73	
+74		@Override
+75		protected void createItems() {
+76			addItemToSpawn(Generator.random(Generator.Category.ARTIFACT));
+77			addItemToSpawn(Generator.random(Generator.Category.WAND));
+78			addItemToSpawn(Generator.random(Generator.Category.RING));
+79			addItemToSpawn(Generator.random(Generator.Category.SEEDRICH));
+80			if (Random.Int(10) == 0 && !Dungeon.limitedDrops.armband.dropped()){
+81				addItemToSpawn(new MasterThievesArmband());
+82				Dungeon.limitedDrops.armband.drop();
+83			}
+84			for (int i = 0; i < 10; i++) {
+85				if (Random.Int(5) == 0) {
+86					switch (Random.Int(3)) {
+87						case 0:
+88							addItemToSpawn(Generator.random(Generator.Category.ARTIFACT));
+89						case 1:
+90							addItemToSpawn(Generator.random(Generator.Category.WAND));
+91						case 2:
+92							addItemToSpawn(Generator.random(Generator.Category.RING));
+93						case 3:
+94							addItemToSpawn(Generator.random(Generator.Category.SEEDRICH));
+95					}
+96				}
+97			}
+98			super.createItems();
+99	
+100			map[exit] = Terrain.WALL;
+101		}
+102	
+103		@Override
+104		public int randomRespawnCell() {
+105			int pos;
+106			do {
+107				pos = pointToCell(roomEntrance.random());
+108			} while (pos == entrance || solid[pos]);
+109			return pos;
+110		}
+111	}
+112	

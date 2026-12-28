@@ -1,0 +1,6 @@
+[!] no definition of "removeSeekingBomb" matches file "items/Item.java" — showing all definitions instead.
+
+Callers of "removeSeekingBomb" (0):
+
+method com.github.epd.sprout.items::Heap::removeSeekingBomb (java) — app/src/main/java/com/github/epd/sprout/items/Heap.java:307
+[i] No callers found for "removeSeekingBomb"

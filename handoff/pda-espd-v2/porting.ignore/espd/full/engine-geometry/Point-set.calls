@@ -1,0 +1,141 @@
+{
+  "symbol": "set",
+  "targets": [
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 22,
+      "id": "method:31cc7b0caf66944b611308414af4fb45",
+      "qualifiedName": "com.watabou.utils::Point::set",
+      "language": "java"
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 28,
+      "id": "method:25e4325e9135e4d9181b1b0f8184ccfb",
+      "qualifiedName": "com.watabou.utils::Point::set",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Point.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "set",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+        "startLine": 22,
+        "id": "method:31cc7b0caf66944b611308414af4fb45",
+        "qualifiedName": "com.watabou.utils::Point::set",
+        "language": "java"
+      },
+      "roots": [
+        "method:31cc7b0caf66944b611308414af4fb45",
+        "method:25e4325e9135e4d9181b1b0f8184ccfb"
+      ],
+      "callers": [
+        {
+          "id": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "name": "drawInside",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 81,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            86,
+            88,
+            90,
+            92
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "method:31cc7b0caf66944b611308414af4fb45",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "step.set"
+          },
+          "line": 86,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "method:31cc7b0caf66944b611308414af4fb45",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "step.set"
+          },
+          "line": 88,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "method:31cc7b0caf66944b611308414af4fb45",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "step.set"
+          },
+          "line": 90,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "method:31cc7b0caf66944b611308414af4fb45",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "step.set"
+          },
+          "line": 92,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "drawInside",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 81,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        86,
+        88,
+        90,
+        92
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

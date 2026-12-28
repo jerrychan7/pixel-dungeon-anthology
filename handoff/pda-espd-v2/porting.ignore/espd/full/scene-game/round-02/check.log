@@ -1,0 +1,8 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/scene-game/round-02/scene-game.md sha256=4a6eae6223606852f1e86f8b439bd19ef92bf0f970f2541da64c5a5ed1d639b9
+porting.ignore/espd/full/scene-game/targets.txt sha256=9a183182c065e51b66c2d7e869d3180bf06ca001778c9b284e4e200477621e72
+
+检查了 1 份文档、0 份源码，共 240 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/GameScene.java show=84 coverage=84 一致=true 已指到=84 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=2

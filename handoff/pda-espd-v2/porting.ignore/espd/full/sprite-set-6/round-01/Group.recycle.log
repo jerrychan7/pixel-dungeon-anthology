@@ -1,0 +1,32 @@
+**recycle** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Group.java:121
+**Signature:** `Gizmo (Class<? extends Gizmo> c)`
+
+```java
+121		public synchronized Gizmo recycle(Class<? extends Gizmo> c) {
+122	
+123			Gizmo g = getFirstAvailable(c);
+124			if (g != null) {
+125	
+126				return g;
+127	
+128			} else if (c == null) {
+129	
+130				return null;
+131	
+132			} else {
+133	
+134				try {
+135					return add(c.newInstance());
+136				} catch (Exception e) {
+137					e.printStackTrace();
+138				}
+139			}
+140	
+141			return null;
+142		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** getFirstAvailable (app/src/main/java/com/watabou/noosa/Group.java:179), add (app/src/main/java/com/watabou/noosa/Group.java:73), Gizmo (app/src/main/java/com/watabou/noosa/Gizmo.java:4)
+**Called by ←** emit (app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java:13), shadow (app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:163), emit (app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:189), update (app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:169), emit (app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:15), emit (app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:16), emit (app/src/main/java/com/github/epd/sprout/effects/particles/SnowParticle.java:14), emit (app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java:15), emit (app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:390), emit (app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:22), update (app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:89), emit (app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java:19), +62 more

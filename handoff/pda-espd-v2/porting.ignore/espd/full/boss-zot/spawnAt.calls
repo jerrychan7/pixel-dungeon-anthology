@@ -1,0 +1,177 @@
+
+Callers of "spawnAt" — 26 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::Assassin::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:60 (1):
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:127
+
+
+method com.github.epd.sprout.actors.mobs::BlueWraith::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:74 (1):
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:154
+
+
+method com.github.epd.sprout.actors.mobs::BrokenRobot::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:172 (1):
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:167
+
+
+method com.github.epd.sprout.actors.mobs::DwarfLich::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:83 (1):
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:78
+
+
+method com.github.epd.sprout.actors.mobs::Eye::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:144 (1):
+
+method      spawnAroundChance
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:139
+
+
+method com.github.epd.sprout.actors.mobs::FlyingProtector::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:111 (1):
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:84
+
+
+method com.github.epd.sprout.actors.mobs::GreyRat::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:86 (1):
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:81
+
+
+method com.github.epd.sprout.actors.mobs::Lichen::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:85 (1):
+
+method      spawnAroundChance
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:79
+
+
+method com.github.epd.sprout.actors.mobs::MagicEye::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:143 (1):
+
+method      spawnAroundChance
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:138
+
+
+method com.github.epd.sprout.actors.mobs::Mimic::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:109 (4):
+
+method      open
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:149
+
+method      freeze
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:529
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:38
+
+method      burn
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:242
+
+
+method com.github.epd.sprout.actors.mobs::MonsterBox::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:113 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:78 (1):
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:63, 69
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:78 (1):
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:63, 69
+
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:79 (1):
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:75, 81
+
+
+method com.github.epd.sprout.actors.mobs::PoisonGoo::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:273 (1):
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:267
+
+
+method com.github.epd.sprout.actors.mobs::Rat::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:72 (1):
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:67
+
+
+method com.github.epd.sprout.actors.mobs::RedWraith::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:136 (5):
+
+method      open
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:164
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:224
+
+method      boneExplode
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:64
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:122
+
+method      spawnAround2x
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:131
+
+
+method com.github.epd.sprout.actors.mobs::SeekingBomb::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:92 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SeekingClusterBomb::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:100 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SpectralRat::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:144 (2):
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:130
+
+method      spawnAroundChance
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:139
+
+
+method com.github.epd.sprout.actors.mobs::TenguDen::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:133 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::TenguEscape::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:147 (1):
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:112
+
+
+method com.github.epd.sprout.actors.mobs::Wraith::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:154 (2):
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:140
+
+method      spawnAround2x
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:149
+
+
+method com.github.epd.sprout.actors.mobs.npcs::OtilukeNPC::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:84 (1):
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:139
+
+
+method com.github.epd.sprout.actors.mobs.npcs::SeekingBombNPC::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:89 (1):
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:64, 70
+
+
+method com.github.epd.sprout.actors.mobs.npcs::SeekingClusterBombNPC::spawnAt (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:97 (1):
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:61, 67
+

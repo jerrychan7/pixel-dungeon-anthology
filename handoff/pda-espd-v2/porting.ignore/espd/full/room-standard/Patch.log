@@ -1,0 +1,94 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java** — 92 lines, 6 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Patch;
+5	import com.github.epd.sprout.utils.BArray;
+6	import com.watabou.utils.PathFinder;
+7	
+8	//This room type uses the patch system to fill itself in in some manner
+9	//it's still up to the specific room to implement paint, but utility methods are provided
+10	public abstract class PatchRoom extends StandardRoom {
+11	
+12		protected boolean[] patch;
+13	
+14		protected void setupPatch(Level level, float fill, int clustering, boolean ensurePath){
+15	
+16			if (ensurePath){
+17				PathFinder.setMapSize(width()-2, height()-2);
+18				boolean valid;
+19				do {
+20					patch = Patch.generate(width()-2, height()-2, fill, clustering, true);
+21					int startPoint = 0;
+22					for (Door door : connected.values()) {
+23						if (door.x == left) {
+24							startPoint = xyToPatchCoords(door.x + 1, door.y);
+25							patch[xyToPatchCoords(door.x + 1, door.y)] = false;
+26							patch[xyToPatchCoords(door.x + 2, door.y)] = false;
+27						} else if (door.x == right) {
+28							startPoint = xyToPatchCoords(door.x - 1, door.y);
+29							patch[xyToPatchCoords(door.x - 1, door.y)] = false;
+30							patch[xyToPatchCoords(door.x - 2, door.y)] = false;
+31						} else if (door.y == top) {
+32							startPoint = xyToPatchCoords(door.x, door.y + 1);
+33							patch[xyToPatchCoords(door.x, door.y + 1)] = false;
+34							patch[xyToPatchCoords(door.x, door.y + 2)] = false;
+35						} else if (door.y == bottom) {
+36							startPoint = xyToPatchCoords(door.x, door.y - 1);
+37							patch[xyToPatchCoords(door.x, door.y - 1)] = false;
+38							patch[xyToPatchCoords(door.x, door.y - 2)] = false;
+39						}
+40					}
+41	
+42					PathFinder.buildDistanceMap(startPoint, BArray.not(patch, null));
+43	
+44					valid = true;
+45					for (int i = 0; i < patch.length; i++){
+46						if (!patch[i] && PathFinder.distance[i] == Integer.MAX_VALUE){
+47							valid = false;
+48							break;
+49						}
+50					}
+51				} while (!valid);
+52				PathFinder.setMapSize(level.getWidth(), level.getHeight());
+53			} else {
+54				patch = Patch.generate(width()-2, height()-2, fill, clustering, true);
+55			}
+56		}
+57	
+58		//removes all diagonal-only adjacent filled patch areas, handy for making things look cleaner
+59		//note that this will reduce the fill rate very slightly
+60		protected void cleanDiagonalEdges(){
+61			if (patch == null) return;
+62	
+63			int pWidth = width()-2;
+64	
+65			for (int i = 0; i < patch.length - pWidth; i++){
+66				if (!patch[i]) continue;
+67	
+68				//we don't need to check above because we are either at the top
+69				// or have already dealt with those tiles
+70	
+71				//down-left
+72				if (i % pWidth != 0){
+73					if (patch[i - 1 + pWidth] && !(patch[i - 1] || patch[i + pWidth])){
+74						patch[i - 1 + pWidth] = false;
+75					}
+76				}
+77	
+78				//down-right
+79				if ((i + 1) % pWidth != 0){
+80					if (patch[i + 1 + pWidth] && !(patch[i + 1] || patch[i + pWidth])){
+81						patch[i + 1 + pWidth] = false;
+82					}
+83				}
+84	
+85			}
+86		}
+87	
+88		protected int xyToPatchCoords(int x, int y){
+89			return (x-left-1) + ((y-top-1) * (width()-2));
+90		}
+91	}
+92	

@@ -1,0 +1,17 @@
+**poison** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:122
+**Signature:** `void (Group group, int from, int to, Callback callback)`
+
+```java
+122		public static void poison(Group group, int from, int to, Callback callback) {
+123			MagicMissile missile = ((MagicMissile) group
+124					.recycle(MagicMissile.class));
+125			missile.reset(from, to, callback);
+126			missile.size(3);
+127			missile.pour(PoisonParticle.MISSILE, 0.01f);
+128		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** reset (app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:30), pour (app/src/main/java/com/watabou/noosa/particles/Emitter.java:62), recycle (app/src/main/java/com/watabou/noosa/Group.java:121), size (app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:50), PoisonParticle (app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java:10), Group (app/src/main/java/com/watabou/noosa/Group.java:6), Callback (app/src/main/java/com/watabou/utils/Callback.java:4)
+**Called by ←** fx (app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:53), zap (app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:51), zap (app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java:47), fx (app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:31)

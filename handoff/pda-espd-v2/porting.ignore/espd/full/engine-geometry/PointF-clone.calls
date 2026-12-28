@@ -1,0 +1,43 @@
+{
+  "symbol": "clone",
+  "targets": [
+    {
+      "name": "clone",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 34,
+      "id": "method:43007b300977aa5ab74673ef27767133",
+      "qualifiedName": "com.watabou.utils::PointF::clone",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "clone",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 34,
+        "id": "method:43007b300977aa5ab74673ef27767133",
+        "qualifiedName": "com.watabou.utils::PointF::clone",
+        "language": "java"
+      },
+      "roots": [
+        "method:43007b300977aa5ab74673ef27767133"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

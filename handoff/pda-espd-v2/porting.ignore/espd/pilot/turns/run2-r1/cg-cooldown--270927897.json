@@ -1,0 +1,326 @@
+{
+  "symbol": "cooldown",
+  "targets": [
+    {
+      "name": "cooldown",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 40,
+      "id": "method:12506d810a1668042a54b08d97869f74",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::cooldown",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "cooldown",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 40,
+        "id": "method:12506d810a1668042a54b08d97869f74",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::cooldown",
+        "language": "java"
+      },
+      "roots": [
+        "method:12506d810a1668042a54b08d97869f74"
+      ],
+      "callers": [
+        {
+          "id": "method:0b57fd2748a90b4bb3220ee523bc59b2",
+          "name": "dispTurns",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java",
+          "startLine": 16,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:56d0519769e941c89c85005546dc805e",
+          "name": "dispTurnsInt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7075a08ac12489ca7f59389a7f49e6a6",
+          "name": "die",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1658,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1679
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:799b0dd439d25258c6f8a4d92bef39c6",
+          "name": "speedFactor",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java",
+          "startLine": 62,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            63
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:80ed6c372764930aee2dd068ba6b88d9",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java",
+          "startLine": 40,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c3ae553f9ecc69946a64cd3f47fac3fd",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java",
+          "startLine": 16,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e35dbcc61bee545b4d689a54dbc805d6",
+          "name": "recover",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java",
+          "startLine": 44,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0b57fd2748a90b4bb3220ee523bc59b2",
+          "target": "method:12506d810a1668042a54b08d97869f74",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "cooldown"
+          },
+          "line": 18,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:56d0519769e941c89c85005546dc805e",
+          "target": "method:12506d810a1668042a54b08d97869f74",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "cooldown"
+          },
+          "line": 24,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:7075a08ac12489ca7f59389a7f49e6a6",
+          "target": "method:12506d810a1668042a54b08d97869f74",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "cooldown"
+          },
+          "line": 1679,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:799b0dd439d25258c6f8a4d92bef39c6",
+          "target": "method:12506d810a1668042a54b08d97869f74",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "cooldown"
+          },
+          "line": 63,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:80ed6c372764930aee2dd068ba6b88d9",
+          "target": "method:12506d810a1668042a54b08d97869f74",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "cooldown"
+          },
+          "line": 42,
+          "column": 46,
+          "provenance": null
+        },
+        {
+          "source": "method:c3ae553f9ecc69946a64cd3f47fac3fd",
+          "target": "method:12506d810a1668042a54b08d97869f74",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "cooldown"
+          },
+          "line": 20,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:e35dbcc61bee545b4d689a54dbc805d6",
+          "target": "method:12506d810a1668042a54b08d97869f74",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "terror.cooldown"
+          },
+          "line": 46,
+          "column": 24,
+          "provenance": null
+        }
+      ],
+      "total": 7,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "dispTurns",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java",
+      "startLine": 16,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "dispTurnsInt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "die",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1658,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1679
+      ],
+      "recursive": false
+    },
+    {
+      "name": "speedFactor",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java",
+      "startLine": 62,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        63
+      ],
+      "recursive": false
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java",
+      "startLine": 40,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java",
+      "startLine": 16,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "recover",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java",
+      "startLine": 44,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 7,
+  "limit": 100000,
+  "truncated": false
+}

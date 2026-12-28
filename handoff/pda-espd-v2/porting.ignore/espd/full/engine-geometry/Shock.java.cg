@@ -1,0 +1,116 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java** — 114 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.effects.Lightning;
+7	import com.github.epd.sprout.effects.particles.SparkParticle;
+8	import com.github.epd.sprout.items.wands.Wand;
+9	import com.github.epd.sprout.items.weapon.Weapon;
+10	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.levels.traps.LightningTrap;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.watabou.utils.PathFinder;
+15	import com.watabou.utils.Random;
+16	
+17	import java.util.ArrayList;
+18	import java.util.HashSet;
+19	
+20	public class Shock extends Weapon.Enchantment {
+21	
+22		private static final String TXT_SHOCKING = Messages.get(Shock.class, "name");
+23	
+24		@Override
+25		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+26			return false;
+27		}
+28	
+29		@Override
+30		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+31			// lvl 0 - 25%
+32			// lvl 1 - 40%
+33			// lvl 2 - 50%
+34			int level = Math.max(0, weapon.level);
+35	
+36			if (Random.Int(level + 4) >= 3) {
+37	
+38				affected.clear();
+39				affected.add(attacker);
+40	
+41				arcs.clear();
+42				arcs.add(new Lightning.Arc(attacker.pos, defender.pos));
+43				hit(defender, Random.Int(1, damage / 2));
+44	
+45				attacker.sprite.parent.add(new Lightning(arcs, null));
+46	
+47				return true;
+48	
+49			} else {
+50	
+51				return false;
+52	
+53			}
+54		}
+55	
+56		@Override
+57		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+58			// lvl 0 - 25%
+59			// lvl 1 - 40%
+60			// lvl 2 - 50%
+61			int level = Math.max(0, weapon.level);
+62	
+63			if (Random.Int(level + 4) >= 3) {
+64	
+65				affected.clear();
+66				affected.add(attacker);
+67	
+68				arcs.clear();
+69				arcs.add(new Lightning.Arc(attacker.pos, defender.pos));
+70				hit(defender, Random.Int(1, damage / 2));
+71	
+72				attacker.sprite.parent.add(new Lightning(arcs, null));
+73	
+74				return true;
+75	
+76			} else {
+77	
+78				return false;
+79	
+80			}
+81		}
+82	
+83		@Override
+84		public String name(String weaponName) {
+85			return String.format(TXT_SHOCKING, weaponName);
+86		}
+87	
+88		private ArrayList<Char> affected = new ArrayList<Char>();
+89	
+90		private ArrayList<Lightning.Arc> arcs = new ArrayList<>();
+91	
+92		private void hit(Char ch, int damage) {
+93	
+94			if (damage < 1) {
+95				return;
+96			}
+97	
+98			affected.add(ch);
+99			ch.damage(Level.water[ch.pos] && !ch.flying ? (int) (damage * 2) : damage, LightningTrap.LIGHTNING);
+100	
+101			ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+102			ch.sprite.flash();
+103	
+104			HashSet<Char> ns = new HashSet<Char>();
+105			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+106				Char n = Actor.findChar(ch.pos + PathFinder.NEIGHBOURS8[i]);
+107				if (n != null && !affected.contains(n)) {
+108					arcs.add(new Lightning.Arc(ch.pos, n.pos));
+109					hit(n, Random.Int(damage / 2, damage));
+110				}
+111			}
+112		}
+113	}
+114	

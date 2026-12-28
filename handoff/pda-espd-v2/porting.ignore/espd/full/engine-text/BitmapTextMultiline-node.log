@@ -1,0 +1,58 @@
+**3 definitions named "BitmapTextMultiline"**
+Returning 3 in full — pick the one you need (no Read required).
+
+**BitmapTextMultiline** (class)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:12
+
+**Members (14):**
+
+- maxWidth (field):14 — `int maxWidth`
+- PARAGRAPH (constant):16 — `Pattern PARAGRAPH`
+- WORD (constant):17 — `Pattern WORD`
+- spaceSize (field):19 — `float spaceSize`
+- nLines (field):21 — `int nLines`
+- mask (field):23 — `boolean[] mask`
+- BitmapTextMultiline (method):25 — `(Font font)`
+- BitmapTextMultiline (method):29 — `(String text, Font font)`
+- updateVertices (method):34 — `void ()`
+- getWordMetrics (method):126 — `void (String word, PointF metrics)`
+- measure (method):142 — `void ()`
+- baseLine (method):178 — `float ()`
+- SymbolWriter (class):183
+- LineSplitter (class):241
+
+> Structural outline only. Read `app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:12), com.github.epd.sprout.windows (app/src/main/java/com/github/epd/sprout/windows/WndList.java:7), createMultiline (app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:218, 222), createMultiline (app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:214)
+
+---
+
+**BitmapTextMultiline** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:25
+**Signature:** `(Font font)`
+
+```java
+25		public BitmapTextMultiline(Font font) {
+26			this("", font);
+27		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Font (app/src/main/java/com/watabou/noosa/BitmapText.java:198)
+
+---
+
+**BitmapTextMultiline** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:29
+**Signature:** `(String text, Font font)`
+
+```java
+29		public BitmapTextMultiline(String text, Font font) {
+30			super(text, font);
+31			spaceSize = font.width(font.get(' '));
+32		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** width (app/src/main/java/com/watabou/noosa/TextureFilm.java:83), get (app/src/main/java/com/watabou/noosa/BitmapText.java:317), Font (app/src/main/java/com/watabou/noosa/BitmapText.java:198)

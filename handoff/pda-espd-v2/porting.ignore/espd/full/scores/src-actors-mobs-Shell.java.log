@@ -1,0 +1,322 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java** — 320 lines, 22 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/sprites/ShellSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Terror;
+11	import com.github.epd.sprout.effects.particles.SparkParticle;
+12	import com.github.epd.sprout.items.keys.GoldenSkeletonKey;
+13	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+14	import com.github.epd.sprout.items.weapon.enchantments.Death;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.levels.traps.LightningTrap;
+17	import com.github.epd.sprout.mechanics.Ballistica;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.sprites.CharSprite;
+20	import com.github.epd.sprout.sprites.ShellSprite;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.github.epd.sprout.utils.Utils;
+23	import com.watabou.noosa.Camera;
+24	import com.watabou.utils.Callback;
+25	import com.watabou.utils.PathFinder;
+26	import com.watabou.utils.Random;
+27	
+28	import java.util.HashSet;
+29	
+30	public class Shell extends Mob implements Callback {
+31	
+32		private static final float TIME_TO_ZAP = 2f;
+33	
+34		private static final String TXT_LIGHTNING_KILLED = Messages.get(Shell.class, "kill");
+35	
+36		{
+37			name = Messages.get(this, "name");
+38			spriteClass = ShellSprite.class;
+39	
+40			HP = HT = 600;
+41			defenseSkill = 0;
+42	
+43			EXP = 25;
+44	
+45			hostile = false;
+46			state = PASSIVE;
+47	
+48			loot = new GoldenSkeletonKey(0).quantity(Random.IntRange(2, 4));
+49			lootChance = 1f;
+50	
+51			properties.add(Property.IMMOVABLE);
+52		}
+53	
+54		@Override
+55		public void beckon(int cell) {
+56			// Do nothing
+57		}
+58	
+59		@Override
+60		public int damageRoll() {
+61			return 0;
+62		}
+63	
+64		@Override
+65		public void damage(int dmg, Object src) {
+66			if (Dungeon.shellCharge > 0) {
+67				zapAround(1);
+68			}
+69			super.damage(dmg, src);
+70		}
+71	
+72		@Override
+73		public int attackSkill(Char target) {
+74			return 100;
+75		}
+76	
+77		@Override
+78		public int dr() {
+79			return 10;
+80		}
+81	
+82		@Override
+83		protected boolean act() {
+84			if (Random.Int(Dungeon.shellCharge) > 20 && Dungeon.hero.isAlive()) {
+85				zapAll(1);
+86			}
+87			return super.act();
+88		}
+89	
+90		@Override
+91		public void call() {
+92			next();
+93		}
+94	
+95	
+96		@Override
+97		protected boolean canAttack(Char enemy) {
+98			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+99		}
+100	
+101		@Override
+102		protected boolean doAttack(Char enemy) {
+103	
+104			if (Dungeon.level.distance(pos, enemy.pos) <= 1) {
+105	
+106				return super.doAttack(enemy);
+107	
+108			} else {
+109	
+110				boolean visible = Level.fieldOfView[pos]
+111						|| Level.fieldOfView[enemy.pos];
+112				if (visible) {
+113					sprite.zap(enemy.pos);
+114				}
+115				zapAll(10);
+116				spend(TIME_TO_ZAP);
+117	
+118				if (hit(this, enemy, true)) {
+119					int dmg = Random.Int(Math.round(Dungeon.shellCharge / 4), Math.round(Dungeon.shellCharge / 2));
+120					Dungeon.shellCharge -= dmg;
+121	
+122					if (Level.water[enemy.pos] && !enemy.flying) {
+123						dmg *= 1.5f;
+124					}
+125					enemy.damage(dmg, LightningTrap.LIGHTNING);
+126	
+127					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+128					enemy.sprite.flash();
+129	
+130					if (enemy == Dungeon.hero) {
+131	
+132						Camera.main.shake(2, 0.3f);
+133	
+134						if (!enemy.isAlive()) {
+135							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+136									Utils.indefinite(name)));
+137							GLog.n(TXT_LIGHTNING_KILLED, name);
+138						}
+139					}
+140				} else {
+141					enemy.sprite
+142							.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+143				}
+144	
+145				return !visible;
+146			}
+147		}
+148	
+149		@SuppressWarnings("unchecked")
+150		public void zapAll(int dmg) {
+151	
+152			yell(Messages.get(this, "zap"));
+153	
+154			int heroDmg = 0;
+155			int mobDmg = Random.Int(1, 2 + Math.round(dmg / 4));
+156	
+157			for (Mob mob : (Iterable<Mob>) Dungeon.level.mobs.clone()) {
+158	
+159				if (Dungeon.level.distance(pos, mob.pos) > 1 && mob.isAlive()) {
+160					boolean visible = Level.fieldOfView[pos]
+161							|| Level.fieldOfView[mob.pos];
+162	
+163	
+164					if (visible) {
+165						sprite.zap(mob.pos);
+166					}
+167	
+168					if (Level.water[mob.pos] && !mob.flying) {
+169						mobDmg *= 1.5f;
+170					}
+171					mob.damage(mobDmg, LightningTrap.LIGHTNING);
+172	
+173					mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+174					mob.sprite.flash();
+175	
+176					Camera.main.shake(2, 0.3f);
+177				}
+178			}
+179	
+180	
+181			if (Dungeon.hero.isAlive()) {
+182	
+183				Char hero = Dungeon.hero;
+184	
+185				if (Dungeon.level.distance(pos, hero.pos) > 1) {
+186	
+187					boolean visibleHero = Level.fieldOfView[pos]
+188							|| Level.fieldOfView[hero.pos];
+189					if (visibleHero) {
+190						sprite.zap(hero.pos);
+191					}
+192	
+193					heroDmg = Random.Int(Math.round(Dungeon.shellCharge / 4), Math.round(Dungeon.shellCharge / 2));
+194					Dungeon.shellCharge -= heroDmg;
+195	
+196					if (Level.water[hero.pos] && !hero.flying) {
+197						heroDmg *= 1.5f;
+198					}
+199	
+200					hero.damage(heroDmg, LightningTrap.LIGHTNING);
+201	
+202					hero.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+203					hero.sprite.flash();
+204	
+205					Camera.main.shake(2, 0.3f);
+206				}
+207			}
+208	
+209	
+210		}
+211	
+212		public void zapAround(int dmg) {
+213	
+214			yell(Messages.get(this, "zap"));
+215	
+216			int heroDmg = 0;
+217			int mobDmg = Random.Int(1, 2 + Math.round(dmg / 4));
+218	
+219			for (int n : PathFinder.NEIGHBOURS8) {
+220				int c = pos + n;
+221	
+222				Char ch = Actor.findChar(c);
+223				if (ch != null && ch != Dungeon.hero && ch.isAlive()) {
+224	
+225					boolean visible = Level.fieldOfView[pos]
+226							|| Level.fieldOfView[ch.pos];
+227	
+228					if (visible) {
+229						sprite.zap(ch.pos);
+230					}
+231	
+232					if (Level.water[ch.pos] && !ch.flying) {
+233						mobDmg *= 1.5f;
+234					}
+235					ch.damage(mobDmg, LightningTrap.LIGHTNING);
+236	
+237					ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+238					ch.sprite.flash();
+239	
+240					Camera.main.shake(2, 0.3f);
+241	
+242				} else if (ch != null && ch == Dungeon.hero && ch.isAlive()) {
+243	
+244					heroDmg = Random.Int(Dungeon.shellCharge, Dungeon.shellCharge * 2);
+245	
+246					if (dmg < Dungeon.shellCharge) {
+247						Dungeon.shellCharge -= dmg;
+248					} else {
+249						Dungeon.shellCharge = 0;
+250					}
+251	
+252	
+253					boolean visible = Level.fieldOfView[pos]
+254							|| Level.fieldOfView[ch.pos];
+255	
+256					if (visible) {
+257						sprite.zap(ch.pos);
+258					}
+259	
+260					if (Level.water[ch.pos] && !ch.flying) {
+261						heroDmg *= 1.5f;
+262					}
+263	
+264					ch.damage(heroDmg, LightningTrap.LIGHTNING);
+265	
+266					ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+267					ch.sprite.flash();
+268	
+269					Camera.main.shake(2, 0.3f);
+270				}
+271	
+272			}
+273	
+274		}
+275	
+276	
+277		@Override
+278		public String description() {
+279			return Messages.get(this, "desc");
+280		}
+281	
+282		@Override
+283		public void add(Buff buff) {
+284		}
+285	
+286		@Override
+287		public void die(Object cause) {
+288			Dungeon.shellCharge = 0;
+289			super.die(cause);
+290	
+291		}
+292	
+293		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+294	
+295		static {
+296			RESISTANCES.add(Death.class);
+297			RESISTANCES.add(ScrollOfPsionicBlast.class);
+298			RESISTANCES.add(LightningTrap.Electricity.class);
+299		}
+300	
+301		@Override
+302		public HashSet<Class<?>> resistances() {
+303			return RESISTANCES;
+304		}
+305	
+306		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+307	
+308		static {
+309			IMMUNITIES.add(ToxicGas.class);
+310			IMMUNITIES.add(Terror.class);
+311		}
+312	
+313		@Override
+314		public HashSet<Class<?>> immunities() {
+315			return IMMUNITIES;
+316		}
+317	
+318	
+319	}
+320	

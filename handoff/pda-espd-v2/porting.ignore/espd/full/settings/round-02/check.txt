@@ -1,0 +1,8 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/settings/round-02/settings.md sha256=5a92783f0b7f624060720d25698cc066350a3753b8165b6d848f02042ecaba48
+porting.ignore/espd/full/settings/targets.txt sha256=3b403acfb853070716be5566de234d3bf4b8c013b9a0c35f72cfa02f22fb71f6
+
+检查了 1 份文档、0 份源码，共 214 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/Preferences.java show=43 coverage=43 一致=true 已指到=43 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java show=71 coverage=71 一致=true 已指到=71 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=2

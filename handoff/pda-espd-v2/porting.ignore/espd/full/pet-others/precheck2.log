@@ -1,0 +1,14 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/pet-others/work.md sha256=c1f54959a3a34c20bb5d4d6b05f55cc38d8434b0f4c265920a6ca66107f1c06f
+porting.ignore/espd/full/pet-others/targets.txt sha256=d13b45c64ddd2a3a819e9a3a810ed969817ef47817fac09ec169f8bb65898d68
+docs/research/espd/work.md:37:270  行段不在符号 act 内部：act:914-941  ← 已有活目标时继续用它，否则在视野内找最近的非被动敌对怪，同距保留集合遍历先遇到的。追猎只有在目标存活、可见、没隐身、自己没被对方魅惑且能攻击时才调用 `doAttack`；默认只打相邻格。否则尝试接近，成功花速度倒数的时间并移动精灵，失败花一拍转游荡、另取目的地。宠物停留会让接近失败，召回可改为走向英雄。[PET.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#chooseEnemy,getCloser) [Mob.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#act:183-185,canAttack,act:914-941) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#adjacent)
+
+检查了 1 份文档、0 份源码，共 169 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=7

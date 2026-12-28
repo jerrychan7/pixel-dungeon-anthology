@@ -1,0 +1,27 @@
+
+Callers of "FullMoonberry" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::FullMoonberry (java) — app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java:16 (6):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:21
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:9
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:21
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:26
+
+method      createItemsExtra [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:111
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:160, 181
+
+
+method com.github.epd.sprout.items.food::FullMoonberry::FullMoonberry (java) — app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java:61 (0):
+
+  (no callers)

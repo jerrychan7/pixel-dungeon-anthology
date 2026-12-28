@@ -1,0 +1,13 @@
+
+Callers of "tunnelTile" (3):
+
+method com.github.epd.sprout.levels::Level::tunnelTile (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:485
+method      paintDoors
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:139
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java:13
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java:14
+

@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java** — 61 lines, 8 symbols · used by 16 files: app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, +8 more
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.sprites.SokobanSheepSwitchSprite;
+8	import com.github.epd.sprout.utils.GLog;
+9	import com.watabou.utils.Random;
+10	
+11	public class SheepSokobanSwitch extends NPC {
+12	
+13		private static final String[] QUOTES = {Messages.get(SheepSokoban.class, "one"), Messages.get(SheepSokoban.class, "two"), Messages.get(SheepSokoban.class, "three"), Messages.get(SheepSokoban.class, "four")};
+14	
+15		{
+16			name = Messages.get(SheepSokobanSwitch.class, "name");
+17			spriteClass = SokobanSheepSwitchSprite.class;
+18	
+19			properties.add(Property.IMMOVABLE);
+20		}
+21	
+22	
+23		@Override
+24		protected boolean act() {
+25			throwItem();
+26			return super.act();
+27		}
+28	
+29		@Override
+30		public void damage(int dmg, Object src) {
+31		}
+32	
+33		@Override
+34		public void add(Buff buff) {
+35		}
+36	
+37		@Override
+38		public String description() {
+39			return Messages.get(SheepSokobanSwitch.class, "desc");
+40		}
+41	
+42		@Override
+43		public boolean interact() {
+44			int curPos = pos;
+45	
+46			GLog.n(Messages.get(SheepSokoban.class, "sheepname") + Random.element(QUOTES));
+47			moveSprite(pos, Dungeon.hero.pos);
+48			move(Dungeon.hero.pos);
+49	
+50			Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+51			Dungeon.hero.move(curPos);
+52	
+53			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+54			Dungeon.hero.busy();
+55	
+56			return true;
+57	
+58		}
+59	
+60	}
+61	

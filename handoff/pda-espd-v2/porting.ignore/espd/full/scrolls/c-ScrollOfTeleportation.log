@@ -1,0 +1,46 @@
+
+Callers of "ScrollOfTeleportation" (14):
+
+class com.github.epd.sprout.items.scrolls::ScrollOfTeleportation (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:24
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:8
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java:6
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:29
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:15
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:23
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:10
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:25
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:88
+
+method      paint [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:47
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:94
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:151
+
+method      call [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:231
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:47
+

@@ -1,0 +1,19 @@
+
+Callers of "insideMap" (5):
+
+method com.github.epd.sprout.levels::Level::insideMap (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1445
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:123
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:132
+
+method      arc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:86
+
+method      damageRoll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:66
+
+method      affectMap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:80
+

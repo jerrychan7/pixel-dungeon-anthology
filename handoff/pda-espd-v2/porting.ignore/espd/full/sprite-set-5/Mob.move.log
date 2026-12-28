@@ -1,0 +1,18 @@
+**move** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:416
+**Signature:** `void (int step)`
+
+```java
+416		@Override
+417		public void move(int step) {
+418			super.move(step);
+419	
+420			if (!flying) {
+421				Dungeon.level.mobPress(this);
+422			}
+423		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** move (app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:56) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:56], move (app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:56) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:56], move (app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:151) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:151], move (app/src/main/java/com/github/epd/sprout/actors/Char.java:504), move (app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:74) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:74], move (app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:54) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:54], move (app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:57) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:57], move (app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:94) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:94], mobPress (app/src/main/java/com/github/epd/sprout/levels/Level.java:1235)
+**Called by ←** interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:98), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:125), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:145), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:206), jump (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:199), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:141), move (app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:153), move (app/src/main/java/com/github/epd/sprout/actors/Char.java:504) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:416], move (app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:79), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:136), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:391), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:116), +26 more

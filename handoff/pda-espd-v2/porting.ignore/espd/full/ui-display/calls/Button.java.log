@@ -1,0 +1,88 @@
+**app/src/main/java/com/watabou/noosa/ui/Button.java** — 86 lines, 18 symbols · used by 24 files: app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, app/src/main/java/com/github/epd/sprout/scenes/StartScene.java, app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java, app/src/main/java/com/github/epd/sprout/ui/DonateButton.java, app/src/main/java/com/github/epd/sprout/ui/ExitButton.java, app/src/main/java/com/github/epd/sprout/ui/HelpButton.java, app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java, +16 more
+
+1	
+2	package com.watabou.noosa.ui;
+3	
+4	import com.watabou.input.Touchscreen.Touch;
+5	import com.watabou.noosa.Game;
+6	import com.watabou.noosa.TouchArea;
+7	
+8	public class Button extends Component {
+9	
+10		public static float longClick = 1f;
+11	
+12		protected TouchArea hotArea;
+13	
+14		protected boolean pressed;
+15		protected float pressTime;
+16	
+17		protected boolean processed;
+18	
+19		@Override
+20		protected void createChildren() {
+21			hotArea = new TouchArea(0, 0, 0, 0) {
+22				@Override
+23				protected void onTouchDown(Touch touch) {
+24					pressed = true;
+25					pressTime = 0;
+26					processed = false;
+27					Button.this.onTouchDown();
+28				}
+29	
+30				@Override
+31				protected void onTouchUp(Touch touch) {
+32					pressed = false;
+33					Button.this.onTouchUp();
+34				}
+35	
+36				@Override
+37				protected void onClick(Touch touch) {
+38					if (!processed) {
+39						Button.this.onClick();
+40					}
+41				}
+42			};
+43			add(hotArea);
+44		}
+45	
+46		@Override
+47		public void update() {
+48			super.update();
+49	
+50			hotArea.active = visible;
+51	
+52			if (pressed) {
+53				if ((pressTime += Game.elapsed) >= longClick) {
+54					pressed = false;
+55					if (onLongClick()) {
+56	
+57						hotArea.reset();
+58						processed = true;
+59						onTouchUp();
+60					}
+61				}
+62			}
+63		}
+64	
+65		protected void onTouchDown() {
+66		}
+67	
+68		protected void onTouchUp() {
+69		}
+70	
+71		protected void onClick() {
+72		}
+73	
+74		protected boolean onLongClick() {
+75			return false;
+76		}
+77	
+78		@Override
+79		protected void layout() {
+80			hotArea.x = x;
+81			hotArea.y = y;
+82			hotArea.width = width;
+83			hotArea.height = height;
+84		}
+85	}
+86	

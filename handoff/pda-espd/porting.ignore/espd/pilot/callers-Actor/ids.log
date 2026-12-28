@@ -1,0 +1,5 @@
+
+Callers of "ids" (0):
+
+field com.github.epd.sprout.actors::Actor::ids (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:86
+[i] No callers found for "ids"

@@ -1,0 +1,52 @@
+
+Callers of "BitmapText.Font" (16):
+
+class com.watabou.noosa::BitmapText::Font (java) — app/src/main/java/com/watabou/noosa/BitmapText.java:198
+method      colorMarked [instantiates]
+  app/src/main/java/com/watabou/noosa/BitmapText.java:306
+
+method      colorMarked [instantiates]
+  app/src/main/java/com/watabou/noosa/BitmapText.java:312
+
+field       pixelFont [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:48
+
+field       font1x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:42
+
+field       font [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:131
+
+field       font25x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:45
+
+field       font3x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:46
+
+field       font2x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:44
+
+field       font [references]
+  app/src/main/java/com/watabou/noosa/BitmapText.java:18
+
+field       font15x [references]
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:43
+
+method      BitmapText [references]
+  app/src/main/java/com/watabou/noosa/BitmapText.java:36
+
+method      BitmapTextMultiline [references]
+  app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:29
+
+method      font [references]
+  app/src/main/java/com/watabou/noosa/BitmapText.java:185
+
+method      BitmapText [references]
+  app/src/main/java/com/watabou/noosa/BitmapText.java:32
+
+method      font [references]
+  app/src/main/java/com/watabou/noosa/BitmapText.java:181
+
+method      BitmapTextMultiline [references]
+  app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:25
+

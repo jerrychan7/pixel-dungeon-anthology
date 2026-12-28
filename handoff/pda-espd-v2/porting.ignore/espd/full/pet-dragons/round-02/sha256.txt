@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 6EFC73563465E1925767F8AE9940494ADD368B8722693C29427961CB616B2AE7
+Path      : C:\Users\mao-sta\Documents\git\pda-espd-v2\porting.ignore\espd\full\pet-dragons\round-02\pet-dragons.md
+

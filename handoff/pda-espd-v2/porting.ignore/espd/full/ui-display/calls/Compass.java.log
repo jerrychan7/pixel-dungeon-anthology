@@ -1,0 +1,53 @@
+**app/src/main/java/com/github/epd/sprout/ui/Compass.java** — 51 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/ui/StatusPane.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.watabou.noosa.Camera;
+7	import com.watabou.noosa.Image;
+8	import com.watabou.utils.PointF;
+9	
+10	public class Compass extends Image {
+11	
+12		private static final float RAD_2_G = 180f / 3.1415926f;
+13		private static final float RADIUS = 12;
+14	
+15		private int cell;
+16		private PointF cellCenter;
+17	
+18		private PointF lastScroll = new PointF();
+19	
+20		public Compass(int cell) {
+21	
+22			super();
+23			copy(Icons.COMPASS.get());
+24			origin.set(width / 2, RADIUS);
+25	
+26			this.cell = cell;
+27			cellCenter = DungeonTilemap.tileCenterToWorld(cell);
+28			visible = false;
+29		}
+30	
+31		@Override
+32		public void update() {
+33			super.update();
+34	
+35			if (!visible) {
+36				visible = Dungeon.level.visited[cell] || Dungeon.level.mapped[cell];
+37			}
+38	
+39			if (visible) {
+40				PointF scroll = Camera.main.scroll;
+41				if (!scroll.equals(lastScroll)) {
+42					lastScroll.set(scroll);
+43					PointF center = Camera.main.center().offset(scroll);
+44					angle = (float) Math.atan2(cellCenter.x - center.x, center.y
+45							- cellCenter.y)
+46							* RAD_2_G;
+47				}
+48			}
+49		}
+50	}
+51	

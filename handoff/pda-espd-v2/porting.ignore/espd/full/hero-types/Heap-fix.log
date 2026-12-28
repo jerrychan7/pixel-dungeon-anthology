@@ -1,0 +1,49 @@
+**app/src/main/java/com/github/epd/sprout/items/Heap.java** — 824 lines, 53 symbols · used by 77 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, +69 more
+
+139		public void open(Hero hero) {
+140			switch (type) {
+141				//case MONSTERBOX:
+142				//	if (MonsterBox.spawnAt(pos, items) != null) {
+143				//		GLog.n(TXT_MONSTERBOX);
+144				//		destroy();
+145				//	} else {
+146				//		type = Type.CHEST;
+147				//	}
+148				case MIMIC:
+149					if (Mimic.spawnAt(pos, items) != null) {
+150						GLog.n(TXT_MIMIC);
+151						destroy();
+152					} else {
+153						type = Type.CHEST;
+154					}
+155					break;
+156				case TOMB:
+157					Wraith.spawnAround(hero.pos);
+158					break;
+159				case SKELETON:
+160				case REMAINS:
+161					CellEmitter.center(pos).start(Speck.factory(Speck.RATTLE), 0.1f, 3);
+162					for (Item item : items) {
+163						if (item.cursed) {
+164							if (RedWraith.spawnAt(pos) == null) {
+165								hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+166								hero.damage(hero.HP / 2, this);
+167							}
+168							Sample.INSTANCE.play(Assets.SND_CURSED);
+169							break;
+170						}
+171					}
+172					break;
+173				default:
+174			}
+175	
+176			//if (type != Type.MIMIC && type != Type.MONSTERBOX) {
+177			if (type != Type.MIMIC) {
+178				type = Type.HEAP;
+179				sprite.link();
+180				sprite.drop();
+181			}
+182		}
+183	
+
+(lines 139–183 of 824 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

@@ -1,0 +1,29 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial en-US
+read only
+read ready field near 8 choices undefined chars 352
+goal health done 0
+write []
+old after regrant NotFoundError
+{
+  focus: true,
+  state: 'visible',
+  dialogs: [],
+  toolbar: [ 'pd-webmcp' ]
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: tool missing observe
+    at eval (eval at evaluate (:377:30), <anonymous>:1:120)
+    at async <anonymous>:388:23
+    at execute (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\stage2.mjs:17:37)
+    at observe (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\stage2.mjs:18:39)
+    at settings (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\stage2.mjs:22:1023)
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:27:237 {
+  log: []
+}
+
+Node.js v26.15.1

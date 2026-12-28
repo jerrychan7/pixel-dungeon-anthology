@@ -1,0 +1,260 @@
+**app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java** — 258 lines, 32 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Bones;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.mobs.BanditKing;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.actors.mobs.ThiefKing;
+12	import com.github.epd.sprout.items.Heap;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.keys.SkeletonKey;
+15	import com.github.epd.sprout.levels.painters.Painter;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.watabou.noosa.Scene;
+19	import com.watabou.noosa.tweeners.AlphaTweener;
+20	import com.watabou.utils.Bundle;
+21	import com.watabou.utils.Random;
+22	
+23	public class ThiefBossLevel extends Level {
+24	
+25		{
+26			color1 = 0x4b6636;
+27			color2 = 0xf2f2f2;
+28			cleared = true;
+29		}
+30	
+31		protected static final int DROP_TIMER = 5;
+32	
+33		private static final int TOP = 2;
+34		private static final int HALL_WIDTH = 13;
+35		private static final int HALL_HEIGHT = 15;
+36		private static final int CHAMBER_HEIGHT = 3;
+37	
+38		private static final int LEFT = (48 - HALL_WIDTH) / 2;
+39		private static final int CENTER = LEFT + HALL_WIDTH / 2;
+40	
+41		private int arenaDoor;
+42		private boolean enteredArena = false;
+43		private boolean keyDropped = false;
+44	
+45		@Override
+46		public String tilesTex() {
+47			return Assets.TILES_VAULT;
+48		}
+49	
+50		@Override
+51		public String waterTex() {
+52			return Assets.WATER_PRISON;
+53		}
+54	
+55		private static final String DOOR = "door";
+56		private static final String ENTERED = "entered";
+57		private static final String DROPPED = "droppped";
+58	
+59		@Override
+60		public void storeInBundle(Bundle bundle) {
+61			super.storeInBundle(bundle);
+62			bundle.put(DOOR, arenaDoor);
+63			bundle.put(ENTERED, enteredArena);
+64			bundle.put(DROPPED, keyDropped);
+65		}
+66	
+67		@Override
+68		public void restoreFromBundle(Bundle bundle) {
+69			super.restoreFromBundle(bundle);
+70			arenaDoor = bundle.getInt(DOOR);
+71			enteredArena = bundle.getBoolean(ENTERED);
+72			keyDropped = bundle.getBoolean(DROPPED);
+73		}
+74	
+75		@Override
+76		protected boolean build() {
+77	
+78			setSize(48, 48);
+79	
+80			Painter.fill(this, LEFT, TOP, HALL_WIDTH, HALL_HEIGHT, Terrain.EMPTY);
+81			Painter.fill(this, CENTER, TOP, 1, HALL_HEIGHT, Terrain.EMPTY);
+82	
+83			int y = TOP + 1;
+84			while (y < TOP + HALL_HEIGHT) {
+85				map[y * getWidth() + CENTER - 2] = Terrain.CHASM;
+86				map[y * getWidth() + CENTER + 2] = Terrain.CHASM;
+87				y += 2;
+88			}
+89	
+90			exit = (TOP - 1) * getWidth() + CENTER;
+91			map[exit] = Terrain.LOCKED_EXIT;
+92	
+93			arenaDoor = (TOP + HALL_HEIGHT) * getWidth() + CENTER;
+94			map[arenaDoor] = Terrain.DOOR;
+95	
+96			Painter.fill(this, LEFT, TOP + HALL_HEIGHT + 1, HALL_WIDTH,
+97					CHAMBER_HEIGHT, Terrain.EMPTY);
+98			Painter.fill(this, LEFT, TOP + HALL_HEIGHT + 1, 1, CHAMBER_HEIGHT,
+99					Terrain.WATER);
+100			Painter.fill(this, LEFT + HALL_WIDTH - 1, TOP + HALL_HEIGHT + 1, 1,
+101					CHAMBER_HEIGHT, Terrain.WATER);
+102	
+103			entrance = (TOP + HALL_HEIGHT + 2 + Random.Int(CHAMBER_HEIGHT - 1))
+104					* getWidth() + LEFT + (/* 1 + */Random.Int(HALL_WIDTH - 2));
+105			map[entrance] = Terrain.PEDESTAL;
+106	
+107			map[exit] = Terrain.WALL;
+108			decorate();
+109	
+110			return true;
+111		}
+112	
+113		protected void decorate() {
+114	
+115			for (int i = 0; i < getLength(); i++) {
+116				if (map[i] == Terrain.EMPTY && Random.Int(10) == 0) {
+117					map[i] = Terrain.EMPTY_DECO;
+118				} else if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+119					map[i] = Terrain.WALL_DECO;
+120				}
+121			}
+122		}
+123	
+124		public static int pedestal(boolean left) {
+125			if (left) {
+126				return (TOP + HALL_HEIGHT / 2) * Dungeon.level.getWidth() + CENTER - 2;
+127			} else {
+128				return (TOP + HALL_HEIGHT / 2) * Dungeon.level.getWidth() + CENTER + 2;
+129			}
+130		}
+131	
+132		@Override
+133		protected void createMobs() {
+134		}
+135	
+136		@Override
+137		public Actor respawner() {
+138			return null;
+139		}
+140	
+141		@Override
+142		protected void createItems() {
+143			Item item = Bones.get();
+144			if (item != null) {
+145				int pos;
+146				do {
+147					pos = Random.IntRange(LEFT + 1, LEFT + HALL_WIDTH - 2)
+148							+ Random.IntRange(TOP + HALL_HEIGHT + 1, TOP
+149							+ HALL_HEIGHT + CHAMBER_HEIGHT) * getWidth();
+150				} while (pos == entrance);
+151				drop(item, pos).type = Heap.Type.REMAINS;
+152			}
+153		}
+154	
+155		@Override
+156		public int randomRespawnCell() {
+157			return -1;
+158		}
+159	
+160		@Override
+161		public void press(int cell, Char hero) {
+162	
+163			super.press(cell, hero);
+164	
+165			if (!enteredArena && outsideEntraceRoom(cell) && hero == Dungeon.hero) {
+166	
+167				enteredArena = true;
+168	
+169				Mob boss = new ThiefKing();
+170				Mob bandit1 = new BanditKing();
+171				Mob bandit2 = new BanditKing();
+172				boss.state = boss.WANDERING;
+173				bandit1.state = bandit1.WANDERING;
+174				bandit2.state = bandit2.WANDERING;
+175				int count = 0;
+176				do {
+177					boss.pos = Random.Int(getLength());
+178					bandit1.pos = (TOP + 1) * getWidth() + CENTER + 1;
+179					bandit2.pos = (TOP + 1) * getWidth() + CENTER - 1;
+180	
+181				} while (!passable[boss.pos]
+182						|| !outsideEntraceRoom(boss.pos)
+183						|| (Dungeon.visible[boss.pos] && count++ < 20));
+184	
+185				GameScene.add(boss);
+186				GameScene.add(bandit1);
+187				GameScene.add(bandit2);
+188	
+189				if (Dungeon.visible[boss.pos]) {
+190					boss.notice();
+191					boss.sprite.alpha(0);
+192					boss.sprite.parent.add(new AlphaTweener(boss.sprite, 1, 0.1f));
+193				}
+194	
+195				Dungeon.observe();
+196			}
+197		}
+198	
+199		@Override
+200		public Heap drop(Item item, int cell) {
+201	
+202			if (!keyDropped && item instanceof SkeletonKey) {
+203	
+204				keyDropped = true;
+205				locked = false;
+206	
+207				set(arenaDoor, Terrain.DOOR);
+208				GameScene.updateMap(arenaDoor);
+209				Dungeon.observe();
+210			}
+211	
+212			return super.drop(item, cell);
+213		}
+214	
+215		private boolean outsideEntraceRoom(int cell) {
+216			return cell / getWidth() < arenaDoor / getWidth();
+217		}
+218	
+219		@Override
+220		public String tileName(int tile) {
+221			switch (tile) {
+222				case Terrain.WATER:
+223					return Messages.get(CityLevel.class, "water_name");
+224				case Terrain.HIGH_GRASS:
+225					return Messages.get(CityLevel.class, "high_grass_name");
+226				default:
+227					return super.tileName(tile);
+228			}
+229		}
+230	
+231		@Override
+232		public String tileDesc(int tile) {
+233			switch (tile) {
+234				case Terrain.ENTRANCE:
+235					return Messages.get(CityLevel.class, "entrance_desc");
+236				case Terrain.EXIT:
+237					return Messages.get(CityLevel.class, "exit_desc");
+238				case Terrain.WALL_DECO:
+239				case Terrain.EMPTY_DECO:
+240					return Messages.get(ThiefBossLevel.class, "deco_desc");
+241				case Terrain.EMPTY_SP:
+242					return Messages.get(CityLevel.class, "sp_desc");
+243				case Terrain.STATUE:
+244				case Terrain.STATUE_SP:
+245					return Messages.get(CityLevel.class, "statue_desc");
+246				case Terrain.BOOKSHELF:
+247					return "";
+248				default:
+249					return super.tileDesc(tile);
+250			}
+251		}
+252	
+253		@Override
+254		public void addVisuals(Scene scene) {
+255			CityLevel.addVisuals(this, scene);
+256		}
+257	}
+258	

@@ -1,0 +1,55 @@
+**app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java** — 53 lines, 9 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/watabou/noosa/ui/Button.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.windows.WndSettings;
+6	import com.watabou.noosa.Image;
+7	import com.watabou.noosa.audio.Sample;
+8	import com.watabou.noosa.ui.Button;
+9	
+10	public class PrefsButton extends Button {
+11	
+12		private Image image;
+13	
+14		public PrefsButton() {
+15			super();
+16	
+17			width = image.width;
+18			height = image.height;
+19		}
+20	
+21		@Override
+22		protected void createChildren() {
+23			super.createChildren();
+24	
+25			image = Icons.PREFS.get();
+26			add(image);
+27		}
+28	
+29		@Override
+30		protected void layout() {
+31			super.layout();
+32	
+33			image.x = x;
+34			image.y = y;
+35		}
+36	
+37		@Override
+38		protected void onTouchDown() {
+39			image.brightness(1.5f);
+40			Sample.INSTANCE.play(Assets.SND_CLICK);
+41		}
+42	
+43		@Override
+44		protected void onTouchUp() {
+45			image.resetColor();
+46		}
+47	
+48		@Override
+49		protected void onClick() {
+50			parent.add(new WndSettings());
+51		}
+52	}
+53	

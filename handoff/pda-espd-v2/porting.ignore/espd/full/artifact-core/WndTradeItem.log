@@ -1,0 +1,276 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java** — 274 lines, 38 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java, app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/github/epd/sprout/ui/Window.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.actors.mobs.npcs.Shopkeeper;
+9	import com.github.epd.sprout.items.EquipableItem;
+10	import com.github.epd.sprout.items.Gold;
+11	import com.github.epd.sprout.items.Heap;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.PixelScene;
+16	import com.github.epd.sprout.sprites.ItemSprite;
+17	import com.github.epd.sprout.ui.ItemSlot;
+18	import com.github.epd.sprout.ui.NewRedButton;
+19	import com.github.epd.sprout.ui.RenderedTextMultiline;
+20	import com.github.epd.sprout.ui.Window;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.github.epd.sprout.utils.Utils;
+23	
+24	public class WndTradeItem extends Window {
+25	
+26		private static final float GAP = 2;
+27		private static final int WIDTH = 120;
+28		private static final int BTN_HEIGHT = 16;
+29	
+30		private static final String TXT_SALE = Messages.get(WndTradeItem.class, "sale");
+31		private static final String TXT_BUY = Messages.get(WndTradeItem.class, "buy");
+32		private static final String TXT_STEAL = Messages.get(WndTradeItem.class, "steal");
+33		private static final String TXT_SELL = Messages.get(WndTradeItem.class, "sell");
+34		private static final String TXT_SELL_1 = Messages.get(WndTradeItem.class, "sell1");
+35		private static final String TXT_SELL_ALL = Messages.get(WndTradeItem.class, "sellall");
+36		private static final String TXT_CANCEL = Messages.get(WndTradeItem.class, "cancel");
+37	
+38		private static final String TXT_SOLD = Messages.get(WndTradeItem.class, "sold");
+39		private static final String TXT_BOUGHT = Messages.get(WndTradeItem.class, "bought");
+40		private static final String TXT_STOLE = Messages.get(WndTradeItem.class, "stole");
+41	
+42		private WndBag owner;
+43	
+44		public WndTradeItem(final Item item, WndBag owner) {
+45	
+46			super();
+47	
+48			this.owner = owner;
+49	
+50			float pos = createDescription(item, false);
+51	
+52			if (item.quantity() == 1) {
+53	
+54				NewRedButton btnSell = new NewRedButton(Utils.format(TXT_SELL,
+55						item.price())) {
+56					@Override
+57					protected void onClick() {
+58						sell(item);
+59						hide();
+60					}
+61				};
+62				btnSell.setRect(0, pos + GAP, WIDTH, BTN_HEIGHT);
+63				add(btnSell);
+64	
+65				pos = btnSell.bottom();
+66	
+67			} else {
+68	
+69				int priceAll = item.price();
+70				NewRedButton btnSell1 = new NewRedButton(Utils.format(TXT_SELL_1,
+71						priceAll / item.quantity())) {
+72					@Override
+73					protected void onClick() {
+74						sellOne(item);
+75						hide();
+76					}
+77				};
+78				btnSell1.setRect(0, pos + GAP, WIDTH, BTN_HEIGHT);
+79				add(btnSell1);
+80				NewRedButton btnSellAll = new NewRedButton(Utils.format(TXT_SELL_ALL,
+81						priceAll)) {
+82					@Override
+83					protected void onClick() {
+84						sell(item);
+85						hide();
+86					}
+87				};
+88				btnSellAll.setRect(0, btnSell1.bottom() + GAP, WIDTH, BTN_HEIGHT);
+89				add(btnSellAll);
+90	
+91				pos = btnSellAll.bottom();
+92	
+93			}
+94	
+95			NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+96				@Override
+97				protected void onClick() {
+98					hide();
+99				}
+100			};
+101			btnCancel.setRect(0, pos + GAP, WIDTH, BTN_HEIGHT);
+102			add(btnCancel);
+103	
+104			resize(WIDTH, (int) btnCancel.bottom());
+105		}
+106	
+107		public WndTradeItem(final Heap heap, boolean canBuy) {
+108	
+109			super();
+110	
+111			Item item = heap.peek();
+112	
+113			float pos = createDescription(item, true);
+114	
+115			final int price = price(item);
+116	
+117			if (canBuy) {
+118	
+119				NewRedButton btnBuy = new NewRedButton(Utils.format(TXT_BUY, price)) {
+120					@Override
+121					protected void onClick() {
+122						hide();
+123						buy(heap);
+124					}
+125				};
+126				btnBuy.setRect(0, pos + GAP, WIDTH, BTN_HEIGHT);
+127				btnBuy.enable(price <= Dungeon.gold);
+128				add(btnBuy);
+129	
+130				NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+131					@Override
+132					protected void onClick() {
+133						hide();
+134					}
+135				};
+136	
+137				final MasterThievesArmband.Thievery thievery = Dungeon.hero.buff(MasterThievesArmband.Thievery.class);
+138				if (thievery != null) {
+139					final float chance = thievery.stealChance(price);
+140					NewRedButton btnSteal = new NewRedButton(Utils.format(TXT_STEAL,
+141							Math.min(100, (int) (chance * 100)))) {
+142						@Override
+143						protected void onClick() {
+144							if (thievery.steal(price)) {
+145								Hero hero = Dungeon.hero;
+146								Item item = heap.pickUp();
+147								GLog.i(TXT_STOLE, item.name());
+148								hide();
+149	
+150								if (!item.doPickUp(hero)) {
+151									Dungeon.level.drop(item, heap.pos).sprite
+152											.drop();
+153								}
+154							} else {
+155								for (Mob mob : Dungeon.level.mobs) {
+156									if (mob instanceof Shopkeeper) {
+157										mob.yell(Shopkeeper.TXT_THIEF);
+158										((Shopkeeper) mob).flee();
+159										break;
+160									}
+161								}
+162								hide();
+163							}
+164						}
+165					};
+166					btnSteal.setRect(0, btnBuy.bottom() + GAP, WIDTH, BTN_HEIGHT);
+167					add(btnSteal);
+168	
+169					btnCancel
+170							.setRect(0, btnSteal.bottom() + GAP, WIDTH, BTN_HEIGHT);
+171				} else
+172					btnCancel.setRect(0, btnBuy.bottom() + GAP, WIDTH, BTN_HEIGHT);
+173	
+174				add(btnCancel);
+175	
+176				resize(WIDTH, (int) btnCancel.bottom());
+177	
+178			} else {
+179	
+180				resize(WIDTH, (int) pos);
+181	
+182			}
+183		}
+184	
+185		@Override
+186		public void hide() {
+187	
+188			super.hide();
+189	
+190			if (owner != null) {
+191				owner.hide();
+192				Shopkeeper.sell();
+193			}
+194		}
+195	
+196		private float createDescription(Item item, boolean forSale) {
+197	
+198			// Title
+199			IconTitle titlebar = new IconTitle();
+200			titlebar.icon(new ItemSprite(item));
+201			titlebar.label(forSale ? Utils.format(TXT_SALE, item.toString(),
+202					price(item)) : Utils.capitalize(item.toString()));
+203			titlebar.setRect(0, 0, WIDTH, 0);
+204			add(titlebar);
+205	
+206			// Upgraded / degraded
+207			if (item.levelKnown && item.level > 0) {
+208				titlebar.color(ItemSlot.UPGRADED);
+209			} else if (item.levelKnown && item.level < 0) {
+210				titlebar.color(ItemSlot.DEGRADED);
+211			}
+212	
+213			// Description
+214			RenderedTextMultiline info = PixelScene.renderMultiline(item.info(), 6);
+215			info.maxWidth(WIDTH);
+216			info.setPos(titlebar.left(), titlebar.bottom() + GAP);
+217			add(info);
+218	
+219			return info.bottom();
+220	
+221		}
+222	
+223		private void sell(Item item) {
+224	
+225			Hero hero = Dungeon.hero;
+226	
+227			if (item.isEquipped(hero)
+228					&& !((EquipableItem) item).doUnequip(hero, false)) {
+229				return;
+230			}
+231			item.detachAll(hero.belongings.backpack);
+232	
+233			int price = item.price();
+234	
+235			new Gold(price).doPickUp(hero);
+236			GLog.i(TXT_SOLD, item.name(), price);
+237		}
+238	
+239		private void sellOne(Item item) {
+240	
+241			if (item.quantity() <= 1) {
+242				sell(item);
+243			} else {
+244	
+245				Hero hero = Dungeon.hero;
+246	
+247				item = item.detach(hero.belongings.backpack);
+248				int price = item.price();
+249	
+250				new Gold(price).doPickUp(hero);
+251				GLog.i(TXT_SOLD, item.name(), price);
+252			}
+253		}
+254	
+255		private int price(Item item) {
+256			return Dungeon.shopCheaper ? 1 : item.price() * 5 * (Dungeon.depth / 5 + 1);
+257		}
+258	
+259		private void buy(Heap heap) {
+260	
+261			Hero hero = Dungeon.hero;
+262			Item item = heap.pickUp();
+263	
+264			int price = price(item);
+265			Dungeon.gold -= price;
+266	
+267			GLog.i(TXT_BOUGHT, item.name(), price);
+268	
+269			if (!item.doPickUp(hero)) {
+270				Dungeon.level.drop(item, heap.pos).sprite.drop();
+271			}
+272		}
+273	}
+274	

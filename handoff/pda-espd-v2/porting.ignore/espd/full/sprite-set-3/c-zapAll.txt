@@ -1,0 +1,17 @@
+
+Callers of "zapAll" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::LitTower::zapAll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:141 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:82
+
+
+method com.github.epd.sprout.actors.mobs::Shell::zapAll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:149 (2):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:115
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:85
+

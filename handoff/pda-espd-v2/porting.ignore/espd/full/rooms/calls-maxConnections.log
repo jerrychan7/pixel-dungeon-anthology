@@ -1,0 +1,13 @@
+
+Callers of "maxConnections" (3):
+
+method com.github.epd.sprout.levels.rooms::Room::maxConnections (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:155
+method      remConnections
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:151, 152
+
+method      createBranches
+  app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:155
+
+method      setupRooms
+  app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:69, 71, 73
+

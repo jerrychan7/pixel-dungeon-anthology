@@ -1,0 +1,10 @@
+
+Callers of "updateFrame" (2):
+
+method com.watabou.noosa::Image::updateFrame (java) — app/src/main/java/com/watabou/noosa/Image.java:83
+method      copy
+  app/src/main/java/com/watabou/noosa/Image.java:79
+
+method      frame
+  app/src/main/java/com/watabou/noosa/Image.java:60
+

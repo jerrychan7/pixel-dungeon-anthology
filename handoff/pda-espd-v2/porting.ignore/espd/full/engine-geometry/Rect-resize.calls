@@ -1,0 +1,126 @@
+{
+  "symbol": "resize",
+  "targets": [
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 60,
+      "id": "method:8685be49c71b729ccfab98b63b9a0c45",
+      "qualifiedName": "com.watabou.utils::Rect::resize",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "resize",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 60,
+        "id": "method:8685be49c71b729ccfab98b63b9a0c45",
+        "qualifiedName": "com.watabou.utils::Rect::resize",
+        "language": "java"
+      },
+      "roots": [
+        "method:8685be49c71b729ccfab98b63b9a0c45"
+      ],
+      "callers": [
+        {
+          "id": "method:2e27f83c59de6933e305f7fe4107a364",
+          "name": "setSizeWithLimit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 64,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:858d47ac60f9380fc3ea692e21bef835",
+          "name": "setSize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 78,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            88
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:2e27f83c59de6933e305f7fe4107a364",
+          "target": "method:8685be49c71b729ccfab98b63b9a0c45",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "resize"
+          },
+          "line": 71,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:858d47ac60f9380fc3ea692e21bef835",
+          "target": "method:8685be49c71b729ccfab98b63b9a0c45",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "resize"
+          },
+          "line": 88,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "setSizeWithLimit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 64,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setSize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 78,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        88
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

@@ -1,0 +1,44 @@
+
+## 交物时，是验证条件还是额外奖励
+
+[尸尘](q/CorpseDust#CorpseDust,isUpgradable,isIdentified,info)和铁砧一样唯一、初始有且已知诅咒，但用自己的图文。[制杖师](n/Wandmaker#L186-L214,L219-L242)在第 7 层未生成时选分支并准备两杖。选中尸尘后，[初谈](n/Wandmaker#L89-L109)安排放置：优先在已有骷髅堆中随机选一个加进去，否则反复找没有堆的重生格，有效才建骷髅堆、重连精灵。放置成功才设已接；失败仍加日志，下次可再尝试。已接后查不到就提醒，找到即能选杖，不要求解咒。[选奖回调](windows/WndWandmaker#L52-L110)关闭窗口，传入对象与重新查出的尸尘相同且已解咒才在制杖师处额外掉强化杖材料（另一支查多于一颗的指定种子）。调整模式另提示，不免交物；非空物品先取一件再整件移走，鉴定选中的杖、尝试拾取，失败掉在制杖师处，最后告别、移除制杖师并完成任务。
+
+[矮人代币](q/DwarfToken#DwarfToken,isUpgradable,isIdentified,info,price)用自己的图文，可堆叠，每枚计价 100。[小恶魔](n/Imp#L187-L221)尚未生成且深度大于 16 时重试至有效格，选分支，抽到未诅咒戒指再升级（调整模式额外升级）并设诅咒。只有已生成、已接、未完成且符合分支，[武僧](actors/mobs/Monk#L69-L75)或[魔像](actors/mobs/Golem#L53-L58)死亡处理才在怪物格自动收集一枚。[交谈](n/Imp#L91-L111)初次接取登记日志，之后武僧支至少八枚、魔像支至少六枚才弹窗；[确认](windows/WndImp#L48-L77)移走整堆而非只取门槛数量，鉴定并尝试拾取戒指，失败掉在小恶魔处，调整模式另提示，随后[小恶魔逃走并完成任务](n/Imp#L121-L124,L223-L228)，清奖励、移日志。
+
+[洞穴第 11 层](levels/CavesLevel#L101-L103)加入待生成的[任务蘑菇](q/Mushroom#Mushroom,isIdentified,isUpgradable,info)唯一、有独立图文，三个工匠对同一件物品处理不同：
+
+- [第一位](n/Tinkerer1#L65-L74)和[第三位](n/Tinkerer3#L66-L75)同时有蘑菇与露珠瓶才开窗，仅有瓶与无瓶分别提示。[第一扇窗](windows/WndTinkerer#L36-L71)的两种升级按钮传不同参数，另有说明按钮；两种升级和[第三扇窗的升级](windows/WndTinkerer3#L35-L52)都只是关窗并移除工匠，没扣蘑菇也没改瓶。
+- [第二位](n/Tinkerer2#L65-L77)无蘑菇只提示，有则优先传未激活的 `MrDestructo`、其次激活版、再其次空值。[窗口](windows/WndTinkerer2#L50-L111)依此提供升级或充能、仅升级、仅新建。[升级](windows/WndTinkerer2#L117-L161)均给一件激活二型，只有未激活版被消耗；[充能与新建](windows/WndTinkerer2#L164-L215)分别消耗未激活版给两件激活一型、无旧物给一件激活一型。四个回调都重新查蘑菇取走一件，对必需材料没有空值恢复；每件奖励独立尝试拾取，失败掉在英雄处，再告别移除工匠。
+
+## 三件碎片分别限制哪一步
+
+[地下墓穴](levels/CatacombLevel#L117-L120)、[堡垒](levels/FortressLevel#L131-L134)、[深渊](levels/ChasmLevel#L116-L119)把出口地形改为基座并依次对应[死亡](q/SanChikarahDeath#SanChikarahDeath,isUpgradable,isIdentified,info)、[生命](q/SanChikarahLife#SanChikarahLife,isUpgradable,isIdentified,info)、[超越](q/SanChikarahTranscend#SanChikarahTranscend,isUpgradable,isIdentified,info)。三者都唯一、不堆叠、共图，各按自身取名，说明都用死亡类的键；[钥匙环](items/bags/KeyRing#L18-L27)可收三种。只有[超越](q/SanChikarahTranscend#doPickUp,doDrop)在父类拾取成功后、有关卡且处于 33 层时设全局标志，主动丢弃时在相同环境先清再调父类。直接移走和投掷不是这两个入口。[第 33 层坠落](levels/features/Chasm#L104-L115,L127-L137)会取走找到的十字架、把生命设为 1，找到超越才整件移走并清标志，存活时中断并转坠落场景。
+
+[日志返回](items/teleporter/OtilukesJournal#L100-L109,L132-L136,L260-L291,L305-L332)在这三层要求返回深度为正且宠物未跟随才列动作；执行先耗时，31、32、33 层分别查对应实物，不查全局标志。缺少就警告返回，已有则关闭房间 17、18、19 中对应项，不收碎片；接着清时停、隐身、幽灵和本层铁钥匙，更新快捷栏、处理宠物，写返回模式、深度和位置、请求切场景再将返回深度置 -1。[铁匠检查](n/Blacksmith#L109-L116,L207-L221)不是纯查询：三种齐全才依次整件移走并返回真，随后在英雄处自动收集合成的传送物 `SanChikarah`；缺任一种全部保留。合成不会调用主动丢弃，不能据背包反算[单独存读的标志](Dungeon#L136,L230,L862,L946,L1138)。
+
+## 石矿与五色石怎样掉落、怎样在基座合成
+
+[石矿](q/StoneOre#StoneOre,isUpgradable,isIdentified,price)有自己的名和图，沿用父类空说明；与[诺恩石基类](q/NornStone#NornStone,type,info,isUpgradable,isIdentified,price)都可堆叠、禁作遗骨，价格为数量千倍。两者没有继承关系，混入石矿会破坏合成。[关卡生成](levels/Level#L189,L299-L313)在非首领层深度超过 55 的分支排入九份石矿，地图尺寸参数至少 2 才做一次二选一，命中另排一份第一类随机诺恩石，并把视距向上取整缩到原来的约三分之一。
+
+[古林](actors/mobs/Gullin#L37-L38,L65-L78)和[库普阿](actors/mobs/Kupua#L33-L34)的普通战利品是石矿。[怪物死亡](actors/mobs/Mob#L597-L639,L652-L684)会按盗窃加成调整掉率，成功时直接用配置的物品实例，自动开启走英雄处收集，否则在怪物格掉；外层不会再像露珠那样重复掉石矿。古林先另判诺恩石限额（通常 5，更多战利品时 50），未达且 `Random.Int(5) < 3` 才让女猎手走第一类、其他职业走第二类，在怪物格自动收集，之后增加限额计数再调用父类死亡，不要求成功入包。
+
+[生成器](items/Generator#L161-L162,L367-L371,L385-L407)两组顺序都是蓝绿橙紫黄；第一组等权，第二组绿权重为零，其余等权。指定类别也先将该类别总权重减半，再按组内权重构造并调用 `random()`；异常返回空，[自动收集](items/Item#L194-L202)开启时直接解引用，并不会悄悄重抽。各子类继承堆叠与遗骨设置，重设颜色图和 `type`，名称、说明仍查基类，鉴定、升级和计价覆盖与基类相同：[绿为 1](q/GreenNornStone#GreenNornStone,info,isUpgradable,isIdentified,price)、[蓝为 2](q/BlueNornStone#BlueNornStone,info,isUpgradable,isIdentified,price)、[橙为 3](q/OrangeNornStone#OrangeNornStone,info,isUpgradable,isIdentified,price)、[紫为 4](q/PurpleNornStone#PurpleNornStone,info,isUpgradable,isIdentified,price)、[黄为 5](q/YellowNornStone#YellowNornStone,info,isUpgradable,isIdentified,price)。基类本身用绿图但类型为零。
+
+[掉入非售卖堆](items/Heap#L206-L224)时同类合并，合并后的石头也移到最前。[落地触发](levels/Level#L1021-L1025)在[城镇基座](levels/TownLevel#L383-L387)要求角色为空才[取堆尝试合成](actors/blobs/Alter#L48-L57)。[按堆顺序扫描](items/Heap#L71,L662-L692)先发特效，累计石头数量，当前类型零就直接采用这堆的类型，否则每堆抽一次 `Random.Int(3)`，小于该堆数量才替换；遇任何非诺恩石立即清计数并停止。总数不足三返回空，原堆不动。足够则再放特效、[销毁整个堆](items/Heap#L741-L747)，不是只扣三颗。[按最终类型生成并附魔](items/Heap#L693-L725)：依次为 `JupitersWraith`、`AresSword`、`CromCruachAxe`、`LokisFlail`、`NeptunusTrident`，橙斧用幸运附魔，其余用各自神名附魔，零或其他值按蓝剑处理。结果非空才落回同格；再次触发时武器不是石头，不会再次成功。
+
+## 网页版怎样拆，哪些顺序必须保留
+
+以下是本变体的移植方案，不预设跨变体共用。按[架构边界](/docs/architecture/boundaries.md)和[逻辑约定](/docs/architecture/logic-core.md)，以 `src/logic/items/quest/` 为根：
+
+- `Amulet.ts`、`PuddingCup.ts`、`Pickaxe.ts`、`DwarfHammer.ts` 各保留一个类，分别实现上面的两种结束动作、异步挖掘和同步改图。`actions(hero): string[]` 返回父类新列表并追加动作；窗口只回传原选项，快捷栏由父类转发默认值，双参数 `execute` 无返回值。逻辑持有本地化动作常量对应的身份，不按按钮文字反查。`doPickUp(hero): boolean` 必须保留每一处父类调用前后的写入，不能拿显示场景是否成功当作收纳结果。
+- `Materials.ts` 放 `Anvil`、`DarkGold`、`CorpseDust`、`Mushroom`、`DwarfToken`、`RatSkull`、`StoneOre`，只共用文件，不合并构造器。`SanChikarahPieces.ts` 放三种碎片，在超越类覆盖拾取和无返回值的丢弃；传送物仍属 `items/teleporter/`。`NornStone.ts` 只放基类及可写数字 `type`，五色子类合放 `ColoredNornStones.ts`，供生成器按类别选取。保留每类 `isIdentified()`、`isUpgradable()` 布尔查询、`info()` 字符串和 `price()` 数字的继承关系。内容目录给文本和图号，不拿显示名或图号做存档键。
+- 物品父类、关卡等底层文件只按需用 `classOf` 查具体类，类型用 `import type`，不反向导入子类。逻辑的 `actors/mobs/npcs/` 保存任务、接收对话返回或选择（含放弃），在逻辑里执行上述窗口中的校验、收物、给奖与移除；`items/Heap.ts` 管堆顺序和合成，`levels/` 管掉落与踩格。随机由启动时注入的平台服务提供，逻辑按上文分支依次抽取；时间只交给英雄和行动者，不按动画时长扣费。
+- `src/ui/` 展示窗口、提示并响应场景请求，`src/render/` 处理地图、精灵、震屏和粒子，声音和存储经平台服务；逻辑只发通知或请求。挖掘保存英雄、目标格或堆的引用，等一次动画完成通知再执行对应回调；无画面测试也要驱动同一完成入口。胜利选择、删档顺序和保存失败分支归逻辑，界面不能提前切换。
+- 存档先按各具体类构造，再按[物品记录](items/Item#L475-L511)恢复数量、已知标志、等级变化、诅咒、强化与首次加载的快捷栏（旧槽键优先）；不额外从颜色推算类型。[袋子恢复](items/bags/Bag#L90-L103)重新收纳而不是拾取；[关卡](levels/Level#L415-L429,L466-L479)另存堆和封层状态。[游戏存读](Dungeon#L978-L982,L1108-L1118)另行处理[铁匠阶段](n/Blacksmith#L270-L297)、[制杖师分支和奖励](n/Wandmaker#L149-L182)、[小恶魔分支和戒指](n/Imp#L156-L184)，别用现有物品重建任务进度。
+
+### 对照验证
+
+1. 让同名但不同对象的字符串与真实动作分别进入[挖掘](q/Pickaxe#L53-L60)；Java 的 `==` 不等于 TypeScript 字符串值比较。用保留身份的命令对象或原选项索引回传，避免翻译重名导致误挖。默认快捷动作和菜单原选项应同效。
+2. [硬墓生成幽灵](actors/mobs/RedWraith#L127-L143)时把英雄放在上边缘内一格；偏移可能产生负下标。Java 数组越界不能默默变成网页的 `undefined` 并继续，应在相同访问点报告错误，保留此前堆类型已改的顺序。
+3. 按[祭坛扫描](items/Heap#L667-L686)给出蓝一颗、绿两颗的迭代顺序，固定抽到 2 应保留蓝，抽到 1 应换绿；再混入石矿要失败且不退回随机数。把颜色归并到普通对象后按数字键遍历会改变结果。
+4. 预置满包分别拾[杯](q/PuddingCup#doPickUp)和[护符](q/Amulet#doPickUp,showAmuletScene)，前者有统计、后者无场景；再空一格让护符保存抛输入输出异常，应仍在包内且未切场景。另在 33 层拾超越、读档、投掷与主动丢弃分别验证[标志写入点](q/SanChikarahTranscend#doPickUp,doDrop)，不能让所有移除共用丢弃副作用。

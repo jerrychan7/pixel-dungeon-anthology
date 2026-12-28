@@ -1,0 +1,67 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java** — 65 lines, 8 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.items.Generator;
+8	import com.github.epd.sprout.items.scrolls.ScrollOfRegrowth;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.RatBossSprite;
+11	import com.github.epd.sprout.utils.GLog;
+12	import com.watabou.utils.Random;
+13	
+14	public class RatBoss extends Rat {
+15	
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			spriteClass = RatBossSprite.class;
+20	
+21			HP = HT = 12 + Random.NormalIntRange(2, 5);
+22			defenseSkill = 5 + (Dungeon.depth / 4);
+23	
+24			loot = Generator.Category.BERRY;
+25			lootChance = 0.5f;
+26	
+27			lootOther = new ScrollOfRegrowth();
+28			lootChanceOther = 1f;
+29		}
+30	
+31		private boolean spawnedRats = false;
+32	
+33		@Override
+34		public int damageRoll() {
+35			return Random.NormalIntRange(2 + Dungeon.depth / 2, 8 + (Dungeon.depth));
+36		}
+37	
+38		@Override
+39		public int attackSkill(Char target) {
+40			return 11 + Dungeon.depth;
+41		}
+42	
+43		@Override
+44		public int dr() {
+45			return Dungeon.depth / 2;
+46		}
+47	
+48		@Override
+49		public void notice() {
+50			super.notice();
+51			yell(Messages.get(this, "notice"));
+52			if (!spawnedRats) {
+53				Rat.spawnAround(pos);
+54				GLog.n(Messages.get(this, "spawn"));
+55				spawnedRats = true;
+56			}
+57		}
+58	
+59	
+60		@Override
+61		public String description() {
+62			return Messages.get(this, "desc");
+63		}
+64	}
+65	

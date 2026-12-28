@@ -1,0 +1,43 @@
+# 简单发芽的地形交互、迷宫与陷阱
+
+同一格被踩两次，结果未必相同。比如英雄踩中毒针会中毒，沙漏解冻时重放的却只有格号；这时仍会影响地上的蛋，但不会重新查找站在格上的角色。[关卡分派](@levels/Level#L1103-L1110) · [延迟触发](@items/artifacts/TimekeepersHourglass#L277-L287) · [毒针](@levels/traps/PoisonTrap#trigger) · [物品堆](@items/Heap#poison)
+
+## 谁按下格子，谁负责把陷阱关掉
+
+[角色移动](@actors/Char#L504-L530)先处理眩晕改道，抽中的邻格不可走或有人便从父方法返回，否则离开旧的开门格、写新位置，飞行者在这里直接开门。非飞行的[英雄](@actors/hero/Hero#L1772-L1784)和[怪物](@actors/mobs/Mob#L417-L423)各自在父方法之后按当前位置调用 `press(pos, this)` 和 `mobPress(this)`；父方法返回空值，不会把眩晕失败通知子方法，所以也可能压到原格。[物品落地](@levels/Level#L995-L1025)则在入堆后、有当前关卡时传 `null`，格号以实际落点为准，遇到锁箱、水晶箱或硬墓还会改选可通行或可冒险进入的邻格递归投放。
+
+[普通关卡的 press](@levels/Level#L1059-L1141)先判坑和当前英雄身份，命中就坠落并返回，不另查飞行；否则看所传角色有无时间冻结。八种普通陷阱的暗格先提示后贯穿到明格，明格记下踩中，未冻结才调各自的 `trigger(cell, ch)`；[剪羊毛和变羊](@levels/Level#L1143-L1158)也记为踩中，但分别只要求角色非空、角色是三种机关羊之一，调用本身没有冻结保护。这里的三种是 `SheepSokoban`、`SheepSokobanSwitch`、`SheepSokobanCorner`，不包括普通羊、黑羊或停止羊。[变羊判断](@levels/traps/ChangeSheepTrap#trigger)
+
+- [未冻结](@levels/Level#L1179-L1189)时效果返回后才在可见格播声、对当前英雄中断动作、改成失效陷阱并刷新；[剪中三种机关羊](@levels/Level#L1208-L1227)改铺羊毛毯。末尾的变羊专用 `else if` 被前面覆盖，即便没有可变的羊也会消耗陷阱；[植物](@levels/Level#L1229-L1232)最后收到原参数。
+- [冻结时](@levels/Level#L1190-L1207)两条分支都直接播声、揭露当前地形、刷新、登记格号；[沙漏](@items/artifacts/TimekeepersHourglass#L277-L287,L298-L309)去重，脱离时先按登记顺序以空角色重新调用当前关卡，再清列表并解除冻结。不要把原角色连同格号保存，也不要再次执行已提前发生的剪除或替换。[存取的延迟格](@items/artifacts/TimekeepersHourglass#L311-L333)
+- [怪物入口](@levels/Level#L1235-L1308)先让不飞的怪物跌坑并返回，只匹配明陷阱，不走冻时逻辑；开门后贯穿到默认分支取消陷阱标记，高草不在此表中。[收尾](@levels/Level#L1310-L1345)用几个独立判断，变羊命中会两次设失效并刷新，可见时也会响两次；物品揭示格遇三种机关羊则因 `!trap && sheep` 清为空地，最后即使羊已销毁也把原对象交给植物。
+
+不同关卡不能共用一份无条件的分派表。[城镇](@levels/TownLevel#L346-L393,L421-L470)首次按格先处理库存，英雄入口有草、井、炼金、祭台和门，却没有八种普通陷阱；怪物入口仍有这八种。[矿洞首领层](@levels/MinesBossLevel#L69-L141,L145-L227)英雄首次触发先上锁并提示，英雄入口保留剪羊毛、变羊，怪物入口有剪羊毛却无变羊；[城堡](@levels/SokobanCastle#L252-L266,L337-L370,L390-L407,L478-L535)等解谜层也由怪物入口处理普通明陷阱，英雄入口的剪羊毛只认当前英雄，变羊可传普通羊，收尾没有基类的冻结延迟。另有空角色压剪羊毛格时不消耗陷阱却中断英雄并刷新格子的分支，见[入门](@levels/SokobanIntroLevel#L183-L193,L257-L278)、[龙洞](@levels/DragonCaveLevel#L183-L193,L289-L310)和[宝库](@levels/SokobanVaultLevel#L182-L192,L288-L309)。
+
+## 开门、踏草和掉落
+
+[门](@levels/features/Door#Door,enter,leave)的两个入口都只收格号。进入时先设开门并刷新，当前可见才重新观察、播开门声；离开时只要有物品堆就不关，否则改回门、刷新，可见才重新观察，不播开门声。[按格开门](@levels/Level#L1174-L1176,L1303-L1307)不要求角色非空；[虫群](@actors/mobs/Swarm#L90-L97)、[恶魔黏球](@actors/mobs/DemonGoo#L121-L128)、[毒黏球](@actors/mobs/PoisonGoo#L150-L157)还会对分裂体的位置直接开门，不必先模拟一次移动。
+
+[高草](@levels/features/HighGrass#HighGrass,trample)先把当前地图改成普通草并刷新，再决定传给掉落函数的等级：无人或无自然之力为零，未诅咒取等级加一后充能，诅咒取负一。先做常规掉落，再看当时已有的树皮状态决定是否追加，刷新快捷栏后才给守望者英雄施加五级树皮并加倍叶片，最后仅在格子可见时重新观察。所以第一次踏草前没有树皮的守望者不能靠本次刚得的状态追加，诅咒也只阻断常规掉落。[关卡传入自身、格号与可空角色](@levels/Level#L1160-L1162)
+
+1. [常规掉落](@levels/features/HighGrass#createItems)只在等级非负时依次判种子、蘑菇、露珠。种子与蘑菇在各自等级界线前用等级乘系数后截断再减，之后用固定上界；蘑菇还要先通过当前深度的生长检查。[捕蝇草种子和四类浆果](@levels/features/HighGrass#L122-L136)各再抽一次，抽值至少为对应累计数才投放并递增，前者受更多战利品开关影响；其他种子直接投放。
+2. [露珠](@levels/features/HighGrass#L145-L156)等级到三仍调用 `Int(1)`，通过后依次尝试黄、红、紫，首个成功就停，否则普通。整数大于二十又小于二十一、大于三十又小于三十一均不成立；紫色从四十八起改用一百减等级作上界。[随机函数](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L25-L39)单参数上界非正直接返回零，不抽随机数；正一虽必得零仍会抽。
+3. [追加掉落](@levels/features/HighGrass#createItemsExtra)对种子、蘑菇、浆果、丰富种子、腐莓种子、满月莓分别独立判定，可以同时出，不经过上面的累计限制。[普通物品](@levels/features/HighGrass#dropItems)开启自动拾取就试交给当前英雄，成功提示，失败或关闭才交给传入关卡落地并播动画；[露珠](@levels/features/HighGrass#dropDew)要求有瓶、开自动拾取且未满，按超级露珠开关从调用传来的两种量中选一，加完若[达到或超过容量](@items/DewVial#L440-L442)就截顶并提示颜色，不把溢出部分掉在地上；原已满、无瓶或关闭才整颗落地。
+
+## 炼金锅先选物品，再按投掷结果处理
+
+[英雄点非脚下的锅](@actors/hero/Hero#L1445-L1450)进入烹调动作，[可见时](@actors/hero/Hero#actCook)先就绪，再传英雄和目标格给锅，返回假；不可见则尝试靠近，失败也就绪并返回假。[AlchemyPot](@levels/features/AlchemyPot#AlchemyPot,TXT_SELECT_SEED,TXT_POT,TXT_FRUIT,TXT_POTION,TXT_OPTIONS,hero,pos,foundFruit,curItem)静态保存选种提示、锅标题、果实和药水按钮、选项说明，以及共享的英雄、锅格、找到果实标志和当前物品。
+
+[operate](@levels/features/AlchemyPot#operate)覆盖英雄和格号、清标志但不主动清当前物品；只有该格完全无堆才按[随身物品迭代顺序](@actors/hero/Belongings#L263-L294)逐件覆盖当前物品，遇首个没附药性的无味果就弹窗、记已找到、停止查找。选零才投该果，其他选项开选种窗口；有堆或没找到直接选种。[共享监听器](@levels/features/AlchemyPot#itemSelector)只对非空物品调用 `cast(hero, pos)`；[背包](@windows/WndBag#L224-L231,L409-L413,L439-L445)按种子模式过滤，返回可传空。回调读执行时的共享字段，不是每个窗口独有的一份参数。
+
+[投掷](@items/Item#cast)按弹道碰撞格而非原目标发射，英雄忙碌，飞行动画完成才拆出物品、调用 `onThrow`、花时间并继续。[种子落在锅上](@plants/Plant#L134-L161)走[普通落地](@items/Item#L142-L146)而不种植；[关卡](@levels/Level#L978-L995,L1021-L1025)把非种子非果实、无味果灌木种子、已附药或锅中已有堆时的果实，以及炼金工具诅咒时的投放随机改到邻接的 `EMPTY_SP`，找不到也没有重试上限。只有实际落到锅上触发[空角色按格](@levels/Level#L1168-L1172)才从这里进入[炼制](@actors/blobs/Alchemy#transmute)。
+
+[堆中恰好先种子后果实](@items/Heap#L576-L597)时烹调新果并销毁原堆；[否则](@items/Heap#L599-L659)累计纯种子数量和权重，混入其他物品则计数归零，按工具判定或最低数量决定能否炼药。未过门槛返回空且保留堆；通过则可能随机出药，否则按权重选种子、按其类型造药，无类型退回随机药。构造异常时堆已销毁却返回空，成功后工具还可能改出经验药；[非空结果](@actors/blobs/Alchemy#L52-L62)再交给关卡投放，仍受上面的改格规则约束。
+
+## 从确认跳坑到落地
+
+[接近相邻目标](@actors/hero/Hero#L1360-L1376)时，无人、是坑、英雄不飞且格子非实心才检查共享确认位；未确认先弹窗再中断，已确认直接用目标格坠落，两者都返回假。[Chasm 的文案与确认位](@levels/features/Chasm#Chasm,TXT_CHASM,TXT_YES,TXT_NO,TXT_JUMP,TXT_JUMPDANGER,TXT_JUMPDANGER2,jumpConfirmed)给两种流程共用标题和是非按钮：[一般深度](@levels/features/Chasm#heroJump)选零就置真并恢复，深度三十三用危险提示，选零只打开[第二次确认](@levels/features/Chasm#confirmChasmLevel)，再选零才置真并恢复；其余选择不恢复。[中断](@actors/hero/Hero#interrupt,resume)只在存活且动作符合未抵达的移动或上下楼时保存动作，清当前动作；恢复时取回上次动作、清上次动作、关闭伤害中断并 `next`，不是在按钮里直接换层。
+
+[坠落](@levels/features/Chasm#heroFall)先清确认位并播放下坠声，移除时间冻结（可能先重放压格）、隐身状态，驱散并清隐身计数；快照遍历销毁干玫瑰幽灵，深度一至二十四且本层未清时清上层步数。深度三十三若找到十字架就整组拆下，无论找到与否生命设一；找到 `SanChikarahTranscend` 才整组拆下并关对应全局标志，删除宠物的代码是注释。[仍存活](@levels/features/Chasm#L127-L140)才中断、设换层模式 `FALL`，仅普通关卡中目标格所属房间是弱地板房才置 `fallIntoPit`，否则置假，然后切场景；不存活只隐藏精灵而不换层。
+
+[换层](@scenes/InterlevelScene#L363-L378)先[检查宠物](@scenes/InterlevelScene#L550-L564)：有匹配宠物且不落入指定坑才把类型、等级、击杀、生命、经验、冷却存到英雄，销毁旧对象并标跟随，否则跟随位取原值与拥有宠物标志的交集。随后校正时间、保存；深度已达最深记录则新建，否则深度加一读层；按标志选坑位或随机重生位切层。[游戏画面进入 FALL 分支](@scenes/GameScene#L296-L303)才调[落地](@levels/features/Chasm#heroLand)：血花震屏、延长残废，按最大生命的三分之一到二分之一（整数截断、两端含）抽伤害，来源对象实现 `Hero.Doom`，死亡回调登记跌落失败并提示。[英雄死亡](@actors/hero/Hero#L1659-L1708,L1762-L1767)有祝福十字架可立即恢复，普通十字架进入复活选择，真正死亡才回调，不能把失败提前到受伤时。[怪物跌坑](@levels/features/Chasm#mobFall)则先 `die(null)` 再让怪物精灵下坠，不是直接销毁或传入英雄的死亡来源。[怪物死亡处理](@actors/mobs/Mob#L533-L587)

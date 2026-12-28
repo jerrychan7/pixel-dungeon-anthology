@@ -1,0 +1,22 @@
+Callers of "detachAll" (20):
+method com.github.epd.sprout.items::Item::detachAll (java) — items/Item.java:276
+  items/Item.java:252
+  actors/mobs/npcs/Blacksmith.java:194, 196
+  actors/mobs/npcs/Blacksmith.java:103
+  windows/WndWandmaker.java:98
+  items/Item.java:216
+  actors/mobs/npcs/Blacksmith2.java:124
+  levels/features/Chasm.java:107, 113
+  items/KindOfWeapon.java:36
+  actors/mobs/npcs/Blacksmith.java:213, 214, 215
+  items/teleporter/OtilukesJournal.java:140, 153, 170, 204, 215, 322
+  actors/hero/Belongings.java:181, 186
+  levels/traps/FleecingTrap.java:57
+  windows/WndTradeItem.java:231
+  actors/mobs/Thief.java:154
+  items/bombs/OrbOfZot.java:56
+  items/Item.java:288
+  actors/mobs/BlueCat.java:138
+  windows/WndImp.java:62
+  items/bags/Bag.java:54
+  items/Item.java:110

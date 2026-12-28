@@ -1,0 +1,90 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java** — 88 lines, 14 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.items.DewVial;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.quest.Mushroom;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.scenes.GameScene;
+12	import com.github.epd.sprout.sprites.TinkererSprite;
+13	import com.github.epd.sprout.utils.Utils;
+14	import com.github.epd.sprout.windows.WndQuest;
+15	import com.github.epd.sprout.windows.WndTinkerer3;
+16	
+17	public class Tinkerer3 extends NPC {
+18	
+19		{
+20			name = Messages.get(Tinkerer1.class, "name");
+21			spriteClass = TinkererSprite.class;
+22	
+23			properties.add(Property.IMMOVABLE);
+24		}
+25	
+26		private static final String TXT_DUNGEON = Messages.get(Tinkerer1.class, "dungeon3");
+27	
+28	
+29		private static final String TXT_DUNGEON2 = Messages.get(Tinkerer1.class, "dungeon2");
+30	
+31		private static final String TXT_MUSH = Messages.get(Tinkerer1.class, "mush");
+32	
+33		@Override
+34		protected boolean act() {
+35			throwItem();
+36			return super.act();
+37		}
+38	
+39		@Override
+40		public int defenseSkill(Char enemy) {
+41			return 1000;
+42		}
+43	
+44		@Override
+45		public String defenseVerb() {
+46			return Messages.get(Tinkerer1.class, "def");
+47		}
+48	
+49		@Override
+50		public void damage(int dmg, Object src) {
+51		}
+52	
+53		@Override
+54		public void add(Buff buff) {
+55		}
+56	
+57		@Override
+58		public boolean reset() {
+59			return true;
+60		}
+61	
+62		@Override
+63		public boolean interact() {
+64	
+65			sprite.turnTo(pos, Dungeon.hero.pos);
+66			Item item = Dungeon.hero.belongings.getItem(Mushroom.class);
+67			Item vial = Dungeon.hero.belongings.getItem(DewVial.class);
+68			if (item != null && vial != null) {
+69				GameScene.show(new WndTinkerer3(this, item));
+70			} else if (item == null && vial != null) {
+71				tell(TXT_DUNGEON);
+72			} else {
+73				tell(TXT_DUNGEON2);
+74			}
+75			return false;
+76		}
+77	
+78		private void tell(String format, Object... args) {
+79			GameScene.show(new WndQuest(this, Utils.format(format, args)));
+80		}
+81	
+82		@Override
+83		public String description() {
+84			return Messages.get(Tinkerer1.class, "desc2");
+85		}
+86	
+87	}
+88	

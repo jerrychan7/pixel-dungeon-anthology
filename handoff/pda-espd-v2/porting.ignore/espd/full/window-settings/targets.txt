@@ -1,0 +1,9 @@
+app/src/main/java/com/github/epd/sprout/windows/WndAscend.java
+app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java
+app/src/main/java/com/github/epd/sprout/windows/WndDescend.java
+app/src/main/java/com/github/epd/sprout/windows/WndEasySettings.java
+app/src/main/java/com/github/epd/sprout/windows/WndError.java
+app/src/main/java/com/github/epd/sprout/windows/WndGame.java
+app/src/main/java/com/github/epd/sprout/windows/WndLangs.java
+app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java
+app/src/main/java/com/github/epd/sprout/windows/WndSettings.java

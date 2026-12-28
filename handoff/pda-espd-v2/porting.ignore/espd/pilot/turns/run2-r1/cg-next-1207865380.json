@@ -1,0 +1,1486 @@
+{
+  "symbol": "next",
+  "targets": [
+    {
+      "name": "next",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 148,
+      "id": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::next",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "next",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 148,
+        "id": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::next",
+        "language": "java"
+      },
+      "roots": [
+        "method:7ab3747fe1cf8c75a97c2ef8273c1e01"
+      ],
+      "callers": [
+        {
+          "id": "method:04b0cb8d7683e1dc5cd57d21cdddf656",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java",
+          "startLine": 112,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            114
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:101c91d3cf2d108954125d9249dbf923",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+          "startLine": 151,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            153
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1618461c3c1cf022f2ca77f020b44752",
+          "name": "onZapComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java",
+          "startLine": 111,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:18b944ea13e34bba510b8b155da4c766",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+          "startLine": 157,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            159
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:27d26e92a5a49ce441242d6bebbf1bf0",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java",
+          "startLine": 116,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            118
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33168c1013edc2a41426cdb68e9af41b",
+          "name": "onZapComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+          "startLine": 146,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            148
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:350b5dc1d657357937d8808ce9dd31bb",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+          "startLine": 169,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            171
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:35d12de794da879d33e668dacfd5901a",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java",
+          "startLine": 171,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            173
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3c7cc8b84b97b7308f84833f49c28a93",
+          "name": "onZapComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+          "startLine": 153,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            155
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3d084ba41d1a69d7384b475e1c8d61ae",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+          "startLine": 165,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            167
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3ff1218ee8da5c20579c2195f17ff6e7",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java",
+          "startLine": 118,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            120
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:420c3c4caa5433262865d76460835531",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java",
+          "startLine": 116,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            118
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4930a6ab93f01b9f1ad318de2d4d7f50",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:596b3a1ce0db43096005fc4e1b9b610f",
+          "name": "onZapComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+          "startLine": 149,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            151
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5e8d84d86b3e638bd6ff133ff1441f46",
+          "name": "onZapComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+          "startLine": 152,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            154
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:672621ebde00a97e062f639654b067ac",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java",
+          "startLine": 111,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:77477372a4c461c3f7811482c665f817",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java",
+          "startLine": 110,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7a33c2f01a0f8c35101723ca450d7aa0",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+          "startLine": 154,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            156
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7cd29e73fd64771d74d0787538f448ab",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+          "startLine": 225,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            227
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8041ff6954949d63eadf2b3f696cc946",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java",
+          "startLine": 115,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            117
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:83c8b5ac053d1aa93e2b4a2dc0be36b5",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java",
+          "startLine": 112,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            114
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8bf619e0161ea321cffbeff306da7487",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+          "startLine": 158,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            160
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9c3cdcf6b62da590a9e4da329261651d",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            86
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a3d5d660c468901daec6d1a54990c43b",
+          "name": "onZapComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java",
+          "startLine": 166,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            168
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a5c298ba5a44251fab3134d4311a6f21",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java",
+          "startLine": 99,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            101
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:adcf9f77111fb52e6506b1a598e4e8e5",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java",
+          "startLine": 132,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ae78e0478c64c6738ee89b68657cd001",
+          "name": "onZapComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java",
+          "startLine": 110,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            112
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c6e50ccc2f3502ed67d218334df7b53e",
+          "name": "next",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1965,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1967
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c9aaf9bdad9318cd9895fbe47875a604",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java",
+          "startLine": 132,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cbbff1ae949ef3f690622c328cae7241",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java",
+          "startLine": 80,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            82
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d3dfb73f1045a3d345e250f4a97c850c",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+          "startLine": 180,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            182
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d5e36f38d9fca2e4350ea3022b02efde",
+          "name": "onAttackComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 539,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            540
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dbfb607dcbca93326c2b72ea15615fb8",
+          "name": "onOperateComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 543,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            544
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e354f3d0baae700b325eb8a416652fa0",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            92
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e71268f73c902af9cb5150197108a832",
+          "name": "onZapComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java",
+          "startLine": 111,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ff95e43ee887f6fc2adf296d05a13070",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:04b0cb8d7683e1dc5cd57d21cdddf656",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 114,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:101c91d3cf2d108954125d9249dbf923",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 153,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:1618461c3c1cf022f2ca77f020b44752",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 113,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:18b944ea13e34bba510b8b155da4c766",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 159,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:27d26e92a5a49ce441242d6bebbf1bf0",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 118,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:33168c1013edc2a41426cdb68e9af41b",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 148,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:350b5dc1d657357937d8808ce9dd31bb",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 171,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:35d12de794da879d33e668dacfd5901a",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 173,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3c7cc8b84b97b7308f84833f49c28a93",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 155,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3d084ba41d1a69d7384b475e1c8d61ae",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 167,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3ff1218ee8da5c20579c2195f17ff6e7",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 120,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:420c3c4caa5433262865d76460835531",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 118,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4930a6ab93f01b9f1ad318de2d4d7f50",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 123,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:596b3a1ce0db43096005fc4e1b9b610f",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 151,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5e8d84d86b3e638bd6ff133ff1441f46",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 154,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:672621ebde00a97e062f639654b067ac",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 113,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:77477372a4c461c3f7811482c665f817",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 112,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7a33c2f01a0f8c35101723ca450d7aa0",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 156,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7cd29e73fd64771d74d0787538f448ab",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 227,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8041ff6954949d63eadf2b3f696cc946",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 117,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:83c8b5ac053d1aa93e2b4a2dc0be36b5",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 114,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8bf619e0161ea321cffbeff306da7487",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 160,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9c3cdcf6b62da590a9e4da329261651d",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 86,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:a3d5d660c468901daec6d1a54990c43b",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 168,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a5c298ba5a44251fab3134d4311a6f21",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 101,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:adcf9f77111fb52e6506b1a598e4e8e5",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 134,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ae78e0478c64c6738ee89b68657cd001",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 112,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c6e50ccc2f3502ed67d218334df7b53e",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 1967,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c9aaf9bdad9318cd9895fbe47875a604",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 134,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:cbbff1ae949ef3f690622c328cae7241",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 82,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d3dfb73f1045a3d345e250f4a97c850c",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 182,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d5e36f38d9fca2e4350ea3022b02efde",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 540,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:dbfb607dcbca93326c2b72ea15615fb8",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 544,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e354f3d0baae700b325eb8a416652fa0",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 92,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e71268f73c902af9cb5150197108a832",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 113,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ff95e43ee887f6fc2adf296d05a13070",
+          "target": "method:7ab3747fe1cf8c75a97c2ef8273c1e01",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "next"
+          },
+          "line": 123,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 36,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java",
+      "startLine": 112,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        114
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+      "startLine": 151,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        153
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZapComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java",
+      "startLine": 111,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+      "startLine": 157,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        159
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java",
+      "startLine": 116,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        118
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZapComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+      "startLine": 146,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        148
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+      "startLine": 169,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        171
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java",
+      "startLine": 171,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        173
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZapComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+      "startLine": 153,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        155
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+      "startLine": 165,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        167
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java",
+      "startLine": 118,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        120
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java",
+      "startLine": 116,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        118
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java",
+      "startLine": 121,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZapComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+      "startLine": 149,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        151
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZapComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+      "startLine": 152,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        154
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java",
+      "startLine": 111,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java",
+      "startLine": 110,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+      "startLine": 154,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        156
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+      "startLine": 225,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        227
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java",
+      "startLine": 115,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        117
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java",
+      "startLine": 112,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        114
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+      "startLine": 158,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        160
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        86
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZapComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java",
+      "startLine": 166,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        168
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java",
+      "startLine": 99,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        101
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java",
+      "startLine": 132,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZapComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java",
+      "startLine": 110,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        112
+      ],
+      "recursive": false
+    },
+    {
+      "name": "next",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1965,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1967
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java",
+      "startLine": 132,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java",
+      "startLine": 80,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        82
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+      "startLine": 180,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        182
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onAttackComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 539,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        540
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onOperateComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 543,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        544
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        92
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZapComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java",
+      "startLine": 111,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+      "startLine": 121,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 36,
+  "limit": 100000,
+  "truncated": false
+}

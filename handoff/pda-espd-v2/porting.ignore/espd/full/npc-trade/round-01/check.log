@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/npc-trade/round-01/npc-trade.md sha256=8ec7964a9147224b2c3bdc8f2aef9ce5a8f1672c42fbdb6e864e88a33b89a5a5
+porting.ignore/espd/full/npc-trade/targets.txt sha256=347e2edc517d17492c2f7ced891036642b35e148e3762ae2e1ab8587d637a7fc
+
+检查了 1 份文档、0 份源码，共 165 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java show=37 coverage=37 一致=true 已指到=37 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/ImpShopkeeper.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java show=39 coverage=39 一致=true 已指到=39 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

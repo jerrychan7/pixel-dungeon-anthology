@@ -1,0 +1,192 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java** — 190 lines, 21 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Poison;
+11	import com.github.epd.sprout.effects.CellEmitter;
+12	import com.github.epd.sprout.effects.Speck;
+13	import com.github.epd.sprout.effects.particles.ElmoParticle;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.teleporter.TenguKey;
+16	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+17	import com.github.epd.sprout.items.weapon.enchantments.Death;
+18	import com.github.epd.sprout.levels.Level;
+19	import com.github.epd.sprout.mechanics.Ballistica;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.scenes.GameScene;
+22	import com.github.epd.sprout.sprites.TenguSprite;
+23	import com.watabou.noosa.audio.Sample;
+24	import com.watabou.utils.Random;
+25	
+26	import java.util.HashSet;
+27	
+28	public class TenguEscape extends Mob {
+29	
+30		private static final int JUMP_DELAY = 5;
+31		private static final int JUMPS_TO_ESCAPE = 5;
+32		protected static final float SPAWN_DELAY = 2f;
+33	
+34		{
+35			name = Messages.get(Tengu.class, "name");
+36			spriteClass = TenguSprite.class;
+37			baseSpeed = 1f;
+38	
+39			HP = HT = 100;
+40			EXP = 0;
+41			defenseSkill = 30;
+42	
+43			properties.add(Property.UNDEAD);
+44			properties.add(Property.BOSS);
+45		}
+46	
+47		private int timeToJump = JUMP_DELAY;
+48		private int escapeCount = JUMPS_TO_ESCAPE;
+49		private int jumps = 0;
+50	
+51	
+52		@Override
+53		public int damageRoll() {
+54			return Random.NormalIntRange(15, 18);
+55		}
+56	
+57		@Override
+58		public int attackSkill(Char target) {
+59			return 20;
+60		}
+61	
+62		@Override
+63		public int dr() {
+64			return 15;
+65		}
+66	
+67	
+68		@Override
+69		public void die(Object cause) {
+70	
+71			//super.die(cause);
+72	
+73			if (jumps >= JUMPS_TO_ESCAPE) {
+74				yell(Messages.get(TenguEscape.class, "escape"));
+75			} else {
+76				yell(Messages.get(this, "e2", Dungeon.hero.givenName()));
+77				if (!Dungeon.limitedDrops.tengukey.dropped()) {
+78					Dungeon.limitedDrops.tengukey.drop();
+79					Item.autocollect(new TenguKey(), pos);
+80				}
+81			}
+82			destroy();
+83			sprite.killAndErase();
+84			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+85	
+86		}
+87	
+88		@Override
+89		protected boolean getCloser(int target) {
+90			if (Level.fieldOfView[target] && jumps < JUMPS_TO_ESCAPE) {
+91				jump();
+92				return true;
+93			} else {
+94				return super.getCloser(target);
+95			}
+96		}
+97	
+98		@Override
+99		protected boolean canAttack(Char enemy) {
+100			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+101		}
+102	
+103		@Override
+104		protected boolean doAttack(Char enemy) {
+105			timeToJump--;
+106			if (timeToJump <= 0 && jumps < JUMPS_TO_ESCAPE) {
+107				jump();
+108				return true;
+109			} else {
+110				return super.doAttack(enemy);
+111			}
+112		}
+113	
+114		private void jump() {
+115			timeToJump = JUMP_DELAY;
+116			escapeCount = JUMPS_TO_ESCAPE;
+117	
+118	
+119			//GLog.i("%s! ",(JUMPS_TO_ESCAPE-jumps));
+120	
+121			int newPos;
+122			do {
+123				newPos = Random.Int(Dungeon.level.getLength());
+124			} while (!Level.passable[newPos]
+125					|| Dungeon.level.adjacent(newPos, Dungeon.hero.pos)
+126					|| Actor.findChar(newPos) != null);
+127	
+128			sprite.move(pos, newPos);
+129			move(newPos);
+130	
+131			if (Dungeon.visible[newPos]) {
+132				CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+133				Sample.INSTANCE.play(Assets.SND_PUFF);
+134			}
+135	
+136			spend(1 / speed());
+137	
+138			jumps++;
+139	
+140			if (jumps >= JUMPS_TO_ESCAPE) {
+141				HP = 1;
+142				Buff.affect(this, Poison.class).set(Poison.durationFactor(this) * 2);
+143			}
+144	
+145		}
+146	
+147		public static TenguEscape spawnAt(int pos) {
+148			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+149	
+150				TenguEscape w = new TenguEscape();
+151				w.pos = pos;
+152				w.state = w.HUNTING;
+153				GameScene.add(w, SPAWN_DELAY);
+154	
+155				//w.sprite.alpha(0);
+156				//w.sprite.parent.add(new AlphaTweener(w.sprite, 1, 0.5f));
+157	
+158				return w;
+159	
+160			} else {
+161				return null;
+162			}
+163		}
+164	
+165		@Override
+166		public void notice() {
+167			super.notice();
+168			yell(Messages.get(TenguEscape.class, "notice"));
+169		}
+170	
+171		@Override
+172		public String description() {
+173			return Messages.get(Tengu.class, "desc");
+174		}
+175	
+176		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+177	
+178		static {
+179			RESISTANCES.add(ToxicGas.class);
+180			RESISTANCES.add(Poison.class);
+181			RESISTANCES.add(Death.class);
+182			RESISTANCES.add(ScrollOfPsionicBlast.class);
+183		}
+184	
+185		@Override
+186		public HashSet<Class<?>> resistances() {
+187			return RESISTANCES;
+188		}
+189	}
+190	

@@ -1,0 +1,21 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/ImpShopkeeper.java** — 19 lines, 3 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.sprites.ImpSprite;
+6	
+7	public class ImpShopkeeper extends Shopkeeper {
+8	
+9		{
+10			name = Messages.get(Imp.class, "name");
+11			spriteClass = ImpSprite.class;
+12		}
+13	
+14		@Override
+15		public String description() {
+16			return Messages.get(Imp.class, "desc");
+17		}
+18	}
+19	

@@ -1,0 +1,16 @@
+**hide** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/ui/Window.java:112
+**Signature:** `void ()`
+
+```java
+112		public void hide() {
+113			if (parent != null) {
+114				parent.erase(this);
+115			}
+116			destroy();
+117		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** erase (app/src/main/java/com/watabou/noosa/Group.java:145), destroy (app/src/main/java/com/github/epd/sprout/ui/Window.java:119), hide (app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:185) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:185]
+**Called by ←** onClick (app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java:33), onBackPressed (app/src/main/java/com/github/epd/sprout/ui/Window.java:144), onClick (app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java:22), onClick (app/src/main/java/com/github/epd/sprout/windows/WndHero.java:286), onClick (app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java:22), onMenuPressed (app/src/main/java/com/github/epd/sprout/windows/WndBag.java:221), onClick (app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java:30), onClick (app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:74), onClick (app/src/main/java/com/github/epd/sprout/windows/WndBag.java:438, 442), onClick (app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:171), onClick (app/src/main/java/com/github/epd/sprout/windows/WndHero.java:468), onClick (app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java:23), +54 more

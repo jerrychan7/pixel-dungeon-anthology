@@ -1,0 +1,25 @@
+
+Callers of "item" (7):
+
+method com.github.epd.sprout.ui::ItemSlot::item (java) — app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:148
+method      ItemSlot
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:92
+
+method      item
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:161
+
+method      item
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:214
+
+method      item
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:374
+
+method      item
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:153
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:67
+
+method      ItemButton
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:274
+

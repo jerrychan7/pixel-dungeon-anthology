@@ -1,0 +1,61 @@
+**app/src/main/java/com/github/epd/sprout/ui/ExitButton.java** — 59 lines, 9 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, app/src/main/java/com/github/epd/sprout/scenes/StartScene.java, app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/watabou/noosa/ui/Button.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.scenes.TitleScene;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.noosa.Image;
+9	import com.watabou.noosa.audio.Sample;
+10	import com.watabou.noosa.ui.Button;
+11	
+12	public class ExitButton extends Button {
+13	
+14		protected Image image;
+15	
+16		public ExitButton() {
+17			super();
+18	
+19			width = image.width;
+20			height = image.height;
+21		}
+22	
+23		@Override
+24		protected void createChildren() {
+25			super.createChildren();
+26	
+27			image = Icons.EXIT.get();
+28			add(image);
+29		}
+30	
+31		@Override
+32		protected void layout() {
+33			super.layout();
+34	
+35			image.x = x;
+36			image.y = y;
+37		}
+38	
+39		@Override
+40		protected void onTouchDown() {
+41			image.brightness(1.5f);
+42			Sample.INSTANCE.play(Assets.SND_CLICK);
+43		}
+44	
+45		@Override
+46		protected void onTouchUp() {
+47			image.resetColor();
+48		}
+49	
+50		@Override
+51		protected void onClick() {
+52			if (Game.scene() instanceof TitleScene) {
+53				Game.instance.finish();
+54			} else {
+55				ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+56			}
+57		}
+58	}
+59	

@@ -1,0 +1,22 @@
+
+Callers of "Bestiary.mutable" (6):
+
+method com.github.epd.sprout.actors.mobs::Bestiary::mutable (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:21
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:217
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:228
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:199
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:531
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:356
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:222
+

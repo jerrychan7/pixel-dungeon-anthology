@@ -1,0 +1,2 @@
+tree-d786b6d5fe7665da / run2,gate2 / task-39、47，turns-r1 独立初审阶段意见（04:28:21）
+已核对初稿 SHA，读完全稿及 Actor 41 成员，37 名称的 callers 均无截断（含同名根、两条 add）。先报两处必改：①稿58、142–144，Hero.actCollect:711–757 先花2、开操作；抽中后 Item.autocollect:194–202 在自动拾取且普通物品装包成功时走 doPickUp:91–105 → Hero.spendAndNext:466–470 → Actor.next:148–152，在改地形和返回假之前已可清 current；关闭、装包失败、未抽中才无此让出，不能按一律等操作完成。回调 Hero:1804–1840 仍读取当时动作，不能快照。②稿48–50、144，CharSprite:257–263、315–321 和 MovieClip:25–30：麻痹/冰冻置 paused，动画不推进而每次 update 主动 listener.onComplete(curAnim)，仍走 CharSprite:423–440 的自定义或攻击/操作回调；不能仅等末帧。继续核查其他失败/特殊入口。

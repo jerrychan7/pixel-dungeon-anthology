@@ -1,0 +1,15 @@
+**app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java** — 387 lines, 34 symbols · used by 16 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java, app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, +8 more
+
+233					Char ch = Actor.findChar(c);
+234					if (ch != null) {
+235						// those not at the center of the blast take damage less
+236						// consistently.
+237						int minDamage = c == cell ? Dungeon.depth * 6 : Dungeon.depth * 3;
+238						int maxDamage = 5 + Dungeon.depth * 15;
+239	
+240						int dmg = Random.NormalIntRange(minDamage, maxDamage)
+241								- Random.Int(ch.dr());
+242						if (dmg > 0) {
+243							ch.damage(dmg, this);
+244						}
+

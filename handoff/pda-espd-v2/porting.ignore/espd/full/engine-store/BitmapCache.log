@@ -1,0 +1,109 @@
+**app/src/main/java/com/watabou/utils/BitmapCache.java** — 107 lines, 14 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/watabou/noosa/Game.java
+
+1	
+2	package com.watabou.utils;
+3	
+4	import android.content.Context;
+5	import android.graphics.Bitmap;
+6	import android.graphics.BitmapFactory;
+7	
+8	import java.io.IOException;
+9	import java.io.InputStream;
+10	import java.util.HashMap;
+11	
+12	public class BitmapCache {
+13	
+14		private static final String DEFAULT = "__default";
+15	
+16		private static HashMap<String, Layer> layers = new HashMap<String, BitmapCache.Layer>();
+17	
+18		private static BitmapFactory.Options opts = new BitmapFactory.Options();
+19	
+20		static {
+21			opts.inDither = false;
+22		}
+23	
+24		public static Context context;
+25	
+26		public static Bitmap get(String assetName) {
+27			return get(DEFAULT, assetName);
+28		}
+29	
+30		public static Bitmap get(String layerName, String assetName) {
+31	
+32			Layer layer;
+33			if (!layers.containsKey(layerName)) {
+34				layer = new Layer();
+35				layers.put(layerName, layer);
+36			} else {
+37				layer = layers.get(layerName);
+38			}
+39	
+40			if (layer.containsKey(assetName)) {
+41				return layer.get(assetName);
+42			} else {
+43	
+44				try {
+45					InputStream stream = context.getResources().getAssets().open(assetName);
+46					Bitmap bmp = BitmapFactory.decodeStream(stream, null, opts);
+47					layer.put(assetName, bmp);
+48					return bmp;
+49				} catch (IOException e) {
+50					return null;
+51				}
+52	
+53			}
+54		}
+55	
+56		public static Bitmap get(int resID) {
+57			return get(DEFAULT, resID);
+58		}
+59	
+60		public static Bitmap get(String layerName, int resID) {
+61	
+62			Layer layer;
+63			if (!layers.containsKey(layerName)) {
+64				layer = new Layer();
+65				layers.put(layerName, layer);
+66			} else {
+67				layer = layers.get(layerName);
+68			}
+69	
+70			if (layer.containsKey(resID)) {
+71				return layer.get(resID);
+72			} else {
+73	
+74				Bitmap bmp = BitmapFactory.decodeResource(context.getResources(), resID);
+75				layer.put(resID, bmp);
+76				return bmp;
+77	
+78			}
+79		}
+80	
+81		public static void clear(String layerName) {
+82			if (layers.containsKey(layerName)) {
+83				layers.get(layerName).clear();
+84				layers.remove(layerName);
+85			}
+86		}
+87	
+88		public static void clear() {
+89			for (Layer layer : layers.values()) {
+90				layer.clear();
+91			}
+92			layers.clear();
+93		}
+94	
+95		@SuppressWarnings("serial")
+96		private static class Layer extends HashMap<Object, Bitmap> {
+97	
+98			@Override
+99			public void clear() {
+100				for (Bitmap bmp : values()) {
+101					bmp.recycle();
+102				}
+103				super.clear();
+104			}
+105		}
+106	}
+107	

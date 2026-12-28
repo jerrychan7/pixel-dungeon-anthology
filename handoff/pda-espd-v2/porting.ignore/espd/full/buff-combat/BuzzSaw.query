@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:ed3798977a9bcc43eb426dda97acee4c",
+    "kind": "class",
+    "name": "BuzzSaw",
+    "qualifiedName": "com.github.epd.sprout.items.weapon.enchantments::BuzzSaw",
+    "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java",
+    "language": "java",
+    "startLine": 17,
+    "endLine": 88,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293148121
+  },
+  "score": 117.65646395121655
+}

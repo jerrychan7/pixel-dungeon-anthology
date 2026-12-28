@@ -1,0 +1,47 @@
+8	public class HealthBar extends Component {
+10		private static final int COLOR_BG = 0xFFCC0000;
+11		private static final int COLOR_HP = 0xFF00EE00;
+12		private static final int COLOR_SHLD = 0xFFBBEEBB;
+14		private static final int HEIGHT = 2;
+16		private ColorBlock Bg;
+17		private ColorBlock Shld;
+18		private ColorBlock Hp;
+20		private float health;
+21		private float shield;
+23		@Override
+24		protected void createChildren() {
+25			Bg = new ColorBlock(1, 1, COLOR_BG);
+26			add(Bg);
+28			Shld = new ColorBlock(1, 1, COLOR_SHLD);
+29			//	add( Shld );
+31			Hp = new ColorBlock(1, 1, COLOR_HP);
+32			add(Hp);
+34			height = HEIGHT;
+35		}
+37		@Override
+38		protected void layout() {
+40			Bg.x = Shld.x = Hp.x = x;
+41			Bg.y = Shld.y = Hp.y = y;
+43			Bg.size( width, HEIGHT );
+45			//logic here rounds up to the nearest pixel
+46			float pixelWidth = width;
+47			if (camera() != null) pixelWidth *= camera().zoom;
+48		//	Shld.size( width * (float)Math.ceil(shield * pixelWidth)/pixelWidth, HEIGHT );
+49			Hp.size( width * (float)Math.ceil(health * pixelWidth)/pixelWidth, HEIGHT );
+51			height = HEIGHT;
+52		}
+54		public void level(float value) {
+55			level(value, 0f);
+56		}
+58		public void level(float health, float shield) {
+59			this.health = health;
+60			this.shield = shield;
+61			layout();
+62		}
+64		public void level(Char c) {
+65			float health = c.HP;
+66			float shield = c.SHLD;
+67			float max = Math.max(health + shield, c.HT);
+69			level(health / max, (health + shield) / max);
+70		}
+71	}

@@ -1,0 +1,386 @@
+
+Callers of "ItemSprite" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.sprites::ItemSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:25 (124):
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:19
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:12
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:21
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:11
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:8
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java:11
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:32
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:7
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:21
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:13
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:23
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:9
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:12
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:10
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java:10
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:7
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:15
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:21
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java:5
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:15
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:16
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:6
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:9
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:13
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:24
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:29
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:8
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:10
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:13
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:8
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:54
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:16
+
+namespace   com.github.epd.sprout.items.weapon [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:34
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:18
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:13
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:11
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:14
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:16
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:10
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java:13
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:11
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:12
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:22
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:39
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Paralysis.java:10
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:49
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:20
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:7
+
+method      WndItem [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:34
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:161
+
+method      WndDewDrawInfo [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:39
+
+method      WndDewVial [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:51
+
+method      WndChooseWay [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:29
+
+method      WndAscend [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:30
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:214
+
+method      WndHelp [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java:21
+
+method      WndTinkerer [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:25
+
+method      createDescription [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:200
+
+method      WndTinkerer3 [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:24
+
+method      fillFields [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:58, 62
+
+method      IconTitle [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:31
+
+method      WndOtilukeMessage [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:29
+
+method      WndResurrect [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:37
+
+method      WndWandmaker [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:41
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:100
+
+method      WndTinkerer2 [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:45
+
+method      WndDescend [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:31
+
+method      WndImp [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:34
+
+field       BLUE [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:20
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:27
+
+field       GREEN [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:16
+
+field       GREEN [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:22
+
+field       GREY [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java:21
+
+field       GREEN [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java:17
+
+field       sprite [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:138
+
+field       RED [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java:19
+
+field       RED [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:22
+
+field       YELLOW [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Paralysis.java:18
+
+field       PINK [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:25
+
+field       BLUE [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:23
+
+field       shield [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:145
+
+field       BLACK [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:18
+
+field       PURPLE [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:18
+
+field       RED [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:20
+
+field       PINK [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:21
+
+field       RED [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:21
+
+field       PURPLE [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:24
+
+field       PURPLE [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java:20
+
+field       BLUE [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java:19
+
+field       GREY [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:27
+
+field       RED [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java:16
+
+field       potionGlow [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:62
+
+field       sprite [references]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:81
+
+field       GREEN [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:22
+
+field       ORANGE [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:20
+
+field       BLUE [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:21
+
+field       PURPLE [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:23
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:364, 365
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:416
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:176
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:384, 385
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:170
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:158
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:134
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:342
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:178
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:289
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:324
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:171
+
+method      reset [references]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:461, 462
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:181
+
+method      glowing [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:314
+
+
+method com.github.epd.sprout.sprites::ItemSprite::ItemSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:41 (2):
+
+method      view [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:135
+
+method      view [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:139
+

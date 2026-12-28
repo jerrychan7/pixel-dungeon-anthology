@@ -1,0 +1,7 @@
+
+Callers of "flipHorizontal" (1):
+
+field com.watabou.noosa::NinePatch::flipHorizontal (java) — app/src/main/java/com/watabou/noosa/NinePatch.java:32
+method      flip
+  app/src/main/java/com/github/epd/sprout/ui/Tag.java:51
+

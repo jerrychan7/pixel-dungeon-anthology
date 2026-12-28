@@ -1,0 +1,25 @@
+
+Callers of "GreenDragon" (7):
+
+class com.github.epd.sprout.actors.mobs.pets::GreenDragon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:27
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:11
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:27
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:9
+
+method      act [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:598
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:166
+
+method      petCall [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:144
+

@@ -1,0 +1,86 @@
+{
+  "symbol": "inside",
+  "targets": [
+    {
+      "name": "inside",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+      "startLine": 44,
+      "id": "method:af08d317df3561545697e88d6378f1bf",
+      "qualifiedName": "com.watabou.noosa.ui::Component::inside",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Component.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "inside",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+        "startLine": 44,
+        "id": "method:af08d317df3561545697e88d6378f1bf",
+        "qualifiedName": "com.watabou.noosa.ui::Component::inside",
+        "language": "java"
+      },
+      "roots": [
+        "method:af08d317df3561545697e88d6378f1bf"
+      ],
+      "callers": [
+        {
+          "id": "method:022bb7e8cef5779db12eb27f4e75aa3b",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java",
+          "startLine": 176,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            177
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:022bb7e8cef5779db12eb27f4e75aa3b",
+          "target": "method:af08d317df3561545697e88d6378f1bf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "inside"
+          },
+          "line": 177,
+          "column": 21,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java",
+      "startLine": 176,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        177
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 2000,
+  "truncated": false
+}

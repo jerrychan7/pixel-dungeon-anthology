@@ -1,0 +1,96 @@
+**app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java** — 94 lines, 11 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.mobs.pets.GreenDragon;
+8	import com.github.epd.sprout.effects.Lightning;
+9	import com.github.epd.sprout.scenes.GameScene;
+10	import com.github.epd.sprout.ui.HealthBar;
+11	import com.watabou.noosa.TextureFilm;
+12	
+13	public class GreenDragonSprite extends MobSprite {
+14	
+15		public HealthBar hpBar;
+16	
+17		//Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death RBVG
+18	
+19		public GreenDragonSprite() {
+20			super();
+21	
+22			texture(Assets.PETDRAGON);
+23	
+24			TextureFilm frames = new TextureFilm(texture, 16, 16);
+25	
+26			idle = new Animation(2, true);
+27			idle.frames(frames, 48, 49, 50, 51);
+28	
+29			run = new Animation(8, true);
+30			run.frames(frames, 52, 53, 54, 55);
+31	
+32			attack = new Animation(8, false);
+33			attack.frames(frames, 56, 57, 58, 59);
+34	
+35			zap = attack.clone();
+36	
+37			die = new Animation(8, false);
+38			die.frames(frames, 60, 61, 62, 63);
+39	
+40			play(idle);
+41		}
+42	
+43		@Override
+44		public void zap(int pos) {
+45	
+46			parent.add(new Lightning(ch.pos, pos, (GreenDragon) ch));
+47	
+48			turnTo(ch.pos, pos);
+49			play(zap);
+50		}
+51	
+52		@Override
+53		public void link(Char ch) {
+54			super.link(ch);
+55			if (ch instanceof GreenDragon) {
+56				final Char finalCH = ch;
+57				hpBar = new HealthBar() {
+58					@Override
+59					public synchronized void update() {
+60						super.update();
+61						hpBar.setRect(finalCH.sprite.x, finalCH.sprite.y - 3, finalCH.sprite.width, hpBar.height());
+62						hpBar.level(finalCH);
+63						visible = finalCH.sprite.visible;
+64					}
+65				};
+66				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+67			}
+68		}
+69	
+70		@Override
+71		public int blood() {
+72			return 0xFFcdcdb7;
+73		}
+74	
+75		@Override
+76		public void die() {
+77			super.die();
+78	
+79			if (hpBar != null) {
+80				hpBar.killAndErase();
+81			}
+82		}
+83	
+84		@Override
+85		public void killAndErase(){
+86	
+87			if (hpBar != null) {
+88				hpBar.killAndErase();
+89			}
+90	
+91			super.killAndErase();
+92		}
+93	}
+94	

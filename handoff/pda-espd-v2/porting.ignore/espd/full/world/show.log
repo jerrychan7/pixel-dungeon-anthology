@@ -1,0 +1,167 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/Dungeon.java：行数 1373；类型 2、方法 56、属性 107；字段 39、常量 51、枚举常量 17；匿名类 0、匿名方法 0。
+类 `Dungeon` L90–1373；字段 38、常量 51
+  枚举 `limitedDrops` L95–117；字段 1、枚举常量 17
+    枚举常量 `strengthPotions` L97
+    枚举常量 `upgradeEaterSeed` L97
+    枚举常量 `arcaneStyli` L97
+    枚举常量 `upgradeScrolls` L97
+    枚举常量 `berries` L97
+    枚举常量 `nornstones` L100
+    枚举常量 `vaultpage` L103
+    枚举常量 `spork` L103
+    枚举常量 `armband` L103
+    枚举常量 `caveskey` L103
+    枚举常量 `royalspork` L103
+    枚举常量 `dragoncave` L104
+    枚举常量 `safespotpage` L104
+    枚举常量 `ancientcoin` L104
+    枚举常量 `tengukey` L104
+    枚举常量 `conchshell` L104
+    枚举常量 `bone` L104
+    字段 `count` L106
+    `dropped` L110–112 `boolean ()`
+    `drop` L114–116 `void ()`
+  字段 `pars` L119
+  字段 `moreHeroHP` L122
+  字段 `moreHeroATK` L123
+  字段 `moreHeroDEF` L124
+  字段 `moreHeroSTR` L125
+  字段 `moreShops` L126
+  字段 `shopCheaper` L127
+  字段 `vialUnlimit` L128
+  字段 `superDew` L129
+  字段 `upgradeTweaks` L130
+  字段 `moreLoots` L131
+  字段 `questTweaks` L132
+  字段 `playtest` L135
+  字段 `sanchikarahtranscend` L136
+  字段 `shadowyogkilled` L137
+  字段 `crabkingkilled` L138
+  字段 `banditkingkilled` L139
+  字段 `skeletonkingkilled` L140
+  字段 `tengukilled` L141
+  字段 `tengudenkilled` L142
+  字段 `dewWater` L143
+  字段 `challenges` L145
+  字段 `mapSize` L146
+  字段 `ratChests` L148
+  字段 `petHasteLevel` L149
+  字段 `shellCharge` L150
+  字段 `sporkAvail` L151
+  字段 `hero` L153
+  字段 `level` L154
+  字段 `quickslot` L156
+  字段 `depth` L158
+  字段 `gold` L159
+  字段 `resultDescription` L161
+  字段 `chapters` L163
+  字段 `visible` L166
+  字段 `droppedItems` L168
+  字段 `version` L170
+  `init` L172–245 `void ()`
+  `newFieldLevel` L247–263 `Level ()`
+  `newBattleLevel` L265–281 `Level ()`
+  `newFishLevel` L283–299 `Level ()`
+  `newVaultLevel` L301–317 `Level ()`
+  `newHallsBossLevel` L319–336 `Level ()`
+  `newCatacombLevel` L339–356 `Level ()`
+  `newFortressLevel` L358–374 `Level ()`
+  `newChasmLevel` L376–392 `Level ()`
+  `newInfestLevel` L394–414 `Level ()`
+  `newTenguHideoutLevel` L417–433 `Level ()`
+  `newSkeletonBossLevel` L435–451 `Level ()`
+  `newCrabBossLevel` L453–469 `Level ()`
+  `newThiefBossLevel` L471–487 `Level ()`
+  `newMineBossLevel` L489–505 `Level ()`
+  `newZotBossLevel` L507–523 `Level ()`
+  `newJournalLevel` L525–579 `Level (int page, Boolean first)`
+  `newLevel` L582–690 `Level ()`
+  `resetLevel` L692–698 `void ()`
+  `shopOnLevel` L700–708 `boolean ()`
+  `bossLevel` L710–712 `boolean ()`
+  `bossLevel` L714–717 `boolean (int depth)`
+  `notClearableLevel` L720–723 `boolean (int depth)`
+  `townCheck` L725–727 `boolean (int depth)`
+  `growLevel` L729–731 `boolean (int depth)`
+  `sokobanLevel` L733–735 `boolean (int depth)`
+  `dropLevel` L737–739 `boolean (int depth)`
+  `switchLevel` L742–791 `void (final Level level, int pos)`
+  `dropToChasm` L793–801 `void (Item item)`
+  `posNeeded` L803–806 `boolean ()`
+  `souNeeded` L808–811 `boolean ()`
+  `chance` L813–825 `boolean (int[] quota, int number)`
+  `asNeeded` L827–829 `boolean ()`
+  常量 `RG_GAME_FILE` L831
+  常量 `RG_DEPTH_FILE` L832
+  常量 `WR_GAME_FILE` L834
+  常量 `WR_DEPTH_FILE` L835
+  常量 `MG_GAME_FILE` L837
+  常量 `MG_DEPTH_FILE` L838
+  常量 `RN_GAME_FILE` L840
+  常量 `RN_DEPTH_FILE` L841
+  常量 `VERSION` L843
+  常量 `CHALLENGES` L844
+  常量 `MAPSIZE` L845
+  常量 `HERO` L846
+  常量 `GOLD` L847
+  常量 `DEPTH` L848
+  常量 `DROPPED` L849
+  常量 `LEVEL` L850
+  常量 `LIMDROPS` L851
+  常量 `CHAPTERS` L852
+  常量 `QUESTS` L853
+  常量 `BADGES` L854
+  常量 `RATCHESTS` L857
+  常量 `PETHASTELEVEL` L858
+  常量 `GNOLLSPAWN` L859
+  常量 `SKELETONSPAWN` L860
+  常量 `THIEFSPAWN` L861
+  常量 `STRIT` L862
+  常量 `SYOGKILL` L863
+  常量 `CRABKILL` L864
+  常量 `TENGUKILL` L865
+  常量 `TENGUDENKILL` L866
+  常量 `SKELETONKILL` L867
+  常量 `BANDITKILL` L868
+  常量 `SPORK` L869
+  常量 `DEWWATER` L870
+  常量 `SHELLCHARGE` L871
+  常量 `PLAYTEST` L872
+  常量 `PARS` L873
+  常量 `POS` L875
+  常量 `SOU` L876
+  常量 `AS` L877
+  常量 `MOREHEROHP` L880
+  常量 `MOREHEROATK` L881
+  常量 `MOREHERODEF` L882
+  常量 `MOREHEROSTR` L883
+  常量 `MORESHOPS` L884
+  常量 `SHOPCHEAPER` L885
+  常量 `VIALUNLIMIT` L886
+  常量 `SUPERDEW` L887
+  常量 `UPGRADETWEAKS` L888
+  常量 `MORELOOTS` L889
+  常量 `QUESTTWEAKS` L890
+  `gameFile` L892–903 `String (HeroClass cl)`
+  `depthFile` L905–916 `String (HeroClass cl)`
+  `saveGame` L918–1011 `void (String fileName)`
+  `saveLevel` L1014–1025 `void ()`
+  `saveAll` L1027–1043 `void ()`
+  `loadGame` L1045–1047 `void (HeroClass cl)`
+  `loadGame` L1049–1051 `void (String fileName)`
+  `loadGame` L1053–1188 `void (String fileName, boolean fullLoad)`
+  `loadLevel` L1190–1207 `Level (HeroClass cl)`
+  `deleteGame` L1209–1224 `void (HeroClass cl, boolean deleteLevels)`
+  `gameBundle` L1226–1233 `Bundle (String fileName)`
+  `preview` L1235–1242 `void (GamesInProgress.Info info, Bundle bundle)`
+  `fail` L1244–1253 `void (String desc)`
+  `win` L1255–1261 `void (String desc)`
+  `observe` L1263–1265 `void ()`
+  `observe` L1267–1294 `void (int dist)`
+  字段 `passable` L1297
+  `setupPassable` L1299–1304 `void ()`
+  `findPath` L1306–1323 `PathFinder.Path (Char ch, int from, int to, boolean pass[], boolean[] visible)`
+  `findStep` L1325–1346 `int (Char ch, int from, int to, boolean pass[], boolean[] visible)`
+  `flee` L1348–1366 `int (Char ch, int cur, int from, boolean pass[], boolean[] visible)`
+  `easyEnabled` L1369–1372 `boolean ()`

@@ -1,0 +1,3 @@
+app/src/main/java/com/watabou/noosa/BitmapText.java
+app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java
+app/src/main/java/com/watabou/noosa/RenderedText.java

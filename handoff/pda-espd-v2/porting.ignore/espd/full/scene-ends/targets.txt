@@ -1,0 +1,6 @@
+app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java
+app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java
+app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java
+app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java
+app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java
+app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java

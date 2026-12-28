@@ -1,0 +1,234 @@
+2	package com.github.epd.sprout.actors.blobs;
+59	public class WaterOfTransmutation extends WellWater {
+61		@Override
+62		protected Item affectItem(Item item) {
+64			if (item instanceof MeleeWeapon) {
+65				item = changeWeapon((MeleeWeapon) item);
+66			} else if (item instanceof Scroll) {
+67				item = changeScroll((Scroll) item);
+68			} else if (item instanceof Potion) {
+69				item = changePotion((Potion) item);
+70			} else if (item instanceof Ring) {
+71				item = changeRing((Ring) item);
+72			} else if (item instanceof Wand) {
+73				item = changeWand((Wand) item);
+74			} else if (item instanceof Plant.Seed) {
+75				item = changeSeed((Plant.Seed) item);
+76			} else if (item instanceof Artifact) {
+77				item = changeArtifact((Artifact) item);
+78			} else if (item instanceof ShatteredPot) {
+79				item = changeHoneypot((ShatteredPot) item);
+80			} else if (item instanceof InactiveMrDestructo) {
+81				item = rechargeDestructo();
+82			} else if (item instanceof ActiveMrDestructo) {
+83				item = upgradeDestructo();
+84			} else if (item instanceof InactiveMrDestructo2) {
+85				item = rechargeDestructo2();
+86			} else if (item instanceof SteelShatteredPot) {
+87				item = changeHoneypot((SteelShatteredPot) item);
+88			} else if (item instanceof Honeypot) {
+89				item = changeHoneypot((Honeypot) item);
+90			} else if (item instanceof Ankh) {
+91				item = changeAnkh();
+92			} else if (item instanceof Egg) {
+93				item = changeEgg();
+94			} else if (item instanceof AdamantArmor || item instanceof AdamantRing
+95					|| item instanceof AdamantWand || item instanceof AdamantWeapon){
+96				item = changeAdamant(item);
+97			} else {
+98				item = null;
+99			}
+101			if (item != null) {
+102				Journal.remove(Feature.WELL_OF_TRANSMUTATION);
+103			}
+105			return item;
+107		}
+109		@Override
+110		public void use(BlobEmitter emitter) {
+111			super.use(emitter);
+112			emitter.start(Speck.factory(Speck.CHANGE), 0.2f, 0);
+113		}
+115		private MeleeWeapon changeWeapon(MeleeWeapon w) {
+117			MeleeWeapon n = null;
+119			if (w instanceof Knuckles) {
+120				n = new Dagger();
+121			} else if (w instanceof Dagger) {
+122				n = new Knuckles();
+123			} else if (w instanceof Spork) {
+124				n = new RoyalSpork();
+125			} else if (w instanceof RoyalSpork) {
+126				n = new Spork();
+127			} else if (w instanceof Spear) {
+128				n = new Quarterstaff();
+129			} else if (w instanceof Quarterstaff) {
+130				n = new Spear();
+131			} else if (w instanceof Sword) {
+132				n = new Mace();
+133			} else if (w instanceof Mace) {
+134				n = new Sword();
+135			} else if (w instanceof Longsword) {
+136				n = new BattleAxe();
+137			} else if (w instanceof BattleAxe) {
+138				n = new Longsword();
+139			} else if (w instanceof Glaive) {
+140				n = new WarHammer();
+141			} else if (w instanceof WarHammer) {
+142				n = new Glaive();
+143			}
+145			if (n != null) {
+147				int level = w.level;
+148				if (level > 0) {
+149					n.upgrade(level);
+150				} else if (level < 0) {
+151					n.degrade(-level);
+152				}
+154				n.enchantment = w.enchantment;
+155				n.levelKnown = w.levelKnown;
+156				n.cursedKnown = w.cursedKnown;
+157				n.cursed = w.cursed;
+158				n.imbue = w.imbue;
+159				n.reinforced = w.reinforced;
+161				return n;
+162			} else {
+163				return null;
+164			}
+165		}
+167		private Ring changeRing(Ring r) {
+168			Ring n;
+169			do {
+170				n = (Ring) Generator.random(Category.RING);
+171			} while (n.getClass() == r.getClass());
+173			n.level = 0;
+175			if (n instanceof RingOfHaste && r.level > 10){
+176				n.upgrade(10);
+177				Dungeon.level.drop(new ScrollOfUpgrade().quantity(r.level - 10), pos);
+178			} else {
+179				int level = r.level;
+180				if (level > 0) {
+181					n.upgrade(level);
+182				} else if (level < 0) {
+183					n.degrade(-level);
+184				}
+185			}
+187			n.levelKnown = r.levelKnown;
+188			n.cursedKnown = r.cursedKnown;
+189			n.cursed = r.cursed;
+190			n.reinforced = r.reinforced;
+192			return n;
+193		}
+195		private Artifact changeArtifact(Artifact a) {
+196			Artifact n = Generator.randomArtifact();
+198			if (n != null) {
+199				n.cursedKnown = a.cursedKnown;
+200				n.cursed = a.cursed;
+201				n.levelKnown = a.levelKnown;
+202				if (a.level <= a.levelCap) {
+203					n.transferUpgrade((a.level * 10) / a.levelCap);
+204				} else {
+205					n.level = n.levelCap;
+206					n.upgrade(a.level - a.levelCap);
+207				}
+208			}
+210			return n;
+211		}
+213		private Wand changeWand(Wand w) {
+215			Wand n;
+216			do {
+217				n = (Wand) Generator.random(Category.WAND);
+218			} while (n.getClass() == w.getClass());
+220			n.level = 0;
+221			n.updateLevel();
+222			n.upgrade(w.level);
+224			n.levelKnown = w.levelKnown;
+225			n.cursedKnown = w.cursedKnown;
+226			n.cursed = w.cursed;
+227			n.reinforced = w.reinforced;
+229			return n;
+230		}
+232		private Plant.Seed changeSeed(Plant.Seed s) {
+234			Plant.Seed n;
+236			do {
+237				n = (Plant.Seed) Generator.random(Category.SEED2);
+238			} while (n.getClass() == s.getClass());
+240			return n;
+241		}
+243		private Scroll changeScroll(Scroll s) {
+244			if (s instanceof ScrollOfUpgrade) {
+246				return new ScrollOfMagicalInfusion();
+248			} else if (s instanceof ScrollOfMagicalInfusion) {
+250				return new ScrollOfUpgrade();
+252			} else {
+254				Scroll n;
+255				do {
+256					n = (Scroll) Generator.random(Category.SCROLL);
+257				} while (n.getClass() == s.getClass());
+258				return n;
+259			}
+260		}
+262		private Potion changePotion(Potion p) {
+263			if (p instanceof PotionOfStrength) {
+265				return new PotionOfMight();
+267			} else if (p instanceof PotionOfMight) {
+269				return new PotionOfStrength();
+271			} else if (p instanceof PotionOfMending) {
+273				return new PotionOfHealing();
+275			} else {
+277				Potion n;
+278				do {
+279					n = (Potion) Generator.random(Category.POTION);
+280				} while (n.getClass() == p.getClass());
+281				return n;
+282			}
+283		}
+286		private Potion changeAnkh() {
+287			return new PotionOfOverHealing();
+288		}
+290		private Food changeHoneypot(ShatteredPot s) {
+291			return new PotionOfConstitution();
+292		}
+294		private Item changeHoneypot(SteelShatteredPot s) {
+295			return new SteelHoneypot();
+296		}
+298		private Item changeHoneypot(Honeypot d) {
+299			return new SteelHoneypot();
+300		}
+302		private Item changeEgg() {
+303			return new EasterEgg();
+304		}
+306		private Item rechargeDestructo() {
+307			return new ActiveMrDestructo();
+308		}
+310		private Item upgradeDestructo() {
+311			return new ActiveMrDestructo2();
+312		}
+314		private Item rechargeDestructo2() {
+315			return new ActiveMrDestructo2();
+316		}
+318		private Item changeAdamant(Item item){
+319			Item a;
+320			do {
+321				switch (Random.Int(4)){
+322					case 0:
+323						a = new AdamantArmor();
+324						break;
+325					case 1:
+326						a = new AdamantRing();
+327						break;
+328					case 2:
+329						a = new AdamantWand();
+330						break;
+331					case 3:
+332						a = new AdamantWeapon();
+333						break;
+334					default:
+335						a = new AdamantWand();
+336						break;
+337				}
+338			} while (item.getClass() == a.getClass());
+339			return a;
+340		}
+342		@Override
+343		public String tileDesc() {
+344			return Messages.get(this, "desc");
+345		}
+346	}

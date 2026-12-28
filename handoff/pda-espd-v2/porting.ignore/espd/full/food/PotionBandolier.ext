@@ -1,0 +1,41 @@
+**app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java** — 39 lines, 4 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/bags/Bag.java
+
+1	package com.github.epd.sprout.items.bags;
+2	
+3	import com.github.epd.sprout.items.Item;
+4	import com.github.epd.sprout.items.food.BlueMilk;
+5	import com.github.epd.sprout.items.food.DeathCap;
+6	import com.github.epd.sprout.items.food.Earthstar;
+7	import com.github.epd.sprout.items.food.GoldenJelly;
+8	import com.github.epd.sprout.items.food.JackOLantern;
+9	import com.github.epd.sprout.items.food.PixieParasol;
+10	import com.github.epd.sprout.items.potions.Potion;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	
+14	public class PotionBandolier extends Bag {
+15	
+16		{
+17			name = Messages.get(this, "name");
+18			image = ItemSpriteSheet.BANDOLIER;
+19	
+20			size = 24;
+21		}
+22	
+23		@Override
+24		public boolean grab(Item item) {
+25			return item instanceof Potion
+26					|| item instanceof BlueMilk
+27					|| item instanceof DeathCap
+28					|| item instanceof Earthstar
+29					|| item instanceof GoldenJelly
+30					|| item instanceof JackOLantern
+31					|| item instanceof PixieParasol;
+32		}
+33	
+34		@Override
+35		public String info() {
+36			return Messages.get(this, "desc");
+37		}
+38	}
+39	

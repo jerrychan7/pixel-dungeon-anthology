@@ -1,0 +1,18 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/window-story/round-01/window-story.md sha256=b8f75de974bf7a2fc24173ea07386c4d9265d874ea68078975243127307ba302
+porting.ignore/espd/full/window-story/targets.txt sha256=cc260eac831f1850e4c5b6baf8db402ad38bfbee5b6c454df2bbe149f189c00d
+
+检查了 1 份文档、0 份源码，共 158 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndList.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndMessage.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndOptions.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndStory.java show=25 coverage=25 一致=true 已指到=25 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java show=24 coverage=24 一致=true 已指到=24 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=12

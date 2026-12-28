@@ -1,0 +1,10 @@
+
+Callers of "wither" (2):
+
+method com.github.epd.sprout.plants::Plant::wither (java) — app/src/main/java/com/github/epd/sprout/plants/Plant.java:63
+method      plant
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1034
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:55
+

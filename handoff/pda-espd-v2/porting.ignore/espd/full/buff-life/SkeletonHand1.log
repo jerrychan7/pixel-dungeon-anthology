@@ -1,0 +1,99 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java** — 97 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Burning;
+8	import com.github.epd.sprout.actors.buffs.Terror;
+9	import com.github.epd.sprout.items.potions.PotionOfLiquidFlame;
+10	import com.github.epd.sprout.items.wands.WandOfFirebolt;
+11	import com.github.epd.sprout.items.weapon.enchantments.Fire;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.SkeletonHand1Sprite;
+14	import com.watabou.utils.Random;
+15	
+16	import java.util.HashSet;
+17	
+18	public class SkeletonHand1 extends Mob {
+19	
+20		{
+21			name = Messages.get(this, "name");
+22			spriteClass = SkeletonHand1Sprite.class;
+23	
+24			HP = HT = 200;
+25			defenseSkill = 30;
+26	
+27			EXP = 10;
+28			maxLvl = 20;
+29	
+30			flying = true;
+31	
+32			loot = new PotionOfLiquidFlame();
+33			lootChance = 0.1f;
+34	
+35			properties.add(Property.UNDEAD);
+36			properties.add(Property.BOSS);
+37	
+38		}
+39	
+40		@Override
+41		public int damageRoll() {
+42			return Random.NormalIntRange(10, 30);
+43		}
+44	
+45		@Override
+46		public int attackSkill(Char target) {
+47			return 25;
+48		}
+49	
+50		@Override
+51		public int dr() {
+52			return 15;
+53		}
+54	
+55		@Override
+56		protected boolean act() {
+57			boolean result = super.act();
+58	
+59			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+60					&& enemySeen && enemy.buff(Burning.class) == null) {
+61				state = HUNTING;
+62			}
+63			return result;
+64		}
+65	
+66		@Override
+67		public int attackProc(Char enemy, int damage) {
+68			if (Random.Int(2) == 0) {
+69				if (enemy == Dungeon.hero) {
+70					Buff.affect(enemy, Burning.class).reignite(enemy);
+71					state = FLEEING;
+72				}
+73			}
+74	
+75			return damage;
+76		}
+77	
+78	
+79		@Override
+80		public String description() {
+81			return Messages.get(this, "desc");
+82		}
+83	
+84		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+85	
+86		static {
+87			IMMUNITIES.add(Burning.class);
+88			IMMUNITIES.add(Fire.class);
+89			IMMUNITIES.add(WandOfFirebolt.class);
+90		}
+91	
+92		@Override
+93		public HashSet<Class<?>> immunities() {
+94			return IMMUNITIES;
+95		}
+96	}
+97	

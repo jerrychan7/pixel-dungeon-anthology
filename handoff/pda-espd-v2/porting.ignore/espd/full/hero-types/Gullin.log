@@ -1,0 +1,117 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java** — 115 lines, 11 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.Blob;
+8	import com.github.epd.sprout.actors.blobs.CorruptGas;
+9	import com.github.epd.sprout.actors.blobs.ToxicGas;
+10	import com.github.epd.sprout.actors.hero.HeroClass;
+11	import com.github.epd.sprout.items.Generator;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.quest.StoneOre;
+14	import com.github.epd.sprout.items.weapon.enchantments.Death;
+15	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+16	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.github.epd.sprout.sprites.GullinSprite;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.HashSet;
+23	
+24	public class Gullin extends Mob {
+25		//Gullin
+26	
+27		{
+28			name = Messages.get(this, "name");
+29			spriteClass = GullinSprite.class;
+30	
+31			HP = HT = 700 + (adj(0) * Random.NormalIntRange(8, 12));
+32			defenseSkill = 20 + adj(1);
+33	
+34			EXP = 20;
+35			maxLvl = 99;
+36	
+37			loot = new StoneOre();
+38			lootChance = 0.8f;
+39	
+40			properties.add(Property.UNDEAD);
+41			properties.add(Property.EVIL);
+42		}
+43	
+44		@Override
+45		public int damageRoll() {
+46			return Random.NormalIntRange(100 + adj(0), 200 + adj(0));
+47		}
+48	
+49		@Override
+50		public int attackSkill(Char target) {
+51			return 72 + adj(0);
+52		}
+53	
+54		@Override
+55		public int dr() {
+56			return 145 + adj(0);
+57		}
+58	
+59		@Override
+60		public String defenseVerb() {
+61			return Messages.get(this, "def");
+62		}
+63	
+64		@Override
+65		public void die(Object cause) {
+66	
+67			if (Dungeon.limitedDrops.nornstones.count < ((Dungeon.moreLoots) ? 50 : 5)
+68					&& Random.Int(5) < 3
+69					) {
+70				if (Dungeon.hero.heroClass == HeroClass.HUNTRESS) {
+71					Item.autocollect(Generator.random(Generator.Category.NORNSTONE), pos);
+72				} else {
+73					Item.autocollect(Generator.random(Generator.Category.NORNSTONE2), pos);
+74				}
+75				Dungeon.limitedDrops.nornstones.count++;
+76			}
+77	
+78			super.die(cause);
+79		}
+80	
+81		@Override
+82		public void damage(int dmg, Object src) {
+83	
+84			if (!(src instanceof RelicMeleeWeapon || src instanceof JupitersWraith)) {
+85				int max = Math.round(dmg * .25f);
+86				dmg = Random.Int(1, max);
+87			}
+88	
+89			if (dmg > HT / 8) {
+90				GameScene.add(Blob.seed(pos, 30, CorruptGas.class));
+91			}
+92	
+93	
+94			super.damage(dmg, src);
+95		}
+96	
+97		@Override
+98		public String description() {
+99			return Messages.get(this, "desc");
+100		}
+101	
+102		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+103	
+104		static {
+105			IMMUNITIES.add(Death.class);
+106			IMMUNITIES.add(ToxicGas.class);
+107			IMMUNITIES.add(CorruptGas.class);
+108		}
+109	
+110		@Override
+111		public HashSet<Class<?>> immunities() {
+112			return IMMUNITIES;
+113		}
+114	}
+115	

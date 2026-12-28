@@ -1,0 +1,8 @@
+app/src/main/java/com/watabou/utils/BitmapCache.java
+app/src/main/java/com/watabou/utils/BitmapFilm.java
+app/src/main/java/com/watabou/utils/Bundlable.java
+app/src/main/java/com/watabou/utils/Bundle.java
+app/src/main/java/com/watabou/utils/Callback.java
+app/src/main/java/com/watabou/utils/FileOperations.java
+app/src/main/java/com/watabou/utils/Signal.java
+app/src/main/java/com/watabou/utils/SparseArray.java

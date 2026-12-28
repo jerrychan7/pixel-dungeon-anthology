@@ -1,0 +1,80 @@
+**app/src/main/java/com/github/epd/sprout/levels/TownLayouts.java** — 78 lines, 15 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	public class TownLayouts {
+5	
+6		//32X32
+7		private static final int W = Terrain.WALL;
+8		private static final int Z = Terrain.HIGH_GRASS;
+9		private static final int D = Terrain.DOOR;
+10		private static final int Y = Terrain.EMPTY;
+11	
+12		private static final int E = Terrain.EMPTY;
+13		private static final int X = Terrain.EXIT;
+14	
+15		private static final int M = Terrain.WALL_DECO;
+16		private static final int P = Terrain.PEDESTAL;
+17		private static final int F = Terrain.EMPTY_DECO;
+18		private static final int O = Terrain.EMPTY_SP;
+19		private static final int B = Terrain.BOOKSHELF;
+20	
+21		private static final int U = Terrain.STATUE;
+22	
+23	
+24		public static final int[] TOWN_LAYOUT = {
+25				M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M,
+26				M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M,
+27				M, M, M, M, Y, M, Y, M, M, M, M, M, Y, Y, M, M, M, M, M, M, M, M, M, M, M, M, M, M, Y, M, Y, W, W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, M,
+28				M, M, M, Y, Y, Y, W, D, W, W, W, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M, M, M, M, Y, M, M, Y, Y, Y, W, O, O, O, O, O, O, W, W, W, W, W, W, M, M, M, M,
+29				M, M, M, Y, Y, Y, W, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M, Y, Y, Y, Y, Y, Y, Y, W, W, W, O, O, O, O, W, F, F, F, F, W, M, M, M, M,
+30				M, M, M, Y, Y, Y, W, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, W, W, W, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, F, F, F, F, W, M, M, M, M,
+31				M, M, M, Y, Y, Y, W, W, W, W, W, W, W, W, W, W, Y, Y, Y, W, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, F, F, F, F, W, M, M, M, M,
+32				M, M, Y, Y, Y, Y, W, O, O, O, O, O, O, O, O, W, Y, Y, Y, W, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, B, F, F, F, F, W, M, M, M, M,
+33				M, M, M, Y, Y, Y, W, O, O, O, O, U, U, U, O, W, Y, Y, Y, W, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, B, F, F, F, F, W, M, M, M, M,
+34				M, M, M, Y, Y, Y, W, O, O, O, O, U, O, O, O, W, Y, Y, Y, W, O, O, O, O, O, W, W, W, W, Y, Y, Y, Y, D, O, O, O, W, W, W, W, W, W, W, M, M, M, M,
+35				M, M, M, Y, Y, Y, W, O, O, O, O, U, O, O, O, W, Y, Y, Y, W, O, O, O, O, O, O, O, O, W, Y, Y, Y, Y, W, O, O, O, W, Y, Y, Y, Y, Y, M, M, M, M, M,
+36				M, M, M, M, Y, Y, W, W, W, D, W, W, O, O, O, W, Y, Y, Y, W, O, O, O, O, O, O, O, O, W, Y, Y, Y, Y, W, O, O, O, W, Y, Y, Y, Y, Y, Y, M, M, M, M,
+37				M, M, M, M, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, W, Y, Y, Y, W, W, W, D, W, W, O, O, O, W, Y, Y, Y, Y, W, O, O, O, W, Y, Y, Y, Y, Y, Y, M, M, M, M,
+38				M, M, M, M, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, W, W, O, O, W, Y, Y, Y, Y, W, W, W, W, W, Y, Y, Y, Y, Y, M, M, M, M, M,
+39				M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, M, M, M, M,
+40				M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, W, O, O, W, W, M, M, M,
+41				M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+42				M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+43				M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+44				M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+45				M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+46				M, M, M, W, W, W, W, W, W, W, W, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, E, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+47				M, M, M, W, O, O, U, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+48				M, M, M, W, O, O, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, D, O, O, O, O, W, M, M, M,
+49				M, M, M, W, O, O, U, U, U, U, U, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+50				M, M, M, W, O, O, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+51				M, M, M, W, O, O, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, W, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+52				M, M, M, W, O, O, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, B, B, B, W, Y, Y, Y, Y, W, O, O, O, O, W, M, M, M,
+53				M, M, M, W, W, W, W, W, D, W, W, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, W, Y, Y, Y, Y, W, W, W, W, W, W, M, M, M,
+54				M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, W, W, W, W, W, O, O, O, W, W, Y, Y, Y, Y, Y, Y, Y, M, M, M, M, M,
+55				M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, O, O, O, O, O, O, O, O, W, W, Y, Y, Y, Y, Y, Y, Y, M, M, M, M,
+56				M, M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, O, O, O, O, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M,
+57				M, M, M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, D, O, O, O, O, O, O, O, O, O, O, P, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M,
+58				M, M, M, M, M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, O, O, O, O, O, O, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M,
+59				M, M, M, M, M, M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, O, O, O, O, O, O, O, O, O, W, W, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M,
+60				M, M, W, W, W, W, W, W, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, W, W, W, W, W, O, O, O, W, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M,
+61				M, M, W, F, F, F, F, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, O, O, O, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, M, M,
+62				M, M, W, F, F, F, F, Y, Y, Y, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, B, B, B, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M,
+63				M, M, W, F, F, F, F, Y, Y, Y, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, W, Y, Y, Y, Y, Y, Y, Y, Y, Y, M, M, M, M,
+64				M, M, W, F, F, F, F, W, W, W, W, W, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, W, W, W, W, W, W, W, W, M, M, M,
+65				M, M, W, F, F, X, F, F, F, F, F, W, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Z, Z, Z, Z, Z, Z, Z, W, M, M, M,
+66				M, M, W, F, F, F, F, F, F, F, F, W, M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Z, Z, Z, Z, Z, Z, Z, W, M, M, M,
+67				M, M, W, F, F, F, F, F, F, F, F, W, M, M, M, M, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Z, Z, Z, Z, Z, Z, Z, W, M, M, M,
+68				M, M, W, F, F, F, F, F, F, F, F, W, M, M, M, M, M, M, M, Y, Y, Y, Y, Y, Y, Y, M, M, Y, Y, Y, Y, Y, Y, Y, Y, Y, Z, Z, Z, Z, Z, Z, Z, W, M, M, M,
+69				M, M, W, F, F, F, F, F, F, F, F, W, M, M, M, M, M, M, M, M, Y, Y, Y, Y, Y, M, M, M, M, M, Y, Y, Y, Y, Y, Y, M, W, W, W, W, W, W, W, W, M, M, M,
+70				M, M, W, W, W, W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, Y, Y, Y, Y, M, M, M, M, M, M, M, M, Y, Y, Y, M, M, M, M, M, M, M, M, M, M, M, M, M,
+71				M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M,
+72				M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M
+73	
+74	
+75		};
+76	
+77	}
+78	

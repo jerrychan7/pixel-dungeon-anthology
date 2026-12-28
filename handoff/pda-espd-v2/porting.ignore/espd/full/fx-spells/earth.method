@@ -1,0 +1,7 @@
+
+Callers of "earth" (1):
+
+method com.github.epd.sprout.effects::MagicMissile::earth (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:88
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:92
+

@@ -1,0 +1,42 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/NornStone.java** — 40 lines, 7 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/items/quest/BlueNornStone.java, app/src/main/java/com/github/epd/sprout/items/quest/GreenNornStone.java, app/src/main/java/com/github/epd/sprout/items/quest/OrangeNornStone.java, app/src/main/java/com/github/epd/sprout/items/quest/PurpleNornStone.java, app/src/main/java/com/github/epd/sprout/items/quest/YellowNornStone.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.quest;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	
+8	public class NornStone extends Item {
+9	
+10		public int type = 0;
+11	
+12		{
+13			stackable = true;
+14			name = Messages.get(NornStone.class, "name");
+15			image = ItemSpriteSheet.NORNGREEN;
+16			bones = false;
+17		}
+18	
+19	
+20		@Override
+21		public String info() {
+22			return Messages.get(NornStone.class, "desc");
+23		}
+24	
+25		@Override
+26		public boolean isUpgradable() {
+27			return false;
+28		}
+29	
+30		@Override
+31		public boolean isIdentified() {
+32			return true;
+33		}
+34	
+35		@Override
+36		public int price() {
+37			return 1000 * quantity;
+38		}
+39	}
+40	

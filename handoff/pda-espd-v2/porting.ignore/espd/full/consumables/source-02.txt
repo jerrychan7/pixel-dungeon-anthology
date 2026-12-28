@@ -1,0 +1,38 @@
+
+## 专精书：拾取解锁，选择才耗书
+
+[专精书](C/TomeOfMastery#TomeOfMastery,AC_READ,actions)是[不可叠的唯一物](C/TomeOfMastery#L32-L38)，总在基础菜单上加阅读。[天狗死亡](actors/mobs/Tengu#die:75-95)按当前职业查[全局徽章](Badges#isUnlocked)，未解锁就把书交给自动收取，已解锁换蛋。[书的拾取](C/TomeOfMastery#doPickUp)先[按全局英雄职业登记徽章](Badges#validateMastery)，新增时标记需保存，再返回父类拾取的成败。所以即使没空位、书掉回来，徽章也已经登记；仅掉在地上未经拾取则不会登记。[开局](actors/hero/HeroClass#initHero:96-100,masteryBadge)已解锁时直接 `collect()` 一本，不经拾取和阅读。
+
+[执行阅读](C/TomeOfMastery#execute,TXT_BLINDED)先查失明，有就警告并退出；否则只写共享 `Item.curUser`，按[职业](actors/hero/HeroClass#L58-L60)提供有序两项：战士角斗士或狂战士，法师战斗法师或术士，盗贼疾行者或刺客，猎手狙击手或守望者。不能按[专精枚举声明顺序](actors/hero/HeroSubClass#L8-L16)切片，例如法师两项会颠倒。[选择窗](windows/WndChooseWay#WndChooseWay:39-65)取消只隐藏，选任一项先隐藏，再对同一本书调用 `choose(way)`；打开时未耗书、未计时。
+
+[确认](C/TomeOfMastery#choose,TIME_TO_READ)按回调时的 `curUser` 拆一本，按十单位计时并设忙，覆盖已有专精，操作自身、发声、显示专精符号和粒子、提示首字母大写的专精名；不重查失明或拆出结果。选狂战士且当前生命不高于[狂怒阈值](actors/buffs/Fury#LEVEL,act)时立即尝试附加狂怒，没有[受伤后检查](actors/hero/Hero#damage:1283-1288)额外要求的正生命条件。狂怒行动时超过阈值才解除，存续时[伤害掷值](actors/hero/Hero#damageRoll:382-394)先把非负伤害乘一点五并转整数，再处理力量状态。
+
+## 火把：在已有照明上继续加时间
+
+[火把](C/Torch#Torch,AC_LIGHT,actions)可叠，点燃也是[默认动作](C/Torch#L21-L28)。[地牢大厅](levels/HallsLevel#create)先放一支进待生成列表再交父类，[普通建层](levels/Level#create:249-298)在两段深度的随机黑暗分支追加三支并缩短视距，第 31 层固定黑暗，地图大小参数至少二还追加两支；[第 21 层商店](levels/rooms/special/ShopRoom#generateItems:155-159)另备三支。
+
+[点燃](C/Torch#execute,TIME_TO_LIGHT)先按一单位计时、设忙并启动操作动画，接着拆一件，按[照明时长](actors/buffs/Light#DURATION,DISTANCE,attachTo)请求状态，最后在英雄中心发火焰粒子。[带时长的 affect](actors/buffs/Buff#affect:84-89,affect:75-82)先找已有实例，没有才创建，再在该实例上 `spend`；是[累加而不是保证至少剩这么久](actors/Actor#spend,postpone)。已有光不重做附着。新附着成功且有关卡时取关卡视距和照明距离较大者并观察；[换层](Dungeon#switchLevel:769-771)也按有无照明重算。[到期行动](actors/buffs/FlavourBuff#act)触发[移除](actors/buffs/Light#detach)，先还原当前层视距、按照明距离加一观察，再解除状态；[英雄添加和移除](actors/hero/Hero#add:1625-1630,remove:1634-1639)还管理受光外观。
+
+[创建状态](actors/buffs/Buff#append:58-66,attachTo)会忽略附着返回假：免疫或[时间静滞拒绝添加](actors/hero/Hero#add:1584-1591)都可让新照明未挂上，照旧对返回对象加时、不退火把；创建或附着抛出捕获范围内的异常则返回空，带时长调用还会在加时处失败。书使用的无时长重载不会做这一步。[两种调用](C/Torch#execute:45-51) [狂怒](C/TomeOfMastery#choose:125-128)
+
+## 说明、售价和存档
+
+[物品窗](windows/WndItem#L32-L46)取图和 `info()`；七种物品都报告已鉴定且不可升级，所以不能通过[未鉴定或要求可升级的背包筛选](windows/WndBag#L396-L405)。[护符](C/Ankh#isIdentified,isUpgradable,price)按祝福选说明，单件基价五十；[普通罐](C/Honeypot#isIdentified:118-120,isUpgradable:113-115,info:128-130,price)、[钢罐](C/SteelHoneypot#isIdentified:125-127,isUpgradable:120-122,info:135-137,price)和[火把](C/Torch#isIdentified,isUpgradable,info,price)取自身说明，两罐单件均三十，火把十，均乘数量。[书](C/TomeOfMastery#isIdentified,isUpgradable,info)和[普通碎罐](C/Honeypot#isIdentified:196-198,isUpgradable:191-193,info:201-203)也取自身说明，[钢碎罐](C/SteelHoneypot#isIdentified:203-205,isUpgradable:198-200,info:208-210)的名称和说明用[钢罐专用键](C/SteelHoneypot#L143-L147)；这三者沿用[父类零价](items/Item#price)，过不了出售所需的正价条件。[交易窗](windows/WndTradeItem#L233-L256)整叠出售按物品价，卖一个拆出再取价，买入另看廉价开关及按层分段的倍率。
+
+[父类存读](items/Item#storeInBundle,restoreFromBundle)负责数量、等级、已知标志、诅咒和强化等，读等级走升级或降级；英雄尚为空时才恢复快捷栏，旧槽键优先。除护符和两种碎罐的附加字段外，整罐、书、火把没有额外物品存档；不要把专精、宠物或照明时长存在消耗品上。[专精归英雄](C/TomeOfMastery#choose:110-115) [宠物状态](actors/mobs/pets/PET#storeInBundle,restoreFromBundle) [照明计时](actors/buffs/Buff#affect:84-89)
+
+## 网页版如何拆分和验证
+
+以下是移植方案。`src/logic/items/consumables/` 下按五个 Java 文件各放同名 TypeScript 文件，保留 `Item` 继承关系和运行时类型；两种碎罐分别在所属整罐文件内另导出独立类，不能让钢制物继承普通罐，否则[小偷](actors/mobs/Thief#steal)和[坠层](scenes/GameScene#create:345-361)的类型判断会变。各类用登记的稳定编号构造和存读，不取打包后的类名；父类不反向导入具体消耗品。按以下调用划分接口：
+
+- 七类对背包保留 `actions(hero): string[]`、`execute(hero, action): void` 和说明、鉴定、升级资格、价格查询；父类单参数执行单列默认动作入口，不能把显式空值当缺参。`Ankh` 额外提供 `isBlessed(): boolean` 和可空辉光描述，背包、露瓶负责查询和扣量，死亡选择和复活分支仍归 `src/logic/actors/hero/`、地牢和换层逻辑。把复活窗是否待选及死因放逻辑，`src/ui/windows/` 只显示和回传决定，保存时也能走拒绝以外的真正死亡分支。[保存的特殊处理](Dungeon#saveAll:1037-1041)
+- 两罐提供 `shatter(owner: Char | null, pos: number): Item`，只共用选择空格的函数，不把拆物、落地和收取并进它。两碎罐保留 `setBee(bee: Char): Item`、`setHolder(holder: Char): void`、`goAway(): void` 和拾取、丢下、投掷覆盖；分别向怪物逻辑、宠物逻辑请求构造，向关卡和行动者登记。地牢接收穿坑列表，接层时的处理从场景拆入逻辑；井水三个同名重载用不同函数名，按实际类型分派。`Torch` 向状态逻辑请求带时长的照明；`TomeOfMastery` 覆盖 `doPickUp(hero): boolean`，逻辑给界面两项及书的引用，选择后回调 `choose(way: HeroSubClass): void`，始终从声明者 `Item` 读写共享使用者，不在子类上另建静态字段。[书的回调](windows/WndChooseWay#L39-L65)
+- `src/ui/` 入口连接逻辑的 `outside`。规则随机数用注入的 `Random`，时间走行动者，不用墙钟。存档容器和同步读写、删除用 `files`，由 `src/platform/` 实现；菜单、名称和提示从 `src/content/` 取，保留动作内容比较。规则按上文顺序发 `GameOutput` 通知，`src/render/` 处理选格、精灵、飞行、推行、淡入、粒子和辉光，声音交平台。操作、飞行、推行完成分别回调原逻辑，不让画面决定蜂的格子或回合用时；`next` 后由[场景更新](scenes/GameScene#update:429-441)对应的驱动在英雄存活且调度空闲时恢复，不能在通知中递归推进。无画面测试手动完成各回调，分别断言回调前后数量和当前行动者。
+
+建议用以下输入核对容易改错的结果：
+
+1. 一叠两只普通罐，英雄四面堵死。就地砸后原叠剩一，失败返回的就是仍在包里的原对象，[重复收取直接成功](items/Item#collect:149-155)，不会还原为二。投掷到同样被堵的角色格则应另落一只；小偷失败时还可能持有与背包相同的对象。[两种次序](C/Honeypot#execute,onThrow:62-68) [偷取](actors/mobs/Thief#steal:147-155)
+2. 英雄已有宠物，钢罐砸在有人且仅右侧可走的格，仍须抽一次 `Int(1)`，再返回原罐；先判宠物会改变后续随机序列。邻格越界要像 Java 数组一样报错，不能把 `undefined` 当不可走。[候选与拒绝](C/SteelHoneypot#shatter:80-95) [随机实现](U/Random#Int:25-27)
+3. 让碎罐与当前层某角色编号相同但深度不同，不得通知；同层找不到时将映射缺值归为空，错误类型则显式报错，不能仅写类型断言。[普通](C/Honeypot#updateBee) [钢制](C/SteelHoneypot#updateBee)
+4. 生命四、上限十时选狂战士，临界值也应触发；若基础伤害三且有力量状态，应在狂怒后先向零截为四，再乘四得十六，不能最后才截断成十八。[选择](C/TomeOfMastery#choose:125-128) [伤害](actors/hero/Hero#damageRoll:385-392)
+5. 照明还剩五个时间单位再点一支，状态时间应在原基础上增加完整时长，不能覆盖，且操作完成前已经扣掉物品；切至原本视距更大的关卡不能缩短视距。[点燃](C/Torch#execute) [加时](actors/buffs/Buff#affect:84-89) [换层](Dungeon#switchLevel:769-771)

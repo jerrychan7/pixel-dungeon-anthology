@@ -1,0 +1,151 @@
+Char.java 158					Camera.main.shake(GameMath.gate(1, shake, 5), 0.3f);
+Hero.java 844							Camera.main.shake(1, 0.5f);
+Hero.java 979				Game.switchScene(InterlevelScene.class);
+Hero.java 1006						Game.switchScene(SurfaceScene.class);
+Hero.java 1051					Game.switchScene(InterlevelScene.class);
+Hero.java 1093					Game.switchScene(InterlevelScene.class);
+Hero.java 1141					Game.switchScene(InterlevelScene.class);
+DM300.java 133						Camera.main.shake(2, 0.3f);
+DM300.java 173				Camera.main.shake(3, 0.7f);
+FishProtector.java 95						Camera.main.shake(2, 0.3f);
+FlyingProtector.java 94						Camera.main.shake(2, 0.3f);
+ForestProtector.java 95						Camera.main.shake(2, 0.3f);
+Goo.java 111				Camera.main.shake(3, 0.2f);
+GraveProtector.java 94						Camera.main.shake(2, 0.3f);
+HermitCrab.java 115						Camera.main.shake(2, 0.3f);
+LitTower.java 163			Camera.main.shake(2, 0.3f);
+Fairy.java 151						Camera.main.shake(2, 0.3f);
+GreenDragon.java 147						Camera.main.shake(2, 0.3f);
+SugarplumFairy.java 162						Camera.main.shake(2, 0.3f);
+Shaman.java 101						Camera.main.shake(2, 0.3f);
+Shell.java 132						Camera.main.shake(2, 0.3f);
+Shell.java 176					Camera.main.shake(2, 0.3f);
+Shell.java 205					Camera.main.shake(2, 0.3f);
+Shell.java 240					Camera.main.shake(2, 0.3f);
+Shell.java 269					Camera.main.shake(2, 0.3f);
+VaultProtector.java 93						Camera.main.shake(2, 0.3f);
+ZotPhase.java 104						Camera.main.shake(2, 0.3f);
+Entanglement.java 36				Camera.main.shake(1, 0.4f);
+Potential.java 37					Camera.main.shake(2, 0.3f);
+WarriorArmor.java 103							Camera.main.shake(2, 0.5f);
+LloydsBeacon.java 176					Game.switchScene(InterlevelScene.class);
+Amulet.java 60				Game.switchScene(AmuletScene.class);
+Pickaxe.java 116								Camera.main.shake(1, 0.5f);
+ReturnBeacon.java 73				Game.switchScene(InterlevelScene.class);
+ScrollOfTeleportation.java 91					Camera.main.shake(2, 0.3f);
+OtilukesJournal.java 331				Game.switchScene(InterlevelScene.class);
+TownReturnBeacon.java 115				Game.switchScene(InterlevelScene.class);
+TownReturnBeacon.java 139				Game.switchScene(InterlevelScene.class);
+WandOfAvalanche.java 71					Camera.main.shake(3, 0.07f * 3);
+WandOfLightning.java 52				if (ch == Dungeon.hero) Camera.main.shake(2, 0.3f);
+JupitersHorror.java 66			Camera.main.shake(3, 0.7f);
+NeptuneShock.java 77					Camera.main.shake(2, 0.3f);
+JupitersWraith.java 267			Camera.main.shake(3, 0.7f);
+CavesBossLevel.java 270				Camera.main.shake(3, 0.7f);
+Chasm.java 137				Game.switchScene(InterlevelScene.class);
+Chasm.java 149			Camera.main.shake(4, 0.2f);
+InfestBossLevel.java 279				Camera.main.shake(3, 0.7f);
+FleecingTrap.java 34				Camera.main.shake(2, 0.3f);
+FleecingTrap.java 74				Camera.main.shake(2, 0.3f);
+LightningTrap.java 33					Camera.main.shake(2, 0.3f);
+ZotBossLevel.java 188				Camera.main.shake(3, 0.7f);
+Earthroot.java 36				Camera.main.shake(1, 0.4f);
+AmuletScene.java 51					Game.switchScene(noText ? TitleScene.class
+AmuletScene.java 100			Game.switchScene(InterlevelScene.class);
+CellSelector.java 105			camera.target = null;
+CellSelector.java 122					camera.scroll.offset(PointF.diff(lastPos, t.current).invScale(
+GameScene.java 365			Camera.main.target = hero;
+InterlevelScene.java 303						Game.switchScene(GameScene.class);
+InterlevelScene.java 321								Game.switchScene(StartScene.class);
+IntroScene.java 20					Game.switchScene(InterlevelScene.class);
+PixelScene.java 85			Camera.reset(new PixelCamera(defaultZoom));
+PixelScene.java 89			Camera.add(uiCamera);
+StartScene.java 119					Game.switchScene(InterlevelScene.class);
+StartScene.java 232				Game.switchScene(IntroScene.class);
+StartScene.java 234				Game.switchScene(InterlevelScene.class);
+SurfaceScene.java 68			Point s = Camera.main.cameraToScreen(vx, vy);
+SurfaceScene.java 69			viewport = new Camera(s.x, s.y, SKY_WIDTH, SKY_HEIGHT, defaultZoom);
+SurfaceScene.java 70			Camera.add(viewport);
+SurfaceScene.java 154					Game.switchScene(TitleScene.class);
+SurfaceScene.java 168			Camera.remove(viewport);
+ShatteredPixelDungeon.java 93			switchScene(c);
+ShatteredPixelDungeon.java 113			switchScene(TitleScene.class);
+DwarfLichSprite.java 53			Camera.main.shake(3, 0.7f);
+HeroSprite.java 70			Camera.main.target = this;
+HeroSprite.java 79			Camera.main.target = this;
+InfectingFistSprite.java 50				Camera.main.shake(4, 0.2f);
+RottingFistSprite.java 50				Camera.main.shake(4, 0.2f);
+DangerIndicator.java 89					Camera.main.target = null;
+DangerIndicator.java 90					Camera.main.focusOn(target.sprite);
+OptionSlider.java 91					PointF p = camera().screenToCamera((int) touch.current.x, (int) touch.current.y);
+OptionSlider.java 99						PointF p = camera().screenToCamera((int) touch.current.x, (int) touch.current.y);
+OptionSlider.java 107						PointF p = camera().screenToCamera((int) touch.current.x, (int) touch.current.y);
+ScrollPane.java 31			content.camera = new Camera(0, 0, 1, 1, PixelScene.defaultZoom);
+ScrollPane.java 32			Camera.add(content.camera);
+ScrollPane.java 38			Camera.remove(content.camera);
+ScrollPane.java 42			content.camera.scroll.set(x, y);
+ScrollPane.java 60			Point p = camera().cameraToScreen(x, y);
+ScrollPane.java 91					PointF p = content.camera.screenToCamera((int) touch.current.x,
+ScrollPane.java 107					c.scroll.offset(PointF.diff(lastPos, t.current)
+ScrollPane.java 109					if (c.scroll.x + width > content.width()) {
+ScrollPane.java 110						c.scroll.x = content.width() - width;
+ScrollPane.java 112					if (c.scroll.x < 0) {
+ScrollPane.java 113						c.scroll.x = 0;
+ScrollPane.java 115					if (c.scroll.y + height > content.height()) {
+ScrollPane.java 116						c.scroll.y = content.height() - height;
+ScrollPane.java 118					if (c.scroll.y < 0) {
+ScrollPane.java 119						c.scroll.y = 0;
+StatusPane.java 64						Camera.main.focusOn(sprite);
+Window.java 77			camera = new Camera(0, 0, (int) chrome.width, (int) chrome.height,
+Window.java 81			camera.scroll.set(chrome.x, chrome.y);
+Window.java 82			Camera.add(camera);
+Window.java 123			Camera.remove(camera);
+WndGame.java 59						Game.switchScene(InterlevelScene.class);
+WndGame.java 68						Game.switchScene(RankingsScene.class);
+WndGame.java 84							Game.switchScene(TitleScene.class);
+WndLangs.java 52						ShatteredPixelDungeon.switchScene(TitleScene.class);
+WndOtiluke.java 620			Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 45					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 61					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 77					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 93					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 109					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 125					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 141					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 157					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 173					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 189					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 205					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 221					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 237					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 253					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 269					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 285					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 301					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 317					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 333					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 349					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 365					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 381					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 397					Game.switchScene(InterlevelScene.class);
+WndOtiluke2.java 413					Game.switchScene(InterlevelScene.class);
+WndResurrect.java 56					Game.switchScene(InterlevelScene.class);
+WndSettings.java 105							Game.switchScene(TitleScene.class);
+WndSettings.java 153						Game.switchScene(TitleScene.class);
+WndSettings.java 354				ShatteredPixelDungeon.switchScene(TitleScene.class);
+Camera.java 86			Camera c = new Camera(
+Camera.java 90			c.fullScreen = true;
+Camera.java 100			this.zoom = zoom;
+Game.java 241			switchScene(instance.sceneClass);
+Game.java 244		public static void switchScene(Class<? extends Scene> c) {
+Game.java 249		public static void switchScene(Class<? extends Scene> c, SceneChangeCallback callback) {
+Game.java 265					switchScene();
+Game.java 280		protected void switchScene() {
+Game.java 282			Camera.reset();
+Game.java 291			Game.timeScale = 1f;
+Game.java 295			Game.elapsed = Game.timeScale * step * 0.001f;
+NoosaScript.java 146				if (!camera.fullScreen) {
+Tilemap.java 200					|| camX != (int) c.scroll.x / 16
+Tilemap.java 201					|| camY != (int) c.scroll.y / 16
+Tilemap.java 204				camX = (int) c.scroll.x / 16;
+Tilemap.java 205				camY = (int) c.scroll.y / 16;

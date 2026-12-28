@@ -1,0 +1,886 @@
+{
+  "symbol": "polar",
+  "targets": [
+    {
+      "name": "polar",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 68,
+      "id": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+      "qualifiedName": "com.watabou.utils::PointF::polar",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "polar",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 68,
+        "id": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+        "qualifiedName": "com.watabou.utils::PointF::polar",
+        "language": "java"
+      },
+      "roots": [
+        "method:f0c5ef19647b6b9144ce7ec1a0cd58a4"
+      ],
+      "callers": [
+        {
+          "id": "field:34fa0ce28bd3077454eff7ec2117d953",
+          "name": "speed",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:03e2c8ad52cc3181caac733d5e1ae5ea",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+          "startLine": 33,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            45
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1cb9ea5f993c27929d81ba82363aca17",
+          "name": "EnergyParticle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java",
+          "startLine": 25,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            31
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1d9684e1dcd40959cd59a80ff92288ea",
+          "name": "Speck",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Identification.java",
+          "startLine": 46,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:23a4f038bd6b74c9c7eb33f3e669e6fd",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java",
+          "startLine": 81,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            90
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2d0a255d8f58692395094e744869b8aa",
+          "name": "Speck",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Degradation.java",
+          "startLine": 71,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            79
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:36b3bd7bd68a61dcf79e27afbd94914f",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java",
+          "startLine": 31,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            39
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4baf3aeee7722d9afb7ae7be1d3586ff",
+          "name": "resetSplash",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            65
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:60402230f1d58f6c91c69dc017153315",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java",
+          "startLine": 81,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            90
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8001c28289e00f4a9e9da1bbf6a1173a",
+          "name": "resetBurst",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java",
+          "startLine": 51,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:821ce0a9d868af40a0dda33a448ad835",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            119,
+            127,
+            135,
+            143,
+            187,
+            219,
+            225,
+            301,
+            306
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:869a6b1bedd8293577bee64a9addff69",
+          "name": "resetBurst",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            47
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9786148c9fe976b95f7c5dcf5bfad1e5",
+          "name": "resetBurst",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java",
+          "startLine": 51,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b2cb4d23bb58010cc5f7acd1ff0b7cfc",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            39
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dfff77900c236c82e1ca1db10ea24a78",
+          "name": "resetMissile",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+          "startLine": 46,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e3068b7cda83c73f979ed5dacdbbf422",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java",
+          "startLine": 81,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            90
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ea8c76178769e8384df75e3cfa96cba8",
+          "name": "resetCurse",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java",
+          "startLine": 49,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            55
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f1a2461b5c6d842cd7bee2b3e4d34b7b",
+          "name": "emit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+          "startLine": 56,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "field:34fa0ce28bd3077454eff7ec2117d953",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "new PointF().polar"
+          },
+          "line": 24,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:03e2c8ad52cc3181caac733d5e1ae5ea",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "new PointF().polar"
+          },
+          "line": 45,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:1cb9ea5f993c27929d81ba82363aca17",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 31,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:1d9684e1dcd40959cd59a80ff92288ea",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "new PointF().polar"
+          },
+          "line": 54,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:23a4f038bd6b74c9c7eb33f3e669e6fd",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 90,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:2d0a255d8f58692395094e744869b8aa",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "new PointF().polar"
+          },
+          "line": 79,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:36b3bd7bd68a61dcf79e27afbd94914f",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 39,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4baf3aeee7722d9afb7ae7be1d3586ff",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 65,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:60402230f1d58f6c91c69dc017153315",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 90,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:8001c28289e00f4a9e9da1bbf6a1173a",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 57,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 119,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 127,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 135,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 143,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 187,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 219,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 225,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 301,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:821ce0a9d868af40a0dda33a448ad835",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 306,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:869a6b1bedd8293577bee64a9addff69",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 47,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9786148c9fe976b95f7c5dcf5bfad1e5",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 57,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b2cb4d23bb58010cc5f7acd1ff0b7cfc",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 39,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:dfff77900c236c82e1ca1db10ea24a78",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 54,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e3068b7cda83c73f979ed5dacdbbf422",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 90,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:ea8c76178769e8384df75e3cfa96cba8",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "speed.polar"
+          },
+          "line": 55,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:f1a2461b5c6d842cd7bee2b3e4d34b7b",
+          "target": "method:f0c5ef19647b6b9144ce7ec1a0cd58a4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "instance-method",
+            "refName": "p.speed.polar"
+          },
+          "line": 62,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 18,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "speed",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+      "startLine": 33,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        45
+      ],
+      "recursive": false
+    },
+    {
+      "name": "EnergyParticle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java",
+      "startLine": 25,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        31
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Speck",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Identification.java",
+      "startLine": 46,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java",
+      "startLine": 81,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        90
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Speck",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Degradation.java",
+      "startLine": 71,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        79
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java",
+      "startLine": 31,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        39
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resetSplash",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        65
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java",
+      "startLine": 81,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        90
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resetBurst",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java",
+      "startLine": 51,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        119,
+        127,
+        135,
+        143,
+        187,
+        219,
+        225,
+        301,
+        306
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resetBurst",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        47
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resetBurst",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java",
+      "startLine": 51,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        39
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resetMissile",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+      "startLine": 46,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java",
+      "startLine": 81,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        90
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resetCurse",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java",
+      "startLine": 49,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        55
+      ],
+      "recursive": false
+    },
+    {
+      "name": "emit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+      "startLine": 56,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 18,
+  "limit": 5000,
+  "truncated": false
+}

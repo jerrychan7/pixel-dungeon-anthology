@@ -1,0 +1,30 @@
+**2 definitions named "WndInfoPlant"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndInfoPlant** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java:7
+
+**Members (1):**
+
+- WndInfoPlant (method):9 — `(Plant plant)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:23), examineObject (app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:334)
+
+---
+
+**WndInfoPlant** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java:9
+**Signature:** `(Plant plant)`
+
+```java
+9		public WndInfoPlant(Plant plant) {
+10	
+11			super(new PlantSprite(plant.image), plant.plantName, plant.desc());
+12	
+13		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**

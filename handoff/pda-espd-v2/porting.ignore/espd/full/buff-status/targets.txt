@@ -1,0 +1,14 @@
+app/src/main/java/com/github/epd/sprout/actors/buffs/Cripple.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Haste.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Roots.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Slow.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Speed.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java

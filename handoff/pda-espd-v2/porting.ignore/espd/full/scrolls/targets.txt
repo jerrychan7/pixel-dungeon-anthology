@@ -1,0 +1,16 @@
+app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfIdentify.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicalInfusion.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java

@@ -1,0 +1,51 @@
+**app/src/main/java/com/github/epd/sprout/ui/CheckBox.java** — 49 lines, 8 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/windows/WndEasySettings.java, app/src/main/java/com/github/epd/sprout/windows/WndSettings.java, app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java, app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.scenes.PixelScene;
+5	
+6	public class CheckBox extends NewRedButton {
+7	
+8		private boolean checked = false;
+9	
+10		public CheckBox(String label) {
+11			super(label);
+12	
+13			icon(Icons.get(Icons.UNCHECKED));
+14		}
+15	
+16		@Override
+17		protected void layout() {
+18			super.layout();
+19	
+20			float margin = (height - text.baseLine()) / 2;
+21	
+22			text.x = PixelScene.align(PixelScene.uiCamera, x + margin);
+23			text.y = PixelScene.align(PixelScene.uiCamera, y + margin);
+24	
+25			margin = (height - icon.height) / 2;
+26	
+27			icon.x = PixelScene.align(PixelScene.uiCamera, x + width - margin
+28					- icon.width);
+29			icon.y = PixelScene.align(PixelScene.uiCamera, y + margin);
+30		}
+31	
+32		public boolean checked() {
+33			return checked;
+34		}
+35	
+36		public void checked(boolean value) {
+37			if (checked != value) {
+38				checked = value;
+39				icon.copy(Icons.get(checked ? Icons.CHECKED : Icons.UNCHECKED));
+40			}
+41		}
+42	
+43		@Override
+44		protected void onClick() {
+45			super.onClick();
+46			checked(!checked);
+47		}
+48	}
+49	

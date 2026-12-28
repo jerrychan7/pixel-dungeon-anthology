@@ -1,0 +1,111 @@
+**app/src/main/java/com/watabou/gltextures/SmartTexture.java** — 109 lines, 21 symbols · used by 25 files: app/src/main/java/com/github/epd/sprout/FogOfWar.java, app/src/main/java/com/github/epd/sprout/effects/Flare.java, app/src/main/java/com/github/epd/sprout/effects/Halo.java, app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java, app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java, app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java, +17 more
+
+1	
+2	package com.watabou.gltextures;
+3	
+4	import android.graphics.Bitmap;
+5	import android.graphics.RectF;
+6	
+7	import com.watabou.glwrap.Texture;
+8	
+9	public class SmartTexture extends Texture {
+10	
+11		public int width;
+12		public int height;
+13	
+14		public int fModeMin;
+15		public int fModeMax;
+16	
+17		public int wModeH;
+18		public int wModeV;
+19	
+20		public Bitmap bitmap;
+21	
+22		public Atlas atlas;
+23	
+24		protected SmartTexture() {
+25			//useful for subclasses which want to manage their own texture data
+26			// in cases where android.graphics.bitmap isn't fast enough.
+27	
+28			//subclasses which use this MUST also override some mix of reload/generate/bind
+29		}
+30	
+31		public SmartTexture(Bitmap bitmap) {
+32			this(bitmap, NEAREST, CLAMP, false);
+33		}
+34	
+35		public SmartTexture(Bitmap bitmap, int filtering, int wrapping, boolean premultiplied) {
+36	
+37			this.bitmap = bitmap;
+38			width = bitmap.getWidth();
+39			height = bitmap.getHeight();
+40			this.fModeMin = this.fModeMax = filtering;
+41			this.wModeH = this.wModeV = wrapping;
+42			this.premultiplied = premultiplied;
+43	
+44		}
+45	
+46		@Override
+47		protected void generate() {
+48			super.generate();
+49			bitmap( bitmap, premultiplied );
+50			filter( fModeMin, fModeMax );
+51			wrap( wModeH, wModeV );
+52		}
+53	
+54		@Override
+55		public void filter(int minMode, int maxMode) {
+56			fModeMin = minMode;
+57			fModeMax = maxMode;
+58			if (id != -1)
+59				super.filter( fModeMin, fModeMax );
+60		}
+61	
+62		@Override
+63		public void wrap( int s, int t ) {
+64			wModeH = s;
+65			wModeV = t;
+66			if (id != -1)
+67				super.wrap( wModeH, wModeV );
+68		}
+69	
+70		@Override
+71		public void bitmap(Bitmap bitmap) {
+72			bitmap(bitmap, false);
+73		}
+74	
+75		public void bitmap(Bitmap bitmap, boolean premultiplied) {
+76			if (premultiplied) {
+77				super.bitmap(bitmap);
+78			} else {
+79				handMade(bitmap, true);
+80			}
+81	
+82			this.bitmap = bitmap;
+83			width = bitmap.getWidth();
+84			height = bitmap.getHeight();
+85		}
+86	
+87		public void reload() {
+88			id = -1;
+89			generate();
+90		}
+91	
+92		@Override
+93		public void delete() {
+94	
+95			super.delete();
+96	
+97			if (bitmap != null)
+98				bitmap.recycle();
+99			bitmap = null;
+100		}
+101	
+102		public RectF uvRect(int left, int top, int right, int bottom) {
+103			return new RectF(
+104					(float) left / width,
+105					(float) top / height,
+106					(float) right / width,
+107					(float) bottom / height);
+108		}
+109	}

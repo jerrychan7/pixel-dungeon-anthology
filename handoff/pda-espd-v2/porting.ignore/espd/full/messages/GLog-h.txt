@@ -1,0 +1,14 @@
+BuzzSaw.java proc 53
+OtilukesJournal.java onSelect 408
+ScrollOfPsionicBlast.java doRead 61,63,65
+Blacksmith.java upgrade 201
+GoldThief.java die 111
+WndWandmaker.java selectReward 91
+Blacksmith2.java upgrade 118
+Mob.java die 588,590,592
+MossySkeleton.java die 65
+AlbinoPiranha.java die 126
+WndSadGhost.java selectReward 100
+Ghost.java die 641
+Mob.java yell 821
+WndImp.java takeReward 72

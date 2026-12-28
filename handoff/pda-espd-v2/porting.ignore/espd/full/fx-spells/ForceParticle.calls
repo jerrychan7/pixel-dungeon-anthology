@@ -1,0 +1,12 @@
+
+Callers of "ForceParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::MagicMissile::ForceParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:346 (1):
+
+method      force [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:150
+
+
+method com.github.epd.sprout.effects::MagicMissile::ForceParticle::ForceParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:356 (0):
+
+  (no callers)

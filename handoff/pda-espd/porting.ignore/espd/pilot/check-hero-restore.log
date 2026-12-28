@@ -1,0 +1,37 @@
+**restoreFromBundle** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:248
+**Signature:** `void (Bundle bundle)`
+
+```java
+248		@Override
+249		public void restoreFromBundle(Bundle bundle) {
+250			super.restoreFromBundle(bundle);
+251	
+252			heroClass = HeroClass.restoreInBundle(bundle);
+253			subClass = HeroSubClass.restoreInBundle(bundle);
+254	
+255			attackSkill = bundle.getInt(ATTACK);
+256			defenseSkill = bundle.getInt(DEFENSE);
+257	
+258			STR = bundle.getInt(STRENGTH);
+259			updateAwareness();
+260	
+261			lvl = bundle.getInt(LEVEL);
+262			exp = bundle.getInt(EXPERIENCE);
+263			haspet = bundle.getBoolean(HASPET);
+264			petfollow = bundle.getBoolean(PETFOLLOW);
+265			petType = bundle.getInt(PETTYPE);
+266			petLevel = bundle.getInt(PETLEVEL);
+267			petKills = bundle.getInt(PETKILLS);
+268			petHP = bundle.getInt(PETHP);
+269			petExperience = bundle.getInt(PETEXP);
+270			petCooldown = bundle.getInt(PETCOOLDOWN);
+271			petCount = bundle.getInt(PETCOUNT);
+272	
+273			belongings.restoreFromBundle(bundle);
+274		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** restoreInBundle (app/src/main/java/com/github/epd/sprout/actors/hero/HeroSubClass.java:44), getBoolean (app/src/main/java/com/watabou/utils/Bundle.java:65), getInt (app/src/main/java/com/watabou/utils/Bundle.java:69), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:66), restoreInBundle (app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:356), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/Char.java:107), updateAwareness (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1573), Bundle (app/src/main/java/com/watabou/utils/Bundle.java:25), EXPERIENCE (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:209), PETFOLLOW (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:211), PETEXP (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:216), ATTACK (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:205), +10 more
+**Called by ←** restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/Char.java:107) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:248]

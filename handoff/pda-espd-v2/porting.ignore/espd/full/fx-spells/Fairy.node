@@ -1,0 +1,29 @@
+**Fairy** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:27
+
+**Members (18):**
+
+- TIME_TO_ZAP (constant):39 — `float TIME_TO_ZAP`
+- TXT_LIGHTNING_KILLED (constant):40 — `String TXT_LIGHTNING_KILLED`
+- attackDelay (method):42 — `float ()`
+- dr (method):48 — `int ()`
+- flee (method):53 — `void ()`
+- regen (field):62 — `int regen`
+- regenChance (field):63 — `float regenChance`
+- adjustStats (method):66 — `void (int level)`
+- attackSkill (method):74 — `int (Char target)`
+- damageRoll (method):79 — `int ()`
+- act (method):84 — `boolean ()`
+- canAttack (method):113 — `boolean (Char enemy)`
+- doAttack (method):119 — `boolean (Char enemy)`
+- call (method):169 — `void ()`
+- interact (method):175 — `boolean ()`
+- description (method):208 — `String ()`
+- RESISTANCES (constant):213 — `HashSet<Class<?>> RESISTANCES`
+- resistances (method):219 — `HashSet<Class<?>> ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82)
+**Called by ←** com.github.epd.sprout.items.misc (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:10), com.github.epd.sprout.sprites (app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:7), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/Level.java:26), com.github.epd.sprout.items (app/src/main/java/com/github/epd/sprout/items/Egg.java:8), act (app/src/main/java/com/github/epd/sprout/levels/Level.java:618), execute (app/src/main/java/com/github/epd/sprout/items/Egg.java:151), petCall (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:164)

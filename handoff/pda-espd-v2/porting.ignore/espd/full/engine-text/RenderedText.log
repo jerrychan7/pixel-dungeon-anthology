@@ -1,0 +1,10 @@
+**4 definitions named "RenderedText"**
+Returning 4 in full — pick the one you need (no Read required).
+
+**RenderedText** (class)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:18
+
+**Members (25):**
+
+- canvas (field):20 — `Canvas canvas`

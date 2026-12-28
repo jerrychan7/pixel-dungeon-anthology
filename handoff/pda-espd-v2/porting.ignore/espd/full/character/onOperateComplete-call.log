@@ -1,0 +1,10 @@
+
+Callers of "onOperateComplete" (2):
+
+method com.github.epd.sprout.actors::Char::onOperateComplete (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:543
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:439
+
+method      onOperateComplete
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1840
+

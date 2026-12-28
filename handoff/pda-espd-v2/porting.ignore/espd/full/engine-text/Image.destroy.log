@@ -1,0 +1,16 @@
+**destroy** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Image.java:166
+**Signature:** `void ()`
+
+```java
+166		@Override
+167		public void destroy() {
+168			super.destroy();
+169			if (buffer != null)
+170				buffer.delete();
+171		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** delete (app/src/main/java/com/watabou/glwrap/Vertexbuffer.java:92), destroy (app/src/main/java/com/watabou/noosa/Gizmo.java:22), destroy (app/src/main/java/com/watabou/noosa/RenderedText.java:198) [dynamic: interface → impl @app/src/main/java/com/watabou/noosa/RenderedText.java:198]
+**Called by ←** destroy (app/src/main/java/com/watabou/noosa/RenderedText.java:202)

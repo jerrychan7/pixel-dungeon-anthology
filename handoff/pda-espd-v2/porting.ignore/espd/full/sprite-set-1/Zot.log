@@ -1,0 +1,321 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java** — 319 lines, 23 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java, app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Amok;
+10	import com.github.epd.sprout.actors.buffs.Burning;
+11	import com.github.epd.sprout.actors.buffs.Charm;
+12	import com.github.epd.sprout.actors.buffs.Poison;
+13	import com.github.epd.sprout.actors.buffs.Sleep;
+14	import com.github.epd.sprout.actors.buffs.Terror;
+15	import com.github.epd.sprout.actors.buffs.Vertigo;
+16	import com.github.epd.sprout.actors.hero.HeroClass;
+17	import com.github.epd.sprout.actors.mobs.npcs.OtilukeNPC;
+18	import com.github.epd.sprout.effects.CellEmitter;
+19	import com.github.epd.sprout.effects.Pushing;
+20	import com.github.epd.sprout.effects.Speck;
+21	import com.github.epd.sprout.items.misc.AutoPotion.AutoHealPotion;
+22	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+23	import com.github.epd.sprout.items.weapon.enchantments.Death;
+24	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+25	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+26	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+27	import com.github.epd.sprout.levels.Level;
+28	import com.github.epd.sprout.mechanics.Ballistica;
+29	import com.github.epd.sprout.messages.Messages;
+30	import com.github.epd.sprout.scenes.GameScene;
+31	import com.github.epd.sprout.sprites.ZotSprite;
+32	import com.github.epd.sprout.ui.BossHealthBar;
+33	import com.watabou.noosa.audio.Sample;
+34	import com.watabou.utils.Bundle;
+35	import com.watabou.utils.PathFinder;
+36	import com.watabou.utils.Random;
+37	
+38	import java.util.ArrayList;
+39	import java.util.HashSet;
+40	
+41	public class Zot extends Mob {
+42	
+43		private static final int JUMP_DELAY = 10;
+44	
+45		{
+46			name = Messages.get(this, "name");
+47			spriteClass = ZotSprite.class;
+48			baseSpeed = 2f;
+49	
+50			HP = HT = Dungeon.playtest ? 600 : 6000;
+51			EXP = 200;
+52			defenseSkill = 70;
+53	
+54			properties.add(Property.UNDEAD);
+55			properties.add(Property.BOSS);
+56			properties.add(Property.EVIL);
+57		}
+58	
+59		private int timeToJump = JUMP_DELAY;
+60	
+61	
+62		@Override
+63		public int damageRoll() {
+64			return Random.NormalIntRange(300, 400);
+65		}
+66	
+67		@Override
+68		public int attackSkill(Char target) {
+69			return 350;
+70		}
+71	
+72		@Override
+73		public int dr() {
+74			return 100;
+75		}
+76	
+77		@Override
+78		protected boolean act() {
+79	
+80			if (paralysed == 0) {
+81				yell(Messages.get(this, "p"));
+82	
+83				if (!checkEyes()) {
+84					ArrayList<Integer> spawnPoints = new ArrayList<Integer>();
+85	
+86					for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+87						int p = Dungeon.hero.pos + PathFinder.NEIGHBOURS8[i];
+88						if (Actor.findChar(p) == null
+89								&& (Level.passable[p] || Level.avoid[p])) {
+90							spawnPoints.add(p);
+91						}
+92					}
+93	
+94					if (spawnPoints.size() > 0) {
+95						MagicEye eye = new MagicEye();
+96						eye.pos = Random.element(spawnPoints);
+97	
+98						GameScene.add(eye);
+99						Actor.addDelayed(new Pushing(eye, pos, eye.pos), -1);
+100					}
+101				}
+102	
+103				if (HP < HT) {
+104					sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+105					HP = HP + 100;
+106				}
+107			}
+108	
+109	
+110			boolean result = super.act();
+111	
+112			int regen = Dungeon.hero.buff(AutoHealPotion.class) != null ? 1 : Random.Int(25, 50);
+113	
+114	
+115			if (HP < HT) {
+116				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+117				HP = HP + regen;
+118			}
+119			return result;
+120		}
+121	
+122		@SuppressWarnings("unchecked")
+123		@Override
+124		public void die(Object cause) {
+125	
+126			Dungeon.level.locked = false;
+127			GameScene.bossSlain();
+128	
+129			for (Mob mob : (Iterable<Mob>) Dungeon.level.mobs.clone()) {
+130				if (mob instanceof ZotPhase || mob instanceof MagicEye) {
+131					mob.die(cause);
+132					mob.destroy();
+133					mob.sprite.killAndErase();
+134				}
+135			}
+136	
+137			super.die(cause);
+138			yell(Messages.get(this, "die"));
+139			OtilukeNPC.spawnAt(pos);
+140		}
+141	
+142		@Override
+143		protected boolean getCloser(int target) {
+144			if (Level.fieldOfView[target]) {
+145				jump();
+146				return true;
+147			} else {
+148				return super.getCloser(target);
+149			}
+150		}
+151	
+152		@Override
+153		protected boolean canAttack(Char enemy) {
+154			return Ballistica.cast( pos, enemy.pos, false, true ) == enemy.pos;
+155		}
+156	
+157		@Override
+158		protected boolean doAttack(Char enemy) {
+159			timeToJump--;
+160			if (timeToJump <= 0 && Dungeon.level.adjacent(pos, enemy.pos)) {
+161				jump();
+162				return true;
+163			} else {
+164				return super.doAttack(enemy);
+165			}
+166		}
+167	
+168		private void jump() {
+169			timeToJump = JUMP_DELAY;
+170	
+171			if (!checkPhases()) {
+172				ArrayList<Integer> spawnPoints = new ArrayList<Integer>();
+173	
+174				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+175					int p = pos + PathFinder.NEIGHBOURS8[i];
+176					if (Actor.findChar(p) == null
+177							&& (Level.passable[p] || Level.avoid[p])) {
+178						spawnPoints.add(p);
+179					}
+180				}
+181	
+182				if (spawnPoints.size() > 0) {
+183					ZotPhase zot = new ZotPhase();
+184					zot.pos = Random.element(spawnPoints);
+185	
+186					GameScene.add(zot);
+187					Actor.addDelayed(new Pushing(zot, pos, zot.pos), -1);
+188				}
+189			}
+190	
+191			int newPos;
+192			do {
+193				newPos = Random.Int(Dungeon.level.getLength());
+194			} while (!Level.fieldOfView[newPos] || !Level.passable[newPos]
+195					|| Dungeon.level.adjacent(newPos, enemy.pos)
+196					|| Actor.findChar(newPos) != null);
+197	
+198			sprite.move(pos, newPos);
+199			move(newPos);
+200	
+201			if (Dungeon.visible[newPos]) {
+202				CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+203				Sample.INSTANCE.play(Assets.SND_PUFF);
+204			}
+205	
+206			spend(1 / speed());
+207		}
+208	
+209		private boolean checkPhases() {
+210			boolean check = false;
+211			int phases = 0;
+212			for (Mob mob : Dungeon.level.mobs) {
+213				if (mob != null && mob instanceof ZotPhase) {
+214					phases++;
+215					if (Dungeon.hero.heroClass != HeroClass.HUNTRESS && phases > 6) {
+216						check = true;
+217					} else if (phases > 10) {
+218						check = true;
+219					}
+220				}
+221			}
+222			return check;
+223		}
+224	
+225		private boolean checkEyes() {
+226			boolean check = false;
+227			int phases = 0;
+228			for (Mob mob : Dungeon.level.mobs) {
+229				if (mob != null && mob instanceof MagicEye) {
+230					phases++;
+231					if (Dungeon.hero.heroClass != HeroClass.HUNTRESS && phases > 20) {
+232						check = true;
+233					} else if (phases > 30) {
+234						check = true;
+235					}
+236				}
+237			}
+238			return check;
+239		}
+240	
+241		@Override
+242		public void damage(int dmg, Object src) {
+243	
+244			if (!(src instanceof RelicMeleeWeapon || src instanceof JupitersWraith)) {
+245				int max = Math.round(dmg * .25f);
+246				dmg = Random.Int(1, max);
+247			}
+248	
+249			if (Dungeon.hero.heroClass == HeroClass.HUNTRESS && !checkPhases()) {
+250				ArrayList<Integer> spawnPoints = new ArrayList<Integer>();
+251	
+252				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+253					int p = Dungeon.hero.pos + PathFinder.NEIGHBOURS8[i];
+254					if (Actor.findChar(p) == null
+255							&& (Level.passable[p] || Level.avoid[p])) {
+256						spawnPoints.add(p);
+257					}
+258				}
+259	
+260				if (spawnPoints.size() > 0) {
+261					MagicEye eye = new MagicEye();
+262					eye.pos = Random.element(spawnPoints);
+263	
+264					GameScene.add(eye);
+265					Actor.addDelayed(new Pushing(eye, pos, eye.pos), -1);
+266				}
+267			}
+268	
+269			super.damage(dmg, src);
+270		}
+271	
+272		@Override
+273		public void notice() {
+274			super.notice();
+275			BossHealthBar.assignBoss(this);
+276			yell(Messages.get(this, "die"));
+277		}
+278	
+279		@Override
+280		public void restoreFromBundle(Bundle bundle) {
+281			super.restoreFromBundle(bundle);
+282			BossHealthBar.assignBoss(this);
+283		}
+284	
+285		@Override
+286		public String description() {
+287			return Messages.get(this, "desc");
+288		}
+289	
+290		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+291		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+292	
+293		static {
+294			RESISTANCES.add(ToxicGas.class);
+295			RESISTANCES.add(Poison.class);
+296			RESISTANCES.add(Death.class);
+297			IMMUNITIES.add(Leech.class);
+298			IMMUNITIES.add(Death.class);
+299			IMMUNITIES.add(Terror.class);
+300			IMMUNITIES.add(Amok.class);
+301			IMMUNITIES.add(Charm.class);
+302			IMMUNITIES.add(Sleep.class);
+303			IMMUNITIES.add(Burning.class);
+304			IMMUNITIES.add(ToxicGas.class);
+305			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+306			IMMUNITIES.add(Vertigo.class);
+307		}
+308	
+309		@Override
+310		public HashSet<Class<?>> resistances() {
+311			return RESISTANCES;
+312		}
+313	
+314		@Override
+315		public HashSet<Class<?>> immunities() {
+316			return IMMUNITIES;
+317		}
+318	}
+319	

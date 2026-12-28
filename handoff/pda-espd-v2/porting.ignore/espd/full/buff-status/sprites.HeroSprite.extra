@@ -1,0 +1,126 @@
+**app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java** — 124 lines, 17 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/armor/Armor.java, app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/ui/StatusPane.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/github/epd/sprout/windows/WndRanking.java, app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java, +1 more
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import android.graphics.RectF;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.Dungeon;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.actors.hero.HeroClass;
+10	import com.watabou.gltextures.SmartTexture;
+11	import com.watabou.gltextures.TextureCache;
+12	import com.watabou.noosa.Camera;
+13	import com.watabou.noosa.Image;
+14	import com.watabou.noosa.TextureFilm;
+15	import com.watabou.utils.Callback;
+16	import com.watabou.utils.PointF;
+17	
+18	public class HeroSprite extends CharSprite {
+19	
+20		private static final int FRAME_WIDTH = 12;
+21		private static final int FRAME_HEIGHT = 15;
+22	
+23		private static final int RUN_FRAMERATE = 20;
+24	
+25		private static TextureFilm tiers;
+26	
+27		private Animation fly;
+28	
+29		public HeroSprite() {
+30			super();
+31	
+32			link(Dungeon.hero);
+33	
+34			texture(Dungeon.hero.heroClass.spritesheet());
+35			updateArmor();
+36	
+37			if (ch.isAlive()) idle();
+38			else die();
+39		}
+40	
+41		public void updateArmor() {
+42	
+43			TextureFilm film = new TextureFilm(tiers(), ((Hero) ch).tier(),
+44					FRAME_WIDTH, FRAME_HEIGHT);
+45	
+46			idle = new Animation(1, true);
+47			idle.frames(film, 0, 0, 0, 1, 0, 0, 1, 1);
+48	
+49			run = new Animation(RUN_FRAMERATE, true);
+50			run.frames(film, 2, 3, 4, 5, 6, 7);
+51	
+52			die = new Animation(20, false);
+53			die.frames(film, 8, 9, 10, 11, 12, 11);
+54	
+55			attack = new Animation(15, false);
+56			attack.frames(film, 13, 14, 15, 0);
+57	
+58			zap = attack.clone();
+59	
+60			operate = new Animation(8, false);
+61			operate.frames(film, 16, 17, 16, 17);
+62	
+63			fly = new Animation(1, true);
+64			fly.frames(film, 18);
+65		}
+66	
+67		@Override
+68		public void place(int p) {
+69			super.place(p);
+70			Camera.main.target = this;
+71		}
+72	
+73		@Override
+74		public void move(int from, int to) {
+75			super.move(from, to);
+76			if (ch.flying) {
+77				play(fly);
+78			}
+79			Camera.main.target = this;
+80		}
+81	
+82		@Override
+83		public void jump(int from, int to, Callback callback) {
+84			super.jump(from, to, callback);
+85			play(fly);
+86		}
+87	
+88		@Override
+89		public void bloodBurstA(PointF from, int damage) {
+90		}
+91	
+92		@Override
+93		public void update() {
+94			sleeping = ((Hero) ch).resting;
+95	
+96			super.update();
+97		}
+98	
+99		public boolean sprint(boolean on) {
+100			run.delay = on ? 0.667f / RUN_FRAMERATE : 1f / RUN_FRAMERATE;
+101			return on;
+102		}
+103	
+104		public static TextureFilm tiers() {
+105			if (tiers == null) {
+106				SmartTexture texture = TextureCache.get(Assets.ROGUE);
+107				tiers = new TextureFilm(texture, texture.width, FRAME_HEIGHT);
+108			}
+109	
+110			return tiers;
+111		}
+112	
+113		public static Image avatar(HeroClass cl, int armorTier) {
+114	
+115			RectF patch = tiers().get(armorTier);
+116			Image avatar = new Image(cl.spritesheet());
+117			RectF frame = avatar.texture.uvRect(1, 0, FRAME_WIDTH, FRAME_HEIGHT);
+118			frame.offset(patch.left, patch.top);
+119			avatar.frame(frame);
+120	
+121			return avatar;
+122		}
+123	}
+124	

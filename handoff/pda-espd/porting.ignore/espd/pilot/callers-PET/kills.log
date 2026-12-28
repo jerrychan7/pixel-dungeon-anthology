@@ -1,0 +1,10 @@
+
+Callers of "KILLS" (2):
+
+constant com.github.epd.sprout.actors.mobs.pets::PET::KILLS (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:51
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:74
+
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:61
+

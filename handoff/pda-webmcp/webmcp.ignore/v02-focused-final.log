@@ -1,0 +1,64 @@
+$ node scripts/test-lock.ts -- vitest run src/render/scenes/visible-cells.test.ts src/render/scenes/GameScene.test.ts src/ui/webmcp src/wiki/interface/category.test.ts src/ui/testing/wiki-menus.ui.test.tsx --coverage '--coverage.include=src/render/scenes/visible-*.ts' '--coverage.include=src/ui/webmcp/*.{ts,tsx}' --coverage.include=src/wiki/interface/windows.tsx --coverage.reportsDirectory=webmcp.ignore/v02-focused-final
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+      Coverage enabled with v8
+
+ ✓ |node| src/ui/webmcp/receipts.test.ts (21 tests) 141ms
+ ✓ |node| src/render/scenes/GameScene.test.ts (27 tests) 425ms
+stderr | src/ui/webmcp/actions.test.ts > 同一种子下，读取再等待与真人短按一次的事件次序、生命、位置、用时、随机序列和下次输入时机一致
+[SERVER_WRITE] Writing a signal on the server is deprecated and will become an error. Server render is pure: state changes flow from async sources (promises, async iterables), never setters — this write landed as inert data (nothing re-renders). If you are bridging a subscription, make it the async source itself instead of pushing writes from its callback.
+[SERVER_WRITE] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/server-write
+[SERVER_WRITE] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#server_write — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#server_write
+
+ ✓ |node| src/render/scenes/visible-cells.test.ts (26 tests) 446ms
+ ✓ |node| src/ui/webmcp/actions.test.ts (21 tests) 65ms
+ ✓ |node| src/ui/webmcp/chrome.test.ts (6 tests) 20ms
+ ✓ |node| src/ui/webmcp/views.test.ts (7 tests) 10ms
+ ✓ |node| src/ui/webmcp/observation.test.ts (1 test) 4ms
+ ✓ |node| src/wiki/interface/category.test.ts (9 tests) 514ms
+   ✓ interface (6)
+     ✓ 负责的条目都有自己的一节 349ms
+ ✓ |ui| src/ui/testing/wiki-menus.ui.test.tsx (4 tests) 632ms
+   ✓ 游戏菜单里能出现的项和列表一样 592ms
+ ✓ |ui| src/ui/webmcp/windows.ui.test.tsx (15 tests) 1791ms
+   ✓ 单倍像素密度 390×844 的 en 背包和首件短剑详情都有完整选项 846ms
+ ✓ |app| src/ui/webmcp/webmcp.browser.test.tsx (10 tests) 31013ms
+   ✓ 从游戏菜单进入三档设置，普通局仅观察也能看真人打开的背包并在窗口内停止 417ms
+   ✓ 工具打开背包、选择口粮、投掷、另选目标，真实游戏动作串行，点格不能代替选目标 433ms
+   ✓ 游戏提问时只答当前窗口的可用选项，新问题中断原动作，旧编号不能答第二个问题 317ms
+   ✓ 用规则的换层通知触发真实过场和建层；沿用上层设置，不沿用上层工具、版本或编号 3116ms
+   ✓ 允许操作在同局持续，前后台与焦点切换作废旧状态，主菜单重开后关闭 1236ms
+
+ Test Files  11 passed (11)
+      Tests  147 passed (147)
+   Start at  06:40:02
+   Duration  40.70s (transform 39%, import 32%, tests 21%, worker 7%, setup 1%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 96.06% ( 1270/1322 )
+Branches     : 92.42% ( 1050/1136 )
+Functions    : 98.92% ( 275/278 )
+Lines        : 99.14% ( 1047/1056 )
+================================================================================
+--------------------|---------|----------|---------|---------|-------------------------------------------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                     
+--------------------|---------|----------|---------|---------|-------------------------------------------------------
+All files           |   96.06 |    92.42 |   98.92 |   99.14 |                                                       
+ render/scenes      |    95.8 |    91.73 |     100 |   99.02 |                                                       
+  visible-cells.ts  |   96.52 |    92.71 |     100 |     100 | 177,187-195,210-216,231,239,266,279,335-337,414-418   
+  visible-pixels.ts |   90.62 |    83.33 |     100 |   92.59 | 24,55                                                 
+ ui/webmcp          |   95.78 |    92.76 |   98.55 |    99.1 |                                                       
+  WebMcp.tsx        |    97.4 |    85.18 |   98.33 |   99.09 | 92                                                    
+  actions.ts        |   95.21 |    91.19 |     100 |     100 | 56,99,109-118,126,135,152,161,190-201,217,237,243,274 
+  chrome.ts         |   98.59 |    94.33 |     100 |     100 | 143,151-154                                           
+  dungeon.ts        |   89.28 |     86.4 |   97.29 |   97.43 | 112,142,180,323                                       
+  lifecycle.ts      |   96.09 |    94.16 |   95.83 |   98.13 | 225-226                                               
+  observation.ts    |     100 |      100 |     100 |     100 |                                                       
+  requests.ts       |     100 |      100 |     100 |     100 |                                                       
+  views.ts          |     100 |    98.03 |     100 |     100 | 117                                                   
+  windows.ts        |   99.27 |    99.41 |     100 |     100 | 285                                                   
+ wiki/interface     |     100 |       75 |     100 |     100 |                                                       
+  windows.tsx       |     100 |       75 |     100 |     100 | 41                                                    
+--------------------|---------|----------|---------|---------|-------------------------------------------------------

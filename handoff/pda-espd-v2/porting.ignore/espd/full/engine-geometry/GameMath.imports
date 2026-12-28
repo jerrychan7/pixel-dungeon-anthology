@@ -1,0 +1,10 @@
+app/src/main/java/com/github/epd/sprout/scenes/GameScene.java
+app/src/main/java/com/github/epd/sprout/Preferences.java
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java
+app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java
+app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java

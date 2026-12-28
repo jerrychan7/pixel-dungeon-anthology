@@ -1,0 +1,14 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/dew/work.md sha256=9a108a2154c4049a4a933d02afdc9e9a545a815f37175d9b937ad80d56f91adf
+porting.ignore/espd/full/dew/targets.txt sha256=89884c5f65b5b0230161c93f20598ad2d9696b846cff9e41bf2398655a224abd
+
+检查了 1 份文档、0 份源码，共 186 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+FAIL app/src/main/java/com/github/epd/sprout/items/DewVial.java show=46 coverage=46 一致=true 已指到=44 排除=0 未引用文件=0 未指到=2
+TXT_COLLECTED:L64-L64 TXT_FULL:L69-L69
+PASS app/src/main/java/com/github/epd/sprout/items/Dewdrop.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+FAIL check=0 targets=7

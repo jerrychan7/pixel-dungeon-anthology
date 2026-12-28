@@ -1,0 +1,106 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java** — 104 lines, 16 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.actors.mobs.Mob;
+4	import com.github.epd.sprout.actors.mobs.npcs.Imp;
+5	import com.github.epd.sprout.actors.mobs.npcs.ImpShopkeeper;
+6	import com.github.epd.sprout.levels.Level;
+7	import com.github.epd.sprout.levels.Terrain;
+8	import com.github.epd.sprout.levels.painters.Painter;
+9	import com.github.epd.sprout.levels.rooms.special.ShopRoom;
+10	import com.watabou.utils.Bundle;
+11	
+12	//shops probably shouldn't extend special room, because of cases like this.
+13	public class ImpShopRoom extends ShopRoom {
+14	
+15		private boolean impSpawned = false;
+16	
+17		//force a certain size here to guarantee enough room for 48 items, and the same center space
+18		@Override
+19		public int minWidth() {
+20			return 9;
+21		}
+22	
+23		public int minHeight() {
+24			return 9;
+25		}
+26	
+27		public int maxWidth() {
+28			return 9;
+29		}
+30	
+31		public int maxHeight() {
+32			return 9;
+33		}
+34	
+35		@Override
+36		public int maxConnections(int direction) {
+37			return 2;
+38		}
+39	
+40		@Override
+41		public void paint(Level level) {
+42			Painter.fill(level, this, Terrain.WALL);
+43			Painter.fill(level, this, 1, Terrain.EMPTY_SP);
+44			Painter.fill(level, this, 3, Terrain.WATER);
+45	
+46			for (Door door : connected.values()) {
+47				door.set(Door.Type.REGULAR);
+48			}
+49	
+50			impSpawned = true;
+51			placeItems(level);
+52			placeShopkeeper(level);
+53	
+54	
+55		}
+56	
+57		@Override
+58		protected void placeShopkeeper(Level level) {
+59	
+60			int pos = level.pointToCell(center());
+61	
+62			Mob shopkeeper = new ImpShopkeeper();
+63			shopkeeper.pos = pos;
+64			level.mobs.add(shopkeeper);
+65	
+66		}
+67	
+68		//fix for connections not being bundled normally
+69		@Override
+70		public Door entrance() {
+71			return connected.isEmpty() ? new Door(left, top + 2) : super.entrance();
+72		}
+73	
+74		private void spawnShop(Level level) {
+75			impSpawned = true;
+76			super.paint(level);
+77		}
+78	
+79		private static final String IMP = "imp_spawned";
+80	
+81		@Override
+82		public void storeInBundle(Bundle bundle) {
+83			super.storeInBundle(bundle);
+84			bundle.put(IMP, impSpawned);
+85		}
+86	
+87		@Override
+88		public void restoreFromBundle(Bundle bundle) {
+89			super.restoreFromBundle(bundle);
+90			impSpawned = bundle.getBoolean(IMP);
+91		}
+92	
+93		@Override
+94		public void onLevelLoad(Level level) {
+95			super.onLevelLoad(level);
+96	
+97			if (Imp.Quest.isCompleted() && !impSpawned) {
+98				impSpawned = true;
+99				placeItems(level);
+100				placeShopkeeper(level);
+101			}
+102		}
+103	}
+104	

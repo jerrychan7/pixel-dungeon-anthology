@@ -1,0 +1,324 @@
+**app/src/main/java/com/watabou/noosa/BitmapText.java** — 322 lines, 37 symbols · used by 13 files: app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java, app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java, app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java, app/src/main/java/com/github/epd/sprout/ui/StatusPane.java, +5 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import android.graphics.Bitmap;
+5	import android.graphics.RectF;
+6	
+7	import com.watabou.gltextures.SmartTexture;
+8	import com.watabou.gltextures.TextureCache;
+9	import com.watabou.glwrap.Matrix;
+10	import com.watabou.glwrap.Quad;
+11	import com.watabou.glwrap.Vertexbuffer;
+12	
+13	import java.nio.FloatBuffer;
+14	
+15	public class BitmapText extends Visual {
+16	
+17		protected String text;
+18		protected Font font;
+19	
+20		protected float[] vertices = new float[16];
+21		protected FloatBuffer quads;
+22		protected Vertexbuffer buffer;
+23	
+24		public int realLength;
+25	
+26		protected boolean dirty = true;
+27	
+28		public BitmapText() {
+29			this("", null);
+30		}
+31	
+32		public BitmapText(Font font) {
+33			this("", font);
+34		}
+35	
+36		public BitmapText(String text, Font font) {
+37			super(0, 0, 0, 0);
+38	
+39			this.text = text;
+40			this.font = font;
+41		}
+42	
+43		@Override
+44		protected void updateMatrix() {
+45			// "origin" field is ignored
+46			Matrix.setIdentity(matrix);
+47			Matrix.translate(matrix, x, y);
+48			Matrix.scale(matrix, scale.x, scale.y);
+49			Matrix.rotate(matrix, angle);
+50		}
+51	
+52		@Override
+53		public void draw() {
+54	
+55			super.draw();
+56	
+57			if (dirty) {
+58				updateVertices();
+59				quads.limit(quads.position());
+60				if (buffer == null)
+61					buffer = new Vertexbuffer(quads);
+62				else
+63					buffer.updateVertices(quads);
+64			}
+65	
+66			NoosaScript script = NoosaScript.get();
+67	
+68			font.texture.bind();
+69	
+70			script.camera(camera());
+71	
+72			script.uModel.valueM4(matrix);
+73			script.lighting(
+74					rm, gm, bm, am,
+75					ra, ga, ba, aa);
+76			script.drawQuadSet(quads, realLength);
+77	
+78		}
+79	
+80		@Override
+81		public void destroy() {
+82			super.destroy();
+83			if (buffer != null)
+84				buffer.delete();
+85		}
+86	
+87		protected synchronized void updateVertices() {
+88	
+89			width = 0;
+90			height = 0;
+91	
+92			if (text == null) {
+93				text = "";
+94			}
+95	
+96			quads = Quad.createSet(text.length());
+97			realLength = 0;
+98	
+99			int length = text.length();
+100			for (int i = 0; i < length; i++) {
+101				RectF rect = font.get(text.charAt(i));
+102	
+103				if (rect == null) {
+104					rect = null;
+105				}
+106				float w = font.width(rect);
+107				float h = font.height(rect);
+108	
+109				vertices[0] = width;
+110				vertices[1] = 0;
+111	
+112				vertices[2] = rect.left;
+113				vertices[3] = rect.top;
+114	
+115				vertices[4] = width + w;
+116				vertices[5] = 0;
+117	
+118				vertices[6] = rect.right;
+119				vertices[7] = rect.top;
+120	
+121				vertices[8] = width + w;
+122				vertices[9] = h;
+123	
+124				vertices[10] = rect.right;
+125				vertices[11] = rect.bottom;
+126	
+127				vertices[12] = width;
+128				vertices[13] = h;
+129	
+130				vertices[14] = rect.left;
+131				vertices[15] = rect.bottom;
+132	
+133				quads.put(vertices);
+134				realLength++;
+135	
+136				width += w + font.tracking;
+137				if (h > height) {
+138					height = h;
+139				}
+140			}
+141	
+142			if (length > 0) {
+143				width -= font.tracking;
+144			}
+145	
+146			dirty = false;
+147	
+148		}
+149	
+150		public synchronized void measure() {
+151	
+152			width = 0;
+153			height = 0;
+154	
+155			if (text == null) {
+156				text = "";
+157			}
+158	
+159			int length = text.length();
+160			for (int i = 0; i < length; i++) {
+161				RectF rect = font.get(text.charAt(i));
+162	
+163				float w = font.width(rect);
+164				float h = font.height(rect);
+165	
+166				width += w + font.tracking;
+167				if (h > height) {
+168					height = h;
+169				}
+170			}
+171	
+172			if (length > 0) {
+173				width -= font.tracking;
+174			}
+175		}
+176	
+177		public float baseLine() {
+178			return font.baseLine * scale.y;
+179		}
+180	
+181		public Font font() {
+182			return font;
+183		}
+184	
+185		public synchronized void font(Font value) {
+186			font = value;
+187		}
+188	
+189		public String text() {
+190			return text;
+191		}
+192	
+193		public synchronized void text(String str) {
+194			text = str;
+195			dirty = true;
+196		}
+197	
+198		public static class Font extends TextureFilm {
+199	
+200			public static final String LATIN_UPPER =
+201					" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+202	
+203			public static final String LATIN_FULL =
+204					" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F";
+205	
+206			public SmartTexture texture;
+207	
+208			public float tracking = 0;
+209			public float baseLine;
+210	
+211			public boolean autoUppercase = false;
+212	
+213			public float lineHeight;
+214	
+215			protected Font(SmartTexture tx) {
+216				super(tx);
+217	
+218				texture = tx;
+219			}
+220	
+221			public Font(SmartTexture tx, int width, String chars) {
+222				this(tx, width, tx.height, chars);
+223			}
+224	
+225			public Font(SmartTexture tx, int width, int height, String chars) {
+226				super(tx);
+227	
+228				texture = tx;
+229	
+230				autoUppercase = chars.equals(LATIN_UPPER);
+231	
+232				int length = chars.length();
+233	
+234				float uw = (float) width / tx.width;
+235				float vh = (float) height / tx.height;
+236	
+237				float left = 0;
+238				float top = 0;
+239				float bottom = vh;
+240	
+241				for (int i = 0; i < length; i++) {
+242					RectF rect = new RectF(left, top, left += uw, bottom);
+243					add(chars.charAt(i), rect);
+244					if (left >= 1) {
+245						left = 0;
+246						top = bottom;
+247						bottom += vh;
+248					}
+249				}
+250	
+251				lineHeight = baseLine = height;
+252			}
+253	
+254			protected void splitBy(Bitmap bitmap, int height, int color, String chars) {
+255	
+256				autoUppercase = chars.equals(LATIN_UPPER);
+257				int length = chars.length();
+258	
+259				int width = bitmap.getWidth();
+260				float vHeight = (float) height / bitmap.getHeight();
+261	
+262				int pos;
+263	
+264				spaceMeasuring:
+265				for (pos = 0; pos < width; pos++) {
+266					for (int j = 0; j < height; j++) {
+267						if (bitmap.getPixel(pos, j) != color) {
+268							break spaceMeasuring;
+269						}
+270					}
+271				}
+272				add(' ', new RectF(0, 0, (float) pos / width, vHeight));
+273	
+274				for (int i = 0; i < length; i++) {
+275	
+276					char ch = chars.charAt(i);
+277					if (ch == ' ') {
+278						continue;
+279					} else {
+280	
+281						boolean found;
+282						int separator = pos;
+283	
+284						do {
+285							if (++separator >= width) {
+286								break;
+287							}
+288							found = true;
+289							for (int j = 0; j < height; j++) {
+290								if (bitmap.getPixel(separator, j) != color) {
+291									found = false;
+292									break;
+293								}
+294							}
+295						} while (!found);
+296	
+297						add(ch, new RectF((float) pos / width, 0, (float) separator / width, vHeight));
+298						pos = separator + 1;
+299					}
+300				}
+301	
+302				lineHeight = baseLine = height(frames.get(chars.charAt(0)));
+303			}
+304	
+305			public static Font colorMarked(Bitmap bmp, int color, String chars) {
+306				Font font = new Font(TextureCache.get(bmp));
+307				font.splitBy(bmp, bmp.getHeight(), color, chars);
+308				return font;
+309			}
+310	
+311			public static Font colorMarked(Bitmap bmp, int height, int color, String chars) {
+312				Font font = new Font(TextureCache.get(bmp));
+313				font.splitBy(bmp, height, color, chars);
+314				return font;
+315			}
+316	
+317			public RectF get(char ch) {
+318				return super.get(autoUppercase ? Character.toUpperCase(ch) : ch);
+319			}
+320		}
+321	}
+322	

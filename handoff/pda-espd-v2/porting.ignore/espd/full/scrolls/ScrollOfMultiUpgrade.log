@@ -1,0 +1,44 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java** — 42 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.effects.Speck;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.windows.WndBag;
+10	
+11	public class ScrollOfMultiUpgrade extends InventoryScroll {
+12	
+13		{
+14			name = Messages.get(this, "name");
+15			inventoryTitle = Messages.get(this, "title");
+16			mode = WndBag.Mode.UPGRADEABLE;
+17			consumedValue = 10;
+18	
+19			bones = true;
+20		}
+21	
+22		@Override
+23		protected void onItemSelected(Item item) {
+24	
+25			ScrollOfRemoveCurse.uncurse(Dungeon.hero, item);
+26			item.upgrade();
+27	
+28			for (int i = 1; i < 6; i++) {
+29				upgrade(curUser);
+30			}
+31		}
+32	
+33		public static void upgrade(Hero hero) {
+34			hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+35		}
+36	
+37		@Override
+38		public String desc() {
+39			return Messages.get(this, "desc");
+40		}
+41	}
+42	

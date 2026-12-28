@@ -1,0 +1,62 @@
+**app/src/main/java/com/github/epd/sprout/effects/Halo.java** — 60 lines, 10 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java, app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java, app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java, app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import android.graphics.Bitmap;
+5	import android.graphics.Canvas;
+6	import android.graphics.Paint;
+7	
+8	import com.github.epd.sprout.scenes.PixelScene;
+9	import com.watabou.gltextures.SmartTexture;
+10	import com.watabou.gltextures.TextureCache;
+11	import com.watabou.noosa.Image;
+12	
+13	public class Halo extends Image {
+14	
+15		private static final Object CACHE_KEY = Halo.class;
+16	
+17		protected static final int RADIUS = 64;
+18	
+19		protected float radius = RADIUS;
+20		protected float brightness = 1;
+21	
+22		public Halo() {
+23			super();
+24	
+25			if (!TextureCache.contains(CACHE_KEY)) {
+26				Bitmap bmp = Bitmap.createBitmap(RADIUS * 2, RADIUS * 2,
+27						Bitmap.Config.ARGB_8888);
+28				Canvas canvas = new Canvas(bmp);
+29				Paint paint = new Paint();
+30				paint.setColor(0xFFFFFFFF);
+31				canvas.drawCircle(RADIUS, RADIUS, RADIUS * 0.75f, paint);
+32				paint.setColor(0x88FFFFFF);
+33				canvas.drawCircle(RADIUS, RADIUS, RADIUS, paint);
+34				TextureCache.add(CACHE_KEY, new SmartTexture(bmp));
+35			}
+36	
+37			texture(CACHE_KEY);
+38		}
+39	
+40		public Halo(float radius, int color, float brightness) {
+41	
+42			this();
+43	
+44			hardlight(color);
+45			alpha(this.brightness = brightness);
+46			radius(radius);
+47		}
+48	
+49		public Halo point(float x, float y) {
+50			this.x = x - (width() / 2f);
+51			this.y = y - (height() / 2f);
+52			PixelScene.align(this);
+53			return this;
+54		}
+55	
+56		public void radius(float value) {
+57			scale.set((this.radius = value) / RADIUS);
+58		}
+59	}
+60	

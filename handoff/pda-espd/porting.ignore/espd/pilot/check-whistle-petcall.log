@@ -1,0 +1,106 @@
+**petCall** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:95
+**Signature:** `boolean ()`
+
+```java
+95		public boolean petCall() {
+96	
+97			boolean callResult = false;
+98			int spawnPos = getSpawnPos();
+99			if (spawnPos != -1 && Dungeon.hero.haspet) {
+100	
+101				int petpos = -1;
+102				int heropos = Dungeon.hero.pos;
+103				if (Actor.findChar(heropos) != null) {
+104					//GLog.i("Check Pet 2");
+105					ArrayList<Integer> candidates = new ArrayList<Integer>();
+106					boolean[] passable = Level.passable;
+107	
+108					for (int n : PathFinder.NEIGHBOURS8) {
+109						int c = heropos + n;
+110						if (passable[c] && Actor.findChar(c) == null) {
+111							candidates.add(c);
+112						}
+113					}
+114	
+115					petpos = candidates.size() > 0 ? Random.element(candidates) : -1;
+116				}
+117	
+118				if (petpos != -1 && Dungeon.hero.haspet) {
+119	
+120					PET petCheck = checkpet();
+121					if (petCheck != null) {
+122	
+123						petCheck.destroy();
+124						petCheck.sprite.killAndErase();
+125					}
+126	
+127					if (Dungeon.hero.petType == 1) {
+128						Spider pet = new Spider();
+129						spawnPet(pet, petpos, heropos);
+130					}
+131					if (Dungeon.hero.petType == 2) {
+132						bee pet = new bee();
+133						spawnPet(pet, petpos, heropos);
+134					}
+135					if (Dungeon.hero.petType == 3) {
+136						Velocirooster pet = new Velocirooster();
+137						spawnPet(pet, petpos, heropos);
+138					}
+139					if (Dungeon.hero.petType == 4) {
+140						RedDragon pet = new RedDragon();
+141						spawnPet(pet, petpos, heropos);
+142					}
+143					if (Dungeon.hero.petType == 5) {
+144						GreenDragon pet = new GreenDragon();
+145						spawnPet(pet, petpos, heropos);
+146					}
+147					if (Dungeon.hero.petType == 6) {
+148						VioletDragon pet = new VioletDragon();
+149						spawnPet(pet, petpos, heropos);
+150					}
+151					if (Dungeon.hero.petType == 7) {
+152						BlueDragon pet = new BlueDragon();
+153						spawnPet(pet, petpos, heropos);
+154					}
+155					if (Dungeon.hero.petType == 8) {
+156						Scorpion pet = new Scorpion();
+157						spawnPet(pet, petpos, heropos);
+158					}
+159					if (Dungeon.hero.petType == 9) {
+160						Bunny pet = new Bunny();
+161						spawnPet(pet, petpos, heropos);
+162					}
+163					if (Dungeon.hero.petType == 10) {
+164						Fairy pet = new Fairy();
+165						spawnPet(pet, petpos, heropos);
+166					}
+167					if (Dungeon.hero.petType == 11) {
+168						SugarplumFairy pet = new SugarplumFairy();
+169						spawnPet(pet, petpos, heropos);
+170					}
+171					if (Dungeon.hero.petType == 12) {
+172						ShadowDragon pet = new ShadowDragon();
+173						spawnPet(pet, petpos, heropos);
+174					}
+175	
+176					callResult = true;
+177					GLog.p(TXT_ARRIVE);
+178	
+179					Dungeon.hero.spend(Whistle.TIME_TO_USE);
+180				}
+181	
+182			} else {
+183	
+184				Dungeon.hero.spend(Whistle.TIME_TO_USE);
+185				GLog.i(Messages.get(Whistle.class,"nothing"));
+186	
+187			}
+188	
+189			return callResult;
+190		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** spawnPet (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:201), killAndErase (app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:92), destroy (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:532), element (app/src/main/java/com/watabou/utils/Random.java:101), checkpet (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:192), spend (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:459), p (app/src/main/java/com/github/epd/sprout/utils/GLog.java:30), i (app/src/main/java/com/github/epd/sprout/utils/GLog.java:20), get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82), findChar (app/src/main/java/com/github/epd/sprout/actors/Actor.java:285), getSpawnPos (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:76), bee (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:17), +17 more
+**Called by ←** execute (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:65)

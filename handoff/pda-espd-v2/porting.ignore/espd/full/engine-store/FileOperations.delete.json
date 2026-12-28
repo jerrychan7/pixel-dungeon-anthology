@@ -1,0 +1,125 @@
+{
+  "symbol": "FileOperations.delete",
+  "targets": [
+    {
+      "name": "delete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 90,
+      "id": "method:9ec3632ceeb7f614660508d7a445b003",
+      "qualifiedName": "com.watabou.utils::FileOperations::delete",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "delete",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+        "startLine": 90,
+        "id": "method:9ec3632ceeb7f614660508d7a445b003",
+        "qualifiedName": "com.watabou.utils::FileOperations::delete",
+        "language": "java"
+      },
+      "roots": [
+        "method:9ec3632ceeb7f614660508d7a445b003"
+      ],
+      "callers": [
+        {
+          "id": "method:9ec3632ceeb7f614660508d7a445b003",
+          "name": "delete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": true
+        },
+        {
+          "id": "method:ae890c10410a6ba7c07857bd310db524",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java",
+          "startLine": 36,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:9ec3632ceeb7f614660508d7a445b003",
+          "target": "method:9ec3632ceeb7f614660508d7a445b003",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "delete"
+          },
+          "line": 103,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:ae890c10410a6ba7c07857bd310db524",
+          "target": "method:9ec3632ceeb7f614660508d7a445b003",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "FileOperations.delete"
+          },
+          "line": 38,
+          "column": 4,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "delete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": true
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java",
+      "startLine": 36,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

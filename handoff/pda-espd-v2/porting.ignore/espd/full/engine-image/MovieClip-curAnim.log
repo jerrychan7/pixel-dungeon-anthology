@@ -1,0 +1,5 @@
+
+Callers of "curAnim" (0):
+
+field com.watabou.noosa::MovieClip::curAnim (java) — app/src/main/java/com/watabou/noosa/MovieClip.java:8
+[i] No callers found for "curAnim"

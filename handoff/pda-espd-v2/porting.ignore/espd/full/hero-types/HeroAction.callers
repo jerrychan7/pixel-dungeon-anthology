@@ -1,0 +1,8 @@
+
+Callers of "HeroAction" (14):
+
+class com.github.epd.sprout.actors.hero::HeroAction (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java:8
+field       lastAction [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:158
+
+field       curAction [references]

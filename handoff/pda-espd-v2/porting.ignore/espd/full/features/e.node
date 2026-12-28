@@ -1,0 +1,10 @@
+**Electricity** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:62
+
+```java
+62		public static class Electricity {
+63		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** LIGHTNING (app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:60)

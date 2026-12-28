@@ -1,0 +1,73 @@
+**2 definitions named "onComplete"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**onComplete** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:397
+**Signature:** `void (Tweener tweener)`
+
+```java
+397		@Override
+398		public void onComplete(Tweener tweener) {
+399			if (tweener == jumpTweener) {
+400	
+401				if (visible && Level.water[ch.pos] && !ch.flying) {
+402					GameScene.ripple(ch.pos);
+403				}
+404				if (jumpCallback != null) {
+405					jumpCallback.call();
+406				}
+407	
+408			} else if (tweener == motion) {
+409	
+410				synchronized (this) {
+411					isMoving = false;
+412	
+413					motion.killAndErase();
+414					motion = null;
+415					ch.onMotionComplete();
+416	
+417					notifyAll();
+418				}
+419	
+420			}
+421		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** ripple (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:629), onMotionComplete (app/src/main/java/com/github/epd/sprout/actors/Char.java:536), call (app/src/main/java/com/watabou/utils/Callback.java:6), killAndErase (app/src/main/java/com/watabou/noosa/Gizmo.java:69), Tweener (app/src/main/java/com/watabou/noosa/tweeners/Tweener.java:7), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93)
+**Called by ←** onComplete (app/src/main/java/com/watabou/noosa/tweeners/Tweener.java:55) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:397]
+
+---
+
+**onComplete** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:423
+**Signature:** `void (Animation anim)`
+
+```java
+423		@Override
+424		public void onComplete(Animation anim) {
+425	
+426			if (animCallback != null) {
+427				animCallback.call();
+428				animCallback = null;
+429			} else {
+430	
+431				if (anim == attack) {
+432	
+433					idle();
+434					ch.onAttackComplete();
+435	
+436				} else if (anim == operate) {
+437	
+438					idle();
+439					ch.onOperateComplete();
+440	
+441				}
+442	
+443			}
+444		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** onComplete (app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java:22) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java:22], call (app/src/main/java/com/watabou/utils/Callback.java:6), onAttackComplete (app/src/main/java/com/github/epd/sprout/actors/Char.java:539), onOperateComplete (app/src/main/java/com/github/epd/sprout/actors/Char.java:543), idle (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:119), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87)
+**Called by ←** onComplete (app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java:25), onComplete (app/src/main/java/com/watabou/noosa/MovieClip.java:117) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:423]

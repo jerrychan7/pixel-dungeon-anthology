@@ -1,0 +1,174 @@
+**app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java** — 172 lines, 21 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/ui/Tag.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.mobs.Mob;
+7	import com.github.epd.sprout.scenes.PixelScene;
+8	import com.github.epd.sprout.sprites.CharSprite;
+9	import com.watabou.noosa.Game;
+10	import com.watabou.utils.Random;
+11	
+12	import java.util.ArrayList;
+13	
+14	public class AttackIndicator extends Tag {
+15	
+16		private static final float ENABLED = 1.0f;
+17		private static final float DISABLED = 0.3f;
+18	
+19		private static float delay;
+20	
+21		private static AttackIndicator instance;
+22	
+23		private CharSprite sprite = null;
+24	
+25		private static Mob lastTarget;
+26		private ArrayList<Mob> candidates = new ArrayList<Mob>();
+27	
+28		public AttackIndicator() {
+29			super(DangerIndicator.COLOR);
+30	
+31			instance = this;
+32			lastTarget = null;
+33	
+34			setSize(24, 24);
+35			visible(false);
+36			enable(false);
+37		}
+38	
+39		@Override
+40		protected void createChildren() {
+41			super.createChildren();
+42		}
+43	
+44		@Override
+45		protected void layout() {
+46			super.layout();
+47	
+48			if (sprite != null) {
+49				sprite.x = x + (width - sprite.width()) / 2;
+50				sprite.y = y + (height - sprite.height()) / 2;
+51				PixelScene.align(sprite);
+52			}
+53		}
+54	
+55		@Override
+56		public synchronized void update() {
+57			super.update();
+58	
+59			if (!bg.visible) {
+60				enable(false);
+61				if (delay > 0f)
+62					delay -= Game.elapsed;
+63				if (delay <= 0f)
+64					active = false;
+65			} else {
+66				delay = 0.75f;
+67				active = true;
+68	
+69				if (Dungeon.hero.isAlive()) {
+70	
+71					enable(Dungeon.hero.ready);
+72	
+73				} else {
+74					visible(false);
+75					enable(false);
+76				}
+77			}
+78		}
+79	
+80		private synchronized void checkEnemies() {
+81	
+82			int heroPos = Dungeon.hero.pos;
+83			candidates.clear();
+84			int v = Dungeon.hero.visibleEnemies();
+85			for (int i = 0; i < v; i++) {
+86				Mob mob = Dungeon.hero.visibleEnemy(i);
+87				if (Dungeon.hero.belongings.weapon != null ?
+88						Dungeon.level.distance(heroPos, mob.pos) <= Dungeon.hero.belongings.weapon.reachFactor(Dungeon.hero)
+89						: Dungeon.level.adjacent(heroPos, mob.pos)) {
+90					candidates.add(mob);
+91				}
+92			}
+93	
+94			if (!candidates.contains(lastTarget)) {
+95				if (candidates.isEmpty()) {
+96					lastTarget = null;
+97				} else {
+98					active = true;
+99					lastTarget = Random.element(candidates);
+100					updateImage();
+101					flash();
+102				}
+103			} else {
+104				if (!bg.visible) {
+105					active = true;
+106					flash();
+107				}
+108			}
+109	
+110			visible(lastTarget != null);
+111			enable(bg.visible);
+112		}
+113	
+114		private void updateImage() {
+115	
+116			if (sprite != null) {
+117				sprite.killAndErase();
+118				sprite = null;
+119			}
+120	
+121			try {
+122				sprite = lastTarget.spriteClass.newInstance();
+123				active = true;
+124				sprite.idle();
+125				sprite.paused = true;
+126				add(sprite);
+127	
+128				sprite.x = x + (width - sprite.width()) / 2 + 1;
+129				sprite.y = y + (height - sprite.height()) / 2;
+130				PixelScene.align(sprite);
+131	
+132			} catch (Exception e) {
+133			}
+134		}
+135	
+136		private boolean enabled = true;
+137	
+138		private void enable(boolean value) {
+139			enabled = value;
+140			if (sprite != null) {
+141				sprite.alpha(value ? ENABLED : DISABLED);
+142			}
+143		}
+144	
+145		private void visible(boolean value) {
+146			bg.visible = value;
+147			if (sprite != null) {
+148				sprite.visible = value;
+149			}
+150		}
+151	
+152		@Override
+153		protected void onClick() {
+154			if (enabled) {
+155				if (Dungeon.hero.handle(lastTarget.pos)) {
+156					Dungeon.hero.next();
+157				}
+158			}
+159		}
+160	
+161		public static void target(Char target) {
+162			lastTarget = (Mob) target;
+163			instance.updateImage();
+164	
+165			HealthIndicator.instance.target(target);
+166		}
+167	
+168		public static void updateState() {
+169			instance.checkEnemies();
+170		}
+171	}
+172	

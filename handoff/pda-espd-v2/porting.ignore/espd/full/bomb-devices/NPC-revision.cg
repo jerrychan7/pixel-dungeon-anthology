@@ -1,0 +1,11 @@
+11	// TODO: 增加一个允许进行批量转换物品的NPC（生命之书关卡）
+12	public abstract class NPC extends Mob {
+14		{
+15			HP = HT = 1;
+16			EXP = 0;
+18			hostile = false;
+19			state = PASSIVE;
+20		}
+22		protected void throwItem() {
+23			Heap heap = Dungeon.level.heaps.get(pos);
+24			if (heap != null) {

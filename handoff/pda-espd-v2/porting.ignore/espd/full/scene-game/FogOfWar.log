@@ -1,0 +1,216 @@
+**app/src/main/java/com/github/epd/sprout/FogOfWar.java** — 214 lines, 27 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/watabou/gltextures/SmartTexture.java, app/src/main/java/com/watabou/noosa/Image.java
+
+1	package com.github.epd.sprout;
+2	
+3	import android.opengl.GLES20;
+4	
+5	import com.watabou.gltextures.SmartTexture;
+6	import com.watabou.gltextures.TextureCache;
+7	import com.watabou.glwrap.Texture;
+8	import com.watabou.noosa.Image;
+9	import com.watabou.noosa.NoosaScript;
+10	import com.watabou.noosa.NoosaScriptNoLighting;
+11	import com.watabou.utils.Rect;
+12	
+13	import java.nio.ByteBuffer;
+14	import java.nio.ByteOrder;
+15	import java.nio.IntBuffer;
+16	
+17	public class FogOfWar extends Image {
+18	
+19		private static final int VISIBLE[]	= new int[]{0xAA000000, 0x55000000, //-2 and -1 brightness
+20				0x00000000, //0 brightness
+21				0x00000000, 0x00000000}; //1 and 2 brightness
+22	
+23		private static final int VISITED[]	= new int[]{0xEE000000, 0xDD000000,
+24				0xCC000000,
+25				0x99000000, 0x66000000};
+26	
+27		private static final int MAPPED[]   = new int[]{0xEE442211, 0xDD442211,
+28				0xCC442211,
+29				0x99442211, 0x66442211};
+30	
+31		private static final int INVISIBLE[]= new int[]{0xFF000000, 0xFF000000,
+32				0xFF000000,
+33				0xFF000000, 0xFF000000};
+34	
+35		private int pWidth;
+36		private int pHeight;
+37	
+38		private int width2;
+39		private int height2;
+40	
+41		private volatile Rect updated;
+42		private Rect updating;
+43	
+44		public FogOfWar( int mapWidth, int mapHeight ) {
+45	
+46			super();
+47	
+48			pWidth = mapWidth + 1;
+49			pHeight = mapHeight + 1;
+50	
+51			width2 = 1;
+52			while (width2 < pWidth) {
+53				width2 <<= 1;
+54			}
+55	
+56			height2 = 1;
+57			while (height2 < pHeight) {
+58				height2 <<= 1;
+59			}
+60	
+61			float size = DungeonTilemap.SIZE;
+62			width = width2 * size;
+63			height = height2 * size;
+64	
+65			texture( new FogTexture(width2, height2) );
+66	
+67			scale.set(
+68					DungeonTilemap.SIZE,
+69					DungeonTilemap.SIZE );
+70	
+71			x = y = -size / 2;
+72	
+73			updated = new Rect(0, 0, pWidth, pHeight);
+74		}
+75	
+76		public synchronized void updateFog(){
+77			updated.set( 0, 0, pWidth, pHeight );
+78		}
+79	
+80		public synchronized void updateFogArea(int x, int y, int w, int h){
+81			updated.union(x, y);
+82			updated.union(x + w, y + h);
+83		}
+84	
+85		public synchronized void moveToUpdating(){
+86			updating = new Rect(updated);
+87			updated.setEmpty();
+88		}
+89	
+90		private void updateTexture( boolean[] visible, boolean[] visited, boolean[] mapped ) {
+91	
+92			moveToUpdating();
+93	
+94			FogTexture fog = (FogTexture)texture;
+95	
+96			int brightness = ShatteredPixelDungeon.brightness() + 2;
+97	
+98			for (int i=updating.top; i < updating.bottom; i++) {
+99				int cell = (pWidth - 1) * i + updating.left;
+100				fog.pixels.position((width2) * i + updating.left);
+101				for (int j=updating.left; j < updating.right; j++) {
+102					if (cell < pWidth || cell >= Dungeon.level.getLength() || j == 0 || j == pWidth-1) {
+103						fog.pixels.put(INVISIBLE[brightness]);
+104					} else
+105					if (visible[cell] && visible[cell - (pWidth - 1)] &&
+106							visible[cell - 1] && visible[cell - (pWidth - 1) - 1]) {
+107						fog.pixels.put(VISIBLE[brightness]);
+108					} else
+109					if (visited[cell] && visited[cell - (pWidth - 1)] &&
+110							visited[cell - 1] && visited[cell - (pWidth - 1) - 1]) {
+111						fog.pixels.put(VISITED[brightness]);
+112					}
+113					else
+114					if (mapped[cell] && mapped[cell - (pWidth - 1)] &&
+115							mapped[cell - 1] && mapped[cell - (pWidth - 1) - 1]) {
+116						fog.pixels.put(MAPPED[brightness]);
+117					} else {
+118						fog.pixels.put(INVISIBLE[brightness]);
+119					}
+120					cell++;
+121				}
+122			}
+123	
+124			if (updating.width() == pWidth && updating.height() == pHeight)
+125				fog.update();
+126			else
+127				fog.update(updating.top, updating.bottom);
+128	
+129		}
+130	
+131		private class FogTexture extends SmartTexture {
+132	
+133			private IntBuffer pixels;
+134	
+135			public FogTexture(int w, int h) {
+136				super();
+137				width = w;
+138				height = h;
+139				pixels = ByteBuffer.
+140						allocateDirect( w * h * 4 ).
+141						order( ByteOrder.nativeOrder() ).
+142						asIntBuffer();
+143	
+144				TextureCache.add( FogOfWar.class, this );
+145			}
+146	
+147			@Override
+148			protected void generate() {
+149				int[] ids = new int[1];
+150				GLES20.glGenTextures( 1, ids, 0 );
+151				id = ids[0];
+152			}
+153	
+154			@Override
+155			public void reload() {
+156				generate();
+157				update();
+158			}
+159	
+160			public void update(){
+161				bind();
+162				filter( Texture.LINEAR, Texture.LINEAR );
+163				pixels.position(0);
+164				GLES20.glTexImage2D(
+165						GLES20.GL_TEXTURE_2D,
+166						0,
+167						GLES20.GL_RGBA,
+168						width,
+169						height,
+170						0,
+171						GLES20.GL_RGBA,
+172						GLES20.GL_UNSIGNED_BYTE,
+173						pixels );
+174			}
+175	
+176			//allows partially updating the texture
+177			public void update(int top, int bottom){
+178				bind();
+179				filter( Texture.LINEAR, Texture.LINEAR );
+180				pixels.position(top*width);
+181				GLES20.glTexSubImage2D(GLES20.GL_TEXTURE_2D,
+182						0,
+183						0,
+184						top,
+185						width,
+186						bottom - top,
+187						GLES20.GL_RGBA,
+188						GLES20.GL_UNSIGNED_BYTE,
+189						pixels);
+190			}
+191	
+192			@Override
+193			public void delete() {
+194				super.delete();
+195			}
+196		}
+197	
+198		@Override
+199		protected NoosaScript script() {
+200			return NoosaScriptNoLighting.get();
+201		}
+202	
+203		@Override
+204		public void draw() {
+205	
+206			if (!updated.isEmpty()){
+207				updateTexture(Dungeon.visible, Dungeon.level.visited, Dungeon.level.mapped);
+208				updating.setEmpty();
+209			}
+210	
+211			super.draw();
+212		}
+213	}
+214	

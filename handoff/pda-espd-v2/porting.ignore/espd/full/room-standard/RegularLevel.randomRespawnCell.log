@@ -1,0 +1,36 @@
+**randomRespawnCell** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:237
+**Signature:** `int ()`
+
+```java
+237		@Override
+238		public int randomRespawnCell() {
+239			int count = 0;
+240			int cell = -1;
+241	
+242			while (true) {
+243	
+244				if (++count > 30) {
+245					return -1;
+246				}
+247	
+248				Room room = randomRoom(StandardRoom.class);
+249				if (room == null || room == roomEntrance) {
+250					continue;
+251				}
+252	
+253				cell = pointToCell(room.random());
+254				if (!Dungeon.visible[cell]
+255						&& Actor.findChar(cell) == null
+256						&& Level.passable[cell]
+257						&& cell != exit) {
+258					return cell;
+259				}
+260	
+261			}
+262		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** random (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:104), pointToCell (app/src/main/java/com/github/epd/sprout/levels/Level.java:1616), randomRoom (app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:337), findChar (app/src/main/java/com/github/epd/sprout/actors/Actor.java:285), randomRespawnCell (app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:103) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:103], Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93)
+**Called by ←** createItems (app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:96), spawn (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:296), spawnSkeleton (app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:95), spawn (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:193), spawnGoldThief (app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:93), spawnGnoll (app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:108), randomRespawnCell (app/src/main/java/com/github/epd/sprout/levels/Level.java:784) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:237]

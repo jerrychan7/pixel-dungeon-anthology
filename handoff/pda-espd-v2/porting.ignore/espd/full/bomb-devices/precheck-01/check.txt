@@ -1,0 +1,15 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/bomb-devices/round-01/bomb-devices.md sha256=7ed12474ea7638c86f3499abb61e045b5b1e09e3579c47d3ee00034460eb62ef
+porting.ignore/espd/full/bomb-devices/targets.txt sha256=9c9085d65737c6ddd959e79dd0f3f911406b0954da7808f615d6dcb2239f5f99
+docs/research/espd/bomb-devices.md:63:280  行段不在符号 observe 内部：observe:1263-1268  ← 先清引信、播爆炸声，再按五乘五偏移从右下向左上逐行处理。只检查一维格号范围，不查视线或通行性。可见才发烟，但不可见格照样先处理堆，再查此刻的角色。所有格处理完才重新观察。[爆炸](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java#explode) [偏移](/pd.ignore/espd/app/src/main/java/com/watabou/utils/PathFinder.java#setMapSize:60-65) [更新视野](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#observe:1263-1268)
+
+检查了 1 份文档、0 份源码，共 127 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java show=24 coverage=24 一致=true 已指到=24 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/InactiveMrDestructo.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/InactiveMrDestructo2.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=8

@@ -1,0 +1,30 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java** — 28 lines, 5 symbols · used by 27 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Amok.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Awareness.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Blindness.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Cripple.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Dewcharge.java, app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java, +19 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import java.text.DecimalFormat;
+5	
+6	//buff whose only logic is to wait and detach after a time.
+7	public class FlavourBuff extends Buff {
+8	
+9		@Override
+10		public boolean act() {
+11			detach();
+12			return true;
+13		}
+14	
+15		//flavour buffs can all just rely on cooldown()
+16		public String dispTurns() {
+17			//add one turn as buffs act last, we want them to end at 1 visually, even if they end at 0 internally.
+18			float visualTurnsLeft = cooldown() + 1f;
+19			return visualTurnsLeft == 1 ? "1" : new DecimalFormat("#.##").format(visualTurnsLeft);
+20		}
+21	
+22		public int dispTurnsInt() {
+23			//add one turn as buffs act last, we want them to end at 1 visually, even if they end at 0 internally.
+24			float visualTurnsLeft = cooldown() + 1f;
+25			return (int) visualTurnsLeft;
+26		}
+27	}
+28	

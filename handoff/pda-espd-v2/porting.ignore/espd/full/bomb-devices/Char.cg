@@ -1,0 +1,397 @@
+2	package com.github.epd.sprout.actors;
+59	public abstract class Char extends Actor {
+61		public int pos = 0;
+63		public CharSprite sprite;
+65		public String name = "mob";
+67		public int HT;
+68		public int HP;
+69		public int SHLD;
+71		protected float baseSpeed = 1;
+72		protected PathFinder.Path path;
+74		public int paralysed = 0;
+75		public boolean rooted = false;
+76		public boolean flying = false;
+77		public int invisible = 0;
+79		public int viewDistance = 8;
+81		private HashSet<Buff> buffs = new HashSet<Buff>();
+83		@Override
+84		protected boolean act() {
+85			Dungeon.level.updateFieldOfView(this, Level.fieldOfView);
+86			return false;
+87		}
+89		private static final String POS = "pos";
+90		private static final String TAG_HP = "HP";
+91		private static final String TAG_HT = "HT";
+92		private static final String TAG_SHLD = "SHLD";
+93		private static final String BUFFS = "buffs";
+95		@Override
+96		public void storeInBundle(Bundle bundle) {
+98			super.storeInBundle(bundle);
+100			bundle.put(POS, pos);
+101			bundle.put(TAG_HP, HP);
+102			bundle.put(TAG_HT, HT);
+103			bundle.put(TAG_SHLD, SHLD);
+104			bundle.put(BUFFS, buffs);
+105		}
+107		@Override
+108		public void restoreFromBundle(Bundle bundle) {
+110			super.restoreFromBundle(bundle);
+112			pos = bundle.getInt(POS);
+113			HP = bundle.getInt(TAG_HP);
+114			HT = bundle.getInt(TAG_HT);
+115			SHLD = bundle.getInt(TAG_SHLD);
+117			for (Bundlable b : bundle.getCollection(BUFFS)) {
+118				if (b != null) {
+119					((Buff) b).attachTo(this);
+120				}
+121			}
+122		}
+124		public boolean attack(Char enemy) {
+126			boolean visibleFight = Dungeon.visible[pos]
+127					|| Dungeon.visible[enemy.pos];
+129			if (hit(this, enemy, false)) {
+131				int dr = this instanceof Hero && ((Hero) this).rangedWeapon != null
+132						&& ((Hero) this).subClass == HeroSubClass.SNIPER ? 0
+133						: Random.IntRange(0, enemy.dr());
+135				int dmg = damageRoll();
+136				int effectiveDamage = Math.max(dmg - dr, 0);
+138				effectiveDamage = attackProc(enemy, effectiveDamage);
+139				effectiveDamage = enemy.defenseProc(this, effectiveDamage);
+141				if (visibleFight) {
+142					Sample.INSTANCE.play(Assets.SND_HIT, 1, 1,
+143							Random.Float(0.8f, 1.25f));
+144				}
+146				// If the enemy is already dead, interrupt the attack.
+147				// This matters as defence procs can sometimes inflict self-damage,
+148				// such as armor glyphs.
+149				if (!enemy.isAlive()) {
+150					return true;
+151				}
+153				float shake = 0f;
+154				if (enemy == Dungeon.hero)
+155					shake = effectiveDamage / (enemy.HT / 4);
+157				if (shake > 1f)
+158					Camera.main.shake(GameMath.gate(1, shake, 5), 0.3f);
+160				enemy.damage(effectiveDamage, this);
+162				if (buff(FireImbue.class) != null)
+163					buff(FireImbue.class).proc(enemy);
+164				if (buff(EarthImbue.class) != null)
+165					buff(EarthImbue.class).proc(enemy);
+167				if (buff(RingOfDisintegration.ringRecharge.class) != null && enemy.isAlive()) {
+168					if (buff(RingOfDisintegration.ringRecharge.class).level() > 10) {
+169						if (Random.Float() < (float) (buff(RingOfDisintegration.ringRecharge.class).level()) / 150f) {
+170							this.sprite.parent.add(new Beam.DeathRay(this.sprite.center(), DungeonTilemap.tileCenterToWorld(enemy.pos)));
+171							enemy.damage(Random.NormalIntRange((buff(RingOfDisintegration.ringRecharge.class).level()), 4 * (buff(RingOfDisintegration.ringRecharge.class).level())), this);
+172						}
+173					}
+174				}
+176				if (buff(RingOfFrost.ringRecharge.class) != null && enemy.isAlive()) {
+177					if (buff(RingOfFrost.ringRecharge.class).level() > 10) {
+178						if (Random.Float() < (float) (buff(RingOfFrost.ringRecharge.class).level()) / 100f)
+179							Freezing.affect(enemy.pos, null);
+180					}
+181				}
+183				enemy.sprite.bloodBurstA(sprite.center(), effectiveDamage);
+184				enemy.sprite.flash();
+186				if (!enemy.isAlive() && visibleFight) {
+187					if (enemy == Dungeon.hero) {
+188						Dungeon.fail(Utils.format(ResultDescriptions.MOB, Utils.indefinite(name)));
+189						GLog.n(Messages.get(this, "kill"), name);
+190					} else {
+191						GLog.i(Messages.get(this, "defeat"), name, enemy.name);
+192					}
+193				}
+195				return true;
+197			} else {
+199				if (visibleFight) {
+200					String defense = enemy.defenseVerb();
+201					enemy.sprite.showStatus(CharSprite.NEUTRAL, defense);
+202					Sample.INSTANCE.play(Assets.SND_MISS);
+203				}
+205				return false;
+207			}
+208		}
+210		public static boolean hit(Char attacker, Char defender, boolean magic) {
+211			float acuRoll = Random.Float(attacker.attackSkill(defender));
+212			float defRoll = Random.Float(defender.defenseSkill(attacker));
+213			return (magic ? acuRoll * 2 : acuRoll) >= defRoll;
+214		}
+216		public int attackSkill(Char target) {
+217			return 0;
+218		}
+220		public int defenseSkill(Char enemy) {
+221			return 0;
+222		}
+224		public String defenseVerb() {
+225			return Messages.get(this, "dodged");
+226		}
+228		public int dr() {
+229			return 0;
+230		}
+232		public int damageRoll() {
+233			return 1;
+234		}
+236		public int attackProc(Char enemy, int damage) {
+237			return damage;
+238		}
+240		public int defenseProc(Char enemy, int damage) {
+241			return damage;
+242		}
+244		public float speed() {
+245			if (buff(Cripple.class) != null) {
+246				return baseSpeed * 0.5f;
+247			} else if (buff(Haste.class) != null) {
+248				return baseSpeed * 2f;
+249			} else {
+250				return baseSpeed;
+251			}
+254		}
+256		public void damage(int dmg, Object src) {
+258			if (!isAlive()) {
+259				return;
+260			}
+261			if (this.buff(Frost.class) != null) {
+262				Buff.detach(this, Frost.class);
+263			}
+264			if (this.buff(MagicalSleep.class) != null) {
+265				Buff.detach(this, MagicalSleep.class);
+266			}
+268			Class<?> srcClass = src.getClass();
+269			if (immunities().contains(srcClass)) {
+270				dmg = 0;
+271			} else if (resistances().contains(srcClass)) {
+272				dmg = Random.IntRange(0, dmg);
+273			}
+275			if (buff(Paralysis.class) != null) {
+276				if (Random.Int(dmg) >= Random.Int(HP)) {
+277					Buff.detach(this, Paralysis.class);
+278					if (Dungeon.visible[pos]) {
+279						GLog.i(Messages.get(this, "np"), name);
+280					}
+281				}
+282			}
+284			if (SHLD >= dmg) {
+285				SHLD -= dmg;
+286			} else if (SHLD > 0) {
+287				HP -= (dmg - SHLD);
+288				SHLD = 0;
+289			} else {
+290				HP -= dmg;
+291			}
+293			if (dmg > 0 || src instanceof Char) {
+294				sprite.showStatus(HP > HT / 2 ? CharSprite.WARNING
+295						: CharSprite.NEGATIVE, Integer.toString(dmg));
+296			}
+297			if (HP <= 0) {
+298				die(src);
+299			}
+300		}
+302		public void destroy() {
+303			HP = 0;
+304			Actor.remove(this);
+305		}
+307		public void die(Object src) {
+308			destroy();
+309			sprite.die();
+310		}
+312		public boolean isAlive() {
+313			return HP > 0;
+314		}
+316		@Override
+317		protected void spend(float time) {
+319			float timeScale = 1f;
+320			if (buff(Slow.class) != null) {
+321				timeScale *= 0.5f;
+322			} else if (buff(Chill.class) != null) {
+323				timeScale *= buff(Chill.class).speedFactor();
+324			}
+325			if (buff(Speed.class) != null) {
+326				timeScale *= 2.0f;
+327			}
+328			if (buff(Haste.class) != null) {
+329				timeScale *= 2.0f;
+330			}
+332			super.spend(time / timeScale);
+333		}
+335		public synchronized HashSet<Buff> buffs() {
+336			return new HashSet<>(buffs);
+337		}
+339		@SuppressWarnings("unchecked")
+340		public synchronized <T extends Buff> HashSet<T> buffs(Class<T> c) {
+341			HashSet<T> filtered = new HashSet<T>();
+342			for (Buff b : buffs) {
+343				if (c.isInstance(b)) {
+344					filtered.add((T) b);
+345				}
+346			}
+347			return filtered;
+348		}
+350		@SuppressWarnings("unchecked")
+351		public synchronized <T extends Buff> T buff(Class<T> c) {
+352			for (Buff b : buffs) {
+353				if (c.isInstance(b)) {
+354					return (T) b;
+355				}
+356			}
+357			return null;
+358		}
+360		public synchronized boolean isCharmedBy(Char ch) {
+361			int chID = ch.id();
+362			for (Buff b : buffs) {
+363				if (b instanceof Charm && ((Charm) b).object == chID) {
+364					return true;
+365				}
+366			}
+367			return false;
+368		}
+370		public synchronized void add(Buff buff) {
+372			buffs.add(buff);
+373			Actor.add(buff);
+375			if (sprite != null) {
+376				if (buff instanceof Poison) {
+378					CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 5);
+379					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Poison.class, "name"));
+381				} else if (buff instanceof Amok) {
+383					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Amok.class, "name"));
+385				} else if (buff instanceof Slow) {
+387					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Slow.class, "name"));
+389				} else if (buff instanceof Chill) {
+391					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Chill.class, "name"));
+392					sprite.add(CharSprite.State.CHILLED);
+394				} else if (buff instanceof MindVision) {
+396					sprite.showStatus(CharSprite.POSITIVE, Messages.get(MindVision.class, "name"));
+398				} else if (buff instanceof Paralysis) {
+400					sprite.add(CharSprite.State.PARALYSED);
+401					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Paralysis.class, "name"));
+403				} else if (buff instanceof Terror) {
+405					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Terror.class, "name"));
+407				} else if (buff instanceof Roots) {
+409					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Roots.class, "name"));
+411				} else if (buff instanceof Cripple) {
+413					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Cripple.class, "name"));
+415				} else if (buff instanceof Bleeding) {
+417					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Bleeding.class, "name"));
+419				} else if (buff instanceof Vertigo) {
+421					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Vertigo.class, "name"));
+423				} else if (buff instanceof Haste) {
+425					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Haste.class, "name"));
+427				} else if (buff instanceof Sleep) {
+428					sprite.idle();
+429				} else if (buff instanceof Burning) {
+430					sprite.add(CharSprite.State.BURNING);
+431				} else if (buff instanceof Levitation) {
+432					sprite.add(CharSprite.State.LEVITATING);
+433				} else if (buff instanceof Frost) {
+434					sprite.add(CharSprite.State.FROZEN);
+435				} else if (buff instanceof Invisibility
+436						|| buff instanceof CloakOfShadows.cloakStealth) {
+437					if (!(buff instanceof Shadows)) {
+438						sprite.showStatus(CharSprite.POSITIVE, Messages.get(Invisibility.class, "name"));
+439					}
+440					sprite.add(CharSprite.State.INVISIBLE);
+441				}
+442			}
+443		}
+445		public synchronized void remove(Buff buff) {
+447			buffs.remove(buff);
+448			Actor.remove(buff);
+450			if (buff instanceof Burning) {
+451				sprite.remove(CharSprite.State.BURNING);
+452			} else if (buff instanceof Levitation) {
+453				sprite.remove(CharSprite.State.LEVITATING);
+454			} else if ((buff instanceof Invisibility || buff instanceof CloakOfShadows.cloakStealth)
+455					&& invisible <= 0) {
+456				sprite.remove(CharSprite.State.INVISIBLE);
+457			} else if (buff instanceof Paralysis) {
+458				sprite.remove(CharSprite.State.PARALYSED);
+459			} else if (buff instanceof Frost) {
+460				sprite.remove(CharSprite.State.FROZEN);
+461			} else if (buff instanceof Chill) {
+462				sprite.remove(CharSprite.State.CHILLED);
+463			}
+464		}
+466		public synchronized void remove(Class<? extends Buff> buffClass) {
+467			for (Buff buff : buffs(buffClass)) {
+468				remove(buff);
+469			}
+470		}
+472		@Override
+473		protected synchronized void onRemove() {
+474			for (Buff buff : buffs.toArray(new Buff[0])) {
+475				buff.detach();
+476			}
+477		}
+479		public synchronized void updateSpriteState() {
+480			for (Buff buff : buffs) {
+481				if (buff instanceof Burning) {
+482					sprite.add(CharSprite.State.BURNING);
+483				} else if (buff instanceof Levitation) {
+484					sprite.add(CharSprite.State.LEVITATING);
+485				} else if (buff instanceof Invisibility
+486						|| buff instanceof CloakOfShadows.cloakStealth) {
+487					sprite.add(CharSprite.State.INVISIBLE);
+488				} else if (buff instanceof Paralysis) {
+489					sprite.add(CharSprite.State.PARALYSED);
+490				} else if (buff instanceof Frost) {
+491					sprite.add(CharSprite.State.FROZEN);
+492				} else if (buff instanceof Light) {
+493					sprite.add(CharSprite.State.ILLUMINATED);
+494				} else if (buff instanceof Chill) {
+495					sprite.add(CharSprite.State.CHILLED);
+496				}
+497			}
+498		}
+500		public int stealth() {
+501			return 0;
+502		}
+504		public void move(int step) {
+506			if (Dungeon.level.adjacent(step, pos) && buff(Vertigo.class) != null) {
+507				sprite.interruptMotion();
+508				int newPos = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+509				if (!(Level.passable[newPos] || Level.avoid[newPos]) || Actor.findChar(newPos) != null)
+510					return;
+511				else {
+512					sprite.move(pos, newPos);
+513					step = newPos;
+514				}
+515			}
+517			if (Dungeon.level.map[pos] == Terrain.OPEN_DOOR) {
+518				Door.leave(pos);
+519			}
+521			pos = step;
+523			if (flying && Dungeon.level.map[pos] == Terrain.DOOR) {
+524				Door.enter(pos);
+525			}
+527			if (this != Dungeon.hero) {
+528				sprite.visible = Dungeon.visible[pos];
+529			}
+530		}
+532		public int distance(Char other) {
+533			return Dungeon.level.distance(pos, other.pos);
+534		}
+536		public void onMotionComplete() {
+537		}
+539		public void onAttackComplete() {
+540			next();
+541		}
+543		public void onOperateComplete() {
+544			next();
+545		}
+547		private static final HashSet<Class<?>> EMPTY = new HashSet<Class<?>>();
+549		public HashSet<Class<?>> resistances() {
+550			return EMPTY;
+551		}
+553		public HashSet<Class<?>> immunities() {
+554			return EMPTY;
+555		}
+557		protected HashSet<Property> properties = new HashSet<>();
+559		public HashSet<Property> properties() {
+560			return properties;
+561		}
+563		public enum Property {
+564			BOSS,
+565			UNDEAD,
+566			EVIL,
+567			IMMOVABLE
+568		}
+569	}

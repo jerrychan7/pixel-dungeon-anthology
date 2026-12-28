@@ -1,0 +1,36 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java** — 34 lines, 4 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.AcidicSprite;
+7	import com.watabou.utils.Random;
+8	
+9	public class Acidic extends Scorpio {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			spriteClass = AcidicSprite.class;
+14	
+15			properties.add(Property.UNDEAD);
+16		}
+17	
+18		@Override
+19		public int defenseProc(Char enemy, int damage) {
+20	
+21			int dmg = Random.IntRange(0, damage);
+22			if (dmg > 0) {
+23				enemy.damage(dmg, this);
+24			}
+25	
+26			return super.defenseProc(enemy, damage);
+27		}
+28	
+29		@Override
+30		public void die(Object cause) {
+31			super.die(cause);
+32		}
+33	}
+34	

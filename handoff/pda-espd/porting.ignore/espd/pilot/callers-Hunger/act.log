@@ -1,0 +1,7 @@
+
+Callers of "act" (1):
+
+method com.github.epd.sprout.actors.buffs::Hunger::act (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:39
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:39
+

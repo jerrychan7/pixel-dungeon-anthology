@@ -1,0 +1,3 @@
+Callers of "syncVisuals" (1):
+method com.github.epd.sprout.items::Item::syncVisuals (java) — items/Item.java:114
+  Bones.java:183

@@ -1,0 +1,15 @@
+
+Callers of "BlueMilk" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::BlueMilk (java) — app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:17 (2):
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java:4
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:31
+
+
+method com.github.epd.sprout.items.food::BlueMilk::BlueMilk (java) — app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:91 (0):
+
+  (no callers)

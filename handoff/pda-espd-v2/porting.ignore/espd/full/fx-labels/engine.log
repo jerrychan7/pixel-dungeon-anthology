@@ -1,0 +1,740 @@
+Group.recycle
+**recycle** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Group.java:121
+**Signature:** `Gizmo (Class<? extends Gizmo> c)`
+
+```java
+121		public synchronized Gizmo recycle(Class<? extends Gizmo> c) {
+122	
+123			Gizmo g = getFirstAvailable(c);
+124			if (g != null) {
+125	
+126				return g;
+127	
+128			} else if (c == null) {
+129	
+130				return null;
+131	
+132			} else {
+133	
+134				try {
+135					return add(c.newInstance());
+136				} catch (Exception e) {
+137					e.printStackTrace();
+138				}
+139			}
+140	
+141			return null;
+142		}
+```
+Group.update
+**update** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Group.java:35
+**Signature:** `void ()`
+
+```java
+35		@Override
+36		public synchronized void update() {
+37			for (int i = 0; i < length; i++) {
+38				Gizmo g = members.get(i);
+39				if (g != null && g.exists && g.active) {
+40					g.update();
+41				}
+42			}
+43		}
+```
+Group.destroy
+**destroy** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Group.java:21
+**Signature:** `void ()`
+
+```java
+21		@Override
+22		public synchronized void destroy() {
+23			for (int i = 0; i < length; i++) {
+24				Gizmo g = members.get(i);
+25				if (g != null) {
+26					g.destroy();
+27				}
+28			}
+29	
+30			members.clear();
+31			members = null;
+32			length = 0;
+33		}
+```
+Group.bringToFront
+**bringToFront** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Group.java:238
+**Signature:** `Gizmo (Gizmo g)`
+
+```java
+238		public synchronized Gizmo bringToFront(Gizmo g) {
+239			if (members.contains(g)) {
+240				members.remove(g);
+241				members.add(g);
+242				return g;
+243			} else {
+244				return null;
+245			}
+246		}
+```
+Gizmo.killAndErase
+**killAndErase** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Gizmo.java:69
+**Signature:** `void ()`
+
+```java
+69		public void killAndErase() {
+70			kill();
+71			if (parent != null) {
+72				parent.erase(this);
+73			}
+74		}
+```
+Gizmo.revive
+**revive** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Gizmo.java:38
+**Signature:** `void ()`
+
+Not exactly opposite to "kill" method
+
+```java
+38		public void revive() {
+39			alive = true;
+40			exists = true;
+41		}
+```
+Gizmo.kill
+**kill** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Gizmo.java:32
+**Signature:** `void ()`
+
+```java
+32		public void kill() {
+33			alive = false;
+34			exists = false;
+35		}
+```
+PixelParticle.update
+**update** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/particles/PixelParticle.java:32
+**Signature:** `void ()`
+
+```java
+32		@Override
+33		public void update() {
+34			super.update();
+35	
+36			if ((left -= Game.elapsed) <= 0) {
+37				kill();
+38			}
+39		}
+```
+Visual.update
+**update** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Visual.java:55
+**Signature:** `void ()`
+
+```java
+55		@Override
+56		public void update() {
+57			updateMotion();
+58		}
+```
+Visual.hardlight
+**2 definitions named "Visual.hardlight"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**hardlight** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Visual.java:211
+**Signature:** `void (int color)`
+
+```java
+211		public void hardlight(int color) {
+212			hardlight((color >> 16) / 255f, ((color >> 8) & 0xFF) / 255f, (color & 0xFF) / 255f);
+213		}
+```
+
+---
+
+**hardlight** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Visual.java:204
+**Signature:** `void (float r, float g, float b)`
+
+```java
+204		public void hardlight(float r, float g, float b) {
+205			ra = ga = ba = 0;
+206			rm = r;
+207			gm = g;
+208			bm = b;
+209		}
+```
+RenderedText.text
+**3 definitions named "RenderedText.text"**
+Returning 3 in full — pick the one you need (no Read required).
+
+**text** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:93
+**Signature:** `String ()`
+
+```java
+93		public String text() {
+94			return text;
+95		}
+```
+
+---
+
+**text** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:86
+**Signature:** `void (String text)`
+
+```java
+86		public void text(String text) {
+87			this.text = text;
+88	
+89			needsRender = true;
+90			measure(this);
+91		}
+```
+
+---
+
+**text** (field)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:64
+**Signature:** `String text`
+
+```java
+64		private String text;
+```
+GameScene.showBadge
+Symbol "GameScene.showBadge" not found in the codebase
+Hero.search
+**search** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1843
+**Signature:** `boolean (boolean intentional)`
+
+```java
+1843		public boolean search(boolean intentional) {
+1844	
+1845			boolean smthFound = false;
+1846	
+1847			int positive = 0;
+1848			int negative = 0;
+1849	
+1850			int distance = 1 + positive + negative;
+1851	
+1852			float level = intentional ? (2 * awareness - awareness * awareness)
+1853					: awareness;
+1854			if (distance <= 0) {
+1855				level /= 2 - distance;
+1856				distance = 1;
+1857			}
+1858	
+1859			int cx = pos % Dungeon.level.getWidth();
+1860			int cy = pos / Dungeon.level.getWidth();
+1861			int ax = cx - distance;
+1862			if (ax < 0) {
+1863				ax = 0;
+1864			}
+1865			int bx = cx + distance;
+1866			if (bx >= Dungeon.level.getWidth()) {
+1867				bx = Dungeon.level.getWidth() - 1;
+1868			}
+1869			int ay = cy - distance;
+1870			if (ay < 0) {
+1871				ay = 0;
+1872			}
+1873			int by = cy + distance;
+1874			if (by >= Dungeon.level.getHeight()) {
+1875				by = Dungeon.level.getHeight() - 1;
+1876			}
+1877	
+1878			TalismanOfForesight.Foresight foresight = buff(TalismanOfForesight.Foresight.class);
+1879	
+1880			// cursed talisman of foresight makes unintentionally finding things
+1881			// impossible.
+1882			if (foresight != null && foresight.isCursed()) {
+1883				level = -1;
+1884			}
+1885	
+1886			for (int y = ay; y <= by; y++) {
+1887				for (int x = ax, p = ax + y * Dungeon.level.getWidth(); x <= bx; x++, p++) {
+1888	
+1889					if (Dungeon.visible[p] && p != pos) {
+1890	
+1891						if (intentional) {
+1892							sprite.parent.addToBack(new CheckedCell(p));
+1893						}
+1894	
+1895						if (Level.secret[p]
+1896								&& (intentional || Random.Float() < level)) {
+1897	
+1898							int oldValue = Dungeon.level.map[p];
+1899	
+1900							GameScene.discoverTile(p, oldValue);
+1901	
+1902							Level.set(p, Terrain.discover(oldValue));
+1903	
+1904							GameScene.updateMap(p);
+1905	
+1906							ScrollOfMagicMapping.discover(p);
+1907	
+1908							smthFound = true;
+1909	
+1910							if (foresight != null && !foresight.isCursed())
+1911								foresight.charge();
+1912						}
+1913					}
+1914				}
+1915			}
+1916	
+1917			if (intentional) {
+1918				sprite.showStatus(CharSprite.DEFAULT, Messages.get(this, "search"));
+1919				sprite.operate(pos);
+1920				if (foresight != null && foresight.isCursed()) {
+1921					GLog.n(Messages.get(this, "nocon"));
+1922					spendAndNext(TIME_TO_SEARCH * 3);
+1923				} else {
+1924					spendAndNext(TIME_TO_SEARCH);
+1925				}
+1926	
+1927			}
+1928	
+1929			if (smthFound) {
+1930				GLog.w(Messages.get(this, "notice"));
+1931				Sample.INSTANCE.play(Assets.SND_SECRET);
+1932				interrupt();
+1933			}
+1934	
+1935			return smthFound;
+1936		}
+```
+Mob.defenseProc
+**defenseProc** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+**Signature:** `int (Char enemy, int damage)`
+
+```java
+466		@Override
+467		public int defenseProc(Char enemy, int damage) {
+468			if (!enemySeen && enemy == Dungeon.hero) {
+469				if (((Hero) enemy).subClass == HeroSubClass.ASSASSIN) {
+470					damage *= 1.34f;
+471					Wound.hit(this);
+472				} else if (enemy.buff(CloakOfShadows.cloakStealth.class) != null) {
+473					float damagebonus = enemy.buff(CloakOfShadows.cloakStealth.class) == null ? 0
+474							: (enemy.buff(CloakOfShadows.cloakStealth.class).level() - 10) / 20f;
+475					damage *= (1f + damagebonus);
+476					Wound.hit(this);
+477				} else {
+478					Surprise.hit(this);
+479				}
+480			}
+481	
+482			//if attacked by something else than current target, and that thing is closer, switch targets
+483			if (this.enemy == null
+484					|| (enemy != this.enemy && (Dungeon.level.distance(pos, enemy.pos) < Dungeon.level.distance(pos, this.enemy.pos)))) {
+485				aggro(enemy);
+486				target = enemy.pos;
+487			}
+488			return damage;
+489		}
+```
+GameScene.effect
+**effect** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:625
+**Signature:** `void (Visual effect)`
+
+```java
+625		public static void effect(Visual effect) {
+626			scene.effects.add(effect);
+627		}
+```
+GameScene.levelCleared
+**levelCleared** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:725
+**Signature:** `void ()`
+
+```java
+725		public static void levelCleared() {
+726			if (Dungeon.hero.isAlive()) {
+727				Banner levelCleared = new Banner(
+728						BannerSprites.get(BannerSprites.Type.CLEARED));
+729				levelCleared.show(0xFFFFFF, 0.3f, 5f);
+730				scene.showBanner(levelCleared);
+731			}
+732		}
+```
+GameScene.gameOver
+**gameOver** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:705
+**Signature:** `void ()`
+
+```java
+705		public static void gameOver() {
+706			Banner gameOver = new Banner(
+707					BannerSprites.get(BannerSprites.Type.GAME_OVER));
+708			gameOver.show(0x000000, 1f);
+709			scene.showBanner(gameOver);
+710	
+711			Sample.INSTANCE.play(Assets.SND_DEATH);
+712		}
+```
+GameScene.bossSlain
+**bossSlain** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:714
+**Signature:** `void ()`
+
+```java
+714		public static void bossSlain() {
+715			if (Dungeon.hero.isAlive()) {
+716				Banner bossSlain = new Banner(
+717						BannerSprites.get(BannerSprites.Type.BOSS_SLAIN));
+718				bossSlain.show(0xFFFFFF, 0.3f, 5f);
+719				scene.showBanner(bossSlain);
+720	
+721				Sample.INSTANCE.play(Assets.SND_BOSS);
+722			}
+723		}
+```
+DungeonTilemap.tileToWorld
+**tileToWorld** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:58
+**Signature:** `PointF (int pos)`
+
+```java
+58		public static PointF tileToWorld(int pos) {
+59			return new PointF(pos % Dungeon.level.getWidth(), pos / Dungeon.level.getWidth()).scale(SIZE);
+60		}
+```
+Game.update
+**update** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Game.java:294
+**Signature:** `void ()`
+
+```java
+294		protected void update() {
+295			Game.elapsed = Game.timeScale * step * 0.001f;
+296	
+297			synchronized (motionEvents) {
+298				Touchscreen.processTouchEvents(motionEvents);
+299				motionEvents.clear();
+300			}
+301			synchronized (keysEvents) {
+302				Keys.processTouchEvents(keysEvents);
+303				keysEvents.clear();
+304			}
+305	
+306			scene.update();
+307			Camera.updateAll();
+308		}
+```
+CharSprite.update
+**update** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:314
+**Signature:** `void ()`
+
+```java
+314		@Override
+315		public synchronized void update() {
+316	
+317			super.update();
+318	
+319			if (paused && listener != null) {
+320				listener.onComplete(curAnim);
+321			}
+322	
+323			if (flashTime > 0 && (flashTime -= Game.elapsed) <= 0) {
+324				resetColor();
+325			}
+326	
+327			if (burning != null) {
+328				burning.visible = visible;
+329			}
+330			if (levitation != null) {
+331				levitation.visible = visible;
+332			}
+333			if (iceBlock != null) {
+334				iceBlock.visible = visible;
+335			}
+336			if (chilled != null) {
+337				chilled.visible = visible;
+338			}
+339			if (sleeping) {
+340				showSleep();
+341			} else {
+342				hideSleep();
+343			}
+344			if (emo != null && emo.alive) {
+345				emo.visible = visible;
+346			}
+347		}
+```
+PixelScene.align
+**4 definitions named "PixelScene.align"**
+Returning 4 in full — pick the one you need (no Read required).
+
+**align** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:249
+**Signature:** `float (float pos)`
+
+```java
+249		public static float align(float pos) {
+250			return Math.round(pos * defaultZoom) / (float) defaultZoom;
+251		}
+```
+
+---
+
+**align** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:257
+**Signature:** `void (Visual v)`
+
+```java
+257		public static void align(Visual v) {
+258			v.x = align(v.x);
+259			v.y = align(v.y);
+260		}
+```
+
+---
+
+**align** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:262
+**Signature:** `void (Component c)`
+
+```java
+262		public static void align(Component c) {
+263			c.setPos(align(c.left()), align(c.top()));
+264		}
+```
+
+---
+
+**align** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:253
+**Signature:** `float (Camera camera, float pos)`
+
+```java
+253		public static float align(Camera camera, float pos) {
+254			return Math.round(pos * camera.zoom) / camera.zoom;
+255		}
+```
+PixelScene.chooseFont
+**2 definitions named "PixelScene.chooseFont"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**chooseFont** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:134
+**Signature:** `void (float size)`
+
+```java
+134		public static void chooseFont(float size) {
+135			chooseFont(size, defaultZoom);
+136		}
+```
+
+---
+
+**chooseFont** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:138
+**Signature:** `void (float size, float zoom)`
+
+```java
+138		public static void chooseFont(float size, float zoom) {
+139	
+140			float pt = size * zoom;
+141	
+142			if (pt >= 19) {
+143	
+144				scale = pt / 19;
+145				if (1.5 <= scale && scale < 2) {
+146					font = font25x;
+147					scale = (int) (pt / 14);
+148				} else {
+149					font = font3x;
+150					scale = (int) scale;
+151				}
+152	
+153			} else if (pt >= 14) {
+154	
+155				scale = pt / 14;
+156				if (1.8 <= scale && scale < 2) {
+157					font = font2x;
+158					scale = (int) (pt / 12);
+159				} else {
+160					font = font25x;
+161					scale = (int) scale;
+162				}
+163	
+164			} else if (pt >= 12) {
+165	
+166				scale = pt / 12;
+167				if (1.7 <= scale && scale < 2) {
+168					font = font15x;
+169					scale = (int) (pt / 10);
+170				} else {
+171					font = font2x;
+172					scale = (int) scale;
+173				}
+174	
+175			} else if (pt >= 10) {
+176	
+177				scale = pt / 10;
+178				if (1.4 <= scale && scale < 2) {
+179					font = font1x;
+180					scale = (int) (pt / 7);
+181				} else {
+182					font = font15x;
+183					scale = (int) scale;
+184				}
+185	
+186			} else {
+187	
+188				font = pixelFont;
+189				scale = 1f;
+190	
+191				//font = font1x;
+192				//scale = Math.max(1, (int) (pt / 7));
+193	
+194			}
+195	
+196	
+197			scale /= zoom;
+198		}
+```
+Random.Float
+**3 definitions named "Random.Float"**
+Returning 3 in full — pick the one you need (no Read required).
+
+**Float** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:21
+**Signature:** `float ()`
+
+```java
+21		public static float Float() {
+22			return (float) Math.random();
+23		}
+```
+
+---
+
+**Float** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:17
+**Signature:** `float (float max)`
+
+```java
+17		public static float Float(float max) {
+18			return (float) (Math.random() * max);
+19		}
+```
+
+---
+
+**Float** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Random.java:13
+**Signature:** `float (float min, float max)`
+
+```java
+13		public static float Float(float min, float max) {
+14			return (float) (min + Math.random() * (max - min));
+15		}
+```
+WaterOfAwareness.affectItem
+**affectItem** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:60
+**Signature:** `Item (Item item)`
+
+```java
+60		@Override
+61		protected Item affectItem(Item item) {
+62			if (item.isIdentified()) {
+63				return null;
+64			} else {
+65				item.identify();
+66				emitter.parent.add(new Identification(DungeonTilemap
+67						.tileCenterToWorld(pos)));
+68	
+69				Journal.remove(Feature.WELL_OF_AWARENESS);
+70	
+71				return item;
+72			}
+73		}
+```
+WaterOfAwareness.affectHero
+**affectHero** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:25
+**Signature:** `boolean (Hero hero)`
+
+```java
+25		@Override
+26		protected boolean affectHero(Hero hero) {
+27	
+28			Sample.INSTANCE.play(Assets.SND_DRINK);
+29			emitter.parent.add(new Identification(DungeonTilemap
+30					.tileCenterToWorld(pos)));
+31	
+32			hero.belongings.observe();
+33	
+34			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+35	
+36				int terr = Dungeon.level.map[i];
+37				if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+38	
+39					Level.set(i, Terrain.discover(terr));
+40					GameScene.updateMap(i);
+41	
+42					if (Dungeon.visible[i]) {
+43						GameScene.discoverTile(i, terr);
+44					}
+45				}
+46			}
+47	
+48			Buff.affect(hero, Awareness.class, Awareness.DURATION);
+49			Dungeon.observe();
+50	
+51			Dungeon.hero.interrupt();
+52	
+53			GLog.p(Messages.get(this, "proc"));
+54	
+55			Journal.remove(Feature.WELL_OF_AWARENESS);
+56	
+57			return true;
+58		}
+```

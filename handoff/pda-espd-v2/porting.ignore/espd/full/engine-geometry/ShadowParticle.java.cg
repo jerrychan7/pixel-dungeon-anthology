@@ -1,0 +1,82 @@
+**app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java** — 80 lines, 15 symbols · used by 21 files: app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, +13 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.PointF;
+9	import com.watabou.utils.Random;
+10	
+11	public class ShadowParticle extends PixelParticle.Shrinking {
+12	
+13		public static final Emitter.Factory MISSILE = new Factory() {
+14			@Override
+15			public void emit(Emitter emitter, int index, float x, float y) {
+16				((ShadowParticle) emitter.recycle(ShadowParticle.class))
+17						.reset(x, y);
+18			}
+19		};
+20	
+21		public static final Emitter.Factory CURSE = new Factory() {
+22			@Override
+23			public void emit(Emitter emitter, int index, float x, float y) {
+24				((ShadowParticle) emitter.recycle(ShadowParticle.class))
+25						.resetCurse(x, y);
+26			}
+27		};
+28	
+29		public static final Emitter.Factory UP = new Factory() {
+30			@Override
+31			public void emit(Emitter emitter, int index, float x, float y) {
+32				((ShadowParticle) emitter.recycle(ShadowParticle.class)).resetUp(x,
+33						y);
+34			}
+35		};
+36	
+37		public void reset(float x, float y) {
+38			revive();
+39	
+40			this.x = x;
+41			this.y = y;
+42	
+43			speed.set(Random.Float(-5, +5), Random.Float(-5, +5));
+44	
+45			size = 6;
+46			left = lifespan = 0.5f;
+47		}
+48	
+49		public void resetCurse(float x, float y) {
+50			revive();
+51	
+52			size = 8;
+53			left = lifespan = 0.5f;
+54	
+55			speed.polar(Random.Float(PointF.PI2), Random.Float(16, 32));
+56			this.x = x - speed.x * lifespan;
+57			this.y = y - speed.y * lifespan;
+58		}
+59	
+60		public void resetUp(float x, float y) {
+61			revive();
+62	
+63			speed.set(Random.Float(-8, +8), Random.Float(-32, -48));
+64			this.x = x;
+65			this.y = y;
+66	
+67			size = 6;
+68			left = lifespan = 1f;
+69		}
+70	
+71		@Override
+72		public void update() {
+73			super.update();
+74	
+75			float p = left / lifespan;
+76			// alpha: 0 -> 1 -> 0; size: 6 -> 0; color: 0x660044 -> 0x000000
+77			color(ColorMath.interpolate(0x000000, 0x440044, p));
+78			am = p < 0.5f ? p * p * 4 : (1 - p) * 2;
+79		}
+80	}

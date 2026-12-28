@@ -1,0 +1,38 @@
+Callers of "upgrade" (36):
+method com.github.epd.sprout.items::Item::upgrade (java) — items/Item.java:314
+  items/Item.java:328
+  items/wands/Wand.java:220
+  items/artifacts/TimekeepersHourglass.java:132
+  items/wands/WandOfMagicMissile.java:141, 147, 157
+  items/armor/Armor.java:157
+  actors/mobs/npcs/Blacksmith.java:181, 183
+  items/artifacts/ChaliceOfBlood.java:122
+  items/artifacts/MasterThievesArmband.java:78, 83
+  items/artifacts/SandalsOfNature.java:169
+  items/artifacts/LloydsBeacon.java:271
+  items/artifacts/HornOfPlenty.java:218
+  items/weapon/Weapon.java:193
+  items/artifacts/UnstableSpellbook.java:179
+  items/misc/MiscEquippable.java:55
+  items/artifacts/CloakOfShadows.java:124
+  items/weapon/melee/ShortSword.java:96, 102
+  items/artifacts/RingOfDisintegration.java:295
+  items/scrolls/ScrollOfMultiUpgrade.java:26
+  items/scrolls/ScrollOfUpgrade.java:40, 42
+  items/artifacts/DriedRose.java:167
+  items/rings/Ring.java:123
+  items/artifacts/TalismanOfForesight.java:231
+  items/artifacts/CapeOfThorns.java:93
+  items/DewVial.java:405
+  items/artifacts/RingOfFrost.java:194
+  items/DewVial.java:350, 359, 369, 377
+  items/Heap.java:397
+  items/Item.java:495
+  actors/blobs/WaterOfTransmutation.java:206
+  items/consumables/UpgradeBlobYellow.java:84, 86
+  items/wands/WandOfTransfusion.java:107
+  items/scrolls/ScrollOfRemoveCurse.java:69, 80
+  items/consumables/UpgradeBlobViolet.java:84, 86
+  levels/rooms/special/VaultRoom.java:73
+  items/consumables/UpgradeBlobRed.java:85, 87
+  items/artifacts/Artifact.java:116

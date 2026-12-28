@@ -1,0 +1,29 @@
+$ oxlint src/render/scenes/visible-cells.ts src/render/scenes/visible-pixels.ts src/render/scenes/visible-cells.test.ts src/wiki/interface/category.test.ts src/ui/webmcp/receipts.test.ts
+
+  x eslint(max-params): Function 'coversCell' has too many parameters (6). Maximum allowed is 5.
+    ,-[src/render/scenes/visible-pixels.ts:7:27]
+  6 |     /** 只核对当前格内、落在精灵外框中的采样点。格子已经完整入镜，镜头位移已对齐到整数像素。 */
+  7 | ,-> export function coversCell(
+  8 | |     quad: QuadDraw,
+  9 | |     bitmap: DungeonViewOptions['bitmap'],
+ 10 | |     zoom: number,
+ 11 | |     col: number,
+ 12 | |     row: number,
+ 13 | |     side: number,
+ 14 | `-> ): boolean {
+ 15 |       const {
+    `----
+  help: This rule enforces a maximum number of parameters allowed in function definitions.
+
+  x typescript(no-unnecessary-condition): Unnecessary comparison between literal values.
+     ,-[src/render/scenes/visible-cells.test.ts:583:18]
+ 582 |     const rays = renderer.draws.find((d) => d.kind === 'rays');
+ 583 |     if (!rays || rays.kind !== 'rays') throw new Error('未画到光芒');
+     :                  ^^^^^^^^^^^^^^^^^^^^
+ 584 |     expect(rays.blend).toBe('add');
+     `----
+  help: The left side has type `"rays"`, and the right side has type `"rays"`.
+
+Found 0 warnings and 2 errors.
+Finished in 943ms on 5 files with 141 rules using 28 threads.
+[ELIFECYCLE] Command failed with exit code 1.

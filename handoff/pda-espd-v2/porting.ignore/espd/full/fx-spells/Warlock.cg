@@ -1,0 +1,139 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java** — 137 lines, 15 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java, app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java, app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Weakness;
+9	import com.github.epd.sprout.items.Generator;
+10	import com.github.epd.sprout.items.food.Meat;
+11	import com.github.epd.sprout.items.weapon.enchantments.Death;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.mechanics.Ballistica;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.sprites.CharSprite;
+16	import com.github.epd.sprout.sprites.WarlockSprite;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.github.epd.sprout.utils.Utils;
+19	import com.watabou.utils.Callback;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.HashSet;
+23	
+24	public class Warlock extends Mob implements Callback {
+25	
+26		private static final float TIME_TO_ZAP = 1f;
+27	
+28		private static final String TXT_SHADOWBOLT_KILLED = Messages.get(Warlock.class, "kill");
+29	
+30		{
+31			name = Messages.get(this, "name");
+32			spriteClass = WarlockSprite.class;
+33	
+34			HP = HT = 80 + (adj(0) * Random.NormalIntRange(5, 7));
+35			defenseSkill = 20 + adj(0);
+36	
+37			EXP = 11;
+38			maxLvl = 21;
+39	
+40			loot = Generator.Category.POTION;
+41			lootChance = 0.83f;
+42	
+43			lootOther = new Meat();
+44			lootChanceOther = 0.5f; // by default, see die()
+45	
+46			properties.add(Property.UNDEAD);
+47		}
+48	
+49		@Override
+50		public int damageRoll() {
+51			return Random.NormalIntRange(12, 25 + adj(0));
+52		}
+53	
+54		@Override
+55		public int attackSkill(Char target) {
+56			return 25 + adj(0);
+57		}
+58	
+59		@Override
+60		public int dr() {
+61			return 8 + adj(1);
+62		}
+63	
+64		@Override
+65		protected boolean canAttack(Char enemy) {
+66			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+67		}
+68	
+69		@Override
+70		protected boolean doAttack(Char enemy) {
+71	
+72			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+73	
+74				return super.doAttack(enemy);
+75	
+76			} else {
+77	
+78				boolean visible = Level.fieldOfView[pos]
+79						|| Level.fieldOfView[enemy.pos];
+80				if (visible) {
+81					sprite.zap(enemy.pos);
+82				} else {
+83					zap();
+84				}
+85	
+86				return !visible;
+87			}
+88		}
+89	
+90		private void zap() {
+91			spend(TIME_TO_ZAP);
+92	
+93			if (hit(this, enemy, true)) {
+94				if (enemy == Dungeon.hero && Random.Int(2) == 0) {
+95					Buff.prolong(enemy, Weakness.class, Weakness.duration(enemy));
+96				}
+97	
+98				int dmg = Random.Int(16, 24 + adj(0));
+99				enemy.damage(dmg, this);
+100	
+101				if (!enemy.isAlive() && enemy == Dungeon.hero) {
+102					Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+103							Utils.indefinite(name)));
+104					GLog.n(TXT_SHADOWBOLT_KILLED, name);
+105				}
+106			} else {
+107				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+108			}
+109		}
+110	
+111		public void onZapComplete() {
+112			zap();
+113			next();
+114		}
+115	
+116		@Override
+117		public void call() {
+118			next();
+119		}
+120	
+121		@Override
+122		public String description() {
+123			return Messages.get(this, "desc");
+124		}
+125	
+126		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+127	
+128		static {
+129			RESISTANCES.add(Death.class);
+130		}
+131	
+132		@Override
+133		public HashSet<Class<?>> resistances() {
+134			return RESISTANCES;
+135		}
+136	}
+137	

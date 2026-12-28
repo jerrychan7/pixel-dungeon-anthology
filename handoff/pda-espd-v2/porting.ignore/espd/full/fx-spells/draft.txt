@@ -1,0 +1,35 @@
+# 简单发芽：光束、闪电和魔法弹何时结算
+
+同样是法杖出手，**魔法弹飞完才扣费，光束和闪电法杖不等画面消失**。区别在谁调用 `callback.call()`，不是粒子颜色或有没有声音。[普通法杖](W/Wand#fx,zapper)把回调交给[魔法弹](E/MagicMissile#whiteLight,update:170-182)，[解离](W/WandOfDisintegration#fx)和[闪电](W/WandOfLightning#fx)在添加画面后自己调。
+
+## 从选格到下一次行动
+
+[选格监听器](W/Wand#L354-L401)忽略取消和当前物品已非杖的情况，按杖的碰撞参数算出整条射线；目标或碰撞格是自己就提示并返回。否则先播出手动作，快捷栏优先瞄准指定格的角色，没有才查碰撞格。充能不足仍耗时、交还行动并提示，不发特效；足够才置忙，把本次杖和射线留在回调里，调用 `fx`，返回后解除隐身。[回调](W/Wand#L384-L391)先 `onZap` 再 [wandUsed](W/Wand#wandUsed)，后者扣鉴定所需次数和充能，达到鉴定条件则鉴定并提示，否则刷新快捷栏，最后 `spendAndNext`。因此异步飞弹到达前隐身已解除，同步光束则结算后才解。
+
+[`next`](G/actors/Actor#next,processing)只在自己仍是当前行动者时清掉当前对象，并非直接唤醒线程。[行动循环](G/actors/Actor#process:202-236)在不继续时通知场景并等待；[场景更新](G/scenes/GameScene#update:429-441)看到没有正在处理的行动且英雄存活，才启动或通知行动线程。不能让特效无条件推进回合，也不能把每个非空回调都当成还欠一次伤害。
+
+## 魔法弹：发射与飞行有两个计时器
+
+[MagicMissile](E/MagicMissile#L20-L28)继承发射器。工厂接收父组、起止格和回调，无返回值。[复用](N/Group#recycle,getFirstAvailable,add)只找已不存在且类型完全相同的成员；没有才新建并加入，异常会打印后返回空，调用方随即 [reset](E/MagicMissile#blueLight,reset:30-48)，没有空值补救。重置替换回调、复活、按[当前层宽度取格心](G/DungeonTilemap#tileCenterToWorld)，宽高归零，以终点减起点向量的副本归一化再乘固定速度，分别保存两轴速度，原向量长度除速度得到飞行时间。[size](E/MagicMissile#size)把左上角各退半边长，扩大随机出粒区域而不改飞行时间。
+
+- [蓝光、减速](E/MagicMissile#blueLight,slowness)保持点发射，分别给[冰霜](W/WandOfFrost#fx)和[减速](W/WandOfSlowness#fx)、[冲击波](W/WandOfBlastWave#fx)用。后者不是力弹。[火焰三种大小](E/MagicMissile#fire,firesmall,firelarge)共用火粒子，仅方形边长不同；[火焰杖](W/WandOfFirebolt#fx)和[红龙](S/RedDragonSprite#zap)用普通大小，索引未见两种变体的外部调用。
+- [土、紫光、白光](E/MagicMissile#earth,purpleLight,whiteLight)分别用土粒子、紫色飞弹工厂和白粒子，前两者区域比白光小；见[雪崩](W/WandOfAvalanche#fx)、[狂乱](W/WandOfAmok#fx)、[基础杖](W/Wand#fx)、[随机杖](W/RandomWand#fx)和[闪现](W/WandOfBlink#fx)。[羊毛、毒、叶](E/MagicMissile#wool,poison,foliage)中前两者区域相同，叶较大，用的是通用叶片工厂；见[羊群](W/WandOfFlock#fx)、[毒](W/WandOfPoison#fx)、[毒液](W/WandOfVenom#fx)和[再生](W/WandOfRegrowth#fx)。
+- [力、冷光、暗影](E/MagicMissile#force,coldLight,shadow)同宽，分别使用力粒子、冷粒子和暗影的飞弹工厂。[念力](W/WandOfTelekinesis#fx)和[传送](W/WandOfTeleportation#fx)分别用前两种，和上述杖一样传使用者精灵的父组、射线起点和碰撞格，启动后播施法音；暗影见[术士](S/WarlockSprite#zap)。
+
+[父类 pour、start](P/Emitter#pour,start)设不限总量、记下工厂和发光模式，重置计数，随机一个间隔内的初值并打开开关。[每帧](P/Emitter#update,emit)先累加帧时长，严格大于间隔才循环补发，按区域随机坐标调用工厂，再更新子对象；[子类](E/MagicMissile#update:170-182)随后仅在开关打开时移动、扣飞行时间。长帧补发都在移动前的位置，允许越过终点；剩余时间非正先关闭再无条件调回调，不能传空。尾迹仍更新；[自动回收](P/Emitter#autoKill,update)在关闭且检查时已无存活成员才杀掉组，[组保留成员](N/Group#kill)，不是到达就从父组擦除。
+
+### 复用时哪些参数重新抽
+
+六个工厂都按各自类型回收再重置，复活、写位置、恢复寿命；[像素粒子](P/PixelParticle#update:32-39,update:42-46)先做父类更新再扣寿命，非正即杀掉，收缩型还按剩余比例改尺寸。[工厂默认不发光](P/Emitter#lightMode:131-133,draw)，开启时用源透明度加法混合，画完恢复普通透明混合。
+
+- [蓝色魔法粒子](E/MagicMissile#L184-L184,FACTORY:186-197,MagicParticle:199-206,reset:208-215,update:217-222)发光，速度只在构造时随机，复用不重抽；越淡越大。[土粒子](E/MagicMissile#L225-L225,FACTORY:227-233,EarthParticle:235-243,reset:245-255)不启用发光，构造选土色和向下加速度，重置才给初始尺寸和随机速度，随后收缩。
+- [白粒子](E/MagicMissile#L258-L258,FACTORY:260-271,WhiteParticle:273-279,reset:281-288,update:290-295)发光，半透明，按剩余比例缩小；[冷粒子](E/MagicMissile#L385-L385,FACTORY:387-398,ColdParticle:400-406,reset:408-416,update:418-423)也发光，重置给较大尺寸，继承收缩并随时间变得更不透明。
+- [减速粒子](E/MagicMissile#L298-L300,FACTORY:302-313,SlowParticle:315-322,reset:324-335,update:337-343)发光，棕色小点，重置还保存发射器；[力粒子](E/MagicMissile#L346-L346,FACTORY:348-354,ForceParticle:356-362,reset:364-374,update:376-382)较大，不启用发光。两者重置都清加速度再随机速度，更新后前者按剩余比例变淡、按到发射器当前位置的差设置加速度，后者透明度系数只有该比例的一半、按当前速度的反方向减速。
+
+### 飞完以后不一定调用法杖
+
+[信标](G/items/artifacts/LloydsBeacon#L203-L247)在发射前就记住碰撞格角色。是自己则直接传送、播音并耗时交还；否则先播音、出手、置忙，再发力弹。到达时空目标也耗时交还；有人才随机找重生格，先取再查后减的计数，连败最多取十一次。仍为负一提示无处传送，有位置但角色不可移动则另报失败，成功才改位置、摆精灵并更新可见性。
+
+[术士](M/Warlock#doAttack,zap,onZapComplete)近身沿用父类；远程两端皆不可见时直接结算并返回真，可见才由[精灵](S/WarlockSprite#zap)从角色格向指定格发暗影弹，返回假等 `onZapComplete`。到达才 `zap` 花时间、对当时的敌人判命中，可能令英雄虚弱、扣血、判死亡，未命中显示防御文字，然后 `next`。同样回到 `onZapComplete` 而非只调 `call` 的有[暗影鼠](S/SpectralRatSprite#zap)、[奥提鲁克](S/OtilukeSprite#zap)、[暗影龙](S/ShadowDragonSprite#zap)、[蓝龙冷光](S/BlueDragonSprite#zap)、[紫龙毒弹](S/VioletDragonSprite#zap)和[成年紫龙](S/AdultDragonVioletSprite#zap)，例如[红龙](M/pets/RedDragon#onZapComplete,call)两入口相差一次完整施法。
+
+[燃烧拳和钉刺拳](M/Yog#L338-L342,L559-L563)则在[攻击动画结束](S/BurningFistSprite#attack,onComplete)才向保存的格发暗影弹或[力弹](S/PinningFistSprite#attack,onComplete)，立即转待机，非攻击动画才交给父类。弹到才调[怪物攻击完成](M/Mob#onAttackComplete)，对当前敌人攻击，再由[角色](G/actors/Char#onAttackComplete)交还；若攻击动画结束时又走父类默认处理会攻击两次。

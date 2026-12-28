@@ -1,0 +1,198 @@
+**app/src/main/java/com/github/epd/sprout/Badges.java** — 196 lines, 35 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java, app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/StartScene.java, +4 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import android.content.Context;
+5	
+6	import com.watabou.gltextures.TextureCache;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.utils.Bundle;
+9	import com.watabou.utils.Callback;
+10	
+11	import java.io.File;
+12	import java.io.IOException;
+13	import java.io.InputStream;
+14	import java.io.OutputStream;
+15	import java.util.HashSet;
+16	
+17	public class Badges {
+18	
+19		public enum Badge {
+20			MASTERY_WARRIOR, MASTERY_MAGE, MASTERY_ROGUE, MASTERY_HUNTRESS, SUPPORTER, SUPPORTER2, OTILUKE;
+21	
+22			public boolean meta;
+23	
+24			public String description;
+25			public int image;
+26	
+27			Badge(String description, int image) {
+28				this(description, image, false);
+29			}
+30	
+31			Badge(String description, int image, boolean meta) {
+32				this.description = description;
+33				this.image = image;
+34				this.meta = meta;
+35			}
+36	
+37			Badge() {
+38				this("", -1);
+39			}
+40		}
+41	
+42		private static HashSet<Badge> global;
+43		private static HashSet<Badge> local = new HashSet<>();
+44	
+45		private static boolean saveNeeded = false;
+46	
+47		public static Callback loadingListener = null;
+48	
+49		public static void reset() {
+50			local.clear();
+51			loadGlobal();
+52		}
+53	
+54		private static final String BADGES_FILE = "badges.dat";
+55		private static final String BADGES = "badges";
+56	
+57		private static HashSet<Badge> restore(Bundle bundle) {
+58			HashSet<Badge> badges = new HashSet<>();
+59	
+60			String[] names = bundle.getStringArray(BADGES);
+61			for (int i = 0; i < names.length; i++) {
+62				try {
+63					badges.add(Badge.valueOf(names[i]));
+64				} catch (Exception e) {
+65				}
+66			}
+67	
+68			return badges;
+69		}
+70	
+71		private static void store(Bundle bundle, HashSet<Badge> badges) {
+72			int count = 0;
+73			String names[] = new String[badges.size()];
+74	
+75			for (Badge badge : badges) {
+76				names[count++] = badge.toString();
+77			}
+78			bundle.put(BADGES, names);
+79		}
+80	
+81		public static void loadLocal(Bundle bundle) {
+82			local = restore(bundle);
+83		}
+84	
+85		public static void saveLocal(Bundle bundle) {
+86			store(bundle, local);
+87		}
+88	
+89		public static void loadGlobal() {
+90			if (global == null) {
+91				try {
+92					InputStream input = Game.instance.openFileInput(BADGES_FILE);
+93					Bundle bundle = Bundle.read(input);
+94					input.close();
+95	
+96					global = restore(bundle);
+97	
+98				} catch (Exception e) {
+99					global = new HashSet<>();
+100				}
+101			}
+102		}
+103	
+104		public static void saveGlobal() {
+105			if (saveNeeded) {
+106	
+107				Bundle bundle = new Bundle();
+108				store(bundle, global);
+109	
+110				try {
+111					OutputStream output = Game.instance.openFileOutput(BADGES_FILE,
+112							Context.MODE_PRIVATE);
+113					Bundle.write(bundle, output);
+114					File file = new File(TextureCache.context.getExternalFilesDir(null), BADGES_FILE);
+115					Bundle.writeext(bundle, file);
+116					output.close();
+117					saveNeeded = false;
+118				} catch (IOException e) {
+119	
+120				}
+121			}
+122		}
+123	
+124		public static void validateOtilukeRescued() {
+125			if (!local.contains(Badge.OTILUKE)) {
+126				Badge badge = Badge.OTILUKE;
+127				local.add(badge);
+128				displayBadge(badge);
+129			}
+130		}
+131	
+132		public static boolean checkOtilukeRescued() {
+133			return local.contains(Badge.OTILUKE);
+134		}
+135	
+136	
+137		public static void validateMastery() {
+138	
+139			Badge badge = null;
+140			switch (Dungeon.hero.heroClass) {
+141				case WARRIOR:
+142					badge = Badge.MASTERY_WARRIOR;
+143					break;
+144				case MAGE:
+145					badge = Badge.MASTERY_MAGE;
+146					break;
+147				case ROGUE:
+148					badge = Badge.MASTERY_ROGUE;
+149					break;
+150				case HUNTRESS:
+151					badge = Badge.MASTERY_HUNTRESS;
+152					break;
+153			}
+154	
+155			if (!global.contains(badge)) {
+156				global.add(badge);
+157				saveNeeded = true;
+158			}
+159		}
+160	
+161		/*public static void validateSupporter() {
+162			loadGlobal();
+163			global.add(Badge.SUPPORTER);
+164			saveNeeded = true;
+165		}
+166	
+167		public static void validateSupporter2() {
+168			loadGlobal();
+169			global.add(Badge.SUPPORTER2);
+170			saveNeeded = true;
+171		}
+172	*/
+173		private static void displayBadge(Badge badge) {
+174	
+175			if (badge == null) {
+176				return;
+177			}
+178	
+179			if (global.contains(badge)) {
+180			} else {
+181				global.add(badge);
+182				saveNeeded = true;
+183			}
+184		}
+185	
+186		public static boolean isUnlocked(Badge badge) {
+187			return global.contains(badge);
+188		}
+189	
+190		public static void disown(Badge badge) {
+191			loadGlobal();
+192			global.remove(badge);
+193			saveNeeded = true;
+194		}
+195	}
+196	

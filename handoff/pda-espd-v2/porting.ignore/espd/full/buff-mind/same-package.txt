@@ -1,0 +1,159 @@
+=== actors/buffs/Amok (32)
+7
+8	public class Amok extends FlavourBuff {
+9
+10		@Override
+11		public int icon() {
+12			return BuffIndicator.AMOK;
+13		}
+14
+=== actors/buffs/Awareness (18)
+6
+7	public class Awareness extends FlavourBuff {
+8
+9		public static final float DURATION = 2f;
+=== actors/buffs/Barkskin (69)
+=== actors/buffs/BerryRegeneration (74)
+=== actors/buffs/Bleeding (84)
+=== actors/buffs/Blindness (31)
+7
+8	public class Blindness extends FlavourBuff {
+9
+10		@Override
+17		public int icon() {
+18			return BuffIndicator.BLINDNESS;
+19		}
+20
+=== actors/buffs/Buff (108)
+=== actors/buffs/Burning (140)
+51				if (target instanceof Hero) {
+52					Buff.prolong(target, Light.class, TICK * 1.01f);
+53				}
+54
+=== actors/buffs/Charm (48)
+9
+10	public class Charm extends FlavourBuff {
+11
+12		public int object = 0;
+=== actors/buffs/Chill (82)
+=== actors/buffs/Combo (54)
+=== actors/buffs/CountDown (80)
+14
+15	public class CountDown extends Buff {
+16
+17		private int ticks = 0;
+35		public int icon() {
+36			return BuffIndicator.COUNTDOWN;
+37		}
+38
+52				ticks++;
+53				GLog.w(Messages.get(CountDown.class, "cd", (6 - ticks)));
+54				if (ticks > 5) {
+55
+56					GLog.w(Messages.get(CountDown.class, "cdup"));
+57					target.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+58					target.damage(Math.round(target.HT / 4), this);
+64					}
+65					GLog.w(Messages.get(CountDown.class, "feed"));
+66					detach();
+67				}
+70			if (!target.isAlive() && target == Dungeon.hero) {
+71				Dungeon.fail(ResultDescriptions.COUNTDOWN);
+72				GLog.n(Messages.get(this, "die"), toString());
+73			}
+=== actors/buffs/Cripple (26)
+=== actors/buffs/Dewcharge (28)
+7
+8	public class Dewcharge extends FlavourBuff {
+9
+10		public static final float DURATION = 50f;
+13		public int icon() {
+14			return BuffIndicator.DEWCHARGE;
+15		}
+16
+23		public String desc() {
+24			return Messages.get(this, "desc", Dungeon.hero.buff(Dewcharge.class).dispTurnsInt());
+25		}
+26
+=== actors/buffs/Drowsy (45)
+=== actors/buffs/EarthImbue (38)
+=== actors/buffs/FireImbue (80)
+=== actors/buffs/FlavourBuff (28)
+=== actors/buffs/Frost (94)
+=== actors/buffs/FullMoonStrength (50)
+8
+9	public class FullMoonStrength extends Buff {
+10
+11		public static float LEVEL = 0.4f;
+=== actors/buffs/Fury (37)
+=== actors/buffs/GasesImmunity (39)
+=== actors/buffs/Haste (33)
+=== actors/buffs/Hunger (157)
+=== actors/buffs/Invisibility (66)
+=== actors/buffs/Levitation (46)
+=== actors/buffs/LichenDrop (10)
+4
+5	public class LichenDrop extends FlavourBuff {
+6
+7		public static final float DURATION = 5f;
+=== actors/buffs/Light (50)
+8
+9	public class Light extends FlavourBuff {
+10
+11		public static final float DURATION = 250f;
+36		public int icon() {
+37			return BuffIndicator.LIGHT;
+38		}
+39
+=== actors/buffs/LokisPoison (83)
+=== actors/buffs/MagicalSleep (77)
+=== actors/buffs/MagicImmunity (55)
+=== actors/buffs/MindVision (37)
+8
+9	public class MindVision extends FlavourBuff {
+10
+11		public static final float DURATION = 40f;
+=== actors/buffs/Ooze (48)
+=== actors/buffs/Paralysis (50)
+=== actors/buffs/PinCushion (49)
+=== actors/buffs/Poison (83)
+=== actors/buffs/Regeneration (52)
+=== actors/buffs/Roots (41)
+=== actors/buffs/Shadows (88)
+=== actors/buffs/Shield (29)
+=== actors/buffs/Sleep (9)
+=== actors/buffs/Slow (33)
+=== actors/buffs/SnipersMark (42)
+=== actors/buffs/Speed (9)
+=== actors/buffs/Strength (40)
+29
+30			Buff buff = Dungeon.hero.buff(FullMoonStrength.class);
+31			if (buff != null) {
+32
+=== actors/buffs/Terror (51)
+8
+9	public class Terror extends FlavourBuff {
+10
+11		public static final float DURATION = 10f;
+30		public int icon() {
+31			return BuffIndicator.TERROR;
+32		}
+33
+44		public static void recover(Char target) {
+45			Terror terror = target.buff(Terror.class);
+46			if (terror != null && terror.cooldown() < DURATION) {
+47				target.remove(terror);
+48			}
+49		}
+=== actors/buffs/ToxicImbue (67)
+=== actors/buffs/Venom (62)
+=== actors/buffs/Vertigo (33)
+8
+9	public class Vertigo extends FlavourBuff {
+10
+11		public static final float DURATION = 10f;
+14		public int icon() {
+15			return BuffIndicator.VERTIGO;
+16		}
+17
+=== actors/buffs/Weakness (56)

@@ -1,0 +1,50 @@
+
+Callers of "builder" — 9 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::CatacombLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:85 (1):
+
+method      builder
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:107
+
+
+method com.github.epd.sprout.levels::ChasmLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:98 (1):
+
+method      builder
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:107
+
+
+method com.github.epd.sprout.levels::FortressLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:93 (1):
+
+method      builder
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:107
+
+
+method com.github.epd.sprout.levels::LastShopLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:67 (1):
+
+method      builder
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:107
+
+
+method com.github.epd.sprout.levels::MineLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:69 (1):
+
+method      builder
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:107
+
+
+field com.github.epd.sprout.levels::RegularLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:39 (1):
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:49
+
+
+method com.github.epd.sprout.levels::SewerBossLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:53 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::TenguDenLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::ThiefCatchLevel::builder (java) — app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:48 (0):
+
+  (no callers)

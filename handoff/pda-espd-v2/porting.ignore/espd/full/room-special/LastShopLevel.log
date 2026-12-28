@@ -1,0 +1,145 @@
+**app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java** — 143 lines, 15 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Bones;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.items.Heap;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.levels.builders.Builder;
+10	import com.github.epd.sprout.levels.builders.LineBuilder;
+11	import com.github.epd.sprout.levels.painters.CityPainter;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.github.epd.sprout.levels.rooms.Room;
+14	import com.github.epd.sprout.levels.rooms.standard.EntranceRoom;
+15	import com.github.epd.sprout.levels.rooms.standard.ExitRoom;
+16	import com.github.epd.sprout.levels.rooms.standard.ImpShopRoom;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.watabou.noosa.Scene;
+19	
+20	import java.util.ArrayList;
+21	
+22	public class LastShopLevel extends RegularLevel {
+23	
+24		{
+25			color1 = 0x4b6636;
+26			color2 = 0xf2f2f2;
+27		}
+28	
+29		@Override
+30		public String tilesTex() {
+31			return Assets.TILES_CITY;
+32		}
+33	
+34		@Override
+35		public String waterTex() {
+36			return Assets.WATER_CITY;
+37		}
+38	
+39		@Override
+40		protected boolean build() {
+41			feeling = Feeling.CHASM;
+42			if (super.build()){
+43	
+44				for (int i=0; i < getLength(); i++) {
+45					if (map[i] == Terrain.SECRET_DOOR) {
+46						map[i] = Terrain.DOOR;
+47					}
+48				}
+49	
+50				return true;
+51			} else {
+52				return false;
+53			}
+54		}
+55	
+56		@Override
+57		protected ArrayList<Room> initRooms() {
+58			ArrayList<Room> rooms = new ArrayList<>();
+59	
+60			rooms.add ( roomEntrance = new EntranceRoom());
+61			rooms.add( new ImpShopRoom() );
+62			rooms.add( roomExit = new ExitRoom());
+63	
+64			return rooms;
+65		}
+66	
+67		@Override
+68		protected Builder builder() {
+69			return new LineBuilder()
+70					.setPathVariance(0f)
+71					.setPathLength(1f, new float[]{1})
+72					.setTunnelLength(new float[]{0, 0, 1}, new float[]{1});
+73		}
+74	
+75		@Override
+76		protected Painter painter() {
+77			return new CityPainter()
+78					.setWater( 0.10f, 4 )
+79					.setGrass( 0.10f, 3 );
+80		}
+81	
+82		@Override
+83		protected void createMobs() {
+84		}
+85	
+86		@Override
+87		public Actor respawner() {
+88			return null;
+89		}
+90	
+91		@Override
+92		protected void createItems() {
+93			Item item = Bones.get();
+94			if (item != null) {
+95				int pos;
+96				do {
+97					pos = pointToCell(roomEntrance.random());
+98				} while (pos == entrance);
+99				drop(item, pos).type = Heap.Type.REMAINS;
+100			}
+101		}
+102	
+103		@Override
+104		public int randomRespawnCell() {
+105			return -1;
+106		}
+107	
+108		@Override
+109		public String tileName(int tile) {
+110			switch (tile) {
+111				case Terrain.WATER:
+112					return Messages.get(CityLevel.class, "water_name");
+113				case Terrain.HIGH_GRASS:
+114					return Messages.get(CityLevel.class, "high_grass_name");
+115				default:
+116					return super.tileName(tile);
+117			}
+118		}
+119	
+120		@Override
+121		public String tileDesc(int tile) {
+122			switch (tile) {
+123				case Terrain.ENTRANCE:
+124					return Messages.get(CityLevel.class, "entrance_desc");
+125				case Terrain.EXIT:
+126					return Messages.get(CityLevel.class, "exit_desc");
+127				case Terrain.WALL_DECO:
+128				case Terrain.EMPTY_DECO:
+129					return Messages.get(CityLevel.class, "deco_desc");
+130				case Terrain.EMPTY_SP:
+131					return Messages.get(CityLevel.class, "sp_desc");
+132				default:
+133					return super.tileDesc(tile);
+134			}
+135		}
+136	
+137		@Override
+138		public void addVisuals(Scene scene) {
+139			super.addVisuals(scene);
+140			CityLevel.addVisuals(this, scene);
+141		}
+142	}
+143	

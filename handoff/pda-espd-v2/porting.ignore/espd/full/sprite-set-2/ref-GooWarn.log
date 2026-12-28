@@ -1,0 +1,64 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java** — 62 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+
+1	package com.github.epd.sprout.actors.blobs;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.effects.BlobEmitter;
+5	import com.github.epd.sprout.levels.Level;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.sprites.GooSprite;
+8	
+9	public class GooWarn extends Blob {
+10	
+11		{
+12			actPriority = 3;
+13		}
+14	
+15		// cosmetic blob, used to warn noobs that goo's pump up should, infact, be
+16		// avoided.
+17	
+18		// Thanks to Watabou for the much better particle effect, I was lazy and
+19		// just re-colored flames initially
+20	
+21		protected int pos;
+22	
+23		@Override
+24		protected void evolve() {
+25	
+26			int cell;
+27	
+28			for (int i = area.left; i < area.right; i++) {
+29				for (int j = area.top; j < area.bottom; j++) {
+30					cell = i + j * Dungeon.level.getWidth();
+31					off[cell] = cur[cell] > 0 ? cur[cell] - 1 : 0;
+32	
+33					if (off[cell] > 0) {
+34						volume += off[cell];
+35					}
+36				}
+37			}
+38	
+39		}
+40	
+41		public void seed(Level level, int cell, int amount ) {
+42			if (cur == null) cur = new int[level.getLength()];
+43			if (off == null) off = new int[cur.length];
+44			int diff = amount - cur[cell];
+45			if (diff > 0) {
+46				cur[cell] = amount;
+47				volume += diff;
+48			}
+49		}
+50	
+51		@Override
+52		public void use(BlobEmitter emitter) {
+53			super.use(emitter);
+54			emitter.pour(GooSprite.GooParticle.FACTORY, 0.03f);
+55		}
+56	
+57		@Override
+58		public String tileDesc() {
+59			return Messages.get(this, "desc");
+60		}
+61	}
+62	

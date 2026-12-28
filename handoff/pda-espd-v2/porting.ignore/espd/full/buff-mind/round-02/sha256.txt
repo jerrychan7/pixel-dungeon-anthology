@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : B7401AFF5E947C50D3BCBCBD2C6CD96FA54052DCA4D99699294DC85351E62B53
+Path      : C:\Users\mao-sta\Documents\git\pda-espd-v2\porting.ignore\espd\full\buff-mind\round-02\buff-mind.md
+

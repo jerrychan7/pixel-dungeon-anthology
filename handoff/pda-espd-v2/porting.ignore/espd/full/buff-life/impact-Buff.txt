@@ -1,0 +1,1084 @@
+
+Impact of changing "Buff" — 596 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Buff (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:11
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+  class       Buff:11
+  field       target:17
+  field       resistances:19
+  field       immunities:21
+  method      icon:45
+  method      attachTo:23
+  method      append:58
+  method      act:39
+  method      detach:35
+  method      detach:98
+  method      detach:104
+  method      append:68
+  method      affect:75
+  method      desc:49
+  method      prolong:91
+  method      affect:84
+  method      dispTurns:54
+
+app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java
+  method      WndInfoBuff:24
+  namespace   com.github.epd.sprout.windows:2
+
+app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java
+  method      updateIcon:182
+  method      layout:116
+  method      BuffIcon:173
+  namespace   com.github.epd.sprout.ui:2
+  field       buff:170
+  field       buffIcons:78
+
+app/src/main/java/com/github/epd/sprout/windows/WndHero.java
+  method      BuffSlot:388
+  method      BuffsTab:368
+  namespace   com.github.epd.sprout.windows:2
+  field       buff:384
+
+app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java
+  method      attachTo:142
+  method      activate:30
+  method      upgrade:52
+  class       MiscBuff:134
+  namespace   com.github.epd.sprout.items.misc:2
+  field       buff:21
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java
+  method      attachTo:22
+  method      detach:64
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java
+  method      attachTo:15
+  method      dispel:41
+  method      detach:25
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java
+  method      activate:93
+  method      execute:52
+  method      attachTo:206
+  method      detach:251
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java
+  method      attachTo:20
+
+app/src/main/java/com/github/epd/sprout/plants/Earthroot.java
+  method      attachTo:71
+  method      attachTo:142
+  method      absorb:154
+  method      act:77
+  method      absorb:86
+  method      act:148
+  method      activate:26
+  class       NutArmor:136
+  class       Armor:64
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java
+  method      attachTo:30
+  method      detach:43
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Roots.java
+  method      attachTo:10
+  method      detach:20
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java
+  method      onSelect:72
+  method      attachTo:289
+  method      activate:100
+  method      attachTo:211
+  method      doUnequip:107
+  method      detach:243
+  method      detach:298
+
+app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+  method      attachTo:416
+  method      stopCharging:141
+  class       Charger:409
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java
+  method      attachTo:83
+  method      act:112
+  class       DeferedDamage:64
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java
+  method      activate:78
+  method      doUnequip:86
+  method      detach:325
+  method      doExplode:265
+  class       WeaponBuff:107
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+  field       passiveBuff:33
+  field       activeBuff:34
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java
+  method      activate:81
+  method      doUnequip:87
+  class       ArtifactBuff:209
+  namespace   com.github.epd.sprout.items.artifacts:1
+  field       activeBuff:30
+  field       passiveBuff:29
+
+app/src/main/java/com/github/epd/sprout/items/rings/Ring.java
+  method      attachTo:260
+  method      activate:98
+  method      upgrade:120
+  class       RingBuff:250
+  namespace   com.github.epd.sprout.items.rings:2
+  field       buff:30
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java
+  method      attachTo:13
+  method      detach:23
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java
+  method      attachTo:13
+  method      detach:24
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Light.java
+  method      attachTo:14
+  method      detach:28
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java
+  method      attachTo:16
+  method      detach:54
+  class       MagicalSleep:11
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java
+  method      attachTo:16
+  method      act:27
+  method      desc:40
+  class       Drowsy:9
+
+app/src/main/java/com/github/epd/sprout/plants/Sungrass.java
+  method      attachTo:73
+  method      act:79
+  method      absorb:112
+  method      activate:27
+  class       Health:64
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java
+  method      activate:82
+  method      doUnequip:88
+  class       WeaponBuff:113
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+  field       passiveBuff:28
+  field       activeBuff:29
+
+app/src/main/java/com/github/epd/sprout/actors/Actor.java
+  method      act:28
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Amok.java
+  method      detach:15
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Fury.java
+  method      act:11
+  class       Fury:7
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java
+  method      detach:90
+  method      execute:50
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java
+  method      act:52
+  method      desc:47
+  class       Poison:14
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java
+  method      detach:174
+  method      flood:51
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+
+app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java
+  method      port:544
+  namespace   com.github.epd.sprout.windows:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java
+  method      act:52
+  method      desc:47
+  class       LokisPoison:14
+
+app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java
+  method      execute:49
+  namespace   com.github.epd.sprout.items:2
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java
+  method      execute:103
+  namespace   com.github.epd.sprout.items.artifacts:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/MindVision.java
+  method      detach:25
+
+app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java
+  method      execute:77
+  namespace   com.github.epd.sprout.items:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java
+  method      detach:89
+  method      execute:49
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java
+  method      act:43
+  method      desc:38
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java
+  method      act:26
+  class       Barkskin:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Shield.java
+  method      detach:20
+  class       Shield:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java
+  method      act:46
+  method      desc:135
+  class       Burning:26
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java
+  method      act:39
+  method      proc:54
+  method      desc:71
+  class       FireImbue:14
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/MasterThievesArmband.java
+  method      detach:52
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java
+  method      act:51
+  class       BerryRegeneration:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java
+  method      detach:41
+  class       FullMoonStrength:9
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java
+  method      detach:117
+  method      desc:124
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java
+  method      detach:105
+  method      execute:56
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+
+app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java
+  method      heroFall:78
+  method      heroLand:144
+  namespace   com.github.epd.sprout.levels.features:2
+
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+  method      actDescend:932
+  method      actAscend:993
+  method      die:1658
+  method      damageRoll:363
+  method      damage:1256
+  method      live:289
+  method      attackProc:1194
+  namespace   com.github.epd.sprout.actors.hero:2
+  method      remove:1633
+  method      add:1583
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java
+  method      act:29
+  class       Ooze:12
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java
+  method      act:47
+  class       Bleeding:14
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Awareness.java
+  method      detach:11
+
+app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java
+  method      execute:117
+  namespace   com.github.epd.sprout.items.teleporter:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java
+  method      act:49
+  class       CountDown:15
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Strength.java
+  method      detach:27
+  class       Strength:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Combo.java
+  method      act:47
+  class       Combo:9
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java
+  method      act:35
+  method      desc:57
+  class       ToxicImbue:10
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java
+  method      detach:25
+  class       PinCushion:11
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java
+  method      act:9
+  class       FlavourBuff:7
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  method      onRemove:472
+  method      damage:256
+  namespace   com.github.epd.sprout.actors:2
+  field       buffs:81
+  method      remove:466
+  method      add:370
+  method      remove:445
+  method      buffs:335
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Blindness.java
+  method      detach:10
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java
+  method      interact:78
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java
+  method      interact:105
+  method      attackProc:83
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java
+  method      heal:30
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java
+  method      onZap:36
+  method      proc:81
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java
+  method      interact:186
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java
+  method      execute:88
+  namespace   com.github.epd.sprout.items.food:1
+
+app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java
+  method      activate:30
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java
+  method      zap:139
+  namespace   com.github.epd.sprout.items.artifacts:1
+
+app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java
+  method      execute:31
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java
+  method      execute:24
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java
+  method      interact:123
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java
+  method      doRead:28
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java
+  method      interact:116
+  method      attackProc:81
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/misc/Towel.java
+  method      execute:76
+  namespace   com.github.epd.sprout.items.misc:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java
+  method      interact:96
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java
+  method      interact:175
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java
+  method      onZap:34
+  method      proc:79
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+  method      splash:280
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java
+  method      interact:163
+  method      zap:130
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java
+  method      heal:30
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java
+  method      interact:96
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java
+  method      onZap:29
+  method      proc:62
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java
+  method      interact:157
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java
+  method      onZap:32
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java
+  method      onZap:56
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java
+  method      interact:171
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java
+  method      interact:160
+  method      zap:126
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java
+  method      heal:30
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java
+  method      onZap:32
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java
+  method      interact:164
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java
+  method      trample:39
+  namespace   com.github.epd.sprout.levels.features:2
+
+app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java
+  method      execute:26
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Nut.java
+  method      execute:23
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java
+  method      execute:36
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java
+  method      proc:27
+  method      proc:52
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java
+  method      attackProc:281
+  method      attackProc:504
+  method      attack:613
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java
+  method      proc:24
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+
+app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java
+  method      execute:32
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java
+  method      burn:77
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java
+  method      attackProc:66
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java
+  method      commonEffect:75
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java
+  method      execute:29
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java
+  method      execute:24
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java
+  method      trigger:14
+  namespace   com.github.epd.sprout.levels.traps:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java
+  method      attackProc:59
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      add:68
+
+app/src/main/java/com/github/epd/sprout/items/food/Meat.java
+  method      execute:23
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java
+  method      attackProc:385
+  method      attackProc:460
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:119
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java
+  method      zap:92
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java
+  method      proc:59
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/plants/Starflower.java
+  method      activate:23
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java
+  method      evolve:17
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java
+  method      attackProc:56
+  method      steal:72
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java
+  method      evolve:14
+  namespace   com.github.epd.sprout.actors.blobs:1
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java
+  method      proc:46
+  method      proc:25
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Albino.java
+  method      attackProc:30
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java
+  method      attackProc:103
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java
+  method      attackProc:151
+  method      split:139
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java
+  method      execute:29
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java
+  method      execute:22
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java
+  method      doRead:24
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/plants/Plant.java
+  method      activate:49
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java
+  method      split:117
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java
+  method      execute:25
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java
+  method      trigger:16
+  namespace   com.github.epd.sprout.levels.traps:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java
+  method      steal:25
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java
+  method      explode:109
+  namespace   com.github.epd.sprout.items.bombs:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java
+  method      evolve:21
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java
+  method      execute:68
+  namespace   com.github.epd.sprout.items.artifacts:1
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java
+  method      proc:63
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java
+  method      attack:77
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java
+  method      split:168
+  method      attackProc:83
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java
+  method      execute:30
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java
+  method      proc:47
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java
+  method      proc:48
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+  method      onThrow:46
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/items/DewVial.java
+  method      execute:143
+  namespace   com.github.epd.sprout.items:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java
+  method      doSpecial:41
+  namespace   com.github.epd.sprout.items.armor:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java
+  method      jump:114
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/Heap.java
+  method      burn:239
+  method      freeze:526
+  namespace   com.github.epd.sprout.items:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java
+  method      proc:33
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java
+  method      execute:26
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java
+  method      activate:24
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java
+  method      proc:32
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java
+  method      attackProc:63
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java
+  method      choose:108
+  namespace   com.github.epd.sprout.items.consumables:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java
+  method      onSelect:66
+  method      call:86
+  namespace   com.github.epd.sprout.items.armor:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java
+  method      attackProc:23
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java
+  method      blast:98
+  namespace   com.github.epd.sprout.items.artifacts:1
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java
+  method      proc:33
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java
+  method      proc:35
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java
+  method      zap:145
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java
+  method      doRead:31
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java
+  method      proc:23
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+
+app/src/main/java/com/github/epd/sprout/plants/Blindweed.java
+  method      activate:26
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java
+  method      proc:114
+  method      onZap:38
+  method      affectTarget:50
+  namespace   com.github.epd.sprout.items.wands:1
+
+app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java
+  method      attack:62
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java
+  method      evolve:15
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java
+  method      throwChar:80
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java
+  method      attackProc:72
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java
+  method      zap:90
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java
+  method      attackProc:57
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java
+  method      move:151
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java
+  method      evolve:16
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java
+  method      onSelect:62
+  namespace   com.github.epd.sprout.items.armor:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java
+  method      proc:37
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Paralysis.java
+  method      proc:45
+  method      proc:25
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java
+  method      onZap:30
+  method      proc:82
+  namespace   com.github.epd.sprout.items.wands:1
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java
+  method      evolve:15
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java
+  method      boneExplode:51
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java
+  method      evolve:14
+  namespace   com.github.epd.sprout.actors.blobs:1
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java
+  method      activate:286
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:77
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java
+  method      proc:24
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java
+  method      attackProc:67
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/King.java
+  method      attackProc:296
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java
+  method      attackProc:64
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java
+  method      execute:28
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java
+  method      zap:89
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java
+  method      apply:106
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java
+  method      execute:29
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java
+  method      affect:18
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java
+  method      evolve:17
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java
+  method      doRead:26
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java
+  method      proc:35
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java
+  method      attackProc:45
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java
+  method      doExplode:64
+  method      proc:39
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/Dungeon.java
+  method      newLevel:582
+  namespace   com.github.epd.sprout:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java
+  method      proc:26
+  method      proc:44
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java
+  method      proc:13
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java
+  method      doRead:24
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java
+  method      explode:102
+  namespace   com.github.epd.sprout.items.bombs:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java
+  method      apply:22
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java
+  method      onZap:45
+  namespace   com.github.epd.sprout.items.wands:1
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java
+  method      onZap:25
+  method      proc:45
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java
+  method      proc:23
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java
+  method      onZap:25
+  method      proc:41
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java
+  method      proc:50
+  method      proc:28
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java
+  method      apply:21
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java
+  method      attackProc:57
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java
+  method      proc:25
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+
+app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java
+  method      explode:111
+  namespace   com.github.epd.sprout.items.bombs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java
+  method      attackProc:99
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/plants/Stormvine.java
+  method      activate:19
+  namespace   com.github.epd.sprout.plants:1
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java
+  method      affectHero:25
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java
+  method      apply:39
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java
+  method      execute:54
+  namespace   com.github.epd.sprout.items.artifacts:1
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java
+  method      attackProc:86
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java
+  method      attack:44
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java
+  method      attackProc:42
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java
+  method      apply:27
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java
+  method      execute:37
+  namespace   com.github.epd.sprout.items.consumables:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java
+  class       Regeneration:8
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java
+  class       Hunger:16
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java
+  namespace   com.github.epd.sprout.items.wands:2
+  method      add:140
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      add:272
+  method      remove:289
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:80
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:42
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:33
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:79
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      add:183
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:53
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      add:171
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:32
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:156
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      add:282
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:52
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:35
+
+app/src/main/java/com/github/epd/sprout/levels/Level.java
+  namespace   com.github.epd.sprout.levels:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:70
+
+app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+  namespace   com.github.epd.sprout.levels:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:232
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanStop.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:32
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:39
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java
+  namespace   com.github.epd.sprout.items.artifacts:1
+  method      add:403
+
+app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+  namespace   com.github.epd.sprout.items.weapon:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:42
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:37
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      add:45
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:52
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+  method      add:74
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      add:36
+

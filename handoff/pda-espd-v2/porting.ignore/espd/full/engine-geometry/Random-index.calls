@@ -1,0 +1,126 @@
+{
+  "symbol": "index",
+  "targets": [
+    {
+      "name": "index",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+      "startLine": 92,
+      "id": "method:f1bc6f582ea6baaa3fea649e89594565",
+      "qualifiedName": "com.watabou.utils::Random::index",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Random.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "index",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+        "startLine": 92,
+        "id": "method:f1bc6f582ea6baaa3fea649e89594565",
+        "qualifiedName": "com.watabou.utils::Random::index",
+        "language": "java"
+      },
+      "roots": [
+        "method:f1bc6f582ea6baaa3fea649e89594565"
+      ],
+      "callers": [
+        {
+          "id": "method:b21e1c8e8d6d9fce94122d83fa8b0f05",
+          "name": "trigger",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java",
+          "startLine": 27,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bbbcc76ef6750631fdc35535cc0cbeff",
+          "name": "doRead",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:b21e1c8e8d6d9fce94122d83fa8b0f05",
+          "target": "method:f1bc6f582ea6baaa3fea649e89594565",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.index"
+          },
+          "line": 56,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:bbbcc76ef6750631fdc35535cc0cbeff",
+          "target": "method:f1bc6f582ea6baaa3fea649e89594565",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.index"
+          },
+          "line": 60,
+          "column": 15,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "trigger",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java",
+      "startLine": 27,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "doRead",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

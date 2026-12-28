@@ -1,0 +1,26 @@
+**setupRooms** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:62
+**Signature:** `void (ArrayList<Room> rooms)`
+
+```java
+62		protected void setupRooms(ArrayList<Room> rooms){
+63			entrance = exit = shop = null;
+64			singleConnections.clear();
+65			multiConnections.clear();
+66			for (Room r : rooms){
+67				if (r instanceof EntranceRoom){
+68					entrance = r;
+69				} else if (r instanceof ShopRoom && r.maxConnections(Room.ALL) == 1){
+70					shop = r;
+71				} else if (r.maxConnections(Room.ALL) > 1){
+72					multiConnections.add(r);
+73				} else if (r.maxConnections(Room.ALL) == 1){
+74					singleConnections.add(r);
+75				}
+76			}
+77		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** maxConnections (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:155), Room (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:16)
+**Called by ←** build (app/src/main/java/com/github/epd/sprout/levels/builders/BranchesBuilder.java:14), build (app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java:51), build (app/src/main/java/com/github/epd/sprout/levels/builders/LineBuilder.java:15)

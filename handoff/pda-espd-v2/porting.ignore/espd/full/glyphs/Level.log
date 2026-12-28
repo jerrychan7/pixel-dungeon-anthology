@@ -1,0 +1,1004 @@
+**app/src/main/java/com/github/epd/sprout/levels/Level.java** — 1629 lines, 132 symbols · used by 333 files: app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java, app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java, +325 more
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.blobs.Alchemy;
+10	import com.github.epd.sprout.actors.blobs.Blob;
+11	import com.github.epd.sprout.actors.blobs.WellWater;
+12	import com.github.epd.sprout.actors.buffs.Awareness;
+13	import com.github.epd.sprout.actors.buffs.Blindness;
+14	import com.github.epd.sprout.actors.buffs.Buff;
+15	import com.github.epd.sprout.actors.buffs.MindVision;
+16	import com.github.epd.sprout.actors.buffs.Shadows;
+17	import com.github.epd.sprout.actors.hero.Hero;
+18	import com.github.epd.sprout.actors.hero.HeroClass;
+19	import com.github.epd.sprout.actors.mobs.Bestiary;
+20	import com.github.epd.sprout.actors.mobs.Mob;
+21	import com.github.epd.sprout.actors.mobs.npcs.SheepSokoban;
+22	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanCorner;
+23	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanSwitch;
+24	import com.github.epd.sprout.actors.mobs.pets.BlueDragon;
+25	import com.github.epd.sprout.actors.mobs.pets.Bunny;
+26	import com.github.epd.sprout.actors.mobs.pets.Fairy;
+27	import com.github.epd.sprout.actors.mobs.pets.GreenDragon;
+28	import com.github.epd.sprout.actors.mobs.pets.PET;
+29	import com.github.epd.sprout.actors.mobs.pets.RedDragon;
+30	import com.github.epd.sprout.actors.mobs.pets.Scorpion;
+31	import com.github.epd.sprout.actors.mobs.pets.ShadowDragon;
+32	import com.github.epd.sprout.actors.mobs.pets.Spider;
+33	import com.github.epd.sprout.actors.mobs.pets.SugarplumFairy;
+34	import com.github.epd.sprout.actors.mobs.pets.Velocirooster;
+35	import com.github.epd.sprout.actors.mobs.pets.VioletDragon;
+36	import com.github.epd.sprout.actors.mobs.pets.bee;
+37	import com.github.epd.sprout.effects.Pushing;
+38	import com.github.epd.sprout.effects.particles.FlowParticle;
+39	import com.github.epd.sprout.effects.particles.WindParticle;
+40	import com.github.epd.sprout.items.Generator;
+41	import com.github.epd.sprout.items.Heap;
+42	import com.github.epd.sprout.items.Item;
+43	import com.github.epd.sprout.items.artifacts.TalismanOfForesight;
+44	import com.github.epd.sprout.items.quest.StoneOre;
+45	import com.github.epd.sprout.items.consumables.Stylus;
+46	import com.github.epd.sprout.items.consumables.Torch;
+47	import com.github.epd.sprout.items.artifacts.AlchemistsToolkit;
+48	import com.github.epd.sprout.items.artifacts.DriedRose;
+49	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+50	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+51	import com.github.epd.sprout.items.food.Blandfruit;
+52	import com.github.epd.sprout.items.potions.PotionOfMight;
+53	import com.github.epd.sprout.items.potions.PotionOfStrength;
+54	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+55	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+56	import com.github.epd.sprout.levels.features.Chasm;
+57	import com.github.epd.sprout.levels.features.Door;
+58	import com.github.epd.sprout.levels.features.HighGrass;
+59	import com.github.epd.sprout.levels.painters.Painter;
+60	import com.github.epd.sprout.levels.traps.AlarmTrap;
+61	import com.github.epd.sprout.levels.traps.ChangeSheepTrap;
+62	import com.github.epd.sprout.levels.traps.FireTrap;
+63	import com.github.epd.sprout.levels.traps.FleecingTrap;
+64	import com.github.epd.sprout.levels.traps.GrippingTrap;
+65	import com.github.epd.sprout.levels.traps.HeapGenTrap;
+66	import com.github.epd.sprout.levels.traps.LightningTrap;
+67	import com.github.epd.sprout.levels.traps.ParalyticTrap;
+68	import com.github.epd.sprout.levels.traps.PoisonTrap;
+69	import com.github.epd.sprout.levels.traps.SummoningTrap;
+70	import com.github.epd.sprout.levels.traps.ToxicTrap;
+71	import com.github.epd.sprout.mechanics.ShadowCaster;
+72	import com.github.epd.sprout.messages.Messages;
+73	import com.github.epd.sprout.plants.BlandfruitBush;
+74	import com.github.epd.sprout.plants.Plant;
+75	import com.github.epd.sprout.scenes.GameScene;
+76	import com.github.epd.sprout.utils.BArray;
+77	import com.github.epd.sprout.utils.GLog;
+78	import com.watabou.noosa.Scene;
+79	import com.watabou.noosa.audio.Sample;
+80	import com.watabou.utils.Bundlable;
+81	import com.watabou.utils.Bundle;
+82	import com.watabou.utils.PathFinder;
+83	import com.watabou.utils.Point;
+84	import com.watabou.utils.Random;
+85	import com.watabou.utils.SparseArray;
+86	
+87	import java.util.ArrayList;
+88	import java.util.Arrays;
+89	import java.util.Collection;
+90	import java.util.HashMap;
+91	import java.util.HashSet;
+92	
+93	public abstract class Level implements Bundlable {
+94	
+95		public enum Feeling {
+96			NONE, CHASM, WATER, GRASS, DARK
+97		}
+98	
+99		/*  -W-1 -W  -W+1
+100		 *  -1    P  +1
+101		 *  W-1   W  W+1
+102		 * 
+103		 */
+104	
+105		protected int WIDTH;
+106		protected int HEIGHT;
+107		protected int LENGTH = WIDTH * HEIGHT;
+108	
+109		protected static final float TIME_TO_RESPAWN = 50;
+110		protected static final int REGROW_TIMER = 10;
+111		protected static final int DROP_TIMER = 10;
+112		protected static final int PET_TICK = 1;
+113	
+114		private static final String TXT_HIDDEN_PLATE_CLICKS = Messages.get(Level.class, "hidden_plate");
+115		public static boolean first;
+116	
+117		public int[] map;
+118		public boolean[] visited;
+119		public boolean[] mapped;
+120	
+121		public int movepar = 0;
+122		public int currentmoves = 0;
+123		public boolean genpetnext = false;
+124	
+125		public int viewDistance = 8;
+126	
+127		public static boolean[] fieldOfView;
+128	
+129		public static boolean[] passable;
+130		public static boolean[] losBlocking;
+131		public static boolean[] flamable;
+132		public static boolean[] secret;
+133		public static boolean[] solid;
+134		public static boolean[] avoid;
+135		public static boolean[] water;
+136		public static boolean[] pit;
+137	
+138		public static boolean[] discoverable;
+139	
+140		public Feeling feeling = Feeling.NONE;
+141	
+142	
+143		public int entrance;
+144		public int exit;
+145	
+146		// when a boss level has become locked.
+147		public boolean locked = false;
+148		public boolean special = false;
+149		public boolean cleared = false;
+150		public boolean forcedone = false;
+151		public boolean sealedlevel = false;
+152	
+153		public HashSet<Mob> mobs;
+154		public SparseArray<Heap> heaps;
+155		public HashMap<Class<? extends Blob>, Blob> blobs;
+156		public SparseArray<Plant> plants;
+157	
+158		protected ArrayList<Item> itemsToSpawn = new ArrayList<Item>();
+159	
+160		public int color1 = 0x004400;
+161		public int color2 = 0x88CC44;
+162	
+163		public static boolean pitRoomNeeded = false;
+164		public static boolean weakFloorCreated = false;
+165		public boolean reset = false;
+166	
+167		private static final String MAP = "map";
+168		private static final String VISITED = "visited";
+169		private static final String MAPPED = "mapped";
+170		private static final String ENTRANCE = "entrance";
+171		private static final String EXIT = "exit";
+172		private static final String LOCKED = "locked";
+173		private static final String HEAPS = "heaps";
+174		private static final String PLANTS = "plants";
+175		private static final String MOBS = "mobs";
+176		private static final String BLOBS = "blobs";
+177		private static final String FEELING = "feeling";
+178		private static final String MOVES = "currentmoves";
+179		private static final String CLEARED = "cleared";
+180		private static final String RESET = "reset";
+181		private static final String FORCEDONE = "forcedone";
+182		private static final String GENPETNEXT = "genpetnext";
+183		private static final String SEALEDLEVEL = "sealedlevel";
+184		private static final String VIEW = "viewdistance";
+185	
+186	
+187		public void create() {
+188	
+189			if (!Dungeon.bossLevel()) {
+190	
+191				addItemToSpawn(Generator.random(Generator.Category.FOOD));
+192	
+193				if (Dungeon.mapSize >= 2)
+194					addItemToSpawn(Generator.random(Generator.Category.FOOD));
+195				if (Dungeon.mapSize == 3)
+196					addItemToSpawn(Generator.random(Generator.Category.FOOD));
+197				if (Dungeon.posNeeded()) {
+198					addItemToSpawn(new PotionOfStrength());
+199					Dungeon.limitedDrops.strengthPotions.count++;
+200				}
+201				if (Dungeon.souNeeded()) {
+202					addItemToSpawn(new ScrollOfUpgrade());
+203					Dungeon.limitedDrops.upgradeScrolls.count++;
+204				}
+205				if (Dungeon.asNeeded()) {
+206					addItemToSpawn(new Stylus());
+207					Dungeon.limitedDrops.arcaneStyli.count++;
+208				}
+209	
+210				int bonus = 0;
+211				for (Buff buff : Dungeon.hero.buffs(MasterThievesArmband.Thievery.class)) {
+212					bonus += ((MasterThievesArmband.Thievery) buff).level();
+213				}
+214				if (Random.Float() > Math.pow(0.99, bonus)) {
+215					if (Random.Int(2) == 0)
+216						addItemToSpawn(new ScrollOfMagicalInfusion());
+217					else
+218						addItemToSpawn(new PotionOfMight());
+219				}
+220	
+221				DriedRose rose = Dungeon.hero.belongings.getItem(DriedRose.class);
+222				if (rose != null && !rose.cursed) {
+223					if (rose.droppedPetals < 11) {
+224						addItemToSpawn(new DriedRose.Petal());
+225						rose.droppedPetals++;
+226					}
+227				}
+228	
+229				if (Dungeon.depth > 1 && Dungeon.depth < 6) {
+230					if (Dungeon.depth == 4) {
+231						feeling = Feeling.GRASS;
+232					} else {
+233						switch (Random.Int(10)) {
+234							case 0:
+235								if (!Dungeon.bossLevel(Dungeon.depth + 1)) {
+236									feeling = Feeling.CHASM;
+237								}
+238								break;
+239							case 1:
+240								feeling = Feeling.WATER;
+241								break;
+242							case 2:
+243							case 3:
+244							case 4:
+245								feeling = Feeling.GRASS;
+246								break;
+247						}
+248					}
+249				} else if (Dungeon.depth > 5 && Dungeon.depth < 22) {
+250					switch (Random.Int(10)) {
+251						case 0:
+252							if (!Dungeon.bossLevel(Dungeon.depth + 1)) {
+253								feeling = Feeling.CHASM;
+254							}
+255							break;
+256						case 1:
+257							feeling = Feeling.WATER;
+258							break;
+259						case 2:
+260							feeling = Feeling.GRASS;
+261							break;
+262						case 3:
+263							feeling = Feeling.DARK;
+264							addItemToSpawn(new Torch());
+265							addItemToSpawn(new Torch());
+266							addItemToSpawn(new Torch());
+267							viewDistance = (int) Math.ceil(viewDistance / 3f);
+268							break;
+269					}
+270				} else if (Dungeon.depth > 21 && Dungeon.depth < 27) {
+271					switch (Random.Int(10)) {
+272						case 1:
+273							feeling = Feeling.WATER;
+274							break;
+275						case 2:
+276							feeling = Feeling.GRASS;
+277							break;
+278						case 3:
+279						case 0:
+280							feeling = Feeling.DARK;
+281							addItemToSpawn(new Torch());
+282							addItemToSpawn(new Torch());
+283							addItemToSpawn(new Torch());
+284							viewDistance = (int) Math.ceil(viewDistance / 3f);
+285							break;
+286					}
+287				} else if (Dungeon.depth == 29) {
+288					feeling = Feeling.WATER;
+289				} else if (Dungeon.depth == 31) {
+290					feeling = Feeling.DARK;
+291					addItemToSpawn(new Torch());
+292					addItemToSpawn(new Torch());
+293					addItemToSpawn(new Torch());
+294					if (Dungeon.mapSize >= 2){
+295						addItemToSpawn(new Torch());
+296						addItemToSpawn(new Torch());
+297					}
+298					viewDistance = (int) Math.ceil(viewDistance / 3f);
+299				} else if (Dungeon.depth > 55) {
+300					addItemToSpawn(new StoneOre());
+301					addItemToSpawn(new StoneOre());
+302					addItemToSpawn(new StoneOre());
+303					addItemToSpawn(new StoneOre());
+304					addItemToSpawn(new StoneOre());
+305					addItemToSpawn(new StoneOre());
+306					addItemToSpawn(new StoneOre());
+307					addItemToSpawn(new StoneOre());
+308					addItemToSpawn(new StoneOre());
+309					if (Dungeon.mapSize >= 2){
+310						if (Random.Int(2) == 0)
+311						addItemToSpawn(Generator.random(Generator.Category.NORNSTONE));
+312					}
+313					viewDistance = (int) Math.ceil(viewDistance / 3f);
+314				} else if (Dungeon.depth == 32) {
+315					feeling = Feeling.WATER;
+316				} else if (Dungeon.depth == 33) {
+317					feeling = Feeling.CHASM;
+318				}
+319	
+320			}
+321	
+322			boolean pitNeeded = Dungeon.depth > 1 && weakFloorCreated;
+323	
+324			do {
+325	
+326				pitRoomNeeded = pitNeeded;
+327				weakFloorCreated = false;
+328	
+329				mobs = new HashSet<>();
+330				heaps = new SparseArray<>();
+331				blobs = new HashMap<>();
+332				plants = new SparseArray<>();
+333	
+334			} while (!build());
+335	
+336			if (Dungeon.bossLevel(Dungeon.depth + 1) || Dungeon.depth == 65) {
+337				for (int i = 0; i < getLength(); i++) {
+338					if (map[i] == Terrain.CHASM) {
+339						map[i] = Terrain.EMPTY;
+340					}
+341				}
+342			}
+343	
+344			buildFlagMaps();
+345			cleanWalls();
+346	
+347			createMobs();
+348			createItems();
+349		}
+350	
+351		public void setSize(int w, int h) {
+352	
+353			WIDTH = w;
+354			HEIGHT = h;
+355			LENGTH = w * h;
+356	
+357			map = new int[getLength()];
+358			Arrays.fill(map, Terrain.WALL);
+359			Arrays.fill(map, feeling == Level.Feeling.CHASM ? Terrain.CHASM : Terrain.WALL);
+360	
+361			visited = new boolean[getLength()];
+362			mapped = new boolean[getLength()];
+363			Dungeon.visible = new boolean[getLength()];
+364	
+365			fieldOfView = new boolean[getLength()];
+366	
+367			passable = new boolean[getLength()];
+368			losBlocking = new boolean[getLength()];
+369			flamable = new boolean[getLength()];
+370			secret = new boolean[getLength()];
+371			solid = new boolean[getLength()];
+372			avoid = new boolean[getLength()];
+373			water = new boolean[getLength()];
+374			pit = new boolean[getLength()];
+375	
+376			PathFinder.setMapSize(w, h);
+377		}
+378	
+379		public void reset() {
+380	
+381			for (Mob mob : mobs.toArray(new Mob[0])) {
+382				if (!mob.reset()) {
+383					mobs.remove(mob);
+384				}
+385			}
+386			createMobs();
+387			reset = true;
+388		}
+389	
+390		@Override
+391		public void restoreFromBundle(Bundle bundle) {
+392	
+393			if (bundle.contains("width") && bundle.contains("height")) {
+394				setSize(bundle.getInt("width"), bundle.getInt("height"));
+395			} else
+396				setSize(32, 32);
+397	
+398			mobs = new HashSet<Mob>();
+399			heaps = new SparseArray<Heap>();
+400			blobs = new HashMap<Class<? extends Blob>, Blob>();
+401			plants = new SparseArray<Plant>();
+402	
+403			map = bundle.getIntArray(MAP);
+404			visited = bundle.getBooleanArray(VISITED);
+405			mapped = bundle.getBooleanArray(MAPPED);
+406	
+407			entrance = bundle.getInt(ENTRANCE);
+408			exit = bundle.getInt(EXIT);
+409			currentmoves = bundle.getInt(MOVES);
+410	
+411			locked = bundle.getBoolean(LOCKED);
+412	
+413			cleared = bundle.getBoolean(CLEARED);
+414			reset = bundle.getBoolean(RESET);
+415			forcedone = bundle.getBoolean(FORCEDONE);
+416			genpetnext = bundle.getBoolean(GENPETNEXT);
+417			sealedlevel = bundle.getBoolean(SEALEDLEVEL);
+418			if (!(Dungeon.depth >= 1 && Dungeon.depth <= 25)) {
+419				viewDistance = bundle.getInt(VIEW);
+420			}
+421	
+422			weakFloorCreated = false;
+423	
+424			Collection<Bundlable> collection = bundle.getCollection(HEAPS);
+425			for (Bundlable h : collection) {
+426				Heap heap = (Heap) h;
+427				if (!heap.isEmpty())
+428					heaps.put(heap.pos, heap);
+429			}
+430	
+431			collection = bundle.getCollection(PLANTS);
+432			for (Bundlable p : collection) {
+433				Plant plant = (Plant) p;
+434				plants.put(plant.pos, plant);
+435			}
+436	
+437			collection = bundle.getCollection(MOBS);
+438			for (Bundlable m : collection) {
+439				Mob mob = (Mob) m;
+440				if (mob != null) {
+441					mobs.add(mob);
+442				}
+443			}
+444	
+445			collection = bundle.getCollection(BLOBS);
+446			for (Bundlable b : collection) {
+447				Blob blob = (Blob) b;
+448				blobs.put(blob.getClass(), blob);
+449			}
+450	
+451			feeling = bundle.getEnum(FEELING, Feeling.class);
+452			if (feeling == Feeling.DARK)
+453				viewDistance = (int) Math.ceil(viewDistance / 3f);
+454	
+455			buildFlagMaps();
+456			cleanWalls();
+457		}
+458	
+459		@Override
+460		public void storeInBundle(Bundle bundle) {
+461			bundle.put("width", WIDTH);
+462			bundle.put("height", HEIGHT);
+463			bundle.put(MAP, map);
+464			bundle.put(VISITED, visited);
+465			bundle.put(MAPPED, mapped);
+466			bundle.put(ENTRANCE, entrance);
+467			bundle.put(EXIT, exit);
+468			bundle.put(LOCKED, locked);
+469			bundle.put(HEAPS, heaps.values());
+470			bundle.put(PLANTS, plants.values());
+471			bundle.put(MOBS, mobs);
+472			bundle.put(BLOBS, blobs.values());
+473			bundle.put(FEELING, feeling);
+474			bundle.put(MOVES, currentmoves);
+475			bundle.put(CLEARED, cleared);
+476			bundle.put(RESET, reset);
+477			bundle.put(FORCEDONE, forcedone);
+478			bundle.put(GENPETNEXT, genpetnext);
+479			bundle.put(SEALEDLEVEL, sealedlevel);
+480			if (!(Dungeon.depth >= 1 && Dungeon.depth <= 25)) {
+481				bundle.put(VIEW, viewDistance);
+482			}
+483		}
+484	
+485		public int tunnelTile() {
+486			return feeling == Feeling.CHASM ? Terrain.EMPTY_SP : Terrain.EMPTY;
+487		}
+488	
+489		public String tilesTex() {
+490			return null;
+491		}
+492	
+493		public String waterTex() {
+494			return null;
+495		}
+496	
+497		abstract protected boolean build();
+498	
+499		abstract protected void createMobs();
+500	
+501		abstract protected void createItems();
+502	
+503		public void addVisuals(Scene scene) {
+504			for (int i = 0; i < getLength(); i++) {
+505				if (pit[i]) {
+506					scene.add(new WindParticle.Wind(i));
+507					if (i >= getWidth() && water[i - getWidth()]) {
+508						scene.add(new FlowParticle.Flow(i - getWidth()));
+509					}
+510				}
+511			}
+512		}
+513	
+514		public int nMobs() {
+515			return 0;
+516		}
+517	
+518		public Actor respawner() {
+519			return new Actor() {
+520	
+521				{
+522					actPriority = 1; //as if it were a buff.
+523				}
+524	
+525				@Override
+526				protected boolean act() {
+527					if ((Dungeon.level.cleared && mobs.size() < nMobs()) ||
+528							(Dungeon.depth == 1 && mobs.size() < nMobs()) ||
+529							(Dungeon.depth == 2 && mobs.size() < nMobs())) {
+530	
+531						Mob mob = Bestiary.mutable(Dungeon.depth);
+532						mob.state = mob.WANDERING;
+533						mob.pos = randomRespawnCell();
+534						if (Dungeon.hero.isAlive() && mob.pos != -1 && distance(Dungeon.hero.pos, mob.pos) >= 4) {
+535							GameScene.add(mob);
+536						}
+537					}
+538					spend(Dungeon.level.feeling == Feeling.DARK
+539							|| Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+540							: TIME_TO_RESPAWN);
+541					return true;
+542				}
+543			};
+544		}
+545	
+546		public Actor respawnerPet() {
+547			return new Actor() {
+548	
+549				{
+550					actPriority = 1; //as if it were a buff.
+551				}
+552	
+553				@Override
+554				protected boolean act() {
+555					//GLog.i("Check Pet");
+556					int petpos = -1;
+557					int heropos = Dungeon.hero.pos;
+558					if (Actor.findChar(heropos) != null && Dungeon.hero.petfollow) {
+559						//GLog.i("Check Pet 2");
+560						ArrayList<Integer> candidates = new ArrayList<Integer>();
+561						boolean[] passable = Level.passable;
+562	
+563						for (int n : PathFinder.NEIGHBOURS8) {
+564							int c = heropos + n;
+565							if (passable[c] && Actor.findChar(c) == null) {
+566								candidates.add(c);
+567							}
+568						}
+569	
+570						petpos = candidates.size() > 0 ? Random.element(candidates) : -1;
+571					}
+572	
+573					if (petpos != -1 && Dungeon.hero.haspet && Dungeon.hero.petfollow) {
+574	
+575						PET petCheck = checkpet();
+576						if (petCheck != null) {
+577							petCheck.destroy();
+578							petCheck.sprite.killAndErase();
+579						}
+580	
+581						if (Dungeon.hero.petType == 1) {
+582							Spider pet = new Spider();
+583							spawnPet(pet, petpos, heropos);
+584						}
+585						if (Dungeon.hero.petType == 2) {
+586							bee pet = new bee();
+587							spawnPet(pet, petpos, heropos);
+588						}
+589						if (Dungeon.hero.petType == 3) {
+590							Velocirooster pet = new Velocirooster();
+591							spawnPet(pet, petpos, heropos);
+592						}
+593						if (Dungeon.hero.petType == 4) {
+594							RedDragon pet = new RedDragon();
+595							spawnPet(pet, petpos, heropos);
+596						}
+597						if (Dungeon.hero.petType == 5) {
+598							GreenDragon pet = new GreenDragon();
+599							spawnPet(pet, petpos, heropos);
+600						}
+601						if (Dungeon.hero.petType == 6) {
+602							VioletDragon pet = new VioletDragon();
+603							spawnPet(pet, petpos, heropos);
+604						}
+605						if (Dungeon.hero.petType == 7) {
+606							BlueDragon pet = new BlueDragon();
+607							spawnPet(pet, petpos, heropos);
+608						}
+609						if (Dungeon.hero.petType == 8) {
+610							Scorpion pet = new Scorpion();
+611							spawnPet(pet, petpos, heropos);
+612						}
+613						if (Dungeon.hero.petType == 9) {
+614							Bunny pet = new Bunny();
+615							spawnPet(pet, petpos, heropos);
+616						}
+617						if (Dungeon.hero.petType == 10) {
+618							Fairy pet = new Fairy();
+619							spawnPet(pet, petpos, heropos);
+620						}
+621						if (Dungeon.hero.petType == 11) {
+622							SugarplumFairy pet = new SugarplumFairy();
+623							spawnPet(pet, petpos, heropos);
+624						}
+625						if (Dungeon.hero.petType == 12) {
+626							ShadowDragon pet = new ShadowDragon();
+627							spawnPet(pet, petpos, heropos);
+628						}
+629	
+630					}
+631	
+632					spend(PET_TICK);
+633					return true;
+634				}
+635			};
+636		}
+637	
+638		private PET checkpet() {
+639			for (Mob mob : Dungeon.level.mobs) {
+640				if (mob instanceof PET) {
+641					return (PET) mob;
+642				}
+643			}
+644			return null;
+645		}
+646	
+647		public void spawnPet(PET pet, Integer petpos, Integer heropos) {
+648			pet.spawn(Dungeon.hero.petLevel);
+649			pet.HP = Dungeon.hero.petHP;
+650			pet.pos = petpos;
+651			pet.state = pet.HUNTING;
+652			pet.kills = Dungeon.hero.petKills;
+653			pet.experience = Dungeon.hero.petExperience;
+654			pet.cooldown = Dungeon.hero.petCooldown;
+655	
+656			GameScene.add(pet);
+657			Actor.addDelayed(new Pushing(pet, heropos, petpos), -1f);
+658			Dungeon.hero.petfollow = false;
+659		}
+660	
+661		public boolean checkOriginalGenMobs() {
+662			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+663				if (mob.originalgen) {
+664					return true;
+665				}
+666			}
+667			return false;
+668		}
+669	
+670		public Actor regrower() {
+671			return new Actor() {
+672	
+673				{
+674					actPriority = 2; //as if it were a buff.
+675				}
+676	
+677				@Override
+678				protected boolean act() {
+679	
+680					int growPos = -1;
+681					for (int i = 0; i < 20; i++) {
+682						growPos = randomRegrowthCell();
+683	
+684						if (growPos != -1) {
+685							break;
+686						}
+687					}
+688					if (growPos != -1) {
+689						if (map[growPos] == Terrain.GRASS) {
+690							Level.set(growPos, Terrain.HIGH_GRASS);
+691						}
+692						GameScene.updateMap();
+693						Dungeon.observe();
+694					}
+695	
+696	
+697					spend(REGROW_TIMER);
+698					return true;
+699				}
+700			};
+701		}
+702	
+703		public int randomRegrowthCell() {
+704			int cell;
+705			int count = 1;
+706			do {
+707				cell = Random.Int(getLength());
+708				count++;
+709			} while (map[cell] != Terrain.GRASS && count < 100);
+710			return cell;
+711		}
+712	
+713		public Actor floordropper() {
+714			return new Actor() {
+715	
+716				{
+717					actPriority = 3; //as if it were a buff.
+718				}
+719	
+720				@Override
+721				protected boolean act() {
+722	
+723	
+724					int dropPos = -1;
+725					for (int i = 0; i < 20; i++) {
+726						dropPos = randomChasmCell();
+727	
+728						if (dropPos != -1) {
+729							//GLog.i("one ");
+730							break;
+731						}
+732					}
+733					if (dropPos != -1) {
+734	
+735						//GLog.i("two %s",dropPos);
+736						if (map[dropPos] == Terrain.EMPTY && Actor.findChar(dropPos) == null) {
+737	
+738							//GLog.i("three ");
+739							//if the tile above is not chasm then set to chasm floor. If is chasm then set to chasm
+740	
+741							if (map[dropPos - getWidth()] == Terrain.WALL ||
+742									map[dropPos - getWidth()] == Terrain.WALL_DECO) {
+743	
+744								set(dropPos, Terrain.CHASM_WALL);
+745								//GLog.i("four ");
+746							} else if (map[dropPos - getWidth()] != Terrain.CHASM &&
+747									map[dropPos - getWidth()] != Terrain.CHASM_FLOOR &&
+748									map[dropPos - getWidth()] != Terrain.CHASM_WALL) {
+749								set(dropPos, Terrain.CHASM_FLOOR);
+750							} else {
+751								set(dropPos, Terrain.CHASM);
+752								// GLog.i("five ");
+753							}
+754	
+755							if (map[dropPos + getWidth()] == Terrain.CHASM_FLOOR) {
+756								set(dropPos + getWidth(), Terrain.CHASM);
+757								// GLog.i("six ");
+758							}
+759	
+760	
+761						}
+762						GameScene.updateMap(dropPos);
+763						GameScene.updateMap(dropPos - getWidth());
+764						GameScene.updateMap(dropPos + getWidth());
+765						Dungeon.observe();
+766					}
+767	
+768					spend(DROP_TIMER);
+769					return true;
+770				}
+771			};
+772		}
+773	
+774		public int randomChasmCell() {
+775			int cell;
+776			int count = 1;
+777			do {
+778				cell = Random.Int(getWidth() + 1, getLength() - (getWidth() + 1));
+779				count++;
+780			} while (map[cell] != Terrain.EMPTY && count < 100);
+781			return cell;
+782		}
+783	
+784		public int randomRespawnCell() {
+785			int cell;
+786			do {
+787				cell = Random.Int(getLength());
+788			} while (!passable[cell] || Dungeon.visible[cell]
+789					|| Actor.findChar(cell) != null);
+790			return cell;
+791		}
+792	
+793		public int randomRespawnCellMob() {
+794			int cell;
+795			do {
+796				cell = Random.Int(getLength());
+797			} while (!passable[cell] || Dungeon.visible[cell]
+798					|| Actor.findChar(cell) != null);
+799			return cell;
+800		}
+801	
+802		public int randomRespawnCellSheep(int start, int dist) {
+803			int cell;
+804			do {
+805				cell = Random.Int(getLength());
+806			} while (!avoid[cell] || Actor.findChar(cell) != null || map[cell] != Terrain.FLEECING_TRAP
+807					|| distance(start, cell) > dist);
+808			return cell;
+809		}
+810	
+811		public int countFleeceTraps(int start, int dist) {
+812			int count = 0;
+813			for (int cell = 0; cell < getLength(); cell++) {
+814				if (avoid[cell] && Actor.findChar(cell) == null && map[cell] == Terrain.FLEECING_TRAP && distance(start, cell) < dist) {
+815					count++;
+816				}
+817			}
+818			return count;
+819		}
+820	
+821	
+822		public int randomRespawnCellFish() {
+823			int cell;
+824			do {
+825				cell = Random.Int(getLength());
+826			} while (!passable[cell] || Actor.findChar(cell) != null || map[cell] != Terrain.EMPTY);
+827			return cell;
+828		}
+829	
+830		public int randomDestination() {
+831			int cell;
+832			do {
+833				cell = Random.Int(getLength());
+834			} while (!passable[cell]);
+835			return cell;
+836		}
+837	
+838		public void addItemToSpawn(Item item) {
+839			if (item != null) {
+840				itemsToSpawn.add(item);
+841			}
+842		}
+843	
+844		public Item findPrizeItem() {
+845			return findPrizeItem(null);
+846		}
+847	
+848		public Item findPrizeItem(Class<? extends Item> match) {
+849			if (itemsToSpawn.size() == 0)
+850				return null;
+851	
+852			if (match == null) {
+853				Item item = Random.element(itemsToSpawn);
+854				itemsToSpawn.remove(item);
+855				return item;
+856			}
+857	
+858			for (Item item : itemsToSpawn) {
+859				if (match.isInstance(item)) {
+860					itemsToSpawn.remove(item);
+861					return item;
+862				}
+863			}
+864	
+865			return null;
+866		}
+867	
+868		protected void buildFlagMaps() {
+869	
+870			for (int i = 0; i < getLength(); i++) {
+871				int flags = Terrain.flags[map[i]];
+872				passable[i] = (flags & Terrain.PASSABLE) != 0;
+873				losBlocking[i] = (flags & Terrain.LOS_BLOCKING) != 0;
+874				flamable[i] = (flags & Terrain.FLAMABLE) != 0;
+875				secret[i] = (flags & Terrain.SECRET) != 0;
+876				solid[i] = (flags & Terrain.SOLID) != 0;
+877				avoid[i] = (flags & Terrain.AVOID) != 0;
+878				water[i] = (flags & Terrain.LIQUID) != 0;
+879				pit[i] = (flags & Terrain.PIT) != 0;
+880			}
+881	
+882			int lastRow = getLength() - getWidth();
+883			for (int i = 0; i < getWidth(); i++) {
+884				passable[i] = avoid[i] = false;
+885				passable[lastRow + i] = avoid[lastRow + i] = false;
+886			}
+887			for (int i = getWidth(); i < lastRow; i += getWidth()) {
+888				passable[i] = avoid[i] = false;
+889				passable[i + getWidth() - 1] = avoid[i + getWidth() - 1] = false;
+890			}
+891	
+892			for (int i = getWidth(); i < getLength() - getWidth(); i++) {
+893	
+894				if (water[i]) {
+895					int t = Terrain.WATER_TILES;
+896					for (int j = 0; j < PathFinder.NEIGHBOURS4.length; j++) {
+897						if ((Terrain.flags[map[i + PathFinder.NEIGHBOURS4[j]]] & Terrain.UNSTITCHABLE) != 0) {
+898							t += 1 << j;
+899						}
+900					}
+901					map[i] = t;
+902				}
+903	
+904				if (pit[i]) {
+905					if (!pit[i - getWidth()]) {
+906						int c = map[i - getWidth()];
+907						if (c == Terrain.EMPTY_SP || c == Terrain.STATUE_SP) {
+908							map[i] = Terrain.CHASM_FLOOR_SP;
+909						} else if (water[i - getWidth()]) {
+910							map[i] = Terrain.CHASM_WATER;
+911						} else if ((Terrain.flags[c] & Terrain.UNSTITCHABLE) != 0) {
+912							map[i] = Terrain.CHASM_WALL;
+913						} else {
+914							map[i] = Terrain.CHASM_FLOOR;
+915						}
+916					}
+917				}
+918			}
+919		}
+920	
+921		protected void cleanWalls() {
+922			discoverable = new boolean[getLength()];
+923	
+924			for (int i = 0; i < getLength(); i++) {
+925	
+926				boolean d = false;
+927	
+928				for (int j = 0; j < PathFinder.NEIGHBOURS9.length; j++) {
+929					int n = i + PathFinder.NEIGHBOURS9[j];
+930					if (n >= 0 && n < getLength() && map[n] != Terrain.WALL
+931							&& map[n] != Terrain.WALL_DECO) {
+932						d = true;
+933						break;
+934					}
+935				}
+936	
+937				if (d) {
+938					d = false;
+939	
+940					for (int j = 0; j < PathFinder.NEIGHBOURS9.length; j++) {
+941						int n = i + PathFinder.NEIGHBOURS9[j];
+942						if (n >= 0 && n < getLength() && !pit[n]) {
+943							d = true;
+944							break;
+945						}
+946					}
+947				}
+948	
+949				discoverable[i] = d;
+950			}
+951		}
+952	
+953		public static void set(int cell, int terrain) {
+954			Painter.set(Dungeon.level, cell, terrain);
+955	
+956			int flags = Terrain.flags[terrain];
+957			passable[cell] = (flags & Terrain.PASSABLE) != 0;
+958			losBlocking[cell] = (flags & Terrain.LOS_BLOCKING) != 0;
+959			flamable[cell] = (flags & Terrain.FLAMABLE) != 0;
+960			secret[cell] = (flags & Terrain.SECRET) != 0;
+961			solid[cell] = (flags & Terrain.SOLID) != 0;
+962			avoid[cell] = (flags & Terrain.AVOID) != 0;
+963			pit[cell] = (flags & Terrain.PIT) != 0;
+964			water[cell] = terrain == Terrain.WATER || (terrain >= Terrain.WATER_TILES && terrain < Terrain.WOOL_RUG);
+965		}
+966	
+967		public int checkdew() {
+968			int dewdrops = 0;
+969			for (int i = 0; i < LENGTH; i++) {
+970				Heap heap = heaps.get(i);
+971				if (heap != null)
+972					dewdrops += heap.dewdrops();
+973			}
+974			return dewdrops;
+975		}
+976	
+977	
+978		public Heap drop(Item item, int cell) {
+979	
+980			if ((map[cell] == Terrain.ALCHEMY)
+981					&& (!(item instanceof Plant.Seed || item instanceof Blandfruit)
+982					|| item instanceof BlandfruitBush.Seed
+983					|| (item instanceof Blandfruit && (((Blandfruit) item).potionAttrib != null || heaps
+984					.get(cell) != null)) || Dungeon.hero
+985					.buff(AlchemistsToolkit.alchemy.class) != null
+986					&& Dungeon.hero.buff(AlchemistsToolkit.alchemy.class)
+987					.isCursed())) {
+988				int n;
+989				do {
+990					n = cell + PathFinder.NEIGHBOURS8[Random.Int(8)];
+991				} while (map[n] != Terrain.EMPTY_SP);
+992				cell = n;
+993			}
+994	
+995			Heap heap = heaps.get(cell);
+996			if (heap == null) {
+997	
+998				heap = new Heap();
+999				heap.seen = Dungeon.visible[cell];
+1000				heap.pos = cell;
+
+(lines 1–1000 of 1629 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

@@ -1,0 +1,92 @@
+**app/src/main/java/com/watabou/utils/Graph.java** — 90 lines, 11 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java
+
+1	
+2	package com.watabou.utils;
+3	
+4	import java.util.ArrayList;
+5	import java.util.Collection;
+6	import java.util.LinkedList;
+7	import java.util.List;
+8	
+9	public class Graph {
+10	
+11		public static <T extends Node> void setPrice(List<T> nodes, int value) {
+12			for (T node : nodes) {
+13				node.price(value);
+14			}
+15		}
+16	
+17		public static <T extends Node> void buildDistanceMap(Collection<T> nodes, Node focus) {
+18	
+19			for (T node : nodes) {
+20				node.distance(Integer.MAX_VALUE);
+21			}
+22	
+23			LinkedList<Node> queue = new LinkedList<Node>();
+24	
+25			focus.distance(0);
+26			queue.add(focus);
+27	
+28			while (!queue.isEmpty()) {
+29	
+30				Node node = queue.poll();
+31				int distance = node.distance();
+32				int price = node.price();
+33	
+34				for (Node edge : node.edges()) {
+35					if (edge.distance() > distance + price) {
+36						queue.add(edge);
+37						edge.distance(distance + price);
+38					}
+39				}
+40			}
+41		}
+42	
+43		@SuppressWarnings("unchecked")
+44		public static <T extends Node> List<T> buildPath(Collection<T> nodes, T from, T to) {
+45	
+46			List<T> path = new ArrayList<T>();
+47	
+48			T room = from;
+49			while (room != to) {
+50	
+51				int min = room.distance();
+52				T next = null;
+53	
+54				Collection<? extends Node> edges = room.edges();
+55	
+56				for (Node edge : edges) {
+57	
+58					int distance = edge.distance();
+59					if (distance < min) {
+60						min = distance;
+61						next = (T) edge;
+62					}
+63				}
+64	
+65				if (next == null) {
+66					return null;
+67				}
+68	
+69				path.add(next);
+70				room = next;
+71			}
+72	
+73			return path;
+74		}
+75	
+76		public interface Node {
+77	
+78			int distance();
+79	
+80			void distance(int value);
+81	
+82			int price();
+83	
+84			void price(int value);
+85	
+86			Collection<? extends Node> edges();
+87	
+88		}
+89	}
+90	

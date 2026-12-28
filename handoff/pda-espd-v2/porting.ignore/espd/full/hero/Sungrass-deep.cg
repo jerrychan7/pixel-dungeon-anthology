@@ -1,0 +1,161 @@
+**app/src/main/java/com/github/epd/sprout/plants/Sungrass.java** — 159 lines, 25 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.plants;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.effects.CellEmitter;
+9	import com.github.epd.sprout.effects.Speck;
+10	import com.github.epd.sprout.effects.particles.ShaftParticle;
+11	import com.github.epd.sprout.items.potions.PotionOfHealing;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	import com.github.epd.sprout.ui.BuffIndicator;
+15	import com.github.epd.sprout.utils.Utils;
+16	import com.watabou.utils.Bundle;
+17	
+18	public class Sungrass extends Plant {
+19	
+20		private static final String TXT_DESC = Messages.get(Sungrass.class, "desc");
+21	
+22		{
+23			image = 4;
+24			plantName = Messages.get(this, "name");
+25		}
+26	
+27		@Override
+28		public void activate(Char ch) {
+29			super.activate(ch);
+30	
+31			if (ch == Dungeon.hero) {
+32				Buff.affect(ch, Health.class).level = ch.HT;
+33			}
+34	
+35			if (Dungeon.visible[pos]) {
+36				CellEmitter.get(pos).start(ShaftParticle.FACTORY, 0.2f, 3);
+37			}
+38		}
+39	
+40		@Override
+41		public String desc() {
+42			return TXT_DESC;
+43		}
+44	
+45		public static class Seed extends Plant.Seed {
+46			{
+47				plantName = Messages.get(Sungrass.class, "name");
+48	
+49				name = Messages.get(this, "name");
+50				image = ItemSpriteSheet.SEED_SUNGRASS;
+51	
+52				plantClass = Sungrass.class;
+53				alchemyClass = PotionOfHealing.class;
+54	
+55				bones = true;
+56			}
+57	
+58			@Override
+59			public String desc() {
+60				return Messages.get(Plant.class, "seeddesc", plantName);
+61			}
+62		}
+63	
+64		public static class Health extends Buff {
+65	
+66			private static final float STEP = 1f;
+67	
+68			private int pos;
+69			private int healCurr = 1;
+70			private int count = 0;
+71			public int level;
+72	
+73			@Override
+74			public boolean attachTo(Char target) {
+75				pos = target.pos;
+76				return super.attachTo(target);
+77			}
+78	
+79			@Override
+80			public boolean act() {
+81				if (target.pos != pos) {
+82					detach();
+83				}
+84				if (count == 5) {
+85					if (level <= healCurr * .025 * target.HT) {
+86						target.HP = Math.min(target.HT, target.HP + level);
+87						target.sprite.emitter().burst(Speck.factory(Speck.HEALING),
+88								1);
+89						detach();
+90					} else {
+91						target.HP = Math.min(target.HT, target.HP
+92								+ (int) (healCurr * .025 * target.HT));
+93						level -= (healCurr * .025 * target.HT);
+94						if (healCurr < 6)
+95							healCurr++;
+96						target.sprite.emitter().burst(Speck.factory(Speck.HEALING),
+97								1);
+98						if (target.HP == target.HT && target instanceof Hero) {
+99							((Hero) target).resting = false;
+100						}
+101					}
+102					count = 1;
+103				} else {
+104					count++;
+105				}
+106				if (level <= 0)
+107					detach();
+108				spend(STEP);
+109				return true;
+110			}
+111	
+112			public int absorb(int damage) {
+113				level -= damage;
+114				if (level <= 0)
+115					detach();
+116				return damage;
+117			}
+118	
+119			@Override
+120			public int icon() {
+121				return BuffIndicator.HEALING;
+122			}
+123	
+124			@Override
+125			public String toString() {
+126				return Utils.format(Messages.get(this, "name", level));
+127			}
+128	
+129			@Override
+130			public String desc() {
+131				return Messages.get(this, "desc", level);
+132			}
+133	
+134			private static final String POS = "pos";
+135			private static final String HEALCURR = "healCurr";
+136			private static final String COUNT = "count";
+137			private static final String LEVEL = "level";
+138	
+139			@Override
+140			public void storeInBundle(Bundle bundle) {
+141				super.storeInBundle(bundle);
+142				bundle.put(POS, pos);
+143				bundle.put(HEALCURR, healCurr);
+144				bundle.put(COUNT, count);
+145				bundle.put(LEVEL, level);
+146			}
+147	
+148			@Override
+149			public void restoreFromBundle(Bundle bundle) {
+150				super.restoreFromBundle(bundle);
+151				pos = bundle.getInt(POS);
+152				healCurr = bundle.getInt(HEALCURR);
+153				count = bundle.getInt(COUNT);
+154				level = bundle.getInt(LEVEL);
+155	
+156			}
+157		}
+158	}
+159	

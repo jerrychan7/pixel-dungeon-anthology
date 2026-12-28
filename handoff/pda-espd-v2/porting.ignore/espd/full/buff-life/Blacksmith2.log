@@ -1,0 +1,174 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java** — 172 lines, 13 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.items.consumables.AdamantArmor;
+9	import com.github.epd.sprout.items.consumables.AdamantRing;
+10	import com.github.epd.sprout.items.consumables.AdamantWand;
+11	import com.github.epd.sprout.items.consumables.AdamantWeapon;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.armor.Armor;
+14	import com.github.epd.sprout.items.quest.DarkGold;
+15	import com.github.epd.sprout.items.rings.Ring;
+16	import com.github.epd.sprout.items.rings.RingOfHaste;
+17	import com.github.epd.sprout.items.wands.Wand;
+18	import com.github.epd.sprout.items.weapon.melee.MeleeWeapon;
+19	import com.github.epd.sprout.items.weapon.missiles.Boomerang;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.scenes.GameScene;
+22	import com.github.epd.sprout.sprites.BlacksmithSprite;
+23	import com.github.epd.sprout.utils.GLog;
+24	import com.github.epd.sprout.windows.WndBlacksmith2;
+25	import com.github.epd.sprout.windows.WndQuest;
+26	
+27	public class Blacksmith2 extends NPC {
+28	
+29		{
+30			name = Messages.get(Blacksmith2.class, "name");
+31			spriteClass = BlacksmithSprite.class;
+32	
+33			properties.add(Property.IMMOVABLE);
+34		}
+35	
+36	
+37		@Override
+38		protected boolean act() {
+39			throwItem();
+40			return super.act();
+41		}
+42	
+43		@Override
+44		public boolean interact() {
+45	
+46			sprite.turnTo(pos, Dungeon.hero.pos);
+47	
+48	
+49			DarkGold gold = Dungeon.hero.belongings.getItem(DarkGold.class);
+50			if (!checkAdamant()) {
+51				tell(Messages.get(Blacksmith2.class, "two"));
+52			} else if (gold == null || gold.quantity() < (Dungeon.questTweaks ? 1 : 50)) {
+53				tell(Messages.get(Blacksmith2.class, "three"));
+54			} else if (checkAdamant() && gold != null && gold.quantity() > (Dungeon.questTweaks ? 1 : 49)) {
+55				GameScene.show(new WndBlacksmith2(this, Dungeon.hero));
+56			} else {
+57				tell(Messages.get(Blacksmith2.class, "two"));
+58			}
+59			return false;
+60		}
+61	
+62		public static String verify(Item item1, Item item2) {
+63	
+64			if (item1 == item2) {
+65				return Messages.get(Blacksmith.class, "sametwice");
+66			}
+67	
+68			if (!item1.isIdentified()) {
+69				return Messages.get(Blacksmith.class, "identify");
+70			}
+71	
+72			if (item1.cursed) {
+73				return Messages.get(Blacksmith.class, "cursed");
+74			}
+75	
+76			if (item1.reinforced) {
+77				return Messages.get(Blacksmith2.class, "reinforced");
+78			}
+79	
+80			if (item1.level < 0) {
+81				return Messages.get(Blacksmith.class, "junk");
+82			}
+83	
+84			if (!item1.isUpgradable() || item1 instanceof RingOfHaste) {
+85				return Messages.get(Blacksmith2.class, "cant");
+86			}
+87	
+88			if (item1 instanceof Armor && item2 instanceof AdamantArmor) {
+89				return null;
+90			}
+91	
+92			if (item1 instanceof MeleeWeapon && item2 instanceof AdamantWeapon) {
+93				return null;
+94			}
+95	
+96			if (item1 instanceof Boomerang && item2 instanceof AdamantWeapon) {
+97				return null;
+98			}
+99	
+100			if (item1 instanceof Wand && item2 instanceof AdamantWand) {
+101				return null;
+102			}
+103	
+104			if (item1 instanceof Ring && item2 instanceof AdamantRing) {
+105				return null;
+106			}
+107	
+108			return Messages.get(Blacksmith2.class, "nowork");
+109	
+110		}
+111	
+112		public static void upgrade(Item item1, Item item2) {
+113	
+114			item1.reinforced = true;
+115			if (!Dungeon.questTweaks) {
+116				item2.detach(Dungeon.hero.belongings.backpack);
+117			} else {
+118				GLog.h(Messages.get(Blacksmith2.class,"challenge"));
+119			}
+120			DarkGold gold = Dungeon.hero.belongings.getItem(DarkGold.class);
+121			if (gold != null && gold.quantity() > (Dungeon.questTweaks ? 1 : 49)) {
+122				gold.detach(Dungeon.hero.belongings.backpack, (Dungeon.questTweaks ? 1 : 50));
+123				if (!(Dungeon.hero.belongings.getItem(DarkGold.class).quantity() > 0)) {
+124					gold.detachAll(Dungeon.hero.belongings.backpack);
+125				}
+126			}
+127			GLog.p(Messages.get(Blacksmith2.class, "better"), item1.name());
+128			Dungeon.hero.spendAndNext(2f);
+129		}
+130	
+131	
+132		private void tell(String text) {
+133			GameScene.show(new WndQuest(this, text));
+134		}
+135	
+136	
+137		public static boolean checkAdamant() {
+138			AdamantArmor armor1 = Dungeon.hero.belongings.getItem(AdamantArmor.class);
+139			AdamantWeapon weapon1 = Dungeon.hero.belongings.getItem(AdamantWeapon.class);
+140			AdamantRing ring1 = Dungeon.hero.belongings.getItem(AdamantRing.class);
+141			AdamantWand wand1 = Dungeon.hero.belongings.getItem(AdamantWand.class);
+142	
+143			return armor1 != null || weapon1 != null || ring1 != null || wand1 != null;
+144		}
+145	
+146	
+147		@Override
+148		public int defenseSkill(Char enemy) {
+149			return 1000;
+150		}
+151	
+152		@Override
+153		public void damage(int dmg, Object src) {
+154		}
+155	
+156		@Override
+157		public void add(Buff buff) {
+158		}
+159	
+160		@Override
+161		public boolean reset() {
+162			return true;
+163		}
+164	
+165		@Override
+166		public String description() {
+167			return Messages.get(Blacksmith.class, "desc");
+168		}
+169	
+170	
+171	}
+172	

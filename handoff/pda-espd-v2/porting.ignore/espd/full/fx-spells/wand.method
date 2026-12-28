@@ -1,0 +1,5 @@
+
+Callers of "wand" (0):
+
+method com.github.epd.sprout.effects::Degradation::wand (java) — app/src/main/java/com/github/epd/sprout/effects/Degradation.java:39
+[i] No callers found for "wand"

@@ -1,0 +1,86 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/scenes/GameScene.java：行数 804；类型 1、方法 44、属性 39；字段 30、常量 9、枚举常量 0；匿名类 4、匿名方法 6。
+类 `GameScene` L75–804；字段 30、常量 9、匿名类及方法 5
+  常量 `TXT_WELCOME` L77
+  常量 `TXT_WELCOME_BACK` L78
+  常量 `TXT_CHASM` L80
+  常量 `TXT_WATER` L81
+  常量 `TXT_GRASS` L82
+  常量 `TXT_DARK` L83
+  常量 `TXT_SECRETS` L84
+  字段 `scene` L86
+  字段 `water` L88
+  字段 `tiles` L89
+  字段 `fog` L90
+  字段 `hero` L91
+  字段 `log` L93
+  字段 `busy` L95
+  字段 `cellSelector` L97
+  字段 `terrain` L99
+  字段 `ripples` L100
+  字段 `plants` L101
+  字段 `heaps` L102
+  字段 `mobs` L103
+  字段 `emitters` L104
+  字段 `effects` L105
+  字段 `gases` L106
+  字段 `spells` L107
+  字段 `statuses` L108
+  字段 `emoicons` L109
+  字段 `toolbar` L111
+  字段 `prompt` L112
+  字段 `attack` L114
+  字段 `loot` L115
+  字段 `action` L116
+  字段 `resume` L117
+  字段 `ghostHP` L119
+  `create` L121–367 `void ()`
+  `destroy` L369–399 `void ()`
+  `pause` L401–409 `void ()`
+  常量 `actorThread` L411–416
+  `update` L418–467 `void ()`
+  字段 `tagAttack` L469
+  字段 `tagLoot` L470
+  字段 `tagAction` L471
+  字段 `tagResume` L472
+  `layoutTags` L474–504 `void ()`
+  `onBackPressed` L506–511 `void ()`
+  `onMenuPressed` L513–518 `void ()`
+  `addHeapSprite` L520–526 `void (Heap heap)`
+  `addDiscardedSprite` L528–534 `void (Heap heap)`
+  `addPlantSprite` L536–539 `void (Plant plant)`
+  `addBlobSprite` L541–545 `void (final Blob gas)`
+  `addMobSprite` L547–552 `void (Mob mob)`
+  `prompt` L554–573 `void (String text)`
+  `showBanner` L575–580 `void (Banner banner)`
+  `add` L584–588 `void (Plant plant)`
+  `add` L590–595 `void (Blob gas)`
+  `add` L597–601 `void (Heap heap)`
+  `discard` L603–607 `void (Heap heap)`
+  `add` L609–613 `void (Mob mob)`
+  `add` L615–619 `void (Mob mob, float delay)`
+  `add` L621–623 `void (EmoIcon icon)`
+  `effect` L625–627 `void (Visual effect)`
+  `ripple` L629–633 `Ripple (int pos)`
+  `spellSprite` L635–637 `SpellSprite ()`
+  `emitter` L639–647 `Emitter ()`
+  `status` L649–652 `FloatingText ()`
+  `pickUp` L654–656 `void (Item item)`
+  `updateMap` L658–662 `void ()`
+  `updateMap` L664–668 `void (int cell)`
+  `discoverTile` L670–674 `void (int pos, int oldValue)`
+  `show` L676–679 `void (Window wnd)`
+  `updateFog` L681–684 `void ()`
+  `updateFog` L686–690 `void (int x, int y, int w, int h)`
+  `afterObserve` L692–699 `void ()`
+  `flash` L701–703 `void (int color)`
+  `gameOver` L705–712 `void ()`
+  `bossSlain` L714–723 `void ()`
+  `levelCleared` L725–732 `void ()`
+  `handleCell` L734–736 `void (int cell)`
+  `selectCell` L738–742 `void (CellSelector.Listener listener)`
+  `cancelCellSelector` L744–752 `boolean ()`
+  `selectItem` L754–769 `WndBag (WndBag.Listener listener, WndBag.Mode mode, String title)`
+  `cancel` L771–783 `boolean ()`
+  `ready` L785–789 `void ()`
+  常量 `defaultCellListener` L791–803

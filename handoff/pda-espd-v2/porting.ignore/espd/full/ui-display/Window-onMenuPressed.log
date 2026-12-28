@@ -1,0 +1,7 @@
+
+Callers of "onMenuPressed" (1):
+
+method com.github.epd.sprout.ui::Window::onMenuPressed (java) — app/src/main/java/com/github/epd/sprout/ui/Window.java:147
+method      onSignal
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:135
+

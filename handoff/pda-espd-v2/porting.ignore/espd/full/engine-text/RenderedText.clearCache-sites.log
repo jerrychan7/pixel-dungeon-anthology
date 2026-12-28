@@ -1,0 +1,10 @@
+
+Callers of "RenderedText.clearCache" (2):
+
+method com.watabou.noosa::RenderedText::clearCache (java) — app/src/main/java/com/watabou/noosa/RenderedText.java:205
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:51
+
+method      setFont
+  app/src/main/java/com/watabou/noosa/RenderedText.java:221
+

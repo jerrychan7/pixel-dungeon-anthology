@@ -1,0 +1,10 @@
+
+Callers of "checkOwner" (2):
+
+method com.github.epd.sprout.items.armor::Armor::Glyph::checkOwner (java) — app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:368
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:35
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:51
+

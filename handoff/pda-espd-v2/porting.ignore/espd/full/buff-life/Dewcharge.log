@@ -1,0 +1,30 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Dewcharge.java** — 28 lines, 6 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.BuffIndicator;
+7	
+8	public class Dewcharge extends FlavourBuff {
+9	
+10		public static final float DURATION = 50f;
+11	
+12		@Override
+13		public int icon() {
+14			return BuffIndicator.DEWCHARGE;
+15		}
+16	
+17		@Override
+18		public String toString() {
+19			return Messages.get(this, "name");
+20		}
+21	
+22		@Override
+23		public String desc() {
+24			return Messages.get(this, "desc", Dungeon.hero.buff(Dewcharge.class).dispTurnsInt());
+25		}
+26	
+27	}
+28	

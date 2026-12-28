@@ -1,0 +1,46 @@
+**app/src/main/java/com/github/epd/sprout/sprites/ShamanSprite.java** — 44 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.Shaman;
+6	import com.github.epd.sprout.effects.Lightning;
+7	import com.watabou.noosa.TextureFilm;
+8	
+9	public class ShamanSprite extends MobSprite {
+10	
+11		public ShamanSprite() {
+12			super();
+13	
+14			texture(Assets.SHAMAN);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 15);
+17	
+18			idle = new Animation(2, true);
+19			idle.frames(frames, 0, 0, 0, 1, 0, 0, 1, 1);
+20	
+21			run = new Animation(12, true);
+22			run.frames(frames, 4, 5, 6, 7);
+23	
+24			attack = new Animation(12, false);
+25			attack.frames(frames, 2, 3, 0);
+26	
+27			zap = attack.clone();
+28	
+29			die = new Animation(12, false);
+30			die.frames(frames, 8, 9, 10);
+31	
+32			play(idle);
+33		}
+34	
+35		@Override
+36		public void zap(int pos) {
+37	
+38			parent.add(new Lightning(ch.pos, pos, (Shaman) ch));
+39	
+40			turnTo(ch.pos, pos);
+41			play(zap);
+42		}
+43	}
+44	

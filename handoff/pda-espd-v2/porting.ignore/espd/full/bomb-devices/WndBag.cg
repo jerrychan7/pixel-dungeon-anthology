@@ -1,0 +1,331 @@
+2	package com.github.epd.sprout.windows;
+54	public class WndBag extends WndTabbed {
+56		public enum Mode {
+57			ALL, UNIDENTIFED, UPGRADEABLE, QUICKSLOT, FOR_SALE, WEAPON, ARMOR, ENCHANTABLE,
+58			WAND, SEED, FOOD, POTION, SCROLL, EQUIPMENT, ADAMANT, REINFORCED, UPGRADEABLESIMPLE,
+59			NOTREINFORCED, UPGRADEDEW, JOURNALPAGES
+60		}
+62		protected static final int COLS_P = 4;
+63		protected static final int COLS_L = 6;
+65		protected static final int SLOT_SIZE = 26;
+66		protected static final int SLOT_MARGIN = 1;
+68		protected static final int TITLE_HEIGHT = 12;
+70		private Listener listener;
+71		private WndBag.Mode mode;
+72		private String title;
+74		private int nCols;
+75		private int nRows;
+77		protected int count;
+78		protected int col;
+79		protected int row;
+81		private static Mode lastMode;
+82		private static Bag lastBag;
+84		public WndBag(Bag bag, Listener listener, Mode mode, String title) {
+86			super();
+88			this.listener = listener;
+89			this.mode = mode;
+90			this.title = title;
+92			lastMode = mode;
+93			lastBag = bag;
+95			nCols = ShatteredPixelDungeon.landscape() ? COLS_L : COLS_P;
+96			nRows = (Belongings.BACKPACK_SIZE - 6 + 4 + 1) / nCols
+97					+ ((Belongings.BACKPACK_SIZE - 6 + 4 + 1) % nCols > 0 ? 1 : 0);
+99			int slotsWidth = SLOT_SIZE * nCols + SLOT_MARGIN * (nCols - 1);
+100			int slotsHeight = SLOT_SIZE * nRows + SLOT_MARGIN * (nRows - 1);
+102			RenderedText txtTitle = PixelScene.renderText(title != null ? title
+103					: Utils.capitalize(bag.name()), 9);
+104			txtTitle.hardlight(Dungeon.challenges > 0 ? EASY_COLOR : TITLE_COLOR);
+105			txtTitle.x = (int) (slotsWidth - txtTitle.width()) / 2;
+106			txtTitle.y = (int) (TITLE_HEIGHT - txtTitle.height()) / 2;
+107			add(txtTitle);
+109			placeItems(bag);
+111			resize(slotsWidth, slotsHeight + TITLE_HEIGHT);
+113			Belongings stuff = Dungeon.hero.belongings;
+114			Bag[] bags = {stuff.backpack, stuff.getItem(SeedPouch.class),
+115					stuff.getItem(ScrollHolder.class),
+116					stuff.getItem(PotionBandolier.class),
+117					stuff.getItem(WandHolster.class),
+118					stuff.getItem(KeyRing.class),
+119					stuff.getItem(AnkhChain.class)};
+121			for (Bag b : bags) {
+122				if (b != null) {
+123					BagTab tab = new BagTab(b);
+124					add(tab);
+125					tab.select(b == bag);
+126				}
+127			}
+129			layoutTabs();
+130		}
+132		public static WndBag lastBag(Listener listener, Mode mode, String title) {
+134			if (mode == lastMode && lastBag != null
+135					&& Dungeon.hero.belongings.backpack.contains(lastBag)) {
+137				return new WndBag(lastBag, listener, mode, title);
+139			} else {
+141				return new WndBag(Dungeon.hero.belongings.backpack, listener, mode,
+142						title);
+144			}
+145		}
+147		public static WndBag getBag(Class<? extends Bag> bagClass,
+148		                            Listener listener, Mode mode, String title) {
+149			Bag bag = Dungeon.hero.belongings.getItem(bagClass);
+150			return bag != null ? new WndBag(bag, listener, mode, title) : lastBag(
+151					listener, mode, title);
+152		}
+154		protected void placeItems(Bag container) {
+156			// Equipped items
+157			Belongings stuff = Dungeon.hero.belongings;
+158			placeItem(stuff.weapon != null ? stuff.weapon : new Placeholder(
+159					ItemSpriteSheet.WEAPON));
+160			placeItem(stuff.armor != null ? stuff.armor : new Placeholder(
+161					ItemSpriteSheet.ARMOR));
+162			placeItem(stuff.misc1 != null ? stuff.misc1 : new Placeholder(
+163					ItemSpriteSheet.RING));
+164			placeItem(stuff.misc2 != null ? stuff.misc2 : new Placeholder(
+165					ItemSpriteSheet.RING));
+166			placeItem(stuff.misc3 != null ? stuff.misc3 : new Placeholder(
+167					ItemSpriteSheet.RING));
+168			placeItem(stuff.misc4 != null ? stuff.misc4 : new Placeholder(
+169					ItemSpriteSheet.RING));
+171			boolean backpack = (container == Dungeon.hero.belongings.backpack);
+172			if (!backpack) {
+173				count = nCols;
+174				col = 0;
+175				row = 1;
+176			}
+178			// Items in the bag
+179			for (Item item : container.items) {
+180				if (!(item instanceof Bag))
+181					placeItem(item);
+182			}
+184			// Free Space
+185			if (container == Dungeon.hero.belongings.backpack) {
+186				while (count - (backpack ? 4 : nCols) < container.size - 4) {
+187					placeItem(null);
+188				}
+189			} else {
+190				while (count - (backpack ? 4 : nCols) < container.size) {
+191					placeItem(null);
+192				}
+193			}
+195			// Gold
+196			if (container == Dungeon.hero.belongings.backpack) {
+197				row = nRows - 1;
+198				col = nCols - 1;
+199				placeItem(new Gold(Dungeon.gold));
+200			}
+201		}
+203		protected void placeItem(final Item item) {
+205			int x = col * (SLOT_SIZE + SLOT_MARGIN);
+206			int y = TITLE_HEIGHT + row * (SLOT_SIZE + SLOT_MARGIN);
+208			add(new ItemButton(item).setPos(x, y));
+210			if (++col >= nCols) {
+211				col = 0;
+212				row++;
+213			}
+215			count++;
+216		}
+218		@Override
+219		public void onMenuPressed() {
+220			if (listener == null) {
+221				hide();
+222			}
+223		}
+225		@Override
+226		public void onBackPressed() {
+227			if (listener != null) {
+228				listener.onSelect(null);
+229			}
+230			super.onBackPressed();
+231		}
+233		@Override
+234		protected void onClick(Tab tab) {
+235			hide();
+236			GameScene.show(new WndBag(((BagTab) tab).bag, listener, mode, title));
+237		}
+239		@Override
+240		protected int tabHeight() {
+241			return 20;
+242		}
+244		private class BagTab extends Tab {
+246			private Image icon;
+248			private Bag bag;
+250			public BagTab(Bag bag) {
+251				super();
+253				this.bag = bag;
+255				icon = icon();
+256				add(icon);
+257			}
+259			@Override
+260			protected void select(boolean value) {
+261				super.select(value);
+262				icon.am = selected ? 1.0f : 0.6f;
+263			}
+265			@Override
+266			protected void layout() {
+267				super.layout();
+269				icon.copy(icon());
+270				icon.x = x + (width - icon.width) / 2;
+271				icon.y = y + (height - icon.height) / 2 - 2 - (selected ? 0 : 1);
+272				if (!selected && icon.y < y + CUT) {
+273					RectF frame = icon.frame();
+274					frame.top += (y + CUT - icon.y) / icon.texture.height;
+275					icon.frame(frame);
+276					icon.y = y + CUT;
+277				}
+278			}
+280			private Image icon() {
+281				if (bag instanceof SeedPouch) {
+282					return Icons.get(Icons.SEED_POUCH);
+283				} else if (bag instanceof ScrollHolder) {
+284					return Icons.get(Icons.SCROLL_HOLDER);
+285				} else if (bag instanceof WandHolster) {
+286					return Icons.get(Icons.WAND_HOLSTER);
+287				} else if (bag instanceof PotionBandolier) {
+288					return Icons.get(Icons.POTION_BANDOLIER);
+289				} else if (bag instanceof AnkhChain) {
+290					return Icons.get(Icons.ANKH_CHAIN);
+291				} else if (bag instanceof KeyRing) {
+292					return Icons.get(Icons.KEYRING);
+293				} else {
+294					return Icons.get(Icons.BACKPACK);
+295				}
+296			}
+297		}
+299		private static class Placeholder extends Item {
+300			{
+301				name = null;
+302			}
+304			public Placeholder(int image) {
+305				this.image = image;
+306			}
+308			@Override
+309			public boolean isIdentified() {
+310				return true;
+311			}
+313			@Override
+314			public boolean isEquipped(Hero hero) {
+315				return true;
+316			}
+317		}
+319		private class ItemButton extends ItemSlot {
+321			private static final int NORMAL = 0xFF4A4D44;
+322			private static final int EQUIPPED = 0xFF63665B;
+324			private Item item;
+325			private ColorBlock bg;
+327			public ItemButton(Item item) {
+329				super(item);
+331				this.item = item;
+332				if (item instanceof Gold) {
+333					bg.visible = false;
+334				}
+336				width = height = SLOT_SIZE;
+337			}
+339			@Override
+340			protected void createChildren() {
+341				bg = new ColorBlock(SLOT_SIZE, SLOT_SIZE, NORMAL);
+342				add(bg);
+344				super.createChildren();
+345			}
+347			@Override
+348			protected void layout() {
+349				bg.x = x;
+350				bg.y = y;
+352				Integer iconInt;
+353				if (item instanceof Scroll) {
+354					iconInt = ((Scroll) item).initials();
+355				} else if (item instanceof Potion) {
+356					iconInt = ((Potion) item).initials();
+357				} else {
+358					iconInt = null;
+359				}
+360				if (iconInt != null && iconVisible) {
+361					bottomRightIcon = new Image(Assets.CONS_ICONS);
+362					int left = iconInt * 7;
+363					int top = item instanceof Potion ? 0 : 8;
+364					bottomRightIcon.frame(left, top, 7, 8);
+365					add(bottomRightIcon);
+366				}
+368				super.layout();
+369			}
+371			@Override
+372			public void item(Item item) {
+374				super.item(item);
+375				if (item != null) {
+377					bg.texture(TextureCache.createSolid(item
+378							.isEquipped(Dungeon.hero) ? EQUIPPED : NORMAL));
+379					if (item.cursed && item.cursedKnown) {
+380						bg.ra = +0.2f;
+381						bg.ga = -0.1f;
+382					} else if (!item.isIdentified()) {
+383						bg.ra = 0.1f;
+384						bg.ba = 0.1f;
+385					}
+387					if (item.name() == null) {
+388						enable(false);
+389					} else {
+391						int levelLimit = Math.max(5, 5 + Math.round(Statistics.deepestFloor / 3));
+392						if (Dungeon.hero.heroClass == HeroClass.MAGE) {
+393							levelLimit++;
+394						}
+396						enable(mode == Mode.FOR_SALE && (item.price() > 0 && !(item instanceof BookOfTranscendence || item instanceof BookOfLife || item instanceof BookOfDead || item instanceof OtilukesJournal))
+397								&& (!item.isEquipped(Dungeon.hero) || !item.cursed)
+398								|| mode == Mode.UPGRADEABLE && ((item.isUpgradable() && item.level < 15 && !item.isReinforced()) || item.isUpgradable() && item.isReinforced())
+399								|| mode == Mode.UPGRADEDEW && (item.isUpgradable() && item.level < levelLimit && !(item instanceof Artifact))
+400								|| mode == Mode.UPGRADEABLESIMPLE && item.isUpgradable()
+401								|| mode == Mode.ADAMANT && (item instanceof AdamantArmor || item instanceof AdamantRing || item instanceof AdamantWand || item instanceof AdamantWeapon)
+402								|| mode == Mode.REINFORCED && item.isReinforced()
+403								|| mode == Mode.NOTREINFORCED && (!item.isReinforced() && item.isUpgradable())
+404								|| mode == Mode.UNIDENTIFED && !item.isIdentified()
+405								|| mode == Mode.QUICKSLOT && (item.defaultAction != null)
+406								|| mode == Mode.WEAPON && (item instanceof MeleeWeapon || item instanceof Boomerang || item instanceof JupitersWraith)
+407								|| mode == Mode.ARMOR && (item instanceof Armor)
+408								|| mode == Mode.ENCHANTABLE && (item instanceof MeleeWeapon || item instanceof Boomerang || item instanceof Armor)
+409								|| mode == Mode.JOURNALPAGES && (item instanceof JournalPage)
+410								|| mode == Mode.WAND && (item instanceof Wand)
+411								|| mode == Mode.SEED && (item instanceof Seed)
+412								|| mode == Mode.FOOD && (item instanceof Food)
+413								|| mode == Mode.POTION && (item instanceof Potion)
+414								|| mode == Mode.SCROLL && (item instanceof Scroll)
+415								|| mode == Mode.EQUIPMENT && (item instanceof EquipableItem)
+416								|| mode == Mode.ALL);
+417					}
+418				} else {
+419					bg.color(NORMAL);
+420				}
+421			}
+423			@Override
+424			protected void onTouchDown() {
+425				bg.brightness(1.5f);
+426				Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
+427			}
+429			@Override
+430			protected void onTouchUp() {
+431				bg.brightness(1.0f);
+432			}
+434			@Override
+435			protected void onClick() {
+436				if (!lastBag.contains(item) && !item.isEquipped(Dungeon.hero)) {
+438					hide();
+440				} else if (listener != null) {
+442					hide();
+443					listener.onSelect(item);
+445				} else {
+447					WndBag.this.add(new WndItem(WndBag.this, item));
+449				}
+450			}
+452			@Override
+453			protected boolean onLongClick() {
+454				if (listener == null && item.defaultAction != null) {
+455					hide();
+456					Dungeon.quickslot.setSlot(0, item);
+457					QuickSlotButton.refresh();
+458					return true;
+459				} else {
+460					return false;
+461				}
+462			}
+463		}
+465		public interface Listener {
+466			void onSelect(Item item);
+467		}
+468	}

@@ -1,0 +1,7 @@
+
+Callers of "onDeath" (1):
+
+method com.github.epd.sprout.actors.buffs::Hunger::onDeath (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:151
+method      onDeath
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1971
+

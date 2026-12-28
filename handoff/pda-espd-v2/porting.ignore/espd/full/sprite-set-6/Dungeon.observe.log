@@ -1,0 +1,57 @@
+**2 definitions named "Dungeon.observe"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**observe** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:1263
+**Signature:** `void ()`
+
+```java
+1263		public static void observe() {
+1264			observe(hero.viewDistance + 1);
+1265		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1267)
+**Called by ←** trample (app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:78), press (app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:195), execute (app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:91, 127, 136), press (app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:176), teleportHeroLocation (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:101, 123), detach (app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java:46), press (app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:210), explode (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:158), flood (app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:88), doRead (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:48), mobPress (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:409), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:536), +64 more
+
+---
+
+**observe** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:1267
+**Signature:** `void (int dist)`
+
+```java
+1267		public static void observe(int dist) {
+1268	
+1269			if (level == null) {
+1270				return;
+1271			}
+1272	
+1273			level.updateFieldOfView(hero, visible);
+1274	
+1275			int cx = hero.pos % Dungeon.level.getWidth();
+1276			int cy = hero.pos / Dungeon.level.getWidth();
+1277	
+1278			int ax = Math.max(0, cx - dist);
+1279			int bx = Math.min(cx + dist, Dungeon.level.getWidth() - 1);
+1280			int ay = Math.max(0, cy - dist);
+1281			int by = Math.min(cy + dist, Dungeon.level.getHeight() - 1);
+1282	
+1283			int len = bx - ax + 1;
+1284			int pos = ax + ay * Dungeon.level.getWidth();
+1285			for (int y = ay; y <= by; y++, pos += Dungeon.level.getWidth()) {
+1286				BArray.or(level.visited, visible, pos, len, level.visited);
+1287			}
+1288			if (hero.buff(MindVision.class) != null || hero.buff(Awareness.class) != null
+1289					|| (hero.buff(TalismanOfForesight.Foresight.class) != null && hero.buff(TalismanOfForesight.Foresight.class).level() > 35))
+1290				GameScene.updateFog();
+1291			else
+1292				GameScene.updateFog(ax, ay, len, by - ay);
+1293			GameScene.afterObserve();
+1294		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** getWidth (app/src/main/java/com/github/epd/sprout/levels/Level.java:1600), afterObserve (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:692), or (app/src/main/java/com/github/epd/sprout/utils/BArray.java:35), getHeight (app/src/main/java/com/github/epd/sprout/levels/Level.java:1604), buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), updateFog (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:681), updateFog (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:686), updateFieldOfView (app/src/main/java/com/github/epd/sprout/levels/Level.java:1348)
+**Called by ←** observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1264), detach (app/src/main/java/com/github/epd/sprout/actors/buffs/Light.java:31)

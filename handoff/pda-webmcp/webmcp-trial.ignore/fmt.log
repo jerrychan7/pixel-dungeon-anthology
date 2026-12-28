@@ -1,0 +1,2 @@
+$ oxfmt src/ui/trial.ts src/ui/trial.test.ts src/ui/trial.browser.test.tsx src/ui/App.tsx src/ui/app-settings.ts src/ui/main.tsx src/ui/BottomNotices.tsx src/ui/styles.css src/platform/trial-saves.ts src/platform/trial-saves.test.ts
+Finished in 6ms on 10 files using 28 threads.

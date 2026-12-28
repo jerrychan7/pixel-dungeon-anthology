@@ -1,0 +1,29 @@
+
+  131			boolean result = super.act();
+  132	
+  133			if (HP < HT) {
+> 134				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+  135				HP = HP + REGEN;
+  136			}
+  137			return result;
+  138		}
+  139	
+  175	
+  176			nextPedestal = !nextPedestal;
+  177	
+> 178			sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
+  179			Sample.INSTANCE.play(Assets.SND_CHALLENGE);
+  180	
+  181			boolean[] passable = Level.passable.clone();
+  182			for (Char c : Actor.chars()) {
+  183				passable[c.pos] = false;
+  200							GameScene.add(undead);
+  201	
+  202							WandOfBlink.appear(undead, j);
+> 203							new Flare(3, 32).color(0x000000, false).show(
+  204									undead.sprite, 2f);
+  205	
+  206							PathFinder.distance[j] = Integer.MAX_VALUE;
+  207	
+  208							continue undeadLabel;
+

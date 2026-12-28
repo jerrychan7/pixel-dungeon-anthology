@@ -1,0 +1,508 @@
+
+Callers of "findChar" (168):
+
+method com.github.epd.sprout.actors::Actor::findChar (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:285
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:80, 81
+
+method      storeStock
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:109, 114, 122
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:54
+
+method      spawnAroundChance
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:138
+
+method      teleportHeroLocation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:79, 86, 90
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:115
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:52
+
+method      burn
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:78
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:558, 565
+
+method      randomRespawnCellFish
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:826
+
+method      commonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:80
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:255
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:131
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:55
+
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:107
+
+method      flood
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:79
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:145
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:134
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:57
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:273
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:155
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:147
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:65
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:114
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:55
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:139
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:148
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:53
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java:25
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:67
+
+method      throwChar
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:87
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:129
+
+method      spawnAroundChance
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:78
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:97, 112
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:233
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:112
+
+method      getSpawnPos
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:172
+
+method      petCall
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:103, 110
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:94
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:155
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:81
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:176, 196
+
+method      blink
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:94
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java:27
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java:20
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java:27
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:39
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:184
+
+method      spawnAroundChance
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:138
+
+method      spawnAround2x
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:148
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:286
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:509
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:128
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java:30
+
+method      randomRespawnCellSheep
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:806
+
+method      arc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:75, 86, 89
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:68
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:88, 89
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:217
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:32
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:137
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:110, 116
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:158
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:138
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java:29
+
+method      checkpetNear
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:925
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:88
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:107
+
+method      checkpetNear
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:562
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:41
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:314, 370
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:66
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:266
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:182, 183
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:34
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:154
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:40
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java:25
+
+method      boneExplode
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:68
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java:24
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:63
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:87, 88
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:121
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:86
+
+method      checkpetNear
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:68
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:254
+
+method      cast
+  app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java:189
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:51
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:52
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:73, 74
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:76, 77
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:38
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:77
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:129
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:61
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:51
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:47
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:78, 84
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:132
+
+method      wanderLocation
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:250
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java:34
+
+method      splash
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:288
+
+method      uncommonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:172, 189
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:80
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:137
+
+method      heroNear
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:154, 155
+
+method      zapAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:222
+
+method      findStep
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1328
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:114, 120
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:40
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:109
+
+method      getSpawnPos
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:202
+
+method      canTryToSummon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:108
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:47
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:40
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:62, 65, 111
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:131
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:131
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:31
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:375, 376, 378
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:85
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:52
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:137
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:97
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:48
+
+method      affect
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:20
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:69
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java:45
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:53
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:44, 49, 63
+
+method      build
+  app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java:90
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:141
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:114
+
+method      handle
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1450
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:121
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:59
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:81, 87
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:155
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:77, 78
+
+method      cast
+  app/src/main/java/com/github/epd/sprout/items/Item.java:522
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:47
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:144
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:126
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java:54
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:108
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:164
+
+method      getSpawnPos
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:261
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1364, 1392
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:72
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:198, 204
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:128
+
+method      countFleeceTraps
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:814
+
+method      randomRespawnCellMob
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:798
+
+method      spawnAround2x
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:130
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:736
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:42
+
+method      getSpawnPos
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:84
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:79
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:46
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:213
+
+method      heroNear
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:120, 121
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:29
+
+method      spawnAroundChance
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:137
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:166
+
+method      spawnAround
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:80
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:789
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:74
+
+method      hit
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:106
+

@@ -1,0 +1,11 @@
+
+  56		@Override
+  57		public void use(BlobEmitter emitter) {
+  58			super.use(emitter);
+> 59			emitter.start(ShaftParticle.FACTORY, 0.9f, 0);
+  60		}
+  61	
+  62		@Override
+  63		public String tileDesc() {
+  64			return Messages.get(this, "desc");
+

@@ -1,0 +1,28 @@
+Callers of "identify" (26):
+method com.github.epd.sprout.items::Item::identify (java) — items/Item.java:373
+  actors/mobs/Goo.java:47
+  actors/mobs/DM300.java:58
+  actors/mobs/Bandit.java:47
+  items/scrolls/ScrollOfIdentify.java:28
+  actors/hero/HeroClass.java:250
+  levels/SokobanVaultLevel.java:592
+  actors/mobs/BanditKing.java:109
+  items/scrolls/Scroll.java:142
+  actors/hero/HeroClass.java:105, 106, 107, 108, 109, 110, 111, 112
+  actors/mobs/SokobanSentinel.java:44
+  actors/mobs/GoldThief.java:101, 106
+  items/artifacts/Artifact.java:72
+  actors/hero/Belongings.java:146, 149, 152, 155, 158, 161
+  actors/mobs/npcs/Ghost.java:328, 329
+  actors/mobs/Mimic.java:159, 162, 165, 168
+  actors/blobs/WaterOfAwareness.java:65
+  actors/mobs/Sentinel.java:44
+  items/rings/Ring.java:186
+  actors/mobs/MineSentinel.java:62
+  items/wands/Wand.java:165
+  windows/WndOtiluke.java:642, 645, 648, 651
+  actors/mobs/Statue.java:42
+  windows/WndImp.java:64
+  actors/hero/Belongings.java:140
+  actors/mobs/BlueCat.java:88
+  levels/rooms/special/ShopRoom.java:138, 145, 152, 241, 244

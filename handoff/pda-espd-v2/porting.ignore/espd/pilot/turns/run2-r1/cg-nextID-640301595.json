@@ -1,0 +1,43 @@
+{
+  "symbol": "nextID",
+  "targets": [
+    {
+      "name": "nextID",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 69,
+      "id": "field:5969729303f75e7a35fe1ef7a7b8c687",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::nextID",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "nextID",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 69,
+        "id": "field:5969729303f75e7a35fe1ef7a7b8c687",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::nextID",
+        "language": "java"
+      },
+      "roots": [
+        "field:5969729303f75e7a35fe1ef7a7b8c687"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 100000,
+  "truncated": false
+}

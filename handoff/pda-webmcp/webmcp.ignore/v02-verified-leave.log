@@ -1,0 +1,7 @@
+$ node scripts/test-lock.ts -- node scripts/check-page-leave.ts
+没有装 Playwright 的 WebKit，只查 Chrome。装好的那一份可以用 PD_WEBKIT 指给它。
+Chrome 159.0.8154.113
+  后退离开：进地牢时 0 回合，过了 8 回合，再打开游戏时 8 回合
+  通过：后退离开不丢进度
+  回到旧页面：另一个标签页存到 22 回合，之后数据库里是 22 回合；旧页面是从内存里恢复的
+  通过：回到旧页面不盖掉新存档

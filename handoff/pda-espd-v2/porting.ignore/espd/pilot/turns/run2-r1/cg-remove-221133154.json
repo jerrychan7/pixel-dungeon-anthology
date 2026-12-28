@@ -1,0 +1,696 @@
+{
+  "symbol": "remove",
+  "targets": [
+    {
+      "name": "remove",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 272,
+      "id": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::remove",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "remove",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 272,
+        "id": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::remove",
+        "language": "java"
+      },
+      "roots": [
+        "method:b43bea338d2b3e33adcabdd3d2c52aa0"
+      ],
+      "callers": [
+        {
+          "id": "method:11955c4f7de9cd77811068235a367e14",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+          "startLine": 220,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            226,
+            245,
+            251
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1d839002ad3579e0352aff25233f8105",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+          "startLine": 332,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            338,
+            350,
+            356
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2804500a7ab2517bd8d9ff263be550b4",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+          "startLine": 218,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            224,
+            234,
+            239
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:281c5495871e7310073d6d716f398d59",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+          "startLine": 200,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            206,
+            217,
+            222
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4a6a67fee38dc2eeb7739476a052c072",
+          "name": "destroy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 302,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            304
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:82bbae49d48d82e7c3b929e0b69518e9",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+          "startLine": 213,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            219,
+            229,
+            234
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9c3cdcf6b62da590a9e4da329261651d",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ab5fb2dc7abf38a2243391cbb02be351",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+          "startLine": 223,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            229,
+            240,
+            245
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cc5d01fee93cc5a61c5677345433eec4",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cf12984b1818cff437ab02c524f7bee6",
+          "name": "remove",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 445,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            448
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d9534cc4ea1f17ee280aed2cc2a1ba2d",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+          "startLine": 214,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            220,
+            231,
+            237
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:11955c4f7de9cd77811068235a367e14",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 226,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:11955c4f7de9cd77811068235a367e14",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 245,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:11955c4f7de9cd77811068235a367e14",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 251,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1d839002ad3579e0352aff25233f8105",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 338,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:1d839002ad3579e0352aff25233f8105",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 350,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:1d839002ad3579e0352aff25233f8105",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 356,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:2804500a7ab2517bd8d9ff263be550b4",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 224,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:2804500a7ab2517bd8d9ff263be550b4",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 234,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:2804500a7ab2517bd8d9ff263be550b4",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 239,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:281c5495871e7310073d6d716f398d59",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 206,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:281c5495871e7310073d6d716f398d59",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 217,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:281c5495871e7310073d6d716f398d59",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 222,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:4a6a67fee38dc2eeb7739476a052c072",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.85,
+            "resolvedBy": "qualified-name",
+            "refName": "Actor.remove"
+          },
+          "line": 304,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:82bbae49d48d82e7c3b929e0b69518e9",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 219,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:82bbae49d48d82e7c3b929e0b69518e9",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 229,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:82bbae49d48d82e7c3b929e0b69518e9",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 234,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:9c3cdcf6b62da590a9e4da329261651d",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 84,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:ab5fb2dc7abf38a2243391cbb02be351",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 229,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:ab5fb2dc7abf38a2243391cbb02be351",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 240,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:ab5fb2dc7abf38a2243391cbb02be351",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 245,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:cc5d01fee93cc5a61c5677345433eec4",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 37,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:cf12984b1818cff437ab02c524f7bee6",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.85,
+            "resolvedBy": "qualified-name",
+            "refName": "Actor.remove"
+          },
+          "line": 448,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d9534cc4ea1f17ee280aed2cc2a1ba2d",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 220,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:d9534cc4ea1f17ee280aed2cc2a1ba2d",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 231,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:d9534cc4ea1f17ee280aed2cc2a1ba2d",
+          "target": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.remove"
+          },
+          "line": 237,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 11,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+      "startLine": 220,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        226,
+        245,
+        251
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+      "startLine": 332,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        338,
+        350,
+        356
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+      "startLine": 218,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        224,
+        234,
+        239
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+      "startLine": 200,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        206,
+        217,
+        222
+      ],
+      "recursive": false
+    },
+    {
+      "name": "destroy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 302,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        304
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+      "startLine": 213,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        219,
+        229,
+        234
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+      "startLine": 223,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        229,
+        240,
+        245
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Pushing.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "remove",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 445,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        448
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+      "startLine": 214,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        220,
+        231,
+        237
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 11,
+  "limit": 100000,
+  "truncated": false
+}

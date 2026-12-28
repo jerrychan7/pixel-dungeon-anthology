@@ -1,0 +1,211 @@
+Blob.java:213				ShatteredPixelDungeon.reportException(e);
+HeroClass.java:223			if (ShatteredPixelDungeon.quickSlots() > 1)
+GoldThief.java:123			if (ShatteredPixelDungeon.autocollect()) {
+Mob.java:666			if (ShatteredPixelDungeon.autocollect() && item != null) {
+Mob.java:706				if (ShatteredPixelDungeon.autocollect()) {
+Mob.java:735						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+Mob.java:746						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+Mob.java:771						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+Mob.java:782						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+DewVial.java:299				if (ShatteredPixelDungeon.dewmode() == 0) {
+DewVial.java:301				} else if (ShatteredPixelDungeon.dewmode() == 1) {
+DewVial.java:303				} else if (ShatteredPixelDungeon.dewmode() == 2) {
+DewVial.java:313				} else if (ShatteredPixelDungeon.dewmode() == 3) {
+DewVial.java:317				} else if (ShatteredPixelDungeon.dewmode() == 4) {
+Item.java:96				if (!ShatteredPixelDungeon.autocollect()) {
+Item.java:195			if (ShatteredPixelDungeon.autocollect()) {
+HighGrass.java:161			if (ShatteredPixelDungeon.autocollect() && item.doPickUp(Dungeon.hero)) {
+HighGrass.java:170			if (vial != null && ShatteredPixelDungeon.autocollect()) {
+ConnectionRoom.java:78				ShatteredPixelDungeon.reportException(e);
+MagicWellRoom.java:44					ShatteredPixelDungeon.reportException(e);
+SpecialRoom.java:131				ShatteredPixelDungeon.reportException(new Exception("specials array didn't exist!"));
+Messages.java:53			setup(ShatteredPixelDungeon.language());
+Dewcatcher.java:74						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+Dewcatcher.java:85						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+Dewcatcher.java:96						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+AboutScene.java:49			if (ShatteredPixelDungeon.language() != Languages.CHINESE) {
+AboutScene.java:53				final float colWidth = Camera.main.width / (ShatteredPixelDungeon.landscape() ? 2 : 1);
+AboutScene.java:54				final float colTop = (Camera.main.height / 2) - (ShatteredPixelDungeon.landscape() ? 30 : 90);
+AboutScene.java:55				final float wataOffset = ShatteredPixelDungeon.landscape() ? colWidth : 0;
+AboutScene.java:99				wata.y = ShatteredPixelDungeon.landscape() ?
+AboutScene.java:157				final float colWidth = Camera.main.width / (ShatteredPixelDungeon.landscape() ? 2 : 1);
+AboutScene.java:158				final float colTop = (Camera.main.height / 2) - (ShatteredPixelDungeon.landscape() ? 30 : 90);
+AboutScene.java:242			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+BadgesScene.java:31			final float colWidth = Camera.main.width / (ShatteredPixelDungeon.landscape() ? 2 : 1);
+BadgesScene.java:32			final float colTop = (Camera.main.height / 2) - (ShatteredPixelDungeon.landscape() ? 30 : 90);
+BadgesScene.java:52					BadgesScene.this.add(new WndChallenges(ShatteredPixelDungeon
+BadgesScene.java:129			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+CellSelector.java:88				ShatteredPixelDungeon.zoom(zoom - PixelScene.defaultZoom);
+CellSelector.java:148				ShatteredPixelDungeon.zoom(zoom - PixelScene.defaultZoom);
+ChangesScene.java:80			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+GameScene.java:**app/src/main/java/com/github/epd/sprout/scenes/GameScene.java** — 805 lines, 95 symbols · used by 225 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, +217 more
+GameScene.java:127			ShatteredPixelDungeon.lastClass(Dungeon.hero.heroClass.ordinal());
+GameScene.java:130			Camera.main.zoom(GameMath.gate(minZoom, defaultZoom + ShatteredPixelDungeon.zoom(), maxZoom));
+GameScene.java:381						ShatteredPixelDungeon.reportException(e);
+GameScene.java:478			float tagLeft = ShatteredPixelDungeon.flipTags() ? 0 : uiCamera.width - scene.attack.width();
+GameScene.java:480			if (ShatteredPixelDungeon.flipTags()) {
+PixelScene.java:58			if (ShatteredPixelDungeon.landscape()) {
+PixelScene.java:70			defaultZoom = ShatteredPixelDungeon.scale();
+RankingsScene.java:131			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+StartScene.java:67			if (ShatteredPixelDungeon.landscape()) {
+StartScene.java:132			if (ShatteredPixelDungeon.landscape()) {
+StartScene.java:162			updateClass(HeroClass.values()[ShatteredPixelDungeon.lastClass()]);
+StartScene.java:170						ShatteredPixelDungeon.switchNoFade(StartScene.class);
+StartScene.java:230			if (ShatteredPixelDungeon.intro()) {
+StartScene.java:231				ShatteredPixelDungeon.intro(false);
+StartScene.java:240			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+TitleScene.java:**app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java** — 263 lines, 30 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/ui/ExitButton.java, app/src/main/java/com/github/epd/sprout/windows/WndGame.java, app/src/main/java/com/github/epd/sprout/windows/WndLangs.java, app/src/main/java/com/github/epd/sprout/windows/WndSettings.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/watabou/noosa/Image.java, app/src/main/java/com/watabou/noosa/TouchArea.java, +1 more
+TitleScene.java:57			if (ShatteredPixelDungeon.landscape())
+TitleScene.java:109					ShatteredPixelDungeon.switchNoFade(AboutScene.class);
+TitleScene.java:117					ShatteredPixelDungeon.switchNoFade(StartScene.class);
+TitleScene.java:126					ShatteredPixelDungeon.switchNoFade(RankingsScene.class);
+TitleScene.java:131			if (ShatteredPixelDungeon.landscape()) {
+TitleScene.java:153					ShatteredPixelDungeon.switchNoFade(ChangesScene.class);
+TitleScene.java:168					ShatteredPixelDungeon.switchNoFade(ChangesScene.class);
+BlueDragonSprite.java:74				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+BunnySprite.java:57				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+FairySprite.java:57				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+GreenDragonSprite.java:66				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+RedDragonSprite.java:74				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+ScorpionSprite.java:52				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+ShadowDragonSprite.java:76				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+SpiderSprite.java:52				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+SteelBeeSprite.java:53				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+SugarplumFairySprite.java:57				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+VelociroosterSprite.java:52				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+VioletDragonSprite.java:74				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+ExitButton.java:55				ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+Toolbar.java:145			int slots = ShatteredPixelDungeon.quickSlots();
+Toolbar.java:155						if ((ShatteredPixelDungeon.flipToolbar() && i == 3) ||
+Toolbar.java:156								(!ShatteredPixelDungeon.flipToolbar() && i == 0)) {
+Toolbar.java:164						if (i == 0 && !ShatteredPixelDungeon.flipToolbar() ||
+Toolbar.java:165								i == 3 && ShatteredPixelDungeon.flipToolbar()) {
+Toolbar.java:168						} else if (i == 0 && ShatteredPixelDungeon.flipToolbar() ||
+Toolbar.java:169								i == 3 && !ShatteredPixelDungeon.flipToolbar()) {
+Toolbar.java:185			switch (Mode.valueOf(ShatteredPixelDungeon.toolbarMode())) {
+Toolbar.java:216			if (ShatteredPixelDungeon.flipToolbar()) {
+Utils.java:22			if (!(ShatteredPixelDungeon.language() == Languages.CHINESE)) {
+WndBag.java:95			nCols = ShatteredPixelDungeon.landscape() ? COLS_L : COLS_P;
+WndCatalogus.java:47			if (ShatteredPixelDungeon.landscape()) {
+WndChallenges.java:69				ShatteredPixelDungeon.challenges(value);
+WndDewVial.java:65					ShatteredPixelDungeon.dewmode(0);
+WndDewVial.java:76					ShatteredPixelDungeon.dewmode(1);
+WndDewVial.java:87					ShatteredPixelDungeon.dewmode(2);
+WndDewVial.java:98					ShatteredPixelDungeon.dewmode(3);
+WndDewVial.java:109					ShatteredPixelDungeon.dewmode(4);
+WndEasySettings.java:68			if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:88						ShatteredPixelDungeon.moreHeroHP(checked());
+WndEasySettings.java:91				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:96				moreherohp.checked(ShatteredPixelDungeon.moreHeroHP());
+WndEasySettings.java:103						ShatteredPixelDungeon.moreHeroAtk(checked());
+WndEasySettings.java:106				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:111				moreheroatk.checked(ShatteredPixelDungeon.moreHeroAtk());
+WndEasySettings.java:118						ShatteredPixelDungeon.moreHeroDef(checked());
+WndEasySettings.java:121				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:126				moreherodef.checked(ShatteredPixelDungeon.moreHeroDef());
+WndEasySettings.java:133						ShatteredPixelDungeon.moreHeroStr(checked());
+WndEasySettings.java:136				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:141				moreherostr.checked(ShatteredPixelDungeon.moreHeroStr());
+WndEasySettings.java:156						ShatteredPixelDungeon.moreShops(checked());
+WndEasySettings.java:159				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:164				moreshops.checked(ShatteredPixelDungeon.moreShops());
+WndEasySettings.java:171						ShatteredPixelDungeon.ShopCheaper(checked());
+WndEasySettings.java:174				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:179				shopcheaper.checked(ShatteredPixelDungeon.ShopCheaper());
+WndEasySettings.java:186						ShatteredPixelDungeon.VialUnLimit(checked());
+WndEasySettings.java:189				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:194				vialunlimit.checked(ShatteredPixelDungeon.VialUnLimit());
+WndEasySettings.java:201						ShatteredPixelDungeon.SuperDew(checked());
+WndEasySettings.java:204				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:209				superdew.checked(ShatteredPixelDungeon.SuperDew());
+WndEasySettings.java:216						ShatteredPixelDungeon.UpgradeTweaks(checked());
+WndEasySettings.java:219				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:224				upgradetweaks.checked(ShatteredPixelDungeon.UpgradeTweaks());
+WndEasySettings.java:237						ShatteredPixelDungeon.MoreLoots(checked());
+WndEasySettings.java:240				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:245				moreloots.checked(ShatteredPixelDungeon.MoreLoots());
+WndEasySettings.java:252						ShatteredPixelDungeon.QuestTweaks(checked());
+WndEasySettings.java:255				if (!ShatteredPixelDungeon.landscape()) {
+WndEasySettings.java:260				questtweaks.checked(ShatteredPixelDungeon.QuestTweaks());
+WndEasySettings.java:268						//ShatteredPixelDungeon.quickSlots(getSelectedValue());
+WndEasySettings.java:271				slots.setSelectedValue(ShatteredPixelDungeon.quickSlots());
+WndEasySettings.java:272				if (!ShatteredPixelDungeon.landscape()) {
+WndGame.java:56						ShatteredPixelDungeon.challenges(Dungeon.challenges);
+WndJournal.java:35			resize(WIDTH, ShatteredPixelDungeon.landscape() ? HEIGHT_L : HEIGHT_P);
+WndLangs.java:50						ShatteredPixelDungeon.language(langs.get(langIndex));
+WndLangs.java:52						ShatteredPixelDungeon.switchScene(TitleScene.class);
+WndLangs.java:68				if (ShatteredPixelDungeon.landscape() && i % 2 == 1) {
+WndLangs.java:78			resize(ShatteredPixelDungeon.landscape() ? WIDTH_L : WIDTH_P, y);
+WndLangs.java:138								if (ShatteredPixelDungeon.language() != Languages.CHINESE) {
+WndMessage.java:20			info.maxWidth((ShatteredPixelDungeon.landscape() ? WIDTH_L : WIDTH_P) - MARGIN * 2);
+WndOptions.java:21			int width = ShatteredPixelDungeon.landscape() ? WIDTH_L : WIDTH_P;
+WndOtiluke.java:90			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:114			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:138			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:162			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:186			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:206			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:226			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:246			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:266			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:286			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:306			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:326			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:346			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:366			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:386			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:406			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:426			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:446			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:466			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:486			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:506			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:527			if (!ShatteredPixelDungeon.landscape()) {
+WndOtiluke.java:536			if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:74			if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:97						if (getSelectedValue() != ShatteredPixelDungeon.scale()) {
+WndSettings.java:98							ShatteredPixelDungeon.scale(getSelectedValue());
+WndSettings.java:121						ShatteredPixelDungeon.music(!checked());
+WndSettings.java:124				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:129				musicMute.checked(!ShatteredPixelDungeon.music());
+WndSettings.java:136						ShatteredPixelDungeon.soundFx(!checked());
+WndSettings.java:140				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:145				btnSound.checked(!ShatteredPixelDungeon.soundFx());
+WndSettings.java:152						ShatteredPixelDungeon.classicFont(!checked());
+WndSettings.java:156				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:161				chkFont.checked(!ShatteredPixelDungeon.classicFont());
+WndSettings.java:168						ShatteredPixelDungeon.immerse(checked());
+WndSettings.java:171				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:176				btnImmersive.checked(ShatteredPixelDungeon.immersed());
+WndSettings.java:183						ShatteredPixelDungeon.landscape(!ShatteredPixelDungeon.landscape());
+WndSettings.java:186				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:196						ShatteredPixelDungeon.brightness(getSelectedValue());
+WndSettings.java:199				brightness.setSelectedValue(ShatteredPixelDungeon.brightness());
+WndSettings.java:200				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:217						ShatteredPixelDungeon.quickSlots(getSelectedValue());
+WndSettings.java:221				slots.setSelectedValue(ShatteredPixelDungeon.quickSlots());
+WndSettings.java:222				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:233						ShatteredPixelDungeon.autocollect(checked());
+WndSettings.java:236				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:241				btnAuto.checked(ShatteredPixelDungeon.autocollect());
+WndSettings.java:245				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:256						ShatteredPixelDungeon.toolbarMode(Toolbar.Mode.SPLIT.name());
+WndSettings.java:260				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:270						ShatteredPixelDungeon.toolbarMode(Toolbar.Mode.GROUP.name());
+WndSettings.java:274				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:284						ShatteredPixelDungeon.toolbarMode(Toolbar.Mode.CENTER.name());
+WndSettings.java:288				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:299						ShatteredPixelDungeon.flipToolbar(checked());
+WndSettings.java:303				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:308				chkFlipToolbar.checked(ShatteredPixelDungeon.flipToolbar());
+WndSettings.java:315						ShatteredPixelDungeon.flipTags(checked());
+WndSettings.java:319				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:324				chkFlipTags.checked(ShatteredPixelDungeon.flipTags());
+WndSettings.java:331						ShatteredPixelDungeon.mapSize(getSelectedValue());
+WndSettings.java:334				mapsize.setSelectedValue(ShatteredPixelDungeon.mapSize());
+WndSettings.java:335				if (!ShatteredPixelDungeon.landscape()) {
+WndSettings.java:345			return ShatteredPixelDungeon.landscape() ? TXT_SWITCH_PORT
+WndSettings.java:353				ShatteredPixelDungeon.scale(setScale);
+WndSettings.java:354				ShatteredPixelDungeon.switchScene(TitleScene.class);
+WndStory.java:92			tf.maxWidth(ShatteredPixelDungeon.landscape() ?
+WndTitledMessage.java:27			int width = ShatteredPixelDungeon.landscape() ? WIDTH_L : WIDTH_P;

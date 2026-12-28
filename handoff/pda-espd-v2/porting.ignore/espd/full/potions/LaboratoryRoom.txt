@@ -1,0 +1,72 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java** — 70 lines, 4 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.blobs.Alchemy;
+6	import com.github.epd.sprout.items.Generator;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.keys.IronKey;
+9	import com.github.epd.sprout.items.potions.Potion;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.watabou.utils.Point;
+14	import com.watabou.utils.Random;
+15	
+16	public class LaboratoryRoom extends SpecialRoom {
+17	
+18		public void paint(Level level) {
+19	
+20			Painter.fill(level, this, Terrain.WALL);
+21			Painter.fill(level, this, 1, Terrain.EMPTY_SP);
+22	
+23			Door entrance = entrance();
+24	
+25			Point pot = null;
+26			if (entrance.x == left) {
+27				pot = new Point(right - 1, Random.Int(2) == 0 ? top + 1
+28						: bottom - 1);
+29			} else if (entrance.x == right) {
+30				pot = new Point(left + 1, Random.Int(2) == 0 ? top + 1
+31						: bottom - 1);
+32			} else if (entrance.y == top) {
+33				pot = new Point(
+34						Random.Int(2) == 0 ? left + 1 : right - 1,
+35						bottom - 1);
+36			} else if (entrance.y == bottom) {
+37				pot = new Point(
+38						Random.Int(2) == 0 ? left + 1 : right - 1,
+39						top + 1);
+40			}
+41			Painter.set(level, pot, Terrain.ALCHEMY);
+42	
+43			Alchemy alchemy = new Alchemy();
+44			alchemy.seed(level, pot.x + level.getWidth() * pot.y, 1);
+45			level.blobs.put(Alchemy.class, alchemy);
+46	
+47			int n = Random.IntRange(3, 5);
+48			for (int i = 0; i < n; i++) {
+49				int pos;
+50				do {
+51					pos = level.pointToCell(random());
+52				} while (level.map[pos] != Terrain.EMPTY_SP
+53						|| level.heaps.get(pos) != null);
+54				level.drop(prize(level), pos);
+55			}
+56	
+57			entrance.set(Door.Type.LOCKED);
+58			level.addItemToSpawn(new IronKey(Dungeon.depth));
+59		}
+60	
+61		private static Item prize(Level level) {
+62	
+63			Item prize = level.findPrizeItem(Potion.class);
+64			if (prize == null)
+65				prize = Generator.random(Generator.Category.POTION);
+66	
+67			return prize;
+68		}
+69	}
+70	

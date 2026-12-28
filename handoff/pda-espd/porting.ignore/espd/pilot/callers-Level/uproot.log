@@ -1,0 +1,7 @@
+
+Callers of "uproot" (1):
+
+method com.github.epd.sprout.levels::Level::uproot (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1051
+method      wither
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:64
+

@@ -1,0 +1,55 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java** — 106 lines, 10 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+44		@Override
+45		public void die(Object cause) {
+46	
+47			super.die(cause);
+48	
+49			boolean heroKilled = false;
+50			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+51				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+52				if (ch != null && ch.isAlive()) {
+53					int damage = Math.max(0,
+54							Random.NormalIntRange(3, 8) - Random.IntRange(0, ch.dr() / 2));
+55					ch.damage(damage, this);
+56					if (ch == Dungeon.hero && !ch.isAlive()) {
+57						heroKilled = true;
+58					}
+59				}
+60			}
+61	
+62			if (Dungeon.visible[pos]) {
+63				Sample.INSTANCE.play(Assets.SND_BONES);
+64			}
+65	
+66			if (heroKilled) {
+67				Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+68						Utils.indefinite(name)));
+69				GLog.n(TXT_HERO_KILLED);
+70			}
+71		}
+72	
+73		@Override
+74		protected Item createLoot() {
+75			Item loot = Generator.random(Generator.Category.WEAPON);
+76			for (int i = 0; i < 2; i++) {
+77				Item l = Generator.random(Generator.Category.WEAPON);
+78				if (l.level < loot.level) {
+79					loot = l;
+80				}
+81			}
+82			Item.autocollect(loot, pos);
+83			return loot;
+84		}
+85	
+86		@Override
+87		public int attackSkill(Char target) {
+88			return 12 + adj(0);
+89		}
+90	
+91		@Override
+92		public int dr() {
+93			return 5 + adj(0);
+94		}
+
+(lines 44–94 of 106 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

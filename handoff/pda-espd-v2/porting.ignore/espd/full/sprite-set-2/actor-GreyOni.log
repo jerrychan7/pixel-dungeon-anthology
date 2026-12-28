@@ -1,0 +1,83 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/GreyOni.java** — 81 lines, 12 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Amok;
+6	import com.github.epd.sprout.actors.buffs.Terror;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.sprites.GreyOniSprite;
+9	import com.watabou.utils.Random;
+10	
+11	import java.util.HashSet;
+12	
+13	public class GreyOni extends Mob {
+14	
+15		{
+16			name = Messages.get(this, "name");
+17			spriteClass = GreyOniSprite.class;
+18			state = SLEEPING;
+19	
+20			HP = HT = 500;
+21			defenseSkill = 35;
+22	
+23			EXP = 22;
+24	
+25			properties.add(Property.UNDEAD);
+26			properties.add(Property.EVIL);
+27		}
+28	
+29		@Override
+30		public int damageRoll() {
+31			return Random.NormalIntRange(55, 115);
+32		}
+33	
+34		@Override
+35		public int attackSkill(Char target) {
+36			return 55;
+37		}
+38	
+39		@Override
+40		protected float attackDelay() {
+41			return 1.5f;
+42		}
+43	
+44		@Override
+45		public int dr() {
+46			return 32;
+47		}
+48	
+49		@Override
+50		public String defenseVerb() {
+51			return Messages.get(this, "def");
+52		}
+53	
+54		@Override
+55		public String description() {
+56			return Messages.get(this, "desc");
+57		}
+58	
+59		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+60	
+61		static {
+62		}
+63	
+64		@Override
+65		public HashSet<Class<?>> resistances() {
+66			return RESISTANCES;
+67		}
+68	
+69		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+70	
+71		static {
+72			IMMUNITIES.add(Amok.class);
+73			IMMUNITIES.add(Terror.class);
+74		}
+75	
+76		@Override
+77		public HashSet<Class<?>> immunities() {
+78			return IMMUNITIES;
+79		}
+80	}
+81	

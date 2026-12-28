@@ -1,0 +1,191 @@
+$ node scripts/test-lock.ts -- vitest run --project node src/render/scenes/visible-cells.test.ts
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ❯ |node| src/render/scenes/visible-cells.test.ts (25 tests | 4 failed) 257ms
+   ✓ 不改开局地形、视野或回合，开始可操作后能读到英雄和邻格 41ms
+   ❯ 固定视野和地形作对照 (24)
+     ✓ 等实际绘制和淡入；设置关闭、暂停、更新、未绘制或画面失效时不带出旧格子 15ms
+     ✓ 英雄和三圈按距离、同圈按行列返回；矩形中心经实际点选换算仍是这一格 11ms
+     ✓ 暗门与墙、八种暗陷阱与地面逐一同结果；地图先改不重绘，仍按贴图说 16ms
+     ✓ 明陷阱、水、楼梯、草、雕像等只按图案分类，不返回能否走通 8ms
+     ✓ 隐藏堆等于没有；普通箱、箱怪堆与箱形角色同结果；未鉴定药水不分真名 11ms
+     ✓ 离开视野即便已走过、有地图、画过精灵也排除；视野外有无堆、怪、气体同结果 8ms
+     ✓ 相邻都是地面，更远却有术士；只说角色，不说身份、血量或威胁程度 8ms
+     ✓ 雕像图案与雕像角色同词，不用逻辑身份区分 8ms
+     ✓ 透明帧即使在两格之间、旋转或放大也不遮挡地面 8ms
+     ✓ 大精灵只压住英雄边缘，仍能从各自格内看到英雄和角色 7ms
+     × 大精灵只有越界部分有像素时，主格仍是地面，不从移动状态猜落点 11ms
+     × 镜头外大精灵只有透明边伸进邻格，结果和没有精灵一样 13ms
+     × 移动精灵先碰到格边，盖住格内第一个画布像素中心才算遮挡 10ms
+     ✓ 火把光晕不挡住英雄和邻格，淡出中也是如此 8ms
+     ✓ 黑雾后的光芒转过 45 度，不影响距离为 1 的最后一列可见格 6ms
+     ✓ 黑雾后的光芒转过 45 度，不影响距离为 3 的最后一列可见格 5ms
+     ✓ 两束光芒实际照到的格子要排除，三角形之间仍能看到英雄 5ms
+     × 只擦过视野边缘的加法光芒没有改变八位底色，不删除相邻地面 14ms
+     ✓ 上层精灵遮住下层。透明帧、隐藏的父层和没有画出的角色不泄露；不猜移动落点 9ms
+     ✓ 特效按实际覆盖区域排除；旋转后跨格，透明后放行 8ms
+     ✓ 画布资源失效、地砖或雾未画时不读上一帧；绘制中途抛错也不提供半帧 6ms
+     ✓ 绘制地砖时静默丢失画布，已进入这一帧也不提供结果 4ms
+     ✓ 镜头和画布各自裁去一个像素也不报；缩放、滚动与镜头不一致或英雄移出画布则等重绘 8ms
+     ✓ 地图边上不给绕行跨列的邻格，反复读不查逻辑说明，不改随机数、回合、存档或绘制 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 大精灵只有越界部分有像素时，主格仍是地面，不从移动状态猜落点
+AssertionError: expected undefined to be 'floor' // Object.is equality
+
+- Expected:
+"floor"
+
++ Received:
+undefined
+
+ ❯ src/render/scenes/visible-cells.test.ts:447:28
+    445|     draw();
+    446|     expect(shown(center)).toBe('hero');
+    447|     expect(shown(mob.pos)).toBe('floor');
+       |                            ^
+    448|     // 一个角落有像素。水平朝向决定是压住左上格还是右上格，另一侧仍是地面。
+    449|     const outside = [shown(mob.pos - WIDTH - 1), shown(mob.pos - WIDTH…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 镜头外大精灵只有透明边伸进邻格，结果和没有精灵一样
+AssertionError: expected [ { cell: 528, dx: +0, …(6) }, …(32) ] to deeply equal [ { cell: 528, dx: +0, …(6) }, …(34) ]
+
+- Expected
++ Received
+
+@@ -28,37 +28,17 @@
+      "width": 32,
+      "x": 304,
+      "y": 191,
+    },
+    {
+-     "cell": 497,
+-     "dx": 1,
+-     "dy": -1,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 191,
+-   },
+-   {
+      "cell": 527,
+      "dx": -1,
+      "dy": 0,
+      "height": 32,
+      "shown": "floor",
+      "width": 32,
+      "x": 272,
+-     "y": 223,
+-   },
+-   {
+-     "cell": 529,
+-     "dx": 1,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+      "y": 223,
+    },
+    {
+      "cell": 559,
+      "dx": -1,
+
+ ❯ src/render/scenes/visible-cells.test.ts:480:20
+    478|     const image = new Bitmap({ width: 256, height: 256, data });
+    479|     bitmap = (name) => (name === Assets.DM300 ? image : opaque);
+    480|     expect(draw()).toEqual(before);
+       |                    ^
+    481|   });
+    482|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 移动精灵先碰到格边，盖住格内第一个画布像素中心才算遮挡
+AssertionError: expected [ { cell: 528, dx: +0, …(6) }, …(33) ] to deeply equal [ { cell: 528, dx: +0, …(6) }, …(34) ]
+
+- Expected
++ Received
+
+@@ -48,20 +48,10 @@
+      "width": 32,
+      "x": 272,
+      "y": 223,
+    },
+    {
+-     "cell": 529,
+-     "dx": 1,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 223,
+-   },
+-   {
+      "cell": 559,
+      "dx": -1,
+      "dy": 1,
+      "height": 32,
+      "shown": "floor",
+
+ ❯ src/render/scenes/visible-cells.test.ts:499:20
+    497|     expect(camera.zoom).toBe(2);
+    498|     sprite.x = 287.92;
+    499|     expect(draw()).toEqual(before);
+       |                    ^
+    500|     sprite.x = 287.7;
+    501|     draw();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| src/render/scenes/visible-cells.test.ts > 固定视野和地形作对照 > 只擦过视野边缘的加法光芒没有改变八位底色，不删除相邻地面
+AssertionError: expected [ { cell: 528, dx: +0, …(6) }, …(33) ] to deeply equal [ { cell: 528, dx: +0, …(6) }, …(34) ]
+
+- Expected
++ Received
+
+@@ -48,20 +48,10 @@
+      "width": 32,
+      "x": 272,
+      "y": 223,
+    },
+    {
+-     "cell": 529,
+-     "dx": 1,
+-     "dy": 0,
+-     "height": 32,
+-     "shown": "floor",
+-     "width": 32,
+-     "x": 336,
+-     "y": 223,
+-   },
+-   {
+      "cell": 559,
+      "dx": -1,
+      "dy": 1,
+      "height": 32,
+      "shown": "floor",
+
+ ❯ src/render/scenes/visible-cells.test.ts:592:19
+    590|       for (let y = 0; y < 32; y++) max = Math.max(max, ...painter.pixe…
+    591|     expect(max).toBe(0);
+    592|     expect(after).toEqual(before);
+       |                   ^
+    593|   });
+    594|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 21 passed (25)
+   Start at  06:38:07
+   Duration  1.69s (transform 59%, import 24%, tests 17%)
+
+[ELIFECYCLE] Command failed with exit code 1.

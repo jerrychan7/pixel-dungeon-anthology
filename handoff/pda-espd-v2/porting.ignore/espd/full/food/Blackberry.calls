@@ -1,0 +1,39 @@
+
+Callers of "Blackberry" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::Blackberry (java) — app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java:15 (10):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:16
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:6
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:18
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:8
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:23
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:30
+
+class       DwarfLich [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:37
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:91
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:179
+
+
+method com.github.epd.sprout.items.food::Blackberry::Blackberry (java) — app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java:72 (0):
+
+  (no callers)

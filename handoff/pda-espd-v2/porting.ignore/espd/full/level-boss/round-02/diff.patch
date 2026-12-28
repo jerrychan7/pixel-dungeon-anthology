@@ -1,0 +1,98 @@
+diff --git a/porting.ignore/espd/full/level-boss/round-01/level-boss.md b/porting.ignore/espd/full/level-boss/round-02/level-boss.md
+index e630cbc6..212d9ea0 100644
+--- a/porting.ignore/espd/full/level-boss/round-01/level-boss.md
++++ b/porting.ignore/espd/full/level-boss/round-02/level-boss.md
+@@ -4,10 +4,11 @@
+ 
+ ## 换层时先做什么
+ 
+-- 普通下楼先决定新建还是读取，再从入口切入。新建清掉当前层和行动者、递增深度，5、10、15、20、25、26 依次选下水道、监狱、洞穴、城市、大厅、末层；26 还置 `dewWater`，但不属于 `bossLevel`。传送分支 9 则直接重建深度 25；不要按旧深度加一。[InterlevelScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#L342-L360,L452-L505) [Dungeon.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#newLevel,bossLevel:714-716,newHallsBossLevel)
++- 主线普通下楼时，旧深度不小于 `deepestFloor` 才新建，否则先加一再读层，两者都从入口切入。新建清掉当前层和行动者、递增深度，5、10、15、20、25、26 依次选下水道、监狱、洞穴、城市、大厅、末层；26 还置 `dewWater`，但不属于 `bossLevel`。传送分支 9 则直接重建深度 25；不要按旧深度加一。[InterlevelScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#L342-L360,L452-L505) [Dungeon.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#newLevel,bossLevel:714-716,newHallsBossLevel)
+ - 前五层跳过普通物资和楼层气氛的抽取；26 仍可消耗随机数、改变限量物品计数和玫瑰花瓣数，哪怕随后只摆布丁杯。每次尝试先重置怪物、堆、气体和植物容器，`build()` 返回假才重来；尺寸设置分配地形、访问记录、视野和标志数组并重设寻路。成功后父类再建标志、清理墙面、调用 `createMobs()`、`createItems()`，没有统一再调用 `decorate()`。[Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#create,setSize,buildFlagMaps) [LastLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/LastLevel.java#build,createItems)
+ - 切入时先设寻路尺寸和当前层，初始化行动者，重置可见数组；普通刷新器先取一次判空，非空再取一次加入，宠物刷新器另算。传入位置 `-1` 指用出口，其他值原样取；英雄视距受灯光下限影响。清除动作后观察、尝试保存，这一步的输入输出异常被吞掉。[Dungeon.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#switchLevel)
+-- `locked` 决定复活时减一层再新建，还是在原层重置后回入口。原层重置只对怪物快照逐个调用 `reset`、移除返回假的，再调 `createMobs`，不会重建物品或清掉子类的入场记录。它和拦截下楼的 `sealedlevel`、格子上的锁不是同一状态。[InterlevelScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#resurrect) [Dungeon.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#resetLevel) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#reset,locked,sealedlevel) [Hero.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L944-L949)
++- 锁层时复活传当前深度，清除背包顶层匹配该深度的钥匙，再减一层重新生成；未锁传 `-1`，保留正常楼层钥匙，在原层重置后回入口。原层重置对怪物快照逐个调用 `reset`、移除返回假的，再调 `createMobs`、置可存档的 `reset` 标记为真，不重建物品或清掉入场记录。`locked` 和拦截下楼的 `sealedlevel`、格子上的锁不是同一状态。[InterlevelScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#resurrect) [Dungeon.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#resetLevel) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#reset,locked,sealedlevel,L475-L475) [Hero.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L944-L949,L1938-L1946) [Belongings.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java#L176-L187)
++- 恢复入口不保证能上楼。第 25 层站在还原的祭台上选择上楼仍会直接恢复就绪；第 26 层可从入口上楼，读取第 25 层并从其出口进入。第 26 层生成时力量药水和升级卷轴已超过配额表最后的深度，三种限量计数中只有刻笔还可能增加。[Hero.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#actAscend,L1483-L1489) [InterlevelScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#ascend) [Dungeon.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#L803-L829) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L197-L208)
+ 
+ ### 踩格和掉落怎样互相调用
+ 
+@@ -19,7 +20,15 @@
+ 
+ 四层均在父类 `drop(item,cell)` 之前处理 `SkeletonKey`，不验证深度或是否已经开战；监狱每次都做，另三层只做首次。父类可能从炼金格改投、因锁箱等递归改投邻格，或在新堆遇坑时登记到下一层并丢弃显示；仍把物品放入所用的堆并返回，当前层非空还会 `press(cell,null)`，不会冒充英雄。一次改投可能再次进子类，不能只在最终落点判钥匙。[PrisonBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java#drop) [CavesBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java#drop) [CityBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java#drop) [HallsBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java#drop) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#drop) [Dungeon.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#dropToChasm)
+ 
+-英雄点格先判满足条件的物品堆，再判锁门或锁出口，再判上下楼。相邻开锁分别查本层铁钥匙或骷髅钥匙；没有就提示并恢复就绪，有才花时间并播放操作。完成回调才移除钥匙、把锁门变普通门或锁出口变开出口、刷新格子并清动作。[Hero.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1460-L1499,actUnlock,onOperateComplete)
++英雄点格时，非脚下炼金格和视野中的怪物优先于物品堆、锁门或锁出口、上下楼；例如门上能查到宠物就先与它交互。相邻开锁查本层铁钥匙或骷髅钥匙，类型必须完全相同且深度匹配，不像掉落时用 `instanceof`。没有就提示并恢复就绪，有才花时间并播放操作。完成回调重查当前动作，仍为开锁才移除持有的钥匙，按此时地形把锁门变普通门、否则改为开出口，刷新格子；清动作后交父类继续。[Hero.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1445-L1499,actUnlock,onOperateComplete) [Belongings.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java#L115-L123) [Char.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#onOperateComplete)
++
++### 同一次行动可以踩格多次
++
++`appear` 内部会调用角色的 `move`。非飞行英雄先按实际位置踩格；相邻移动时若有眩晕，父类可能改走别格甚至提前返回，英雄仍会压到改后或原来的位置。传送卷轴的随机及定点路径、信标和盗贼甲随后还会显式压目标格，飞行时也保留这次。已入场仅防止重复生成首领，不会跳过父类的第二次踩格。[WandOfBlink.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java#L63-L76) [Char.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#L506-L521) [Hero.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#move) [ScrollOfTeleportation.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java#L67-L69,L99-L101,L121-L123) [LloydsBeacon.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java#L154-L158) [RogueArmor.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java#L66-L91)
++
++定点传送可从推箱子传送陷阱进入；这里可用盗贼甲选择视野中无人且可走或可避让的门内格验证。战士甲则按弹道碰撞位置、有人时退一格的规则定落点，在跳跃完成回调中先移动再显式压落点。冲击波先扫九格，推开时写新位置并踩一次，碰撞处理后再压角色当时的位置。场景复活和返回分别对入口和当前位置调用 `appear`，坠落走 `heroLand`，并非切层统一踩格。[SokobanPortalTrap.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java#trigger) [RogueArmor.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java#L66-L91) [WarriorArmor.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java#L67-L91) [WandOfBlastWave.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java#L42-L45,L90-L105) [GameScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#L290-L299)
++
++随从移动不阻塞这次 `press`，却会置移动标记；轮到仍在移动的角色时调度要等它。正常完成时精灵清标记和补间，调用角色移动完成方法后唤醒等待者。首领击杀通知则只在英雄还活着时显示横幅并播放声音，不影响调用方继续掉钥匙。[CharSprite.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L125-L139,L408-L417) [Actor.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#L186-L206) [GameScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#bossSlain) [Tengu.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java#L105-L108)
+ 
+ ## 下水道：入口和出口在同一间房
+ 
+@@ -33,6 +42,10 @@
+ 
+ `seal()` 只有入口非零才锁层，把入口改为水块、刷新并起涟漪，保存原格到 `stairs` 后将入口置零；`unseal()` 只在 `stairs` 非零时解锁、还原入口编号、清零备份、改回楼梯并刷新。未查到主动调用 `seal` 的路径，不能因看见这对方法就给首次发现英雄加封门。Goo 首次满足未生成小怪的通知分支是在四邻可走且无角色处延迟加入毒史莱姆；两种史莱姆死后先走父类，再数剩余两种，计数为零才强转当前层调用 `unseal`、宣布击杀并掉钥匙，即便没有封过门也掉。[SewerBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java#stairs,seal,unseal) [Goo.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java#notice,die) [PoisonGoo.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java#spawnAround,spawnAt,die)
+ 
++画师运行前先按深度、暗门数和地图大小写 `Dungeon.pars[depth]`，即使随后画图失败也已写入。先画房后画门，入口房设的常规门在第 5 层也有机会变暗门。鼠王房则指定暗门，清零 `ratChests`，沿内壁跳过与门正交相邻的格子，逐箱抽武器、护甲或金币并计数，再把鼠王加入怪物集合。这些都早于 `createMobs` 和 `createItems`。[RegularLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#build) [SewerLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java#setPar) [RegularPainter.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java#L77-L100,L141-L147) [RatKingRoom.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java#paint,addChest) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#create)
++
++原层重置会保留鼠王，默认返回假的怪物被移除，再生成 Goo。若读档后 `roomEntrance` 为空，排除入口房的对象比较对实际房间无效，入口房本身也是标准房，可能被选中。[RatKing.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java#reset) [Mob.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#L798-L800) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L379-L388) [SewerBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java#createMobs) [EntranceRoom.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java#EntranceRoom)
++
+ ## 监狱：锁门两侧用不同钥匙
+ 
+ `PrisonBossLevel` 是直接继承 `Level` 的固定图，设监狱颜色和贴图。按 8×13 分配后克隆布局，立即建标志、清墙，再写入口和出口编号；父类随后还会再处理一次。中间第 8 行（从零起）是锁门，北面是锁出口；入口右边放本层铁钥匙并把堆设为箱子，不抽遗骨。初始不放怪，无普通刷新器。[PrisonBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java#PrisonBossLevel,L24-L27,tilesTex,waterTex,build,createItems,createMobs,respawner) [Layouts.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Layouts.java#L7-L19,PRISON_BOSS) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#create)
+@@ -49,13 +62,15 @@
+ 
+ DM300 走完父类死亡处理后只数塔，塔则在父类处理和爆炸后数塔及 DM300；各自在计数为零时宣布击杀并掉钥匙。首次钥匙让层解除锁定，先发岩石粒子，再把门格改成装饰地面而非门，刷新并观察。[DM300.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java#die) [Tower.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java#die) [CavesBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java#drop)
+ 
++可让 DM300 先死，最后两塔相邻且乙塔血量低。甲塔死亡先从集合移除自己，爆炸若对乙塔造成致命伤，乙塔也先移除自己；乙塔结算和返回后的甲塔结算都能数到零，各调用一次击杀通知、各掉一把钥匙。`keyDropped` 只拦第二次改门，不拦第二把钥匙。[Tower.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java#damage,explode,die) [Char.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#L297-L309) [Mob.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#L533-L537,L567-L569) [CavesBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java#drop)
++
+ ## 城市：王座、祭台和墓穴
+ 
+ `CityBossLevel` 设城市颜色与贴图。在 48×48 图按顶边、厅宽高和前室高度布置中轴通道、成对雕像、左右祭台与其间通道；上方锁出口，下方门，前室两侧书架。入口横坐标从左边界加随机偏移，源码注释里的加一不生效，因此可覆盖左书架。最后才为普通空地和墙抽装饰。没有预放怪和普通刷新器，遗骨在书架之间避开入口。[CityBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java#CityBossLevel,L27-L30,tilesTex,waterTex,TOP,HALL_WIDTH,HALL_HEIGHT,CHAMBER_HEIGHT,LEFT,CENTER,build,createMobs,respawner,createItems)
+ 
+ 英雄所在行严格小于门行才开战。国王设为游荡，墓穴固定在厅顶下一行中央。抽国王位置时先拒绝不可走或不在门北的格子；只有余下的可见候选才执行 `count++ < 20`，第 21 个可见候选可被接受，不可见候选随时可接受。先加国王再加墓穴，不避重叠；若国王可见则通知并从透明淡入，然后锁门、搬随从、观察。[CityBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java#outsideEntraceRoom,press)
+ 
+-静态 `pedestal(left)` 用固定步长 48，真取左。国王保留下一侧；亡灵未满且目标祭台为空或自己占据，就改向那里移动，站上才可发动召唤；召唤先换侧，普通攻击时若敌人占着目标也换侧。国王死亡在墓穴处（没找到时在英雄处）召巫妖，不直接发钥匙。[CityBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java#pedestal) [King.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/King.java#nextPedestal,storeInBundle:62-64,restoreFromBundle:69-71,getCloser,canAttack,canTryToSummon,attack:116-126,summon,die:146-168)
++静态 `pedestal(left)` 用固定步长 48，真取左。国王保留下一侧；亡灵未满且目标祭台为空或自己占据，就改向那里移动，站上才可发动召唤；召唤先换侧，普通攻击时若敌人占着目标也换侧。国王死亡以墓穴（没找到时用英雄位置）为中心，在四邻可走无人处延迟加入狩猎状态的巫妖，可能一个也没有，不直接发钥匙。[CityBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java#pedestal) [King.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/King.java#nextPedestal,storeInBundle:62-64,restoreFromBundle:69-71,getCloser,canAttack,canTryToSummon,attack:116-126,summon,die:146-168) [DwarfLich.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java#spawnAround,spawnAt)
+ 
+ 墓穴在国王仍在时只喊话不扣血；否则接管首领血条并正常受伤。墓穴死亡对怪物集合的副本逐个杀巫妖、国王、国王亡灵和怨灵，再宣布击杀、发护甲工具和钥匙、金币，最后才调用父类。首次钥匙恢复普通门并刷新、观察。[DwarfKingTomb.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java#checkKing,damage,die) [CityBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java#drop)
+ 
+@@ -75,6 +90,8 @@ Yog 死时遍历副本杀四种拳和眼球，宣布击杀并在父类死亡处
+ 
+ 新建和读档都等父类全部完成后，遍历**地形标志含坑位**的格子，强制不可通行、不作避让地、视作实体；没有把 `pit` 清掉。普通标志生成还会把深渊按上邻换成不同外观，只匹配最初的深渊编号就会漏。`pedestal` 不另存，读档从父类恢复出口和堆，不重放掉落。[LastLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/LastLevel.java#create,restoreFromBundle,createItems) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#buildFlagMaps,storeInBundle,restoreFromBundle)
+ 
++满包且无法收纳时，普通拾取返回假，英雄把杯子再掉在脚下并恢复就绪，已写入的 `amuletObtained` 不撤销。但第 1 层尝试离开查的是 `Amulet` 实物，没有就提示，不能拿这次写入的标记代替。[PuddingCup.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java#doPickUp) [Item.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/Item.java#L91-L105,L173-L186) [Hero.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L766-L796,L997-L1008)
++
+ ## 随机重生格没有结果时
+ 
+ 除了下水道，这五层的 `randomRespawnCell` 一律返回 `-1`。末层没有覆盖 `respawner`，继承的行动者会花时间，但默认 `nMobs` 为零，深度又不是一或二，不会由这个分支补怪。[PrisonBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java#randomRespawnCell) [CavesBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java#randomRespawnCell) [CityBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java#randomRespawnCell) [HallsBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java#randomRespawnCell) [LastLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/LastLevel.java#randomRespawnCell) [SewerBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java#randomRespawnCell) [Level.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#respawner,nMobs)
+@@ -89,6 +106,8 @@ Yog 死时遍历副本杀四种拳和眼球，宣布击杀并在父类死亡处
+ - 监狱只在父类后补 `entered`，门位置由布局决定。洞穴和城市还存 `door`、大厅存 `stairs`，三者都用 `entered` 和拼成 `droppped` 的键记入场及已落钥匙；门号初值零，大厅备份初值 `-1`，两个布尔量初始为假。读取跟写入一样先父后子；缺失整数和布尔值按包的可选读取取零和假，而非保留字段初始化值。[PrisonBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java#enteredArena,ENTERED,storeInBundle,restoreFromBundle) [CavesBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java#arenaDoor,enteredArena,keyDropped,DOOR,ENTERED,DROPPED,storeInBundle,restoreFromBundle) [CityBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java#arenaDoor,enteredArena,keyDropped,DOOR,ENTERED,DROPPED,storeInBundle,restoreFromBundle) [HallsBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java#stairs,enteredArena,keyDropped,STAIRS,ENTERED,DROPPED,storeInBundle,restoreFromBundle) [Bundle.java](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Bundle.java#getInt,getBoolean)
+ - 下水道额外只存 `stairs`。父类恢复房间列表并调用房间载入回调，但这里的入口房继承默认空回调，未见重绑 `roomEntrance`、`roomExit`；新实例读档后再取随机重生格会有空引用风险，不要假定恢复列表就恢复了建图时的别名。[SewerBossLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java#STAIRS,storeInBundle,restoreFromBundle,initRooms,randomRespawnCell) [RegularLevel.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#roomEntrance,roomExit,storeInBundle,restoreFromBundle) [SewerBossEntranceRoom.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java#SewerBossEntranceRoom) [EntranceRoom.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java#EntranceRoom) [Room.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java#onLevelLoad)
+ 
++切层线程捕获异常，更新画面时区分文件不存在和其他输入输出错误，弹出相应错误窗，按返回键转到起始页。其他异常包装成运行时错误再抛，不把读层失败当作需要新建。[InterlevelScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#L257-L259,L308-L324)
++
+ ## 贴图、地形说明与场景装饰
+ 
+ 地面图集交给地图，水纹交给场景；查格窗口把水和坑归一后用**地形编号**取名和描述，再补气体描述。下面未覆盖的分支都委托父类。[DungeonTilemap.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/DungeonTilemap.java#L19-L20) [GameScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#L138-L160) [WndInfoCell.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java#L26-L56)
+@@ -99,11 +118,13 @@ Yog 死时遍历副本杀四种拳和眼球，宣布击杀并在父类死亡处
+ 
+ ## 网页版放在哪里、怎么拆
+ 
+-建议在 `src/logic/levels/` 各留同名文件。下水道继承 `SewerLevel`，保留建造器、房间引用和 `seal(): void`、`unseal(): void`；监狱保留布局克隆与 `randomDestination(): number`；洞穴单独留装饰过程；城市保留静态 `pedestal(left: boolean): number` 供国王使用；大厅保留逐格改地和入口备份；末层把新建及恢复后的坑标志修正抽为同文件私有方法。父类不导入这六个子类，由关卡工厂和存档登记表按名字取构造器；底层访问具体怪物和道具用 `classOf`，纯类型用 `import type`。
++建议在 `src/logic/levels/` 各留同名文件。下水道继承 `SewerLevel`，保留建造器、房间引用和 `seal(): void`、`unseal(): void`；监狱保留布局克隆与 `randomDestination(): number`；洞穴单独留装饰过程；城市保留静态 `pedestal(left: boolean): number` 供国王使用；大厅保留逐格改地和入口备份；末层把新建及恢复后的坑标志修正抽为同文件私有方法，经 `Level` 的受保护方法改三项标志，子类不直接写只读网格。
++
++父类不导入这六个子类，关卡工厂和底层使用 `classOf` 取具体类，纯类型用 `import type`。应用入口在开局与读取前登记类和稳定编号，按编号向平台的 `Bundle` 登记构造器，不存运行时类名。表已填但旧编号未知时允许返回空；未登记就使用抛 `NotRegisteredError`，包括造怪、恢复和转场在内的捕获处都要放行，不能误当旧档缺对象。
+ 
+ - `build(): boolean` 供父类重试；`createMobs()`、`createItems()` 同步改集合；`respawner(): Actor | null` 由换层者决定是否调度。`press(cell: number, ch: Char | null): void` 和 `drop(item: Item, cell: number): Heap` 必须允许重入；后者返回实际堆供建图者改类型。`randomRespawnCell(): number` 不代调用方解释失败值。规则自行维护地图、标志、角色位置和可见性，不等画面重绘后才改变它们。
+-- 随机数由平台经逻辑接口提供，房间洗牌、工厂抽取和失败重抽按调用顺序执行；遗骨和楼层的外部读写由平台承担，逻辑保留包字段、深度判断及异常处理。切层等读取完成再安装层；这些关卡方法本身不读墙钟，锁门、粒子、淡入和随从动画不等待回调，英雄开锁则要从操作完成通知继续。
+-- 贴图标识、颜色和本地化键放 `src/content/`；`src/render/` 按区域实现装饰、淡入、移动、涟漪、粒子和震屏，`src/ui/` 组装查格窗口、转发声音及平台请求。逻辑只发添加怪物、刷新单格或整图、观测后的可见性变化等通知，不把场景或精灵作为判断能否开战的依据。
++- 随机数由平台经逻辑接口提供，房间洗牌、工厂抽取和失败重抽按调用顺序执行；遗骨和楼层的外部读写由平台承担，逻辑保留包字段、深度判断及异常处理。切层等读取完成再安装层；这些关卡方法本身不读墙钟，锁门、粒子和淡入不阻塞踩格。随从移动要记录角色和本次移动的等待编号，调度遇到仍在移动的角色时暂停，收到匹配的完成通知再继续；英雄开锁等操作完成通知，战士跳跃等落地通知，不能按画面时长猜结果。
++- 贴图标识、颜色放 `src/content/`，地形名和说明随使用代码放在对应的 `i18n/`；`src/render/` 按区域实现装饰、淡入、移动、涟漪、粒子和震屏，`src/ui/` 组装查格窗口、转发声音及平台请求。逻辑只发添加怪物、刷新单格或整图、观测后的可见性变化等通知，不把场景或精灵作为判断能否开战的依据。
+ 
+ ## 容易写错的地方
+ 

@@ -1,0 +1,58 @@
+
+Callers of "Food" (18):
+
+class com.github.epd.sprout.items.food::Food (java) — app/src/main/java/com/github/epd/sprout/items/food/Food.java:20
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:28
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:18
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:22
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:16
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:32
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:36
+
+class       Monk [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:35
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:519
+
+method      initCommon [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:105
+
+method      onSelect [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:651
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:86
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:33
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:27
+
+method      changeHoneypot [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:290
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java:52
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:80
+

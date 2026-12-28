@@ -1,0 +1,3 @@
+$ oxlint src/ui/webmcp/WebMcp.tsx src/ui/webmcp/lifecycle.ts src/ui/webmcp/dungeon.ts src/ui/webmcp/chrome.ts src/ui/webmcp/requests.ts src/ui/webmcp/views.ts src/ui/webmcp/actions.ts src/ui/webmcp/actions.test.ts src/ui/webmcp/webmcp.css src/ui/game-view.ts src/ui/windows/WindowHost.tsx src/ui/windows/GameWindow.tsx src/ui/windows/WndSettings.tsx src/ui/windows/settings-game.ts src/ui/pages/DungeonPage.tsx
+Found 0 warnings and 0 errors.
+Finished in 1.5s on 14 files with 141 rules using 28 threads.

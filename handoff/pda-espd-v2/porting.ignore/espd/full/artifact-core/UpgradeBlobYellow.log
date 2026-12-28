@@ -1,0 +1,117 @@
+**app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java** — 115 lines, 17 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	
+2	package com.github.epd.sprout.items.consumables;
+3	
+4	import com.github.epd.sprout.actors.hero.Hero;
+5	import com.github.epd.sprout.effects.Speck;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.artifacts.Artifact;
+8	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.github.epd.sprout.windows.WndBag;
+14	
+15	import java.util.ArrayList;
+16	
+17	public class UpgradeBlobYellow extends Item {
+18	
+19		private static final String TXT_SELECT = Messages.get(UpgradeBlobRed.class, "prompt");
+20		private static final String TXT_UPGRADED = Messages.get(UpgradeBlobRed.class, "upgraded");
+21	
+22		private static final float TIME_TO_INSCRIBE = 2;
+23	
+24		private static final String AC_INSCRIBE = Messages.get(UpgradeBlobRed.class, "ac");
+25	
+26		private static final int upgrades = 1;
+27	
+28		{
+29			name = Messages.get(this, "name");
+30			image = ItemSpriteSheet.UPGRADEGOO_YELLOW;
+31	
+32			stackable = true;
+33	
+34			bones = true;
+35		}
+36	
+37		@Override
+38		public ArrayList<String> actions(Hero hero) {
+39			ArrayList<String> actions = super.actions(hero);
+40			actions.add(AC_INSCRIBE);
+41			return actions;
+42		}
+43	
+44		@Override
+45		public void execute(Hero hero, String action) {
+46			if (action == AC_INSCRIBE) {
+47	
+48				curUser = hero;
+49				GameScene.selectItem(itemSelector, WndBag.Mode.UPGRADEABLE,
+50						TXT_SELECT);
+51	
+52			} else {
+53	
+54				super.execute(hero, action);
+55	
+56			}
+57		}
+58	
+59		@Override
+60		public boolean isUpgradable() {
+61			return false;
+62		}
+63	
+64		@Override
+65		public boolean isIdentified() {
+66			return true;
+67		}
+68	
+69		private void upgrade(Item item) {
+70	
+71			detach(curUser.belongings.backpack);
+72	
+73			if (item instanceof Artifact) {
+74				if (item.level < ((Artifact) item).levelCap || item.level >= 50) {
+75					GLog.w(Messages.get(ScrollOfUpgrade.class, "cannot"));
+76					new UpgradeBlobYellow().collect();
+77					return;
+78				}
+79			}
+80	
+81			GLog.p(TXT_UPGRADED, item.name());
+82	
+83			if (item.reinforced) {
+84				item.upgrade(upgrades);
+85			} else {
+86				item.upgrade(Math.min(upgrades, 15 - item.level));
+87			}
+88	
+89			curUser.sprite.operate(curUser.pos);
+90			curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+91	
+92			curUser.spend(TIME_TO_INSCRIBE);
+93			curUser.busy();
+94		}
+95	
+96		@Override
+97		public int price() {
+98			return 30 * quantity;
+99		}
+100	
+101		@Override
+102		public String info() {
+103			return Messages.get(UpgradeBlobRed.class, "desc");
+104		}
+105	
+106		private final WndBag.Listener itemSelector = new WndBag.Listener() {
+107			@Override
+108			public void onSelect(Item item) {
+109				if (item != null) {
+110					UpgradeBlobYellow.this.upgrade(item);
+111				}
+112			}
+113		};
+114	}
+115	

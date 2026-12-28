@@ -1,0 +1,5 @@
+
+Callers of "doAttack" (0):
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:119
+[i] No callers found for "doAttack"

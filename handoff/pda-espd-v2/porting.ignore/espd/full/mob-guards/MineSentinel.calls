@@ -1,0 +1,24 @@
+
+Callers of "MineSentinel" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.actors.mobs::MineSentinel (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:38 (5):
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:12
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:10
+
+namespace   com.github.epd.sprout.items.weapon.melee [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:9
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:10
+
+method      createMobs [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:271
+
+
+method com.github.epd.sprout.actors.mobs::MineSentinel::MineSentinel (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:55 (0):
+
+  (no callers)

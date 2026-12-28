@@ -1,0 +1,28 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Cripple.java** — 26 lines, 6 symbols · used by 19 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java, +11 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.ui.BuffIndicator;
+6	
+7	public class Cripple extends FlavourBuff {
+8	
+9		public static final float DURATION = 10f;
+10	
+11		@Override
+12		public int icon() {
+13			return BuffIndicator.CRIPPLE;
+14		}
+15	
+16		@Override
+17		public String toString() {
+18			return Messages.get(this, "name");
+19		}
+20	
+21		@Override
+22		public String desc() {
+23			return Messages.get(this, "desc", dispTurns());
+24		}
+25	}
+26	

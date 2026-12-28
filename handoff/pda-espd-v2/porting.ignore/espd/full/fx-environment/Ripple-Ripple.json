@@ -1,0 +1,154 @@
+{
+  "symbol": "Ripple",
+  "targets": [
+    {
+      "name": "Ripple",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+      "startLine": 9,
+      "id": "class:70ed733a3b1141395a805e5a63391b21",
+      "qualifiedName": "com.github.epd.sprout.effects::Ripple",
+      "language": "java"
+    },
+    {
+      "name": "Ripple",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+      "startLine": 15,
+      "id": "method:1723a3b35429b9c0a70292b6d8267ebb",
+      "qualifiedName": "com.github.epd.sprout.effects::Ripple::Ripple",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "Ripple.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Ripple",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+        "startLine": 9,
+        "id": "class:70ed733a3b1141395a805e5a63391b21",
+        "qualifiedName": "com.github.epd.sprout.effects::Ripple",
+        "language": "java"
+      },
+      "roots": [
+        "class:70ed733a3b1141395a805e5a63391b21"
+      ],
+      "callers": [
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4b30a8fb97e9281125185adcaf074bea",
+          "name": "ripple",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 629,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            629
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "class:70ed733a3b1141395a805e5a63391b21",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Ripple"
+          },
+          "line": 21,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:4b30a8fb97e9281125185adcaf074bea",
+          "target": "class:70ed733a3b1141395a805e5a63391b21",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Ripple"
+          },
+          "line": 629,
+          "column": 15,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 2000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Ripple",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+        "startLine": 15,
+        "id": "method:1723a3b35429b9c0a70292b6d8267ebb",
+        "qualifiedName": "com.github.epd.sprout.effects::Ripple::Ripple",
+        "language": "java"
+      },
+      "roots": [
+        "method:1723a3b35429b9c0a70292b6d8267ebb"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "ripple",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 629,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        629
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 2000,
+  "truncated": false
+}

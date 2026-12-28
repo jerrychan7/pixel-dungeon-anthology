@@ -1,0 +1,47 @@
+**app/src/main/java/com/github/epd/sprout/sprites/ZotPhaseSprite.java** — 45 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.ZotPhase;
+6	import com.github.epd.sprout.effects.Lightning;
+7	import com.watabou.noosa.TextureFilm;
+8	
+9	public class ZotPhaseSprite extends MobSprite {
+10	
+11		public ZotPhaseSprite() {
+12			super();
+13	
+14			texture(Assets.ZOTPHASE);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 18, 18);
+17	
+18			idle = new Animation(2, true);
+19			idle.frames(frames, 0, 0, 0, 1, 0);
+20	
+21			run = new Animation(8, false);
+22			run.frames(frames, 0, 1, 2);
+23	
+24			attack = new Animation(8, false);
+25			attack.frames(frames, 0, 2, 2);
+26	
+27			zap = new Animation(8, false);
+28			zap.frames(frames, 2, 3, 4);
+29	
+30			die = new Animation(8, false);
+31			die.frames(frames, 0, 5, 6, 7, 8, 9, 8);
+32	
+33			play(idle);
+34		}
+35	
+36		@Override
+37		public void zap(int pos) {
+38	
+39			parent.add(new Lightning(ch.pos, pos, (ZotPhase) ch));
+40	
+41			turnTo(ch.pos, pos);
+42			play(zap);
+43		}
+44	}
+45	

@@ -1,0 +1,15 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/window-quests/round-01/window-quests.md sha256=841d19e2190b8d3a5b0ccc8dcc0bdf27863c6118c913e8a41a4cc617058bb57c
+porting.ignore/espd/full/window-quests/targets.txt sha256=56dd2e9ed5ca918669797237b698df4ed31504d874c595da756d324c63c0a378
+
+检查了 1 份文档、0 份源码，共 126 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndImp.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndQuest.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=9

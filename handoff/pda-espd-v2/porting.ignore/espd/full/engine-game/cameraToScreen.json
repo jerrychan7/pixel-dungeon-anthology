@@ -1,0 +1,85 @@
+{
+  "symbol": "cameraToScreen",
+  "targets": [
+    {
+      "name": "cameraToScreen",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 184,
+      "id": "method:91f798074072ffc8ee346220743f8e9b",
+      "qualifiedName": "com.watabou.noosa::Camera::cameraToScreen",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "cameraToScreen",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 184,
+        "id": "method:91f798074072ffc8ee346220743f8e9b",
+        "qualifiedName": "com.watabou.noosa::Camera::cameraToScreen",
+        "language": "java"
+      },
+      "roots": [
+        "method:91f798074072ffc8ee346220743f8e9b"
+      ],
+      "callers": [
+        {
+          "id": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 50,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            68
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "target": "method:91f798074072ffc8ee346220743f8e9b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Camera.main.cameraToScreen"
+          },
+          "line": 68,
+          "column": 12,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 50,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        68
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 3000,
+  "truncated": false
+}

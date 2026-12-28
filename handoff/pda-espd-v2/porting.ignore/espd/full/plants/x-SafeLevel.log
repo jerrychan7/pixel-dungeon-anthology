@@ -1,0 +1,11 @@
+**app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java** — 531 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+39	import com.github.epd.sprout.plants.Plant;
+50	public class SafeLevel extends Level {
+226					WellWater.affectCell(cell);
+252			Plant plant = plants.get(cell);
+253			if (plant != null) {
+254				plant.activate(ch);
+404			Plant plant = plants.get(cell);
+405			if (plant != null) {
+406				plant.activate(mob);
+491					portal.seed(i, 1);

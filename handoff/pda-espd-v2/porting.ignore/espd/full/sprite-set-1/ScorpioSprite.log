@@ -1,0 +1,77 @@
+**app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java** — 75 lines, 9 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/sprites/AcidicSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.items.weapon.missiles.Dart;
+7	import com.watabou.noosa.TextureFilm;
+8	import com.watabou.utils.Callback;
+9	
+10	public class ScorpioSprite extends MobSprite {
+11	
+12		private int cellToAttack;
+13	
+14		public ScorpioSprite() {
+15			super();
+16	
+17			texture(Assets.SCORPIO);
+18	
+19			TextureFilm frames = new TextureFilm(texture, 18, 17);
+20	
+21			idle = new Animation(12, true);
+22			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 1, 2);
+23	
+24			run = new Animation(8, true);
+25			run.frames(frames, 5, 5, 6, 6);
+26	
+27			attack = new Animation(15, false);
+28			attack.frames(frames, 0, 3, 4);
+29	
+30			zap = attack.clone();
+31	
+32			die = new Animation(12, false);
+33			die.frames(frames, 0, 7, 8, 9, 10);
+34	
+35			play(idle);
+36		}
+37	
+38		@Override
+39		public int blood() {
+40			return 0xFF44FF22;
+41		}
+42	
+43		@Override
+44		public void attack(int cell) {
+45			if (!Dungeon.level.adjacent(cell, ch.pos)) {
+46	
+47				cellToAttack = cell;
+48				turnTo(ch.pos, cell);
+49				play(zap);
+50	
+51			} else {
+52	
+53				super.attack(cell);
+54	
+55			}
+56		}
+57	
+58		@Override
+59		public void onComplete(Animation anim) {
+60			if (anim == zap) {
+61				idle();
+62	
+63				((MissileSprite) parent.recycle(MissileSprite.class)).reset(ch.pos,
+64						cellToAttack, new Dart(), new Callback() {
+65							@Override
+66							public void call() {
+67								ch.onAttackComplete();
+68							}
+69						});
+70			} else {
+71				super.onComplete(anim);
+72			}
+73		}
+74	}
+75	

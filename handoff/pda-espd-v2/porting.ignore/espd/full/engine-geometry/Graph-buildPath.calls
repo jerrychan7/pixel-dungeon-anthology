@@ -1,0 +1,43 @@
+{
+  "symbol": "buildPath",
+  "targets": [
+    {
+      "name": "buildPath",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 43,
+      "id": "method:61e9017637bcf08ca24178a4c2755faf",
+      "qualifiedName": "com.watabou.utils::Graph::buildPath",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Graph.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "buildPath",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+        "startLine": 43,
+        "id": "method:61e9017637bcf08ca24178a4c2755faf",
+        "qualifiedName": "com.watabou.utils::Graph::buildPath",
+        "language": "java"
+      },
+      "roots": [
+        "method:61e9017637bcf08ca24178a4c2755faf"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

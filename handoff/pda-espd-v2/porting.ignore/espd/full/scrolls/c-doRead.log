@@ -1,0 +1,75 @@
+[!] no definition of "doRead" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "doRead" — 12 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.scrolls::InventoryScroll::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:22 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:116
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfLullaby::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java:24 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfMagicMapping::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:29 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfMirrorImage::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:34 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfPsionicBlast::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:31 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfRage::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:26 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfRecharging::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:21 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfRegrowth::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:29 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfRemoveCurse::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:28 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfTeleportation::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:38 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfTerror::doRead (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java:24 (1):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:126
+

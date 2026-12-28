@@ -1,0 +1,9 @@
+Callers of "isEquipped" (7):
+method com.github.epd.sprout.items::Item::isEquipped (java) — items/Item.java:369
+  windows/WndBag.java:436
+  actors/mobs/npcs/Blacksmith.java:169
+  items/EquipableItem.java:46
+  items/EquipableItem.java:54
+  windows/WndBag.java:377, 397
+  actors/hero/Belongings.java:185
+  windows/WndTradeItem.java:227

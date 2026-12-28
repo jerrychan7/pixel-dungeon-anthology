@@ -1,0 +1,34 @@
+**app/src/main/java/com/github/epd/sprout/levels/painters/CityPainter.java** — 32 lines, 3 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java, app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java
+
+1	package com.github.epd.sprout.levels.painters;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.rooms.Room;
+6	import com.watabou.utils.Random;
+7	
+8	import java.util.ArrayList;
+9	
+10	public class CityPainter extends RegularPainter {
+11	
+12		@Override
+13		protected void decorate(Level level, ArrayList<Room> rooms) {
+14	
+15			int[] map = level.map;
+16			int w = level.getWidth();
+17			int l = level.getLength();
+18	
+19			for (int i=0; i < l - w; i++) {
+20	
+21				if (map[i] == Terrain.EMPTY && Random.Int( 10 ) == 0) {
+22					map[i] = Terrain.EMPTY_DECO;
+23	
+24				} else if (map[i] == Terrain.WALL
+25						&& Random.Int( 5 ) == 0) {
+26					map[i] = Terrain.WALL_DECO;
+27				}
+28			}
+29	
+30		}
+31	}
+32	

@@ -1,0 +1,25 @@
+
+Callers of "BlueDragon" (7):
+
+class com.github.epd.sprout.actors.mobs.pets::BlueDragon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:22
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:7
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:8
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:24
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:7
+
+method      act [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:606
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:156
+
+method      petCall [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:152
+

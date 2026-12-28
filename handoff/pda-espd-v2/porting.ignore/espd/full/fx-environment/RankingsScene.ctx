@@ -1,0 +1,11 @@
+
+  157				this.rec = rec;
+  158	
+  159				if (latest) {
+> 160					flare = new Flare(6, 24);
+  161					flare.angularSpeed = 90;
+  162					flare.color(rec.win ? FLARE_WIN : FLARE_LOSE);
+  163					addToBack(flare);
+  164				}
+  165	
+

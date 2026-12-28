@@ -1,0 +1,19 @@
+
+Callers of "Rankings" (5):
+
+enum com.github.epd.sprout::Rankings (java) — app/src/main/java/com/github/epd/sprout/Rankings.java:22
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:4
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:4
+
+field       rec [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:143
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:63, 68, 72, 76, 78, 87, 93, 98
+
+method      Record [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:154, 166
+

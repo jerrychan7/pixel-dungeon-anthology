@@ -1,0 +1,5 @@
+
+Callers of "now" (0):
+
+field com.github.epd.sprout.actors::Actor::now (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:88
+[i] No callers found for "now"

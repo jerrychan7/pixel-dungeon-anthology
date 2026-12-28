@@ -1,0 +1,25 @@
+**getCollection** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Bundle.java:175
+**Signature:** `Collection<Bundlable> (String key)`
+
+```java
+175		public Collection<Bundlable> getCollection(String key) {
+176	
+177			ArrayList<Bundlable> list = new ArrayList<Bundlable>();
+178	
+179			try {
+180				JSONArray array = data.getJSONArray(key);
+181				for (int i = 0; i < array.length(); i++) {
+182					list.add(new Bundle(array.getJSONObject(i)).get());
+183				}
+184			} catch (JSONException e) {
+185	
+186			}
+187	
+188			return list;
+189		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Bundle (app/src/main/java/com/watabou/utils/Bundle.java:25), Bundlable (app/src/main/java/com/watabou/utils/Bundlable.java:4)
+**Called by ←** restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java:43), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:107), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:177), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:107), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:56), restorePlaceholders (app/src/main/java/com/github/epd/sprout/QuickSlot.java:118), loadGame (app/src/main/java/com/github/epd/sprout/Dungeon.java:1181), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:106), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/Heap.java:811), restoreFromBundle (app/src/main/java/com/github/epd/sprout/Journal.java:75), restoreFromBundle (app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:397), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/Char.java:117), +7 more

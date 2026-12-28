@@ -1,0 +1,39 @@
+**throwChar** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:80
+**Signature:** `void (Char ch, Ballistica trajectory, int power)`
+
+```java
+80		private void throwChar(Char ch, Ballistica trajectory, int power) {
+81			int dist = Math.min(trajectory.dist, power);
+82	
+83			if (dist == 0 || ch.properties().contains(Char.Property.IMMOVABLE)) return;
+84	
+85			int newPos = trajectory.path.get(dist);
+86	
+87			if (Actor.findChar(newPos) != null) {
+88				newPos = trajectory.path.get(--dist);
+89			}
+90	
+91			if (newPos == ch.pos) return;
+92	
+93	
+94			Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+95			ch.pos = newPos;
+96			Dungeon.level.press(newPos, ch);
+97	
+98			if (ch.pos == trajectory.collisionPos) {
+99				ch.damage(Random.NormalIntRange((dist + 1) / 2, dist), this);
+100				Paralysis.prolong(ch, Paralysis.class, Random.NormalIntRange((dist + 1) / 2, dist));
+101			}
+102	
+103			Dungeon.level.press(ch.pos, ch);
+104			if (ch == Dungeon.hero){
+105				Dungeon.observe();
+106			}
+107	
+108		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** addDelayed (app/src/main/java/com/github/epd/sprout/actors/Actor.java:246), properties (app/src/main/java/com/github/epd/sprout/actors/Char.java:559), observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1263), NormalIntRange (app/src/main/java/com/watabou/utils/Random.java:37), findChar (app/src/main/java/com/github/epd/sprout/actors/Actor.java:285), damage (app/src/main/java/com/github/epd/sprout/actors/Char.java:256), prolong (app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:91), press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059), Pushing (app/src/main/java/com/github/epd/sprout/effects/Pushing.java:11), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Ballistica (app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java:11), Char (app/src/main/java/com/github/epd/sprout/actors/Char.java:59)
+**Called by ←** onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:57, 70), proc (app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:122)

@@ -1,0 +1,48 @@
+
+伤害参数不等于最终掉血。英雄停滞时可直接忽略，否则可能中断休息、解除嗜睡、经斗篷与坚韧修正；角色按来源类检查免疫和抗性，可能解除麻痹，先扣盾再扣血，血量非正调用死亡处理。地星的流血是直接覆盖旧值，轮到状态时重新抽取强度，正数才造成伤害，否则解除。@Hero#damage:1257-1288@ @Char#damage:256-299@ @Bleeding#set,act@
+
+状态请求也未必生效。新建状态时 `append` 不看附着返回值，异常返回空，紧接的链式调用没有自动跳过；例如飞行目标不接受缠绕，漂浮成功会解缠绕，结束时取消飞行并重新踩格。嗜睡轮到自己行动才尝试施加魔法睡眠。@Buff#append:58-66,affect:75-89@ @Roots#attachTo@ @Levitation#attachTo,detach@ @Drowsy#act@
+
+## 肉、坚果与体质药水
+
+这几类的说明取 `desc`，吃的额外效果在普通进食之后。下文说的阈值差指挨饿阈值减饥饿阈值；生命上限记作 `HT`，当前生命记作 `HP`。@Hunger#HUNGRY,STARVING@ @Meat#execute,info@ @Nut#execute,info@ @PotionOfConstitution#execute,info@
+
+- 普通肉和神秘肉都补一个阈值差，前者不留遗骨、单价与昂贵口粮相同，后者沿用可留遗骨、单价是普通口粮的一半。普通肉十五选一仅 0 令英雄中毒；神秘肉五选一依次是重新点燃、按麻痹时长延长缠绕、中毒、按迟缓时长延长迟缓、无附加效果。毒时长按抗性系数乘 `HT` 再除五，是浮点数，覆盖旧值；毒每次按剩余时长的一半截断加一造成伤害再递减。@Meat#Meat,L15-L21,execute,info,price@ @MysteryMeat#MysteryMeat,L19-L24,execute,info,price@ @Food#L29-L37,price@ @Poison#set,durationFactor,act@ @Paralysis#duration@ @Slow#duration@
+- 烤肉补半个挨饿阈值，不留遗骨，按神秘肉价卖，直接走普通进食。冻肉片补一个阈值差，按普通口粮价卖；五选一：0 在非 29 层才隐身，1 给四分之一 `HT` 的树皮，2 依次解除毒、残废、虚弱、流血、嗜睡、迟缓和眩晕，3 先提示再在缺血时补四分之一 `HT` 并封顶，4 什么也不加。@ChargrilledMeat#ChargrilledMeat,L10-L15,info,price@ @FrozenCarpaccio#FrozenCarpaccio,L25-L29,execute,info,price@
+- 坚果补半个阈值差，不留遗骨，十选一抽到 0 时给四分之一 `HT` 的树皮。烤坚果和金坚果都继承坚果，所以先抽这一轮，才各抽二选一，单价均与昂贵口粮相同。烤坚果补整个差，再给半个或整个 `HT` 的树皮；金坚果补挨饿阈值，再永久增加生命上限和力量（20 和 2，或 50 和 5），发状态文字和消息，不随上限增加当前生命；之前的树皮基于旧上限。@Nut#Nut,L15-L21,execute,info,price@ @ToastedNut#ToastedNut,L15-L20,execute,info,price@ @GoldenNut#GoldenNut,L14-L19,execute,info,price@
+- 体质药水是 `Food` 而不是 `Potion`，保留默认能量，使用蜂蜜药瓶图，整堆按每份 900 计。吃完给 `HT` 加 5 至 19，再给 `HP` 加「新缺口的一半向零截断」和「新缺口」中较小者，解除毒、残废、虚弱、流血后发粒子；若仍超血，负缺口会把血量拉回新上限。深渊关卡把它列入待生成物品；嬗变井把碎蜜罐交给返回 `Food` 的重载，新建此物并在成功后移除井的日志记录，不要混同钢碎罐与完整蜜罐的重载。@PotionOfConstitution#PotionOfConstitution,L17-L22,execute,info,price@ @Random#Int:29-31@ @ChasmLevel#L128-L128@ @WaterOfTransmutation#L78-L89,L101-L105,changeHoneypot:290-292@
+
+### 地上的整堆与背包里的一份
+
+普通地面堆着火、受冻时遍历物品副本；两种生肉各有对应静态重载，返回新烤肉或冻肉片，直接复制整堆数量，不在工厂里移除原料。火还把任何 `Nut`（包括金坚果和已烤的）制成烤坚果。堆按原位置替换，找不到旧对象不动，不通过合堆流程；遇到炸弹引爆，燃烧处理会提前结束。拟态怪另有唤醒处理，不是普通堆。@Heap#burn:239-285,freeze:526-565,replace@ @ChargrilledMeat#cook:27-31,cook:33-37@ @FrozenCarpaccio#cook:80-84,cook:86-90@ @ToastedNut#cook@
+
+英雄燃烧行动或冰冻成功附着时，随机未装备物品若是神秘肉，则拆一份、新建一份熟食，放不下掉在脚下；寒冷还要求未处于冰冻、成功附着，并通过浮点抽样大于当前速度因子的检查。这些分支不是地面加工，不把普通肉或金坚果一起处理。@Burning#act:49-79@ @Frost#attachTo:23-48@ @Chill#attachTo:21-47@ @Item#detach:204-237@
+
+## 无味果怎样从生果变成带药效的果子
+
+果树掉落的是生果。`Blandfruit` 自己声明了同名 `message`，还把说明文字存在与 `info()` 同名的字段里；初始用生果文字，能量是半个阈值差，药水 `potionAttrib` 和光色 `potionGlow` 为空。说明和发光查询直接读这两个显示属性，生熟都按昂贵口粮价。两个果子都没药或都有药且药的实际类完全相同才算相似；背包先尝试子袋再合堆，地面非出售堆合并后将这类物品放到最前。@BlandfruitBush#L22-L22@ @Blandfruit#Blandfruit,message,info:59-59,potionAttrib,potionGlow,L64-L71,info:180-183,glowing,price,isSimilar@ @Item#collect:149-188,isSimilar@ @Heap#drop@
+
+### 入锅和失败分支
+
+1. 英雄操作炼金锅，锅里没有物品堆时才查随身物品里的第一枚生果，弹出选择；选第一项就向锅投果，否则改选种子；锅不空或没找到生果也选种子，取消选物不投。种子模式检查的是 `Seed` 类型，不是种子袋里所有东西。@Hero#L693-L700@ @AlchemyPot#operate,L64-L71@ @WndBag#L411-L412@
+2. `Level.drop` 在锅格拒绝非种子非果、无味果树种子、熟果、锅已有堆时再来的果子，或炼金工具被诅咒时的投料；反复抽八邻直到抽中 `EMPTY_SP`，没有次数上限。当前关卡存在时落地会以空角色踩格，锅格因而触发炼金。@Level#drop:978-993,drop:1019-1027,press:1168-1172@
+3. 后投的种子排在前面；恰好两项且首项种子、次项果子就播放特效，新建一枚果子并 `cook(seed)`，不按堆叠数量循环。用种子的 `alchemyClass` 无参构造并转药水，连同注入过程的异常都转为空返回；锅不检查这个返回值，销毁原堆后仍返回新建的果子，炼金再将非空结果投回锅格，熟果按上述规则挪开。若构造失败未注入，生果仍可能留锅，不能向玩家退还原堆。@Heap#drop:219-225,transmute:576-608@ @Blandfruit#cook@ @Plant#alchemyClass@ @Alchemy#transmute@ @Level#drop:980-993@
+
+`imbuePotion` 原地保存药水并返回果子自身；把药水标记为果子所有，药水图改成果图，说明切为熟果，按药水类型依次选名称和光色。未匹配也保留药水和熟果说明，不重置先前名称和光色。标记使药水 `setKnown` 不解锁鉴定。冰帽种子构造冰霜药，腐莓种子构造力量药，捕蝇草种子构造过量治疗药，不能从显示名反推种子。@Blandfruit#imbuePotion@ @Potion#ownedByFruit,setKnown@ @Icecap#L45-L54@ @Wandmaker#L304-L313@ @Flytrap#L37-L46@
+
+### 吃生果、吃熟果
+
+吃的动作不进普通 `Food.execute`。生果先拆一份，再按自身能量减饥、提示、操作、忙碌、图标、声音，基础花时 1，不给职业奖励。熟果先用饥饿阈值减饥，再拆一份，先花 1 并标忙才施药；两者都不做普通食物的溢出治疗。非吃动作才转父类。@Blandfruit#execute:88-115,execute:174-178@ @Food#execute:84-100@
+
+- 冰霜果五选一，顺序和冻肉片类似，但 0 不挡 29 层，2 只解毒、残废、虚弱和流血；1 和 3 仍是四分之一上限的树皮或封顶回血，4 没额外效果。火焰与毒气分别用 `set` 重设火焰、毒素附魔时长，麻痹气体改给有时长的土地附魔。火焰行动把脚下草变灰烬，触发攻击效果有机会点燃；毒素行动在自身位置放毒气，土地攻击效果尝试缠绕敌人。@Blandfruit#execute:115-153@ @FrozenCarpaccio#execute:38-65@ @FireImbue#set,act,proc@ @ToxicImbue#set,act@ @EarthImbue#proc@
+- 其余直接调药水 `apply(hero)`，不走药水的喝或确认流程。治疗和过量治疗实际对全局英雄补到上限或上限加等级两倍并解四种负面状态；力量加力量属性，强效还同步增加生命及上限，经验按距升级的差额发放。@Blandfruit#execute:152-153@ @PotionOfHealing#apply,heal@ @PotionOfOverHealing#apply,heal@ @PotionOfStrength#apply@ @PotionOfMight#apply@ @PotionOfExperience#apply@
+- 隐形受自动治疗药状态影响，心灵视野在深层锁定关且无魔法视力时会提前返回，否则施加视野并重新观察；漂浮施加飞行状态，净化延长气体免疫。药水自身提前返回不等于退出吃果。无覆盖的基础 `apply` 在英雄格调用碎裂。@PotionOfInvisibility#apply@ @PotionOfMindVision#apply@ @PotionOfLevitation#apply@ @PotionOfPurity#apply@ @Potion#apply@ @Blandfruit#execute:152-173@
+- 施药后才播吃饭声、图标、操作动画，再给缺血战士至多 5 点治疗，法师只充能并发粒子，盗贼与猎手无奖励。因而治疗药已补满时不再发战士的治疗粒子。@Blandfruit#execute:155-173@ @PotionOfHealing#heal@
+
+### 投掷和存读
+
+火焰、毒气、麻痹、冰霜、漂浮、净化这六种熟果让内含药水先 `cast`，随即从背包拆一份果子；其他果子走普通投掷。投射物按碰撞格而非鼠标格飞行，先置忙和选目标，飞完回调才拆投射物、调用其 `onThrow`，随后 `spendAndNext`。前一路回调拆的是药水，即使不在包里单件 `detachAll` 也返回它；后一路到此才消耗果子并作为物品掉落。若拆分返回空，链式 `onThrow` 会失败，不能当作成功落地。@Blandfruit#cast@ @Item#cast,detach:204-237,detachAll,onThrow@ @Hero#spendAndNext@ @Potion#cast,onThrow@
+
+药水碰到井、坑或 `Plant.checkPhase` 成立的格子会普通落地，否则动态调用碎裂。火焰检查中心和邻格的可燃性、角色与堆；毒气、麻痹、漂浮分别播撒毒气、麻痹气体和混乱气体；冰霜在可达范围施冻，净化按范围清气并扣总量。不能把投漂浮果写成给被砸者漂浮。@Potion#onThrow@ @PotionOfLiquidFlame#shatter@ @PotionOfToxicGas#shatter@ @PotionOfParalyticGas#shatter@ @PotionOfLevitation#shatter@ @PotionOfFrost#shatter@ @PotionOfPurity#shatter@
+
+先存读父类数量、等级、鉴定与诅咒等数据，另用 `POTIONATTRIB` 对应的 `potionattrib` 存药水对象。空对象不写键，非空带实际类名；恢复优先以此对象重新注入，重建显示和归属。只有缺键时才看旧 `name`，按大小写匹配旧英文名再构造相应种子烹调，例如 `Powerfruit` 用腐莓，`Heartfruit` 用捕蝇草，未知名保留原字符串。键存在但解码失败返回空时，直接注入会在写归属时失败，这条路径没有 `cook` 的捕获。@Blandfruit#POTIONATTRIB,storeInBundle,restoreFromBundle,imbuePotion:200-207,cook@ @Item#storeInBundle,restoreFromBundle@ @Bundle#put:243-253,contains,L85-L103@

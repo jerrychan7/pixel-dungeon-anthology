@@ -1,0 +1,97 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java：行数 1001；类型 7、方法 49、属性 39；字段 25、常量 14、枚举常量 0；匿名类 0、匿名方法 0。
+类 `Mob` L49–1001；字段 25、常量 9
+  常量 `TXT_DIED` L55
+  常量 `TXT_NOTICE1` L57
+  常量 `TXT_RAGE` L58
+  常量 `TXT_EXP` L59
+  字段 `SLEEPING` L61
+  字段 `HUNTING` L62
+  字段 `WANDERING` L63
+  字段 `FLEEING` L64
+  字段 `PASSIVE` L65
+  字段 `state` L66
+  字段 `spriteClass` L68
+  字段 `target` L70
+  字段 `defenseSkill` L72
+  字段 `EXP` L74
+  字段 `maxLvl` L75
+  字段 `dewLvl` L76
+  字段 `enemy` L78
+  字段 `enemySeen` L79
+  字段 `alerted` L80
+  常量 `TIME_TO_WAKE_UP` L82
+  字段 `hostile` L84
+  字段 `ally` L85
+  字段 `originalgen` L86
+  常量 `STATE` L88
+  常量 `SEEN` L89
+  常量 `TARGET` L90
+  常量 `ORIGINAL` L91
+  `getExp` L93–95 `int ()`
+  `isPassive` L97–99 `boolean ()`
+  `storeInBundle` L101–120 `void (Bundle bundle)`
+  `restoreFromBundle` L122–145 `void (Bundle bundle)`
+  `sprite` L147–154 `CharSprite ()`
+  `act` L156–186 `boolean ()`
+  `chooseEnemy` L188–258 `Char ()`
+  `moveSprite` L260–270 `boolean (int from, int to)`
+  `add` L272–287 `void (Buff buff)`
+  `remove` L289–296 `void (Buff buff)`
+  `canAttack` L298–300 `boolean (Char enemy)`
+  `getCloser` L302–396 `boolean (int target)`
+  `getFurther` L398–407 `boolean (int target)`
+  `updateSpriteState` L409–414 `void ()`
+  `move` L416–423 `void (int step)`
+  `attackDelay` L425–427 `float ()`
+  `doAttack` L429–442 `boolean (Char enemy)`
+  `onAttackComplete` L444–448 `void ()`
+  `defenseSkill` L450–464 `int (Char enemy)`
+  `defenseProc` L466–489 `int (Char enemy, int damage)`
+  `aggro` L491–496 `void (Char ch)`
+  `adj` L498–517 `int (int type)`
+  `damage` L519–530 `void (int dmg, Object src)`
+  `destroy` L532–555 `void ()`
+  `checkOriginalGenMobs` L557–564 `boolean ()`
+  `die` L566–644 `void (Object cause)`
+  字段 `loot` L646
+  字段 `lootOther` L647
+  字段 `lootChance` L648
+  字段 `lootChanceOther` L649
+  `createLoot` L651–685 `Item ()`
+  字段 `hero` L687
+  `createLootOther` L689–722 `Item ()`
+  字段 `vial` L724
+  字段 `level` L725
+  `explodeDew` L727–761 `void (int cell)`
+  `explodeDewHigh` L763–796 `void (int cell)`
+  `reset` L798–800 `boolean ()`
+  `beckon` L802–810 `void (int cell)`
+  `description` L812–814 `String ()`
+  `notice` L816–818 `void ()`
+  `yell` L820–822 `void (String str)`
+  `focusingHero` L825–827 `boolean ()`
+  接口 `AiState` L829–833
+    `act` L830 `boolean (boolean enemyInFOV, boolean justAlerted)`
+    `status` L832 `String ()`
+  类 `Sleeping` L835–868；常量 1
+    常量 `TAG` L837
+    `act` L839–862 `boolean (boolean enemyInFOV, boolean justAlerted)`
+    `status` L864–867 `String ()`
+  类 `Wandering` L870–907；常量 1
+    常量 `TAG` L872
+    `act` L874–901 `boolean (boolean enemyInFOV, boolean justAlerted)`
+    `status` L903–906 `String ()`
+  类 `Hunting` L909–946；常量 1
+    常量 `TAG` L911
+    `act` L913–940 `boolean (boolean enemyInFOV, boolean justAlerted)`
+    `status` L942–945 `String ()`
+  类 `Fleeing` L948–981；常量 1
+    常量 `TAG` L950
+    `act` L952–972 `boolean (boolean enemyInFOV, boolean justAlerted)`
+    `nowhereToRun` L974–975 `void ()`
+    `status` L977–980 `String ()`
+  类 `Passive` L983–998；常量 1
+    常量 `TAG` L985
+    `act` L987–992 `boolean (boolean enemyInFOV, boolean justAlerted)`
+    `status` L994–997 `String ()`

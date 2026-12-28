@@ -1,0 +1,289 @@
+{
+  "symbol": "FileOperations",
+  "depth": 1,
+  "targets": [
+    {
+      "name": "FileOperations",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 12,
+      "id": "class:c28321e144419024b43ddcaa5160d07e",
+      "qualifiedName": "com.watabou.utils::FileOperations",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "FileOperations",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+        "startLine": 12,
+        "id": "class:c28321e144419024b43ddcaa5160d07e",
+        "qualifiedName": "com.watabou.utils::FileOperations",
+        "language": "java"
+      },
+      "roots": [
+        "class:c28321e144419024b43ddcaa5160d07e"
+      ],
+      "nodeCount": 9,
+      "edgeCount": 12,
+      "affected": [
+        {
+          "id": "class:c28321e144419024b43ddcaa5160d07e",
+          "name": "FileOperations",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+          "startLine": 12
+        },
+        {
+          "id": "field:b0f3b368874c8811ab960f2da9ec35fe",
+          "name": "url2",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+          "startLine": 15
+        },
+        {
+          "id": "field:e77e798e69e70a21f44e846673ba7312",
+          "name": "url1",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+          "startLine": 13
+        },
+        {
+          "id": "method:00ae802ed73d930eb92a166d1b18a56e",
+          "name": "copyFile",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+          "startLine": 37
+        },
+        {
+          "id": "method:3df97bfe5eefd6a86625f9b26b8cd8b8",
+          "name": "main",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+          "startLine": 17
+        },
+        {
+          "id": "method:c232d9093a85ec937bce6e2d6ef3a6d6",
+          "name": "copyDirectiory",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+          "startLine": 64
+        },
+        {
+          "id": "method:9ec3632ceeb7f614660508d7a445b003",
+          "name": "delete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+          "startLine": 90
+        },
+        {
+          "id": "method:ae890c10410a6ba7c07857bd310db524",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java",
+          "startLine": 36
+        },
+        {
+          "id": "namespace:d69a85ad2def46a2880493b0657d4d51",
+          "name": "com.github.epd.sprout.windows.help",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java",
+          "startLine": 2
+        }
+      ],
+      "edges": [
+        {
+          "source": "class:c28321e144419024b43ddcaa5160d07e",
+          "target": "field:b0f3b368874c8811ab960f2da9ec35fe",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:c28321e144419024b43ddcaa5160d07e",
+          "target": "field:e77e798e69e70a21f44e846673ba7312",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:c28321e144419024b43ddcaa5160d07e",
+          "target": "method:00ae802ed73d930eb92a166d1b18a56e",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:3df97bfe5eefd6a86625f9b26b8cd8b8",
+          "target": "method:00ae802ed73d930eb92a166d1b18a56e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "copyFile"
+          },
+          "line": 25,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:c232d9093a85ec937bce6e2d6ef3a6d6",
+          "target": "method:00ae802ed73d930eb92a166d1b18a56e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "copyFile"
+          },
+          "line": 78,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "class:c28321e144419024b43ddcaa5160d07e",
+          "target": "method:9ec3632ceeb7f614660508d7a445b003",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:9ec3632ceeb7f614660508d7a445b003",
+          "target": "method:9ec3632ceeb7f614660508d7a445b003",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "delete"
+          },
+          "line": 103,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:ae890c10410a6ba7c07857bd310db524",
+          "target": "method:9ec3632ceeb7f614660508d7a445b003",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "FileOperations.delete"
+          },
+          "line": 38,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:3df97bfe5eefd6a86625f9b26b8cd8b8",
+          "target": "method:c232d9093a85ec937bce6e2d6ef3a6d6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "copyDirectiory"
+          },
+          "line": 31,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:ae890c10410a6ba7c07857bd310db524",
+          "target": "method:c232d9093a85ec937bce6e2d6ef3a6d6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "FileOperations.copyDirectiory"
+          },
+          "line": 40,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:c232d9093a85ec937bce6e2d6ef3a6d6",
+          "target": "method:c232d9093a85ec937bce6e2d6ef3a6d6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "copyDirectiory"
+          },
+          "line": 85,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d69a85ad2def46a2880493b0657d4d51",
+          "target": "class:c28321e144419024b43ddcaa5160d07e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.FileOperations"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        }
+      ]
+    }
+  ],
+  "nodeCount": 9,
+  "edgeCount": 12,
+  "affected": [
+    {
+      "name": "FileOperations",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 12
+    },
+    {
+      "name": "url2",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 15
+    },
+    {
+      "name": "url1",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 13
+    },
+    {
+      "name": "copyFile",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 37
+    },
+    {
+      "name": "main",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 17
+    },
+    {
+      "name": "copyDirectiory",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 64
+    },
+    {
+      "name": "delete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/FileOperations.java",
+      "startLine": 90
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java",
+      "startLine": 36
+    },
+    {
+      "name": "com.github.epd.sprout.windows.help",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java",
+      "startLine": 2
+    }
+  ]
+}

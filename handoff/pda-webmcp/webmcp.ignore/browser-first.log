@@ -1,0 +1,51 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/webmcp/webmcp.browser.test.tsx
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ❯ |app| src/ui/webmcp/webmcp.browser.test.tsx (3 tests | 3 failed) 73780ms
+   × 默认不注册。真人打开授权；Esc 只关授权；只读可停止。 20260ms
+   × 待确认不能重复输入；只认可真人确认，走一次真实地牢等待再复读 20010ms
+   × 取消不写入，切后台立即撤权，回到页面不重开，键盘和页面离开也撤权 20016ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |app| src/ui/webmcp/webmcp.browser.test.tsx > 默认不注册。真人打开授权；Esc 只关授权；只读可停止。
+Error: 没有找到 button.pd-webmcp
+ ❯ element src/ui/webmcp/webmcp.browser.test.tsx:29:21
+     27| const element = (selector: string) => {
+     28|   const found = document.querySelector<HTMLElement>(selector);
+     29|   if (!found) throw new Error(`没有找到 ${selector}`);
+       |                     ^
+     30|   return found;
+     31| };
+ ❯ src/ui/webmcp/webmcp.browser.test.tsx:86:26
+
+
+Trace:
+  step      locator                                                 start  duration  location
+  click     getByRole('button', { name: 'WebMCP', exact: false })    +1ms     179ms  src/ui/webmcp/webmcp.browser.test.tsx:34:19
+  keyboard  -                                                      +180ms      28ms  src/ui/webmcp/webmcp.browser.test.tsx:85:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |app| src/ui/webmcp/webmcp.browser.test.tsx > 待确认不能重复输入；只认可真人确认，走一次真实地牢等待再复读
+ FAIL  |app| src/ui/webmcp/webmcp.browser.test.tsx > 取消不写入，切后台立即撤权，回到页面不重开，键盘和页面离开也撤权
+Error: 没有找到 button.pd-webmcp
+ ❯ element src/ui/webmcp/webmcp.browser.test.tsx:29:21
+     27| const element = (selector: string) => {
+     28|   const found = document.querySelector<HTMLElement>(selector);
+     29|   if (!found) throw new Error(`没有找到 ${selector}`);
+       |                     ^
+     30|   return found;
+     31| };
+
+ ❯ src/ui/webmcp/webmcp.browser.test.tsx:33:40
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  03:12:04
+   Duration  75.91s (tests 100%)
+
+[ELIFECYCLE] Command failed with exit code 1.

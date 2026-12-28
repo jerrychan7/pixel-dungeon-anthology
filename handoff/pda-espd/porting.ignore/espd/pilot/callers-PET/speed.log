@@ -1,0 +1,5 @@
+
+Callers of "speed" (0):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::speed (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:153
+[i] No callers found for "speed"

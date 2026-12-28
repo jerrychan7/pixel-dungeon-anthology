@@ -1,0 +1,5 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java** — 76 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+15	import com.github.epd.sprout.plants.Sungrass;
+23	public class WandOfRegrowth extends Wand {
+48				GameScene.add(Blob.seed(bolt.collisionPos, (level() + 2) * 20, Regrowth.class));
+68			Buff.affect(attacker, Sungrass.Health.class).level =  effValue;

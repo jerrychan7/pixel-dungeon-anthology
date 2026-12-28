@@ -1,0 +1,10 @@
+
+Callers of "JournalPage" (2):
+
+class com.github.epd.sprout.items.teleporter::JournalPage (java) — app/src/main/java/com/github/epd/sprout/items/teleporter/JournalPage.java:8
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:27
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:35
+

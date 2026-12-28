@@ -1,0 +1,85 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java** — 83 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.items.Generator;
+4	import com.github.epd.sprout.levels.Level;
+5	import com.github.epd.sprout.levels.Terrain;
+6	import com.github.epd.sprout.levels.painters.Painter;
+7	import com.github.epd.sprout.plants.Plant;
+8	import com.watabou.utils.Point;
+9	import com.watabou.utils.Random;
+10	
+11	public class GardenRoom extends StandardRoom {
+12	
+13		@Override
+14		public int minWidth() {
+15			return Math.max(super.minWidth(), 5);
+16		}
+17	
+18		@Override
+19		public int minHeight() {
+20			return Math.max(super.minHeight(), 5);
+21		}
+22	
+23		@Override
+24		public float[] sizeCatProbs() {
+25			return new float[]{3, 1, 0};
+26		}
+27	
+28		@Override
+29		public void paint(Level level) {
+30			Painter.fill( level, this, Terrain.WALL );
+31			Painter.fill( level, this, 1, Terrain.GRASS );
+32			Painter.fill( level, this, 2, Terrain.HIGH_GRASS );
+33	
+34			if (Math.min(width(), height()) >= 7){
+35				Painter.fill( level, this, 3, Terrain.GRASS );
+36			}
+37	
+38			Point center = center();
+39	
+40			//place at least 2 plants for rooms with at least 9 in one dimensions
+41			if (Math.max(width(), height()) >= 9){
+42	
+43				//place 4 plants for very large rooms
+44				if (Math.min(width(), height()) >= 11) {
+45					Painter.drawLine(level, new Point(left+2, center.y), new Point(right-2, center.y), Terrain.HIGH_GRASS);
+46					Painter.drawLine(level, new Point(center.x, top+2), new Point(center.x, bottom-2), Terrain.HIGH_GRASS);
+47					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y-1)));
+48					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y-1)));
+49					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y+1)));
+50					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y+1)));
+51	
+52					//place 2 plants otherwise
+53					//left/right
+54				} else if (width() > height() || (width() == height() && Random.Int(2) == 0)){
+55					Painter.drawLine(level, new Point(center.x, top+2), new Point(center.x, bottom-2), Terrain.HIGH_GRASS);
+56					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y)));
+57					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y)));
+58	
+59					//top/bottom
+60				} else {
+61					Painter.drawLine(level, new Point(left+2, center.y), new Point(right-2, center.y), Terrain.HIGH_GRASS);
+62					level.plant( randomSeed(), level.pointToCell(new Point(center.x, center.y-1)));
+63					level.plant( randomSeed(), level.pointToCell(new Point(center.x, center.y+1)));
+64	
+65				}
+66	
+67				//place just one plant for smaller sized rooms
+68			} else {
+69				level.plant( randomSeed(), level.pointToCell(center));
+70			}
+71	
+72			for (Door door : connected.values()) {
+73				door.set( Door.Type.REGULAR );
+74			}
+75	
+76			super.paint(level);
+77		}
+78	
+79		private static Plant.Seed randomSeed(){
+80			return (Plant.Seed) Generator.random(Generator.Category.REALSEED);
+81		}
+82	}
+83	

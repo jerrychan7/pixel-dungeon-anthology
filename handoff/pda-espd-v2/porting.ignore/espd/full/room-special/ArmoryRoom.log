@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java** — 61 lines, 4 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.bombs.Bomb;
+6	import com.github.epd.sprout.items.Generator;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.keys.IronKey;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.levels.painters.Painter;
+12	import com.watabou.utils.Point;
+13	import com.watabou.utils.Random;
+14	
+15	public class ArmoryRoom extends SpecialRoom {
+16	
+17		public void paint(Level level) {
+18	
+19			Painter.fill(level, this, Terrain.WALL);
+20			Painter.fill(level, this, 1, Terrain.EMPTY);
+21	
+22			Door entrance = entrance();
+23			Point statue = null;
+24			if (entrance.x == left) {
+25				statue = new Point(right - 1,
+26						Random.Int(2) == 0 ? top + 1 : bottom - 1);
+27			} else if (entrance.x == right) {
+28				statue = new Point(left + 1, Random.Int(2) == 0 ? top + 1
+29						: bottom - 1);
+30			} else if (entrance.y == top) {
+31				statue = new Point(Random.Int(2) == 0 ? left + 1
+32						: right - 1, bottom - 1);
+33			} else if (entrance.y == bottom) {
+34				statue = new Point(Random.Int(2) == 0 ? left + 1
+35						: right - 1, top + 1);
+36			}
+37			if (statue != null) {
+38				Painter.set(level, statue, Terrain.STATUE);
+39			}
+40	
+41			int n = Random.IntRange(2, 3);
+42			for (int i = 0; i < n; i++) {
+43				int pos;
+44				do {
+45					pos = level.pointToCell(random());
+46				} while (level.map[pos] != Terrain.EMPTY
+47						|| level.heaps.get(pos) != null);
+48				level.drop(prize(level), pos);
+49			}
+50	
+51			entrance.set(Door.Type.LOCKED);
+52			level.addItemToSpawn(new IronKey(Dungeon.depth));
+53		}
+54	
+55		private static Item prize(Level level) {
+56			return Random.Int(6) == 0 ? new Bomb().random() : Generator
+57					.random(Random.oneOf(Generator.Category.ARMOR,
+58							Generator.Category.WEAPON));
+59		}
+60	}
+61	

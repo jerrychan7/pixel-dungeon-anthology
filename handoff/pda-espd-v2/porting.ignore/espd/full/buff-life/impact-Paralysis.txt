@@ -1,0 +1,134 @@
+
+Impact of changing "Paralysis" — 50 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Paralysis (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java:9
+app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java
+  class       Paralysis:9
+  constant    DURATION:11
+  method      duration:45
+  method      icon:30
+  method      attachTo:13
+  method      toString:35
+  method      detach:23
+  method      desc:40
+
+app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java
+  method      execute:26
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java
+  method      evolve:15
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java
+  method      evolve:14
+  namespace   com.github.epd.sprout.actors.blobs:1
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/King.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java
+  namespace   com.github.epd.sprout.items.wands:1
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java
+  namespace   com.github.epd.sprout.items.scrolls:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java
+  namespace   com.github.epd.sprout.items.wands:1
+
+app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java
+  namespace   com.github.epd.sprout.items.armor:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+  namespace   com.github.epd.sprout.actors.hero:2
+

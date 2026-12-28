@@ -1,0 +1,14 @@
+**show** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:676
+**Signature:** `void (Window wnd)`
+
+```java
+676		public static void show(Window wnd) {
+677			cancelCellSelector();
+678			scene.add(wnd);
+679		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:584), cancelCellSelector (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:744), Window (app/src/main/java/com/github/epd/sprout/ui/Window.java:20)
+**Called by ←** onClick (app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:178), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:69, 71, 73), tell (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:79), onSelect (app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:94), execute (app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:132), onClick (app/src/main/java/com/github/epd/sprout/windows/WndHero.java:287), examineObject (app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:323, 325, 329, +3 more), execute (app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:61), onClick (app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:59), tell (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:122), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:59, 113, 115), press (app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:76), +52 more

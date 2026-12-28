@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/melee/work.md sha256=3ebbd6a6080892cf1be8be0d1707bbf35df50a5334d3f919f64b4c7385b2bd0c
+porting.ignore/espd/full/melee/targets.txt sha256=90a4f97f6343156a4ec492383e35de909b3bf47be57c667bfaa6425e45a1dad6
+
+检查了 1 份文档、0 份源码，共 203 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/BattleAxe.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/Dagger.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/Glaive.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/weapon/melee/Knuckles.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0

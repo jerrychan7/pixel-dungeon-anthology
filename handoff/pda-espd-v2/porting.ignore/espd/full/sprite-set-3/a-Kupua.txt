@@ -1,0 +1,95 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java** — 93 lines, 10 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.blobs.Blob;
+6	import com.github.epd.sprout.actors.blobs.CorruptGas;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.items.quest.StoneOre;
+9	import com.github.epd.sprout.items.weapon.enchantments.Death;
+10	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+11	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.KupuaSprite;
+15	import com.watabou.utils.Random;
+16	
+17	import java.util.HashSet;
+18	
+19	public class Kupua extends Mob {
+20		//Gullin
+21	
+22		{
+23			name = Messages.get(this, "name");
+24			spriteClass = KupuaSprite.class;
+25	
+26			HP = HT = 525 + (adj(0) * Random.NormalIntRange(3, 7));
+27			defenseSkill = 15 + adj(1);
+28			baseSpeed = 2f;
+29	
+30			EXP = 10;
+31			maxLvl = 999;
+32	
+33			loot = new StoneOre();
+34			lootChance = 0.9f;
+35	
+36			properties.add(Property.UNDEAD);
+37			properties.add(Property.EVIL);
+38		}
+39	
+40		@Override
+41		public int damageRoll() {
+42			return Random.NormalIntRange(70 + adj(0), 160 + adj(0));
+43		}
+44	
+45		@Override
+46		public int attackSkill(Char target) {
+47			return 120 + adj(0);
+48		}
+49	
+50		@Override
+51		public int dr() {
+52			return 50 + adj(0);
+53		}
+54	
+55		@Override
+56		public void damage(int dmg, Object src) {
+57	
+58			if (!(src instanceof RelicMeleeWeapon || src instanceof JupitersWraith)) {
+59				int max = Math.round(dmg * .5f);
+60				dmg = Random.Int(1, max);
+61			}
+62	
+63			if (dmg > HT / 8) {
+64				GameScene.add(Blob.seed(pos, 30, CorruptGas.class));
+65			}
+66	
+67			super.damage(dmg, src);
+68		}
+69	
+70		@Override
+71		public String defenseVerb() {
+72			return Messages.get(this, "def");
+73		}
+74	
+75		@Override
+76		public String description() {
+77			return Messages.get(this, "desc");
+78		}
+79	
+80		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+81	
+82		static {
+83			IMMUNITIES.add(Death.class);
+84			IMMUNITIES.add(ToxicGas.class);
+85			IMMUNITIES.add(CorruptGas.class);
+86		}
+87	
+88		@Override
+89		public HashSet<Class<?>> immunities() {
+90			return IMMUNITIES;
+91		}
+92	}
+93	

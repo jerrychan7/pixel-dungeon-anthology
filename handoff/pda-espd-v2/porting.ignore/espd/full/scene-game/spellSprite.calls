@@ -1,0 +1,7 @@
+
+Callers of "spellSprite" (1):
+
+method com.github.epd.sprout.scenes::GameScene::spellSprite (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:635
+method      show
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:113
+

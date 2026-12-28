@@ -1,0 +1,7 @@
+
+Callers of "validateMastery" (1):
+
+method com.github.epd.sprout::Badges::validateMastery (java) — app/src/main/java/com/github/epd/sprout/Badges.java:137
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java:89
+

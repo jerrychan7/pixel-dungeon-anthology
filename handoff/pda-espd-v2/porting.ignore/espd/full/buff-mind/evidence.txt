@@ -1,0 +1,842 @@
+=== actors/blobs/ConfusionGas (44)
+25					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+26						if (!ch.immunities().contains(this.getClass()))
+27							Buff.prolong(ch, Vertigo.class, 2);
+28					}
+29				}
+30			}
+=== actors/blobs/CorruptGas (74)
+35
+36						if (!ch.immunities().contains(ConfusionGas.class) && Random.Int(3) == 0) {
+37							Buff.prolong(ch, Vertigo.class, 1);
+38						}
+39
+40						if (!ch.immunities().contains(this.getClass())) {
+=== actors/blobs/WaterOfAwareness (86)
+46			}
+47
+48			Buff.affect(hero, Awareness.class, Awareness.DURATION);
+49			Dungeon.observe();
+50
+51			Dungeon.hero.interrupt();
+=== actors/mobs/Bandit (52)
+27			if (super.steal(hero)) {
+28
+29				Buff.prolong(hero, Blindness.class, Random.Int(5, 12));
+30				Buff.affect(hero, Poison.class).set(
+31						Random.Int(5, 7) * Poison.durationFactor(enemy));
+32				Buff.prolong(hero, Cripple.class, Cripple.DURATION);
+=== actors/mobs/BanditKing (120)
+56		@Override
+57		public int attackProc(Char enemy, int damage) {
+58			if (enemy.buff(CountDown.class) == null) {
+59				Buff.affect(enemy, CountDown.class);
+60				state = FLEEING;
+61			}
+62
+76
+77				if (Dungeon.depth < 25) {
+78					Buff.prolong(hero, Blindness.class, Random.Int(5, 12));
+79					Buff.affect(hero, Poison.class).set(
+80							Random.Int(5, 7) * Poison.durationFactor(enemy));
+81					Buff.prolong(hero, Cripple.class, Cripple.DURATION);
+82					Dungeon.observe();
+83				} else if (hero.buff(CountDown.class) == null) {
+84					Buff.affect(enemy, CountDown.class);
+85				}
+86
+87				return true;
+=== actors/mobs/Bee (154)
+145		static {
+146			IMMUNITIES.add(Poison.class);
+147			IMMUNITIES.add(Amok.class);
+148		}
+149
+150		@Override
+=== actors/mobs/BlueCat (171)
+160			@Override
+161			protected void nowhereToRun() {
+162				if (buff(Terror.class) == null) {
+163					sprite.showStatus(CharSprite.NEGATIVE, TXT_RAGE);
+164					state = HUNTING;
+165				} else {
+=== actors/mobs/BlueWraith (184)
+43		public int attackProc(Char enemy, int damage) {
+44			if (Random.Int(10) == 0) {
+45				Buff.affect(enemy, Vertigo.class, Vertigo.duration(enemy));
+46				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+47			}
+48
+49			return damage;
+=== actors/mobs/BrokenRobot (269)
+45			HP = HT = 75 + (adj(0) * Random.NormalIntRange(4, 7));
+46			defenseSkill = 20 + adj(1);
+47			viewDistance = Light.DISTANCE;
+48
+49			EXP = 10;
+50			maxLvl = 25;
+258
+259		static {
+260			IMMUNITIES.add(Terror.class);
+261			IMMUNITIES.add(ToxicGas.class);
+262		}
+263
+=== actors/mobs/BrownBat (103)
+58		public int attackProc(Char enemy, int damage) {
+59			if (Random.Int(10) == 0) {
+60				Buff.prolong(enemy, Blindness.class, Random.Int(3, 10));
+61				GLog.n(Messages.get(BrownBat.class, "blind"));
+62				Dungeon.observe();
+63				state = FLEEING;
+=== actors/mobs/Brute (94)
+84
+85		static {
+86			IMMUNITIES.add(Terror.class);
+87		}
+88
+89		@Override
+=== actors/mobs/DemonGoo (205)
+46			spriteClass = DemonGooSprite.class;
+47			baseSpeed = 2f;
+48			viewDistance = Light.DISTANCE;
+49
+50			loot = new PotionOfMending();
+51			lootChance = 1f;
+=== actors/mobs/DM300 (266)
+250		static {
+251			IMMUNITIES.add(ToxicGas.class);
+252			IMMUNITIES.add(Terror.class);
+253		}
+254
+255		@Override
+=== actors/mobs/Eye (191)
+40			HP = HT = 130 + (adj(0) * Random.NormalIntRange(4, 7));
+41			defenseSkill = 20 + adj(1);
+42			viewDistance = Light.DISTANCE;
+43
+44			EXP = 13;
+45			maxLvl = 25;
+181
+182		static {
+183			IMMUNITIES.add(Terror.class);
+184		}
+185
+186		@Override
+=== actors/mobs/GoldThief (190)
+179			@Override
+180			protected void nowhereToRun() {
+181				if (buff(Terror.class) == null) {
+182					sprite.showStatus(CharSprite.NEGATIVE, TXT_RAGE);
+183					state = HUNTING;
+184				} else {
+=== actors/mobs/Golem (88)
+76
+77		static {
+78			IMMUNITIES.add(Amok.class);
+79			IMMUNITIES.add(Terror.class);
+80			IMMUNITIES.add(Sleep.class);
+81		}
+82
+=== actors/mobs/GreyOni (81)
+70
+71		static {
+72			IMMUNITIES.add(Amok.class);
+73			IMMUNITIES.add(Terror.class);
+74		}
+75
+76		@Override
+=== actors/mobs/GreyRat (117)
+101			RESISTANCES.add(ToxicGas.class);
+102			RESISTANCES.add(Burning.class);
+103			RESISTANCES.add(Vertigo.class);
+104			RESISTANCES.add(Poison.class);
+105			RESISTANCES.add(StenchGas.class);
+106			RESISTANCES.add(CorruptGas.class);
+=== actors/mobs/King (350)
+248		static {
+249			IMMUNITIES.add(Paralysis.class);
+250			IMMUNITIES.add(Vertigo.class);
+251		}
+252
+253		@Override
+=== actors/mobs/LitTower (204)
+191		static {
+192			IMMUNITIES.add(ToxicGas.class);
+193			IMMUNITIES.add(Terror.class);
+194			IMMUNITIES.add(ConfusionGas.class);
+195		}
+196
+=== actors/mobs/MagicEye (190)
+39			HP = HT = 400 + (adj(0) * Random.NormalIntRange(4, 7));
+40			defenseSkill = 40 + adj(1);
+41			viewDistance = Light.DISTANCE;
+42
+43			EXP = 16;
+44			maxLvl = 25;
+180
+181		static {
+182			IMMUNITIES.add(Terror.class);
+183		}
+184
+185		@Override
+=== actors/mobs/MineSentinel (257)
+119					int newPos;
+120					newPos = Random.element(spawnPoints);
+121					CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+122					pos = newPos;
+123					sprite.place(pos);
+124					sprite.visible = Dungeon.visible[pos];
+136					}
+137					if (newPos != -1) {
+138						CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+139						pos = newPos;
+140						sprite.place(pos);
+141						sprite.visible = Dungeon.visible[pos];
+235			IMMUNITIES.add(Leech.class);
+236			IMMUNITIES.add(Death.class);
+237			IMMUNITIES.add(Terror.class);
+238			IMMUNITIES.add(Amok.class);
+239			IMMUNITIES.add(Charm.class);
+240			IMMUNITIES.add(Sleep.class);
+241			IMMUNITIES.add(Burning.class);
+242			IMMUNITIES.add(ToxicGas.class);
+243			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+244			IMMUNITIES.add(Vertigo.class);
+245		}
+246
+247		@Override
+=== actors/mobs/Monk (114)
+103
+104		static {
+105			IMMUNITIES.add(Amok.class);
+106			IMMUNITIES.add(Terror.class);
+107		}
+108
+109		@Override
+=== actors/mobs/MrDestructo (210)
+199
+200		static {
+201			IMMUNITIES.add(Terror.class);
+202			IMMUNITIES.add(ToxicGas.class);
+203		}
+204
+=== actors/mobs/MrDestructo2dot0 (210)
+199
+200		static {
+201			IMMUNITIES.add(Terror.class);
+202			IMMUNITIES.add(ToxicGas.class);
+203		}
+204
+=== actors/mobs/Oni (83)
+72
+73		static {
+74			IMMUNITIES.add(Amok.class);
+75			IMMUNITIES.add(Terror.class);
+76		}
+77
+78		@Override
+=== actors/mobs/OrbOfZotMob (220)
+209
+210		static {
+211			IMMUNITIES.add(Terror.class);
+212			IMMUNITIES.add(ToxicGas.class);
+213		}
+214
+=== actors/mobs/Otiluke (217)
+195			IMMUNITIES.add(Leech.class);
+196			IMMUNITIES.add(Death.class);
+197			IMMUNITIES.add(Terror.class);
+198			IMMUNITIES.add(Amok.class);
+199			IMMUNITIES.add(Charm.class);
+200			IMMUNITIES.add(Sleep.class);
+201			IMMUNITIES.add(Burning.class);
+202			IMMUNITIES.add(ToxicGas.class);
+203			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+204			IMMUNITIES.add(Vertigo.class);
+205		}
+206
+207		@Override
+=== actors/mobs/pets/PET (299)
+289			IMMUNITIES.add(CorruptGas.class);
+290			IMMUNITIES.add(Bleeding.class);
+291			IMMUNITIES.add(Vertigo.class);
+292			IMMUNITIES.add(Roots.class);
+293		}
+294
+=== actors/mobs/PoisonGoo (287)
+66			boolean result = super.act();
+67
+68			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+69					&& enemySeen && enemy.buff(Poison.class) == null) {
+70				state = HUNTING;
+71			}
+251			@Override
+252			protected void nowhereToRun() {
+253				if (buff(Terror.class) == null) {
+254					state = HUNTING;
+255				} else {
+256					super.nowhereToRun();
+=== actors/mobs/RedWraith (179)
+87		public int attackProc(Char enemy, int damage) {
+88			if (Random.Int(4) == 0) {
+89				Buff.affect(enemy, Vertigo.class, Vertigo.duration(enemy));
+90				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+91			}
+92
+93			return damage;
+159		static {
+160			IMMUNITIES.add(Death.class);
+161			IMMUNITIES.add(Terror.class);
+162			IMMUNITIES.add(Amok.class);
+163			IMMUNITIES.add(Charm.class);
+164			IMMUNITIES.add(Sleep.class);
+165			IMMUNITIES.add(ToxicGas.class);
+166			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+167			IMMUNITIES.add(Vertigo.class);
+168			IMMUNITIES.add(Burning.class);
+169			IMMUNITIES.add(Paralysis.class);
+170			IMMUNITIES.add(Roots.class);
+=== actors/mobs/Scorpio (110)
+27			HP = HT = 100 + (adj(0) * Random.NormalIntRange(1, 3));
+28			defenseSkill = 24 + adj(1);
+29			viewDistance = Light.DISTANCE;
+30
+31			EXP = 14;
+32			maxLvl = 25;
+=== actors/mobs/SeekingBomb (143)
+132
+133		static {
+134			IMMUNITIES.add(Terror.class);
+135			IMMUNITIES.add(ToxicGas.class);
+136		}
+137
+=== actors/mobs/SeekingClusterBomb (151)
+140
+141		static {
+142			IMMUNITIES.add(Terror.class);
+143			IMMUNITIES.add(ToxicGas.class);
+144		}
+145
+=== actors/mobs/ShadowYog (194)
+100				}
+101				if (newPos != -1) {
+102					CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+103					pos = newPos;
+104					sprite.place(pos);
+105					sprite.visible = Dungeon.visible[pos];
+176
+177			IMMUNITIES.add(Death.class);
+178			IMMUNITIES.add(Terror.class);
+179			IMMUNITIES.add(Amok.class);
+180			IMMUNITIES.add(Charm.class);
+181			IMMUNITIES.add(Sleep.class);
+182			IMMUNITIES.add(Burning.class);
+183			IMMUNITIES.add(ToxicGas.class);
+184			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+185			IMMUNITIES.add(Vertigo.class);
+186		}
+187
+188		@Override
+=== actors/mobs/Shell (320)
+308		static {
+309			IMMUNITIES.add(ToxicGas.class);
+310			IMMUNITIES.add(Terror.class);
+311		}
+312
+313		@Override
+=== actors/mobs/SkeletonHand1 (97)
+57			boolean result = super.act();
+58
+59			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+60					&& enemySeen && enemy.buff(Burning.class) == null) {
+61				state = HUNTING;
+62			}
+=== actors/mobs/SkeletonHand2 (98)
+58			boolean result = super.act();
+59
+60			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+61					&& enemySeen && enemy.buff(Roots.class) == null) {
+62				state = HUNTING;
+63			}
+=== actors/mobs/SkeletonKing (132)
+63			boolean result = super.act();
+64
+65			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+66					&& enemySeen && enemy.buff(Weakness.class) == null) {
+67				state = HUNTING;
+68			}
+=== actors/mobs/Spinner (120)
+54			boolean result = super.act();
+55
+56			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+57					&& enemySeen && enemy.buff(Poison.class) == null) {
+58				state = HUNTING;
+59			}
+110			@Override
+111			protected void nowhereToRun() {
+112				if (buff(Terror.class) == null) {
+113					state = HUNTING;
+114				} else {
+115					super.nowhereToRun();
+=== actors/mobs/SteelBee (133)
+124		static {
+125			IMMUNITIES.add(Poison.class);
+126			IMMUNITIES.add(Amok.class);
+127		}
+128
+129		@Override
+=== actors/mobs/Succubus (141)
+36			HP = HT = 100 + (adj(0) * Random.NormalIntRange(5, 7));
+37			defenseSkill = 27 + adj(1);
+38			viewDistance = Light.DISTANCE;
+39
+40			EXP = 12;
+41			maxLvl = 25;
+59
+60			if (Random.Int(3) == 0) {
+61				Buff.affect(enemy, Charm.class, Charm.durationFactor(enemy)
+62						* Random.IntRange(3, 7)).object = id();
+63				enemy.sprite.centerEmitter().start(Speck.factory(Speck.HEART),
+64						0.2f, 5);
+65				Sample.INSTANCE.play(Assets.SND_CHARMS);
+66			}
+67
+68			return damage;
+=== actors/mobs/Thief (187)
+176			@Override
+177			protected void nowhereToRun() {
+178				if (buff(Terror.class) == null) {
+179					sprite.showStatus(CharSprite.NEGATIVE, TXT_RAGE);
+180					state = HUNTING;
+181				} else {
+=== actors/mobs/Tower (240)
+227		static {
+228			IMMUNITIES.add(ToxicGas.class);
+229			IMMUNITIES.add(Terror.class);
+230			IMMUNITIES.add(ConfusionGas.class);
+231		}
+232
+=== actors/mobs/Wraith (197)
+100		public int attackProc(Char enemy, int damage) {
+101			if (Random.Int(10) == 0) {
+102				Buff.affect(enemy, Vertigo.class, Vertigo.duration(enemy));
+103				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+104			}
+105
+106			return damage;
+177		static {
+178			IMMUNITIES.add(Death.class);
+179			IMMUNITIES.add(Terror.class);
+180			IMMUNITIES.add(Amok.class);
+181			IMMUNITIES.add(Charm.class);
+182			IMMUNITIES.add(Sleep.class);
+183			IMMUNITIES.add(ToxicGas.class);
+184			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+185			IMMUNITIES.add(Vertigo.class);
+186			IMMUNITIES.add(Burning.class);
+187			IMMUNITIES.add(Paralysis.class);
+188			IMMUNITIES.add(Roots.class);
+=== actors/mobs/Yog (721)
+125				}
+126				if (newPos != -1) {
+127					CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+128					pos = newPos;
+129					sprite.place(pos);
+130					sprite.visible = Dungeon.visible[pos];
+222
+223			IMMUNITIES.add(Death.class);
+224			IMMUNITIES.add(Terror.class);
+225			IMMUNITIES.add(Amok.class);
+226			IMMUNITIES.add(Charm.class);
+227			IMMUNITIES.add(Sleep.class);
+228			IMMUNITIES.add(Burning.class);
+229			IMMUNITIES.add(ToxicGas.class);
+230			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+231			IMMUNITIES.add(Vertigo.class);
+232		}
+233
+234		@Override
+322
+323			static {
+324				IMMUNITIES.add(Amok.class);
+325				IMMUNITIES.add(Sleep.class);
+326				IMMUNITIES.add(Terror.class);
+327				IMMUNITIES.add(Poison.class);
+328				IMMUNITIES.add(Vertigo.class);
+329				IMMUNITIES.add(ToxicGas.class);
+330			}
+331
+446
+447			static {
+448				IMMUNITIES.add(Amok.class);
+449				IMMUNITIES.add(Sleep.class);
+450				IMMUNITIES.add(Terror.class);
+451				IMMUNITIES.add(Burning.class);
+452				IMMUNITIES.add(ScrollOfPsionicBlast.class);
+453				IMMUNITIES.add(Vertigo.class);
+454				IMMUNITIES.add(ToxicGas.class);
+455			}
+456
+542
+543			static {
+544				IMMUNITIES.add(Amok.class);
+545				IMMUNITIES.add(Sleep.class);
+546				IMMUNITIES.add(Terror.class);
+547				IMMUNITIES.add(Poison.class);
+548				IMMUNITIES.add(Vertigo.class);
+549				IMMUNITIES.add(ToxicGas.class);
+550			}
+551
+669
+670			static {
+671				IMMUNITIES.add(Amok.class);
+672				IMMUNITIES.add(Sleep.class);
+673				IMMUNITIES.add(Terror.class);
+674				IMMUNITIES.add(Burning.class);
+675				IMMUNITIES.add(ScrollOfPsionicBlast.class);
+676				IMMUNITIES.add(Vertigo.class);
+677			}
+678
+679			@Override
+=== actors/mobs/Zot (319)
+297			IMMUNITIES.add(Leech.class);
+298			IMMUNITIES.add(Death.class);
+299			IMMUNITIES.add(Terror.class);
+300			IMMUNITIES.add(Amok.class);
+301			IMMUNITIES.add(Charm.class);
+302			IMMUNITIES.add(Sleep.class);
+303			IMMUNITIES.add(Burning.class);
+304			IMMUNITIES.add(ToxicGas.class);
+305			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+306			IMMUNITIES.add(Vertigo.class);
+307		}
+308
+309		@Override
+=== items/armor/glyphs/Affection (59)
+31				int duration = Random.IntRange(3, 7);
+32
+33				Buff.affect(attacker, Charm.class, Charm.durationFactor(attacker)
+34						* duration).object = defender.id();
+35				attacker.sprite.centerEmitter().start(Speck.factory(Speck.HEART),
+36						0.2f, 5);
+38				//duration *= Random.Float(0.5f, 1);
+39
+40				//Buff.affect(defender, Charm.class, Charm.durationFactor(defender)
+41				//		* duration).object = attacker.id();
+42				//defender.sprite.centerEmitter().start(Speck.factory(Speck.HEART),
+43				//		0.2f, 5);
+=== items/armor/RogueArmor (100)
+76					for (Mob mob : Dungeon.level.mobs) {
+77						if (Level.fieldOfView[mob.pos]) {
+78							Buff.prolong(mob, Blindness.class, 2);
+79							if (mob.state == mob.HUNTING) mob.state = mob.WANDERING;
+80							mob.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 4);
+81						}
+82					}
+83
+=== items/artifacts/TalismanOfForesight (256)
+100					}
+101					if (level > 24) {
+102						Buff.affect(hero, MindVision.class, (float) level);
+103					}
+104					if (level > 48 && Dungeon.depth > 50) {
+105						//Magic mapping with sokoban
+128					updateQuickslot();
+129
+130					Buff.affect(hero, Awareness.class, Awareness.DURATION);
+131					Dungeon.observe();
+132				}
+133			}
+=== items/artifacts/UnstableSpellbook (290)
+89			if (action.equals(AC_READ)) {
+90
+91				if (hero.buff(Blindness.class) != null)
+92					GLog.w(Messages.get(this, "blinded"));
+93				else if (!isEquipped(hero))
+94					GLog.i(Messages.get(this, "equip"));
+=== items/bombs/DizzyBomb (246)
+141							ch.damage(dmg, this);
+142							if (!ch.immunities().contains(ConfusionGas.class) && !(ch instanceof NPC)) {
+143								Buff.affect(ch, Vertigo.class, Vertigo.duration(ch));
+144							}
+145						}
+146
+=== items/bombs/HolyHandGrenade (251)
+71			if (action.equals(AC_LIGHTTHROW)) {
+72
+73				CellEmitter.get(hero.pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+74				lightingFuse = true;
+75				action = AC_THROW;
+76
+136							|| ch instanceof King || ch instanceof Warlock || ch instanceof Undead) {
+137						if (Random.Int(2) == 0) {
+138							Buff.affect(ch, Terror.class, Terror.DURATION).object = curUser.id();
+139							int dmg = Random.NormalIntRange(75, 300 - Random.Int(ch.dr()));
+140							if (dmg > 0) {
+141								ch.damage(dmg, this);
+142							}
+143						} else {
+144							Buff.affect(ch, Terror.class, Terror.DURATION).object = curUser.id();
+145							int dmg = Random.NormalIntRange(75, 300);
+146							if (dmg > 0) {
+147								ch.damage(dmg, this);
+=== items/consumables/TomeOfMastery (131)
+49			if (action.equals(AC_READ)) {
+50
+51				if (hero.buff(Blindness.class) != null) {
+52					GLog.w(TXT_BLINDED);
+53					return;
+54				}
+=== items/consumables/Torch (80)
+46
+47				detach(hero.belongings.backpack);
+48				Buff.affect(hero, Light.class, Light.DURATION);
+49
+50				Emitter emitter = hero.sprite.centerEmitter();
+51				emitter.start(FlameParticle.FACTORY, 0.2f, 3);
+=== items/food/Blackberry (80)
+32				switch (Random.Int(10)) {
+33					case 1:
+34						Buff.affect(hero, MindVision.class, MindVision.DURATION);
+35						Dungeon.observe();
+36
+37						if (Dungeon.level.mobs.size() > 0) {
+=== items/food/Blueberry (166)
+88					GLog.p(Messages.get(this, "eat"));
+89
+90					Buff.affect(hero, Awareness.class, 10f);
+91					Dungeon.observe();
+92
+93
+133					GLog.p(Messages.get(this, "eat"));
+134
+135					Buff.affect(hero, Awareness.class, 10f);
+136					Dungeon.observe();
+137
+138
+=== items/food/DeathCap (97)
+50						}
+51						hero.damage(Math.max(1, Math.round(hero.HP / 4)), this);
+52						Buff.prolong(hero, Blindness.class, Random.Int(5, 7));
+53						break;
+54					case 0:
+55					case 2:
+69						}
+70						hero.damage(Math.max(1, Math.round(hero.HP / 4)), this);
+71						Buff.prolong(hero, Blindness.class, Random.Int(6, 9));
+72						break;
+73				}
+74			}
+=== items/food/FrozenCarpaccio (92)
+55						Buff.detach(hero, Drowsy.class);
+56						Buff.detach(hero, Slow.class);
+57						Buff.detach(hero, Vertigo.class);
+58						break;
+59					case 3:
+60						GLog.i(Messages.get(this, "better"));
+=== items/food/FullMoonberry (69)
+35						GLog.p(Messages.get(this, "effect"));
+36						Buff.affect(hero, Strength.class);
+37						Buff.affect(hero, FullMoonStrength.class);
+38						Buff.affect(hero, Light.class, Light.DURATION);
+39						break;
+40					case 1:
+41						GLog.p(Messages.get(this, "effect"));
+42						Buff.affect(hero, Strength.class);
+43						Buff.affect(hero, FullMoonStrength.class);
+44						Buff.affect(hero, Barkskin.class).level(hero.HT * 2);
+45						Buff.affect(hero, Light.class, Light.DURATION);
+46						break;
+47				}
+48			}
+=== items/food/GoldenJelly (93)
+50								Buff.prolong(mob, Roots.class, 20);
+51						}
+52						Buff.affect(hero, Vertigo.class, 1f);
+53						break;
+54					case 0:
+55					case 2:
+66								Buff.prolong(mob, Roots.class, 10);
+67						}
+68						Buff.affect(hero, Vertigo.class, 3f);
+69						break;
+70				}
+71			}
+=== items/food/PixieParasol (104)
+75							}
+76						}
+77						Buff.affect(hero, Vertigo.class, 5f);
+78						Buff.affect(hero, BerryRegeneration.class).level(hero.HT);
+79						break;
+80				}
+=== items/potions/PotionOfMindVision (50)
+10	import com.github.epd.sprout.utils.GLog;
+11
+12	public class PotionOfMindVision extends Potion {
+13
+14		{
+15			initials = 7;
+17		}
+18
+19		private static final String TXT_PREVENTING = Messages.get(PotionOfMindVision.class, "prevent");
+20
+21		@Override
+22		public void apply(Hero hero) {
+28			}
+29
+30			Buff.affect(hero, MindVision.class, Dungeon.hero.buff(MagicSight.class) != null ? MindVision.DURATION * 4 : MindVision.DURATION);
+31			Dungeon.observe();
+32
+33			if (Dungeon.level.mobs.size() > 0) {
+=== items/scrolls/Scroll (187)
+30				ScrollOfMagicMapping.class, ScrollOfRecharging.class,
+31				ScrollOfRemoveCurse.class, ScrollOfTeleportation.class,
+32				ScrollOfUpgrade.class, ScrollOfRage.class, ScrollOfTerror.class,
+33				ScrollOfLullaby.class, ScrollOfMagicalInfusion.class,
+34				ScrollOfPsionicBlast.class, ScrollOfMirrorImage.class, ScrollOfRegrowth.class};
+35		private static final String[] runes = {
+104			if (action.equals(AC_READ)) {
+105
+106				if (hero.buff(Blindness.class) != null) {
+107					GLog.w(TXT_BLINDED);
+108				} else if (hero.buff(UnstableSpellbook.bookRecharge.class) != null
+109						&& hero.buff(UnstableSpellbook.bookRecharge.class)
+=== items/scrolls/ScrollOfPsionicBlast (95)
+45			curUser.damage(Math.max(curUser.HT / 5, curUser.HP / 2), this);
+46			Buff.prolong(curUser, Paralysis.class, Random.Int(4, 6));
+47			Buff.prolong(curUser, Blindness.class, Random.Int(6, 9));
+48			Dungeon.observe();
+49
+50			setKnown();
+=== items/scrolls/ScrollOfRage (62)
+30				mob.beckon(curUser.pos);
+31				if (Level.fieldOfView[mob.pos]) {
+32					Buff.prolong(mob, Amok.class, 5f);
+33				}
+34			}
+35
+=== items/scrolls/ScrollOfTerror (70)
+14	import com.watabou.noosa.audio.Sample;
+15
+16	public class ScrollOfTerror extends Scroll {
+17
+18		{
+19			initials = 10;
+33			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+34				if (Level.fieldOfView[mob.pos]) {
+35					Buff.affect(mob, Terror.class, Terror.DURATION).object = curUser
+36							.id();
+37
+38					if (mob.buff(Terror.class) != null) {
+39						count++;
+40						affected = mob;
+41					}
+=== items/wands/WandOfAmok (54)
+16	import com.watabou.utils.Random;
+17
+18	public class WandOfAmok extends Wand {
+19
+20		{
+21			name = Messages.get(this, "name");
+22			image = ItemSpriteSheet.WAND_AMOK;
+23		}
+24
+25		@Override
+27			Char ch = Actor.findChar(bolt.collisionPos);
+28			if (ch != null) {
+29				Buff.affect(ch, Amok.class, 3f + level());
+30			} else {
+31				GLog.i(Messages.get(this, "effect"));
+32			}
+43			if (defender.isAlive()) {
+44				if (level > Random.IntRange(0, 50))
+45					Buff.affect(defender, Amok.class, Random.IntRange(level() / 2, 2 * level));
+46			}
+47		}
+48
+=== items/wands/WandOfPrismaticLight (125)
+45
+46			if (curUser.viewDistance < 4)
+47				Buff.prolong(curUser, Light.class, 10f + level() * 5);
+48		}
+49
+50		private void affectTarget(Char ch) {
+56			//5 in (5+lvl) chance of failing
+57			if (Random.Int(5 + level) >= 5) {
+58				Buff.prolong(ch, Blindness.class, 2f + (level * 0.5f));
+59				ch.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 6);
+60			}
+61
+62			if (ch.properties().contains(Char.Property.UNDEAD)){
+=== items/wands/WandOfTransfusion (174)
+81					damageHero(Dungeon.hero.HP / 10);
+82
+83					//charms an enemy
+84				} else {
+85
+86					float duration = 5+level/5;
+87					Buff.affect(ch, Charm.class, Charm.durationFactor(ch) * duration).object = curUser.id();
+88
+89					ch.sprite.centerEmitter().start( Speck.factory( Speck.HEART ), 0.2f, 5 );
+90
+=== items/weapon/enchantments/Horror (83)
+36
+37				if (defender == Dungeon.hero) {
+38					Buff.affect(defender, Vertigo.class, Vertigo.duration(defender));
+39				} else {
+40					Buff.affect(defender, Terror.class, Terror.DURATION).object = attacker
+41							.id();
+42				}
+43
+58
+59				if (defender == Dungeon.hero) {
+60					Buff.affect(defender, Vertigo.class, Vertigo.duration(defender));
+61				} else {
+62					Buff.affect(defender, Terror.class, Terror.DURATION).object = attacker
+63							.id();
+64				}
+65
+=== items/weapon/enchantments/JupitersHorror (106)
+47
+48				if (defender == Dungeon.hero) {
+49					Buff.affect(defender, Vertigo.class, Vertigo.duration(defender));
+50				} else {
+51					Buff.affect(defender, Terror.class, Terror.DURATION).object = attacker
+52							.id();
+53					if (Random.Int(level + 11) >= 10) {
+54						//doExplode(defender.pos);
+=== plants/Blindweed (67)
+30			if (ch != null) {
+31				int len = Random.Int(5, 10);
+32				Buff.prolong(ch, Blindness.class, len);
+33				Buff.prolong(ch, Cripple.class, len);
+34				if (ch instanceof Mob) {
+35					if (((Mob) ch).state == ((Mob) ch).HUNTING) ((Mob) ch).state = ((Mob) ch).WANDERING;
+39
+40			if (Dungeon.visible[pos]) {
+41				CellEmitter.get(pos).burst(Speck.factory(Speck.LIGHT), 4);
+42			}
+43		}
+44
+=== plants/Dreamfoil (71)
+43					Buff.detach(ch, Drowsy.class);
+44					Buff.detach(ch, Slow.class);
+45					Buff.detach(ch, Vertigo.class);
+46				}
+47			}
+48		}
+=== plants/Stormvine (50)
+22
+23			if (ch != null) {
+24				Buff.affect(ch, Vertigo.class, Vertigo.duration(ch));
+25			}
+26		}
+27
+=== windows/WndHero (730)
+326					statSlot(TXT_MOVES3, Dungeon.pars[Dungeon.depth]);
+327					statSlot(TXT_MOVES4, Statistics.prevfloormoves);
+328					if (Dungeon.hero.buff(Dewcharge.class) != null) {
+329						int dewration = Dungeon.hero.buff(Dewcharge.class).dispTurnsInt();
+330						statSlot(TXT_MOVES_DEW, dewration);
+331					}
+332				}

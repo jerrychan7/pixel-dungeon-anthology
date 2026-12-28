@@ -1,0 +1,46 @@
+**app/src/main/java/com/watabou/utils/BitmapFilm.java** — 44 lines, 9 symbols · no other indexed file depends on it
+
+1	
+2	package com.watabou.utils;
+3	
+4	import android.graphics.Bitmap;
+5	import android.graphics.Rect;
+6	
+7	import java.util.HashMap;
+8	
+9	public class BitmapFilm {
+10	
+11		public Bitmap bitmap;
+12	
+13		protected HashMap<Object, Rect> frames = new HashMap<Object, Rect>();
+14	
+15		public BitmapFilm(Bitmap bitmap) {
+16			this.bitmap = bitmap;
+17			add(null, new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight()));
+18		}
+19	
+20		public BitmapFilm(Bitmap bitmap, int width) {
+21			this(bitmap, width, bitmap.getHeight());
+22		}
+23	
+24		public BitmapFilm(Bitmap bitmap, int width, int height) {
+25			this.bitmap = bitmap;
+26			int cols = bitmap.getWidth() / width;
+27			int rows = bitmap.getHeight() / height;
+28			for (int i = 0; i < rows; i++) {
+29				for (int j = 0; j < cols; j++) {
+30					Rect rect = new Rect(j * width, i * height, (j + 1) * width, (i + 1) * height);
+31					add(i * cols + j, rect);
+32				}
+33			}
+34		}
+35	
+36		public void add(Object id, Rect rect) {
+37			frames.put(id, rect);
+38		}
+39	
+40		public Rect get(Object id) {
+41			return frames.get(id);
+42		}
+43	}
+44	

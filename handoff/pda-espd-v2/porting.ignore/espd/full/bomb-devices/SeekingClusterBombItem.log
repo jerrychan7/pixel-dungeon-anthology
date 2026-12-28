@@ -1,0 +1,101 @@
+**app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java** — 99 lines, 11 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java, app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.bombs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.SeekingClusterBombNPC;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.watabou.utils.PathFinder;
+13	import com.watabou.utils.Random;
+14	
+15	import java.util.ArrayList;
+16	
+17	public class SeekingClusterBombItem extends Item {
+18	
+19		{
+20			name = Messages.get(this, "name");
+21			image = ItemSpriteSheet.SEEKING_CLUSTER_BOMB;
+22			defaultAction = AC_LIGHTTHROW;
+23			stackable = true;
+24		}
+25	
+26	
+27		private static boolean seek = false;
+28	
+29		private static final String AC_LIGHTTHROW = Messages.get(SeekingBombItem.class, "ac");
+30	
+31	
+32		@Override
+33		public ArrayList<String> actions(Hero hero) {
+34			ArrayList<String> actions = super.actions(hero);
+35			actions.add(AC_LIGHTTHROW);
+36			return actions;
+37		}
+38	
+39		@Override
+40		public void execute(Hero hero, String action) {
+41			if (action.equals(AC_LIGHTTHROW)) {
+42				seek = true;
+43				action = AC_THROW;
+44			} else {
+45				seek = false;
+46			}
+47			super.execute(hero, action);
+48		}
+49	
+50		@Override
+51		protected void onThrow(int cell) {
+52			if (Actor.findChar(cell) != null) {
+53				ArrayList<Integer> candidates = new ArrayList<>();
+54				for (int i : PathFinder.NEIGHBOURS8)
+55					if (Level.passable[cell + i])
+56						candidates.add(cell + i);
+57				int newCell = candidates.isEmpty() ? cell : Random
+58						.element(candidates);
+59	
+60				if (!Level.pit[newCell] && seek) {
+61					SeekingClusterBombNPC.spawnAt(newCell);
+62				} else {
+63					Dungeon.level.drop(this, newCell).sprite.drop(cell);
+64				}
+65	
+66			} else if (!Level.pit[cell] && seek) {
+67				SeekingClusterBombNPC.spawnAt(cell);
+68	
+69			} else {
+70	
+71				super.onThrow(cell);
+72			}
+73		}
+74	
+75	
+76		@Override
+77		public boolean isUpgradable() {
+78			return false;
+79		}
+80	
+81		@Override
+82		public boolean isIdentified() {
+83			return true;
+84		}
+85	
+86	
+87		@Override
+88		public int price() {
+89			return 20 * quantity;
+90		}
+91	
+92		@Override
+93		public String info() {
+94			return Messages.get(this, "desc");
+95		}
+96	
+97	
+98	}
+99	

@@ -1,0 +1,195 @@
+{
+  "symbol": "Bundle.getBooleanArray",
+  "targets": [
+    {
+      "name": "getBooleanArray",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 147,
+      "id": "method:43a84191d3a39880223634ad8ea4bc5b",
+      "qualifiedName": "com.watabou.utils::Bundle::getBooleanArray",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getBooleanArray",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 147,
+        "id": "method:43a84191d3a39880223634ad8ea4bc5b",
+        "qualifiedName": "com.watabou.utils::Bundle::getBooleanArray",
+        "language": "java"
+      },
+      "roots": [
+        "method:43a84191d3a39880223634ad8ea4bc5b"
+      ],
+      "callers": [
+        {
+          "id": "method:5fafb0c99419103dc624d535d23255b6",
+          "name": "restorePlaceholders",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/QuickSlot.java",
+          "startLine": 117,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            119
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f25958bf3781063d69978228a8dc9797",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+          "startLine": 87,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            92,
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 390,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            404,
+            405
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:5fafb0c99419103dc624d535d23255b6",
+          "target": "method:43a84191d3a39880223634ad8ea4bc5b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getBooleanArray"
+          },
+          "line": 119,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:f25958bf3781063d69978228a8dc9797",
+          "target": "method:43a84191d3a39880223634ad8ea4bc5b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getBooleanArray"
+          },
+          "line": 92,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:f25958bf3781063d69978228a8dc9797",
+          "target": "method:43a84191d3a39880223634ad8ea4bc5b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getBooleanArray"
+          },
+          "line": 93,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:43a84191d3a39880223634ad8ea4bc5b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getBooleanArray"
+          },
+          "line": 404,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "method:43a84191d3a39880223634ad8ea4bc5b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getBooleanArray"
+          },
+          "line": 405,
+          "column": 11,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "restorePlaceholders",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/QuickSlot.java",
+      "startLine": 117,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        119
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+      "startLine": 87,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        92,
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 390,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        404,
+        405
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 5000,
+  "truncated": false
+}

@@ -1,0 +1,226 @@
+{
+  "symbol": "shuffle",
+  "targets": [
+    {
+      "name": "shuffle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+      "startLine": 117,
+      "id": "method:216f99754fb6fac2625989ae003d480f",
+      "qualifiedName": "com.watabou.utils::Random::shuffle",
+      "language": "java"
+    },
+    {
+      "name": "shuffle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+      "startLine": 121,
+      "id": "method:eb7992ac63ea2982d3da7d81097bfb00",
+      "qualifiedName": "com.watabou.utils::Random::shuffle",
+      "language": "java"
+    },
+    {
+      "name": "shuffle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+      "startLine": 132,
+      "id": "method:6788126918e6035d9364006002b3fa02",
+      "qualifiedName": "com.watabou.utils::Random::shuffle",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Random.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "shuffle",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+        "startLine": 117,
+        "id": "method:216f99754fb6fac2625989ae003d480f",
+        "qualifiedName": "com.watabou.utils::Random::shuffle",
+        "language": "java"
+      },
+      "roots": [
+        "method:216f99754fb6fac2625989ae003d480f",
+        "method:eb7992ac63ea2982d3da7d81097bfb00",
+        "method:6788126918e6035d9364006002b3fa02"
+      ],
+      "callers": [
+        {
+          "id": "method:2756077e48600d20153ae1d8a8dfabb7",
+          "name": "createMobs",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java",
+          "startLine": 182,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            198
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:54e25fa5afdb5f7ac042373d3a411d98",
+          "name": "initForRun",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java",
+          "startLine": 52,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:de8d6b925a9ef0ff52aae793e296c858",
+          "name": "build",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java",
+          "startLine": 46,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            53
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ff361687b32d965bf2938c77d2bd33c3",
+          "name": "generateItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java",
+          "startLine": 129,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            257
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:2756077e48600d20153ae1d8a8dfabb7",
+          "target": "method:216f99754fb6fac2625989ae003d480f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.shuffle"
+          },
+          "line": 198,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:54e25fa5afdb5f7ac042373d3a411d98",
+          "target": "method:216f99754fb6fac2625989ae003d480f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.shuffle"
+          },
+          "line": 57,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:de8d6b925a9ef0ff52aae793e296c858",
+          "target": "method:216f99754fb6fac2625989ae003d480f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.shuffle"
+          },
+          "line": 53,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ff361687b32d965bf2938c77d2bd33c3",
+          "target": "method:216f99754fb6fac2625989ae003d480f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.shuffle"
+          },
+          "line": 257,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "createMobs",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java",
+      "startLine": 182,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        198
+      ],
+      "recursive": false
+    },
+    {
+      "name": "initForRun",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java",
+      "startLine": 52,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "build",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java",
+      "startLine": 46,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        53
+      ],
+      "recursive": false
+    },
+    {
+      "name": "generateItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java",
+      "startLine": 129,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        257
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 5000,
+  "truncated": false
+}

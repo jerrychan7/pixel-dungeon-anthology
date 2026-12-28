@@ -1,0 +1,103 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanLayouts2.java** — 101 lines, 10 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	public class SokobanLayouts2 {
+5	
+6		private static final int W = Terrain.WALL;
+7		private static final int D = Terrain.DOOR;
+8		private static final int M = Terrain.EMPTY;
+9	
+10		private static final int E = Terrain.EMPTY;
+11	
+12		private static final int H = Terrain.SOKOBAN_HEAP;
+13		private static final int F = Terrain.FLEECING_TRAP;
+14	
+15	
+16		public static final int[] SOKOBAN_VAULT_LEVEL = {
+17				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+18				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+19				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, M, M, M, M, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+20				W, W, W, W, W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, M, M, M, M, W, W, W, W, W, W, W,
+21				W, W, W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W, M, M, M, W, W, W, W, W, M, M, M, M, M, M, M, M, M, W, W, W, W, W, W,
+22				W, W, W, W, W, W, W, W, E, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W, W,
+23				W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W,
+24				W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, M, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W,
+25				W, W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, M, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W,
+26				W, W, W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, W, W, M, M, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W,
+27				W, W, W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W,
+28				W, W, W, W, W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+29				W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+30				W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+31				W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+32				W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+33				W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+34				W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W,
+35				W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W, W,
+36				W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W, W, W,
+37				W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W, W, W, W, W, W, M, M, W, W,
+38				W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W, W, W, W, W, M, M, M, W, W,
+39				W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, W, W, W, M, M, M, M, M, W, W,
+40				W, W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, M, M, M, M, M, M, W,
+41				W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W, M, M, M, M, M, M, W,
+42				W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, M, M, M, M, M, M, W, W,
+43				W, W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W,
+44				W, W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+45				W, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+46				W, M, M, M, M, M, M, W, W, W, W, W, M, M, M, M, M, M, M, M, W, W, M, M, M, M, M, M, M, M, M, W, M, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+47				W, M, M, M, M, M, W, W, W, W, W, W, M, M, M, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, W, W, W, M, M, M, M, M, M, M, M, M, M, M, W, W, W, W,
+48				W, M, M, M, M, W, W, W, W, W, W, W, M, M, M, M, M, M, W, W, W, W, M, M, M, M, M, M, M, M, W, W, W, W, M, M, M, M, M, M, M, M, M, W, W, W, W, W,
+49				W, M, M, M, M, W, W, W, W, W, W, W, M, M, M, M, M, M, W, W, W, W, M, M, M, M, M, M, M, M, W, W, W, W, M, M, M, M, M, M, M, W, W, W, W, W, W, W,
+50				W, M, M, M, M, W, W, W, W, W, W, W, M, M, M, M, M, M, W, W, W, W, W, M, M, M, M, M, W, W, W, W, W, W, M, M, M, M, M, M, M, W, W, W, W, W, W, W,
+51				W, M, M, M, M, W, W, W, W, W, W, W, W, M, M, M, W, W, W, W, W, W, W, M, M, M, M, M, W, W, W, W, W, W, M, M, M, M, M, M, M, W, W, W, W, W, W, W,
+52				W, W, M, M, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, M, M, M, M, M, W, W, W, W, W, W, W, M, M, M, M, M, M, W, W, W, W, W, W, W,
+53				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, M, M, M, W, W, W, W, W, W, W, W, W, M, M, M, M, M, W, W, W, W, W, W, W,
+54				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, M, M, M, W, W, W, W, W, W, W, W,
+55				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W
+56		};
+57	
+58		public static final int[] DRAGON_CAVE = {
+59				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+60				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+61				W, W, W, W, W, W, W, M, W, W, M, W, W, W, W, W, W, W, W, W, W, W, F, F, F, F, F, F, F, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+62				W, W, M, M, M, M, M, W, M, M, W, W, W, W, M, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+63				W, W, H, W, M, M, M, W, W, W, W, W, W, M, H, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+64				W, W, W, M, M, M, M, W, W, W, W, W, M, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+65				W, W, W, W, M, M, M, W, W, W, W, W, M, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W,
+66				W, W, W, W, M, W, W, W, W, W, W, M, W, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, H, H, W, W, W, W, W, W,
+67				W, W, W, W, M, W, W, W, W, M, M, M, M, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, H, H, H, H, W, W, W, W, W,
+68				W, W, W, W, M, W, W, W, W, M, W, W, M, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, H, H, H, H, W, W, W, W, W,
+69				W, W, W, W, M, W, W, W, W, M, W, W, M, M, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, M, H, H, M, W, W, W, W, W,
+70				W, W, W, W, M, M, W, W, M, M, W, W, W, M, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, M, M, W, W, W, W, W, W, W,
+71				W, W, W, W, W, M, W, W, M, W, W, W, W, M, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, M, W, W, W, W, W, W, W, W,
+72				W, W, W, W, W, M, M, M, M, W, W, W, W, M, M, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, M, M, W, W, W, W, W, W, W,
+73				W, W, W, W, W, W, M, M, W, W, W, W, W, W, M, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, M, W, W, W, W, W, W, W,
+74				W, W, W, W, W, W, M, W, W, W, W, W, W, W, W, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, M, M, W, W, W, W, W, W,
+75				W, W, W, W, W, M, M, W, W, W, W, W, W, W, W, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, M, M, W, W, W, W, W,
+76				W, W, W, W, W, M, W, W, W, W, W, W, W, W, W, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, M, W, W, W, W, W,
+77				W, W, M, W, W, M, W, W, W, W, W, W, W, W, W, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, M, W, W, W, W, W,
+78				W, W, H, M, W, M, W, W, W, W, W, W, W, W, W, M, M, M, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, M, M, W, W, W, W,
+79				W, W, M, M, M, M, M, W, W, W, W, W, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, M, W, W, W, W,
+80				W, W, W, W, W, W, M, W, W, W, W, W, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, M, W, W, W, W,
+81				W, W, W, W, W, W, M, W, W, W, W, M, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, M, M, W, W, W, W,
+82				W, W, W, W, W, W, M, W, W, W, M, M, M, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, M, M, W, W, W, W,
+83				W, W, W, W, W, W, M, W, W, W, M, H, M, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, M, M, W, W, W, W,
+84				W, W, W, W, W, M, M, W, W, W, W, M, M, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, M, W, D, W, W, W,
+85				W, W, W, W, M, M, W, M, M, M, M, M, M, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, M, M, W, W, M, W, W,
+86				W, W, W, W, M, W, W, W, W, W, W, W, W, W, W, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, M, M, W, W, W, M, W, W,
+87				W, W, W, W, M, W, W, W, W, W, W, W, W, W, M, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, M, M, W, W, W, W, M, W, W,
+88				W, W, W, W, W, M, W, W, W, W, W, W, W, W, W, M, H, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, M, M, M, W, W, W, W, M, M, W, W,
+89				W, W, W, W, W, M, W, W, W, W, W, W, W, W, W, M, M, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, M, W, W, W,
+90				W, W, W, W, W, M, M, M, M, M, M, W, W, W, W, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, M, W, W, W,
+91				W, W, W, W, W, W, W, W, M, W, W, M, W, W, W, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, M, M, M, W, W, W,
+92				W, W, W, W, W, W, W, M, M, W, W, W, M, W, W, M, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, H, M, M, W, W, W, W,
+93				W, W, W, W, W, W, M, M, H, W, W, W, W, M, M, M, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, H, M, M, M, W, W, W,
+94				W, W, W, W, W, M, M, H, M, M, W, W, W, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, M, M, M, W, W, W,
+95				W, W, W, W, W, M, M, M, M, M, W, W, W, W, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, W, W, W, W, W,
+96				W, W, W, W, W, M, M, M, M, M, W, W, W, W, W, W, W, W, W, W, W, F, F, F, F, F, F, F, F, F, F, F, F, F, F, W, W, W, W, W, W, W, W, W, W, W, W, W,
+97				W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W
+98		};
+99	
+100	}
+101	

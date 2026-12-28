@@ -1,0 +1,42 @@
+# 简单发芽：怪物精灵怎样把攻击交还给角色，怎样跟随和离场
+
+同样是看见怪物发射东西，**蝎子的飞镖落地才执行普通攻击，龙的弹道结束才花时间并判命中，萨满的闪电消失却只放行回合**。区分这三条路径要看谁调用了完成方法，而不是看哪张攻击图播完。[蝎子](sprites/ScorpioSprite#onComplete,call) [红龙](actors/mobs/pets/RedDragon#onZapComplete,zap) [萨满](actors/mobs/Shaman#doAttack,call)
+
+## 什么时候创建、绑定和换帧
+
+- 场景初始化和两条动态添加路径都进 `addMobSprite`：用 `mob.sprite()` 反射调用 `spriteClass` 的无参构造，按当前格 `Dungeon.visible` 设可见，放进怪物组再 `link`。构造抛出 `Exception` 时工厂吞掉异常返回空；此处接着写 `visible`，没有备用图。[场景](scenes/GameScene#L185-L189,L610-L619,addMobSprite) [工厂](actors/mobs/Mob#spriteClass,sprite)
+- **创建不等于绑定**。怪物信息、宠物页、宠物加速和任务窗口各取新图；加睡眠时甚至用 `this.sprite().showSleep()`，并非直接拿已绑定字段。只有 `link` 才双向赋值、按格放置、向随机格转身，再让角色同步状态；同列不改变原朝向。不要给头像也创建场景血条。[信息](windows/WndInfoMob#L45-L45) [宠物](windows/WndHero#L447-L447) [加速](windows/WndPetHaste#L34-L34) [任务](windows/WndQuest#L10-L10) [睡眠](actors/mobs/Mob#add:282-285) [绑定](sprites/CharSprite#link,place,worldToCamera,turnTo,showSleep)
+- 以下各类都继承 `MobSprite`，以各构造器给的单格宽高切图，整数除法只算完整行列，先行后列编号。动画按给出的下标依次取矩形，重复下标也是独立的时间间隔。克隆重新按延时反算并四舍五入帧率，保留循环标志，共享矩形数组，但产生**不同的动画对象**。[切图](@noosa/TextureFilm#TextureFilm:41-50) [取帧与克隆](@noosa/MovieClip#frames:98-100,frames:103-108,clone)
+- 各构造器最后启动待机。普通 `play` 对同一对象在循环中或未播完时不重启；切换时清计时器、置首帧，传空则不改图。每次更新以 `Game.elapsed` 累加，严格大于帧间隔才推进；到末帧再跨一步才通知，循环动画先回零也通知。非循环的 `finished` 在进入循环前判断，不是每次扣时间都判断；长帧中若监听器没切动画，不能假定只通知一次。[播放](@noosa/MovieClip#play:66-68,play:72-84,updateAnimation) [待机拒绝打断死亡](sprites/CharSprite#idle)
+- 角色精灵自己当监听器。麻痹、冻结会暂停正常换帧，`CharSprite.update` 却仍逐次把当前动画送给监听器。`MobSprite.update` 先按关联怪物的睡眠状态设置标志，无绑定时为假。[监听和暂停](sprites/CharSprite#CharSprite:81-81,add:257-265,update:315-321) [父类更新](@noosa/MovieClip#update) [睡眠标志](sprites/MobSprite#update)
+- 移动时 `moveSprite` 要精灵可见且至少一端格可见才播跑动，否则直接放到终点。跑动由位置补间而非跑步循环结束：转身、播跑、设移动中，可见且从水上出发且不飞行才起涟漪；完成时清移动标志、移除补间、通知角色并唤醒等待者。跳跃补间另走落点涟漪和跳跃回调。[入口](actors/mobs/Mob#moveSprite) [移动](sprites/CharSprite#move,onComplete:398-419) [等待](actors/Actor#process:186-198)
+
+## 谁结算一次攻击
+
+追击状态在目标可见、未被它魅惑且能攻击时进 `doAttack`。普通怪物只查攻击者格 `Dungeon.visible`：可见则发 `sprite.attack(enemy.pos)`，不可见则当场 `attack(enemy)`；两路都随后花 `attackDelay()`，返回可见性的反值。[追击与攻击](actors/mobs/Mob#L916-L918,doAttack)
+
+单参数攻击转身后播 `attack`；另一个带回调的重载直接记下回调再转身播放，不转调单参数版本。动画完成时有回调先调用再清空，跳过通常分派；否则只认 `attack` 和 `operate` 的对象身份，先回待机，再通知角色。普通怪物此时对**届时的 `enemy` 字段**攻击，然后由角色调用 `next`；`zap` 的克隆即使每帧相同也不触发这条链。[精灵](sprites/CharSprite#attack:148-150,attack:153-156,onComplete:424-443) [怪物](actors/mobs/Mob#onAttackComplete) [角色](actors/Char#onAttackComplete)
+
+`act` 返回假时行动线程通知场景后等待；`next` 只在调用者仍是 `current` 时清空它，不是直接启动下一次攻击。场景更新在无人处理且英雄活着时启动或唤醒线程；中断或返回真但英雄已经死亡也能清空当前行动者并暂停。[调度](actors/Actor#next,processing,process:200-236) [场景](scenes/GameScene#update:419-441)
+
+### 同为普通攻击，何时播完不同
+
+- [Senior](actors/mobs/Senior#L11-L15) 用 [SeniorSprite](sprites/SeniorSprite#L8-L10,SeniorSprite:15-34)，从僧侣图中另取一段，拳和 `kick` 各有节奏。每次单参数攻击先走标准攻击，再抽一次浮点数，严格小于 `0.3f` 才改播踢腿。完成时只把踢腿替换为攻击对象再交父类，所以没有第二次伤害或额外时间。[切换与完成](sprites/SeniorSprite#attack,onComplete) [随机数](@utils/Random#Float:21-22)
+- [Yog 的腐烂之拳](actors/mobs/Yog#L239-L245) 用 [RottingFistSprite](sprites/RottingFistSprite#L8-L10,RottingFistSprite:15-31)，攻击虽只有一帧，仍留出上抛时间。父类攻击之后将速度设为竖直向上 `FALL_SPEED`，向下加速度为其四倍；每帧先更新速度再移动。**先交父类完成**，仅当传入的是攻击，才清速度和加速度、按角色此时的格重新放置、震屏，不依赖碰撞或可见性再判一次。[抛起与落地](sprites/RottingFistSprite#attack,onComplete) [位移](@noosa/Visual#updateMotion)
+- [Scorpio](actors/mobs/Scorpio#L25-L25,canAttack) 正常要求不相邻且魔法弹道到达目标。它的 [ScorpioSprite](sprites/ScorpioSprite#L10-L12,ScorpioSprite:17-35,blood) 在长待机后摆动，跑步重复帧，绿色血液；单参数攻击仍保留相邻时的父类近战分支。非相邻才把目标存入实例字段 `cellToAttack`，转身播独立的 `zap`。相邻指横纵格差最大值恰为一，包含对角，不包括同格。[判断](levels/Level#adjacent,distance) [分流](sprites/ScorpioSprite#attack)
+- 只有 `zap` 结束时不交父类，而是回待机，从父组回收飞行精灵，以**当时**的 `ch.pos` 为起点、先前记的格为终点，新建 `Dart` 取外观而非执行物品投掷。飞镖不自旋，补间时长由距离除速度得到；完成先 `kill` 再执行回调 `ch.onAttackComplete()`，不是按终点重新查受害者。[完成与回调](sprites/ScorpioSprite#onComplete,call) [飞行](sprites/MissileSprite#reset:22-27,reset:32-50,reset:64-66,onComplete) [Acidic](actors/mobs/Acidic#L9-L13) 的 [AcidicSprite](sprites/AcidicSprite#L7-L7,L9-L36) 重建动画和血色，仍继承这套攻击与回调。
+- 别把 [宠物 Scorpion](actors/mobs/pets/Scorpion#L18-L22,attackProc) 也做成射手。它的 [ScorpionSprite](sprites/ScorpionSprite#L12-L14,ScorpionSprite:19-35,blood) 直接继承 `MobSprite`，取同图另一段，同样绿血，普通相邻攻击，没有飞镖等待；麻痹判定在角色攻击处理。[普通条件](actors/mobs/Mob#canAttack)
+
+### 龙等弹道，闪电只等画面
+
+[红龙](actors/mobs/pets/RedDragon#L29-L29,canAttack,doAttack) 和 [暗影龙](actors/mobs/pets/ShadowDragon#L25-L25,canAttack,doAttack) 冷却中只能相邻攻击，否则要求魔法弹道到达；相邻仍走普通攻击。远处改查 `Level.fieldOfView` 两端的或值，任一在视野内就把敌人格交精灵并返回假；都不在则直接执行角色的 `zap()` 并返回真，不等动画。
+
+两龙用同一图不同段、相同灰米色血液和攻击克隆。`zap(cell)` 先转身播放，再在父组从角色格向目标格发火焰或暗影，随后播放施法音。暗影龙还分配了两个零的 `points` 数组，这个类的施法和回调均不使用它。[红龙精灵](sprites/RedDragonSprite#L15-L17,RedDragonSprite:24-42,blood,zap,call) [暗影龙精灵](sprites/ShadowDragonSprite#L15-L21,ShadowDragonSprite:26-44,blood,zap,call)
+
+两种特效都回收导弹、按距离设时长并持续发粒子；剩余时间减到非正先关发射再调用匿名回调。回调把精灵的 `ch` 转为对应龙，进 `onZapComplete` 而非只调 `next` 的 `call`。角色这才花时间、设冷却、低等级时用绿龙的文字喊话，再对当前敌人判命中；未中显示防御语，命中红龙造成双倍掷值且只对幸存者再掷是否点火，暗影龙造成三倍掷值。结算之后才 `next`。[导弹](effects/MagicMissile#fire,shadow,reset,update:171-181) [红龙](actors/mobs/pets/RedDragon#zap,onZapComplete,call) [暗影龙](actors/mobs/pets/ShadowDragon#zap,onZapComplete,call)
+
+[ShamanSprite](sprites/ShamanSprite#L9-L9,ShamanSprite:14-32,zap) 用萨满图和独立的攻击克隆；[ShellSprite](sprites/ShellSprite#L9-L9,ShellSprite:14-26,zap) 只重复同一帧，跑、死、攻都克隆循环待机，施法再克隆攻击。两者均**先**向父组添加 `Lightning(起始格,目标格,对应角色)`，再转身播放。构造闪电即播放雷声，剩余寿命非负仍按比例设透明度，严格小于零才移除并调用非空回调；角色 `call` 都只执行 `next`。[闪电](effects/Lightning#Lightning:31-32,Lightning:49-59,update:65-81) [萨满](actors/mobs/Shaman#L33-L33,call) [Shell](actors/mobs/Shell#L38-L38,call)
+
+- 两者 `canAttack` 也查魔法弹道，距离不超过一走父类；更远仍按 `Level.fieldOfView` 任一端决定画不画和是否返回假。无论画不画，花时间和命中判定都在 `doAttack` 内完成，命中水中非飞行者的加成按整数复合赋值截断，再伤害、火花、闪白；英雄另震屏并在死亡时记录失败，未中则显示防御语。[萨满](actors/mobs/Shaman#canAttack,doAttack) [Shell](actors/mobs/Shell#canAttack,doAttack)
+- Shell 远攻还在主闪电之后、花时间之前无条件 `zapAll(10)`，随后主攻击命中用剩余电量掷伤害并扣电，先扣再算水加成。行动时按电量抽数超过门槛且英雄活着也会 `zapAll(1)` 后接父类行动；受伤时有电则先 `zapAround(1)` 再受伤。这两处都不是调用一次精灵就额外暂停一次。[入口](actors/mobs/Shell#doAttack,act,damage)
+- 全场放电遍历克隆的怪物集合，选远于一格且活着的，再处理同条件英雄；周边放电按八邻格查活角色，跳过空格，英雄另算扣电。每个目标各查两端视野才画电弧，伤害却不依赖视野，非英雄的同一个伤害变量会被前面水中目标的加成修改。主目标可再被选到；不能按格合并，也不能等最后一条电弧才放行，每条都可能调用该角色的 `next`。[全场与周边](actors/mobs/Shell#zapAll,zapAround,call) [身份检查](actors/Actor#next)

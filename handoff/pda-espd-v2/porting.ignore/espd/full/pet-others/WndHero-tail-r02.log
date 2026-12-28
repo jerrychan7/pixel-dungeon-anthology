@@ -1,0 +1,26 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndHero.java** — 730 lines, 112 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/ui/StatusPane.java, app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java, app/src/main/java/com/watabou/noosa/ui/Button.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+709			if (petType == 12) {//shadow dragon - non elemental
+710				if (item instanceof Meat
+711						|| item instanceof ChargrilledMeat
+712						|| item instanceof FrozenCarpaccio
+713						|| item instanceof Plant.Seed
+714						|| item instanceof Blackberry
+715						|| item instanceof Blueberry
+716						|| item instanceof Cloudberry
+717						|| item instanceof Moonberry
+718						|| item instanceof FullMoonberry
+719						|| item instanceof MysteryMeat
+720						|| item instanceof Nut
+721						|| item instanceof ToastedNut
+722						) {
+723					nomnom = true;
+724				}
+725			}
+726			return nomnom;
+727		}
+728	
+729	}
+730	
+
+(lines 709–730 of 730 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

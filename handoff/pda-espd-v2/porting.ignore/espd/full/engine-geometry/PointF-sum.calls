@@ -1,0 +1,43 @@
+{
+  "symbol": "sum",
+  "targets": [
+    {
+      "name": "sum",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 107,
+      "id": "method:6e02c4d49b8b634cc2625cef76077860",
+      "qualifiedName": "com.watabou.utils::PointF::sum",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "sum",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 107,
+        "id": "method:6e02c4d49b8b634cc2625cef76077860",
+        "qualifiedName": "com.watabou.utils::PointF::sum",
+        "language": "java"
+      },
+      "roots": [
+        "method:6e02c4d49b8b634cc2625cef76077860"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

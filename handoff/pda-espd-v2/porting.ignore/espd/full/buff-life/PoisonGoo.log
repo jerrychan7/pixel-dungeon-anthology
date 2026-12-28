@@ -1,0 +1,289 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java** — 287 lines, 29 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.actors.buffs.Poison;
+11	import com.github.epd.sprout.actors.buffs.Roots;
+12	import com.github.epd.sprout.actors.buffs.Terror;
+13	import com.github.epd.sprout.effects.Pushing;
+14	import com.github.epd.sprout.effects.Speck;
+15	import com.github.epd.sprout.items.Gold;
+16	import com.github.epd.sprout.items.keys.SkeletonKey;
+17	import com.github.epd.sprout.items.potions.PotionOfMending;
+18	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+19	import com.github.epd.sprout.items.weapon.enchantments.Death;
+20	import com.github.epd.sprout.levels.Level;
+21	import com.github.epd.sprout.levels.SewerBossLevel;
+22	import com.github.epd.sprout.levels.Terrain;
+23	import com.github.epd.sprout.levels.features.Door;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.PoisonGooSprite;
+27	import com.github.epd.sprout.utils.GLog;
+28	import com.watabou.utils.Bundle;
+29	import com.watabou.utils.PathFinder;
+30	import com.watabou.utils.Random;
+31	
+32	import java.util.ArrayList;
+33	import java.util.HashSet;
+34	
+35	public class PoisonGoo extends Mob {
+36	
+37		protected static final float SPAWN_DELAY = 2f;
+38	
+39		private boolean gooSplit = false;
+40	
+41		private int gooGeneration = 0;
+42		private int goosAlive = 0;
+43	
+44		private static final String GOOGENERATION = "gooGeneration";
+45	
+46		{
+47			name = Messages.get(this, "name");
+48			HP = HT = 50;
+49			EXP = 10;
+50			defenseSkill = 12;
+51			spriteClass = PoisonGooSprite.class;
+52			baseSpeed = 2f;
+53	
+54			loot = new PotionOfMending();
+55			lootChance = 1f;
+56			FLEEING = new Fleeing();
+57	
+58			properties.add(Property.UNDEAD);
+59			properties.add(Property.BOSS);
+60		}
+61	
+62		private static final float SPLIT_DELAY = 1f;
+63	
+64		@Override
+65		protected boolean act() {
+66			boolean result = super.act();
+67	
+68			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+69					&& enemySeen && enemy.buff(Poison.class) == null) {
+70				state = HUNTING;
+71			}
+72			if (Level.water[pos] && HP < HT) {
+73				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+74				HP++;
+75			} else if (Level.water[pos] && HP == HT && HT < 100) {
+76				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+77				HT = HT + 5;
+78				HP = HT;
+79			}
+80			return result;
+81		}
+82	
+83		@Override
+84		public int attackProc(Char enemy, int damage) {
+85			if (Random.Int(1) == 0) {
+86				Buff.affect(enemy, Poison.class).set(
+87						Random.Int(7, 10) * Poison.durationFactor(enemy));
+88				state = FLEEING;
+89			}
+90	
+91			return damage;
+92		}
+93	
+94		@Override
+95		public void move(int step) {
+96			super.move(step);
+97		}
+98	
+99		@Override
+100		public int damageRoll() {
+101			return Random.NormalIntRange(1, 10);
+102		}
+103	
+104		@Override
+105		public int attackSkill(Char target) {
+106			return 5;
+107		}
+108	
+109		@Override
+110		public int dr() {
+111			return 2;
+112		}
+113	
+114		@Override
+115		public void storeInBundle(Bundle bundle) {
+116			super.storeInBundle(bundle);
+117			bundle.put(GOOGENERATION, gooGeneration);
+118		}
+119	
+120		@Override
+121		public void restoreFromBundle(Bundle bundle) {
+122			super.restoreFromBundle(bundle);
+123			gooGeneration = bundle.getInt(GOOGENERATION);
+124		}
+125	
+126		@Override
+127		public int defenseProc(Char enemy, int damage) {
+128			gooSplit = false;
+129			for (Mob mob : Dungeon.level.mobs) {
+130				if (mob instanceof Goo) {
+131					gooSplit = true;
+132				}
+133			}
+134			if (HP >= damage + 2 && gooSplit) {
+135				ArrayList<Integer> candidates = new ArrayList<Integer>();
+136				boolean[] passable = Level.passable;
+137	
+138				int[] neighbours = {pos + 1, pos - 1, pos + Dungeon.level.getWidth(),
+139						pos - Dungeon.level.getWidth()};
+140				for (int n : neighbours) {
+141					if (passable[n] && Actor.findChar(n) == null) {
+142						candidates.add(n);
+143					}
+144				}
+145	
+146				if (candidates.size() > 0) {
+147					GLog.n(Messages.get(this, "divide"));
+148					PoisonGoo clone = split();
+149					clone.HP = (HP - damage) / 2;
+150					clone.pos = Random.element(candidates);
+151					clone.state = clone.HUNTING;
+152	
+153					if (Dungeon.level.map[clone.pos] == Terrain.DOOR) {
+154						Door.enter(clone.pos);
+155					}
+156	
+157					GameScene.add(clone, SPLIT_DELAY);
+158					Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+159	
+160					HP -= clone.HP;
+161				}
+162			}
+163	
+164			return damage;
+165		}
+166	
+167	
+168		private PoisonGoo split() {
+169			PoisonGoo clone = new PoisonGoo();
+170			clone.gooGeneration = gooGeneration + 1;
+171			if (buff(Burning.class) != null) {
+172				Buff.affect(clone, Burning.class).reignite(clone);
+173			}
+174			if (buff(Poison.class) != null) {
+175				Buff.affect(clone, Poison.class).set(2);
+176			}
+177			return clone;
+178		}
+179	
+180	
+181		@Override
+182		public void die(Object cause) {
+183	
+184			if (gooGeneration > 0) {
+185				lootChance = 0;
+186			}
+187	
+188			super.die(cause);
+189	
+190			for (Mob mob : Dungeon.level.mobs) {
+191	
+192				if (mob instanceof Goo || mob instanceof PoisonGoo) {
+193					goosAlive++;
+194				}
+195	
+196			}
+197	
+198			if (goosAlive == 0) {
+199				((SewerBossLevel) Dungeon.level).unseal();
+200	
+201				GameScene.bossSlain();
+202				Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+203	
+204				Dungeon.level.drop(new Gold(Random.Int(900, 2000)), pos).sprite.drop();
+205	
+206			} else {
+207	
+208				Dungeon.level.drop(new Gold(Random.Int(100, 200)), pos).sprite.drop();
+209			}
+210	
+211			yell(Messages.get(this, "die"));
+212		}
+213	
+214		@Override
+215		public void notice() {
+216			super.notice();
+217			yell(Messages.get(this, "notice"));
+218		}
+219	
+220		@Override
+221		public String description() {
+222			return Messages.get(this, "desc");
+223		}
+224	
+225	
+226		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+227	
+228		static {
+229			RESISTANCES.add(ToxicGas.class);
+230			RESISTANCES.add(Death.class);
+231			RESISTANCES.add(ScrollOfPsionicBlast.class);
+232		}
+233	
+234		@Override
+235		public HashSet<Class<?>> resistances() {
+236			return RESISTANCES;
+237		}
+238	
+239		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+240	
+241		static {
+242			IMMUNITIES.add(Roots.class);
+243		}
+244	
+245		@Override
+246		public HashSet<Class<?>> immunities() {
+247			return IMMUNITIES;
+248		}
+249	
+250		private class Fleeing extends Mob.Fleeing {
+251			@Override
+252			protected void nowhereToRun() {
+253				if (buff(Terror.class) == null) {
+254					state = HUNTING;
+255				} else {
+256					super.nowhereToRun();
+257				}
+258			}
+259		}
+260	
+261	
+262		public static void spawnAround(int pos) {
+263			for (int n : PathFinder.NEIGHBOURS4) {
+264				GLog.n(Messages.get(PoisonGoo.class, "squeeze"));
+265				int cell = pos + n;
+266				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+267					spawnAt(cell);
+268					GLog.n(Messages.get(PoisonGoo.class, "create"));
+269				}
+270			}
+271		}
+272	
+273		public static PoisonGoo spawnAt(int pos) {
+274	
+275			PoisonGoo b = new PoisonGoo();
+276	
+277			b.pos = pos;
+278			b.state = b.HUNTING;
+279			GameScene.add(b, SPAWN_DELAY);
+280	
+281			return b;
+282	
+283		}
+284	
+285	
+286	}
+287	

@@ -1,0 +1,72 @@
+**3 definitions named "Splash.at"**
+Returning 3 in full — pick the one you need (no Read required).
+
+**at** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Splash.java:13
+**Signature:** `void (int cell, final int color, int n)`
+
+```java
+13		public static void at(int cell, final int color, int n) {
+14			at(DungeonTilemap.tileCenterToWorld(cell), color, n);
+15		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** tileCenterToWorld (app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:62), at (app/src/main/java/com/github/epd/sprout/effects/Splash.java:17)
+**Called by ←** transmute (app/src/main/java/com/github/epd/sprout/items/Heap.java:579), die (app/src/main/java/com/github/epd/sprout/sprites/ShadowYogSprite.java:40), shatter (app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:74), splash (app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:282), die (app/src/main/java/com/github/epd/sprout/sprites/YogSprite.java:36), consecrate (app/src/main/java/com/github/epd/sprout/items/Heap.java:665), shatter (app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:77), burst (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:220), die (app/src/main/java/com/github/epd/sprout/sprites/LarvaSprite.java:39)
+
+---
+
+**at** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Splash.java:17
+**Signature:** `void (PointF p, final int color, int n)`
+
+```java
+17		public static void at(PointF p, final int color, int n) {
+18	
+19			if (n <= 0) {
+20				return;
+21			}
+22	
+23			Emitter emitter = GameScene.emitter();
+24			emitter.pos(p);
+25	
+26			FACTORY.color = color;
+27			FACTORY.dir = -3.1415926f / 2;
+28			FACTORY.cone = 3.1415926f;
+29			emitter.burst(FACTORY, n);
+30		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** burst (app/src/main/java/com/watabou/noosa/particles/Emitter.java:58), pos (app/src/main/java/com/watabou/noosa/particles/Emitter.java:41), emitter (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:639), PointF (app/src/main/java/com/watabou/utils/PointF.java:6), FACTORY (app/src/main/java/com/github/epd/sprout/effects/Splash.java:48)
+**Called by ←** at (app/src/main/java/com/github/epd/sprout/effects/Splash.java:14), melt (app/src/main/java/com/github/epd/sprout/effects/IceBlock.java:40)
+
+---
+
+**at** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/effects/Splash.java:32
+**Signature:** `void (PointF p, final float dir, final float cone,
+	                      final int color, int n)`
+
+```java
+32		public static void at(PointF p, final float dir, final float cone,
+33		                      final int color, int n) {
+34	
+35			if (n <= 0) {
+36				return;
+37			}
+38	
+39			Emitter emitter = GameScene.emitter();
+40			emitter.pos(p);
+41	
+42			FACTORY.color = color;
+43			FACTORY.dir = dir;
+44			FACTORY.cone = cone;
+45			emitter.burst(FACTORY, n);
+46		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** burst (app/src/main/java/com/watabou/noosa/particles/Emitter.java:58), pos (app/src/main/java/com/watabou/noosa/particles/Emitter.java:41), emitter (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:639), PointF (app/src/main/java/com/watabou/utils/PointF.java:6), FACTORY (app/src/main/java/com/github/epd/sprout/effects/Splash.java:48)
+**Called by ←** act (app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:55), bloodBurstA (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:228)

@@ -1,0 +1,85 @@
+{
+  "symbol": "Signal.replace",
+  "targets": [
+    {
+      "name": "replace",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 40,
+      "id": "method:b8d425073fea38043ccf78fa12b52e4e",
+      "qualifiedName": "com.watabou.utils::Signal::replace",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "replace",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+        "startLine": 40,
+        "id": "method:b8d425073fea38043ccf78fa12b52e4e",
+        "qualifiedName": "com.watabou.utils::Signal::replace",
+        "language": "java"
+      },
+      "roots": [
+        "method:b8d425073fea38043ccf78fa12b52e4e"
+      ],
+      "callers": [
+        {
+          "id": "method:09672449c342bfc83226f52a1b11403e",
+          "name": "GameLog",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:09672449c342bfc83226f52a1b11403e",
+          "target": "method:b8d425073fea38043ccf78fa12b52e4e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "GLog.update.replace"
+          },
+          "line": 26,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "GameLog",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

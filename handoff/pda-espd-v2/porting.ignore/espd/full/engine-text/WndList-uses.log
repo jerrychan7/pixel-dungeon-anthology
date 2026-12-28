@@ -1,0 +1,10 @@
+
+Callers of "WndList" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndList (java) — app/src/main/java/com/github/epd/sprout/windows/WndList.java:9 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.windows::WndList::WndList (java) — app/src/main/java/com/github/epd/sprout/windows/WndList.java:17 (0):
+
+  (no callers)

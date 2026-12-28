@@ -1,0 +1,6 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java** — 100 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java
+17	import com.github.epd.sprout.plants.Phaseshift;
+18	import com.github.epd.sprout.plants.Starflower;
+21	public class RatKingRoom2 extends SpecialRoom {
+77					prize = new Phaseshift.Seed();
+83					prize = new Starflower.Seed();

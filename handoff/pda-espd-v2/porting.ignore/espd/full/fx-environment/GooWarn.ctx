@@ -1,0 +1,11 @@
+
+  51		@Override
+  52		public void use(BlobEmitter emitter) {
+  53			super.use(emitter);
+> 54			emitter.pour(GooSprite.GooParticle.FACTORY, 0.03f);
+  55		}
+  56	
+  57		@Override
+  58		public String tileDesc() {
+  59			return Messages.get(this, "desc");
+

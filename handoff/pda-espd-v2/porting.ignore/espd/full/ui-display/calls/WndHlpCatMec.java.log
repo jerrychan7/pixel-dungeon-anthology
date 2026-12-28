@@ -1,0 +1,38 @@
+**app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java** — 36 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java
+
+1	package com.github.epd.sprout.windows.help;
+2	
+3	import com.github.epd.sprout.items.help.mechanics.GameProgress;
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.ui.NewRedButton;
+6	import com.github.epd.sprout.ui.Window;
+7	import com.watabou.noosa.Game;
+8	
+9	public class WndHlpCatMec extends Window {
+10		private static final int WIDTH = 120;
+11		private static final int BTN_HEIGHT = 20;
+12		private static final int GAP = 2;
+13		private int pos;
+14	
+15		public WndHlpCatMec() {
+16	
+17			super();
+18	
+19			addButton(new NewRedButton(Messages.get(WndHlpCatMec.class, "1")) {
+20				@Override
+21				protected void onClick() {
+22					hide();
+23					Game.scene().add(new WndHelp(new GameProgress()));
+24				}
+25			});
+26	
+27			resize(WIDTH, pos);
+28		}
+29	
+30		private void addButton(NewRedButton btn) {
+31			add(btn);
+32			btn.setRect(0, pos > 0 ? pos += GAP : 0, WIDTH, BTN_HEIGHT);
+33			pos += BTN_HEIGHT;
+34		}
+35	}
+36	

@@ -1,0 +1,242 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java** — 240 lines, 18 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.blobs.ConfusionGas;
+10	import com.github.epd.sprout.actors.blobs.ToxicGas;
+11	import com.github.epd.sprout.actors.buffs.Buff;
+12	import com.github.epd.sprout.actors.buffs.Terror;
+13	import com.github.epd.sprout.effects.CellEmitter;
+14	import com.github.epd.sprout.effects.Speck;
+15	import com.github.epd.sprout.effects.particles.BlastParticle;
+16	import com.github.epd.sprout.effects.particles.SmokeParticle;
+17	import com.github.epd.sprout.effects.particles.SparkParticle;
+18	import com.github.epd.sprout.items.Gold;
+19	import com.github.epd.sprout.items.VioletDewdrop;
+20	import com.github.epd.sprout.items.keys.SkeletonKey;
+21	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+22	import com.github.epd.sprout.items.weapon.enchantments.Death;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.levels.Terrain;
+25	import com.github.epd.sprout.levels.traps.LightningTrap;
+26	import com.github.epd.sprout.messages.Messages;
+27	import com.github.epd.sprout.scenes.GameScene;
+28	import com.github.epd.sprout.sprites.TowerSprite;
+29	import com.github.epd.sprout.utils.GLog;
+30	import com.github.epd.sprout.utils.Utils;
+31	import com.watabou.noosa.audio.Sample;
+32	import com.watabou.utils.Callback;
+33	import com.watabou.utils.PathFinder;
+34	import com.watabou.utils.Random;
+35	
+36	import java.util.HashSet;
+37	
+38	public class Tower extends Mob implements Callback {
+39	
+40		{
+41			name = Messages.get(this, "name");
+42			spriteClass = TowerSprite.class;
+43	
+44			HP = HT = 300 + (Dungeon.depth * Random.NormalIntRange(2, 5));
+45			defenseSkill = 0;
+46	
+47			EXP = 25;
+48	
+49			hostile = false;
+50			state = PASSIVE;
+51	
+52			loot = new VioletDewdrop();
+53			lootChance = 0.95f;
+54	
+55			properties.add(Property.IMMOVABLE);
+56			properties.add(Property.BOSS);
+57	
+58		}
+59	
+60		@Override
+61		public void beckon(int cell) {
+62			// Do nothing
+63		}
+64	
+65		private int bossAlive = 0;
+66	
+67		@Override
+68		public int damageRoll() {
+69			return 0;
+70		}
+71	
+72		@Override
+73		public void damage(int dmg, Object src) {
+74	
+75			for (Mob mob : Dungeon.level.mobs) {
+76				mob.beckon(Dungeon.hero.pos);
+77			}
+78	
+79			GLog.w(Messages.get(this, "alert"));
+80			CellEmitter.center(pos).start(
+81					Speck.factory(Speck.SCREAM), 0.3f, 3);
+82			Sample.INSTANCE.play(Assets.SND_CHALLENGE);
+83	
+84	
+85			super.damage(dmg, src);
+86		}
+87	
+88		@Override
+89		public int attackSkill(Char target) {
+90			return 0;
+91		}
+92	
+93		@Override
+94		public int dr() {
+95			return 10;
+96		}
+97	
+98		@Override
+99		protected boolean act() {
+100	
+101			switch (Random.Int(4)) {
+102				case 1:
+103					for (Mob mob : Dungeon.level.mobs) {
+104						if (mob instanceof Tower && mob != this) {
+105							mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+106							mob.sprite.flash();
+107						}
+108					}
+109					break;
+110				case 2:
+111					if (Dungeon.level.mobs.size() < 10) {
+112						BrokenRobot.spawnAround(pos);
+113						GLog.n(Messages.get(this, "print"));
+114					}
+115					break;
+116			}
+117	
+118			return super.act();
+119		}
+120	
+121		@Override
+122		public void call() {
+123			next();
+124		}
+125	
+126		@Override
+127		public String description() {
+128			return Messages.get(this, "desc");
+129		}
+130	
+131		public void explode(int cell) {
+132			// We're blowing up, so no need for a fuse anymore.
+133	
+134			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+135	
+136			if (Dungeon.visible[cell]) {
+137				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+138			}
+139	
+140			boolean terrainAffected = false;
+141			for (int n : PathFinder.NEIGHBOURS8) {
+142				int c = cell + n;
+143				if (c >= 0 && c < Dungeon.level.getLength()) {
+144					if (Dungeon.visible[c]) {
+145						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+146					}
+147	
+148					if (Level.flamable[c]) {
+149						Level.set(c, Terrain.EMBERS);
+150						GameScene.updateMap(c);
+151						terrainAffected = true;
+152					}
+153	
+154					Char ch = Actor.findChar(c);
+155					if (ch != null) {
+156						// those not at the center of the blast take damage less
+157						// consistently.
+158						int minDamage = c == cell ? Dungeon.depth + 5 : 1;
+159						int maxDamage = 10 + Dungeon.depth * 2;
+160	
+161						int dmg = Random.NormalIntRange(minDamage, maxDamage)
+162								- Random.Int(ch.dr());
+163						if (dmg > 0) {
+164							ch.damage(dmg, this);
+165						}
+166	
+167						if (ch == Dungeon.hero && !ch.isAlive())
+168							// constant is used here in the rare instance a player
+169							// is killed by a double bomb.
+170							Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+171									"bomb"));
+172					}
+173	
+174				}
+175			}
+176	
+177			if (terrainAffected) {
+178				Dungeon.observe();
+179			}
+180		}
+181	
+182	
+183		@Override
+184		public void add(Buff buff) {
+185		}
+186	
+187		@Override
+188		public void die(Object cause) {
+189	
+190			super.die(cause);
+191	
+192			explode(pos);
+193	
+194			for (Mob mob : Dungeon.level.mobs) {
+195	
+196				if (mob instanceof Tower || mob instanceof DM300) {
+197					bossAlive++;
+198				}
+199	
+200			}
+201	
+202			if (bossAlive == 0) {
+203	
+204				GameScene.bossSlain();
+205				Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+206				Dungeon.level.drop(new Gold(Random.Int(3000, 6000)), pos).sprite.drop();
+207	
+208			}
+209			explodeDew(pos);
+210		}
+211	
+212		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+213	
+214		static {
+215			RESISTANCES.add(Death.class);
+216			RESISTANCES.add(ScrollOfPsionicBlast.class);
+217			RESISTANCES.add(LightningTrap.Electricity.class);
+218		}
+219	
+220		@Override
+221		public HashSet<Class<?>> resistances() {
+222			return RESISTANCES;
+223		}
+224	
+225		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+226	
+227		static {
+228			IMMUNITIES.add(ToxicGas.class);
+229			IMMUNITIES.add(Terror.class);
+230			IMMUNITIES.add(ConfusionGas.class);
+231		}
+232	
+233		@Override
+234		public HashSet<Class<?>> immunities() {
+235			return IMMUNITIES;
+236		}
+237	
+238	
+239	}
+240	

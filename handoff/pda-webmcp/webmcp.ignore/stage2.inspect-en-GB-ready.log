@@ -1,0 +1,29 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial en-GB
+read only
+read ready field near 8 choices undefined chars 353
+goal health done 0
+CDP reply Completed ready undefined undefined false
+write [
+  'answer_dialog',
+  'choose_item',
+  'choose_target',
+  'observe',
+  'open_bag',
+  'pick_item',
+  'tap_neighbor',
+  'use_item',
+  'wait_once'
+]
+old after regrant NotFoundError
+read ready field near 8 choices undefined chars 353
+CDP reply Completed ready undefined undefined false
+CDP reply Completed settled undefined undefined false
+CDP reply Completed ready bag 5 true
+CDP reply Completed settled undefined undefined false
+CDP reply Completed ready item 3 true
+goal inspect done 2
+read ready item near undefined choices 3 chars 446
+error __ENTRY_FAILURE_TEXT__ is not defined
+downgrade/stop/reload OK

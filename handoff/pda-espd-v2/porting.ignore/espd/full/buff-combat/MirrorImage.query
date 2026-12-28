@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:a1139ebf750c29d3b9eb4ea3b09b905e",
+    "kind": "class",
+    "name": "MirrorImage",
+    "qualifiedName": "com.github.epd.sprout.actors.mobs.npcs::MirrorImage",
+    "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java",
+    "language": "java",
+    "startLine": 22,
+    "endLine": 163,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293147794
+  },
+  "score": 115.76543586021045
+}

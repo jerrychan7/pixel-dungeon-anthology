@@ -1,0 +1,13 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/npc-sheep/round-01/npc-sheep.md sha256=d69e60aad307294b9c3044bdfe3e5ea734662ffecbee3cda1fab003a1028d472
+porting.ignore/espd/full/npc-sheep/targets.txt sha256=890e86fbe1941cd457e972c3a799bd671e8e680e6c055246cf1fbfc0f1b2cd4b
+
+检查了 1 份文档、0 份源码，共 177 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanStop.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=7

@@ -1,0 +1,296 @@
+{
+  "symbol": "chars",
+  "targets": [
+    {
+      "name": "chars",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 83,
+      "id": "field:71261e14aa76eb9c03550963774dfef1",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::chars",
+      "language": "java"
+    },
+    {
+      "name": "chars",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 301,
+      "id": "method:5116ee5f13e9ec4dbc0800497c9b8e1a",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::chars",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "chars",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 83,
+        "id": "field:71261e14aa76eb9c03550963774dfef1",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::chars",
+        "language": "java"
+      },
+      "roots": [
+        "field:71261e14aa76eb9c03550963774dfef1",
+        "method:5116ee5f13e9ec4dbc0800497c9b8e1a"
+      ],
+      "callers": [
+        {
+          "id": "method:08ecd25a66e57c8d0c4347ca56ee2512",
+          "name": "findPath",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1306,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1315
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8f0ee3546a4cdb0880ea3a6fd1147260",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:abfcf31e7dc5703d72aa87d55669b9b0",
+          "name": "findStep",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1325,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1338
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ba67f1a500df7b348cca460879f5738a",
+          "name": "summon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+          "startLine": 174,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            182
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dab3ea6a36faba8ff2b8610027cbe2bb",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1348,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1357
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e29fb3cf18f3acc27b819ff336dc1855",
+          "name": "useTargeting",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+          "startLine": 231,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            237
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:08ecd25a66e57c8d0c4347ca56ee2512",
+          "target": "method:5116ee5f13e9ec4dbc0800497c9b8e1a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.chars"
+          },
+          "line": 1315,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:8f0ee3546a4cdb0880ea3a6fd1147260",
+          "target": "method:5116ee5f13e9ec4dbc0800497c9b8e1a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.chars"
+          },
+          "line": 44,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:abfcf31e7dc5703d72aa87d55669b9b0",
+          "target": "method:5116ee5f13e9ec4dbc0800497c9b8e1a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.chars"
+          },
+          "line": 1338,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:ba67f1a500df7b348cca460879f5738a",
+          "target": "method:5116ee5f13e9ec4dbc0800497c9b8e1a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.chars"
+          },
+          "line": 182,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:dab3ea6a36faba8ff2b8610027cbe2bb",
+          "target": "method:5116ee5f13e9ec4dbc0800497c9b8e1a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.chars"
+          },
+          "line": 1357,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:e29fb3cf18f3acc27b819ff336dc1855",
+          "target": "method:5116ee5f13e9ec4dbc0800497c9b8e1a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.chars"
+          },
+          "line": 237,
+          "column": 7,
+          "provenance": null
+        }
+      ],
+      "total": 6,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "findPath",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1306,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1315
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "findStep",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1325,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1338
+      ],
+      "recursive": false
+    },
+    {
+      "name": "summon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/King.java",
+      "startLine": 174,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        182
+      ],
+      "recursive": false
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1348,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1357
+      ],
+      "recursive": false
+    },
+    {
+      "name": "useTargeting",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+      "startLine": 231,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        237
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 6,
+  "limit": 100000,
+  "truncated": false
+}

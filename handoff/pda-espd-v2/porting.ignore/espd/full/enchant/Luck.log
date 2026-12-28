@@ -1,0 +1,69 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java** — 67 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.items.wands.Wand;
+6	import com.github.epd.sprout.items.weapon.Weapon;
+7	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSprite;
+10	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+11	
+12	public class Luck extends Weapon.Enchantment {
+13	
+14		private static final String TXT_LUCKY = Messages.get(Luck.class, "name");
+15	
+16		private static ItemSprite.Glowing GREEN = new ItemSprite.Glowing(0x00FF00);
+17	
+18		@Override
+19		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+20			return false;
+21		}
+22	
+23		@Override
+24		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+25			int level = Math.max(0, weapon.level);
+26	
+27			int dmg = damage;
+28			for (int i = 1; i <= level + 1; i++) {
+29				dmg = Math.max(dmg, attacker.damageRoll() - i);
+30			}
+31	
+32			if (dmg > damage) {
+33				defender.damage(dmg - damage, this);
+34				return true;
+35			} else {
+36				return false;
+37			}
+38		}
+39	
+40		@Override
+41		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+42			int level = Math.max(0, weapon.level);
+43	
+44			int dmg = damage;
+45			for (int i = 1; i <= level + 1; i++) {
+46				dmg = Math.max(dmg, attacker.damageRoll() - i);
+47			}
+48	
+49			if (dmg > damage) {
+50				defender.damage(dmg - damage, this);
+51				return true;
+52			} else {
+53				return false;
+54			}
+55		}
+56	
+57		@Override
+58		public String name(String weaponName) {
+59			return String.format(TXT_LUCKY, weaponName);
+60		}
+61	
+62		@Override
+63		public Glowing glowing() {
+64			return GREEN;
+65		}
+66	}
+67	

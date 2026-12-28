@@ -1,0 +1,336 @@
+{
+  "symbol": "interpolate",
+  "targets": [
+    {
+      "name": "interpolate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+      "startLine": 6,
+      "id": "method:c02f427ae24211a4bb43c5bda0aec64a",
+      "qualifiedName": "com.watabou.utils::ColorMath::interpolate",
+      "language": "java"
+    },
+    {
+      "name": "interpolate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+      "startLine": 31,
+      "id": "method:6e865d7449f3734f86548030edceb649",
+      "qualifiedName": "com.watabou.utils::ColorMath::interpolate",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/ColorMath.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "interpolate",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+        "startLine": 6,
+        "id": "method:c02f427ae24211a4bb43c5bda0aec64a",
+        "qualifiedName": "com.watabou.utils::ColorMath::interpolate",
+        "language": "java"
+      },
+      "roots": [
+        "method:c02f427ae24211a4bb43c5bda0aec64a",
+        "method:6e865d7449f3734f86548030edceb649"
+      ],
+      "callers": [
+        {
+          "id": "method:0e4c6115b414ec7d6ef7369fe3b5ebd0",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java",
+          "startLine": 62,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:14fe0bcff369734574a1121ff0bd31c5",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java",
+          "startLine": 71,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            77
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:49348cf2abc6416b5762e55120dfe0ca",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+          "startLine": 316,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            414
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "name": "random",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6e865d7449f3734f86548030edceb649",
+          "name": "interpolate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+          "startLine": 31,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ccd639992e47ca5b14dff9cb67520728",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+          "startLine": 68,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            74
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5b680a5033c4e5db4b72125f8aa84fbf",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 144,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            157
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0e4c6115b414ec7d6ef7369fe3b5ebd0",
+          "target": "method:c02f427ae24211a4bb43c5bda0aec64a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.interpolate"
+          },
+          "line": 68,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:14fe0bcff369734574a1121ff0bd31c5",
+          "target": "method:c02f427ae24211a4bb43c5bda0aec64a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.interpolate"
+          },
+          "line": 77,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:49348cf2abc6416b5762e55120dfe0ca",
+          "target": "method:c02f427ae24211a4bb43c5bda0aec64a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.interpolate"
+          },
+          "line": 414,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:6141ce9f5bdff2b02d8fe47433014f6a",
+          "target": "method:c02f427ae24211a4bb43c5bda0aec64a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "interpolate"
+          },
+          "line": 42,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:6e865d7449f3734f86548030edceb649",
+          "target": "method:c02f427ae24211a4bb43c5bda0aec64a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "interpolate"
+          },
+          "line": 38,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:ccd639992e47ca5b14dff9cb67520728",
+          "target": "method:c02f427ae24211a4bb43c5bda0aec64a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.interpolate"
+          },
+          "line": 74,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:5b680a5033c4e5db4b72125f8aa84fbf",
+          "target": "method:6e865d7449f3734f86548030edceb649",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ColorMath.interpolate"
+          },
+          "line": 157,
+          "column": 15,
+          "provenance": null
+        }
+      ],
+      "total": 7,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java",
+      "startLine": 62,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java",
+      "startLine": 71,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        77
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Speck.java",
+      "startLine": 316,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        414
+      ],
+      "recursive": false
+    },
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "interpolate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/ColorMath.java",
+      "startLine": 31,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+      "startLine": 68,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        74
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 144,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        157
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 7,
+  "limit": 5000,
+  "truncated": false
+}

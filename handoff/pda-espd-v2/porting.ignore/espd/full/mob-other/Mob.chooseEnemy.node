@@ -1,0 +1,81 @@
+**chooseEnemy** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+**Signature:** `Char ()`
+
+```java
+188		protected Char chooseEnemy() {
+189	
+190			Terror terror = buff(Terror.class);
+191			if (terror != null) {
+192				Char source = (Char) Actor.findById(terror.object);
+193				if (source != null) {
+194					return source;
+195				}
+196			}
+197	
+198			// resets target if: the target is dead, the target has been lost
+199			// (wandering)
+200			// or if the mob is amoked and targeting the hero (will try to target
+201			// something else)
+202			if (enemy != null && !enemy.isAlive() || state == WANDERING
+203					|| (buff(Amok.class) != null && enemy == Dungeon.hero))
+204				enemy = null;
+205	
+206			// if there is no current target, find a new one.
+207			if (enemy == null) {
+208	
+209				HashSet<Char> enemies = new HashSet<Char>();
+210	
+211				// if the mob is amoked...
+212				if (buff(Amok.class) != null) {
+213	
+214					// try to find an enemy mob to attack first.
+215					for (Mob mob : Dungeon.level.mobs)
+216						if (mob != this && Level.fieldOfView[mob.pos]
+217								&& mob.hostile)
+218							enemies.add(mob);
+219					if (enemies.size() > 0)
+220						return Random.element(enemies);
+221	
+222					// try to find ally mobs to attack second.
+223					for (Mob mob : Dungeon.level.mobs)
+224						if (mob != this && Level.fieldOfView[mob.pos] && mob.ally)
+225							enemies.add(mob);
+226					if (enemies.size() > 0)
+227						return Random.element(enemies);
+228	
+229					// if there is nothing, go for the hero.
+230					return Dungeon.hero;
+231	
+232					// if the mob is not amoked...
+233				} else {
+234	
+235					// try to find ally mobs to attack.
+236					for (Mob mob : Dungeon.level.mobs)
+237						if (mob != this && Level.fieldOfView[mob.pos] && mob.ally)
+238							enemies.add(mob);
+239	
+240					// and add the hero to the list of targets.
+241					enemies.add(Dungeon.hero);
+242	
+243					//go after the closest enemy, preferring the hero if two are equidistant
+244					Char closest = null;
+245					for (Char curr : enemies) {
+246						if (closest == null
+247								|| Dungeon.level.distance(pos, curr.pos) < Dungeon.level.distance(pos, closest.pos)
+248								|| Dungeon.level.distance(pos, curr.pos) == Dungeon.level.distance(pos, closest.pos) && curr == Dungeon.hero) {
+249							closest = curr;
+250						}
+251					}
+252					return closest;
+253	
+254				}
+255	
+256			} else
+257				return enemy;
+258		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** chooseEnemy (app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:60) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:60], findById (app/src/main/java/com/github/epd/sprout/actors/Actor.java:293), buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), distance (app/src/main/java/com/github/epd/sprout/levels/Level.java:1432), element (app/src/main/java/com/watabou/utils/Random.java:101), chooseEnemy (app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:58) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:58], chooseEnemy (app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:60) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:60], chooseEnemy (app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:62) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:62], chooseEnemy (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:190) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:190], chooseEnemy (app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:61) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:61], chooseEnemy (app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:54) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:54], isAlive (app/src/main/java/com/github/epd/sprout/actors/Char.java:312), +4 more
+**Called by ←** act (app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:126), act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:172), act (app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:49), act (app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:65)

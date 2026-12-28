@@ -1,0 +1,5 @@
+
+Callers of "flipVertical" (0):
+
+field com.watabou.noosa::Image::flipVertical (java) — app/src/main/java/com/watabou/noosa/Image.java:19
+[i] No callers found for "flipVertical"

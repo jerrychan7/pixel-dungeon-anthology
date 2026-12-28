@@ -1,0 +1,511 @@
+{
+  "symbol": "union",
+  "targets": [
+    {
+      "name": "union",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 82,
+      "id": "method:86e65d537e38c62bebd6dd8e04a829ec",
+      "qualifiedName": "com.watabou.utils::Rect::union",
+      "language": "java"
+    },
+    {
+      "name": "union",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 100,
+      "id": "method:a833c03fcd908f4f5dcfc2a14d24013f",
+      "qualifiedName": "com.watabou.utils::Rect::union",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "union",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 82,
+        "id": "method:86e65d537e38c62bebd6dd8e04a829ec",
+        "qualifiedName": "com.watabou.utils::Rect::union",
+        "language": "java"
+      },
+      "roots": [
+        "method:86e65d537e38c62bebd6dd8e04a829ec",
+        "method:a833c03fcd908f4f5dcfc2a14d24013f"
+      ],
+      "callers": [
+        {
+          "id": "method:5d17e3b9a722e45592be8f907fbd0418",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+          "startLine": 40,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:734e6e2b0d26e1a550579b08891d21ce",
+          "name": "setupArea",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 113,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            116
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7bbbfea8d1198b889c703ea162874ead",
+          "name": "evolve",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a7f2375d0cf1ea62f6835f6bbf8b9caa",
+          "name": "evolve",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a833c03fcd908f4f5dcfc2a14d24013f",
+          "name": "union",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 100,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            101
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b40c327329f808d4e7f89eff675df69e",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 178,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            185
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c4f0340411e796b1f7a69b0f0764e875",
+          "name": "evolve",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ce894be66f71b36a0e61b6bcca14df41",
+          "name": "updateMapCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 82,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d7fe54572228257cdb17b0099b3f2386",
+          "name": "updateFogArea",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 80,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            81,
+            82
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:df029feecc2f5f3445f14881d1ab4a7f",
+          "name": "evolve",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java",
+          "startLine": 23,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f29168ade1e09f75cb268d74f4934a6e",
+          "name": "seed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+          "startLine": 35,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            44
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:5d17e3b9a722e45592be8f907fbd0418",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.union"
+          },
+          "line": 49,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:734e6e2b0d26e1a550579b08891d21ce",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.union"
+          },
+          "line": 116,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:7bbbfea8d1198b889c703ea162874ead",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.union"
+          },
+          "line": 32,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a7f2375d0cf1ea62f6835f6bbf8b9caa",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.union"
+          },
+          "line": 33,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a833c03fcd908f4f5dcfc2a14d24013f",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "union"
+          },
+          "line": 101,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:b40c327329f808d4e7f89eff675df69e",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.union"
+          },
+          "line": 185,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c4f0340411e796b1f7a69b0f0764e875",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.union"
+          },
+          "line": 37,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ce894be66f71b36a0e61b6bcca14df41",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.union"
+          },
+          "line": 83,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d7fe54572228257cdb17b0099b3f2386",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.union"
+          },
+          "line": 81,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d7fe54572228257cdb17b0099b3f2386",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "updated.union"
+          },
+          "line": 82,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:df029feecc2f5f3445f14881d1ab4a7f",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.union"
+          },
+          "line": 60,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:f29168ade1e09f75cb268d74f4934a6e",
+          "target": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "area.union"
+          },
+          "line": 44,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 11,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+      "startLine": 40,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setupArea",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 113,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        116
+      ],
+      "recursive": false
+    },
+    {
+      "name": "evolve",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "evolve",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "union",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 100,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        101
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 178,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        185
+      ],
+      "recursive": false
+    },
+    {
+      "name": "evolve",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateMapCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 82,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        83
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateFogArea",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 80,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        81,
+        82
+      ],
+      "recursive": false
+    },
+    {
+      "name": "evolve",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java",
+      "startLine": 23,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+      "startLine": 35,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        44
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 11,
+  "limit": 5000,
+  "truncated": false
+}

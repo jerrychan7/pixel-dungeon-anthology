@@ -1,0 +1,15 @@
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java

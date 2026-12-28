@@ -1,0 +1,67 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java** — 65 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.items.food.MysteryMeat;
+8	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+9	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.CrabSprite;
+12	import com.watabou.utils.Random;
+13	
+14	public class Crab extends Mob {
+15	
+16		{
+17			name = Messages.get(this, "name");
+18			spriteClass = CrabSprite.class;
+19	
+20			HP = HT = 18 + (adj(0) * Random.NormalIntRange(1, 3));
+21			defenseSkill = 5 + adj(1);
+22	
+23			EXP = 3;
+24			maxLvl = 9;
+25	
+26			if (Dungeon.moreLoots) {
+27				loot = new ScrollOfUpgrade();
+28				lootChance = 0.5f;
+29	
+30				lootOther = new ScrollOfMagicalInfusion();
+31				lootChanceOther = 1f;
+32	
+33			} else {
+34	
+35				loot = new MysteryMeat();
+36				lootChance = 0.5f;
+37			}
+38		}
+39	
+40		@Override
+41		public int damageRoll() {
+42			return Random.NormalIntRange(3, 6 + adj(0));
+43		}
+44	
+45		@Override
+46		public int attackSkill(Char target) {
+47			return 12 + adj(0);
+48		}
+49	
+50		@Override
+51		public int dr() {
+52			return 4;
+53		}
+54	
+55		@Override
+56		public String defenseVerb() {
+57			return Messages.get(this, "def");
+58		}
+59	
+60		@Override
+61		public String description() {
+62			return Messages.get(this, "desc");
+63		}
+64	}
+65	

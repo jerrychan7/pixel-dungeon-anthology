@@ -1,0 +1,412 @@
+**app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java** — 410 lines, 28 symbols · used by 17 files: app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java, app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java, app/src/main/java/com/github/epd/sprout/levels/MineLevel.java, +9 more
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Bones;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.mobs.Bestiary;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.items.Generator;
+12	import com.github.epd.sprout.items.Heap;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+15	import com.github.epd.sprout.items.scrolls.Scroll;
+16	import com.github.epd.sprout.levels.builders.Builder;
+17	import com.github.epd.sprout.levels.builders.LoopBuilder;
+18	import com.github.epd.sprout.levels.painters.Painter;
+19	import com.github.epd.sprout.levels.rooms.Room;
+20	import com.github.epd.sprout.levels.rooms.special.PitRoom;
+21	import com.github.epd.sprout.levels.rooms.special.ShopRoom;
+22	import com.github.epd.sprout.levels.rooms.special.SpecialRoom;
+23	import com.github.epd.sprout.levels.rooms.special.WeakFloorRoom;
+24	import com.github.epd.sprout.levels.rooms.standard.EntranceRoom;
+25	import com.github.epd.sprout.levels.rooms.standard.ExitRoom;
+26	import com.github.epd.sprout.levels.rooms.standard.StandardRoom;
+27	import com.watabou.utils.Bundle;
+28	import com.watabou.utils.Random;
+29	
+30	import java.util.ArrayList;
+31	import java.util.Collection;
+32	import java.util.Collections;
+33	import java.util.Iterator;
+34	
+35	public abstract class RegularLevel extends Level {
+36	
+37		protected ArrayList<Room> rooms;
+38	
+39		protected Builder builder;
+40	
+41		protected Room roomEntrance;
+42		protected Room roomExit;
+43	
+44		public int secretDoors;
+45	
+46		@Override
+47		protected boolean build() {
+48	
+49			builder = builder();
+50	
+51	
+52			ArrayList<Room> initRooms = initRooms();
+53			Random.shuffle(initRooms);
+54	
+55			do {
+56				for (Room r : initRooms) {
+57					r.neigbours.clear();
+58					r.connected.clear();
+59				}
+60				rooms = builder.build((ArrayList<Room>) initRooms.clone());
+61			} while (rooms == null);
+62	
+63			setPar();
+64	
+65			if (painter().paint(this, rooms)){
+66				return true;
+67			} else {
+68				return false;
+69			}
+70	
+71		}
+72	
+73		protected ArrayList<Room> initRooms() {
+74			ArrayList<Room> initRooms = new ArrayList<>();
+75			initRooms.add(roomEntrance = new EntranceRoom());
+76			initRooms.add(roomExit = new ExitRoom());
+77	
+78			int standards = standardRooms();
+79			for (int i = 0; i < standards; i++) {
+80				StandardRoom s;
+81				do {
+82					s = StandardRoom.createRoom();
+83				} while (!s.setSizeCat( standards-i ));
+84				i += s.sizeCat.roomValue-1;
+85				initRooms.add(s);
+86			}
+87	
+88			if (Dungeon.shopOnLevel())
+89				initRooms.add(new ShopRoom());
+90	
+91			int specials = specialRooms();
+92			SpecialRoom.initForFloor();
+93			for (int i = 0; i < specials; i++)
+94				initRooms.add(SpecialRoom.createRoom());
+95	
+96			return initRooms;
+97		}
+98	
+99		protected int standardRooms() {
+100			return 0;
+101		}
+102	
+103		protected int specialRooms() {
+104			return 0;
+105		}
+106	
+107		protected Builder builder(){
+108			return new LoopBuilder()
+109					.setLoopShape( 2 ,
+110							Random.Float(0.55f, 0.85f),
+111							Random.Float(0f, 0.5f));
+112		}
+113	
+114		protected abstract Painter painter();
+115	
+116		protected void placeTraps() {
+117	
+118			int nTraps = nTraps();
+119			float[] trapChances = trapChances();
+120	
+121			for (int i = 0; i < nTraps; i++) {
+122	
+123				int trapPos = Random.Int(getLength());
+124	
+125				if (map[trapPos] == Terrain.EMPTY || map[trapPos] == Terrain.WATER) {
+126					switch (Random.chances(trapChances)) {
+127						case 0:
+128							map[trapPos] = Terrain.SECRET_TOXIC_TRAP;
+129							break;
+130						case 1:
+131							map[trapPos] = Terrain.SECRET_FIRE_TRAP;
+132							break;
+133						case 2:
+134							map[trapPos] = Terrain.SECRET_PARALYTIC_TRAP;
+135							break;
+136						case 3:
+137							map[trapPos] = Terrain.SECRET_POISON_TRAP;
+138							break;
+139						case 4:
+140							map[trapPos] = Terrain.SECRET_ALARM_TRAP;
+141							break;
+142						case 5:
+143							map[trapPos] = Terrain.SECRET_LIGHTNING_TRAP;
+144							break;
+145						case 6:
+146							map[trapPos] = Terrain.SECRET_GRIPPING_TRAP;
+147							break;
+148						case 7:
+149							map[trapPos] = Terrain.SECRET_SUMMONING_TRAP;
+150							break;
+151					}
+152				} else {
+153					i--;
+154				}
+155			}
+156			buildFlagMaps();
+157		}
+158	
+159		protected int nTraps() {
+160			return Random.Int(1, (rooms.size() + Dungeon.depth) / 3);
+161		}
+162	
+163		protected float[] trapChances() {
+164			return new float[]{1, 1, 1, 1, 1, 1, 1, 1};
+165		}
+166	
+167		protected void setPar() {
+168			Dungeon.pars[Dungeon.depth] = 600;
+169		}
+170	
+171		@Override
+172		public int nMobs() {
+173			if (Dungeon.depth < 5 && !Statistics.amuletObtained) {
+174				return (10 + Dungeon.depth + Random.Int(3)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+175			} else if (!Statistics.amuletObtained) {
+176				return (5 + Dungeon.depth % 5 + Random.Int(3)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+177			} else {
+178				return (10 + (5 - Dungeon.depth % 5) + Random.Int(3)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+179			}
+180		}
+181	
+182		@Override
+183		protected void createMobs() {
+184			//on floor 1, 10 rats are created so the player can get level 2.
+185			int mobsToSpawn = Dungeon.depth == 1 ? 10 : nMobs();
+186	
+187			ArrayList<Room> stdRooms = new ArrayList<>();
+188			for (Room room : rooms) {
+189				if (room instanceof StandardRoom && room != roomEntrance) {
+190					for (int i = 0; i < ((StandardRoom) room).sizeCat.roomValue; i++) {
+191						stdRooms.add(room);
+192					}
+193					//pre-0.6.0 save compatibility
+194				} else if (room.legacyType.equals("STANDARD")){
+195					stdRooms.add(room);
+196				}
+197			}
+198			Random.shuffle(stdRooms);
+199			Iterator<Room> stdRoomIter = stdRooms.iterator();
+200	
+201	
+202			while (mobsToSpawn > 0) {
+203				if (!stdRoomIter.hasNext())
+204					stdRoomIter = stdRooms.iterator();
+205				Room roomToSpawn = stdRoomIter.next();
+206	
+207				Mob mob = Bestiary.mob(Dungeon.depth);
+208				mob.pos = pointToCell(roomToSpawn.random());
+209	
+210				if (findMob(mob.pos) == null && Level.passable[mob.pos]) {
+211					mobsToSpawn--;
+212					mobs.add(mob);
+213					mob.originalgen = true;
+214	
+215					if (mobsToSpawn > 0 && Random.Int(4) == 0) {
+216						mob = Bestiary.mob(Dungeon.depth);
+217						mob.pos = pointToCell(roomToSpawn.random());
+218	
+219						if (findMob(mob.pos) == null && Level.passable[mob.pos]) {
+220							mobsToSpawn--;
+221							mobs.add(mob);
+222						}
+223					}
+224				}
+225			}
+226	
+227			for (Mob m : mobs) {
+228				if (map[m.pos] == Terrain.HIGH_GRASS) {
+229					map[m.pos] = Terrain.GRASS;
+230					losBlocking[m.pos] = false;
+231				}
+232	
+233			}
+234	
+235		}
+236	
+237		@Override
+238		public int randomRespawnCell() {
+239			int count = 0;
+240			int cell = -1;
+241	
+242			while (true) {
+243	
+244				if (++count > 30) {
+245					return -1;
+246				}
+247	
+248				Room room = randomRoom(StandardRoom.class);
+249				if (room == null || room == roomEntrance) {
+250					continue;
+251				}
+252	
+253				cell = pointToCell(room.random());
+254				if (!Dungeon.visible[cell]
+255						&& Actor.findChar(cell) == null
+256						&& Level.passable[cell]
+257						&& cell != exit) {
+258					return cell;
+259				}
+260	
+261			}
+262		}
+263	
+264		@Override
+265		public int randomDestination() {
+266			int cell = -1;
+267			while (true) {
+268				Room room = Random.element(rooms);
+269				if (room == null) {
+270					continue;
+271				}
+272				cell = pointToCell(room.random());
+273				if (Level.passable[cell]) {
+274					return cell;
+275				}
+276			}
+277		}
+278	
+279		@Override
+280		protected void createItems() {
+281	
+282			int nItems = 3;
+283			int bonus = 0;
+284			for (Buff buff : Dungeon.hero.buffs(MasterThievesArmband.Thievery.class)) {
+285				bonus += ((MasterThievesArmband.Thievery) buff).level();
+286			}
+287			while (Random.Float() < (0.4f + bonus * 0.01f)) {
+288				nItems++;
+289			}
+290	
+291			if (Dungeon.mapSize == 2){
+292				nItems = Math.round(1.7f * nItems);
+293			} else if (Dungeon.mapSize == 3){
+294				nItems = Math.round(2.5f * nItems);
+295			}
+296	
+297			for (int i = 0; i < nItems; i++) {
+298				Heap.Type type = null;
+299				switch (Random.Int(15)) {
+300					case 0:
+301						type = Heap.Type.SKELETON;
+302						break;
+303					case 1:
+304					case 2:
+305					case 3:
+306					case 4:
+307						type = Heap.Type.CHEST;
+308						break;
+309					case 5:
+310						type = Dungeon.depth > 1 ? Heap.Type.MIMIC : Heap.Type.CHEST;
+311						break;
+312					default:
+313						type = Heap.Type.HEAP;
+314				}
+315				drop(Generator.random(), randomDropCell()).type = type;
+316			}
+317	
+318			for (Item item : itemsToSpawn) {
+319				int cell = randomDropCell();
+320				if (item instanceof Scroll) {
+321					while (map[cell] == Terrain.FIRE_TRAP
+322							|| map[cell] == Terrain.SECRET_FIRE_TRAP) {
+323						cell = randomDropCell();
+324					}
+325				}
+326				drop(item, cell).type = Heap.Type.HEAP;
+327			}
+328	
+329			Item item = Bones.get();
+330			if (item != null) {
+331				drop(item, randomDropCell()).type = Heap.Type.REMAINS;
+332			}
+333	
+334			placeTraps();
+335		}
+336	
+337		protected Room randomRoom(Class<? extends Room> type) {
+338			Collections.shuffle(rooms);
+339			for (Room r : rooms) {
+340				if (type.isInstance(r)
+341						//compatibility with pre-0.6.0 saves
+342						|| (type == StandardRoom.class && r.legacyType.equals("STANDARD"))) {
+343					return r;
+344				}
+345			}
+346			return null;
+347		}
+348	
+349		public Room room(int pos) {
+350			for (Room room : rooms) {
+351				if (room.inside(cellToPoint(pos))) {
+352					return room;
+353				}
+354			}
+355	
+356			return null;
+357		}
+358	
+359		protected int randomDropCell() {
+360			while (true) {
+361				Room room = randomRoom(StandardRoom.class);
+362				if (room != null && room != roomEntrance) {
+363					int pos = pointToCell(room.random());
+364					if (passable[pos]) {
+365						return pos;
+366					}
+367				}
+368			}
+369		}
+370	
+371		@Override
+372		public int pitCell() {
+373			for (Room room : rooms) {
+374				if (room instanceof PitRoom || room.legacyType.equals("PIT")) {
+375					return pointToCell(room.random());
+376				}
+377			}
+378	
+379			return super.pitCell();
+380		}
+381	
+382		@Override
+383		public void storeInBundle(Bundle bundle) {
+384			super.storeInBundle(bundle);
+385			if (rooms != null) {
+386				bundle.put("rooms", rooms);
+387			}
+388		}
+389	
+390		@SuppressWarnings("unchecked")
+391		@Override
+392		public void restoreFromBundle(Bundle bundle) {
+393			super.restoreFromBundle(bundle);
+394	
+395			if (bundle.contains("rooms")) {
+396				rooms = new ArrayList<>(
+397						(Collection<Room>) ((Collection<?>) bundle
+398								.getCollection("rooms")));
+399				for (Room r : rooms) {
+400					r.onLevelLoad(this);
+401					if (r instanceof WeakFloorRoom || r.legacyType.equals("WEAK_FLOOR")) {
+402						weakFloorCreated = true;
+403						break;
+404					}
+405				}
+406			}
+407		}
+408	
+409	}
+410	

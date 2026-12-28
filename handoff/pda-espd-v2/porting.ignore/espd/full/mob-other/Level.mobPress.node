@@ -1,0 +1,122 @@
+**mobPress** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+**Signature:** `void (Mob mob)`
+
+```java
+1235		public void mobPress(Mob mob) {
+1236	
+1237			int cell = mob.pos;
+1238	
+1239			if (pit[cell] && !mob.flying) {
+1240				Chasm.mobFall(mob);
+1241				return;
+1242			}
+1243	
+1244			boolean trap = true;
+1245			boolean fleece = false;
+1246			boolean sheep = false;
+1247			switch (map[cell]) {
+1248	
+1249				case Terrain.TOXIC_TRAP:
+1250					ToxicTrap.trigger(cell, mob);
+1251					break;
+1252	
+1253				case Terrain.FIRE_TRAP:
+1254					FireTrap.trigger(cell, mob);
+1255					break;
+1256	
+1257				case Terrain.PARALYTIC_TRAP:
+1258					ParalyticTrap.trigger(cell, mob);
+1259					break;
+1260	
+1261				case Terrain.FLEECING_TRAP:
+1262					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner) {
+1263						fleece = true;
+1264					}
+1265					FleecingTrap.trigger(cell, mob);
+1266					break;
+1267	
+1268				case Terrain.CHANGE_SHEEP_TRAP:
+1269					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner) {
+1270						sheep = true;
+1271						ChangeSheepTrap.trigger(cell, mob);
+1272					}
+1273					break;
+1274	
+1275				case Terrain.SOKOBAN_ITEM_REVEAL:
+1276					trap = false;
+1277					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner) {
+1278						HeapGenTrap.trigger(cell, mob);
+1279						sheep = true;
+1280					}
+1281					break;
+1282	
+1283				case Terrain.POISON_TRAP:
+1284					PoisonTrap.trigger(cell, mob);
+1285					break;
+1286	
+1287				case Terrain.ALARM_TRAP:
+1288					AlarmTrap.trigger(cell, mob);
+1289					break;
+1290	
+1291				case Terrain.LIGHTNING_TRAP:
+1292					LightningTrap.trigger(cell, mob);
+1293					break;
+1294	
+1295				case Terrain.GRIPPING_TRAP:
+1296					GrippingTrap.trigger(cell, mob);
+1297					break;
+1298	
+1299				case Terrain.SUMMONING_TRAP:
+1300					SummoningTrap.trigger(cell, mob);
+1301					break;
+1302	
+1303				case Terrain.DOOR:
+1304					Door.enter(cell);
+1305	
+1306				default:
+1307					trap = false;
+1308			}
+1309	
+1310			if (trap && !fleece) {
+1311				if (Dungeon.visible[cell]) {
+1312					Sample.INSTANCE.play(Assets.SND_TRAP);
+1313				}
+1314				set(cell, Terrain.INACTIVE_TRAP);
+1315				GameScene.updateMap(cell);
+1316			}
+1317	
+1318			if (trap && fleece) {
+1319				if (Dungeon.visible[cell]) {
+1320					Sample.INSTANCE.play(Assets.SND_TRAP);
+1321				}
+1322				set(cell, Terrain.WOOL_RUG);
+1323				GameScene.updateMap(cell);
+1324			}
+1325	
+1326			if (trap && sheep) {
+1327				if (Dungeon.visible[cell]) {
+1328					Sample.INSTANCE.play(Assets.SND_TRAP);
+1329				}
+1330				set(cell, Terrain.INACTIVE_TRAP);
+1331				GameScene.updateMap(cell);
+1332			}
+1333	
+1334			if (!trap && sheep) {
+1335				if (Dungeon.visible[cell]) {
+1336					Sample.INSTANCE.play(Assets.SND_TRAP);
+1337				}
+1338				set(cell, Terrain.EMPTY);
+1339				GameScene.updateMap(cell);
+1340			}
+1341	
+1342			Plant plant = plants.get(cell);
+1343			if (plant != null) {
+1344				plant.activate(mob);
+1345			}
+1346		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** trigger (app/src/main/java/com/github/epd/sprout/levels/traps/ParalyticTrap.java:14), mobPress (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:259) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:259], mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:377) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:377], trigger (app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java:14), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:282) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:282], mobPress (app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:314) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:314], play (app/src/main/java/com/watabou/noosa/audio/Sample.java:97), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:375) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:375], set (app/src/main/java/com/github/epd/sprout/levels/Level.java:953), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:375) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:375], activate (app/src/main/java/com/github/epd/sprout/plants/Plant.java:49), trigger (app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:26), +18 more
+**Called by ←** spawnAt (app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:127), proc (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:42), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:68), move (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:421), spawnAt (app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:131), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:84, 86), press (app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:101)

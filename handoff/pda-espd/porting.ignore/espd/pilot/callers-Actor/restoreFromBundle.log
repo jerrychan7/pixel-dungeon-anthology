@@ -1,0 +1,79 @@
+
+Callers of "restoreFromBundle" (25):
+
+method com.github.epd.sprout.actors::Actor::restoreFromBundle (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:63
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java:45
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:192
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:35
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java:25
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:31
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:150
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:67
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java:26
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:29
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:29
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:29
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:130
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java:23
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java:24
+
+method      restoreFromBundle
+  app/src/main/java/com/watabou/utils/Bundlable.java:6
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:42
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java:22
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java:22
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java:27
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:328
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:110
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:79
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:29
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java:27
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:180
+

@@ -1,0 +1,78 @@
+
+Callers of "ratChests" (0):
+
+field com.github.epd.sprout::Dungeon::ratChests (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:148
+[i] No callers found for "ratChests"
+
+Callers of "canConnect" — 4 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels.rooms::Room::canConnect (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:158 (6):
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:174, 182, 184, 186, 188
+
+method      placeDoors
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:113
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:34
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:22
+
+method      canConnect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:26
+
+method      connect
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:209
+
+
+method com.github.epd.sprout.levels.rooms.special::RatKingRoom::canConnect (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:19 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels.rooms.special::RatKingRoom2::canConnect (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:23 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels.rooms.standard::SewerBossEntranceRoom::canConnect (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:31 (0):
+
+  (no callers)
+
+Callers of "placeItems" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels.rooms.special::ShopRoom::placeItems (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:88 (3):
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:51
+
+method      onLevelLoad
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:99
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:70
+
+
+method com.github.epd.sprout.windows::WndBag::placeItems (java) — app/src/main/java/com/github/epd/sprout/windows/WndBag.java:154 (1):
+
+method      WndBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:109
+
+
+Callers of "generateItems" (3):
+
+method com.github.epd.sprout.levels.rooms.special::ShopRoom::generateItems (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:129
+method      minWidth
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:53
+
+method      minHeight
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:59
+
+method      placeItems
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:91
+
+
+Callers of "spawnShop" (0):
+
+method com.github.epd.sprout.levels.rooms.standard::ImpShopRoom::spawnShop (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:74
+[i] No callers found for "spawnShop"

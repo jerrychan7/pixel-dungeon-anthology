@@ -1,0 +1,88 @@
+# 杂物：自动用药、搜书、做饭和照料宠物
+
+眼镜和自动用药装置装备后只挂状态，真正决定能否找到书页、要不要消耗药水的是英雄。[搜书](~/actors/hero/Hero.java#L732-L756) [受伤](~/actors/hero/Hero.java#L1283-L1300) 另外三件是直接使用的物品，做饭、擦拭、吹哨分别走不同的计时和恢复路径。[米](~/items/misc/Rice.java#execute) [毛巾](~/items/misc/Towel.java#execute) [哨子](~/items/misc/Whistle.java#petCall)
+
+## 从哪里拿到，怎样发出动作
+
+推箱子的四关把[毛巾](~/levels/SokobanIntroLevel.java#L604)、[眼镜](~/levels/SokobanCastle.java#L665)、[自动用药装置](~/levels/SokobanTeleportLevel.java#L735)、[哨子](~/levels/SokobanPuzzlesLevel.java#L697)分别交给 `addItemToGen`，不是直接放在英雄背包里。以第一关为例，物品入集合，格子按序号另存；指定种类的羊压到揭奖格才按 `prizeNo` 落物并递增序号，先找铁钥匙，找不到才从余下物品中随机抽走一件，空集合返回 `null`。所以登记格不绑定某件奖品。[登记与选奖](~/levels/SokobanIntroLevel.java#addItemToGen,genPrizeItem) [落物](~/levels/SokobanIntroLevel.java#L324-L332) [另三关](~/levels/SokobanCastle.java#genPrizeItem,L421) [传送关](~/levels/SokobanTeleportLevel.java#genPrizeItem,L423) [谜题关](~/levels/SokobanPuzzlesLevel.java#genPrizeItem,L421)
+
+日记窗口在相应 `firsts` 为真时另给选择。选择索引 0 就按上述顺序用入口 1 至 4 实例化奖品，除毛巾外显式鉴定，调用 `drop` 到英雄脚下并播放掉落；其他索引保存返回层与格再传送。两路都清对应首次标记，奖励分支的默认食物不是这四个入口的结果。[入口](~/windows/WndOtiluke.java#L102-L109,L126-L133,L150-L157,L174-L181) [选择](~/windows/WndOtiluke.java#getPrize) [鉴定写入两个已知标志](~/items/Item.java#identify) 这里和做饭失败时都要走关卡的掉落规则：炼金格或特定箱子可改落点，深渊会转交下层，普通落物还可能压格。[关卡掉落](~/levels/Level.java#drop)
+
+物品窗口从 `actions(hero)` 取动作，点选后把原字符串和英雄传回 `execute`；快捷栏非瞄准分支走单参数重载，转交 `defaultAction`。这几件都保留父类的丢弃、投掷，未处理的动作沿继承链交回；到 `Item.execute` 才写共享的使用者和物品，不能把这一步无条件提前。[物品窗口](~/windows/WndItem.java#L54-L59) [快捷栏](~/ui/QuickSlotButton.java#L71-L85) [父类](~/items/Item.java#actions,L122-L140) [装备分派](~/items/EquipableItem.java#execute)
+
+## 装备后怎样留下和移除状态
+
+[杂物装备](~/items/misc/MiscEquippable.java#MiscEquippable,actions)按四个槽里有没有同一对象，追加卸下或装备。装备前记住快捷栏位置，调用完 `doEquip` 后有原位置就重设，不以返回真为条件。四槽全满时先弹选择并返回假；回调按原四件对象取所选一件，以 `collect=true, single=false` 卸下，成功才重新执行装备。否则按槽序填第一个空位，从背包取出，激活，标明诅咒是否已知；有诅咒则发粒子、声音及警告，最后 `spendAndNext(1)` 返回真。[槽与选择](~/items/KindofMisc.java#isEquipped,doEquip) [快捷栏和诅咒](~/items/EquipableItem.java#execute,equipCursed)
+
+`activate(ch)` 把工厂新建的状态写进同名字段，再调用 `attachTo`，不看返回值。基类工厂只返回 `null`，直接激活基类会解引用空值；实际的[眼镜](~/items/misc/Spectacles.java#Spectacles,buff,MagicSight)和[用药装置](~/items/misc/AutoPotion.java#AutoPotion,buff,AutoHealPotion)各自生成不同的非静态内部类。[字段、工厂与调用](~/items/misc/MiscEquippable.java#buff:21-21,buff:129-131,activate)
+
+[共同状态](~/items/misc/MiscEquippable.java#L134-L140,attachTo,act)在构造时复制所属物品的等级，不是每次读取；挂接原样返回父类结果，行动只花一个 `TICK` 并返回真。免疫时连目标都不设；否则记录目标并请求加入，按集合中实际有没有它返回。英雄处于时间停滞时会拒绝加入，通常则进角色集合及调度；两种拒绝都不自动撤销槽和物品上的引用。[挂接](~/actors/buffs/Buff.java#attachTo) [英雄拒绝](~/actors/hero/Hero.java#L1584-L1589) [加入](~/actors/Char.java#L370-L373) [调度](~/actors/Actor.java#L206-L213)
+
+- 正常卸下经双参数重载补 `single=true`，丢弃或投出唯一一件时用 `false,false`。诅咒阻止卸下并警告；否则单独卸下花时并交还行动，合并到其他动作时只花时。要求收回却装不下时，清快捷栏并掉落，仍算成功。[装备父类](~/items/EquipableItem.java#L37-L60,L74-L99) 成功才清槽（前三个均不匹配就清第四个），再让英雄按对象而非类移除状态，刷新指示，最后清字段；失败不动状态。[清槽](~/items/KindofMisc.java#doUnequip) [清状态](~/items/misc/MiscEquippable.java#doUnequip) [移除与刷新](~/actors/hero/Hero.java#L1634-L1647) [集合与调度](~/actors/Char.java#L445-L449)
+- `upgrade()` 先解咒、标明诅咒已知、加一级并刷新快捷栏；有状态才保存旧目标、卸掉旧状态、重新造，有新状态才挂回旧目标，返回物品本身。不是就地改状态等级，也不像激活那样无条件挂接；若原先因免疫没有目标，旧状态 `detach()` 也没有空值保护。[升级](~/items/misc/MiscEquippable.java#upgrade) [父类升级](~/items/Item.java#L314-L332) [卸掉](~/actors/buffs/Buff.java#L35-L37)
+- 读档先还原角色再还原随身物品。角色存状态集合，按类名无参构造失败会得到 `null` 并跳过；这两种状态需要外部物品实例，不能像普通状态那样独立无参恢复。四个杂物槽逐一对非空装备执行 `activate(owner)`；复活处理还会先清除这些装备的诅咒。不能既从状态表构造一次又从槽重建一次。[英雄](~/actors/hero/Hero.java#L249-L273,L1938-L1944) [角色](~/actors/Char.java#storeInBundle,restoreFromBundle) [集合编解码](~u/Bundle.java#L85-L104,L175-L189,L337-L350) [槽存取及复活](~/actors/hero/Belongings.java#storeInBundle,restoreFromBundle,resurrect)
+
+### 低血量不是每回合检查一次
+
+[用药装置](~/items/misc/AutoPotion.java#L7-L12,cursedDesc,isIdentified,isUpgradable,desc)设本地化名称和图像，始终报告已鉴定、不可升级，描述取 `desc`，诅咒文本用物品自身作参数。它产生的 `AutoHealPotion` 没重写行动；检查在[英雄受伤](~/actors/hero/Hero.java#L1257-L1302)内。时间停滞提前返回；通常先经伤害处理和父类结算，再检查狂战士的怒气，之后才看还有没有状态且 `(float) HP / HT < .1`。不要求本次刚跌破阈值；父类已经先处理护盾、扣血和死亡，所以也不能把药当成致死前的保险。祝福十字架会先回满，通常的死亡则会移除角色并逐个卸掉状态。[扣血和销毁](~/actors/Char.java#L284-L310,onRemove) [死亡分支](~/actors/hero/Hero.java#L1659-L1708) [移除调用](~/actors/Actor.java#L272-L282)
+
+找到第一件匹配治疗药水类型的物品就从背包按数量 1 拆出，提示自动用药，调用原对象的 `apply(this)`，不是玩家的喝药动作；没找到只警告。单瓶递归从容器移除，多瓶先减数量再复制，复制异常返回空也不回滚，调用者不检查拆出结果。药水标为已知，为全局英雄补满不足的生命并发治疗粒子，移除中毒、残废、虚弱和流血并记日志，不另扣喝药时间。[查找](~/actors/hero/Belongings.java#getItem) [取药](~/actors/hero/Hero.java#L1290-L1298) [拆分](~/items/Item.java#L240-L294) [生效](~/items/potions/PotionOfHealing.java#apply,heal)
+
+### 眼镜改变的是搜书结果
+
+[眼镜](~/items/misc/Spectacles.java#L7-L12,cursedDesc,isIdentified,isUpgradable,desc)同样设名称和专用图像，已鉴定、不可升级，普通及诅咒描述分别取对应消息。选书架会发出采集动作，不受旁边灌木分支的深度限制；未相邻先试着靠近，失败回到待命。相邻搜书花 2，启动操作动画，先以一次 `Int(10)` 决定卷轴或无所得，两路都把书架改成路障并更新地图。[动作入口](~/actors/hero/Hero.java#L1491-L1494,L570-L572) [采集](~/actors/hero/Hero.java#actCollect)
+
+接着依次独立抽两次 `Int(25)`，每次先抽到零才查 `MagicSight` 和对应的一次性掉落标记；分别尝试 `Vault`、`DragonCave`，可以同次都出，没有眼镜也消耗这两次抽取。开启自动收集时尝试拾取，失败落在英雄处；关闭时直接落在传入位置。调用正常返回就记已出，不要求进包。[两次判定](~/actors/hero/Hero.java#L744-L755) [收集](~/items/Item.java#autocollect)
+
+### 价格不能只看鉴定结果
+
+[名称和说明](~/items/misc/MiscEquippable.java#name,desc,cursedDesc,info)返回保存的名称，装备中、已知诅咒和其余情况都取普通描述，不自动拼接诅咒文本。[随机化](~/items/misc/MiscEquippable.java#random)先抽浮点数，小于 `0.3f` 则置诅咒并给 −1 或 −2，否则给 +1，正分支不清旧诅咒；双参数整数随机的上限不含在内，只有一种结果也耗一次随机数。[随机实现](~u/Random.java#L21-L31) 上述领奖构造没有调用这一步。[计价](~/items/misc/MiscEquippable.java#price)从 75 起，已知且诅咒先整除 2，`levelKnown` 为真才按正等级乘 `1 + level` 或负等级整除 `1 - level`，最后至少为 1，不乘数量。子类的 `isIdentified()` 恒真并不能替代这两个字段。[字段](~/items/Item.java#L57-L68,identify)
+
+## 米：先做出成品，再算还剩多少次
+
+[要塞为第 32 层](~/Dungeon.java#L361-L368)，在入口房随机找非入口格放米。[生成](~/levels/FortressLevel.java#L120-L124) [米](~/items/misc/Rice.java#L21-L36,isUpgradable,isIdentified,price,info)不堆叠，设名称和稻种图像，已鉴定、不能升级，价格为数量乘 10，说明直接取描述。它不是种子子类，但[种子袋](~/items/bags/SeedPouch.java#grab)专门接收它；收纳会递归进首个接收的袋子并直接返回结果，袋满不会回退到外层空位。[收纳](~/items/Item.java#L149-L188)
+
+拾取先走父类，成功播放拾取效果和声音，按是否开启自动收集执行 `spendAndNext(0)` 或普通拾取的 `spendAndNext(1)`。只有成功且关卡非空、深度正好 32 才向当前怪物集合逐个发 `beckon(全局英雄位置)`，随后警告、发尖叫粒子并播放挑战声；失败返回假，普通地面拾取者把物品放回并待命。[拾取](~/items/misc/Rice.java#doPickUp) [父类](~/items/Item.java#TIME_TO_PICK_UP,doPickUp) [地面处理](~/actors/hero/Hero.java#L766-L801) 普通怪物收到通知后除狩猎者外切到游荡，并设置目标格；宠物覆盖为空操作，不能统一强改成追击。[普通怪物](~/actors/mobs/Mob.java#beckon) [宠物](~/actors/mobs/pets/PET.java#beckon)
+
+[动作](~/items/misc/Rice.java#actions,AC_COOK,AC_COOKBOMB,TIME_TO_COOK,TIME_TO_COOK_BOMB,bombcost)总是追加做饭团和做炸弹，默认饭团。按字符串内容分支，传入英雄先花 1 或 4，置忙并在自己格启动操作动画；不等动画结束，马上新建 `RiceBall` 或 `DumplingBomb`，对全局英雄调用 `doPickUp`，不以自动收集开关决定是否尝试。成功提示得到物品，失败在全局英雄位置请求掉落并播放动画。炸弹拾取覆写会先清已有引信，再走普通拾取。[烹饪](~/items/misc/Rice.java#execute) [炸弹](~/items/bombs/DumplingBomb.java#doPickUp) [拾取与堆叠](~/items/Item.java#doPickUp,collect:149-188)
+
+两路都在处理成品后才增加全局 `ballsCooked`，饭团加 1，炸弹加 5；按更新后的值从大到小判断，严格超过 200 才从背包拆掉当前米并提示耗尽，超过 175 或 150 各有一种警告，未越过更高界限时会重复提示。计数不是每件一份，统计重置时清零，按 `balls` 保存和恢复。[饭团](~/items/misc/Rice.java#L58-L75) [炸弹](~/items/misc/Rice.java#L84-L101) [统计](~/Statistics.java#ballsCooked,BALLS,L42,L82,L103) [通常数量为一的移除](~/items/Item.java#L204-L219,detachAll)
+
+成功拾取会再走一次 `spendAndNext`，即使传 0 也置忙并 `next()`；失败没有这一步。通常操作动画完成时，精灵没有专用回调才走 `onOperateComplete`，英雄清当前动作再让角色 `next()`；仅当前行动者本人能清除调度中的 `current`。不得把成品和计数挪到动画回调，也不能让迟到的回调无条件释放别的行动者。[英雄计时](~/actors/hero/Hero.java#L460-L470,busy) [精灵](~/sprites/CharSprite.java#L424-L443) [完成](~/actors/hero/Hero.java#onOperateComplete) [角色](~/actors/Char.java#onOperateComplete) [调度](~/actors/Actor.java#next,processing) [画面唤醒](~/scenes/GameScene.java#L429-L440)
+
+## 毛巾：能看见按钮不等于选中了那只宠物
+
+[毛巾](~/items/misc/Towel.java#L20-L39,actions,checkpet,checkpetNear)设名称、图像和初始等级 10，始终列出默认的自用动作。有宠物在本层怪物集合里，且全局英雄八邻格至少一个格子经 `Actor.findChar` 查到宠物，才追加给宠物使用。这里是两次独立判断，查格取角色集合中首个位置相符者。[查格](~/actors/Actor.java#findChar)
+
+[执行](~/items/misc/Towel.java#execute)按字符串引用比较。自用取传入英雄；给宠物用则重新从本层集合取第一只宠物，不复查距离，可能是远处的另一只。依次卸流血、腐蚀黏液，重新观察并记应用日志；每种只卸查到的首个匹配实例，没状态就跳过，但目标本身为空会在 `target.buff` 抛错。观察按全局英雄更新视野、访问记录和迷雾。[卸状态](~/actors/buffs/Buff.java#L98-L106) [按类型查找](~/actors/Char.java#L351-L358) [观察](~/Dungeon.java#L1263-L1294)
+
+`TIME_TO_USE` 并未用于扣时。自用减级语句被注释；给宠物用即使没有清掉任何状态也减一。两路都只在结果恰等于零时拆掉毛巾并提示用尽。[计时、提示与消耗](~/items/misc/Towel.java#TXT_APPLY,TXT_END,TIME_TO_USE,AC_TOWEL,AC_TOWEL_PET,L80-L109) [属性](~/items/misc/Towel.java#price,isUpgradable,isIdentified,info)为数量乘 500、不可升级、已鉴定、显示普通描述。**读档会改变剩余次数**：存的是当前等级，恢复时在新对象初值上反复升级或降级，不是覆盖赋值，存 9 后读回是 19；正等级还经过解咒及已知标志处理，之后才按存档写回诅咒值。[存取](~/items/Item.java#storeInBundle,restoreFromBundle,L314-L347) [新建后恢复](~u/Bundle.java#L92-L96)
+
+## 哨子：重新生成宠物，不是移动原对象
+
+[哨子](~/items/misc/Whistle.java#L33-L50,actions,execute,price,isUpgradable,isIdentified,info)有名称和图像，不堆叠，按数量乘 500 计价，已鉴定、不可升级，显示普通描述。默认且总会追加呼叫，动作按引用匹配，调用 `petCall()` 丢弃布尔结果；鸣叫日志被注释，不能因为定义了 `TXT_TWEET` 就播放提示。
+
+1. [首次选格](~/items/misc/Whistle.java#getSpawnPos)按八邻格顺序收集 `Level.passable` 为真且查无角色的格子，非空随机选一个，空则为 −1。先选再检查 `haspet`，第一次结果仅作门槛。无格或没有宠物时花一个 `TIME_TO_USE`，提示无事发生并返回假。[外层分支](~/items/misc/Whistle.java#L95-L104,L182-L189,TIME_TO_USE) [集合抽取](~u/Random.java#L25-L27,L110-L115)
+2. 英雄所在格能查到任一角色才重新列候选并再抽一次；这次的格子才用于生成。若查不到角色、第二次无格或第二次检查 `haspet` 为假，直接返回假，无提示也不扣时。两轮都在移除旧宠物前做，旧宠物占的格不能提前算空。[第二次判断](~/items/misc/Whistle.java#L101-L126,L176-L189) [查格](~/actors/Actor.java#findChar)
+3. [查找并销毁](~/items/misc/Whistle.java#checkpet,L120-L125)只取当前层遍历到的第一只宠物，有就 `destroy` 后擦除精灵，不走会改 `haspet` 和宠物计数的 `PET.die`。销毁清生命、从调度和角色集合移除、解绑状态，再从关卡怪物集合移除；仍走怪物销毁中受英雄存活、敌对性和经验值限制的统计与经验逻辑。[角色](~/actors/Char.java#destroy,onRemove) [调度](~/actors/Actor.java#L272-L283) [怪物](~/actors/mobs/Mob.java#destroy) [宠物死亡](~/actors/mobs/pets/PET.java#die)
+4. [按英雄记录的类型构造](~/items/misc/Whistle.java#L127-L179,TXT_ARRIVE)：1 至 12 依次对应 `Spider`、`bee`、`Velocirooster`、`RedDragon`、`GreenDragon`、`VioletDragon`、`BlueDragon`、`Scorpion`、`Bunny`、`Fairy`、`SugarplumFairy`、`ShadowDragon`。没有旧宠也能生成；未知编号不造任何对象，却同样返回真、提示到达并花 1，旧宠已被移除。
+5. [生成](~/items/misc/Whistle.java#spawnPet)先用英雄记下的等级调用 `spawn`，由具体宠物调整属性，再直接覆盖生命、位置、狩猎状态、击杀数、经验和冷却。宠物在自己行动前把数据写到英雄上，英雄也保存这些字段；吹哨不会先从旧对象同步，不能用旧对象当下生命替换记录，也不复制其状态集合。[宠物](~/actors/mobs/pets/PET.java#spawn,act,assignPet) [英雄存取](~/actors/hero/Hero.java#L235-L242,L263-L273) [下楼记录](~/actors/hero/Hero.java#L953-L963) 与[关卡跟随](~/levels/Level.java#L573-L581,spawnPet)不同，呼叫不要求也不清 `petfollow`。
+
+新宠先入关卡集合、调度和画面，再按当前时刻减 1 加入从英雄格到新格的 `Pushing`，不是延迟一回合才改位置。[加入顺序](~/scenes/GameScene.java#L609-L613) [时间](~/actors/Actor.java#L242-L270) [调用](~/items/misc/Whistle.java#L210-L211) 推移动作有精灵才发起效果，随后移除自身；还有同刻推移就返回真让它们并行，最后一个返回假等待。正常效果到终点再移除并 `next()`，缺精灵或没有父节点时不能假定一定收到完成回调。[推移](~/effects/Pushing.java#L30-L45,L55-L87) [调度等待](~/actors/Actor.java#L216-L235)
+
+哨子两处扣时都只调用 `spend`，不像做饭成功会 `busy` 和 `next`，也不等于立即运行推移动画。在英雄正等输入时，吹哨本身不释放当前行动者；要到后续交还行动、场景唤醒调度，才能按时间选到推移。名义耗时仍由英雄的时间冻结及角色速度状态处理。[呼叫](~/items/misc/Whistle.java#L176-L189) [英雄](~/actors/hero/Hero.java#L460-L470,L580-L592) [速度](~/actors/Char.java#L317-L333) [选择与交还](~/actors/Actor.java#L148-L180) [唤醒](~/scenes/GameScene.java#L429-L440)
+
+## 网页版怎样拆，怎样验证
+
+建议六个类各放在 `src/logic/items/misc/` 的同名 TypeScript 文件，不让界面替规则做判断。
+
+- `MiscEquippable.ts` 保留四槽父类关系，提供 `actions(hero): string[]`、`activate(ch): void`、`doUnequip(hero, collect, single): boolean`、`upgrade(): Item` 和价格、描述查询。把字段改名 `activeBuff`，工厂改名 `makeBuff(): MiscBuff | null`，避免 Java 同名字段盖住方法；`MiscBuff` 同文件，构造显式接收装备，复制等级。`AutoPotion.ts` 和 `Spectacles.ts` 各保留自己的状态子类，英雄在受伤、采集时经登记表 `classOf` 查类型；父类不运行时导入子类。满槽选择由逻辑发请求并保留原四个引用，界面只回传索引；取消不执行替换。装备及统计由逻辑写读存档对象，平台只保存和取回字节。
+- `Rice.ts` 负责 `doPickUp(hero): boolean` 和两种烹饪；`Towel.ts` 保留菜单判定和执行两次查询；`Whistle.ts` 保留 `getSpawnPos(): number`、`petCall(): boolean`、`spawnPet(pet, petpos, heropos): void`，依赖本层集合、英雄记录和行动者调度，不借用会改跟随标志的关卡方法。三者都按父类分派 `execute(hero, action): void`。内容数据提供译文和图像编号，窗口传回原动作；毛巾和哨子若要区分等值但非同一引用的外来字符串，用动作对象保存身份，不直接用 JavaScript 字符串值模拟引用比较。米按内容匹配，不能跟着改成身份比较。[比较差异](~/items/misc/Rice.java#L51,L77) [毛巾](~/items/misc/Towel.java#L80,L95) [哨子](~/items/misc/Whistle.java#L64)
+- 逻辑通过注入的随机服务按原顺序抽取，通过行动者计时，不读墙钟。界面接日志与声音请求，画面接拾取、粒子、迷雾、精灵增删和操作、推移通知，只有需要完成信号的动画回传对应动作；无画面测试也按上述顺序模拟回调，不能在界面创建宠物或直接改物品计数。
+
+建议按下面的输入检查移植结果：
+
+- 无其他效果，生命上限 100，伤后恰剩 10 不喝，剩 9 且有两瓶则剩一瓶并回满；换成只有一瓶且装在内袋时，应从内袋移除。搜书把两个 25 面抽取都设为零，关自动收集、戴眼镜且标记未用，验证两件都落地且标记都消耗。[受伤](~/actors/hero/Hero.java#L1290-L1300) [搜书](~/actors/hero/Hero.java#L744-L755) [落地](~/items/Item.java#autocollect)
+- 已知诅咒且等级已知为 −1 时，按 Java 整数除法逐次向零截断，得到 18；若只在展示时取整，实际交易会带小数。[价格](~/items/misc/MiscEquippable.java#price) 计数 195 做炸弹，即使满包落地也到 200 并保留米；再做饭团才拆米，检查成功与失败的 `next` 顺序。[烹饪](~/items/misc/Rice.java#execute)
+- 让集合先列远宠、再列近宠，给宠物的按钮应出现却擦远宠；等级 1 自用仍是 1，给宠物用才移除。强制等级 0 给宠物用会变 −1，不触发耗尽。[判定和消耗](~/items/misc/Towel.java#actions,execute)
+- 哨子有两个候选格时固定两次随机结果不同，断言使用第二格；只有一个空格也抽两次，无宠但有空格仍抽一次。保留 `-1` 哨兵，不用真假值测试位置；人为让英雄格查不到角色时验证无耗时，类型 0 则验证成功提示但无新宠。越界格要保留 Java 访问数组时报错的语义，不把 `undefined` 当作不可走而悄悄跳过。[候选与呼叫](~/items/misc/Whistle.java#getSpawnPos,petCall) [集合随机](~u/Random.java#L110-L115)

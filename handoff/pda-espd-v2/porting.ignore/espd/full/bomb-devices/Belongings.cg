@@ -1,0 +1,245 @@
+2	package com.github.epd.sprout.actors.hero;
+20	public class Belongings implements Iterable<Item> {
+22		public static final int BACKPACK_SIZE = 27;
+24		private Hero owner;
+26		public Bag backpack;
+28		public KindOfWeapon weapon = null;
+29		public Armor armor = null;
+30		public KindofMisc misc1 = null;
+31		public KindofMisc misc2 = null;
+32		public KindofMisc misc3 = null;
+33		public KindofMisc misc4 = null;
+35		public Belongings(Hero owner) {
+36			this.owner = owner;
+38			backpack = new Bag() {
+39				{
+40					name = Messages.get(Belongings.class, "name");
+41					size = BACKPACK_SIZE;
+42				}
+43			};
+44			backpack.owner = owner;
+45		}
+47		private static final String WEAPON = "weapon";
+48		private static final String ARMOR = "armor";
+49		private static final String MISC1 = "misc1";
+50		private static final String MISC2 = "misc2";
+51		private static final String MISC3 = "misc3";
+52		private static final String MISC4 = "misc4";
+54		public void storeInBundle(Bundle bundle) {
+56			backpack.storeInBundle(bundle);
+58			bundle.put(WEAPON, weapon);
+59			bundle.put(ARMOR, armor);
+60			bundle.put(MISC1, misc1);
+61			bundle.put(MISC2, misc2);
+62			bundle.put(MISC3, misc3);
+63			bundle.put(MISC4, misc4);
+64		}
+66		public void restoreFromBundle(Bundle bundle) {
+68			backpack.clear();
+69			backpack.restoreFromBundle(bundle);
+71			weapon = (KindOfWeapon) bundle.get(WEAPON);
+72			if (weapon != null) {
+73				weapon.activate(owner);
+74			}
+76			armor = (Armor) bundle.get(ARMOR);
+77			if (armor != null) {
+78				armor.activate(owner);
+79			}
+81			misc1 = (KindofMisc) bundle.get(MISC1);
+82			if (misc1 != null) {
+83				misc1.activate(owner);
+84			}
+86			misc2 = (KindofMisc) bundle.get(MISC2);
+87			if (misc2 != null) {
+88				misc2.activate(owner);
+89			}
+91			misc3 = (KindofMisc) bundle.get(MISC3);
+92			if (misc3 != null) {
+93				misc3.activate(owner);
+94			}
+96			misc4 = (KindofMisc) bundle.get(MISC4);
+97			if (misc4 != null) {
+98				misc4.activate(owner);
+99			}
+100		}
+102		@SuppressWarnings("unchecked")
+103		public <T extends Item> T getItem(Class<T> itemClass) {
+105			for (Item item : this) {
+106				if (itemClass.isInstance(item)) {
+107					return (T) item;
+108				}
+109			}
+111			return null;
+112		}
+114		@SuppressWarnings("unchecked")
+115		public <T extends Key> T getKey(Class<T> kind, int depth) {
+117			for (Item item : backpack) {
+118				if (item.getClass() == kind && ((Key) item).depth == depth) {
+119					return (T) item;
+120				}
+121			}
+123			return null;
+124		}
+126		public void countIronKeys() {
+128			IronKey.curDepthQuantity = 0;
+130			for (Item item : backpack) {
+131				if (item instanceof IronKey
+132						&& ((IronKey) item).depth == Dungeon.depth) {
+133					IronKey.curDepthQuantity += item.quantity();
+134				}
+135			}
+136		}
+138		public void identify() {
+139			for (Item item : this) {
+140				item.identify();
+141			}
+142		}
+144		public void observe() {
+145			if (weapon != null) {
+146				weapon.identify();
+147			}
+148			if (armor != null) {
+149				armor.identify();
+150			}
+151			if (misc1 != null) {
+152				misc1.identify();
+153			}
+154			if (misc2 != null) {
+155				misc2.identify();
+156			}
+157			if (misc3 != null) {
+158				misc3.identify();
+159			}
+160			if (misc4 != null) {
+161				misc4.identify();
+162			}
+163			for (Item item : backpack) {
+164				item.cursedKnown = true;
+165			}
+166		}
+168		public void uncurseEquipped() {
+169			ScrollOfRemoveCurse.uncurse(owner, armor, weapon, misc1, misc2, misc3, misc4);
+170		}
+172		public Item randomUnequipped() {
+173			return Random.element(backpack.items);
+174		}
+176		public void resurrect(int depth) {
+178			for (Item item : backpack.items.toArray(new Item[0])) {
+179				if (item instanceof Key) {
+180					if (((Key) item).depth == depth) {
+181						item.detachAll(backpack);
+182					}
+183				} else if (item.unique) {
+184					// Keep unique items
+185				} else if (!item.isEquipped(owner)) {
+186					item.detachAll(backpack);
+187				}
+188			}
+190			if (weapon != null) {
+191				weapon.cursed = false;
+192				weapon.activate(owner);
+193			}
+195			if (armor != null) {
+196				armor.cursed = false;
+197			}
+199			if (misc1 != null) {
+200				misc1.cursed = false;
+201				misc1.activate(owner);
+202			}
+203			if (misc2 != null) {
+204				misc2.cursed = false;
+205				misc2.activate(owner);
+206			}
+207			if (misc3 != null) {
+208				misc3.cursed = false;
+209				misc3.activate(owner);
+210			}
+211			if (misc4 != null) {
+212				misc4.cursed = false;
+213				misc4.activate(owner);
+214			}
+215		}
+217		public int charge(boolean full) {
+219			int count = 0;
+221			for (Item item : this) {
+222				if (item instanceof Wand) {
+223					Wand wand = (Wand) item;
+224					if (wand.curCharges < wand.maxCharges) {
+225						wand.curCharges = full ? wand.maxCharges
+226								: wand.curCharges + 1;
+227						count++;
+229						wand.updateQuickslot();
+230					}
+231				}
+232			}
+234			return count;
+235		}
+237		public int discharge() {
+239			int count = 0;
+241			for (Item item : this) {
+242				if (item instanceof Wand) {
+243					Wand wand = (Wand) item;
+244					if (wand.curCharges > 0) {
+245						wand.curCharges--;
+246						count++;
+248						wand.updateQuickslot();
+249					}
+250				}
+251			}
+253			return count;
+254		}
+256		@Override
+257		public Iterator<Item> iterator() {
+258			return new ItemIterator();
+259		}
+261		private class ItemIterator implements Iterator<Item> {
+263			private int index = 0;
+265			private Iterator<Item> backpackIterator = backpack.iterator();
+267			private Item[] equipped = {weapon, armor, misc1, misc2, misc3, misc4};
+268			private int backpackIndex = equipped.length;
+270			@Override
+271			public boolean hasNext() {
+273				for (int i = index; i < backpackIndex; i++) {
+274					if (equipped[i] != null) {
+275						return true;
+276					}
+277				}
+279				return backpackIterator.hasNext();
+280			}
+282			@Override
+283			public Item next() {
+285				while (index < backpackIndex) {
+286					Item item = equipped[index++];
+287					if (item != null) {
+288						return item;
+289					}
+290				}
+292				return backpackIterator.next();
+293			}
+295			@Override
+296			public void remove() {
+297				switch (index) {
+298					case 0:
+299						equipped[0] = weapon = null;
+300						break;
+301					case 1:
+302						equipped[1] = armor = null;
+303						break;
+304					case 2:
+305						equipped[2] = misc1 = null;
+306						break;
+307					case 3:
+308						equipped[3] = misc2 = null;
+309						break;
+310					case 4:
+311						equipped[4] = misc3 = null;
+312						break;
+313					case 5:
+314						equipped[5] = misc4 = null;
+315						break;
+316					default:
+317						backpackIterator.remove();
+318				}
+319			}
+320		}
+321	}

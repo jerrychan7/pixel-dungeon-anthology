@@ -1,0 +1,152 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java** — 150 lines, 15 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.actors.buffs.Poison;
+11	import com.github.epd.sprout.effects.Pushing;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.potions.PotionOfHealing;
+14	import com.github.epd.sprout.items.potions.PotionOfMending;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.levels.Terrain;
+17	import com.github.epd.sprout.levels.features.Door;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.scenes.GameScene;
+20	import com.github.epd.sprout.sprites.SwarmSprite;
+21	import com.watabou.utils.Bundle;
+22	import com.watabou.utils.Random;
+23	
+24	import java.util.ArrayList;
+25	
+26	public class Swarm extends Mob {
+27	
+28		{
+29			name = Messages.get(this, "name");
+30			spriteClass = SwarmSprite.class;
+31	
+32			HP = HT = 100;
+33			defenseSkill = 8;
+34	
+35			maxLvl = 10;
+36	
+37			flying = true;
+38	
+39			if (!Dungeon.moreLoots) {
+40				loot = new PotionOfMending();
+41			} else {
+42				loot = new PotionOfHealing();
+43			}
+44			//loot = new PotionOfMending(); potential nerf
+45			lootChance = 0.2f; // by default, see die()
+46		}
+47	
+48		private static final float SPLIT_DELAY = 1f;
+49	
+50		int generation = 0;
+51	
+52		private static final String GENERATION = "generation";
+53	
+54		@Override
+55		public void storeInBundle(Bundle bundle) {
+56			super.storeInBundle(bundle);
+57			bundle.put(GENERATION, generation);
+58		}
+59	
+60		@Override
+61		public void restoreFromBundle(Bundle bundle) {
+62			super.restoreFromBundle(bundle);
+63			generation = bundle.getInt(GENERATION);
+64		}
+65	
+66		@Override
+67		public int damageRoll() {
+68			return Random.NormalIntRange(3, 5);
+69		}
+70	
+71		@Override
+72		public int defenseProc(Char enemy, int damage) {
+73	
+74			if (HP >= damage + 2) {
+75				ArrayList<Integer> candidates = new ArrayList<Integer>();
+76				boolean[] passable = Level.passable;
+77	
+78				int[] neighbours = {pos + 1, pos - 1, pos + Dungeon.level.getWidth(),
+79						pos - Dungeon.level.getWidth()};
+80				for (int n : neighbours) {
+81					if (passable[n] && Actor.findChar(n) == null) {
+82						candidates.add(n);
+83					}
+84				}
+85	
+86				if (candidates.size() > 0) {
+87	
+88					Swarm clone = split();
+89					clone.HP = (HP - damage) / 2;
+90					clone.pos = Random.element(candidates);
+91					clone.state = clone.HUNTING;
+92	
+93					if (Dungeon.level.map[clone.pos] == Terrain.DOOR) {
+94						Door.enter(clone.pos);
+95					}
+96	
+97					GameScene.add(clone, SPLIT_DELAY);
+98					Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+99	
+100					HP -= clone.HP;
+101				}
+102			}
+103	
+104			return damage;
+105		}
+106	
+107		@Override
+108		public int attackSkill(Char target) {
+109			return 12;
+110		}
+111	
+112		@Override
+113		public String defenseVerb() {
+114			return Messages.get(this, "def");
+115		}
+116	
+117		private Swarm split() {
+118			Swarm clone = new Swarm();
+119			clone.generation = generation + 1;
+120			if (buff(Burning.class) != null) {
+121				Buff.affect(clone, Burning.class).reignite(clone);
+122			}
+123			if (buff(Poison.class) != null) {
+124				Buff.affect(clone, Poison.class).set(2);
+125			}
+126			return clone;
+127		}
+128	
+129		@Override
+130		public void die(Object cause) {
+131			// sets drop chance
+132			if (Dungeon.moreLoots) {
+133				lootChance = 1f;
+134			} else {
+135				lootChance = 0.5f / (5 / (generation + 1));
+136			}
+137			super.die(cause);
+138		}
+139	
+140		@Override
+141		protected Item createLoot() {
+142			return super.createLoot();
+143		}
+144	
+145		@Override
+146		public String description() {
+147			return Messages.get(this, "desc");
+148		}
+149	}
+150	

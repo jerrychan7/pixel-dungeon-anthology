@@ -1,0 +1,16 @@
+
+Callers of "drawInside" (4):
+
+method com.github.epd.sprout.levels.painters::Painter::drawInside (java) — app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:81
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java:44
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:44
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java:22, 27, 32, 37
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:35
+

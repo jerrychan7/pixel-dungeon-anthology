@@ -1,0 +1,8 @@
+tree-d786b6d5fe7665da / run2,gate2 / task-39
+espd-v2/turns；续修已恢复的未审旧稿，非本轮从零原创。
+ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b
+待初审快照 turns.md SHA256 DC8AA0B7AC397B16949D8BC6397392ABE4EBF9D922D1C7E9C7EDC43EF7FAF1E4
+CodeGraph 分成员 callers limit 100000，返回均未截断；另核对 Hero/Char 继承入口、字段、回调和传参。
+show：仅 actors/Actor.java，类 1、字段 9、常量 4、方法 27，正文逐项对照；check：346 引用，0 错 0 警；coverage：文件 1/1、成员 41/41，未引用文件和缺失成员均 0。三命令退出码均为 0；pre- 为修正前预检记录。
+补查换层前后、死亡、状态、读写失败、同刻选择和动画等待；补网页版接口、拆分和验证方法。未派审、未提交，下一步待名额后全新 high 初审。
+北京时间 2026-12-27 04:13:08 至 2026-12-27T04:21:44.6952813+08:00

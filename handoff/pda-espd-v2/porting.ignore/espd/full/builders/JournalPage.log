@@ -1,0 +1,37 @@
+**app/src/main/java/com/github/epd/sprout/items/teleporter/JournalPage.java** — 35 lines, 6 symbols · used by 25 files: app/src/main/java/com/github/epd/sprout/items/teleporter/AncientCoin.java, app/src/main/java/com/github/epd/sprout/items/teleporter/Bone.java, app/src/main/java/com/github/epd/sprout/items/teleporter/BookOfDead.java, app/src/main/java/com/github/epd/sprout/items/teleporter/BookOfLife.java, app/src/main/java/com/github/epd/sprout/items/teleporter/BookOfTranscendence.java, app/src/main/java/com/github/epd/sprout/items/teleporter/CavesKey.java, app/src/main/java/com/github/epd/sprout/items/teleporter/CityKey.java, app/src/main/java/com/github/epd/sprout/items/teleporter/ConchShell.java, +17 more
+
+1	
+2	package com.github.epd.sprout.items.teleporter;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	
+8	public class JournalPage extends Item {
+9	
+10		public int room;
+11	
+12		{
+13			name = Messages.get(this, "name");
+14			image = ItemSpriteSheet.PAGE_0;
+15	
+16			stackable = false;
+17			unique = true;
+18		}
+19	
+20		@Override
+21		public boolean isUpgradable() {
+22			return false;
+23		}
+24	
+25		@Override
+26		public boolean isIdentified() {
+27			return true;
+28		}
+29	
+30		@Override
+31		public String info() {
+32			return Messages.get(this, "desc");
+33		}
+34	}
+35	

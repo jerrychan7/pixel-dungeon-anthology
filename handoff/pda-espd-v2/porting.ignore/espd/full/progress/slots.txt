@@ -1,0 +1,30 @@
+
+## 快捷栏为什么既要认对象，又要认相似物品
+
+[地牢持有一个快捷栏](Dungeon#quickslot)，[容量和数组](QuickSlot#QuickSlot,SIZE,slots)初始四格，[重置](QuickSlot#reset)按当时容量换空数组。[读格和清格](QuickSlot#getItem,clearSlot)直接访问下标；[查槽](QuickSlot#getSlot,contains)从前往后按对象身份找，没找到返回 −1，包含判断只看是否为 −1。于是传空值查的是第一处空位，不是无条件未命中。[设置](QuickSlot#setSlot)先[清掉该对象第一次出现的位置](QuickSlot#clearItem)，再覆盖指定格，即使目标下标非法也已做了前半步。
+
+[占位](QuickSlot#isPlaceholder)要求对象非空且数量为零；[能使用](QuickSlot#isNonePlaceholder)要求数量为正。[遗骨抽取](QuickSlot#randomNonePlaceholder)却按槽序收集非空且不是占位的对象，交给[集合版随机选择](~Random#element:109-115)，空集合返回空而不消耗抽取随机数；所以负数量不能使用，但仍是这个候选集的一员。
+
+### 谁给槽位赋值，什么时候刷新
+
+[新局](Dungeon#init:197-203)重置快捷栏和[按钮实例、上次目标](ui/QuickSlotButton#reset)；[各职业初始化](actors/hero/HeroClass#initHero,initWarrior:149-153,initMage:182-187,initRogue:217-224,initHuntress:250-255)分别给零号格放飞镖、法杖、斗篷、回旋镖，盗贼仅在设置大于一时给一号格放飞镖。[设置](ShatteredPixelDungeon#quickSlots:281-283)允许零至四，影响[工具栏可见和可点的格数](ui/Toolbar#layout:144-151)，不是改变底层数组或限制遗骨候选。
+
+- [外层按钮与长按](ui/QuickSlotButton#L189-L210)进入快捷物品选择，长按露珠瓶则把新瓶和原槽号交给[专用窗口](windows/WndDewVial#L36-L47,L118-L123)，从那里也能换物品。[背包](windows/WndBag#L403-L406,onBackPressed)按默认动作筛选，取消回传空，两个选择回调都不改槽；选中才设置原槽并刷新。非选择模式长按[有默认动作的物品](windows/WndBag#L453-L461)则隐藏窗口、写零号格并刷新。
+- [刷新](ui/QuickSlotButton#refresh,select,item,enableSlot)逐个让已建按钮重读对应格并按正数量启用内部格。[点击内部格](ui/QuickSlotButton#L69-L90)普通状态取物品，需要瞄准时先[检查上个目标并显示准星](ui/QuickSlotButton#useTargeting)再执行物品；已经在瞄准则提交自动瞄准格，找不到改交目标所在格，不重复执行物品。[取消瞄准](ui/QuickSlotButton#cancel)撤标志和准星。
+- [物品刷新](items/Item#updateQuickslot)转到按钮；例如[英雄为杖加充能](actors/hero/Hero#L1214-L1218)只在栏里有这根杖时才刷新。不要把每次写数组都改成自动重绘：[卸装备收不下](items/EquipableItem#L87-L92)是清格、刷新、再落地，[武僧缴械](actors/mobs/Monk#L84-L91)却是清格、落地、提示、再刷新。
+
+### 用完、补货和失去物品
+
+[转占位](QuickSlot#convertToPlaceholder)先按实物类[无参构造并设数量为零](items/Item#virtual)，即使原物不在栏里也先尝试；构造异常返回空，不换格。构造成功且栏里还有原引用，才按身份换成新对象。[相似替换](QuickSlot#replaceSimilar)则对每个非空格调用传入物品的相似判断，不要求旧格数量为零，每次命中仍走设置。若两格都匹配，第二次会把第一次放进去的引用清走，最后只留后者。默认[精确同类](items/Item#isSimilar)，但[钥匙还分层](items/keys/Key#isSimilar)、[骷髅钥匙总不相似](items/keys/SkeletonKey#isSimilar)、[炸弹看引信引用](items/bombs/Bomb#isSimilar)、[无味果看药剂属性是否同时为空或同类](items/food/Blandfruit#isSimilar)。
+
+- [两个拆出重载](items/Item#detach:204-237,detach:240-273)都看**原数量**：非正返回空；恰一且可堆叠或是两种回旋武器才先转占位，再[整件移除](items/Item#detachAll:276-289)，按身份清原物不会误清新对象。大于一先减一或减指定量、刷新，再经容器复制并设拆出量，异常返回空也不回滚；传入等于原数量的批量值并不会经过转占位分支。
+- [收进背包](items/Item#collect:149-187)已有该对象直接成功，能进子袋则递归；可堆叠且合并成功只更新旧堆并刷新，不替换。只有有空间新加入且可堆叠或是那两种武器才替换相似格，然后刷新、排序；满包提示失败。[回旋镖](items/weapon/missiles/Boomerang#L75-L82,cast)和[另一种回旋武器](items/weapon/missiles/JupitersWraith#L182-L189,cast)已装备投出时先转占位，归来复装、退装备耗时、替换并刷新；没装备则走收包，收不进落地。
+- [装备动作](items/EquipableItem#L28-L36)先记槽号，装备调用后若原号不是 −1 就按原号写回并刷新，不以装备返回值为条件。[袋子脱离](items/bags/Bag#onDetach)清直接内容后刷新；[盗贼窃物](actors/mobs/Thief#L140-L149)、[蓝猫偷护符](actors/mobs/BlueCat#L130-L138)先清再刷新，随后才拆出；[拆解魔弹法杖](items/wands/WandOfMagicMissile#L122-L130)清的是原杖。
+
+### 占位与实物怎样一起读回来
+
+[主档写英雄后另存占位](Dungeon#saveGame:938-941,saveGame:963-963)。[物品自身](items/Item#OLDSLOT,QUICKSLOT,storeInBundle:482-484)若在槽内就写下标，包含被序列化的占位物；[快捷栏](QuickSlot#PLACEHOLDERS,PLACEMENTS,storePlaceholders)只另存按槽序排列的零数量对象和等长于槽数组的布尔标记，没用的格都是假。
+
+[读档](Dungeon#loadGame:1045-1047,loadGame:1049-1051,loadGame:1053-1084,loadGame:1129-1133)先清栏、清按钮、恢复卷轴药剂戒指等，再恢复占位；随后才明确清空英雄并构造英雄，职业读档和按文件名读排名都经过这些步骤。[物品恢复](items/Item#restoreFromBundle:503-511)只在当时英雄为空时写槽，旧键只要存在就优先放零号格，否则用新键的实际下标。英雄非空时读其他物品不能抢槽；[袋子还原](items/bags/Bag#restoreFromBundle)还会走收包逻辑，可能替换相似占位。
+
+[恢复占位](QuickSlot#restorePlaceholders)先反序列化集合，再取标记，从零向后每遇到一个真就放入下一个对象并前进，没有先清栏或检查数量。[缺集合](~Bundle#getCollection)时没有任何匹配操作；有对象却[缺标记](~Bundle#getBooleanArray)或真值不够时，访问空数组引用或越界会抛错，不能把越界当假继续死循环。物品内部恢复时的异常可能已被[容器](~Bundle#get:85-104)变为一个空项，外层仍消费一个真位。直接在外层抛出的异常会传出：[排名窗口](windows/WndRanking#L48-L56,L71-L79,L229-L241)失败就关闭并报错，成功则读四格，非空都显示；[继续游戏](scenes/InterlevelScene#restore,L257-L261,L307-L324)对文件不存在或输入输出异常提示并在返回时切回选人，其余错误转为运行时异常。

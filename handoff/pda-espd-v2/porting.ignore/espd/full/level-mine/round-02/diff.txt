@@ -1,0 +1,127 @@
+diff --git a/porting.ignore/espd/full/level-mine/round-01/level-mine.md b/porting.ignore/espd/full/level-mine/round-02/level-mine.md
+index c0a3b301..f259de30 100644
+--- a/porting.ignore/espd/full/level-mine/round-01/level-mine.md
++++ b/porting.ignore/espd/full/level-mine/round-02/level-mine.md
+@@ -4,9 +4,9 @@
+ 
+ 普通传送先处理宠物、校准行动时间并保存，分支 3、5、6、7 分别新建深渊、田野、战场和渔场，不优先读旧地图；对应深度是 33、27、28、29。工厂清空当前层和行动者，按需要提高真实最深层，在局部变量上调用 `create`，返回后从入口切入。[传送分派](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#portal) [四个工厂](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#newChasmLevel,newFieldLevel,newBattleLevel,newFishLevel)
+ 
+-日记第 7 页不是深度 57，而是 69；即使不是第一次也走新建（仅分支 0、5 有非首次先读档、异常再重建的分支）。工厂把 `first` 写进 Level 的静态字段再创建龙穴，不是从该层存档推断首次。[日记入口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#journalPortal) [深度与首次标志](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#newJournalLevel) [字段](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#first)
++日记第 7 页不是深度 57，而是 69；它跳过 `checkPetPort`，仍校准行动时间、保存，即使不是第一次也走新建（仅分支 0、5 有非首次先读档、异常再重建的分支）。该工厂只在深度低于 68 时才可能提高真实最深记录，因此单是进入龙穴不会让下楼时误以为矿洞已经走完。工厂把 `first` 写进 Level 的静态字段再创建龙穴，不是从该层存档推断首次。[日记入口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#journalPortal,descend) [深度与首次标志](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#newJournalLevel) [字段](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#first)
+ 
+-下楼时，当前为 65 且达到真实最深层，直接建深度 66 的首领层。否则当前在 55 至 65 时，达到真实最深层或随机命中才用普通新建，余下在这段范围内的情况是加深一层后读取；范围外则用主线最深记录判断。普通新建先递增深度，56 至 65 造矿洞，66 也能造同一个首领类；只在深度小于 27 时提高主线最深记录。两条新建路径不能合成一次无条件递增。[下楼](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#descend) [深度范围、两个工厂](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#townCheck,newLevel,newMineBossLevel)
++下楼时，当前为 65 且达到真实最深层，直接建深度 66 的首领层。否则当前在 55 至 65 时，达到真实最深层或随机命中才用普通新建，余下在这段范围内的情况是加深一层后读取；范围外则用主线最深记录判断。普通新建先递增深度，56 至 65 造矿洞，66 也能造同一个首领类；只在深度小于 27 时提高主线最深记录。普通新建在这些深度不延长 `Dewcharge` 仍会发它的日志，专用首领工厂不发。两条新建路径不能合成一次无条件递增。[下楼](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#descend) [深度范围、两个工厂](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#townCheck,newLevel,newMineBossLevel)
+ 
+ 这七层都不在 `bossLevel` 判定内，包括名为首领层的 66。因此都会先参与食物、限量物品、盗贼加成和花瓣等计算；深度 29 指定水，33 指定深渊，超过 55 还会排入矿石、大图有机会追加符石，视距除三向上取整。只有后面调用普通房间层物品生成的类会按其流程散放待生成列表，不能因为其余层没散放就省掉先前的抽数和计数。[判定](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#bossLevel:714-716) [准备物品及环境](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#create:187-320,addItemToSpawn) [普通散放](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#createItems)
+ 
+@@ -16,6 +16,18 @@
+ 
+ 读档按保存的宽高重设尺寸，缺尺寸时回退旧规格，恢复地图、入口出口、锁、清场状态、对象集合与环境，再建标志及清墙，不重跑造物。复活则另分两路：锁定时回退深度再新建，未锁时重置旧层，遍历怪物副本删除不能重置者，再调用 `createMobs`，不调用 `createItems`。所以固定层能否重造单位取决于它是在哪一步加入的。[层存取和重置](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#storeInBundle,restoreFromBundle,reset) [复活](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#resurrect) [重入](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#loadLevel,resetLevel)
+ 
++建图内部找不到格子可能一直抽，但换层场景还在按帧计时。停在 `STATIC` 且没有错误时，等待秒数截断恰为 10 就把计时改成 11，附带工作线程的栈抛异常；跳过这个区间并非同样触发。网页应让换层界面仍可推进帧时，不能把无界找格直接塞进主线程阻塞界面，也不应给抽格器自加次数限制。[等待与异常](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#update:274-330)
++
++重置不是补足差额。白化食人鱼保留，渔场仍全额再加三十只，可以超过配额；深渊哨兵保留并转被动，不重新扫描哨兵。矿洞哨兵也保留并转被动，但首领层重新按标记放哨兵并造 Otiluke。击杀后未锁复活，`entered` 仍为真，因而即使首领再现也不重新锁门。[重置](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#reset) [鱼](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java#reset) [渔场](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java#createMobs) [哨兵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java#reset) [矿洞哨兵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java#reset) [首领层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java#createMobs,press)
++
++## 从日记进出，和点击楼梯有什么不同
++
++日记加页时置相应首次标志，随日记一起存读；点击第 7 页先记录返回深度和位置，再把 `firsts[7]` 传给传送方法，非测试局才在调用后清掉标志。第 8、9、10、19 页却分派至普通传送，分别去田野、战场、渔场和深渊。[日记](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java#L76-L94,L394-L412) [窗口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java#L235-L253,L544-L580,L605-L620) [分派](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#L203-L245,portal)
++
++这些传送层和龙穴在记录的返回深度为正且没有宠物跟随时提供返回。先耗时，田野、战场和渔场分别移除找到的森林飞镖、圣手雷和钓鱼炸弹，按对应弓手、骷髅、白化食人鱼击杀数至少 50 尝试发放飞镖、手雷、浆果，战场至少 80 另奖满月莓，各自清计数。深渊没拿基座奖励则提示并原地结束，拿到才关闭第 19 页。成功路径还清时停、隐身、幽灵及本层铁钥匙，更新快捷栏、处理宠物，按记录切换 `RETURN` 并将日记返回深度重置为 −1。[条件和结算](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java#L97-L112,L132-L187,L282-L291,L305-L332)
++
++点击时角色、物品堆、锁门等处理在前，然后按出口坐标而非楼梯地形判断下楼，要求深度低于 26 或在 55 至 65；按入口坐标仍能请求上楼，但 27 至 29、33、66、69 会被上楼动作拒绝，56 至 65 才会受后面的锁检查影响。[点格与上楼](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1436-L1494,actAscend:1095-1101) [范围](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#townCheck)
++
+ ## 战场、田野和渔场：坐标不等于楼梯地形
+ 
+ 三类直接继承 Level，分别初始化配色；战场和渔场视距 8，田野 6，田野与渔场显式标为已清场，战场沿用假。四个房间边界常量以 48 的中心各偏两格。三者都在 48 见方的图上叠画八个矩形；每轮先选左右再选上下哪边随机，右下端按包含该格计算填充宽高。下边随机时下限取 `ROOM_TOP + 3`，上边固定值用 `ROOM_LEFT - 3`。仅刷新最小上边时才抽出口横坐标，出口在其上一行且最后写墙，中央补空地后在内部抽入口，不画上行楼梯。双参整数抽数不含上界，因而入口横纵各只可能为 23 或 24。[战场](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java#L18-L30,build) [田野](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java#L16-L30,build) [渔场](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java#L19-L32,build) [抽数](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#Int:29-30) [清场默认值](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#cleared)
+@@ -24,6 +36,8 @@
+ 
+ 战场在只要求可通行的随机目的格放一箱 200 枚圣手雷；田野不放物品；渔场在入口右一格先放 99 枚钓鱼炸弹并设普通箱，再往同格放漂浮药水。普通箱不触发锁箱等的改投，相同堆内药水放前面。这里是数量而非爆炸伤害。[战场](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java#createItems) [田野](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java#createItems) [渔场](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java#createItems) [手雷](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java#L246-L248) [炸弹](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java#L231-L233) [目的地与落物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#randomDestination,drop) [堆内次序](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/Heap.java#drop)
+ 
++两地都有灌木，但点击灌木进入采集只在深度 27。相邻采集耗两单位时间，先试浆果，失败再试种子，均未命中则提示；三路都改路障并刷新。[点击与采集](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1491-L1494,actCollect:711-731)
++
+ ### 初放和补充为什么可能同格
+ 
+ 田野、战场、渔场依次以 10、16、30 为初始次数，按当前深度调用 `mob`，分别抽弓手与森林守护者、苔藓骷髅与墓地守护者、白化食人鱼与鱼类守护者。位置为 −1 时重抽，成功只把对象放进本层集合。前两层在全图反复抽到可通行、不可见、`findChar` 查不到角色的格子；它查的是调度中的角色而不是刚填的集合，初放时不能保证互斥。渔场只看地图值等于 `WATER`，连可见性和占用都不查。这些内层抽格都没有次数限制，找不到时外面的 −1 判断也救不了。[田野](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java#nMobs,createMobs) [战场](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java#nMobs,createMobs) [渔场](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java#nMobs,createMobs,randomRespawnCellFishMob) [选怪](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java#mob,mobClass:188-199) [陆地](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#randomRespawnCellMob) [角色查询](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#findChar,init)
+@@ -34,11 +48,13 @@
+ 
+ 本组只有 27、28 注册长草器。两类同名 `REGROW_TIMER` 都是 4，但基类方法静态绑定的是自己的 10。选草格最多抽 99 次仍返回最后格，因此外层通常第一次就结束；只有草变成高草，非草也会刷新地图、观察再耗时。用全无草地图验证抽数和刷新，别把找不到改成返回 −1。[层号](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#growLevel,switchLevel) [战场常量](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java#REGROW_TIMER) [田野常量](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java#REGROW_TIMER) [真正的计时](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#REGROW_TIMER,regrower,randomRegrowthCell)
+ 
++这里额外的变种抽数仍要消耗，但替换表并不包含三层的候选类型；若英雄已死，调度器即使收到真也会暂停并清当前对象。[替换表](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java#mutable,mobClass:188-199) [暂停](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#process:206-210)
++
+ ## 矿洞和深渊：同一套房间流程，不同的后处理
+ 
+ 两类继承 RegularLevel。父类把初始房间打乱，清邻接和连接，以浅拷贝交给布局器；返回空就在原房间对象上清关系重试。成功先算标准步数，再让绘制器写格子；绘制返回假才回到外层重新造房间。存档另带房间列表；恢复时逐个通知房间，遇到弱地板房设标记就停止。[父类](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#build,storeInBundle,restoreFromBundle) [矿洞](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MineLevel.java#L25-L32) [深渊](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java#L28-L33)
+ 
+-矿洞初始视距 6，正常深度经缩放成为 2。两个房间预算按地图大小分别选择基数，各自再加一次加权抽出的下标，未识别大小也有默认基数。普通房间按尺寸扣预算，不保证实际个数等于预算；另加入入口、出口、满足条件时的商店和特殊房。用分支布局及洞穴绘制器，水、草环境提高各自覆盖率，深矿的正常准备分支本身不随机赋这两种环境。[预算与绘制](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MineLevel.java#standardRooms,specialRooms,builder,painter) [扣减](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#initRooms) [缩放](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#create:299-313)
++矿洞初始视距 6，正常深度经缩放成为 2。两个房间预算按地图大小分别选择基数，各自再加一次加权抽出的下标，未识别大小也有默认基数。普通房间按尺寸扣预算，不保证实际个数等于预算；另加入入口、出口和特殊房；[商店层号](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#shopOnLevel)即使开启更多商店也不含正常矿洞。用分支布局及洞穴绘制器，水、草环境提高各自覆盖率，深矿的正常准备分支本身不随机赋这两种环境。[预算与绘制](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MineLevel.java#standardRooms,specialRooms,builder,painter) [扣减](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#initRooms) [缩放](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#create:299-313)
+ 
+ 矿洞先放怪再装饰。仅盗贼抽三分之一概率追加炸弹；随后对宽高都大于三的标准房，逐连接检查另一头，标准房或隧道才有机会把连接处改装饰地；再逐墙随机装饰。此时又按当前深度和暗门数写 `Dungeon.pars[depth]`，不复用绘制前那次值。若下一层按 `bossLevel` 算首领则只提前结束装饰；否则在相邻但未连接的标准房之间，交界横或竖跨度至少五才在缩短后的交界填路障。65 后的 66 不在判定里，故仍会填；无论是否早退都接父类物品流程。[装饰次序](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MineLevel.java#createItems,decorate,setPar) [层号判断](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#bossLevel:714-716)
+ 
+@@ -46,9 +62,17 @@
+ 
+ 父类按尺寸权重打乱标准房并循环取房，兼容旧标准房标记；每次生成怪物后抽格，按本层怪物和通行标志判断，失败不减配额。首只标记 `originalgen`，有余额时还能在同房再试一只，第二只没有这项赋值；最后压低怪物脚下高草并取消遮挡。深渊按层号抽飞行守护者，矿洞抽 Kupua 或 Gullin，矿洞配额还受护符、深度余数、随机数和地图大小影响。[初放](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#nMobs,createMobs) [怪物表分支](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java#mobClass:214-217,mobClass:230-247)
+ 
++散放和补怪每次找标准房都用 `Collections.shuffle` 原地打乱实际房间列表，再取第一个符合类型或有旧版 `STANDARD` 标记的房间，没有匹配返回空。网页改用注入的随机源做同样的原地洗牌，不能直接抽一个下标或只洗副本；用一次挑中入口房后重试的例子核对两次洗牌、后续抽数和存档房间顺序。[选房与持久化](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#randomRoom,randomDropCell,randomRespawnCell,storeInBundle)
++
+ 父类先按盗窃加成和地图大小决定随机堆，再放待生成列表（卷轴避开明暗火陷阱）及遗骨；落点反复抽非入口标准房内可通行格，未排除其他堆。最后在空地或指定水格布隐藏陷阱并重建标志，所以矿洞装饰直接写地图后，散放仍使用前一轮通行标志。补怪则继承 Level，在这些深度要求已清场、总数不足，再试普通房位置，至多三十次，排除入口房、出口格、可见、占用或不可通行格；英雄活着且成功位置距其至少四格才加怪。不能从初放结束推断已清场：普通怪死亡的清场分支限于 3 至 24，英雄下楼的判定也排除了这些高层。[散放](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#createItems,randomDropCell,placeTraps) [补怪](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#respawner) [位置](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#randomRespawnCell) [死亡](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#L582-L583) [下楼](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L948-L949) [排除范围](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#notClearableLevel)
+ 
+-深度 33 的坠落另有代价：清除时停、隐身和幽灵等后，如有复活十字架便移除，生命改成 1；持有基座奖励时也移除并清全局标记。存活才中断、按弱地板房决定落点模式并转入坠落换层；换层选择新建或加载后用坑位或随机重生格切入，场景落地再致残、按最大生命的整数分数抽伤害，致死回调记为坠落失败。[坠落和着地](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java#heroFall,heroLand) [换层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#fall) [落地入口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#create:298-299)
++深度 33 主动跳坑会暂停，须在两次询问中都选第一个选项才设确认并恢复动作，取消不继续；实际坠落先清确认。[移动](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1360-L1373) [确认](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java#heroJump,confirmChasmLevel,heroFall)
++
++深度 33 的坠落另有代价：清除时停、隐身和幽灵等后，如有复活十字架便移除，不论有没有它生命都改成 1；持有基座奖励时也移除并清全局标记。存活才中断、按弱地板房决定落点模式并转入坠落换层；换层选择新建或加载后用坑位或随机重生格切入，场景落地再致残、按最大生命的整数分数抽伤害，致死回调记为坠落失败。[坠落和着地](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java#heroFall,heroLand) [换层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#fall) [落地入口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#create:298-299)
++
++在深度 33 坠落时，若主线最深记录不超过 33，新建加到 34，没有对应分支，故落入 `DeadEndLevel`，普通随机落点是入口上方一格；若幸存，从 34 上楼走专门分支，最终读第一层并落在入口。[落点](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java#build,randomRespawnCell) [上楼](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#actAscend:1012-1052) [返回](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#ascend) 若此前 `newInfestLevel` 在主线最深记录大于 24 时将其设成 35，则改为读深度 34 的存档；缺文件会显示错误，返回时切到开始场景，不会自动补建。[判断和报错](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#fall,update:307-324) [记录和默认层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#newInfestLevel,newLevel,loadLevel)
++
++注意上述入口房排除是与 `roomEntrance` 比对象身份，只在新建时赋这个引用。读档构造新实例，恢复房间列表并不重新指定它，入口房本身是标准房且沿用空的恢复钩子。因此读档后重置或补怪可以选到入口房；不能改为按类型一律排除。用同一地图存读前后分别抽中入口房，验证是否继续试格。[身份与恢复](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#roomEntrance,initRooms,createMobs,randomRespawnCell,restoreFromBundle) [实例](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Bundle.java#L85-L107) [入口房](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java#EntranceRoom) [恢复钩子](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java#onLevelLoad)
+ 
+ ## 两张固定地图：先复制，再按标记放对象
+ 
+@@ -56,12 +80,16 @@
+ 
+ 首领层把普通推箱羊、转角羊两种标记解释为矿洞哨兵和亮塔，按索引向集合添加并定位，不抹标记；再在 (33,10) 加 Otiluke。固定箱中铁钥匙带当前深度，放 (30,44)，另在 (14,10) 放 Palantir。[模板](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Layouts.java#MINE_BOSS,A,X) [放置](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java#createMobs,createItems)
+ 
+-第一次 `press` 的对象恰是英雄时，先记 `entered`、锁层、通知显示消息，再检查坑和其他地形；不是切层即弹窗，也不等关闭才继续。按钮只隐藏窗口，英雄尝试上楼时深度超过 55 且锁定会回到就绪；Otiluke 死亡先解锁再调父类。子类在父类存取之后另用 `ENTERED` 存取布尔值，不能用父类 `locked` 代替：击杀后读档应已进入但未锁，下一步不能重新锁门。[进入与存取](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java#entered,ENTERED,storeInBundle,restoreFromBundle,press:72-83) [按钮](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java#L40-L45) [上楼](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#actAscend:1097-1101) [解锁](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java#die)
++第一次 `press` 的对象恰是英雄时，先记 `entered`、锁层、通知显示消息，再检查坑和其他地形；不是切层即弹窗，也不等关闭才继续。按钮只隐藏窗口，英雄尝试上楼时，66 早已被“大于 26 且不在 55 至 65”挡回就绪，根本走不到后面的锁检查；故解除锁也不开放上楼。Otiluke 死亡先解锁再调父类。子类在父类存取之后另用 `ENTERED` 存取布尔值，不能用父类 `locked` 代替：击杀后读档应已进入但未锁，下一步不能重新锁门。[进入与存取](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java#entered,ENTERED,storeInBundle,restoreFromBundle,press:72-83) [按钮](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java#L40-L45) [上楼](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#actAscend:1095-1101) [解锁](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java#die)
+ 
+ 龙穴初始已清场。创建先分配待发物品集合和六个长度十、初值为零的整数数组，再调用父类；建图时先调空的 `createSwitches`，再扫描四种羊标记，分别生成普通、转角、开关、黑羊，传送井分支没有实际生成逻辑；`createMobs` 本身为空。当前模板用墙、门、空地、奖堆、剪毛陷阱等，不含上述羊、开关、显物机关或传送井，不能把支持的分支说成默认谜题。奖堆逐格变骸骨堆，仅 `first` 为真才抽五分之一升级卷轴，其余抽 400 至 799 金币；末尾固定放暗影龙蛋，重复新建也放。[初始化与放置](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#create,createSwitches,createSheep,createMobs,createItems) [布局](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SokobanLayouts2.java#DRAGON_CAVE,L6-L13) [范围](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#Int:29-30)
+ 
++不能把 −1 统一改成入口。普通传送卷轴最多试十一次，失败仍鉴定耗时；传送杖和淡叶草移怪最多十一次，饭团最多二十一次，移怪找不到位置可静默结束；信标弹道回调先排除 −1，才判断不可移动。矿洞哨兵低血量退走回血却调用另一方法 `randomRespawnCellMob`，不受固定返回值限制。[卷轴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java#L38-L74) [传送杖](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java#L27-L55) [淡叶草](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java#L25-L54) [饭团](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java#L79-L105) [信标](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java#L215-L246) [哨兵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java#L129-L143)
++
+ ### 两种踩格调用不可合并
+ 
++显现内部调用移动，所以非飞行英雄先用实际位置踩格；定点传送成功后还会显式用指定落点再踩一次并观察，飞行时也保留显式那次。复活和返回场景都会触发显现，因此锁层复活重建 66 后，非飞行英雄可能立即重新锁层并看到消息；普通下楼没有这次显现。[显现](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java#L63-L76) [移动](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1771-L1788) [传送](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java#L99-L101,L121-L123) [场景](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#L290-L299)
++
+ 非飞行英雄移动调用 `press(pos, hero)`，非飞行怪物移动调用 `mobPress(mob)`，后者从对象读位置。漂浮结束、冲击波推人也可把非英雄直接交给前者；冲击波扫格可传查不到角色的空值，时停补踩、念动力和当前层存在时的落物也会传空。念动力推怪和羊群法杖造羊则能直接走后者。故不可根据对象类型自动重新分派，尤其造层时全局层为空，落物不会补踩。[英雄](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#move:1775-1784) [怪物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#move:418-422) [漂浮](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java#detach) [冲击波](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java#onZap,throwChar) [时停](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java#triggerPresses) [念动力](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java#onZap) [羊群](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java#onZap) [落物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#drop:1021-1027)
+ 
+ 两张图的 `press` 都自行处理而不调父类。坑只对英雄立即坠落返回；高草践踏、井水生效、空对象炼金、开门各自处理，不自动消耗为陷阱。剪毛只对英雄触发，变羊只认普通推箱羊、开关羊、转角羊及法杖羊，不认独立的黑羊类。触发后可见才响，英雄中断，置失效陷阱并刷新，最后激活该格植物（可传空）。龙穴额外读取时停但没有据此延后；空对象踩剪毛只中断英雄和刷新，不消耗机关，羊毛毯无专门效果。[首领层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java#press) [龙穴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#press) [黑羊继承](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java#SheepSokobanBlack)
+@@ -70,6 +98,8 @@
+ 
+ 两图的 `mobPress` 遇非飞行怪入坑先死亡、播放坠落并返回。毒气、火、麻痹、毒、警报、闪电、抓握、召唤分别触发对应处理器；剪毛对所有怪调用，但上面四种羊加黑羊会把格子变毯，其余和普通陷阱一样变失效。门进入后贯穿默认分支，不消耗。改变陷阱时可见才响、更新地图，末尾激活原格植物并观察。首领层此路径不处理变羊，且清空格子的 `sheep` 标志始终为假；龙穴才另有变羊、显物和开关。[首领层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java#mobPress) [龙穴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#mobPress) [坠落](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java#mobFall)
+ 
++冲击波先扫格；若实际推开，先改位置、踩新格，按碰撞结果处理伤害与麻痹，再用角色此时的位置踩格，若为英雄还要观察。不能去掉第二次调用或缓存第一次的位置。[两次踩格](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java#L42-L45,L91-L106)
++
+ ### 龙穴的备用机关和存档
+ 
+ 两组存档键区分待发集合、发放格数组和下一次序号，以及开关格、传送井格、每个开关指定的井和目的地、每口井当前目的地。父类存取后才写读这些数据，恢复逐项接回非空物品，不重新初始化开关。`addItemToGen` 忽略空物品，否则先加集合再按传入下标写格，即使集合去重仍写格；当前建图没有调用它。[状态与键](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#L59-L75) [存取与登记](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#storeInBundle,restoreFromBundle,addItemToGen,build,createItems)
+@@ -80,6 +110,8 @@
+ 
+ 英雄经 `press` 踩井仅在找到井且当前目的地为正时传送。目的地可通行且无人或只有上述非黑四类羊时，可先毁羊铺毯，再显现、重新踩格、观察；否则最多调用十一次随机重生，龙穴恒得 −1，结果为提示失败，不改落点。[井](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#press:247-268,randomRespawnCell) [调用](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java#trigger) [落点](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java#teleportHeroLocation)
+ 
++只有新建才把数组填零；读取按存档长度，缺键或解析失败可为空，不补齐。显物时先求值取奖调用再访问格数组，若序号越界，奖品已从集合移除而序号未增。验证时以有钥匙、短数组和越界序号组合检查，不能先校验下标再出队。[数组读取](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Bundle.java#L118-L129) [先后](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#restoreFromBundle,mobPress:359-361)
++
+ ## 玩家看到什么
+ 
+ 场景按水纹理、地面纹理和场景特效分别取值；查格窗口将水归一到水地形，再取名称、说明并追加气体说明。以下未覆盖的名称或说明委托父类，显式空字符串不应触发回退。[场景](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#create:136-160) [地面](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/DungeonTilemap.java#L19-L20) [查格](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java#L26-L56)
+@@ -88,9 +120,11 @@
+ - 深渊、矿洞首领和龙穴都是监狱地面和水。深渊和首领用城市的水、高草名；深渊还用城市的楼梯、装饰和特殊地说明，基础坑风、水流之后加监狱火把；首领装饰地说明取监狱。龙穴四种羊标记名为地板且说明为空，机关和毯用本层文字，水名、装饰地和书架说明取监狱。[深渊](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java#tilesTex,waterTex,tileName,tileDesc,addVisuals) [首领](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java#tilesTex,waterTex,tileName,tileDesc) [龙穴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#tilesTex,waterTex,tileName,tileDesc) [基础效果](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#addVisuals) [火把](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java#addVisuals:129-134)
+ - 矿洞两套纹理及草、高草、水名、楼梯、高草、装饰墙和书架说明取洞穴。实例方法先加基础效果，再调静态重载，循环上界取当前全局层长度，按传入地图装饰墙建立 `Vein`。每个矿脉记格号和初始随机延迟；每帧赋值可见性，只有可见时更新子粒子并扣帧时，耗尽后重抽延迟，转世界坐标并在格内随机两轴偏移，复用 `Sparkle`。重置会复活、定位、设半秒寿命；更新先走父类，再用剩余寿命比例让透明度先升后降，尺寸为它的两倍。[资源与挂载](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MineLevel.java#tilesTex,waterTex,tileName,tileDesc,addVisuals:195-198,addVisuals:200-205) [矿脉](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MineLevel.java#L208-L212,Vein:214-220,update:223-239) [粒子](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MineLevel.java#Sparkle,reset,update:254-259)
+ 
++查格时水标志优先，否则坑也归一成深渊；只有总量和本格浓度都为正且说明非空引用的气体才追加。合并后长度仍为零才显示 `TXT_NOTHING`，不能把地形空串直接显示成空窗口。[合并说明](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java#L27-L32,L49-L60)
++
+ ## 网页版怎样拆与验证
+ 
+-以下是移植方案，不改变上述判定，也不决定与其他变体共用哪些文件。
++以下是移植方案，不改变上述判定，也不决定与其他变体共用哪些文件。逻辑提供格子查询、判定地形与适用的本地化文字键；内容层存放译文，界面负责组合和展示。深渊两次询问必须通过 `ask` 暂停并由界面 `answer` 回传选择，只有第二次确认后才恢复英雄动作，不能只发通知。
+ 
+ - `src/logic/levels/` 每类保留同名文件。BattleLevel、FieldLevel 各自保留计时与掉落，FishingLevel 独立保留水格抽取；三者只抽出共同的矩形绘制段，入口后的随机调用各自执行。补怪器保持闭包持有本层集合，读取实时深度和英雄；注册、耗时、返回值归逻辑，不能等精灵播放才继续。测试用固定抽数使两次初放同格，切入后再验证陆地避开已有角色而水中仍允许重叠。[初放和补充](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java#createMobs,respawner) [水格](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java#randomRespawnCellFishMob)
+ - MineLevel 和 ChasmLevel 各自实现房间钩子，布局器、绘制器依赖逻辑层房间及格子接口，不导入场景。构造一次布局失败、一次绘制失败，分别核对是否重抽初始房间；给 65 层两个相邻未连的长边房，检查路障在散放后才重算标志，同时验证两次标准步数写入。别将房间列表浅拷贝变为深拷贝，也不要让 TypeScript 的集合插入顺序变成额外的排序规则。[重试](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#build) [路障](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MineLevel.java#decorate)

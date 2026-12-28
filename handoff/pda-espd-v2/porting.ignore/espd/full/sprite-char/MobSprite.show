@@ -1,0 +1,8 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java：行数 57；类型 1、方法 3、属性 2；字段 0、常量 2、枚举常量 0；匿名类 2、匿名方法 3。
+类 `MobSprite` L11–57；常量 2
+  常量 `FADE_TIME` L13
+  常量 `FALL_TIME` L14
+  `update` L16–20 `void ()`
+  `onComplete` L22–36 `void (Animation anim)`
+  `fall` L38–56 `void ()`

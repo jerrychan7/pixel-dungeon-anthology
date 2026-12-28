@@ -1,0 +1,27 @@
+
+Impact of changing "Chill" — 11 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Chill (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java:18
+app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java
+  class       Chill:18
+  method      attachTo:20
+  method      desc:76
+  method      icon:66
+  method      speedFactor:62
+  method      toString:71
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java
+  namespace   com.github.epd.sprout.items.wands:1
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java
+  namespace   com.github.epd.sprout.items.weapon.enchantments:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+

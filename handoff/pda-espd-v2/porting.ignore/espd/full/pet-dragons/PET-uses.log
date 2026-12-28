@@ -1,0 +1,120 @@
+
+Callers of "PET" — 2 distinct definitions (narrow with --file):
+
+constant com.github.epd.sprout::Assets::PET (java) — app/src/main/java/com/github/epd/sprout/Assets.java:29 (0):
+
+  (no callers)
+
+class com.github.epd.sprout.actors.mobs.pets::PET (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:31 (37):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:13
+
+namespace   com.github.epd.sprout.items.rings [imports]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:7
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:5
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:12
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:7
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:9
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java:6
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:8
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:11
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:28
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:12
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:10
+
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:11
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:40
+
+field       pet [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java:45
+
+method      checkpet [references]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:541
+
+method      assignPet [references]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:213
+
+method      eggHatch [references]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:272
+
+method      spawnPet [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:201
+
+method      eggHatch [references]
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:183
+
+method      assignPet [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:271
+
+method      assignPet [references]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:303
+
+method      eggHatch [references]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:213
+
+method      spawnPet [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:647
+
+method      checkpet [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:192
+
+method      WndPetHaste [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:29
+
+method      checkpet [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:26
+
+method      assignPet [references]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:242
+
+method      checkpet [references]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:365
+
+method      checkpet [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:638
+
+method      PetTab [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:441
+
+method      InteractPet [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java:47
+
+method      checkpet [references]
+  app/src/main/java/com/github/epd/sprout/items/misc/Towel.java:55
+
+method      checkpet [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:913
+
+method      checkpet [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:92
+

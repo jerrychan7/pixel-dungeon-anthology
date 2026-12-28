@@ -1,0 +1,101 @@
+**app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java** — 99 lines, 16 symbols · used by 19 files: app/src/main/java/com/github/epd/sprout/items/wands/Wand.java, app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java, app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java, +11 more
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.utils.GLog;
+8	import com.watabou.utils.Random;
+9	
+10	import java.util.ArrayList;
+11	
+12	public class KindOfWeapon extends EquipableItem {
+13	
+14		private static final String TXT_EQUIP_CURSED = Messages.get(KindOfWeapon.class, "cursed");
+15	
+16		protected static final float TIME_TO_EQUIP = 1f;
+17	
+18		public int MIN = 0;
+19		public int MAX = 1;
+20	
+21		@Override
+22		public ArrayList<String> actions(Hero hero) {
+23			ArrayList<String> actions = super.actions(hero);
+24			actions.add(isEquipped(hero) ? AC_UNEQUIP : AC_EQUIP);
+25			return actions;
+26		}
+27	
+28		@Override
+29		public boolean isEquipped(Hero hero) {
+30			return hero.belongings.weapon == this;
+31		}
+32	
+33		@Override
+34		public boolean doEquip(Hero hero) {
+35	
+36			detachAll(hero.belongings.backpack);
+37	
+38			if (hero.belongings.weapon == null
+39					|| hero.belongings.weapon.doUnequip(hero, true)) {
+40	
+41				hero.belongings.weapon = this;
+42				activate(hero);
+43	
+44				updateQuickslot();
+45	
+46				cursedKnown = true;
+47				if (cursed) {
+48					equipCursed(hero);
+49					GLog.n(TXT_EQUIP_CURSED);
+50				}
+51	
+52				hero.spendAndNext(TIME_TO_EQUIP);
+53				return true;
+54	
+55			} else {
+56	
+57				collect(hero.belongings.backpack);
+58				return false;
+59			}
+60		}
+61	
+62		@Override
+63		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+64			if (super.doUnequip(hero, collect, single)) {
+65	
+66				hero.belongings.weapon = null;
+67				return true;
+68	
+69			} else {
+70	
+71				return false;
+72	
+73			}
+74		}
+75	
+76		public void activate(Hero hero) {
+77		}
+78	
+79		public int damageRoll(Hero owner) {
+80			return Random.NormalIntRange(MIN, MAX);
+81		}
+82	
+83		public float acuracyFactor(Hero hero) {
+84			return 1f;
+85		}
+86	
+87		public float speedFactor(Hero hero) {
+88			return 1f;
+89		}
+90	
+91		public int reachFactor(Hero hero) {
+92			return 1;
+93		}
+94	
+95		public void proc(Char attacker, Char defender, int damage) {
+96		}
+97	
+98	}
+99	

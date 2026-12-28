@@ -1,0 +1,17 @@
+[!] no definition of "teleportHero" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "teleportHero" (4):
+
+method com.github.epd.sprout.items.scrolls::ScrollOfTeleportation::teleportHero (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:50
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:44
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:30
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:199, 207
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:32
+

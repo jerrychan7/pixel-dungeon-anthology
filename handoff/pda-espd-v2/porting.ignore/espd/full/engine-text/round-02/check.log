@@ -1,0 +1,9 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/engine-text/round-02/engine-text.md sha256=896afb36460dfc59b530b76c3c40961e3301b885bca6cc26ae1e384d1e7ee641
+porting.ignore/espd/full/engine-text/targets.txt sha256=0ed7dc1f87531947e397de9a296fc67b891f3b3e279c63e39c918310bdd948fd
+
+检查了 1 份文档、0 份源码，共 108 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/noosa/BitmapText.java show=36 coverage=36 一致=true 已指到=36 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java show=33 coverage=33 一致=true 已指到=33 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/RenderedText.java show=30 coverage=30 一致=true 已指到=30 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=3

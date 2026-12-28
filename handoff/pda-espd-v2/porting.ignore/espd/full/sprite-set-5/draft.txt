@@ -1,0 +1,39 @@
+# 推箱羊、宠物与怪物精灵：何时结算攻击，何时只换画面
+
+一次远攻可能有两个独立的完成通知。比如[术士](M/Warlock#L32,doAttack,onZapComplete)要等暗影弹到达才扣血，[金库守卫](M/VaultProtector#L31,doAttack,call)却在闪电还没消失时就算完了伤害。两者都不能按[普通攻击动画完成](S/CharSprite#onComplete:424-444)来处理。
+
+## 场景、头像和回合各自拿到什么
+
+[Mob.sprite](M/Mob#sprite:147-154)用角色登记的类无参新建，不返回身上的精灵；捕获构造异常后返回空值，[场景](G/scenes/GameScene#L185-L189,L220,addMobSprite,L612,L618)却直接设可见性、加入角色组再绑定，失败并没有备用图。任务窗只要[新头像](G/windows/WndQuest#L9-L11)，不应重新绑定角色；同样要区别[睡眠时临时取得的对象](M/Mob#L279-L286)和原对象。
+
+[绑定](S/CharSprite#link,worldToCamera)双向写入角色和精灵，按当前层宽定位，抽取全层随机格决定朝向，最后让[角色](G/actors/Char#updateSpriteState)和[怪物](M/Mob#updateSpriteState)重现状态；[MobSprite](S/MobSprite#update)还每帧读睡眠状态，没绑定时视为未睡。[场景重新观察](G/scenes/GameScene#L690-L700)会再按所在格更新可见性。这里要的是活角色，不是第一次绑定时的坐标副本。
+
+普通移动由[怪物](M/Mob#L260-L270)按精灵可见性和两端是否有一端被看见选择移动或直接放置；[移动](S/CharSprite#move,onComplete:399-417)转身、播放跑动并启动位置插值，从水里出发且可见、未飞行才泛起水波，结束时清移动标志，清理插值并通知角色和等待者。轮到该角色时，[调度器](G/actors/Actor#L182-L212)会在执行动作前等移动结束，中断则不执行这次动作。此等待不同于攻击后等 `next`：[返回假时线程会停下来](G/actors/Actor#L213-L238)，[next](G/actors/Actor#next,processing)只清除与自身相同的当前对象；[场景更新](G/scenes/GameScene#L411-L441)检查没有当前对象且英雄存活，才启动或唤醒行动线程。
+
+[追猎中的普通攻击](M/Mob#L910-L920,doAttack,onAttackComplete)只看攻击者格 `Dungeon.visible[pos]`：可见就要求精灵攻击目标格，不可见就当场攻击；随后两路都花攻击延迟，返回可见性的反值。可见分支由[单参数攻击](S/CharSprite#attack:148-151,onComplete:424-444)转身播放，完成时先待机，再让怪物攻击身上记录的 `enemy` 并经[角色父类](G/actors/Char#onAttackComplete)调用 `next`；[另一个重载](S/CharSprite#attack:153-157)登记的回调若存在，动画完成会优先调用再清空，不走通常的攻击或操作分支。
+
+## 动画相同不代表完成时做相同的事
+
+[播放与克隆](E/noosa/MovieClip#play:70-84,clone,frames:98-101)按对象身份而非帧内容判断：未强制重播时，同一段循环或尚未结束的动画不会重启；克隆共用帧数组，却是新的动画对象。[逐帧更新](E/noosa/MovieClip#update,updateAnimation)用经过时间严格超过帧间隔才推进，越过末帧时即使循环回首帧也通知监听者；长帧可在同一次更新里越过多个间隔，回调中还可能改掉当前动画。[角色精灵](S/CharSprite#L79-L82,L316-L322)自己当监听者，暂停时虽不正常推进帧，仍会主动发完成通知。
+
+[角色死亡](G/actors/Char#die)先销毁逻辑对象，再让[精灵](S/CharSprite#die,idle)解除睡眠显示、播放死亡并清掉表情，此时普通待机不能盖掉死亡。[怪物精灵](S/MobSprite#onComplete:23-36,fall)先交父类处理动画完成，再对死亡动画启动淡出，结束才移走精灵和插值对象；坠落则缩小后移走。由此有几个看似静止却不能删掉的动作：
+
+- [推箱羊](M/npcs/SheepSokoban#L20,L68-L84)与[交换位置的羊](M/npcs/SheepSokobanSwitch#L17,L45-L56)分别绑定[SokobanSheepSprite](S/SokobanSheepSprite#L8,SokobanSheepSprite:13-26)和[SokobanSheepSwitchSprite](S/SokobanSheepSwitchSprite#L8,SokobanSheepSwitchSprite:13-26)。同图不同起帧，长时间静止后短动，初播待机，跑动与攻击各克隆待机，死亡只播自己那一组的单帧且不循环；换位由角色处理，不是播放羊的攻击来推英雄。
+- [塔](M/Tower#L42,act,die)的[精灵](S/TowerSprite#L7,TowerSprite:13-23)连死亡都是循环待机的克隆，连续重复同一张图也要计时；若死亡动画继续运行，父类可以再次收到死亡完成，不能根据画面没变就跳过第一次淡出。[盗贼](M/Thief#L33)和[蓝猫](M/BlueCat#L32)都取[ThiefSprite](S/ThiefSprite#L7,ThiefSprite:12-27)，同样调用 `idle()` 起播，但跑动和待机各自循环，攻击、死亡分别播一次。
+
+[普通命中](G/actors/Char#L177-L185)把来源中心和有效伤害传给[溅血](S/CharSprite#bloodBurstA,blood)，可见才计算并调用 `blood()` 取颜色；改颜色不改伤害。下列精灵都从循环待机起播，另备循环跑动和非循环攻、死动作：
+
+- [纺纱蛛](M/Spinner#L23)与[宠物蜘蛛](M/pets/Spider#L26)取同一图的两组帧；[SpinnerSprite](S/SpinnerSprite#L7,SpinnerSprite:12-28,blood)从图首开始，[SpiderSprite](S/SpiderSprite#L12,SpiderSprite:19-35,blood)整体后移，节奏及浅绿血色一致，后者还绑定血条。
+- [雕像](M/Statue#L27)的[StatueSprite](S/StatueSprite#L7,StatueSprite:12-28,blood)死亡末帧重复，血色灰白。[虫群](M/Swarm#L30)的[SwarmSprite](S/SwarmSprite#L7,SwarmSprite:12-28,blood)和[幽灵](M/Wraith#L43)的[WraithSprite](S/WraithSprite#L7,WraithSprite:12-28,blood)各自待机与跑动取相同帧，前者灰绿、后者返回高字节不是全满的黑色值；不能把所有返回值都补成不透明色。
+- [魅魔](M/Succubus#L34)的[SuccubusSprite](S/SuccubusSprite#L9,SuccubusSprite:14-31,die)死亡只有一帧，调用父类后直接分两次发射心形和向上的暗影粒子；[国王的亡灵](M/King#L260-L267)用[UndeadSprite](S/UndeadSprite#L9,UndeadSprite:14-30,die,blood)，灰血，父类死亡后仅当前格可见才爆骨粒。两者都不等淡出结束再发射。
+
+## 哪些精灵会另挂血条
+
+除了蜘蛛，还有四种带 `hpBar` 的实现。它们各自从待机开始，分开跑动、攻击和死亡，闪电与毒弹另用攻击克隆：
+
+- [SteelBeeSprite](S/SteelBeeSprite#L12,SteelBeeSprite:19-36,blood,hpBar,link,update,die,killAndErase)用蜜蜂图后段，跑动比同帧的待机快，血色返回值没有高位的不透明前缀。[SteelBee](M/SteelBee#L16-L20)与[宠物 bee](M/pets/bee#L17-L21)用同一精灵，只有前者通过 `instanceof SteelBee`，不能按宠物身份或图名添加血条。
+- [Velocirooster](M/pets/Velocirooster#L20)的[VelociroosterSprite](S/VelociroosterSprite#L12,VelociroosterSprite:19-35,blood,hpBar,link,update,die,killAndErase)跑动来回摆动，血色与[父类默认值](S/CharSprite#blood)相同。[糖梅仙子](M/pets/SugarplumFairy#L31)的[SugarplumFairySprite](S/SugarplumFairySprite#L13,SugarplumFairySprite:22-40,blood,hpBar,link,update,die,killAndErase)用仙子图后段、死亡末帧重复；[紫龙](M/pets/VioletDragon#L26)的[VioletDragonSprite](S/VioletDragonSprite#L15,VioletDragonSprite:24-42,blood,hpBar,link,update,die,killAndErase)用宠物龙图中连续的四组帧，两者都返回雕像的灰白色。
+
+以上四类和[蜘蛛](S/SpiderSprite#hpBar,link,update,die,killAndErase)都先调父类绑定，再按各自对应角色类型新建匿名血条，加入[场景的独立组](G/scenes/GameScene#L185-L189,L220)。每帧先更新父类，再通过捕获的角色取它**现在的**精灵，把外层 `hpBar` 对齐精灵上方、同宽并保留条高，按[生命和护盾](G/ui/HealthBar#level:64-70)之和与生命上限中较大者作分母，分别显示生命及含护盾的比例；匿名对象自己的可见性跟随该精灵。重复绑定没有先删旧条的检查，不能假定它像下文光环一样只建一次。
+
+这五个实现的 `die` 先调用父类再移除非空血条，`killAndErase` 则先移除非空血条再调父类，字段没有置空；既覆盖[直接清除宠物](G/levels/Level#L574-L581)，也允许死亡后[淡出结束](S/MobSprite#L27-L35)再次清理。[移除](E/noosa/Gizmo#killAndErase)时要容许已无父组。

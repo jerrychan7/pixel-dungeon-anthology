@@ -1,0 +1,7 @@
+
+Callers of "interact" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::interact (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:281
+method      actInteractPet
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:654
+

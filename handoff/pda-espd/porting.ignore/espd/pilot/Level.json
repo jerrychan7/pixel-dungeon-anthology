@@ -1,0 +1,1224 @@
+{
+  "file": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+  "lines": 1628,
+  "parsed": true,
+  "types": 2,
+  "methods": 54,
+  "fields": 39,
+  "constants": 23,
+  "enumMembers": 5,
+  "anonymousClasses": 4,
+  "anonymousMethods": 4,
+  "items": [
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#Level",
+      "kind": "class",
+      "name": "Level",
+      "owner": null,
+      "startLine": 93,
+      "endLine": 1628,
+      "declEndLine": 93,
+      "fields": 39,
+      "constants": 23,
+      "enumMembers": 0,
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#Feeling",
+      "kind": "enum",
+      "name": "Feeling",
+      "owner": "Level",
+      "startLine": 95,
+      "endLine": 97,
+      "declEndLine": 95,
+      "fields": 0,
+      "constants": 0,
+      "enumMembers": 5,
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#WATER@96",
+      "kind": "enumMember",
+      "name": "WATER",
+      "owner": "Level.Feeling",
+      "startLine": 96,
+      "endLine": 96
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#GRASS@96",
+      "kind": "enumMember",
+      "name": "GRASS",
+      "owner": "Level.Feeling",
+      "startLine": 96,
+      "endLine": 96
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#DARK@96",
+      "kind": "enumMember",
+      "name": "DARK",
+      "owner": "Level.Feeling",
+      "startLine": 96,
+      "endLine": 96
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#CHASM@96",
+      "kind": "enumMember",
+      "name": "CHASM",
+      "owner": "Level.Feeling",
+      "startLine": 96,
+      "endLine": 96
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#NONE@96",
+      "kind": "enumMember",
+      "name": "NONE",
+      "owner": "Level.Feeling",
+      "startLine": 96,
+      "endLine": 96
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#WIDTH@105",
+      "kind": "field",
+      "name": "WIDTH",
+      "owner": "Level",
+      "startLine": 105,
+      "endLine": 105
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#HEIGHT@106",
+      "kind": "field",
+      "name": "HEIGHT",
+      "owner": "Level",
+      "startLine": 106,
+      "endLine": 106
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#LENGTH@107",
+      "kind": "field",
+      "name": "LENGTH",
+      "owner": "Level",
+      "startLine": 107,
+      "endLine": 107
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#TIME_TO_RESPAWN@109",
+      "kind": "constant",
+      "name": "TIME_TO_RESPAWN",
+      "owner": "Level",
+      "startLine": 109,
+      "endLine": 109
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#REGROW_TIMER@110",
+      "kind": "constant",
+      "name": "REGROW_TIMER",
+      "owner": "Level",
+      "startLine": 110,
+      "endLine": 110
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#DROP_TIMER@111",
+      "kind": "constant",
+      "name": "DROP_TIMER",
+      "owner": "Level",
+      "startLine": 111,
+      "endLine": 111
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#PET_TICK@112",
+      "kind": "constant",
+      "name": "PET_TICK",
+      "owner": "Level",
+      "startLine": 112,
+      "endLine": 112
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#TXT_HIDDEN_PLATE_CLICKS@114",
+      "kind": "constant",
+      "name": "TXT_HIDDEN_PLATE_CLICKS",
+      "owner": "Level",
+      "startLine": 114,
+      "endLine": 114
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#first@115",
+      "kind": "field",
+      "name": "first",
+      "owner": "Level",
+      "startLine": 115,
+      "endLine": 115
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#map@117",
+      "kind": "field",
+      "name": "map",
+      "owner": "Level",
+      "startLine": 117,
+      "endLine": 117
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#visited@118",
+      "kind": "field",
+      "name": "visited",
+      "owner": "Level",
+      "startLine": 118,
+      "endLine": 118
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#mapped@119",
+      "kind": "field",
+      "name": "mapped",
+      "owner": "Level",
+      "startLine": 119,
+      "endLine": 119
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#movepar@121",
+      "kind": "field",
+      "name": "movepar",
+      "owner": "Level",
+      "startLine": 121,
+      "endLine": 121
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#currentmoves@122",
+      "kind": "field",
+      "name": "currentmoves",
+      "owner": "Level",
+      "startLine": 122,
+      "endLine": 122
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#genpetnext@123",
+      "kind": "field",
+      "name": "genpetnext",
+      "owner": "Level",
+      "startLine": 123,
+      "endLine": 123
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#viewDistance@125",
+      "kind": "field",
+      "name": "viewDistance",
+      "owner": "Level",
+      "startLine": 125,
+      "endLine": 125
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#fieldOfView@127",
+      "kind": "field",
+      "name": "fieldOfView",
+      "owner": "Level",
+      "startLine": 127,
+      "endLine": 127
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#passable@129",
+      "kind": "field",
+      "name": "passable",
+      "owner": "Level",
+      "startLine": 129,
+      "endLine": 129
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#losBlocking@130",
+      "kind": "field",
+      "name": "losBlocking",
+      "owner": "Level",
+      "startLine": 130,
+      "endLine": 130
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#flamable@131",
+      "kind": "field",
+      "name": "flamable",
+      "owner": "Level",
+      "startLine": 131,
+      "endLine": 131
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#secret@132",
+      "kind": "field",
+      "name": "secret",
+      "owner": "Level",
+      "startLine": 132,
+      "endLine": 132
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#solid@133",
+      "kind": "field",
+      "name": "solid",
+      "owner": "Level",
+      "startLine": 133,
+      "endLine": 133
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#avoid@134",
+      "kind": "field",
+      "name": "avoid",
+      "owner": "Level",
+      "startLine": 134,
+      "endLine": 134
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#water@135",
+      "kind": "field",
+      "name": "water",
+      "owner": "Level",
+      "startLine": 135,
+      "endLine": 135
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#pit@136",
+      "kind": "field",
+      "name": "pit",
+      "owner": "Level",
+      "startLine": 136,
+      "endLine": 136
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#discoverable@138",
+      "kind": "field",
+      "name": "discoverable",
+      "owner": "Level",
+      "startLine": 138,
+      "endLine": 138
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#feeling@140",
+      "kind": "field",
+      "name": "feeling",
+      "owner": "Level",
+      "startLine": 140,
+      "endLine": 140
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#entrance@143",
+      "kind": "field",
+      "name": "entrance",
+      "owner": "Level",
+      "startLine": 143,
+      "endLine": 143
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#exit@144",
+      "kind": "field",
+      "name": "exit",
+      "owner": "Level",
+      "startLine": 144,
+      "endLine": 144
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#locked@147",
+      "kind": "field",
+      "name": "locked",
+      "owner": "Level",
+      "startLine": 147,
+      "endLine": 147
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#special@148",
+      "kind": "field",
+      "name": "special",
+      "owner": "Level",
+      "startLine": 148,
+      "endLine": 148
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#cleared@149",
+      "kind": "field",
+      "name": "cleared",
+      "owner": "Level",
+      "startLine": 149,
+      "endLine": 149
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#forcedone@150",
+      "kind": "field",
+      "name": "forcedone",
+      "owner": "Level",
+      "startLine": 150,
+      "endLine": 150
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#sealedlevel@151",
+      "kind": "field",
+      "name": "sealedlevel",
+      "owner": "Level",
+      "startLine": 151,
+      "endLine": 151
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#mobs@153",
+      "kind": "field",
+      "name": "mobs",
+      "owner": "Level",
+      "startLine": 153,
+      "endLine": 153
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#heaps@154",
+      "kind": "field",
+      "name": "heaps",
+      "owner": "Level",
+      "startLine": 154,
+      "endLine": 154
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#blobs@155",
+      "kind": "field",
+      "name": "blobs",
+      "owner": "Level",
+      "startLine": 155,
+      "endLine": 155
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#plants@156",
+      "kind": "field",
+      "name": "plants",
+      "owner": "Level",
+      "startLine": 156,
+      "endLine": 156
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#itemsToSpawn@158",
+      "kind": "field",
+      "name": "itemsToSpawn",
+      "owner": "Level",
+      "startLine": 158,
+      "endLine": 158
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#color1@160",
+      "kind": "field",
+      "name": "color1",
+      "owner": "Level",
+      "startLine": 160,
+      "endLine": 160
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#color2@161",
+      "kind": "field",
+      "name": "color2",
+      "owner": "Level",
+      "startLine": 161,
+      "endLine": 161
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#pitRoomNeeded@163",
+      "kind": "field",
+      "name": "pitRoomNeeded",
+      "owner": "Level",
+      "startLine": 163,
+      "endLine": 163
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#weakFloorCreated@164",
+      "kind": "field",
+      "name": "weakFloorCreated",
+      "owner": "Level",
+      "startLine": 164,
+      "endLine": 164
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#reset@165",
+      "kind": "field",
+      "name": "reset",
+      "owner": "Level",
+      "startLine": 165,
+      "endLine": 165
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#MAP@167",
+      "kind": "constant",
+      "name": "MAP",
+      "owner": "Level",
+      "startLine": 167,
+      "endLine": 167
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#VISITED@168",
+      "kind": "constant",
+      "name": "VISITED",
+      "owner": "Level",
+      "startLine": 168,
+      "endLine": 168
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#MAPPED@169",
+      "kind": "constant",
+      "name": "MAPPED",
+      "owner": "Level",
+      "startLine": 169,
+      "endLine": 169
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#ENTRANCE@170",
+      "kind": "constant",
+      "name": "ENTRANCE",
+      "owner": "Level",
+      "startLine": 170,
+      "endLine": 170
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#EXIT@171",
+      "kind": "constant",
+      "name": "EXIT",
+      "owner": "Level",
+      "startLine": 171,
+      "endLine": 171
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#LOCKED@172",
+      "kind": "constant",
+      "name": "LOCKED",
+      "owner": "Level",
+      "startLine": 172,
+      "endLine": 172
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#HEAPS@173",
+      "kind": "constant",
+      "name": "HEAPS",
+      "owner": "Level",
+      "startLine": 173,
+      "endLine": 173
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#PLANTS@174",
+      "kind": "constant",
+      "name": "PLANTS",
+      "owner": "Level",
+      "startLine": 174,
+      "endLine": 174
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#MOBS@175",
+      "kind": "constant",
+      "name": "MOBS",
+      "owner": "Level",
+      "startLine": 175,
+      "endLine": 175
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#BLOBS@176",
+      "kind": "constant",
+      "name": "BLOBS",
+      "owner": "Level",
+      "startLine": 176,
+      "endLine": 176
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#FEELING@177",
+      "kind": "constant",
+      "name": "FEELING",
+      "owner": "Level",
+      "startLine": 177,
+      "endLine": 177
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#MOVES@178",
+      "kind": "constant",
+      "name": "MOVES",
+      "owner": "Level",
+      "startLine": 178,
+      "endLine": 178
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#CLEARED@179",
+      "kind": "constant",
+      "name": "CLEARED",
+      "owner": "Level",
+      "startLine": 179,
+      "endLine": 179
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#RESET@180",
+      "kind": "constant",
+      "name": "RESET",
+      "owner": "Level",
+      "startLine": 180,
+      "endLine": 180
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#FORCEDONE@181",
+      "kind": "constant",
+      "name": "FORCEDONE",
+      "owner": "Level",
+      "startLine": 181,
+      "endLine": 181
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#GENPETNEXT@182",
+      "kind": "constant",
+      "name": "GENPETNEXT",
+      "owner": "Level",
+      "startLine": 182,
+      "endLine": 182
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#SEALEDLEVEL@183",
+      "kind": "constant",
+      "name": "SEALEDLEVEL",
+      "owner": "Level",
+      "startLine": 183,
+      "endLine": 183
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#VIEW@184",
+      "kind": "constant",
+      "name": "VIEW",
+      "owner": "Level",
+      "startLine": 184,
+      "endLine": 184
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#create@187",
+      "kind": "method",
+      "name": "create",
+      "owner": "Level",
+      "startLine": 187,
+      "endLine": 349,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#setSize@351",
+      "kind": "method",
+      "name": "setSize",
+      "owner": "Level",
+      "startLine": 351,
+      "endLine": 377,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int w, int h)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#reset@379",
+      "kind": "method",
+      "name": "reset",
+      "owner": "Level",
+      "startLine": 379,
+      "endLine": 388,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#restoreFromBundle@390",
+      "kind": "method",
+      "name": "restoreFromBundle",
+      "owner": "Level",
+      "startLine": 390,
+      "endLine": 457,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Bundle bundle)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#storeInBundle@459",
+      "kind": "method",
+      "name": "storeInBundle",
+      "owner": "Level",
+      "startLine": 459,
+      "endLine": 483,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Bundle bundle)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#tunnelTile@485",
+      "kind": "method",
+      "name": "tunnelTile",
+      "owner": "Level",
+      "startLine": 485,
+      "endLine": 487,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#tilesTex@489",
+      "kind": "method",
+      "name": "tilesTex",
+      "owner": "Level",
+      "startLine": 489,
+      "endLine": 491,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "String ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#waterTex@493",
+      "kind": "method",
+      "name": "waterTex",
+      "owner": "Level",
+      "startLine": 493,
+      "endLine": 495,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "String ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#build@497",
+      "kind": "method",
+      "name": "build",
+      "owner": "Level",
+      "startLine": 497,
+      "endLine": 497,
+      "constructor": false,
+      "hasBody": false,
+      "signature": "boolean ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#createMobs@499",
+      "kind": "method",
+      "name": "createMobs",
+      "owner": "Level",
+      "startLine": 499,
+      "endLine": 499,
+      "constructor": false,
+      "hasBody": false,
+      "signature": "void ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#createItems@501",
+      "kind": "method",
+      "name": "createItems",
+      "owner": "Level",
+      "startLine": 501,
+      "endLine": 501,
+      "constructor": false,
+      "hasBody": false,
+      "signature": "void ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#addVisuals@503",
+      "kind": "method",
+      "name": "addVisuals",
+      "owner": "Level",
+      "startLine": 503,
+      "endLine": 512,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Scene scene)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#nMobs@514",
+      "kind": "method",
+      "name": "nMobs",
+      "owner": "Level",
+      "startLine": 514,
+      "endLine": 516,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#respawner@518",
+      "kind": "method",
+      "name": "respawner",
+      "owner": "Level",
+      "startLine": 518,
+      "endLine": 544,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Actor ()",
+      "anonymous": 2
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#respawnerPet@546",
+      "kind": "method",
+      "name": "respawnerPet",
+      "owner": "Level",
+      "startLine": 546,
+      "endLine": 636,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Actor ()",
+      "anonymous": 2
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#checkpet@638",
+      "kind": "method",
+      "name": "checkpet",
+      "owner": "Level",
+      "startLine": 638,
+      "endLine": 645,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "PET ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#spawnPet@647",
+      "kind": "method",
+      "name": "spawnPet",
+      "owner": "Level",
+      "startLine": 647,
+      "endLine": 659,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (PET pet, Integer petpos, Integer heropos)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#checkOriginalGenMobs@661",
+      "kind": "method",
+      "name": "checkOriginalGenMobs",
+      "owner": "Level",
+      "startLine": 661,
+      "endLine": 668,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#regrower@670",
+      "kind": "method",
+      "name": "regrower",
+      "owner": "Level",
+      "startLine": 670,
+      "endLine": 701,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Actor ()",
+      "anonymous": 2
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#randomRegrowthCell@703",
+      "kind": "method",
+      "name": "randomRegrowthCell",
+      "owner": "Level",
+      "startLine": 703,
+      "endLine": 711,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#floordropper@713",
+      "kind": "method",
+      "name": "floordropper",
+      "owner": "Level",
+      "startLine": 713,
+      "endLine": 772,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Actor ()",
+      "anonymous": 2
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#randomChasmCell@774",
+      "kind": "method",
+      "name": "randomChasmCell",
+      "owner": "Level",
+      "startLine": 774,
+      "endLine": 782,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#randomRespawnCell@784",
+      "kind": "method",
+      "name": "randomRespawnCell",
+      "owner": "Level",
+      "startLine": 784,
+      "endLine": 791,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#randomRespawnCellMob@793",
+      "kind": "method",
+      "name": "randomRespawnCellMob",
+      "owner": "Level",
+      "startLine": 793,
+      "endLine": 800,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#randomRespawnCellSheep@802",
+      "kind": "method",
+      "name": "randomRespawnCellSheep",
+      "owner": "Level",
+      "startLine": 802,
+      "endLine": 809,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int (int start, int dist)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#countFleeceTraps@811",
+      "kind": "method",
+      "name": "countFleeceTraps",
+      "owner": "Level",
+      "startLine": 811,
+      "endLine": 819,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int (int start, int dist)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#randomRespawnCellFish@822",
+      "kind": "method",
+      "name": "randomRespawnCellFish",
+      "owner": "Level",
+      "startLine": 822,
+      "endLine": 828,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#randomDestination@830",
+      "kind": "method",
+      "name": "randomDestination",
+      "owner": "Level",
+      "startLine": 830,
+      "endLine": 836,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#addItemToSpawn@838",
+      "kind": "method",
+      "name": "addItemToSpawn",
+      "owner": "Level",
+      "startLine": 838,
+      "endLine": 842,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Item item)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#findPrizeItem@844",
+      "kind": "method",
+      "name": "findPrizeItem",
+      "owner": "Level",
+      "startLine": 844,
+      "endLine": 846,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Item ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#findPrizeItem@848",
+      "kind": "method",
+      "name": "findPrizeItem",
+      "owner": "Level",
+      "startLine": 848,
+      "endLine": 866,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Item (Class<? extends Item> match)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#buildFlagMaps@868",
+      "kind": "method",
+      "name": "buildFlagMaps",
+      "owner": "Level",
+      "startLine": 868,
+      "endLine": 919,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#cleanWalls@921",
+      "kind": "method",
+      "name": "cleanWalls",
+      "owner": "Level",
+      "startLine": 921,
+      "endLine": 951,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#set@953",
+      "kind": "method",
+      "name": "set",
+      "owner": "Level",
+      "startLine": 953,
+      "endLine": 965,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int cell, int terrain)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#checkdew@967",
+      "kind": "method",
+      "name": "checkdew",
+      "owner": "Level",
+      "startLine": 967,
+      "endLine": 975,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#drop@978",
+      "kind": "method",
+      "name": "drop",
+      "owner": "Level",
+      "startLine": 978,
+      "endLine": 1028,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Heap (Item item, int cell)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#plant@1030",
+      "kind": "method",
+      "name": "plant",
+      "owner": "Level",
+      "startLine": 1030,
+      "endLine": 1049,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Plant (Plant.Seed seed, int pos)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#uproot@1051",
+      "kind": "method",
+      "name": "uproot",
+      "owner": "Level",
+      "startLine": 1051,
+      "endLine": 1053,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int pos)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#pitCell@1055",
+      "kind": "method",
+      "name": "pitCell",
+      "owner": "Level",
+      "startLine": 1055,
+      "endLine": 1057,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#press@1059",
+      "kind": "method",
+      "name": "press",
+      "owner": "Level",
+      "startLine": 1059,
+      "endLine": 1233,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int cell, Char ch)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#mobPress@1235",
+      "kind": "method",
+      "name": "mobPress",
+      "owner": "Level",
+      "startLine": 1235,
+      "endLine": 1346,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Mob mob)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#updateFieldOfView@1348",
+      "kind": "method",
+      "name": "updateFieldOfView",
+      "owner": "Level",
+      "startLine": 1348,
+      "endLine": 1430,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Char c, boolean[] fieldOfView)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#distance@1432",
+      "kind": "method",
+      "name": "distance",
+      "owner": "Level",
+      "startLine": 1432,
+      "endLine": 1438,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int (int a, int b)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#adjacent@1440",
+      "kind": "method",
+      "name": "adjacent",
+      "owner": "Level",
+      "startLine": 1440,
+      "endLine": 1442,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean (int a, int b)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#insideMap@1445",
+      "kind": "method",
+      "name": "insideMap",
+      "owner": "Level",
+      "startLine": 1445,
+      "endLine": 1450,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean (int tile)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#insideMapPermissive@1452",
+      "kind": "method",
+      "name": "insideMapPermissive",
+      "owner": "Level",
+      "startLine": 1452,
+      "endLine": 1455,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean (int tile)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#tileName@1457",
+      "kind": "method",
+      "name": "tileName",
+      "owner": "Level",
+      "startLine": 1457,
+      "endLine": 1545,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "String (int tile)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#tileDesc@1547",
+      "kind": "method",
+      "name": "tileDesc",
+      "owner": "Level",
+      "startLine": 1547,
+      "endLine": 1598,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "String (int tile)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#getWidth@1600",
+      "kind": "method",
+      "name": "getWidth",
+      "owner": "Level",
+      "startLine": 1600,
+      "endLine": 1602,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#getHeight@1604",
+      "kind": "method",
+      "name": "getHeight",
+      "owner": "Level",
+      "startLine": 1604,
+      "endLine": 1606,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#getLength@1608",
+      "kind": "method",
+      "name": "getLength",
+      "owner": "Level",
+      "startLine": 1608,
+      "endLine": 1610,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#cellToPoint@1612",
+      "kind": "method",
+      "name": "cellToPoint",
+      "owner": "Level",
+      "startLine": 1612,
+      "endLine": 1614,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Point (int cell)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#pointToCell@1616",
+      "kind": "method",
+      "name": "pointToCell",
+      "owner": "Level",
+      "startLine": 1616,
+      "endLine": 1618,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int (Point p)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/levels/Level.java#findMob@1620",
+      "kind": "method",
+      "name": "findMob",
+      "owner": "Level",
+      "startLine": 1620,
+      "endLine": 1627,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Mob (int pos)",
+      "anonymous": 0
+    }
+  ]
+}

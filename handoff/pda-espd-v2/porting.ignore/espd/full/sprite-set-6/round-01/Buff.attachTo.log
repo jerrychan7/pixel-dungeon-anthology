@@ -1,0 +1,21 @@
+**attachTo** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:23
+**Signature:** `boolean (Char target)`
+
+```java
+23		public boolean attachTo(Char target) {
+24	
+25			if (target.immunities().contains(getClass())) {
+26				return false;
+27			}
+28	
+29			this.target = target;
+30			target.add(this);
+31	
+32			return target.buffs().contains(this);
+33		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** attachTo (app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:142) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:142], attachTo (app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:71) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:71], attachTo (app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:416) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:416], attachTo (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:83) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:83], attachTo (app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:260) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:260], attachTo (app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java:16) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java:16], add (app/src/main/java/com/github/epd/sprout/actors/Char.java:370), attachTo (app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:142) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:142], attachTo (app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java:16) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java:16], attachTo (app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:73) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:73], buffs (app/src/main/java/com/github/epd/sprout/actors/Char.java:335), immunities (app/src/main/java/com/github/epd/sprout/actors/Char.java:553)
+**Called by ←** attachTo (app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:145), attachTo (app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:24), attachTo (app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java:17), activate (app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:33), activate (app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:98), attachTo (app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java:25), attachTo (app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:74), attachTo (app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java:32), attachTo (app/src/main/java/com/github/epd/sprout/actors/buffs/Roots.java:12), onSelect (app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:80, 87), attachTo (app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:418), attachTo (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:85), +20 more

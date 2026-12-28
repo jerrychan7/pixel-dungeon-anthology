@@ -1,0 +1,30 @@
+Callers of "quantity" (28):
+field com.github.epd.sprout.items::Item::quantity (java) — items/Item.java:58
+  windows/WndTradeItem.java:52
+  items/wands/WandOfMagicMissile.java:132
+  actors/mobs/npcs/Blacksmith.java:175
+  actors/mobs/npcs/Blacksmith.java:97
+  items/food/FrozenCarpaccio.java:88
+  items/food/ChargrilledMeat.java:35
+  actors/buffs/PinCushion.java:18
+  actors/mobs/npcs/Imp.java:97
+  Bones.java:107, 109, 110
+  windows/WndWandmaker.java:84
+  actors/mobs/GoldThief.java:163, 164, 166
+  actors/mobs/npcs/Blacksmith2.java:121
+  items/food/ChargrilledMeat.java:29
+  levels/TownLevel.java:174, 177
+  items/Heap.java:481, 489
+  actors/blobs/WellWater.java:69, 71
+  actors/mobs/npcs/Blacksmith2.java:52, 54
+  items/food/ToastedNut.java:54
+  actors/hero/Belongings.java:133
+  levels/traps/FleecingTrap.java:60, 61
+  ui/LootIndicator.java:63, 65
+  actors/blobs/WaterOfTransmutation.java:177
+  items/food/FrozenCarpaccio.java:82
+  windows/WndTradeItem.java:241
+  items/Item.java:266
+  items/bombs/ClusterBomb.java:272
+  items/Item.java:230
+  items/bombs/Bomb.java:377

@@ -1,0 +1,107 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java** — 312 lines, 33 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java, app/src/main/java/com/watabou/utils/Callback.java
+
+210					} else {
+211						Sample.INSTANCE.play(Assets.SND_ZAP);
+212						curUser.sprite.zap(bolt.collisionPos);
+213						curUser.busy();
+214	
+215						MagicMissile.force(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, new Callback() {
+216							@Override
+217							public void call() {
+218								if (ch != null) {
+219	
+220									int count = 10;
+221									int pos;
+222									do {
+223										pos = Dungeon.level.randomRespawnCell();
+224										if (count-- <= 0) {
+225											break;
+226										}
+227									} while (pos == -1);
+228	
+229									if (pos == -1) {
+230	
+231										GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+232	
+233									} else if (ch.properties().contains(Char.Property.IMMOVABLE)) {
+234	
+235										GLog.w(Messages.get(LloydsBeacon.class, "tele_fail"));
+236	
+237									} else {
+238	
+239										ch.pos = pos;
+240										ch.sprite.place(ch.pos);
+241										ch.sprite.visible = Dungeon.visible[pos];
+242	
+243									}
+244								}
+245								curUser.spendAndNext(1f);
+246							}
+247						});
+248	
+249					}
+250	
+251	
+252				}
+253	
+254			}
+255	
+256			@Override
+257			public String prompt() {
+258				return Messages.get(LloydsBeacon.class, "prompt");
+259			}
+260		};
+261	
+262		@Override
+263		protected ArtifactBuff passiveBuff() {
+264			return new beaconRecharge();
+265		}
+266	
+267		@Override
+268		public Item upgrade() {
+269			chargeCap++;
+270	
+271			return super.upgrade();
+272		}
+273	
+274		@Override
+275		public String desc() {
+276			return TXT_INFO + (returnDepth == -1 ? "" : Utils.format(TXT_SET, returnDepth));
+277		}
+278	
+279		public void reset() {
+280			returnDepth = -1;
+281		}
+282	
+283		private static final Glowing WHITE = new Glowing(0xFFFFFF);
+284	
+285		@Override
+286		public Glowing glowing() {
+287			return returnDepth != -1 ? WHITE : null;
+288		}
+289	
+290		public class beaconRecharge extends ArtifactBuff {
+291			@Override
+292			public boolean act() {
+293				if (charge < chargeCap && !cursed) {
+294					partialCharge += 1 / (100f - (chargeCap - charge) * 10f);
+295	
+296					if (partialCharge >= 1) {
+297						partialCharge--;
+298						charge++;
+299	
+300						if (charge == chargeCap) {
+301							partialCharge = 0;
+302						}
+303					}
+304				}
+305	
+306				updateQuickslot();
+307				spend(TICK);
+308				return true;
+309			}
+310		}
+311	}
+312	
+
+(lines 210–312 of 312 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

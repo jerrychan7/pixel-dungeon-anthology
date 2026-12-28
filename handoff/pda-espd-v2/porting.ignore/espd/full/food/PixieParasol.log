@@ -1,0 +1,106 @@
+**app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java** — 104 lines, 9 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.BerryRegeneration;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Drowsy;
+8	import com.github.epd.sprout.actors.buffs.Hunger;
+9	import com.github.epd.sprout.actors.buffs.Paralysis;
+10	import com.github.epd.sprout.actors.buffs.Vertigo;
+11	import com.github.epd.sprout.actors.hero.Hero;
+12	import com.github.epd.sprout.actors.mobs.Mob;
+13	import com.github.epd.sprout.effects.Speck;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.watabou.utils.Random;
+18	
+19	public class PixieParasol extends Food {
+20	
+21		{
+22			name = Messages.get(this, "name");
+23			image = ItemSpriteSheet.MUSHROOM_PIXIEPARASOL;
+24			energy = (Hunger.STARVING - Hunger.HUNGRY) / 10;
+25			message = Messages.get(BlueMilk.class, "eat");
+26			bones = false;
+27		}
+28	
+29		private static final String TXT_PREVENTING = Messages.get(BlueMilk.class, "prevent");
+30		private static final String TXT_EFFECT = Messages.get(PixieParasol.class, "effect");
+31	
+32		@Override
+33		public void execute(Hero hero, String action) {
+34	
+35			if (action.equals(AC_EAT)) {
+36	
+37				if (Dungeon.bossLevel()) {
+38					GLog.w(TXT_PREVENTING);
+39					return;
+40				}
+41	
+42			}
+43	
+44			if (action.equals(AC_EAT)) {
+45	
+46	
+47				GLog.w(TXT_EFFECT);
+48	
+49				switch (Random.Int(10)) {
+50					case 1:
+51						for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+52							if (mob.hostile) {
+53								Buff.affect(mob, Drowsy.class);
+54								Buff.prolong(mob, Paralysis.class, Random.IntRange(10, 16));
+55								mob.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+56							}
+57						}
+58						Buff.affect(hero, BerryRegeneration.class).level(hero.HT);
+59						break;
+60					case 0:
+61					case 2:
+62					case 3:
+63					case 4:
+64					case 5:
+65					case 6:
+66					case 7:
+67					case 8:
+68					case 9:
+69					case 10:
+70						for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+71							if (mob.hostile) {
+72								Buff.affect(mob, Drowsy.class);
+73								Buff.prolong(mob, Paralysis.class, Random.IntRange(10, 16));
+74								mob.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 5);
+75							}
+76						}
+77						Buff.affect(hero, Vertigo.class, 5f);
+78						Buff.affect(hero, BerryRegeneration.class).level(hero.HT);
+79						break;
+80				}
+81			}
+82	
+83			super.execute(hero, action);
+84		}
+85	
+86		@Override
+87		public String info() {
+88			return Messages.get(this, "desc");
+89		}
+90	
+91		@Override
+92		public int price() {
+93			return 20 * quantity;
+94		}
+95	
+96		public PixieParasol() {
+97			this(1);
+98		}
+99	
+100		public PixieParasol(int value) {
+101			this.quantity = value;
+102		}
+103	}
+104	

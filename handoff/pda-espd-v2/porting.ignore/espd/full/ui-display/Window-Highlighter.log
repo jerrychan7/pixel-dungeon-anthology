@@ -1,0 +1,10 @@
+
+Callers of "Highlighter" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.ui::Window::Highlighter (java) — app/src/main/java/com/github/epd/sprout/ui/Window.java:150 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.ui::Window::Highlighter::Highlighter (java) — app/src/main/java/com/github/epd/sprout/ui/Window.java:159 (0):
+
+  (no callers)

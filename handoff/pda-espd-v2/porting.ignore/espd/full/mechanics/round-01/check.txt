@@ -1,0 +1,8 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/mechanics/round-01/mechanics.md sha256=24ebf049241a9e0dfdbf6159ed1927f5b71c20246048136bf5f10c209ba613a6
+porting.ignore/espd/full/mechanics/targets.txt sha256=df7458209daf0ac621e1f53e60b8c87db372484375c10799d05b7b1460cc71f8
+
+检查了 1 份文档、0 份源码，共 111 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/mechanics/ShadowCaster.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=2

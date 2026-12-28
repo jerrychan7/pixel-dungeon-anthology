@@ -1,0 +1,18 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java** — 343 lines, 40 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+26	import com.github.epd.sprout.plants.Plant;
+40	public class Wandmaker extends NPC {
+44			spriteClass = WandmakerSprite.class;
+94						.getItem(Rotberry.Seed.class);
+123		public static class Quest {
+252						Dungeon.level.plant(new Rotberry.Seed(), shrubPos);
+262						Dungeon.level.plant(new Rotberry.Seed(), shrubPos2);
+277		public static class Rotberry extends Plant {
+283				plantName = Messages.get(Wandmaker.class, "berryname");
+290				GameScene.add(Blob.seed(pos, 100, ToxicGas.class));
+292				Dungeon.level.drop(new Seed(), pos).sprite.drop();
+304			public static class Seed extends Plant.Seed {
+306					plantName = Messages.get(Wandmaker.class, "berryname");
+308					name = Messages.get(Wandmaker.class, "seedname", plantName);
+309					image = ItemSpriteSheet.SEED_ROTBERRY;
+311					plantClass = Rotberry.class;
+312					alchemyClass = PotionOfStrength.class;

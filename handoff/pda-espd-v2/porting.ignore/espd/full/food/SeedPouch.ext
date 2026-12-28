@@ -1,0 +1,46 @@
+**app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java** — 44 lines, 4 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/bags/Bag.java
+
+1	
+2	package com.github.epd.sprout.items.bags;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.items.misc.Rice;
+6	import com.github.epd.sprout.items.food.Blackberry;
+7	import com.github.epd.sprout.items.food.Blueberry;
+8	import com.github.epd.sprout.items.food.Cloudberry;
+9	import com.github.epd.sprout.items.food.FullMoonberry;
+10	import com.github.epd.sprout.items.food.GoldenNut;
+11	import com.github.epd.sprout.items.food.Moonberry;
+12	import com.github.epd.sprout.items.food.Nut;
+13	import com.github.epd.sprout.items.food.ToastedNut;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.plants.Plant;
+16	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+17	
+18	public class SeedPouch extends Bag {
+19	
+20		{
+21			name = Messages.get(this, "name");
+22			image = ItemSpriteSheet.POUCH;
+23	
+24			size = 24;
+25		}
+26	
+27		@Override
+28		public boolean grab(Item item) {
+29			return item instanceof GoldenNut || item instanceof ToastedNut || item instanceof Nut
+30					|| item instanceof Blackberry
+31					|| item instanceof Blueberry
+32					|| item instanceof Cloudberry
+33					|| item instanceof Moonberry
+34					|| item instanceof FullMoonberry
+35					|| item instanceof Plant.Seed
+36					|| item instanceof Rice;
+37		}
+38	
+39		@Override
+40		public String info() {
+41			return Messages.get(this, "desc");
+42		}
+43	}
+44	

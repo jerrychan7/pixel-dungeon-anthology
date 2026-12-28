@@ -1,0 +1,7 @@
+
+Callers of "reset" (1):
+
+method com.github.epd.sprout.actors.mobs::Mob::reset (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:798
+method      reset
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:382
+

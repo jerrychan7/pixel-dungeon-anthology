@@ -1,0 +1,46 @@
+**proc** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:20
+**Signature:** `int (Armor armor, Char attacker, Char defender, int damage)`
+
+```java
+20		@Override
+21		public int proc(Armor armor, Char attacker, Char defender, int damage) {
+22	
+23			int level = Math.max(0, armor.level);
+24	
+25			if (Dungeon.level.adjacent(attacker.pos, defender.pos)
+26					&& !defender.properties().contains(Char.Property.IMMOVABLE)
+27					&& Random.Int(level + 5) >= 4) {
+28	
+29				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+30					int ofs = PathFinder.NEIGHBOURS8[i];
+31					if (attacker.pos - defender.pos == ofs) {
+32						int newPos = attacker.pos + ofs;
+33						if ((Level.passable[newPos] || Level.avoid[newPos])
+34								&& Actor.findChar(newPos) == null) {
+35	
+36							Actor.addDelayed(new Pushing(attacker, attacker.pos,
+37									newPos), -1);
+38	
+39							attacker.pos = newPos;
+40	
+41							if (attacker instanceof Mob) {
+42								Dungeon.level.mobPress((Mob) attacker);
+43							} else {
+44								Dungeon.level.press(newPos, attacker);
+45							}
+46	
+47						}
+48						break;
+49					}
+50				}
+51	
+52			}
+53	
+54			return damage;
+55		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** addDelayed (app/src/main/java/com/github/epd/sprout/actors/Actor.java:246), properties (app/src/main/java/com/github/epd/sprout/actors/Char.java:559), Int (app/src/main/java/com/watabou/utils/Random.java:25), mobPress (app/src/main/java/com/github/epd/sprout/levels/Level.java:1235), findChar (app/src/main/java/com/github/epd/sprout/actors/Actor.java:285), press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059), adjacent (app/src/main/java/com/github/epd/sprout/levels/Level.java:1440), Pushing (app/src/main/java/com/github/epd/sprout/effects/Pushing.java:11), PathFinder (app/src/main/java/com/watabou/utils/PathFinder.java:7), Armor (app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:31), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93), Char (app/src/main/java/com/github/epd/sprout/actors/Char.java:59)
+**Called by ←** proc (app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:20]

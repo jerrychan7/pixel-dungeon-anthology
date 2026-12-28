@@ -1,0 +1,100 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java** — 98 lines, 8 symbols · used by 11 files: app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, +3 more
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.effects.CellEmitter;
+7	import com.github.epd.sprout.effects.Speck;
+8	import com.github.epd.sprout.effects.particles.ShadowParticle;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.SokobanBlackSheepSprite;
+11	import com.github.epd.sprout.utils.GLog;
+12	import com.watabou.utils.Random;
+13	
+14	public class SheepSokobanBlack extends NPC {
+15	
+16		private static final String[] QUOTES = {Messages.get(SheepSokoban.class, "one"), Messages.get(SheepSokoban.class, "two"), Messages.get(SheepSokoban.class, "three"),
+17				Messages.get(SheepSokoban.class, "four")};
+18	
+19		{
+20			name = Messages.get(SheepSokobanBlack.class, "name");
+21			spriteClass = SokobanBlackSheepSprite.class;
+22	
+23			properties.add(Property.IMMOVABLE);
+24		}
+25	
+26	
+27		@Override
+28		protected boolean act() {
+29			throwItem();
+30			return super.act();
+31		}
+32	
+33		@Override
+34		public void damage(int dmg, Object src) {
+35		}
+36	
+37		@Override
+38		public void add(Buff buff) {
+39		}
+40	
+41		@Override
+42		public String description() {
+43			return Messages.get(SheepSokobanBlack.class, "desc");
+44		}
+45	
+46		@Override
+47		public boolean interact() {
+48			int traps = Dungeon.level.countFleeceTraps(pos, 5);
+49			int newPos = -1;
+50			int curPos = pos;
+51			int count = 100;
+52			int dist = 6;
+53			boolean moved = false;
+54	
+55			if (traps > 0) {
+56	
+57				do {
+58					newPos = Dungeon.level.randomRespawnCellSheep(pos, 5);
+59					dist = Dungeon.level.distance(newPos, pos);
+60					if (count-- <= 0) {
+61						break;
+62					}
+63				} while (newPos == -1);
+64	
+65			}
+66	
+67			if (newPos == -1) {
+68	
+69	
+70				GLog.n(Messages.get(SheepSokoban.class, "sheepname") + Random.element(QUOTES));
+71				//yell("pos = " + dist);
+72				destroy();
+73				sprite.killAndErase();
+74				sprite.emitter().burst(ShadowParticle.UP, 5);
+75				moved = true;
+76	
+77			} else {
+78				yell(Messages.get(SheepSokoban.class, "five"));
+79				CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+80				pos = newPos;
+81				move(pos);
+82				moved = true;
+83			}
+84	
+85			if (moved) {
+86				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+87				Dungeon.hero.move(curPos);
+88			}
+89	
+90			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+91			Dungeon.hero.busy();
+92	
+93			return true;
+94	
+95		}
+96	
+97	}
+98	

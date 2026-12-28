@@ -1,0 +1,7 @@
+$ pnpm run lint:code && pnpm run logic-imports && pnpm run refs && pnpm run i18n
+$ oxlint
+Found 0 warnings and 0 errors.
+Finished in 26.7s on 4504 files with 141 rules using 28 threads.
+$ node scripts/check-logic-imports.ts
+检查了 src/logic/ 下 1843 个文件的 import，0 处问题。
+$ node scripts/check-refs.ts

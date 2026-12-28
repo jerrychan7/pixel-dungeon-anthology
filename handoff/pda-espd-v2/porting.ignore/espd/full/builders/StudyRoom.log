@@ -1,0 +1,72 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java** — 70 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.items.Generator;
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.levels.Level;
+6	import com.github.epd.sprout.levels.Terrain;
+7	import com.github.epd.sprout.levels.painters.Painter;
+8	import com.watabou.utils.Point;
+9	import com.watabou.utils.Random;
+10	
+11	public class StudyRoom extends StandardRoom {
+12	
+13		@Override
+14		public int minWidth() {
+15			return Math.max(super.minWidth(), 7);
+16		}
+17	
+18		@Override
+19		public int minHeight() {
+20			return Math.max(super.minHeight(), 7);
+21		}
+22	
+23		@Override
+24		public float[] sizeCatProbs() {
+25			return new float[]{2, 1, 0};
+26		}
+27	
+28		@Override
+29		public void paint(Level level) {
+30			Painter.fill( level, this, Terrain.WALL );
+31			Painter.fill( level, this, 1 , Terrain.BOOKSHELF );
+32			Painter.fill( level, this, 2 , Terrain.EMPTY_SP );
+33	
+34			for (Door door : connected.values()) {
+35				Painter.drawInside(level, this, door, 2, Terrain.EMPTY_SP);
+36				door.set( Door.Type.REGULAR );
+37			}
+38	
+39			if (sizeCat == SizeCategory.LARGE){
+40				int pillarW = (width()-7)/2;
+41				int pillarH = (height()-7)/2;
+42	
+43				Painter.fill(level, left+3, top+3, pillarW, 1, Terrain.BOOKSHELF);
+44				Painter.fill(level, left+3, top+3, 1, pillarH, Terrain.BOOKSHELF);
+45	
+46				Painter.fill(level, left+3, bottom-2-1, pillarW, 1, Terrain.BOOKSHELF);
+47				Painter.fill(level, left+3, bottom-2-pillarH, 1, pillarH, Terrain.BOOKSHELF);
+48	
+49				Painter.fill(level, right-2-pillarW, top+3, pillarW, 1, Terrain.BOOKSHELF);
+50				Painter.fill(level, right-2-1, top+3, 1, pillarH, Terrain.BOOKSHELF);
+51	
+52				Painter.fill(level, right-2-pillarW, bottom-2-1, pillarW, 1, Terrain.BOOKSHELF);
+53				Painter.fill(level, right-2-1, bottom-2-pillarH, 1, pillarH, Terrain.BOOKSHELF);
+54			}
+55	
+56			Point center = center();
+57			Painter.set( level, center, Terrain.PEDESTAL );
+58	
+59			Item prize = level.findPrizeItem();
+60	
+61			if (prize != null) {
+62				level.drop(prize, (center.x + center.y * level.getWidth()));
+63			} else {
+64				level.drop(Generator.random( Random.oneOf(
+65						Generator.Category.POTION,
+66						Generator.Category.SCROLL)), (center.x + center.y * level.getWidth()));
+67			}
+68		}
+69	}
+70	

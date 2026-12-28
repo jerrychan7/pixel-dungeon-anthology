@@ -1,0 +1,206 @@
+{
+  "symbol": "boxRect",
+  "targets": [
+    {
+      "name": "boxRect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java",
+      "startLine": 26,
+      "id": "method:c677c3e43be1551659c5414c2db09838",
+      "qualifiedName": "com.github.epd.sprout.effects::ShadowBox::boxRect",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "ShadowBox.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "boxRect",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java",
+        "startLine": 26,
+        "id": "method:c677c3e43be1551659c5414c2db09838",
+        "qualifiedName": "com.github.epd.sprout.effects::ShadowBox::boxRect",
+        "language": "java"
+      },
+      "roots": [
+        "method:c677c3e43be1551659c5414c2db09838"
+      ],
+      "callers": [
+        {
+          "id": "method:0e45baaf9ec4ac024f8159a9dff04f9d",
+          "name": "offset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 104,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            109
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:22fbe0aedf58d157600b512e5556035b",
+          "name": "resize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            100
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:50acc6fc3ca7a588be93bfada7225e12",
+          "name": "resize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 56,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "name": "Window",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 43,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0e45baaf9ec4ac024f8159a9dff04f9d",
+          "target": "method:c677c3e43be1551659c5414c2db09838",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "shadow.boxRect"
+          },
+          "line": 109,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:22fbe0aedf58d157600b512e5556035b",
+          "target": "method:c677c3e43be1551659c5414c2db09838",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "shadow.boxRect"
+          },
+          "line": 100,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:50acc6fc3ca7a588be93bfada7225e12",
+          "target": "method:c677c3e43be1551659c5414c2db09838",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "shadow.boxRect"
+          },
+          "line": 69,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "target": "method:c677c3e43be1551659c5414c2db09838",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "shadow.boxRect"
+          },
+          "line": 84,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "offset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 104,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        109
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        100
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 56,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Window",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 43,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 2000,
+  "truncated": false
+}

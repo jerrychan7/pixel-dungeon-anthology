@@ -1,0 +1,62 @@
+
+## 视野如何改变，何时才会画出来
+
+### 行动视野和英雄看到的地图不是同一份数组
+
+角色行动先按自身位置更新 `Level.fieldOfView`；英雄检查敌人后，非休息或有心灵视野、察觉时还会 `observe`，但麻痹分支更早花一拍并返回。`observe` 没有当前关卡就返回，否则重新计算英雄的 `Dungeon.visible`，只把以英雄为中心、裁到地图内的方框逐行并入 `visited`。无参时半径是当前视距加一，显式传参改的是这个方框，不是投影距离。[角色](@actors/Char#act) [英雄](@actors/hero/Hero#act:473-487,act:504-507) [观察](@Dungeon#observe:1263-1265,observe:1267-1287)
+
+`Level.updateFieldOfView` 依次处理以下几步：
+
+1. 活着且没有失明、阴影和时间静止才按视距投影，否则清空。感知半径从一开始，活英雄先取所有心灵视野 `distance` 的最大值，预见附身等级大于 35 时再**覆盖**成二或三（48 起为三）。不能投影或感知大于一时，把裁剪方框内的 `discoverable` 复制到视野，既非全真也非按位或。[普通视野和近处感知](@levels/Level#updateFieldOfView:1348-1386)
+2. 活英雄清空 `mindVisionEnemies`。有心灵视野就按遍历顺序处理每只怪物：当下其所在格不可见才记录它，然后点亮包括自身的九格。因此相邻怪物中，后处理者可能已被前一个照亮。没有状态才轮到女猎手的距离恰为二的分支。随后若有察觉，再点亮所有物品堆周围九格。角色是英雄时，已看见的物品堆会记为 `seen`，这一步不要求存活。[额外视野](@levels/Level#updateFieldOfView:1388-1428,distance)
+3. 英雄把行动视野里的敌对怪物放入可见集合，新出现的会中断行动、停止休息；列入 `mindVisionEnemies` 的不参加这里的自动瞄准候选。`observe` 时有心灵视野、察觉或高于 35 级的预见就全图刷新雾，否则只请求局部刷新（宽 `bx-ax+1`，高 `by-ay`）；最后 `afterObserve` 按 `visible` 改怪物精灵可见性，场景为空时这些画面调用跳过。[敌人检查](@actors/hero/Hero#checkVisibleMobs) [雾](@Dungeon#observe:1283-1294) [场景](@scenes/GameScene#updateFog:681-684,updateFog:686-690,afterObserve)
+
+前两步由两次视野计算各自执行，第三步的敌人检查在英雄发起这次 `observe` **之前**，不是场景回调。由此可见失明不等于整张地图变黑，远方被点亮也不必然写入已探索区域。[次序](@actors/hero/Hero#act:473-486,act:504-507) [范围](@Dungeon#observe:1273-1287)
+
+### 心灵视野、察觉和失明的入口
+
+[MindVision](@actors/buffs/MindVision#MindVision,DURATION,distance,detach) 默认感知二，标准四十拍。药水先鉴定，关卡锁定、深度超过 50 且无魔法视觉时只警告；否则有魔法视觉给四倍时长，无则标准时长。黑莓吃下后十选一的相应分支只加标准时长。二者都用 `affect` 后观察，再按怪物集合是否为空提示。[药水](@items/potions/PotionOfMindVision#apply) [黑莓](@items/food/Blackberry#execute:30-43)
+
+[Awareness](@actors/buffs/Awareness#Awareness,DURATION,detach) 标准两拍。察觉泉水先观察随身物品并处理秘密地形，施加后观察并中断英雄；蓝莓深度超过 50 且无魔法视觉就返回，否则两种分支都给十拍并观察。预见护符的窥探要求已装备、充满，深度超过 50 还要等级至少 50；成功先清空充能，等级超过 24 时按等级加心灵视野，结尾再给标准察觉并观察。两种状态到期都先调父类删除，再 `observe()`，最后额外请求一次全图刷新雾，即使这时观察已改为局部刷新。[泉水](@actors/blobs/WaterOfAwareness#affectHero) [蓝莓](@items/food/Blueberry#execute:39-52,execute:88-91,execute:133-136) [护符](@items/artifacts/TalismanOfForesight#execute:55-70,execute:101-103,execute:128-131)
+
+[Blindness](@actors/buffs/Blindness#Blindness,detach) 去掉时也是先删再观察，却没有额外全图刷新；并不检查目标是不是英雄。施加使用 `prolong`，后续动作由入口决定：
+
+- 强盗偷窃成功同时施毒、致残并观察；棕蝠攻击十分之一概率致盲，再提示、观察和逃跑。灵能冲击卷轴先自伤、麻痹再失明、观察。毒蘑菇的不同分支自伤后用不同的随机区间，不要统一成固定时长。[强盗](@actors/mobs/Bandit#steal) [棕蝠](@actors/mobs/BrownBat#attackProc) [卷轴](@items/scrolls/ScrollOfPsionicBlast#L45-L50) [蘑菇](@items/food/DeathCap#L51-L53,L70-L72)
+- 棱光法杖先抽伤害再判定失明，成功给 `2 + 0.5×等级` 拍；盗贼护甲对视野内怪物给两拍并把追猎改为游荡。致盲草给同一目标失明和致残共用一次随机时长，追猎怪物也改游荡。[法杖](@items/wands/WandOfPrismaticLight#affectTarget:50-60) [护甲](@items/armor/RogueArmor#L76-L81) [草](@plants/Blindweed#L30-L36)
+- 失明时读卷轴、专精之书和不稳定法术书分别走警告分支，不因心灵视野还能看见敌人而放行。[卷轴](@items/scrolls/Scroll#execute:104-109) [专精](@items/consumables/TomeOfMastery#execute:49-54) [法术书](@items/artifacts/UnstableSpellbook#execute:89-94)
+
+### 照明先恢复视距，再删除自己
+
+[Light](@actors/buffs/Light#Light,DURATION,DISTANCE,attachTo,detach) 先让父类挂载；失败返回假，成功但关卡为空也返回真，只是不改视距、不观察。有层时用层视距和四的较大值**覆盖**目标视距并观察，未与目标旧值比较。切层时重新根据英雄是否还有照明设置视距，随后观察。解除时直接读当前层的视距赋回目标，以五为半径观察，最后才删状态，没有挂载时的空层保护。[切层](@Dungeon#switchLevel:743-750,switchLevel:767-780) [英雄精灵](@actors/hero/Hero#add:1622-1630,remove:1633-1646) [重建精灵](@actors/Char#updateSpriteState:489-496)
+
+火把和满月莓都按标准时长 `affect`，重复使用可累加；棱光法杖要使用者视距小于四才 `prolong(10 + 5×等级)`，存活英雄燃烧时则在伤害前每拍 `prolong(1.01×TICK)`。复用实例不再触发挂载。另有怪物只借 `DISTANCE` 设初始视距，并未获得状态。[火把](@items/consumables/Torch#L46-L50) [满月莓](@items/food/FullMoonberry#execute:31-46) [法杖](@items/wands/WandOfPrismaticLight#onZap:42-48) [燃烧](@actors/buffs/Burning#act:47-55) [眼怪](@actors/mobs/Eye#L40-L44) [魅魔](@actors/mobs/Succubus#L36-L40)
+
+## 按行动结算：倒计时、露珠和满月力量
+
+### 盗贼王不必活到第六次行动
+
+盗贼王攻击命中进入 `attackProc` 时若敌人没有倒计时，尝试 `affect` 后就转逃跑，不核实是否挂上；已有则既不重置也不在此转状态。另一个 `steal(hero)` 实现要求父类偷窃成功，深度不到 25 时致盲、施毒、致残并观察，否则查的是参数英雄、施加给的却是成员 `enemy`。不能把它并进通常攻击：盗贼王覆盖了调用 `steal` 的盗贼攻击方法，未调父方法。[王](@actors/mobs/BanditKing#attackProc,steal) [盗贼](@actors/mobs/Thief#attackProc,steal) [命中顺序](@actors/Char#attack:129-139)
+
+[CountDown](@actors/buffs/CountDown#CountDown,ticks,TICKS,storeInBundle,restoreFromBundle) 是独立行动者，以 `ticks` 保存从零开始的次数，不保存施加者。按 [act](@actors/buffs/CountDown#act) 的执行次序：
+
+1. 目标活着才先自增，警告显示 `6-ticks`。超过五时先报到时、发诅咒粒子，再以状态自身为来源发起 `HT/4` 的伤害。这里和后面的 `HT/8` 都先做整数除法，外面的 `round` 不会补回小数。[开始结算](@actors/buffs/CountDown#act:50-58)
+2. 这是正常伤害调用，时间静止下英雄会拒绝伤害，坚韧等能改数值，护盾优先抵扣；生命耗尽时祝福十字架能当场恢复，其他情况进入死亡或等待复活流程。伤害返回后不管实扣多少，遍历**当前层**仍在集合里的每只盗贼王，各发治疗粒子并按此时目标生命上限的八分之一补血，封顶各自上限。没有王也照报供养并解除。[英雄](@actors/hero/Hero#damage:1257-1283,die:1663-1707) [伤害与护盾](@actors/Char#damage:268-299) [治疗](@actors/buffs/CountDown#act:58-67)
+3. 在存活分支之外再检查目标是已死英雄才 `fail(COUNTDOWN)` 并报死因；因此进入行动时就死了也会检查，祝福复活则不会。`fail` 先记结果，背包无十字架才提交失败排名，随后尝试保存并吞掉此处异常。最后即使已经解除，仍 `spend(TICK)` 并返回真；英雄死亡是否继续由调度器判断。[结尾](@actors/buffs/CountDown#act:68-77) [失败](@Dungeon#fail) [调度](@actors/Actor#TICK,process:206-211)
+
+### 露珠奖励在怪物死亡时检查
+
+[Dewcharge](@actors/buffs/Dewcharge#Dewcharge,DURATION) 的标准时长是五十。新建第二层先设上一层步数为 500，推迟到至少一百拍；创建层后，深度低于 25、不是 21 且非首领层，再 `prolong(50 + max(上一层步数,1))`。第二层两次取较晚时间而非相加。提示写在通用判断外，不代表本层必定获得奖励。[建层](@Dungeon#newLevel:582-605,newLevel:682-689,bossLevel:714-717)
+
+`Mob.die` 先走父类，英雄有此状态、代数为零且死者不是 `NPC` 才在死亡格调用 `explodeDewHigh`；代数默认零，仅虫群取自身代数。不是每次 `destroy` 都能触发。[死亡](@actors/mobs/Mob#die:566-582,destroy:532-540)
+
+爆炸先播声音，依次检查包括中心的九格，仅线性下标合法且可走才抽随机数。先 `Int(8)==1` 选紫色，不中才 `Int(2)==1` 选红色。自动收集开启且怪物字段缓存的瓶子非空时，紫色要求余量至少 45，红色只要求未满；分别按普通或超级露珠增量加量并封顶，否则掉对应物品并播落地动画。遍历后刷新快捷栏，不能先在所有格子抽完再按同一初始容量判断。[缓存](@actors/mobs/Mob#vial) [爆炸](@actors/mobs/Mob#explodeDewHigh)
+
+### 满月莓为什么能多强化一次
+
+吃满月莓的两个分支都依次取得 `Strength`、`FullMoonStrength`，最后累加照明，其中一个还在照明前设置树皮。前两项用无时长 `affect`，重复吃不重建剩余次数。普通月莓、星花也能单独给 `Strength`。[满月莓](@items/food/FullMoonberry#execute:29-47) [月莓](@items/food/Moonberry#L32-L40) [星花](@plants/Starflower#L28-L30)
+
+[FullMoonStrength](@actors/buffs/FullMoonStrength#FullMoonStrength,LEVEL,hits,HITS,storeInBundle,restoreFromBundle,detach) 初建按 `max(2, trunc(deepestFloor/5)+3)` 算 `hits`，用同名键保存；`LEVEL` 是可写静态值，却不是这里攻击倍率的来源。这个状态继承普通 `Buff.act`，不自行倒数。英雄命中后计算伤害，若有 `Strength` 就把伤害乘四并尝试解除 `Strength`，然后才减防御；即使被防御抵消也可能耗次数。[基础行动](@actors/buffs/Buff#act) [英雄伤害](@actors/hero/Hero#damageRoll:389-394) [攻击](@actors/Char#attack:129-139)
+
+关键是 [Strength.detach](@actors/buffs/Strength#detach)：查全局英雄有没有满月力量，有就只调用它的 `detach`，没有才真正移除 `Strength`。满月力量先减一次，仅减到恰好零才移除自身，不会顺便删掉 `Strength`。所以初值三的连续强化，前三次消耗计数，第四次仍乘四并移除 `Strength`，第五次才没有加成；若读档得到零则会减成负数而非立刻结束。[递减](@actors/buffs/FullMoonStrength#detach,restoreFromBundle)
+
+不要把一次消耗绑定为一次近战命中。火焰和魔弹法杖先放大伤害，毒法杖只放大中毒基数，雪崩在处理每个受击者时判断；两种解离法杖和解离戒指在遍历受击者**前**放大伤害上下界并尝试解除一次，后续每个目标都用放大后的范围。[火焰](@items/wands/WandOfFirebolt#L50-L55) [魔弹](@items/wands/WandOfMagicMissile#L62-L68) [毒](@items/wands/WandOfPoison#L34-L42) [雪崩](@items/wands/WandOfAvalanche#L56-L62) [解离](@items/wands/WandOfDisintegration#L77-L85) [另一种解离](@items/wands/WandOfDisintegration2#L74-L82) [戒指](@items/artifacts/RingOfDisintegration#L183-L191)

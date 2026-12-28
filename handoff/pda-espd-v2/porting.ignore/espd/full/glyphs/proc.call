@@ -1,0 +1,14 @@
+
+Callers of "proc" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.armor::Armor::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:168 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1250
+
+
+method com.github.epd.sprout.items.armor::Armor::Glyph::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:171
+

@@ -1,0 +1,71 @@
+diff --git a/porting.ignore/espd/full/level-extra/round-01/level-extra.md b/porting.ignore/espd/full/level-extra/round-02/level-extra.md
+index 97ffcc50..e168a367 100644
+--- a/porting.ignore/espd/full/level-extra/round-01/level-extra.md
++++ b/porting.ignore/espd/full/level-extra/round-02/level-extra.md
+@@ -22,6 +22,8 @@
+ 
+ 日志在这六层中只给 31、32、35、37、38 列出返回，且要求返回深度为正、宠物不跟随。执行先耗时：31、32 分别查背包里的 `SanChikarahDeath`、`SanChikarahLife`；35、37、38 分别查 `shadowyogkilled`、`skeletonkingkilled`、`crabkingkilled`。缺条件就警告并返回，否则关闭对应房间，清冻结、隐形、幽灵和本层铁钥匙，更新快捷栏、处理宠物并切 RETURN，把日志返回深度重置为 -1；场景保存当前层后恢复原深度、读原层、按返回位置切入。99 没有这项菜单，不能从解锁推导它会自动回程。[日志](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java#actions,L132-L136,L230-L249,L260-L280,L293-L333) [回程](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#returnTo)
+ 
++保存失败要分位置。`saveAll` 在英雄存活时校时，先写主档再写层档并更新进行中记录；主档内部捕获读写异常并把记录标成未知，仍会继续尝试层档。换层前层档的读写异常能传回场景，切层观察之后的 `saveAll` 则由 `switchLevel` 吞掉读写异常。若英雄不存在或已死且还有复活窗口，`saveAll` 改为关闭窗口并执行真正死亡。[保存](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#L1007-L1043,L780-L790) [场景](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#portal,L257-L261,L308-L324)
++
+ ## 墓穴与要塞怎样铺房间
+ 
+ 两者都继承 `RegularLevel`，在实例初始化时各自设两种颜色。[墓穴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java#L24-L29) [要塞](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java#L27-L32) 父类先取布局器、生成房间并打乱；布局返回空时清掉房间的邻接和连接，浅复制列表再排，不重新抽房间。成功后设定本层目标步数再绘制，绘制失败才把假交回外层重试。[父类](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#build,setPar) 绘制器按布局确定尺寸并让各房间落笔；出入口房间写的是关卡的格号和地形。[绘制](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java#L49-L100) [入口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java#paint) [出口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ExitRoom.java#paint)
+@@ -37,6 +39,10 @@
+ 
+ 两层继承普通层的随机重生选格，最多试三十次，拒绝空房、入口房、可见、有角色、不可走或出口格，失败返回 -1。父类刷怪器在这两个深度还需 `cleared` 且数量不足；普通击杀清层条件排除了这两个深度，不能因为初始数是十就定时补满。要塞的长草行动者抽到非草也可能结束抽样，此时只刷新地图、观察并耗时，不一定长草。[选格](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#randomRespawnCell) [补怪与长草](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#cleared,respawner,regrower,randomRegrowthCell) [清层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#L582-L583)
+ 
++绘制房间时就可能有物品，不能等到 `createItems` 才初始化堆。草墓房把选中处的随机物品和其他位置的金币放入墓堆；要塞的枝叶房在深度 32 分两次各以四分之三概率决定是否放三个蜜罐、是否放一个 Ankh，二者可同时命中。[墓堆](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GrassyGraveRoom.java#L25-L34) [枝叶房](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java#L26-L84)
++
++随机选房的每次尝试都要原地打乱 `rooms`，再取第一个类型匹配或满足旧格式条件的房间。所谓排除入口是比较对象身份：墓穴从未绑定入口字段，要塞读档也只恢复列表并逐个调用 `onLevelLoad`，入口房沿用空实现，不会自动恢复这个引用。不要在读档时按房间类型把字段补上。[选房和恢复](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#randomRoom,randomRespawnCell,restoreFromBundle) [房间](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java#onLevelLoad) [入口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java#EntranceRoom)
++
+ ## 四个战场共用什么状态
+ 
+ 这四类直接继承 `Level`，各设一对颜色并把 `cleared` 预置为真，这不是击杀证明。蟹王沿用视距 8，骷髅王显式设 8，感染和 Zot 初值为 6。门格 `arenaDoor`、是否出过入口房 `enteredArena`、是否掉过钥匙 `keyDropped` 都属于层实例，后两者初始为假。[父类](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#viewDistance,locked,cleared) [蟹王](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java#L24-L30,arenaDoor,enteredArena,keyDropped) [骷髅王](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java#L25-L32,arenaDoor,enteredArena,keyDropped) [感染](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java#L24-L32,arenaDoor,enteredArena,keyDropped) [Zot](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java#L20-L27,arenaDoor,enteredArena,keyDropped)
+@@ -51,6 +57,10 @@
+ - 震波按周围格查角色，抛掷也会传被抛者；位移、反弹分别传防守方、攻击方，宝箱怪和怪物箱传被挪动者。念动力既会传角色，也会传空。只有传到英雄本人才满足身份条件。[震波](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java#L40-L46,L90-L105) [位移](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java#L40-L47) [反弹](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java#L40-L46) [宝箱怪](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java#L125-L132) [怪物箱](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java#L129-L136) [念动力](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java#L85-L112)
+ - 运行时落物、沙漏补压传空，不能替英雄开战；冻结仅延后父类相应陷阱的效果，不会延后子类的身份检查。两座中央房的召唤陷阱不受 `bossLevel()` 拦截：暗陷阱先提示，非冻结时从八邻中没有角色且可走或可避的格子不放回抽取，最多三只，按当前深度选怪，设游荡、延迟加入再闪现，若格上有堆还会调用其 `summon`。因此 Zot 初始数量为零也不保证场上只有 Zot。[落物和陷阱](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L1021-L1027,L1135-L1141,L1179-L1198) [补压](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java#L280-L286) [召唤](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java#trigger) [深度](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#bossLevel) [加怪](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#L609-L619)
+ 
++这些压格调用不能合并。卷轴、信标、盗贼护甲和位移先调 `WandOfBlink.appear`，内部虚调用 `move`；战士护甲直接调用 `move`。若移动的是非飞行英雄，会先按实际位置压一次，再由上述调用方显式压原目标。相邻且眩晕时可能随机改向，甚至因阻挡停在原地，两次格号不一定相同。[闪现](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java#appear) [移动](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#L504-L521) [英雄](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1771-L1784) [战士](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java#L88-L89)
++
++震波先压 `newPos`，中间可能造成碰撞伤害，再压 `ch.pos`。反弹、宝箱怪、怪物箱、念动力遇怪物则另走 `mobPress`，不走上述战场的 `press`；深度 99 的召唤陷阱按默认分支选 Eye。[震波](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java#L94-L103) [反弹](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java#L41-L45) [宝箱怪](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java#L126-L130) [怪物箱](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java#L130-L134) [念动力](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java#L79-L90) [选怪](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java#L249-L255)
++
+ ### 蟹王和骷髅王：上方大厅
+ 
+ 两层都建 48×48 地图；以顶部行、厅宽高和前室高度推算左边及中线，按整数截断得到左列 17、中列 23。大厅覆盖行 2 到 16，蟹王铺水，骷髅王铺空地，中列再填一次；从第 3 行起隔行在中线两侧两格各放雕像。出口先锁后盖成墙，门在第 17 行中列；下方三行前室两侧铺水。入口先抽行 19 或 20，再抽列 17 到 27，左侧水也可能被祭台覆盖。两层都显式装饰后返回真。[蟹王](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java#TOP,HALL_WIDTH,HALL_HEIGHT,CHAMBER_HEIGHT,LEFT,CENTER,build) [骷髅王](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java#TOP,HALL_WIDTH,HALL_HEIGHT,CHAMBER_HEIGHT,LEFT,CENTER,build) [随机区间](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L25-L35)
+@@ -84,6 +94,16 @@ Zot 初始不放怪，目标数为零，虽也声明间隔常量，却没有覆
+ 
+ ShadowYog 死亡先进父类移除自身，额外掉落开启则自动收一个球，累计击杀数，再逐个数集合中同类；实例计数为零才宣布胜利、设日志所需的标志、再给球并遍历副本杀掉指定鼠、鬼和眼类，未关闭刷怪器。Zot 死亡先解锁并报胜，清除集合副本中的 ZotPhase 和 MagicEye，再调用父类、喊话、尝试在死亡格加 Otiluke；格不可走或有角色就无法生成，不自动切层。[移除](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#destroy,die) [感染](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java#yogsAlive,die) [Zot](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java#die) [生成](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java#spawnAt,interact)
+ 
++在 99 层和获救者交谈可能取得回城信标。使用信标回城还要手动选择；在本层仍上锁或宠物跟随时耗时并警告，否则记录出发点，切到 RETURN，目的地是 55 层第 1925 格。[交谈](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java#interact) [信标](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java#L65-L115)
++
++### 击杀奖励和复活的例外
++
++上述自动收取都是调用 `Item.autocollect`，不保证物品进入背包。未开自动收取就掉在传入的死亡格；开启后拾取成功才记获得日志，失败则掉在英雄脚下。运行中的普通落物又会以空角色压格。[收取](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/Item.java#L194-L202) [落物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#drop)
++
++未祝福的 Ankh 在死亡后弹窗，选是才进复活场景。未锁层中，英雄复活后清行动者，对原层怪物副本逐个调用 `reset()`，只从集合移除返回假的怪，再调 `createMobs`、置重置标记、从入口切入，不重放物品。所以墓穴、要塞另生成十只，感染层另生成二十只普通怪，蟹王和骷髅王层的空实现不补怪。[死亡](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1658-L1705) [确认](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java#L48-L56) [复活](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#resurrect) [切层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#resetLevel) [重置](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#reset:379-388)
++
++蟹王、骷髅王和 ShadowYog 沿用怪物的 `reset()` 返回假。开战后没杀完就这样复活，移除不走死亡结算，`enteredArena` 仍真，重新出门也不会补王，可能无法满足日志返程条件。反过来，Zot 仍锁着时走减深度再按普通工厂新建的分支；深度加回 99 后命中默认的 `DeadEndLevel`，不是重建 Zot。[怪物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#reset) [蟹王](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java#CrabKing,die) [骷髅王](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java#SkeletonKing,die) [暗影](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java#ShadowYog,die) [分支](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java#resurrect) [普通工厂](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#newLevel)
++
+ ## 场景和格子说明怎样选择
+ 
+ 地图取 `tilesTex()` 建图集，游戏场景取 `waterTex()` 铺水并调用 `addVisuals(scene)`；查格窗口按水和坑标志把变体地形归到水或深渊，再用地形编号而非格号查名和说明，并追加覆盖此格的气体说明。下述未列出的名称或说明都转父类。[地图](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/DungeonTilemap.java#L18-L22) [场景](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#L135-L161) [查格](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java#L27-L60)
+@@ -92,14 +112,16 @@ ShadowYog 死亡先进父类移除自身，额外掉落开启则自动收一个
+ - 蟹王用海滩、骷髅王用骷髅地砖，水都取监狱；只调用城市静态效果。蟹王用本层水和高草名、两种装饰、两种雕像及书架说明，入口出口查城市，特殊地面直接返回英文厚地毯文字。骷髅王的水名和书架说明查下水道，高草名、说明及装饰空地说明查自身。[蟹王](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java#tilesTex,waterTex,tileName,tileDesc,addVisuals) [骷髅王](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java#tilesTex,waterTex,tileName,tileDesc,addVisuals)
+ - 感染层用洞穴地砖和水，Zot 用大厅的，两者都只调用洞穴静态效果，在装饰墙加矿脉；草、高草、水名以及高草、装饰墙说明都查洞穴。感染层入口和出口说明返回空字符串，Zot 则连同书架一起查洞穴。[感染](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java#tilesTex,waterTex,tileName,tileDesc,addVisuals) [Zot](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java#tilesTex,waterTex,tileName,tileDesc,addVisuals) [矿脉](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java#L149-L155)
+ 
++空说明不一定显示为空：查格窗口先追加气体描述，最终长度仍为零才显示兜底文字。[查格](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java#L49-L60)
++
+ ## 网页版怎样拆分
+ 
+ 以下是移植建议，不改变流程，也不决定其他变体是否共用。
+ 
+ - `src/logic/levels/` 下保留六个同名 `.ts` 文件。`CatacombLevel`、`FortressLevel` 各自提供房间列表、布局器、绘制器、怪数和落物；只给前者覆盖构图，以保留重试、清暗门和未赋房间字段的差别。父类只调用虚方法，不反向导入子类；传送工厂通过 `classOf` 取登记类型。逻辑负责格号、地图、怪物和堆，不让绘制器访问画布。
+ - `CrabBossLevel`、`SkeletonBossLevel` 分别保留装饰、首领和随从加入顺序、掉钥匙回调；两者只抽出大厅矩形填写及行号计算。`InfestBossLevel`、`ZotBossLevel` 共用外部矩形与中央房填写函数，分两步以便前者插入暗陷阱，后者在装饰结束置锁。感染层的匿名行动者放在该层文件内，由每次 `respawner()` 新建并捕获本层；Zot 仍继承父类。辅助函数只收所需尺寸、可写格图和逻辑随机源，不引用具体子类。
+-- `press(cell, ch)` 是同步逻辑，允许空角色；`drop(item, cell)` 返回实际堆而非仅发掉落消息。把原来场景加怪中的集合变更、向行动时间表登记、观察更新留在逻辑，按顺序发精灵、淡入、震屏、声音、地图和提示事件；不等淡入结束再观察。`src/render/levels/` 根据层类型选图集、水和特效，`src/content/` 提供素材标识和文案，`src/ui/` 处理查格显示和日志选择，平台声音由外层调 `src/platform/` 播放。逻辑不从这些界面、画面或平台目录导入。
+-- `src/logic/` 的换层过程接收已选目的地和局内随机源，行动耗时由逻辑时钟推进，换场景等待与动画时长由外层控制。局内对象只负责存档字段的序列化和恢复，`src/ui/` 驱动 `src/platform/` 读写，在换层前保存完成后才继续构图或加载，切层观察完成再保存；遗物在对应取用步骤取得结果，未取前不要提前消费。加载失败、运行异常和等待过久分别回传，不把异常当作布局返回假。不要用浏览器帧数驱动刷怪。
++- `press(cell, ch)` 是同步逻辑，允许空角色；`drop(item, cell)` 返回实际堆。集合变更、行动登记和观察留在逻辑，精灵、淡入、震屏、声音和地图刷新按原顺序发纯数据事件，文字日志调用 `GLog`，不等淡入结束再观察。`src/render/levels/` 根据层类型选图集、水和特效，`src/content/` 提供素材标识，地形名和说明放 `src/logic/levels/i18n/`。`src/ui/` 处理查格显示和日志选择，声音由外层调 `src/platform/` 播放。逻辑不导入界面、画面或平台目录。
++- 应用入口通过 `src/logic/outside.ts` 的 `connect` 注入随机、时钟、文件和输出接口。构图和选格用 `Random`，画面另用独立随机源。行动耗时由调度器推进，换场景等待与动画时长由外层控制。平台启动时预读存档，逻辑通过 `files` 同步读写、删除，容器用 `files.newBundle()`；换层前保存完成才构图或加载，切层观察完成再保存，遗物在对应取用步骤处理。加载失败、运行异常和等待过久分别回传，不把异常当作布局返回假。
+ 
+ ## 容易写错的地方
+ 

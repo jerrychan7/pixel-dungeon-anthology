@@ -1,0 +1,968 @@
+Callers of "CharSprite" — 2 distinct definitions (narrow with --file):
+sprites/CharSprite.java:31 (158):
+namespace   com.github.epd.sprout.items.artifacts [imports]
+items/artifacts/TimekeepersHourglass.java:12
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+actors/mobs/npcs/MirrorImage.java:15
+namespace   com.github.epd.sprout.ui [imports]
+ui/GameLog.java:5
+namespace   com.github.epd.sprout.windows [imports]
+windows/WndHero.java:36
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Mob.java:38
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+items/weapon/enchantments/Leech.java:10
+namespace   com.github.epd.sprout.items.food [imports]
+items/food/GoldenNut.java:7
+namespace   com.github.epd.sprout.items.potions [imports]
+items/potions/PotionOfMight.java:6
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/GraveProtector.java:14
+namespace   com.github.epd.sprout.items.bombs [imports]
+items/bombs/Bomb.java:20
+namespace   com.github.epd.sprout.items [imports]
+items/Gold.java:10
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Otiluke.java:26
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/BlueCat.java:14
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Eye.java:21
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+items/armor/glyphs/Viscosity.java:11
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+actors/mobs/pets/SugarplumFairy.java:17
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/ForestProtector.java:14
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/GoldThief.java:17
+namespace   com.github.epd.sprout.ui [imports]
+ui/HealthIndicator.java:5
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/MrDestructo2dot0.java:19
+namespace   com.github.epd.sprout.effects [imports]
+effects/IceBlock.java:5
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/AdultDragonViolet.java:15
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+actors/mobs/pets/BlueDragon.java:17
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/VaultProtector.java:13
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/DM300.java:31
+namespace   com.github.epd.sprout.items.wands [imports]
+items/wands/WandOfTransfusion.java:28
+namespace   com.github.epd.sprout.items [imports]
+items/VioletDewdrop.java:10
+namespace   com.github.epd.sprout.effects [imports]
+effects/EmoIcon.java:5
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Goo.java:27
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Shell.java:19
+namespace   com.github.epd.sprout.windows [imports]
+windows/WndInfoMob.java:7
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+actors/mobs/pets/ShadowDragon.java:13
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/OrbOfZotMob.java:19
+namespace   com.github.epd.sprout.items.potions [imports]
+items/potions/PotionOfStrength.java:6
+namespace   com.github.epd.sprout.actors [imports]
+actors/Char.java:46
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+actors/mobs/npcs/Ghost.java:43
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Yog.java:33
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+actors/mobs/pets/GreenDragon.java:17
+namespace   com.github.epd.sprout.effects [imports]
+effects/TorchHalo.java:6
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/FlyingProtector.java:13
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Thief.java:15
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+items/weapon/enchantments/Nomnom.java:12
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Brute.java:11
+namespace   com.github.epd.sprout.items [imports]
+items/DewVial.java:26
+namespace   com.github.epd.sprout.ui [imports]
+ui/AttackIndicator.java:8
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/MagicEye.java:20
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/SpectralRat.java:15
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+actors/mobs/pets/RedDragon.java:17
+namespace   com.github.epd.sprout.effects [imports]
+effects/Pushing.java:6
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/ZotPhase.java:15
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Warlock.java:15
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+actors/mobs/pets/VioletDragon.java:14
+namespace   com.github.epd.sprout.items [imports]
+items/RedDewdrop.java:10
+namespace   com.github.epd.sprout.items [imports]
+items/Dewdrop.java:10
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/MrDestructo.java:19
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+items/armor/glyphs/Metabolism.java:10
+namespace   com.github.epd.sprout.items [imports]
+items/YellowDewdrop.java:10
+namespace   com.github.epd.sprout.scenes [imports]
+scenes/GameScene.java:36
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/BrokenRobot.java:27
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/FishProtector.java:14
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+items/weapon/enchantments/AresLeech.java:13
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/Shaman.java:15
+namespace   com.github.epd.sprout.items.bombs [imports]
+items/bombs/ClusterBomb.java:19
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/HermitCrab.java:15
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+actors/mobs/pets/Fairy.java:17
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+actors/mobs/pets/Scorpion.java:13
+namespace   com.github.epd.sprout.actors.hero [imports]
+actors/hero/Hero.java:102
+field       target [references]
+effects/IceBlock.java:14
+field       sprite [references]
+effects/Pushing.java:17
+field       image [references]
+windows/WndInfoMob.java:34
+field       owner [references]
+effects/EmoIcon.java:18
+field       sprite [references]
+actors/Char.java:63
+field       spriteClass [references]
+actors/mobs/Mob.java:68
+field       target [references]
+effects/TorchHalo.java:13
+field       image [references]
+windows/WndHero.java:431
+field       sprite [references]
+ui/AttackIndicator.java:23
+actors/mobs/Goo.java:161
+items/YellowDewdrop.java:41
+items/weapon/enchantments/AresLeech.java:74
+effects/IceBlock.java:16
+actors/mobs/Mob.java:413
+actors/mobs/Otiluke.java:162
+actors/hero/Hero.java:1530
+actors/mobs/Thief.java:179
+actors/mobs/Shell.java:142
+actors/mobs/FlyingProtector.java:104
+actors/mobs/Mob.java:277
+actors/mobs/pets/ShadowDragon.java:141
+actors/mobs/ZotPhase.java:114
+actors/mobs/FishProtector.java:105
+items/wands/WandOfTransfusion.java:66
+actors/mobs/AdultDragonViolet.java:106
+items/bombs/ClusterBomb.java:275
+items/Gold.java:56
+actors/mobs/pets/GreenDragon.java:157
+items/artifacts/TimekeepersHourglass.java:293
+actors/mobs/Mob.java:546, 550
+actors/mobs/Warlock.java:107
+actors/mobs/pets/VioletDragon.java:147
+items/armor/glyphs/Metabolism.java:43
+ui/GameLog.java:51, 54, 57, 60, 63
+items/food/GoldenNut.java:34, 42
+items/potions/PotionOfMight.java:25
+actors/mobs/Brute.java:73
+windows/WndHero.java:583
+actors/mobs/MrDestructo.java:159
+actors/mobs/OrbOfZotMob.java:169
+actors/mobs/Yog.java:406
+items/potions/PotionOfStrength.java:23
+items/weapon/enchantments/Leech.java:43
+actors/mobs/MagicEye.java:127
+actors/mobs/pets/BlueDragon.java:144
+effects/TorchHalo.java:17
+actors/hero/Hero.java:1638
+actors/hero/Hero.java:1611, 1626
+actors/mobs/pets/Fairy.java:161
+effects/EmoIcon.java:51
+actors/mobs/BlueCat.java:163
+actors/mobs/Yog.java:640
+actors/Char.java:482, 484, 487, 489, 491, 493, 495
+actors/mobs/Mob.java:147
+actors/hero/Hero.java:1189
+actors/mobs/npcs/Ghost.java:560
+actors/Char.java:201
+actors/mobs/pets/SugarplumFairy.java:97, 104, 111
+actors/mobs/Mob.java:293
+actors/Char.java:379, 383, 387, 391, 392, 396, 400, 401, 405, 409, +9 more
+items/weapon/enchantments/Nomnom.java:52
+effects/IceBlock.java:45
+actors/mobs/pets/SugarplumFairy.java:172
+actors/mobs/SpectralRat.java:106
+actors/mobs/GoldThief.java:182
+actors/hero/Hero.java:1918
+actors/mobs/BrokenRobot.java:151
+items/armor/glyphs/Viscosity.java:44
+actors/mobs/ForestProtector.java:105
+actors/mobs/MrDestructo2dot0.java:159
+actors/mobs/pets/Fairy.java:100
+items/DewVial.java:163, 197
+actors/mobs/DM300.java:143
+actors/mobs/pets/Scorpion.java:90, 96
+actors/mobs/HermitCrab.java:125
+actors/mobs/VaultProtector.java:103
+items/VioletDewdrop.java:41
+effects/EmoIcon.java:67
+effects/EmoIcon.java:20
+actors/Char.java:451, 453, 456, 458, 460, 462
+items/bombs/Bomb.java:380
+actors/Char.java:294, 295
+items/RedDewdrop.java:41
+actors/mobs/Eye.java:128
+items/weapon/enchantments/Leech.java:70
+actors/mobs/npcs/MirrorImage.java:116
+items/Dewdrop.java:41
+actors/mobs/pets/RedDragon.java:148
+items/artifacts/TimekeepersHourglass.java:302
+actors/mobs/GraveProtector.java:104
+actors/mobs/Shaman.java:111
+sprites/CharSprite.java:79 (0):
+  (no callers)
+Callers of "link" (24):
+sprites/CharSprite.java:84
+sprites/BlacksmithSprite.java:37
+scenes/GameScene.java:551
+sprites/ElementalSprite.java:34
+sprites/FetidRatSprite.java:38
+sprites/WandmakerSprite.java:42
+sprites/SkeletonHand1Sprite.java:34
+sprites/VelociroosterSprite.java:40
+sprites/BlueDragonSprite.java:62
+sprites/SteelBeeSprite.java:41
+sprites/GreenDragonSprite.java:54
+sprites/BanditKingSprite.java:33
+sprites/SugarplumFairySprite.java:45
+sprites/ImpSprite.java:35
+sprites/HeroSprite.java:32
+sprites/ScorpionSprite.java:40
+sprites/ThiefKingSprite.java:51
+sprites/SpiderSprite.java:40
+sprites/RedDragonSprite.java:62
+sprites/VioletDragonSprite.java:62
+sprites/ShadowDragonSprite.java:64
+sprites/BunnySprite.java:45
+sprites/TinkererSprite.java:42
+sprites/FairySprite.java:45
+sprites/MirrorSprite.java:24
+Callers of "worldToCamera" (4):
+sprites/CharSprite.java:94
+sprites/CharSprite.java:131
+effects/Pushing.java:58, 59
+sprites/CharSprite.java:103
+sprites/CharSprite.java:183
+Callers of "place" (20):
+sprites/CharSprite.java:102
+items/bombs/FishingBomb.java:134
+sprites/InfectingFistSprite.java:48
+sprites/HeroSprite.java:69
+items/weapon/missiles/RiceBall.java:99
+actors/mobs/MineSentinel.java:123, 140
+sprites/TenguSprite.java:50
+items/bombs/DumplingBomb.java:156
+actors/mobs/ShadowYog.java:104
+sprites/RottingFistSprite.java:48
+sprites/CharSprite.java:88
+items/artifacts/LloydsBeacon.java:240
+sprites/ThiefKingSprite.java:64
+sprites/CrabKingSprite.java:44
+actors/mobs/npcs/Ghost.java:164
+actors/mobs/Mob.java:267
+sprites/ZotSprite.java:54
+actors/mobs/Yog.java:129
+plants/Fadeleaf.java:47
+items/wands/WandOfTeleportation.java:52
+items/wands/WandOfBlink.java:68
+Callers of "showStatus" (67):
+sprites/CharSprite.java:106
+actors/mobs/Goo.java:161
+items/YellowDewdrop.java:41
+items/weapon/enchantments/AresLeech.java:74
+actors/mobs/Otiluke.java:162
+actors/hero/Hero.java:1530
+actors/mobs/Thief.java:179
+actors/mobs/Shell.java:141
+actors/mobs/FlyingProtector.java:103
+actors/mobs/Mob.java:277
+actors/mobs/pets/ShadowDragon.java:141
+actors/mobs/ZotPhase.java:113
+actors/mobs/FishProtector.java:104
+items/wands/WandOfTransfusion.java:66
+actors/mobs/AdultDragonViolet.java:106
+items/bombs/ClusterBomb.java:275
+items/Gold.java:56
+actors/mobs/pets/GreenDragon.java:156
+actors/mobs/Mob.java:546
+actors/mobs/Warlock.java:107
+actors/mobs/pets/VioletDragon.java:147
+items/armor/glyphs/Metabolism.java:43
+items/food/GoldenNut.java:34, 42
+items/potions/PotionOfMight.java:25
+actors/mobs/Brute.java:73
+windows/WndHero.java:583
+actors/mobs/MrDestructo.java:159
+actors/mobs/OrbOfZotMob.java:169
+actors/mobs/Yog.java:406
+items/potions/PotionOfStrength.java:23
+items/weapon/enchantments/Leech.java:43
+actors/mobs/MagicEye.java:127
+actors/mobs/pets/BlueDragon.java:144
+actors/hero/Hero.java:1611
+actors/mobs/pets/Fairy.java:160
+actors/mobs/BlueCat.java:163
+actors/mobs/Yog.java:640
+actors/hero/Hero.java:1189
+actors/mobs/npcs/Ghost.java:560
+actors/Char.java:201
+actors/mobs/pets/SugarplumFairy.java:97, 104, 111
+actors/mobs/Mob.java:293
+actors/Char.java:379, 383, 387, 391, 396, 401, 405, 409, 413, 417, +3 more
+items/weapon/enchantments/Nomnom.java:52
+actors/mobs/pets/SugarplumFairy.java:171
+actors/mobs/SpectralRat.java:106
+actors/mobs/GoldThief.java:182
+actors/hero/Hero.java:1918
+actors/mobs/BrokenRobot.java:151
+items/armor/glyphs/Viscosity.java:44
+actors/mobs/ForestProtector.java:104
+actors/mobs/MrDestructo2dot0.java:159
+actors/mobs/pets/Fairy.java:100
+items/DewVial.java:163, 197
+actors/mobs/DM300.java:142
+actors/mobs/pets/Scorpion.java:90, 96
+actors/mobs/HermitCrab.java:124
+actors/mobs/VaultProtector.java:102
+items/VioletDewdrop.java:41
+items/bombs/Bomb.java:380
+actors/Char.java:294
+items/RedDewdrop.java:41
+actors/mobs/Eye.java:128
+items/weapon/enchantments/Leech.java:70
+items/Dewdrop.java:41
+actors/mobs/pets/RedDragon.java:148
+actors/mobs/GraveProtector.java:103
+actors/mobs/Shaman.java:110
+Callers of "idle" (32):
+sprites/CharSprite.java:48
+sprites/LitTowerSprite.java:26
+sprites/MirrorSprite.java:19
+sprites/CharSprite.java:433, 438
+sprites/ThiefKingSprite.java:113
+sprites/DemonGooSprite.java:107
+sprites/PoisonGooSprite.java:107
+sprites/ShopkeeperSprite.java:25
+sprites/AssassinSprite.java:77
+sprites/TowerSprite.java:23
+scenes/SurfaceScene.java:307
+sprites/SpectralRatSprite.java:55
+sprites/WarlockSprite.java:55
+sprites/ZotSprite.java:143
+ui/AttackIndicator.java:124
+sprites/CrabKingSprite.java:84
+sprites/HeroSprite.java:37
+sprites/GoldThiefSprite.java:27
+sprites/CharSprite.java:359
+sprites/BurningFistSprite.java:54
+actors/hero/Hero.java:585
+sprites/ShellSprite.java:26
+sprites/OtilukeSprite.java:55
+sprites/BanditSprite.java:27
+actors/Char.java:428
+sprites/BanditKingSprite.java:28
+sprites/GooSprite.java:107
+sprites/TenguSprite.java:97
+sprites/MirrorSprite.java:44
+sprites/ThiefSprite.java:27
+sprites/ScorpioSprite.java:61
+sprites/DwarfKingTombSprite.java:23
+sprites/PinningFistSprite.java:54
+Callers of "move" (34):
+sprites/CharSprite.java:125
+actors/mobs/pets/bee.java:100
+actors/mobs/pets/Spider.java:127
+actors/mobs/pets/SugarplumFairy.java:208
+levels/CavesBossLevel.java:257, 262
+sprites/HeroSprite.java:75
+actors/mobs/Zot.java:198
+actors/mobs/npcs/MirrorImage.java:143
+actors/Char.java:512
+actors/mobs/pets/Scorpion.java:138
+actors/mobs/pets/Velocirooster.java:118
+actors/mobs/pets/Fairy.java:197
+actors/mobs/npcs/SeekingBombNPC.java:80
+actors/mobs/npcs/SheepSokobanBlack.java:86
+actors/mobs/pets/VioletDragon.java:185
+actors/mobs/npcs/SeekingClusterBombNPC.java:88
+actors/mobs/pets/Bunny.java:118
+actors/mobs/CrabKing.java:133
+actors/mobs/npcs/SheepSokobanSwitch.java:50
+actors/mobs/pets/ShadowDragon.java:179
+actors/mobs/npcs/SheepSokoban.java:78
+actors/mobs/Mob.java:264
+actors/mobs/TenguDen.java:116
+items/artifacts/DriedRose.java:420
+actors/mobs/TenguEscape.java:128
+actors/mobs/Tengu.java:165
+actors/mobs/pets/GreenDragon.java:193
+actors/mobs/SeekingClusterBomb.java:92
+actors/hero/Hero.java:1420
+actors/mobs/pets/BlueDragon.java:182
+levels/PrisonBossLevel.java:110, 115
+actors/mobs/npcs/SheepSokobanCorner.java:88
+levels/CityBossLevel.java:196, 201
+actors/mobs/SeekingBomb.java:84
+actors/mobs/pets/RedDragon.java:186
+Callers of "interruptMotion" (2):
+sprites/CharSprite.java:142
+actors/Char.java:507
+items/wands/WandOfBlink.java:65
+Callers of "attack" (32):
+sprites/CharSprite.java:50
+actors/mobs/Goo.java:139
+sprites/PinningFistSprite.java:39
+sprites/ScorpioSprite.java:53
+actors/mobs/Eye.java:95
+sprites/GnollTricksterSprite.java:55
+sprites/MrDestructo2dot0Sprite.java:39
+sprites/MrDestructoSprite.java:39
+sprites/TenguSprite.java:87
+sprites/ZotSprite.java:85
+sprites/BrokenRobotSprite.java:39
+sprites/DwarfLichSprite.java:107
+sprites/SeniorSprite.java:39
+sprites/GnollArcherSprite.java:54
+sprites/CrabKingSprite.java:74
+actors/mobs/OrbOfZotMob.java:125
+sprites/GreyOniSprite.java:39
+actors/mobs/MrDestructo.java:124
+actors/mobs/MagicEye.java:94
+sprites/MonkSprite.java:39
+sprites/EyeSprite.java:39
+sprites/InfectingFistSprite.java:36
+sprites/ThiefKingSprite.java:103
+sprites/OniSprite.java:39
+sprites/OrbOfZotSprite.java:39
+actors/hero/Hero.java:1167
+actors/mobs/MrDestructo2dot0.java:124
+sprites/RottingFistSprite.java:36
+sprites/AssassinSprite.java:67
+actors/mobs/BrokenRobot.java:118
+sprites/MagicEyeSprite.java:39
+actors/mobs/Mob.java:434
+sprites/BurningFistSprite.java:39
+Callers of "operate" (37):
+sprites/CharSprite.java:51
+items/bombs/Bomb.java:99, 115, 131, 147, 163
+actors/hero/Hero.java:892
+items/consumables/Weightstone.java:85
+items/teleporter/OtilukesJournal.java:401
+items/consumables/UpgradeBlobYellow.java:89
+actors/hero/Hero.java:717, 734
+items/artifacts/LloydsBeacon.java:147
+items/food/Blandfruit.java:99, 157
+items/artifacts/HornOfPlenty.java:214
+actors/hero/Hero.java:854
+items/consumables/ArmorKit.java:92
+items/artifacts/HornOfPlenty.java:113
+items/consumables/Stylus.java:80
+items/artifacts/SandalsOfNature.java:209
+items/artifacts/SandalsOfNature.java:101
+plants/Plant.java:171
+items/artifacts/ChaliceOfBlood.java:86
+items/consumables/UpgradeBlobViolet.java:89
+items/artifacts/RingOfDisintegration.java:283
+items/artifacts/AlchemistsToolkit.java:254
+items/consumables/UpgradeBlobRed.java:90
+actors/hero/Hero.java:1919
+items/artifacts/DriedRose.java:115
+items/artifacts/UnstableSpellbook.java:269
+items/DewVial.java:179, 215, 271
+items/artifacts/CloakOfShadows.java:78, 85
+items/artifacts/TalismanOfForesight.java:66
+items/armor/MageArmor.java:54
+items/food/Food.java:95
+items/potions/Potion.java:191
+items/consumables/Ankh.java:76
+items/DewVial.java:407
+items/misc/Rice.java:56, 82
+items/artifacts/RingOfFrost.java:182
+items/consumables/TomeOfMastery.java:117
+items/consumables/Torch.java:45
+items/quest/PuddingCup.java:44
+Callers of "zap" (24):
+sprites/CharSprite.java:52
+actors/mobs/pets/VioletDragon.java:120
+actors/mobs/SpectralRat.java:80
+actors/mobs/Shell.java:113
+actors/mobs/FlyingProtector.java:77
+actors/mobs/ZotPhase.java:87
+actors/mobs/FishProtector.java:78
+actors/mobs/pets/BlueDragon.java:116
+actors/mobs/pets/ShadowDragon.java:116
+actors/mobs/pets/RedDragon.java:119
+actors/mobs/pets/GreenDragon.java:127
+actors/mobs/AdultDragonViolet.java:82
+actors/mobs/Warlock.java:81
+actors/mobs/pets/Fairy.java:131
+actors/mobs/Shell.java:165, 190
+actors/mobs/Shell.java:229, 257
+actors/mobs/pets/SugarplumFairy.java:142
+actors/mobs/ForestProtector.java:78
+actors/mobs/DM300.java:116
+actors/mobs/HermitCrab.java:98
+actors/mobs/VaultProtector.java:76
+actors/mobs/Otiluke.java:136
+actors/mobs/LitTower.java:154
+actors/mobs/GraveProtector.java:77
+actors/mobs/Shaman.java:84
+Callers of "turnTo" (61):
+sprites/CharSprite.java:169
+sprites/CharSprite.java:127
+actors/mobs/npcs/Tinkerer2.java:64
+sprites/ScorpioSprite.java:48
+sprites/CharSprite.java:160
+actors/mobs/npcs/RatKing.java:66
+sprites/ForestProtectorSprite.java:40
+sprites/GnollTricksterSprite.java:51
+sprites/OtilukeSprite.java:40
+sprites/CharSprite.java:165
+actors/mobs/npcs/Blacksmith.java:55
+sprites/SpectralRatSprite.java:40
+sprites/TenguSprite.java:83
+sprites/ZotSprite.java:80
+sprites/DwarfLichSprite.java:101
+sprites/GraveProtectorSprite.java:40
+sprites/GnollArcherSprite.java:50
+actors/mobs/npcs/Imp.java:91
+sprites/CrabKingSprite.java:70
+sprites/TenguSprite.java:53
+sprites/VioletDragonSprite.java:48
+actors/hero/Hero.java:629
+sprites/ShadowDragonSprite.java:50
+sprites/DewProtectorSprite.java:40
+sprites/FairySprite.java:66
+sprites/CharSprite.java:149
+actors/mobs/Mimic.java:144
+actors/mobs/npcs/Tinkerer4.java:77
+actors/hero/Hero.java:653
+sprites/BlueDragonSprite.java:48
+sprites/ShamanSprite.java:40
+sprites/AdultDragonVioletSprite.java:44
+actors/mobs/npcs/OtilukeNPC.java:102
+sprites/ShellSprite.java:34
+sprites/DM300Sprite.java:39
+actors/mobs/npcs/RatKingDen.java:52
+actors/mobs/npcs/Shopkeeper.java:32
+actors/mobs/npcs/Blacksmith2.java:46
+sprites/ThiefKingSprite.java:99
+sprites/SugarplumFairySprite.java:66
+sprites/FishProtectorSprite.java:40
+actors/mobs/npcs/Tinkerer5.java:82
+actors/mobs/MonsterBox.java:148
+sprites/CharSprite.java:89
+sprites/FlyingProtectorSprite.java:40
+sprites/ThiefKingSprite.java:67
+sprites/CrabKingSprite.java:47
+sprites/CharSprite.java:155
+sprites/RedDragonSprite.java:48
+sprites/ZotPhaseSprite.java:41
+actors/mobs/npcs/Ghost.java:130
+sprites/WarlockSprite.java:40
+sprites/ZotSprite.java:57
+sprites/AssassinSprite.java:63
+actors/mobs/npcs/Tinkerer3.java:65
+actors/mobs/npcs/Wandmaker.java:89
+sprites/LitTowerSprite.java:34
+actors/mobs/npcs/Tinkerer1.java:64
+sprites/VaultProtectorSprite.java:40
+sprites/HermitCrabSprite.java:40
+sprites/GreenDragonSprite.java:48
+sprites/CharSprite.java:188
+Callers of "jump" (2):
+sprites/CharSprite.java:179
+sprites/HeroSprite.java:84
+items/armor/WarriorArmor.java:85
+Callers of "die" (38):
+sprites/CharSprite.java:53
+items/wands/WandOfFlock.java:127
+sprites/VioletDragonSprite.java:85
+actors/mobs/npcs/Imp.java:124
+actors/mobs/npcs/MirrorImage.java:78
+sprites/ScorpionSprite.java:63
+actors/mobs/npcs/SeekingBombNPC.java:44
+sprites/MossySkeletonSprite.java:35
+sprites/VelociroosterSprite.java:63
+sprites/TinkererSprite.java:51
+sprites/ElementalSprite.java:40
+sprites/SuccubusSprite.java:36
+sprites/SugarplumFairySprite.java:77
+sprites/GhostSprite.java:46
+sprites/HeroSprite.java:38
+sprites/SpiderSprite.java:63
+sprites/SkeletonHand1Sprite.java:40
+sprites/UndeadSprite.java:35
+sprites/ThiefKingSprite.java:57
+actors/mobs/npcs/SeekingClusterBombNPC.java:52
+sprites/ShadowYogSprite.java:38
+actors/mobs/SeekingClusterBomb.java:57
+items/artifacts/DriedRose.java:355
+sprites/ShadowDragonSprite.java:87
+sprites/BlueDragonSprite.java:85
+sprites/GreenDragonSprite.java:77
+sprites/SteelBeeSprite.java:64
+sprites/SkeletonSprite.java:35
+sprites/FetidRatSprite.java:58
+sprites/YogSprite.java:34
+actors/Char.java:309
+sprites/BunnySprite.java:68
+sprites/FairySprite.java:77
+sprites/WandmakerSprite.java:51
+sprites/BanditKingSprite.java:39
+actors/mobs/SeekingBomb.java:49
+sprites/LarvaSprite.java:40
+sprites/FossilSkeletonSprite.java:35
+sprites/RedDragonSprite.java:85
+Callers of "emitter" (89):
+sprites/CharSprite.java:200
+actors/mobs/Bat.java:65
+items/YellowDewdrop.java:40
+items/weapon/enchantments/AresLeech.java:72
+actors/mobs/BlueWraith.java:85
+items/wands/WandOfFirebolt.java:85
+items/potions/PotionOfMending.java:34
+sprites/DM300Sprite.java:49
+items/scrolls/ScrollOfTeleportation.java:94
+items/weapon/enchantments/Fire.java:41
+items/teleporter/OtilukesJournal.java:405
+items/consumables/UpgradeBlobYellow.java:90
+sprites/FetidRatSprite.java:41
+actors/hero/Hero.java:1536, 1545, 1557
+actors/mobs/PoisonGoo.java:73, 76
+actors/mobs/Wraith.java:166
+sprites/MossySkeletonSprite.java:37
+items/food/Blandfruit.java:138, 163
+items/wands/WandOfTransfusion.java:65, 79
+sprites/TinkererSprite.java:56
+items/scrolls/ScrollOfRemoveCurse.java:91
+sprites/SuccubusSprite.java:37, 38
+actors/mobs/Yog.java:295
+items/artifacts/HornOfPlenty.java:82, 98, 105
+sprites/GhostSprite.java:47, 48
+items/food/FrozenCarpaccio.java:63
+items/food/PotionOfConstitution.java:37
+sprites/CharSprite.java:244, 251, 268
+items/Heap.java:165
+items/armor/glyphs/Metabolism.java:41
+sprites/UndeadSprite.java:37
+actors/buffs/Burning.java:86
+actors/mobs/DM300.java:158
+actors/mobs/King.java:134
+actors/mobs/DemonGoo.java:63, 66
+actors/mobs/Goo.java:90
+items/armor/RogueArmor.java:80
+windows/WndHero.java:582
+actors/mobs/Zot.java:104, 116
+items/weapon/enchantments/Leech.java:41
+actors/buffs/FireImbue.java:58
+sprites/GolemSprite.java:40
+items/weapon/enchantments/Death.java:56
+items/artifacts/ChaliceOfBlood.java:94, 98, 102
+items/consumables/UpgradeBlobViolet.java:90
+items/artifacts/RingOfDisintegration.java:287
+items/weapon/enchantments/Fire.java:66
+actors/mobs/pets/SugarplumFairy.java:98
+sprites/SkeletonSprite.java:37
+actors/mobs/CrabKing.java:73
+items/wands/WandOfFirebolt.java:59
+actors/mobs/npcs/SheepSokobanBlack.java:74
+items/wands/RandomWand.java:195, 197
+actors/mobs/RedWraith.java:148
+items/potions/PotionOfOverHealing.java:37
+items/weapon/enchantments/Nomnom.java:51
+actors/buffs/CountDown.java:57, 61
+items/consumables/UpgradeBlobRed.java:91
+items/scrolls/ScrollOfMultiUpgrade.java:34
+actors/mobs/King.java:217
+actors/mobs/pets/Fairy.java:99
+items/artifacts/UnstableSpellbook.java:273
+items/DewVial.java:162, 195
+actors/mobs/pets/Scorpion.java:89, 95
+items/Item.java:382
+items/wands/WandOfPrismaticLight.java:59, 63
+items/VioletDewdrop.java:40
+levels/traps/FleecingTrap.java:37, 75
+items/scrolls/ScrollOfUpgrade.java:53
+sprites/WandmakerSprite.java:56
+plants/Sungrass.java:87, 96
+items/RedDewdrop.java:40
+items/bombs/OrbOfZot.java:58
+items/food/Food.java:60, 68, 74, 79, 89
+actors/mobs/Yog.java:140
+items/Heap.java:245
+items/scrolls/ScrollOfMagicalInfusion.java:38
+items/weapon/enchantments/Death.java:35
+items/weapon/enchantments/Leech.java:68
+items/potions/PotionOfHealing.java:34
+items/Dewdrop.java:40
+sprites/ImpSprite.java:46
+actors/mobs/Elemental.java:73
+items/DewVial.java:408
+items/EquipableItem.java:64
+items/artifacts/RingOfFrost.java:186
+items/DewVial.java:355, 361, 379
+sprites/FossilSkeletonSprite.java:37
+items/consumables/TomeOfMastery.java:121
+items/wands/WandOfBlink.java:75
+Callers of "centerEmitter" (41):
+sprites/CharSprite.java:206
+items/food/PixieParasol.java:55, 74
+items/weapon/enchantments/NeptuneShock.java:61
+actors/mobs/Shell.java:127
+actors/mobs/FlyingProtector.java:89
+actors/mobs/ZotPhase.java:99
+actors/mobs/FishProtector.java:90
+items/Egg.java:205
+items/wands/WandOfTransfusion.java:89
+items/weapon/missiles/RiceBall.java:80
+items/consumables/ArmorKit.java:72
+items/EasterEgg.java:170
+actors/mobs/pets/GreenDragon.java:142
+items/artifacts/RingOfDisintegration.java:192
+items/consumables/Stylus.java:81
+items/armor/glyphs/Affection.java:35
+items/wands/WandOfLightning.java:154
+items/scrolls/ScrollOfRecharging.java:47
+actors/mobs/Succubus.java:63
+items/scrolls/ScrollOfLullaby.java:27, 35
+actors/mobs/pets/Fairy.java:146
+actors/mobs/Shell.java:173, 202
+items/bombs/DumplingBomb.java:137
+actors/mobs/Shell.java:237, 266
+actors/mobs/pets/SugarplumFairy.java:157
+actors/mobs/Tower.java:105
+actors/mobs/ForestProtector.java:90
+actors/mobs/King.java:178
+actors/mobs/DM300.java:128
+actors/mobs/HermitCrab.java:110
+items/wands/WandOfDisintegration.java:86
+items/scrolls/ScrollOfRage.java:49
+items/wands/WandOfPrismaticLight.java:68
+actors/mobs/VaultProtector.java:88
+items/armor/MageArmor.java:57
+items/wands/WandOfDisintegration2.java:83
+actors/mobs/LitTower.java:160
+items/wands/WandOfLightning.java:53
+actors/mobs/GraveProtector.java:89
+items/consumables/Torch.java:50
+actors/mobs/Shaman.java:96
+items/weapon/enchantments/Shock.java:101
+Callers of "bottomEmitter" (0):
+sprites/CharSprite.java:212
+[i] No callers found for "bottomEmitter"
+Callers of "burst" (6):
+sprites/CharSprite.java:218
+actors/mobs/Yog.java:285
+actors/mobs/Goo.java:107
+actors/mobs/DemonGoo.java:155
+items/wands/WandOfFrost.java:45
+items/wands/WandOfMagicMissile.java:70
+levels/features/Chasm.java:148
+Callers of "bloodBurstA" (3):
+sprites/CharSprite.java:224
+actors/mobs/Yog.java:394
+actors/mobs/Yog.java:628
+actors/Char.java:183
+Callers of "blood" (3):
+sprites/CharSprite.java:232
+sprites/ShadowYogSprite.java:40
+sprites/YogSprite.java:36
+sprites/CharSprite.java:228
+Callers of "flash" (36):
+sprites/CharSprite.java:236
+items/wands/WandOfAvalanche.java:55
+items/weapon/enchantments/NeptuneShock.java:62
+actors/mobs/Shell.java:128
+actors/mobs/FlyingProtector.java:90
+actors/mobs/ZotPhase.java:100
+actors/mobs/FishProtector.java:91
+items/Egg.java:206
+items/EasterEgg.java:171
+actors/mobs/pets/GreenDragon.java:143
+items/artifacts/RingOfDisintegration.java:194
+actors/mobs/MrDestructo.java:148
+items/wands/WandOfLightning.java:155
+actors/mobs/OrbOfZotMob.java:158
+actors/mobs/Yog.java:395
+actors/mobs/MagicEye.java:116
+actors/mobs/pets/Fairy.java:147
+actors/mobs/Yog.java:629
+actors/mobs/Shell.java:174, 203
+actors/Char.java:184
+actors/mobs/Shell.java:238, 267
+actors/mobs/pets/SugarplumFairy.java:158
+actors/mobs/BrokenRobot.java:140
+actors/mobs/Tower.java:106
+actors/mobs/ForestProtector.java:91
+actors/mobs/MrDestructo2dot0.java:148
+actors/mobs/DM300.java:129
+actors/mobs/HermitCrab.java:111
+items/wands/WandOfDisintegration.java:88
+actors/mobs/VaultProtector.java:89
+actors/mobs/Eye.java:117
+items/wands/WandOfDisintegration2.java:85
+actors/mobs/LitTower.java:161
+items/wands/WandOfLightning.java:54
+actors/mobs/GraveProtector.java:90
+actors/mobs/Shaman.java:97
+items/weapon/enchantments/Shock.java:102
+Callers of "add" (38):
+sprites/CharSprite.java:241
+sprites/CharSprite.java:133
+sprites/MrDestructoSprite.java:49
+sprites/BlacksmithSprite.java:42
+sprites/OrbOfZotSprite.java:49
+sprites/EyeSprite.java:48
+sprites/ElementalSprite.java:35
+sprites/ForestProtectorSprite.java:38
+actors/mobs/Mob.java:413
+sprites/WandmakerSprite.java:45
+sprites/SkeletonHand1Sprite.java:35
+sprites/MobSprite.java:28
+sprites/BanditKingSprite.java:34
+sprites/GraveProtectorSprite.java:38
+items/artifacts/TimekeepersHourglass.java:293
+sprites/ThiefKingSprite.java:52
+sprites/DewProtectorSprite.java:38
+sprites/FairySprite.java:64
+actors/hero/Hero.java:1626
+sprites/ShamanSprite.java:38
+sprites/MrDestructo2dot0Sprite.java:49
+actors/Char.java:482, 484, 487, 489, 491, 493, 495
+sprites/ShellSprite.java:32
+sprites/DM300Sprite.java:37
+sprites/MagicEyeSprite.java:48
+sprites/ShopkeeperSprite.java:35
+actors/Char.java:392, 400, 430, 432, 434, 440
+sprites/SugarplumFairySprite.java:64
+sprites/FishProtectorSprite.java:38
+sprites/FlyingProtectorSprite.java:38
+sprites/BrokenRobotSprite.java:49
+sprites/ZotPhaseSprite.java:39
+sprites/TinkererSprite.java:45
+sprites/MobSprite.java:43
+sprites/LitTowerSprite.java:32
+sprites/VaultProtectorSprite.java:38
+sprites/HermitCrabSprite.java:38
+sprites/GreenDragonSprite.java:46
+sprites/CharSprite.java:186
+Callers of "remove" (7):
+sprites/CharSprite.java:274
+sprites/ElementalSprite.java:41
+sprites/SkeletonHand1Sprite.java:41
+sprites/ThiefKingSprite.java:58
+actors/hero/Hero.java:1638
+actors/Char.java:451, 453, 456, 458, 460, 462
+sprites/BanditKingSprite.java:40
+items/artifacts/TimekeepersHourglass.java:302
+Callers of "showSleep" (1):
+sprites/CharSprite.java:349
+sprites/CharSprite.java:340
+Callers of "hideSleep" (1):
+sprites/CharSprite.java:362
+sprites/CharSprite.java:342
+Callers of "showAlert" (1):
+sprites/CharSprite.java:369
+actors/mobs/Mob.java:817
+Callers of "hideAlert" (1):
+sprites/CharSprite.java:381
+actors/mobs/Mob.java:164
+Callers of "kill" (0):
+sprites/CharSprite.java:388
+[i] No callers found for "kill"
+Callers of "onComplete" (3):
+sprites/CharSprite.java:397
+  app/src/main/java/com/watabou/noosa/tweeners/Tweener.java:55
+sprites/MobSprite.java:25
+  app/src/main/java/com/watabou/noosa/MovieClip.java:117
+Callers of "isMoving" (0):
+sprites/CharSprite.java:77
+[i] No callers found for "isMoving"
+Callers of "animCallback" (0):
+sprites/CharSprite.java:55
+[i] No callers found for "animCallback"
+Callers of "HeroSprite" — 2 distinct definitions (narrow with --file):
+sprites/HeroSprite.java:18 (9):
+namespace   com.github.epd.sprout.ui [imports]
+ui/StatusPane.java:10
+namespace   com.github.epd.sprout.windows [imports]
+windows/WndHero.java:37
+namespace   com.github.epd.sprout.items.consumables [imports]
+items/consumables/ArmorKit.java:12
+namespace   com.github.epd.sprout.windows [imports]
+windows/WndRanking.java:11
+namespace   com.github.epd.sprout.items.armor [imports]
+items/armor/Armor.java:21
+namespace   com.github.epd.sprout.scenes [imports]
+scenes/GameScene.java:38
+namespace   com.github.epd.sprout.actors.hero [imports]
+actors/hero/Hero.java:103
+scenes/GameScene.java:213
+field       hero [references]
+scenes/GameScene.java:91
+sprites/HeroSprite.java:29 (0):
+  (no callers)
+Callers of "updateArmor" (2):
+sprites/HeroSprite.java:41
+scenes/GameScene.java:215
+sprites/HeroSprite.java:35
+Callers of "sprint" (0):
+sprites/HeroSprite.java:99
+[i] No callers found for "sprint"
+Callers of "tiers" (3):
+sprites/HeroSprite.java:25
+sprites/HeroSprite.java:115
+sprites/HeroSprite.java:43
+sprites/MirrorSprite.java:29
+Callers of "avatar" (5):
+sprites/HeroSprite.java:113
+windows/WndHero.java:276
+windows/WndRanking.java:145
+windows/WndHero.java:182
+ui/StatusPane.java:195
+ui/StatusPane.java:73
+Callers of "MobSprite" (1):
+sprites/MobSprite.java:11
+namespace   com.github.epd.sprout.levels.features [imports]
+levels/features/Chasm.java:23
+Callers of "fall" (0):
+sprites/MobSprite.java:38
+[i] No callers found for "fall"
+Callers of "CrabKingSprite" — 2 distinct definitions (narrow with --file):
+sprites/CrabKingSprite.java:12 (1):
+namespace   com.github.epd.sprout.actors.mobs [imports]
+actors/mobs/CrabKing.java:21
+sprites/CrabKingSprite.java:17 (0):
+  (no callers)
+Callers of "move" (0):
+sprites/CrabKingSprite.java:41
+[i] No callers found for "move"
+Callers of "attack" (0):
+sprites/CrabKingSprite.java:56
+[i] No callers found for "attack"

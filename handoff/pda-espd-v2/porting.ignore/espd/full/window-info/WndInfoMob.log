@@ -1,0 +1,32 @@
+**2 definitions named "WndInfoMob"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndInfoMob** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:13
+
+**Members (3):**
+
+- WndInfoMob (method):15 — `(Mob mob)`
+- desc (method):21 — `String (Mob mob)`
+- MobTitle (class):30
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:22), examineObject (app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:325)
+
+---
+
+**WndInfoMob** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:15
+**Signature:** `(Mob mob)`
+
+```java
+15		public WndInfoMob(Mob mob) {
+16	
+17			super(new MobTitle(mob), desc(mob));
+18	
+19		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**

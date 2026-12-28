@@ -1,0 +1,15 @@
+**app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java** — 169 lines, 22 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, +5 more
+
+127			if (Dungeon.hero.isAlive()) {
+128				Dungeon.hero.interrupt();
+129				InterlevelScene.mode = InterlevelScene.Mode.FALL;
+130				if (Dungeon.level instanceof RegularLevel) {
+131					Room room = ((RegularLevel) Dungeon.level).room(pos);
+132					InterlevelScene.fallIntoPit = room != null
+133							&& room instanceof WeakFloorRoom;
+134				} else {
+135					InterlevelScene.fallIntoPit = false;
+136				}
+137				Game.switchScene(InterlevelScene.class);
+138			} else {
+

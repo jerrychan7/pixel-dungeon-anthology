@@ -1,0 +1,11 @@
+**app/src/main/java/com/watabou/utils/Callback.java** — 9 lines, 3 symbols · used by 75 files: app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java, app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java, +67 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	public interface Callback {
+5	
+6		void call();
+7	
+8	}
+9	

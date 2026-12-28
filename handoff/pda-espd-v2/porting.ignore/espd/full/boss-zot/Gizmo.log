@@ -1,0 +1,84 @@
+**app/src/main/java/com/watabou/noosa/Gizmo.java** — 82 lines, 19 symbols · used by 103 files: app/src/main/java/com/github/epd/sprout/effects/IceBlock.java, app/src/main/java/com/watabou/noosa/Camera.java, app/src/main/java/com/watabou/noosa/Group.java, app/src/main/java/com/watabou/noosa/Visual.java, app/src/main/java/com/watabou/noosa/tweeners/Tweener.java, app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/watabou/noosa/BitmapText.java, app/src/main/java/com/watabou/noosa/Image.java, +95 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	public class Gizmo {
+5	
+6		public boolean exists;
+7		public boolean alive;
+8		public boolean active;
+9		public boolean visible;
+10	
+11		public Group parent;
+12	
+13		public Camera camera;
+14	
+15		public Gizmo() {
+16			exists = true;
+17			alive = true;
+18			active = true;
+19			visible = true;
+20		}
+21	
+22		public void destroy() {
+23			parent = null;
+24		}
+25	
+26		public void update() {
+27		}
+28	
+29		public void draw() {
+30		}
+31	
+32		public void kill() {
+33			alive = false;
+34			exists = false;
+35		}
+36	
+37		// Not exactly opposite to "kill" method
+38		public void revive() {
+39			alive = true;
+40			exists = true;
+41		}
+42	
+43		public Camera camera() {
+44			if (camera != null) {
+45				return camera;
+46			} else if (parent != null) {
+47				return this.camera = parent.camera();
+48			} else {
+49				return null;
+50			}
+51		}
+52	
+53		public boolean isVisible() {
+54			if (parent == null) {
+55				return visible;
+56			} else {
+57				return visible && parent.isVisible();
+58			}
+59		}
+60	
+61		public boolean isActive() {
+62			if (parent == null) {
+63				return active;
+64			} else {
+65				return active && parent.isActive();
+66			}
+67		}
+68	
+69		public void killAndErase() {
+70			kill();
+71			if (parent != null) {
+72				parent.erase(this);
+73			}
+74		}
+75	
+76		public void remove() {
+77			if (parent != null) {
+78				parent.remove(this);
+79			}
+80		}
+81	}
+82	

@@ -1,0 +1,43 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/actors/Actor.java：行数 302；类型 1、方法 27、属性 13；字段 9、常量 4、枚举常量 0；匿名类 0、匿名方法 0。
+类 `Actor` L18–302；字段 9、常量 4
+  常量 `TICK` L20
+  字段 `time` L22
+  字段 `id` L24
+  字段 `actPriority` L26
+  `act` L28 `boolean ()`
+  `spend` L30–32 `void (float time)`
+  `postpone` L34–38 `void (float time)`
+  `cooldown` L40–42 `float ()`
+  `diactivate` L44–46 `void ()`
+  `onAdd` L48–49 `void ()`
+  `onRemove` L51–52 `void ()`
+  常量 `TIME` L54
+  常量 `ID` L55
+  `storeInBundle` L57–61 `void (Bundle bundle)`
+  `restoreFromBundle` L63–67 `void (Bundle bundle)`
+  字段 `nextID` L69
+  `id` L71–77 `int ()`
+  字段 `all` L82
+  字段 `chars` L83
+  字段 `current` L84
+  字段 `ids` L86
+  字段 `now` L88
+  `clear` L90–98 `void ()`
+  `fixTime` L100–116 `void ()`
+  `init` L118–131 `void ()`
+  常量 `NEXTID` L133
+  `storeNextID` L135–137 `void (Bundle bundle)`
+  `restoreNextID` L139–141 `void (Bundle bundle)`
+  `resetNextID` L143–145 `void ()`
+  `next` L148–152 `void ()`
+  `processing` L154–156 `boolean ()`
+  `process` L158–240 `void ()`
+  `add` L242–244 `void (Actor actor)`
+  `addDelayed` L246–248 `void (Actor actor, float delay)`
+  `add` L250–270 `void (Actor actor, float time)`
+  `remove` L272–283 `void (Actor actor)`
+  `findChar` L285–291 `Char (int pos)`
+  `findById` L293–295 `Actor (int id)`
+  `all` L297–299 `HashSet<Actor> ()`
+  `chars` L301 `HashSet<Char> ()`

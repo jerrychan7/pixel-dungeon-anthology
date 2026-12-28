@@ -1,0 +1,48 @@
+**press** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:85
+**Signature:** `void (int cell, Char ch)`
+
+```java
+85		@Override
+86		public void press(int cell, Char ch) {
+87	
+88			super.press(cell, ch);
+89	
+90			if (ch == Dungeon.hero && !enteredArena && cell < 8 * getWidth()) {
+91	
+92				locked = true;
+93				enteredArena = true;
+94	
+95				Mob boss = Bestiary.mob(Dungeon.depth);
+96				boss.state = boss.WANDERING;
+97				boss.pos = 1 + getWidth() * 2;
+98				GameScene.add(boss);
+99				boss.notice();
+100	
+101				mobPress(boss);
+102	
+103				set(3 + getWidth() * 8, Terrain.LOCKED_DOOR);
+104				GameScene.updateMap(3 + getWidth() * 8);
+105	
+106				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+107					if (mob instanceof PET) {
+108						if (!((PET) mob).stay) {
+109							((PET) mob).pos = 3 + getWidth() * 8;
+110							mob.sprite.move(Dungeon.hero.pos, mob.pos);
+111						}
+112					}
+113					if (mob instanceof DriedRose.GhostHero) {
+114						((DriedRose.GhostHero) mob).pos = 3 + getWidth() * 8;
+115						mob.sprite.move(Dungeon.hero.pos, mob.pos);
+116					}
+117				}
+118	
+119				Dungeon.observe();
+120	
+121			}
+122		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** move (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:125), getWidth (app/src/main/java/com/github/epd/sprout/levels/Level.java:1600), mob (app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:11), observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1263), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:609), notice (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816), set (app/src/main/java/com/github/epd/sprout/levels/Level.java:953), updateMap (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:664), mobPress (app/src/main/java/com/github/epd/sprout/levels/Level.java:1235), press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Terrain (app/src/main/java/com/github/epd/sprout/levels/Terrain.java:4)
+**Called by ←** press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:85]

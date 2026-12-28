@@ -1,0 +1,47 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java** — 45 lines, 5 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java, app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+
+1	package com.github.epd.sprout.actors.blobs;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Paralysis;
+8	import com.github.epd.sprout.effects.BlobEmitter;
+9	import com.github.epd.sprout.effects.Speck;
+10	import com.github.epd.sprout.messages.Messages;
+11	
+12	public class StenchGas extends Blob {
+13	
+14		@Override
+15		protected void evolve() {
+16			super.evolve();
+17	
+18			Char ch;
+19			int cell;
+20	
+21			for (int i = area.left; i < area.right; i++) {
+22				for (int j = area.top; j < area.bottom; j++) {
+23					cell = i + j * Dungeon.level.getWidth();
+24					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+25						if (!ch.immunities().contains(this.getClass()))
+26							Buff.prolong(ch, Paralysis.class, Paralysis.duration(ch) / 5);
+27					}
+28				}
+29			}
+30		}
+31	
+32		@Override
+33		public void use(BlobEmitter emitter) {
+34			super.use(emitter);
+35	
+36			emitter.pour(Speck.factory(Speck.STENCH), 0.4f);
+37		}
+38	
+39		@Override
+40		public String tileDesc() {
+41			return Messages.get(this, "desc");
+42	
+43		}
+44	}
+45	

@@ -1,0 +1,7 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/character/round-01/character.md sha256=70b57008586a47b27823b5a8958302acf36a80fdcace7275a1caf87402862c5d
+porting.ignore/espd/full/character/targets.txt sha256=cb0a5c07ac2db6666e82150d757ddbd28afef9462821e0ac05436e39218cedfd
+
+检查了 1 份文档、0 份源码，共 188 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/Char.java show=63 coverage=63 一致=true 已指到=63 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=1

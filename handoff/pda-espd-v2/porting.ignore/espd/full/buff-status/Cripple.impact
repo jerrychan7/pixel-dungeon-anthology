@@ -1,0 +1,76 @@
+
+Impact of changing "Cripple" — 32 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Cripple (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Cripple.java:7
+app/src/main/java/com/github/epd/sprout/actors/buffs/Cripple.java
+  class       Cripple:7
+  constant    DURATION:9
+  method      desc:21
+  method      toString:16
+  method      icon:11
+
+app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java
+  namespace   com.github.epd.sprout.levels.features:2
+  method      heroLand:144
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java
+  namespace   com.github.epd.sprout.actors.blobs:2
+  method      evolve:21
+
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java
+  namespace   com.github.epd.sprout.items.weapon.missiles:2
+  method      proc:33
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java
+  namespace   com.github.epd.sprout.items.wands:1
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      steal:25
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/plants/Blindweed.java
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java
+  namespace   com.github.epd.sprout.items.food:2
+  method      execute:29
+
+app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java
+  namespace   com.github.epd.sprout.levels.traps:2
+  method      trigger:14
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      attackProc:64
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+  method      steal:72
+
+app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java
+  namespace   com.github.epd.sprout.items.food:1
+
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+  namespace   com.github.epd.sprout.actors.hero:2
+

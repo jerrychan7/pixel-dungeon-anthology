@@ -1,0 +1,5 @@
+$ node scripts/check-refs.ts -- --strict
+docs/research/shared/i18n.md:23:37  remixed-dungeon 有未提交的已跟踪文件改动  ← - Remixed Dungeon：安卓的字符串资源文件，按条目名对应。[中文资源](/pd.ignore/remixed-dungeon/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml)
+
+检查了 81 份文档、4140 份源码，共 12860 条引用（跳过 299 条外链）：1 个错误，0 个警告。
+[ELIFECYCLE] Command failed with exit code 1.

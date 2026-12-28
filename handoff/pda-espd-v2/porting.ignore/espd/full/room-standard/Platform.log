@@ -1,0 +1,86 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java** — 84 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	import com.watabou.utils.Random;
+7	import com.watabou.utils.Rect;
+8	
+9	import java.util.ArrayList;
+10	
+11	public class PlatformRoom extends StandardRoom {
+12	
+13		@Override
+14		public int minWidth() {
+15			return Math.max(super.minWidth(), 5);
+16		}
+17	
+18		@Override
+19		public int minHeight() {
+20			return Math.max(super.minHeight(), 5);
+21		}
+22	
+23		@Override
+24		public float[] sizeCatProbs() {
+25			return new float[]{6, 3, 1};
+26		}
+27	
+28		@Override
+29		public void paint(Level level) {
+30	
+31			Painter.fill( level, this, Terrain.WALL );
+32	
+33			Painter.fill( level, this, 1, Terrain.CHASM );
+34	
+35			ArrayList<Rect> platforms = new ArrayList<>();
+36			splitPlatforms( new Rect(left+2, top+2, right-2, bottom-2), platforms);
+37	
+38			for (Rect platform : platforms){
+39				Painter.fill( level, platform.left, platform.top, platform.width()+1, platform.height()+1, Terrain.EMPTY_SP);
+40			}
+41	
+42			for (Door door : connected.values()) {
+43				door.set( Door.Type.REGULAR );
+44				Painter.drawInside(level, this, door, 2, Terrain.EMPTY_SP);
+45			}
+46	
+47		}
+48	
+49		private void splitPlatforms( Rect curPlatform, ArrayList<Rect> allPlatforms ){
+50			int curArea = (curPlatform.width()+1) * (curPlatform.height()+1);
+51	
+52			//chance to split scales between 0% and 100% between areas of 25 and 36
+53			if (Random.Float() < (curArea-25)/11f){
+54				if (curPlatform.width() > curPlatform.height() ||
+55						(curPlatform.width() == curPlatform.height() && Random.Int(2) == 0)){
+56	
+57					//split the platform
+58					int splitX = Random.IntRange( curPlatform.left+2, curPlatform.right-2);
+59					splitPlatforms( new Rect( curPlatform.left, curPlatform.top, splitX-1, curPlatform.bottom) , allPlatforms);
+60					splitPlatforms( new Rect( splitX+1, curPlatform.top, curPlatform.right, curPlatform.bottom) , allPlatforms);
+61	
+62					//add a bridge between
+63					int bridgeY = Random.NormalIntRange(curPlatform.top, curPlatform.bottom);
+64					allPlatforms.add( new Rect( splitX - 1, bridgeY, splitX + 1, bridgeY));
+65	
+66				} else {
+67	
+68					//split the platform
+69					int splitY = Random.IntRange( curPlatform.top+2, curPlatform.bottom-2);
+70					splitPlatforms( new Rect( curPlatform.left, curPlatform.top, curPlatform.right, splitY-1) , allPlatforms);
+71					splitPlatforms( new Rect( curPlatform.left, splitY+1, curPlatform.right, curPlatform.bottom) , allPlatforms);
+72	
+73					//add a bridge between
+74					int bridgeX = Random.NormalIntRange(curPlatform.left, curPlatform.right);
+75					allPlatforms.add( new Rect( bridgeX, splitY-1, bridgeX, splitY+1));
+76	
+77				}
+78			} else {
+79				allPlatforms.add(curPlatform);
+80			}
+81		}
+82	
+83	}
+84	

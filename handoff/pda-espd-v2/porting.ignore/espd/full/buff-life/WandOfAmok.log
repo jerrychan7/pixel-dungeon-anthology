@@ -1,0 +1,56 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java** — 54 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Amok;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.effects.MagicMissile;
+10	import com.github.epd.sprout.mechanics.Ballistica;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.noosa.audio.Sample;
+15	import com.watabou.utils.Callback;
+16	import com.watabou.utils.Random;
+17	
+18	public class WandOfAmok extends Wand {
+19	
+20		{
+21			name = Messages.get(this, "name");
+22			image = ItemSpriteSheet.WAND_AMOK;
+23		}
+24	
+25		@Override
+26		protected void onZap(Ballistica bolt) {
+27			Char ch = Actor.findChar(bolt.collisionPos);
+28			if (ch != null) {
+29				Buff.affect(ch, Amok.class, 3f + level());
+30			} else {
+31				GLog.i(Messages.get(this, "effect"));
+32			}
+33		}
+34	
+35		@Override
+36		protected void fx(Ballistica bolt, Callback callback) {
+37			MagicMissile.purpleLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+38			Sample.INSTANCE.play(Assets.SND_ZAP);
+39		}
+40	
+41		@Override
+42		public void proc(Char attacker, Char defender, int damage) {
+43			if (defender.isAlive()) {
+44				if (level > Random.IntRange(0, 50))
+45					Buff.affect(defender, Amok.class, Random.IntRange(level() / 2, 2 * level));
+46			}
+47		}
+48	
+49		@Override
+50		public String desc() {
+51			return Messages.get(this, "desc");
+52		}
+53	}
+54	

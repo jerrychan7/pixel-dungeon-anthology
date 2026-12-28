@@ -1,0 +1,1 @@
+mechanics|full/mechanics/round-02|84fcedb96d548c2a383c022d9593c35838def4c58d2ab046713f7cc04d4295f6|说明弹道与视野|简单发芽的弹道如何确定碰撞与完整路径，视野如何逐行遮挡并影响自动瞄准

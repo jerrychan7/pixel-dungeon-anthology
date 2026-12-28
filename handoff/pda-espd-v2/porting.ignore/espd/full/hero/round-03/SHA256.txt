@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 5823DAE7FF854203E2F174415CF1AF54E53B5F21D5452616EAAED6F33DB45202
+Path      : C:\Users\mao-sta\Documents\git\pda-espd-v2\porting.ignore\espd\full\hero\round-03\hero.md
+

@@ -1,0 +1,592 @@
+
+Callers of "proc" — 71 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.buffs::EarthImbue::proc (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java:13 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.buffs::FireImbue::proc (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items::KindOfWeapon::proc (java) — app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:95 (1):
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1200
+
+
+method com.github.epd.sprout.items.armor::Armor::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:168 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1250
+
+
+method com.github.epd.sprout.items.armor::Armor::Glyph::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:171
+
+
+method com.github.epd.sprout.items.armor.glyphs::Affection::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:23 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::AntiEntropy::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:23 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::Bounce::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:20 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::Displacement::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:25 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::Entanglement::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:24 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::Metabolism::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:22 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::Multiplicity::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java:27 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::Potential::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:22 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::Stench::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:24 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.armor.glyphs::Viscosity::proc (java) — app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:26 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341
+
+
+method com.github.epd.sprout.items.artifacts::CapeOfThorns::Thorns::proc (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java:69 (1):
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1272
+
+
+method com.github.epd.sprout.items.wands::RandomWand::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:308 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::Wand::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318 (2):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:95
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1211
+
+
+method com.github.epd.sprout.items.wands::WandOfAmok::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java:41 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfAvalanche::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:81 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfBlastWave::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:116 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfDisintegration::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:110 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfDisintegration2::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:102 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfFirebolt::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:79 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfFlock::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:102 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfFrost::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:82 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfLightning::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:128 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfMagicMissile::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:103 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfPoison::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:62 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfPrismaticLight::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:114 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfRegrowth::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:63 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfSlowness::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java:45 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfTelekinesis::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:175 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfTeleportation::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:71 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfTransfusion::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:157 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.wands::WandOfVenom::proc (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:35 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:318
+
+
+method com.github.epd.sprout.items.weapon::Weapon::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:63 (6):
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:103
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java:95
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:151
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:91
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:202
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:108
+
+
+method com.github.epd.sprout.items.weapon::Weapon::Enchantment::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354 (5):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java:29
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:79
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:67
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java:49
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:142
+
+
+method com.github.epd.sprout.items.weapon.enchantments::AresLeech::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:25 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+
+method com.github.epd.sprout.items.weapon.enchantments::BuzzSaw::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:24 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::CromLuck::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java:18 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Death::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:20 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Fire::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:22 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Horror::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java:23 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Instability::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Instability.java:14 (6):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:310
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:74
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:178
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+
+method com.github.epd.sprout.items.weapon.enchantments::JupitersHorror::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:29 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Leech::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java:21 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+
+method com.github.epd.sprout.items.weapon.enchantments::LokisPoison::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java:22 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Luck::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Luck.java:18 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::NeptuneShock::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:24 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Nomnom::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Nomnom.java:23 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Paralysis::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Paralysis.java:20 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Poison::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:20 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Shock::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:24 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Slashing::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slashing.java:19 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.enchantments::Slow::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Slow.java:21 (3):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:366
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:369
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:354
+
+
+method com.github.epd.sprout.items.weapon.melee::Chainsaw::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:62 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.melee::RoyalSpork::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java:22 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.melee::Spork::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.weapon.melee.relic::RelicMeleeWeapon::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java:125 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:63
+
+
+method com.github.epd.sprout.items.weapon.missiles::Boomerang::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:57 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::CurareDart::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java:35 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::CurareShuriken::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java:37 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::ForestDart::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:45 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::IncendiaryDart::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:47 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::IncendiaryShuriken::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:48 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::Javelin::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java:33 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::JupitersWraith::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:152 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::MissileWeapon::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88 (10):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java:35
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:112
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java:40
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:63
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:59
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:50
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:51
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:166
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java:38
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java:35
+
+
+method com.github.epd.sprout.items.weapon.missiles::RiceBall::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:59 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+
+
+method com.github.epd.sprout.items.weapon.missiles::Tamahawk::proc (java) — app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java:33 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:88
+

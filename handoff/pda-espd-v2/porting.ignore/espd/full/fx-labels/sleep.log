@@ -1,0 +1,98 @@
+github/epd/sprout/actors/mobs/Mob
+  58		protected static final String TXT_RAGE = Messages.get(Mob.class, "rage");
+  59		protected static final String TXT_EXP = Messages.get(Mob.class, "exp");
+  60	
+> 61		public AiState SLEEPING = new Sleeping();
+  62		public AiState HUNTING = new Hunting();
+  63		public AiState WANDERING = new Wandering();
+  64		public AiState FLEEING = new Fleeing();
+  281				state = FLEEING;
+  282			} else if (buff instanceof Sleep) {
+  283				state = SLEEPING;
+> 284				this.sprite().showSleep();
+  285				postpone(Sleep.SWS);
+  286			}
+  287		}
+  814		}
+  815	
+  816		public void notice() {
+> 817			sprite.showAlert();
+  818		}
+  819	
+  820		public void yell(String str) {
+github/epd/sprout/actors/Char
+github/epd/sprout/actors/buffs/Sleep
+github/epd/sprout/actors/buffs/MagicalSleep
+  27						GLog.i(Messages.get(this, "sleep"));
+  28					}
+  29				else if (target instanceof Mob)
+> 30					((Mob) target).state = ((Mob) target).SLEEPING;
+  31	
+  32				target.paralysed++;
+  33	
+github/epd/sprout/sprites/CharSprite
+  6	import com.github.epd.sprout.DungeonTilemap;
+  7	import com.github.epd.sprout.actors.Char;
+  8	import com.github.epd.sprout.effects.EmoIcon;
+> 9	import com.github.epd.sprout.effects.FloatingText;
+  10	import com.github.epd.sprout.effects.IceBlock;
+  11	import com.github.epd.sprout.effects.Speck;
+  12	import com.github.epd.sprout.effects.Splash;
+  70	
+  71		private float flashTime = 0;
+  72	
+> 73		protected boolean sleeping = false;
+  74	
+  75		public Char ch;
+  76	
+  109					text = Utils.format(text, args);
+  110				}
+  111				if (ch != null) {
+> 112					FloatingText.show(x + width * 0.5f, y, ch.pos, text, color);
+  113				} else {
+> 114					FloatingText.show(x + width * 0.5f, y, text, color);
+  115				}
+  116			}
+  117		}
+  189		}
+  190	
+  191		public void die() {
+> 192			sleeping = false;
+  193			play(die);
+  194	
+  195			if (emo != null) {
+  337				chilled.visible = visible;
+  338			}
+  339			if (sleeping) {
+> 340				showSleep();
+  341			} else {
+> 342				hideSleep();
+  343			}
+  344			if (emo != null && emo.alive) {
+  345				emo.visible = visible;
+  346			}
+  347		}
+  348	
+> 349		public synchronized void showSleep() {
+  350			if (emo instanceof EmoIcon.Sleep) {
+  351	
+  352			} else {
+  359			idle();
+  360		}
+  361	
+> 362		public synchronized void hideSleep() {
+  363			if (emo instanceof EmoIcon.Sleep) {
+  364				emo.killAndErase();
+  365				emo = null;
+  366			}
+  367		}
+  368	
+> 369		public synchronized void showAlert() {
+  370			if (emo instanceof EmoIcon.Alert) {
+  371	
+  372			} else {
+watabou/noosa/RenderedText
+> **app/src/main/java/com/watabou/noosa/RenderedText.java** — 235 lines, 38 symbols · used by 27 files: app/src/main/java/com/github/epd/sprout/effects/FloatingText.java, app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, +19 more
+  
+  1	
+  2	package com.watabou.noosa;

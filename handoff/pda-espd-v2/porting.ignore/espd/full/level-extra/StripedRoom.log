@@ -1,0 +1,44 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StripedRoom.java** — 42 lines, 4 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	import com.watabou.utils.Random;
+7	
+8	public class StripedRoom extends StandardRoom {
+9	
+10		@Override
+11		public float[] sizeCatProbs() {
+12			return new float[]{2, 1, 0};
+13		}
+14	
+15		@Override
+16		public void paint(Level level) {
+17			Painter.fill( level, this, Terrain.WALL );
+18			for (Door door : connected.values()) {
+19				door.set( Door.Type.REGULAR );
+20			}
+21	
+22			if (sizeCat == SizeCategory.NORMAL) {
+23				Painter.fill(level, this, 1, Terrain.EMPTY_SP);
+24				if (width() > height() || (width() == height() && Random.Int(2) == 0)) {
+25					for (int i = left + 2; i < right; i += 2) {
+26						Painter.fill(level, i, top + 1, 1, height() - 2, Terrain.HIGH_GRASS);
+27					}
+28				} else {
+29					for (int i = top + 2; i < bottom; i += 2) {
+30						Painter.fill(level, left + 1, i, width() - 2, 1, Terrain.HIGH_GRASS);
+31					}
+32				}
+33	
+34			} else if (sizeCat == SizeCategory.LARGE){
+35				int layers = (Math.min(width(), height())-1)/2;
+36				for (int i = 1; i <= layers; i++){
+37					Painter.fill(level, this, i, (i % 2 == 1) ? Terrain.EMPTY_SP : Terrain.HIGH_GRASS);
+38				}
+39			}
+40		}
+41	}
+42	

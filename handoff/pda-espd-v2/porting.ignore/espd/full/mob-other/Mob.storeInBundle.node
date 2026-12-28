@@ -1,0 +1,30 @@
+**storeInBundle** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:101
+**Signature:** `void (Bundle bundle)`
+
+```java
+101		@Override
+102		public void storeInBundle(Bundle bundle) {
+103	
+104			super.storeInBundle(bundle);
+105	
+106			if (state == SLEEPING) {
+107				bundle.put(STATE, Sleeping.TAG);
+108			} else if (state == WANDERING) {
+109				bundle.put(STATE, Wandering.TAG);
+110			} else if (state == HUNTING) {
+111				bundle.put(STATE, Hunting.TAG);
+112			} else if (state == FLEEING) {
+113				bundle.put(STATE, Fleeing.TAG);
+114			} else if (state == PASSIVE) {
+115				bundle.put(STATE, Passive.TAG);
+116			}
+117			bundle.put(SEEN, enemySeen);
+118			bundle.put(TARGET, target);
+119			bundle.put(ORIGINAL, originalgen);
+120		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:70) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:70], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:75) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:75], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:114) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:114], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:52) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:52], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:56) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:56], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:41) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:41], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:51) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:51], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:49) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:49], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:44) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:44], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:57) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:57], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:39) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:39], storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:54) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:54], +22 more
+**Called by ←** storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:72), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:77), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:116), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:54), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:41), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:58), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:43), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:53), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:51), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:46), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:51), storeInBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:508), +13 more

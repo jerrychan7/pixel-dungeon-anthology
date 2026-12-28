@@ -1,0 +1,75 @@
+**2 definitions named "WndImp"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndImp** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndImp.java:20
+
+**Members (7):**
+
+- TXT_MESSAGE (constant):22 — `String TXT_MESSAGE`
+- TXT_REWARD (constant):23 — `String TXT_REWARD`
+- WIDTH (constant):25 — `int WIDTH`
+- BTN_HEIGHT (constant):26 — `int BTN_HEIGHT`
+- GAP (constant):27 — `int GAP`
+- WndImp (method):29 — `(final Imp imp, final DwarfToken tokens)`
+- takeReward (method):58 — `void (Imp imp, DwarfToken tokens, Item reward)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndImp.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:21), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:99)
+
+---
+
+**WndImp** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndImp.java:29
+**Signature:** `(final Imp imp, final DwarfToken tokens)`
+
+```java
+29		public WndImp(final Imp imp, final DwarfToken tokens) {
+30	
+31			super();
+32	
+33			IconTitle titlebar = new IconTitle();
+34			titlebar.icon(new ItemSprite(tokens.image(), null));
+35			titlebar.label(Utils.capitalize(tokens.name()));
+36			titlebar.setRect(0, 0, WIDTH, 0);
+37			add(titlebar);
+38	
+39			RenderedTextMultiline message = PixelScene
+40					.renderMultiline(TXT_MESSAGE, 6);
+41			message.maxWidth(WIDTH);
+42			message.setPos(0, titlebar.bottom() + GAP);
+43			add(message);
+44	
+45			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+46				@Override
+47				protected void onClick() {
+48					takeReward(imp, tokens, Imp.Quest.reward);
+49				}
+50			};
+51			btnReward.setRect(0, message.top() + message.height() + GAP, WIDTH,
+52					BTN_HEIGHT);
+53			add(btnReward);
+54	
+55			resize(WIDTH, (int) btnReward.bottom());
+56		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** resize (app/src/main/java/com/github/epd/sprout/ui/Window.java:90), top (app/src/main/java/com/watabou/noosa/ui/Component.java:64), image (app/src/main/java/com/github/epd/sprout/items/Item.java:412), label (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:83), setRect (app/src/main/java/com/watabou/noosa/ui/Component.java:34), height (app/src/main/java/com/watabou/noosa/ui/Component.java:80), setPos (app/src/main/java/com/watabou/noosa/ui/Component.java:18), name (app/src/main/java/com/github/epd/sprout/items/Item.java:404), icon (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:78), add (app/src/main/java/com/watabou/noosa/Group.java:73), capitalize (app/src/main/java/com/github/epd/sprout/utils/Utils.java:11), maxWidth (app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:66), +12 more
+
+Callers of "WndImp" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndImp (java) — app/src/main/java/com/github/epd/sprout/windows/WndImp.java:20 (2):
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:21
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:99
+
+
+method com.github.epd.sprout.windows::WndImp::WndImp (java) — app/src/main/java/com/github/epd/sprout/windows/WndImp.java:29 (0):
+
+  (no callers)

@@ -1,0 +1,42 @@
+{
+  "symbol": "blockWhenInactive",
+  "targets": [
+    {
+      "name": "blockWhenInactive",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 16,
+      "id": "field:a1ff40d33dae62f06b28f78cff7e2bd0",
+      "qualifiedName": "com.watabou.noosa::TouchArea::blockWhenInactive",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "blockWhenInactive",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+        "startLine": 16,
+        "id": "field:a1ff40d33dae62f06b28f78cff7e2bd0",
+        "qualifiedName": "com.watabou.noosa::TouchArea::blockWhenInactive",
+        "language": "java"
+      },
+      "roots": [
+        "field:a1ff40d33dae62f06b28f78cff7e2bd0"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

@@ -1,0 +1,327 @@
+**app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java** — 325 lines, 16 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.Alchemy;
+8	import com.github.epd.sprout.actors.blobs.WellWater;
+9	import com.github.epd.sprout.actors.mobs.LitTower;
+10	import com.github.epd.sprout.actors.mobs.MineSentinel;
+11	import com.github.epd.sprout.actors.mobs.Mob;
+12	import com.github.epd.sprout.actors.mobs.Otiluke;
+13	import com.github.epd.sprout.actors.mobs.npcs.SheepSokoban;
+14	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanBlack;
+15	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanCorner;
+16	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanSwitch;
+17	import com.github.epd.sprout.items.Heap;
+18	import com.github.epd.sprout.items.teleporter.Palantir;
+19	import com.github.epd.sprout.items.keys.IronKey;
+20	import com.github.epd.sprout.items.wands.WandOfFlock.Sheep;
+21	import com.github.epd.sprout.levels.features.Chasm;
+22	import com.github.epd.sprout.levels.features.Door;
+23	import com.github.epd.sprout.levels.features.HighGrass;
+24	import com.github.epd.sprout.levels.traps.AlarmTrap;
+25	import com.github.epd.sprout.levels.traps.ChangeSheepTrap;
+26	import com.github.epd.sprout.levels.traps.FireTrap;
+27	import com.github.epd.sprout.levels.traps.FleecingTrap;
+28	import com.github.epd.sprout.levels.traps.GrippingTrap;
+29	import com.github.epd.sprout.levels.traps.LightningTrap;
+30	import com.github.epd.sprout.levels.traps.ParalyticTrap;
+31	import com.github.epd.sprout.levels.traps.PoisonTrap;
+32	import com.github.epd.sprout.levels.traps.SummoningTrap;
+33	import com.github.epd.sprout.levels.traps.ToxicTrap;
+34	import com.github.epd.sprout.messages.Messages;
+35	import com.github.epd.sprout.plants.Plant;
+36	import com.github.epd.sprout.scenes.GameScene;
+37	import com.github.epd.sprout.windows.WndOtilukeMessage;
+38	import com.watabou.noosa.audio.Sample;
+39	import com.watabou.utils.Bundle;
+40	
+41	public class MinesBossLevel extends Level {
+42	
+43	
+44		{
+45			color1 = 0x534f3e;
+46			color2 = 0xb9d661;
+47		}
+48	
+49	
+50		private boolean entered = false;
+51		private static final String ENTERED = "entered";
+52	
+53		@Override
+54		public void storeInBundle(Bundle bundle) {
+55			super.storeInBundle(bundle);
+56			bundle.put(ENTERED, entered);
+57	
+58		}
+59	
+60		@Override
+61		public void restoreFromBundle(Bundle bundle) {
+62			super.restoreFromBundle(bundle);
+63			entered = bundle.getBoolean(ENTERED);
+64	
+65		}
+66	
+67	
+68		@Override
+69		public void press(int cell, Char ch) {
+70	
+71	
+72			if (ch == Dungeon.hero && !entered) {
+73	
+74				entered = true;
+75				locked = true;
+76				GameScene.show(new WndOtilukeMessage());
+77	
+78			}
+79	
+80			if (pit[cell] && ch == Dungeon.hero) {
+81				Chasm.heroFall(cell);
+82				return;
+83			}
+84	
+85			boolean trap = false;
+86	
+87			switch (map[cell]) {
+88	
+89				case Terrain.FLEECING_TRAP:
+90	
+91					if (ch != null && ch == Dungeon.hero) {
+92						trap = true;
+93						FleecingTrap.trigger(cell, ch);
+94					}
+95					break;
+96	
+97				case Terrain.CHANGE_SHEEP_TRAP:
+98	
+99					if (ch instanceof SheepSokoban || ch instanceof SheepSokobanSwitch || ch instanceof SheepSokobanCorner || ch instanceof Sheep) {
+100						trap = true;
+101						ChangeSheepTrap.trigger(cell, ch);
+102					}
+103					break;
+104	
+105	
+106				case Terrain.HIGH_GRASS:
+107					HighGrass.trample(this, cell, ch);
+108					break;
+109	
+110				case Terrain.WELL:
+111					WellWater.affectCell(cell);
+112					break;
+113	
+114				case Terrain.ALCHEMY:
+115					if (ch == null) {
+116						Alchemy.transmute(cell);
+117					}
+118					break;
+119	
+120				case Terrain.DOOR:
+121					Door.enter(cell);
+122					break;
+123			}
+124	
+125			if (trap) {
+126	
+127				if (Dungeon.visible[cell])
+128					Sample.INSTANCE.play(Assets.SND_TRAP);
+129	
+130				if (ch == Dungeon.hero)
+131					Dungeon.hero.interrupt();
+132	
+133				set(cell, Terrain.INACTIVE_TRAP);
+134				GameScene.updateMap(cell);
+135			}
+136	
+137			Plant plant = plants.get(cell);
+138			if (plant != null) {
+139				plant.activate(ch);
+140			}
+141		}
+142	
+143	
+144		@Override
+145		public void mobPress(Mob mob) {
+146	
+147			int cell = mob.pos;
+148	
+149			if (pit[cell] && !mob.flying) {
+150				Chasm.mobFall(mob);
+151				return;
+152			}
+153	
+154			boolean trap = true;
+155			boolean fleece = false;
+156			boolean sheep = false;
+157			switch (map[cell]) {
+158	
+159				case Terrain.TOXIC_TRAP:
+160					ToxicTrap.trigger(cell, mob);
+161					break;
+162	
+163				case Terrain.FIRE_TRAP:
+164					FireTrap.trigger(cell, mob);
+165					break;
+166	
+167				case Terrain.PARALYTIC_TRAP:
+168					ParalyticTrap.trigger(cell, mob);
+169					break;
+170	
+171				case Terrain.FLEECING_TRAP:
+172					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner || mob instanceof SheepSokobanBlack || mob instanceof Sheep) {
+173						fleece = true;
+174					}
+175					FleecingTrap.trigger(cell, mob);
+176					break;
+177	
+178	
+179				case Terrain.POISON_TRAP:
+180					PoisonTrap.trigger(cell, mob);
+181					break;
+182	
+183				case Terrain.ALARM_TRAP:
+184					AlarmTrap.trigger(cell, mob);
+185					break;
+186	
+187				case Terrain.LIGHTNING_TRAP:
+188					LightningTrap.trigger(cell, mob);
+189					break;
+190	
+191				case Terrain.GRIPPING_TRAP:
+192					GrippingTrap.trigger(cell, mob);
+193					break;
+194	
+195				case Terrain.SUMMONING_TRAP:
+196					SummoningTrap.trigger(cell, mob);
+197					break;
+198	
+199				case Terrain.DOOR:
+200					Door.enter(cell);
+201	
+202				default:
+203					trap = false;
+204			}
+205	
+206			if (trap && !fleece && !sheep) {
+207				if (Dungeon.visible[cell]) {
+208					Sample.INSTANCE.play(Assets.SND_TRAP);
+209				}
+210				set(cell, Terrain.INACTIVE_TRAP);
+211				GameScene.updateMap(cell);
+212			}
+213	
+214			if (trap && fleece) {
+215				if (Dungeon.visible[cell]) {
+216					Sample.INSTANCE.play(Assets.SND_TRAP);
+217				}
+218				set(cell, Terrain.WOOL_RUG);
+219				GameScene.updateMap(cell);
+220			}
+221	
+222			if (trap && sheep) {
+223				if (Dungeon.visible[cell]) {
+224					Sample.INSTANCE.play(Assets.SND_TRAP);
+225				}
+226				set(cell, Terrain.EMPTY);
+227				GameScene.updateMap(cell);
+228			}
+229	
+230	
+231			Plant plant = plants.get(cell);
+232			if (plant != null) {
+233				plant.activate(mob);
+234			}
+235	
+236			Dungeon.observe();
+237		}
+238	
+239		@Override
+240		public String tilesTex() {
+241			return Assets.TILES_PRISON;
+242		}
+243	
+244		@Override
+245		public String waterTex() {
+246			return Assets.WATER_PRISON;
+247		}
+248	
+249		@Override
+250		protected boolean build() {
+251	
+252			setSize(48, 48);
+253	
+254	
+255			map = Layouts.MINE_BOSS.clone();
+256	
+257			buildFlagMaps();
+258			cleanWalls();
+259	
+260			entrance = 17 + getWidth() * 44;
+261			exit = 0;
+262	
+263	
+264			return true;
+265		}
+266	
+267		@Override
+268		protected void createMobs() {
+269			for (int i = 0; i < getLength(); i++) {
+270				if (map[i] == Terrain.SOKOBAN_SHEEP) {
+271					MineSentinel npc = new MineSentinel();
+272					mobs.add(npc);
+273					npc.pos = i;
+274				} else if (map[i] == Terrain.CORNER_SOKOBAN_SHEEP) {
+275					LitTower npc = new LitTower();
+276					mobs.add(npc);
+277					npc.pos = i;
+278				}
+279			}
+280	
+281			Otiluke mob = new Otiluke();
+282			mobs.add(mob);
+283			mob.pos = 33 + getWidth() * 10;
+284		}
+285	
+286	
+287		@Override
+288		public String tileDesc(int tile) {
+289			switch (tile) {
+290				case Terrain.EMPTY_DECO:
+291					return Messages.get(PrisonLevel.class, "empty_deco_desc");
+292				default:
+293					return super.tileDesc(tile);
+294			}
+295		}
+296	
+297		@Override
+298		public String tileName(int tile) {
+299			switch (tile) {
+300				case Terrain.WATER:
+301					return Messages.get(CityLevel.class, "water_name");
+302				case Terrain.HIGH_GRASS:
+303					return Messages.get(CityLevel.class, "high_grass_name");
+304				default:
+305					return super.tileName(tile);
+306			}
+307		}
+308	
+309	
+310		@Override
+311		protected void createItems() {
+312	
+313			drop(new IronKey(Dungeon.depth), 30 + getWidth() * 44).type = Heap.Type.CHEST;
+314			drop(new Palantir(), 14 + getWidth() * 10);
+315	
+316		}
+317	
+318		@Override
+319		public int randomRespawnCell() {
+320			return -1;
+321		}
+322	
+323	
+324	}
+325	

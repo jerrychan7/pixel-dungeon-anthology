@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/sokoban/round-01/sokoban.md sha256=c0c4b9b637ec935868db9fded766c9b7ccb69b52d19b826db551af4bc9e1ec55
+porting.ignore/espd/full/sokoban/targets.txt sha256=04304c4a80cb9138759174c8dc56e14ae6257426eec99e5967e7325e30b175d8
+
+检查了 1 份文档、0 份源码，共 172 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java show=35 coverage=35 一致=true 已指到=35 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java show=35 coverage=35 一致=true 已指到=35 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/SokobanLayouts.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/SokobanLayouts2.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java show=35 coverage=35 一致=true 已指到=35 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

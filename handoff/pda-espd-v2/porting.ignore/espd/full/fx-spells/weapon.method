@@ -1,0 +1,5 @@
+
+Callers of "weapon" (0):
+
+method com.github.epd.sprout.effects::Degradation::weapon (java) — app/src/main/java/com/github/epd/sprout/effects/Degradation.java:27
+[i] No callers found for "weapon"

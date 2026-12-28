@@ -1,0 +1,15 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java** — 681 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+43	import com.github.epd.sprout.plants.Phaseshift;
+44	import com.github.epd.sprout.plants.Plant;
+45	import com.github.epd.sprout.plants.Starflower;
+56	public class SokobanCastle extends Level {
+342					WellWater.affectCell(cell);
+368			Plant plant = plants.get(cell);
+369			if (plant != null) {
+370				plant.activate(ch);
+530			Plant plant = plants.get(cell);
+531			if (plant != null) {
+532				plant.activate(mob);
+598					    portal.seed(i, 1);
+663			addItemToGen(new Phaseshift.Seed(), 6, 30 + getWidth() * 23);
+664			addItemToGen(new Starflower.Seed(), 7, 18 + getWidth() * 23);

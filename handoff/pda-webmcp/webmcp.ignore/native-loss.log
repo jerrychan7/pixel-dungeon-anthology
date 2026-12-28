@@ -1,0 +1,28 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+error __ENTRY_FAILURE_TEXT__ is not defined
+Version 158.0.8127.108 flag true API [ 'function', 'function', 'function' ]
+after HUD 1
+tools [ 'observe' ]
+observe ready 80
+old reference NotFoundError
+tools [ 'observe', 'wait_once' ]
+observe ready 80
+old reference after regrant NotFoundError
+wait_once settled 174 121
+observe ready 80
+manual takeover OK
+tools [ 'observe', 'wait_once' ]
+observe ready 80
+cancel before confirm AbortError
+console.error WebMCP tool execution failed: Uncaught 
+observe ready 80
+keyboard takeover OK
+tools [ 'observe', 'wait_once' ]
+observe ready 80
+lost after submit { status: 'unknown' }
+tools [ 'observe' ]
+observe ready 80
+restore OK
+toolchange events 15
+error __ENTRY_FAILURE_TEXT__ is not defined
+reload OK

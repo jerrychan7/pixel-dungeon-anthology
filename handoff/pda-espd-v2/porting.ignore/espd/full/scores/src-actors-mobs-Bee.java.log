@@ -1,0 +1,156 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java** — 154 lines, 20 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java, app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Statistics;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Amok;
+9	import com.github.epd.sprout.actors.buffs.Poison;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.BeeSprite;
+13	import com.watabou.utils.Bundle;
+14	import com.watabou.utils.Random;
+15	
+16	import java.util.HashSet;
+17	
+18	public class Bee extends Mob {
+19	
+20		{
+21			name = Messages.get(this, "name");
+22			spriteClass = BeeSprite.class;
+23	
+24			viewDistance = 4;
+25	
+26			flying = true;
+27			state = WANDERING;
+28		}
+29	
+30		private int level;
+31	
+32		// -1 refers to a pot that has gone missing.
+33		private int potPos;
+34		// -1 for no owner
+35		private int potHolder;
+36	
+37		private static final String LEVEL = "level";
+38		private static final String POTPOS = "potpos";
+39		private static final String POTHOLDER = "potholder";
+40	
+41		@Override
+42		public void storeInBundle(Bundle bundle) {
+43			super.storeInBundle(bundle);
+44			bundle.put(LEVEL, level);
+45			bundle.put(POTPOS, potPos);
+46			bundle.put(POTHOLDER, potHolder);
+47		}
+48	
+49		@Override
+50		public void restoreFromBundle(Bundle bundle) {
+51			super.restoreFromBundle(bundle);
+52			spawn(bundle.getInt(LEVEL));
+53			potPos = bundle.getInt(POTPOS);
+54			potHolder = bundle.getInt(POTHOLDER);
+55		}
+56	
+57		public void spawn(int level) {
+58			this.level = Math.min(level, Statistics.deepestFloor);
+59	
+60			HT = (2 + level) * 4;
+61			defenseSkill = 9 + level;
+62		}
+63	
+64		public void setPotInfo(int potPos, Char potHolder) {
+65			this.potPos = potPos;
+66			if (potHolder == null)
+67				this.potHolder = -1;
+68			else
+69				this.potHolder = potHolder.id();
+70		}
+71	
+72		@Override
+73		public int attackSkill(Char target) {
+74			return defenseSkill;
+75		}
+76	
+77		@Override
+78		public int damageRoll() {
+79			return Random.NormalIntRange(HT / 10, HT / 4);
+80		}
+81	
+82		@Override
+83		public int attackProc(Char enemy, int damage) {
+84			if (enemy instanceof Mob) {
+85				((Mob) enemy).aggro(this);
+86			}
+87			return damage;
+88		}
+89	
+90		@Override
+91		protected Char chooseEnemy() {
+92			// if the pot is no longer present, target the hero
+93			if (potHolder == -1 && potPos == -1)
+94				return Dungeon.hero;
+95	
+96				// if something is holding the pot, target that
+97			else if (Actor.findById(potHolder) != null)
+98				return (Char) Actor.findById(potHolder);
+99	
+100				// if the pot is on the ground
+101			else {
+102	
+103				// if already targeting something, and that thing is still alive and
+104				// near the pot, keeping targeting it.
+105				if (enemy != null && enemy.isAlive()
+106						&& Level.fieldOfView[enemy.pos] && enemy.invisible == 0
+107						&& Dungeon.level.distance(enemy.pos, potPos) <= 3)
+108					return enemy;
+109	
+110				// find all mobs near the pot
+111				HashSet<Char> enemies = new HashSet<Char>();
+112				for (Mob mob : Dungeon.level.mobs)
+113					if (!(mob instanceof Bee)
+114							&& Dungeon.level.distance(mob.pos, potPos) <= 3
+115							&& (mob.hostile || mob.ally))
+116						enemies.add(mob);
+117	
+118				// pick one, if there are none, check if the hero is near the pot,
+119				// go for them, otherwise go for nothing.
+120				if (enemies.size() > 0)
+121					return Random.element(enemies);
+122				else
+123					return (Dungeon.level.distance(Dungeon.hero.pos, potPos) <= 3) ? Dungeon.hero
+124							: null;
+125			}
+126		}
+127	
+128		@Override
+129		protected boolean getCloser(int target) {
+130			if (enemy != null && Actor.findById(potHolder) == enemy) {
+131				target = enemy.pos;
+132			} else if (potPos != -1
+133					&& (state == WANDERING || Dungeon.level.distance(target, potPos) > 3))
+134				this.target = target = potPos;
+135			return super.getCloser(target);
+136		}
+137	
+138		@Override
+139		public String description() {
+140			return Messages.get(this, "desc");
+141		}
+142	
+143		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+144	
+145		static {
+146			IMMUNITIES.add(Poison.class);
+147			IMMUNITIES.add(Amok.class);
+148		}
+149	
+150		@Override
+151		public HashSet<Class<?>> immunities() {
+152			return IMMUNITIES;
+153		}
+154	}

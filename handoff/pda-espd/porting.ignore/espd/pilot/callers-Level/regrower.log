@@ -1,0 +1,7 @@
+
+Callers of "regrower" (1):
+
+method com.github.epd.sprout.levels::Level::regrower (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:670
+method      switchLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:757, 759
+

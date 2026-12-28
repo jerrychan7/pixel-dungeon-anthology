@@ -1,0 +1,39 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/MindVision.java** — 37 lines, 8 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java, app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.scenes.GameScene;
+7	import com.github.epd.sprout.ui.BuffIndicator;
+8	
+9	public class MindVision extends FlavourBuff {
+10	
+11		public static final float DURATION = 40f;
+12	
+13		public int distance = 2;
+14	
+15		@Override
+16		public int icon() {
+17			return BuffIndicator.MIND_VISION;
+18		}
+19	
+20		@Override
+21		public String toString() {
+22			return Messages.get(this, "name");
+23		}
+24	
+25		@Override
+26		public void detach() {
+27			super.detach();
+28			Dungeon.observe();
+29			GameScene.updateFog();
+30		}
+31	
+32		@Override
+33		public String desc() {
+34			return Messages.get(this, "desc", dispTurns());
+35		}
+36	}
+37	

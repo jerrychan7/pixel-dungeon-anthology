@@ -1,0 +1,47 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java** — 45 lines, 5 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java, app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java, app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java, app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/levels/traps/ParalyticTrap.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.effects.BlobEmitter;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.messages.Messages;
+12	
+13	public class ParalyticGas extends Blob {
+14	
+15		@Override
+16		protected void evolve() {
+17			super.evolve();
+18	
+19			Char ch;
+20			int cell;
+21	
+22			for (int i = area.left; i < area.right; i++) {
+23				for (int j = area.top; j < area.bottom; j++) {
+24					cell = i + j * Dungeon.level.getWidth();
+25					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+26						if (!ch.immunities().contains(this.getClass()))
+27							Buff.prolong(ch, Paralysis.class, Paralysis.duration(ch));
+28					}
+29				}
+30			}
+31		}
+32	
+33		@Override
+34		public void use(BlobEmitter emitter) {
+35			super.use(emitter);
+36	
+37			emitter.pour(Speck.factory(Speck.PARALYSIS), 0.4f);
+38		}
+39	
+40		@Override
+41		public String tileDesc() {
+42			return Messages.get(this, "desc");
+43		}
+44	}
+45	

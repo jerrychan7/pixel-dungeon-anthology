@@ -1,0 +1,49 @@
+
+Impact of changing "Slow" — 23 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Slow (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Slow.java:9
+app/src/main/java/com/github/epd/sprout/actors/buffs/Slow.java
+  class       Slow:9
+  constant    DURATION:11
+  method      duration:28
+  method      desc:23
+  method      icon:13
+  method      toString:18
+
+app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java
+  method      execute:26
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java
+  method      flood:51
+  namespace   com.github.epd.sprout.items.weapon.melee.relic:2
+
+app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java
+  method      attack:62
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java
+  method      onZap:25
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java
+  method      attack:77
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java
+  method      execute:30
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java
+  method      attack:44
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+

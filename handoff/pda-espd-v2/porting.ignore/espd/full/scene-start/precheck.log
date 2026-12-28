@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/scene-start/work.md sha256=86f1fc0e3adeb902a8f6e7571e534c0b40d4a22b84f7df6a1325ca34948c91c0
+porting.ignore/espd/full/scene-start/targets.txt sha256=a2e5730713fc5b591fe2625e5abe262391eabcb47342d856922aff2e5729024a
+docs/research/espd/work.md:63:11  找不到标题锚点：L126-L131  ← 以下是移植建议，依照[目录依赖](../../architecture/boundaries.md#L126-L131)和[逻辑约定](../../architecture/logic-core.md)，不要求逻辑持有场景实例。
+
+检查了 1 份文档、0 份源码，共 198 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+FAIL app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java show=48 coverage=48 一致=true 已指到=47 排除=0 未引用文件=0 未指到=1
+createMultiline:L218-L226
+PASS app/src/main/java/com/github/epd/sprout/scenes/StartScene.java show=50 coverage=50 一致=true 已指到=50 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=4

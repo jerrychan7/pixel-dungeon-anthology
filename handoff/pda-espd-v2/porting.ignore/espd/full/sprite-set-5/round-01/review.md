@@ -1,0 +1,3 @@
+原审 five-r01，输入为同目录 sprite-set-5.md，SHA256 见 sha256.txt；完整反馈依次见 interim.md、interim2.md、interim3.md、interim4.md，以下为最终原文：
+
+tree-d786b6d5fe7665da / task-191-r01 于北京时间 07:02:32 全文独立初审完毕。结论：未通过、按前四份意见修订后差异复审；已核全 23 主文件及其类/构造 callers（-l 600，无截断），关键父类、重载和跨模块分支。重要更正：前一条附带的 Gizmo.isVisible 父组说法撤回，精灵实际动态分派 Visual.java:235–253，须 camera 非空、visible 且包围盒与相机相交，Mob:262 的二次 move 应据此写。可在原意见中顺带补充两个特殊入口：L21 羊踩格不是普通 die，SokobanIntroLevel:309–322→ChangeSheepTrap:22–46 销毁并擦除，换位羊改普通、普通改转角，GameScene:615–618 延时加入行动但立即新建精灵；FleecingTrap:31–37,87 直接移除后发粒子、hero.next。L11 宠物还可被 PrisonBossLevel:106–111 先改 pos 再以英雄格为起点直接 sprite.move，勿统一套 moveSprite 过滤。提交本次结论，现停查，不修改任何文件。

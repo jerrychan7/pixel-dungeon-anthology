@@ -1,0 +1,16 @@
+app/src/main/java/com/github/epd/sprout/items/help/HelpIntro.java
+app/src/main/java/com/github/epd/sprout/items/help/item/HelpAdamant.java
+app/src/main/java/com/github/epd/sprout/items/help/item/HelpMrdestructo.java
+app/src/main/java/com/github/epd/sprout/items/help/item/HelpPortalItem.java
+app/src/main/java/com/github/epd/sprout/items/help/item/ItemIntro.java
+app/src/main/java/com/github/epd/sprout/items/help/mechanics/BugSolve.java
+app/src/main/java/com/github/epd/sprout/items/help/mechanics/DemonFloors.java
+app/src/main/java/com/github/epd/sprout/items/help/mechanics/GameProgress.java
+app/src/main/java/com/github/epd/sprout/windows/help/HelpIndex.java
+app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItem.java
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatItemMisc.java
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatMec.java
+app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java
+app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java

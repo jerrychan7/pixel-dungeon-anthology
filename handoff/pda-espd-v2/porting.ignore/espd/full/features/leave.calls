@@ -1,0 +1,14 @@
+
+Callers of "leave" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout::Bones::leave (java) — app/src/main/java/com/github/epd/sprout/Bones.java:34 (1):
+
+method      reallyDie
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1731
+
+
+method com.github.epd.sprout.levels.features::Door::leave (java) — app/src/main/java/com/github/epd/sprout/levels/features/Door.java:23 (1):
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:518
+

@@ -1,0 +1,38 @@
+
+## 信标记下的是哪一个落点
+
+[普通返回信标](~items/ReturnBeacon#ReturnBeacon,TXT_INFO,TIME_TO_USE,AC_RETURN,L20-L22,L35-L40,actions,isIdentified,isUpgradable,info)与[城镇返回信标](~items/TownReturnBeacon#TownReturnBeacon,TXT_INFO,TIME_TO_USE,AC_RETURN,AC_RETURNTOWN,FAIL,L38-L43,isIdentified,isUpgradable,info)都是已鉴定、不可升级的唯一物品；城镇版给普通名字加前缀，沿用普通图标和说明。二者保留[父类的丢弃和投掷](~items/Item#actions,execute:122-136)，其他未识别动作也交父类。普通版总追加返回并设为默认，城镇版不设默认，所以不符合[快捷栏选物条件](~windows/WndBag#L405-L405)。两者的动作都用 Java 引用相等比较，不是瓶的文字内容比较。[普通执行](~items/ReturnBeacon#execute) [城镇执行](~items/TownReturnBeacon#execute)
+
+[第五位工匠](~actors/mobs/npcs/Tinkerer5#interact)首次交谈就清首次标记，交给[自动收取](~items/Item#autocollect,doPickUp)一个新城镇信标：开启时拾取成功记取得消息，背包不收就掉到英雄脚下，关闭时掉在传入位置（这里也是英雄脚下）。[奥提鲁克](~actors/mobs/npcs/OtilukeNPC#interact)在本局还没有[营救徽章](~Badges#checkOtilukeRescued,validateOtilukeRescued)、首次且身上无城镇信标时先登记徽章再置首次为假，直接在脚下投放；已经有信标或不是首次也会在未营救时登记徽章，但不再给信标。这反而使下一次从城镇出发的菜单条件不成立。普通信标在本次按类查调用时没找到明确的创建入口，以下按收到动作时的行为说明，不据此断定正常对局一定能获得。
+
+- [城镇菜单](~items/TownReturnBeacon#actions)只在深度大于 55 时追加回城，在第 55 层、保存的深度大于 55 且本局尚未营救时追加返回原处。[回城执行](~items/TownReturnBeacon#execute:80-115)遇到[首领层](~Dungeon#bossLevel:710-712,bossLevel:714-717)、锁层且不是第 66 层，或传入英雄 `petfollow` 为真，会先花一个时间单位再报失败，既不改记录也不切场景，没调 `busy` 或 `next`。第 66 层只豁免锁层；按首领层列表，菜单正常提供回城的层本身不在该列表里。
+- 成功回城也先耗时，把当前深度和传入英雄位置记在本件物品上；清理后请求 `RETURN` 去第 55 层的第 1925 格。[返回原处](~items/TownReturnBeacon#execute:117-145)也先耗时，却没有回城限制，不重查菜单，清理后把本件保存的深度和格号交给 `RETURN`，不删除记录。两次耗时都在清除时停之前，保留[英雄对时停的处理](~actors/hero/Hero#spend)。
+- [记录](~items/TownReturnBeacon#returnDepth,returnPos,DEPTH,POS,storeInBundle,restoreFromBundle)新建时深度为 −1、位置默认为零。父类存完总写 `depth`，只有深度不是 −1 才写 `pos`；读时父类在先，两键都取整数，[缺键读零](^Bundle#getInt:69-71)。没有记录还直接传入返回动作也会请求切层，没有本地回退到安全格的逻辑。
+- [普通返回](~items/ReturnBeacon#execute:52-79)完全不查上述限制，不使用自己的耗时常量，不记物品落点。清理后把场景模式设为 `RETURNSAVE`，场景深度和位置都写 1，但[处理方法](~scenes/InterlevelScene#returnToSave)根本不读它们：取历史最深层，是首领层就减一，取实际载入层的入口。例：最深第 20 层时去第 19 层入口，不是第 1 层。
+
+### 清理、存盘、载入和恢复行动
+
+[普通](~items/ReturnBeacon#execute:55-73)与[城镇版两条成功路径](~items/TownReturnBeacon#execute:97-115,execute:121-139)都操作全局英雄，依次卸下存在的时停和隐身，再[驱散](~actors/buffs/Invisibility#dispel)残留隐身、让斗篷潜行先行动再卸下、复查时停，最后把隐身计数置零。遍历当前怪物数组副本，逐个销毁干玫瑰的幽灵英雄；[幽灵销毁](~items/artifacts/DriedRose#destroy:436-439)重置召唤标志，[父类](~actors/mobs/Mob#destroy)经[角色销毁](~actors/Char#destroy)归零生命、撤出行动，再从关卡怪物中移除，不走死亡掉落。之后才写场景参数并请求切换，不在物品方法里直接改层。
+
+1. [换层线程](~scenes/InterlevelScene#L194-L200,returnTo,returnToSave)先[检查宠物](~scenes/InterlevelScene#checkpet,checkPetPort)：按迭代顺序取首只，存在且不是坠坑时把类型、等级、击杀、生命、经验和冷却交给英雄，销毁该宠物并置跟随；否则跟随标志取原值与拥有宠物标志的逻辑与。再校正时间，保存旧局。[存全部](~Dungeon#saveAll)对活英雄再次校时，依次写游戏、关卡并更新进行中记录；不是先改深度再保存。
+2. [RETURN](~scenes/InterlevelScene#returnTo)照场景指定深度与格号，[RETURNSAVE](~scenes/InterlevelScene#returnToSave)按最深层规则。先改深度，再按英雄职业[读层](~Dungeon#loadLevel)：清当前层和调度，读该深度文件，层对象为空抛输入输出异常，不新建一层顶替。[换入](~Dungeon#switchLevel)先重定寻路尺寸、当前层、行动者和可见数组，安排本层的生成等行动；传入格为 −1 才改用出口，其他格直接赋给英雄，不检查占用或可走性。重设视距和宠物生成行动，清当前和上次动作，观察，再存盘；这次保存捕获输入输出异常，与读层失败不同。
+3. [场景等待](~scenes/InterlevelScene#L257-L270,update)让工作和淡入同时进行，两个都成功结束才淡出切回游戏。静止阶段区分文件不存在与其他输入输出异常，弹错后按返回回开始场景，其他异常包装抛出；无错误时累计等待秒数截整数恰为十还会抛超时。不能让失败路径照常恢复行动。
+4. [游戏场景](~scenes/GameScene#L290-L298,L363-L366)只对 `RETURN` 额外在英雄当前格[闪现](~items/wands/WandOfBlink#appear)，会中断移动、调用[英雄移动](~actors/hero/Hero#move)、放置精灵并播放传送效果；即使是同格，非飞行仍要触发踩格，水面还会抽取音高。`RETURNSAVE` 没有这条分支。处理完掉落物后场景才让英雄 `next`。
+
+## 网页版的接口和拆分建议
+
+按[包边界](../../architecture/boundaries.md#目录骨架)和[外部能力约定](../../architecture/logic-core.md#随机数时钟和存档)安排，以下是移植方案，不规定其他变体：
+
+- `src/logic/items/` 下保留 `Dewdrop.ts`、`RedDewdrop.ts`、`YellowDewdrop.ts`、`VioletDewdrop.ts` 四个独立类和存档编号，各自向英雄和魔杖提供 `doPickUp(hero): boolean`、向说明窗提供 `info(): string`。可把共同治疗计算抽成只接收基础量、深度、职业、滴数和缺血量的纯函数，不把彩色类改为继承普通类，否则[火烧和拾取消息](~items/Heap#burn:257-263)都会变。装瓶用四个具名入口分别接收对应露珠，保留 Java 重载的静态选择；不要从图标或治疗值反推种类。
+- 同目录 `DewVial.ts` 持有可直写的 `volume` 和本瓶选物回调，保留 `MAX_VOLUME()`、`checkVol()` 返回整数，`isFull()`、`isFullBless()` 返回布尔值；`setVol(n)`、四种收集、`fill()`、`empty()`、`sip()` 只产生上述副作用，不自动让英雄结束回合。`uncurse(hero, ...items): boolean` 与实例解咒分开。由草、怪物和植物自己决定何时直接写和刷新，保持[怪物缓存的对象身份](~actors/mobs/Mob#vial)。浇水请求交逻辑层的地图、状态和行动者模块，不让渲染层决定哪些格生效。
+- `ReturnBeacon.ts`、`TownReturnBeacon.ts` 也在 `src/logic/items/`，只后者保存实例落点。两者和瓶都实现 `actions(hero)` 返回有序动作、`execute(hero, action)` 无返回值；另留父类默认执行入口。把共同的清理提取到逻辑函数，场景参数另存于逻辑换层模块，UI（User Interface，用户界面）负责过渡与错误窗。逻辑模块按模式调用宠物、校时、档案与地图接口；[闪现中的移动](~items/wands/WandOfBlink#appear)也须由逻辑执行，不能只在画面摆放精灵。状态保存在本局和物品而非窗口，容器由 `outside.files` 同步提供，平台负责实际读写。
+- `src/ui/` 入口把快捷偏好和自动收集设置传给逻辑，逻辑不读浏览器设置；`src/content/` 放文案和图标标识。逻辑通过 `outside.output` 请求菜单、背包过滤模式、日志、快捷栏和切场景；`src/ui/` 窗口交回原动作或物品引用，取消传空，物品已离包且未装备则只关窗。把[资格判断](~windows/WndBag#L387-L399)放在逻辑供界面查询，不在回调重复判定；[监听器](~items/DewVial#itemSelector,upgrade)捕获原瓶，操作对象从 `Item.curUser` 取。`src/render/` 接粒子、状态字和动画，`src/platform/` 播音。操作完成由画面回报逻辑一次；无画面测试也应在执行返回后模拟完成，不能统一在执行末尾调用 `next`。
+- 回合用逻辑行动者时间，过渡等待使用应用传来的帧间隔，不给物品另设墙钟计时器。规则随机经 `outside.random`，照原分支次序调用；尤其是[爆开连续条件](~plants/Dewcatcher#explodeDew)、[解咒的短路顺序](~items/DewVial#uncurse:345-382)和[水面移动](~actors/hero/Hero#move)，不要因视觉上相同而少取一次；纯粒子用独立画面随机源。
+
+## 容易写错的地方和核验例
+
+1. [整数除法](../../conventions/java-to-typescript.md#数值)在乘数量前就要截向零。深度零、非女猎手、无瓶、缺血足够时，三滴[普通露珠](~items/Dewdrop#doPickUp)治三点而不是零；最深层五，非法师的[选择上限](~windows/WndBag#L391-L399)为六而非七。构造大数量时按 Java 有符号 32 位先乘加再比较，例如超级[紫露珠](~items/DewVial#collectDew:492-506)一千一百万滴乘 200 已会溢出，不能先用双精度封顶。
+2. 普通上限差一格，拾取两滴紫应封顶、不补血、不剩一滴；同样余量从[集露草](~plants/Dewcatcher#explodeDew)命中紫应掉地，从[高草](~levels/features/HighGrass#dropDew)则可直接装满。若在一处给 `volume` 安装自动截断和刷新，负数读档与[直接扣量](~items/DewVial#empty,sip,restoreFromBundle)都会失真。
+3. 已开浇水、量恰五十：[菜单](~items/DewVial#actions)有浇水，快捷模式二却[提示不足](~items/DewVial#execute:303-312)。仅剩一滴时快捷模式一仍可补满正常缺血；测试满血时也要查扣量和忙碌。[祝福](~items/DewVial#itemSelector,upgrade)开窗后取消应零消耗；选中应实际升一级、少五十、未加英雄时间但等回调。
+4. [静态解咒](~items/DewVial#uncurse)传空项、不可升级项、无咒可升级项，用固定随机序列让最后一项升一级，应抽两次、显示祝福却返回假。用容器再包一层，验证不递归。碰到[堆中未找到的对象](~items/Heap#drop)不能 `splice(-1, 1)`；先放别的物品再落露珠，头一项应仍在。
+5. 用同字不同实例的动作试[信标](~items/TownReturnBeacon#execute)与[瓶](~items/DewVial#execute)：前者不触发传送，后者按值匹配。TypeScript 字符串无法保留 Java 对象身份，信标菜单要传同一动作对象或唯一标记，不能凭译文匹配。第 66 层锁层无跟随可回城，有跟随则只耗时提示；回城存档再读，检查记录未丢、有营救徽章时不列返回、直接调用仍能走返回分支。[城镇版](~items/TownReturnBeacon#actions,storeInBundle,restoreFromBundle,execute)

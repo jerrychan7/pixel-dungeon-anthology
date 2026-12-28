@@ -1,0 +1,82 @@
+**app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java** — 80 lines, 10 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.consumables;
+3	
+4	import com.github.epd.sprout.actors.buffs.Buff;
+5	import com.github.epd.sprout.actors.buffs.Light;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.effects.particles.FlameParticle;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+11	import com.watabou.noosa.particles.Emitter;
+12	
+13	import java.util.ArrayList;
+14	
+15	public class Torch extends Item {
+16	
+17		public static final String AC_LIGHT = Messages.get(Torch.class, "ac_light");
+18	
+19		public static final float TIME_TO_LIGHT = 1;
+20	
+21		{
+22			name = Messages.get(this, "name");
+23			image = ItemSpriteSheet.TORCH;
+24	
+25			stackable = true;
+26	
+27			defaultAction = AC_LIGHT;
+28		}
+29	
+30		@Override
+31		public ArrayList<String> actions(Hero hero) {
+32			ArrayList<String> actions = super.actions(hero);
+33			actions.add(AC_LIGHT);
+34			return actions;
+35		}
+36	
+37		@Override
+38		public void execute(Hero hero, String action) {
+39	
+40			if (action.equals(AC_LIGHT)) {
+41	
+42				hero.spend(TIME_TO_LIGHT);
+43				hero.busy();
+44	
+45				hero.sprite.operate(hero.pos);
+46	
+47				detach(hero.belongings.backpack);
+48				Buff.affect(hero, Light.class, Light.DURATION);
+49	
+50				Emitter emitter = hero.sprite.centerEmitter();
+51				emitter.start(FlameParticle.FACTORY, 0.2f, 3);
+52	
+53			} else {
+54	
+55				super.execute(hero, action);
+56	
+57			}
+58		}
+59	
+60		@Override
+61		public boolean isUpgradable() {
+62			return false;
+63		}
+64	
+65		@Override
+66		public boolean isIdentified() {
+67			return true;
+68		}
+69	
+70		@Override
+71		public int price() {
+72			return 10 * quantity;
+73		}
+74	
+75		@Override
+76		public String info() {
+77			return Messages.get(this, "desc");
+78		}
+79	}
+80	

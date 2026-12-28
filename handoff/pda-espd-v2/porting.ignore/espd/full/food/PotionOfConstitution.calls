@@ -1,0 +1,16 @@
+
+Callers of "PotionOfConstitution" (4):
+
+class com.github.epd.sprout.items.food::PotionOfConstitution (java) — app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java:15
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:29
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:8
+
+method      changeHoneypot [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:291
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:128
+

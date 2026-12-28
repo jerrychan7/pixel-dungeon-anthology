@@ -1,0 +1,44 @@
+**activate** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:24
+**Signature:** `void (Char ch)`
+
+```java
+24		@Override
+25		public void activate(Char ch) {
+26			super.activate(ch);
+27	
+28			if (ch instanceof Hero) {
+29	
+30				ScrollOfTeleportation.teleportHero((Hero) ch);
+31				((Hero) ch).curAction = null;
+32	
+33			} else if (ch instanceof Mob && !ch.properties().contains(Char.Property.IMMOVABLE)) {
+34	
+35				int count = 10;
+36				int newPos;
+37				do {
+38					newPos = Dungeon.level.randomRespawnCell();
+39					if (count-- <= 0) {
+40						break;
+41					}
+42				} while (newPos == -1);
+43	
+44				if (newPos != -1) {
+45	
+46					ch.pos = newPos;
+47					ch.sprite.place(ch.pos);
+48					ch.sprite.visible = Dungeon.visible[pos];
+49	
+50				}
+51	
+52			}
+53	
+54			if (Dungeon.visible[pos]) {
+55				CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+56			}
+57		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** properties (app/src/main/java/com/github/epd/sprout/actors/Char.java:559), factory (app/src/main/java/com/github/epd/sprout/effects/Speck.java:434), start (app/src/main/java/com/watabou/noosa/particles/Emitter.java:66), get (app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:11), place (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:102), activate (app/src/main/java/com/github/epd/sprout/plants/Plant.java:49), teleportHero (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:50), randomRespawnCell (app/src/main/java/com/github/epd/sprout/levels/Level.java:784), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Speck (app/src/main/java/com/github/epd/sprout/effects/Speck.java:16), Char (app/src/main/java/com/github/epd/sprout/actors/Char.java:59)
+**Called by ←** activate (app/src/main/java/com/github/epd/sprout/plants/Plant.java:49) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:24]

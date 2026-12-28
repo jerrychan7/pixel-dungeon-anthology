@@ -1,0 +1,40 @@
+Level [
+  [ 'Feeling@95', 'feeling@140', 'FEELING@177' ],
+  [ 'WATER@96', 'water@135' ],
+  [ 'map@117', 'MAP@167' ],
+  [ 'visited@118', 'VISITED@168' ],
+  [ 'mapped@119', 'MAPPED@169' ],
+  [ 'genpetnext@123', 'GENPETNEXT@182' ],
+  [ 'entrance@143', 'ENTRANCE@170' ],
+  [ 'exit@144', 'EXIT@171' ],
+  [ 'locked@147', 'LOCKED@172' ],
+  [ 'cleared@149', 'CLEARED@179' ],
+  [ 'forcedone@150', 'FORCEDONE@181' ],
+  [ 'sealedlevel@151', 'SEALEDLEVEL@183' ],
+  [ 'mobs@153', 'MOBS@175' ],
+  [ 'heaps@154', 'HEAPS@173' ],
+  [ 'blobs@155', 'BLOBS@176' ],
+  [ 'plants@156', 'PLANTS@174' ],
+  [ 'reset@165', 'RESET@180', 'reset@379' ],
+  [ 'findPrizeItem@844', 'findPrizeItem@848' ]
+]
+Actor [
+  [ 'time@22', 'TIME@54' ],
+  [ 'id@24', 'ID@55', 'id@71' ],
+  [ 'nextID@69', 'NEXTID@133' ],
+  [ 'all@82', 'all@297' ],
+  [ 'chars@83', 'chars@301' ],
+  [ 'add@242', 'add@250' ]
+]
+Hunger [ [ 'level@23', 'LEVEL@25' ] ]
+PET [
+  [ 'level@42', 'LEVEL@52' ],
+  [ 'kills@43', 'KILLS@51' ],
+  [ 'type@44', 'TYPE@53' ],
+  [ 'experience@45', 'EXPERIENCE@54' ],
+  [ 'cooldown@46', 'COOLDOWN@55' ],
+  [ 'goaways@47', 'GOAWAYS@56' ],
+  [ 'callback@48', 'CALLBACK@57' ],
+  [ 'stay@49', 'STAY@58' ],
+  [ 'IMMUNITIES@283', 'immunities@295' ]
+]

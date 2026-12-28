@@ -1,0 +1,38 @@
+**app/src/main/java/com/github/epd/sprout/sprites/GreatCrabSprite.java** — 36 lines, 4 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java
+
+1	package com.github.epd.sprout.sprites;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.watabou.noosa.MovieClip;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class GreatCrabSprite extends MobSprite {
+8	
+9		public GreatCrabSprite() {
+10			super();
+11	
+12			texture(Assets.CRAB);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 16, 16);
+15	
+16			idle = new MovieClip.Animation(5, true);
+17			idle.frames(frames, 16, 17, 16, 18);
+18	
+19			run = new MovieClip.Animation(10, true);
+20			run.frames(frames, 19, 20, 21, 22);
+21	
+22			attack = new MovieClip.Animation(12, false);
+23			attack.frames(frames, 23, 24, 25);
+24	
+25			die = new MovieClip.Animation(12, false);
+26			die.frames(frames, 26, 27, 28, 29);
+27	
+28			play(idle);
+29		}
+30	
+31		@Override
+32		public int blood() {
+33			return 0xFFFFEA80;
+34		}
+35	}
+36	

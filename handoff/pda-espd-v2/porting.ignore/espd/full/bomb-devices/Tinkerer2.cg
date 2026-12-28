@@ -1,0 +1,57 @@
+2	package com.github.epd.sprout.actors.mobs.npcs;
+18	public class Tinkerer2 extends NPC {
+20		{
+21			name = Messages.get(Tinkerer1.class, "name");
+22			spriteClass = TinkererSprite.class;
+24			properties.add(Property.IMMOVABLE);
+25		}
+27		private static final String TXT_DUNGEON = Messages.get(Tinkerer1.class, "dungeon3");
+30		private static final String TXT_MUSH = Messages.get(Tinkerer1.class, "mush");
+32		@Override
+33		protected boolean act() {
+34			throwItem();
+35			return super.act();
+36		}
+38		@Override
+39		public int defenseSkill(Char enemy) {
+40			return 1000;
+41		}
+43		@Override
+44		public String defenseVerb() {
+45			return Messages.get(Tinkerer1.class, "def");
+46		}
+48		@Override
+49		public void damage(int dmg, Object src) {
+50		}
+52		@Override
+53		public void add(Buff buff) {
+54		}
+56		@Override
+57		public boolean reset() {
+58			return true;
+59		}
+61		@Override
+62		public boolean interact() {
+64			sprite.turnTo(pos, Dungeon.hero.pos);
+65			Item item = Dungeon.hero.belongings.getItem(Mushroom.class);
+66			Item inmrd = Dungeon.hero.belongings.getItem(InactiveMrDestructo.class);
+67			Item acmrd = Dungeon.hero.belongings.getItem(ActiveMrDestructo.class);
+68			if (item != null && inmrd != null) {
+69				GameScene.show(new WndTinkerer2(this, item, inmrd));
+70			} else if (item != null && acmrd != null) {
+71				GameScene.show(new WndTinkerer2(this, item, acmrd));
+72			} else if (item != null) {
+73				GameScene.show(new WndTinkerer2(this, item, null));
+74			} else {
+75				tell(TXT_DUNGEON);
+76			}
+77			return false;
+78		}
+80		private void tell(String format, Object... args) {
+81			GameScene.show(new WndQuest(this, Utils.format(format, args)));
+82		}
+84		@Override
+85		public String description() {
+86			return Messages.get(Tinkerer1.class, "desc2");
+87		}
+89	}

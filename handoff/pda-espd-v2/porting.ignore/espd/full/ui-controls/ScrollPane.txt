@@ -1,0 +1,135 @@
+**app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java** — 133 lines, 22 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/windows/WndJournal.java, app/src/main/java/com/watabou/noosa/ui/Component.java, app/src/main/java/com/watabou/noosa/TouchArea.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.scenes.PixelScene;
+5	import com.watabou.input.Touchscreen.Touch;
+6	import com.watabou.noosa.Camera;
+7	import com.watabou.noosa.TouchArea;
+8	import com.watabou.noosa.ui.Component;
+9	import com.watabou.utils.Point;
+10	import com.watabou.utils.PointF;
+11	
+12	public class ScrollPane extends Component {
+13	
+14		protected TouchController controller;
+15		protected Component content;
+16	
+17		protected float minX;
+18		protected float minY;
+19		protected float maxX;
+20		protected float maxY;
+21	
+22		public ScrollPane(Component content) {
+23			super();
+24	
+25			this.content = content;
+26			addToBack(content);
+27	
+28			width = content.width();
+29			height = content.height();
+30	
+31			content.camera = new Camera(0, 0, 1, 1, PixelScene.defaultZoom);
+32			Camera.add(content.camera);
+33		}
+34	
+35		@Override
+36		public void destroy() {
+37			super.destroy();
+38			Camera.remove(content.camera);
+39		}
+40	
+41		public void scrollTo(float x, float y) {
+42			content.camera.scroll.set(x, y);
+43		}
+44	
+45		@Override
+46		protected void createChildren() {
+47			controller = new TouchController();
+48			add(controller);
+49		}
+50	
+51		@Override
+52		protected void layout() {
+53	
+54			content.setPos(0, 0);
+55			controller.x = x;
+56			controller.y = y;
+57			controller.width = width;
+58			controller.height = height;
+59	
+60			Point p = camera().cameraToScreen(x, y);
+61			Camera cs = content.camera;
+62			cs.x = p.x;
+63			cs.y = p.y;
+64			cs.resize((int) width, (int) height);
+65		}
+66	
+67		public Component content() {
+68			return content;
+69		}
+70	
+71		public void onClick(float x, float y) {
+72		}
+73	
+74		public class TouchController extends TouchArea {
+75	
+76			private float dragThreshold;
+77	
+78			public TouchController() {
+79				super(0, 0, 0, 0);
+80				dragThreshold = PixelScene.defaultZoom * 8;
+81			}
+82	
+83			@Override
+84			protected void onClick(Touch touch) {
+85				if (dragging) {
+86	
+87					dragging = false;
+88	
+89				} else {
+90	
+91					PointF p = content.camera.screenToCamera((int) touch.current.x,
+92							(int) touch.current.y);
+93					ScrollPane.this.onClick(p.x, p.y);
+94	
+95				}
+96			}
+97	
+98			private boolean dragging = false;
+99			private PointF lastPos = new PointF();
+100	
+101			@Override
+102			protected void onDrag(Touch t) {
+103				if (dragging) {
+104	
+105					Camera c = content.camera;
+106	
+107					c.scroll.offset(PointF.diff(lastPos, t.current)
+108							.invScale(c.zoom));
+109					if (c.scroll.x + width > content.width()) {
+110						c.scroll.x = content.width() - width;
+111					}
+112					if (c.scroll.x < 0) {
+113						c.scroll.x = 0;
+114					}
+115					if (c.scroll.y + height > content.height()) {
+116						c.scroll.y = content.height() - height;
+117					}
+118					if (c.scroll.y < 0) {
+119						c.scroll.y = 0;
+120					}
+121	
+122					lastPos.set(t.current);
+123	
+124				} else if (PointF.distance(t.current, t.start) > dragThreshold) {
+125	
+126					dragging = true;
+127					lastPos.set(t.current);
+128	
+129				}
+130			}
+131		}
+132	}
+133	

@@ -1,0 +1,64 @@
+19	public class WndJournal extends Window {
+21		private static final int WIDTH = 112;
+22		private static final int HEIGHT_P = 160;
+23		private static final int HEIGHT_L = 144;
+25		private static final int ITEM_HEIGHT = 18;
+27		private static final String TXT_TITLE = Messages.get(WndJournal.class, "journal");
+29		private RenderedText txtTitle;
+30		private ScrollPane list;
+32		public WndJournal() {
+34			super();
+35			resize(WIDTH, ShatteredPixelDungeon.landscape() ? HEIGHT_L : HEIGHT_P);
+37			txtTitle = PixelScene.renderText(TXT_TITLE, 9);
+38			txtTitle.hardlight(Window.TITLE_COLOR);
+39			txtTitle.x = PixelScene.align(PixelScene.uiCamera,
+40					(WIDTH - txtTitle.width()) / 2);
+41			add(txtTitle);
+43			Component content = new Component();
+45			Collections.sort(Journal.records);
+47			float pos = 0;
+48			for (Journal.Record rec : Journal.records) {
+49				ListItem item = new ListItem(rec.feature, rec.depth);
+50				item.setRect(0, pos, WIDTH, ITEM_HEIGHT);
+51				content.add(item);
+53				pos += item.height();
+54			}
+56			content.setSize(WIDTH, pos);
+58			list = new ScrollPane(content);
+59			add(list);
+61			list.setRect(0, txtTitle.height(), WIDTH, height - txtTitle.height());
+62		}
+64		private static class ListItem extends Component {
+66			private RenderedText feature;
+67			private BitmapText depth;
+69			private Image icon;
+71			public ListItem(Journal.Feature f, int d) {
+72				super();
+74				feature.text(f.desc);
+76				depth.text(Integer.toString(d));
+77				depth.measure();
+79				if (d == Dungeon.depth) {
+80					feature.hardlight(TITLE_COLOR);
+81					depth.hardlight(TITLE_COLOR);
+82				}
+83			}
+85			@Override
+86			protected void createChildren() {
+87				feature = PixelScene.renderText(9);
+88				add(feature);
+90				depth = new BitmapText(PixelScene.font1x);
+91				add(depth);
+93				icon = Icons.get(Icons.DEPTH);
+94				add(icon);
+95			}
+97			@Override
+98			protected void layout() {
+100				icon.x = width - icon.width;
+102				depth.x = icon.x - 1 - depth.width();
+103				depth.y = PixelScene.align(y + (height - depth.height()) / 2);
+105				icon.y = depth.y - 1;
+107				feature.y = PixelScene.align(depth.y + depth.baseLine()
+108						- feature.baseLine());
+109			}
+110		}
+111	}

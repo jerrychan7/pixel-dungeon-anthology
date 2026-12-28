@@ -1,0 +1,81 @@
+# 简单发芽怎样把贴图画到屏幕上
+
+一张图能不能画对，不只看它的像素。比如同一张图在两次绘制之间换了镜头、翻转了横向贴图坐标，或者从普通混合切到了加法混合，第一笔都得按改变前的参数画。这里从[图像的绘制](N/Image#draw)、[镜头与着色器](N/NoosaScript#camera,SHADER)和[光芒的混合切换](S/effects/Flare#L123-L143)追到 OpenGL ES（OpenGL for Embedded Systems，嵌入式图形接口）的实际调用。
+
+## 每帧先选程序，再给它传什么
+
+画面宽或高是零就整帧返回，否则游戏先计时和推进一帧，再依次取普通、不调色两种程序，各清一次上次用的镜头，关裁剪、清颜色缓冲、画场景。[Game](N/Game#onDrawFrame) 这里的「取」会切程序：脚本按类缓存；同类直接返回当前对象，换类时若未缓存就反射创建，再通知旧脚本停用，登记新对象和类，调用新对象的 `use`；基类的停用方法为空。[Script](G/Script#use,unuse)
+
+- [Shader](W/Shader#L6-L11) 区分顶点与片元两种着色器，按类型[创建并持有编号](W/Shader#Shader:13-14,handle:17-18)。[快捷构造](W/Shader#createCompiled)先[送入源码](W/Shader#source)，然后[编译并查结果](W/Shader#compile)，失败把图形驱动日志作为 `Error` 抛出。
+- [Program](W/Program#L6-L8) 在[构造时创建程序并提供编号](W/Program#Program:10-11,handle:14-15)。[工厂](W/Program#create)按参数顺序[附加着色器](W/Program#attach)后[链接并检查结果](W/Program#link)，即使没有参数也尝试链接；失败同样抛带日志的 `Error`，成功返回程序，不代替调用方[启用](W/Program#use)。实际脚本继承程序，按两个斜杠紧跟换行拆源码，先编译附加第一个顶点段，再处理第二个片元段，最后链接，并不调用这个程序工厂。[Script](G/Script#L9-L9,compile)
+- [创建脚本时](G/Script#L23-L38)只捕获 `Exception`，所以编译或链接的 `Error` 不会变成空程序继续画；普通反射异常则打印栈，仍会写缓存，并可能在调用空对象的 `use` 时失败。游戏[暂停视图后重置脚本](N/Game#onPause)，[逐个删除程序并清空缓存和当前选择](G/Script#reset)，而[删程序](W/Program#delete)和[删着色器](W/Shader#delete)各自只删自己的编号，脚本编译和重置都未显式调用后者。
+
+[普通脚本的构造](N/NoosaScript#L27-L41)在链接后才按名字查位置，并准备公共索引。程序的[属性查询](W/Program#attribute)和[统一变量查询](W/Program#uniform)每次都新建包装对象，不检查位置是否有效。
+
+- [Attribute](W/Attribute#L8-L10) 在[构造时存位置，可原样读出](W/Attribute#Attribute:12-13,location:16-17)；[开关](W/Attribute#enable,disable)针对该位置的顶点数组。每次[启用脚本](N/NoosaScript#L46-L51)先切程序，再开位置和贴图坐标两个数组。[内存指针](W/Attribute#vertexPointer)从浮点缓冲当前游标起读，[显存指针](W/Attribute#vertexBuffer)从绑定的顶点缓冲指定偏移起读，都取不归一化的浮点数，步长和后者的偏移都由浮点个数乘四换成字节。
+- [Uniform](W/Uniform#L6-L8) 也[保存和返回位置](W/Uniform#Uniform:10-11,location:14-15)，其[开关](W/Uniform#enable,disable)实际仍调顶点数组开关，不是开关统一变量。[标量、二元和四元写入](W/Uniform#value1f,value2f,value4f)送浮点数；[三阶、四阶矩阵写入](W/Uniform#valueM3,valueM4)从数组开头传一个矩阵，不转置。实际[调色](N/NoosaScript#lighting)写乘、加两组四元数，[模型](N/Image#L149-L158)和[镜头](N/NoosaScript#camera)写四阶矩阵；[采样器只查位置](N/NoosaScript#L32-L38)，这里没有用浮点写入替它选纹理单元。
+
+顶点按镜头矩阵 × 模型矩阵 × 位置计算，贴图坐标原样交给片元；普通片元对采样的红绿蓝和透明度逐分量先乘后加。[普通程序](N/NoosaScript#SHADER) 不调色的子类覆盖着色器和调色方法，后者什么也不做，直接输出采样值，所以即使父构造还查两个颜色位置也不依靠它们。[不调色程序](N/NoosaScriptNoLighting#lighting,shader,SHADER) 默认混合用源透明度与一减源透明度；[光芒](S/effects/Flare#L123-L143)可把后者换成一，[水面](S/scenes/GameScene#L139-L155)和[拱门背景](S/ui/Archs#L28-L43)则用一和零直接覆盖，画完各自恢复[默认混合](N/Game#onSurfaceCreated)。
+
+## 模型和镜头分别改哪些坐标
+
+[Matrix](W/Matrix#Matrix,G2RAD) 用一维浮点数组存变换。[设为单位矩阵](W/Matrix#identity,setIdentity)只从模板复制前十六项；[克隆和复制](W/Matrix#clone,copy)则按源长度倒序逐项复制，前者另分配等长数组，后者写已有目标。两者先减下标再访问，空源也会访问负一下标而失败；[两矩阵相乘](W/Matrix#multiply)直接把结果数组和左右操作数从偏移零交给安卓，不是逐项乘。
+
+[普通物体](N/Visual#updateMatrix)从单位矩阵开始，依次平移到物体位置、加原点、旋转、缩放、减原点，省略无变化的步骤。[平移](W/Matrix#translate)按当前前两列把局部位移累加到第 12、13 项，所以末次减原点是在旋转缩放后的坐标系里做；[缩放](W/Matrix#scale)分别乘前两列各四项。[旋转](W/Matrix#rotate)用角度乘弧度换算系数，先保存前两列的平面分量，再用余弦和正弦组合两列，不能让第一列的新值参与第二列计算。[水平切变](W/Matrix#skewX)从第二列平面分量减第一列乘正切，[垂直切变](W/Matrix#skewY)给第一列加第二列乘正切；[地表场景](S/scenes/SurfaceScene#L352-L352)先除换算系数再调水平切变，输入并非直接传弧度。
+
+[位图文字](N/BitmapText#L46-L49)却先缩放再旋转；[动态文字](N/RenderedText#updateMatrix)在父变换后还按基线与纵向比例舍入、上移。[镜头](N/Camera#L207-L211)直接写横向正、纵向负的缩放与包含滚动和抖动的平移。[脚本](N/NoosaScript#resetCamera,camera)收到空镜头改用主镜头，仅当对象换了且矩阵不为空时才缓存对象并上传，同时全屏关裁剪，否则开裁剪，底边取游戏高度减镜头屏高再减镜头顶边。同帧原地改同一镜头不触发重新上传，下一帧[清缓存](N/Game#L204-L208)才会再读。
+
+## 四个顶点什么时候变成两个三角形
+
+[Quad](W/Quad#Quad,create,createSet) 按本机字节序分配直接缓冲，单块十六个浮点数，整组按块数倍增。[完整填写](W/Quad#fill)按左上、右上、右下、左下依次写位置和贴图坐标，每点四项；[只改位置](W/Quad#fillXY)或[只改贴图坐标](W/Quad#fillUV)不碰另一半。[九宫格](N/NinePatch#L90-L118)分九次完整填写；[图像](N/Image#updateFrame,updateVertices)自己写同样的槽位，翻转时交换相应贴图边而非倒置顶点，并标记要更新。
+
+[公共索引及缓存](W/Quad#VALUES,SIZE,indices,indexSize,bufferIndex)用六个索引表示两个三角形。[取索引](W/Quad#getIndices)只在请求大于旧容量时重新生成，每块以四倍块号为起点，按 0、1、2 和 0、2、3 的相对顺序写短整数，写完游标归零；不是按 `VALUES` 逐项拷贝。不扩容就原样返回，首次请求零会得到空引用。[准备索引](W/Quad#setupIndices)请求最大有符号短整数那么多块，只有编号为负一才生成编号，每次仍绑定、按容量乘二整批上传、解绑；[脚本构造](N/NoosaScript#L40-L41)随即再[绑定](W/Quad#bindIndices)。
+
+[两种单块画法](N/NoosaScript#drawQuad:71-77,drawQuad:83-92)都从每点四项中取前两项作位置、后两项作贴图坐标，即步长十六字节、起点相差八字节，按无符号十六位索引画三角形。直接缓冲把游标先设零再设二；显存版本先更新、绑定、设两指针，再解除顶点绑定才画，索引仍绑定。[地表场景](S/scenes/SurfaceScene#L214-L232)走前者；[图像](N/Image#draw,destroy)没贴图或既无改动又无缓冲就返回，有改动时先写回浮点缓冲并新建或更新显存缓冲，再绑贴图、传镜头、模型、颜色，走后者，销毁时删缓冲。
+
+[成组绘制](N/NoosaScript#drawQuadSet:97-107,drawQuadSet:113-126)块数为零先返回，非零用六倍块数作索引个数，内存版从头画，显存版从十二倍起始块号的字节位置画。[九宫格](N/NinePatch#draw,destroy)传显存缓冲、九块、偏移零；[位图文字](N/BitmapText#draw,destroy,updateVertices)虽也维护和删除显存缓冲，实际传的是浮点缓冲与写入字数，空引用文本转空串；[多行文字](N/BitmapTextMultiline#L35-L107)按原字符串长度分配，掩码跳过的字不增加实际块数。不能按分配容量画。
+
+[光芒](S/effects/Flare#L39-L82,L135-L143)共用一个中心，每条光线另写两个外点和三个索引，取白到透明的渐变。此时[脚本](N/NoosaScript#drawElements)设同样的顶点指针，却先[解除公共索引绑定](W/Quad#releaseIndices)，用来参中的短整数缓冲画三倍光线数个索引，再绑回公共索引，否则下一张图的零偏移就失去了依据。
+
+## 地图为什么不按格号直接算上传偏移
+
+[Vertexbuffer](W/Vertexbuffer#L9-L15) 保存编号、浮点缓冲引用、待传起止和全局列表。[构造](W/Vertexbuffer#Vertexbuffer:17-28)在列表锁内申请编号、登记对象、标记从零到当前 `limit` 全部待传；[无参更新](W/Vertexbuffer#updateVertices:32-33)沿用原引用，[只传缓冲](W/Vertexbuffer#updateVertices:37-38)选全部有效项，[指定范围](W/Vertexbuffer#updateVertices:42-53)换成最新引用并把待传区间合成最小起点到最大终点，负一表示该端尚未设置。它不保留旧数组快照，也不在这里上传。
+
+[实际上传](W/Vertexbuffer#updateGLData)起点负一就返回，否则设游标到起点、[绑定顶点缓冲](W/Vertexbuffer#bind)，只有起点零且终点等于当前上限才按上限乘四重新分配并整传，否则从起点乘四的字节偏移写入两端之差乘四的字节数，随后[解绑](W/Vertexbuffer#release)并清两个标记，不恢复游标。[删除](W/Vertexbuffer#delete)在锁内删显存编号并从列表移除。[画面创建](N/Game#onSurfaceCreated)先恢复普通贴图缓存和动态文字缓存，再[锁住列表逐项标记全量并刷新](W/Vertexbuffer#refreshAllBuffers)；[刷新专用上传](W/Vertexbuffer#updateGLData2)也跳过无更新项，但只要有更新就从当前待传起点按整个上限传，不走局部写，也没有重新申请编号。不能拿它直接代替日常局部上传。
+
+- [地牢地图](S/DungeonTilemap#L18-L21,needsRender)排除水，其他格要可发现或为深渊；[地图初始化](N/Tilemap#map,updateMap)按总格数分配，位置表填负一，标记全图更新并令镜头范围重算。[改格](N/Tilemap#updateMapCell,moveToUpdating)合并矩形，再拷走待更新范围并清空原矩形。
+- [写顶点](N/Tilemap#L114-L153)只给需要画或已有位置的格写数据，新格追加，旧格沿用原位置。记录起点时用零作尚未确定的标志，所以第一块若是零，下一块还会改写起点；终点始终是最后写入的位置加一，不是扫描所得的最大值。[绘制前](N/Tilemap#L178-L195)把有效上限收至块数乘十六，首次建缓冲并不清全量标志，已有缓冲时才按该标志选全量并清标志，或传两端各乘十六的局部范围。若旧上限已收紧，新位置超出有效区，写入时可能先因缓冲越界失败，不能假定容量足够就会自动扩展。
+- [画哪些块](N/Tilemap#L197-L247)按主镜头滚动截成整数再整除十六，宽高按格向上取整；范围变化才重算，首尾遇到未分配位置向内找，末格号不大于零也令长度为零。源码边界判断写的是宽加宽、高加高，不是位置加宽高。越界条件成立或长度非正就不画；否则用不调色程序，传两端缓冲位置之差加一作为长度、首格的缓冲位置作为偏移。[销毁](N/Tilemap#destroy)才移除缓冲，提前返回不等于丢弃待传内容。
+
+## 贴图何时生成，透明度怎样处理
+
+[Texture](W/Texture#Texture,id,bound_id,premultiplied) 的编号初值为负一，预乘标志初值为假。[绑定](W/Texture#bind)先在未生成时调用可覆盖的[生成方法](W/Texture#generate)，再与全局上次绑定编号比较，不同才真正绑二维贴图并记下编号。[选择单元](W/Texture#activate)按零号单元加下标切换，不重置缓存；[删除](W/Texture#delete)也不清自身或全局编号。因此缓存不区分单元，也不能保证上下文重建后同号资源已绑定。这里没有查到主动切换单元的游戏调用。
+
+[过滤](W/Texture#filter,NEAREST,LINEAR)先绑再分别设缩小、放大的取样方式，可取最近点或线性插值；[越界取样](W/Texture#wrap,REPEAT,MIRROR,CLAMP)分别设两个方向，可重复、镜像重复或钳到边沿。但实际[缓存取图](T/TextureCache#get)命中返回同一对象，已有智能贴图也可直接返回；[智能贴图](T/SmartTexture#L31-L51,L54-L68)默认最近点、钳边、不预乘，生成前只记过滤和越界选项，生成时先取编号，再送位图、套用选项，内部再次绑定时已有编号，不会无限递归。生成后改选项立即作用到同一贴图。[阴影框](S/effects/ShadowBox#L15-L16)仅编号仍为负一才改线性，[火球](S/effects/Fireball#L64-L64)直接改线性，[渐变](T/TextureCache#createGradient)用线性钳边，[平铺图块](N/SkinnedBlock#L21-L21)则两轴重复。
+
+三种[工厂入口](W/Texture#create:143-145,create:150-152,create:157-159)各建普通贴图并立即调用对应上传方法，返回对象而非编号，和智能贴图的延迟生成不同：
+
+- [位图](W/Texture#bitmap)绑定后由安卓工具上传第零层，标记已预乘。[智能贴图的位图重载](T/SmartTexture#L70-L85)单参默认走非预乘；双参为真才用父类位图路径，否则[手工取像素](W/Texture#handMade)并要求交换红蓝字节，保留绿和透明度，送整数路径后标为未预乘。手工入口若不要求重编码则不交换。[动态文字](N/RenderedText#L168-L170)明确构造预乘贴图；[重载资源与删除](T/SmartTexture#reload,delete)分别重置编号并按保存的位图、标志重建，或删编号且回收并清空位图。
+- [整数数组](W/Texture#pixels:70-90)按本机字节序装进每像素四字节的直接缓冲，回到开头按红绿蓝和透明度四通道无符号字节传。小端机器上，安卓整数 `0x80112233` 手工交换后为 `0x80332211`，内存才是 `11 22 33 80`。直接传整数不会自己换色。
+- [字节数组](W/Texture#pixels:93-114)每像素只传透明度，先把解包行对齐设为一，之后没有还原；两条数组路径都先绑定、写入整个来参数组再归零游标，不改预乘标志，过长会在写缓冲时失败，过短则未写区域保持新缓冲的零值。[整数路径](W/Texture#L72-L90)
+
+[迷雾贴图](S/FogOfWar#L131-L158)继承智能贴图却自己分配整数缓冲并登记到缓存，生成只取编号，重载时生成后整传。[绘制](S/FogOfWar#L198-L211)若有改动先据可见、访问、测绘状态更新，再交给父类按不调色程序画；[覆盖整个逻辑区域](S/FogOfWar#L124-L127)才选整传，否则只取行范围。[两个上传分支](S/FogOfWar#L160-L189)都绑定并设线性，绕过普通数组方法直接调图形接口，整传从零开始，局部从顶行乘贴图宽度开始、横向传满宽、高为底行减顶行。因而不能把所有整数上传都做一次红蓝互换，也不能只重载有位图的对象。
+
+## 没有接到场景绘制的离屏接口
+
+[Framebuffer](W/Framebuffer#L6-L14) 提供颜色、深度、模板三个挂点。系统对象调用[带参构造](W/Framebuffer#Framebuffer:22-24)，其方法体为空，编号靠默认值零；[无参构造](W/Framebuffer#Framebuffer:16-19)实际调用普通缓冲的生成函数，并非帧缓冲生成函数。[绑定](W/Framebuffer#bind)和[删除](W/Framebuffer#delete)却按帧缓冲操作。[挂贴图](W/Framebuffer#attach:35-37)先绑自己，直接读贴图编号挂第零层，不触发贴图生成；[挂渲染缓冲](W/Framebuffer#attach:40-42)也先绑自己，但实传目标为渲染缓冲、第三参为二维贴图，不能当作正常的帧缓冲挂接。[状态查询](W/Framebuffer#status)重新绑定，只返回是否完整。
+
+[Renderbuffer](W/Renderbuffer#L6-L12) 的颜色格式名虽带 8，值只是通用四通道格式，另有十六位深度和八位模板。[构造并读编号](W/Renderbuffer#Renderbuffer:14-17,id:20-21)、[绑定和删除](W/Renderbuffer#bind,delete)都按渲染缓冲操作；[分配存储](W/Renderbuffer#storage)只传格式、宽高，作用于当前绑定对象，不替调用者绑定。与[实际帧绘制](N/Game#onDrawFrame)及[脚本提交](N/NoosaScript#drawElements,drawQuad,drawQuadSet)对照，未查到场景调用这套离屏接口；以上是源码传参疑点，不是已观察到的画面故障。
+
+## 网页版放在哪里，怎样验证
+
+以下是移植建议。遵守[画图接口的边界](/docs/architecture/renderer.md#模块边界)和[逻辑只发送数据](/docs/architecture/logic-core.md#通知画面)：由界面创建画图实现，平台提供帧与资源加载能力，场景向 [Renderer](/src/render/Renderer.ts#Renderer) 交镜头、混合、四边形、地图和光芒命令；规则不拿显存编号，后端不反查场景、不推进时间、不消费随机数、不向存档写图形状态。界面文字和非地牢场景由界面层处理，不能为了地表切变让界面直接调图形后端。
+
+- `src/render/` 的模型变换模块承接 Matrix，向接口交二维仿射结果；镜头改为画布像素坐标与裁剪矩形，后端再换屏幕坐标，避免翻转两次。用非等比缩放和九十度旋转对照文字与普通物体，再把原点设在右下角检查其位置是否固定。用浮点数组并在敏感中间运算按 Java 单精度舍入；空数组复制、目标不足显式报错，不能让脚本的越界读写静默通过。[变换依据](N/Visual#updateMatrix) [文字依据](N/BitmapText#L46-L49)
+- `src/render/webgl2/` 内的程序模块合并 Shader、Program、Attribute、Uniform，位置随程序重建，不给场景导出。用坏源码验证编译失败与链接失败各自保留日志；再切换到不调色程序，确认不会写不存在的颜色位置。[异常与切换依据](G/Script#use,compile) [不调色依据](N/NoosaScriptNoLighting#shader,lighting)
+- 同目录的四边形、地图缓冲模块承接 Quad 和 Vertexbuffer：直接指针输入改为调用返回前复制有效内容再上传；不能跨调用持有调用方可改写的数组。地图须保留已分配格及实际绘制顺序，先比对稀疏格、仅第零格、滚动到负坐标、连续两次局部改动，再决定何时能用[现有地图接口](/src/render/Renderer.ts#TileGrid,TilesDraw)的按行更新；不能把原格号当压缩后的块号。用块偏移二核对起始字节二十四，随后插入光芒并画九宫格，检查索引恢复。[依据](N/NoosaScript#L55-L65,L111-L126)
+- [公共索引](W/Quad#getIndices,setupIndices)的第 16385 块起始顶点是 65536，转短整数后回到零，远早于预生成块数耗尽。应以无符号十六位读回第 16384 块末点及下一块首点验证，不能默认改用宽索引就等价；这是可构造的边界，不断言常规地图一定触发。局部缓冲再测先标记 `[16,32)`、后标记 `[48,64)`，上限八十时应从字节六十四传一百九十二字节，取最后引用的内容。[合并与上传依据](W/Vertexbuffer#updateVertices:42-53,updateGLData)
+- 贴图模块在 `src/render/webgl2/` 内管理 Texture 对应的上传、取样与缓存，外面只给[贴图描述和像素](/src/render/Renderer.ts#Texture,TextureSource)。拿半透明红蓝不等的像素、奇数宽透明度行、局部雾更新和同帧两次改过滤对照；输入已预乘时不要在解码阶段再乘一次。上下文丢失时按[恢复约定](/docs/architecture/renderer.md#上下文丢失和恢复)忘掉旧绑定和资源，恢复后从最新数据重建；用暂停期间改图、删图后编号复用验证，不能把安卓保留编号当成浏览器能复用对象的保证。[缓存依据](W/Texture#bind,delete) [恢复顺序](N/Game#onSurfaceCreated)
+- Framebuffer 与 Renderbuffer 不给场景新增离屏步骤；若需实现其独立调用，留在同目录的离屏模块，用调用记录分别核对生成函数、绑定对象与挂点，不把纠正可疑参数混入等价移植。[挂接依据](W/Framebuffer#attach:35-37,attach:40-42)
+
+还要核实[现有混合方式](/src/render/Renderer.ts#BlendMode)只有普通和加法，而[水面](S/scenes/GameScene#L139-L155)要求覆盖；底色与源色不同时，用半透明源测普通混合会透底，不能仅凭关闭调色代替覆盖。若素材不能保证完全不透明，需在画图接口和实现内补足等价表达再验收。同样，[现有取样约定](/src/render/Renderer.ts#Texture)不能直接保证[阴影框](S/effects/ShadowBox#L15-L16)等图片的线性取样；须按实际尺寸和透明边缘对照，不能默默换回最近点。

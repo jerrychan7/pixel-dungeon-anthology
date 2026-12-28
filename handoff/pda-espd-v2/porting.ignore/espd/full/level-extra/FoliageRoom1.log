@@ -1,0 +1,89 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java** — 87 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.blobs.Foliage;
+6	import com.github.epd.sprout.items.consumables.Ankh;
+7	import com.github.epd.sprout.items.consumables.Honeypot;
+8	import com.github.epd.sprout.items.consumables.SteelHoneypot;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.levels.painters.Painter;
+12	import com.github.epd.sprout.plants.BlandfruitBush;
+13	import com.github.epd.sprout.plants.Sungrass;
+14	import com.watabou.utils.Random;
+15	
+16	public class FoliageRoom extends SpecialRoom {
+17	
+18		public void paint(Level level) {
+19	
+20			Painter.fill(level, this, Terrain.WALL);
+21			Painter.fill(level, this, 1, Terrain.HIGH_GRASS);
+22			Painter.fill(level, this, 2, Terrain.GRASS);
+23	
+24			entrance().set(Door.Type.REGULAR);
+25	
+26			int bushes = Random.Int(3);
+27			if (bushes == 0) {
+28				level.plant(new Sungrass.Seed(), level.pointToCell(random()));
+29			} else if (bushes == 1) {
+30				level.plant(new BlandfruitBush.Seed(), level.pointToCell(random()));
+31			} else if (Random.Int(5) == 0) {
+32				level.plant(new Sungrass.Seed(), level.pointToCell(random()));
+33				level.plant(new BlandfruitBush.Seed(), level.pointToCell(random()));
+34			}
+35	
+36			if (Random.Int(100) == 0) {
+37				int pos;
+38				do {
+39					pos = level.pointToCell(random());
+40				}
+41				while (level.heaps.get(pos) != null);
+42				level.drop(new SteelHoneypot(), pos);
+43			}
+44	
+45			if (Dungeon.depth == 32 && Random.Float() < 0.75f) {
+46				int pos;
+47				do {
+48					pos = level.pointToCell(random());
+49				}
+50				while (level.heaps.get(pos) != null);
+51				level.drop(new Honeypot(), pos);
+52	
+53				do {
+54					pos = level.pointToCell(random());
+55				}
+56				while (level.heaps.get(pos) != null);
+57				level.drop(new Honeypot(), pos);
+58	
+59				do {
+60					pos = level.pointToCell(random());
+61				}
+62				while (level.heaps.get(pos) != null);
+63				level.drop(new Honeypot(), pos);
+64			}
+65	
+66			if (Dungeon.depth == 32 && Random.Float() < 0.75f) {
+67				int pos;
+68				do {
+69					pos = level.pointToCell(random());
+70				}
+71				while (level.heaps.get(pos) != null);
+72				level.drop(new Ankh(), pos);
+73			}
+74	
+75			Foliage light = (Foliage) level.blobs.get(Foliage.class);
+76			if (light == null) {
+77				light = new Foliage();
+78			}
+79			for (int i = top + 1; i < bottom; i++) {
+80				for (int j = left + 1; j < right; j++) {
+81					light.seed(level, j + level.getWidth() * i, 1);
+82				}
+83			}
+84			level.blobs.put(Foliage.class, light);
+85		}
+86	}
+87	

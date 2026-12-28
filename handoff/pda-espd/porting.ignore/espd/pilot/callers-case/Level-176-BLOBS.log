@@ -1,0 +1,10 @@
+
+Callers of "BLOBS" (2):
+
+constant com.github.epd.sprout.levels::Level::BLOBS (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:176
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:459
+
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:390
+

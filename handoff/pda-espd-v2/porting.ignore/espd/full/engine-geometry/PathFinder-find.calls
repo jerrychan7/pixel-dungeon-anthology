@@ -1,0 +1,86 @@
+{
+  "symbol": "find",
+  "targets": [
+    {
+      "name": "find",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 70,
+      "id": "method:11ec801ec61fdfd43803ddfcf9c298a6",
+      "qualifiedName": "com.watabou.utils::PathFinder::find",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PathFinder.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "find",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+        "startLine": 70,
+        "id": "method:11ec801ec61fdfd43803ddfcf9c298a6",
+        "qualifiedName": "com.watabou.utils::PathFinder::find",
+        "language": "java"
+      },
+      "roots": [
+        "method:11ec801ec61fdfd43803ddfcf9c298a6"
+      ],
+      "callers": [
+        {
+          "id": "method:08ecd25a66e57c8d0c4347ca56ee2512",
+          "name": "findPath",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1306,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1321
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:08ecd25a66e57c8d0c4347ca56ee2512",
+          "target": "method:11ec801ec61fdfd43803ddfcf9c298a6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.find"
+          },
+          "line": 1321,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "findPath",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1306,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1321
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

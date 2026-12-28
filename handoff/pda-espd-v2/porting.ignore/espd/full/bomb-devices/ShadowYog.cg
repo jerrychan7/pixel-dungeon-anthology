@@ -1,0 +1,125 @@
+2	package com.github.epd.sprout.actors.mobs;
+31	public class ShadowYog extends Mob {
+33		{
+34			name = Messages.get(this, "name");
+35			spriteClass = ShadowYogSprite.class;
+37			HP = HT = 50 * Dungeon.hero.lvl;
+39			baseSpeed = 2f;
+40			defenseSkill = 32;
+42			EXP = 100;
+44			state = PASSIVE;
+46			properties.add(Property.UNDEAD);
+47			properties.add(Property.BOSS);
+48			properties.add(Property.EVIL);
+49		}
+51		private int yogsAlive = 0;
+53		private static final String TXT_DESC = Messages.get(ShadowYog.class, "desc");
+55		@Override
+56		public int damageRoll() {
+57			return Random.NormalIntRange(45, 125);
+58		}
+60		@Override
+61		public int attackSkill(Char target) {
+62			return 50;
+63		}
+65		public ShadowYog() {
+66			super();
+67		}
+69		@Override
+70		public int dr() {
+71			return (Dungeon.level.mobs.size());
+72		}
+74		@Override
+75		public void damage(int dmg, Object src) {
+77			//for (Mob mob : Dungeon.level.mobs) {
+78			//	mob.beckon(pos);
+79			//	}
+81			for (int i = 0; i < 4; i++) {
+82				int trapPos;
+83				do {
+84					trapPos = Random.Int(Dungeon.level.getLength());
+85				} while (!Level.fieldOfView[trapPos] || !Level.passable[trapPos]);
+87				if (Dungeon.level.map[trapPos] == Terrain.INACTIVE_TRAP) {
+88					Level.set(trapPos, Terrain.SECRET_SUMMONING_TRAP);
+89					GameScene.updateMap(trapPos);
+90				}
+91			}
+93			if (HP < (HT / 8) && Random.Float() < 0.5f) {
+94				int newPos = -1;
+95				for (int i = 0; i < 20; i++) {
+96					newPos = Dungeon.level.randomRespawnCellMob();
+97					if (newPos != -1) {
+98						break;
+99					}
+100				}
+101				if (newPos != -1) {
+102					CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+103					pos = newPos;
+104					sprite.place(pos);
+105					sprite.visible = Dungeon.visible[pos];
+106					GLog.n(Messages.get(this, "vanish"));
+107				}
+108				if (Dungeon.level.mobs.size() < Dungeon.hero.lvl * 2) {
+109					SpectralRat.spawnAroundChance(newPos);
+110				}
+111			}
+113			super.damage(dmg, src);
+114		}
+116		@Override
+117		public int defenseProc(Char enemy, int damage) {
+118			return super.defenseProc(enemy, damage);
+119		}
+122		@Override
+123		public void beckon(int cell) {
+124		}
+126		@SuppressWarnings("unchecked")
+127		@Override
+128		public void die(Object cause) {
+129			super.die(cause);
+131			if (Dungeon.moreLoots) {
+132				Item.autocollect(new OrbOfZot(), pos);
+133			}
+135			Statistics.shadowYogsKilled++;
+137			for (Mob mob : Dungeon.level.mobs) {
+139				if (mob instanceof ShadowYog) {
+140					yogsAlive++;
+141				}
+142			}
+144			if (yogsAlive == 0) {
+145				GameScene.bossSlain();
+146				Dungeon.shadowyogkilled = true;
+148				Item.autocollect(new OrbOfZot(), pos);
+150				for (Mob mob : (Iterable<Mob>) Dungeon.level.mobs.clone()) {
+151					if (mob instanceof Rat || mob instanceof GreyOni || mob instanceof SpectralRat || mob instanceof Eye) {
+152						mob.die(cause);
+153					}
+154				}
+156				yell(Messages.get(this, "die"));
+157			}
+158		}
+160		@Override
+161		public void notice() {
+162			super.notice();
+163			yell(Messages.get(this, "notice"));
+164		}
+166		@Override
+167		public String description() {
+168			return TXT_DESC;
+170		}
+173		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+175		static {
+177			IMMUNITIES.add(Death.class);
+178			IMMUNITIES.add(Terror.class);
+179			IMMUNITIES.add(Amok.class);
+180			IMMUNITIES.add(Charm.class);
+181			IMMUNITIES.add(Sleep.class);
+182			IMMUNITIES.add(Burning.class);
+183			IMMUNITIES.add(ToxicGas.class);
+184			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+185			IMMUNITIES.add(Vertigo.class);
+186		}
+188		@Override
+189		public HashSet<Class<?>> immunities() {
+190			return IMMUNITIES;
+191		}
+193	}

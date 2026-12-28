@@ -1,0 +1,31 @@
+
+Callers of "ScrollOfMagicMapping" (9):
+
+class com.github.epd.sprout.items.scrolls::ScrollOfMagicMapping (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:18
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:26
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:17
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:27
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:19
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:80
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:83
+
+method      initRogue [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:228
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:171
+

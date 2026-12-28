@@ -1,0 +1,40 @@
+
+Callers of "addItemToGen" — 7 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::DragonCaveLevel::addItemToGen (java) — app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:128 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::SafeLevel::addItemToGen (java) — app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:128 (1):
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:517, 519
+
+
+method com.github.epd.sprout.levels::SokobanCastle::addItemToGen (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:198 (1):
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:654, 655, 656, 657, 658, 659, 663, 664, 665, 666, +2 more
+
+
+method com.github.epd.sprout.levels::SokobanIntroLevel::addItemToGen (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:128 (1):
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:600, 604
+
+
+method com.github.epd.sprout.levels::SokobanPuzzlesLevel::addItemToGen (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:199 (1):
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:680, 681, 682, 683, 684, 685, 689, 690, 691, 692, +5 more
+
+
+method com.github.epd.sprout.levels::SokobanTeleportLevel::addItemToGen (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:197 (1):
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:724, 725, 726, 727, 728, 729, 733, 734, 735, 736, +3 more
+
+
+method com.github.epd.sprout.levels::SokobanVaultLevel::addItemToGen (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:127 (0):
+
+  (no callers)

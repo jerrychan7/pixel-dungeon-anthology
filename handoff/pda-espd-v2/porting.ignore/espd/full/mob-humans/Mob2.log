@@ -1,0 +1,107 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java** — 1002 lines, 96 symbols · used by 214 files: app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java, +206 more
+
+900				return true;
+901			}
+902	
+903			@Override
+904			public String status() {
+905				return Messages.get(this, "status", name);
+906			}
+907		}
+908	
+909		private class Hunting implements AiState {
+910	
+911			public static final String TAG = "HUNTING";
+912	
+913			@Override
+914			public boolean act(boolean enemyInFOV, boolean justAlerted) {
+915				enemySeen = enemyInFOV;
+916				if (enemyInFOV && !isCharmedBy(enemy) && canAttack(enemy)) {
+917	
+918					return doAttack(enemy);
+919	
+920				} else {
+921	
+922					if (enemyInFOV) {
+923						target = enemy.pos;
+924					}
+925	
+926					int oldPos = pos;
+927					if (target != -1 && getCloser(target)) {
+928	
+929						spend(1 / speed());
+930						return moveSprite(oldPos, pos);
+931	
+932					} else {
+933	
+934						spend(TICK);
+935						state = WANDERING;
+936						target = Dungeon.level.randomDestination();
+937						return true;
+938					}
+939				}
+940			}
+941	
+942			@Override
+943			public String status() {
+944				return Messages.get(this, "status", name);
+945			}
+946		}
+947	
+948		protected class Fleeing implements AiState {
+949	
+950			public static final String TAG = "FLEEING";
+951	
+952			@Override
+953			public boolean act(boolean enemyInFOV, boolean justAlerted) {
+954				enemySeen = enemyInFOV;
+955				if (enemyInFOV) {
+956					target = enemy.pos;
+957				}
+958	
+959				int oldPos = pos;
+960				if (target != -1 && getFurther(target)) {
+961	
+962					spend(1 / speed());
+963					return moveSprite(oldPos, pos);
+964	
+965				} else {
+966	
+967					spend(TICK);
+968					nowhereToRun();
+969	
+970					return true;
+971				}
+972			}
+973	
+974			protected void nowhereToRun() {
+975			}
+976	
+977			@Override
+978			public String status() {
+979				return Messages.get(this, "status", name);
+980			}
+981		}
+982	
+983		private class Passive implements AiState {
+984	
+985			public static final String TAG = "PASSIVE";
+986	
+987			@Override
+988			public boolean act(boolean enemyInFOV, boolean justAlerted) {
+989				enemySeen = false;
+990				spend(TICK);
+991				return true;
+992			}
+993	
+994			@Override
+995			public String status() {
+996				return Messages.get(this, "status", name);
+997			}
+998		}
+999	
+1000	
+1001	}
+1002	
+
+(lines 900–1002 of 1002 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

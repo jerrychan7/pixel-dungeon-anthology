@@ -1,0 +1,73 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java：行数 423；类型 1、方法 69、属性 1；字段 1、常量 0、枚举常量 0；匿名类 1、匿名方法 1。
+类 `ShatteredPixelDungeon` L24–423；字段 1
+  构造器 L26–34 `()`
+  `onCreate` L36–78 `void (Bundle savedInstanceState)`
+  `onWindowFocusChanged` L81–89 `void (boolean hasFocus)`
+  `switchNoFade` L91–94 `void (Class<? extends PixelScene> c)`
+  `landscape` L100–105 `void (boolean value)`
+  `landscape` L107–109 `boolean ()`
+  `scale` L111–114 `void (int value)`
+  字段 `immersiveModeChanged` L118
+  `immerse` L120–131 `void (boolean value)`
+  `onSurfaceChanged` L133–141 `void (GL10 gl, int width, int height)`
+  `updateImmersiveMode` L143–162 `void ()`
+  `immersed` L164–167 `boolean ()`
+  `scale` L171–173 `int ()`
+  `zoom` L175–177 `void (int value)`
+  `zoom` L179–181 `int ()`
+  `music` L183–186 `void (boolean value)`
+  `music` L188–190 `boolean ()`
+  `autocollect` L192–194 `void (boolean value)`
+  `autocollect` L196–198 `boolean ()`
+  `soundFx` L200–203 `void (boolean value)`
+  `soundFx` L205–207 `boolean ()`
+  `brightness` L209–212 `void (int value)`
+  `brightness` L214–216 `int ()`
+  `mapSize` L218–220 `void (int value)`
+  `mapSize` L222–224 `int ()`
+  `dewmode` L226–228 `void (int value)`
+  `dewmode` L230–232 `int ()`
+  `language` L234–236 `void (Languages lang)`
+  `language` L238–245 `Languages ()`
+  `classicFont` L247–254 `void (boolean classic)`
+  `classicFont` L256–259 `boolean ()`
+  `lastClass` L261–263 `void (int value)`
+  `lastClass` L265–267 `int ()`
+  `challenges` L269–271 `void (int value)`
+  `challenges` L273–275 `int ()`
+  `quickSlots` L277–279 `void (int value)`
+  `quickSlots` L281–283 `int ()`
+  `flipToolbar` L285–287 `void (boolean value)`
+  `flipToolbar` L289–291 `boolean ()`
+  `flipTags` L293–295 `void (boolean value)`
+  `flipTags` L297–299 `boolean ()`
+  `toolbarMode` L301–303 `void (String value)`
+  `toolbarMode` L305–307 `String ()`
+  `intro` L309–311 `void (boolean value)`
+  `intro` L313–315 `boolean ()`
+  `version` L317–319 `void (int value)`
+  `version` L321–323 `int ()`
+  `reportException` L329–331 `void (Throwable tr)`
+  `moreHeroHP` L336–338 `void (boolean value)`
+  `moreHeroHP` L340–342 `boolean ()`
+  `moreHeroAtk` L344–346 `void (boolean value)`
+  `moreHeroAtk` L348–350 `boolean ()`
+  `moreHeroDef` L352–354 `void (boolean value)`
+  `moreHeroDef` L356–358 `boolean ()`
+  `moreHeroStr` L360–362 `void (boolean value)`
+  `moreHeroStr` L364–366 `boolean ()`
+  `moreShops` L368–370 `void (boolean value)`
+  `moreShops` L372–374 `boolean ()`
+  `ShopCheaper` L376–378 `void (boolean value)`
+  `ShopCheaper` L380–382 `boolean ()`
+  `VialUnLimit` L384–386 `void (boolean value)`
+  `VialUnLimit` L388–390 `boolean ()`
+  `SuperDew` L392–394 `void (boolean value)`
+  `SuperDew` L396–398 `boolean ()`
+  `UpgradeTweaks` L400–402 `void (boolean value)`
+  `UpgradeTweaks` L404–406 `boolean ()`
+  `MoreLoots` L408–410 `void (boolean value)`
+  `MoreLoots` L412–414 `boolean ()`
+  `QuestTweaks` L416–418 `void (boolean value)`
+  `QuestTweaks` L420–422 `boolean ()`

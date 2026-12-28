@@ -1,0 +1,42 @@
+# 背包怎样选物品、执行操作和交易
+
+背包有两种用法：浏览时点物品会在原窗口上打开操作页；选物品时通常先关包，再把物品交给发起选择的人。**取消选择、直接关窗和选中物品是三件事**，不能把关窗统一接到取消回调上。[点击](w/WndBag#onClick:434-450)、[返回](w/WndBag#onBackPressed)、[卷轴的取消处理](items/scrolls/InventoryScroll#L59-L79)
+
+## 从哪里打开，记住的是哪个袋子
+
+- 工具栏短按直接新建主包窗口，长按另开图鉴；袋子自身的打开操作直接传该实例。两条直接路径都是 `ALL`、无监听、无指定标题。游戏场景的菜单键则只在英雄就绪时请求同样的模式和空参数，但经过 `selectItem`，可能回到刚看的子袋。[工具栏](ui/Toolbar#L105-L115)、[袋子](items/bags/Bag#execute)、[菜单](scenes/GameScene#onMenuPressed,selectItem)
+- `selectItem` 先取消非空且非默认的选格监听，取消会先回传空格，再恢复默认选格、取消快捷瞄准、清除检查标志；随后按种子、卷轴、药水、法杖模式分别查对应专袋，其余模式走最近使用的袋子，把新窗加入场景并返回它。直接 `show(new …)` 是构造完才在 `show` 中取消选格、添加窗口。[场景](scenes/GameScene#selectItem,cancelCellSelector,ready,show)、[选格](scenes/CellSelector#cancel)
+- [WndBag 的实例和静态字段](w/WndBag#L54-L55,L70-L82)区分本窗的监听、模式、原始标题和跨窗口的最后模式、最后袋子。每次[构造](w/WndBag#WndBag:84-94)都覆盖后两者；[按类查找](w/WndBag#getBag)取[随身物品中首个符合类型的实例](actors/hero/Belongings#getItem)，找不到才[回退](w/WndBag#lastBag:132-145)：模式相同且上次对象非空、仍被当前主包[递归按引用包含](items/bags/Bag#contains)才复用该袋，否则打开当前主包。这里复用的不是窗口；换英雄后同类新袋也不等于旧袋。[袋内遍历](items/bags/Bag#L119-L154)
+
+[网格尺寸与标题](w/WndBag#L62-L68,WndBag:95-111)按横屏六列、竖屏四列，由主包容量减六加四再加一后向上取整求行数，不看当前袋的容量。格宽高相同，间隔只算相邻间隙，标题另占高度；标题仅在 `null` 时取袋名首字母大写，挑战值大于零时用 `EASY_COLOR`，居中时差值先转整数再整除。按[主包初始容量](actors/hero/Belongings#BACKPACK_SIZE,Belongings:35-45)，两种方向实际都是三十格或二十八格，而不是容量加六格装备再加金币。[首字母处理](utils/Utils#capitalize)直接取第一个字符，空袋名并不安全；显式空标题却不会走这个分支。
+
+[放格子](w/WndBag#placeItems,placeItem)从零开始，先依次画武器、护甲、四件杂项；每加一个按钮按列前进、到边换行、累计 `count`。缺装备时用[占位物](w/WndBag#L299-L302,Placeholder:304-306,isIdentified,isEquipped)，只有对应图像，名字为空，报告已鉴定、已装备，因而有装备底色却不能选。[物品取名](items/Item#name:404-406)
+
+只按 `container.items` 原顺序加非袋物品，不展开子袋。主包补空到累计数至少等于 `size`，然后强制在右下另加一个数量为当前金钱的临时金币；没有截断超额物品或检测重叠。子袋却在六件装备之后把计数重置为列数，坐标重置到第二行首，补到第二行起至少有 `size` 个格子，不加金币。竖屏时子袋前两格会与后两件杂项同坐标，不能擅自改成接着第六格排。[两条补空路径](w/WndBag#placeItems:171-200)、[金币构造](items/Gold#Gold:37-39)
+
+[标签](w/WndBag#WndBag:113-129,tabHeight)依次尝试主包、种子、卷轴、药水、法杖、钥匙、十字架链，跳过空对象，直接按引用设置每页选中状态。父类添加时先定位并取消选中，单页铺满，多页找宽度可整除的间距，必要时缩窄；选中页不响应点击，其他页点击先播音。[父类](w/WndTabbed#L25-L35,layoutTabs,L150-L169) [BagTab](w/WndBag#L244-L248,BagTab:250-257,select,layout:265-278,icon:280-296)保存袋子和图像，按类型选图，未知用主包图；未选时较淡、位置再上移，布局从原图重新复制并裁掉越过上沿的部分。[切页](w/WndBag#onClick:233-237)不原地重排，也不取消物品选择，而是关旧窗，用新袋子和原监听、模式、原始标题重建；因此未指定标题时会换成新袋名。
+
+## 哪些格子可以点
+
+[按钮及底色](w/WndBag#L319-L325,ItemButton:327-337,createChildren)由父构造链先建底块再建图标和文字，`ItemSlot` 构造中已经动态调用子类的 `item`，最后才保存按钮自己的物品引用、隐藏金币底块并定尺寸。[组件构造和定位](e/ui/Component#Component:13-16,setPos)、[格子构造](ui/ItemSlot#ItemSlot:90-93) [绑定](w/WndBag#item:371-390,item:418-421)先让父类刷新图像、状态、等级等；空格不活跃、隐藏主要内容并恢复普通底色，非空按装备与否换底色，已知诅咒优先于未鉴定的偏色。模式禁用既改活跃状态也改透明度，父节点不活跃时热区也不能点击。[父格子](ui/ItemSlot#item:148-200,enable)、[命中](e/TouchArea#onSignal)、[父节点](e/Gizmo#isActive)
+
+[布局](w/WndBag#layout:347-369)把底块放在格子起点，仅在允许显示且卷轴或药水的 `initials()` 非空时，从对应行按编号切出角标并追加，再由[父布局](ui/ItemSlot#layout)定位。编号零也有效；首次父构造触发布局时子类物品字段还为空，定位后才有图，重复布局没有主动移除旧角标。[父类绑定和透明度](ui/ItemSlot#item:192-199,enable)
+
+以下均先要求物品非空且 `name()` 非 `null`；模式决定是否启用，不改变排序，也不替调用者执行操作。[模式声明](w/WndBag#L56-L60)、[判断顺序](w/WndBag#item:387-417)
+
+- `ALL` 不再筛选，不等于没有监听。宠物页也用它，非空结果再按宠物种类和距离判断：接受时补足缺血、设冷却、分出一件并记录，满血也会吃；太远或不合食谱只提示。[宠物页](w/WndHero#L466-L470,L550-L557,feed)
+- `UNIDENTIFED`（原拼写）要求未鉴定；`UPGRADEABLE` 要能升级，未强化时还须低于十五级，已强化不受此限；`UPGRADEABLESIMPLE` 只问能否升级，`REINFORCED` 只问是否强化，`NOTREINFORCED` 同时要未强化且可升级。鉴定卷和升级卷分别指定前两种；普通铁匠两次都用简化判断，另一铁匠先选未强化物、再用 `ADAMANT` 选护甲、戒指、法杖、武器四类 Adamant 材料，拿到两件后另行验证。[过滤](w/WndBag#item:398-404)、[鉴定](items/scrolls/ScrollOfIdentify#L14-L15)、[升级](items/scrolls/ScrollOfUpgrade#L19-L20)、[升级材料](items/consumables/UpgradeBlobRed#execute)、[铁匠](w/WndBlacksmith#L53-L64,L84-L96)、[另一铁匠](w/WndBlacksmith2#L59-L72,L93-L106)
+- `UPGRADEDEW` 排除神器，要求可升级且等级严格低于 `max(5, 5 + trunc(最深层 / 3))`，法师把上限再加一。最深层为整数，源码的舍入在整除之后。露珠瓶收到非空物品才升级、扣五十容量并刷新快捷栏。[筛选](w/WndBag#item:391-400)、[层深](Statistics#deepestFloor)、[露珠瓶](items/DewVial#L294-L295,L392-L405)
+- `WEAPON` 收近战武器、回旋镖、`JupitersWraith`；`ARMOR` 收护甲；`ENCHANTABLE` 收近战武器、回旋镖和护甲，并不包含单独列在武器模式里的[这类投掷武器](items/weapon/missiles/JupitersWraith#L31-L31)。`EQUIPMENT` 用 `EquipableItem` 类型，不要求穿在身上。[条件](w/WndBag#item:406-415)、[配重石选武器后开平衡窗](items/consumables/Weightstone#L53-L54,L102-L109)、[刻笔](items/consumables/Stylus#execute)、[灌注卷](items/scrolls/ScrollOfMagicalInfusion#L20-L21)
+- `WAND`、`SEED`、`FOOD`、`POTION`、`SCROLL`、`JOURNALPAGES` 分别匹配法杖、植物种子、食物、药水、卷轴、日记页，含子类。[条件](w/WndBag#item:409-414) 例如[魔弹法杖](items/wands/WandOfMagicMissile#execute)、[号角](items/artifacts/HornOfPlenty#mode,execute)、[工具箱](items/artifacts/AlchemistsToolkit#mode,execute)、[法术书](items/artifacts/UnstableSpellbook#mode,execute)、[日记](items/teleporter/OtilukesJournal#mode,execute)请求各自的类型；[炼金锅](levels/features/AlchemyPot#L51-L71)取得种子后调用投掷，取消不投。
+- `QUICKSLOT` 看 `defaultAction` 是否非空，不看操作列表长度；`FOR_SALE` 要求价格为正，排除 `BookOfTranscendence`、`BookOfLife`、`BookOfDead` 和 `OtilukesJournal`，且不能是已装备的诅咒物品，是否已知诅咒无关。[条件](w/WndBag#item:396-397,item:405-405)
+
+## 点击、长按和返回分别交给谁
+
+[按下及松开](w/WndBag#onTouchDown,onTouchUp)先提亮并播点击声，松开恢复亮度。[短按](w/WndBag#onClick:434-450)再查静态的最后袋子是否包含该对象，或该物品是否仍装备。两者都不满足时只关窗，不调监听；例如主包右下的[临时金币](w/WndBag#placeItems:195-200)虽有名字，未放进包，也没有覆盖[默认未装备判断](items/Item#isEquipped)，在 `ALL` 下点击走此分支，不会打开操作页。[金币类型和动作](items/Gold#L19-L45)
+
+[长按](w/WndBag#onLongClick)不做上述归属复查。仅在没有监听且有默认动作时关窗、把对象写入零号快捷格、刷新并返回真；设置前清掉已有位置，刷新遍历现有按钮。[快捷栏](QuickSlot#setSlot,clearItem)、[刷新](ui/QuickSlotButton#refresh) 父按钮累计帧耗时到阈值，仅在返回真时重置热区、标记已处理并补松开，返回假仍可能在松开时触发普通点击。[按钮](e/ui/Button#longClick,createChildren,update)、[热区](e/TouchArea#onSignal) 反过来，从快捷按钮请求选择时按发起按钮的编号写入，空结果忽略；长按已有露珠瓶的快捷格先开露珠窗，那里可再要求换物品。[快捷按钮](ui/QuickSlotButton#onClick:190-192,onLongClick:194-199,onSelect:205-211)、[露珠窗](w/WndDewVial#L40-L48,L120-L122)
+
+[监听接口和退出键](w/WndBag#L465-L467,onMenuPressed,onBackPressed)允许 `onSelect(null)`。有监听时菜单键不关闭，返回则**先**回传空值再走父类隐藏；无监听时两键都可关闭。窗口外点击也可触发返回，父类隐藏从父节点移除并销毁窗口。[窗口](ui/Window#L46-L56,onSignal,onBackPressed,hide) 有效短按给监听的顺序恰好相反：先关窗再交原对象；无监听则把操作窗作为子窗口加入，包还在。[短按](w/WndBag#onClick:440-449)
+
+取消不等于无事发生。[背包卷轴](items/scrolls/InventoryScroll#doRead,L59-L79)读时标记是否刚识别，选中则先执行具体卷轴效果，再耗读卷时间、播音、解除隐形；取消时，非书本生成且刚识别的卷轴要[再确认](items/scrolls/InventoryScroll#confirmCancelation)，确认放弃才耗时并清标记，否定则重开选择，确认窗屏蔽返回。其他非书本卷轴尝试收回，不检查收回结果；书本生成的卷轴取消不走这两条路径。

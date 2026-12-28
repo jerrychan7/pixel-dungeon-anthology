@@ -1,0 +1,93 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Leech.java** — 91 lines, 9 symbols · used by 19 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java, +11 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.effects.Speck;
+6	import com.github.epd.sprout.items.wands.Wand;
+7	import com.github.epd.sprout.items.weapon.Weapon;
+8	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.CharSprite;
+11	import com.github.epd.sprout.sprites.ItemSprite;
+12	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+13	import com.watabou.utils.Random;
+14	
+15	public class Leech extends Weapon.Enchantment {
+16	
+17		private static final String TXT_VAMPIRIC = Messages.get(Leech.class, "name");
+18	
+19		private static ItemSprite.Glowing RED = new ItemSprite.Glowing(0x660022);
+20	
+21		@Override
+22		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+23			return false;
+24		}
+25	
+26		@Override
+27		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+28	
+29			int level = Math.max(0, weapon.level);
+30	
+31			// lvl 0 - 33%
+32			// lvl 1 - 43%
+33			// lvl 2 - 50%
+34			int maxValue = damage * (level + 2) / (level + 6);
+35			int effValue = Math.min(Random.IntRange(0, maxValue), attacker.HT
+36					- attacker.HP);
+37	
+38			if (effValue > 0) {
+39	
+40				attacker.HP += effValue;
+41				attacker.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f,
+42						1);
+43				attacker.sprite.showStatus(CharSprite.POSITIVE,
+44						Integer.toString(effValue));
+45	
+46				return true;
+47	
+48			} else {
+49				return false;
+50			}
+51		}
+52	
+53		@Override
+54		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+55	
+56			int level = Math.max(0, weapon.level);
+57	
+58			// lvl 0 - 33%
+59			// lvl 1 - 43%
+60			// lvl 2 - 50%
+61			int maxValue = damage * (level + 2) / (level + 6);
+62			int effValue = Math.min(Random.IntRange(0, maxValue), attacker.HT
+63					- attacker.HP);
+64	
+65			if (effValue > 0) {
+66	
+67				attacker.HP += effValue;
+68				attacker.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f,
+69						1);
+70				attacker.sprite.showStatus(CharSprite.POSITIVE,
+71						Integer.toString(effValue));
+72	
+73				return true;
+74	
+75			} else {
+76				return false;
+77			}
+78		}
+79	
+80		@Override
+81		public Glowing glowing() {
+82			return RED;
+83		}
+84	
+85		@Override
+86		public String name(String weaponName) {
+87			return String.format(TXT_VAMPIRIC, weaponName);
+88		}
+89	
+90	}
+91	

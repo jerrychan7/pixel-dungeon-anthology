@@ -1,0 +1,24 @@
+**app/src/main/java/com/github/epd/sprout/Dungeon.java** — 1374 lines, 166 symbols · used by 458 files: app/src/main/java/com/github/epd/sprout/actors/Actor.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, +450 more
+
+1306		public static PathFinder.Path findPath(Char ch, int from, int to, boolean pass[], boolean[] visible) {
+1307	
+1308			setupPassable();
+1309			if (ch.flying || ch.buff(Amok.class) != null) {
+1310				BArray.or(pass, Level.avoid, passable);
+1311			} else {
+1312				System.arraycopy(pass, 0, passable, 0, Dungeon.level.getLength());
+1313			}
+1314	
+1315			for (Char c : Actor.chars()) {
+1316				if (visible[c.pos]) {
+1317					passable[c.pos] = false;
+1318				}
+1319			}
+1320	
+1321			return PathFinder.find(from, to, passable);
+1322	
+1323		}
+1324	
+1325		public static int findStep(Char ch, int from, int to, boolean pass[], boolean[] visible) {
+
+(lines 1306–1325 of 1374 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

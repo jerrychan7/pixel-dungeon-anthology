@@ -1,0 +1,7 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/pilot/paused-unregistered/hunger.md sha256=841336129c6b1d79f2ff8e62020d7a1f76266af0f0c4128e6eaf3dc3fb0c7ba8
+porting.ignore/espd/full/hunger/targets.txt sha256=c7d345ca67ef10bac0da5598779cdcdbd413abd18f5ed0fd158ed8e4206836e4
+
+检查了 1 份文档、0 份源码，共 200 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=1

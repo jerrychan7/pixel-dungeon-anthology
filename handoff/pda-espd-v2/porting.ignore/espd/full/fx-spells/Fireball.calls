@@ -1,0 +1,10 @@
+
+Callers of "Fireball" (2):
+
+class com.github.epd.sprout.effects::Fireball (java) — app/src/main/java/com/github/epd/sprout/effects/Fireball.java:20
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:10
+
+method      placeTorch [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:204
+

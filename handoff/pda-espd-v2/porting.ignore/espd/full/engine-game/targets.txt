@@ -1,0 +1,4 @@
+app/src/main/java/com/watabou/noosa/Camera.java
+app/src/main/java/com/watabou/noosa/Game.java
+app/src/main/java/com/watabou/noosa/Scene.java
+app/src/main/java/com/watabou/noosa/TouchArea.java

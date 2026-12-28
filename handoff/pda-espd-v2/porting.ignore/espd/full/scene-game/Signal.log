@@ -1,0 +1,77 @@
+**app/src/main/java/com/watabou/utils/Signal.java** — 75 lines, 16 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/ui/GameLog.java, app/src/main/java/com/github/epd/sprout/ui/Window.java, app/src/main/java/com/github/epd/sprout/utils/GLog.java, app/src/main/java/com/watabou/input/Keys.java, app/src/main/java/com/watabou/input/Touchscreen.java, app/src/main/java/com/watabou/noosa/Scene.java, app/src/main/java/com/watabou/noosa/TouchArea.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java
+
+1	
+2	package com.watabou.utils;
+3	
+4	import java.util.LinkedList;
+5	
+6	public class Signal<T> {
+7	
+8		private LinkedList<Listener<T>> listeners = new LinkedList<Signal.Listener<T>>();
+9	
+10		private boolean canceled;
+11	
+12		private boolean stackMode;
+13	
+14		public Signal() {
+15			this(false);
+16		}
+17	
+18		public Signal(boolean stackMode) {
+19			this.stackMode = stackMode;
+20		}
+21	
+22		public synchronized void add(Listener<T> listener) {
+23			if (!listeners.contains(listener)) {
+24				if (stackMode) {
+25					listeners.addFirst(listener);
+26				} else {
+27					listeners.addLast(listener);
+28				}
+29			}
+30		}
+31	
+32		public synchronized void remove(Listener<T> listener) {
+33			listeners.remove(listener);
+34		}
+35	
+36		public synchronized void removeAll() {
+37			listeners.clear();
+38		}
+39	
+40		public synchronized void replace(Listener<T> listener) {
+41			removeAll();
+42			add(listener);
+43		}
+44	
+45		public synchronized int numListeners() {
+46			return listeners.size();
+47		}
+48	
+49		public synchronized void dispatch(T t) {
+50	
+51			@SuppressWarnings("unchecked")
+52			Listener<T>[] list = listeners.toArray(new Listener[0]);
+53	
+54			canceled = false;
+55			for (Listener<T> listener : list) {
+56	
+57				if (listeners.contains(listener)) {
+58					listener.onSignal(t);
+59					if (canceled) {
+60						return;
+61					}
+62				}
+63	
+64			}
+65		}
+66	
+67		public void cancel() {
+68			canceled = true;
+69		}
+70	
+71		public interface Listener<T> {
+72			void onSignal(T t);
+73		}
+74	}
+75	

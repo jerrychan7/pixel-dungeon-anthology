@@ -1,0 +1,16 @@
+**next** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Actor.java:148
+**Signature:** `void ()`
+
+protected
+
+```java
+148		public void next() {
+149			if (current == this) {
+150				current = null;
+151			}
+152		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** call (app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:114), call (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:153), onZapComplete (app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:113), call (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:159), call (app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:118), onZapComplete (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:148), call (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:171), call (app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:173), onZapComplete (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:155), call (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:167), call (app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:120), call (app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:118), +24 more

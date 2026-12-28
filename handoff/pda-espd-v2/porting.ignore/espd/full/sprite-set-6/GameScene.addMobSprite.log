@@ -1,0 +1,16 @@
+**addMobSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:547
+**Signature:** `void (Mob mob)`
+
+```java
+547		private void addMobSprite(Mob mob) {
+548			CharSprite sprite = mob.sprite();
+549			sprite.visible = Dungeon.visible[mob.pos];
+550			mobs.add(sprite);
+551			sprite.link(mob);
+552		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** sprite (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147), add (app/src/main/java/com/watabou/noosa/Group.java:73), link (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:84), Mob (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:49), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90)
+**Called by ←** create (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:188), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:612), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:618)

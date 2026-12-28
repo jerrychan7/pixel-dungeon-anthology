@@ -1,0 +1,921 @@
+{
+  "symbol": "setSize",
+  "targets": [
+    {
+      "name": "setSize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+      "startLine": 26,
+      "id": "method:2a84676f204c8fe820905a92c42163ff",
+      "qualifiedName": "com.watabou.noosa.ui::Component::setSize",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Component.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "setSize",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+        "startLine": 26,
+        "id": "method:2a84676f204c8fe820905a92c42163ff",
+        "qualifiedName": "com.watabou.noosa.ui::Component::setSize",
+        "language": "java"
+      },
+      "roots": [
+        "method:2a84676f204c8fe820905a92c42163ff"
+      ],
+      "callers": [
+        {
+          "id": "method:063d1e29f4da343bbfc28148c8fe7f54",
+          "name": "WndItem",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndItem.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            67
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1b40767717996c967366df16eb1f07c2",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 46,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            141,
+            229
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1c9121b78c7a2ee9e10e395416338333",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:24214ea49bbe2612365dd905c2b4316a",
+          "name": "LootIndicator",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java",
+          "startLine": 15,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 37,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            226
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:553a0c3b51435fec6fa218595266d336",
+          "name": "ActionIndicator",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:57fd5a170f7f818e71dc991c10919579",
+          "name": "DangerIndicator",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:58ba1709d42545f9723e95b357f7db1c",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            55,
+            64
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5a4735ae5451c9c702101beeacf21bdf",
+          "name": "WndLangs",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndLangs.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            67,
+            164
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:65613830eb7f0fb36df7663089d52c2c",
+          "name": "ResumeIndicator",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java",
+          "startLine": 11,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:73c3f395fa387782363cd059d1dd48d8",
+          "name": "DashboardItem",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 218,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            224
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7822f73ca28d1beee35a22b22550a9cc",
+          "name": "WndClass",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndClass.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7c80fc2cc5faeb4e908f3455f41099fb",
+          "name": "updateList",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java",
+          "startLine": 96,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:84e09afb672cf1c029418eb36512fead",
+          "name": "WndJournal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndJournal.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 50,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62,
+            157
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:946c473ea3f72907e9e48a7668311356",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            117
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 54,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            80
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e450e62a65895402e149cb0023714b9d",
+          "name": "AttackIndicator",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java",
+          "startLine": 28,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+          "startLine": 21,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62,
+            72
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:063d1e29f4da343bbfc28148c8fe7f54",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btn.setSize"
+          },
+          "line": 67,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "archs.setSize"
+          },
+          "line": 141,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "archs.setSize"
+          },
+          "line": 229,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1c9121b78c7a2ee9e10e395416338333",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "archs.setSize"
+          },
+          "line": 52,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:24214ea49bbe2612365dd905c2b4316a",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "setSize"
+          },
+          "line": 18,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "archs.setSize"
+          },
+          "line": 49,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "sb.setSize"
+          },
+          "line": 226,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:553a0c3b51435fec6fa218595266d336",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "setSize"
+          },
+          "line": 19,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:57fd5a170f7f818e71dc991c10919579",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "setSize"
+          },
+          "line": 25,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.setSize"
+          },
+          "line": 55,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnStay.setSize"
+          },
+          "line": 64,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:5a4735ae5451c9c702101beeacf21bdf",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btn.setSize"
+          },
+          "line": 67,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:5a4735ae5451c9c702101beeacf21bdf",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "creditsBtn.setSize"
+          },
+          "line": 164,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:65613830eb7f0fb36df7663089d52c2c",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "setSize"
+          },
+          "line": 14,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:73c3f395fa387782363cd059d1dd48d8",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "setSize"
+          },
+          "line": 224,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:7822f73ca28d1beee35a22b22550a9cc",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "tab.setSize"
+          },
+          "line": 34,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7c80fc2cc5faeb4e908f3455f41099fb",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "content.setSize"
+          },
+          "line": 130,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:84e09afb672cf1c029418eb36512fead",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "content.setSize"
+          },
+          "line": 56,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "archs.setSize"
+          },
+          "line": 62,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "gameOver.setSize"
+          },
+          "line": 157,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:946c473ea3f72907e9e48a7668311356",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "archs.setSize"
+          },
+          "line": 117,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "archs.setSize"
+          },
+          "line": 80,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e450e62a65895402e149cb0023714b9d",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "setSize"
+          },
+          "line": 34,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "content.setSize"
+          },
+          "line": 62,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "method:2a84676f204c8fe820905a92c42163ff",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "archs.setSize"
+          },
+          "line": 72,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 20,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "WndItem",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndItem.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        67
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 46,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        141,
+        229
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "LootIndicator",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java",
+      "startLine": 15,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 37,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 121,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        226
+      ],
+      "recursive": false
+    },
+    {
+      "name": "ActionIndicator",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "DangerIndicator",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        55,
+        64
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndLangs",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndLangs.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        67,
+        164
+      ],
+      "recursive": false
+    },
+    {
+      "name": "ResumeIndicator",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java",
+      "startLine": 11,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "DashboardItem",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 218,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        224
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndClass",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndClass.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateList",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java",
+      "startLine": 96,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndJournal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndJournal.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 50,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62,
+        157
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        117
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 54,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        80
+      ],
+      "recursive": false
+    },
+    {
+      "name": "AttackIndicator",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java",
+      "startLine": 28,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+      "startLine": 21,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62,
+        72
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 20,
+  "limit": 2000,
+  "truncated": false
+}

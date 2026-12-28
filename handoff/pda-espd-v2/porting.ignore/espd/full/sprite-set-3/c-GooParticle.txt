@@ -1,0 +1,26 @@
+
+Callers of "GooParticle" — 6 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.sprites::DemonGooSprite::GooParticle (java) — app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::DemonGooSprite::GooParticle::GooParticle (java) — app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java:72 (0):
+
+  (no callers)
+
+class com.github.epd.sprout.sprites::GooSprite::GooParticle (java) — app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GooSprite::GooParticle::GooParticle (java) — app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java:72 (0):
+
+  (no callers)
+
+class com.github.epd.sprout.sprites::PoisonGooSprite::GooParticle (java) — app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::PoisonGooSprite::GooParticle::GooParticle (java) — app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java:72 (0):
+
+  (no callers)

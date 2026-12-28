@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndDescend.java** — 61 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Statistics;
+6	import com.github.epd.sprout.items.DewVial;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.scenes.PixelScene;
+9	import com.github.epd.sprout.sprites.ItemSprite;
+10	import com.github.epd.sprout.ui.NewRedButton;
+11	import com.github.epd.sprout.ui.RenderedTextMultiline;
+12	import com.github.epd.sprout.ui.Window;
+13	import com.github.epd.sprout.utils.Utils;
+14	
+15	public class WndDescend extends Window {
+16	
+17		private static final String TXT_MESSAGE = Messages.get(WndDescend.class, "msg");
+18		private static final String TXT_REWARD = Messages.get(WndDescend.class, "ok");
+19	
+20		private static final int WIDTH = 120;
+21		private static final int BTN_HEIGHT = 20;
+22		private static final int GAP = 2;
+23	
+24		public WndDescend() {
+25	
+26			super();
+27	
+28			DewVial dewvial = new DewVial();
+29	
+30			IconTitle titlebar = new IconTitle();
+31			titlebar.icon(new ItemSprite(dewvial.image(), null));
+32			titlebar.label(Utils.capitalize(dewvial.name()));
+33			titlebar.setRect(0, 0, WIDTH, 0);
+34			add(titlebar);
+35	
+36			RenderedTextMultiline message = PixelScene
+37					.renderMultiline(TXT_MESSAGE, 6);
+38			message.maxWidth(WIDTH);
+39			message.setPos(0, titlebar.bottom() + GAP);
+40			add(message);
+41	
+42			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+43				@Override
+44				protected void onClick() {
+45					Dungeon.level.forcedone = true;
+46					if (!Dungeon.level.cleared){
+47						Statistics.prevfloormoves = 0;
+48					}
+49					hide();
+50				}
+51			};
+52			btnReward.setRect(0, message.top() + message.height() + GAP, WIDTH,
+53					BTN_HEIGHT);
+54			add(btnReward);
+55	
+56			resize(WIDTH, (int) btnReward.bottom());
+57		}
+58	
+59	
+60	}
+61	

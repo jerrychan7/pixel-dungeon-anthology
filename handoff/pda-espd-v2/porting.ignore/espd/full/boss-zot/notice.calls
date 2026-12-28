@@ -1,0 +1,223 @@
+
+Callers of "notice" — 22 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::BanditKing::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:66 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::CrabKing::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:144 (2):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:203
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::DM300::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:218 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::DemonGoo::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:160 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::FishProtector::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:117 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::ForestProtector::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:117 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::Goo::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:211 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::GraveProtector::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:116 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::King::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:220 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::Mob::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816 (28):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:847
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java:68
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:118
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:220
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:80
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:274
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:68
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:216
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:50
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:162
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:882
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:213
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:179
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:119
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:117
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:87
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:162
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:202
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java:54
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:102
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:119
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:153
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:804
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:146
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:222
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:99
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:184
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:167
+
+
+method com.github.epd.sprout.actors.mobs::Otiluke::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:78 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::PoisonGoo::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:214 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::RatBoss::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ShadowYog::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:160 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::SkeletonKing::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:100 (2):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:223
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::Tengu::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:177 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::TenguDen::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:151 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::TenguEscape::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:165 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::ThiefKing::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:85 (2):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:190
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::VaultProtector::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:115 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+
+method com.github.epd.sprout.actors.mobs::Yog::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:200 (2):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+
+method      spawnFists
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:92
+
+
+method com.github.epd.sprout.actors.mobs::Zot::notice (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:272 (1):
+
+method      notice
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:816
+

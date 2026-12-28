@@ -1,0 +1,10 @@
+
+Callers of "isCharmedBy" (2):
+
+method com.github.epd.sprout.actors::Char::isCharmedBy (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:360
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:916
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1164
+

@@ -1,0 +1,212 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java** — 210 lines, 22 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Terror;
+10	import com.github.epd.sprout.effects.CellEmitter;
+11	import com.github.epd.sprout.effects.particles.PurpleParticle;
+12	import com.github.epd.sprout.items.bombs.InactiveMrDestructo2;
+13	import com.github.epd.sprout.items.weapon.enchantments.Death;
+14	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.mechanics.Ballistica;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.github.epd.sprout.sprites.CharSprite;
+20	import com.github.epd.sprout.sprites.MrDestructo2dot0Sprite;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.github.epd.sprout.utils.Utils;
+23	import com.watabou.utils.Random;
+24	
+25	import java.util.HashSet;
+26	
+27	public class MrDestructo2dot0 extends Mob {
+28	
+29		private static final String TXT_DEATHGAZE_KILLED = Messages.get(MrDestructo2dot0.class, "kill");
+30	
+31		{
+32			name = Messages.get(this, "name");
+33			spriteClass = MrDestructo2dot0Sprite.class;
+34			hostile = false;
+35			state = HUNTING;
+36			HP = HT = 200;
+37			defenseSkill = 35;
+38	
+39			properties.add(Property.IMMOVABLE);
+40		}
+41	
+42	
+43		private static final float SPAWN_DELAY = 0.1f;
+44	
+45		@Override
+46		public int dr() {
+47			return 35;
+48		}
+49	
+50	
+51		@Override
+52		protected boolean act() {
+53			return super.act();
+54		}
+55	
+56		@Override
+57		public void move(int step) {
+58		}
+59	
+60		@Override
+61		protected Char chooseEnemy() {
+62	
+63			if (enemy == null || !enemy.isAlive()) {
+64				HashSet<Mob> enemies = new HashSet<Mob>();
+65				for (Mob mob : Dungeon.level.mobs) {
+66					if (mob.hostile && Level.fieldOfView[mob.pos]) {
+67						enemies.add(mob);
+68					}
+69				}
+70	
+71				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+72			}
+73	
+74			return enemy;
+75		}
+76	
+77	
+78		public static MrDestructo2dot0 spawnAt(int pos) {
+79	
+80			MrDestructo2dot0 b = new MrDestructo2dot0();
+81	
+82			b.pos = pos;
+83			b.state = b.HUNTING;
+84			GameScene.add(b, SPAWN_DELAY);
+85	
+86			return b;
+87	
+88		}
+89	
+90		private Ballistica beam;
+91	
+92		@Override
+93		protected boolean canAttack(Char enemy) {
+94	
+95			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+96	
+97			return beam.subPath(1, beam.dist).contains(enemy.pos);
+98		}
+99	
+100		@Override
+101		public int attackSkill(Char target) {
+102			return 30 + (Dungeon.depth);
+103		}
+104	
+105		@Override
+106		protected float attackDelay() {
+107			return 0.5f;
+108		}
+109	
+110		@Override
+111		protected boolean doAttack(Char enemy) {
+112	
+113			spend(attackDelay());
+114	
+115			boolean rayVisible = false;
+116	
+117			for (int i : beam.subPath(0, beam.dist)) {
+118				if (Dungeon.visible[i]) {
+119					rayVisible = true;
+120				}
+121			}
+122	
+123			if (rayVisible) {
+124				sprite.attack(beam.collisionPos);
+125				return false;
+126			} else {
+127				attack(enemy);
+128				return true;
+129			}
+130		}
+131	
+132		@Override
+133		public boolean attack(Char enemy) {
+134	
+135			for (int pos : beam.subPath(1, beam.dist)) {
+136	
+137				Char ch = Actor.findChar(pos);
+138				if (ch == null) {
+139					continue;
+140				}
+141	
+142				if (hit(this, ch, true)) {
+143					ch.damage(Random.NormalIntRange(Dungeon.depth + 20, Dungeon.depth + 32), this);
+144					yell(Messages.get(this, "atk"));
+145					damage(Random.NormalIntRange(5, 10), this);
+146	
+147					if (Dungeon.visible[pos]) {
+148						ch.sprite.flash();
+149						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+150								Random.IntRange(1, 2));
+151					}
+152	
+153					if (!ch.isAlive() && ch == Dungeon.hero) {
+154						Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+155								Utils.indefinite(name)));
+156						GLog.n(TXT_DEATHGAZE_KILLED, name);
+157					}
+158				} else {
+159					ch.sprite.showStatus(CharSprite.NEUTRAL, ch.defenseVerb());
+160				}
+161			}
+162	
+163			return true;
+164		}
+165	
+166		@Override
+167		public void beckon(int cell) {
+168		}
+169	
+170		@Override
+171		public String description() {
+172			return Messages.get(this, "desc");
+173		}
+174	
+175	
+176		@Override
+177		public void die(Object cause) {
+178	
+179			yell(Messages.get(this, "die"));
+180			Dungeon.level.drop(new InactiveMrDestructo2(), pos);
+181			super.die(cause);
+182	
+183	
+184		}
+185	
+186		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+187	
+188		static {
+189			RESISTANCES.add(Death.class);
+190			RESISTANCES.add(Leech.class);
+191		}
+192	
+193		@Override
+194		public HashSet<Class<?>> resistances() {
+195			return RESISTANCES;
+196		}
+197	
+198		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+199	
+200		static {
+201			IMMUNITIES.add(Terror.class);
+202			IMMUNITIES.add(ToxicGas.class);
+203		}
+204	
+205		@Override
+206		public HashSet<Class<?>> immunities() {
+207			return IMMUNITIES;
+208		}
+209	}
+210	

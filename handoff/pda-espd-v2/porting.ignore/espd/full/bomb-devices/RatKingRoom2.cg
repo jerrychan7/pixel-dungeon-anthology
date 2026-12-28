@@ -1,0 +1,66 @@
+2	package com.github.epd.sprout.levels.rooms.special;
+21	public class RatKingRoom2 extends SpecialRoom {
+23		@Override
+24		public boolean canConnect(Room r) {
+25			//never at the end of a connection room, or at the entrance
+26			return r instanceof EmptyRoom && super.canConnect(r);
+27		}
+29		//reduced max size to limit chest numbers.
+30		// normally would gen with 8-28, this limits it to 8-16
+31		@Override
+32		public int maxHeight() {
+33			return 7;
+34		}
+36		public int maxWidth() {
+37			return 7;
+38		}
+40		public void paint(Level level) {
+42			Painter.fill(level, this, Terrain.WALL);
+43			Painter.fill(level, this, 1, Terrain.EMPTY_SP);
+45			Door entrance = entrance();
+46			entrance.set(Door.Type.HIDDEN);
+47			int door = entrance.x + entrance.y * level.getWidth();
+49			for (int i = left + 1; i < right; i++) {
+50				addChest(level, (top + 1) * level.getWidth() + i, door);
+51				addChest(level, (bottom - 1) * level.getWidth() + i, door);
+52			}
+54			for (int i = top + 2; i < bottom - 1; i++) {
+55				addChest(level, i * level.getWidth() + left + 1, door);
+56				addChest(level, i * level.getWidth() + right - 1, door);
+57			}
+59			RatKingDen king = new RatKingDen();
+60			king.pos = level.pointToCell(random(2));
+61			level.mobs.add(king);
+62		}
+64		private static void addChest(Level level, int pos, int door) {
+66			if (pos == door - 1 || pos == door + 1 || pos == door - level.getWidth()
+67					|| pos == door + level.getWidth()) {
+68				return;
+69			}
+71			Item prize;
+72			switch (Random.Int(8)) {
+73				case 0:
+74					prize = new Egg();
+75					break;
+76				case 1:
+77					prize = new Phaseshift.Seed();
+78					break;
+79				case 2:
+80					prize = Generator.random(Generator.Category.BERRY);
+81					break;
+82				case 3:
+83					prize = new Starflower.Seed();
+84					break;
+85				case 5:
+86					prize = new ActiveMrDestructo2();
+87					break;
+88				case 6:
+89					prize = new SeekingClusterBombItem();
+90					break;
+91				default:
+92					prize = new Gold(Random.IntRange(100, 500));
+93					break;
+94			}
+96			level.drop(prize, pos).type = Heap.Type.CHEST;
+97		}
+98	}

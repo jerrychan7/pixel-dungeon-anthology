@@ -1,0 +1,14 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/artifact-rose/work.md sha256=6dacb63a7703c3d73cce0e23a984b87eb1b9e39990fdb4e7d09cb0e49f3b1a20
+porting.ignore/espd/full/artifact-rose/targets.txt sha256=625c3ac00a8a541c7906123a41ce04a8b54dad4a42643ac401a4569724679cc0
+docs/research/espd/work.md:35:336  行段不在符号 element 内部：element:101-107  ← - 再召唤在深度小于 26 时按 `(深度−1)/5` 整除分组，先选敌（此时未主动重算视野），无敌抽环境台词，有敌按是否首领层再选；更深只播声音。复活护符及击败首领的台词方法分别随机取句、按是否第 25 层分组再取句，都播声音；未查到这两方法的调用，不据此新增触发。[DriedRose.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java#saySpawned,VOICE_AMBIENT,VOICE_ENEMIES,sayAnkh,VOICE_BLESSEDANKH,sayBossBeaten,VOICE_BOSSBEATEN) [Random.java](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#element:101-107,element:110-115)
+docs/research/espd/work.md:116:354  行段不在符号 element 内部：element:105-115  ← - 同一局构造第二朵玫瑰，检查旧实例可见的三个标志一并清零而花瓣计数保留；只留一个避让但不可通行的邻格，对照诅咒触发只响声和正常召唤成功。随机集合非空才抽，台词数组即使一个元素也取样，不能把只剩一项优化掉。[DriedRose.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java#DriedRose:63-66,execute,act:211-228) [RedWraith.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java#spawnAt) [Random.java](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#element:105-115)
+
+检查了 1 份文档、0 份源码，共 181 条引用（跳过 0 条外链）：2 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java show=53 coverage=53 一致=true 已指到=53 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java show=25 coverage=25 一致=true 已指到=25 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=6

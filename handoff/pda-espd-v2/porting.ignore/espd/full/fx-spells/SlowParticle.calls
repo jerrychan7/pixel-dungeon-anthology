@@ -1,0 +1,12 @@
+
+Callers of "SlowParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::MagicMissile::SlowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:298 (1):
+
+method      slowness [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:142
+
+
+method com.github.epd.sprout.effects::MagicMissile::SlowParticle::SlowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:315 (0):
+
+  (no callers)

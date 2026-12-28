@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+let text=fs.readFileSync('work.md','utf8');
+if(createHash('sha256').update(text).digest('hex')!=='d219cccf18f9a3103f65beb12deeb1aadb57aad311172cc2f8c6d368cb8ef967')throw Error('input');
+function change(from,to){if(text.split(from).length!==2)throw Error(from); text=text.replace(from,to.replaceAll('@/', '/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/'));}
+change('但近战耗时从','但近战传给 `spend` 的基数从');
+change('不是均匀抽一次。','不是均匀抽一次。\n\n减伤抽法由调用方决定，不要让 `dr()` 自己抽随机数。[普通攻击](@/actors/Char.java#L129-L136)先从零到 `dr()` 闭区间抽减伤再抽伤害；[炸弹](@/items/bombs/Bomb.java#L233-L244)和[塔](@/actors/mobs/Tower.java#L155-L165)先抽伤害，再减去不含正上界的 [Random.Int(dr())](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L25-L27)，差值大于零才调 `damage`。[骷髅](@/actors/mobs/Skeleton.java#L46-L56)、[化石骷髅](@/actors/mobs/FossilSkeleton.java#L50-L59)、[苔藓骷髅](@/actors/mobs/MossySkeleton.java#L81-L90)先执行父类死亡处理，再对八邻存活角色抽伤害，减去零至 `dr()/2` 截断值之间的闭区间随机数，最低为零，零也调用 `damage`。若这次[移除发经验](@/actors/mobs/Mob.java#destroy)刚好让相邻龙[升级](@/actors/mobs/pets/PET.java#earnExp)，爆炸读取的是新等级的减伤。');
+change('`stay` 禁止靠近，不禁止原地攻击。','`stay` 禁止靠近，不禁止原地攻击。[停留按钮](@/windows/WndHero.java#L489-L494)只翻转该标志；[城市](@/levels/CityBossLevel.java#L192-L198)、[洞穴](@/levels/CavesBossLevel.java#L253-L259)、[监狱](@/levels/PrisonBossLevel.java#L106-L112)首领层搬动宠物时也检查它，未停留才直接改位置，再移精灵。');
+change('两路都扣近战时间','两路都把近战基数交给 `spend`');
+change('不是等待同样长的动画。','不是等待同样长的动画。\n\n上文一拍、近战延迟和下文吐息时间都是传给 `spend` 的基数。[角色扣时](@/actors/Char.java#L316-L333)把基数除以倍率再交给行动者：倍率从 1 起，有 `Slow` 乘 0.5，否则有 `Chill` 乘它的速度系数，随后 `Speed`、`Haste` 各自存在就各乘二。比如只有减速的[绿龙吐息](@/actors/mobs/pets/GreenDragon.java#L124-L135)推进 4 而不是 2，冷却仍重置为 1000。[追猎移动](@/actors/mobs/Mob.java#L927-L930)还要先以 `1/speed()` 求基数，[宠物速度](@/actors/mobs/pets/PET.java#speed)在父类速度上按 `1.2` 的宠物加速等级次方放大，等级上限 10。');
+change('结算先扣 `TIME_TO_ZAP`','结算先调用 `spend(TIME_TO_ZAP)`');
+change('除绿龙耗时 2 外都耗时 1','除绿龙扣时基数为 2 外都为 1');
+change('抗性状态参与时长计算，不等于免疫。','若冻住的是持药水的[盗贼](@/actors/buffs/Frost.java#L50-L55)，还会在其位置摔碎药水并清空携物。抗性状态参与时长计算，不等于免疫。');
+change('可燃地面烧尽变余烬。','还烧格上的物堆，火可向四邻可燃格传播，可燃地面烧尽变余烬。');
+change('英雄花 `1/speed()` 时间并置忙。','英雄将 `1/speed()` 交给[自己的扣时方法](@/actors/hero/Hero.java#L459-L464)并置忙，沙漏冻结若接管该时间就不再走父类扣时。[龙的精灵](@/actors/mobs/Mob.java#L260-L269)仅在精灵可见且至少一端在玩家视野内时播放移动，否则直接定位；[再次选中仍在移动的角色](@/actors/Actor.java#L186-L206)会等[移动完成通知](@/sprites/CharSprite.java#L408-L418)。');
+const previous=text.split('\n').find(x=>x.startsWith('- [楼梯等操作]')).split('[关卡行动者]')[0];
+change(previous,'- 带走时先把六项写给英雄，再销毁宠物并置跟随，但入口的条件不同。[英雄走楼梯等操作](@/actors/hero/Hero.java#L913-L930,L953-L963,L1020-L1030,L1062-L1072,L1110-L1120)要在本层找到第一只宠物且英雄八邻有任一宠物，并不比对两者身份。[层间场景](@/scenes/InterlevelScene.java#L365-L365,L399-L399,L410-L410,L454-L454,L510-L512,L541-L562)的 `checkPetPort` 不查相邻，却要求找到宠物且 `fallIntoPit` 为假；其中日志入口只有分支 0、5、8 才调用，[弱地板房坠落](@/levels/features/Chasm.java#L127-L137)会把该标志置真。[传送日志的返回操作](@/items/teleporter/OtilukesJournal.java#L326-L326,L365-L385)则只要求找到宠物。各入口执行检查但条件不满足时都不拷贝、不销毁，只把跟随改为 `haspet && petfollow`。\n- [切换关卡](@/Dungeon.java#L767-L783)先定英雄位置，再检查 `respawnerPet()` 非空后重新调用并登记，随后观察并尝试存档；不是在这里立即生成龙。');
+change('按编号创建和按存档类名还原分开','按英雄 `petType` 重建与按 `src/logic/register/actors-mobs-pets.ts` 登记的稳定编号读档分开，不能把运行时类名存为键');
+change('`PET.cooldown` 是吐息整数','[PET.cooldown](@/actors/mobs/pets/PET.java#cooldown,COOLDOWN,storeInBundle,restoreFromBundle) 是吐息整数');
+change('`breathCooldown`','`cooldownValue`');
+change('名字、提示与说明放 `src/content/`，保留按类取词的区别和绿龙击杀文本的初始化时机。','名字、提示与说明的词条放在各自使用目录下的 `i18n/`，保留按类取词的区别。[绿龙原本静态缓存击杀译文](@/actors/mobs/pets/GreenDragon.java#L39-L40,L149-L153)，网页版按翻译约定改为输出时取词，不在静态初值读取译文。');
+change('耗时走行动者时间','扣时委托角色 `spend`，不直接给行动时间加基数');
+change('逻辑发出带龙标识、目标格和完成通知的请求；','需等攻击动画时，逻辑用 `waitFor` 登记后续动作，只将等待编号、龙标识、目标格等普通数据发给画面，不传函数。画面通过 `GameInput.finish(编号)` 通知逻辑恢复；');
+change('带它换层且堵住所有邻格再放开一格。','在旧层与龙相邻时走楼梯，堵住新层英雄的所有邻格再放开一格。另测旧层只有一条停留在远处的龙且原本未跟随时，[楼梯检查](@/actors/hero/Hero.java#L913-L930,L953-L963)不带走它。');
+fs.writeFileSync('work.md',text);

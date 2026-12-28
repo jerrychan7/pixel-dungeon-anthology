@@ -1,0 +1,167 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java** — 165 lines, 17 symbols · used by 21 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareShuriken.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Dart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java, +13 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.PinCushion;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.hero.HeroClass;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.rings.RingOfSharpshooting;
+13	import com.github.epd.sprout.items.weapon.Weapon;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.GameScene;
+16	import com.github.epd.sprout.windows.WndOptions;
+17	import com.watabou.utils.Random;
+18	
+19	import java.util.ArrayList;
+20	
+21	public class MissileWeapon extends Weapon {
+22	
+23		private static final String TXT_MISSILES = Messages.get(MissileWeapon.class, "missiles");
+24		private static final String TXT_YES = Messages.get(MissileWeapon.class, "yes");
+25		private static final String TXT_NO = Messages.get(MissileWeapon.class, "no");
+26		private static final String TXT_R_U_SURE = Messages.get(MissileWeapon.class, "sure");
+27	
+28		{
+29			stackable = true;
+30			levelKnown = true;
+31			defaultAction = AC_THROW;
+32			usesTargeting = true;
+33		}
+34	
+35		@Override
+36		public ArrayList<String> actions(Hero hero) {
+37			ArrayList<String> actions = super.actions(hero);
+38			if (hero.heroClass != HeroClass.HUNTRESS
+39					&& hero.heroClass != HeroClass.ROGUE) {
+40				actions.remove(AC_EQUIP);
+41				actions.remove(AC_UNEQUIP);
+42			}
+43			return actions;
+44		}
+45	
+46		@Override
+47		protected void onThrow(int cell) {
+48			Char enemy = Actor.findChar(cell);
+49			if (enemy == null || enemy == curUser) {
+50				if (this instanceof Boomerang || this instanceof JupitersWraith)
+51					super.onThrow(cell);
+52				else
+53					miss(cell);
+54			} else {
+55				if (!curUser.shoot(enemy, this)) {
+56					miss(cell);
+57				} else if (!(this instanceof Boomerang || this instanceof JupitersWraith)) {
+58					int bonus = 0;
+59	
+60					for (Buff buff : curUser.buffs(RingOfSharpshooting.Aim.class))
+61						bonus += ((RingOfSharpshooting.Aim) buff).level;
+62	
+63					if (curUser.heroClass == HeroClass.HUNTRESS
+64							&& enemy.buff(PinCushion.class) == null)
+65						bonus += 3;
+66	
+67					if (Random.Float() > Math.pow(0.7, bonus)) {
+68						if (enemy.isAlive())
+69							Buff.affect(enemy, PinCushion.class).stick(this);
+70						else
+71							Dungeon.level.drop(this, enemy.pos).sprite.drop();
+72					}
+73				}
+74			}
+75		}
+76	
+77		protected void miss(int cell) {
+78			int bonus = 0;
+79			for (Buff buff : curUser.buffs(RingOfSharpshooting.Aim.class)) {
+80				bonus += ((RingOfSharpshooting.Aim) buff).level;
+81			}
+82	
+83			// degraded ring of sharpshooting will even make missed shots break.
+84			if (Random.Float() < Math.pow(0.6, -bonus))
+85				super.onThrow(cell);
+86		}
+87	
+88		@Override
+89		public void proc(Char attacker, Char defender, int damage) {
+90	
+91			super.proc(attacker, defender, damage);
+92	
+93			Hero hero = (Hero) attacker;
+94			if (hero.rangedWeapon == null && stackable) {
+95				if (quantity == 1) {
+96					doUnequip(hero, false, false);
+97				} else {
+98					detach(null);
+99				}
+100			}
+101		}
+102	
+103		@Override
+104		public boolean doEquip(final Hero hero) {
+105			GameScene.show(new WndOptions(TXT_MISSILES, TXT_R_U_SURE, TXT_YES,
+106					TXT_NO) {
+107				@Override
+108				protected void onSelect(int index) {
+109					if (index == 0) {
+110						MissileWeapon.super.doEquip(hero);
+111					}
+112				}
+113			});
+114	
+115			return false;
+116		}
+117	
+118		@Override
+119		public Item random() {
+120			return this;
+121		}
+122	
+123		@Override
+124		public boolean isUpgradable() {
+125			return false;
+126		}
+127	
+128		@Override
+129		public boolean isIdentified() {
+130			return true;
+131		}
+132	
+133		@Override
+134		public String info() {
+135	
+136			String name = name();
+137			StringBuilder info = new StringBuilder(desc());
+138	
+139			info.append(Messages.get(this, "avgdmg", MIN, MAX));
+140	
+141			if (Dungeon.hero.belongings.backpack.items.contains(this)) {
+142				if (STR > Dungeon.hero.STR()) {
+143					info.append(Messages.get(this, "decreased", name));
+144				}
+145				if (STR < Dungeon.hero.STR()
+146						&& Dungeon.hero.heroClass == HeroClass.HUNTRESS) {
+147					info.append(Messages.get(this, "increased", name));
+148				}
+149			}
+150	
+151			info.append(Messages.get(this, "distance"));
+152	
+153			if (isEquipped(Dungeon.hero)) {
+154				info.append(Messages.get(this, "ready", name));
+155			}
+156	
+157			if (enchantment != null) {
+158				info.append("\n\n" + Messages.get(Weapon.class, "enchanted", enchantment.name()));
+159				info.append(" " + Messages.get(enchantment, "desc"));
+160			}
+161	
+162			return info.toString();
+163		}
+164	}
+165	

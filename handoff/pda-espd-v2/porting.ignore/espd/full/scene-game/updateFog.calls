@@ -1,0 +1,52 @@
+
+Callers of "updateFog" (16):
+
+method com.github.epd.sprout.scenes::GameScene::updateFog (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:681
+method      observe
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1290, 1292
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:62
+
+method      brightness
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:211
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:82
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:158
+
+method      detach
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MindVision.java:29
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:91
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:89
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:47
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:72
+
+method      detach
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Awareness.java:15
+
+method      teleportHero
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:70
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:129
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:98, 123
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:49
+
+method      reallyDie
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1734
+

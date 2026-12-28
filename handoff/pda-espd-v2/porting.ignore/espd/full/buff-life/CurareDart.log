@@ -1,0 +1,59 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/CurareDart.java** — 57 lines, 9 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Paralysis;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.utils.Random;
+11	
+12	public class CurareDart extends MissileWeapon {
+13	
+14		public static final float DURATION = 3f;
+15	
+16		{
+17			name = Messages.get(this, "name");
+18			image = ItemSpriteSheet.CURARE_DART;
+19	
+20			STR = 14;
+21	
+22			MIN = 1;
+23			MAX = 3;
+24		}
+25	
+26		public CurareDart() {
+27			this(1);
+28		}
+29	
+30		public CurareDart(int number) {
+31			super();
+32			quantity = number;
+33		}
+34	
+35		@Override
+36		public void proc(Char attacker, Char defender, int damage) {
+37			Buff.prolong(defender, Paralysis.class, DURATION);
+38			super.proc(attacker, defender, damage);
+39		}
+40	
+41		@Override
+42		public String desc() {
+43			return Messages.get(this, "desc");
+44		}
+45	
+46		@Override
+47		public Item random() {
+48			quantity = Random.Int(2, 5);
+49			return this;
+50		}
+51	
+52		@Override
+53		public int price() {
+54			return 8 * quantity;
+55		}
+56	}
+57	

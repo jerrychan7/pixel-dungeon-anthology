@@ -1,0 +1,106 @@
+
+Callers of "Meat" (34):
+
+class com.github.epd.sprout.items.food::Meat (java) — app/src/main/java/com/github/epd/sprout/items/food/Meat.java:13
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:22
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:15
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:14
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:13
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:8
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:37
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Albino.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:17
+
+class       SpectralRat [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:39
+
+class       BrownBat [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:34, 38
+
+class       Monk [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:38
+
+class       AlbinoPiranha [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:36
+
+class       GreyRat [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:43, 46
+
+class       Succubus [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:46
+
+class       Warlock [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:43
+
+class       Rat [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:36
+
+class       Albino [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Albino.java:21
+
+class       Eye [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:52
+
+class       Shaman [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:48
+
+class       Bat [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:34
+
+class       Brute [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:33
+
+class       Gnoll [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:37
+
+method      die [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:85
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java:86
+
+method      cook [references]
+  app/src/main/java/com/github/epd/sprout/items/food/ChargrilledMeat.java:33
+

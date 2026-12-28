@@ -1,0 +1,7 @@
+
+Callers of "all" (1):
+
+field com.github.epd.sprout.actors::Actor::all (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:82
+method      act
+  app/src/main/java/com/github/epd/sprout/effects/Pushing.java:40
+

@@ -1,0 +1,468 @@
+{
+  "symbol": "zoom",
+  "targets": [
+    {
+      "name": "zoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+      "startLine": 175,
+      "id": "method:2ac011d4c3f3672ee1467257443b730c",
+      "qualifiedName": "com.github.epd.sprout::ShatteredPixelDungeon::zoom",
+      "language": "java"
+    },
+    {
+      "name": "zoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+      "startLine": 179,
+      "id": "method:b05a8e8b73ed41281d7f0496a2ff8076",
+      "qualifiedName": "com.github.epd.sprout::ShatteredPixelDungeon::zoom",
+      "language": "java"
+    },
+    {
+      "name": "zoom",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java",
+      "startLine": 22,
+      "id": "field:b7ed07ed1418245faea34e19d4915d8a",
+      "qualifiedName": "com.github.epd.sprout.ui::RenderedTextMultiline::zoom",
+      "language": "java"
+    },
+    {
+      "name": "zoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java",
+      "startLine": 116,
+      "id": "method:c95ded29193066231c4e8d079f5b49fd",
+      "qualifiedName": "com.github.epd.sprout.ui::RenderedTextMultiline::zoom",
+      "language": "java"
+    },
+    {
+      "name": "zoom",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 22,
+      "id": "field:85e60b335cd8ba015c04f76a4d945515",
+      "qualifiedName": "com.watabou.noosa::Camera::zoom",
+      "language": "java"
+    },
+    {
+      "name": "zoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 116,
+      "id": "method:efbe21b3bc0510a27c0dd49f9a9103bc",
+      "qualifiedName": "com.watabou.noosa::Camera::zoom",
+      "language": "java"
+    },
+    {
+      "name": "zoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 122,
+      "id": "method:bf93ade82e6d8ee597f9daeab9c6e5ce",
+      "qualifiedName": "com.watabou.noosa::Camera::zoom",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "zoom",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+        "startLine": 175,
+        "id": "method:2ac011d4c3f3672ee1467257443b730c",
+        "qualifiedName": "com.github.epd.sprout::ShatteredPixelDungeon::zoom",
+        "language": "java"
+      },
+      "roots": [
+        "method:2ac011d4c3f3672ee1467257443b730c",
+        "method:b05a8e8b73ed41281d7f0496a2ff8076"
+      ],
+      "callers": [
+        {
+          "id": "method:7756cc3e6e153eb2e952d6f6796e7516",
+          "name": "onTouchUp",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 80,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ddb6e322cf8e21d015d41d9603d96997",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 139,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            148
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:7756cc3e6e153eb2e952d6f6796e7516",
+          "target": "method:2ac011d4c3f3672ee1467257443b730c",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ShatteredPixelDungeon.zoom"
+          },
+          "line": 88,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:ddb6e322cf8e21d015d41d9603d96997",
+          "target": "method:2ac011d4c3f3672ee1467257443b730c",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ShatteredPixelDungeon.zoom"
+          },
+          "line": 148,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "method:b05a8e8b73ed41281d7f0496a2ff8076",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ShatteredPixelDungeon.zoom"
+          },
+          "line": 130,
+          "column": 56,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "zoom",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java",
+        "startLine": 22,
+        "id": "field:b7ed07ed1418245faea34e19d4915d8a",
+        "qualifiedName": "com.github.epd.sprout.ui::RenderedTextMultiline::zoom",
+        "language": "java"
+      },
+      "roots": [
+        "field:b7ed07ed1418245faea34e19d4915d8a",
+        "method:c95ded29193066231c4e8d079f5b49fd"
+      ],
+      "callers": [
+        {
+          "id": "method:c4ed892dee8243108f81120fdafaa88e",
+          "name": "renderMultiline",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 243,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            245
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:c4ed892dee8243108f81120fdafaa88e",
+          "target": "method:c95ded29193066231c4e8d079f5b49fd",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "result.zoom"
+          },
+          "line": 245,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "zoom",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 22,
+        "id": "field:85e60b335cd8ba015c04f76a4d945515",
+        "qualifiedName": "com.watabou.noosa::Camera::zoom",
+        "language": "java"
+      },
+      "roots": [
+        "field:85e60b335cd8ba015c04f76a4d945515",
+        "method:efbe21b3bc0510a27c0dd49f9a9103bc",
+        "method:bf93ade82e6d8ee597f9daeab9c6e5ce"
+      ],
+      "callers": [
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7756cc3e6e153eb2e952d6f6796e7516",
+          "name": "onTouchUp",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 80,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a4415df8d4afba0d67742e4da1c9a2a8",
+          "name": "onDrag",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 102,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ddb6e322cf8e21d015d41d9603d96997",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 139,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            147
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:efbe21b3bc0510a27c0dd49f9a9103bc",
+          "name": "zoom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 116,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            117
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "method:efbe21b3bc0510a27c0dd49f9a9103bc",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Camera.main.zoom"
+          },
+          "line": 130,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7756cc3e6e153eb2e952d6f6796e7516",
+          "target": "method:efbe21b3bc0510a27c0dd49f9a9103bc",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.8,
+            "resolvedBy": "instance-method",
+            "refName": "camera.zoom"
+          },
+          "line": 87,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:a4415df8d4afba0d67742e4da1c9a2a8",
+          "target": "method:efbe21b3bc0510a27c0dd49f9a9103bc",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.8,
+            "resolvedBy": "instance-method",
+            "refName": "camera.zoom"
+          },
+          "line": 110,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:ddb6e322cf8e21d015d41d9603d96997",
+          "target": "method:efbe21b3bc0510a27c0dd49f9a9103bc",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.8,
+            "resolvedBy": "instance-method",
+            "refName": "camera.zoom"
+          },
+          "line": 147,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:efbe21b3bc0510a27c0dd49f9a9103bc",
+          "target": "method:bf93ade82e6d8ee597f9daeab9c6e5ce",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "zoom"
+          },
+          "line": 117,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 5,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "onTouchUp",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+      "startLine": 80,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        87,
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+      "startLine": 139,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        147,
+        148
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 121,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "renderMultiline",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 243,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        245
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onDrag",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+      "startLine": 102,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "zoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 116,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        117
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 6,
+  "limit": 3000,
+  "truncated": false
+}

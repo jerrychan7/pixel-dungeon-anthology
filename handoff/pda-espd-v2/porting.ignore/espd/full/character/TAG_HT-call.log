@@ -1,0 +1,10 @@
+
+Callers of "TAG_HT" (2):
+
+constant com.github.epd.sprout.actors::Char::TAG_HT (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:91
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:107
+
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:95
+

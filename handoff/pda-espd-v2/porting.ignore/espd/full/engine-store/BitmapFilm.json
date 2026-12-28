@@ -1,0 +1,90 @@
+{
+  "symbol": "BitmapFilm",
+  "targets": [
+    {
+      "name": "BitmapFilm",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapFilm.java",
+      "startLine": 9,
+      "id": "class:8d512e3023560cf9976afdf8c9d18ae8",
+      "qualifiedName": "com.watabou.utils::BitmapFilm",
+      "language": "java"
+    },
+    {
+      "name": "BitmapFilm",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapFilm.java",
+      "startLine": 15,
+      "id": "method:f0e078d3ef2b76a2a158e605787825b4",
+      "qualifiedName": "com.watabou.utils::BitmapFilm::BitmapFilm",
+      "language": "java"
+    },
+    {
+      "name": "BitmapFilm",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapFilm.java",
+      "startLine": 20,
+      "id": "method:6d6c3182561a09557f7f9ec26542cd5e",
+      "qualifiedName": "com.watabou.utils::BitmapFilm::BitmapFilm",
+      "language": "java"
+    },
+    {
+      "name": "BitmapFilm",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapFilm.java",
+      "startLine": 24,
+      "id": "method:44bdd5908c35908c03d21ce67d4c5d24",
+      "qualifiedName": "com.watabou.utils::BitmapFilm::BitmapFilm",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "BitmapFilm",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/BitmapFilm.java",
+        "startLine": 9,
+        "id": "class:8d512e3023560cf9976afdf8c9d18ae8",
+        "qualifiedName": "com.watabou.utils::BitmapFilm",
+        "language": "java"
+      },
+      "roots": [
+        "class:8d512e3023560cf9976afdf8c9d18ae8"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "BitmapFilm",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/BitmapFilm.java",
+        "startLine": 15,
+        "id": "method:f0e078d3ef2b76a2a158e605787825b4",
+        "qualifiedName": "com.watabou.utils::BitmapFilm::BitmapFilm",
+        "language": "java"
+      },
+      "roots": [
+        "method:f0e078d3ef2b76a2a158e605787825b4",
+        "method:6d6c3182561a09557f7f9ec26542cd5e",
+        "method:44bdd5908c35908c03d21ce67d4c5d24"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

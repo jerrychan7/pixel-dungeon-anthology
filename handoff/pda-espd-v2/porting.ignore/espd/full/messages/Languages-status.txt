@@ -1,0 +1,2 @@
+LanguageButton.java updateIcon 32
+WndLangs.java WndLangs 105

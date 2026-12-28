@@ -1,0 +1,33 @@
+
+Callers of "Moonberry" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::Moonberry (java) — app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java:14 (8):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:23
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:11
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:23
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:27
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:14
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:39
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:88
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:173
+
+
+method com.github.epd.sprout.items.food::Moonberry::Moonberry (java) — app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java:55 (0):
+
+  (no callers)

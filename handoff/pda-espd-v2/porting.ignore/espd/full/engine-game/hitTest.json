@@ -1,0 +1,42 @@
+{
+  "symbol": "hitTest",
+  "targets": [
+    {
+      "name": "hitTest",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 162,
+      "id": "method:f79ac2b9a5e2edd7943d4c960a3c13de",
+      "qualifiedName": "com.watabou.noosa::Camera::hitTest",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "hitTest",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 162,
+        "id": "method:f79ac2b9a5e2edd7943d4c960a3c13de",
+        "qualifiedName": "com.watabou.noosa::Camera::hitTest",
+        "language": "java"
+      },
+      "roots": [
+        "method:f79ac2b9a5e2edd7943d4c960a3c13de"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

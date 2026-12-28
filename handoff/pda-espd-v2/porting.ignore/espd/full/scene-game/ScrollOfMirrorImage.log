@@ -1,0 +1,88 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java** — 86 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.buffs.Invisibility;
+8	import com.github.epd.sprout.actors.mobs.npcs.MirrorImage;
+9	import com.github.epd.sprout.items.wands.WandOfBlink;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.noosa.audio.Sample;
+15	import com.watabou.utils.PathFinder;
+16	import com.watabou.utils.Random;
+17	
+18	import java.util.ArrayList;
+19	
+20	import static com.github.epd.sprout.Dungeon.hero;
+21	
+22	public class ScrollOfMirrorImage extends Scroll {
+23	
+24		private static final int NIMAGES = 3;
+25	
+26		{
+27			initials = 4;
+28			name = Messages.get(this, "name");
+29			consumedValue = 5;
+30		}
+31	
+32		private static final String TXT_PREVENTING = Messages.get(ScrollOfMirrorImage.class, "prevent");
+33	
+34		@Override
+35		protected void doRead() {
+36	
+37			if (Dungeon.depth > 50) {
+38				GLog.w(TXT_PREVENTING);
+39				Sample.INSTANCE.play(Assets.SND_READ);
+40				Invisibility.dispel();
+41	
+42				setKnown();
+43	
+44				curUser.spendAndNext(TIME_TO_READ);
+45				return;
+46			}
+47	
+48			ArrayList<Integer> respawnPoints = new ArrayList<Integer>();
+49	
+50			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+51				int p = curUser.pos + PathFinder.NEIGHBOURS8[i];
+52				if (Actor.findChar(p) == null
+53						&& (Level.passable[p] || Level.avoid[p])) {
+54					respawnPoints.add(p);
+55				}
+56			}
+57	
+58			int nImages = NIMAGES;
+59			while (nImages > 0 && respawnPoints.size() > 0) {
+60				int index = Random.index(respawnPoints);
+61	
+62				MirrorImage mob = new MirrorImage();
+63				mob.duplicate(hero);
+64				GameScene.add(mob);
+65				WandOfBlink.appear(mob, respawnPoints.get(index));
+66	
+67				respawnPoints.remove(index);
+68				nImages--;
+69			}
+70	
+71			if (nImages < NIMAGES) {
+72				setKnown();
+73			}
+74	
+75			Sample.INSTANCE.play(Assets.SND_READ);
+76			Invisibility.dispel();
+77	
+78			curUser.spendAndNext(TIME_TO_READ);
+79		}
+80	
+81		@Override
+82		public String desc() {
+83			return Messages.get(this, "desc");
+84		}
+85	}
+86	

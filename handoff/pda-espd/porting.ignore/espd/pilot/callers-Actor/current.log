@@ -1,0 +1,5 @@
+
+Callers of "current" (0):
+
+field com.github.epd.sprout.actors::Actor::current (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:84
+[i] No callers found for "current"

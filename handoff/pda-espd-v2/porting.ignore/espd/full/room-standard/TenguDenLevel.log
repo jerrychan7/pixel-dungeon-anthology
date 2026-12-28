@@ -1,0 +1,107 @@
+**app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java** — 105 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Bones;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.mobs.Bestiary;
+8	import com.github.epd.sprout.actors.mobs.Mob;
+9	import com.github.epd.sprout.items.Heap;
+10	import com.github.epd.sprout.items.Item;
+11	import com.github.epd.sprout.levels.builders.Builder;
+12	import com.github.epd.sprout.levels.builders.LoopBuilder;
+13	import com.github.epd.sprout.levels.rooms.Room;
+14	import com.github.epd.sprout.levels.rooms.special.RatKingRoom2;
+15	import com.github.epd.sprout.levels.rooms.standard.EmptyRoom;
+16	import com.github.epd.sprout.levels.rooms.standard.SewerBossEntranceRoom;
+17	import com.github.epd.sprout.levels.rooms.standard.StandardRoom;
+18	import com.watabou.utils.Random;
+19	
+20	import java.util.ArrayList;
+21	
+22	public class TenguDenLevel extends CavesLevel {
+23	
+24		{
+25			color1 = 0x48763c;
+26			color2 = 0x59994a;
+27		}
+28	
+29		@Override
+30		protected ArrayList<Room> initRooms() {
+31			ArrayList<Room> initRooms = new ArrayList<>();
+32			initRooms.add(roomEntrance = roomExit = new SewerBossEntranceRoom());
+33	
+34			int standards = standardRooms();
+35			for (int i = 0; i < standards; i++) {
+36				initRooms.add(new EmptyRoom());
+37			}
+38	
+39			initRooms.add(new RatKingRoom2());
+40			return initRooms;
+41		}
+42	
+43		@Override
+44		protected int standardRooms() {
+45			//3 to 5, average 4
+46			return 3 + Random.chances(new float[]{1, 1, 1});
+47		}
+48	
+49		protected Builder builder() {
+50			return new LoopBuilder()
+51					.setPathLength(1f, new float[]{1})
+52					.setTunnelLength(new float[]{1}, new float[]{1});
+53		}
+54	
+55		protected int nTraps() {
+56			return 0;
+57		}
+58	
+59		@Override
+60		protected void createMobs() {
+61			if (Dungeon.tengudenkilled) {
+62				return;
+63			}
+64			Mob mob = Bestiary.mob(Dungeon.depth);
+65			Room room;
+66			do {
+67				room = Random.element(rooms);
+68			} while (!(room instanceof StandardRoom));
+69			do {
+70				mob.pos = pointToCell(room.random());
+71			} while (Level.solid[mob.pos]);
+72	
+73			mobs.add(mob);
+74		}
+75	
+76		@Override
+77		public Actor respawner() {
+78			return null;
+79		}
+80	
+81		@Override
+82		protected void createItems() {
+83			Item item = Bones.get();
+84			if (item != null) {
+85				int pos;
+86				do {
+87					pos = pointToCell(roomEntrance.random());
+88				} while (pos == entrance || solid[pos]);
+89				drop(item, pos).type = Heap.Type.REMAINS;
+90			}
+91	
+92			map[entrance] = Terrain.PEDESTAL;
+93			map[exit] = Terrain.WALL;
+94		}
+95	
+96		@Override
+97		public int randomRespawnCell() {
+98			int pos;
+99			do {
+100				pos = pointToCell(roomEntrance.random());
+101			} while (pos == entrance || solid[pos]);
+102			return pos;
+103		}
+104	}
+105	

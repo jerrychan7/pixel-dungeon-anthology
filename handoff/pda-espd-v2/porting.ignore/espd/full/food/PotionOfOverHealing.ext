@@ -1,0 +1,60 @@
+**app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java** — 58 lines, 6 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java, +2 more
+
+1	
+2	package com.github.epd.sprout.items.potions;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Bleeding;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Cripple;
+8	import com.github.epd.sprout.actors.buffs.Poison;
+9	import com.github.epd.sprout.actors.buffs.Weakness;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.effects.Speck;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.utils.GLog;
+14	
+15	public class PotionOfOverHealing extends Potion {
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			initials = 13;
+20			bones = true;
+21		}
+22	
+23		@Override
+24		public void apply(Hero hero) {
+25			setKnown();
+26			heal(Dungeon.hero);
+27			//GLog.p("Your wounds heal completely.");
+28		}
+29	
+30		public static void heal(Hero hero) {
+31	
+32			if (Dungeon.hero.HP < hero.HT + (hero.lvl * 2)) {
+33				hero.HP = hero.HT + (hero.lvl * 2);
+34				GLog.p(Messages.get(PotionOfOverHealing.class, "effect"));
+35				GLog.p(Messages.get(PotionOfOverHealing.class, "fill", hero.HP - hero.HT));
+36	
+37				hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 4);
+38			}
+39	
+40			Buff.detach(hero, Poison.class);
+41			Buff.detach(hero, Cripple.class);
+42			Buff.detach(hero, Weakness.class);
+43			Buff.detach(hero, Bleeding.class);
+44	
+45	
+46		}
+47	
+48		@Override
+49		public String desc() {
+50			return Messages.get(this, "desc");
+51		}
+52	
+53		@Override
+54		public int price() {
+55			return isKnown() ? 30 * quantity : super.price();
+56		}
+57	}
+58	

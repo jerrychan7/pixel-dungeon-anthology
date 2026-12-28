@@ -1,0 +1,19 @@
+
+Callers of "add" (5):
+
+method com.watabou.noosa::TextureFilm::add (java) — app/src/main/java/com/watabou/noosa/TextureFilm.java:75
+method      TextureFilm
+  app/src/main/java/com/watabou/noosa/TextureFilm.java:27
+
+method      TextureFilm
+  app/src/main/java/com/watabou/noosa/TextureFilm.java:49
+
+method      TextureFilm
+  app/src/main/java/com/watabou/noosa/TextureFilm.java:70
+
+method      splitBy
+  app/src/main/java/com/watabou/noosa/BitmapText.java:272, 297
+
+method      Font
+  app/src/main/java/com/watabou/noosa/BitmapText.java:243
+

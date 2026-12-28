@@ -1,0 +1,45 @@
+
+## 最后商店和死路
+
+[LastShopLevel](%LastShopLevel#LastShopLevel,L24-L27,build,initRooms,builder,painter) 用城市配色，强制深渊氛围，交给普通层生成。初始列表只有入口、小恶魔商店和出口，首尾同时记到房间字段。[普通层](%RegularLevel#build) 先取建造器并打乱列表，每次清邻居和连接，浅复制列表试排，空结果重试；排好后设关卡参数，画图失败则由外层重新建。成功才遍历全图，把暗门改普通门，再由父类算标志。直线建造器的路径比例取满、不偏转、主路隧道抽到两段，仍有随机朝向、连接房间选择和角度调用，初始列表不是最终房间列表。[路径](%builders/LineBuilder#build) 城市画法水、草比例相同但平滑参数不同，装饰另抽地板和墙。[装饰](%painters/CityPainter#decorate)
+
+[小恶魔房间](%rooms/standard/ImpShopRoom#paint,placeShopkeeper,entrance,storeInBundle,restoreFromBundle,onLevelLoad) 画墙、特殊地面和水，把连接门设普通，初绘不等任务完成就先标已生成，再沿内圈[摆待售物](%rooms/special/ShopRoom#placeItems) 并在中心加店主；货位已有堆才另找无堆无怪的位置。读档按房间保存的标志决定是否在任务已完成且未生成时补放，连接丢失可用替代入口。[房间恢复](%RegularLevel#restoreFromBundle) 因而 [层的空建怪和空补怪器](%LastShopLevel#createMobs,respawner) 不代表没有商人。
+
+[层的物品步骤](%LastShopLevel#createItems) 另取一次遗骨，非空才在入口房随机取点转格，重抽到不是入口，给返回堆标遗骸。[Bones.get](@Bones#get) 可能需先读文件，异常返回空；匹配深度且无挑战时会消费文件，神器分支可能改给等价金币，不能为预览重复取。
+
+[DeadEndLevel](%DeadEndLevel#DeadEndLevel,SIZE,L13-L16,build,createMobs,createItems,randomRespawnCell) 设颜色并在七格见方的地图重填墙，以常量控制中心三格见方空地和外围一圈水，底边中点覆盖为入口，出口字段为零，不放怪或物。复位格恒取入口上一行，不检查占用、视野或通行性。这里 `SIZE / 2` 要截断，用小数会把入口写到数组非整数属性；验证入口格 38、复位格 31。
+
+## 金库怎样生成、怎样补怪
+
+[VaultLevel](%VaultLevel#VaultLevel,L19-L24,ROOM_LEFT,ROOM_RIGHT,ROOM_TOP,ROOM_BOTTOM,build) 在[深度 30 新建](@Dungeon#newVaultLevel) 时设颜色和已清理标志。地图宽 48 高 39，但四边常量均按 48 定中心；连续八次先抽横向再抽纵向，分别固定一边、随机另一边，含右下边界铺空地。向下扩张那支用左界来算顶、用上界算底的下限；只有顶边严格刷新最小值才再抽横坐标，把上一行那格记作出口。最后把出口写墙，补中心空地，再分别抽横纵坐标把入口写空，随后装饰。不要画上下楼梯，也别把纵向中心换成实际高度的一半。
+
+[装饰](%VaultLevel#decorate) 第一遍按线性下标扫空地，数上下左右普通墙，随机整数小于等于墙数就改装饰地，零邻墙也有机会。第二遍逐格试装饰墙、消除入口地形；仅对仍为空地且无堆者依次抽雕像、高草、草，前面成功后不再消耗后面的随机数，入口坐标也不豁免。之后先建怪再[落金](%VaultLevel#createItems)：五十次先抽[可走目的格](%Level#randomDestination)，再抽数量，不排除重复或有怪；同格经[堆叠](@items/Heap#drop) 不保证五十个堆。
+
+- [初始怪](%VaultLevel#nMobs,createMobs) 固定创建十六只，不是补到十六，重置保留的怪也不扣减。每次 [Bestiary](@actors/mobs/Bestiary#mob,mobClass:200-203,mobClass:255-255) 按该深度权重在金贼和金库守卫间选择，再找格，返回负一才重找；构造失败返回空时这里没有保护。[找格](%Level#randomRespawnCellMob,randomRespawnCell) 实际一直抽到可走、不可见、行动者查不到角色，没有次数限制。新建才清过行动者，之前只加进层集合的怪并不排除同格；若无候选格，外面的负一检查也救不了循环。
+- [补怪器](%VaultLevel#respawner,TIME_TO_RESPAWN) 是每次新造、优先级字段为一的匿名行动者。集合小于上限才抽 [mutable](@actors/mobs/Bestiary#mutable)，即使这两种怪不会变种也消耗一次变种判定；设游荡、选位置后才检查英雄存活和位置非负一，通过就[加到集合、调度和画面](@scenes/GameScene#add:609-613)。没有父类的清层和最小距离门槛。满员或没有加入也要耗时：黑暗或已得护符按一半间隔，否则完整间隔，然后返回真继续调度。[对照父类](%Level#respawner,nMobs) 城镇、安全屋和死路沿用它，名额为零，并不是不登记。
+- [生长条件](@Dungeon#growLevel,switchLevel:757-760) 包含金库和城镇。[金库同名常量](%VaultLevel#REGROW_TIMER) 不替换[父类方法所用的常量](%Level#REGROW_TIMER,regrower,randomRegrowthCell)：父类定时抽草格，内部到次数上限也返回末次格；是草才改高草，即便抽到非草仍会通知刷新和观察。
+
+## 复位格返回负一时谁处理
+
+[最后商店](%LastShopLevel#randomRespawnCell)、[城镇](%TownLevel#randomRespawnCell)、[安全屋](%SafeLevel#randomRespawnCell) 恒返回 `-1`，不应统一替换成入口。金库则保留[父类取格](%Level#randomRespawnCell)，与给怪用的方法不同名。
+
+- [英雄随机传送](@items/scrolls/ScrollOfTeleportation#teleportHero) 用后减计数，连续失败会取十一回再提示不移动，成功则现身、按格、观察和刷新迷雾。[传送杖](@items/wands/WandOfTeleportation#L39-L51)、[信标](@items/artifacts/LloydsBeacon#L223-L239)、[饭团](@items/weapon/missiles/RiceBall#L86-L98) 也区分失败与实际挪动目标；[褪色草](@plants/Fadeleaf#activate) 对英雄转调传送并清动作，对可移动怪只有成功才改位置。
+- [坠层](@scenes/InterlevelScene#fall) 可直接取这个数传给切层；另一条路走 [pitCell](%Level#pitCell)，[普通层](%RegularLevel#pitCell) 没找到坑房也回退到它，因此负一会被切层换为出口。反例是[场景接收上层掉物](@scenes/GameScene#create:345-360)：逐件求格后直接碎药、种植、打碎蜜罐或掉落，未过滤负一；普通物品若取到负一就在读地图时越界。[掉落](%Level#drop:978-983)
+- 通用任务调用也不能靠这个方法保证成功：[铁匠](@actors/mobs/npcs/Blacksmith#placeItem:313-325) 和[制杖师](@actors/mobs/npcs/Wandmaker#L227-L262) 某些放置分支遇已有堆就重抽，最后再排除负一；若死路的固定格上有堆且进入此路径就不会前进。[幽灵](@actors/mobs/npcs/Ghost#interact:152-166,interact:189-196) 移自己限次，放任务怪只取一次，失败不登记任务怪。这些是调用接口的条件，不表示默认地图会摆这些委托人。
+
+## 画面和说明从哪里取
+
+[地图](@DungeonTilemap#L19-L20) 取地砖，[场景](@scenes/GameScene#create:137-160) 另取水面和附加效果；[格子窗口](@windows/WndInfoCell#L42-L56) 按地形取名和说明，再拼上气体说明。下列未覆盖的地形文字交回父类；[父类](%Level#tileName:1457-1466,tileDesc:1590-1595) 还会把部分地形转成水或深渊再动态查询。
+
+- [死路](%DeadEndLevel#tilesTex,waterTex,tileName) 用洞穴砖、大厅水，水和高草名来自城市。 [最后商店](%LastShopLevel#tilesTex,waterTex,tileName,tileDesc,addVisuals) 两种纹理和这两种名字都取城市，入口、出口、装饰墙地与特殊地面说明也取城市；先加[父类坑风和水流](%Level#addVisuals)，再加[城市烟雾](%CityLevel#addVisuals:139-143)。
+- [城镇](%TownLevel#tilesTex,waterTex,tileName,tileDesc) 用城镇砖、监狱水，[安全屋](%SafeLevel#tilesTex,waterTex,tileName,tileDesc) 两者均取监狱。两层的水和高草名称都取城市的描述键而非名称键，装饰地说明分别用城镇和监狱的键。
+- [金库](%VaultLevel#tilesTex,waterTex,tileName,tileDesc,addVisuals) 用金库砖、城市水，水与高草名、出入口和特殊地面及两种雕像说明取城市，装饰地和墙用盗贼首领层的说明，书架返回空串。只调[洞穴矿脉效果](%CavesLevel#addVisuals:149-153)，没有先加父类效果。
+
+## 网页版怎样拆和核对
+
+以下是移植建议，不改变上述行为。
+
+- 五种关卡在 `src/logic/levels/` 各保留同名文件，最后商店继承 `RegularLevel`，其余继承 `Level`；`TownLayouts.ts` 同目录单独存依赖地形常量的布局，使用时复制。最后商店保留创建房间、建造器、画法的覆写，不把店主生成并到 `createMobs`；死路保留固定复位接口，金库把补怪行动者留在本文件，城镇保留补货时序，安全屋把发奖与开关数组随层存读。构造器按稳定类型编号注册，不用打包后类名识别读档对象。
+- 换层逻辑调用 `create(): void` 或 `restoreFromBundle(bundle): void`，重试由父类根据 `build(): boolean` 执行；场上对象调 `press(cell, ch | null): void` 或 `mobPress(mob): void`，不要把掉物的同步重入改成延后事件。`randomRespawnCell(): number` 保留负一协议，`respawner(): Actor | null` 由切层登记，等待与恢复靠行动时间和 `next`，不是墙钟或动画结束。随机和同步存档由入口向 `src/logic/outside.ts` 注入，逻辑使用 `Random` 与 `files`，平台层负责实际读写，遗骨消费在物品步骤发生，不能挪到绘制时。
+- `src/render/` 从层读取资源标识、颜色和附加效果种类，生成地砖、水面和粒子；`src/ui/` 展示地形名、说明与日志，资源和译文归 `src/content/`。原来 `GameScene.add` 的登记、地形改变和观察留在逻辑，音效、震动、绘图、迷雾更新经输出接口按原序通知，不从规则反向引用场景；画面随机独立。
+- 定点验证：城镇卖空一格、同进度重进不补，推进再重进首次投物只补一次，并对比初建柜台重叠与读档后的雕像通行标志。安全屋用构造的机关格分别传魔杖羊和黑羊，核对变羊是否耗格、揭奖后是否保留机关；零填数组、显式检查负下标和越界，不让脚本数组自动扩长。奖品集合按对象身份处理，若存在多个匹配，不把 Java 无保证的迭代顺序误作按奖品格排序。金库以相同最上边界连续两次输入检查第二次不抽出口，再给装饰第一次抽中雕像，确认没有多抽两次草；补怪满员时也检查下次行动时间。最后商店让画法第一次失败、第二次成功，核对重试后才清暗门，且只消费一次遗骨。

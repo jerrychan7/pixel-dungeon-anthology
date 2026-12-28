@@ -1,0 +1,187 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java** — 185 lines, 21 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.ToxicGas;
+7	import com.github.epd.sprout.actors.buffs.Poison;
+8	import com.github.epd.sprout.items.Generator;
+9	import com.github.epd.sprout.items.weapon.Weapon;
+10	import com.github.epd.sprout.items.weapon.Weapon.Enchantment;
+11	import com.github.epd.sprout.items.weapon.enchantments.Death;
+12	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+13	import com.github.epd.sprout.items.weapon.melee.MeleeWeapon;
+14	import com.github.epd.sprout.levels.Level;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.sprites.SokobanSentinelSprite;
+17	import com.watabou.utils.Bundle;
+18	import com.watabou.utils.Random;
+19	
+20	import java.util.HashSet;
+21	
+22	public class SokobanSentinel extends Mob {
+23	
+24	
+25		{
+26			name = Messages.get(this, "name");
+27			spriteClass = SokobanSentinelSprite.class;
+28	
+29			baseSpeed = 0.5f;
+30	
+31			EXP = 18;
+32			state = PASSIVE;
+33		}
+34	
+35		private Weapon weapon;
+36	
+37		public SokobanSentinel() {
+38			super();
+39	
+40			do {
+41				weapon = (Weapon) Generator.random(Generator.Category.WEAPON);
+42			} while (!(weapon instanceof MeleeWeapon) || weapon.level < 3);
+43	
+44			weapon.identify();
+45			weapon.enchant(Enchantment.random());
+46			weapon.upgrade();
+47			weapon.upgrade();
+48			weapon.upgrade();
+49			weapon.upgrade();
+50			weapon.upgrade();
+51	
+52	
+53			HP = HT = 500;
+54			defenseSkill = 40;
+55		}
+56	
+57		private static final String WEAPON = "weapon";
+58	
+59		@Override
+60		public void storeInBundle(Bundle bundle) {
+61			super.storeInBundle(bundle);
+62			bundle.put(WEAPON, weapon);
+63		}
+64	
+65		@Override
+66		public void restoreFromBundle(Bundle bundle) {
+67			super.restoreFromBundle(bundle);
+68			weapon = (Weapon) bundle.get(WEAPON);
+69		}
+70	
+71	
+72		@Override
+73		public int damageRoll() {
+74			return Random.NormalIntRange(weapon.MIN, weapon.MAX);
+75		}
+76	
+77		@Override
+78		public int attackSkill(Char target) {
+79			return 40;
+80		}
+81	
+82		@Override
+83		protected float attackDelay() {
+84			return weapon.DLY;
+85		}
+86	
+87		@Override
+88		public int dr() {
+89			return Dungeon.depth;
+90		}
+91	
+92		@Override
+93		public void damage(int dmg, Object src) {
+94	
+95			if (state == PASSIVE) {
+96				state = HUNTING;
+97			}
+98	
+99			super.damage(dmg, src);
+100		}
+101	
+102		@Override
+103		protected boolean getCloser(int target) {
+104	
+105			if (rooted) {
+106				return false;
+107			}
+108	
+109			int step = Dungeon.findStep(this, pos, target,
+110					Level.water,
+111					Level.fieldOfView);
+112			if (step != -1 && !Level.avoid[step]) {
+113				move(step);
+114				return true;
+115			} else {
+116				return false;
+117			}
+118		}
+119	
+120		@Override
+121		protected boolean act() {
+122	
+123	
+124			// this causes pirahna to move away when a door is closed on them.
+125			Dungeon.level.updateFieldOfView(this, Level.fieldOfView);
+126			enemy = chooseEnemy();
+127			if (state == this.HUNTING
+128					&& !(enemy.isAlive() && Level.fieldOfView[enemy.pos] && enemy.invisible <= 0)) {
+129				state = this.WANDERING;
+130				int oldPos = pos;
+131				int i = 0;
+132				do {
+133					i++;
+134					target = Dungeon.level.randomDestination();
+135					if (i == 100)
+136						return true;
+137				} while (!getCloser(target));
+138				moveSprite(oldPos, pos);
+139				return true;
+140			} else if (state == this.PASSIVE
+141					&& !(enemy.isAlive() && Level.fieldOfView[enemy.pos] && enemy.invisible <= 0)) {
+142				state = this.HUNTING;
+143			}
+144	
+145			return super.act();
+146	
+147		}
+148	
+149		@Override
+150		public int attackProc(Char enemy, int damage) {
+151			weapon.proc(this, enemy, damage);
+152			return damage;
+153		}
+154	
+155		@Override
+156		public void beckon(int cell) {
+157			// Do nothing
+158		}
+159	
+160		@Override
+161		public String description() {
+162			return Messages.get(this, "desc", weapon.name());
+163		}
+164	
+165		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+166		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+167	
+168		static {
+169			RESISTANCES.add(ToxicGas.class);
+170			RESISTANCES.add(Poison.class);
+171			RESISTANCES.add(Death.class);
+172			IMMUNITIES.add(Leech.class);
+173		}
+174	
+175		@Override
+176		public HashSet<Class<?>> resistances() {
+177			return RESISTANCES;
+178		}
+179	
+180		@Override
+181		public HashSet<Class<?>> immunities() {
+182			return IMMUNITIES;
+183		}
+184	}
+185	

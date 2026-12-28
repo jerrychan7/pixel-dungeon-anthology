@@ -1,0 +1,5 @@
+
+Callers of "losBlocking" (0):
+
+field com.github.epd.sprout.levels::Level::losBlocking (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:130
+[i] No callers found for "losBlocking"

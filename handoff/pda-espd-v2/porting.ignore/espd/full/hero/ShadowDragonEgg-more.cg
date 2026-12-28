@@ -1,0 +1,248 @@
+**app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java** — 246 lines, 37 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.pets.PET;
+8	import com.github.epd.sprout.actors.mobs.pets.ShadowDragon;
+9	import com.github.epd.sprout.effects.Pushing;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	import com.github.epd.sprout.utils.GLog;
+15	import com.watabou.noosa.tweeners.AlphaTweener;
+16	import com.watabou.utils.Bundle;
+17	import com.watabou.utils.PathFinder;
+18	import com.watabou.utils.Random;
+19	
+20	import java.util.ArrayList;
+21	
+22	public class ShadowDragonEgg extends Item {
+23	
+24		private static final String TXT_NOTREADY = Messages.get(Egg.class, "notready");
+25		private static final String TXT_YOLK = Messages.get(Egg.class, "yolk");
+26		private static final String TXT_HATCH = Messages.get(Egg.class, "hatch");
+27		private static final String TXT_KICKS = Messages.get(Egg.class, "kick");
+28		private static final String TXT_SLOSH = Messages.get(Egg.class, "slosh");
+29	
+30		public static final float TIME_TO_USE = 1;
+31	
+32		public static final String AC_BREAK = Messages.get(Egg.class, "ac_break");
+33		public static final String AC_SHAKE = Messages.get(Egg.class, "ac_shake");
+34	
+35		{
+36			name = Messages.get(this, "name");
+37			image = ItemSpriteSheet.EGG;
+38			stackable = false;
+39		}
+40	
+41		public int startMoves = 0;
+42		public int moves = 0;
+43		public int burns = 0;
+44		public int freezes = 0;
+45		public int poisons = 0;
+46		public int lits = 0;
+47		public int summons = 0;
+48	
+49		private static final String STARTMOVES = "startMoves";
+50		private static final String MOVES = "moves";
+51		private static final String BURNS = "burns";
+52		private static final String FREEZES = "freezes";
+53		private static final String POISONS = "poisons";
+54		private static final String LITS = "lits";
+55		private static final String SUMMONS = "summons";
+56	
+57	
+58		@Override
+59		public void storeInBundle(Bundle bundle) {
+60			super.storeInBundle(bundle);
+61			bundle.put(STARTMOVES, startMoves);
+62			bundle.put(MOVES, moves);
+63			bundle.put(BURNS, burns);
+64			bundle.put(FREEZES, freezes);
+65			bundle.put(POISONS, poisons);
+66			bundle.put(LITS, lits);
+67			bundle.put(SUMMONS, summons);
+68	
+69		}
+70	
+71		@Override
+72		public void restoreFromBundle(Bundle bundle) {
+73			super.restoreFromBundle(bundle);
+74			startMoves = bundle.getInt(STARTMOVES);
+75			moves = bundle.getInt(MOVES);
+76			burns = bundle.getInt(BURNS);
+77			freezes = bundle.getInt(FREEZES);
+78			poisons = bundle.getInt(POISONS);
+79			lits = bundle.getInt(LITS);
+80			summons = bundle.getInt(SUMMONS);
+81	
+82		}
+83	
+84		public int checkMoves() {
+85			return moves;
+86		}
+87	
+88		@Override
+89		public boolean doPickUp(Hero hero) {
+90	
+91			GLog.i(Messages.get(Egg.class, "pick1"));
+92	
+93			Egg egg = hero.belongings.getItem(Egg.class);
+94			if (egg != null) {
+95				GLog.w(Messages.get(Egg.class, "pick2"));
+96			}
+97	
+98			return super.doPickUp(hero);
+99		}
+100	
+101		@Override
+102		public ArrayList<String> actions(Hero hero) {
+103			ArrayList<String> actions = super.actions(hero);
+104			actions.add(AC_BREAK);
+105			actions.add(AC_SHAKE);
+106	
+107			return actions;
+108		}
+109	
+110		@Override
+111		public void execute(Hero hero, String action) {
+112	
+113			/*
+114		    if (action == AC_BREAK) {
+115	
+116				if (Dungeon.depth>26) {
+117					hero.spend(EasterEgg.TIME_TO_USE);
+118					GLog.w(TXT_PREVENTING);
+119					return;
+120				}			
+121			}
+122			*/
+123	
+124			if (action == AC_BREAK) {
+125	
+126				boolean hatch = false;
+127	
+128				if (checkMoves() >= 10) {
+129					ShadowDragon pet = new ShadowDragon();
+130					eggHatch(pet);
+131					hatch = true;
+132					//spawn bat
+133				}
+134	
+135				if (!hatch) {
+136					detach(Dungeon.hero.belongings.backpack);
+137					GLog.n(TXT_YOLK);
+138				}
+139	
+140				hero.next();
+141	
+142			} else if (action == AC_SHAKE) {
+143	
+144				boolean alive = false;
+145				if (checkMoves() >= 10) {
+146					GLog.w(TXT_KICKS);
+147					alive = true;
+148					//spawn bunny
+149				}
+150	
+151				if (!alive) {
+152					GLog.i(TXT_SLOSH);
+153				}
+154	
+155			} else {
+156	
+157				super.execute(hero, action);
+158	
+159			}
+160	
+161	
+162		}
+163	
+164		public int getSpawnPos() {
+165			int newPos;
+166			int pos = Dungeon.hero.pos;
+167			ArrayList<Integer> candidates = new ArrayList<Integer>();
+168			boolean[] passable = Level.passable;
+169	
+170			for (int n : PathFinder.NEIGHBOURS8) {
+171				int c = pos + n;
+172				if (passable[c] && Actor.findChar(c) == null) {
+173					candidates.add(c);
+174				}
+175			}
+176	
+177			newPos = candidates.size() > 0 ? Random.element(candidates) : -1;
+178	
+179			return newPos;
+180		}
+181	
+182	
+183		public void eggHatch(PET pet) {
+184	
+185			int spawnPos = getSpawnPos();
+186			if (spawnPos != -1 && !Dungeon.hero.haspet) {
+187	
+188				pet.spawn(1);
+189				pet.HP = pet.HT;
+190				pet.pos = spawnPos;
+191				pet.state = pet.HUNTING;
+192	
+193				GameScene.add(pet);
+194				Actor.addDelayed(new Pushing(pet, Dungeon.hero.pos, spawnPos), -1f);
+195	
+196				pet.sprite.alpha(0);
+197				pet.sprite.parent.add(new AlphaTweener(pet.sprite, 1, 0.15f));
+198	
+199				detach(Dungeon.hero.belongings.backpack);
+200				GLog.p(TXT_HATCH);
+201				Dungeon.hero.haspet = true;
+202	
+203				assignPet(pet);
+204	
+205			} else {
+206	
+207				Dungeon.hero.spend(ShadowDragonEgg.TIME_TO_USE);
+208				GLog.w(TXT_NOTREADY);
+209	
+210			}
+211		}
+212	
+213		private void assignPet(PET pet) {
+214	
+215			Dungeon.hero.petType = pet.type;
+216			Dungeon.hero.petLevel = pet.level;
+217			Dungeon.hero.petKills = pet.kills;
+218			Dungeon.hero.petHP = pet.HP;
+219			Dungeon.hero.petExperience = pet.experience;
+220			Dungeon.hero.petCooldown = pet.cooldown;
+221		}
+222	
+223		@Override
+224		public int price() {
+225			return 500 * quantity;
+226		}
+227	
+228	
+229		@Override
+230		public boolean isUpgradable() {
+231			return false;
+232		}
+233	
+234		@Override
+235		public boolean isIdentified() {
+236			return true;
+237		}
+238	
+239	
+240		@Override
+241		public String info() {
+242			return Messages.get(this, "desc");
+243		}
+244	
+245	}
+246	

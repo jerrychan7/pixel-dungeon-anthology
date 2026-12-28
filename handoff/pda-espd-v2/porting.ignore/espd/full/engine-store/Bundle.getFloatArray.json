@@ -1,0 +1,42 @@
+{
+  "symbol": "Bundle.getFloatArray",
+  "targets": [
+    {
+      "name": "getFloatArray",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 132,
+      "id": "method:7a4e6f1ca8371f212f272c883070ab9a",
+      "qualifiedName": "com.watabou.utils::Bundle::getFloatArray",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getFloatArray",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 132,
+        "id": "method:7a4e6f1ca8371f212f272c883070ab9a",
+        "qualifiedName": "com.watabou.utils::Bundle::getFloatArray",
+        "language": "java"
+      },
+      "roots": [
+        "method:7a4e6f1ca8371f212f272c883070ab9a"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

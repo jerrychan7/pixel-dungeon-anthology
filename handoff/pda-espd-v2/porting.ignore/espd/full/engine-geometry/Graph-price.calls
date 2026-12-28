@@ -1,0 +1,136 @@
+{
+  "symbol": "price",
+  "targets": [
+    {
+      "name": "price",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 82,
+      "id": "method:14dc43b1a006e3b6c56a55c2ef3df32b",
+      "qualifiedName": "com.watabou.utils::Graph::Node::price",
+      "language": "java"
+    },
+    {
+      "name": "price",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 84,
+      "id": "method:a94ba53cdd0c236207fe6154e8a5970f",
+      "qualifiedName": "com.watabou.utils::Graph::Node::price",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Graph.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "price",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+        "startLine": 82,
+        "id": "method:14dc43b1a006e3b6c56a55c2ef3df32b",
+        "qualifiedName": "com.watabou.utils::Graph::Node::price",
+        "language": "java"
+      },
+      "roots": [
+        "method:14dc43b1a006e3b6c56a55c2ef3df32b",
+        "method:a94ba53cdd0c236207fe6154e8a5970f"
+      ],
+      "callers": [
+        {
+          "id": "method:a489979315bd6928196dd7e91afede07",
+          "name": "buildDistanceMap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:08d1286e50d63f099b122339a0da6aeb",
+          "name": "setPrice",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+          "startLine": 11,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:a489979315bd6928196dd7e91afede07",
+          "target": "method:14dc43b1a006e3b6c56a55c2ef3df32b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.price"
+          },
+          "line": 32,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:08d1286e50d63f099b122339a0da6aeb",
+          "target": "method:a94ba53cdd0c236207fe6154e8a5970f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.price"
+          },
+          "line": 13,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "buildDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setPrice",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 11,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

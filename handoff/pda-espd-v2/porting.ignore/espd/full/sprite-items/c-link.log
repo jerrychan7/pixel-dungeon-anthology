@@ -1,0 +1,31 @@
+
+Callers of "link" (9):
+
+method com.github.epd.sprout.sprites::ItemSprite::link (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:68
+method      open
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:165
+
+method      open
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:179
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:323
+
+method      affect
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java:78
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:323
+
+method      placeItem
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:239
+
+method      addDiscardedSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:532
+
+method      addHeapSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:524
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:69
+

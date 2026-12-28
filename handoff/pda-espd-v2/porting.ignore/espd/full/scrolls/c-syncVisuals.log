@@ -1,0 +1,33 @@
+[!] no definition of "syncVisuals" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "syncVisuals" — 4 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items::Item::syncVisuals (java) — app/src/main/java/com/github/epd/sprout/items/Item.java:114 (1):
+
+method      get
+  app/src/main/java/com/github/epd/sprout/Bones.java:183
+
+
+method com.github.epd.sprout.items.potions::Potion::syncVisuals (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:111 (2):
+
+method      syncVisuals
+  app/src/main/java/com/github/epd/sprout/items/Item.java:114
+
+method      Potion
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:108
+
+
+method com.github.epd.sprout.items.rings::Ring::syncVisuals (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:85 (1):
+
+method      Ring
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:82
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::syncVisuals (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:89 (2):
+
+method      syncVisuals
+  app/src/main/java/com/github/epd/sprout/items/Item.java:114
+
+method      Scroll
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:86
+

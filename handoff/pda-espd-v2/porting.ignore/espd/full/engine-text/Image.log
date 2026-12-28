@@ -1,0 +1,175 @@
+**app/src/main/java/com/watabou/noosa/Image.java** — 173 lines, 24 symbols · used by 185 files: app/src/main/java/com/github/epd/sprout/FogOfWar.java, app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java, app/src/main/java/com/github/epd/sprout/effects/Beam.java, app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java, app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java, app/src/main/java/com/github/epd/sprout/effects/Fireball.java, app/src/main/java/com/github/epd/sprout/effects/Halo.java, app/src/main/java/com/github/epd/sprout/effects/Ripple.java, +177 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import android.graphics.RectF;
+5	
+6	import com.watabou.gltextures.SmartTexture;
+7	import com.watabou.gltextures.TextureCache;
+8	import com.watabou.glwrap.Quad;
+9	import com.watabou.glwrap.Vertexbuffer;
+10	
+11	import java.nio.FloatBuffer;
+12	
+13	public class Image extends Visual {
+14	
+15		public SmartTexture texture;
+16		protected RectF frame;
+17	
+18		public boolean flipHorizontal;
+19		public boolean flipVertical;
+20	
+21		protected float[] vertices;
+22		protected FloatBuffer verticesBuffer;
+23		protected Vertexbuffer buffer;
+24	
+25		protected boolean dirty;
+26	
+27		public Image() {
+28			super(0, 0, 0, 0);
+29	
+30			vertices = new float[16];
+31			verticesBuffer = Quad.create();
+32		}
+33	
+34		public Image(Image src) {
+35			this();
+36			copy(src);
+37		}
+38	
+39		public Image(Object tx) {
+40			this();
+41			texture(tx);
+42		}
+43	
+44		public Image(Object tx, int left, int top, int width, int height) {
+45			this(tx);
+46			frame(texture.uvRect(left, top, left + width, top + height));
+47		}
+48	
+49		public void texture(Object tx) {
+50			texture = tx instanceof SmartTexture ? (SmartTexture) tx : TextureCache.get(tx);
+51			frame(new RectF(0, 0, 1, 1));
+52		}
+53	
+54		public void frame(RectF frame) {
+55			this.frame = frame;
+56	
+57			width = frame.width() * texture.width;
+58			height = frame.height() * texture.height;
+59	
+60			updateFrame();
+61			updateVertices();
+62		}
+63	
+64		public void frame(int left, int top, int width, int height) {
+65			frame(texture.uvRect(left, top, left + width, top + height));
+66		}
+67	
+68		public RectF frame() {
+69			return new RectF(frame);
+70		}
+71	
+72		public void copy(Image other) {
+73			texture = other.texture;
+74			frame = new RectF(other.frame);
+75	
+76			width = other.width;
+77			height = other.height;
+78	
+79			updateFrame();
+80			updateVertices();
+81		}
+82	
+83		protected void updateFrame() {
+84	
+85			if (flipHorizontal) {
+86				vertices[2] = frame.right;
+87				vertices[6] = frame.left;
+88				vertices[10] = frame.left;
+89				vertices[14] = frame.right;
+90			} else {
+91				vertices[2] = frame.left;
+92				vertices[6] = frame.right;
+93				vertices[10] = frame.right;
+94				vertices[14] = frame.left;
+95			}
+96	
+97			if (flipVertical) {
+98				vertices[3] = frame.bottom;
+99				vertices[7] = frame.bottom;
+100				vertices[11] = frame.top;
+101				vertices[15] = frame.top;
+102			} else {
+103				vertices[3] = frame.top;
+104				vertices[7] = frame.top;
+105				vertices[11] = frame.bottom;
+106				vertices[15] = frame.bottom;
+107			}
+108	
+109			dirty = true;
+110		}
+111	
+112		protected void updateVertices() {
+113	
+114			vertices[0] = 0;
+115			vertices[1] = 0;
+116	
+117			vertices[4] = width;
+118			vertices[5] = 0;
+119	
+120			vertices[8] = width;
+121			vertices[9] = height;
+122	
+123			vertices[12] = 0;
+124			vertices[13] = height;
+125	
+126			dirty = true;
+127		}
+128	
+129		@Override
+130		public void draw() {
+131	
+132			if (texture == null || (!dirty && buffer == null))
+133				return;
+134	
+135			super.draw();
+136	
+137			if (dirty) {
+138				verticesBuffer.position(0);
+139				verticesBuffer.put(vertices);
+140				if (buffer == null)
+141					buffer = new Vertexbuffer(verticesBuffer);
+142				else
+143					buffer.updateVertices(verticesBuffer);
+144				dirty = false;
+145			}
+146	
+147			NoosaScript script = script();
+148	
+149			texture.bind();
+150	
+151			script.camera(camera());
+152	
+153			script.uModel.valueM4(matrix);
+154			script.lighting(
+155					rm, gm, bm, am,
+156					ra, ga, ba, aa);
+157	
+158			script.drawQuad(buffer);
+159	
+160		}
+161	
+162		protected NoosaScript script() {
+163			return NoosaScript.get();
+164		}
+165	
+166		@Override
+167		public void destroy() {
+168			super.destroy();
+169			if (buffer != null)
+170				buffer.delete();
+171		}
+172	}
+173	

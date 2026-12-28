@@ -1,0 +1,1 @@
+补充地图例子：PointF.java:99–101 的 floor() 实际 `(int)x,(int)y` 向零截断，并非 Math.floor；DungeonTilemap.java:14,26–31 先相机换算、减图原点、除 16 后才截断，故相对地图 x=-1,y=0 仍为 0 格，x=-16,y=0 才是 -1；建议补进第一个必改项。另 QuickSlot.java:26–30,45–66 的 setSlot 会先按对象身份清旧槽再写新槽。

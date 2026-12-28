@@ -1,0 +1,131 @@
+**app/src/main/java/com/github/epd/sprout/mechanics/ShadowCaster.java** — 129 lines, 17 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.mechanics;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.levels.Level;
+6	import com.github.epd.sprout.utils.BArray;
+7	
+8	public final class ShadowCaster {
+9	
+10		private static final int MAX_DISTANCE = 8;
+11	
+12		private static boolean[] falseArray;
+13	
+14		private static int[][] rounding;
+15		static {
+16			rounding = new int[MAX_DISTANCE+1][];
+17			for (int i=1; i <= MAX_DISTANCE; i++) {
+18				rounding[i] = new int[i+1];
+19				for (int j=1; j <= i; j++) {
+20					rounding[i][j] = (int)Math.min( j, Math.round( i * Math.cos( Math.asin( j / (i + 0.5) ))));
+21				}
+22			}
+23		}
+24	
+25		public static void castShadow( int x, int y, boolean[] fieldOfView, int distance ) {
+26	
+27			BArray.setFalse(fieldOfView);
+28	
+29			fieldOfView[y * Dungeon.level.getWidth() + x] = true;
+30	
+31			boolean[] losBlocking = Level.losBlocking;
+32			Obstacles obs = new Obstacles();
+33	
+34			scanSector( distance, fieldOfView, losBlocking, obs, x, y, +1, +1, 0, 0 );
+35			scanSector( distance, fieldOfView, losBlocking, obs, x, y, -1, +1, 0, 0 );
+36			scanSector( distance, fieldOfView, losBlocking, obs, x, y, +1, -1, 0, 0 );
+37			scanSector( distance, fieldOfView, losBlocking, obs, x, y, -1, -1, 0, 0 );
+38			scanSector( distance, fieldOfView, losBlocking, obs, x, y, 0, 0, +1, +1 );
+39			scanSector( distance, fieldOfView, losBlocking, obs, x, y, 0, 0, -1, +1 );
+40			scanSector( distance, fieldOfView, losBlocking, obs, x, y, 0, 0, +1, -1 );
+41			scanSector( distance, fieldOfView, losBlocking, obs, x, y, 0, 0, -1, -1 );
+42	
+43		}
+44	
+45		private static void scanSector( int distance, boolean[] fieldOfView, boolean[] losBlocking, Obstacles obs, int cx, int cy, int m1, int m2, int m3, int m4 ) {
+46	
+47			obs.reset();
+48	
+49			for (int p=1; p <= distance; p++) {
+50	
+51				float dq2 = 0.5f / p;
+52	
+53				int pp = rounding[distance][p];
+54				for (int q=0; q <= pp; q++) {
+55	
+56					int x = cx + q * m1 + p * m3;
+57					int y = cy + p * m2 + q * m4;
+58	
+59					if (y >= 0 && y < Dungeon.level.getHeight() && x >= 0 && x < Dungeon.level.getWidth()) {
+60	
+61						float a0 = (float)q / p;
+62						float a1 = a0 - dq2;
+63						float a2 = a0 + dq2;
+64	
+65						int pos = y * Dungeon.level.getWidth() + x;
+66	
+67						if (obs.isBlocked( a0 ) && obs.isBlocked( a1 ) && obs.isBlocked( a2 )) {
+68	
+69							// Do nothing
+70						} else {
+71							fieldOfView[pos] = true;
+72						}
+73	
+74						if (losBlocking[pos]) {
+75							obs.add( a1, a2 );
+76						}
+77	
+78					}
+79				}
+80	
+81				obs.nextRow();
+82			}
+83		}
+84	
+85		private static final class Obstacles {
+86	
+87			private static int SIZE = (MAX_DISTANCE+1) * (MAX_DISTANCE+1) / 2;
+88			private float[] a1 = new float[SIZE];
+89			private float[] a2 = new float[SIZE];
+90	
+91			private int length;
+92			private int limit;
+93	
+94			public void reset() {
+95				length = 0;
+96				limit = 0;
+97			}
+98	
+99			public void add( float o1, float o2 ) {
+100	
+101				if (length > limit && o1 <= a2[length-1]) {
+102	
+103					// Merging several blocking cells
+104					a2[length-1] = o2;
+105	
+106				} else {
+107	
+108					a1[length] = o1;
+109					a2[length++] = o2;
+110	
+111				}
+112	
+113			}
+114	
+115			public boolean isBlocked( float a ) {
+116				for (int i=0; i < limit; i++) {
+117					if (a >= a1[i] && a <= a2[i]) {
+118						return true;
+119					}
+120				}
+121				return false;
+122			}
+123	
+124			public void nextRow() {
+125				limit = length;
+126			}
+127		}
+128	}
+129	

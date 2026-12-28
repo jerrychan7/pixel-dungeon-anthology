@@ -1,0 +1,208 @@
+**app/src/main/java/com/github/epd/sprout/levels/CityLevel.java** — 206 lines, 25 symbols · used by 11 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java, app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java, +3 more
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.actors.hero.HeroClass;
+8	import com.github.epd.sprout.actors.mobs.GoldThief;
+9	import com.github.epd.sprout.actors.mobs.npcs.Imp;
+10	import com.github.epd.sprout.items.bombs.Bomb;
+11	import com.github.epd.sprout.levels.painters.CityPainter;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.watabou.noosa.Scene;
+15	import com.watabou.noosa.particles.Emitter;
+16	import com.watabou.noosa.particles.PixelParticle;
+17	import com.watabou.utils.PointF;
+18	import com.watabou.utils.Random;
+19	
+20	public class CityLevel extends RegularLevel {
+21	
+22		{
+23			color1 = 0x4b6636;
+24			color2 = 0xf2f2f2;
+25		}
+26	
+27		@Override
+28		protected int standardRooms() {
+29			switch (Dungeon.mapSize){
+30				case 1:
+31					return 7 + Random.chances(new float[]{4, 3, 2, 1});
+32				case 2:
+33					return 16 + Random.chances(new float[]{4, 3, 2, 1});
+34				case 3:
+35					return 20 + Random.chances(new float[]{4, 3, 2, 1});
+36				default:
+37					return 5 + Random.chances(new float[]{4, 2, 1});
+38			}
+39		}
+40	
+41		@Override
+42		protected int specialRooms() {
+43			switch (Dungeon.mapSize){
+44				case 1:
+45					return 2 + Random.chances(new float[]{2, 1});
+46				case 2:
+47					return 3 + Random.chances(new float[]{2, 1});
+48				case 3:
+49					return 4 + Random.chances(new float[]{2, 1});
+50				default:
+51					return 1 + Random.chances(new float[]{4, 2, 1});
+52			}
+53		}
+54	
+55		@Override
+56		public String tilesTex() {
+57			return Assets.TILES_CITY;
+58		}
+59	
+60		@Override
+61		public String waterTex() {
+62			return Assets.WATER_CITY;
+63		}
+64	
+65		@Override
+66		protected Painter painter() {
+67			return new CityPainter()
+68					.setWater(feeling == Feeling.WATER ? 0.90f : 0.30f, 4)
+69					.setGrass(feeling == Feeling.GRASS ? 0.80f : 0.20f, 3);
+70		}
+71	
+72		@Override
+73		protected void setPar() {
+74			Dungeon.pars[Dungeon.depth] = (150 + (Dungeon.depth * 50) + (secretDoors * 20)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+75		}
+76	
+77		@Override
+78		protected void createItems() {
+79			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(1) == 0) {
+80				addItemToSpawn(new Bomb());
+81			}
+82			super.createItems();
+83	
+84			Imp.Quest.spawn(this);
+85			spawnGoldThief(this);
+86		}
+87	
+88		public static void spawnGoldThief(CityLevel level) {
+89			if (Dungeon.depth == 19) {
+90	
+91				GoldThief thief = new GoldThief();
+92				do {
+93					thief.pos = level.randomRespawnCell();
+94				} while (thief.pos == -1);
+95				level.mobs.add(thief);
+96			}
+97		}
+98	
+99		@Override
+100		public String tileName(int tile) {
+101			switch (tile) {
+102				case Terrain.WATER:
+103					return Messages.get(CityLevel.class, "water_name");
+104				case Terrain.HIGH_GRASS:
+105					return Messages.get(CityLevel.class, "high_grass_name");
+106				default:
+107					return super.tileName(tile);
+108			}
+109		}
+110	
+111		@Override
+112		public String tileDesc(int tile) {
+113			switch (tile) {
+114				case Terrain.ENTRANCE:
+115					return Messages.get(CityLevel.class, "entrance_desc");
+116				case Terrain.EXIT:
+117					return Messages.get(CityLevel.class, "exit_desc");
+118				case Terrain.WALL_DECO:
+119				case Terrain.EMPTY_DECO:
+120					return Messages.get(CityLevel.class, "deco_desc");
+121				case Terrain.EMPTY_SP:
+122					return Messages.get(CityLevel.class, "sp_desc");
+123				case Terrain.STATUE:
+124				case Terrain.STATUE_SP:
+125					return Messages.get(CityLevel.class, "statue_desc");
+126				case Terrain.BOOKSHELF:
+127					return Messages.get(CityLevel.class, "bookshelf_desc");
+128				default:
+129					return super.tileDesc(tile);
+130			}
+131		}
+132	
+133		@Override
+134		public void addVisuals(Scene scene) {
+135			super.addVisuals(scene);
+136			addVisuals(this, scene);
+137		}
+138	
+139		public static void addVisuals(Level level, Scene scene) {
+140			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+141				if (level.map[i] == Terrain.WALL_DECO) {
+142					scene.add(new Smoke(i));
+143				}
+144			}
+145		}
+146	
+147		private static class Smoke extends Emitter {
+148	
+149			private int pos;
+150	
+151			private static final Emitter.Factory factory = new Factory() {
+152	
+153				@Override
+154				public void emit(Emitter emitter, int index, float x, float y) {
+155					SmokeParticle p = (SmokeParticle) emitter
+156							.recycle(SmokeParticle.class);
+157					p.reset(x, y);
+158				}
+159			};
+160	
+161			public Smoke(int pos) {
+162				super();
+163	
+164				this.pos = pos;
+165	
+166				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+167				pos(p.x - 4, p.y - 2, 4, 0);
+168	
+169				pour(factory, 0.2f);
+170			}
+171	
+172			@Override
+173			public void update() {
+174				if (visible = Dungeon.visible[pos]) {
+175					super.update();
+176				}
+177			}
+178		}
+179	
+180		public static final class SmokeParticle extends PixelParticle {
+181	
+182			public SmokeParticle() {
+183				super();
+184	
+185				color(0x000000);
+186				speed.set(Random.Float(8), -Random.Float(8));
+187			}
+188	
+189			public void reset(float x, float y) {
+190				revive();
+191	
+192				this.x = x;
+193				this.y = y;
+194	
+195				left = lifespan = 2f;
+196			}
+197	
+198			@Override
+199			public void update() {
+200				super.update();
+201				float p = left / lifespan;
+202				am = p > 0.8f ? 1 - p : p * 0.25f;
+203				size(8 - p * 4);
+204			}
+205		}
+206	}

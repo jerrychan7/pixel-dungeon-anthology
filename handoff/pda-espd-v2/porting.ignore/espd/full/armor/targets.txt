@@ -1,0 +1,11 @@
+app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/ClothArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/LeatherArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/MailArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/PlateArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/ScaleArmor.java
+app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java

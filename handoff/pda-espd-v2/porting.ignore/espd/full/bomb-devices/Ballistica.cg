@@ -1,0 +1,142 @@
+2	package com.github.epd.sprout.mechanics;
+11	public class Ballistica {
+13		//note that the path is the FULL path of the projectile, including tiles after collision.
+14		//make sure to generate a subPath for the common case of going source to collision.
+15		public ArrayList<Integer> path = new ArrayList<>();
+16		public Integer sourcePos = null;
+17		public Integer collisionPos = null;
+18		public Integer dist = 0;
+20		//parameters to specify the colliding cell
+21		public static final int STOP_TARGET = 1; //ballistica will stop at the target cell
+22		public static final int STOP_CHARS = 2; //ballistica will stop on first char hit
+23		public static final int STOP_TERRAIN = 4; //ballistica will stop on terrain(LOS blocking, impassable, etc.)
+25		public static final int PROJECTILE = STOP_TARGET | STOP_CHARS | STOP_TERRAIN;
+26		public static final int MAGIC_BOLT = STOP_CHARS | STOP_TERRAIN;
+27		public static final int WONT_STOP = 0;
+28		public static final int STOP_SOLID = 8; //ballistica will stop on walls(impassable)
+30		public Ballistica(int from, int to, int params) {
+31			sourcePos = from;
+32			build(from, to, (params & STOP_TARGET) > 0, (params & STOP_CHARS) > 0, (params & STOP_TERRAIN) > 0, (params & STOP_SOLID) > 0);
+33			if (collisionPos != null)
+34				dist = path.indexOf(collisionPos);
+35			else
+36				collisionPos = path.get(dist = path.size() - 1);
+37		}
+39		private void build(int from, int to, boolean stopTarget, boolean stopChars, boolean stopTerrain, boolean stopSolid) {
+40			int w = Dungeon.level.getWidth();
+42			int x0 = from % w;
+43			int x1 = to % w;
+44			int y0 = from / w;
+45			int y1 = to / w;
+47			int dx = x1 - x0;
+48			int dy = y1 - y0;
+50			int stepX = dx > 0 ? +1 : -1;
+51			int stepY = dy > 0 ? +1 : -1;
+53			dx = Math.abs(dx);
+54			dy = Math.abs(dy);
+56			int stepA;
+57			int stepB;
+58			int dA;
+59			int dB;
+61			if (dx > dy) {
+63				stepA = stepX;
+64				stepB = stepY * w;
+65				dA = dx;
+66				dB = dy;
+68			} else {
+70				stepA = stepY * w;
+71				stepB = stepX;
+72				dA = dy;
+73				dB = dx;
+75			}
+77			int cell = from;
+79			int err = dA / 2;
+80			while (Dungeon.level.insideMapPermissive(cell)) {
+82				//if we're in a wall, collide with the previous cell along the path.
+83				if (stopTerrain && cell != sourcePos && !Level.passable[cell] && !Level.avoid[cell]) {
+84					collide(path.get(path.size() - 1));
+85				}
+87				path.add(cell);
+89				if ((stopTerrain && cell != sourcePos && Level.losBlocking[cell])
+90						|| (cell != sourcePos && stopChars && Actor.findChar(cell) != null)
+91						|| (cell == to && stopTarget)
+92						|| (stopSolid && cell != sourcePos && Level.solid[cell])
+93						|| (cell % Dungeon.level.getWidth() == 0 || cell % Dungeon.level.getWidth() == Dungeon.level.getWidth() - 1)) {
+94					collide(cell);
+95				}
+97				cell += stepA;
+99				err += dB;
+100				if (err >= dA) {
+101					err = err - dA;
+102					cell = cell + stepB;
+103				}
+104			}
+105		}
+107		//we only want to record the first position collision occurs at.
+108		private void collide(int cell) {
+109			if (collisionPos == null)
+110				collisionPos = cell;
+111		}
+113		//returns a segment of the path from start to end, inclusive.
+114		//if there is an error, returns an empty arraylist instead.
+115		public List<Integer> subPath(int start, int end) {
+116			try {
+117				end = Math.min(end, path.size() - 1);
+118				return path.subList(start, end + 1);
+119			} catch (Exception e) {
+120				return new ArrayList<>();
+121			}
+122		}
+124		public static int[] trace = new int[Math.max(Dungeon.level.getWidth(), Dungeon.level.getHeight())];
+125		public static int distance;
+127		public static int cast(int from, int to, boolean magic, boolean hitChars) {
+129			int w = Dungeon.level.getWidth();
+131			int x0 = from % w;
+132			int x1 = to % w;
+133			int y0 = from / w;
+134			int y1 = to / w;
+136			int dx = x1 - x0;
+137			int dy = y1 - y0;
+139			int stepX = dx > 0 ? +1 : -1;
+140			int stepY = dy > 0 ? +1 : -1;
+142			dx = Math.abs(dx);
+143			dy = Math.abs(dy);
+145			int stepA;
+146			int stepB;
+147			int dA;
+148			int dB;
+150			if (dx > dy) {
+152				stepA = stepX;
+153				stepB = stepY * w;
+154				dA = dx;
+155				dB = dy;
+157			} else {
+159				stepA = stepY * w;
+160				stepB = stepX;
+161				dA = dy;
+162				dB = dx;
+164			}
+166			distance = 1;
+167			trace[0] = from;
+169			int cell = from;
+171			int err = dA / 2;
+172			while (cell != to || magic) {
+174				cell += stepA;
+176				err += dB;
+177				if (err >= dA) {
+178					err = err - dA;
+179					cell = cell + stepB;
+180				}
+182				trace[distance++] = cell;
+184				if (!Level.passable[cell] && !Level.avoid[cell]) {
+185					return trace[--distance - 1];
+186				}
+188				if (Level.losBlocking[cell]
+189						|| (hitChars && Actor.findChar(cell) != null)) {
+190					return cell;
+191				}
+192			}
+194			trace[distance++] = cell;
+196			return to;
+197		}
+198	}

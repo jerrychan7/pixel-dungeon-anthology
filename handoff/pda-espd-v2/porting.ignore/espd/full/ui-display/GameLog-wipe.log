@@ -1,0 +1,16 @@
+
+Callers of "wipe" (4):
+
+method com.github.epd.sprout.ui::GameLog::wipe (java) — app/src/main/java/com/github/epd/sprout/ui/GameLog.java:135
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:54
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:78
+
+method      onChange
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:99
+
+method      descend
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:344
+

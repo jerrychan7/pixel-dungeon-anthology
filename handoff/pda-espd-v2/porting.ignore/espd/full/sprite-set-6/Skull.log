@@ -1,0 +1,46 @@
+**3 definitions named "Skull"**
+Returning 3 in full — pick the one you need (no Read required).
+
+**Skull** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Skull.java:9
+
+**Members (5):**
+
+- Skull (method):22 — `()`
+- Skull (method):26 — `(int number)`
+- desc (method):31 — `String ()`
+- random (method):36 — `Item ()`
+- price (method):42 — `int ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Skull.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82)
+**Called by ←** com.github.epd.sprout.sprites (app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:11), attack (app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:71)
+
+---
+
+**Skull** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Skull.java:22
+**Signature:** `()`
+
+```java
+22		public Skull() {
+23			this(1);
+24		}
+```
+
+---
+
+**Skull** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Skull.java:26
+**Signature:** `(int number)`
+
+```java
+26		public Skull(int number) {
+27			super();
+28			quantity = number;
+29		}
+```

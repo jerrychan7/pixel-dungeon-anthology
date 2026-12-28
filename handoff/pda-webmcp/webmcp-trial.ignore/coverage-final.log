@@ -1,0 +1,37 @@
+$ node scripts/test-lock.ts -- vitest run src/ui/trial.test.ts src/platform/trial-saves.test.ts src/ui/trial.browser.test.tsx --coverage --coverage.include=src/ui/trial.ts --coverage.include=src/platform/trial-saves.ts --coverage.include=src/ui/app-settings.ts --coverage.include=src/ui/App.tsx --coverage.include=src/ui/BottomNotices.tsx --coverage.include=src/ui/main.tsx --coverage.reportsDirectory=webmcp-trial.ignore/coverage
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+      Coverage enabled with v8
+
+ ✓ |node| src/platform/trial-saves.test.ts (1 test) 3ms
+ ✓ |node| src/ui/trial.test.ts (11 tests) 326ms
+ ✓ |app| src/ui/trial.browser.test.tsx (2 tests) 17728ms
+   ✓ 普通局持有锁时也能开测试局；只在本页能继续，刷新后为空，常规记录和备份不变 17018ms
+   ✓ 启动、改地址、写进度、徽章和排行不访问浏览器存储和锁 709ms
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  04:15:57
+   Duration  20.35s (tests 95%, transform 2%, worker 2%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 76.98% ( 194/252 )
+Branches     : 66.17% ( 45/68 )
+Functions    : 70.54% ( 103/146 )
+Lines        : 79.22% ( 164/207 )
+================================================================================
+--------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                         
+--------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------
+All files           |   76.98 |    66.17 |   70.54 |   79.22 |                                                                                           
+ platform           |     100 |      100 |     100 |     100 |                                                                                           
+  trial-saves.ts    |     100 |      100 |     100 |     100 |                                                                                           
+ ui                 |   76.42 |    66.17 |   69.71 |    78.6 |                                                                                           
+  App.tsx           |   78.88 |    67.34 |   77.06 |   79.08 | 84-86,127,139-142,171-172,192-194,237-238,269,292-301,311,328-335,370,377,392,409,412-414 
+  BottomNotices.tsx |      60 |    33.33 |   45.16 |   66.66 | 40-41,58-63,67,72-74,78-79                                                                
+  app-settings.ts   |     100 |      100 |     100 |     100 |                                                                                           
+  main.tsx          |   88.23 |    83.33 |      50 |   92.85 | 36                                                                                        
+  trial.ts          |     100 |      100 |     100 |     100 |                                                                                           
+--------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------

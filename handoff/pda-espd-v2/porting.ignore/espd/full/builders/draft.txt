@@ -1,0 +1,38 @@
+# 房间怎样连成关卡，地形怎样写进地图
+
+**布局成功还不等于地图已经生成。** [Builder](B/Builder#Builder,build) 接受可增删的房间列表，返回带位置和连接的列表或 `null`；[Painter](P/Painter#Painter,paint) 才把它写到传入关卡里，返回是否完成。这两步都属于游戏规则，不是屏幕绘制。
+
+## 失败后重用哪些东西
+
+[普通关卡](L/RegularLevel#build,initRooms)先选布局器，再创建入口、出口，按剩余额度抽标准房间，按条件添商店和特殊房间，洗牌一次。每次尝试只清原房间的邻居和连接，浅复制列表交给同一布局器；返回 `null` 就重试，不重新抽房间、洗牌或清坐标。上次追加的走廊不在原列表，原房间改过的尺寸和位置却可能影响下一次碰撞。成功后先调 `setPar`，再取地形生成器，把当前层和结果列表交给它。[关卡外层循环](L/Level#create:322-349)见到 `false` 才重置坑洞需求、怪物、物堆、气体和植物等再走整个 `build`；成功后若下一层是首领层或本层深度为 65，先把裂隙改回空地，再建标志、清墙、创建怪物和物品。
+
+[读档](L/RegularLevel#restoreFromBundle,storeInBundle)走另一条路：[父类](L/Level#restoreFromBundle)恢复尺寸、地图和封层标记等，子类恢复房间列表，逐个调用加载回调，遇到脆弱地板房或其旧类型就记标志并提前结束遍历；[房间基类](R/Room#storeInBundle,restoreFromBundle)存边界和可选旧类型，不存这套邻接关系。不能重跑布局、重掷门或再生一次守卫。
+
+## 房间如何分组
+
+[RegularBuilder](B/RegularBuilder#RegularBuilder,entrance,exit,shop,multiConnections,singleConnections,setupRooms) 每次清空三个引用和两组列表，先认入口，再认总连接上限为一的商店，同类多次命中只留最后一个；其余按上限大于一、等于一分组，更小的留在原列表却不参加这两组。**它清了 `exit`，但没有给它赋出口房。** [出口房](R/standard/ExitRoom#ExitRoom,paint)继承[标准房](R/standard/StandardRoom#maxConnections)，按多连接房参与洗牌后的分配；真正的出口格由房间绘制时写入 `level.exit` 和地图。别把关卡的 `roomExit` 填回布局器，也别把所有商店都提出来：[小恶魔商店](R/standard/ImpShopRoom#ImpShopRoom,maxConnections)上限是二。
+
+[主路参数](B/RegularBuilder#pathVariance,setPathVariance,pathLength,pathLenJitterChances,setPathLength)控制直线偏角、主路比例与额外房数的权重；[走廊和额外连边参数](B/RegularBuilder#pathTunnelChances,branchTunnelChances,setTunnelLength,extraConnectionChance,setExtraConnectionChance)分别给主路和分支抽走廊数、给未连接邻居抽连边机会。设置方法都改自身、保留数组引用并返回自身；未见关卡改额外连边率，默认十分之一。[抽权重](U/Random#chances:41-60)返回第一个累计值严格大于抽值的下标，不是权重本身；单项也抽，空数组读首项就出错，全零或浮点抽值落在总和上返回 -1。主路长度仅取上限，不保底；例如多连接数零且额外房数为 -1 时，[直线](B/LineBuilder#build:32-59)会从负下标取剩余房间。
+
+## 一次摆放为什么会失败
+
+1. [placeRoom](B/Builder#placeRoom:138-179,A) 用 `180/π` 换算角度，先取余再补负角；向上为零。过前房几何中心作直线，斜率绝对值至少一先选上下边，否则左右边；交点四舍五入，再夹到离角至少一格的位置。
+2. [findFreeSpace](B/Builder#findFreeSpace) 以交点为中心、待放房最大宽高的较大者为半径开方框。浅复制碰撞列表，每轮剔除没有正面积重叠的房间，共墙不算。注意 `inside` 与 `curDiff` 在每轮而非每个房间前初始化：首个重叠房严格含起点才立即返回退化框；否则距离累计，严格小于才换候选，通常先遇到的先裁，不是按独立距离排序。比较横纵裁去的格数，不可裁的一轴用最大整数，相等才随机二选一；缩边后移除该候选再筛。
+3. [按可用宽高加一试尺寸](B/Builder#placeRoom:180-223)，[房间](R/Room#setSizeWithLimit,width,height)低于最小值就拒绝，否则先抽尺寸再截小；房间含右下边，而[普通矩形](U/Rect#width,height)算坐标差。沿直线求理想中心，让两房共墙；沿墙先移到至少重叠三个坐标，再移进空框，不回来重做第一步。尺寸不合返回 -1；[连接失败](B/Builder#placeRoom:225-231)也返回 -1，却不撤销定位。
+4. [连接](R/Room#addNeigbour,connect,canConnect:169-191,remConnections)先登记双向邻居（交集一维为零，另一维至少二），再检查未连、有共同合法门点、方向和总数尚有余量；以调用者一侧的**同一方向**问双方，不是反向配对。失败仍可能留下邻居；成功在双方有序映射里写入值为 `null` 的键。[实际角度](B/Builder#angleBetweenRooms)按中心差的斜率求反正切再偏转，目标在左还减 180°，未归一化。成功也可能为负，调用者只认恰等于 -1 的失败值。
+
+## 三种主路和分支
+
+三种实现都在缺入口时返回 `null`，否则给入口定尺寸并移到原点，最终返回传入列表；差别在于何时插入走廊、是否检查摆放结果。
+
+- [纯分支](B/BranchesBuilder#BranchesBuilder,build)：[地下墓穴](L/CatacombLevel#builder)、[堡垒](L/FortressLevel#builder)、[矿区](L/MineLevel#builder)使用。起初只有入口能分叉；商店只对这份候选表查碰撞，随机方向试一次，不看结果。依次处理多连接房、若非空的 `exit`、单连接房，不给起点另加权。
+- [直线](B/LineBuilder#LineBuilder,build)：[裂隙层](L/ChasmLevel#builder)用默认值；先抽方向再定入口尺寸，商店放反向，碰撞表为全部房间。多连接房数乘比例向零截断，加抖动下标、至多取全部；每个目标前先抽走廊数，每步都在初始方向上另抽偏移。末轮无 `exit` 就跳过，不补尾走廊。商店、走廊、主房摆放失败均不因此返回空；走廊仍追加，主路仍推进。剩余多连接房再接单连接房做分支。[最后商店层](L/LastShopLevel#initRooms,builder,build)把偏角设零、比例设满、抖动固定零，每个主房前两段走廊、分支零段；小恶魔商店和出口都参加主路，顺序看洗牌，零偏角仍调用[随机函数](U/Random#Float:13-15)。
+- [环路](B/LoopBuilder#LoopBuilder,build:48-93)：入口定好后才抽起始方向。同样算主路数，再加入口；从多连接组头部移出主房，连入口在内每房**后**抽走廊，若 `exit` 非空才另插中间。按含走廊的序号除以环长取转角，加起始方向，碰撞用全表，成功才补入尚不在全表的房间，失败立即返回空。[闭环](B/LoopBuilder#build:95-124)先试末房直连入口，不成则朝入口加一段走廊再试，碰撞只看环，成功的走廊加入环及全表，摆不下返回空，没有固定补段上限。最后商店从入口随机试至多十一次，仍失败返回空；复制环为分叉候选，剩余多连接房先于单连接房。
+
+[常规层默认](L/RegularLevel#builder:107-112)用指数二并随机强度、相位。[环形设置](B/LoopBuilder#curveExponent,curveIntensity,curveOffset,setLoopShape)取指数绝对值，强度对一取余、相位对半圈取余，传强度一反而变零。[目标角](B/LoopBuilder#targetAngle,curveEquation)先加相位，每半圈以中点为中心做奇次幂（次数为两倍指数加一，放大四的两倍指数次方），按强度与线性进度混合，扣相位后乘 360°；默认指数零、相位零时线性转向。[下水道首领](L/SewerBossLevel#initRooms,builder)、[天狗巢穴](L/TenguDenLevel#initRooms,builder)、[追贼层](L/ThiefCatchLevel#initRooms,builder)都让同一入口房兼出口，取满主路、零抖动、主支均抽零走廊，不调用形状设置；这不禁止闭环另补走廊。
+
+[直线和环路加权](B/RegularBuilder#weightRooms)遍历候选快照，把标准房按[房间价值平方](R/standard/StandardRoom#connectionWeight)追加同一引用，原有一份仍在。[分支](B/RegularBuilder#createBranches)每次抽起房和走廊数，逐段再放目标，每个对象随机方向最多试十一次（从十开始，先减后判非负）。走廊或末房失败只断开并移除本次已成功加入的走廊，[断开](R/Room#clearConnections)也删反向记录；不全面回滚失败对象，目标下标不变，重抽起房和段数，无总次数上限。若抽到 -1 段，零段与要求不符也会重来。成功后各走廊分别有三分之二机会入候选；多连接目标有三分之一机会入选，标准房这次只加权重份，其他加一份。
+
+[最后两两补邻居](B/Builder#findNeighbours)，再按房间、邻居顺序对反向映射尚无键者抽额外连边，首次未连上反向还有机会，不能预先去重。[分支](B/BranchesBuilder#build:36-47) · [直线](B/LineBuilder#build:64-75) · [环路](B/LoopBuilder#build:124-135)
+
+[走廊工厂](R/connection/ConnectionRoom#createRoom)按深度抽类型并实例化，异常时报告后返回空；布局器没有把空对象当摆放失败，[访问最大尺寸](B/Builder#placeRoom:180-184)就可能抛异常。普通下楼从[换层场景](S/scenes/InterlevelScene#L343-L359)到[新建关卡](S/Dungeon#newLevel)；[后台捕获](S/scenes/InterlevelScene#L253-L269)后[等待画面](S/scenes/InterlevelScene#update:307-330)对文件和读写异常提示并可退回开始画面，其余异常包装抛出；无错误但等待时间整数部分等于十也会抛错，并非再让布局器重试。

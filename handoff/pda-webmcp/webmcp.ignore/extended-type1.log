@@ -1,0 +1,27 @@
+$ tsc -p tsconfig.json
+src/ui/pages/DungeonPage.tsx(106,8): error TS2745: This JSX tag's 'children' prop expects type 'never' which requires multiple children, but only a single child was provided.
+src/ui/pages/DungeonPage.tsx(106,8): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    This JSX tag's 'children' prop expects type 'never' which requires multiple children, but only a single child was provided.
+src/ui/pages/DungeonPage.tsx(106,37): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type 'true' is not assignable to type 'false'.
+src/ui/webmcp/WebMcp.tsx(85,18): error TS2322: Type '{ type: "button"; class: string; "aria-pressed": boolean; onClick: () => void; children: string; }' is not assignable to type 'ButtonHTMLAttributes<HTMLButtonElement> & Properties<HTMLButtonElement>'.
+  Type '{ type: "button"; class: string; "aria-pressed": boolean; onClick: () => void; children: string; }' is not assignable to type 'ButtonHTMLAttributes<HTMLButtonElement>'.
+    Types of property '"aria-pressed"' are incompatible.
+      Type 'boolean' is not assignable to type '"mixed" | EnumeratedPseudoBoolean | RemoveAttribute'.
+src/ui/webmcp/WebMcp.tsx(93,18): error TS2322: Type '{ type: "button"; class: string; "aria-pressed": boolean; onClick: (event: MouseEvent) => void; children: string; }' is not assignable to type 'ButtonHTMLAttributes<HTMLButtonElement> & Properties<HTMLButtonElement>'.
+  Type '{ type: "button"; class: string; "aria-pressed": boolean; onClick: (event: MouseEvent) => void; children: string; }' is not assignable to type 'ButtonHTMLAttributes<HTMLButtonElement>'.
+    Types of property '"aria-pressed"' are incompatible.
+      Type 'boolean' is not assignable to type '"mixed" | EnumeratedPseudoBoolean | RemoveAttribute'.
+src/ui/webmcp/WebMcp.tsx(101,18): error TS2322: Type '{ type: "button"; class: string; "aria-pressed": boolean; onClick: (event: MouseEvent) => void; children: string; }' is not assignable to type 'ButtonHTMLAttributes<HTMLButtonElement> & Properties<HTMLButtonElement>'.
+  Type '{ type: "button"; class: string; "aria-pressed": boolean; onClick: (event: MouseEvent) => void; children: string; }' is not assignable to type 'ButtonHTMLAttributes<HTMLButtonElement>'.
+    Types of property '"aria-pressed"' are incompatible.
+      Type 'boolean' is not assignable to type '"mixed" | EnumeratedPseudoBoolean | RemoveAttribute'.
+src/ui/webmcp/actions.test.ts(44,42): error TS2741: Property 'submit' is missing in type '{ view: () => "blocked" | { hp: number; ht: number; ready: boolean; visible: boolean; blocked: boolean; } | null; foreground: () => boolean; ready: () => boolean; wait: Mock<() => void>; show(next: Panel): void; }' but required in type 'Dungeon'.
+src/ui/webmcp/actions.test.ts(49,18): error TS2339: Property 'grant' does not exist on type '{ mode: "consent"; choose: (mode: AccessMode) => void; cancel: () => void; }'.
+src/ui/webmcp/actions.test.ts(58,9): error TS2367: This comparison appears to be unintentional because the types '"busy" | "consent" | "failed" | "hidden" | "off" | "operate" | "pending" | "read"' and '"confirm"' have no overlap.
+src/ui/webmcp/actions.test.ts(59,18): error TS2339: Property 'accept' does not exist on type 'never'.
+src/ui/webmcp/actions.test.ts(198,35): error TS2339: Property 'interrupt' does not exist on type 'Actions'.
+src/ui/webmcp/actions.test.ts(237,35): error TS2339: Property 'interrupt' does not exist on type 'Actions'.
+[ELIFECYCLE] Command failed with exit code 2.

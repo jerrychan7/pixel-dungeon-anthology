@@ -1,0 +1,7 @@
+
+Callers of "setLoopShape" (1):
+
+method com.github.epd.sprout.levels.builders::LoopBuilder::setLoopShape (java) — app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java:27
+method      builder
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:108
+

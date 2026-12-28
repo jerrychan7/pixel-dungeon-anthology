@@ -1,0 +1,11 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java** — 612 lines, 35 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+38	import com.github.epd.sprout.plants.Plant;
+48	public class SokobanVaultLevel extends Level {
+274					WellWater.affectCell(cell);
+306			Plant plant = plants.get(cell);
+307			if (plant != null) {
+308				plant.activate(ch);
+461			Plant plant = plants.get(cell);
+462			if (plant != null) {
+463				plant.activate(mob);
+552					portal.seed(i, 1);

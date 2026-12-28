@@ -1,0 +1,10 @@
+
+Callers of "attackSkill" (2):
+
+method com.github.epd.sprout.actors::Char::attackSkill (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:216
+method      hit
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:211
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:504
+

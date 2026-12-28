@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/pet-dragons/round-02/pet-dragons.md sha256=6efc73563465e1925767f8ae9940494add368b8722693c29427961cb616b2ae7
+porting.ignore/espd/full/pet-dragons/targets.txt sha256=54a15c3e618679e8e439b2ba3f430162546fb1f207b2c4fd184688c08716eaef
+
+检查了 1 份文档、0 份源码，共 179 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java show=20 coverage=20 一致=true 已指到=20 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

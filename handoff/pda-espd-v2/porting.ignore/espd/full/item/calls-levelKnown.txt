@@ -1,0 +1,2 @@
+Callers of "levelKnown" (0):
+field com.github.epd.sprout.items::Item::levelKnown (java) — items/Item.java:62

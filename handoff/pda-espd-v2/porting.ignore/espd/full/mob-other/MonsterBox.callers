@@ -1,0 +1,7 @@
+
+Callers of "MonsterBox" (1):
+
+class com.github.epd.sprout.actors.mobs::MonsterBox (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:27
+method      spawnAt [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:113, 140
+

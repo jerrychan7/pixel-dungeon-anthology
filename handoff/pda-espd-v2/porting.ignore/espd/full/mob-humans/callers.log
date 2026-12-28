@@ -1,0 +1,191 @@
+
+Callers of "Brute" (1):
+
+class com.github.epd.sprout.actors.mobs::Brute (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:18
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:7
+
+
+Implementations of class com.github.epd.sprout.actors.mobs::Brute (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:18 — 1 direct, 1 within 6 levels:
+
+  class     Shielded  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java:7
+
+
+Callers of "Gnoll" (2):
+
+class com.github.epd.sprout.actors.mobs::Gnoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:14
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:8
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:20
+
+
+Implementations of class com.github.epd.sprout.actors.mobs::Gnoll (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:14 — 2 direct, 2 within 6 levels:
+
+  class     GnollArcher  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:581
+  class     GnollTrickster  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:426
+
+
+Callers of "GreyOni" (0):
+
+class com.github.epd.sprout.actors.mobs::GreyOni (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyOni.java:13
+[i] No callers found for "GreyOni"
+
+Implementations of class com.github.epd.sprout.actors.mobs::GreyOni (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyOni.java:13 — 0 direct, 0 within 6 levels:
+
+  (none in the index)
+
+
+Callers of "Monk" (1):
+
+class com.github.epd.sprout.actors.mobs::Monk (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:21
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:11
+
+
+Implementations of class com.github.epd.sprout.actors.mobs::Monk (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:21 — 1 direct, 1 within 6 levels:
+
+  class     Senior  extends  app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:11
+
+
+Callers of "Oni" (0):
+
+class com.github.epd.sprout.actors.mobs::Oni (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java:14
+[i] No callers found for "Oni"
+
+Implementations of class com.github.epd.sprout.actors.mobs::Oni (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java:14 — 0 direct, 0 within 6 levels:
+
+  (none in the index)
+
+
+Callers of "Senior" (0):
+
+class com.github.epd.sprout.actors.mobs::Senior (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:11
+[i] No callers found for "Senior"
+
+Implementations of class com.github.epd.sprout.actors.mobs::Senior (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:11 — 0 direct, 0 within 6 levels:
+
+  (none in the index)
+
+
+Callers of "Shaman" (2):
+
+class com.github.epd.sprout.actors.mobs::Shaman (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:25
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ShamanSprite.java:5
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:13
+
+
+Implementations of class com.github.epd.sprout.actors.mobs::Shaman (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:25 — 0 direct, 0 within 6 levels:
+
+  (none in the index)
+
+
+Callers of "Shielded" (0):
+
+class com.github.epd.sprout.actors.mobs::Shielded (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java:7
+[i] No callers found for "Shielded"
+
+Implementations of class com.github.epd.sprout.actors.mobs::Shielded (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java:7 — 0 direct, 0 within 6 levels:
+
+  (none in the index)
+
+
+Callers of "Succubus" (0):
+
+class com.github.epd.sprout.actors.mobs::Succubus (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:26
+[i] No callers found for "Succubus"
+
+Implementations of class com.github.epd.sprout.actors.mobs::Succubus (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:26 — 0 direct, 0 within 6 levels:
+
+  (none in the index)
+
+
+Callers of "Warlock" (4):
+
+class com.github.epd.sprout.actors.mobs::Warlock (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:24
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:11
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java:5
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:20
+
+namespace   com.github.epd.sprout.items.rings [imports]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java:8
+
+
+Implementations of class com.github.epd.sprout.actors.mobs::Warlock (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:24 — 0 direct, 0 within 6 levels:
+
+  (none in the index)
+
+
+Callers of "mutable" (6):
+
+method com.github.epd.sprout.actors.mobs::Bestiary::mutable (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:21
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:217
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:228
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:199
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:531
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:356
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:222
+
+
+Callers of "mob" (13):
+
+method com.github.epd.sprout.actors.mobs::Bestiary::mob (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:11
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:207, 216
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:65
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:64
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:202
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:199
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:212
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:60
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:64
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:179
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:197
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:95
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:336
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:170
+

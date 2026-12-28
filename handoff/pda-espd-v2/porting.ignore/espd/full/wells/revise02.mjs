@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+let body=fs.readFileSync('round-01/wells.md','utf8');
+function fix(a,b){if(body.split(a).length!==2)throw Error(a);body=body.replace(a,b.replace(/\]\(([a-zA-Z][a-zA-Z0-9/]*)#/g,(_,p)=>'](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/'+p.replace(/^B\//,'actors/blobs/')+'.java#'));}
+fix('则逐格找角色，可能为空。','则逐格找角色，可能为空。它[击退角色](items/wands/WandOfBlastWave#L94-L105)时先按新位置，判定碰撞伤害和麻痹后再按角色此时的位置，即使同一格也不能合并。');
+fix('## 英雄和物品各得到什么','[原地栽种](plants/Plant#execute:164-171)也会花时间、置忙，拆出种子交给脚下的 `onThrow`，再做动作。但[掉层物品](Dungeon#dropToChasm)按下一深度暂存，[进入该层](scenes/GameScene#create:345-363)时在英雄 `next` 之前逐件选重生格，药水摔碎，种子直接 `level.plant`，不走投种检查。[输血法杖的余烬分支](items/wands/WandOfTransfusion#L122-L128)按概率直接栽种；[随机法杖](items/wands/RandomWand#uncommonEffect:164-182)碰到角色且距离大于一时改取前一格，然后比较的是**格号本身**与地形常量，不是该格地形，相等才直接栽种。两者均抽 [SEED](items/Generator#L308-L326)，可能得到两种借水种子，也可能得到[坚果](items/food/Nut#Nut)等非种子而在强转处抛错；`REALSEED` 不含这两种借水种子。\n\n直接[栽种](levels/Level#plant)不调用 `checkWater`。即便别处已有同类正量水，[移相](plants/Phaseshift#couch)或[捕蝇草](plants/Flytrap#couch)也会[搬水](B/WellWater#seed)，异格原植物或井地形不会一并消失；父类 [couch](plants/Plant#couch) 构造植物异常时返回空，也不撤销先播的水。\n\n## 英雄和物品各得到什么');
+fix('只有原类可抽时没有终止保护。','只有原类可抽时没有终止保护。\n- [药水类别](items/Generator#L227-L242)还以正权重包含[蛋](items/Egg#Egg)，它是物品而非药水，[随机化](items/Item#random:453-455)返回自身。拿治疗药水走[随机转化](B/WaterOfTransmutation#changePotion:277-281)，若抽到蛋，在生成器外强转药水时即抛 `ClassCastException`，不重抽，也不会[删日志](B/WaterOfTransmutation#affectItem:101-105)、[弹出或清水](B/WellWater#affect:62-91)。只有拿蛋本身作输入才走换彩蛋分支。[蛋作输入](B/WaterOfTransmutation#affectItem:92-93,changeEgg)');
+fix('### 吞升级的水','实际投入井的物品不一定是出手时的物品。[普通蜜罐](items/consumables/Honeypot#onThrow)和[钢蜜罐](items/consumables/SteelHoneypot#onThrow)投向非坑时先打碎再落下，投向坑才走父类投掷；[激活的一代装置](items/bombs/ActiveMrDestructo#onThrow)遇角色会尝试改落可通行邻格，最终位置非坑且启用时尝试生成角色而不落物。\n\n### 吞升级的水');
+fix('### 炼金锅\n','### 炼金锅\n\n[点击非脚下的锅](actors/hero/Hero#handle:1445-1449,actCook)生成烹煮行动。目标不可见就试着靠近，能前进返回真，失败则就绪并返回假；可见时先就绪，再[操作锅](levels/features/AlchemyPot#operate,itemSelector)，返回假。只有锅格无堆且找到未附药的素果时才先问投果还是选种，选第一项直接投该果，其余情况进种子选择；[背包取消](windows/WndBag#onBackPressed)传空，不投掷。\n\n[投掷](items/Item#cast)先算弹道碰撞格，做出手动作、置忙，飞行完成回调才拆出物品、调用 `onThrow`，等落物和按压全部返回才 `spendAndNext`。因此选锅不保证落到锅中。反之，[直接丢弃](items/Item#doDrop)先 `spendAndNext`，再整组取下落在脚下，不等飞行。\n');
+fix('发声并显示粒子，先在总数加加成范围内抽整数，零则销毁堆随机生药；否则按数量抽种子、取配方类再销毁','先发 `WOOL` 粒子再放 `PUFF` 声，在总数加加成范围内抽整数，零则发 `EVOKE` 粒子、销毁堆再从药水类别随机生成；否则按数量抽种子、取配方类再销毁');
+fix('### 城镇的祭坛','[按权重抽取](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#Float:17-19,chances:41-59)时，单精度随机值若舍入到总权重，严格小于比较会全部失败而返回负一。[按数量取种子](items/Heap#transmute:633-636)此时在销毁前因负下标抛错，堆仍在。另一方面，[两条随机制药路径](items/Heap#transmute:621-655)以 `Item` 接收结果，抽到蛋不会像转化井那样抛类型异常；若未被经验药水替换，[锅](B/Alchemy#transmute)交还[关卡](levels/Level#drop:978-993)后，蛋会改落到旁边的特殊空地。\n\n### 城镇的祭坛');
+fix('足够则发声、发粒子、销毁整堆','足够则先发 `WOOL` 粒子、再放 `PUFF` 声、销毁整堆');
+fix('[露珠瓶](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/DewVial.java#execute:223-274)在英雄','[露珠瓶菜单](items/DewVial#actions,execute:297-312)在开启 `dewWater` 且露珠量至少 50 时列出浇水，但默认动作模式二在开启时要求严格超过 50，刚好 50 会提示不足。[直接执行浇水](items/DewVial#execute:223-274)不重查门槛，先增加浇水统计，在英雄');
+fix('置忙、花时间并更新快捷栏。','置忙、花时间并更新快捷栏。[操作动画结束](sprites/CharSprite#L436-L439)才调[英雄的完成方法](actors/hero/Hero#onOperateComplete)，清当前行动并交给[角色基类](actors/Char#onOperateComplete)调用 `next`。\n\n[凉鞋菜单](items/artifacts/SandalsOfNature#actions)只在已装备且充能严格超过 150 时显示生长，不检查正级。');
+fix('逐格播 40 后清充能并刷新快捷栏；','先做操作动作，再逐格播 40，清充能并刷新快捷栏，这个分支没有显式花时间；');
+fix('`affectItem(item: Item): Item | null`','`affectItem(item: Item | null): Item | null`');
+fix('三种蜜罐处理分别命名','基类和四个子类都接收可空队首：察觉、吞升级在解引用处报错，生命与转化先按类型不匹配返回空，再由井水抽邻格并尝试移除空队首，不可在入口统一拦截。三种蜜罐处理分别命名');
+fix('识别实际类别要保留继承与精确类型比较的区别。','识别实际类别要保留继承与精确类型比较的区别。把投种限制留在种子的投掷方法，不能移入 `Level.plant`。对随机生成的非空物品在原强转处实际检查药水或种子类型并在不匹配时抛错，不能只写 TypeScript 的 `as`；堆按权重取项时显式检查下标。');
+fix('结算没有等待玩家选择或动画回调的步骤','点锅的选项和背包选择用 `ask` 分次恢复，飞行用 `waitFor` 在完成回调落物，操作动画通过 `operate` 的完成回调交还行动；不要给凉鞋额外扣时，也不要让再生卷轴等操作动画。只有落物后的井、锅内部结算不等选择或动画');
+fix('不能把这段依赖误当成鉴定成功条件。','若发射器为空，英雄会在响声之后、观察装备之前抛错，物品则在鉴定后、删日志前抛错；网页正常路径在相同位置通知鉴定效果，不把画面是否已画完当成鉴定条件。[英雄路径](B/WaterOfAwareness#affectHero:28-32)');
+fs.writeFileSync('work.md',body);

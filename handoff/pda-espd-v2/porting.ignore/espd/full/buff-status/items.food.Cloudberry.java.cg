@@ -1,0 +1,93 @@
+**app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java** — 91 lines, 8 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.BerryRegeneration;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Haste;
+8	import com.github.epd.sprout.actors.buffs.Hunger;
+9	import com.github.epd.sprout.actors.buffs.Levitation;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.items.potions.PotionOfLevitation;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	import com.github.epd.sprout.utils.GLog;
+15	import com.watabou.utils.Random;
+16	
+17	public class Cloudberry extends Food {
+18	
+19		{
+20			name = Messages.get(this, "name");
+21			image = ItemSpriteSheet.SEED_CLOUDBERRY;
+22			energy = (Hunger.STARVING - Hunger.HUNGRY) / 10;
+23			message = Messages.get(Blackberry.class, "eat");
+24			bones = false;
+25		}
+26	
+27		private int duration = 10;
+28	
+29		@Override
+30		public void execute(Hero hero, String action) {
+31	
+32			super.execute(hero, action);
+33	
+34			if (action.equals(AC_EAT)) {
+35	
+36				switch (Random.Int(10)) {
+37					case 0:
+38					case 1:
+39					case 2:
+40					case 3:
+41					case 4:
+42					case 5:
+43						Buff.affect(hero, Haste.class, Haste.DURATION);
+44						GLog.i(Messages.get(this, "haste"));
+45						break;
+46					case 6:
+47					case 7:
+48					case 8:
+49						Buff.affect(hero, Haste.class, Haste.DURATION);
+50						if (Dungeon.depth < 51) {
+51							Buff.affect(hero, Levitation.class, duration);
+52							GLog.i(Messages.get(PotionOfLevitation.class, "float"));
+53						}
+54						GLog.i(Messages.get(this, "haste"));
+55	
+56						break;
+57					case 9:
+58					case 10:
+59						Buff.affect(hero, Haste.class, Haste.DURATION);
+60						if (Dungeon.depth < 51) {
+61							Buff.affect(hero, Levitation.class, duration * 2);
+62							GLog.i(Messages.get(PotionOfLevitation.class, "float"));
+63						}
+64						GLog.i(Messages.get(this, "haste"));
+65	
+66						GLog.p(Messages.get(Blackberry.class, "eat3"));
+67						Buff.affect(hero, BerryRegeneration.class).level(hero.HT);
+68						break;
+69				}
+70			}
+71		}
+72	
+73		@Override
+74		public String info() {
+75			return Messages.get(this, "desc");
+76		}
+77	
+78		@Override
+79		public int price() {
+80			return 20 * quantity;
+81		}
+82	
+83		public Cloudberry() {
+84			this(1);
+85		}
+86	
+87		public Cloudberry(int value) {
+88			this.quantity = value;
+89		}
+90	}
+91	

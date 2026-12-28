@@ -1,0 +1,3 @@
+$ oxlint src/ui/trial.ts src/ui/main.tsx src/ui/language-session.ts src/ui/trial.test.ts src/ui/trial.browser.test.tsx
+Found 0 warnings and 0 errors.
+Finished in 4.4s on 5 files with 141 rules using 28 threads.

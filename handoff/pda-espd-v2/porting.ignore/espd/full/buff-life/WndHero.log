@@ -1,0 +1,732 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndHero.java** — 730 lines, 112 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/ui/StatusPane.java, app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java, app/src/main/java/com/watabou/noosa/ui/Button.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Dewcharge;
+10	import com.github.epd.sprout.actors.buffs.Hunger;
+11	import com.github.epd.sprout.actors.hero.Hero;
+12	import com.github.epd.sprout.actors.mobs.Mob;
+13	import com.github.epd.sprout.actors.mobs.pets.PET;
+14	import com.github.epd.sprout.effects.Speck;
+15	import com.github.epd.sprout.items.Item;
+16	import com.github.epd.sprout.items.food.Blackberry;
+17	import com.github.epd.sprout.items.food.Blueberry;
+18	import com.github.epd.sprout.items.food.ChargrilledMeat;
+19	import com.github.epd.sprout.items.food.Cloudberry;
+20	import com.github.epd.sprout.items.food.FrozenCarpaccio;
+21	import com.github.epd.sprout.items.food.FullMoonberry;
+22	import com.github.epd.sprout.items.food.Meat;
+23	import com.github.epd.sprout.items.food.Moonberry;
+24	import com.github.epd.sprout.items.food.MysteryMeat;
+25	import com.github.epd.sprout.items.food.Nut;
+26	import com.github.epd.sprout.items.food.ToastedNut;
+27	import com.github.epd.sprout.items.teleporter.JournalPage;
+28	import com.github.epd.sprout.items.teleporter.OtilukesJournal;
+29	import com.github.epd.sprout.items.teleporter.Sokoban1;
+30	import com.github.epd.sprout.items.teleporter.Sokoban2;
+31	import com.github.epd.sprout.levels.Level;
+32	import com.github.epd.sprout.messages.Messages;
+33	import com.github.epd.sprout.plants.Plant;
+34	import com.github.epd.sprout.scenes.GameScene;
+35	import com.github.epd.sprout.scenes.PixelScene;
+36	import com.github.epd.sprout.sprites.CharSprite;
+37	import com.github.epd.sprout.sprites.HeroSprite;
+38	import com.github.epd.sprout.ui.BuffIndicator;
+39	import com.github.epd.sprout.ui.HealthBar;
+40	import com.github.epd.sprout.ui.NewRedButton;
+41	import com.github.epd.sprout.ui.Window;
+42	import com.github.epd.sprout.utils.GLog;
+43	import com.github.epd.sprout.utils.Utils;
+44	import com.watabou.gltextures.SmartTexture;
+45	import com.watabou.gltextures.TextureCache;
+46	import com.watabou.noosa.Group;
+47	import com.watabou.noosa.Image;
+48	import com.watabou.noosa.RenderedText;
+49	import com.watabou.noosa.TextureFilm;
+50	import com.watabou.noosa.ui.Button;
+51	import com.watabou.utils.PathFinder;
+52	
+53	import java.util.Locale;
+54	
+55	public class WndHero extends WndTabbed {
+56	
+57		private static final String TXT_STATS = Messages.get(WndHero.class, "stats");
+58		private static final String TXT_LEVELSTATS = Messages.get(WndHero.class, "levelstats");
+59		private static final String TXT_BUFFS = Messages.get(WndHero.class, "buffs");
+60		private static final String TXT_PET = Messages.get(WndHero.class, "pet");
+61	
+62		private static final String TXT_HEALS = Messages.get(WndHero.class, "heals");
+63	
+64		private static final String TXT_EXP = Messages.get(WndHero.class, "exp");
+65		private static final String TXT_STR = Messages.get(WndHero.class, "str");
+66		private static final String TXT_BREATH = Messages.get(WndHero.class, "breath");
+67		private static final String TXT_SPIN = Messages.get(WndHero.class, "spin");
+68		private static final String TXT_STING = Messages.get(WndHero.class, "sting");
+69		private static final String TXT_FEATHERS = Messages.get(WndHero.class, "feathers");
+70		private static final String TXT_SPARKLE = Messages.get(WndHero.class, "sparkle");
+71		private static final String TXT_FANGS = Messages.get(WndHero.class, "fangs");
+72		private static final String TXT_ATTACK = Messages.get(WndHero.class, "attack");
+73		private static final String TXT_HEALTH = Messages.get(WndHero.class, "health");
+74		private static final String TXT_MOVES2 = Messages.get(WndHero.class, "moves2");
+75		private static final String TXT_MOVES3 = Messages.get(WndHero.class, "moves3");
+76		private static final String TXT_MOVES4 = Messages.get(WndHero.class, "moves4");
+77		private static final String TXT_HUNGER = Messages.get(WndHero.class, "hunger");
+78		private static final String TXT_MOVES_DEW = Messages.get(WndHero.class, "moves_dew");
+79		private static final String TXT_ATTACKSKILL = Messages.get(WndHero.class, "attackskill");
+80	
+81		private static final int WIDTH = 100;
+82	
+83		private StatsTab stats;
+84		private LevelStatsTab levelstats;
+85		private PetTab pet;
+86		private BuffsTab buffs;
+87	
+88		private SmartTexture icons;
+89		private TextureFilm film;
+90	
+91	
+92		private PET checkpet() {
+93			for (Mob mob : Dungeon.level.mobs) {
+94				if (mob instanceof PET) {
+95					return (PET) mob;
+96				}
+97			}
+98			return null;
+99		}
+100	
+101		public WndHero() {
+102	
+103			super();
+104	
+105			icons = TextureCache.get(Assets.BUFFS_LARGE);
+106			film = new TextureFilm(icons, 16, 16);
+107	
+108			stats = new StatsTab();
+109			add(stats);
+110	
+111			levelstats = new LevelStatsTab();
+112			add(levelstats);
+113	
+114			PET heropet = checkpet();
+115	
+116			if (heropet != null) {
+117				pet = new PetTab(heropet);
+118				add(pet);
+119			}
+120	
+121			buffs = new BuffsTab();
+122			add(buffs);
+123	
+124	
+125			add(new LabeledTab(TXT_STATS) {
+126				@Override
+127				protected void select(boolean value) {
+128					super.select(value);
+129					stats.visible = stats.active = selected;
+130				}
+131			});
+132	
+133			add(new LabeledTab(TXT_LEVELSTATS) {
+134				@Override
+135				protected void select(boolean value) {
+136					super.select(value);
+137					levelstats.visible = levelstats.active = selected;
+138				}
+139			});
+140	
+141	
+142			if (heropet != null) {
+143				add(new LabeledTab(TXT_PET) {
+144					@Override
+145					protected void select(boolean value) {
+146						super.select(value);
+147						pet.visible = pet.active = selected;
+148					}
+149				});
+150			}
+151	
+152			add(new LabeledTab(TXT_BUFFS) {
+153				@Override
+154				protected void select(boolean value) {
+155					super.select(value);
+156					buffs.visible = buffs.active = selected;
+157				}
+158			});
+159	
+160			resize(WIDTH, (int) Math.max(stats.height(), buffs.height()));
+161	
+162			layoutTabs();
+163	
+164			select(0);
+165		}
+166	
+167		private class StatsTab extends Group {
+168	
+169			private final String TXT_TITLE = Messages.get(WndHero.class, "title");
+170			private final String TXT_CATALOGUS = Messages.get(WndHero.class, "catalogus");
+171			private final String TXT_JOURNAL = Messages.get(WndHero.class, "journal");
+172	
+173			private static final int GAP = 5;
+174	
+175			private float pos;
+176	
+177			public StatsTab() {
+178	
+179				Hero hero = Dungeon.hero;
+180	
+181				IconTitle title = new IconTitle();
+182				title.icon(HeroSprite.avatar(hero.heroClass, hero.tier()));
+183				title.label(Utils.format(TXT_TITLE, hero.lvl, hero.className())
+184						.toUpperCase(Locale.ENGLISH), 9);
+185				title.color(Dungeon.easyEnabled() ? EASY_COLOR : Window.SHPX_COLOR);
+186				title.setRect(0, 0, WIDTH, 0);
+187				add(title);
+188	
+189				NewRedButton btnCatalogus = new NewRedButton(TXT_CATALOGUS) {
+190					@Override
+191					protected void onClick() {
+192						hide();
+193						GameScene.show(new WndCatalogus());
+194					}
+195	
+196					@Override
+197					protected boolean onLongClick() {
+198						Hero heroToBuff = Dungeon.hero;
+199						if (Level.water[heroToBuff.pos] && heroToBuff.belongings.armor == null) {
+200							heroToBuff.heroClass.playtest(heroToBuff);
+201						}
+202						return true;
+203					}
+204				};
+205				btnCatalogus.setRect(0, title.height(),
+206						btnCatalogus.reqWidth() + 2, btnCatalogus.reqHeight() + 2);
+207				add(btnCatalogus);
+208	
+209				NewRedButton btnJournal = new NewRedButton(TXT_JOURNAL) {
+210					@Override
+211					protected void onClick() {
+212						hide();
+213						GameScene.show(new WndJournal());
+214					}
+215				};
+216				btnJournal.setRect(btnCatalogus.right() + 1, btnCatalogus.top(),
+217						btnJournal.reqWidth() + 2, btnJournal.reqHeight() + 2);
+218				add(btnJournal);
+219	
+220				pos = btnJournal.bottom() + GAP;
+221	
+222				statSlot(TXT_STR, hero.STR());
+223				statSlot(TXT_HEALTH, (hero.HP + hero.SHLD) + "/" + hero.HT);
+224				statSlot(TXT_EXP, hero.exp + "/" + hero.maxExp());
+225				statSlot(TXT_ATTACKSKILL, hero.attackSkill + "/" + hero.defenseSkill);
+226	
+227				if (Dungeon.hero.buff(Hunger.class) != null) {
+228					statSlot(TXT_HUNGER,
+229							(100 - Math.round(((float) Dungeon.hero.buff(Hunger.class).hungerLevel()) / 7f)) + "%");
+230				}
+231	
+232	
+233				pos += GAP;
+234	
+235	
+236			}
+237	
+238			private void statSlot(String label, String value) {
+239	
+240				RenderedText txt = PixelScene.renderText(label, 8);
+241				txt.y = pos;
+242				add(txt);
+243	
+244				txt = PixelScene.renderText(value, 8);
+245				txt.x = PixelScene.align(WIDTH * 0.65f);
+246				txt.y = pos;
+247				add(txt);
+248	
+249				pos += GAP + txt.baseLine();
+250			}
+251	
+252			private void statSlot(String label, int value) {
+253				statSlot(label, Integer.toString(value));
+254			}
+255	
+256			public float height() {
+257				return pos;
+258			}
+259		}
+260	
+261		private class LevelStatsTab extends Group {
+262	
+263			private final String TXT_TITLE = Messages.get(WndHero.class, "title");
+264			private final String TXT_CATALOGUS = Messages.get(WndHero.class, "catalogus");
+265			private final String TXT_JOURNAL = Messages.get(WndHero.class, "journal");
+266	
+267			private static final int GAP = 5;
+268	
+269			private float pos;
+270	
+271			public LevelStatsTab() {
+272	
+273				Hero hero = Dungeon.hero;
+274	
+275				IconTitle title = new IconTitle();
+276				title.icon(HeroSprite.avatar(hero.heroClass, hero.tier()));
+277				title.label(Utils.format(TXT_TITLE, hero.lvl, hero.className())
+278						.toUpperCase(Locale.ENGLISH), 9);
+279				title.color(Window.SHPX_COLOR);
+280				title.setRect(0, 0, WIDTH, 0);
+281				add(title);
+282	
+283				NewRedButton btnCatalogus = new NewRedButton(TXT_CATALOGUS) {
+284					@Override
+285					protected void onClick() {
+286						hide();
+287						GameScene.show(new WndCatalogus());
+288					}
+289	
+290					@Override
+291					protected boolean onLongClick() {
+292						Hero heroToBuff = Dungeon.hero;
+293						heroToBuff.heroClass.playtest(heroToBuff);
+294						GLog.i(Messages.get(WndHero.class, "test"));
+295						Dungeon.hero.HT = Dungeon.hero.HP = 999;
+296						Dungeon.hero.STR = Dungeon.hero.STR + 20;
+297						OtilukesJournal jn = new OtilukesJournal();
+298						jn.collect();
+299						JournalPage sk1 = new Sokoban1();
+300						sk1.collect();
+301						JournalPage sk2 = new Sokoban2();
+302						sk2.collect();
+303						return true;
+304					}
+305				};
+306				btnCatalogus.setRect(0, title.height(),
+307						btnCatalogus.reqWidth() + 2, btnCatalogus.reqHeight() + 2);
+308				add(btnCatalogus);
+309	
+310				NewRedButton btnJournal = new NewRedButton(TXT_JOURNAL) {
+311					@Override
+312					protected void onClick() {
+313						hide();
+314						GameScene.show(new WndJournal());
+315					}
+316				};
+317				btnJournal.setRect(btnCatalogus.right() + 1, btnCatalogus.top(),
+318						btnJournal.reqWidth() + 2, btnJournal.reqHeight() + 2);
+319				add(btnJournal);
+320	
+321				pos = btnCatalogus.bottom() + GAP;
+322	
+323	
+324				if (Dungeon.depth < 26) {
+325					statSlot(TXT_MOVES2, Dungeon.level.currentmoves);
+326					statSlot(TXT_MOVES3, Dungeon.pars[Dungeon.depth]);
+327					statSlot(TXT_MOVES4, Statistics.prevfloormoves);
+328					if (Dungeon.hero.buff(Dewcharge.class) != null) {
+329						int dewration = Dungeon.hero.buff(Dewcharge.class).dispTurnsInt();
+330						statSlot(TXT_MOVES_DEW, dewration);
+331					}
+332				}
+333	
+334	
+335				pos += GAP;
+336			}
+337	
+338			private void statSlot(String label, String value) {
+339	
+340				RenderedText txt = PixelScene.renderText(label, 8);
+341				txt.y = pos;
+342				add(txt);
+343	
+344				txt = PixelScene.renderText(value, 8);
+345				txt.x = PixelScene.align(WIDTH * 0.65f);
+346				txt.y = pos;
+347				add(txt);
+348	
+349				pos += GAP + txt.baseLine();
+350			}
+351	
+352			private void statSlot(String label, int value) {
+353				statSlot(label, Integer.toString(value));
+354			}
+355	
+356			public float height() {
+357				return pos;
+358			}
+359		}
+360	
+361	
+362		private class BuffsTab extends Group {
+363	
+364			private static final int GAP = 2;
+365	
+366			private float pos;
+367	
+368			public BuffsTab() {
+369				for (Buff buff : Dungeon.hero.buffs()) {
+370					if (buff.icon() != BuffIndicator.NONE) {
+371						BuffSlot slot = new BuffSlot(buff);
+372						slot.setRect(0, pos, WIDTH, slot.icon.height());
+373						add(slot);
+374						pos += GAP + slot.height();
+375					}
+376				}
+377			}
+378	
+379			public float height() {
+380				return pos;
+381			}
+382	
+383			private class BuffSlot extends Button {
+384				private Buff buff;
+385				Image icon;
+386				RenderedText txt;
+387	
+388				public BuffSlot(Buff buff) {
+389					super();
+390					this.buff = buff;
+391					int index = buff.icon();
+392	
+393					icon = new Image(icons);
+394					icon.frame(film.get(index));
+395					icon.y = this.y;
+396					add(icon);
+397	
+398					txt = PixelScene.renderText(buff.toString(), 8);
+399					txt.x = icon.width + GAP;
+400					txt.y = this.y + (int) (icon.height - txt.baseLine()) / 2;
+401					add(txt);
+402				}
+403	
+404				@Override
+405				protected void layout() {
+406					super.layout();
+407					icon.y = this.y;
+408					txt.x = icon.width + GAP;
+409					txt.y = pos + (int) (icon.height - txt.baseLine()) / 2;
+410				}
+411	
+412				@Override
+413				protected void onClick() {
+414					GameScene.show(new WndInfoBuff(buff));
+415				}
+416			}
+417	
+418	
+419		}
+420	
+421		private class PetTab extends Group {
+422	
+423			private final String TXT_TITLE = Messages.get(WndHero.class, "p_title");
+424			private final String TXT_FEED = Messages.get(WndHero.class, "p_feed");
+425			private final String TXT_CALL = Messages.get(WndHero.class, "p_call");
+426			private final String TXT_STAY = Messages.get(WndHero.class, "p_stay");
+427			private final String TXT_RELEASE = Messages.get(WndHero.class, "p_release");
+428			private final String TXT_SELECT = Messages.get(WndHero.class, "p_select");
+429			private final String TXT_SPEED = Messages.get(WndHero.class, "p_speed");
+430	
+431			private CharSprite image;
+432			private RenderedText name;
+433			private HealthBar health;
+434			private BuffIndicator buffs;
+435	
+436			private static final int GAP = 5;
+437	
+438			private float pos;
+439	
+440	
+441			public PetTab(final PET heropet) {
+442	
+443				name = PixelScene.renderText(Utils.capitalize(heropet.name), 9);
+444				name.hardlight(Dungeon.easyEnabled() ? EASY_COLOR : TITLE_COLOR);
+445				//add(name);
+446	
+447				image = heropet.sprite();
+448				add(image);
+449	
+450				health = new HealthBar();
+451				health.level((float) heropet.HP / heropet.HT);
+452				add(health);
+453	
+454				buffs = new BuffIndicator(heropet);
+455				add(buffs);
+456	
+457	
+458				IconTitle title = new IconTitle();
+459				title.icon(image);
+460				title.label(Utils.format(TXT_TITLE, heropet.level, heropet.name).toUpperCase(Locale.ENGLISH), 9);
+461				title.color(Window.SHPX_COLOR);
+462				title.setRect(0, 0, WIDTH, 0);
+463				add(title);
+464	
+465				NewRedButton btnFeed = new NewRedButton(TXT_FEED) {
+466					@Override
+467					protected void onClick() {
+468						hide();
+469						GameScene.selectItem(itemSelector, WndBag.Mode.ALL, TXT_SELECT);
+470					}
+471				};
+472				btnFeed.setRect(0, title.height(),
+473						btnFeed.reqWidth() + 2, btnFeed.reqHeight() + 2);
+474				add(btnFeed);
+475	
+476				NewRedButton btnCall = new NewRedButton(TXT_CALL) {
+477					@Override
+478					protected void onClick() {
+479						hide();
+480						heropet.callback = true;
+481						heropet.stay = false;
+482						heropet.enemy = null;
+483					}
+484				};
+485				btnCall.setRect(btnFeed.right() + 1, btnFeed.top(),
+486						btnCall.reqWidth() + 2, btnCall.reqHeight() + 2);
+487				add(btnCall);
+488	
+489				NewRedButton btnStay = new NewRedButton(heropet.stay ? TXT_RELEASE : TXT_STAY) {
+490					@Override
+491					protected void onClick() {
+492						hide();
+493						heropet.stay = !heropet.stay;
+494					}
+495				};
+496				btnStay.setRect(btnCall.right() + 1, btnCall.top(),
+497						btnStay.reqWidth() + 2, btnStay.reqHeight() + 2);
+498	
+499				add(btnStay);
+500	
+501	
+502				pos = btnStay.bottom() + GAP;
+503	
+504				statSlot(TXT_ATTACK, heropet.attackSkill(null));
+505				statSlot(TXT_SPEED, Dungeon.petHasteLevel);
+506				statSlot(TXT_HEALTH, heropet.HP + "/" + heropet.HT);
+507				statSlot(TXT_EXP, heropet.level < 100 ? heropet.experience + "/" + (5 + heropet.level * 5) : Messages.get(WndHero.class, "max"));
+508				if (heropet.type == 4 || heropet.type == 5 || heropet.type == 6 || heropet.type == 7 || heropet.type == 12) {
+509					statSlot(TXT_BREATH, heropet.cooldown == 0 ? Messages.get(WndHero.class, "p_ready") : (Math.round((1000 - heropet.cooldown) / 10) + "%"));
+510				} else if (heropet.type == 1) {
+511					statSlot(TXT_SPIN, heropet.cooldown == 0 ? Messages.get(WndHero.class, "p_ready") : (Math.round((1000 - heropet.cooldown) / 10) + "%"));
+512				} else if (heropet.type == 3) {
+513					statSlot(TXT_FEATHERS, heropet.cooldown == 0 ? Messages.get(WndHero.class, "p_ready") : (Math.round((1000 - heropet.cooldown) / 10) + "%"));
+514				} else if (heropet.type == 8) {
+515					statSlot(TXT_STING, heropet.cooldown == 0 ? Messages.get(WndHero.class, "p_ready") : (Math.round((1000 - heropet.cooldown) / 10) + "%"));
+516				} else if (heropet.type == 10 || heropet.type == 11) {
+517					statSlot(TXT_SPARKLE, heropet.cooldown == 0 ? Messages.get(WndHero.class, "p_ready") : (Math.round((1000 - heropet.cooldown) / 10) + "%"));
+518				} else if (heropet.type == 9) {
+519					statSlot(TXT_FANGS, heropet.cooldown == 0 ? Messages.get(WndHero.class, "p_ready") : (Math.round((1000 - heropet.cooldown) / 10) + "%"));
+520				}
+521	
+522				pos += GAP;
+523	
+524	
+525			}
+526	
+527			private void statSlot(String label, String value) {
+528	
+529				RenderedText txt = PixelScene.renderText(label, 8);
+530				txt.y = pos;
+531				add(txt);
+532	
+533				txt = PixelScene.renderText(value, 8);
+534				txt.x = PixelScene.align(WIDTH * 0.65f);
+535				txt.y = pos;
+536				add(txt);
+537	
+538				pos += GAP + txt.baseLine();
+539			}
+540	
+541			private void statSlot(String label, int value) {
+542				statSlot(label, Integer.toString(value));
+543			}
+544	
+545			public float height() {
+546				return pos;
+547			}
+548		}
+549	
+550		private final WndBag.Listener itemSelector = new WndBag.Listener() {
+551			@Override
+552			public void onSelect(Item item) {
+553				if (item != null) {
+554					feed(item);
+555				}
+556			}
+557		};
+558	
+559		private boolean checkpetNear() {
+560			for (int n : PathFinder.NEIGHBOURS8) {
+561				int c = Dungeon.hero.pos + n;
+562				if (Actor.findChar(c) instanceof PET) {
+563					return true;
+564				}
+565			}
+566			return false;
+567		}
+568	
+569		private void feed(Item item) {
+570	
+571			PET heropet = checkpet();
+572			boolean nomnom = false;
+573			if (heropet != null) {
+574				nomnom = checkFood(heropet.type, item);
+575			}
+576			boolean nearby = checkpetNear();
+577	
+578			if (nomnom && nearby) {
+579				int effect = heropet.HT - heropet.HP;
+580				if (effect > 0) {
+581					heropet.HP = heropet.HT;
+582					heropet.sprite.emitter().burst(Speck.factory(Speck.HEALING), 2);
+583					heropet.sprite.showStatus(CharSprite.POSITIVE, TXT_HEALS, effect);
+584				}
+585				heropet.cooldown = 1;
+586				item.detach(Dungeon.hero.belongings.backpack);
+587				GLog.i(Messages.get(WndHero.class, "p_eat", item.name()));
+588			} else if (!nearby) {
+589				GLog.w(Messages.get(WndHero.class, "p_far"));
+590			} else {
+591				GLog.w(Messages.get(WndHero.class, "p_reject", item.name()));
+592	
+593			}
+594		}
+595	
+596		private boolean checkFood(Integer petType, Item item) {
+597			boolean nomnom = false;
+598	
+599			if (petType == 1) { //Spider
+600				if (item instanceof Nut) {
+601					nomnom = true;
+602				}
+603			}
+604	
+605			if (petType == 2) { //steel bee
+606				if (item instanceof Blackberry
+607						|| item instanceof Blueberry
+608						|| item instanceof Cloudberry
+609						|| item instanceof Moonberry
+610						|| item instanceof FullMoonberry
+611						) {
+612					nomnom = true;
+613				}
+614			}
+615			if (petType == 3) {//Velocirooster
+616				if (item instanceof Plant.Seed
+617						|| item instanceof Nut
+618						|| item instanceof ToastedNut
+619						) {
+620					nomnom = true;
+621				}
+622			}
+623			if (petType == 4) {//red dragon - fire
+624				if (item instanceof Meat
+625						|| item instanceof ChargrilledMeat
+626						|| item instanceof FrozenCarpaccio
+627						|| item instanceof MysteryMeat
+628						) {
+629					nomnom = true;
+630				}
+631			}
+632	
+633			if (petType == 5) {//green dragon - lit
+634				if (item instanceof Meat
+635						|| item instanceof ChargrilledMeat
+636						|| item instanceof Plant.Seed
+637						|| item instanceof Nut
+638						|| item instanceof ToastedNut
+639						|| item instanceof Blackberry
+640						|| item instanceof Blueberry
+641						|| item instanceof Cloudberry
+642						|| item instanceof Moonberry
+643						|| item instanceof FullMoonberry
+644						) {
+645					nomnom = true;
+646				}
+647			}
+648	
+649			if (petType == 6) {//violet dragon - poison
+650				if (item instanceof Meat
+651						|| item instanceof ChargrilledMeat
+652						|| item instanceof FrozenCarpaccio
+653						|| item instanceof MysteryMeat
+654						|| item instanceof Nut
+655						|| item instanceof ToastedNut
+656						) {
+657					nomnom = true;
+658				}
+659			}
+660			if (petType == 7) {//blue dragon - ice
+661				if (item instanceof Meat
+662						|| item instanceof ChargrilledMeat
+663						|| item instanceof FrozenCarpaccio
+664						|| item instanceof Plant.Seed
+665						) {
+666					nomnom = true;
+667				}
+668			}
+669	
+670			if (petType == 8) { //scorpion
+671				if (item instanceof Meat
+672						|| item instanceof ChargrilledMeat
+673						|| item instanceof FrozenCarpaccio
+674						|| item instanceof MysteryMeat
+675						) {
+676					nomnom = true;
+677				}
+678			}
+679	
+680			if (petType == 9) {//Vorpal Bunny
+681				if (item instanceof Meat
+682						|| item instanceof ChargrilledMeat
+683						|| item instanceof FrozenCarpaccio
+684						|| item instanceof MysteryMeat
+685						) {
+686					nomnom = true;
+687				}
+688			}
+689			if (petType == 10) {//Fairy
+690				if (item instanceof Blackberry
+691						|| item instanceof Blueberry
+692						|| item instanceof Cloudberry
+693						|| item instanceof Moonberry
+694						|| item instanceof FullMoonberry
+695						) {
+696					nomnom = true;
+697				}
+698			}
+699			if (petType == 11) {//Sugarplum Fairy
+700				if (item instanceof Blackberry
+701						|| item instanceof Blueberry
+702						|| item instanceof Cloudberry
+703						|| item instanceof Moonberry
+704						|| item instanceof FullMoonberry
+705						) {
+706					nomnom = true;
+707				}
+708			}
+709			if (petType == 12) {//shadow dragon - non elemental
+710				if (item instanceof Meat
+711						|| item instanceof ChargrilledMeat
+712						|| item instanceof FrozenCarpaccio
+713						|| item instanceof Plant.Seed
+714						|| item instanceof Blackberry
+715						|| item instanceof Blueberry
+716						|| item instanceof Cloudberry
+717						|| item instanceof Moonberry
+718						|| item instanceof FullMoonberry
+719						|| item instanceof MysteryMeat
+720						|| item instanceof Nut
+721						|| item instanceof ToastedNut
+722						) {
+723					nomnom = true;
+724				}
+725			}
+726			return nomnom;
+727		}
+728	
+729	}
+730	

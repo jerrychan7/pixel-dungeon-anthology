@@ -1,0 +1,36 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/sprite-set-3/round-02/sprite-set-3.md sha256=94a0d35462cd659b4484d8cbe9810870520439c6426597d8528b83b505cd3196
+porting.ignore/espd/full/sprite-set-3/targets.txt sha256=d561cc2d8db07d9d659727b39eba4d3c395b1b573d0449942cf91f5fcf1feb32
+docs/research/espd/sprite-set-3.md:69:54  找不到标题锚点：L196-L241  ← - `src/logic/actors/mobs/` 保存角色、敌人、甲阶、弹道和耗时；不导入画面精灵。按[逻辑约定](/docs/architecture/logic-core.md#L196-L241,L243-L266,L404-L411)，逻辑侧 CharSprite 只通知角色标识、动作、目标格等普通数据，需要后续处理时由 `waitFor` 在逻辑内保存函数，事件只附 `WaitId`。画面以 `GameInput.finish` 交还编号，不直接调角色。普通攻击（含踢击、射线）在动作结束、束缚拳在力场弹到达后交还，逻辑才按当时的 enemy 结算再 next；奥提鲁克施法等暗影弹到达，逻辑再花时间判命中；雷塔立即伤人，不改为等待返回假，闪电结束的编号仅让逻辑尝试 next。
+docs/research/espd/sprite-set-3.md:69:54  找不到标题锚点：L243-L266  ← - `src/logic/actors/mobs/` 保存角色、敌人、甲阶、弹道和耗时；不导入画面精灵。按[逻辑约定](/docs/architecture/logic-core.md#L196-L241,L243-L266,L404-L411)，逻辑侧 CharSprite 只通知角色标识、动作、目标格等普通数据，需要后续处理时由 `waitFor` 在逻辑内保存函数，事件只附 `WaitId`。画面以 `GameInput.finish` 交还编号，不直接调角色。普通攻击（含踢击、射线）在动作结束、束缚拳在力场弹到达后交还，逻辑才按当时的 enemy 结算再 next；奥提鲁克施法等暗影弹到达，逻辑再花时间判命中；雷塔立即伤人，不改为等待返回假，闪电结束的编号仅让逻辑尝试 next。
+docs/research/espd/sprite-set-3.md:69:54  找不到标题锚点：L404-L411  ← - `src/logic/actors/mobs/` 保存角色、敌人、甲阶、弹道和耗时；不导入画面精灵。按[逻辑约定](/docs/architecture/logic-core.md#L196-L241,L243-L266,L404-L411)，逻辑侧 CharSprite 只通知角色标识、动作、目标格等普通数据，需要后续处理时由 `waitFor` 在逻辑内保存函数，事件只附 `WaitId`。画面以 `GameInput.finish` 交还编号，不直接调角色。普通攻击（含踢击、射线）在动作结束、束缚拳在力场弹到达后交还，逻辑才按当时的 enemy 结算再 next；奥提鲁克施法等暗影弹到达，逻辑再花时间判命中；雷塔立即伤人，不改为等待返回假，闪电结束的编号仅让逻辑尝试 next。
+docs/research/espd/sprite-set-3.md:70:215  找不到标题锚点：L205-L211  ← - 不在 `notify`、`ask`、`withdraw` 内交还；在 `process` 中发出的编号等本次返回，否则等下一次 `process` 返回。即使不可见、中断、暂停或角色移除也要交还一次，换层时 `closeLevel` 清等待表，不执行旧函数。移动用 `waitForMove`，镜头裁切留给画面，离屏时直接定位，在允许交还的首个时点归还编号；这是与 Java 离屏时根本不启动插值等待的区别，逻辑不反查镜头。[等待约定](/docs/architecture/logic-core.md#L205-L211,L229-L241)
+docs/research/espd/sprite-set-3.md:70:215  找不到标题锚点：L229-L241  ← - 不在 `notify`、`ask`、`withdraw` 内交还；在 `process` 中发出的编号等本次返回，否则等下一次 `process` 返回。即使不可见、中断、暂停或角色移除也要交还一次，换层时 `closeLevel` 清等待表，不执行旧函数。移动用 `waitForMove`，镜头裁切留给画面，离屏时直接定位，在允许交还的首个时点归还编号；这是与 Java 离屏时根本不启动插值等待的区别，逻辑不反查镜头。[等待约定](/docs/architecture/logic-core.md#L205-L211,L229-L241)
+docs/research/espd/sprite-set-3.md:71:127  找不到标题锚点：L359  ← - 头部图像与地表宠物由 `src/ui/` 请求未绑定的画面实例，鼠王描述由界面根据绑定外观挑文本，不让规则读图。依赖只取逻辑公开数据，类型用 `import type`，底层不反向导入子类。场景时钟推进画面，音效交平台；朝向、踢击、鼠王外观和粒子用[画面独立的随机实例](/docs/architecture/logic-core.md#L359,L472)，不消耗规则随机序列，测试时分别记录抽取顺序。读档恢复镜像字段后再创建精灵，不把临时标题的随机外观写入存档。
+docs/research/espd/sprite-set-3.md:71:127  找不到标题锚点：L472  ← - 头部图像与地表宠物由 `src/ui/` 请求未绑定的画面实例，鼠王描述由界面根据绑定外观挑文本，不让规则读图。依赖只取逻辑公开数据，类型用 `import type`，底层不反向导入子类。场景时钟推进画面，音效交平台；朝向、踢击、鼠王外观和粒子用[画面独立的随机实例](/docs/architecture/logic-core.md#L359,L472)，不消耗规则随机序列，测试时分别记录抽取顺序。读档恢复镜像字段后再创建精灵，不把临时标题的随机外观写入存档。
+
+检查了 1 份文档、0 份源码，共 146 条引用（跳过 0 条外链）：7 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/sprites/InfectingFistSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/KingSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/KupuaSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/LarvaSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/LitTowerSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MimicSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MirrorSprite.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MonkSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MonsterBoxSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MossySkeletonSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/OniSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/OtilukeNPCSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/PiranhaSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/RatBossSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/RatKingSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/RatSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=23

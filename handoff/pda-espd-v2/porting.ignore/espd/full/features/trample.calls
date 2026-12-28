@@ -1,0 +1,34 @@
+
+Callers of "trample" (10):
+
+method com.github.epd.sprout.levels.features::HighGrass::trample (java) — app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:39
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:107
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:340
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:338
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:239
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:222
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:338
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:370
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1161
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:271
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:270
+

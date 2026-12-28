@@ -1,0 +1,10 @@
+
+Callers of "fire" (2):
+
+method com.github.epd.sprout.effects::MagicMissile::fire (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:64
+method      zap
+  app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:51
+
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:70
+

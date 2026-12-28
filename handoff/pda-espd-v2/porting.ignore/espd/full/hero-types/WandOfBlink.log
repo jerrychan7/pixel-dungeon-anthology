@@ -1,0 +1,95 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java** — 93 lines, 8 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java, app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java, app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java, +4 more
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Invisibility;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.hero.HeroSubClass;
+11	import com.github.epd.sprout.effects.MagicMissile;
+12	import com.github.epd.sprout.effects.Speck;
+13	import com.github.epd.sprout.mechanics.Ballistica;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.GameScene;
+16	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.watabou.noosa.audio.Sample;
+19	import com.watabou.noosa.tweeners.AlphaTweener;
+20	import com.watabou.utils.Callback;
+21	
+22	public class WandOfBlink extends Wand {
+23	
+24		{
+25			name = Messages.get(this, "name");
+26			image = ItemSpriteSheet.WAND_BLINK;
+27			collisionProperties = Ballistica.PROJECTILE;
+28		}
+29	
+30		private static final String TXT_PREVENTING = Messages.get(WandOfBlink.class, "prevent");
+31	
+32		@Override
+33		protected void onZap(Ballistica bolt) {
+34	
+35			if (Dungeon.sokobanLevel(Dungeon.depth)) {
+36				GLog.w(TXT_PREVENTING);
+37				Invisibility.dispel();
+38				return;
+39			}
+40	
+41			curUser.sprite.visible = true;
+42			if (Actor.findChar(bolt.collisionPos) == null) {
+43				appear(Dungeon.hero, bolt.collisionPos);
+44			} else if (bolt.dist > 1) {
+45				appear(Dungeon.hero, bolt.path.get(bolt.dist - 1));
+46			} else appear(Dungeon.hero, Dungeon.hero.pos);
+47	
+48			Dungeon.observe();
+49			GameScene.updateFog();
+50	
+51		}
+52	
+53		@Override
+54		protected void fx(Ballistica bolt, Callback callback) {
+55			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos,
+56					callback);
+57			Sample.INSTANCE.play(Assets.SND_ZAP);
+58			if (!Dungeon.sokobanLevel(Dungeon.depth)) {
+59				curUser.sprite.visible = false;
+60			}
+61		}
+62	
+63		public static void appear(Char ch, int pos) {
+64	
+65			ch.sprite.interruptMotion();
+66	
+67			ch.move(pos);
+68			ch.sprite.place(pos);
+69	
+70			if (ch.invisible == 0) {
+71				ch.sprite.alpha(0);
+72				ch.sprite.parent.add(new AlphaTweener(ch.sprite, 1, 0.4f));
+73			}
+74	
+75			ch.sprite.emitter().start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+76			Sample.INSTANCE.play(Assets.SND_TELEPORT);
+77		}
+78	
+79		@Override
+80		public String desc() {
+81			return Messages.get(this, "desc");
+82		}
+83	
+84		@Override
+85		public int reachFactor(Hero hero) {
+86			int reach = super.reachFactor(hero);
+87			if (hero.subClass == HeroSubClass.BATTLEMAGE) {
+88				reach++;
+89			}
+90			return reach;
+91		}
+92	}
+93	

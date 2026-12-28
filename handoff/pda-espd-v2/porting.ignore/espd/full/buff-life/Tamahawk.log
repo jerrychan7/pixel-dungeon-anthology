@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Tamahawk.java** — 55 lines, 8 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Bleeding;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.utils.Random;
+11	
+12	public class Tamahawk extends MissileWeapon {
+13	
+14		{
+15			name = Messages.get(this, "name");
+16			image = ItemSpriteSheet.TOMAHAWK;
+17	
+18			STR = 17;
+19	
+20			MIN = 4;
+21			MAX = 20;
+22		}
+23	
+24		public Tamahawk() {
+25			this(1);
+26		}
+27	
+28		public Tamahawk(int number) {
+29			super();
+30			quantity = number;
+31		}
+32	
+33		@Override
+34		public void proc(Char attacker, Char defender, int damage) {
+35			super.proc(attacker, defender, damage);
+36			Buff.affect(defender, Bleeding.class).set(damage);
+37		}
+38	
+39		@Override
+40		public String desc() {
+41			return Messages.get(this, "desc");
+42		}
+43	
+44		@Override
+45		public Item random() {
+46			quantity = Random.Int(5, 12);
+47			return this;
+48		}
+49	
+50		@Override
+51		public int price() {
+52			return 15 * quantity;
+53		}
+54	}
+55	

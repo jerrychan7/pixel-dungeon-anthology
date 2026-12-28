@@ -1,0 +1,11 @@
+**app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java** — 659 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+39	import com.github.epd.sprout.plants.Plant;
+49	public class DragonCaveLevel extends Level {
+275					WellWater.affectCell(cell);
+307			Plant plant = plants.get(cell);
+308			if (plant != null) {
+309				plant.activate(ch);
+462			Plant plant = plants.get(cell);
+463			if (plant != null) {
+464				plant.activate(mob);
+602					portal.seed(i, 1);

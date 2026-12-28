@@ -1,0 +1,237 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java** — 235 lines, 38 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java, app/src/main/java/com/github/epd/sprout/sprites/ImpSprite.java, app/src/main/java/com/github/epd/sprout/windows/WndImp.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Journal;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.mobs.Golem;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.actors.mobs.Monk;
+12	import com.github.epd.sprout.items.Generator;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.quest.DwarfToken;
+15	import com.github.epd.sprout.items.rings.Ring;
+16	import com.github.epd.sprout.levels.CityLevel;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.github.epd.sprout.sprites.ImpSprite;
+20	import com.github.epd.sprout.utils.Utils;
+21	import com.github.epd.sprout.windows.WndImp;
+22	import com.github.epd.sprout.windows.WndQuest;
+23	import com.watabou.utils.Bundle;
+24	import com.watabou.utils.Random;
+25	
+26	public class Imp extends NPC {
+27	
+28		{
+29			name = Messages.get(Imp.class, "name");
+30			spriteClass = ImpSprite.class;
+31	
+32			properties.add(Property.IMMOVABLE);
+33		}
+34	
+35		private static final String TXT_GOLEMS1 = Messages.get(Imp.class, "golemone");
+36	
+37		private static final String TXT_MONKS1 = Messages.get(Imp.class, "monkone");
+38	
+39		private static final String TXT_GOLEMS2 = Messages.get(Imp.class, "golemtwo");
+40	
+41		private static final String TXT_MONKS2 = Messages.get(Imp.class, "monktwo");
+42	
+43		private static final String TXT_CYA = Messages.get(Imp.class, "cya", Dungeon.hero.givenName());
+44		private static final String TXT_HEY = Messages.get(Imp.class, "hey", Dungeon.hero.givenName());
+45	
+46		private boolean seenBefore = false;
+47	
+48		@Override
+49		protected boolean act() {
+50	
+51			if (!Quest.given && Dungeon.visible[pos]) {
+52				if (!seenBefore) {
+53					yell(Utils.format(TXT_HEY, Dungeon.hero.givenName()));
+54				}
+55				seenBefore = true;
+56			} else {
+57				seenBefore = false;
+58			}
+59	
+60			throwItem();
+61	
+62			return super.act();
+63		}
+64	
+65		@Override
+66		public int defenseSkill(Char enemy) {
+67			return 1000;
+68		}
+69	
+70		@Override
+71		public String defenseVerb() {
+72			return Messages.get(Imp.class, "def");
+73		}
+74	
+75		@Override
+76		public void damage(int dmg, Object src) {
+77		}
+78	
+79		@Override
+80		public void add(Buff buff) {
+81		}
+82	
+83		@Override
+84		public boolean reset() {
+85			return true;
+86		}
+87	
+88		@Override
+89		public boolean interact() {
+90	
+91			sprite.turnTo(pos, Dungeon.hero.pos);
+92			if (Quest.given) {
+93	
+94				DwarfToken tokens = Dungeon.hero.belongings
+95						.getItem(DwarfToken.class);
+96				if (tokens != null
+97						&& (tokens.quantity() >= 8 || (!Quest.alternative && tokens
+98						.quantity() >= 6))) {
+99					GameScene.show(new WndImp(this, tokens));
+100				} else {
+101					tell(Quest.alternative ? TXT_MONKS2 : TXT_GOLEMS2,
+102							Dungeon.hero.givenName());
+103				}
+104	
+105			} else {
+106				tell(Quest.alternative ? TXT_MONKS1 : TXT_GOLEMS1);
+107				Quest.given = true;
+108				Quest.completed = false;
+109	
+110				Journal.add(Journal.Feature.IMP);
+111			}
+112			return false;
+113		}
+114	
+115		private void tell(String format, Object... args) {
+116			GameScene.show(new WndQuest(this, Utils.format(format, args)));
+117		}
+118	
+119		public void flee() {
+120	
+121			yell(Utils.format(TXT_CYA, Dungeon.hero.givenName()));
+122	
+123			destroy();
+124			sprite.die();
+125		}
+126	
+127		@Override
+128		public String description() {
+129			return Messages.get(Imp.class, "desc");
+130		}
+131	
+132		public static class Quest {
+133	
+134			private static boolean alternative;
+135	
+136			private static boolean spawned;
+137			private static boolean given;
+138			private static boolean completed;
+139	
+140			public static Ring reward;
+141	
+142			public static void reset() {
+143				spawned = false;
+144	
+145				reward = null;
+146			}
+147	
+148			private static final String NODE = "demon";
+149	
+150			private static final String ALTERNATIVE = "alternative";
+151			private static final String SPAWNED = "spawned";
+152			private static final String GIVEN = "given";
+153			private static final String COMPLETED = "completed";
+154			private static final String REWARD = "reward";
+155	
+156			public static void storeInBundle(Bundle bundle) {
+157	
+158				Bundle node = new Bundle();
+159	
+160				node.put(SPAWNED, spawned);
+161	
+162				if (spawned) {
+163					node.put(ALTERNATIVE, alternative);
+164	
+165					node.put(GIVEN, given);
+166					node.put(COMPLETED, completed);
+167					node.put(REWARD, reward);
+168				}
+169	
+170				bundle.put(NODE, node);
+171			}
+172	
+173			public static void restoreFromBundle(Bundle bundle) {
+174	
+175				Bundle node = bundle.getBundle(NODE);
+176	
+177				if (!node.isNull() && (spawned = node.getBoolean(SPAWNED))) {
+178					alternative = node.getBoolean(ALTERNATIVE);
+179	
+180					given = node.getBoolean(GIVEN);
+181					completed = node.getBoolean(COMPLETED);
+182					reward = (Ring) node.get(REWARD);
+183				}
+184			}
+185	
+186			public static void spawn(CityLevel level) {
+187				if (!spawned && Dungeon.depth > 16
+188					//&& Random.Int(20 - Dungeon.depth) == 0
+189						) {
+190	
+191					Imp npc = new Imp();
+192					do {
+193						npc.pos = level.randomRespawnCell();
+194					} while (npc.pos == -1);
+195					level.mobs.add(npc);
+196	
+197					spawned = true;
+198					alternative = Random.Int(2) == 0;
+199	
+200					given = false;
+201	
+202					do {
+203						reward = (Ring) Generator.random(Generator.Category.RING);
+204					} while (reward.cursed);
+205					reward.upgrade(2);
+206					if (Dungeon.questTweaks) {
+207						reward.upgrade(30);
+208					}
+209					reward.cursed = true;
+210				}
+211			}
+212	
+213			public static void process(Mob mob) {
+214				if (spawned && given && !completed) {
+215					if ((alternative && mob instanceof Monk)
+216							|| (!alternative && mob instanceof Golem)) {
+217	
+218						Item.autocollect(new DwarfToken(), mob.pos);
+219					}
+220				}
+221			}
+222	
+223			public static void complete() {
+224				reward = null;
+225				completed = true;
+226	
+227				Journal.remove(Journal.Feature.IMP);
+228			}
+229	
+230			public static boolean isCompleted() {
+231				return completed;
+232			}
+233		}
+234	}
+235	

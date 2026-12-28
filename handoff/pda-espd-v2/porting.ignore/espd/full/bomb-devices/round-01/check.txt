@@ -1,0 +1,14 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/bomb-devices/round-01/bomb-devices.md sha256=1172b2c9c0f4619908295d0124a3480e02ccb878041eed4b8d5014ea2a5cfa45
+porting.ignore/espd/full/bomb-devices/targets.txt sha256=9c9085d65737c6ddd959e79dd0f3f911406b0954da7808f615d6dcb2239f5f99
+
+检查了 1 份文档、0 份源码，共 127 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java show=24 coverage=24 一致=true 已指到=24 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/InactiveMrDestructo.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/InactiveMrDestructo2.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=8

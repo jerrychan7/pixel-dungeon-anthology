@@ -1,0 +1,82 @@
+
+Callers of "setSize" (26):
+
+method com.github.epd.sprout.levels::Level::setSize (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:351
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:79
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:548
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:73
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:52
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:552
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:550
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:78
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:252
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:452
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:79
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:78
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:551
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:48
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:503
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java:31
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:48
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:482
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:48
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:77
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:62
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:73
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:425
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:77
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:68
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:48
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:394, 396
+

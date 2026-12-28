@@ -1,0 +1,79 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java** — 77 lines, 10 symbols · used by 16 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java, +8 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.actors.mobs.Mob;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.ui.BuffIndicator;
+9	import com.github.epd.sprout.utils.GLog;
+10	
+11	public class MagicalSleep extends Buff {
+12	
+13		private static final float STEP = 1f;
+14		public static final float SWS = 1.5f;
+15	
+16		@Override
+17		public boolean attachTo(Char target) {
+18			if (super.attachTo(target)
+19					&& !target.immunities().contains(Sleep.class)) {
+20	
+21				if (target instanceof Hero)
+22					if (target.HP >= target.HT) {
+23						GLog.i(Messages.get(this, "nosleep"));
+24						detach();
+25						return true;
+26					} else {
+27						GLog.i(Messages.get(this, "sleep"));
+28					}
+29				else if (target instanceof Mob)
+30					((Mob) target).state = ((Mob) target).SLEEPING;
+31	
+32				target.paralysed++;
+33	
+34				return true;
+35			} else {
+36				return false;
+37			}
+38		}
+39	
+40		@Override
+41		public boolean act() {
+42			if (target instanceof Hero) {
+43				target.HP = Math.min(target.HP + 1, target.HT);
+44				((Hero) target).resting = true;
+45				if (target.HP == target.HT) {
+46					GLog.p(Messages.get(this, "wakeup"));
+47					detach();
+48				}
+49			}
+50			spend(STEP);
+51			return true;
+52		}
+53	
+54		@Override
+55		public void detach() {
+56			if (target.paralysed > 0)
+57				target.paralysed--;
+58			if (target instanceof Hero)
+59				((Hero) target).resting = false;
+60			super.detach();
+61		}
+62	
+63		@Override
+64		public int icon() {
+65			return BuffIndicator.MAGIC_SLEEP;
+66		}
+67	
+68		@Override
+69		public String toString() {
+70			return Messages.get(this, "name");
+71		}
+72	
+73		@Override
+74		public String desc() {
+75			return Messages.get(this, "desc");
+76		}
+77	}

@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/regular/work.md sha256=57344ac89080fb1b627f4a11ddea7471ff6bc8158b924ca91284678d2bd6a0be
+porting.ignore/espd/full/regular/targets.txt sha256=515c6710c9f102d8454059ba9a0d66693a645f27fe2589c95f1e44600f5406c8
+
+检查了 1 份文档、0 份源码，共 166 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java show=21 coverage=21 一致=true 已指到=21 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/CityLevel.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java show=27 coverage=27 一致=true 已指到=27 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

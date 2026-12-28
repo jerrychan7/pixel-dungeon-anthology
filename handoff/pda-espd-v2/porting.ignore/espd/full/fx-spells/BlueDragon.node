@@ -1,0 +1,27 @@
+**BlueDragon** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:22
+
+**Members (16):**
+
+- TIME_TO_ZAP (constant):35 — `float TIME_TO_ZAP`
+- dr (method):44 — `int ()`
+- regen (field):49 — `int regen`
+- regenChance (field):50 — `float regenChance`
+- adjustStats (method):53 — `void (int level)`
+- attackSkill (method):61 — `int (Char target)`
+- damageRoll (method):66 — `int ()`
+- act (method):71 — `boolean ()`
+- canAttack (method):89 — `boolean (Char enemy)`
+- flee (method):98 — `void ()`
+- doAttack (method):104 — `boolean (Char enemy)`
+- zap (method):126 — `void ()`
+- onZapComplete (method):149 — `void ()`
+- call (method):154 — `void ()`
+- interact (method):160 — `boolean ()`
+- description (method):194 — `String ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82)
+**Called by ←** com.github.epd.sprout.sprites (app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:7), com.github.epd.sprout.items.misc (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:8), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/Level.java:24), com.github.epd.sprout.items (app/src/main/java/com/github/epd/sprout/items/Egg.java:7), act (app/src/main/java/com/github/epd/sprout/levels/Level.java:606), execute (app/src/main/java/com/github/epd/sprout/items/Egg.java:156), petCall (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:152)

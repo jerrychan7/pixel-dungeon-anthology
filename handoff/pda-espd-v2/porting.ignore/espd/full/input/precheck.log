@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/input/work.md sha256=5b36c04673adc6b20f1f8b7b08f62f8e184556e2a2bb08e9e7040b5d7015f469
+porting.ignore/espd/full/input/targets.txt sha256=f07e6ab9f68fabf694ed9fcea84d27ac6dc1efebac242d856f6120e9b527b942
+
+检查了 1 份文档、0 份源码，共 97 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/input/Keys.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/input/Touchscreen.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/ui/Button.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/ui/CheckBox.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/ui/Component.java show=21 coverage=21 一致=true 已指到=21 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

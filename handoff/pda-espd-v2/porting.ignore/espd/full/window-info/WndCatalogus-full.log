@@ -1,0 +1,131 @@
+20	public class WndCatalogus extends WndTabbed {
+22		private static final int WIDTH_P = 112;
+23		private static final int HEIGHT_P = 160;
+25		private static final int WIDTH_L = 128;
+26		private static final int HEIGHT_L = 128;
+28		private static final int ITEM_HEIGHT = 18;
+30		private static final int TAB_WIDTH = 50;
+32		private static final String TXT_POTIONS = Messages.get(WndCatalogus.class, "potions");
+33		private static final String TXT_SCROLLS = Messages.get(WndCatalogus.class, "scrolls");
+34		private static final String TXT_TITLE = Messages.get(WndCatalogus.class, "title");
+36		private RenderedText txtTitle;
+37		private ScrollPane list;
+39		private ArrayList<ListItem> items = new ArrayList<WndCatalogus.ListItem>();
+41		private static boolean showPotions = true;
+43		public WndCatalogus() {
+45			super();
+47			if (ShatteredPixelDungeon.landscape()) {
+48				resize(WIDTH_L, HEIGHT_L);
+49			} else {
+50				resize(WIDTH_P, HEIGHT_P);
+51			}
+53			txtTitle = PixelScene.renderText(TXT_TITLE, 9);
+54			txtTitle.hardlight(Window.TITLE_COLOR);
+55			add(txtTitle);
+57			list = new ScrollPane(new Component()) {
+58				@Override
+59				public void onClick(float x, float y) {
+60					int size = items.size();
+61					for (int i = 0; i < size; i++) {
+62						if (items.get(i).onClick(x, y)) {
+63							break;
+64						}
+65					}
+66				}
+67			};
+68			add(list);
+69			list.setRect(0, txtTitle.height(), width, height - txtTitle.height());
+71			boolean showPotions = WndCatalogus.showPotions;
+72			Tab[] tabs = {new LabeledTab(TXT_POTIONS) {
+73				@Override
+74				protected void select(boolean value) {
+75					super.select(value);
+76					WndCatalogus.showPotions = value;
+77					updateList();
+78				}
+79			}, new LabeledTab(TXT_SCROLLS) {
+80				@Override
+81				protected void select(boolean value) {
+82					super.select(value);
+83					WndCatalogus.showPotions = !value;
+84					updateList();
+85				}
+86			}};
+87			for (Tab tab : tabs) {
+88				add(tab);
+89			}
+91			layoutTabs();
+93			select(showPotions ? 0 : 1);
+94		}
+96		private void updateList() {
+98			txtTitle.text(Utils.format(TXT_TITLE, showPotions ? TXT_POTIONS
+99					: TXT_SCROLLS));
+100			txtTitle.x = PixelScene.align(PixelScene.uiCamera,
+101					(width - txtTitle.width()) / 2);
+103			items.clear();
+105			Component content = list.content();
+106			content.clear();
+107			list.scrollTo(0, 0);
+109			float pos = 0;
+110			for (Class<? extends Item> itemClass : showPotions ? Potion.getKnown()
+111					: Scroll.getKnown()) {
+112				ListItem item = new ListItem(itemClass);
+113				item.setRect(0, pos, width, ITEM_HEIGHT);
+114				content.add(item);
+115				items.add(item);
+117				pos += item.height();
+118			}
+120			for (Class<? extends Item> itemClass : showPotions ? Potion
+121					.getUnknown() : Scroll.getUnknown()) {
+122				ListItem item = new ListItem(itemClass);
+123				item.setRect(0, pos, width, ITEM_HEIGHT);
+124				content.add(item);
+125				items.add(item);
+127				pos += item.height();
+128			}
+130			content.setSize(width, pos);
+131		}
+133		private static class ListItem extends Component {
+135			private Item item;
+136			private boolean identified;
+138			private ItemSprite sprite;
+139			private RenderedText label;
+141			public ListItem(Class<? extends Item> cl) {
+142				super();
+144				try {
+145					item = cl.newInstance();
+146					if (identified = item.isIdentified()) {
+147						sprite.view(item.image(), null);
+148						label.text(item.name());
+149					} else {
+150						sprite.view(4, null);
+151						label.text(item.trueName());
+152						label.hardlight(0xCCCCCC);
+153					}
+154				} catch (Exception e) {
+155					// Do nothing
+156				}
+157			}
+159			@Override
+160			protected void createChildren() {
+161				sprite = new ItemSprite();
+162				add(sprite);
+164				label = PixelScene.renderText(8);
+165				add(label);
+166			}
+168			@Override
+169			protected void layout() {
+170				sprite.y = PixelScene.align(y + (height - sprite.height) / 2);
+172				label.x = sprite.x + sprite.width;
+173				label.y = PixelScene.align(y + (height - label.baseLine()) / 2);
+174			}
+176			public boolean onClick(float x, float y) {
+177				if (identified && inside(x, y)) {
+178					GameScene.show(new WndInfoItem(item));
+179					return true;
+180				} else {
+181					return false;
+182				}
+183			}
+184		}
+185	}

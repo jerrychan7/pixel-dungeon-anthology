@@ -1,0 +1,15 @@
+**app/src/main/java/com/watabou/utils/SystemTime.java** — 13 lines, 4 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/watabou/noosa/Game.java
+
+1	
+2	package com.watabou.utils;
+3	
+4	public class SystemTime {
+5	
+6		public static long now;
+7	
+8		public static void tick() {
+9			now = System.currentTimeMillis();
+10		}
+11	}
+12	
+13	

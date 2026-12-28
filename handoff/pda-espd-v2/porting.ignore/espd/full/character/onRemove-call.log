@@ -1,0 +1,10 @@
+
+Callers of "onRemove" (2):
+
+method com.github.epd.sprout.actors::Char::onRemove (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:472
+method      onRemove
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:51
+
+method      onRemove
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:283
+

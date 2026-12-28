@@ -1,0 +1,19 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/bags/work.md sha256=4cbabd950cd4b25a243553023e12ad791efd6d55fe483bce1ac0e384bbb001d2
+porting.ignore/espd/full/bags/targets.txt sha256=f86af73710f3ded0ad806954a3e5c7bc9f9a62c33e68bc49ca24da026f93a1bf
+docs/research/espd/work.md:42:624  行段不在符号 onLongClick 内部：onLongClick:452-463  ← [按用途选物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#selectItem) 对种子、卷轴、药水、法杖优先指定对应袋；[找不到或其他模式](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndBag.java#getBag,lastBag:132-145) 只有模式相同且旧袋仍递归包含在背包里才沿用，否则回主包。[页签](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndBag.java#L113-L129) 按主包、种子、卷轴、药水、法杖、钥匙环、护符链顺序跳过不存在的袋；[摆放](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndBag.java#placeItems) 先放装备，再列直属非袋物品，另补空格，只有主包显示金币。隐藏的袋仍占主包容量。[切页](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndBag.java#onClick:233-237) 保留监听、模式和标题；[点物品](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndBag.java#onClick:434-450,onLongClick:452-463) 若已不在当前袋且未装备只关闭，否则有监听就关闭并交付，无监听打开详情，普通浏览时长按有默认动作的物品可设到首个快捷格。[返回](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndBag.java#onBackPressed) 对监听传空，菜单键则只在无监听时关闭。[菜单处理](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndBag.java#onMenuPressed)
+
+检查了 1 份文档、0 份源码，共 164 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/bags/AnkhChain.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bags/Bag.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bags/KeyRing.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bags/WandHolster.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/keys/GoldenKey.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/keys/GoldenSkeletonKey.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/keys/IronKey.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/keys/Key.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/keys/SkeletonKey.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=12

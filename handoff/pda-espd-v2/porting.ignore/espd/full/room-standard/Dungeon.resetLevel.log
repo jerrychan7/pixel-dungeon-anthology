@@ -1,0 +1,17 @@
+**resetLevel** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:692
+**Signature:** `void ()`
+
+```java
+692		public static void resetLevel() {
+693	
+694			Actor.clear();
+695	
+696			level.reset();
+697			switchLevel(level, level.entrance);
+698		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** clear (app/src/main/java/com/github/epd/sprout/actors/Actor.java:90), switchLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:742), reset (app/src/main/java/com/github/epd/sprout/levels/Level.java:379)
+**Called by ←** resurrect (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:448)

@@ -1,0 +1,1341 @@
+{
+  "symbol": "attachTo",
+  "targets": [
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 23,
+      "id": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+      "qualifiedName": "com.github.epd.sprout.actors.buffs::Buff::attachTo",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/buffs/Buff.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "attachTo",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+        "startLine": 23,
+        "id": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+        "qualifiedName": "com.github.epd.sprout.actors.buffs::Buff::attachTo",
+        "language": "java"
+      },
+      "roots": [
+        "method:37ae3d7bcf257cf094aae8202c83dcc3"
+      ],
+      "callers": [
+        {
+          "id": "method:10a4090b6c99d3de6723236e6f14a30d",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java",
+          "startLine": 142,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            145
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:17bd9b4337b2b2928e83b888f8d3bf66",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1ae15e4f2776e509d92d63f02ec4392a",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java",
+          "startLine": 15,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:22482d29e60720e7675f85cdffc6db90",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:26de47d4432bb416aa024f6c6ecd2653",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+          "startLine": 93,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            98
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:27acc086461eb131dce8e8bb48379669",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java",
+          "startLine": 20,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:32b530e64793f4d90b9cab600d7a7078",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+          "startLine": 71,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            74
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:348c9a49e67786cb93a7363de7c2083b",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:383ce17927ee2a8fbf6379d28eb2fed8",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Roots.java",
+          "startLine": 10,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4358030bf02c02bd8a402b84897445e8",
+          "name": "onSelect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 72,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            80,
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4484b4790035b048ffc8a69c2da260d9",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+          "startLine": 416,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            418
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:48da4c3c6a4cbc6caf4684f10a5fa009",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java",
+          "startLine": 83,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:492d150df476866cc645ae7ba97bd573",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+          "startLine": 78,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4a6d4e242ce55e79881cce47c5c8707a",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java",
+          "startLine": 81,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4d9bf3aed1aa69f4d579fa9054ee8244",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/Ring.java",
+          "startLine": 260,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            270
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:52110515203fe2f264a853de4aa1cdba",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 289,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            295
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5f4be10c771c13234a7764016497c840",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java",
+          "startLine": 13,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:604e3b4d5dd0fd4bffc10626dc6ed883",
+          "name": "upgrade",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java",
+          "startLine": 52,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:64f253cc10e2c9dcd3b5d8a391ce81a6",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java",
+          "startLine": 13,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:685d6f3026ebd8606ff1942f3e5bb5b7",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/Ring.java",
+          "startLine": 98,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            101
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7f263ff3d4ec637dfe4004c1a96345c5",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Light.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7fc9852751ba5fc313bca0413529c7e2",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java",
+          "startLine": 16,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:90552c7176b745f6d180048fcb10d9dd",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 100,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            104
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a83f26db09154c0f8d6f87d5376ec07a",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+          "startLine": 142,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            145
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a87ae3ad6f6bed5588e93bffb378b0b1",
+          "name": "append",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+          "startLine": 58,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ba195569b9459c5bf592ef668d7d0db9",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 211,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            214
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c3ae553f9ecc69946a64cd3f47fac3fd",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java",
+          "startLine": 16,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c5f7f992dd3ad32b6755bbeac69adec5",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+          "startLine": 52,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cc1e2c92c60c15cd9be8af7b09d293b8",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Sungrass.java",
+          "startLine": 73,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            76
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cf0a7e7f6a811b750d6fa3c5da4c89b9",
+          "name": "activate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java",
+          "startLine": 82,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d2159bf1a0ba9c13bb4e934104991d4d",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+          "startLine": 206,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            208
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ddbb16f04c93ea58d613e3b5cdeea062",
+          "name": "upgrade",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/Ring.java",
+          "startLine": 120,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:10a4090b6c99d3de6723236e6f14a30d",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 145,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:17bd9b4337b2b2928e83b888f8d3bf66",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 24,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:1ae15e4f2776e509d92d63f02ec4392a",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 17,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:22482d29e60720e7675f85cdffc6db90",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "buff.attachTo"
+          },
+          "line": 33,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:26de47d4432bb416aa024f6c6ecd2653",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "activeBuff.attachTo"
+          },
+          "line": 98,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:27acc086461eb131dce8e8bb48379669",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 25,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:32b530e64793f4d90b9cab600d7a7078",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 74,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:348c9a49e67786cb93a7363de7c2083b",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 32,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:383ce17927ee2a8fbf6379d28eb2fed8",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 12,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:4358030bf02c02bd8a402b84897445e8",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.65,
+            "resolvedBy": "instance-method",
+            "refName": "activeBuff.attachTo"
+          },
+          "line": 80,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:4358030bf02c02bd8a402b84897445e8",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.65,
+            "resolvedBy": "instance-method",
+            "refName": "activeBuff.attachTo"
+          },
+          "line": 87,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:4484b4790035b048ffc8a69c2da260d9",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 418,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:48da4c3c6a4cbc6caf4684f10a5fa009",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 85,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:492d150df476866cc645ae7ba97bd573",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "passiveBuff.attachTo"
+          },
+          "line": 83,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4a6d4e242ce55e79881cce47c5c8707a",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "passiveBuff.attachTo"
+          },
+          "line": 84,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4d9bf3aed1aa69f4d579fa9054ee8244",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 270,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:52110515203fe2f264a853de4aa1cdba",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 295,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:5f4be10c771c13234a7764016497c840",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 15,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:604e3b4d5dd0fd4bffc10626dc6ed883",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "buff.attachTo"
+          },
+          "line": 62,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:64f253cc10e2c9dcd3b5d8a391ce81a6",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 15,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:685d6f3026ebd8606ff1942f3e5bb5b7",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "buff.attachTo"
+          },
+          "line": 101,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7f263ff3d4ec637dfe4004c1a96345c5",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 16,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:7fc9852751ba5fc313bca0413529c7e2",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 18,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:90552c7176b745f6d180048fcb10d9dd",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "activeBuff.attachTo"
+          },
+          "line": 104,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:a83f26db09154c0f8d6f87d5376ec07a",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 145,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:a87ae3ad6f6bed5588e93bffb378b0b1",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "buff.attachTo"
+          },
+          "line": 61,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:ba195569b9459c5bf592ef668d7d0db9",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 214,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:c3ae553f9ecc69946a64cd3f47fac3fd",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 19,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:c5f7f992dd3ad32b6755bbeac69adec5",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "activeBuff.attachTo"
+          },
+          "line": 71,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:cc1e2c92c60c15cd9be8af7b09d293b8",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 76,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:cf0a7e7f6a811b750d6fa3c5da4c89b9",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "passiveBuff.attachTo"
+          },
+          "line": 85,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d2159bf1a0ba9c13bb4e934104991d4d",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "attachTo"
+          },
+          "line": 208,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:ddbb16f04c93ea58d613e3b5cdeea062",
+          "target": "method:37ae3d7bcf257cf094aae8202c83dcc3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "buff.attachTo"
+          },
+          "line": 130,
+          "column": 4,
+          "provenance": null
+        }
+      ],
+      "total": 32,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java",
+      "startLine": 142,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        145
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java",
+      "startLine": 15,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+      "startLine": 93,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        98
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java",
+      "startLine": 20,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+      "startLine": 71,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        74
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Roots.java",
+      "startLine": 10,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onSelect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 72,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        80,
+        87
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+      "startLine": 416,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        418
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java",
+      "startLine": 83,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java",
+      "startLine": 78,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        83
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java",
+      "startLine": 81,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/Ring.java",
+      "startLine": 260,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        270
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 289,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        295
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java",
+      "startLine": 13,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "upgrade",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java",
+      "startLine": 52,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java",
+      "startLine": 13,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/Ring.java",
+      "startLine": 98,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        101
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Light.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java",
+      "startLine": 16,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 100,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        104
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+      "startLine": 142,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        145
+      ],
+      "recursive": false
+    },
+    {
+      "name": "append",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 58,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 211,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        214
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java",
+      "startLine": 16,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+      "startLine": 52,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Sungrass.java",
+      "startLine": 73,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        76
+      ],
+      "recursive": false
+    },
+    {
+      "name": "activate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java",
+      "startLine": 82,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java",
+      "startLine": 206,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        208
+      ],
+      "recursive": false
+    },
+    {
+      "name": "upgrade",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/Ring.java",
+      "startLine": 120,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 32,
+  "limit": 3000,
+  "truncated": false
+}

@@ -1,0 +1,33 @@
+$ node scripts/test-lock.ts -- vitest run src/ui/trial.test.ts src/ui/trial.browser.test.tsx --coverage --coverage.include=src/ui/trial.ts --coverage.include=src/ui/main.tsx --coverage.include=src/ui/app-settings.ts --coverage.reportsDirectory=webmcp-trial.ignore/coverage-review
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+      Coverage enabled with v8
+
+ ✓ |node| src/ui/trial.test.ts (12 tests) 369ms
+   ✓ 启动时的查询串  决定是否隔离，之后改地址不切换 356ms
+ ✓ |app| src/ui/trial.browser.test.tsx (3 tests) 21346ms
+   ✓ 首页忽略游戏的试用参数，地址或列表里选的语言仍存到普通设置 1695ms
+   ✓ 普通局持有锁时也能开测试局；刷新或从后退缓存恢复后为空，常规记录和备份不变 18935ms
+   ✓ 启动、改地址、写进度、徽章和排行不访问浏览器存储和锁 715ms
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  04:30:57
+   Duration  24.17s (tests 97%, worker 2%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 92.59% ( 25/27 )
+Branches     : 90.9% ( 10/11 )
+Functions    : 80% ( 4/5 )
+Lines        : 96% ( 24/25 )
+================================================================================
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |   92.59 |     90.9 |      80 |      96 |                   
+ app-settings.ts |     100 |      100 |     100 |     100 |                   
+ main.tsx        |    91.3 |    83.33 |      80 |   95.23 | 37                
+ trial.ts        |     100 |      100 |     100 |     100 |                   
+-----------------|---------|----------|---------|---------|-------------------

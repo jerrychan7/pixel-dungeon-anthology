@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+const names={S:'levels/SewerBossLevel',P:'levels/PrisonBossLevel',C:'levels/CavesBossLevel',K:'levels/CityBossLevel',H:'levels/HallsBossLevel',L:'levels/LastLevel',B:'levels/Level',R:'levels/RegularLevel',D:'Dungeon',I:'scenes/InterlevelScene',G:'scenes/GameScene',A:'actors/hero/Hero',M:'actors/mobs/Bestiary',T:'items/scrolls/ScrollOfTeleportation',U:'~Bundle',N:'~Random'};
+const input=fs.readFileSync('notes.txt','utf8');
+fs.writeFileSync('work.md',input.replace(/@([\w/]+)#([\w,:-]+)/g,(_,n,a)=>{let p=names[n]||n; if(p.startsWith('m/'))p='actors/mobs/'+p.slice(2); if(p.startsWith('l/'))p='levels/'+p.slice(2); const q=p.startsWith('~')?'watabou/utils/'+p.slice(1):'github/epd/sprout/'+p; return `[${q.split('/').pop()}.java](/pd.ignore/espd/app/src/main/java/com/${q}.java#${a})`;}),{flag:'wx'});

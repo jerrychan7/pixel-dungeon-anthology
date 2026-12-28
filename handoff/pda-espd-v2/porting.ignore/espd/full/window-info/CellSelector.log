@@ -1,0 +1,110 @@
+11	public class CellSelector extends TouchArea {
+13		public Listener listener = null;
+15		public boolean enabled;
+17		private float dragThreshold;
+19		public CellSelector(DungeonTilemap map) {
+20			super(map);
+21			camera = map.camera();
+23			dragThreshold = PixelScene.defaultZoom * DungeonTilemap.SIZE / 2;
+24		}
+26		@Override
+27		protected void onClick(Touch touch) {
+28			if (dragging) {
+30				dragging = false;
+32			} else {
+34				select(((DungeonTilemap) target).screenToTile(
+35						(int) touch.current.x, (int) touch.current.y));
+36			}
+37		}
+39		public void select(int cell) {
+40			if (enabled && listener != null && cell != -1) {
+42				listener.onSelect(cell);
+43				GameScene.ready();
+45			} else {
+47				GameScene.cancel();
+49			}
+50		}
+52		private boolean pinching = false;
+53		private Touch another;
+54		private float startZoom;
+55		private float startSpan;
+57		@Override
+58		protected void onTouchDown(Touch t) {
+60			if (t != touch && another == null) {
+62				if (!touch.down) {
+63					touch = t;
+64					onTouchDown(t);
+65					return;
+66				}
+68				pinching = true;
+70				another = t;
+71				startSpan = PointF.distance(touch.current, another.current);
+72				startZoom = camera.zoom;
+74				dragging = false;
+75			} else if (t != touch) {
+76				reset();
+77			}
+78		}
+80		@Override
+81		protected void onTouchUp(Touch t) {
+82			if (pinching && (t == touch || t == another)) {
+84				pinching = false;
+86				int zoom = Math.round(camera.zoom);
+87				camera.zoom(zoom);
+88				ShatteredPixelDungeon.zoom(zoom - PixelScene.defaultZoom);
+90				dragging = true;
+91				if (t == touch) {
+92					touch = another;
+93				}
+94				another = null;
+95				lastPos.set(touch.current);
+96			}
+97		}
+99		private boolean dragging = false;
+100		private PointF lastPos = new PointF();
+102		@Override
+103		protected void onDrag(Touch t) {
+105			camera.target = null;
+107			if (pinching) {
+109				float curSpan = PointF.distance(touch.current, another.current);
+110				camera.zoom(GameMath.gate(PixelScene.minZoom, startZoom * curSpan
+111						/ startSpan, PixelScene.maxZoom));
+113			} else {
+115				if (!dragging
+116						&& PointF.distance(t.current, t.start) > dragThreshold) {
+118					dragging = true;
+119					lastPos.set(t.current);
+121				} else if (dragging) {
+122					camera.scroll.offset(PointF.diff(lastPos, t.current).invScale(
+123							camera.zoom));
+124					lastPos.set(t.current);
+125				}
+126			}
+128		}
+130		public void cancel() {
+132			if (listener != null) {
+133				listener.onSelect(null);
+134			}
+136			GameScene.ready();
+137		}
+139		@Override
+140		public void reset() {
+141			super.reset();
+142			another = null;
+143			if (pinching) {
+144				pinching = false;
+146				int zoom = Math.round(camera.zoom);
+147				camera.zoom(zoom);
+148				ShatteredPixelDungeon.zoom(zoom - PixelScene.defaultZoom);
+149			}
+150		}
+152		public void enable(boolean value) {
+153			if (enabled != value) {
+154				enabled = value;
+155			}
+156		}
+158		public interface Listener {
+159			void onSelect(Integer cell);
+161			String prompt();
+162		}
+163	}

@@ -1,0 +1,1450 @@
+{
+  "symbol": "width",
+  "targets": [
+    {
+      "name": "width",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+      "startLine": 10,
+      "id": "field:14868f7a348436c569d847acc56f6966",
+      "qualifiedName": "com.watabou.noosa.ui::Component::width",
+      "language": "java"
+    },
+    {
+      "name": "width",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+      "startLine": 76,
+      "id": "method:b710c31154f4f01ca49ec552137c9597",
+      "qualifiedName": "com.watabou.noosa.ui::Component::width",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Component.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "width",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+        "startLine": 10,
+        "id": "field:14868f7a348436c569d847acc56f6966",
+        "qualifiedName": "com.watabou.noosa.ui::Component::width",
+        "language": "java"
+      },
+      "roots": [
+        "field:14868f7a348436c569d847acc56f6966",
+        "method:b710c31154f4f01ca49ec552137c9597"
+      ],
+      "callers": [
+        {
+          "id": "method:030c5dfc8f932179501338ea9518d7f3",
+          "name": "WndMessage",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndMessage.java",
+          "startLine": 15,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:063d1e29f4da343bbfc28148c8fe7f54",
+          "name": "WndItem",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndItem.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            69,
+            80
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1113aa4da2903ef1cf219590b704b0e0",
+          "name": "prompt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 554,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            569
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:14214090d117ae7f7af6e4f4c30dbcef",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 123,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            139,
+            147,
+            150
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1b40767717996c967366df16eb1f07c2",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 46,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            77,
+            85,
+            119,
+            127,
+            145,
+            185,
+            233
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1c9121b78c7a2ee9e10e395416338333",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 37,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            132,
+            134,
+            137,
+            139,
+            182,
+            186,
+            191,
+            196
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4009935b45d0e466b8b3d652f5229e96",
+          "name": "layoutTags",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 474,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            478,
+            481,
+            483
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:40341a32445717881545fac347398de7",
+          "name": "WndChooseWay",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java",
+          "startLine": 23,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:57aca78f8b8f61e90965663718b8f5be",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toast.java",
+          "startLine": 47,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            56,
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:58ba1709d42545f9723e95b357f7db1c",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            75,
+            85,
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5a4735ae5451c9c702101beeacf21bdf",
+          "name": "WndLangs",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndLangs.java",
+          "startLine": 29,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            165
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5e3e22bae2dc527caca95703858a7080",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndLangs.java",
+          "startLine": 120,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            152
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:645b0fad508bcb22eeff53e52613bcd8",
+          "name": "ScrollPane",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:651fb428035087680c33a1071275e509",
+          "name": "onDrag",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+          "startLine": 101,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            109,
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:69a6a3ed47bd8af1b1e35e75db8ebe25",
+          "name": "PerksTab",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndClass.java",
+          "startLine": 82,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            111
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7eecc1e71e1fdb98ec61894dd483cf56",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 113,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130,
+            137,
+            141
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8f319ea041b7aa31d7e8ce2a3dee879b",
+          "name": "WndStory",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 88,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            106
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:946c473ea3f72907e9e48a7668311356",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java",
+          "startLine": 24,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46,
+            121
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:978b18100e06552b71f23cbfc520ffb0",
+          "name": "Toast",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toast.java",
+          "startLine": 18,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 54,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            158
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d1b08b983e236141d4d8039adcce9edd",
+          "name": "layout",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 141,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            190,
+            200,
+            204,
+            205,
+            206
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+          "startLine": 21,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:030c5dfc8f932179501338ea9518d7f3",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "info.width"
+          },
+          "line": 25,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:063d1e29f4da343bbfc28148c8fe7f54",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btn.width"
+          },
+          "line": 69,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:063d1e29f4da343bbfc28148c8fe7f54",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btn.width"
+          },
+          "line": 80,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:1113aa4da2903ef1cf219590b704b0e0",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "prompt.width"
+          },
+          "line": 569,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:14214090d117ae7f7af6e4f4c30dbcef",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "width"
+          },
+          "line": 139,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:14214090d117ae7f7af6e4f4c30dbcef",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "width"
+          },
+          "line": 147,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:14214090d117ae7f7af6e4f4c30dbcef",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "width"
+          },
+          "line": 150,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "shpxtext.width"
+          },
+          "line": 77,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "shpxlink.width"
+          },
+          "line": 85,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "wataText.width"
+          },
+          "line": 119,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "wataLink.width"
+          },
+          "line": 127,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 145,
+          "column": 38,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "text.width"
+          },
+          "line": 185,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 233,
+          "column": 38,
+          "provenance": null
+        },
+        {
+          "source": "method:1c9121b78c7a2ee9e10e395416338333",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 123,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnRankings.width"
+          },
+          "line": 132,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnPlay.width"
+          },
+          "line": 134,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnPlay.width"
+          },
+          "line": 137,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnBadges.width"
+          },
+          "line": 139,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 182,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnHelp.width"
+          },
+          "line": 186,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnDonate.width"
+          },
+          "line": 191,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnTs.width"
+          },
+          "line": 196,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:4009935b45d0e466b8b3d652f5229e96",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "scene.attack.width"
+          },
+          "line": 478,
+          "column": 74,
+          "provenance": null
+        },
+        {
+          "source": "method:4009935b45d0e466b8b3d652f5229e96",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "scene.attack.width"
+          },
+          "line": 481,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:4009935b45d0e466b8b3d652f5229e96",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "scene.attack.width"
+          },
+          "line": 481,
+          "column": 81,
+          "provenance": null
+        },
+        {
+          "source": "method:4009935b45d0e466b8b3d652f5229e96",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "scene.attack.width"
+          },
+          "line": 483,
+          "column": 62,
+          "provenance": null
+        },
+        {
+          "source": "method:40341a32445717881545fac347398de7",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnWay1.width"
+          },
+          "line": 56,
+          "column": 56,
+          "provenance": null
+        },
+        {
+          "source": "method:57aca78f8b8f61e90965663718b8f5be",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "close.width"
+          },
+          "line": 56,
+          "column": 59,
+          "provenance": null
+        },
+        {
+          "source": "method:57aca78f8b8f61e90965663718b8f5be",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "text.width"
+          },
+          "line": 60,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 75,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "text.width"
+          },
+          "line": 85,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:58ba1709d42545f9723e95b357f7db1c",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 88,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:5a4735ae5451c9c702101beeacf21bdf",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "creditsBtn.width"
+          },
+          "line": 165,
+          "column": 45,
+          "provenance": null
+        },
+        {
+          "source": "method:5e3e22bae2dc527caca95703858a7080",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "title.width"
+          },
+          "line": 152,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:645b0fad508bcb22eeff53e52613bcd8",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "content.width"
+          },
+          "line": 28,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:651fb428035087680c33a1071275e509",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "content.width"
+          },
+          "line": 109,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:651fb428035087680c33a1071275e509",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "content.width"
+          },
+          "line": 110,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:69a6a3ed47bd8af1b1e35e75db8ebe25",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "item.width"
+          },
+          "line": 111,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:7eecc1e71e1fdb98ec61894dd483cf56",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bossHP.width"
+          },
+          "line": 130,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:7eecc1e71e1fdb98ec61894dd483cf56",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "danger.width"
+          },
+          "line": 137,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:7eecc1e71e1fdb98ec61894dd483cf56",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnMenu.width"
+          },
+          "line": 141,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:8f319ea041b7aa31d7e8ce2a3dee879b",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "tf.width"
+          },
+          "line": 106,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:946c473ea3f72907e9e48a7668311356",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "text.width"
+          },
+          "line": 46,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:946c473ea3f72907e9e48a7668311356",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 121,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:978b18100e06552b71f23cbfc520ffb0",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "close.width"
+          },
+          "line": 22,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 158,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:d1b08b983e236141d4d8039adcce9edd",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnInventory.width"
+          },
+          "line": 190,
+          "column": 32,
+          "provenance": null
+        },
+        {
+          "source": "method:d1b08b983e236141d4d8039adcce9edd",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnWait.width"
+          },
+          "line": 200,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:d1b08b983e236141d4d8039adcce9edd",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnSearch.width"
+          },
+          "line": 200,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "method:d1b08b983e236141d4d8039adcce9edd",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnInventory.width"
+          },
+          "line": 200,
+          "column": 67,
+          "provenance": null
+        },
+        {
+          "source": "method:d1b08b983e236141d4d8039adcce9edd",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnWait.width"
+          },
+          "line": 204,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:d1b08b983e236141d4d8039adcce9edd",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnSearch.width"
+          },
+          "line": 205,
+          "column": 38,
+          "provenance": null
+        },
+        {
+          "source": "method:d1b08b983e236141d4d8039adcce9edd",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnInventory.width"
+          },
+          "line": 206,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:ebe9144653809ee5ff04e05532cdc2b3",
+          "target": "method:b710c31154f4f01ca49ec552137c9597",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnExit.width"
+          },
+          "line": 36,
+          "column": 37,
+          "provenance": null
+        }
+      ],
+      "total": 23,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "WndMessage",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndMessage.java",
+      "startLine": 15,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndItem",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndItem.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        69,
+        80
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prompt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 554,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        569
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 123,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        139,
+        147,
+        150
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 46,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        77,
+        85,
+        119,
+        127,
+        145,
+        185,
+        233
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 37,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        132,
+        134,
+        137,
+        139,
+        182,
+        186,
+        191,
+        196
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layoutTags",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 474,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        478,
+        481,
+        483
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndChooseWay",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java",
+      "startLine": 23,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toast.java",
+      "startLine": 47,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        56,
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        75,
+        85,
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndLangs",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndLangs.java",
+      "startLine": 29,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        165
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndLangs.java",
+      "startLine": 120,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        152
+      ],
+      "recursive": false
+    },
+    {
+      "name": "ScrollPane",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onDrag",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+      "startLine": 101,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        109,
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "PerksTab",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndClass.java",
+      "startLine": 82,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        111
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 113,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130,
+        137,
+        141
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndStory",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 88,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        106
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java",
+      "startLine": 24,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46,
+        121
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Toast",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toast.java",
+      "startLine": 18,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 54,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        158
+      ],
+      "recursive": false
+    },
+    {
+      "name": "layout",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 141,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        190,
+        200,
+        204,
+        205,
+        206
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java",
+      "startLine": 21,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 23,
+  "limit": 2000,
+  "truncated": false
+}

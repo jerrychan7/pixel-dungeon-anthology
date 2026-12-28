@@ -1,0 +1,116 @@
+2	package com.github.epd.sprout.actors.mobs;
+33	public class RedWraith extends Mob {
+35		protected static final float SPAWN_DELAY = 2f;
+37		protected int level;
+39		{
+40			name = Messages.get(this, "name");
+41			spriteClass = RedWraithSprite.class;
+43			HP = HT = 1;
+44			EXP = 1 + level;
+46			flying = true;
+48			loot = new RedDewdrop();
+49			lootChance = 0.5f;
+51			properties.add(Property.UNDEAD);
+53		}
+55		protected static final String LEVEL = "level";
+57		@Override
+58		public void storeInBundle(Bundle bundle) {
+59			super.storeInBundle(bundle);
+60			bundle.put(LEVEL, level);
+61		}
+63		@Override
+64		public void restoreFromBundle(Bundle bundle) {
+65			super.restoreFromBundle(bundle);
+66			level = bundle.getInt(LEVEL);
+67			adjustStats(level);
+68		}
+70		@Override
+71		public int damageRoll() {
+72			return Random.NormalIntRange(1, 3 + level);
+73		}
+75		@Override
+76		public int attackSkill(Char target) {
+77			return 10 + level;
+78		}
+80		public void adjustStats(int level) {
+81			this.level = level;
+82			defenseSkill = attackSkill(null) * 5;
+83			enemySeen = true;
+84		}
+86		@Override
+87		public int attackProc(Char enemy, int damage) {
+88			if (Random.Int(4) == 0) {
+89				Buff.affect(enemy, Vertigo.class, Vertigo.duration(enemy));
+90				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+91			}
+93			return damage;
+94		}
+96		@Override
+97		public void die(Object cause) {
+98			explodeDew(pos);
+99			super.die(cause);
+100		}
+102		@Override
+103		public String defenseVerb() {
+104			return Messages.get(this, "def");
+105		}
+107		@Override
+108		public boolean reset() {
+109			state = WANDERING;
+110			return true;
+111		}
+113		@Override
+114		public String description() {
+115			return Messages.get(this, "desc");
+116		}
+118		public static void spawnAround(int pos) {
+119			for (int n : PathFinder.NEIGHBOURS4) {
+120				int cell = pos + n;
+121				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+122					spawnAt(cell);
+123				}
+124			}
+125		}
+127		public static void spawnAround2x(int pos) {
+128			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+129				int cell = pos + n;
+130				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+131					spawnAt(cell);
+132				}
+133			}
+134		}
+136		public static RedWraith spawnAt(int pos) {
+137			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+139				RedWraith w = new RedWraith();
+140				w.adjustStats(Dungeon.depth);
+141				w.pos = pos;
+142				w.state = w.HUNTING;
+143				GameScene.add(w, SPAWN_DELAY);
+145				w.sprite.alpha(0);
+146				w.sprite.parent.add(new AlphaTweener(w.sprite, 1, 0.5f));
+148				w.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+150				return w;
+152			} else {
+153				return null;
+154			}
+155		}
+157		protected static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+159		static {
+160			IMMUNITIES.add(Death.class);
+161			IMMUNITIES.add(Terror.class);
+162			IMMUNITIES.add(Amok.class);
+163			IMMUNITIES.add(Charm.class);
+164			IMMUNITIES.add(Sleep.class);
+165			IMMUNITIES.add(ToxicGas.class);
+166			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+167			IMMUNITIES.add(Vertigo.class);
+168			IMMUNITIES.add(Burning.class);
+169			IMMUNITIES.add(Paralysis.class);
+170			IMMUNITIES.add(Roots.class);
+171			IMMUNITIES.add(Frost.class);
+172		}
+174		@Override
+175		public HashSet<Class<?>> immunities() {
+176			return IMMUNITIES;
+177		}
+178	}

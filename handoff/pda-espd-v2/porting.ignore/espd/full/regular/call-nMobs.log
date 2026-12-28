@@ -1,0 +1,101 @@
+
+Callers of "nMobs" — 11 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::BattleLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:188 (3):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:215
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:514
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:195
+
+
+method com.github.epd.sprout.levels::CatacombLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:97 (1):
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:171
+
+
+method com.github.epd.sprout.levels::ChasmLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:144 (1):
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:171
+
+
+method com.github.epd.sprout.levels::FieldLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:170 (3):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:197
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:514
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:177
+
+
+method com.github.epd.sprout.levels::FishingLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:190 (3):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:226
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:197
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:514
+
+
+method com.github.epd.sprout.levels::FortressLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:105 (1):
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:171
+
+
+method com.github.epd.sprout.levels::InfestBossLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:327 (3):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:354
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:514
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:334
+
+
+method com.github.epd.sprout.levels::Level::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:514 (1):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:527, 528, 529
+
+
+method com.github.epd.sprout.levels::RegularLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:171 (2):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:185
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:514
+
+
+method com.github.epd.sprout.levels::VaultLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:193 (3):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:200
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:220
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:514
+
+
+method com.github.epd.sprout.levels::ZotBossLevel::nMobs (java) — app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:238 (1):
+
+method      nMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:514
+

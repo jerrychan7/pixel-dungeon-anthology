@@ -1,0 +1,231 @@
+
+Callers of "addVisuals" — 25 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::BattleLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:183 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::CatacombLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:157 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::CavesBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:331 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::CavesLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:143 (8):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:333
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:185
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:324
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:190
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:235
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:146
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:167
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:187
+
+
+method com.github.epd.sprout.levels::ChasmLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:183 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::CityBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:262 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::CityLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:133 (7):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:281
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:255
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:140
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:174
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:270
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:136
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:264
+
+
+method com.github.epd.sprout.levels::CrabBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:268 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::FieldLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:165 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::FishingLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:185 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::FortressLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:171 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::HallsBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:240 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::HallsLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:129 (3):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:242
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:132
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:146
+
+
+method com.github.epd.sprout.levels::InfestBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:322 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::LastLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:143 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::LastShopLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:137 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::Level::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:503 (12):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:125
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:196
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:117
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:185
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:160
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:139
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:173
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:131
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:145
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:135
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:145
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:159
+
+
+method com.github.epd.sprout.levels::MineLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:194 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:197
+
+
+method com.github.epd.sprout.levels::PrisonBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:175 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::PrisonLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:123 (3):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:126
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:186
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:177
+
+
+method com.github.epd.sprout.levels::SewerLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:115 (2):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:118
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:160
+
+
+method com.github.epd.sprout.levels::SkeletonBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:279 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::ThiefBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:253 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::VaultLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:188 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+
+
+method com.github.epd.sprout.levels::ZotBossLevel::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:233 (1):
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+

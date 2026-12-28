@@ -1,0 +1,61 @@
+com.github.epd.sprout.items::Heap:66 139 SmartBomb:2,TrapsRoom:2,CatacombLevel:2,Fire:2,PitRoom:2,GrassyGraveRoom:1,LastShopLevel:2,WandOfTelekinesis:2,AlchemyPot:2,DumplingBomb:2,ShopRoom:2,Shopkeeper:2,WandOfFrost:1,Bomb:2,DizzyBomb:2,VaultRoom:2,SokobanIntroLevel:2,SokobanCastle:2,SafeLevel:2,CityBossLevel:2,RatKingRoom2:2,SokobanPuzzlesLevel:2,Alter:2,TreasuryRoom:2,LitTower:2,SummoningTrap:2,WandOfTransfusion:1,SokobanTeleportLevel:2,Toolbar:2,CrabBossLevel:2,CryptRoom:2,Level:2,RegularLevel:2,HolyHandGrenade:2,Sorrowmoss:2,MinesBossLevel:2,Freezing:2,LootIndicator:2,RatKingRoom:2,Blacksmith:2,ItemSprite:2,SkeletonBossLevel:2,Burning:2,BattleLevel:2,HallsBossLevel:2,WandOfLightning:2,SokobanVaultLevel:2,NPC:2,FortressLevel:2,WndTradeItem:2,CavesBossLevel:2,WellWater:2,ThiefCatchLevel:2,TenguDenLevel:2,SewerBossLevel:2,RatKing:2,DragonCaveLevel:2,ThiefBossLevel:2,FishingLevel:2,FishingBomb:2,PrisonBossLevel:2,PoolRoom:2,TownLevel:2,ScrollOfRage:2,Alchemy:2,GameScene:2,Wandmaker:2,BrokenRobot:2,PET:2,ClusterBomb:2,LightningTrap:2,WndInfoItem:2,PoisonTrap:2,Hero:2,Pickaxe:2,Level:978,Level:154,ItemSprite:33,PitRoom:18,SkeletonBossLevel:171,SewerBossLevel:79,TownLevel:106,SokobanPuzzlesLevel:662,TownLevel:314,GameScene:603,Toolbar:321,Pickaxe:50,SafeLevel:505,GameScene:528,LastShopLevel:91,CavesBossLevel:275,SokobanVaultLevel:580,TreasuryRoom:17,WandOfTransfusion:45,CryptRoom:16,SokobanTeleportLevel:706,FortressLevel:109,WandOfTelekinesis:163,PrisonBossLevel:136,CityBossLevel:208,WandOfTelekinesis:133,GameScene:520,SokobanIntroLevel:582,Blacksmith:313,TrapsRoom:16,CavesBossLevel:184,ItemSprite:72,ThiefBossLevel:141,WndInfoItem:19,PoolRoom:19,HallsBossLevel:195,CatacombLevel:101,CrabBossLevel:142,Pickaxe:111,SkeletonBossLevel:234,FishingLevel:141,GrassyGraveRoom:13,CityBossLevel:141,WndTradeItem:107,Shopkeeper:47,TenguDenLevel:81,ShopRoom:88,RatKingRoom:57,ScrollOfRage:26,BattleLevel:145,HallsBossLevel:136,RegularLevel:279,SokobanCastle:636,LootIndicator:47,VaultRoom:18,GameScene:597,RatKingRoom2:64,DragonCaveLevel:630,Wandmaker:217,ThiefBossLevel:199,MinesBossLevel:310,WndTradeItem:259,CrabBossLevel:214,PrisonBossLevel:80
+com.github.epd.sprout.items::EquipableItem:13 6 WndItem:2,Blacksmith:2,WndBag:2,WndTradeItem:2,Armor:2,WndItem:57
+com.github.epd.sprout.items::Gold:19 64 GrassyGraveRoom:1,Mob:2,BlueCat:2,SokobanIntroLevel:2,SkeletonKing:2,SokobanCastle:2,Tower:2,GoldThief:2,SafeLevel:2,RatKingRoom2:2,SokobanPuzzlesLevel:2,Bones:2,TreasuryRoom:2,CrabKing:2,SokobanTeleportLevel:2,PoisonGoo:2,Mimic:2,VaultLevel:2,TenguDen:2,RatKingRoom:2,ItemSprite:2,Thief:2,Brute:2,WndBag:2,SokobanVaultLevel:2,WndTradeItem:2,ThiefKing:2,DragonCaveLevel:2,Gnoll:2,DwarfKingTomb:2,TownLevel:2,SokobanPuzzlesLevel:662,TownLevel:314,SafeLevel:505,Tower:187,WndBag:154,SokobanVaultLevel:580,TreasuryRoom:17,DwarfKingTomb:97,SokobanTeleportLevel:706,PoisonGoo:181,GoldThief:120,BlueCat:92,Bones:64,Thief:129,SokobanIntroLevel:582,Thief:97,GoldThief:159,Mimic:109,SkeletonKing:85,GoldThief:150,Bones:125,ThiefKing:60,GrassyGraveRoom:13,TenguDen:65,RatKingRoom:57,WndTradeItem:223,SokobanCastle:636,BlueCat:119,CrabKing:81,RatKingRoom2:64,DragonCaveLevel:630,VaultLevel:136,WndTradeItem:239
+com.github.epd.sprout.items::Gold::Gold:33 0 
+com.github.epd.sprout.items::KindOfWeapon:12 6 Wand:2,Monk:2,Weapon:2,Belongings:2,Hero:2,Belongings:28
+com.github.epd.sprout.items::KindofMisc:9 8 Artifact:1,Belongings:2,MiscEquippable:2,Ring:2,Belongings:31,Belongings:30,Belongings:32,Belongings:33
+com.github.epd.sprout.items::Generator:154 106 TrapsRoom:2,Skeleton:2,PitRoom:2,StudyRoom:1,GrassyGraveRoom:1,WaterOfTransmutation:2,Dungeon:2,Mob:2,ShopRoom:2,StorageRoom:2,Otiluke:2,SokobanSentinel:2,BlueCat:2,Gullin:2,VaultRoom:2,Imp:2,AlbinoPiranha:2,RatKingRoom2:2,MineSentinel:2,BlacksmithRoom:2,Bones:2,Sentinel:2,GardenRoom:1,Plant:2,InterlevelScene:2,TreasuryRoom:2,LaboratoryRoom:2,WandOfTransfusion:1,CryptRoom:2,RatBoss:2,Mimic:2,Level:2,RegularLevel:2,Statue:2,Ghost:2,Rat:2,RatKingRoom:2,Thief:2,RandomWand:2,UnstableSpellbook:1,ThiefCatchLevel:2,ArmoryRoom:2,AlchemistsToolkit:1,ChasmLevel:2,HighGrass:2,ZotPhase:2,Warlock:2,LibraryRoom:2,Gnoll:2,BrownBat:2,PoolRoom:2,TownLevel:2,Wandmaker:2,FossilSkeleton:2,Shaman:2,HermitCrab:2,GreyRat:2,WaterOfUpgradeEating:2,Hero:2,Pickaxe:2,PitRoom:18,Heap:576,HighGrass:81,TownLevel:314,ArmoryRoom:55,VaultRoom:60,Pickaxe:71,Hero:711,BlacksmithRoom:25,StorageRoom:41,GardenRoom:79,TrapsRoom:69,TreasuryRoom:17,LibraryRoom:68,UnstableSpellbook:57,WandOfTransfusion:45,Wandmaker:185,PoolRoom:70,SokobanSentinel:37,CryptRoom:55,HighGrass:116,Mimic:109,UnstableSpellbook:87,TownLevel:152,AlchemistsToolkit:49,Gullin:64,Plant:63,AlbinoPiranha:105,Imp:186,VaultRoom:66,Sentinel:37,Skeleton:73,RandomWand:164,ThiefCatchLevel:74,PitRoom:65,Ghost:338,RatKingRoom:57,MineSentinel:55,ChasmLevel:110,Level:187,LaboratoryRoom:61,Statue:35,RatKingRoom2:64,StudyRoom:28,ShopRoom:129,FossilSkeleton:77
+com.github.epd.sprout.items::Generator::random:381 58 GrassyGraveRoom:13,RegularLevel:279,Ghost:581,Ghost:426,PitRoom:18,Heap:576,HighGrass:81,TownLevel:314,WaterOfTransmutation:232,ArmoryRoom:55,VaultRoom:60,Pickaxe:71,Hero:711,WaterOfTransmutation:213,BlacksmithRoom:25,StorageRoom:41,GardenRoom:79,TrapsRoom:69,TreasuryRoom:17,LibraryRoom:68,WandOfTransfusion:45,WaterOfTransmutation:243,Mob:689,WaterOfTransmutation:262,Wandmaker:185,PoolRoom:70,SokobanSentinel:37,CryptRoom:55,HighGrass:116,Generator:385,Mimic:109,WaterOfUpgradeEating:69,WaterOfUpgradeEating:43,UnstableSpellbook:87,TownLevel:152,Gullin:64,Plant:63,AlbinoPiranha:105,Imp:186,VaultRoom:66,Sentinel:37,Skeleton:73,RandomWand:164,ThiefCatchLevel:74,PitRoom:65,RatKingRoom:57,MineSentinel:55,Generator:381,ChasmLevel:110,Level:187,LaboratoryRoom:61,Statue:35,WaterOfTransmutation:167,RatKingRoom2:64,StudyRoom:28,Mob:651,ShopRoom:129,FossilSkeleton:77
+com.github.epd.sprout.items::Gold::random:86 4 Item:453,TreasuryRoom:17,Mimic:109,GrassyGraveRoom:13
+com.github.epd.sprout.items.armor::Armor::random:239 1 Generator:430
+com.github.epd.sprout.items.armor::Armor::Glyph::random:381 2 Armor:148,Armor:307
+com.github.epd.sprout.items.artifacts::Artifact::random:179 1 Generator:478
+com.github.epd.sprout.items.misc::MiscEquippable::random:99 0 
+com.github.epd.sprout.items.rings::Ring::random:189 0 
+com.github.epd.sprout.items.wands::Wand::random:283 1 Wandmaker:185
+com.github.epd.sprout.items.weapon::Weapon::random:207 3 RelicMeleeWeapon:292,MeleeWeapon:178,Generator:457
+com.github.epd.sprout.items.weapon::Weapon::Enchantment::random:388 6 SokobanSentinel:37,Instability:19,Instability:24,Sentinel:37,Weapon:233,Statue:35
+com.github.epd.sprout.items::Generator::randomArmor:423 4 Generator:385,Mimic:109,Ghost:290,Generator:423
+com.github.epd.sprout.items::Generator::randomWeapon:450 4 Generator:385,Mimic:109,Ghost:290,Generator:450
+com.github.epd.sprout.items::Generator::randomArtifact:478 2 WaterOfTransmutation:195,Generator:385
+com.github.epd.sprout.items::Generator::removeArtifact:504 1 Bones:125
+com.github.epd.sprout.items::EquipableItem::doUnequip:74 7 EquipableItem:44,Armor:122,EquipableItem:51,KindofMisc:85,EquipableItem:97,KindOfWeapon:62,EquipableItem:24
+com.github.epd.sprout.items::KindOfWeapon::doUnequip:62 6 JupitersWraith:86,EquipableItem:74,Wand:86,KindOfWeapon:33,MissileWeapon:88,RelicMeleeWeapon:88
+com.github.epd.sprout.items::KindofMisc::doUnequip:85 5 EquipableItem:74,Ring:104,Artifact:87,MiscEquippable:36,KindofMisc:33
+com.github.epd.sprout.items.armor::Armor::doUnequip:122 2 EquipableItem:74,Armor:88
+com.github.epd.sprout.items.artifacts::Artifact::doUnequip:87 3 KindofMisc:85,TimekeepersHourglass:107,CloakOfShadows:102
+com.github.epd.sprout.items.misc::MiscEquippable::doUnequip:36 1 KindofMisc:85
+com.github.epd.sprout.items.rings::Ring::doUnequip:104 2 RingOfHaste:59,KindofMisc:85
+com.github.epd.sprout.items.wands::Wand::doUnequip:86 1 KindOfWeapon:62
+com.github.epd.sprout.items::EquipableItem::doEquip:72 1 EquipableItem:24
+com.github.epd.sprout.items::KindOfWeapon::doEquip:33 2 RelicMeleeWeapon:72,EquipableItem:72
+com.github.epd.sprout.items::KindofMisc::doEquip:14 3 RingOfHaste:46,Artifact:59,EquipableItem:72
+com.github.epd.sprout.items.armor::Armor::doEquip:88 5 MageArmor:61,HuntressArmor:76,EquipableItem:72,WarriorArmor:49,RogueArmor:45
+com.github.epd.sprout.items.artifacts::Artifact::doEquip:59 1 KindofMisc:14
+com.github.epd.sprout.items::Heap::chestCheck:114 1 RatKing:52
+com.github.epd.sprout.items::Heap::lit:470 2 LightningTrap:26,WandOfLightning:37
+com.github.epd.sprout.items::Heap::poison:513 2 PoisonTrap:16,Sorrowmoss:24
+com.github.epd.sprout.items::Heap::summon:500 1 SummoningTrap:27
+com.github.epd.sprout.items::Heap::dewdrops:446 1 Level:967
+com.github.epd.sprout.items::Heap::burn:239 1 Fire:77
+com.github.epd.sprout.items::Heap::freeze:526 2 WandOfFrost:30,Freezing:18
+com.github.epd.sprout.items::Heap::consecrate:662 1 Alter:48
+com.github.epd.sprout.items::Heap::transmute:576 1 Alchemy:52
+com.github.epd.sprout.items::Heap::holyexplode:390 1 HolyHandGrenade:111
+com.github.epd.sprout.items::Heap::dumpexplode:419 2 FishingBomb:95,DumplingBomb:109
+com.github.epd.sprout.items::Heap::removeSeekingBomb:307 0 
+com.github.epd.sprout.items::EquipableItem::activate:101 4 KindofMisc:14,Belongings:66,HeroClass:194,Belongings:176
+com.github.epd.sprout.items::KindOfWeapon::activate:76 4 KindOfWeapon:33,Belongings:66,Belongings:176,EquipableItem:101
+com.github.epd.sprout.items.artifacts::Artifact::activate:81 2 CloakOfShadows:93,TimekeepersHourglass:100
+com.github.epd.sprout.items.misc::MiscEquippable::activate:30 0 
+com.github.epd.sprout.items.rings::Ring::activate:98 0 
+com.github.epd.sprout.items.wands::Wand::activate:92 1 KindOfWeapon:76
+com.github.epd.sprout.items::EquipableItem::time2equip:68 1 EquipableItem:74
+com.github.epd.sprout.items.armor::Armor::time2equip:117 1 EquipableItem:68
+com.github.epd.sprout.items::Generator::Category::probs:166 0 
+com.github.epd.sprout.items::Generator::categoryProbs:188 0 
+com.github.epd.sprout.items::Heap::pickUp:188 8 NPC:22,Hero:766,WndTradeItem:142,WandOfTelekinesis:133,PET:88,WellWater:51,LitTower:88,WndTradeItem:259
+com.github.epd.sprout.items::Heap::burnFX:728 2 Burning:46,Heap:239
+com.github.epd.sprout.items::Heap::evaporateFX:733 1 Heap:239
+com.github.epd.sprout.items::Generator::Category::order:176 1 Item:75
+com.github.epd.sprout.items::Heap::explode:318 5 DizzyBomb:102,Bomb:204,SmartBomb:99,ClusterBomb:99,BrokenRobot:185

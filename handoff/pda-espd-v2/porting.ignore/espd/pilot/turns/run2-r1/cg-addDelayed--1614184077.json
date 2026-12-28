@@ -1,0 +1,1166 @@
+{
+  "symbol": "addDelayed",
+  "targets": [
+    {
+      "name": "addDelayed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 246,
+      "id": "method:220bbb156b0d04aff86599c48b8e0f7a",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::addDelayed",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "addDelayed",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 246,
+        "id": "method:220bbb156b0d04aff86599c48b8e0f7a",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::addDelayed",
+        "language": "java"
+      },
+      "roots": [
+        "method:220bbb156b0d04aff86599c48b8e0f7a"
+      ],
+      "callers": [
+        {
+          "id": "method:0828bc57351203ca1385c1a58e538f93",
+          "name": "onThrow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+          "startLine": 75,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            78
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2e4b7cdac8d6db0a9d75baea6dca1dc3",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+          "startLine": 272,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            283
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3739df35ceb00ff372f3655c716d9802",
+          "name": "spawnPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java",
+          "startLine": 201,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            211
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:40c924ee29486b2a061df6cb5135c13a",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+          "startLine": 183,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            194
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:42b4d75c9d7111e2baec24bcae51558a",
+          "name": "throwChar",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 80,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            94
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4c7005cb4b6c9f67eba4be5677922f8c",
+          "name": "defenseProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java",
+          "startLine": 102,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            129
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:551af207555b505582e002d945111e69",
+          "name": "defenseProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java",
+          "startLine": 71,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            98
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5530d3628bf731f5a630309fca796d34",
+          "name": "jump",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+          "startLine": 168,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            187
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6cee8b4f0603b8519720314c1fad17f0",
+          "name": "onThrow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+          "startLine": 83,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            86
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6d920e9ae31e6c96ae1742ce07997082",
+          "name": "init",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 118,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            120
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6f0fad8c8a9b0b7b7e31f1792af7ae8e",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+          "startLine": 213,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            224
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:749a58497d4b4b6311f4b39072f8e545",
+          "name": "spawnAt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java",
+          "startLine": 109,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            122
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:78a256d2ce304518a29d327c2980ede9",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+          "startLine": 77,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            99
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:78a912b9d95bee0793ea38248ab7b659",
+          "name": "spawnPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 647,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            657
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7fc6681ef8216c184103788a9c7763fe",
+          "name": "onThrow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+          "startLine": 177,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            180
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8069fad64259122970a7c599a6967cc3",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java",
+          "startLine": 20,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:85d828a061bb2fa50d8e7ce7121cf5e7",
+          "name": "onThrow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+          "startLine": 82,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8d33bf8e3e9be55682a59f27cd7a4519",
+          "name": "damage",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+          "startLine": 241,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            265
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:94ef4dfec8c85e0e7d588472d5a953f1",
+          "name": "onThrow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+          "startLine": 68,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:95207be1c60f125f914451197a8ea3db",
+          "name": "onThrow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+          "startLine": 71,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            74
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9dcc5864d258181dd82f2f060647c674",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            100
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ac19e4f08e91d6d10882299f4320bf4c",
+          "name": "spawnAt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java",
+          "startLine": 113,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            126
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b45eaaa696ba39fd4bdf3a271145b13f",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c79fc8a9012625ce62f7727ee762a647",
+          "name": "defenseProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java",
+          "startLine": 126,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            158
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cd4088ae9aa21a943170fd25b8bc13eb",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+          "startLine": 73,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d0586f32a5ad7d1ceeb057bf15fa740e",
+          "name": "defenseProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java",
+          "startLine": 148,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            166
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d0a4f47e736b49157ccfaf3703ac6771",
+          "name": "onThrow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+          "startLine": 72,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            75
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d7441020f1528b4e9f8c1048f0c484c7",
+          "name": "add",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 615,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            617
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0828bc57351203ca1385c1a58e538f93",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 78,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:2e4b7cdac8d6db0a9d75baea6dca1dc3",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 283,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:3739df35ceb00ff372f3655c716d9802",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 211,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:40c924ee29486b2a061df6cb5135c13a",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 194,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:42b4d75c9d7111e2baec24bcae51558a",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 94,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4c7005cb4b6c9f67eba4be5677922f8c",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 129,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:551af207555b505582e002d945111e69",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 98,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:5530d3628bf731f5a630309fca796d34",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 187,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:6cee8b4f0603b8519720314c1fad17f0",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 86,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:6d920e9ae31e6c96ae1742ce07997082",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "addDelayed"
+          },
+          "line": 120,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:6f0fad8c8a9b0b7b7e31f1792af7ae8e",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 224,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:749a58497d4b4b6311f4b39072f8e545",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 122,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:78a256d2ce304518a29d327c2980ede9",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 99,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:78a912b9d95bee0793ea38248ab7b659",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 657,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7fc6681ef8216c184103788a9c7763fe",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 180,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:8069fad64259122970a7c599a6967cc3",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 36,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:85d828a061bb2fa50d8e7ce7121cf5e7",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 85,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:8d33bf8e3e9be55682a59f27cd7a4519",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 265,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:94ef4dfec8c85e0e7d588472d5a953f1",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 71,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:95207be1c60f125f914451197a8ea3db",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 74,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:9dcc5864d258181dd82f2f060647c674",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 100,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:ac19e4f08e91d6d10882299f4320bf4c",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 126,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:b45eaaa696ba39fd4bdf3a271145b13f",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 71,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:c79fc8a9012625ce62f7727ee762a647",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 158,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:cd4088ae9aa21a943170fd25b8bc13eb",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 103,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:d0586f32a5ad7d1ceeb057bf15fa740e",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 166,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:d0a4f47e736b49157ccfaf3703ac6771",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 75,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:d7441020f1528b4e9f8c1048f0c484c7",
+          "target": "method:220bbb156b0d04aff86599c48b8e0f7a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.addDelayed"
+          },
+          "line": 617,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 28,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "onThrow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+      "startLine": 75,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        78
+      ],
+      "recursive": false
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+      "startLine": 272,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        283
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java",
+      "startLine": 201,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        211
+      ],
+      "recursive": false
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+      "startLine": 183,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        194
+      ],
+      "recursive": false
+    },
+    {
+      "name": "throwChar",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 80,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        94
+      ],
+      "recursive": false
+    },
+    {
+      "name": "defenseProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java",
+      "startLine": 102,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        129
+      ],
+      "recursive": false
+    },
+    {
+      "name": "defenseProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java",
+      "startLine": 71,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        98
+      ],
+      "recursive": false
+    },
+    {
+      "name": "jump",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+      "startLine": 168,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        187
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onThrow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+      "startLine": 83,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        86
+      ],
+      "recursive": false
+    },
+    {
+      "name": "init",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 118,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        120
+      ],
+      "recursive": false
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+      "startLine": 213,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        224
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnAt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java",
+      "startLine": 109,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        122
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+      "startLine": 77,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        99
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 647,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        657
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onThrow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+      "startLine": 177,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        180
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java",
+      "startLine": 20,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onThrow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+      "startLine": 82,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    },
+    {
+      "name": "damage",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java",
+      "startLine": 241,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        265
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onThrow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+      "startLine": 68,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onThrow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+      "startLine": 71,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        74
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        100
+      ],
+      "recursive": false
+    },
+    {
+      "name": "spawnAt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java",
+      "startLine": 113,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        126
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "defenseProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java",
+      "startLine": 126,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        158
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+      "startLine": 73,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "defenseProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java",
+      "startLine": 148,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        166
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onThrow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+      "startLine": 72,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        75
+      ],
+      "recursive": false
+    },
+    {
+      "name": "add",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 615,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        617
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 28,
+  "limit": 100000,
+  "truncated": false
+}

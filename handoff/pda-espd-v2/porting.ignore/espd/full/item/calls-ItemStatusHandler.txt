@@ -1,0 +1,15 @@
+Callers of "ItemStatusHandler" — 2 distinct definitions (narrow with --file):
+class com.github.epd.sprout.items::ItemStatusHandler (java) — items/ItemStatusHandler.java:13 (12):
+  items/scrolls/Scroll.java:7
+  items/potions/Potion.java:15
+  items/rings/Ring.java:10
+  items/potions/Potion.java:102
+  items/scrolls/Scroll.java:80
+  items/scrolls/Scroll.java:70
+  items/rings/Ring.java:66
+  items/rings/Ring.java:76
+  items/potions/Potion.java:92
+  items/potions/Potion.java:79
+  items/scrolls/Scroll.java:57
+  items/rings/Ring.java:58
+method com.github.epd.sprout.items::ItemStatusHandler::ItemStatusHandler (java) — items/ItemStatusHandler.java:21 (0):

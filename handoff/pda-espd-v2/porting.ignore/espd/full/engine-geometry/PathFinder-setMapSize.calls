@@ -1,0 +1,181 @@
+{
+  "symbol": "setMapSize",
+  "targets": [
+    {
+      "name": "setMapSize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 29,
+      "id": "method:a15e073a5a986d9487e001e07462fd4a",
+      "qualifiedName": "com.watabou.utils::PathFinder::setMapSize",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PathFinder.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "setMapSize",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+        "startLine": 29,
+        "id": "method:a15e073a5a986d9487e001e07462fd4a",
+        "qualifiedName": "com.watabou.utils::PathFinder::setMapSize",
+        "language": "java"
+      },
+      "roots": [
+        "method:a15e073a5a986d9487e001e07462fd4a"
+      ],
+      "callers": [
+        {
+          "id": "method:04913716b86b413b24f151bc6883f858",
+          "name": "setupPatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            17,
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "name": "setSize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 351,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            376
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6ebf840f263986fcc342e891d4e2d31e",
+          "name": "switchLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 742,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            745
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:04913716b86b413b24f151bc6883f858",
+          "target": "method:a15e073a5a986d9487e001e07462fd4a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.setMapSize"
+          },
+          "line": 17,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:04913716b86b413b24f151bc6883f858",
+          "target": "method:a15e073a5a986d9487e001e07462fd4a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.setMapSize"
+          },
+          "line": 52,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:33bb0662014a549e8dbbc06cf28cbfdc",
+          "target": "method:a15e073a5a986d9487e001e07462fd4a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.setMapSize"
+          },
+          "line": 376,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:6ebf840f263986fcc342e891d4e2d31e",
+          "target": "method:a15e073a5a986d9487e001e07462fd4a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.setMapSize"
+          },
+          "line": 745,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "setupPatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        17,
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setSize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 351,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        376
+      ],
+      "recursive": false
+    },
+    {
+      "name": "switchLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 742,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        745
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 5000,
+  "truncated": false
+}

@@ -1,0 +1,286 @@
+{
+  "symbol": "Halo",
+  "targets": [
+    {
+      "name": "Halo",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Halo.java",
+      "startLine": 13,
+      "id": "class:0041a46d511e0da9f1a57020d15f68d0",
+      "qualifiedName": "com.github.epd.sprout.effects::Halo",
+      "language": "java"
+    },
+    {
+      "name": "Halo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Halo.java",
+      "startLine": 22,
+      "id": "method:d97045e840f1d4cdf7f3262577b36768",
+      "qualifiedName": "com.github.epd.sprout.effects::Halo::Halo",
+      "language": "java"
+    },
+    {
+      "name": "Halo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Halo.java",
+      "startLine": 40,
+      "id": "method:e8634d8bfe059010d0860a545b460763",
+      "qualifiedName": "com.github.epd.sprout.effects::Halo::Halo",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "Halo.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Halo",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/Halo.java",
+        "startLine": 13,
+        "id": "class:0041a46d511e0da9f1a57020d15f68d0",
+        "qualifiedName": "com.github.epd.sprout.effects::Halo",
+        "language": "java"
+      },
+      "roots": [
+        "class:0041a46d511e0da9f1a57020d15f68d0"
+      ],
+      "callers": [
+        {
+          "id": "namespace:158b6fcf9d79805524945ceeb4b3f694",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:66dd5e7158fe3378af7ac4f136fbf4a3",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:de7629e715704fd5722d4e65cd23cb8b",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8b43137c35475ac99fd46ebb8e1182be",
+          "name": "Torch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 141,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            151
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:158b6fcf9d79805524945ceeb4b3f694",
+          "target": "class:0041a46d511e0da9f1a57020d15f68d0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Halo"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:66dd5e7158fe3378af7ac4f136fbf4a3",
+          "target": "class:0041a46d511e0da9f1a57020d15f68d0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Halo"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:de7629e715704fd5722d4e65cd23cb8b",
+          "target": "class:0041a46d511e0da9f1a57020d15f68d0",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.Halo"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:8b43137c35475ac99fd46ebb8e1182be",
+          "target": "class:0041a46d511e0da9f1a57020d15f68d0",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Halo"
+          },
+          "line": 151,
+          "column": 7,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 2000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Halo",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/Halo.java",
+        "startLine": 22,
+        "id": "method:d97045e840f1d4cdf7f3262577b36768",
+        "qualifiedName": "com.github.epd.sprout.effects::Halo::Halo",
+        "language": "java"
+      },
+      "roots": [
+        "method:d97045e840f1d4cdf7f3262577b36768",
+        "method:e8634d8bfe059010d0860a545b460763"
+      ],
+      "callers": [
+        {
+          "id": "method:90a61a8cd30553b03e191bc922f3367c",
+          "name": "point",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Halo.java",
+          "startLine": 49,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:90a61a8cd30553b03e191bc922f3367c",
+          "target": "method:e8634d8bfe059010d0860a545b460763",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Halo"
+          },
+          "line": 49,
+          "column": 8,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Torch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 141,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        151
+      ],
+      "recursive": false
+    },
+    {
+      "name": "point",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Halo.java",
+      "startLine": 49,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 5,
+  "limit": 2000,
+  "truncated": false
+}

@@ -1,0 +1,6 @@
+tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-39。2026-12-27 北京时间 04:52:04 核钟，原写者 espd-v2/turns 按总负责人转达的新授权恢复，取代二稿暂停和旧截止。06:10 停新派，06:18 前下属停工保存，06:23 前总负责人回报，06:30 全部无条件停止，不自动续做。
+仓库 C:/Users/mao-sta/Documents/git/pda-espd-v2，ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。只写 porting.ignore/espd/pilot/turns/ 新轮次，不写正式目录、索引或 Git，不移植。
+04:53:53 已读 ../run2-r2/review-final.txt 并按两项必改修订，核对 CodeGraph 的 CrabKing.jump 两个调用、CrabKingSprite、Group、Actor.process、HeroSprite.place、WandOfBlink、CellSelector、Camera 相关分支。待隔离检查及新 high 仅复审差异。r2-r3.diff 是完整统一差异，已核对替换结果。
+上稿 ../run2-r2/turns.md SHA256 E78A1F8AD0CC4410FBD221DB990E5219B119EF19A208B9C323497542AB51E2DE
+本稿 turns.md SHA256 9EAF6800352279F73C68CA1E583B914B4305B3885B81FA5A12C953DA18906FE3
+从当前轮目录核对摘要：Get-FileHash ../run2-r2/turns.md,turns.md | Format-List 。恢复须先确认时间和授权。

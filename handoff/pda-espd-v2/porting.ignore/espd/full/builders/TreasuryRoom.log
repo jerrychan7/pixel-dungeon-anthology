@@ -1,0 +1,55 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java** — 53 lines, 3 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.items.Generator;
+7	import com.github.epd.sprout.items.Gold;
+8	import com.github.epd.sprout.items.Heap;
+9	import com.github.epd.sprout.items.keys.IronKey;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.watabou.utils.Random;
+14	
+15	public class TreasuryRoom extends SpecialRoom {
+16	
+17		public void paint(Level level) {
+18	
+19			Painter.fill(level, this, Terrain.WALL);
+20			Painter.fill(level, this, 1, Terrain.EMPTY);
+21	
+22			Painter.set(level, center(), Terrain.STATUE);
+23	
+24			Heap.Type heapType = Random.Int(2) == 0 ? Heap.Type.CHEST
+25					: Heap.Type.HEAP;
+26	
+27			int n = Random.IntRange(3, 4);
+28			for (int i = 0; i < n; i++) {
+29				int pos;
+30				do {
+31					pos = level.pointToCell(random());
+32				} while (level.map[pos] != Terrain.EMPTY
+33						|| level.heaps.get(pos) != null);
+34				level.drop(Dungeon.shopCheaper ?
+35						Generator.random(Random.oneOf(Generator.Category.POTION, Generator.Category.SCROLL, Generator.Category.FOOD, Generator.Category.BERRY, Generator.Category.MUSHROOM, Generator.Category.SEED))
+36						: new Gold().random(), pos).type = (i == 0 && heapType == Heap.Type.CHEST ? Heap.Type.MIMIC : heapType);
+37			}
+38	
+39			if (heapType == Heap.Type.HEAP) {
+40				for (int i = 0; i < 6; i++) {
+41					int pos;
+42					do {
+43						pos = level.pointToCell(random());
+44					} while (level.map[pos] != Terrain.EMPTY);
+45					level.drop(new Gold(Random.IntRange(5, 12)), pos);
+46				}
+47			}
+48	
+49			entrance().set(Door.Type.LOCKED);
+50			level.addItemToSpawn(new IronKey(Dungeon.depth));
+51		}
+52	}
+53	

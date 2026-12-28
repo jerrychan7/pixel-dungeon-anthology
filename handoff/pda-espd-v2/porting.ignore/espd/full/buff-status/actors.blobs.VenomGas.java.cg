@@ -1,0 +1,41 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java** — 39 lines, 5 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java, app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+
+1	package com.github.epd.sprout.actors.blobs;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Venom;
+8	import com.github.epd.sprout.effects.BlobEmitter;
+9	import com.github.epd.sprout.effects.Speck;
+10	import com.github.epd.sprout.messages.Messages;
+11	
+12	public class VenomGas extends Blob {
+13	
+14		@Override
+15		protected void evolve() {
+16			super.evolve();
+17	
+18			Char ch;
+19			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+20				if (cur[i] > 0 && (ch = Actor.findChar(i)) != null) {
+21					if (!ch.immunities().contains(this.getClass()))
+22						Buff.affect(ch, Venom.class).set(2f);
+23				}
+24			}
+25		}
+26	
+27		@Override
+28		public void use(BlobEmitter emitter) {
+29			super.use(emitter);
+30	
+31			emitter.pour(Speck.factory(Speck.VENOM), 0.6f);
+32		}
+33	
+34		@Override
+35		public String tileDesc() {
+36			return Messages.get(this, "desc");
+37		}
+38	}
+39	

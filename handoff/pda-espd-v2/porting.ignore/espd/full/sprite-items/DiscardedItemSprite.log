@@ -1,0 +1,35 @@
+**app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java** — 33 lines, 5 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java, app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.watabou.noosa.Game;
+5	
+6	public class DiscardedItemSprite extends ItemSprite {
+7	
+8		public DiscardedItemSprite() {
+9	
+10			super();
+11	
+12			originToCenter();
+13			angularSpeed = 720;
+14		}
+15	
+16		@Override
+17		public void drop() {
+18			scale.set(1);
+19			am = 1;
+20		}
+21	
+22		@Override
+23		public void update() {
+24	
+25			super.update();
+26	
+27			scale.set(scale.x * 0.9f);
+28			if ((am -= Game.elapsed) <= 0) {
+29				remove();
+30			}
+31		}
+32	}
+33	

@@ -1,0 +1,16 @@
+
+Callers of "paint" (4):
+
+method com.github.epd.sprout.levels.rooms::Room::paint (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:230
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java:12
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:76
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:79
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java:47
+

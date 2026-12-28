@@ -1,0 +1,7 @@
+
+Callers of "defenseProc" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:131
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+

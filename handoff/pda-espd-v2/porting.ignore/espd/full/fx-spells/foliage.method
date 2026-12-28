@@ -1,0 +1,7 @@
+
+Callers of "foliage" (1):
+
+method com.github.epd.sprout.effects::MagicMissile::foliage (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:130
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:59
+

@@ -1,0 +1,7 @@
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanStop.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java

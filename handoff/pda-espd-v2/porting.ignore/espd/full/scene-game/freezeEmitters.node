@@ -1,0 +1,8 @@
+**freezeEmitters** (field)
+
+**Location:** app/src/main/java/com/watabou/noosa/Group.java:14
+**Signature:** `boolean freezeEmitters`
+
+```java
+14		public static boolean freezeEmitters = false;
+```

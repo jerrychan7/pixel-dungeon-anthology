@@ -1,0 +1,71 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java** — 69 lines, 4 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.Generator;
+6	import com.github.epd.sprout.items.Heap;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.keys.IronKey;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.levels.painters.Painter;
+12	import com.watabou.utils.Point;
+13	
+14	public class CryptRoom extends SpecialRoom {
+15	
+16		public void paint(Level level) {
+17	
+18			Painter.fill(level, this, Terrain.WALL);
+19			Painter.fill(level, this, 1, Terrain.EMPTY);
+20	
+21			Point c = center();
+22			int cx = c.x;
+23			int cy = c.y;
+24	
+25			Door entrance = entrance();
+26	
+27			entrance.set(Door.Type.LOCKED);
+28			level.addItemToSpawn(new IronKey(Dungeon.depth));
+29	
+30			if (entrance.x == left) {
+31				Painter.set(level, new Point(right - 1, top + 1), Terrain.STATUE);
+32				Painter.set(level, new Point(right - 1, bottom - 1),
+33						Terrain.STATUE);
+34				cx = right - 2;
+35			} else if (entrance.x == right) {
+36				Painter.set(level, new Point(left + 1, top + 1), Terrain.STATUE);
+37				Painter.set(level, new Point(left + 1, bottom - 1),
+38						Terrain.STATUE);
+39				cx = left + 2;
+40			} else if (entrance.y == top) {
+41				Painter.set(level, new Point(left + 1, bottom - 1),
+42						Terrain.STATUE);
+43				Painter.set(level, new Point(right - 1, bottom - 1),
+44						Terrain.STATUE);
+45				cy = bottom - 2;
+46			} else if (entrance.y == bottom) {
+47				Painter.set(level, new Point(left + 1, top + 1), Terrain.STATUE);
+48				Painter.set(level, new Point(right - 1, top + 1), Terrain.STATUE);
+49				cy = top + 2;
+50			}
+51	
+52			level.drop(prize(level), cx + cy * level.getWidth()).type = Heap.Type.TOMB;
+53		}
+54	
+55		private static Item prize(Level level) {
+56	
+57			Item prize = Generator.random(Generator.Category.ARMOR);
+58	
+59			for (int i = 0; i < 3; i++) {
+60				Item another = Generator.random(Generator.Category.ARMOR);
+61				if (another.level > prize.level) {
+62					prize = another;
+63				}
+64			}
+65	
+66			return prize;
+67		}
+68	}
+69	

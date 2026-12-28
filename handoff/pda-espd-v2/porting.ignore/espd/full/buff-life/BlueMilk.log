@@ -1,0 +1,101 @@
+**app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java** — 99 lines, 9 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.BerryRegeneration;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Haste;
+8	import com.github.epd.sprout.actors.buffs.Hunger;
+9	import com.github.epd.sprout.actors.buffs.Slow;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.actors.mobs.Mob;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	import com.github.epd.sprout.utils.GLog;
+15	import com.watabou.utils.Random;
+16	
+17	public class BlueMilk extends Food {
+18	
+19		{
+20			name = Messages.get(this, "name");
+21			image = ItemSpriteSheet.MUSHROOM_BLUEMILK;
+22			energy = (Hunger.STARVING - Hunger.HUNGRY) / 10;
+23			message = Messages.get(this, "eat");
+24			bones = false;
+25		}
+26	
+27		private static final String TXT_PREVENTING = Messages.get(BlueMilk.class, "prevent");
+28		private static final String TXT_EFFECT = Messages.get(BlueMilk.class, "effect");
+29	
+30		@Override
+31		public void execute(Hero hero, String action) {
+32	
+33			if (action.equals(AC_EAT)) {
+34	
+35				if (Dungeon.bossLevel()) {
+36					GLog.w(TXT_PREVENTING);
+37					return;
+38				}
+39	
+40			}
+41	
+42			if (action.equals(AC_EAT)) {
+43	
+44	
+45				GLog.p(TXT_EFFECT);
+46	
+47				switch (Random.Int(10)) {
+48					case 1:
+49						for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+50							if (mob.hostile)
+51								Buff.affect(mob, Slow.class, Slow.duration(mob));
+52						}
+53						Buff.affect(hero, Haste.class, 20f);
+54						Buff.affect(hero, BerryRegeneration.class).level(hero.HT);
+55						break;
+56					case 0:
+57					case 2:
+58					case 3:
+59					case 4:
+60					case 5:
+61					case 6:
+62					case 7:
+63					case 8:
+64					case 9:
+65					case 10:
+66						for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+67							if (mob.hostile) {
+68								Buff.affect(mob, Slow.class, Slow.duration(mob));
+69								Buff.affect(mob, BerryRegeneration.class).level(mob.HT);
+70							}
+71						}
+72						Buff.affect(hero, Haste.class, 20f);
+73						Buff.affect(hero, BerryRegeneration.class).level(hero.HT);
+74						break;
+75				}
+76			}
+77	
+78			super.execute(hero, action);
+79		}
+80	
+81		@Override
+82		public String info() {
+83			return Messages.get(this, "desc");
+84		}
+85	
+86		@Override
+87		public int price() {
+88			return 20 * quantity;
+89		}
+90	
+91		public BlueMilk() {
+92			this(1);
+93		}
+94	
+95		public BlueMilk(int value) {
+96			this.quantity = value;
+97		}
+98	}
+99	

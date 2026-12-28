@@ -1,0 +1,13 @@
+
+Callers of "layoutTags" (3):
+
+method com.github.epd.sprout.scenes::GameScene::layoutTags (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:474
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:256
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:463
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:316
+

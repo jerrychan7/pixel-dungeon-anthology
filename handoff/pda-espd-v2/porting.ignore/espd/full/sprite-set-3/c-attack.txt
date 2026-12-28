@@ -1,0 +1,284 @@
+
+Callers of "attack" — 37 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors::Char::attack (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:124 (8):
+
+method      onAttackComplete
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:446
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:411
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:645
+
+method      onAttackComplete
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1796
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:124
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:436
+
+method      shoot
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:301
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:173
+
+
+method com.github.epd.sprout.actors.mobs::BrokenRobot::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:126 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:121
+
+
+method com.github.epd.sprout.actors.mobs::Eye::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:103 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:98
+
+
+method com.github.epd.sprout.actors.mobs::Goo::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:171 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:141
+
+
+method com.github.epd.sprout.actors.mobs::King::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:115 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MagicEye::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:102 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:97
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:132 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:127
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:132 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:127
+
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:133 (1):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:128
+
+
+method com.github.epd.sprout.actors.mobs::Yog::BurningFist::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:383 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::PinningFist::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:613 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.npcs::MirrorImage::attack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:34 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.scenes::GameScene::attack (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:114 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::AssassinSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:44 (1):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:69, 109
+
+
+method com.github.epd.sprout.sprites::BrokenRobotSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java:36 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::BurningFistSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java:36 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.sprites::CharSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:50 (32):
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:139
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java:39
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:53
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:95
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:55
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java:39
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java:39
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:87
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:85
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java:39
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:107
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/SeniorSprite.java:39
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java:54
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:74
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:125
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/GreyOniSprite.java:39
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:124
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:94
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/MonkSprite.java:39
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java:39
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/InfectingFistSprite.java:36
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:103
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/OniSprite.java:39
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java:39
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1167
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:124
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/RottingFistSprite.java:36
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java:67
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:118
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java:39
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:434
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java:39
+
+
+method com.github.epd.sprout.sprites::CrabKingSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::DwarfLichSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:97 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::EyeSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java:36 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GnollArcherSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java:37 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GnollTricksterSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:38 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::GreyOniSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/GreyOniSprite.java:37 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::InfectingFistSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/InfectingFistSprite.java:34 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::MagicEyeSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java:36 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::MonkSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/MonkSprite.java:37 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::MrDestructo2dot0Sprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java:36 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::MrDestructoSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java:36 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::OniSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/OniSprite.java:37 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::OrbOfZotSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java:36 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::PinningFistSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java:36 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::RottingFistSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/RottingFistSprite.java:34 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::ScorpioSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:43 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::SeniorSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/SeniorSprite.java:37 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::TenguSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:62 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::ThiefKingSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:77 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.sprites::ZotSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:66 (0):
+
+  (no callers)

@@ -1,0 +1,58 @@
+**app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java** — 56 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.effects.Speck;
+8	import com.github.epd.sprout.effects.particles.ShaftParticle;
+9	import com.watabou.noosa.TextureFilm;
+10	
+11	import javax.microedition.khronos.opengles.GL10;
+12	
+13	public class GhostSprite extends MobSprite {
+14	
+15		public GhostSprite() {
+16			super();
+17	
+18			texture(Assets.GHOST);
+19	
+20			TextureFilm frames = new TextureFilm(texture, 14, 15);
+21	
+22			idle = new Animation(5, true);
+23			idle.frames(frames, 0, 1);
+24	
+25			run = new Animation(10, true);
+26			run.frames(frames, 0, 1);
+27	
+28			attack = new Animation(10, false);
+29			attack.frames(frames, 0, 2, 3);
+30	
+31			die = new Animation(8, false);
+32			die.frames(frames, 0, 4, 5, 6, 7);
+33	
+34			play(idle);
+35		}
+36	
+37		@Override
+38		public void draw() {
+39			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+40			super.draw();
+41			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+42		}
+43	
+44		@Override
+45		public void die() {
+46			super.die();
+47			emitter().start(ShaftParticle.FACTORY, 0.3f, 4);
+48			emitter().start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+49		}
+50	
+51		@Override
+52		public int blood() {
+53			return 0xFFFFFF;
+54		}
+55	}
+56	

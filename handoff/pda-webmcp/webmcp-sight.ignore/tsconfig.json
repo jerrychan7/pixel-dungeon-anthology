@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "../src/**/*.d.ts",
+    "../src/render/scenes/GameScene.ts",
+    "../src/render/scenes/DungeonView.ts",
+    "../src/render/scenes/visible-cells.ts",
+    "../src/render/scenes/visible-cells.test.ts"
+  ]
+}

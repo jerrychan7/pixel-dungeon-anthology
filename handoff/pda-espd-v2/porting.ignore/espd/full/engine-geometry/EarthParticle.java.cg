@@ -1,0 +1,46 @@
+**app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java** — 44 lines, 8 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java, app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java, app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java, app/src/main/java/com/github/epd/sprout/plants/Earthroot.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.Random;
+9	
+10	public class EarthParticle extends PixelParticle {
+11	
+12		public static final Emitter.Factory FACTORY = new Factory() {
+13			@Override
+14			public void emit(Emitter emitter, int index, float x, float y) {
+15				((EarthParticle) emitter.recycle(EarthParticle.class)).reset(x, y);
+16			}
+17		};
+18	
+19		public EarthParticle() {
+20			super();
+21	
+22			color(ColorMath.random(0x444444, 0x777766));
+23			angle = Random.Float(-30, 30);
+24	
+25			lifespan = 0.5f;
+26		}
+27	
+28		public void reset(float x, float y) {
+29			revive();
+30	
+31			this.x = x;
+32			this.y = y;
+33	
+34			left = lifespan;
+35		}
+36	
+37		@Override
+38		public void update() {
+39			super.update();
+40	
+41			float p = left / lifespan;
+42			size((p < 0.5f ? p : 1 - p) * 16);
+43		}
+44	}

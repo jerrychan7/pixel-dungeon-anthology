@@ -1,0 +1,3266 @@
+{
+  "symbol": "PET",
+  "depth": 1,
+  "targets": [
+    {
+      "name": "PET",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 31,
+      "id": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+      "qualifiedName": "com.github.epd.sprout.actors.mobs.pets::PET",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/mobs/pets/PET.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "PET",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+        "startLine": 31,
+        "id": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+        "qualifiedName": "com.github.epd.sprout.actors.mobs.pets::PET",
+        "language": "java"
+      },
+      "roots": [
+        "class:e0a8b83c6a6712f50c59047fec45e8f3"
+      ],
+      "nodeCount": 124,
+      "edgeCount": 147,
+      "affected": [
+        {
+          "id": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "name": "PET",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 31
+        },
+        {
+          "id": "constant:1204329ebe3c5bea851853e2e7158619",
+          "name": "COOLDOWN",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 55
+        },
+        {
+          "id": "method:128883ce55919b6824dba19689fd594b",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 74
+        },
+        {
+          "id": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 61
+        },
+        {
+          "id": "constant:270c11237dd421de1c997acc92f365c6",
+          "name": "LEVEL",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 52
+        },
+        {
+          "id": "constant:3ede7359d806ad83ec1bc75d99566a7f",
+          "name": "CALLBACK",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 57
+        },
+        {
+          "id": "constant:821c6877fb35f43666b471f9aa394d65",
+          "name": "STAY",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 58
+        },
+        {
+          "id": "constant:88669cb12d5b5b226a47d43cc7ecdb17",
+          "name": "IMMUNITIES",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 283
+        },
+        {
+          "id": "method:9dc323664598fd6fc6d28bd5d38186ea",
+          "name": "immunities",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 295
+        },
+        {
+          "id": "constant:9cb0c1244aa030101615b04343a6f56b",
+          "name": "GOAWAYS",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 56
+        },
+        {
+          "id": "constant:af2b08ccf551420ea435c4126882d1d8",
+          "name": "TYPE",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 53
+        },
+        {
+          "id": "constant:c0ab1761884e6c8198bea845396adf74",
+          "name": "EXPERIENCE",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 54
+        },
+        {
+          "id": "constant:e1bf360f6a7565ff38505d4b63aa5de3",
+          "name": "KILLS",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 51
+        },
+        {
+          "id": "field:0bfc5bd0cd0c6f503ca3d91559ac2133",
+          "name": "stay",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 49
+        },
+        {
+          "id": "field:76c47c92c50fa8954175f58caccb7b05",
+          "name": "cooldown",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 46
+        },
+        {
+          "id": "field:786e71b67279d48345ddcfb344394e8a",
+          "name": "kills",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 43
+        },
+        {
+          "id": "field:87f9b3dbac2046c653a2eb262528ef01",
+          "name": "type",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 44
+        },
+        {
+          "id": "field:88cadca634fdeff79776a232a897d25a",
+          "name": "goaways",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 47
+        },
+        {
+          "id": "field:a9ab42fbb807b69b0da6c58321be8875",
+          "name": "experience",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 45
+        },
+        {
+          "id": "field:aeca63602f030b612f48a30144e299a0",
+          "name": "callback",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 48
+        },
+        {
+          "id": "field:d4ae642912335a8f6042cc92fb428722",
+          "name": "level",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 42
+        },
+        {
+          "id": "method:0f9d8078e8f1b567931dfdc977f33e62",
+          "name": "defenseProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 131
+        },
+        {
+          "id": "method:fc75ddf004b71c986a23395ef8b49a6d",
+          "name": "defenseProc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 466
+        },
+        {
+          "id": "method:aa34081af955119434471d6dc0d7ff7d",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java",
+          "startLine": 38
+        },
+        {
+          "id": "method:fa2d621479daa9ddbfafd20880ff5aec",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 122
+        },
+        {
+          "id": "method:148ff91cb8fc2a8c8fded4ae07d0dbc9",
+          "name": "die",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 142
+        },
+        {
+          "id": "method:7234dae50eee2337f515eaa8e1e7f9cf",
+          "name": "die",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 566
+        },
+        {
+          "id": "method:18fe3e86ceeea84c53ec2f0bd9c310a6",
+          "name": "beckon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 266
+        },
+        {
+          "id": "method:e08c785cfb298bafa7c19d2c77e1b99c",
+          "name": "beckon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 802
+        },
+        {
+          "id": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 170
+        },
+        {
+          "id": "method:2827508406d12ff7a4c8fd380b399764",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java",
+          "startLine": 40
+        },
+        {
+          "id": "method:39bed14e5dd67501f28aa161bed2954b",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+          "startLine": 98
+        },
+        {
+          "id": "method:6554d607b1c7fc1440dd77a0115a9dc6",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java",
+          "startLine": 44
+        },
+        {
+          "id": "method:68b822caab0eec10cd7cb483312e9b04",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+          "startLine": 51
+        },
+        {
+          "id": "method:728005fefc3dd3b0d784c1100b8995e1",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+          "startLine": 53
+        },
+        {
+          "id": "method:7826671d5a92e43bd96debd46cbd1fe8",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java",
+          "startLine": 50
+        },
+        {
+          "id": "method:82f74d0836bb5a383a60f1186f366caa",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java",
+          "startLine": 51
+        },
+        {
+          "id": "method:9df3a89abb7610942154905cd45b3cf8",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java",
+          "startLine": 58
+        },
+        {
+          "id": "method:9e81f4ded5aa9e432771f7277969766e",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+          "startLine": 53
+        },
+        {
+          "id": "method:a2b0598b5755a0e1621db5932a1547f9",
+          "name": "damage",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 115
+        },
+        {
+          "id": "method:d27c664290f94e8328726b0464be00d5",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+          "startLine": 59
+        },
+        {
+          "id": "method:e114ce27b7844c1c537a61c7cab60475",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+          "startLine": 74
+        },
+        {
+          "id": "method:efceb12a0859df5cbafa0f445ad2fecc",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+          "startLine": 66
+        },
+        {
+          "id": "method:3bd30627ecf1ad6b4bc77c3f8e8daaaf",
+          "name": "earnExp",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 178
+        },
+        {
+          "id": "method:42703a7696ab917972ab7e5afc9e7cac",
+          "name": "assignPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 271
+        },
+        {
+          "id": "method:80f3f639b77aee77831e3aa495d142d4",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 107
+        },
+        {
+          "id": "method:54547f885a7d5c01813a0f8e900159f5",
+          "name": "checkNearbyHero",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 239
+        },
+        {
+          "id": "method:55cbb084715484523f804438fc61be4e",
+          "name": "getCloser",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 217
+        },
+        {
+          "id": "method:7ec5ab5fddb69f419c6f5e4d400001ca",
+          "name": "getCloser",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 302
+        },
+        {
+          "id": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "name": "spawn",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 102
+        },
+        {
+          "id": "method:2e4b7cdac8d6db0a9d75baea6dca1dc3",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+          "startLine": 272
+        },
+        {
+          "id": "method:3739df35ceb00ff372f3655c716d9802",
+          "name": "spawnPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java",
+          "startLine": 201
+        },
+        {
+          "id": "method:40c924ee29486b2a061df6cb5135c13a",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+          "startLine": 183
+        },
+        {
+          "id": "method:6f0fad8c8a9b0b7b7e31f1792af7ae8e",
+          "name": "eggHatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+          "startLine": 213
+        },
+        {
+          "id": "method:78a912b9d95bee0793ea38248ab7b659",
+          "name": "spawnPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 647
+        },
+        {
+          "id": "method:cd4088ae9aa21a943170fd25b8bc13eb",
+          "name": "shatter",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+          "startLine": 73
+        },
+        {
+          "id": "method:786dad6f71d1729416b711167b9f3f86",
+          "name": "throwItem",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 88
+        },
+        {
+          "id": "method:1d15241a992da447675d2616ec3aa3d9",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+          "startLine": 87
+        },
+        {
+          "id": "method:22e8ddf760689645a6766f4f20e533d8",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+          "startLine": 71
+        },
+        {
+          "id": "method:374cfb0525e1c30e4efd5dd164ebb401",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java",
+          "startLine": 66
+        },
+        {
+          "id": "method:6167dd22eb94123af7fb59fc43116c38",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+          "startLine": 80
+        },
+        {
+          "id": "method:66988295e9f78a11c1b1644e7e2cbade",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 156
+        },
+        {
+          "id": "method:8224ae5afa9ae3fdef114ce242775b2b",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java",
+          "startLine": 64
+        },
+        {
+          "id": "method:8de47c62324312219b579c40cd0fe9a3",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java",
+          "startLine": 72
+        },
+        {
+          "id": "method:9474747cedb2cb39076c1a4a4c497bbb",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+          "startLine": 81
+        },
+        {
+          "id": "method:9a6435836c27d52f5fcce1439415ad91",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+          "startLine": 82
+        },
+        {
+          "id": "method:b6371b530a16ac55b8188d12f9c8bc32",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java",
+          "startLine": 70
+        },
+        {
+          "id": "method:b722355af1faf154bbabb7f50d1bd5d9",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+          "startLine": 75
+        },
+        {
+          "id": "method:be584febb80301739c49c8b9bb6a00a9",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+          "startLine": 84
+        },
+        {
+          "id": "method:fd68762eef7e8ff1924718a10b339fb0",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java",
+          "startLine": 67
+        },
+        {
+          "id": "method:9823c6d4d530dd2e8a7f539bd6be3b54",
+          "name": "chooseEnemy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 190
+        },
+        {
+          "id": "method:acc99696c35e528e81acdeeaa2a55508",
+          "name": "chooseEnemy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 188
+        },
+        {
+          "id": "method:9fe8afcc54e97f867516cdd52fee1286",
+          "name": "wanderLocation",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 243
+        },
+        {
+          "id": "method:8a9b3a8503375da5039b1435bb0a04d5",
+          "name": "damage",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 519
+        },
+        {
+          "id": "method:d50c433c03ab2cbd4f4839329c2e3888",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 101
+        },
+        {
+          "id": "method:ced056b7a80c30f6164df1da1e38f473",
+          "name": "adjustStats",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 99
+        },
+        {
+          "id": "method:ea08a3ab4b1342a70818bd07c8ca75c1",
+          "name": "aggro",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 260
+        },
+        {
+          "id": "method:efffd4452d0049187490685ac5c221cc",
+          "name": "aggro",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 491
+        },
+        {
+          "id": "method:f333a1bbd7bdf6bb485b460edecfe8c9",
+          "name": "speed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 153
+        },
+        {
+          "id": "method:fca4963ab90ecfc7aab950841f124c5a",
+          "name": "interact",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+          "startLine": 281
+        },
+        {
+          "id": "method:85a0dac744d04a38a4cb4380ebf362bd",
+          "name": "actInteractPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 646
+        },
+        {
+          "id": "class:00e2d437d9b98bbd6aea95e7c266e97c",
+          "name": "bee",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java",
+          "startLine": 17
+        },
+        {
+          "id": "class:55704175917a0d41ebfa75e9d5188537",
+          "name": "RedDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+          "startLine": 25
+        },
+        {
+          "id": "class:65ba8b17261638f84c9f28e0ccbb9f4b",
+          "name": "Scorpion",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java",
+          "startLine": 18
+        },
+        {
+          "id": "class:6bb1779d94b3b75ea51d783fa746d317",
+          "name": "Velocirooster",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java",
+          "startLine": 16
+        },
+        {
+          "id": "class:6e07cd20a16f6fb4b238ed917ba6a054",
+          "name": "BlueDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+          "startLine": 22
+        },
+        {
+          "id": "class:7171964dc91cff4bed2129dc8e9bde3d",
+          "name": "ShadowDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+          "startLine": 21
+        },
+        {
+          "id": "class:b54c4a80ae78f82aa56e358259e7df85",
+          "name": "Bunny",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java",
+          "startLine": 16
+        },
+        {
+          "id": "class:bd5d417c2f04b917552bb9235cb678dc",
+          "name": "SugarplumFairy",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+          "startLine": 27
+        },
+        {
+          "id": "class:c1c5c672290bc31a869ebe7f91b66639",
+          "name": "Fairy",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+          "startLine": 27
+        },
+        {
+          "id": "class:c59624c12f619faeef535495e303ca9d",
+          "name": "Spider",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java",
+          "startLine": 22
+        },
+        {
+          "id": "class:c76566db88558e4104d41a42c99bd632",
+          "name": "VioletDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+          "startLine": 22
+        },
+        {
+          "id": "class:eaa184c8c2fd055404d85b0dd3d52211",
+          "name": "GreenDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+          "startLine": 27
+        },
+        {
+          "id": "namespace:13cf79c03bd49f43343e947bfdb7848c",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:19e2240990048867bf7497ac33409a08",
+          "name": "com.github.epd.sprout.items.rings",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:216db680367e085d6d757c6e9ef1853c",
+          "name": "com.github.epd.sprout.items.misc",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:23c38fdf658c90d23a8c00706878fefd",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:4047bbcd09d5db3f8eaeaafd7884955d",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:412f8610cd2e8f9c037f6f128bab1e40",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:559fb0047f128c4f8df5213265755c86",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:5bd42090db32fa27240ef77fa5911d2e",
+          "name": "com.github.epd.sprout.actors.hero",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:62177500f54f52c2b0d4ed99add5106d",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:6d9ebaf604b165cdac45e4c775541e5e",
+          "name": "com.github.epd.sprout.items.teleporter",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a57033801e8f112306a0750e6c03da22",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:d1e1750121eccd1796bc4a2ef05eac33",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:dce84a81e1871b186f7848ba5111aa30",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:eee08298fe3ac798ccaa473a23db940b",
+          "name": "com.github.epd.sprout.items.misc",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Towel.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "name": "com.github.epd.sprout.actors.hero",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 2
+        },
+        {
+          "id": "field:0b7f1641ac889968bae743bb2b9ce3ef",
+          "name": "pet",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java",
+          "startLine": 45
+        },
+        {
+          "id": "method:16c8feed11e6002c61ad124f565ea472",
+          "name": "checkpet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 541
+        },
+        {
+          "id": "method:175aa93e9ce3cdc04868faa2b9159f0f",
+          "name": "assignPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+          "startLine": 213
+        },
+        {
+          "id": "method:448e97182c2fd5d82132b8a25b2cf1a4",
+          "name": "assignPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+          "startLine": 303
+        },
+        {
+          "id": "method:82a37226595d380a0b7ccf4e93ebcc56",
+          "name": "checkpet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java",
+          "startLine": 192
+        },
+        {
+          "id": "method:90faaf5b0ee641d0ed06018bb8b4fb87",
+          "name": "WndPetHaste",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java",
+          "startLine": 29
+        },
+        {
+          "id": "method:92b9a2ff6cb67ac9ad6eafa37468d9ed",
+          "name": "checkpet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java",
+          "startLine": 26
+        },
+        {
+          "id": "method:9aae98b7105debc18e7c19c50a3825b4",
+          "name": "assignPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+          "startLine": 242
+        },
+        {
+          "id": "method:b1be8919ffceb4e911f89b60e4e8e600",
+          "name": "checkpet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+          "startLine": 365
+        },
+        {
+          "id": "method:b985d2d4b5e1f15acc1024307dd8d8a3",
+          "name": "checkpet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 638
+        },
+        {
+          "id": "method:bb6b2cab067261fe884e657349c1743a",
+          "name": "PetTab",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+          "startLine": 441
+        },
+        {
+          "id": "method:bce8115485408d1b3afd947ea9b4512b",
+          "name": "InteractPet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java",
+          "startLine": 47
+        },
+        {
+          "id": "method:c4cca1828935ce3c73500dfeb1fc6958",
+          "name": "checkpet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Towel.java",
+          "startLine": 55
+        },
+        {
+          "id": "method:c5afb9fdb7b0e09e9775ce039dee23cf",
+          "name": "checkpet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 913
+        },
+        {
+          "id": "method:f20201bfe91b782f920255dbdb23d6c5",
+          "name": "checkpet",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+          "startLine": 92
+        }
+      ],
+      "edges": [
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:1204329ebe3c5bea851853e2e7158619",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "constant:1204329ebe3c5bea851853e2e7158619",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "target": "constant:1204329ebe3c5bea851853e2e7158619",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:270c11237dd421de1c997acc92f365c6",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "constant:270c11237dd421de1c997acc92f365c6",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "target": "constant:270c11237dd421de1c997acc92f365c6",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:3ede7359d806ad83ec1bc75d99566a7f",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "constant:3ede7359d806ad83ec1bc75d99566a7f",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "target": "constant:3ede7359d806ad83ec1bc75d99566a7f",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:821c6877fb35f43666b471f9aa394d65",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "constant:821c6877fb35f43666b471f9aa394d65",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "target": "constant:821c6877fb35f43666b471f9aa394d65",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:88669cb12d5b5b226a47d43cc7ecdb17",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:9dc323664598fd6fc6d28bd5d38186ea",
+          "target": "constant:88669cb12d5b5b226a47d43cc7ecdb17",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:9cb0c1244aa030101615b04343a6f56b",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "constant:9cb0c1244aa030101615b04343a6f56b",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "target": "constant:9cb0c1244aa030101615b04343a6f56b",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:af2b08ccf551420ea435c4126882d1d8",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "constant:af2b08ccf551420ea435c4126882d1d8",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "target": "constant:af2b08ccf551420ea435c4126882d1d8",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:c0ab1761884e6c8198bea845396adf74",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "constant:c0ab1761884e6c8198bea845396adf74",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "target": "constant:c0ab1761884e6c8198bea845396adf74",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "constant:e1bf360f6a7565ff38505d4b63aa5de3",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "constant:e1bf360f6a7565ff38505d4b63aa5de3",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "target": "constant:e1bf360f6a7565ff38505d4b63aa5de3",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "field:0bfc5bd0cd0c6f503ca3d91559ac2133",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "field:76c47c92c50fa8954175f58caccb7b05",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "field:786e71b67279d48345ddcfb344394e8a",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "field:87f9b3dbac2046c653a2eb262528ef01",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "field:88cadca634fdeff79776a232a897d25a",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "field:a9ab42fbb807b69b0da6c58321be8875",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "field:aeca63602f030b612f48a30144e299a0",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "field:d4ae642912335a8f6042cc92fb428722",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:0f9d8078e8f1b567931dfdc977f33e62",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:fc75ddf004b71c986a23395ef8b49a6d",
+          "target": "method:0f9d8078e8f1b567931dfdc977f33e62",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "defenseProc",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:131"
+          },
+          "line": 466,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "method:aa34081af955119434471d6dc0d7ff7d",
+          "target": "method:128883ce55919b6824dba19689fd594b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "restoreFromBundle"
+          },
+          "line": 40,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:fa2d621479daa9ddbfafd20880ff5aec",
+          "target": "method:128883ce55919b6824dba19689fd594b",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "restoreFromBundle",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:74"
+          },
+          "line": 122,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:148ff91cb8fc2a8c8fded4ae07d0dbc9",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:7234dae50eee2337f515eaa8e1e7f9cf",
+          "target": "method:148ff91cb8fc2a8c8fded4ae07d0dbc9",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "die",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:142"
+          },
+          "line": 566,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:18fe3e86ceeea84c53ec2f0bd9c310a6",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:e08c785cfb298bafa7c19d2c77e1b99c",
+          "target": "method:18fe3e86ceeea84c53ec2f0bd9c310a6",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "beckon",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:266"
+          },
+          "line": 802,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:2827508406d12ff7a4c8fd380b399764",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 43,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:39bed14e5dd67501f28aa161bed2954b",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 101,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:6554d607b1c7fc1440dd77a0115a9dc6",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 47,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:68b822caab0eec10cd7cb483312e9b04",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 54,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:728005fefc3dd3b0d784c1100b8995e1",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 56,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7826671d5a92e43bd96debd46cbd1fe8",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 53,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:82f74d0836bb5a383a60f1186f366caa",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 54,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9df3a89abb7610942154905cd45b3cf8",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 61,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9e81f4ded5aa9e432771f7277969766e",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 56,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a2b0598b5755a0e1621db5932a1547f9",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 124,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:d27c664290f94e8328726b0464be00d5",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 62,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:e114ce27b7844c1c537a61c7cab60475",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 77,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:efceb12a0859df5cbafa0f445ad2fecc",
+          "target": "method:2b17246d2ca09bce808c1cde4fdbbfc6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "flee"
+          },
+          "line": 69,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:3bd30627ecf1ad6b4bc77c3f8e8daaaf",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:42703a7696ab917972ab7e5afc9e7cac",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:80f3f639b77aee77831e3aa495d142d4",
+          "target": "method:42703a7696ab917972ab7e5afc9e7cac",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "assignPet"
+          },
+          "line": 110,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:54547f885a7d5c01813a0f8e900159f5",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:55cbb084715484523f804438fc61be4e",
+          "target": "method:54547f885a7d5c01813a0f8e900159f5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "checkNearbyHero"
+          },
+          "line": 221,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:7ec5ab5fddb69f419c6f5e4d400001ca",
+          "target": "method:55cbb084715484523f804438fc61be4e",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "getCloser",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:217"
+          },
+          "line": 302,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:2e4b7cdac8d6db0a9d75baea6dca1dc3",
+          "target": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "pet.spawn"
+          },
+          "line": 277,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:3739df35ceb00ff372f3655c716d9802",
+          "target": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "pet.spawn"
+          },
+          "line": 202,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:40c924ee29486b2a061df6cb5135c13a",
+          "target": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "pet.spawn"
+          },
+          "line": 188,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:6f0fad8c8a9b0b7b7e31f1792af7ae8e",
+          "target": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "pet.spawn"
+          },
+          "line": 218,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:78a912b9d95bee0793ea38248ab7b659",
+          "target": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "pet.spawn"
+          },
+          "line": 648,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:cd4088ae9aa21a943170fd25b8bc13eb",
+          "target": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.85,
+            "resolvedBy": "qualified-name",
+            "refName": "bee.spawn"
+          },
+          "line": 97,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:786dad6f71d1729416b711167b9f3f86",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:1d15241a992da447675d2616ec3aa3d9",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 101,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:22e8ddf760689645a6766f4f20e533d8",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 85,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:374cfb0525e1c30e4efd5dd164ebb401",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 80,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:6167dd22eb94123af7fb59fc43116c38",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 94,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:66988295e9f78a11c1b1644e7e2cbade",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "act",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:107"
+          },
+          "line": 156,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "method:8224ae5afa9ae3fdef114ce242775b2b",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 78,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:8de47c62324312219b579c40cd0fe9a3",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 86,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:9474747cedb2cb39076c1a4a4c497bbb",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 95,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:9a6435836c27d52f5fcce1439415ad91",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 120,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:b6371b530a16ac55b8188d12f9c8bc32",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 86,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:b722355af1faf154bbabb7f50d1bd5d9",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 91,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:be584febb80301739c49c8b9bb6a00a9",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 109,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:fd68762eef7e8ff1924718a10b339fb0",
+          "target": "method:80f3f639b77aee77831e3aa495d142d4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "act"
+          },
+          "line": 74,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:9823c6d4d530dd2e8a7f539bd6be3b54",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:acc99696c35e528e81acdeeaa2a55508",
+          "target": "method:9823c6d4d530dd2e8a7f539bd6be3b54",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "chooseEnemy",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:190"
+          },
+          "line": 188,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:9fe8afcc54e97f867516cdd52fee1286",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:8a9b3a8503375da5039b1435bb0a04d5",
+          "target": "method:a2b0598b5755a0e1621db5932a1547f9",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "damage",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:115"
+          },
+          "line": 519,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "method:d50c433c03ab2cbd4f4839329c2e3888",
+          "target": "method:c2d184f942e71cf09f37621aaa69ca09",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "storeInBundle",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:61"
+          },
+          "line": 101,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:ced056b7a80c30f6164df1da1e38f473",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:128883ce55919b6824dba19689fd594b",
+          "target": "method:ced056b7a80c30f6164df1da1e38f473",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "adjustStats"
+          },
+          "line": 85,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3bd30627ecf1ad6b4bc77c3f8e8daaaf",
+          "target": "method:ced056b7a80c30f6164df1da1e38f473",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "adjustStats"
+          },
+          "line": 185,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:7173ecfbe0fe7908c9d09b2a54529443",
+          "target": "method:ced056b7a80c30f6164df1da1e38f473",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "adjustStats"
+          },
+          "line": 104,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:ea08a3ab4b1342a70818bd07c8ca75c1",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:0f9d8078e8f1b567931dfdc977f33e62",
+          "target": "method:ea08a3ab4b1342a70818bd07c8ca75c1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "aggro"
+          },
+          "line": 136,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:efffd4452d0049187490685ac5c221cc",
+          "target": "method:ea08a3ab4b1342a70818bd07c8ca75c1",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "aggro",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:260"
+          },
+          "line": 491,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:f333a1bbd7bdf6bb485b460edecfe8c9",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "target": "method:fca4963ab90ecfc7aab950841f124c5a",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:85a0dac744d04a38a4cb4380ebf362bd",
+          "target": "method:fca4963ab90ecfc7aab950841f124c5a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "pet.interact"
+          },
+          "line": 654,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "class:00e2d437d9b98bbd6aea95e7c266e97c",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 17,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "class:55704175917a0d41ebfa75e9d5188537",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 25,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "class:65ba8b17261638f84c9f28e0ccbb9f4b",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 18,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "class:6bb1779d94b3b75ea51d783fa746d317",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 16,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "class:6e07cd20a16f6fb4b238ed917ba6a054",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 22,
+          "column": 32,
+          "provenance": null
+        },
+        {
+          "source": "class:7171964dc91cff4bed2129dc8e9bde3d",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 21,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "class:b54c4a80ae78f82aa56e358259e7df85",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 16,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "class:bd5d417c2f04b917552bb9235cb678dc",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 27,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "class:c1c5c672290bc31a869ebe7f91b66639",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 27,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "class:c59624c12f619faeef535495e303ca9d",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 22,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "class:c76566db88558e4104d41a42c99bd632",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 22,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "class:eaa184c8c2fd055404d85b0dd3d52211",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "extends",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 27,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13cf79c03bd49f43343e947bfdb7848c",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:19e2240990048867bf7497ac33409a08",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:216db680367e085d6d757c6e9ef1853c",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:23c38fdf658c90d23a8c00706878fefd",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4047bbcd09d5db3f8eaeaafd7884955d",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:412f8610cd2e8f9c037f6f128bab1e40",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:559fb0047f128c4f8df5213265755c86",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5bd42090db32fa27240ef77fa5911d2e",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:62177500f54f52c2b0d4ed99add5106d",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6d9ebaf604b165cdac45e4c775541e5e",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 28,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a57033801e8f112306a0750e6c03da22",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d1e1750121eccd1796bc4a2ef05eac33",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:dce84a81e1871b186f7848ba5111aa30",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:eee08298fe3ac798ccaa473a23db940b",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:faa7a06da741fd39a3ef7b00f4d789b7",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.actors.mobs.pets.PET"
+          },
+          "line": 40,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:0b7f1641ac889968bae743bb2b9ce3ef",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 45,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:16c8feed11e6002c61ad124f565ea472",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 541,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:175aa93e9ce3cdc04868faa2b9159f0f",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 213,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:2e4b7cdac8d6db0a9d75baea6dca1dc3",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 272,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3739df35ceb00ff372f3655c716d9802",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 201,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:40c924ee29486b2a061df6cb5135c13a",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 183,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:42703a7696ab917972ab7e5afc9e7cac",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "PET"
+          },
+          "line": 271,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:448e97182c2fd5d82132b8a25b2cf1a4",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 303,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:6f0fad8c8a9b0b7b7e31f1792af7ae8e",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 213,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:78a912b9d95bee0793ea38248ab7b659",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 647,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:82a37226595d380a0b7ccf4e93ebcc56",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 192,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:90faaf5b0ee641d0ed06018bb8b4fb87",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 29,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:92b9a2ff6cb67ac9ad6eafa37468d9ed",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 26,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:9aae98b7105debc18e7c19c50a3825b4",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 242,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:b1be8919ffceb4e911f89b60e4e8e600",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 365,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:b985d2d4b5e1f15acc1024307dd8d8a3",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 638,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:bb6b2cab067261fe884e657349c1743a",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 441,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:bce8115485408d1b3afd947ea9b4512b",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 47,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:c4cca1828935ce3c73500dfeb1fc6958",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 55,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:c5afb9fdb7b0e09e9775ce039dee23cf",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 913,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:f20201bfe91b782f920255dbdb23d6c5",
+          "target": "class:e0a8b83c6a6712f50c59047fec45e8f3",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PET"
+          },
+          "line": 92,
+          "column": 9,
+          "provenance": null
+        }
+      ]
+    }
+  ],
+  "nodeCount": 124,
+  "edgeCount": 147,
+  "affected": [
+    {
+      "name": "PET",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 31
+    },
+    {
+      "name": "COOLDOWN",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 55
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 74
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 61
+    },
+    {
+      "name": "LEVEL",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 52
+    },
+    {
+      "name": "CALLBACK",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 57
+    },
+    {
+      "name": "STAY",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 58
+    },
+    {
+      "name": "IMMUNITIES",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 283
+    },
+    {
+      "name": "immunities",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 295
+    },
+    {
+      "name": "GOAWAYS",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 56
+    },
+    {
+      "name": "TYPE",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 53
+    },
+    {
+      "name": "EXPERIENCE",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 54
+    },
+    {
+      "name": "KILLS",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 51
+    },
+    {
+      "name": "stay",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 49
+    },
+    {
+      "name": "cooldown",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 46
+    },
+    {
+      "name": "kills",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 43
+    },
+    {
+      "name": "type",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 44
+    },
+    {
+      "name": "goaways",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 47
+    },
+    {
+      "name": "experience",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 45
+    },
+    {
+      "name": "callback",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 48
+    },
+    {
+      "name": "level",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 42
+    },
+    {
+      "name": "defenseProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 131
+    },
+    {
+      "name": "defenseProc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 466
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java",
+      "startLine": 38
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 122
+    },
+    {
+      "name": "die",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 142
+    },
+    {
+      "name": "die",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 566
+    },
+    {
+      "name": "beckon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 266
+    },
+    {
+      "name": "beckon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 802
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 170
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java",
+      "startLine": 40
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+      "startLine": 98
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java",
+      "startLine": 44
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+      "startLine": 51
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+      "startLine": 53
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java",
+      "startLine": 50
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java",
+      "startLine": 51
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java",
+      "startLine": 58
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+      "startLine": 53
+    },
+    {
+      "name": "damage",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 115
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+      "startLine": 59
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+      "startLine": 74
+    },
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+      "startLine": 66
+    },
+    {
+      "name": "earnExp",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 178
+    },
+    {
+      "name": "assignPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 271
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 107
+    },
+    {
+      "name": "checkNearbyHero",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 239
+    },
+    {
+      "name": "getCloser",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 217
+    },
+    {
+      "name": "getCloser",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 302
+    },
+    {
+      "name": "spawn",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 102
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+      "startLine": 272
+    },
+    {
+      "name": "spawnPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java",
+      "startLine": 201
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+      "startLine": 183
+    },
+    {
+      "name": "eggHatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+      "startLine": 213
+    },
+    {
+      "name": "spawnPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 647
+    },
+    {
+      "name": "shatter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+      "startLine": 73
+    },
+    {
+      "name": "throwItem",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 88
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+      "startLine": 87
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+      "startLine": 71
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java",
+      "startLine": 66
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+      "startLine": 80
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 156
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java",
+      "startLine": 64
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java",
+      "startLine": 72
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+      "startLine": 81
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+      "startLine": 82
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java",
+      "startLine": 70
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+      "startLine": 75
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+      "startLine": 84
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java",
+      "startLine": 67
+    },
+    {
+      "name": "chooseEnemy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 190
+    },
+    {
+      "name": "chooseEnemy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 188
+    },
+    {
+      "name": "wanderLocation",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 243
+    },
+    {
+      "name": "damage",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 519
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 101
+    },
+    {
+      "name": "adjustStats",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 99
+    },
+    {
+      "name": "aggro",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 260
+    },
+    {
+      "name": "aggro",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 491
+    },
+    {
+      "name": "speed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 153
+    },
+    {
+      "name": "interact",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+      "startLine": 281
+    },
+    {
+      "name": "actInteractPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 646
+    },
+    {
+      "name": "bee",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java",
+      "startLine": 17
+    },
+    {
+      "name": "RedDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+      "startLine": 25
+    },
+    {
+      "name": "Scorpion",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java",
+      "startLine": 18
+    },
+    {
+      "name": "Velocirooster",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java",
+      "startLine": 16
+    },
+    {
+      "name": "BlueDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+      "startLine": 22
+    },
+    {
+      "name": "ShadowDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+      "startLine": 21
+    },
+    {
+      "name": "Bunny",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java",
+      "startLine": 16
+    },
+    {
+      "name": "SugarplumFairy",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+      "startLine": 27
+    },
+    {
+      "name": "Fairy",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+      "startLine": 27
+    },
+    {
+      "name": "Spider",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java",
+      "startLine": 22
+    },
+    {
+      "name": "VioletDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+      "startLine": 22
+    },
+    {
+      "name": "GreenDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+      "startLine": 27
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.rings",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.misc",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.hero",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.teleporter",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.misc",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Towel.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.hero",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 2
+    },
+    {
+      "name": "pet",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java",
+      "startLine": 45
+    },
+    {
+      "name": "checkpet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 541
+    },
+    {
+      "name": "assignPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java",
+      "startLine": 213
+    },
+    {
+      "name": "assignPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Egg.java",
+      "startLine": 303
+    },
+    {
+      "name": "checkpet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java",
+      "startLine": 192
+    },
+    {
+      "name": "WndPetHaste",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java",
+      "startLine": 29
+    },
+    {
+      "name": "checkpet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java",
+      "startLine": 26
+    },
+    {
+      "name": "assignPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/EasterEgg.java",
+      "startLine": 242
+    },
+    {
+      "name": "checkpet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java",
+      "startLine": 365
+    },
+    {
+      "name": "checkpet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 638
+    },
+    {
+      "name": "PetTab",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+      "startLine": 441
+    },
+    {
+      "name": "InteractPet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java",
+      "startLine": 47
+    },
+    {
+      "name": "checkpet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/misc/Towel.java",
+      "startLine": 55
+    },
+    {
+      "name": "checkpet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 913
+    },
+    {
+      "name": "checkpet",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndHero.java",
+      "startLine": 92
+    }
+  ]
+}

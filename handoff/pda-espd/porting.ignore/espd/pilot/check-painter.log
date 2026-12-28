@@ -1,0 +1,73 @@
+**paint** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:39
+**Signature:** `boolean (Level level, ArrayList<Room> rooms)`
+
+```java
+39		@Override
+40		public boolean paint(Level level, ArrayList<Room> rooms) {
+41	
+42			//painter can be used without rooms
+43			if (rooms != null) {
+44				int leftMost = Integer.MAX_VALUE, topMost = Integer.MAX_VALUE;
+45	
+46				for (Room r : rooms) {
+47					if (r.left < leftMost) leftMost = r.left;
+48					if (r.top < topMost) topMost = r.top;
+49				}
+50	
+51				//subtract 1 for padding
+52				leftMost--;
+53				topMost--;
+54	
+55				int rightMost = 0, bottomMost = 0;
+56	
+57				for (Room r : rooms) {
+58					r.shift(-leftMost, -topMost);
+59					if (r.right > rightMost) rightMost = r.right;
+60					if (r.bottom > bottomMost) bottomMost = r.bottom;
+61				}
+62	
+63				//add 1 for padding
+64				rightMost++;
+65				bottomMost++;
+66	
+67				//add 1 to account for 0 values
+68				level.setSize(rightMost + 1, bottomMost + 1);
+69			} else {
+70				//check if the level's size was already initialized by something else
+71				if (level.getLength() == 0) return false;
+72	
+73				//easier than checking for null everywhere
+74				rooms = new ArrayList<>();
+75			}
+76	
+77			for (Room r : rooms) {
+78				placeDoors( r );
+79				r.paint( level );
+80			}
+81	
+82			for (Room r : rooms) {
+83				paintDoors( level, r );
+84			}
+85	
+86			if (waterFill > 0f) {
+87				paintWater( level, rooms );
+88			}
+89	
+90			if (grassFill > 0f){
+91				paintGrass( level, rooms );
+92			}
+93	
+94			if (nTraps > 0){
+95				paintTraps( level, rooms );
+96			}
+97	
+98			decorate( level, rooms );
+99	
+100			return true;
+101		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** decorate (app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:103), paintDoors (app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:124), shift (app/src/main/java/com/watabou/utils/Rect.java:56), setSize (app/src/main/java/com/github/epd/sprout/levels/Level.java:351), placeDoors (app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:105), paintGrass (app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:240), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:230), paintTraps (app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:276), getLength (app/src/main/java/com/github/epd/sprout/levels/Level.java:1608), paintWater (app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:218), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93), Room (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:16)
+**Called by ←** paint (app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:18) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:39]

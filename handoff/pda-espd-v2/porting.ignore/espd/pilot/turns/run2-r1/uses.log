@@ -1,0 +1,979 @@
+app/src/main/java/com/github/epd/sprout/actors/Actor.java
+20		public static final float TICK = 1f;
+26		protected int actPriority = Integer.MAX_VALUE;
+30		protected void spend(float time) {
+34		protected void postpone(float time) {
+40		protected float cooldown() {
+44		protected void diactivate() {
+48		protected void onAdd() {
+51		protected void onRemove() {
+71		public int id() {
+148		public void next() {
+174						if (actor.time < now || (actor instanceof Hero && actor.time == now)
+175								|| (actor instanceof Char && actor.time == now && !(current instanceof Hero))) {
+176							now = actor.time;
+191								if (((Char) acting).sprite.isMoving) {
+256			ids.put(actor.id(), actor);
+259			actor.time += time;
+260			actor.onAdd();
+267					buff.onAdd();
+277				actor.onRemove();
+279				if (actor.id > 0) {
+280					ids.remove(actor.id);
+app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+15			actPriority = 1; //take prioerity over mobs, but not the hero
+92			spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java
+25					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java
+34					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java
+78			Char ch = Actor.findChar(pos);
+app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java
+20			Char ch = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java
+25					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java
+45							Char ch = Actor.findChar(cell);
+47								Buff.prolong(ch, Roots.class, TICK);
+app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java
+24					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java
+29					if (cur[cell] > 0 && (ch = Actor.findChar(cell)) != null) {
+app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java
+20				if (cur[i] > 0 && (ch = Actor.findChar(i)) != null) {
+app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java
+30						Char ch = Actor.findChar(cell);
+32							Buff.prolong(ch, Roots.class, TICK);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java
+30				spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java
+59				spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java
+65					spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+14			actPriority = 3; //low priority, at the end of a turn
+41			diactivate();
+71			buff.spend(duration);
+87			buff.spend(duration);
+94			buff.postpone(duration);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java
+52					Buff.prolong(target, Light.class, TICK * 1.01f);
+97			spend(TICK);
+98			left -= TICK;
+app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java
+28				//chance of potion breaking is the same as speed factor.
+63			return Math.max(0.5f, 1 - cooldown() * 0.1f);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Combo.java
+36				postpone(1.41f - count / 10f);
+41				postpone(1.1f);
+app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java
+75			spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java
+20				if (cooldown() == 0)
+21					spend(Random.Int(3, 6));
+42			return Messages.get(this, "desc", dispTurns(cooldown() + 1));
+app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java
+46			spend(TICK);
+47			left -= TICK;
+app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java
+15		//flavour buffs can all just rely on cooldown()
+18			float visualTurnsLeft = cooldown() + 1f;
+24			float visualTurnsLeft = cooldown() + 1f;
+app/src/main/java/com/github/epd/sprout/actors/buffs/Fury.java
+17			spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java
+81				spend(target.buff(Shadows.class) == null ? step : step * 1.5f);
+85				diactivate();
+app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java
+57				spend(TICK);
+59				if ((left -= TICK) <= 0) {
+app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java
+50			spend(STEP);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java
+40				spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java
+57				spend(TICK);
+59				if ((left -= TICK) <= 0) {
+app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java
+36						spend(REGENERATION_DELAY * 1.5f);
+38						spend(Math.max(REGENERATION_DELAY - regenBuff.level(), 0.5f));
+41					spend(REGENERATION_DELAY);
+45				diactivate();
+app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java
+53				spend(TICK * 2);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java
+46			if (terror != null && terror.cooldown() < DURATION) {
+app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java
+39			spend(TICK);
+40			left -= TICK;
+app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java
+50				spend(TICK + 0.1f);
+51				if ((left -= TICK) <= 0) {
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+304			Actor.remove(this);
+317		protected void spend(float time) {
+332			super.spend(time / timeScale);
+361			int chID = ch.id();
+373			Actor.add(buff);
+448			Actor.remove(buff);
+473		protected synchronized void onRemove() {
+509				if (!(Level.passable[newPos] || Level.avoid[newPos]) || Actor.findChar(newPos) != null)
+540			next();
+544			next();
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+129			actPriority = 0; //acts at priority 0, baseline for the rest of behaviour.
+460		public void spend(float time) {
+463				super.spend(time);
+466		public void spendAndNext(float time) {
+468			spend(time);
+469			next();
+485				spendAndNext(TICK);
+512					spend(TIME_TO_REST);
+513					next();
+608			next();
+716					spend(2f);
+733					spend(2f);
+853					spend(Key.TIME_TO_UNLOCK);
+891					spend(Key.TIME_TO_UNLOCK);
+925				if (Actor.findChar(c) instanceof PET) {
+1166				spend(attackDelay());
+1187			spendAndNext(TIME_TO_REST);
+1227						Buff.prolong(this, SnipersMark.class, attackDelay() * 1.1f).object = enemy.id();
+app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java
+93			spend(TIME_TO_ZAP);
+113			next();
+118			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java
+61			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java
+69				this.potHolder = potHolder.id();
+97			else if (Actor.findById(potHolder) != null)
+98				return (Char) Actor.findById(potHolder);
+130			if (enemy != null && Actor.findById(potHolder) == enemy) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java
+46				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+151			spend(TIME_TO_ZAP);
+173			next();
+178			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java
+107			spend(attackDelay());
+131				Char ch = Actor.findChar(pos);
+166				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+213					Char ch = Actor.findChar(c);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java
+71				spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java
+131					|| Actor.findChar(newPos) != null);
+141			spend(1 / speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java
+112					if (passable[n] && Actor.findChar(n) == null) {
+129					Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java
+119				spend(TIME_TO_ZAP);
+184			Char ch = Actor.findChar(cell);
+227			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java
+77				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java
+84			spend(attackDelay());
+108				Char ch = Actor.findChar(pos);
+138				if (Level.passable[cell] && Actor.findChar(cell) == null && Random.Float() < 0.50f) {
+145			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java
+81				spend(TIME_TO_ZAP);
+114			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java
+80				spend(TIME_TO_ZAP);
+123			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java
+81				spend(TIME_TO_ZAP);
+114			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java
+128				spend(attackDelay());
+144				spend(attackDelay());
+165				spend(attackDelay());
+app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java
+80				spend(TIME_TO_ZAP);
+113			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java
+80				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java
+101				spend(TIME_TO_ZAP);
+134			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/King.java
+108				Char ch = Actor.findChar(CityBossLevel.pedestal(nextPedestal));
+121				if (Actor.findChar(CityBossLevel.pedestal(nextPedestal)) == enemy) {
+182			for (Char c : Actor.chars()) {
+275			protected void onAdd() {
+277				super.onAdd();
+281			protected void onRemove() {
+283				super.onRemove();
+app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java
+78				if (Level.passable[cell] && Actor.findChar(cell) == null && Random.Float() < 0.25f) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java
+101			next();
+120				if (Actor.findChar(cell) != null
+121						&& (Actor.findChar(cell) instanceof Hero)
+app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java
+83			spend(attackDelay());
+107				Char ch = Actor.findChar(pos);
+137				if (Level.passable[cell] && Actor.findChar(cell) == null && Random.Float() < 0.50f) {
+144			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java
+110			Char ch = Actor.findChar(pos);
+116							&& Actor.findChar(cell) == null) {
+122					Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java
+97					Char ch = Actor.findChar(p);
+112					if (Actor.findChar(p) == null
+154				if (Actor.findChar(cell) != null
+155						&& (Actor.findChar(cell) instanceof Hero)
+app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+52			actPriority = 2; //hero gets priority over mobs.
+168				spend(TICK);
+192				Char source = (Char) Actor.findById(terror.object);
+285				postpone(Sleep.SWS);
+314				if (Actor.findChar(target) == null && Level.passable[target]) {
+370						if (!Level.passable[cell] || (Dungeon.visible[cell] && Actor.findChar(cell) != null)) {
+439			spend(attackDelay());
+852					spend(TIME_TO_WAKE_UP);
+858					spend(TICK);
+892						spend(1 / speed());
+896						spend(TICK);
+929						spend(1 / speed());
+934						spend(TICK);
+962					spend(1 / speed());
+967					spend(TICK);
+990				spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java
+83		//	Char ch = Actor.findChar(pos);
+114			Char ch = Actor.findChar(pos);
+120							&& Actor.findChar(cell) == null) {
+126					Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java
+113			spend(attackDelay());
+137				Char ch = Actor.findChar(pos);
+app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java
+113			spend(attackDelay());
+137				Char ch = Actor.findChar(pos);
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java
+189			Dungeon.hero.spendAndNext(2f);
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java
+128			Dungeon.hero.spendAndNext(2f);
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java
+146			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java
+85			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java
+83			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java
+44					//spend(2f);
+91			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+116					//spend(2f);
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java
+69			if (movPos != pos && (Level.passable[movPos] || Level.avoid[movPos]) && Actor.findChar(movPos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java
+90			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java
+79			if (movPos != pos && (Level.passable[movPos] || Level.avoid[movPos]) && Actor.findChar(movPos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java
+53			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java
+33			spend(TICK);
+app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java
+114			spend(attackDelay());
+138				Char ch = Actor.findChar(pos);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java
+146			spend(TIME_TO_ZAP);
+168			next();
+173			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java
+103				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java
+127			spend(TIME_TO_ZAP);
+151			next();
+156			next();
+185				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java
+121				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java
+134				spend(TIME_TO_ZAP);
+171			next();
+200				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java
+130				spend(TIME_TO_ZAP);
+167			next();
+196				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+250				if (passable[c] && Actor.findChar(c) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java
+130			spend(TIME_TO_ZAP);
+155			next();
+160			next();
+189				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java
+141				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java
+127			spend(TIME_TO_ZAP);
+148			next();
+153			next();
+182				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java
+130				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java
+145				spend(TIME_TO_ZAP);
+182			next();
+211				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java
+121				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java
+131			spend(TIME_TO_ZAP);
+154			next();
+159			next();
+188				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java
+141					if (passable[n] && Actor.findChar(n) == null) {
+158					Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+266				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java
+66				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java
+90				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+121				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+130				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+137			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java
+87			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java
+50					//spend(2f);
+95			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java
+87				spend(TIME_TO_ZAP);
+120			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java
+92			next();
+116				spend(TIME_TO_ZAP);
+222				Char ch = Actor.findChar(c);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java
+90			spend(TIME_TO_ZAP);
+112			next();
+117			next();
+129				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+138				if (Level.passable[cell] && Actor.findChar(cell) == null && Random.Float() < 0.75f) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java
+67				this.potHolder = potHolder.id();
+app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java
+62						* Random.IntRange(3, 7)).object = id();
+77				spend(-1 / speed());
+94			if (Actor.findChar(cell) != null && cell != this.pos)
+app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java
+81					if (passable[n] && Actor.findChar(n) == null) {
+98					Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java
+164					|| Actor.findChar(newPos) != null);
+174			spend(1 / speed());
+app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java
+114					|| Actor.findChar(newPos) != null);
+124			spend(1 / speed());
+134			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java
+126					|| Actor.findChar(newPos) != null);
+136			spend(1 / speed());
+148			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java
+82			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java
+123			next();
+154					Char ch = Actor.findChar(c);
+app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java
+79				spend(TIME_TO_ZAP);
+112			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java
+91			spend(TIME_TO_ZAP);
+113			next();
+118			next();
+app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java
+103				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+139				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+148				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+155			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java
+155				if (Actor.findChar(p) == null
+166				Actor.addDelayed(new Pushing(larva, pos, larva.pos), -1);
+387					spend(attackDelay());
+617					spend(attackDelay());
+app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java
+88						if (Actor.findChar(p) == null
+99						Actor.addDelayed(new Pushing(eye, pos, eye.pos), -1);
+176					if (Actor.findChar(p) == null
+187					Actor.addDelayed(new Pushing(zot, pos, zot.pos), -1);
+196					|| Actor.findChar(newPos) != null);
+206			spend(1 / speed());
+254					if (Actor.findChar(p) == null
+265					Actor.addDelayed(new Pushing(eye, pos, eye.pos), -1);
+app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java
+90				spend(TIME_TO_ZAP);
+134			next();
+app/src/main/java/com/github/epd/sprout/Dungeon.java
+190			Actor.clear();
+191			Actor.resetNextID();
+250			Actor.clear();
+268			Actor.clear();
+286			Actor.clear();
+304			Actor.clear();
+323			Actor.clear();
+343			Actor.clear();
+361			Actor.clear();
+379			Actor.clear();
+397			Actor.clear();
+420			Actor.clear();
+438			Actor.clear();
+456			Actor.clear();
+474			Actor.clear();
+492			Actor.clear();
+510			Actor.clear();
+528			Actor.clear();
+585			Actor.clear();
+694			Actor.clear();
+748			Actor.init();
+754				Actor.add(level.respawner());
+759				Actor.add(level.regrower());
+764				Actor.add(level.floordropper());
+775				Actor.add(level.respawnerPet());
+994				Actor.storeNextID(bundle);
+1030				Actor.fixTime();
+1062			Actor.restoreNextID(bundle);
+1193			Actor.clear();
+app/src/main/java/com/github/epd/sprout/effects/Pushing.java
+14			actPriority = Integer.MIN_VALUE; //it's a visual effect, gets priority no matter what
+37			Actor.remove(Pushing.this);
+40			for (Actor actor : Actor.all()) {
+41				if (actor instanceof Pushing && ((Pushing) actor).cooldown() == 0)
+84					Actor.remove(Pushing.this);
+86					next();
+app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+106				hero.spendAndNext(TIME_TO_EQUIP);
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java
+34						* duration).object = defender.id();
+41				//		* duration).object = attacker.id();
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java
+34								&& Actor.findChar(newPos) == null) {
+36							Actor.addDelayed(new Pushing(attacker, attacker.pos,
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java
+41						&& Actor.findChar(pos) == null) {
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java
+38					if (Actor.findChar(p) == null
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java
+86					postpone(TICK);
+124					spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java
+52								curUser.spendAndNext(curUser.attackDelay());
+app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java
+53			curUser.spend(Actor.TICK);
+app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java
+68							|| Actor.findChar(target) != null) {
+91					curUser.spendAndNext(Actor.TICK);
+app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java
+74					if (Actor.findChar(cell) != null && cell != curUser.pos)
+94								Char mob = Actor.findChar(curUser.pos
+105							curUser.spendAndNext(LEAP_TIME);
+app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java
+256						hero.spend(2f);
+app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java
+65				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java
+88			hero.spend(3f);
+app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java
+67						hero.spend(1f);
+193				spend(TICK);
+236				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java
+97						if (Actor.findChar(p) == null
+113						hero.spend(1f);
+217						if (Actor.findChar(p) == null
+232				spend(TICK);
+256					hero.spendAndNext(TIME_TO_PICK_UP);
+269					hero.spendAndNext(TIME_TO_PICK_UP);
+423					Dungeon.hero.spend(1 / Dungeon.hero.speed());
+app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java
+119					hero.spend(TIME_TO_EAT);
+198				spend(TICK);
+216						hero.spend(TIME_TO_EAT);
+app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java
+114					Char ch = Actor.findChar(hero.pos + PathFinder.NEIGHBOURS8[i]);
+144				hero.spend(LloydsBeacon.TIME_TO_USE);
+198				if (Actor.findChar(target) == curUser) {
+201					curUser.spendAndNext(1f);
+204					final Char ch = Actor.findChar(bolt.collisionPos);
+209						curUser.spendAndNext(1f);
+245								curUser.spendAndNext(1f);
+307				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java
+155				if ((ch = Actor.findChar(c)) != null) {
+248				spend(TICK);
+285					hero.spend(2f);
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java
+147				spend(TICK);
+184					hero.spend(2f);
+app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java
+212						hero.spend(2f);
+app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java
+162				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java
+199					((Hero) target).spend(TICK);
+203				spend(TICK);
+215					spend(charge - 1);
+216					((Hero) target).spendAndNext(charge);
+356					hero.spendAndNext(TIME_TO_PICK_UP);
+app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java
+256				spend(TICK);
+271							hero.spend(2f);
+app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java
+54			if (Actor.findChar(cell) != null) {
+app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo2.java
+54			if (Actor.findChar(cell) != null) {
+app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java
+96				hero.spend(TIME_TO_COOK_BOMB);
+112				hero.spend(TIME_TO_COOK_BOMB);
+128				hero.spend(TIME_TO_COOK_BOMB);
+144				hero.spend(TIME_TO_COOK_BOMB);
+160				hero.spend(TIME_TO_COOK_BOMB);
+180				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+182			if (Actor.findChar(cell) != null
+183					&& !(Actor.findChar(cell) instanceof Hero)) {
+233					Char ch = Actor.findChar(c);
+316				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+322				actPriority = 3; //as if it were a buff
+338					Actor.remove(this);
+350						Actor.remove(this);
+356				Actor.remove(this);
+app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java
+74				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+76			if (Actor.findChar(cell) != null
+77					&& !(Actor.findChar(cell) instanceof Hero)) {
+128					Char ch = Actor.findChar(c);
+204				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+210				actPriority = 3; //as if it were a buff
+226					Actor.remove(this);
+241								//spend(2f);
+245						Actor.remove(this);
+251				Actor.remove(this);
+app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java
+78				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+80			if (Actor.findChar(cell) != null
+81					&& !(Actor.findChar(cell) instanceof Hero)) {
+131					Char ch = Actor.findChar(c);
+202				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+208				actPriority = 3; //as if it were a buff
+224					Actor.remove(this);
+234						Actor.remove(this);
+239				Actor.remove(this);
+app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java
+85				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+87			if (Actor.findChar(cell) != null
+88					&& !(Actor.findChar(cell) instanceof Hero)) {
+129					Char ch = Actor.findChar(c);
+207				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+213				actPriority = 3; //as if it were a buff
+229					Actor.remove(this);
+240						Actor.remove(this);
+245				Actor.remove(this);
+app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java
+71				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+73			if (Actor.findChar(cell) != null
+74					&& !(Actor.findChar(cell) instanceof Hero)) {
+115					Char ch = Actor.findChar(c);
+184				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+190				actPriority = 3; //as if it were a buff
+206					Actor.remove(this);
+217						Actor.remove(this);
+222				Actor.remove(this);
+app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java
+86				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+88			if ((Actor.findChar(cell) != null
+89					&& !(Actor.findChar(cell) instanceof Hero)) ||
+132					Char ch = Actor.findChar(c);
+138							Buff.affect(ch, Terror.class, Terror.DURATION).object = curUser.id();
+144							Buff.affect(ch, Terror.class, Terror.DURATION).object = curUser.id();
+198				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+204				actPriority = 3; //as if it were a buff
+220					Actor.remove(this);
+231						Actor.remove(this);
+237				Actor.remove(this);
+app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java
+67			if (Actor.findChar(cell) != null) {
+app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java
+55			if (Actor.findChar(cell) != null) {
+app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java
+52			if (Actor.findChar(cell) != null) {
+app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java
+75				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+77			if (Actor.findChar(cell) != null
+78					&& !(Actor.findChar(cell) instanceof Hero)) {
+128					Char ch = Actor.findChar(c);
+197				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+203				actPriority = 3; //as if it were a buff
+219					Actor.remove(this);
+229						Actor.remove(this);
+234				Actor.remove(this);
+app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java
+70					hero.spend(1f);
+app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java
+74			curUser.spend(TIME_TO_UPGRADE);
+app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java
+54				hero.next();
+78			if (Actor.findChar(pos) != null) {
+84					if (passable[c] && Actor.findChar(c) == null) {
+100				Actor.addDelayed(new Pushing(bee, pos, newPos), -1f);
+146				myBee = bee.id();
+185				Bee bee = (Bee) Actor.findById(myBee);
+app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java
+57				hero.next();
+81			if (Actor.findChar(pos) != null) {
+87					if (passable[c] && Actor.findChar(c) == null) {
+103				Actor.addDelayed(new Pushing(bee, pos, newPos), -1f);
+153				myBee = bee.id();
+192				SteelBee bee = (SteelBee) Actor.findById(myBee);
+app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java
+84			curUser.spend(TIME_TO_INSCRIBE);
+app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java
+112			curUser.spend(TomeOfMastery.TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java
+42				hero.spend(TIME_TO_LIGHT);
+app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java
+93			curUser.spend(TIME_TO_INSCRIBE);
+app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java
+92			curUser.spend(TIME_TO_INSCRIBE);
+app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java
+92			curUser.spend(TIME_TO_INSCRIBE);
+app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java
+88			curUser.spend(TIME_TO_APPLY);
+app/src/main/java/com/github/epd/sprout/items/Dewdrop.java
+51			hero.spendAndNext(TIME_TO_PICK_UP);
+app/src/main/java/com/github/epd/sprout/items/DewVial.java
+175					hero.spend(TIME_TO_DRINK);
+211					hero.spend(TIME_TO_DRINK);
+273				hero.spend(TIME_TO_WATER);
+app/src/main/java/com/github/epd/sprout/items/EasterEgg.java
+161				hero.next();
+202				if (passable[c] && Actor.findChar(c) == null) {
+224				Actor.addDelayed(new Pushing(pet, Dungeon.hero.pos, spawnPos), -1f);
+236				Dungeon.hero.spend(EasterEgg.TIME_TO_USE);
+app/src/main/java/com/github/epd/sprout/items/Egg.java
+197				hero.next();
+261				if (passable[c] && Actor.findChar(c) == null) {
+283				Actor.addDelayed(new Pushing(pet, Dungeon.hero.pos, spawnPos), -1f);
+296				Dungeon.hero.spend(Egg.TIME_TO_USE);
+app/src/main/java/com/github/epd/sprout/items/EquipableItem.java
+82				hero.spendAndNext(time2equip(hero));
+84				hero.spend(time2equip(hero));
+app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java
+104					hero.spend(1f);
+112					hero.spend(1f);
+app/src/main/java/com/github/epd/sprout/items/food/Food.java
+100				hero.spend(TIME_TO_EAT);
+app/src/main/java/com/github/epd/sprout/items/Gold.java
+57			hero.spendAndNext(TIME_TO_PICK_UP);
+app/src/main/java/com/github/epd/sprout/items/Item.java
+97					hero.spendAndNext(TIME_TO_PICK_UP);
+99					hero.spendAndNext(0);
+109			hero.spendAndNext(TIME_TO_DROP);
+522			Char enemy = Actor.findChar(cell);
+532						if (mark.object == enemy.id()) {
+547							user.spendAndNext(finalDelay);
+app/src/main/java/com/github/epd/sprout/items/KindofMisc.java
+78				hero.spendAndNext(TIME_TO_EQUIP);
+app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java
+52				hero.spendAndNext(TIME_TO_EQUIP);
+app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java
+151				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/misc/Rice.java
+53				hero.spend(TIME_TO_COOK);
+79				hero.spend(TIME_TO_COOK_BOMB);
+app/src/main/java/com/github/epd/sprout/items/misc/Towel.java
+68				if (Actor.findChar(c) instanceof PET) {
+app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java
+84				if (passable[c] && Actor.findChar(c) == null) {
+103				if (Actor.findChar(heropos) != null) {
+110						if (passable[c] && Actor.findChar(c) == null) {
+179					Dungeon.hero.spend(Whistle.TIME_TO_USE);
+184				Dungeon.hero.spend(Whistle.TIME_TO_USE);
+211			Actor.addDelayed(new Pushing(pet, heropos, petpos), -1f);
+app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+185			hero.spend(TIME_TO_DRINK);
+288			Char ch = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java
+39						|| Actor.findChar(cell + offset) != null
+app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java
+46					hero.spend(DwarfHammer.TIME_TO_USE);
+52					hero.spend(DwarfHammer.TIME_TO_USE);
+app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java
+66						hero.spend(TIME_TO_MINE);
+106						hero.spend(TIME_TO_MINE);
+app/src/main/java/com/github/epd/sprout/items/quest/PuddingCup.java
+47				hero.spend(TIME_TO_PICK_UP);
+app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java
+51			hero.spendAndNext(TIME_TO_PICK_UP);
+app/src/main/java/com/github/epd/sprout/items/rings/Ring.java
+282				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java
+41							curUser.spendAndNext(TIME_TO_READ);
+65					curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java
+46			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java
+40				curUser.spendAndNext(TIME_TO_READ);
+85			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java
+44				curUser.spendAndNext(TIME_TO_READ);
+52				if (Actor.findChar(p) == null
+78			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java
+52			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java
+54			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java
+38			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java
+75			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java
+53			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java
+47			curUser.spendAndNext(TIME_TO_READ);
+79			Char ch = Actor.findChar(spot);
+86			if (Level.passable[spot] && (Actor.findChar(spot) == null || sheepchk)) {
+90				if (Actor.findChar(spot) != null && sheepchk) {
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java
+36							.id();
+57			curUser.spendAndNext(TIME_TO_READ);
+app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java
+117					hero.spend(EasterEgg.TIME_TO_USE);
+140				hero.next();
+172				if (passable[c] && Actor.findChar(c) == null) {
+194				Actor.addDelayed(new Pushing(pet, Dungeon.hero.pos, spawnPos), -1f);
+207				Dungeon.hero.spend(ShadowDragonEgg.TIME_TO_USE);
+app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java
+123					hero.spend(TIME_TO_USE);
+134				hero.spend(TIME_TO_USE);
+403					hero.spend(2f);
+app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java
+83					hero.spend(TIME_TO_USE);
+92				hero.spend(TIME_TO_USE);
+119				hero.spend(TIME_TO_USE);
+app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java
+51			hero.spendAndNext(TIME_TO_PICK_UP);
+app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java
+80					Char target = Actor.findChar(bolt.collisionPos);
+116							Char ch = Actor.findChar(bolt.collisionPos);
+172					if (Actor.findChar(pos) != null && bolt.dist > 1) {
+189					final Char target = Actor.findChar(bolt.collisionPos);
+224							/*Char ch = Actor.findChar(bolt.collisionPos);
+app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+275			curUser.spendAndNext(TIME_TO_ZAP);
+375					if (Actor.findChar(target) != null)
+376						QuickSlotButton.target(Actor.findChar(target));
+378						QuickSlotButton.target(Actor.findChar(cell));
+395						curUser.spendAndNext(TIME_TO_ZAP);
+433				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java
+27			Char ch = Actor.findChar(bolt.collisionPos);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java
+52					Char ch = Actor.findChar(i);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java
+44				Dungeon.level.press(bolt.collisionPos + i, Actor.findChar(bolt.collisionPos + i));
+49				Char ch = Actor.findChar(bolt.collisionPos + i);
+63			Char ch = Actor.findChar(bolt.collisionPos);
+87			if (Actor.findChar(newPos) != null) {
+94			Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java
+42			if (Actor.findChar(bolt.collisionPos) == null) {
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java
+53				if ((ch = Actor.findChar(c)) != null) {
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java
+46				if ((ch = Actor.findChar(c)) != null) {
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java
+47			Char ch = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java
+44			for (Char c : Actor.chars()) {
+51			if (Actor.findChar(cell) != null) {
+131					spend(lifespan + Random.Float(2));
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java
+32			Char ch = Actor.findChar(bolt.collisionPos);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java
+75				Char n = Actor.findChar(cell);
+86					if (!Dungeon.level.insideMap(cell) || Actor.findChar(cell) == Dungeon.hero)
+89					Char n = Actor.findChar(ch.pos + i);
+107			Char ch = Actor.findChar(cell);
+158				Char n = Actor.findChar(ch.pos + PathFinder.NEIGHBOURS8[i]);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java
+59			Char ch = Actor.findChar(bolt.collisionPos);
+158					curUser.spendAndNext(TIME_TO_DISENCHANT);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java
+31			Char ch = Actor.findChar(bolt.collisionPos);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java
+40			Char ch = Actor.findChar(beam.collisionPos);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java
+27			Char ch = Actor.findChar(bolt.collisionPos);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java
+62				if ((ch = Actor.findChar(c)) != null) {
+65					if ((Level.passable[next] || Level.avoid[next]) && Actor.findChar(next) == null) {
+71							Actor.addDelayed(new Pushing(ch, ch.pos, next), -1f);
+111				if (before == Terrain.OPEN_DOOR && Actor.findChar(c) == null) {
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java
+29			Char ch = Actor.findChar(bolt.collisionPos);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java
+53			Char ch = Actor.findChar(cell);
+87					Buff.affect(ch, Charm.class, Charm.durationFactor(ch) * duration).object = curUser.id();
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java
+41							.id();
+63							.id();
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java
+52							.id();
+72			Char ch = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java
+106				Char n = Actor.findChar(ch.pos + PathFinder.NEIGHBOURS8[i]);
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java
+51				hero.next();
+56				hero.next();
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java
+72				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java
+73				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java
+88				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java
+79				Char ch = Actor.findChar(n);
+156				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java
+112					curUser.spendAndNext(TIME_TO_REFORGE);
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java
+77				owner.spend(-TIME_TO_EQUIP);
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java
+40			Char enemy = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java
+40			Char enemy = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java
+184				owner.spend(-TIME_TO_EQUIP);
+273			Char ch = Actor.findChar(cell);
+307				spend(TICK);
+app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+48			Char enemy = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java
+51			hero.spendAndNext(TIME_TO_PICK_UP);
+app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java
+210					actPriority = 1; //as if it were a buff.
+224					spend(Dungeon.level.feeling == Feeling.DARK
+app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java
+app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java
+app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java
+app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java
+192					actPriority = 1; //as if it were a buff.
+206					spend(Dungeon.level.feeling == Feeling.DARK
+app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java
+221					actPriority = 1; //as if it were a buff.
+235					spend(Dungeon.level.feeling == Feeling.DARK
+app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java
+app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java
+349					actPriority = 1; //as if it were a buff.
+363					spend(Dungeon.level.feeling == Feeling.DARK
+app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java
+app/src/main/java/com/github/epd/sprout/levels/Level.java
+522					actPriority = 1; //as if it were a buff.
+538					spend(Dungeon.level.feeling == Feeling.DARK
+550					actPriority = 1; //as if it were a buff.
+558					if (Actor.findChar(heropos) != null && Dungeon.hero.petfollow) {
+565							if (passable[c] && Actor.findChar(c) == null) {
+632					spend(PET_TICK);
+657			Actor.addDelayed(new Pushing(pet, heropos, petpos), -1f);
+674					actPriority = 2; //as if it were a buff.
+697					spend(REGROW_TIMER);
+717					actPriority = 3; //as if it were a buff.
+736						if (map[dropPos] == Terrain.EMPTY && Actor.findChar(dropPos) == null) {
+768					spend(DROP_TIMER);
+789					|| Actor.findChar(cell) != null);
+798					|| Actor.findChar(cell) != null);
+806			} while (!avoid[cell] || Actor.findChar(cell) != null || map[cell] != Terrain.FLEECING_TRAP
+814				if (avoid[cell] && Actor.findChar(cell) == null && map[cell] == Terrain.FLEECING_TRAP && distance(start, cell) < dist) {
+826			} while (!passable[cell] || Actor.findChar(cell) != null || map[cell] != Terrain.EMPTY);
+app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java
+app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+205				Room roomToSpawn = stdRoomIter.next();
+255						&& Actor.findChar(cell) == null
+app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java
+63						|| Actor.findChar(piranha.pos) != null);
+app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java
+57			} while (level.heaps.get(npc2.pos) != null || Actor.findChar(npc2.pos) != null || npc2.pos == npc.pos);
+app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java
+app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java
+app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java
+app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java
+app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java
+app/src/main/java/com/github/epd/sprout/levels/TownLevel.java
+109			if (Actor.findChar(13 + getWidth() * 10) == null) {
+114			if (Actor.findChar(8 + getWidth() * 23) == null) {
+122				if (Actor.findChar(32 + getWidth() * 15) == null) {
+307					Actor.occupyCell(pet);
+app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java
+87			Dungeon.hero.next();
+app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java
+47				if (Actor.findChar(p) == null
+app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java
+215					actPriority = 1; //as if it were a buff.
+229					spend(Dungeon.level.feeling == Feeling.DARK
+app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java
+90						|| (cell != sourcePos && stopChars && Actor.findChar(cell) != null)
+189						|| (hitChars && Actor.findChar(cell) != null)) {
+app/src/main/java/com/github/epd/sprout/plants/Earthroot.java
+82				spend(STEP);
+app/src/main/java/com/github/epd/sprout/plants/Plant.java
+147				} else if (Actor.findChar(cell) != null && (Actor.findChar(cell) instanceof NPC)) {
+167					hero.spend(TIME_TO_PLANT);
+181					//	hero.spend(TIME_TO_EAT);
+app/src/main/java/com/github/epd/sprout/plants/Sungrass.java
+108				spend(STEP);
+app/src/main/java/com/github/epd/sprout/scenes/GameScene.java
+363			Dungeon.hero.next();
+384						if (Actor.processing()) {
+414				Actor.process();
+429			if (!Actor.processing() && Dungeon.hero.isAlive()) {
+591			Actor.add(gas);
+611			Actor.add(mob);
+617			Actor.addDelayed(mob, delay);
+795					Dungeon.hero.next();
+app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java
+337			Actor.fixTime();
+367			Actor.fixTime();
+381			Actor.fixTime();
+400			Actor.fixTime();
+411			Actor.fixTime();
+425			Actor.fixTime();
+439			Actor.fixTime();
+455			Actor.fixTime();
+513			Actor.fixTime();
+app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java
+47				Char enemy = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java
+68					Char ch = Actor.findChar(c);
+app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java
+65				Char enemy = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java
+80				Char enemy = Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java
+69				//Char enemy = Actor.findChar(cell);
+109					Char ch = Actor.findChar(c);
+app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java
+156					Dungeon.hero.next();
+app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java
+31						Dungeon.hero.next();
+app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java
+237				if (Actor.chars().contains(lastTarget)) {
+app/src/main/java/com/github/epd/sprout/ui/Toolbar.java
+286						Mob mob = (Mob) Actor.findChar(cell);
+app/src/main/java/com/github/epd/sprout/windows/WndHero.java
+562				if (Actor.findChar(c) instanceof PET) {
+app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java
+547			hero.spend(TIME_TO_USE);

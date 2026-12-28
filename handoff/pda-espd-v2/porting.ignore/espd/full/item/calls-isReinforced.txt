@@ -1,0 +1,4 @@
+Callers of "isReinforced" (2):
+method com.github.epd.sprout.items::Item::isReinforced (java) — items/Item.java:361
+  windows/WndBag.java:398, 402, 403
+  actors/mobs/npcs/Blacksmith.java:143

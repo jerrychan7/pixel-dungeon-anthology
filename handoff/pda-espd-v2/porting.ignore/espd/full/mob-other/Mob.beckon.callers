@@ -1,0 +1,22 @@
+
+Callers of "Mob.beckon" (6):
+
+method com.github.epd.sprout.actors.mobs::Mob::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:85
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:321
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/AlarmTrap.java:22
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:30, 40
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:76
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:116
+

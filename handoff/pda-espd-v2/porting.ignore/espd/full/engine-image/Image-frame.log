@@ -1,0 +1,109 @@
+
+Callers of "frame" (35):
+
+field com.watabou.noosa::Image::frame (java) — app/src/main/java/com/watabou/noosa/Image.java:16
+method      avatar
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:119
+
+method      image
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:265
+
+method      frame
+  app/src/main/java/com/watabou/noosa/Image.java:65
+
+method      frame
+  app/src/main/java/com/watabou/noosa/SkinnedBlock.java:34
+
+method      WndInfoBuff
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:33
+
+method      get
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:21, 24, 27, 30, 33, 36, 39, 42, 45, 48, +23 more
+
+method      Image
+  app/src/main/java/com/watabou/noosa/Image.java:46
+
+method      BadgeBanner
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:41
+
+method      updateIcon
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:183
+
+method      Avatar
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:294
+
+method      Flame
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:116
+
+method      DashboardItem
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:221
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:76, 82, 85, 95, 98
+
+method      view
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:140
+
+method      get
+  app/src/main/java/com/github/epd/sprout/effects/BannerSprites.java:17, 20, 23, 26, 29, 32
+
+method      get
+  app/src/main/java/com/github/epd/sprout/effects/Effects.java:24, 27, 30, 33, 36, 39, 42, 45
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:41, 59
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:273, 275
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:58
+
+method      texture
+  app/src/main/java/com/watabou/noosa/Image.java:51
+
+method      tile
+  app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:69
+
+method      BuffSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:394
+
+method      render
+  app/src/main/java/com/watabou/noosa/RenderedText.java:146, 171
+
+method      play
+  app/src/main/java/com/watabou/noosa/MovieClip.java:83
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:49
+
+method      updateAnimation
+  app/src/main/java/com/watabou/noosa/MovieClip.java:60
+
+method      BuffIcon
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:178
+
+method      WndInfoCell
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:37
+
+method      ClassShield
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:315
+
+method      GrassPatch
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:329
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:139
+
+method      Cloud
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:250, 253, 256
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:364
+
+method      item
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:159
+
+method      frame
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:359
+

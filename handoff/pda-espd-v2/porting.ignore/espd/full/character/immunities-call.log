@@ -1,0 +1,34 @@
+
+Callers of "immunities" (10):
+
+method com.github.epd.sprout.actors::Char::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:553
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:142
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:25
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java:26
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java:21
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java:19
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java:26
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java:25
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java:36, 40
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java:18
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:269
+

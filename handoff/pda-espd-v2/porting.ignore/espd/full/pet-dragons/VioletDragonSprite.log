@@ -1,0 +1,104 @@
+**app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java** — 102 lines, 13 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.mobs.pets.VioletDragon;
+8	import com.github.epd.sprout.effects.MagicMissile;
+9	import com.github.epd.sprout.scenes.GameScene;
+10	import com.github.epd.sprout.ui.HealthBar;
+11	import com.watabou.noosa.TextureFilm;
+12	import com.watabou.noosa.audio.Sample;
+13	import com.watabou.utils.Callback;
+14	
+15	public class VioletDragonSprite extends MobSprite {
+16	
+17		public HealthBar hpBar;
+18	
+19		//Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death
+20	
+21		public VioletDragonSprite() {
+22			super();
+23	
+24			texture(Assets.PETDRAGON);
+25	
+26			TextureFilm frames = new TextureFilm(texture, 16, 16);
+27	
+28			idle = new Animation(2, true);
+29			idle.frames(frames, 32, 33, 34, 35);
+30	
+31			run = new Animation(8, true);
+32			run.frames(frames, 36, 37, 38, 39);
+33	
+34			attack = new Animation(8, false);
+35			attack.frames(frames, 40, 41, 42, 43);
+36	
+37			zap = attack.clone();
+38	
+39			die = new Animation(8, false);
+40			die.frames(frames, 44, 45, 46, 47);
+41	
+42			play(idle);
+43		}
+44	
+45		@Override
+46		public void zap(int cell) {
+47	
+48			turnTo(ch.pos, cell);
+49			play(zap);
+50	
+51			MagicMissile.poison(parent, ch.pos, cell, new Callback() {
+52				@Override
+53				public void call() {
+54					((VioletDragon) ch).onZapComplete();
+55				}
+56			});
+57			Sample.INSTANCE.play(Assets.SND_ZAP);
+58		}
+59	
+60		@Override
+61		public void link(Char ch) {
+62			super.link(ch);
+63			if (ch instanceof VioletDragon) {
+64				final Char finalCH = ch;
+65				hpBar = new HealthBar() {
+66					@Override
+67					public synchronized void update() {
+68						super.update();
+69						hpBar.setRect(finalCH.sprite.x, finalCH.sprite.y - 3, finalCH.sprite.width, hpBar.height());
+70						hpBar.level(finalCH);
+71						visible = finalCH.sprite.visible;
+72					}
+73				};
+74				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+75			}
+76		}
+77	
+78		@Override
+79		public int blood() {
+80			return 0xFFcdcdb7;
+81		}
+82	
+83		@Override
+84		public void die() {
+85			super.die();
+86	
+87			if (hpBar != null) {
+88				hpBar.killAndErase();
+89			}
+90		}
+91	
+92		@Override
+93		public void killAndErase(){
+94	
+95			if (hpBar != null) {
+96				hpBar.killAndErase();
+97			}
+98	
+99			super.killAndErase();
+100		}
+101	}
+102	

@@ -1,0 +1,42 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/trial.browser.test.tsx -t '语言过期刷新'
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ❯ |app| src/ui/trial.browser.test.tsx (3 tests | 1 failed | 2 skipped) 72931ms
+   ↓ 首页忽略游戏的试用参数，地址或列表里选的语言仍存到普通设置
+   × 普通局持锁时可试用；语言过期刷新、手动刷新、后退缓存恢复后均为空，常规记录和备份不变 72930ms
+   ↓ 启动、改地址、写进度、徽章和排行不访问浏览器存储和锁
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  04:57:10
+   Duration  91.44s (tests 98%, worker 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |app| src/ui/trial.browser.test.tsx > 普通局持锁时可试用；语言过期刷新、手动刷新、后退缓存恢复后均为空，常规记录和备份不变
+AssertionError: expected null to be 'trial' // Object.is equality
+
+- Expected:
+"trial"
+
++ Received:
+null
+
+ ❯ refreshStaleLanguage src/ui/trial.browser.test.tsx:76:67
+     74|     expect(frame.contentDocument).not.toBe(page);
+     75|   }, WAIT);
+     76|   expect(new URLSearchParams(view.location.search).get('webmcp')).toBe…
+       |                                                                   ^
+     77| }
+     78|
+ ❯ src/ui/trial.browser.test.tsx:247:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+The browser did not close within 30000ms. The browser process will be killed when the process exits.
+close timed out after 10000ms
+Tests closed successfully but something prevents 2 Vite servers from exiting
+You can try to identify the cause by enabling "hanging-process" reporter. See https://vitest.dev/guide/reporters.html#hanging-process-reporter
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,43 @@
+
+Callers of "view" (13):
+
+method com.github.epd.sprout.sprites::ItemSprite::view (java) — app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:135
+method      reset
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:457
+
+method      item
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:159
+
+method      ItemSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:51
+
+method      ListItem
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:147, 150
+
+method      view
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:136
+
+method      ItemSprite
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:61
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:74
+
+method      freeze
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:571
+
+method      Record
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:178
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:227
+
+method      pickUp
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:194
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:34
+
+method      burn
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:301
+

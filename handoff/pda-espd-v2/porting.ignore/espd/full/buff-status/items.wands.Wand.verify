@@ -1,0 +1,452 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/Wand.java** — 450 lines, 70 symbols · used by 55 files: app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java, +47 more
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Invisibility;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.actors.hero.HeroClass;
+12	import com.github.epd.sprout.effects.MagicMissile;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.KindOfWeapon;
+15	import com.github.epd.sprout.items.bags.Bag;
+16	import com.github.epd.sprout.items.rings.RingOfMagic.Magic;
+17	import com.github.epd.sprout.mechanics.Ballistica;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.scenes.CellSelector;
+20	import com.github.epd.sprout.scenes.GameScene;
+21	import com.github.epd.sprout.ui.QuickSlotButton;
+22	import com.github.epd.sprout.utils.GLog;
+23	import com.watabou.noosa.audio.Sample;
+24	import com.watabou.utils.Bundle;
+25	import com.watabou.utils.Callback;
+26	import com.watabou.utils.Random;
+27	
+28	import java.util.ArrayList;
+29	
+30	public abstract class Wand extends KindOfWeapon {
+31	
+32		//TODO: Damage balancing
+33	
+34		private static final int USAGES_TO_KNOW = 20;
+35	
+36		public static final String AC_ZAP = Messages.get(Wand.class, "ac_zap");
+37	
+38		private static final String TXT_WOOD = Messages.get(Wand.class, "wood");
+39		private static final String TXT_DAMAGE = Messages.get(Wand.class, "damage");
+40		private static final String TXT_WEAPON = Messages.get(Wand.class, "weapon");
+41	
+42		private static final String TXT_FIZZLES = Messages.get(Wand.class, "fizzles");
+43		private static final String TXT_SELF_TARGET = Messages.get(Wand.class, "self_target");
+44	
+45		private static final String TXT_IDENTIFY = Messages.get(Wand.class, "identify");
+46	
+47		private static final String TXT_REINFORCED = Messages.get(Wand.class, "re");
+48	
+49		private static final float TIME_TO_ZAP = 1f;
+50	
+51		public int maxCharges = initialCharges();
+52		public int curCharges = maxCharges;
+53		private float partialCharge = 0f;
+54		protected Charger charger;
+55	
+56		private boolean curChargeKnown = false;
+57	
+58		private int usagesToKnow = USAGES_TO_KNOW;
+59	
+60		protected int collisionProperties = Ballistica.MAGIC_BOLT;
+61	
+62	
+63		{
+64			defaultAction = AC_ZAP;
+65			usesTargeting = true;
+66		}
+67	
+68		public Wand() {
+69			super();
+70			calculateDamage();
+71		}
+72	
+73		@Override
+74		public ArrayList<String> actions(Hero hero) {
+75			ArrayList<String> actions = super.actions(hero);
+76			if (curCharges > 0 || !curChargeKnown) {
+77				actions.add(AC_ZAP);
+78			}
+79			if (hero.heroClass != HeroClass.MAGE) {
+80				actions.remove(AC_EQUIP);
+81				actions.remove(AC_UNEQUIP);
+82			}
+83			return actions;
+84		}
+85	
+86		@Override
+87		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+88			onDetach();
+89			return super.doUnequip(hero, collect, single);
+90		}
+91	
+92		@Override
+93		public void activate(Hero hero) {
+94			charge(hero);
+95		}
+96	
+97		@Override
+98		public void execute(Hero hero, String action) {
+99			if (action.equals(AC_ZAP)) {
+100	
+101				curUser = hero;
+102				curItem = this;
+103				GameScene.selectCell(zapper);
+104	
+105			} else {
+106	
+107				super.execute(hero, action);
+108	
+109			}
+110		}
+111	
+112		protected abstract void onZap(Ballistica attack);
+113	
+114		@Override
+115		public boolean collect(Bag container) {
+116			if (super.collect(container)) {
+117				if (container.owner != null) {
+118					charge(container.owner);
+119				}
+120				return true;
+121			} else {
+122				return false;
+123			}
+124		}
+125	
+126		public void charge(Char owner) {
+127			if (charger == null) charger = new Charger();
+128			charger.attachTo(owner);
+129		}
+130	
+131		public void charge(Char owner, float chargeScaleFactor) {
+132			charge(owner);
+133			charger.setScaleFactor(chargeScaleFactor);
+134		}
+135	
+136		@Override
+137		public void onDetach() {
+138			stopCharging();
+139		}
+140	
+141		public void stopCharging() {
+142			if (charger != null) {
+143				charger.detach();
+144				charger = null;
+145			}
+146		}
+147	
+148		public int level() {
+149	
+150			int magicLevel = 0;
+151			if (charger != null) {
+152				Magic magic = charger.target.buff(Magic.class);
+153				if (magic != null) {
+154					magicLevel = magic.level;
+155				}
+156				return magic == null ? level : Math.max(level + magicLevel, 0);
+157			} else {
+158				return level;
+159			}
+160		}
+161	
+162		@Override
+163		public Item identify() {
+164			curChargeKnown = true;
+165			super.identify();
+166	
+167			updateQuickslot();
+168	
+169			return this;
+170		}
+171	
+172		@Override
+173		public String toString() {
+174	
+175			StringBuilder sb = new StringBuilder(super.toString());
+176	
+177			String status = status();
+178			if (status != null) {
+179				sb.append(" (" + status + ")");
+180			}
+181	
+182			return sb.toString();
+183		}
+184	
+185		@Override
+186		public String info() {
+187			StringBuilder info = new StringBuilder(desc());
+188			if (Dungeon.hero.heroClass == HeroClass.MAGE) {
+189				info.append("\n\n");
+190				if (levelKnown) {
+191					info.append(String.format(TXT_DAMAGE, MIN, MAX));
+192				} else {
+193					info.append(String.format(TXT_WEAPON));
+194				}
+195	
+196			}
+197			if (reinforced) {
+198				info.append(String.format(TXT_REINFORCED));
+199			}
+200			return info.toString();
+201		}
+202	
+203		@Override
+204		public boolean isIdentified() {
+205			return super.isIdentified() && curChargeKnown;
+206		}
+207	
+208		@Override
+209		public String status() {
+210			if (levelKnown) {
+211				return (curChargeKnown ? curCharges : "?") + "/" + maxCharges;
+212			} else {
+213				return null;
+214			}
+215		}
+216	
+217		@Override
+218		public Item upgrade() {
+219	
+220			super.upgrade();
+221	
+222			updateLevel();
+223			curCharges = Math.min(curCharges + 1, maxCharges);
+224			updateQuickslot();
+225	
+226			return this;
+227		}
+228	
+229		@Override
+230		public Item degrade() {
+231			super.degrade();
+232	
+233			updateLevel();
+234			updateQuickslot();
+235	
+236			return this;
+237		}
+238	
+239		public void updateLevel() {
+240			maxCharges = Math.min(initialCharges() + level, 14);
+241			curCharges = Math.min(curCharges, maxCharges);
+242	
+243			calculateDamage();
+244		}
+245	
+246		protected int initialCharges() {
+247			return 2;
+248		}
+249	
+250		protected int chargesPerCast() {
+251			return 1;
+252		}
+253	
+254		private void calculateDamage() {
+255			int tier = 1 + level / 3;
+256			MIN = tier;
+257			MAX = (tier * tier - tier + 10) / 2 + level;
+258		}
+259	
+260		protected void fx(Ballistica bolt, Callback callback) {
+261			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+262			Sample.INSTANCE.play(Assets.SND_ZAP);
+263		}
+264	
+265		protected void wandUsed() {
+266			usagesToKnow -= chargesPerCast();
+267			curCharges -= chargesPerCast();
+268			if (!isIdentified() && usagesToKnow <= 0) {
+269				identify();
+270				GLog.w(TXT_IDENTIFY, name());
+271			} else {
+272				updateQuickslot();
+273			}
+274	
+275			curUser.spendAndNext(TIME_TO_ZAP);
+276		}
+277	
+278		protected void wandEmpty() {
+279			curCharges = 0;
+280			updateQuickslot();
+281		}
+282	
+283		@Override
+284		public Item random() {
+285			int n = 0;
+286	
+287			if (Random.Int(3) == 0) {
+288				n++;
+289				if (Random.Int(5) == 0) {
+290					n++;
+291				}
+292			}
+293	
+294			upgrade(n);
+295	
+296			return this;
+297		}
+298	
+299		@Override
+300		public int price() {
+301			int price = 75;
+302			if (cursed && cursedKnown) {
+303				price /= 2;
+304			}
+305			if (levelKnown) {
+306				if (level > 0) {
+307					price *= (level + 1);
+308				} else if (level < 0) {
+309					price /= (1 - level);
+310				}
+311			}
+312			if (price < 1) {
+313				price = 1;
+314			}
+315			return price;
+316		}
+317	
+318		@Override
+319		public void proc(Char attacker, Char defender, int damage){
+320	
+321		}
+322	
+323		private static final String UNFAMILIRIARITY = "unfamiliarity";
+324		private static final String MAX_CHARGES = "maxCharges";
+325		private static final String CUR_CHARGES = "curCharges";
+326		private static final String CUR_CHARGE_KNOWN = "curChargeKnown";
+327		private static final String PARTIALCHARGE = "partialCharge";
+328	
+329		@Override
+330		public void storeInBundle(Bundle bundle) {
+331			super.storeInBundle(bundle);
+332			bundle.put(UNFAMILIRIARITY, usagesToKnow);
+333			bundle.put(MAX_CHARGES, maxCharges);
+334			bundle.put(CUR_CHARGES, curCharges);
+335			bundle.put(CUR_CHARGE_KNOWN, curChargeKnown);
+336			bundle.put(PARTIALCHARGE, partialCharge);
+337		}
+338	
+339		@Override
+340		public void restoreFromBundle(Bundle bundle) {
+341			super.restoreFromBundle(bundle);
+342			if ((usagesToKnow = bundle.getInt(UNFAMILIRIARITY)) == 0) {
+343				usagesToKnow = USAGES_TO_KNOW;
+344			}
+345			maxCharges = bundle.getInt(MAX_CHARGES);
+346			curCharges = bundle.getInt(CUR_CHARGES);
+347			curChargeKnown = bundle.getBoolean(CUR_CHARGE_KNOWN);
+348			partialCharge = bundle.getFloat(PARTIALCHARGE);
+349		}
+350	
+351		protected static CellSelector.Listener zapper = new CellSelector.Listener() {
+352	
+353			@Override
+354			public void onSelect(Integer target) {
+355	
+356				if (target != null) {
+357	
+358					if (!(Item.curItem instanceof Wand)){
+359						return;
+360					}
+361	
+362					final Wand curWand = (Wand) Item.curItem;
+363	
+364					final Ballistica shot = new Ballistica(curUser.pos, target, curWand.collisionProperties);
+365					int cell = shot.collisionPos;
+366	
+367					if (target == curUser.pos || cell == curUser.pos) {
+368						GLog.i(TXT_SELF_TARGET);
+369						return;
+370					}
+371	
+372					curUser.sprite.zap(cell);
+373	
+374					//attempts to target the cell aimed at if something is there, otherwise targets the collision pos.
+375					if (Actor.findChar(target) != null)
+376						QuickSlotButton.target(Actor.findChar(target));
+377					else
+378						QuickSlotButton.target(Actor.findChar(cell));
+379	
+380					if (curWand.curCharges >= curWand.chargesPerCast()) {
+381	
+382						curUser.busy();
+383	
+384						curWand.fx(shot, new Callback() {
+385							public void call() {
+386								curWand.onZap(shot);
+387								curWand.wandUsed();
+388							}
+389						});
+390	
+391						Invisibility.dispel();
+392	
+393					} else {
+394	
+395						curUser.spendAndNext(TIME_TO_ZAP);
+396						GLog.w(TXT_FIZZLES);
+397	
+398					}
+399	
+400				}
+401			}
+402	
+403			@Override
+404			public String prompt() {
+405				return Messages.get(Wand.class, "prompt");
+406			}
+407		};
+408	
+409		protected class Charger extends Buff {
+410	
+411			private static final float BASE_CHARGE_DELAY = 10f;
+412			private static final float SCALING_CHARGE_ADDITION = 40f;
+413			private static final float NORMAL_SCALE_FACTOR = 0.85f;
+414			float scalingFactor = NORMAL_SCALE_FACTOR;
+415	
+416			@Override
+417			public boolean attachTo(Char target) {
+418				super.attachTo(target);
+419				return true;
+420			}
+421	
+422			@Override
+423			public boolean act() {
+424	
+425				if (curCharges < maxCharges)
+426					gainCharge();
+427				if (partialCharge >= 1 && curCharges < maxCharges) {
+428					partialCharge--;
+429					curCharges++;
+430					updateQuickslot();
+431				}
+432	
+433				spend(TICK);
+434	
+435				return true;
+436			}
+437	
+438			private void gainCharge() {
+439				int missingCharges = maxCharges - curCharges;
+440	
+441				float turnsToCharge = (float) (BASE_CHARGE_DELAY + (SCALING_CHARGE_ADDITION * Math.pow(scalingFactor, missingCharges)));
+442				partialCharge += 1f / turnsToCharge;
+443			}
+444	
+445			private void setScaleFactor(float value) {
+446				this.scalingFactor = value;
+447			}
+448		}
+449	}
+450	

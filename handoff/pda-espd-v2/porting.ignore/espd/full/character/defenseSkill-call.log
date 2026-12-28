@@ -1,0 +1,7 @@
+
+Callers of "defenseSkill" (1):
+
+method com.github.epd.sprout.actors::Char::defenseSkill (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:220
+method      hit
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:212
+

@@ -1,0 +1,240 @@
+**app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java** — 238 lines, 16 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.actors.mobs.pets.BlueDragon;
+9	import com.github.epd.sprout.actors.mobs.pets.Bunny;
+10	import com.github.epd.sprout.actors.mobs.pets.Fairy;
+11	import com.github.epd.sprout.actors.mobs.pets.GreenDragon;
+12	import com.github.epd.sprout.actors.mobs.pets.PET;
+13	import com.github.epd.sprout.actors.mobs.pets.RedDragon;
+14	import com.github.epd.sprout.actors.mobs.pets.Scorpion;
+15	import com.github.epd.sprout.actors.mobs.pets.ShadowDragon;
+16	import com.github.epd.sprout.actors.mobs.pets.Spider;
+17	import com.github.epd.sprout.actors.mobs.pets.SugarplumFairy;
+18	import com.github.epd.sprout.actors.mobs.pets.Velocirooster;
+19	import com.github.epd.sprout.actors.mobs.pets.VioletDragon;
+20	import com.github.epd.sprout.actors.mobs.pets.bee;
+21	import com.github.epd.sprout.effects.Pushing;
+22	import com.github.epd.sprout.items.Item;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+27	import com.github.epd.sprout.utils.GLog;
+28	import com.watabou.utils.PathFinder;
+29	import com.watabou.utils.Random;
+30	
+31	import java.util.ArrayList;
+32	
+33	public class Whistle extends Item {
+34	
+35		{
+36			defaultAction = AC_CALL;
+37		}
+38	
+39	
+40		public static final float TIME_TO_USE = 1f;
+41	
+42		public static final String AC_CALL = Messages.get(Whistle.class, "ac");
+43		public static final String TXT_ARRIVE = Messages.get(Whistle.class, "arrive");
+44		public static final String TXT_TWEET = Messages.get(Whistle.class, "tweet");
+45	
+46		{
+47			name = Messages.get(this, "name");
+48			image = ItemSpriteSheet.WHISTLE;
+49			stackable = false;
+50		}
+51	
+52	
+53		@Override
+54		public ArrayList<String> actions(Hero hero) {
+55			ArrayList<String> actions = super.actions(hero);
+56			actions.add(AC_CALL);
+57			return actions;
+58		}
+59	
+60		@Override
+61		public void execute(Hero hero, String action) {
+62	
+63	
+64			if (action == AC_CALL) {
+65				petCall();
+66				//GLog.i(TXT_TWEET);
+67	
+68			} else {
+69	
+70				super.execute(hero, action);
+71	
+72			}
+73	
+74		}
+75	
+76		public int getSpawnPos() {
+77			int newPos = -1;
+78			int pos = Dungeon.hero.pos;
+79			ArrayList<Integer> candidates = new ArrayList<Integer>();
+80			boolean[] passable = Level.passable;
+81	
+82			for (int n : PathFinder.NEIGHBOURS8) {
+83				int c = pos + n;
+84				if (passable[c] && Actor.findChar(c) == null) {
+85					candidates.add(c);
+86				}
+87			}
+88	
+89			newPos = candidates.size() > 0 ? Random.element(candidates) : -1;
+90	
+91			return newPos;
+92		}
+93	
+94	
+95		public boolean petCall() {
+96	
+97			boolean callResult = false;
+98			int spawnPos = getSpawnPos();
+99			if (spawnPos != -1 && Dungeon.hero.haspet) {
+100	
+101				int petpos = -1;
+102				int heropos = Dungeon.hero.pos;
+103				if (Actor.findChar(heropos) != null) {
+104					//GLog.i("Check Pet 2");
+105					ArrayList<Integer> candidates = new ArrayList<Integer>();
+106					boolean[] passable = Level.passable;
+107	
+108					for (int n : PathFinder.NEIGHBOURS8) {
+109						int c = heropos + n;
+110						if (passable[c] && Actor.findChar(c) == null) {
+111							candidates.add(c);
+112						}
+113					}
+114	
+115					petpos = candidates.size() > 0 ? Random.element(candidates) : -1;
+116				}
+117	
+118				if (petpos != -1 && Dungeon.hero.haspet) {
+119	
+120					PET petCheck = checkpet();
+121					if (petCheck != null) {
+122	
+123						petCheck.destroy();
+124						petCheck.sprite.killAndErase();
+125					}
+126	
+127					if (Dungeon.hero.petType == 1) {
+128						Spider pet = new Spider();
+129						spawnPet(pet, petpos, heropos);
+130					}
+131					if (Dungeon.hero.petType == 2) {
+132						bee pet = new bee();
+133						spawnPet(pet, petpos, heropos);
+134					}
+135					if (Dungeon.hero.petType == 3) {
+136						Velocirooster pet = new Velocirooster();
+137						spawnPet(pet, petpos, heropos);
+138					}
+139					if (Dungeon.hero.petType == 4) {
+140						RedDragon pet = new RedDragon();
+141						spawnPet(pet, petpos, heropos);
+142					}
+143					if (Dungeon.hero.petType == 5) {
+144						GreenDragon pet = new GreenDragon();
+145						spawnPet(pet, petpos, heropos);
+146					}
+147					if (Dungeon.hero.petType == 6) {
+148						VioletDragon pet = new VioletDragon();
+149						spawnPet(pet, petpos, heropos);
+150					}
+151					if (Dungeon.hero.petType == 7) {
+152						BlueDragon pet = new BlueDragon();
+153						spawnPet(pet, petpos, heropos);
+154					}
+155					if (Dungeon.hero.petType == 8) {
+156						Scorpion pet = new Scorpion();
+157						spawnPet(pet, petpos, heropos);
+158					}
+159					if (Dungeon.hero.petType == 9) {
+160						Bunny pet = new Bunny();
+161						spawnPet(pet, petpos, heropos);
+162					}
+163					if (Dungeon.hero.petType == 10) {
+164						Fairy pet = new Fairy();
+165						spawnPet(pet, petpos, heropos);
+166					}
+167					if (Dungeon.hero.petType == 11) {
+168						SugarplumFairy pet = new SugarplumFairy();
+169						spawnPet(pet, petpos, heropos);
+170					}
+171					if (Dungeon.hero.petType == 12) {
+172						ShadowDragon pet = new ShadowDragon();
+173						spawnPet(pet, petpos, heropos);
+174					}
+175	
+176					callResult = true;
+177					GLog.p(TXT_ARRIVE);
+178	
+179					Dungeon.hero.spend(Whistle.TIME_TO_USE);
+180				}
+181	
+182			} else {
+183	
+184				Dungeon.hero.spend(Whistle.TIME_TO_USE);
+185				GLog.i(Messages.get(Whistle.class,"nothing"));
+186	
+187			}
+188	
+189			return callResult;
+190		}
+191	
+192		private PET checkpet() {
+193			for (Mob mob : Dungeon.level.mobs) {
+194				if (mob instanceof PET) {
+195					return (PET) mob;
+196				}
+197			}
+198			return null;
+199		}
+200	
+201		public void spawnPet(PET pet, Integer petpos, Integer heropos) {
+202			pet.spawn(Dungeon.hero.petLevel);
+203			pet.HP = Dungeon.hero.petHP;
+204			pet.pos = petpos;
+205			pet.state = pet.HUNTING;
+206			pet.kills = Dungeon.hero.petKills;
+207			pet.experience = Dungeon.hero.petExperience;
+208			pet.cooldown = Dungeon.hero.petCooldown;
+209	
+210			GameScene.add(pet);
+211			Actor.addDelayed(new Pushing(pet, heropos, petpos), -1f);
+212		}
+213	
+214	
+215		@Override
+216		public int price() {
+217			return 500 * quantity;
+218		}
+219	
+220	
+221		@Override
+222		public boolean isUpgradable() {
+223			return false;
+224		}
+225	
+226		@Override
+227		public boolean isIdentified() {
+228			return true;
+229		}
+230	
+231	
+232		@Override
+233		public String info() {
+234			return Messages.get(this, "desc");
+235		}
+236	
+237	}
+238	

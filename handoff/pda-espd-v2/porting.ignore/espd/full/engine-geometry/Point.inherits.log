@@ -1,0 +1,5 @@
+
+Implementations of class com.watabou.utils::Point (java) — app/src/main/java/com/watabou/utils/Point.java:4 — 1 direct:
+
+  class     Door  extends  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:317
+

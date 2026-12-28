@@ -1,0 +1,105 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java** — 103 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Burning;
+7	import com.github.epd.sprout.actors.buffs.Chill;
+8	import com.github.epd.sprout.actors.buffs.Frost;
+9	import com.github.epd.sprout.effects.Speck;
+10	import com.github.epd.sprout.items.food.ChargrilledMeat;
+11	import com.github.epd.sprout.items.potions.PotionOfLiquidFlame;
+12	import com.github.epd.sprout.items.wands.WandOfFirebolt;
+13	import com.github.epd.sprout.items.weapon.enchantments.Fire;
+14	import com.github.epd.sprout.levels.Level;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.sprites.ElementalSprite;
+17	import com.watabou.utils.Random;
+18	
+19	import java.util.HashSet;
+20	
+21	public class Elemental extends Mob {
+22	
+23		{
+24			name = Messages.get(this, "name");
+25			spriteClass = ElementalSprite.class;
+26	
+27			HP = HT = 80 + (adj(0) * Random.NormalIntRange(4, 7));
+28			defenseSkill = 21 + adj(0);
+29	
+30			EXP = 10;
+31			maxLvl = 20;
+32	
+33			flying = true;
+34	
+35			loot = new PotionOfLiquidFlame();
+36			lootChance = 0.1f;
+37	
+38			lootOther = new ChargrilledMeat();
+39			lootChanceOther = 0.5f; // by default, see die()
+40	
+41			properties.add(Property.UNDEAD);
+42		}
+43	
+44		@Override
+45		public int damageRoll() {
+46			return Random.NormalIntRange(16, 20 + adj(1));
+47		}
+48	
+49		@Override
+50		public int attackSkill(Char target) {
+51			return 25 + adj(1);
+52		}
+53	
+54		@Override
+55		public int dr() {
+56			return 5;
+57		}
+58	
+59		@Override
+60		public int attackProc(Char enemy, int damage) {
+61			if (Random.Int(2) == 0) {
+62				Buff.affect(enemy, Burning.class).reignite(enemy);
+63			}
+64	
+65			return damage;
+66		}
+67	
+68		@Override
+69		public void add(Buff buff) {
+70			if (buff instanceof Burning) {
+71				if (HP < HT) {
+72					HP++;
+73					sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+74				}
+75			} else if (buff instanceof Frost || buff instanceof Chill) {
+76				if (Level.water[this.pos])
+77					damage(Random.NormalIntRange(HT / 2, HT), buff);
+78				else
+79					damage(Random.NormalIntRange(1, HT * 2 / 3), buff);
+80			} else {
+81				super.add(buff);
+82			}
+83		}
+84	
+85		@Override
+86		public String description() {
+87			return Messages.get(this, "desc");
+88		}
+89	
+90		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+91	
+92		static {
+93			IMMUNITIES.add(Burning.class);
+94			IMMUNITIES.add(Fire.class);
+95			IMMUNITIES.add(WandOfFirebolt.class);
+96		}
+97	
+98		@Override
+99		public HashSet<Class<?>> immunities() {
+100			return IMMUNITIES;
+101		}
+102	}
+103	

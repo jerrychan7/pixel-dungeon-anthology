@@ -1,0 +1,43 @@
+{
+  "symbol": "inside",
+  "targets": [
+    {
+      "name": "inside",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 104,
+      "id": "method:d5fc8ffbc8f76a2f3df3e651bd576f00",
+      "qualifiedName": "com.watabou.utils::Rect::inside",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "inside",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 104,
+        "id": "method:d5fc8ffbc8f76a2f3df3e651bd576f00",
+        "qualifiedName": "com.watabou.utils::Rect::inside",
+        "language": "java"
+      },
+      "roots": [
+        "method:d5fc8ffbc8f76a2f3df3e651bd576f00"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

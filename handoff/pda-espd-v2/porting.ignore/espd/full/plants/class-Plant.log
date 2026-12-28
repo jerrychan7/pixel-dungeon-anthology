@@ -1,0 +1,112 @@
+
+Callers of "Plant" (36):
+
+class com.github.epd.sprout.plants::Plant (java) — app/src/main/java/com/github/epd/sprout/plants/Plant.java:38
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:56
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:33
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java:15
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:39
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:44
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:39
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:14
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:45
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:7
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:19
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:26
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:43
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:13
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:74
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:7
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:35
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java:4
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:30
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:38
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:39
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:45
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:35
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:26
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:141
+
+field       plants [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:156
+
+field       plantClass [references]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:120
+
+method      changeSeed [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:232
+
+method      addPlantSprite [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:536
+
+method      randomSeed [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:79
+
+method      couch [references]
+  app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:54
+
+method      add [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:584
+
+method      WndInfoPlant [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java:9
+
+method      couch [references]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:191
+
+method      couch [references]
+  app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:54
+
+method      plant [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1030
+
+method      reset [references]
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:42
+

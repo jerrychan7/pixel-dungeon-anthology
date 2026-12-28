@@ -1,0 +1,15 @@
+**act** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Char.java:83
+**Signature:** `boolean ()`
+
+```java
+83		@Override
+84		protected boolean act() {
+85			Dungeon.level.updateFieldOfView(this, Level.fieldOfView);
+86			return false;
+87		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:156) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:156], act (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:472) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:472], updateFieldOfView (app/src/main/java/com/github/epd/sprout/levels/Level.java:1348), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93)
+**Called by ←** act (app/src/main/java/com/github/epd/sprout/actors/Actor.java:28) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/Char.java:83], act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:159), act (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:475)

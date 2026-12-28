@@ -1,0 +1,7 @@
+
+Callers of "restoreNextID" (1):
+
+method com.github.epd.sprout.actors::Actor::restoreNextID (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:139
+method      loadGame
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1062
+

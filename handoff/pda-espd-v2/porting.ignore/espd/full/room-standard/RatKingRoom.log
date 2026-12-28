@@ -1,0 +1,84 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java** — 82 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.mobs.npcs.RatKing;
+6	import com.github.epd.sprout.items.Generator;
+7	import com.github.epd.sprout.items.Gold;
+8	import com.github.epd.sprout.items.Heap;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.github.epd.sprout.levels.rooms.Room;
+14	import com.github.epd.sprout.levels.rooms.standard.EmptyRoom;
+15	import com.watabou.utils.Random;
+16	
+17	public class RatKingRoom extends SpecialRoom {
+18	
+19		@Override
+20		public boolean canConnect(Room r) {
+21			//never at the end of a connection room, or at the entrance
+22			return r instanceof EmptyRoom && super.canConnect(r);
+23		}
+24	
+25		//reduced max size to limit chest numbers.
+26		// normally would gen with 8-28, this limits it to 8-16
+27		@Override
+28		public int maxHeight() { return 7; }
+29		public int maxWidth() { return 7; }
+30	
+31		public void paint(Level level) {
+32	
+33			Painter.fill(level, this, Terrain.WALL);
+34			Painter.fill(level, this, 1, Terrain.EMPTY_SP);
+35	
+36			Door entrance = entrance();
+37			entrance.set(Door.Type.HIDDEN);
+38			int door = entrance.x + entrance.y * level.getWidth();
+39	
+40			Dungeon.ratChests = 0;
+41	
+42			for (int i = left + 1; i < right; i++) {
+43				addChest(level, (top + 1) * level.getWidth() + i, door);
+44				addChest(level, (bottom - 1) * level.getWidth() + i, door);
+45			}
+46	
+47			for (int i = top + 2; i < bottom - 1; i++) {
+48				addChest(level, i * level.getWidth() + left + 1, door);
+49				addChest(level, i * level.getWidth() + right - 1, door);
+50			}
+51	
+52			RatKing king = new RatKing();
+53			king.pos = level.pointToCell(random(2));
+54			level.mobs.add(king);
+55		}
+56	
+57		private static void addChest(Level level, int pos, int door) {
+58	
+59			if (pos == door - 1 || pos == door + 1 || pos == door - level.getWidth()
+60					|| pos == door + level.getWidth()) {
+61				return;
+62			}
+63	
+64			Item prize;
+65			switch (Random.Int(10)) {
+66				case 0:
+67					prize = Generator.random(Generator.Category.WEAPON);
+68					break;
+69				case 1:
+70					prize = Generator.random(Generator.Category.ARMOR);
+71					break;
+72				default:
+73					prize = new Gold(Random.IntRange(100, 500));
+74					break;
+75			}
+76	
+77			level.drop(prize, pos).type = Heap.Type.CHEST;
+78			Dungeon.ratChests++;
+79		}
+80	}
+81	
+82	

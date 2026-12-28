@@ -1,0 +1,192 @@
+WellWater.java:87						newPlace = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+Char.java:72		protected PathFinder.Path path;
+Char.java:158					Camera.main.shake(GameMath.gate(1, shake, 5), 0.3f);
+Char.java:508				int newPos = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+Hero.java:923			for (int n : PathFinder.NEIGHBOURS8) {
+BrokenRobot.java:164			for (int n : PathFinder.NEIGHBOURS4) {
+BrokenRobot.java:195			for (int n : PathFinder.NEIGHBOURS9) {
+DwarfLich.java:75			for (int n : PathFinder.NEIGHBOURS4) {
+Eye.java:136			for (int n : PathFinder.NEIGHBOURS4) {
+FossilSkeleton.java:54			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+FossilSkeleton.java:55				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+Goo.java:64				for (int i = 0; i < PathFinder.NEIGHBOURS9DIST2.length; i++) {
+Goo.java:65					int j = pos + PathFinder.NEIGHBOURS9DIST2[i];
+Goo.java:121				for (int i = 0; i < PathFinder.NEIGHBOURS9DIST2.length; i++) {
+Goo.java:122					int j = pos + PathFinder.NEIGHBOURS9DIST2[i];
+Goo.java:154				for (int i = 0; i < PathFinder.NEIGHBOURS9.length; i++) {
+Goo.java:155					int j = pos + PathFinder.NEIGHBOURS9[i];
+GreyRat.java:78			for (int n : PathFinder.NEIGHBOURS4) {
+King.java:188			PathFinder.buildDistanceMap(pos, passable, undeadsToSummon);
+King.java:189			PathFinder.distance[pos] = Integer.MAX_VALUE;
+King.java:196						if (PathFinder.distance[j] == dist) {
+King.java:206							PathFinder.distance[j] = Integer.MAX_VALUE;
+Lichen.java:76			for (int n : PathFinder.NEIGHBOURS4) {
+LitTower.java:93					n = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+LitTower.java:118			for (int i : PathFinder.NEIGHBOURS9DIST2) {
+MagicEye.java:135			for (int n : PathFinder.NEIGHBOURS4) {
+Mimic.java:113				for (int n : PathFinder.NEIGHBOURS8) {
+MineSentinel.java:95				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+MineSentinel.java:96					int p = pos + PathFinder.NEIGHBOURS8[i];
+MineSentinel.java:110				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+MineSentinel.java:111					int p = hero.pos + PathFinder.NEIGHBOURS8[i];
+MineSentinel.java:152			for (int i : PathFinder.NEIGHBOURS9DIST2) {
+Mob.java:367					int lookAhead = (int) GameMath.gate(1, path.size() - 1, 4);
+Mob.java:731			for (int n : PathFinder.NEIGHBOURS9) {
+Mob.java:767			for (int n : PathFinder.NEIGHBOURS9) {
+MonsterBox.java:117				for (int n : PathFinder.NEIGHBOURS8) {
+MossySkeleton.java:85			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+MossySkeleton.java:86				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+NPC.java:27					n = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+SeekingClusterBombNPC.java:40			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+SeekingClusterBombNPC.java:112			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+PET.java:93					n = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+PET.java:248			for (int n : PathFinder.NEIGHBOURS8) {
+PoisonGoo.java:263			for (int n : PathFinder.NEIGHBOURS4) {
+Rat.java:64			for (int n : PathFinder.NEIGHBOURS4) {
+RedWraith.java:119			for (int n : PathFinder.NEIGHBOURS4) {
+RedWraith.java:128			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+SeekingClusterBomb.java:46			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+Shell.java:219			for (int n : PathFinder.NEIGHBOURS8) {
+Skeleton.java:50			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Skeleton.java:51				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+SpectralRat.java:127			for (int n : PathFinder.NEIGHBOURS4) {
+SpectralRat.java:136			for (int n : PathFinder.NEIGHBOURS4) {
+Tower.java:141			for (int n : PathFinder.NEIGHBOURS8) {
+Wraith.java:137			for (int n : PathFinder.NEIGHBOURS4) {
+Wraith.java:146			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+Yog.java:153			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Yog.java:154				int p = pos + PathFinder.NEIGHBOURS8[i];
+Yog.java:418				for (int i = 0; i < PathFinder.NEIGHBOURS9.length; i++) {
+Yog.java:419					GameScene.add(Blob.seed(pos + PathFinder.NEIGHBOURS9[i], 2,
+Zot.java:86					for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Zot.java:87						int p = Dungeon.hero.pos + PathFinder.NEIGHBOURS8[i];
+Zot.java:174				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Zot.java:175					int p = pos + PathFinder.NEIGHBOURS8[i];
+Zot.java:252				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Zot.java:253					int p = Dungeon.hero.pos + PathFinder.NEIGHBOURS8[i];
+Dungeon.java:745			PathFinder.setMapSize(level.getWidth(), level.getHeight());
+Fireball.java:88				spark.reset(x, y, ColorMath.random(COLOR, 0x66FF66), 2,
+MagicMissile.java:240				color(ColorMath.random(0x555555, 0x777766));
+EarthParticle.java:22			color(ColorMath.random(0x444444, 0x777766));
+LeafParticle.java:21				p.color(ColorMath.random(0x004400, 0x88CC44));
+PoisonParticle.java:74			color(ColorMath.interpolate(0x00FF00, 0x8844FF, am));
+PurpleParticle.java:68			color(ColorMath.interpolate(0x220066, 0xFF0044, am));
+ShadowParticle.java:77			color(ColorMath.interpolate(0x000000, 0x440044, p));
+WoolParticle.java:22			color(ColorMath.random(0x999999, 0xEEEEE0));
+Speck.java:414						hardlight( ColorMath.interpolate( 0x8844FF, 0x00FF00 , p ));
+Affection.java:26			int level = (int) GameMath.gate(0, armor.level, 6);
+Bounce.java:29				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Bounce.java:30					int ofs = PathFinder.NEIGHBOURS8[i];
+Multiplicity.java:36				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Multiplicity.java:37					int p = defender.pos + PathFinder.NEIGHBOURS8[i];
+WarriorArmor.java:93							for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+WarriorArmor.java:95										+ PathFinder.NEIGHBOURS8[i]);
+DriedRose.java:95					for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+DriedRose.java:96						int p = hero.pos + PathFinder.NEIGHBOURS8[i];
+DriedRose.java:215					for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+DriedRose.java:216						int p = target.pos + PathFinder.NEIGHBOURS8[i];
+LloydsBeacon.java:113				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+LloydsBeacon.java:114					Char ch = Actor.findChar(hero.pos + PathFinder.NEIGHBOURS8[i]);
+RingOfDisintegration.java:108				for (int n : PathFinder.NEIGHBOURS4) {
+RingOfDisintegration.java:114				for (int n : PathFinder.NEIGHBOURS8) {
+RingOfDisintegration.java:120				for (int n : PathFinder.NEIGHBOURS8DIST2) {
+ActiveMrDestructo.java:56				for (int i : PathFinder.NEIGHBOURS8)
+ActiveMrDestructo2.java:56				for (int i : PathFinder.NEIGHBOURS8)
+Bomb.java:185				for (int i : PathFinder.NEIGHBOURS8)
+Bomb.java:215			for (int n : PathFinder.NEIGHBOURS9) {
+ClusterBomb.java:79				for (int i : PathFinder.NEIGHBOURS8)
+ClusterBomb.java:110			for (int n : PathFinder.NEIGHBOURS9) {
+ClusterBomb.java:237						for (int n : PathFinder.NEIGHBOURS8DIST2) {
+DizzyBomb.java:83				for (int i : PathFinder.NEIGHBOURS8)
+DizzyBomb.java:113			for (int n : PathFinder.NEIGHBOURS9) {
+DumplingBomb.java:90				for (int i : PathFinder.NEIGHBOURS8)
+DumplingBomb.java:118			for (int n : PathFinder.NEIGHBOURS9) {
+FishingBomb.java:76				for (int i : PathFinder.NEIGHBOURS8)
+FishingBomb.java:104			for (int n : PathFinder.NEIGHBOURS9DIST2) {
+HolyHandGrenade.java:92				for (int i : PathFinder.NEIGHBOURS9DIST2)
+HolyHandGrenade.java:120			for (int n : PathFinder.NEIGHBOURS9DIST2) {
+OrbOfZot.java:69				for (int i : PathFinder.NEIGHBOURS8)
+SeekingBombItem.java:57				for (int i : PathFinder.NEIGHBOURS8)
+SeekingClusterBombItem.java:54				for (int i : PathFinder.NEIGHBOURS8)
+SmartBomb.java:80				for (int i : PathFinder.NEIGHBOURS8)
+SmartBomb.java:110			for (int n : PathFinder.NEIGHBOURS9) {
+Honeypot.java:82				for (int n : PathFinder.NEIGHBOURS4) {
+SteelHoneypot.java:85				for (int n : PathFinder.NEIGHBOURS4) {
+EasterEgg.java:200			for (int n : PathFinder.NEIGHBOURS8) {
+Egg.java:259			for (int n : PathFinder.NEIGHBOURS8) {
+Towel.java:66			for (int n : PathFinder.NEIGHBOURS8) {
+Whistle.java:82			for (int n : PathFinder.NEIGHBOURS8) {
+Whistle.java:108					for (int n : PathFinder.NEIGHBOURS8) {
+PotionOfFrost.java:27			PathFinder.buildDistanceMap(cell, BArray.not(Level.losBlocking, null),
+PotionOfFrost.java:34				if (PathFinder.distance[i] < Integer.MAX_VALUE) {
+PotionOfLiquidFlame.java:37			for (int offset : PathFinder.NEIGHBOURS9) {
+PotionOfPurity.java:40			PathFinder.buildDistanceMap(cell, BArray.not(Level.losBlocking, null),
+PotionOfPurity.java:60					if (PathFinder.distance[i] < Integer.MAX_VALUE) {
+PotionOfPurity.java:79			boolean heroAffected = PathFinder.distance[Dungeon.hero.pos] < Integer.MAX_VALUE;
+Pickaxe.java:60				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Pickaxe.java:62					final int pos = hero.pos + PathFinder.NEIGHBOURS8[i];
+ScrollOfMirrorImage.java:50			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+ScrollOfMirrorImage.java:51				int p = curUser.pos + PathFinder.NEIGHBOURS8[i];
+ShadowDragonEgg.java:170			for (int n : PathFinder.NEIGHBOURS8) {
+WandOfAvalanche.java:44			PathFinder.buildDistanceMap(bolt.collisionPos, BArray.not(Level.solid, null), size);
+WandOfAvalanche.java:48				int d = PathFinder.distance[i];
+WandOfBlastWave.java:43			for (int i : PathFinder.NEIGHBOURS9) {
+WandOfBlastWave.java:48			for (int i : PathFinder.NEIGHBOURS8) {
+WandOfFlock.java:48			PathFinder.buildDistanceMap(cell, passable, n);
+WandOfFlock.java:52				PathFinder.distance[cell] = Integer.MAX_VALUE;
+WandOfFlock.java:62						if (PathFinder.distance[j] == dist) {
+WandOfFlock.java:72							PathFinder.distance[j] = Integer.MAX_VALUE;
+WandOfLightning.java:72			for (int i : PathFinder.NEIGHBOURS8) {
+WandOfLightning.java:83				for (int i : PathFinder.NEIGHBOURS8DIST2) {
+WandOfLightning.java:157			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+WandOfLightning.java:158				Char n = Actor.findChar(ch.pos + PathFinder.NEIGHBOURS8[i]);
+WandOfPrismaticLight.java:78				for (int n : PathFinder.NEIGHBOURS9DIST2) {
+Shock.java:105			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+Shock.java:106				Char n = Actor.findChar(ch.pos + PathFinder.NEIGHBOURS8[i]);
+NeptunusTrident.java:72				for (int j = 0; j < PathFinder.NEIGHBOURS4.length; j++) {
+NeptunusTrident.java:73					if ((Terrain.flags[Dungeon.level.map[n + PathFinder.NEIGHBOURS4[j]]] & Terrain.UNSTITCHABLE) != 0) {
+Builder.java:175				start.x = (int) GameMath.gate(prev.left + 1, start.x, prev.right - 1);
+Builder.java:177				start.y = (int) GameMath.gate(prev.top + 1, start.y, prev.bottom - 1);
+Level.java:376			PathFinder.setMapSize(w, h);
+Level.java:563						for (int n : PathFinder.NEIGHBOURS8) {
+Level.java:896					for (int j = 0; j < PathFinder.NEIGHBOURS4.length; j++) {
+Level.java:897						if ((Terrain.flags[map[i + PathFinder.NEIGHBOURS4[j]]] & Terrain.UNSTITCHABLE) != 0) {
+Level.java:928				for (int j = 0; j < PathFinder.NEIGHBOURS9.length; j++) {
+Level.java:929					int n = i + PathFinder.NEIGHBOURS9[j];
+Level.java:940					for (int j = 0; j < PathFinder.NEIGHBOURS9.length; j++) {
+Level.java:941						int n = i + PathFinder.NEIGHBOURS9[j];
+Level.java:990					n = cell + PathFinder.NEIGHBOURS8[Random.Int(8)];
+Level.java:1016					n = cell + PathFinder.NEIGHBOURS8[Random.Int(8)];
+HallsPainter.java:26					for (int j = 0; j < PathFinder.NEIGHBOURS8.length; j++) {
+HallsPainter.java:27						if ((Terrain.flags[map[i + PathFinder.NEIGHBOURS8[j]]] & Terrain.PASSABLE) > 0) {
+RegularPainter.java:267				for (int n : PathFinder.NEIGHBOURS8) {
+RegularLevel.java:53			Random.shuffle(initRooms);
+RegularLevel.java:198			Random.shuffle(stdRooms);
+RegularLevel.java:338			Collections.shuffle(rooms);
+Room.java:16	public class Room extends Rect implements Graph.Node, Bundlable {
+Room.java:264		// **** Graph.Node interface ****
+VaultRoom.java:46					level.drop(i2, c + PathFinder.NEIGHBOURS8[Random.Int(8)]).type = Heap.Type.CRYSTAL_CHEST;
+PatchRoom.java:17				PathFinder.setMapSize(width()-2, height()-2);
+PatchRoom.java:42					PathFinder.buildDistanceMap(startPoint, BArray.not(patch, null));
+PatchRoom.java:46						if (!patch[i] && PathFinder.distance[i] == Integer.MAX_VALUE){
+PatchRoom.java:52				PathFinder.setMapSize(level.getWidth(), level.getHeight());
+SewerLevel.java:199				color(ColorMath.random(0xb6ccc2, 0x3b6653));
+SummoningTrap.java:45			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+SummoningTrap.java:46				int p = pos + PathFinder.NEIGHBOURS8[i];
+Dewcatcher.java:69			for (int n : PathFinder.NEIGHBOURS8) {
+Icecap.java:34				if (PathFinder.distance[i] < Integer.MAX_VALUE) {
+Preferences.java:66					int val = (int) GameMath.gate(min, i, max);
+Rankings.java:50			String gameFile = Utils.format(DETAILS_FILE, SystemTime.now);
+CellSelector.java:110				camera.zoom(GameMath.gate(PixelScene.minZoom, startZoom * curSpan
+GameScene.java:130			Camera.main.zoom(GameMath.gate(minZoom, defaultZoom + ShatteredPixelDungeon.zoom(), maxZoom));
+RankingsScene.java:67				float rowHeight = GameMath.gate(ROW_HEIGHT_MIN,
+DwarfLichSprite.java:54			for (int n : PathFinder.NEIGHBOURS9) {
+ZotSprite.java:99			for (int n : PathFinder.NEIGHBOURS9) {
+OptionSlider.java:92					sliderNode.x = GameMath.gate(sliderBG.x - 2, p.x, sliderBG.x + sliderBG.width() - 2);
+OptionSlider.java:100						sliderNode.x = GameMath.gate(sliderBG.x - 2, p.x, sliderBG.x + sliderBG.width() - 2);
+OptionSlider.java:108						sliderNode.x = GameMath.gate(sliderBG.x - 2, p.x, sliderBG.x + sliderBG.width() - 2);
+QuickSlotButton.java:253			for (int i : PathFinder.NEIGHBOURS9DIST2) {
+StatusPane.java:157				avatar.tint(ColorMath.interpolate(warning, 0x660000, 0xCC0000, 0x660000), 0.5f);
+WndHero.java:560			for (int n : PathFinder.NEIGHBOURS8) {
+Game.java:197			SystemTime.tick();
+Group.java:221				return members.get((int) (Math.random() * length));

@@ -1,0 +1,148 @@
+**app/src/main/java/com/github/epd/sprout/effects/Flare.java** — 146 lines, 15 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/King.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java, app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, +1 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import android.annotation.SuppressLint;
+5	import android.opengl.GLES20;
+6	
+7	import com.watabou.gltextures.SmartTexture;
+8	import com.watabou.gltextures.TextureCache;
+9	import com.watabou.noosa.Game;
+10	import com.watabou.noosa.NoosaScript;
+11	import com.watabou.noosa.Visual;
+12	
+13	import java.nio.ByteBuffer;
+14	import java.nio.ByteOrder;
+15	import java.nio.FloatBuffer;
+16	import java.nio.ShortBuffer;
+17	
+18	import javax.microedition.khronos.opengles.GL10;
+19	
+20	public class Flare extends Visual {
+21	
+22		private float duration = 0;
+23		private float lifespan;
+24	
+25		private boolean lightMode = true;
+26	
+27		private SmartTexture texture;
+28	
+29		private FloatBuffer vertices;
+30		private ShortBuffer indices;
+31	
+32		private int nRays;
+33	
+34		@SuppressLint("FloatMath")
+35		public Flare(int nRays, float radius) {
+36	
+37			super(0, 0, 0, 0);
+38	
+39			int gradient[] = {0xFFFFFFFF, 0x00FFFFFF};
+40			texture = TextureCache.createGradient(gradient);
+41	
+42			this.nRays = nRays;
+43	
+44			angle = 45;
+45			angularSpeed = 180;
+46	
+47			vertices = ByteBuffer
+48					.allocateDirect((nRays * 2 + 1) * 4 * (Float.SIZE / 8))
+49					.order(ByteOrder.nativeOrder()).asFloatBuffer();
+50	
+51			indices = ByteBuffer.allocateDirect(nRays * 3 * Short.SIZE / 8)
+52					.order(ByteOrder.nativeOrder()).asShortBuffer();
+53	
+54			float v[] = new float[4];
+55	
+56			v[0] = 0;
+57			v[1] = 0;
+58			v[2] = 0.25f;
+59			v[3] = 0;
+60			vertices.put(v);
+61	
+62			v[2] = 0.75f;
+63			v[3] = 0;
+64	
+65			for (int i = 0; i < nRays; i++) {
+66	
+67				float a = i * 3.1415926f * 2 / nRays;
+68				v[0] = (float) Math.cos(a) * radius;
+69				v[1] = (float) Math.sin(a) * radius;
+70				vertices.put(v);
+71	
+72				a += 3.1415926f * 2 / nRays / 2;
+73				v[0] = (float) Math.cos(a) * radius;
+74				v[1] = (float) Math.sin(a) * radius;
+75				vertices.put(v);
+76	
+77				indices.put((short) 0);
+78				indices.put((short) (1 + i * 2));
+79				indices.put((short) (2 + i * 2));
+80			}
+81	
+82			indices.position(0);
+83		}
+84	
+85		public Flare color(int color, boolean lightMode) {
+86			this.lightMode = lightMode;
+87			hardlight(color);
+88	
+89			return this;
+90		}
+91	
+92		public Flare show(Visual visual, float duration) {
+93			point(visual.center());
+94			visual.parent.addToBack(this);
+95	
+96			lifespan = this.duration = duration;
+97	
+98			return this;
+99		}
+100	
+101		@Override
+102		public void update() {
+103			super.update();
+104	
+105			if (duration > 0) {
+106				if ((lifespan -= Game.elapsed) > 0) {
+107	
+108					float p = 1 - lifespan / duration; // 0 -> 1
+109					p = p < 0.25f ? p * 4 : (1 - p) * 1.333f;
+110					scale.set(p);
+111					alpha(p);
+112	
+113				} else {
+114					killAndErase();
+115				}
+116			}
+117		}
+118	
+119		@Override
+120		public void draw() {
+121	
+122			super.draw();
+123	
+124			if (lightMode) {
+125				GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+126				drawRays();
+127				GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+128			} else {
+129				drawRays();
+130			}
+131		}
+132	
+133		private void drawRays() {
+134	
+135			NoosaScript script = NoosaScript.get();
+136	
+137			texture.bind();
+138	
+139			script.uModel.valueM4(matrix);
+140			script.lighting(rm, gm, bm, am, ra, ga, ba, aa);
+141	
+142			script.camera(camera);
+143			script.drawElements(vertices, indices, nRays * 3);
+144		}
+145	}
+146	

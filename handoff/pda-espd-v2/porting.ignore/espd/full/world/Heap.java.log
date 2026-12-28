@@ -1,0 +1,826 @@
+**app/src/main/java/com/github/epd/sprout/items/Heap.java** — 824 lines, 53 symbols · used by 77 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, +69 more
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Burning;
+8	import com.github.epd.sprout.actors.buffs.Frost;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Mimic;
+11	import com.github.epd.sprout.actors.mobs.RedWraith;
+12	import com.github.epd.sprout.actors.mobs.Wraith;
+13	import com.github.epd.sprout.effects.CellEmitter;
+14	import com.github.epd.sprout.effects.Speck;
+15	import com.github.epd.sprout.effects.Splash;
+16	import com.github.epd.sprout.effects.particles.ElmoParticle;
+17	import com.github.epd.sprout.effects.particles.FlameParticle;
+18	import com.github.epd.sprout.effects.particles.ShadowParticle;
+19	import com.github.epd.sprout.items.artifacts.AlchemistsToolkit;
+20	import com.github.epd.sprout.items.artifacts.Artifact;
+21	import com.github.epd.sprout.items.artifacts.DriedRose;
+22	import com.github.epd.sprout.items.bombs.ActiveMrDestructo;
+23	import com.github.epd.sprout.items.bombs.ActiveMrDestructo2;
+24	import com.github.epd.sprout.items.bombs.Bomb;
+25	import com.github.epd.sprout.items.bombs.ClusterBomb;
+26	import com.github.epd.sprout.items.bombs.DizzyBomb;
+27	import com.github.epd.sprout.items.bombs.DumplingBomb;
+28	import com.github.epd.sprout.items.bombs.HolyHandGrenade;
+29	import com.github.epd.sprout.items.bombs.InactiveMrDestructo;
+30	import com.github.epd.sprout.items.bombs.InactiveMrDestructo2;
+31	import com.github.epd.sprout.items.bombs.SeekingBombItem;
+32	import com.github.epd.sprout.items.bombs.SeekingClusterBombItem;
+33	import com.github.epd.sprout.items.bombs.SmartBomb;
+34	import com.github.epd.sprout.items.food.Blandfruit;
+35	import com.github.epd.sprout.items.food.ChargrilledMeat;
+36	import com.github.epd.sprout.items.food.FrozenCarpaccio;
+37	import com.github.epd.sprout.items.food.Meat;
+38	import com.github.epd.sprout.items.food.MysteryMeat;
+39	import com.github.epd.sprout.items.food.Nut;
+40	import com.github.epd.sprout.items.food.ToastedNut;
+41	import com.github.epd.sprout.items.quest.NornStone;
+42	import com.github.epd.sprout.items.potions.Potion;
+43	import com.github.epd.sprout.items.potions.PotionOfExperience;
+44	import com.github.epd.sprout.items.scrolls.Scroll;
+45	import com.github.epd.sprout.items.wands.Wand;
+46	import com.github.epd.sprout.items.weapon.Weapon;
+47	import com.github.epd.sprout.items.weapon.melee.relic.AresSword;
+48	import com.github.epd.sprout.items.weapon.melee.relic.CromCruachAxe;
+49	import com.github.epd.sprout.items.weapon.melee.relic.LokisFlail;
+50	import com.github.epd.sprout.items.weapon.melee.relic.NeptunusTrident;
+51	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+52	import com.github.epd.sprout.messages.Messages;
+53	import com.github.epd.sprout.plants.Plant.Seed;
+54	import com.github.epd.sprout.sprites.ItemSprite;
+55	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+56	import com.github.epd.sprout.utils.GLog;
+57	import com.watabou.noosa.audio.Sample;
+58	import com.watabou.utils.Bundlable;
+59	import com.watabou.utils.Bundle;
+60	import com.watabou.utils.Random;
+61	
+62	import java.util.Collection;
+63	import java.util.Collections;
+64	import java.util.LinkedList;
+65	
+66	public class Heap implements Bundlable {
+67	
+68		private static final String TXT_MIMIC = Messages.get(Heap.class, "mimic");
+69		//private static final String TXT_MONSTERBOX = "You've opened a world of hurt!";
+70	
+71		private static final int SEEDS_TO_POTION = 3;
+72	
+73		public enum Type {
+74			HEAP, FOR_SALE, CHEST, LOCKED_CHEST, CRYSTAL_CHEST, TOMB, SKELETON, REMAINS, MIMIC, HARD_TOMB //,MONSTERBOX
+75		}
+76	
+77		public Type type = Type.HEAP;
+78	
+79		public int pos = 0;
+80	
+81		public ItemSprite sprite;
+82		public boolean seen = false;
+83	
+84		public LinkedList<Item> items = new LinkedList<>();
+85	
+86		public int image() {
+87			switch (type) {
+88				case HEAP:
+89				case FOR_SALE:
+90					return size() > 0 ? items.peek().image() : 0;
+91				case CHEST:
+92				case MIMIC:
+93					return ItemSpriteSheet.CHEST;
+94				case LOCKED_CHEST:
+95					return ItemSpriteSheet.LOCKED_CHEST;
+96				case CRYSTAL_CHEST:
+97					return ItemSpriteSheet.CRYSTAL_CHEST;
+98				case TOMB:
+99					return ItemSpriteSheet.TOMB;
+100				case SKELETON:
+101					return ItemSpriteSheet.BONES;
+102				case REMAINS:
+103					return ItemSpriteSheet.REMAINS;
+104				case HARD_TOMB:
+105					return ItemSpriteSheet.GRAVE;
+106				//case MONSTERBOX:
+107				//	return ItemSpriteSheet.LOCKED_CHEST;
+108				default:
+109					return 0;
+110			}
+111		}
+112	
+113	
+114		public boolean chestCheck() {
+115			switch (type) {
+116				case HEAP:
+117				case FOR_SALE:
+118				case TOMB:
+119				case SKELETON:
+120				case REMAINS:
+121					return false;
+122				case CRYSTAL_CHEST:
+123				case LOCKED_CHEST:
+124				case MIMIC:
+125				case CHEST:
+126				case HARD_TOMB:
+127					return true;
+128				default:
+129					return false;
+130			}
+131		}
+132	
+133	
+134		public ItemSprite.Glowing glowing() {
+135			return (type == Type.HEAP || type == Type.FOR_SALE) && items.size() > 0 ? items
+136					.peek().glowing() : null;
+137		}
+138	
+139		public void open(Hero hero) {
+140			switch (type) {
+141				//case MONSTERBOX:
+142				//	if (MonsterBox.spawnAt(pos, items) != null) {
+143				//		GLog.n(TXT_MONSTERBOX);
+144				//		destroy();
+145				//	} else {
+146				//		type = Type.CHEST;
+147				//	}
+148				case MIMIC:
+149					if (Mimic.spawnAt(pos, items) != null) {
+150						GLog.n(TXT_MIMIC);
+151						destroy();
+152					} else {
+153						type = Type.CHEST;
+154					}
+155					break;
+156				case TOMB:
+157					Wraith.spawnAround(hero.pos);
+158					break;
+159				case SKELETON:
+160				case REMAINS:
+161					CellEmitter.center(pos).start(Speck.factory(Speck.RATTLE), 0.1f, 3);
+162					for (Item item : items) {
+163						if (item.cursed) {
+164							if (RedWraith.spawnAt(pos) == null) {
+165								hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+166								hero.damage(hero.HP / 2, this);
+167							}
+168							Sample.INSTANCE.play(Assets.SND_CURSED);
+169							break;
+170						}
+171					}
+172					break;
+173				default:
+174			}
+175	
+176			//if (type != Type.MIMIC && type != Type.MONSTERBOX) {
+177			if (type != Type.MIMIC) {
+178				type = Type.HEAP;
+179				sprite.link();
+180				sprite.drop();
+181			}
+182		}
+183	
+184		public int size() {
+185			return items.size();
+186		}
+187	
+188		public Item pickUp() {
+189	
+190			Item item = items.removeFirst();
+191			if (items.isEmpty()) {
+192				destroy();
+193			} else if (sprite != null) {
+194				sprite.view(image(), glowing());
+195			}
+196	
+197			return item;
+198		}
+199	
+200		public Item peek() {
+201			return items.peek();
+202		}
+203	
+204		public void drop(Item item) {
+205	
+206			if (item.stackable && type != Type.FOR_SALE) {
+207	
+208				for (Item i : items) {
+209					if (i.isSimilar(item)) {
+210						i.quantity += item.quantity;
+211						item = i;
+212						break;
+213					}
+214				}
+215				items.remove(item);
+216	
+217			}
+218	
+219			if ((item instanceof Dewdrop || item instanceof YellowDewdrop || item instanceof RedDewdrop
+220					|| item instanceof VioletDewdrop || item instanceof DriedRose.Petal) && type != Type.FOR_SALE) {
+221				items.add(item);
+222			} else {
+223				items.addFirst(item);
+224			}
+225	
+226			if (sprite != null) {
+227				sprite.view(image(), glowing());
+228			}
+229		}
+230	
+231		public void replace(Item a, Item b) {
+232			int index = items.indexOf(a);
+233			if (index != -1) {
+234				items.remove(index);
+235				items.add(index, b);
+236			}
+237		}
+238	
+239		public void burn() {
+240	
+241			if (type == Type.MIMIC) {
+242				Mimic m = Mimic.spawnAt(pos, items);
+243				if (m != null) {
+244					Buff.affect(m, Burning.class).reignite(m);
+245					m.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+246					destroy();
+247				}
+248			}
+249	
+250			if (type != Type.HEAP) {
+251				return;
+252			}
+253	
+254			boolean burnt = false;
+255			boolean evaporated = false;
+256	
+257			for (Item item : items.toArray(new Item[0])) {
+258				if (item instanceof Scroll) {
+259					items.remove(item);
+260					burnt = true;
+261				} else if (item instanceof Dewdrop) {
+262					items.remove(item);
+263					evaporated = true;
+264				} else if (item instanceof Egg) {
+265					((Egg) item).burns++;
+266					burnt = true;
+267				} else if (item instanceof EasterEgg) {
+268					((EasterEgg) item).burns++;
+269					burnt = true;
+270				} else if (item instanceof MysteryMeat) {
+271					replace(item, ChargrilledMeat.cook((MysteryMeat) item));
+272					burnt = true;
+273				} else if (item instanceof Meat) {
+274					replace(item, ChargrilledMeat.cook((Meat) item));
+275					burnt = true;
+276				} else if (item instanceof Nut) {
+277					replace(item, ToastedNut.cook((Nut) item));
+278					burnt = true;
+279				} else if (item instanceof Bomb) {
+280					items.remove(item);
+281					((Bomb) item).explode(pos);
+282					// stop processing the burning, it will be replaced by the
+283					// explosion.
+284					return;
+285				}
+286			}
+287	
+288			if (burnt || evaporated) {
+289	
+290				if (Dungeon.visible[pos]) {
+291					if (burnt) {
+292						burnFX(pos);
+293					} else {
+294						evaporateFX(pos);
+295					}
+296				}
+297	
+298				if (isEmpty()) {
+299					destroy();
+300				} else if (sprite != null) {
+301					sprite.view(image(), glowing());
+302				}
+303	
+304			}
+305		}
+306	
+307		public void removeSeekingBomb() {
+308			for (Item item : items.toArray(new Item[0])) {
+309				if (item instanceof SeekingBombItem) {
+310					items.remove(item);
+311				}
+312	
+313			}
+314		}
+315	
+316		// Note: should not be called to initiate an explosion, but rather by an
+317		// explosion that is happening.
+318		public void explode() {
+319	
+320			// breaks open most standard containers, mimics die.
+321			if (type == Type.MIMIC || type == Type.CHEST || type == Type.SKELETON) {
+322				type = Type.HEAP;
+323				sprite.link();
+324				sprite.drop();
+325				return;
+326			}
+327	
+328			if (type != Type.HEAP) {
+329	
+330				return;
+331	
+332			} else {
+333	
+334				for (Item item : items.toArray(new Item[0])) {
+335	
+336					if (item instanceof Potion && Random.Float() < 0.10f) {
+337						items.remove(item);
+338						((Potion) item).shatter(pos);
+339	
+340					} else if (item instanceof Bomb) {
+341						items.remove(item);
+342						((Bomb) item).explode(pos);
+343						// stop processing current explosion, it will be replaced by
+344						// the new one.
+345						return;
+346					} else if (item instanceof DizzyBomb) {
+347						items.remove(item);
+348						((DizzyBomb) item).explode(pos);
+349						// stop processing current explosion, it will be replaced by
+350						// the new one.
+351						return;
+352					} else if (item instanceof SmartBomb) {
+353						items.remove(item);
+354						((SmartBomb) item).explode(pos);
+355						// stop processing current explosion, it will be replaced by
+356						// the new one.
+357						return;
+358					} else if (item instanceof SeekingBombItem) {
+359						items.remove(item);
+360						((Bomb) item).explode(pos);
+361						// stop processing current explosion, it will be replaced by
+362						// the new one.
+363						return;
+364					} else if (item instanceof SeekingClusterBombItem) {
+365						items.remove(item);
+366						((ClusterBomb) item).explode(pos);
+367						// stop processing current explosion, it will be replaced by
+368						// the new one.
+369						return;
+370					} else if (item instanceof ClusterBomb) {
+371						items.remove(item);
+372						((ClusterBomb) item).explode(pos);
+373						// stop processing current explosion, it will be replaced by
+374						// the new one.
+375						return;
+376	
+377						// unique and upgraded items can endure the blast
+378					} else if (!(item.level > 0 || item.unique) && Random.Float() < 0.10f)
+379						items.remove(item);
+380	
+381				}
+382	
+383				if (items.isEmpty())
+384					destroy();
+385			}
+386		}
+387	
+388		// Note: should not be called to initiate an explosion, but rather by an
+389		// explosion that is happening.
+390		public void holyexplode() {
+391	
+392			for (Item item : items.toArray(new Item[0])) {
+393	
+394				if (item.cursed) {
+395					item.cursed = false;
+396					if (item.isUpgradable() && item.level < 0) {
+397						item.upgrade(-item.level);
+398					} //upgrade to even
+399				}
+400	
+401				if (item instanceof HolyHandGrenade) {
+402					items.remove(item);
+403					((HolyHandGrenade) item).explode(pos);
+404					// stop processing current explosion, it will be replaced by
+405					// the new one.
+406					return;
+407					// unique and upgraded items can endure the blast
+408				}
+409	
+410			}
+411	
+412	
+413			if (items.isEmpty())
+414				destroy();
+415		}
+416	
+417		// Note: should not be called to initiate an explosion, but rather by an
+418		// explosion that is happening.
+419		public void dumpexplode() {
+420	
+421	
+422			if (type != Type.HEAP) {
+423	
+424				return;
+425	
+426			} else {
+427	
+428				for (Item item : items.toArray(new Item[0])) {
+429	
+430	
+431					if (item instanceof DumplingBomb) {
+432						items.remove(item);
+433						((DumplingBomb) item).explode(pos);
+434						// stop processing current explosion, it will be replaced by
+435						// the new one.
+436						return;
+437						// unique and upgraded items can endure the blast
+438					}
+439				}
+440	
+441				if (items.isEmpty())
+442					destroy();
+443			}
+444		}
+445	
+446		public int dewdrops() {
+447	
+448			if (type != Type.HEAP) {
+449				return 0;
+450			}
+451	
+452			int drops = 0;
+453	
+454			for (Item item : items.toArray(new Item[0])) {
+455				if (item instanceof Dewdrop) {
+456					drops++;
+457				} else if (item instanceof VioletDewdrop) {
+458					drops++;
+459				} else if (item instanceof RedDewdrop) {
+460					drops++;
+461				} else if (item instanceof YellowDewdrop) {
+462					drops++;
+463				}
+464			}
+465	
+466			return drops;
+467		}
+468	
+469	
+470		public void lit() {
+471			if (type != Type.HEAP) {
+472				return;
+473			}
+474			for (Item item : items.toArray(new Item[0])) {
+475				if (item instanceof Egg) {
+476					((Egg) item).lits++;
+477				} else if (item instanceof EasterEgg) {
+478					((EasterEgg) item).lits++;
+479				} else if (item instanceof InactiveMrDestructo) {
+480					if (item.quantity > 1){
+481						item.quantity(item.quantity() - 1);
+482						Dungeon.level.drop(new ActiveMrDestructo(), pos).sprite.drop();
+483					} else {
+484						items.remove(item);
+485						Dungeon.level.drop(new ActiveMrDestructo(), pos).sprite.drop();
+486					}
+487				} else if (item instanceof InactiveMrDestructo2) {
+488					if (item.quantity > 1){
+489						item.quantity(item.quantity() - 1);
+490						Dungeon.level.drop(new ActiveMrDestructo2(), pos).sprite.drop();
+491					} else {
+492						items.remove(item);
+493						Dungeon.level.drop(new ActiveMrDestructo2(), pos).sprite.drop();
+494					}
+495				}
+496			}
+497		}
+498	
+499	
+500		public void summon() {
+501			if (type != Type.HEAP) {
+502				return;
+503			}
+504			for (Item item : items.toArray(new Item[0])) {
+505				if (item instanceof Egg) {
+506					((Egg) item).summons++;
+507				} else if (item instanceof EasterEgg) {
+508					((EasterEgg) item).summons++;
+509				}
+510			}
+511		}
+512	
+513		public void poison() {
+514			if (type != Type.HEAP) {
+515				return;
+516			}
+517			for (Item item : items.toArray(new Item[0])) {
+518				if (item instanceof Egg) {
+519					((Egg) item).poisons++;
+520				} else if (item instanceof EasterEgg) {
+521					((EasterEgg) item).poisons++;
+522				}
+523			}
+524		}
+525	
+526		public void freeze() {
+527	
+528			if (type == Type.MIMIC) {
+529				Mimic m = Mimic.spawnAt(pos, items);
+530				if (m != null) {
+531					Buff.prolong(m, Frost.class,
+532							Frost.duration(m) * Random.Float(1.0f, 1.5f));
+533					destroy();
+534				}
+535			}
+536	
+537	
+538			if (type != Type.HEAP) {
+539				return;
+540			}
+541	
+542			boolean frozen = false;
+543			for (Item item : items.toArray(new Item[0])) {
+544				if (item instanceof MysteryMeat) {
+545					replace(item, FrozenCarpaccio.cook((MysteryMeat) item));
+546					frozen = true;
+547				} else if (item instanceof Potion) {
+548					if (items != null) {
+549						items.remove(item);
+550						((Potion) item).shatter(pos);
+551						frozen = true;
+552					}
+553				} else if (item instanceof Egg) {
+554					((Egg) item).freezes++;
+555					frozen = true;
+556				} else if (item instanceof EasterEgg) {
+557					((EasterEgg) item).freezes++;
+558				} else if (item instanceof Bomb) {
+559					((Bomb) item).fuse = null;
+560					frozen = true;
+561				} else if (item instanceof Meat) {
+562					replace(item, FrozenCarpaccio.cook((Meat) item));
+563					frozen = true;
+564				}
+565			}
+566	
+567			if (frozen) {
+568				if (isEmpty()) {
+569					destroy();
+570				} else if (sprite != null) {
+571					sprite.view(image(), glowing());
+572				}
+573			}
+574		}
+575	
+576		public Item transmute() {
+577	
+578			CellEmitter.get(pos).burst(Speck.factory(Speck.BUBBLE), 3);
+579			Splash.at(pos, 0xFFFFFF, 3);
+580	
+581			float chances[] = new float[items.size()];
+582			int count = 0;
+583	
+584			if (items.size() == 2 && items.get(0) instanceof Seed
+585					&& items.get(1) instanceof Blandfruit) {
+586	
+587				Sample.INSTANCE.play(Assets.SND_PUFF);
+588				CellEmitter.center(pos).burst(Speck.factory(Speck.EVOKE), 3);
+589	
+590				Blandfruit result = new Blandfruit();
+591				result.cook((Seed) items.get(0));
+592	
+593				destroy();
+594	
+595				return result;
+596	
+597			}
+598	
+599			int index = 0;
+600			for (Item item : items) {
+601				if (item instanceof Seed) {
+602					count += item.quantity;
+603					chances[index++] = item.quantity;
+604				} else {
+605					count = 0;
+606					break;
+607				}
+608			}
+609	
+610			// alchemists toolkit gives a chance to cook a potion in two or even one
+611			// seeds
+612			AlchemistsToolkit.alchemy alchemy = Dungeon.hero
+613					.buff(AlchemistsToolkit.alchemy.class);
+614			int bonus = alchemy != null ? alchemy.level() : -1;
+615	
+616			if (bonus != -1 ? alchemy.tryCook(count) : count >= SEEDS_TO_POTION) {
+617	
+618				CellEmitter.get(pos).burst(Speck.factory(Speck.WOOL), 6);
+619				Sample.INSTANCE.play(Assets.SND_PUFF);
+620	
+621				Item potion;
+622	
+623				if (Random.Int(count + bonus) == 0) {
+624	
+625					CellEmitter.center(pos).burst(Speck.factory(Speck.EVOKE), 3);
+626	
+627					destroy();
+628	
+629					potion = Generator.random(Generator.Category.POTION);
+630	
+631				} else {
+632	
+633					Seed proto = (Seed) items.get(Random.chances(chances));
+634					Class<? extends Item> itemClass = proto.alchemyClass;
+635	
+636					destroy();
+637	
+638					if (itemClass == null) {
+639						potion = Generator.random(Generator.Category.POTION);
+640					} else {
+641						try {
+642							potion = itemClass.newInstance();
+643						} catch (Exception e) {
+644							return null;
+645						}
+646					}
+647				}
+648	
+649				// not a buff per-se, meant to cancel out higher potion accuracy
+650				// when ppl are farming for potions of exp.
+651				if (bonus > 0)
+652					if (Random.Int(1000 / bonus) == 0)
+653						return new PotionOfExperience();
+654	
+655				return potion;
+656	
+657			} else {
+658				return null;
+659			}
+660		}
+661	
+662		public Weapon consecrate() {
+663	
+664			CellEmitter.get(pos).burst(Speck.factory(Speck.FORGE), 3);
+665			Splash.at(pos, 0xFFFFFF, 3);
+666	
+667			int count = 0;
+668			int type = 0;
+669	
+670			for (Item item : items) {
+671				if (item instanceof NornStone) {
+672					count += item.quantity;
+673					if (type == 0) {
+674						type = ((NornStone) item).type;
+675					} else if (Random.Int(3) < item.quantity) {
+676						type = ((NornStone) item).type;
+677					}
+678				} else {
+679					count = 0;
+680					break;
+681				}
+682			}
+683	
+684			Weapon weapon;
+685	
+686			if (count >= SEEDS_TO_POTION) {
+687	
+688				CellEmitter.get(pos).burst(Speck.factory(Speck.WOOL), 6);
+689				Sample.INSTANCE.play(Assets.SND_PUFF);
+690	
+691				destroy();
+692	
+693				switch (type) {
+694					case 1:
+695						weapon = new JupitersWraith();
+696						weapon.enchantJupiter();
+697						break;
+698					case 2:
+699						weapon = new AresSword();
+700						weapon.enchantAres();
+701						break;
+702					case 3:
+703						weapon = new CromCruachAxe();
+704						weapon.enchantLuck();
+705						break;
+706					case 4:
+707						weapon = new LokisFlail();
+708						weapon.enchantLoki();
+709						break;
+710					case 5:
+711						weapon = new NeptunusTrident();
+712						weapon.enchantNeptune();
+713						break;
+714					default:
+715						weapon = new AresSword();
+716						weapon.enchantAres();
+717						break;
+718				}
+719	
+720				return weapon;
+721	
+722			} else {
+723				return null;
+724			}
+725		}
+726	
+727	
+728		public static void burnFX(int pos) {
+729			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+730			Sample.INSTANCE.play(Assets.SND_BURNING);
+731		}
+732	
+733		public static void evaporateFX(int pos) {
+734			CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 5);
+735		}
+736	
+737		public boolean isEmpty() {
+738			return items == null || items.size() == 0;
+739		}
+740	
+741		public void destroy() {
+742			Dungeon.level.heaps.remove(this.pos);
+743			if (sprite != null) {
+744				sprite.kill();
+745			}
+746			items.clear();
+747		}
+748	
+749		@Override
+750		public String toString() {
+751			switch (type) {
+752				case CHEST:
+753				case MIMIC:
+754					return Messages.get(this, "chest");
+755				case LOCKED_CHEST:
+756					return Messages.get(this, "locked_chest");
+757				case CRYSTAL_CHEST:
+758					return Messages.get(this, "crystal_chest");
+759				case TOMB:
+760					return Messages.get(this, "tomb");
+761				case SKELETON:
+762					return Messages.get(this, "skeleton");
+763				case REMAINS:
+764					return Messages.get(this, "remains");
+765				case HARD_TOMB:
+766					return Messages.get(this, "hardtomb");
+767				default:
+768					return peek().toString();
+769			}
+770		}
+771	
+772		public String info() {
+773			switch (type) {
+774				case CHEST:
+775				case MIMIC:
+776					return Messages.get(this, "chest_desc");
+777				case LOCKED_CHEST:
+778					return Messages.get(this, "locked_chest_desc");
+779				case CRYSTAL_CHEST:
+780					if (peek() instanceof Artifact)
+781						return Messages.get(this, "crystal_chest_desc", Messages.get(this, "artifact"));
+782					else if (peek() instanceof Wand)
+783						return Messages.get(this, "crystal_chest_desc", Messages.get(this, "wand"));
+784					else
+785						return Messages.get(this, "crystal_chest_desc", Messages.get(this, "ring"));
+786				case TOMB:
+787					return Messages.get(this, "tomb_desc");
+788				case SKELETON:
+789					return Messages.get(this, "skeleton_desc");
+790				case REMAINS:
+791					return Messages.get(this, "remains_desc");
+792				case HARD_TOMB:
+793					return Messages.get(this, "hardtomb_desc");
+794				default:
+795					return peek().info();
+796			}
+797		}
+798	
+799		private static final String POS = "pos";
+800		private static final String SEEN = "seen";
+801		private static final String TYPE = "type";
+802		private static final String ITEMS = "items";
+803	
+804		@SuppressWarnings("unchecked")
+805		@Override
+806		public void restoreFromBundle(Bundle bundle) {
+807			pos = bundle.getInt(POS);
+808			seen = bundle.getBoolean(SEEN);
+809			type = Type.valueOf(bundle.getString(TYPE));
+810			items = new LinkedList<Item>(
+811					(Collection<Item>) ((Collection<?>) bundle.getCollection(ITEMS)));
+812			items.removeAll(Collections.singleton(null));
+813		}
+814	
+815		@Override
+816		public void storeInBundle(Bundle bundle) {
+817			bundle.put(POS, pos);
+818			bundle.put(SEEN, seen);
+819			bundle.put(TYPE, type.toString());
+820			bundle.put(ITEMS, items);
+821		}
+822	
+823	}
+824	

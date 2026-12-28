@@ -1,0 +1,21 @@
+
+Callers of "earnExp" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.hero::Hero::earnExp (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1506 (4):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:20
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:547
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:103
+
+method      playtest
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:282
+
+
+method com.github.epd.sprout.actors.mobs.pets::PET::earnExp (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:178 (0):
+
+  (no callers)

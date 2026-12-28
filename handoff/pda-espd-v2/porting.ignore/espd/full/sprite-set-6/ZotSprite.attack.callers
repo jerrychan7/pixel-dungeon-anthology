@@ -1,0 +1,5 @@
+
+Callers of "ZotSprite.attack" (0):
+
+method com.github.epd.sprout.sprites::ZotSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:66
+[i] No callers found for "ZotSprite.attack"

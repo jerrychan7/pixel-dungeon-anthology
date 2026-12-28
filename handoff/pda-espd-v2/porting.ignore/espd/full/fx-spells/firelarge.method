@@ -1,0 +1,5 @@
+
+Callers of "firelarge" (0):
+
+method com.github.epd.sprout.effects::MagicMissile::firelarge (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:80
+[i] No callers found for "firelarge"

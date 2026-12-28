@@ -1,0 +1,56 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java** — 54 lines, 4 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.items.Generator;
+5	import com.github.epd.sprout.items.consumables.Honeypot;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.potions.PotionOfLiquidFlame;
+8	import com.github.epd.sprout.levels.Level;
+9	import com.github.epd.sprout.levels.Terrain;
+10	import com.github.epd.sprout.levels.painters.Painter;
+11	import com.watabou.utils.Random;
+12	
+13	public class StorageRoom extends SpecialRoom {
+14	
+15		public void paint(Level level) {
+16	
+17			final int floor = Terrain.EMPTY_SP;
+18	
+19			Painter.fill(level, this, Terrain.WALL);
+20			Painter.fill(level, this, 1, floor);
+21	
+22			boolean honeyPot = Random.Int(2) == 0;
+23	
+24			int n = Random.IntRange(3, 4);
+25			for (int i = 0; i < n; i++) {
+26				int pos;
+27				do {
+28					pos = level.pointToCell(random());
+29				} while (level.map[pos] != floor);
+30				if (honeyPot) {
+31					level.drop(new Honeypot(), pos);
+32					honeyPot = false;
+33				} else
+34					level.drop(prize(level), pos);
+35			}
+36	
+37			entrance().set(Door.Type.BARRICADE);
+38			level.addItemToSpawn(new PotionOfLiquidFlame());
+39		}
+40	
+41		private static Item prize(Level level) {
+42	
+43			if (Random.Int(2) != 0) {
+44				Item prize = level.findPrizeItem();
+45				if (prize != null)
+46					return prize;
+47			}
+48	
+49			return Generator.random(Random.oneOf(Generator.Category.POTION,
+50					Generator.Category.SCROLL, Generator.Category.FOOD,
+51					Generator.Category.GOLD));
+52		}
+53	}
+54	

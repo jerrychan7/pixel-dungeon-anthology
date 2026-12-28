@@ -1,0 +1,29 @@
+
+Callers of "WndCatalogus" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndCatalogus (java) — app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:20 (4):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:18
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:287
+
+method      onLongClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:114
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:193
+
+
+method com.github.epd.sprout.windows::WndCatalogus::WndCatalogus (java) — app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:43 (3):
+
+method      select [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:83
+
+method      select [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:76
+
+method      WndCatalogus (calls itself) [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:71
+

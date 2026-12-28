@@ -1,0 +1,5 @@
+8	public class Blindness extends FlavourBuff {
+12			super.detach();
+18			return BuffIndicator.BLINDNESS;
+23			return Messages.get(this, "name");
+28			return Messages.get(this, "desc", dispTurns());

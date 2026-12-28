@@ -1,0 +1,42 @@
+$ node scripts/porting.ts show app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java --variant espd
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java：行数 299；类型 1、方法 21、属性 17；字段 8、常量 9、枚举常量 0；匿名类 0、匿名方法 0。
+类 `PET` L31–299；字段 8、常量 9
+  字段 `level` L42
+  字段 `kills` L43
+  字段 `type` L44
+  字段 `experience` L45
+  字段 `cooldown` L46
+  字段 `goaways` L47
+  字段 `callback` L48
+  字段 `stay` L49
+  常量 `KILLS` L51
+  常量 `LEVEL` L52
+  常量 `TYPE` L53
+  常量 `EXPERIENCE` L54
+  常量 `COOLDOWN` L55
+  常量 `GOAWAYS` L56
+  常量 `CALLBACK` L57
+  常量 `STAY` L58
+  `storeInBundle` L61–72 `void (Bundle bundle)`
+  `restoreFromBundle` L74–86 `void (Bundle bundle)`
+  `throwItem` L88–97 `void ()`
+  `adjustStats` L99–100 `void (int level)`
+  `spawn` L102–105 `void (int level)`
+  `act` L107–112 `boolean ()`
+  `damage` L115–129 `void (int dmg, Object src)`
+  `defenseProc` L131–140 `int (Char enemy, int damage)`
+  `die` L142–151 `void (Object cause)`
+  `speed` L153–168 `float ()`
+  `flee` L170–176 `void ()`
+  `earnExp` L178–188 `void (int exp)`
+  `chooseEnemy` L190–215 `Char ()`
+  `getCloser` L217–237 `boolean (int target)`
+  `checkNearbyHero` L239–241 `boolean ()`
+  `wanderLocation` L243–258 `int ()`
+  `aggro` L260–264 `void (Char ch)`
+  `beckon` L266–268 `void (int cell)`
+  `assignPet` L271–279 `void (PET pet)`
+  `interact` L281 `boolean ()`
+  常量 `IMMUNITIES` L283
+  `immunities` L295–298 `HashSet<Class<?>> ()`

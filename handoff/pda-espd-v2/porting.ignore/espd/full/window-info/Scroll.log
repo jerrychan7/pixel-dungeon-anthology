@@ -1,0 +1,136 @@
+17	public abstract class Scroll extends Item {
+19		protected int initials;
+21		private static final String TXT_BLINDED = Messages.get(Scroll.class, "blinded");
+23		private static final String TXT_CURSED = Messages.get(Scroll.class, "cursed");
+25		public static final String AC_READ = Messages.get(Scroll.class, "ac_read");
+27		protected static final float TIME_TO_READ = 1f;
+29		private static final Class<?>[] scrolls = {ScrollOfIdentify.class,
+30				ScrollOfMagicMapping.class, ScrollOfRecharging.class,
+31				ScrollOfRemoveCurse.class, ScrollOfTeleportation.class,
+32				ScrollOfUpgrade.class, ScrollOfRage.class, ScrollOfTerror.class,
+33				ScrollOfLullaby.class, ScrollOfMagicalInfusion.class,
+34				ScrollOfPsionicBlast.class, ScrollOfMirrorImage.class, ScrollOfRegrowth.class};
+35		private static final String[] runes = {
+36				Messages.get(Scroll.class, "kaunan"),
+37				Messages.get(Scroll.class, "sowilo"),
+38				Messages.get(Scroll.class, "laguz"),
+39				Messages.get(Scroll.class, "yngvi"),
+40				Messages.get(Scroll.class, "gyfu"),
+41				Messages.get(Scroll.class, "raido"),
+42				Messages.get(Scroll.class, "isaz"),
+43				Messages.get(Scroll.class, "mannaz"),
+44				Messages.get(Scroll.class, "naudiz"),
+45				Messages.get(Scroll.class, "berkanan"),
+46				Messages.get(Scroll.class, "ncosrane"),
+47				Messages.get(Scroll.class, "tiwaz"),
+48				Messages.get(Scroll.class, "nendil")};
+49		private static final Integer[] images = {ItemSpriteSheet.SCROLL_KAUNAN,
+50				ItemSpriteSheet.SCROLL_SOWILO, ItemSpriteSheet.SCROLL_LAGUZ,
+51				ItemSpriteSheet.SCROLL_YNGVI, ItemSpriteSheet.SCROLL_GYFU,
+52				ItemSpriteSheet.SCROLL_RAIDO, ItemSpriteSheet.SCROLL_ISAZ,
+53				ItemSpriteSheet.SCROLL_MANNAZ, ItemSpriteSheet.SCROLL_NAUDIZ,
+54				ItemSpriteSheet.SCROLL_BERKANAN, ItemSpriteSheet.SCROLL_NCOSRANE,
+55				ItemSpriteSheet.SCROLL_TIWAZ, ItemSpriteSheet.SCROLL_NENDIL};
+57		private static ItemStatusHandler<Scroll> handler;
+59		private String rune;
+61		public boolean ownedByBook = false;
+63		{
+64			stackable = true;
+65			defaultAction = AC_READ;
+66		}
+68		@SuppressWarnings("unchecked")
+69		public static void initLabels() {
+70			handler = new ItemStatusHandler<Scroll>(
+71					(Class<? extends Scroll>[]) scrolls, runes, images);
+72		}
+74		public static void save(Bundle bundle) {
+75			handler.save(bundle);
+76		}
+78		@SuppressWarnings("unchecked")
+79		public static void restore(Bundle bundle) {
+80			handler = new ItemStatusHandler<Scroll>(
+81					(Class<? extends Scroll>[]) scrolls, runes, images, bundle);
+82		}
+84		public Scroll() {
+85			super();
+86			syncVisuals();
+87		}
+89		@Override
+90		public void syncVisuals() {
+91			image = handler.image(this);
+92			rune = handler.label(this);
+93		}
+95		@Override
+96		public ArrayList<String> actions(Hero hero) {
+97			ArrayList<String> actions = super.actions(hero);
+98			actions.add(AC_READ);
+99			return actions;
+100		}
+102		@Override
+103		public void execute(Hero hero, String action) {
+104			if (action.equals(AC_READ)) {
+106				if (hero.buff(Blindness.class) != null) {
+107					GLog.w(TXT_BLINDED);
+108				} else if (hero.buff(UnstableSpellbook.bookRecharge.class) != null
+109						&& hero.buff(UnstableSpellbook.bookRecharge.class)
+110						.isCursed()
+111						&& !(this instanceof ScrollOfRemoveCurse)) {
+112					GLog.n(TXT_CURSED);
+113				} else {
+114					curUser = hero;
+115					curItem = detach(hero.belongings.backpack);
+116					doRead();
+117				}
+119			} else {
+121				super.execute(hero, action);
+123			}
+124		}
+126		abstract protected void doRead();
+128		public boolean isKnown() {
+129			return handler.isKnown(this);
+130		}
+132		public void setKnown() {
+133			if (!isKnown() && !ownedByBook) {
+134				handler.know(this);
+135				updateQuickslot();
+136			}
+137		}
+139		@Override
+140		public Item identify() {
+141			setKnown();
+142			return super.identify();
+143		}
+145		@Override
+146		public String name() {
+147			return isKnown() ? name : Messages.get(this, "unknown_name", rune);
+148		}
+150		@Override
+151		public String info() {
+152			return isKnown() ? desc()
+153					: Messages.get(this, "unknown_desc", rune);
+154		}
+156		@Override
+157		public boolean isUpgradable() {
+158			return false;
+159		}
+161		@Override
+162		public boolean isIdentified() {
+163			return isKnown();
+164		}
+166		public static HashSet<Class<? extends Scroll>> getKnown() {
+167			return handler.known();
+168		}
+170		public static HashSet<Class<? extends Scroll>> getUnknown() {
+171			return handler.unknown();
+172		}
+174		public static boolean allKnown() {
+175			return handler.known().size() == scrolls.length;
+176		}
+178		@Override
+179		public int price() {
+180			return 15 * quantity;
+181		}
+183		public Integer initials() {
+184			return isKnown() ? initials : null;
+185		}
+186	}

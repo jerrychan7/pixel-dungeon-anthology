@@ -1,0 +1,1036 @@
+{
+  "symbol": "tileCenterToWorld",
+  "targets": [
+    {
+      "name": "tileCenterToWorld",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 62,
+      "id": "method:14188461a3c85f1d1091f73c6d961af4",
+      "qualifiedName": "com.github.epd.sprout::DungeonTilemap::tileCenterToWorld",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "DungeonTilemap.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "tileCenterToWorld",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+        "startLine": 62,
+        "id": "method:14188461a3c85f1d1091f73c6d961af4",
+        "qualifiedName": "com.github.epd.sprout::DungeonTilemap::tileCenterToWorld",
+        "language": "java"
+      },
+      "roots": [
+        "method:14188461a3c85f1d1091f73c6d961af4"
+      ],
+      "callers": [
+        {
+          "id": "method:000ebe9de337004295cb23bfa68718c3",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+          "startLine": 110,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            114
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:09f7267198266d72bab1aa7f618dc91b",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+          "startLine": 150,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            153
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0b74238ccd82deb16e2690fab2663825",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java",
+          "startLine": 43,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1072664dc984601722d2422e43d1de14",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java",
+          "startLine": 43,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:147534150ef8f3e52f39856f7c953286",
+          "name": "Arc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 101,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            102,
+            103
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1774db9767ceb1c08aa734963f8dfd6f",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java",
+          "startLine": 42,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1e19848d85e5eded7e829cf76ce43d35",
+          "name": "Sink",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 166,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            171
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2718258b550b277d6978318f27936132",
+          "name": "at",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+          "startLine": 13,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:42ce7505f6b2ab4607c8c4c639f3f98d",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            35,
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4806daceed7b4784d23bcecd70ddb138",
+          "name": "Smoke",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 161,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            166
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4b29b71fc06f73e4df86ad42951454e0",
+          "name": "Compass",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+          "startLine": 20,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6a6ced8af5eeb913689334154b1ec237",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+          "startLine": 93,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            98
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7c2f2b39e3926fa46d4d7d7443ebb7fb",
+          "name": "affectItem",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+          "startLine": 60,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8220fb92201ecdd6afd18a59163cc187",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+          "startLine": 96,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            101
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:886053fb11da72f77bb03427ac6b8d77",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java",
+          "startLine": 43,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8b43137c35475ac99fd46ebb8e1182be",
+          "name": "Torch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 141,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            146
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:997c5ae4b45f4736a73fcf00a8c803c7",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java",
+          "startLine": 42,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:99e1131431ac7980b44f6a2d4e17b56a",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 124,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            170
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:abe48d8abba4353e0bc0e6b7f141b219",
+          "name": "affectHero",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+          "startLine": 25,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b0da14d33b6cead9fccf1ffcef659cae",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+          "startLine": 107,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b45b1c885295754c35a8427d05f1063c",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java",
+          "startLine": 43,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:be31ac897346ae1adcd0bcf547fcd7db",
+          "name": "Arc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 106,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            107
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bfcf1df563ef14b0835dbb3abf29bb37",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 199,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            203
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d35ec357fd307fb7a936edd79cab34d1",
+          "name": "Arc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 110,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            111
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:000ebe9de337004295cb23bfa68718c3",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 114,
+          "column": 75,
+          "provenance": null
+        },
+        {
+          "source": "method:09f7267198266d72bab1aa7f618dc91b",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 153,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "method:0b74238ccd82deb16e2690fab2663825",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 49,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:1072664dc984601722d2422e43d1de14",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 49,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:147534150ef8f3e52f39856f7c953286",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 102,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:147534150ef8f3e52f39856f7c953286",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 103,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:1774db9767ceb1c08aa734963f8dfd6f",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 48,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:1e19848d85e5eded7e829cf76ce43d35",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 171,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:2718258b550b277d6978318f27936132",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 14,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:42ce7505f6b2ab4607c8c4c639f3f98d",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 35,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:42ce7505f6b2ab4607c8c4c639f3f98d",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 36,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:4806daceed7b4784d23bcecd70ddb138",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 166,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:4b29b71fc06f73e4df86ad42951454e0",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 27,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:6a6ced8af5eeb913689334154b1ec237",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 98,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:7c2f2b39e3926fa46d4d7d7443ebb7fb",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 66,
+          "column": 41,
+          "provenance": null
+        },
+        {
+          "source": "method:8220fb92201ecdd6afd18a59163cc187",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 101,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:886053fb11da72f77bb03427ac6b8d77",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 49,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:8b43137c35475ac99fd46ebb8e1182be",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 146,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:997c5ae4b45f4736a73fcf00a8c803c7",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 48,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:99e1131431ac7980b44f6a2d4e17b56a",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 170,
+          "column": 69,
+          "provenance": null
+        },
+        {
+          "source": "method:abe48d8abba4353e0bc0e6b7f141b219",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 29,
+          "column": 40,
+          "provenance": null
+        },
+        {
+          "source": "method:b0da14d33b6cead9fccf1ffcef659cae",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 110,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "method:b45b1c885295754c35a8427d05f1063c",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 49,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:be31ac897346ae1adcd0bcf547fcd7db",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 107,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:bfcf1df563ef14b0835dbb3abf29bb37",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 203,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:d35ec357fd307fb7a936edd79cab34d1",
+          "target": "method:14188461a3c85f1d1091f73c6d961af4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileCenterToWorld"
+          },
+          "line": 111,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 24,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+      "startLine": 110,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        114
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+      "startLine": 150,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        153
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java",
+      "startLine": 43,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java",
+      "startLine": 43,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Arc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 101,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        102,
+        103
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java",
+      "startLine": 42,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Sink",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 166,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        171
+      ],
+      "recursive": false
+    },
+    {
+      "name": "at",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+      "startLine": 13,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        35,
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Smoke",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 161,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        166
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Compass",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+      "startLine": 20,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+      "startLine": 93,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        98
+      ],
+      "recursive": false
+    },
+    {
+      "name": "affectItem",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+      "startLine": 60,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+      "startLine": 96,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        101
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java",
+      "startLine": 43,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Torch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 141,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        146
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java",
+      "startLine": 42,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 124,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        170
+      ],
+      "recursive": false
+    },
+    {
+      "name": "affectHero",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+      "startLine": 25,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+      "startLine": 107,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java",
+      "startLine": 43,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Arc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 106,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        107
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 199,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        203
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Arc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 110,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        111
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 24,
+  "limit": 500,
+  "truncated": false
+}

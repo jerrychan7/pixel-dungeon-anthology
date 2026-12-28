@@ -1,0 +1,7 @@
+
+Callers of "ScrollOfTerror" (1):
+
+class com.github.epd.sprout.items.scrolls::ScrollOfTerror (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java:16
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:89
+

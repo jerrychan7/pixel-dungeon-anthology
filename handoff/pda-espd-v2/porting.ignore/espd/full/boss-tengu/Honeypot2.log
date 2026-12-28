@@ -1,0 +1,123 @@
+**app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java** — 223 lines, 28 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+70		public Item shatter(Char owner, int pos) {
+71	
+72			if (Dungeon.visible[pos]) {
+73				Sample.INSTANCE.play(Assets.SND_SHATTER);
+74				Splash.at(pos, 0xffd500, 5);
+75			}
+76	
+77			int newPos = pos;
+78			if (Actor.findChar(pos) != null) {
+79				ArrayList<Integer> candidates = new ArrayList<Integer>();
+80				boolean[] passable = Level.passable;
+81	
+82				for (int n : PathFinder.NEIGHBOURS4) {
+83					int c = pos + n;
+84					if (passable[c] && Actor.findChar(c) == null) {
+85						candidates.add(c);
+86					}
+87				}
+88	
+89				newPos = candidates.size() > 0 ? Random.element(candidates) : -1;
+90			}
+91	
+92			if (newPos != -1) {
+93				Bee bee = new Bee();
+94				bee.spawn(Dungeon.depth);
+95				bee.setPotInfo(pos, owner);
+96				bee.HP = bee.HT;
+97				bee.pos = newPos;
+98	
+99				GameScene.add(bee);
+100				Actor.addDelayed(new Pushing(bee, pos, newPos), -1f);
+101	
+102				bee.sprite.alpha(0);
+103				bee.sprite.parent.add(new AlphaTweener(bee.sprite, 1, 0.15f));
+104	
+105				Sample.INSTANCE.play(Assets.SND_BEE);
+106				return new ShatteredPot().setBee(bee);
+107			} else {
+108				return this;
+109			}
+110		}
+111	
+112		@Override
+113		public boolean isUpgradable() {
+114			return false;
+115		}
+116	
+117		@Override
+118		public boolean isIdentified() {
+119			return true;
+120		}
+121	
+122		@Override
+123		public int price() {
+124			return 30 * quantity;
+125		}
+126	
+127		@Override
+128		public String info() {
+129			return Messages.get(this, "desc");
+130		}
+131	
+132		// The bee's broken 'home', all this item does is let its bee know where it
+133		// is, and who owns it (if anyone).
+134		public static class ShatteredPot extends Item {
+135	
+136			{
+137				name = Messages.get(this, "name");
+138				image = ItemSpriteSheet.SHATTPOT;
+139				stackable = false;
+140			}
+141	
+142			private int myBee;
+143			private int beeDepth;
+144	
+145			public Item setBee(Char bee) {
+146				myBee = bee.id();
+147				beeDepth = Dungeon.depth;
+148				return this;
+149			}
+150	
+151			@Override
+152			public boolean doPickUp(Hero hero) {
+153				if (super.doPickUp(hero)) {
+154					setHolder(hero);
+155					return true;
+156				} else
+157					return false;
+158			}
+159	
+160			@Override
+161			public void doDrop(Hero hero) {
+162				super.doDrop(hero);
+163				updateBee(hero.pos, null);
+164			}
+165	
+166			@Override
+167			protected void onThrow(int cell) {
+168				super.onThrow(cell);
+169				updateBee(cell, null);
+170			}
+171	
+172			public void setHolder(Char holder) {
+173				updateBee(holder.pos, holder);
+174			}
+175	
+176			public void goAway() {
+177				updateBee(-1, null);
+178			}
+179	
+180			private void updateBee(int cell, Char holder) {
+181				// important, as ids are not unique between depths.
+182				if (Dungeon.depth != beeDepth)
+183					return;
+184	
+185				Bee bee = (Bee) Actor.findById(myBee);
+186				if (bee != null)
+187					bee.setPotInfo(cell, holder);
+188			}
+
+(lines 70–188 of 223 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

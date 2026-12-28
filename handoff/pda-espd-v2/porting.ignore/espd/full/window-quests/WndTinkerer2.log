@@ -1,0 +1,130 @@
+**2 definitions named "WndTinkerer2"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndTinkerer2** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:21
+
+**Members (15):**
+
+- TXT_MESSAGE1 (constant):23 — `String TXT_MESSAGE1`
+- TXT_MESSAGE2 (constant):25 — `String TXT_MESSAGE2`
+- TXT_MESSAGE3 (constant):27 — `String TXT_MESSAGE3`
+- TXT_UPGRADE (constant):29 — `String TXT_UPGRADE`
+- TXT_RECHARGE (constant):30 — `String TXT_RECHARGE`
+- TXT_NEW (constant):31 — `String TXT_NEW`
+- TXT_FARAWELL (constant):33 — `String TXT_FARAWELL`
+- WIDTH (constant):35 — `int WIDTH`
+- BTN_HEIGHT (constant):36 — `int BTN_HEIGHT`
+- GAP (constant):37 — `float GAP`
+- WndTinkerer2 (method):40 — `(final Tinkerer2 tinkerer, final Item item, final Item mrd)`
+- selectUpgrade (method):117 — `void (Tinkerer2 tinkerer)`
+- selectUpgradePlus (method):142 — `void (Tinkerer2 tinkerer)`
+- selectRecharge (method):164 — `void (Tinkerer2 tinkerer)`
+- selectNew (method):196 — `void (Tinkerer2 tinkerer)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:16), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:69, 71, 73)
+
+---
+
+**WndTinkerer2** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:40
+**Signature:** `(final Tinkerer2 tinkerer, final Item item, final Item mrd)`
+
+```java
+40		public WndTinkerer2(final Tinkerer2 tinkerer, final Item item, final Item mrd) {
+41	
+42			super();
+43	
+44			IconTitle titlebar = new IconTitle();
+45			titlebar.icon(new ItemSprite(item.image(), null));
+46			titlebar.label(Utils.capitalize(item.name()));
+47			titlebar.setRect(0, 0, WIDTH, 0);
+48			add(titlebar);
+49	
+50			if (mrd instanceof InactiveMrDestructo) {
+51	
+52	
+53				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE1, 6);
+54				message.maxWidth(WIDTH);
+55				message.setPos(0, titlebar.bottom() + GAP);
+56				add(message);
+57	
+58				NewRedButton btnUpgrade = new NewRedButton(TXT_UPGRADE) {
+59					@Override
+60					protected void onClick() {
+61						selectUpgrade(tinkerer);
+62					}
+63				};
+64				btnUpgrade.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+65				add(btnUpgrade);
+66	
+67				NewRedButton btnRecharge = new NewRedButton(TXT_RECHARGE) {
+68					@Override
+69					protected void onClick() {
+70						selectRecharge(tinkerer);
+71					}
+72				};
+73				btnRecharge.setRect(0, btnUpgrade.bottom() + GAP, WIDTH, BTN_HEIGHT);
+74				add(btnRecharge);
+75	
+76				resize(WIDTH, (int) btnRecharge.bottom());
+77	
+78	
+79			} else if (mrd instanceof ActiveMrDestructo) {
+80				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE2, 6);
+81				message.maxWidth(WIDTH);
+82				message.setPos(0, titlebar.bottom() + GAP);
+83				add(message);
+84	
+85				NewRedButton btnUpgrade = new NewRedButton(TXT_UPGRADE) {
+86					@Override
+87					protected void onClick() {
+88						selectUpgradePlus(tinkerer);
+89					}
+90				};
+91				btnUpgrade.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+92				add(btnUpgrade);
+93	
+94				resize(WIDTH, (int) btnUpgrade.bottom());
+95	
+96			} else {
+97				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE3, 6);
+98				message.maxWidth(WIDTH);
+99				message.setPos(0, titlebar.bottom() + GAP);
+100				add(message);
+101	
+102				NewRedButton btnNew = new NewRedButton(TXT_NEW) {
+103					@Override
+104					protected void onClick() {
+105						selectNew(tinkerer);
+106					}
+107				};
+108				btnNew.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+109				add(btnNew);
+110	
+111				resize(WIDTH, (int) btnNew.bottom());
+112			}
+113	
+114		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** resize (app/src/main/java/com/github/epd/sprout/ui/Window.java:90), top (app/src/main/java/com/watabou/noosa/ui/Component.java:64), image (app/src/main/java/com/github/epd/sprout/items/Item.java:412), label (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:83), setRect (app/src/main/java/com/watabou/noosa/ui/Component.java:34), height (app/src/main/java/com/watabou/noosa/ui/Component.java:80), setPos (app/src/main/java/com/watabou/noosa/ui/Component.java:18), name (app/src/main/java/com/github/epd/sprout/items/Item.java:404), icon (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:78), add (app/src/main/java/com/watabou/noosa/Group.java:73), capitalize (app/src/main/java/com/github/epd/sprout/utils/Utils.java:11), maxWidth (app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:66), +16 more
+
+Callers of "WndTinkerer2" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndTinkerer2 (java) — app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:21 (2):
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:16
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:69, 71, 73
+
+
+method com.github.epd.sprout.windows::WndTinkerer2::WndTinkerer2 (java) — app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:40 (0):
+
+  (no callers)

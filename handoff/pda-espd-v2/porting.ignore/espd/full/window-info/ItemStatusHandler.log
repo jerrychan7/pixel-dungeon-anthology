@@ -1,0 +1,111 @@
+13	public class ItemStatusHandler<T extends Item> {
+15		private Class<? extends T>[] items;
+17		private HashMap<Class<? extends T>, Integer> images;
+18		private HashMap<Class<? extends T>, String> labels;
+19		private HashSet<Class<? extends T>> known;
+21		public ItemStatusHandler(Class<? extends T>[] items, String[] allLabels,
+22		                         Integer[] allImages) {
+24			this.items = items;
+26			this.images = new HashMap<Class<? extends T>, Integer>();
+27			this.labels = new HashMap<Class<? extends T>, String>();
+28			known = new HashSet<Class<? extends T>>();
+30			ArrayList<String> labelsLeft = new ArrayList<String>(
+31					Arrays.asList(allLabels));
+32			ArrayList<Integer> imagesLeft = new ArrayList<Integer>(
+33					Arrays.asList(allImages));
+35			for (int i = 0; i < items.length; i++) {
+37				Class<? extends T> item = (items[i]);
+39				int index = Random.Int(labelsLeft.size());
+41				labels.put(item, labelsLeft.get(index));
+42				labelsLeft.remove(index);
+44				images.put(item, imagesLeft.get(index));
+45				imagesLeft.remove(index);
+46			}
+47		}
+49		public ItemStatusHandler(Class<? extends T>[] items, String[] labels,
+50		                         Integer[] images, Bundle bundle) {
+52			this.items = items;
+54			this.images = new HashMap<Class<? extends T>, Integer>();
+55			this.labels = new HashMap<Class<? extends T>, String>();
+56			known = new HashSet<Class<? extends T>>();
+58			restore(bundle, labels, images);
+59		}
+61		private static final String PFX_IMAGE = "_image";
+62		private static final String PFX_LABEL = "_label";
+63		private static final String PFX_KNOWN = "_known";
+65		public void save(Bundle bundle) {
+66			for (int i = 0; i < items.length; i++) {
+67				String itemName = items[i].toString();
+68				bundle.put(itemName + PFX_IMAGE, images.get(items[i]));
+69				bundle.put(itemName + PFX_LABEL, labels.get(items[i]));
+70				bundle.put(itemName + PFX_KNOWN, known.contains(items[i]));
+71			}
+72		}
+74		private void restore(Bundle bundle, String[] allLabels, Integer[] allImages) {
+76			ArrayList<String> labelsLeft = new ArrayList<String>(
+77					Arrays.asList(allLabels));
+78			ArrayList<Integer> imagesLeft = new ArrayList<Integer>(
+79					Arrays.asList(allImages));
+81			for (int i = 0; i < items.length; i++) {
+83				Class<? extends T> item = (items[i]);
+84				String itemName = item.toString();
+86				if (bundle.contains(itemName + PFX_LABEL) && Dungeon.version > 4) {
+88					String label = bundle.getString(itemName + PFX_LABEL);
+89					labels.put(item, label);
+90					labelsLeft.remove(label);
+92					Integer image = bundle.getInt(itemName + PFX_IMAGE);
+93					images.put(item, image);
+94					imagesLeft.remove(image);
+96					if (bundle.getBoolean(itemName + PFX_KNOWN)) {
+97						known.add(item);
+98					}
+100					// if there's a new item, give it a random image
+101					// or.. if we're loading from an untrusted version, randomize
+102					// the image to be safe.
+103				} else {
+105					int index = Random.Int(labelsLeft.size());
+107					labels.put(item, labelsLeft.get(index));
+108					labelsLeft.remove(index);
+110					images.put(item, imagesLeft.get(index));
+111					imagesLeft.remove(index);
+113					if (bundle.contains(itemName + PFX_KNOWN)
+114							&& bundle.getBoolean(itemName + PFX_KNOWN)) {
+115						known.add(item);
+116					}
+117				}
+118			}
+119		}
+121		public int image(T item) {
+122			return images.get(item.getClass());
+123		}
+125		public String label(T item) {
+126			return labels.get(item.getClass());
+127		}
+129		public boolean isKnown(T item) {
+130			return known.contains(item.getClass());
+131		}
+133		@SuppressWarnings("unchecked")
+134		public void know(T item) {
+135			known.add((Class<? extends T>) item.getClass());
+137			if (known.size() == items.length - 1) {
+138				for (int i = 0; i < items.length; i++) {
+139					if (!known.contains(items[i])) {
+140						known.add(items[i]);
+141						break;
+142					}
+143				}
+144			}
+145		}
+147		public HashSet<Class<? extends T>> known() {
+148			return known;
+149		}
+151		public HashSet<Class<? extends T>> unknown() {
+152			HashSet<Class<? extends T>> result = new HashSet<Class<? extends T>>();
+153			for (Class<? extends T> i : items) {
+154				if (!known.contains(i)) {
+155					result.add(i);
+156				}
+157			}
+158			return result;
+159		}
+160	}

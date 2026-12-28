@@ -1,0 +1,48 @@
+**2 definitions named "Bundle.get"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**get** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Bundle.java:85
+**Signature:** `Bundlable ()`
+
+```java
+85		private Bundlable get() {
+86			try {
+87				String clName = getString(CLASS_NAME);
+88				if (aliases.containsKey(clName)) {
+89					clName = aliases.get(clName);
+90				}
+91	
+92				Class<?> cl = Class.forName(clName);
+93				if (cl != null) {
+94					Bundlable object = (Bundlable) cl.newInstance();
+95					object.restoreFromBundle(this);
+96					return object;
+97				} else {
+98					return null;
+99				}
+100			} catch (Exception e) {
+101				e = null;
+102				return null;
+103			}
+104		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** restoreFromBundle (app/src/main/java/com/watabou/utils/Bundlable.java:6), getString (app/src/main/java/com/watabou/utils/Bundle.java:77), CLASS_NAME (app/src/main/java/com/watabou/utils/Bundle.java:27), Bundlable (app/src/main/java/com/watabou/utils/Bundlable.java:4)
+
+---
+
+**get** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Bundle.java:106
+**Signature:** `Bundlable (String key)`
+
+```java
+106		public Bundlable get(String key) {
+107			return getBundle(key).get();
+108		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** getBundle (app/src/main/java/com/watabou/utils/Bundle.java:81), Bundlable (app/src/main/java/com/watabou/utils/Bundlable.java:4)
+**Called by ←** restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:198), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:182), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:197), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:63), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:60), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:184), loadGame (app/src/main/java/com/github/epd/sprout/Dungeon.java:1130), restoreFromBundle (app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:204), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:84), restoreFromBundle (app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:71, 76, 81, +3 more), get (app/src/main/java/com/github/epd/sprout/Bones.java:134), loadLevel (app/src/main/java/com/github/epd/sprout/Dungeon.java:1200), +11 more

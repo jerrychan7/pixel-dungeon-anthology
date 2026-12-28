@@ -1,0 +1,33 @@
+**app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java** — 31 lines, 3 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, +2 more
+
+1	
+2	package com.github.epd.sprout.levels.traps;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Poison;
+8	import com.github.epd.sprout.effects.CellEmitter;
+9	import com.github.epd.sprout.effects.particles.PoisonParticle;
+10	import com.github.epd.sprout.items.Heap;
+11	
+12	public class PoisonTrap {
+13	
+14		// 0xBB66EE
+15	
+16		public static void trigger(int pos, Char ch) {
+17	
+18			if (ch != null) {
+19				Buff.affect(ch, Poison.class).set(
+20						Poison.durationFactor(ch) * (4 + Dungeon.depth / 2));
+21			}
+22	
+23			CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 3);
+24			Heap heap = Dungeon.level.heaps.get(pos);
+25			if (heap != null) {
+26				heap.poison();
+27			}
+28	
+29		}
+30	}
+31	

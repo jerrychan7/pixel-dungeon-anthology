@@ -1,0 +1,64 @@
+**app/src/main/java/com/watabou/noosa/Scene.java** — 62 lines, 13 symbols · used by 32 files: app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, +24 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import com.watabou.input.Keys;
+5	import com.watabou.utils.Signal;
+6	
+7	public class Scene extends Group {
+8	
+9		private Signal.Listener<Keys.Key> keyListener;
+10	
+11		public void create() {
+12			Keys.event.add(keyListener = new Signal.Listener<Keys.Key>() {
+13				@Override
+14				public void onSignal(Keys.Key key) {
+15					if (Game.instance != null && key.pressed) {
+16						switch (key.code) {
+17							case Keys.BACK:
+18								onBackPressed();
+19								break;
+20							case Keys.MENU:
+21								onMenuPressed();
+22								break;
+23						}
+24					}
+25				}
+26			});
+27		}
+28	
+29		@Override
+30		public void destroy() {
+31			Keys.event.remove(keyListener);
+32			super.destroy();
+33		}
+34	
+35		public void pause() {
+36	
+37		}
+38	
+39		public void resume() {
+40	
+41		}
+42	
+43		@Override
+44		public void update() {
+45			super.update();
+46		}
+47	
+48		@Override
+49		public Camera camera() {
+50			return Camera.main;
+51		}
+52	
+53		protected void onBackPressed() {
+54			Game.instance.finish();
+55		}
+56	
+57		protected void onMenuPressed() {
+58	
+59		}
+60	
+61	}
+62	

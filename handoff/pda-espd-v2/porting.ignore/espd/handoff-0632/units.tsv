@@ -1,0 +1,118 @@
+仅统计非空文件和文字线索；check 为最新轮日志末行及双哈希匹配，review 为该轮疑似审核文件，不代表通过。 
+{"units":115,"noneStage":0,"statusStage":3,"workStage":5,"snapshotStage":107,"status":115,"targets":115,"task":115,"snapshot":107,"check":107,"reviewer":97,"review":1,"ioErrors":0}
+单元	阶段	任务	疑似审核人	缺项	恢复目录	最近快照	本轮检查及审核文件
+assets	snapshot	task-104,task-249	espd-v2/assets/assets-r01	review	porting.ignore/espd/full/assets	round-01/assets.md	round-01/check.txt
+world	snapshot	task-96,task-236	espd-v2/world/world-r01	review	porting.ignore/espd/full/world	round-01/world.md	round-01/check.log
+scores	snapshot	task-100,task-213	espd-v2/scores/check-one	review	porting.ignore/espd/full/scores	round-01/scores.md	round-01/check.log
+progress	snapshot	task-102	espd-v2/progress/progress-r01	review	porting.ignore/espd/full/progress	round-01/progress.md	round-01/check.txt
+settings	snapshot	task-99,task-240	espd-v2/settings/settings-r01	review	porting.ignore/espd/full/settings	round-01/settings.md	round-01/check.txt
+terrain-view	snapshot	task-108,task-229	espd-v2/terrain-view/terrain-review-01	review	porting.ignore/espd/full/terrain-view	round-01/terrain-view.md	round-01/check.txt
+character	snapshot	task-95	espd-v2/character/character-r01	review	porting.ignore/espd/full/character	round-01/character.md	round-01/check.log
+hero	snapshot	task-93,task-223	espd-v2/hero/hero-r01	review	porting.ignore/espd/full/hero	round-01/hero.md	round-01/check.log
+hero-types	snapshot	task-91,task-221	espd-v2/hero-types/hero-types-r01	review	porting.ignore/espd/full/hero-types	round-01/hero-types.md	round-01/check.log
+blob-gas	snapshot	task-97,task-211	espd-v2/blob-gas/gas-r1	review	porting.ignore/espd/full/blob-gas	round-01/blob-gas.md	round-01/check.log
+wells	snapshot	task-107,task-219	espd-v2/wells/wells-r1	review	porting.ignore/espd/full/wells	round-01/wells.md	round-01/check.log
+buff-life	status	task-106		snapshot,check,reviewer,review	porting.ignore/espd/full/buff-life		
+buff-combat	snapshot	task-98,task-216	espd-v2/buff-combat/combat-r1	review	porting.ignore/espd/full/buff-combat	round-01/buff-combat.md	round-01/check.log
+buff-status	snapshot	task-105	espd-v2/buff-status/status-r01	review	porting.ignore/espd/full/buff-status	round-01/buff-status.md	round-01/check.log
+buff-mind	snapshot	task-101	espd-v2/buff-mind/mind-r01	review	porting.ignore/espd/full/buff-mind	round-01/buff-mind.md	round-01/check.txt
+mob	snapshot	task-94,task-215	espd-v2/mob/mob-review-01	review	porting.ignore/espd/full/mob	round-01/mob.md	round-01/check.log
+boss-yog	snapshot	task-114,task-226	espd-v2/boss-yog/yog-r01	review	porting.ignore/espd/full/boss-yog	round-01/boss-yog.md	round-01/check.log
+boss-zot	snapshot	task-121	espd-v2/boss-zot/zot-r01	review	porting.ignore/espd/full/boss-zot	round-01/boss-zot.md	round-01/check.log
+boss-king	snapshot	task-111,task-222	espd-v2/boss-king/king-r1	review	porting.ignore/espd/full/boss-king	round-01/boss-king.md	round-01/check.txt
+boss-goo	snapshot	task-110,task-231	espd-v2/boss-goo/goo-r01	review	porting.ignore/espd/full/boss-goo	round-01/boss-goo.md	round-01/check.log
+boss-tengu	snapshot	task-116	espd-v2/boss-tengu/boss-tengu-r01	review	porting.ignore/espd/full/boss-tengu	round-01/boss-tengu.md	round-01/check.log
+mob-robots	snapshot	task-124,task-253	espd-v2/mob-robots/robot-review-01	review	porting.ignore/espd/full/mob-robots	round-01/mob-robots.md	round-01/check.log
+mob-guards	status	task-120		snapshot,check,reviewer,review	porting.ignore/espd/full/mob-guards		
+mob-water	snapshot	task-119	espd-v2/mob-water/water-r01	review	porting.ignore/espd/full/mob-water	round-01/mob-water.md	round-01/check.log
+mob-rats	snapshot	task-127,task-230	espd-v2/mob-rats/rats-r01	review	porting.ignore/espd/full/mob-rats	round-01/mob-rats.md	round-01/check.log
+mob-humans	snapshot	task-117	espd-v2/mob-humans/humans-r01	review	porting.ignore/espd/full/mob-humans	round-01/mob-humans.md	round-01/check.log
+mob-other	snapshot	task-123	espd-v2/mob-other/mob-other-r01	review	porting.ignore/espd/full/mob-other	round-01/mob-other.md	round-01/check.log
+npc-ghost	snapshot	task-126,task-220	espd-v2/npc-ghost/ghost-r1	review	porting.ignore/espd/full/npc-ghost	round-01/npc-ghost.md	round-01/check.log
+npc-trade	snapshot	task-118	espd-v2/npc-trade/trade-r01	review	porting.ignore/espd/full/npc-trade	round-01/npc-trade.md	round-01/check.log
+npc-craft	snapshot	task-128	espd-v2/npc-craft/craft-r01	review	porting.ignore/espd/full/npc-craft	round-01/npc-craft.md	round-01/check.log
+npc-sheep	snapshot	task-125	espd-v2/npc-sheep/sheep-audit-one	review	porting.ignore/espd/full/npc-sheep	round-01/npc-sheep.md	round-01/check.txt
+pet-dragons	snapshot	task-122,task-235	espd-v2/pet-dragons/dragon-r01	review	porting.ignore/espd/full/pet-dragons	round-01/pet-dragons.md	round-01/check.log
+pet-others	snapshot	task-115,task-251	espd-v2/pet-others/non-dragon-r01	review	porting.ignore/espd/full/pet-others	round-01/pet-others.md	round-01/check.log
+fx-spells	snapshot	task-178	espd-v2/fx-spells/spells-r01	review	porting.ignore/espd/full/fx-spells	round-01/fx-spells.md	round-01/check.log
+fx-environment	work	task-184		snapshot,check,reviewer,review	porting.ignore/espd/full/fx-environment		
+fx-labels	snapshot	task-173,task-244	espd-v2/fx-labels/labels-r01	review	porting.ignore/espd/full/fx-labels	round-01/fx-labels.md	round-01/check.log
+fx-particles	snapshot	task-174,task-243	espd-v2/fx-particles/particles-r01	review	porting.ignore/espd/full/fx-particles	round-01/fx-particles.md	round-01/check.log
+item	snapshot	task-89	espd-v2/item/item-r01	review	porting.ignore/espd/full/item	round-01/item.md	round-01/check.txt
+equipment	snapshot	task-85,task-256	espd-v2/equipment/equipment-r01	review	porting.ignore/espd/full/equipment	round-01/equipment.md	round-01/check.log
+eggs	snapshot	task-164	espd-v2/eggs/eggs-r01	review	porting.ignore/espd/full/eggs	round-01/eggs.md	round-01/check.log
+dew	snapshot	task-153		reviewer,review	porting.ignore/espd/full/dew	round-01/dew.md	round-01/check.log
+armor	snapshot	task-150	espd-v2/armor/armor-r01	review	porting.ignore/espd/full/armor	round-01/armor.md	round-01/check.log
+glyphs	snapshot	task-154,task-225	espd-v2/glyphs/glyphs-r01	review	porting.ignore/espd/full/glyphs	round-01/glyphs.md	round-01/check.log
+bags	snapshot	task-166	espd-v2/bags/bags-r01	review	porting.ignore/espd/full/bags	round-01/bags.md	round-01/check.log
+artifact-core	snapshot	task-161,task-252	espd-v2/artifact-core/art-review-01	review	porting.ignore/espd/full/artifact-core	round-01/artifact-core.md	round-01/check.log
+artifact-time	snapshot	task-160,task-255	espd-v2/artifact-time/time-r01	review	porting.ignore/espd/full/artifact-time	round-01/artifact-time.md	round-01/check.log
+artifact-rose	work	task-152		snapshot,check,reviewer,review	porting.ignore/espd/full/artifact-rose		
+bombs	snapshot	task-155	espd-v2/bombs/bombs-r01	review	porting.ignore/espd/full/bombs	round-01/bombs.md	round-01/check.log
+bomb-devices	snapshot	task-158	espd-v2/bomb-devices/devices-r01	review	porting.ignore/espd/full/bomb-devices	round-01/bomb-devices.md	round-01/check.txt
+consumables	snapshot	task-156	espd-v2/consumables/consumables-r01	review	porting.ignore/espd/full/consumables	round-01/consumables.md	round-01/check.txt
+upgrade	snapshot	task-148	espd-v2/upgrade/upgrade-r01	review	porting.ignore/espd/full/upgrade	round-01/upgrade.md	round-01/check.log
+food	work	task-162		snapshot,check,reviewer,review	porting.ignore/espd/full/food		
+help	snapshot	task-165	espd-v2/help/help-r01	review	porting.ignore/espd/full/help	round-01/help.md	round-01/check.txt
+misc	snapshot	task-149	espd-v2/misc/misc-r01	review	porting.ignore/espd/full/misc	round-01/misc.md	round-01/check.log
+potions	status	task-157		snapshot,check,reviewer,review	porting.ignore/espd/full/potions		
+quest	work	task-151		snapshot,check,reviewer,review	porting.ignore/espd/full/quest		
+rings	snapshot	task-159	espd-v2/rings/review-one	review	porting.ignore/espd/full/rings	round-01/rings.md	round-01/check.log
+scrolls	snapshot	task-163		reviewer,review	porting.ignore/espd/full/scrolls	round-01/scrolls.md	round-01/check.log
+teleport	snapshot	task-167	espd-v2/teleport/teleport-r01	review	porting.ignore/espd/full/teleport	round-01/teleport.md	round-01/check.log
+wand	snapshot	task-181,task-238	espd-v2/wand/wand-r01	review	porting.ignore/espd/full/wand	round-01/wand.md	round-01/check.log
+wand-types	snapshot	task-179	espd-v2/wand-types/wt-r01	review	porting.ignore/espd/full/wand-types	round-01/wand-types.md	round-01/check.log
+weapon	snapshot	task-169	espd-v2/weapon/weapon-r01	review	porting.ignore/espd/full/weapon	round-01/weapon.md	round-01/check.txt
+enchant	snapshot	task-182	espd-v2/enchant/enchant-r01	review	porting.ignore/espd/full/enchant	round-01/enchant.md	round-01/check.log
+melee	snapshot	task-185	espd-v2/melee/melee-r01	review	porting.ignore/espd/full/melee	round-01/melee.md	round-01/check.log
+relic	snapshot	task-177	espd-v2/relic/relic-r01	review	porting.ignore/espd/full/relic	round-01/relic.md	round-01/check.log
+missile	snapshot	task-171		reviewer,review	porting.ignore/espd/full/missile	round-01/missile.md	round-01/check.log
+terrain	snapshot	task-139,task-233	espd-v2/terrain/terrain-first	review	porting.ignore/espd/full/terrain	round-01/terrain.md	round-01/check.log
+regular	snapshot	task-143	espd-v2/regular/regular-r01	review	porting.ignore/espd/full/regular	round-01/regular.md	round-01/check.log
+level-boss	snapshot	task-135,task-250	espd-v2/level-boss/boss-r01	review	porting.ignore/espd/full/level-boss	round-01/level-boss.md	round-01/check.log
+level-mine	snapshot	task-130	espd-v2/level-mine/mine-r01	review	porting.ignore/espd/full/level-mine	round-01/level-mine.md	round-01/check.log
+level-town	snapshot	task-142,task-248	espd-v2/level-town/town-review-01	review	porting.ignore/espd/full/level-town	round-01/level-town.md	round-01/check.log
+sokoban	snapshot	task-131	espd-v2/sokoban/soko-r01	review	porting.ignore/espd/full/sokoban	round-01/sokoban.md	round-01/check.log
+sokoban-end	snapshot	task-137		reviewer,review	porting.ignore/espd/full/sokoban-end	round-01/sokoban-end.md	round-01/check.log
+level-extra	snapshot	task-132	espd-v2/level-extra/level-extra-r01	review	porting.ignore/espd/full/level-extra	round-01/level-extra.md	round-01/check.log
+builders	snapshot	task-138	espd-v2/builders/builders-r01	review	porting.ignore/espd/full/builders	round-01/builders.md	round-01/check.log
+features	snapshot	task-141	espd-v2/features/features-r01	review	porting.ignore/espd/full/features	round-01/features.md	round-01/check.log
+rooms	snapshot	task-133,task-246	espd-v2/rooms/rooms-initial-01	review	porting.ignore/espd/full/rooms	round-01/rooms.md	round-01/check.log
+room-special	snapshot	task-136	espd-v2/room-special/special-r01	review	porting.ignore/espd/full/room-special	round-01/room-special.md	round-01/check.log
+room-standard	snapshot	task-140	espd-v2/room-standard/standard-r01	review	porting.ignore/espd/full/room-standard	round-01/room-standard.md	round-01/check.log
+mechanics	snapshot	task-103,task-214	espd-v2/mechanics/mechanics-r1	review	porting.ignore/espd/full/mechanics	round-01/mechanics.md	round-01/check.txt
+messages	snapshot	task-168	espd-v2/messages/messages-r01	review	porting.ignore/espd/full/messages	round-01/messages.md	round-01/check.txt
+plants	snapshot	task-134		reviewer,review	porting.ignore/espd/full/plants	round-01/plants.md	round-01/check.log
+scene-game	snapshot	task-90,task-241	espd-v2/scene-game/scene-game-r01	review	porting.ignore/espd/full/scene-game	round-01/scene-game.md	round-01/check.log
+scene-change	snapshot	task-92,task-209	espd-v2/scene-change/review-scene-change-01		porting.ignore/espd/full/scene-change	round-01/scene-change.md	round-01/check.txt,round-01/review.md
+scene-start	snapshot	task-172	espd-v2/scene-start/start-r01	review	porting.ignore/espd/full/scene-start	round-01/scene-start.md	round-01/check.log
+scene-ends	snapshot	task-180,task-237	espd-v2/scene-ends/ends-r01	review	porting.ignore/espd/full/scene-ends	round-01/scene-ends.md	round-01/check.log
+sprite-char	snapshot	task-87,task-212	espd-v2/sprite-char/sprite-char-r1	review	porting.ignore/espd/full/sprite-char	round-01/sprite-char.md	round-01/check.log
+sprite-items	snapshot	task-175,task-254	espd-v2/sprite-items/items-r01	review	porting.ignore/espd/full/sprite-items	round-01/sprite-items.md	round-01/check.log
+ui-status	snapshot	task-183,task-234	espd-v2/ui-status/status-review-01	review	porting.ignore/espd/full/ui-status	round-01/ui-status.md	round-01/check.txt
+ui-actions	snapshot	task-186		reviewer,review	porting.ignore/espd/full/ui-actions	round-01/ui-actions.md	round-01/check.txt
+ui-controls	snapshot	task-176,task-242	espd-v2/ui-controls/review-controls-01	review	porting.ignore/espd/full/ui-controls	round-01/ui-controls.md	round-01/check.log
+ui-display	work	task-170		snapshot,check,reviewer,review	porting.ignore/espd/full/ui-display		
+window-bag	snapshot	task-196	espd-v2/window-bag/bag-r01	review	porting.ignore/espd/full/window-bag	round-01/window-bag.md	round-01/check.log
+window-hero	snapshot	task-189,task-239	espd-v2/window-hero/wh-review-01	review	porting.ignore/espd/full/window-hero	round-01/window-hero.md	round-01/check.log
+window-settings	snapshot	task-190		reviewer,review	porting.ignore/espd/full/window-settings	round-01/window-settings.md	round-01/check.log
+window-quests	snapshot	task-192		reviewer,review	porting.ignore/espd/full/window-quests	round-01/window-quests.md	round-01/check.log
+window-info	snapshot	task-195,task-227	espd-v2/window-info/info-r01	review	porting.ignore/espd/full/window-info	round-01/window-info.md	round-01/check.log
+window-story	snapshot	task-206	espd-v2/window-story/story-r01	review	porting.ignore/espd/full/window-story	round-01/window-story.md	round-01/check.log
+gl-textures	snapshot	task-204,task-232	espd-v2/gl-textures/textures-r1	review	porting.ignore/espd/full/gl-textures	round-01/gl-textures.md	round-01/check.log
+gl-wrap	snapshot	task-187	espd-v2/gl-wrap/gl-wrap-r01	review	porting.ignore/espd/full/gl-wrap	round-01/gl-wrap.md	round-01/check.txt
+input	snapshot	task-207	espd-v2/input/review-input-01	review	porting.ignore/espd/full/input	round-01/input.md	round-01/check.log
+engine-game	snapshot	task-197	espd-v2/engine-game/game-r01	review	porting.ignore/espd/full/engine-game	round-01/engine-game.md	round-01/check.log
+engine-visual	snapshot	task-205	espd-v2/engine-visual/visual-r01	review	porting.ignore/espd/full/engine-visual	round-01/engine-visual.md	round-01/check.log
+engine-text	snapshot	task-188,task-224	espd-v2/engine-text/text-r01	review	porting.ignore/espd/full/engine-text	round-01/engine-text.md	round-01/check.log
+engine-image	snapshot	task-199	espd-v2/engine-image/image-r01	review	porting.ignore/espd/full/engine-image	round-01/engine-image.md	round-01/check.log
+engine-draw	snapshot	task-202	espd-v2/engine-draw/draw-r01	review	porting.ignore/espd/full/engine-draw	round-01/engine-draw.md	round-01/check.log
+engine-fx	snapshot	task-201		reviewer,review	porting.ignore/espd/full/engine-fx	round-01/engine-fx.md	round-01/check.log
+engine-store	snapshot	task-88,task-228	espd-v2/engine-store/store-review-01	review	porting.ignore/espd/full/engine-store	round-01/engine-store.md	round-01/check.log
+engine-geometry	snapshot	task-86,task-247	espd-v2/engine-geometry/geometry-r01	review	porting.ignore/espd/full/engine-geometry	round-01/engine-geometry.md	round-01/check.log
+sprite-set-1	snapshot	task-194	espd-v2/sprite-set-1/sprite1-r01	review	porting.ignore/espd/full/sprite-set-1	round-01/sprite-set-1.md	round-01/check.log
+sprite-set-2	snapshot	task-193	espd-v2/sprite-set-2/second-r01	review	porting.ignore/espd/full/sprite-set-2	round-01/sprite-set-2.md	round-01/check.log
+sprite-set-3	snapshot	task-200	espd-v2/sprite-set-3/sprite3-r01	review	porting.ignore/espd/full/sprite-set-3	round-01/sprite-set-3.md	round-01/check.txt
+sprite-set-4	snapshot	task-198		reviewer,review	porting.ignore/espd/full/sprite-set-4	round-01/sprite-set-4.md	round-01/check.log
+sprite-set-5	snapshot	task-191	espd-v2/sprite-set-5/five-r01	review	porting.ignore/espd/full/sprite-set-5	round-01/sprite-set-5.md	round-01/check.log
+sprite-set-6	snapshot	task-203,task-245	espd-v2/sprite-set-6/six-r01	review	porting.ignore/espd/full/sprite-set-6	round-01/sprite-set-6.md	round-01/check.log

@@ -1,0 +1,121 @@
+2	package com.github.epd.sprout.actors.mobs;
+17	public class BlueWraith extends Wraith {
+19		{
+20			name = Messages.get(this, "name");
+21			spriteClass = BlueWraithSprite.class;
+23			HP = HT = 195;
+24			defenseSkill = 24;
+25			baseSpeed = 2f;
+27			EXP = 11;
+29			loot = new RedDewdrop();
+30			lootChance = 1.0f; // by default, see die()
+32			properties.add(Property.UNDEAD);
+33			properties.add(Property.EVIL);
+35		}
+37		@Override
+38		public String description() {
+39			return Messages.get(this, "desc");
+40		}
+42		@Override
+43		public int attackProc(Char enemy, int damage) {
+44			if (Random.Int(10) == 0) {
+45				Buff.affect(enemy, Vertigo.class, Vertigo.duration(enemy));
+46				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+47			}
+49			return damage;
+50		}
+52		@Override
+53		public void adjustStats(int level) {
+54			this.level = level;
+55			defenseSkill = 24;
+56			enemySeen = true;
+57		}
+59		@Override
+60		public int damageRoll() {
+61			return Random.NormalIntRange(20, 90);
+62		}
+64		@Override
+65		public int attackSkill(Char target) {
+66			return 46;
+67		}
+69		@Override
+70		public int dr() {
+71			return 25;
+72		}
+74		public static BlueWraith spawnAt(int pos) {
+76			BlueWraith b = new BlueWraith();
+77			b.adjustStats(Dungeon.depth);
+78			b.pos = pos;
+79			b.state = b.HUNTING;
+80			GameScene.add(b, SPAWN_DELAY);
+82			b.sprite.alpha(0);
+83			b.sprite.parent.add(new AlphaTweener(b.sprite, 1, 0.5f));
+85			b.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+87			return b;
+90		}
+93		/*private int level;
+95		/*private static final float TIME_TO_ZAP = 1f;
+97		private static final String TXT_WRAITHFIRE_KILLED = "%s's wraith fire killed you...";*/
+99		/*private static final float SPAWN_DELAY = 2f;
+101		{
+102			name = "blue wraith";
+103			spriteClass = BlueWraithSprite.class;
+105			HP = HT = 70;
+106			defenseSkill = 18;
+108			EXP = 11;
+109			loot = Generator.Category.POTION;
+111		}
+114		@Override
+115		public int damageRoll() {
+116			return Random.NormalIntRange(12, 20);
+117		}
+120		@Override
+121		public int dr() {
+122			return 8;
+123		}
+124	/*
+125		@Override
+126		protected boolean canAttack(Char enemy) {
+127			return Ballistica.cast(pos, enemy.pos, false, true) == enemy.pos;
+128		}
+130		protected boolean doAttack(Char enemy) {
+132			if (Level.adjacent(pos, enemy.pos)) {
+134				return super.doAttack(enemy);
+136			} else {
+138				boolean visible = Level.fieldOfView[pos]
+139						|| Level.fieldOfView[enemy.pos];
+140				if (visible) {
+141					((BlueWraithSprite) sprite).zap(enemy.pos);
+142				} else {
+143					zap();
+144				}
+146				return !visible;
+147			}
+148		}
+150		private void zap() {
+151			spend(TIME_TO_ZAP);
+153			if (hit(this, enemy, true)) {
+154				if (enemy == Dungeon.hero && Random.Int(2) == 0) {
+155					Buff.prolong(enemy, Frost.class, Frost.duration(enemy));
+156				}
+158				int dmg = Random.Int(12, 18);
+159				enemy.damage(dmg, this);
+161				if (!enemy.isAlive() && enemy == Dungeon.hero) {
+162					Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+163							Utils.indefinite(name)));
+164					GLog.n(TXT_WRAITHFIRE_KILLED, name);
+165				}
+166			} else {
+167				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+168			}
+169		}
+171		public void onZapComplete() {
+172			zap();
+173			next();
+174		}
+176		@Override
+177		public void call() {
+178			next();
+179		}
+180			*/
+183	}

@@ -1,0 +1,9 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/npc-ghost/round-01/npc-ghost.md sha256=accdd637b72a9ef5bfed9f9c7ecb6da6818152a498f519ed85c4c04efe900c5c
+porting.ignore/espd/full/npc-ghost/targets.txt sha256=50acd59175a7109fd2279550525cc9f678662de391f146030a0a61dac4b68579
+
+检查了 1 份文档、0 份源码，共 152 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java show=30 coverage=30 一致=true 已指到=30 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java show=77 coverage=77 一致=true 已指到=77 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=3

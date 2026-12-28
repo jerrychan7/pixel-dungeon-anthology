@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java** — 55 lines, 6 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java, app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.buffs.Invisibility;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.effects.SpellSprite;
+8	import com.github.epd.sprout.effects.particles.EnergyParticle;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.utils.GLog;
+11	import com.watabou.noosa.audio.Sample;
+12	
+13	public class ScrollOfRecharging extends Scroll {
+14	
+15		{
+16			initials = 7;
+17			name = Messages.get(this, "name");
+18			consumedValue = 10;
+19		}
+20	
+21		@Override
+22		protected void doRead() {
+23	
+24			int count = curUser.belongings.charge(true);
+25			charge(curUser);
+26	
+27			Sample.INSTANCE.play(Assets.SND_READ);
+28			Invisibility.dispel();
+29	
+30			if (count > 0) {
+31				GLog.i(Messages.get(this, "surge"));
+32				SpellSprite.show(curUser, SpellSprite.CHARGE);
+33			} else {
+34				GLog.i(Messages.get(this, "surge"));
+35			}
+36			setKnown();
+37	
+38			curUser.spendAndNext(TIME_TO_READ);
+39		}
+40	
+41		@Override
+42		public String desc() {
+43			return Messages.get(this, "desc");
+44		}
+45	
+46		public static void charge(Hero hero) {
+47			hero.sprite.centerEmitter().burst(EnergyParticle.FACTORY, 15);
+48		}
+49	
+50		@Override
+51		public int price() {
+52			return isKnown() ? 40 * quantity : super.price();
+53		}
+54	}
+55	

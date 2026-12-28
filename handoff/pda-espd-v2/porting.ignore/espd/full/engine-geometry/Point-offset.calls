@@ -1,0 +1,96 @@
+{
+  "symbol": "offset",
+  "targets": [
+    {
+      "name": "offset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 44,
+      "id": "method:5aaf9a674663d918da8e5861445c7849",
+      "qualifiedName": "com.watabou.utils::Point::offset",
+      "language": "java"
+    },
+    {
+      "name": "offset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 50,
+      "id": "method:83c785dc3afeaee13345fab163f4cf03",
+      "qualifiedName": "com.watabou.utils::Point::offset",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Point.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "offset",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+        "startLine": 44,
+        "id": "method:5aaf9a674663d918da8e5861445c7849",
+        "qualifiedName": "com.watabou.utils::Point::offset",
+        "language": "java"
+      },
+      "roots": [
+        "method:5aaf9a674663d918da8e5861445c7849",
+        "method:83c785dc3afeaee13345fab163f4cf03"
+      ],
+      "callers": [
+        {
+          "id": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "name": "drawInside",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 81,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            100
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "method:83c785dc3afeaee13345fab163f4cf03",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "p.offset"
+          },
+          "line": 100,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "drawInside",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 81,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        100
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

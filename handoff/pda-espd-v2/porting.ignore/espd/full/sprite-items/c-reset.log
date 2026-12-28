@@ -1,0 +1,7 @@
+
+Callers of "reset" (1):
+
+method com.github.epd.sprout.sprites::MissileSprite::reset (java) — app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:22
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:24, 26
+

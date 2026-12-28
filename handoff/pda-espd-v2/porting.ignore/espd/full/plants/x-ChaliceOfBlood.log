@@ -1,0 +1,7 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java** — 158 lines, 17 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java
+10	import com.github.epd.sprout.plants.Earthroot;
+21	public class ChaliceOfBlood extends Artifact {
+79			Earthroot.Armor armor = hero.buff(Earthroot.Armor.class);
+80			if (armor != null) {
+81				damage = armor.absorb(damage);
+153		public class chaliceRegen extends ArtifactBuff {

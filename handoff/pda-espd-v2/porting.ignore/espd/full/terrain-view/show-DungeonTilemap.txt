@@ -1,0 +1,14 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/DungeonTilemap.java：行数 82；类型 1、方法 9、属性 2；字段 1、常量 1、枚举常量 0；匿名类 1、匿名方法 1。
+类 `DungeonTilemap` L12–82；字段 1、常量 1
+  常量 `SIZE` L14
+  字段 `instance` L16
+  构造器 L18–24 `()`
+  `screenToTile` L26–32 `int (int x, int y)`
+  `overlapsPoint` L34–37 `boolean (float x, float y)`
+  `discover` L39–56 `void (int pos, int oldValue)`
+  `tileToWorld` L58–60 `PointF (int pos)`
+  `tileCenterToWorld` L62–65 `PointF (int pos)`
+  `tile` L67–71 `Image (int index)`
+  `overlapsScreenPoint` L73–76 `boolean (int x, int y)`
+  `needsRender` L78–81 `boolean (int pos)`

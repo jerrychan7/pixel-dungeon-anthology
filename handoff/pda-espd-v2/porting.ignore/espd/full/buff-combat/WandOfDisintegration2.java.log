@@ -1,0 +1,112 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java** — 110 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Strength;
+10	import com.github.epd.sprout.effects.Beam;
+11	import com.github.epd.sprout.effects.CellEmitter;
+12	import com.github.epd.sprout.effects.particles.PurpleParticle;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.levels.Terrain;
+15	import com.github.epd.sprout.mechanics.Ballistica;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.watabou.utils.Callback;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.ArrayList;
+23	
+24	public class WandOfDisintegration2 extends Wand {
+25	
+26		{
+27			name = Messages.get(this, "name");
+28			collisionProperties = Ballistica.STOP_TERRAIN;
+29			image = ItemSpriteSheet.WAND_DISINTEGRATION;
+30		}
+31	
+32		@Override
+33		protected void onZap(Ballistica beam) {
+34	
+35			boolean terrainAffected = false;
+36	
+37			int level = level();
+38	
+39			int maxDistance = Math.min(distance(), beam.dist);
+40	
+41			ArrayList<Char> chars = new ArrayList<Char>();
+42	
+43			for (int c : beam.subPath(1, maxDistance)) {
+44	
+45				Char ch;
+46				if ((ch = Actor.findChar(c)) != null) {
+47					chars.add(ch);
+48				}
+49	
+50				int terr = Dungeon.level.map[c];
+51				if (terr == Terrain.DOOR || terr == Terrain.BARRICADE) {
+52	
+53					Level.set(c, Terrain.EMBERS);
+54					GameScene.updateMap(c);
+55					terrainAffected = true;
+56	
+57				} else if (terr == Terrain.HIGH_GRASS) {
+58	
+59					Level.set(c, Terrain.GRASS);
+60					GameScene.updateMap(c);
+61					terrainAffected = true;
+62	
+63				}
+64	
+65				CellEmitter.center(c).burst(PurpleParticle.BURST,
+66						Random.IntRange(1, 2));
+67			}
+68	
+69			if (terrainAffected) {
+70				Dungeon.observe();
+71			}
+72	
+73			int lvl = level + chars.size();
+74			int dmgMin = lvl;
+75			int dmgMax = 8 + lvl * lvl / 3;
+76			if (Dungeon.hero.buff(Strength.class) != null) {
+77				dmgMin *= (int) 4f;
+78				dmgMax *= (int) 4f;
+79				Buff.detach(Dungeon.hero, Strength.class);
+80			}
+81			for (Char ch : chars) {
+82				ch.damage(Random.NormalIntRange(dmgMin, dmgMax), this);
+83				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+84						Random.IntRange(1, 2));
+85				ch.sprite.flash();
+86			}
+87		}
+88	
+89		private int distance() {
+90			return level() + 4;
+91		}
+92	
+93		@Override
+94		protected void fx(Ballistica beam, Callback callback) {
+95	
+96			int cell = beam.path.get(Math.min(beam.dist, distance()));
+97			curUser.sprite.parent.add(new Beam.DeathRay(curUser.sprite.center(),
+98					DungeonTilemap.tileCenterToWorld(cell)));
+99			callback.call();
+100		}
+101	
+102		@Override
+103		public void proc(Char attacker, Char defender, int damage) {}
+104	
+105		@Override
+106		public String desc() {
+107			return Messages.get(this, "desc");
+108		}
+109	}
+110	

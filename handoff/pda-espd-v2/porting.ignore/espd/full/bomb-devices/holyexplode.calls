@@ -1,0 +1,7 @@
+
+Callers of "holyexplode" (1):
+
+method com.github.epd.sprout.items::Heap::holyexplode (java) — app/src/main/java/com/github/epd/sprout/items/Heap.java:390
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:129
+

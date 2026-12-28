@@ -1,0 +1,43 @@
+{
+  "symbol": "now",
+  "targets": [
+    {
+      "name": "now",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 88,
+      "id": "field:cde5108ae87d1d0b1a71be1e3c7a81e6",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::now",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "now",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 88,
+        "id": "field:cde5108ae87d1d0b1a71be1e3c7a81e6",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::now",
+        "language": "java"
+      },
+      "roots": [
+        "field:cde5108ae87d1d0b1a71be1e3c7a81e6"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 100000,
+  "truncated": false
+}

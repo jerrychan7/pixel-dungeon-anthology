@@ -1,0 +1,63 @@
+# 简单发芽的帮助目录和存档恢复
+
+标题画面有两个独立入口。看帮助时，点进下一页通常会销毁当前页；排查问题时，打开外部页面会留下原窗口，而确认恢复会先尝试删除内部文件，再从外部目录复制。**复制没有抛异常就会请求退出，不等于存档能读。** [标题入口](@scenes/TitleScene.java#L185-L198) [目录](@windows/help/HelpIndex.java#L19-L48) [排查](@windows/help/WndHlpCatTS.java#L22-L38) [恢复](@windows/help/WndRecoverSave.java#L35-L47)
+
+## 谁接收点击，返回时还剩什么
+
+标题场景总会构造并定位两个图标，但只有 `Messages.lang()` 为 `CHINESE` 时才分别加入场景；帮助在左，排查在右。按下会提亮并播放点击声，抬起恢复颜色，点击才往按钮的父组加入无参的 `HelpIndex` 或 `WndHlpCatTS`。[TitleScene](@scenes/TitleScene.java#L185-L198) [HelpButton](@ui/HelpButton.java#L14-L51) [TroubleshootingButton](@ui/TroubleshootingButton.java#L14-L51)
+
+未加入场景不代表没注册触摸：构造组件时就建热区，定位时更新热区；但这些按钮没指定相机，找不到父组的相机就返回空，屏幕命中测试直接为假，不会点到看不见的入口。[Component](~noosa/ui/Component.java#L13-L24) [Button](~noosa/ui/Button.java#L19-L43,L78-L84) [注册和命中](~noosa/TouchArea.java#L25-L46) [找相机](~noosa/Gizmo.java#L43-L51) [空相机](~noosa/Visual.java#L224-L232)
+
+窗口构造时先建遮挡层、注册按键；按钮热区后注册。触摸、按键都按后注册的先处理，分发前复制监听者列表，跳过已移除者，取消后不再往下传。因此同一次松手新建的窗口不会再收到这次点击。[Window](@ui/Window.java#L43-L58,L77-L88) [Touchscreen](~input/Touchscreen.java#L14-L14) [Keys](~input/Keys.java#L17-L17) [Signal](~utils/Signal.java#L18-L30,L49-L69) [同一触点在区内松开才点击](~noosa/TouchArea.java#L44-L73)
+
+返回键按下或点到已挂载窗口外面都会调用 `onBackPressed`，默认 `hide` 从父组摘掉自己并销毁子控件，移除相机和按键监听；菜单键没有对应动作但也阻止继续分发。这里没有替用户重开上一级的回调。[关闭与按键](@ui/Window.java#L112-L148) [窗外点击](@ui/Window.java#L46-L56) [销毁子项](~noosa/Group.java#L21-L33) [注销触摸](~noosa/TouchArea.java#L94-L98)
+
+## 哪些按钮换页，哪些留在原地
+
+目录和五个分类窗口各有自己的 `WIDTH`、`BTN_HEIGHT`、`GAP` 和从零开始的实例字段 `pos`。每次 `addButton` 先挂按钮，再把它铺满窗口宽度；仅在已有行时把间隔累加到 `pos` 作为本行顶边，然后累加行高。构造末尾按最终 `pos` 调整窗口，没有尾部空隙。下面各行分别给出声明、排列和实际点击顺序。[调整边框、相机和阴影](@ui/Window.java#resize)
+
+- [HelpIndex](@windows/help/HelpIndex.java#L8-L13,addButton)：[构造](@windows/help/HelpIndex.java#L15-L49)按 `intro`、`faq`、`items`、`actors` 排。前三项先关自己，再往当前场景加介绍、机制、物品分类；最后一项的点击体为空。
+- [WndHlpCatIntro](@windows/help/WndHlpCatIntro.java#L10-L14,addButton)：[构造](@windows/help/WndHlpCatIntro.java#L16-L43)不是按键名排序。`1` 先关再打开 `HelpIntro` 详情；`3` 先把 `3_detail` 的普通消息加到场景，随后才关介绍；`2` 不动作。普通消息根据横竖屏限制文字宽度，再按实际文本宽高加两边留白，没有物品标题。[WndMessage](@windows/WndMessage.java#L15-L27)
+- [WndHlpCatMec](@windows/help/WndHlpCatMec.java#L9-L13,addButton)：[构造](@windows/help/WndHlpCatMec.java#L15-L28)只有 `1`，先关再开 `GameProgress` 详情，不列出其他机制条目。
+- [WndHlpCatItem](@windows/help/WndHlpCatItem.java#L9-L13,addButton)：[构造](@windows/help/WndHlpCatItem.java#L15-L36)的 `intro` 先关再开 `ItemIntro` 详情，`misc` 先关再进杂项分类。
+- [WndHlpCatItemMisc](@windows/help/WndHlpCatItemMisc.java#L11-L15,addButton)：[构造](@windows/help/WndHlpCatItemMisc.java#L17-L46)依次对应 `HelpMrdestructo`、`HelpAdamant`、`HelpPortalItem`，分别先关再开详情。
+- [WndHlpCatTS](@windows/help/WndHlpCatTS.java#L12-L16,addButton)：[构造](@windows/help/WndHlpCatTS.java#L18-L39)的两行都借用 `WndHlpCatMec` 的文本。`3` 通过安卓 `ACTION_VIEW` 请求打开指定的 GitLab 标签页，不关窗，也没捕获启动异常；`4` 才先关再把 `WndRecoverSave` 加到场景。
+
+空回调不是禁用按钮：红按钮按下仍改变亮度、播放声音，抬起复原；基类长按默认返回假，不会吞掉随后的正常点击。[NewRedButton](@ui/NewRedButton.java#L59-L73) [Button](~noosa/ui/Button.java#L19-L75)
+
+## 为什么详情看起来像物品，却不需要背包
+
+上面六处详情调用都现建一个 `Item` 子类，不传空值，也不从背包取物品。各类都在实例初始化时按自身类型取 `name`、指定图块，显示正文时才调用覆盖的 `info()`，而非直接读基类默认的空 `desc()`。[物品字段和默认方法](@items/Item.java#L54-L62,L404-L426) [详情消费处](@windows/help/WndHelp.java#L17-L34)
+
+- 介绍分别用[HelpIntro 的上锁宝箱](@items/help/HelpIntro.java#L9-L14,info)和[ItemIntro 的 PALANTIR 图块](@items/help/item/ItemIntro.java#L9-L14,info)，机制用[GameProgress 的日志图块](@items/help/mechanics/GameProgress.java#L9-L14,info)，都返回各自的 `desc`。
+- 杂项中，[HelpMrdestructo](@items/help/item/HelpMrdestructo.java#L9-L14,info)用激活图块，[HelpPortalItem](@items/help/item/HelpPortalItem.java#L9-L14,info)用贝壳，正文各取 `desc`；[HelpAdamant](@items/help/item/HelpAdamant.java#L9-L14,info)用护甲图块，依次取 `desc` 和 `desc2` 直接拼接，不自行插入换行或空格。
+- [BugSolve](@items/help/mechanics/BugSolve.java#L8-L13,info)和[DemonFloors](@items/help/mechanics/DemonFloors.java#L9-L14,info)也能返回 `desc`，分别用遗骸和矮人锤图块；现有分类没有构造它们。排查窗口虽导入前者，实际只有外链与恢复；机制分类也没有后者。[排查导入及按钮](@windows/help/WndHlpCatTS.java#L6-L6,L22-L38) [机制按钮](@windows/help/WndHlpCatMec.java#L19-L27)
+
+`Messages.get(this, …)` 按运行时类转给接收类对象的重载，去掉游戏包前缀，拼键后按英语规则转小写；这里没有格式参数，命中直接返回，缺项逐层找父类，最后返回 `!!!NO TEXT FOUND!!!`。因此第二段缺失也会拼进提示，不等于空串。[Messages](@messages/Messages.java#L82-L107)
+
+[WndHelp 的宽度和间隔](@windows/help/WndHelp.java#L11-L15)同时用于标题和正文。[构造器](@windows/help/WndHelp.java#L17-L35)先用 `ItemSprite(item)` 显示 `image()`，默认 `glowing()` 为空会重置颜色；新条目数量为一、等级未知，所以 `toString()` 走仅格式化名称的分支，再用 `Utils.capitalize` 大写首字符。这里不是能接受空串的 `Messages.capitalize`。[图标](@sprites/ItemSprite.java#L45-L52,L135-L145) [格式和默认值](@items/Item.java#L39-L42,L54-L62,L386-L418) [首字符](@utils/Utils.java#capitalize) [另一种处理](@messages/Messages.java#capitalize)
+
+标题传入高度虽是零，布局时没有血条，实际高度取图标与换行标题的较大者；正文按默认缩放渲染，多行控件限宽后重新布局，左边与标题对齐，上边在标题底加间隔。最后把正文底再加一次间隔，向零截断作为窗高，不是滚动列表。[IconTitle](@windows/IconTitle.java#L24-L28,L57-L85) [缩放](@scenes/PixelScene.java#L243-L247) [限宽](@ui/RenderedTextMultiline.java#L66-L71) [定位和定高](@windows/help/WndHelp.java#L20-L34)
+
+## 确认恢复后，哪些失败会弹提示
+
+[WndRecoverSave](@windows/help/WndRecoverSave.java#L14-L23)的提示、是、否三个文本是类初始化时取得的静态常量，失败文本则在异常时才查。[构造器](@windows/help/WndRecoverSave.java#L25-L64)用 `WIDTH` 限制说明和两个按钮的宽，顶部、说明后和按钮之间各留 `GAP`，按钮等高 `BTN_HEIGHT`，把否按钮底边截为整数作窗高。否只关窗，不开始读写。
+
+1. 是按钮先从游戏提供的上下文取内部文件目录，调用 `delete`，这一步在 `try` **外**。首次主动使用 `FileOperations` 还要先初始化静态路径：若此时外部目录为 `null`，取绝对路径就会导致类初始化失败，连删除方法体也没进入，不会走下述失败消息。[按钮](@windows/help/WndRecoverSave.java#L35-L46) [上下文](~noosa/Game.java#L86-L86) [静态路径](~utils/FileOperations.java#L12-L15)
+2. 对普通文件尝试删除，忽略返回的真假；对目录只递归处理子项，列不出或为空直接返回，不删目录本身。抛出的异常不会由后面的复制处理捕获，删除返回假却仍可继续复制。[delete](~utils/FileOperations.java#delete) [调用顺序](@windows/help/WndRecoverSave.java#L37-L41)
+3. 然后才在 `try` 内重新取外部和内部绝对路径，按这个方向调用 `copyDirectiory`。它尝试创建目标目录但不检查返回值，按源目录列举顺序逐项递归；文件按原名打开输出流、按实际读到的长度写入，刷新并关闭。没有限定职业、楼层、扩展名或只取最新文件。[路径参数](@windows/help/WndRecoverSave.java#L39-L41) [复制树](~utils/FileOperations.java#copyDirectiory) [复制文件](~utils/FileOperations.java#copyFile)
+4. 源列表为 `null` 时访问长度会抛异常，文件读写也可能中途抛错。复制段捕获 `Exception` 后立即把失败消息加给**是按钮的父组，即确认窗**，随后返回；没有回滚、退出或关确认窗。关掉消息还能重试；新一轮会再尝试删除内部文件。[异常分支和按钮归属](@windows/help/WndRecoverSave.java#L35-L50) [继承的 parent](~noosa/Gizmo.java#L11-L11) [挂接](~noosa/Group.java#L73-L96) [消息关闭](@ui/Window.java#L112-L125,L143-L145)
+5. 空列表却是正常完成；即使没有复制一个文件也会执行 `Game.instance.finish()`，请求结束当前活动，不在这个窗口内重新载入游戏。[空循环](~utils/FileOperations.java#L64-L88) [退出](@windows/help/WndRecoverSave.java#L39-L46)
+
+外部目录不只装角色主档。主档、楼层、全局徽章、排行榜和遗骨均有先写内部再尝试写外部同名文件的路径，外部写入捕获异常返回假，这些调用没有检查返回值，不能假设备份完整或同步。[主档与楼层](@Dungeon.java#L1000-L1009,L1014-L1025) [徽章](@Badges.java#L105-L119) [排行](@Rankings.java#L107-L115) [遗骨](@Bones.java#L52-L60) [内外写入](~utils/Bundle.java#L384-L408)
+
+以后读档才从内部目录打开主档和楼层文件。流解析异常时 `Bundle.read` 返回空，主档加载接着就会取版本，楼层加载则要取关卡；在查询存档预览时，读取或预览抛异常会把对应结果记为空。恢复按钮本身不会检查这些结果。[读取](@Dungeon.java#L1226-L1233,L1056-L1059,L1195-L1200) [流解析](~utils/Bundle.java#L352-L371) [预览](@GamesInProgress.java#L24-L33)
+
+## 网页版怎么拆，怎样验证
+
+以下是移植方案，不是给帮助条目增加游戏规则。
+
+- 把 `HelpIndex` 和 `WndHlpCatIntro`、`WndHlpCatMec`、`WndHlpCatItem`、`WndHlpCatItemMisc`、`WndHlpCatTS` 合到 `src/ui/windows/help/menus.ts`。标题界面按当前语言挂入口，分别调用 `openHelp()`、`openTroubleshooting()`，都不返回选择值；用有序行数组存取词类、键和动作，复用逐行布局。由界面管理窗口销毁、遮挡、按下反馈和消息归属，不给逻辑发回合命令。按[介绍页](@windows/help/WndHlpCatIntro.java#L20-L42)依次检查显示顺序、普通消息添加在关闭前、末行有反馈但留在原页；进入[单行机制页](@windows/help/WndHlpCatMec.java#L19-L33)时另起 `pos = 0`，不能把上一窗高度带进来。
+- 八个帮助物品合为 `src/content/help/topics.ts` 的只读记录，保留各自稳定的原类键、父类查找顺序、图块和正文键序列，不用打包后会变的类名。`WndHelp` 单独放 `src/ui/windows/help/detail.ts`，接收条目标识，构建时取名，排正文时才取描述；由界面调用文本及图块显示接口，复现新物品的默认标题和无发光外观，不注册为可拾取物品。保留两条无入口记录。用[双段条目](@items/help/item/HelpAdamant.java#info)验证段间无额外字符，模拟空名称时显式报告[首字符越界](@utils/Utils.java#capitalize)，不要用脚本语言的空串结果掩盖错误；长标题和小数正文高度应先换行再按[最终高度](@windows/help/WndHelp.java#L26-L34)用 `Math.trunc` 截断。
+- `WndRecoverSave` 单独放 `src/ui/windows/help/recover.ts`，首次使用时缓存三条静态文案，确认后由界面顺序调用 `src/platform/` 提供的目录初始化、内部文件删除、外部到内部复制和结束会话接口；排查外链另调用平台打开指定地址。平台只操作传入的本变体应用存储范围，不读内容数据、不接收窗口对象；不触碰站点其他数据。若网页存储是异步的，从确认到完成暂停同窗输入，逐步等待，只有取复制路径及复制阶段的普通异常才加子消息；成功才请求结束会话，不依赖浏览器允许直接关标签页。这里不需要随机数、游戏时钟或正在进行的角色行动。[排查动作](@windows/help/WndHlpCatTS.java#L22-L36) [确认动作](@windows/help/WndRecoverSave.java#L35-L56)
+- 用内存目录验证，不拿实际存档试删：分别模拟[首次取外部路径为空](~utils/FileOperations.java#L12-L15)、[删除返回假](~utils/FileOperations.java#L90-L106)、[复制列表为空和不可列举](~utils/FileOperations.java#L64-L88)、第二文件写入中断。依次应看到未进删除、可能残留旧文件、空目录正常退出与不可列举弹错的区别、第一文件已写而确认窗仍在。若把整次操作改为一个失败就回滚的事务，最后一种输入会错误地恢复旧内容。[失败和退出分界](@windows/help/WndRecoverSave.java#L37-L46)

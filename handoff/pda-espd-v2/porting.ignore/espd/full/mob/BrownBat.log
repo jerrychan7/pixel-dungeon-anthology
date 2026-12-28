@@ -1,0 +1,105 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java** — 103 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Blindness;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.items.Generator;
+10	import com.github.epd.sprout.items.food.Meat;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.BrownBatSprite;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.utils.Random;
+15	
+16	public class BrownBat extends Mob {
+17	
+18		{
+19			name = Messages.get(this, "name");
+20			spriteClass = BrownBatSprite.class;
+21	
+22			HP = HT = 6;
+23			defenseSkill = 2;
+24	
+25			EXP = 1;
+26			maxLvl = 15;
+27	
+28			flying = true;
+29	
+30			if (Dungeon.moreLoots) {
+31				loot = Generator.Category.BERRY;
+32				lootChance = 0.75f;
+33	
+34				lootOther = new Meat();
+35				lootChanceOther = 1f;
+36			} else {
+37	
+38				loot = new Meat();
+39				lootChance = 0.5f; // by default, see die()
+40	
+41				lootOther = Generator.Category.BERRY;
+42				lootChanceOther = 0.05f; // by default, see die()
+43			}
+44	
+45		}
+46	
+47		@Override
+48		public int damageRoll() {
+49			return Random.NormalIntRange(1, 4);
+50		}
+51	
+52		@Override
+53		public int attackSkill(Char target) {
+54			return 5 + Dungeon.depth;
+55		}
+56	
+57		@Override
+58		public int attackProc(Char enemy, int damage) {
+59			if (Random.Int(10) == 0) {
+60				Buff.prolong(enemy, Blindness.class, Random.Int(3, 10));
+61				GLog.n(Messages.get(BrownBat.class, "blind"));
+62				Dungeon.observe();
+63				state = FLEEING;
+64			}
+65	
+66			return damage;
+67		}
+68	
+69		@Override
+70		public int dr() {
+71			return 1;
+72		}
+73	
+74		@Override
+75		public String defenseVerb() {
+76			return Messages.get(this, "def");
+77		}
+78	
+79		@Override
+80		public void die(Object cause) {
+81	
+82			if (Random.Int(5) == 0) {
+83				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+84					if (Random.Int(2) == 0 && enemy != null) {
+85						mob.beckon(enemy.pos);
+86					}
+87				}
+88				GLog.n(Messages.get(BrownBat.class, "die"));
+89			}
+90	
+91			super.die(cause);
+92	
+93		}
+94	
+95	
+96		@Override
+97		public String description() {
+98			return Messages.get(this, "desc");
+99		}
+100	
+101	
+102	}
+103	

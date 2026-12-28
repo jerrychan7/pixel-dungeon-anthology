@@ -1,0 +1,9 @@
+app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java
+app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java
+app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java
+app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java
+app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java
+app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java
+app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java
+app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java
+app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java

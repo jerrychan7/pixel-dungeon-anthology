@@ -1,0 +1,6 @@
+
+Callers of "CharSprite.attack" (32):
+
+field com.github.epd.sprout.sprites::CharSprite::attack (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:50
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:139

@@ -1,0 +1,5 @@
+# help 调研记录
+
+2026-12-27 北京 05:00:39 开始，tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79 → task-165，写者 espd-v2/help。基线 c2e4500d，ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。输入 targets.txt 16 文件。尚未通过，待核源码、写稿、自检和独立审核。各轮从 pda-espd-v2 根恢复：`$d='porting.ignore/espd/full/help'; node porting.ignore/espd/tools/check.mjs $d/round-01/help.md $d/targets.txt`（轮号按下文替换）。源码从 pd.ignore/espd 运行 `../../node_modules/.bin/codegraph.cmd node WndHelp`。07:10 停新派、07:18 停工，超时需重新授权。
+05:02–05:08 源码检查：pd.ignore/espd 执行 ../../node_modules/.bin/codegraph.cmd callers WndHelp --limit 100 等 16 类并以 node -f 复核，证据行见 work.md。05:14:31 确认中断前未建稿，05:16:30 完成首稿和检查，写者同上。round-01/help.md SHA256 EAF51E8C25FCC690CBD9C293E41E955CE19B3B69FC3C1B8DDB21988FD1303B86，round-01/hash.txt、round-01/check.txt，16 文件70成员，refs check=0，漏文件和成员均0。拟派 espd-v2/help/help-r01 全文初审，创建审核任务遇 Team task limit 256 reached，已报告 espd-v2，待指示后登记派审，尚未审结。
+05:18:01 根据主管补充复用 task-165，初审 task-165-r01，拟派 espd-v2/help/help-r01，仅只读审 round-01/help.md 全文与 targets.txt 中 16 文件及相关调用、设计。SHA256 EAF51E8C25FCC690CBD9C293E41E955CE19B3B69FC3C1B8DDB21988FD1303B86 已复核。

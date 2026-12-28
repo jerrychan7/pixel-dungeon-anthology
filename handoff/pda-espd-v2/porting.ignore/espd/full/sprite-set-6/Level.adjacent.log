@@ -1,0 +1,13 @@
+**adjacent** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:1440
+**Signature:** `boolean (int a, int b)`
+
+```java
+1440		public boolean adjacent(int a, int b) {
+1441			return distance(a, b) == 1;
+1442		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** distance (app/src/main/java/com/github/epd/sprout/levels/Level.java:1432)
+**Called by ←** doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:111), attack (app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java:45), canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:615), actUnlock (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:874), proc (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:27), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:71), attack (app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java:40), actCollect (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:713), canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:92), proc (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:28), attack (app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:64), attack (app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:68), +51 more

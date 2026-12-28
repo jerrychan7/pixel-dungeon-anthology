@@ -1,0 +1,237 @@
+**app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java** — 235 lines, 26 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java
+
+1	
+2	package com.github.epd.sprout.items.bombs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.actors.mobs.AlbinoPiranha;
+10	import com.github.epd.sprout.effects.CellEmitter;
+11	import com.github.epd.sprout.effects.particles.SmokeParticle;
+12	import com.github.epd.sprout.items.Heap;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.levels.Level;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.sprites.ItemSprite;
+17	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+18	import com.github.epd.sprout.utils.GLog;
+19	import com.watabou.noosa.audio.Sample;
+20	import com.watabou.utils.Bundle;
+21	import com.watabou.utils.PathFinder;
+22	import com.watabou.utils.Random;
+23	
+24	import java.util.ArrayList;
+25	
+26	public class FishingBomb extends Item {
+27	
+28		{
+29			name = Messages.get(this, "name");
+30			image = ItemSpriteSheet.RICEBOMB;
+31			defaultAction = AC_LIGHTTHROW;
+32			stackable = true;
+33			usesTargeting = true;
+34		}
+35	
+36		public Fuse fuse;
+37	
+38		public static final String TXT_NO_TELEPORT = Messages.get(FishingBomb.class, "no_tele");
+39	
+40	
+41		private static boolean lightingFuse = false;
+42	
+43		private static final String AC_LIGHTTHROW = Messages.get(FishingBomb.class, "ac");
+44	
+45		@Override
+46		public boolean isSimilar(Item item) {
+47			return item instanceof FishingBomb && this.fuse == ((FishingBomb) item).fuse;
+48		}
+49	
+50		@Override
+51		public ArrayList<String> actions(Hero hero) {
+52			ArrayList<String> actions = super.actions(hero);
+53			actions.add(AC_LIGHTTHROW);
+54			return actions;
+55		}
+56	
+57		@Override
+58		public void execute(Hero hero, String action) {
+59			if (action.equals(AC_LIGHTTHROW)) {
+60				lightingFuse = true;
+61				action = AC_THROW;
+62			} else
+63				lightingFuse = false;
+64	
+65			super.execute(hero, action);
+66		}
+67	
+68		@Override
+69		protected void onThrow(int cell) {
+70			if (!Level.pit[cell] && lightingFuse) {
+71				Actor.addDelayed(fuse = new Fuse().ignite(this), 2);
+72			}
+73			if (Actor.findChar(cell) != null
+74					&& !(Actor.findChar(cell) instanceof Hero)) {
+75				ArrayList<Integer> candidates = new ArrayList<>();
+76				for (int i : PathFinder.NEIGHBOURS8)
+77					if (Level.passable[cell + i])
+78						candidates.add(cell + i);
+79				int newCell = candidates.isEmpty() ? cell : Random
+80						.element(candidates);
+81				Dungeon.level.drop(this, newCell).sprite.drop(cell);
+82			} else
+83				super.onThrow(cell);
+84		}
+85	
+86		@Override
+87		public boolean doPickUp(Hero hero) {
+88			if (fuse != null) {
+89				GLog.w(Messages.get(FishingBomb.class, "stop"));
+90				fuse = null;
+91			}
+92			return super.doPickUp(hero);
+93		}
+94	
+95		public void explode(int cell) {
+96			// We're blowing up, so no need for a fuse anymore.
+97			this.fuse = null;
+98			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+99	
+100			//if (Dungeon.visible[cell]) {
+101			//	CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+102			//}
+103	
+104			for (int n : PathFinder.NEIGHBOURS9DIST2) {
+105				int c = cell + n;
+106				if (c >= 0 && c < Dungeon.level.getLength()) {
+107					if (Dungeon.visible[c]) {
+108						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+109					}
+110	
+111					Heap heap = Dungeon.level.heaps.get(c);
+112					if (heap != null)
+113						heap.dumpexplode();
+114	
+115					Char ch = Actor.findChar(c);
+116					if (ch instanceof AlbinoPiranha) {
+117	
+118						int count = 20;
+119						int pos;
+120						do {
+121							pos = Dungeon.level.randomRespawnCellFish();
+122							if (count-- <= 0) {
+123								break;
+124							}
+125						} while (pos == -1);
+126	
+127						if (pos == -1) {
+128	
+129							GLog.w(TXT_NO_TELEPORT);
+130	
+131						} else {
+132	
+133							ch.pos = pos;
+134							ch.sprite.place(ch.pos);
+135							ch.sprite.visible = Dungeon.visible[pos];
+136							GLog.i(Messages.get(FishingBomb.class, "tele", curUser.name, ch.name));
+137	
+138						}
+139	
+140					}
+141				}
+142			}
+143	
+144		}
+145	
+146		@Override
+147		public boolean isUpgradable() {
+148			return false;
+149		}
+150	
+151		@Override
+152		public boolean isIdentified() {
+153			return true;
+154		}
+155	
+156	
+157		@Override
+158		public ItemSprite.Glowing glowing() {
+159			return fuse != null ? new ItemSprite.Glowing(0xFF0000, 0.6f) : null;
+160		}
+161	
+162		@Override
+163		public int price() {
+164			return 20 * quantity;
+165		}
+166	
+167		@Override
+168		public String info() {
+169			return Messages.get(FishingBomb.class, "desc1") + (fuse != null ? Messages.get(FishingBomb.class, "desc2") : Messages.get(FishingBomb.class, "desc3"));
+170		}
+171	
+172		private static final String FUSE = "fuse";
+173	
+174		@Override
+175		public void storeInBundle(Bundle bundle) {
+176			super.storeInBundle(bundle);
+177			bundle.put(FUSE, fuse);
+178		}
+179	
+180		@Override
+181		public void restoreFromBundle(Bundle bundle) {
+182			super.restoreFromBundle(bundle);
+183			if (bundle.contains(FUSE))
+184				Actor.add(fuse = ((Fuse) bundle.get(FUSE)).ignite(this));
+185		}
+186	
+187		public static class Fuse extends Actor {
+188	
+189			{
+190				actPriority = 3; //as if it were a buff
+191			}
+192	
+193			private FishingBomb bomb;
+194	
+195			public Fuse ignite(FishingBomb bomb) {
+196				this.bomb = bomb;
+197				return this;
+198			}
+199	
+200			@Override
+201			protected boolean act() {
+202	
+203				// something caused our bomb to explode early, or be defused. Do
+204				// nothing.
+205				if (bomb.fuse != this) {
+206					Actor.remove(this);
+207					return true;
+208				}
+209	
+210				// look for our bomb, remove it from its heap, and blow it up.
+211				for (Heap heap : Dungeon.level.heaps.values()) {
+212					if (heap.items.contains(bomb)) {
+213						heap.items.remove(bomb);
+214	
+215						bomb.explode(heap.pos);
+216	
+217						Actor.remove(this);
+218						return true;
+219					}
+220				}
+221				bomb.fuse = null;
+222				Actor.remove(this);
+223				return true;
+224			}
+225		}
+226	
+227		public FishingBomb() {
+228			this(1);
+229		}
+230	
+231		public FishingBomb(int value) {
+232			this.quantity = value;
+233		}
+234	}
+235	

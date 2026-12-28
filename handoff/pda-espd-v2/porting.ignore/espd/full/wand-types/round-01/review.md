@@ -1,0 +1,13 @@
+**初审结论：需修订，暂不通过。** `tree-d786b6d5fe7665da/task-79/task-179-r01`，审查 [round-01 待审稿](<C:/Users/mao-sta/Documents/git/pda-espd-v2/porting.ignore/espd/full/wand-types/round-01/wand-types.md>) 全文及 [targets 所列](<C:/Users/mao-sta/Documents/git/pda-espd-v2/porting.ignore/espd/full/wand-types/targets.txt>) 15 个主文件，05:21:11 开始，06:55:36 恢复，07:01:10 完成。只读，未改文件、未提交，Java 全部通过 ESPD CodeGraph 核实。
+
+**必改项：**
+
+1. 稿7、77：输血余烬抽取的 `SEED` 有正权重食物，非全部都是种子。[生成器:308–317](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/Generator.java#L308-L317>) 中 Nut 和四类 Berry 均继承 Food，`Item.random()` 返回自身。[输血:125–132](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java#L125-L132>) 强转会抛异常，未进入种植，不扣费、不走外层解隐；只有概率没通过才变高草。按类别生成还先将类别权重减半，按类直接生成没有此副作用。
+2. 稿20–21：[Char.buff:350–357](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#L350-L357>) 按 `isInstance` 匹配，[Venom:9](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java#L9>) 继承 Poison。已有且仅有 Venom 时毒杖覆盖其剩余量，继续递增伤害，不另建普通中毒；反向不成立。
+3. 稿11、84：`Invisibility.dispel` 还结束披风、时间冻结。由 [Hero.spend:459–464](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L459-L464>) 和 [沙漏:259–308](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java#L259-L308>) 可见，时停剩余至少两点时，光束先被时停吸收施法时间，再解冻重放延迟踩地；普通飞弹先解冻，命中后才花时间。
+4. 稿47：[盗贼护甲:84–91](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java#L84-L91>) 也在 `appear` 后显式踩传入格、观察、更新雾，不只是文中的后两者。
+5. 稿69：召唤羊被特殊关卡外层识别，但 [变羊机关:22–47](<C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java#L22-L47>) 不会转换它，奖励、传送开关内层也不置 `gen`；外层仍可耗陷阱、掉奖、改传送目标。剪毛会毁羊并调用英雄 `next()`；普通层与矿井等特殊层所留地形也不同。
+6. 稿83–84：与[逻辑约定:611–618](<C:/Users/mao-sta/Documents/git/pda-espd-v2/docs/architecture/logic-core.md#L611-L618>) 明定 `Sheep` 在原杖文件同名导出的要求冲突。另应区分底层文件登记取类、普通具体类直接导入、权重表登记，名称说明按同目录多语言文本处理，表现粒子使用独立随机源。
+7. 稿75、86：新增实际精度反例。`b=2`、亡灵生命25时，Java 单精度逐步计算得到 `3`，双精度直接计算得到 `3.0000000000000004`，向上取整为 `4`。已用本机数值计算复核；只测40和41无法捕获此差异。应依[技术选型:7–10](<C:/Users/mao-sta/Documents/git/pda-espd-v2/docs/architecture/tech-stack.md#L7-L10>) 披露影响玩法的例外，明确是否局部保留单精度，不要默认为仅末位差异。
+
+另建议补充寒冷/冻结新附着与元素怪额外受伤、阳光草防御扣治疗余量、特殊关卡响应传送的实际差异、羊交互调用方及最后一个无精灵推移没有 `next()` 的行为。上述细节及源码位置均已分次发给父代理。其余已核查的近战重载、弹道、范围搜索、施法回调、羊寿命和读档、闪现12处调用与传送11次重试没有发现相反结论。未运行实际游戏或覆盖检查；本轮为独立源码初审。

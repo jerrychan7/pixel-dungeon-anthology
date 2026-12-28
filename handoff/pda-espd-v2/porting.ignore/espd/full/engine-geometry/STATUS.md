@@ -1,0 +1,8 @@
+# engine-geometry
+
+2026-12-27 北京时间 04:54 开始，tree-d786b6d5fe7665da / task-79 run2 inventory drafts baseline handoff / task-86，写者 espd-v2/engine-geometry。输入 c2e4500d，ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b；范围 targets.txt 十文件。已领，待取证、成稿、检查、审核。恢复从 pda-espd-v2/pd.ignore/espd 运行 `../../node_modules/.bin/codegraph.cmd node PathFinder`。旧时间作废，按主管更正 07:10 停派，07:18 前停工，07:23 主管结束，07:30 截止。
+
+04:55–05:10 同一输入、人员和任务。十份 *.java.log、*.query.json、*.inherits.log、*.calls、callers.log、uses.log、more.log、*.cg 和 *.cg.more 为 CodeGraph 证据，调用上限 5000；*.more 补读大文件。已查寻路调用、继承、随机和画面参数，初稿 part1.md，未自检未审核。恢复：在本目录 `Get-Item part*.md; Get-Date -Format o`，补完并展开链接至 work.md，再按 START.md 隔离检查。
+05:10–05:16 同任务、写者和输入，part1–4.md 合成 work.md；precheck.log、round-01/check.log 通过，十文件 140 成员、205 引用无错漏。快照 round-01/engine-geometry.md，SHA256 e869073daef38f079d09f2f7ff5321af044045467c893cbec729d2d9d3facdf3，05:16 拟派 espd-v2/engine-geometry/geometry-r01（task-247）只读全文初审，范围 targets.txt，待审。恢复：从仓库根 `node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/engine-geometry/round-01/engine-geometry.md porting.ignore/espd/full/engine-geometry/targets.txt`，核任务回报。
+06:47 espd-relief 接替后按 handoff-0632/RECOVER-WRITER.md 定点恢复，task-86、task-247 均 in_progress，原审 geometry-r01 已联系取证，范围、版本同上，尚无完整审结，继续隔离。07:10 停新任务及检查、07:16 前审返、07:18 前停止。恢复：核对 Get-FileHash round-01/engine-geometry.md ，核原审 task-247 回复，未审完不能重派全文审。
+06:47–06:51 task-247 同一审者的三次中期原文见 round-01/interim.md、interim2.md、interim3.md，初审中，必改待完整审结。原写者已复核 round-01/notes.md、Wand.cg、FissureRoom.cg、Emitter.cg、UnstableSpellbook.cg、Bestiary.cg、旧目录 Room.java.cg、Generator.java.cg、Mob.java.cg 等。恢复先查 task-247 终局，不以中期意见作终审，不重派。

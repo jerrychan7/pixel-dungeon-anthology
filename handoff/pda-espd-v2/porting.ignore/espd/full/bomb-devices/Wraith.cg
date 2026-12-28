@@ -1,0 +1,129 @@
+2	package com.github.epd.sprout.actors.mobs;
+35	public class Wraith extends Mob {
+37		protected static final float SPAWN_DELAY = 2f;
+39		protected int level;
+41		{
+42			name = Messages.get(this, "name");
+43			spriteClass = WraithSprite.class;
+45			HP = HT = 1 + level;
+46			EXP = 1 + level;
+48			flying = true;
+50			if (Dungeon.moreLoots) {
+51				loot = new ScrollOfMagicalInfusion();
+52				lootChance = 0.75f;
+54				lootOther = new ScrollOfUpgrade();
+55				lootChanceOther = 1f;
+56			} else {
+58				loot = new ScrollOfMagicalInfusion();
+59				lootChance = 0.075f;
+61				lootOther = new ScrollOfUpgrade();
+62				lootChanceOther = 0.075f;
+63			}
+65			properties.add(Property.UNDEAD);
+66		}
+68		protected static final String LEVEL = "level";
+70		@Override
+71		public void storeInBundle(Bundle bundle) {
+72			super.storeInBundle(bundle);
+73			bundle.put(LEVEL, level);
+74		}
+76		@Override
+77		public void restoreFromBundle(Bundle bundle) {
+78			super.restoreFromBundle(bundle);
+79			level = bundle.getInt(LEVEL);
+80			adjustStats(level);
+81		}
+83		@Override
+84		public int damageRoll() {
+85			return Random.NormalIntRange(1, 3 + level);
+86		}
+88		@Override
+89		public int attackSkill(Char target) {
+90			return 10 + level;
+91		}
+93		public void adjustStats(int level) {
+94			this.level = level;
+95			defenseSkill = attackSkill(null) * 5;
+96			enemySeen = true;
+97		}
+99		@Override
+100		public int attackProc(Char enemy, int damage) {
+101			if (Random.Int(10) == 0) {
+102				Buff.affect(enemy, Vertigo.class, Vertigo.duration(enemy));
+103				Buff.affect(enemy, Terror.class, Terror.DURATION).object = enemy.id();
+104			}
+106			return damage;
+107		}
+109		//public void damage(int dmg, Object src) {
+110		//	if (enemySeen
+111		//			&& (src instanceof Wand || src instanceof LightningTrap.Electricity || src instanceof Char)) {
+112		//		GLog.n("The attack passes through the wraith.");
+113		//		sprite.showStatus(CharSprite.NEUTRAL, "missed");
+114		//	} else {
+115		//		super.damage(dmg, src);
+116		//	}
+117		//}
+120		@Override
+121		public String defenseVerb() {
+122			return Messages.get(this, "def");
+123		}
+125		@Override
+126		public boolean reset() {
+127			state = WANDERING;
+128			return true;
+129		}
+131		@Override
+132		public String description() {
+133			return Messages.get(this, "desc");
+134		}
+136		public static void spawnAround(int pos) {
+137			for (int n : PathFinder.NEIGHBOURS4) {
+138				int cell = pos + n;
+139				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+140					spawnAt(cell);
+141				}
+142			}
+143		}
+145		public static void spawnAround2x(int pos) {
+146			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+147				int cell = pos + n;
+148				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+149					spawnAt(cell);
+150				}
+151			}
+152		}
+154		public static Wraith spawnAt(int pos) {
+155			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+157				Wraith w = new Wraith();
+158				w.adjustStats(Dungeon.depth);
+159				w.pos = pos;
+160				w.state = w.HUNTING;
+161				GameScene.add(w, SPAWN_DELAY);
+163				w.sprite.alpha(0);
+164				w.sprite.parent.add(new AlphaTweener(w.sprite, 1, 0.5f));
+166				w.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+168				return w;
+170			} else {
+171				return null;
+172			}
+173		}
+175		protected static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+177		static {
+178			IMMUNITIES.add(Death.class);
+179			IMMUNITIES.add(Terror.class);
+180			IMMUNITIES.add(Amok.class);
+181			IMMUNITIES.add(Charm.class);
+182			IMMUNITIES.add(Sleep.class);
+183			IMMUNITIES.add(ToxicGas.class);
+184			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+185			IMMUNITIES.add(Vertigo.class);
+186			IMMUNITIES.add(Burning.class);
+187			IMMUNITIES.add(Paralysis.class);
+188			IMMUNITIES.add(Roots.class);
+189			IMMUNITIES.add(Frost.class);
+190		}
+192		@Override
+193		public HashSet<Class<?>> immunities() {
+194			return IMMUNITIES;
+195		}
+196	}

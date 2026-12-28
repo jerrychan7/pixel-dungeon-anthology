@@ -1,0 +1,96 @@
+[!] no definition of "itemSelector" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "itemSelector" — 22 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout.actors.mobs.npcs::Shopkeeper::itemSelector (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java:76 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items::DewVial::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:392 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.artifacts::AlchemistsToolkit::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:247 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.artifacts::HornOfPlenty::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:205 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.artifacts::RingOfDisintegration::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:275 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.artifacts::RingOfFrost::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:174 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.artifacts::SandalsOfNature::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:199 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.artifacts::UnstableSpellbook::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:262 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.consumables::ArmorKit::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java:101 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.consumables::Stylus::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:98 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.consumables::UpgradeBlobRed::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java:108 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.consumables::UpgradeBlobViolet::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java:107 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.consumables::UpgradeBlobYellow::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java:106 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.consumables::Weightstone::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:102 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.scrolls::InventoryScroll::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:59 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.teleporter::OtilukesJournal::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:394 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.wands::WandOfMagicMissile::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:116 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.weapon.melee::ShortSword::itemSelector (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java:86 (0):
+
+  (no callers)
+
+constant com.github.epd.sprout.levels.features::AlchemyPot::itemSelector (java) — app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:64 (2):
+
+method      operate [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:30
+
+method      onSelect [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:46
+
+
+field com.github.epd.sprout.windows::WndBlacksmith::itemSelector (java) — app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:84 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.windows::WndBlacksmith2::itemSelector (java) — app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:93 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.windows::WndHero::itemSelector (java) — app/src/main/java/com/github/epd/sprout/windows/WndHero.java:550 (0):
+
+  (no callers)

@@ -1,0 +1,47 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java** — 45 lines, 7 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java, app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.BuffIndicator;
+7	import com.watabou.utils.Random;
+8	
+9	public class Drowsy extends Buff {
+10	
+11		@Override
+12		public int icon() {
+13			return BuffIndicator.DROWSY;
+14		}
+15	
+16		@Override
+17		public boolean attachTo(Char target) {
+18			if (!target.immunities().contains(Sleep.class)
+19					&& super.attachTo(target)) {
+20				if (cooldown() == 0)
+21					spend(Random.Int(3, 6));
+22				return true;
+23			}
+24			return false;
+25		}
+26	
+27		@Override
+28		public boolean act() {
+29			Buff.affect(target, MagicalSleep.class);
+30	
+31			detach();
+32			return true;
+33		}
+34	
+35		@Override
+36		public String toString() {
+37			return Messages.get(this, "name");
+38		}
+39	
+40		@Override
+41		public String desc() {
+42			return Messages.get(this, "desc", dispTurns(cooldown() + 1));
+43		}
+44	}
+45	

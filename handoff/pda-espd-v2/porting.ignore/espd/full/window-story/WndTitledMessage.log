@@ -1,0 +1,42 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java** — 40 lines, 7 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/windows/WndError.java, app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java, app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java, app/src/main/java/com/github/epd/sprout/windows/WndQuest.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	import com.github.epd.sprout.scenes.PixelScene;
+6	import com.github.epd.sprout.ui.RenderedTextMultiline;
+7	import com.github.epd.sprout.ui.Window;
+8	import com.watabou.noosa.Image;
+9	import com.watabou.noosa.ui.Component;
+10	
+11	public class WndTitledMessage extends Window {
+12	
+13		protected static final int WIDTH_P = 120;
+14		protected static final int WIDTH_L = 144;
+15		protected static final int GAP = 2;
+16	
+17		public WndTitledMessage(Image icon, String title, String message) {
+18	
+19			this(new IconTitle(icon, title), message);
+20	
+21		}
+22	
+23		public WndTitledMessage(Component titlebar, String message) {
+24	
+25			super();
+26	
+27			int width = ShatteredPixelDungeon.landscape() ? WIDTH_L : WIDTH_P;
+28	
+29			titlebar.setRect(0, 0, width, 0);
+30			add(titlebar);
+31	
+32			RenderedTextMultiline text = PixelScene.renderMultiline(6);
+33			text.text(message, width);
+34			text.setPos(titlebar.left(), titlebar.bottom() + GAP);
+35			add(text);
+36	
+37			resize(width, (int) text.bottom());
+38		}
+39	}
+40	

@@ -1,0 +1,245 @@
+**app/src/main/java/com/github/epd/sprout/ui/StatusPane.java** — 243 lines, 32 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/watabou/noosa/ui/Component.java, app/src/main/java/com/watabou/noosa/TouchArea.java, app/src/main/java/com/watabou/noosa/ui/Button.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.effects.Speck;
+7	import com.github.epd.sprout.items.keys.IronKey;
+8	import com.github.epd.sprout.scenes.GameScene;
+9	import com.github.epd.sprout.scenes.PixelScene;
+10	import com.github.epd.sprout.sprites.HeroSprite;
+11	import com.github.epd.sprout.windows.WndGame;
+12	import com.github.epd.sprout.windows.WndHero;
+13	import com.watabou.input.Touchscreen.Touch;
+14	import com.watabou.noosa.BitmapText;
+15	import com.watabou.noosa.Camera;
+16	import com.watabou.noosa.Game;
+17	import com.watabou.noosa.Image;
+18	import com.watabou.noosa.NinePatch;
+19	import com.watabou.noosa.TouchArea;
+20	import com.watabou.noosa.audio.Sample;
+21	import com.watabou.noosa.particles.Emitter;
+22	import com.watabou.noosa.ui.Button;
+23	import com.watabou.noosa.ui.Component;
+24	import com.watabou.utils.ColorMath;
+25	
+26	public class StatusPane extends Component {
+27	
+28		private NinePatch bg;
+29		private Image avatar;
+30		private float warning;
+31	
+32		private int lastTier = 0;
+33	
+34		private Image shield;
+35		private Image hp;
+36		private Image exp;
+37	
+38		private BossHealthBar bossHP;
+39	
+40		private int lastLvl = -1;
+41		private int lastKeys = -1;
+42	
+43		private BitmapText level;
+44		private BitmapText depth;
+45		private BitmapText keys;
+46	
+47		private DangerIndicator danger;
+48		private BuffIndicator buffs;
+49		private Compass compass;
+50	
+51		private MenuButton btnMenu;
+52	
+53		@Override
+54		protected void createChildren() {
+55	
+56			bg = new NinePatch(Assets.STATUS, 80, 0, 30 + 18, 0);
+57			add(bg);
+58	
+59			add(new TouchArea(0, 1, 31, 31) {
+60				@Override
+61				protected void onClick(Touch touch) {
+62					Image sprite = Dungeon.hero.sprite;
+63					if (!sprite.isVisible()) {
+64						Camera.main.focusOn(sprite);
+65					}
+66					GameScene.show(new WndHero());
+67				}
+68			});
+69	
+70			btnMenu = new MenuButton();
+71			add(btnMenu);
+72	
+73			avatar = HeroSprite.avatar(Dungeon.hero.heroClass, lastTier);
+74			add(avatar);
+75	
+76			compass = new Compass(Dungeon.level.exit);
+77			add(compass);
+78	
+79			shield = new Image(Assets.SHLD_BAR);
+80			//	add(shield);
+81	
+82			hp = new Image(Assets.HP_BAR);
+83			add(hp);
+84	
+85			exp = new Image(Assets.XP_BAR);
+86			add(exp);
+87	
+88			bossHP = new BossHealthBar();
+89			add(bossHP);
+90	
+91			level = new BitmapText(PixelScene.font1x);
+92			level.hardlight(0xFFEBA4);
+93			add(level);
+94	
+95			depth = new BitmapText(Integer.toString(Dungeon.depth),
+96					PixelScene.font1x);
+97			depth.hardlight(0xCACFC2);
+98			depth.measure();
+99			add(depth);
+100	
+101			Dungeon.hero.belongings.countIronKeys();
+102			keys = new BitmapText(PixelScene.font1x);
+103			keys.hardlight(0xCACFC2);
+104			add(keys);
+105	
+106			danger = new DangerIndicator();
+107			add(danger);
+108	
+109			buffs = new BuffIndicator(Dungeon.hero);
+110			add(buffs);
+111		}
+112	
+113		@Override
+114		protected void layout() {
+115	
+116			height = 32;
+117	
+118			bg.size(width, bg.height);
+119	
+120			avatar.x = PixelScene.align(camera(), bg.x + 15 - avatar.width / 2);
+121			avatar.y = PixelScene
+122					.align(camera(), bg.y + 16 - avatar.height / 2);
+123	
+124			compass.x = avatar.x + avatar.width / 2 - compass.origin.x;
+125			compass.y = avatar.y + avatar.height / 2 - compass.origin.y;
+126	
+127			hp.x = shield.x = 30;
+128			hp.y = shield.y = 3;
+129	
+130			bossHP.setPos(6 + (width - bossHP.width()) / 2, 20);
+131	
+132			depth.x = width - 24 - depth.width() - 18;
+133			depth.y = 6;
+134	
+135			keys.y = 6;
+136	
+137			danger.setPos(width - danger.width(), 20);
+138	
+139			buffs.setPos(31, 9);
+140	
+141			btnMenu.setPos(width - btnMenu.width(), 1);
+142		}
+143	
+144		@Override
+145		public void update() {
+146			super.update();
+147	
+148			float health = Dungeon.hero.HP;
+149			float shield = Dungeon.hero.SHLD;
+150			float max = Math.max(health + shield, Dungeon.hero.HT);
+151	
+152			if (!Dungeon.hero.isAlive()) {
+153				avatar.tint(0x000000, 0.5f);
+154			} else if ((health / max) < 0.3f) {
+155				warning += Game.elapsed * 5f * (0.4f - (health / max));
+156				warning %= 1f;
+157				avatar.tint(ColorMath.interpolate(warning, 0x660000, 0xCC0000, 0x660000), 0.5f);
+158			} else {
+159				avatar.resetColor();
+160			}
+161	
+162			hp.scale.x = health / max;
+163			this.shield.scale.x = (health + shield) / max;
+164	
+165			exp.scale.x = (width / exp.width) * Dungeon.hero.exp
+166					/ Dungeon.hero.maxExp();
+167	
+168			if (Dungeon.hero.lvl != lastLvl) {
+169	
+170				if (lastLvl != -1) {
+171					Emitter emitter = (Emitter) recycle(Emitter.class);
+172					emitter.revive();
+173					emitter.pos(27, 27);
+174					emitter.burst(Speck.factory(Speck.STAR), 12);
+175				}
+176	
+177				lastLvl = Dungeon.hero.lvl;
+178				level.text(Integer.toString(lastLvl));
+179				level.measure();
+180				level.x = PixelScene.align(27.0f - level.width() / 2);
+181				level.y = PixelScene.align(27.5f - level.baseLine() / 2);
+182			}
+183	
+184			int k = IronKey.curDepthQuantity;
+185			if (k != lastKeys) {
+186				lastKeys = k;
+187				keys.text(Integer.toString(lastKeys));
+188				keys.measure();
+189				keys.x = width - 8 - keys.width() - 18;
+190			}
+191	
+192			int tier = Dungeon.hero.tier();
+193			if (tier != lastTier) {
+194				lastTier = tier;
+195				avatar.copy(HeroSprite.avatar(Dungeon.hero.heroClass, tier));
+196			}
+197		}
+198	
+199		private static class MenuButton extends Button {
+200	
+201			private Image image;
+202	
+203			public MenuButton() {
+204				super();
+205	
+206				width = image.width + 4;
+207				height = image.height + 4;
+208			}
+209	
+210			@Override
+211			protected void createChildren() {
+212				super.createChildren();
+213	
+214				image = new Image(Assets.STATUS, 114, 3, 12, 11);
+215				add(image);
+216			}
+217	
+218			@Override
+219			protected void layout() {
+220				super.layout();
+221	
+222				image.x = x + 2;
+223				image.y = y + 2;
+224			}
+225	
+226			@Override
+227			protected void onTouchDown() {
+228				image.brightness(1.5f);
+229				Sample.INSTANCE.play(Assets.SND_CLICK);
+230			}
+231	
+232			@Override
+233			protected void onTouchUp() {
+234				image.resetColor();
+235			}
+236	
+237			@Override
+238			protected void onClick() {
+239				GameScene.show(new WndGame());
+240			}
+241		}
+242	}
+243	

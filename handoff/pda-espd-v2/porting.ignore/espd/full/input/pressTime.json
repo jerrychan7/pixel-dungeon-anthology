@@ -1,0 +1,43 @@
+{
+  "symbol": "pressTime",
+  "targets": [
+    {
+      "name": "pressTime",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 15,
+      "id": "field:0c6502040a8ac7dbe2708988cb57f6a4",
+      "qualifiedName": "com.watabou.noosa.ui::Button::pressTime",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Button.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "pressTime",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+        "startLine": 15,
+        "id": "field:0c6502040a8ac7dbe2708988cb57f6a4",
+        "qualifiedName": "com.watabou.noosa.ui::Button::pressTime",
+        "language": "java"
+      },
+      "roots": [
+        "field:0c6502040a8ac7dbe2708988cb57f6a4"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

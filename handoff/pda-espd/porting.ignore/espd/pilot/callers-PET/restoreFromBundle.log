@@ -1,0 +1,10 @@
+
+Callers of "restoreFromBundle" (2):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::restoreFromBundle (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:74
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:40
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:122
+

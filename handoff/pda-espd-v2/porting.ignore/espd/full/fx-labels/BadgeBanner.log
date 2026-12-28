@@ -1,0 +1,271 @@
+**app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java** — 269 lines, 21 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.Game;
+6	import com.watabou.noosa.Image;
+7	import com.watabou.noosa.TextureFilm;
+8	import com.watabou.utils.PointF;
+9	
+10	public class BadgeBanner extends Image {
+11	
+12		private enum State {
+13			FADE_IN, STATIC, FADE_OUT
+14		}
+15	
+16		private State state;
+17	
+18		private static final float DEFAULT_SCALE = 3;
+19	
+20		private static final float FADE_IN_TIME = 0.2f;
+21		private static final float STATIC_TIME = 1f;
+22		private static final float FADE_OUT_TIME = 1.0f;
+23	
+24		private int index;
+25		private float time;
+26	
+27		private static TextureFilm atlas;
+28	
+29		private static BadgeBanner current;
+30	
+31		private BadgeBanner(int index) {
+32	
+33			super(Assets.BADGES);
+34	
+35			if (atlas == null) {
+36				atlas = new TextureFilm(texture, 16, 16);
+37			}
+38	
+39			this.index = index;
+40	
+41			frame(atlas.get(index));
+42			origin.set(width / 2, height / 2);
+43	
+44			alpha(0);
+45			scale.set(2 * DEFAULT_SCALE);
+46	
+47			state = State.FADE_IN;
+48			time = FADE_IN_TIME;
+49		}
+50	
+51		@Override
+52		public void update() {
+53			super.update();
+54	
+55			time -= Game.elapsed;
+56			if (time >= 0) {
+57	
+58				switch (state) {
+59					case FADE_IN:
+60						float p = time / FADE_IN_TIME;
+61						scale.set((1 + p) * DEFAULT_SCALE);
+62						alpha(1 - p);
+63						break;
+64					case STATIC:
+65						break;
+66					case FADE_OUT:
+67						alpha(time / FADE_OUT_TIME);
+68						break;
+69				}
+70	
+71			} else {
+72	
+73				switch (state) {
+74					case FADE_IN:
+75						time = STATIC_TIME;
+76						state = State.STATIC;
+77						scale.set(DEFAULT_SCALE);
+78						alpha(1);
+79						highlight(this, index);
+80						break;
+81					case STATIC:
+82						time = FADE_OUT_TIME;
+83						state = State.FADE_OUT;
+84						break;
+85					case FADE_OUT:
+86						killAndErase();
+87						break;
+88				}
+89	
+90			}
+91		}
+92	
+93		@Override
+94		public void kill() {
+95			if (current == this) {
+96				current = null;
+97			}
+98			super.kill();
+99		}
+100	
+101		public static void highlight(Image image, int index) {
+102	
+103			PointF p = new PointF();
+104	
+105			switch (index) {
+106				case 0:
+107				case 1:
+108				case 2:
+109				case 3:
+110					p.offset(7, 3);
+111					break;
+112				case 4:
+113				case 5:
+114				case 6:
+115				case 7:
+116					p.offset(6, 5);
+117					break;
+118				case 8:
+119				case 9:
+120				case 10:
+121				case 11:
+122					p.offset(6, 3);
+123					break;
+124				case 12:
+125				case 13:
+126				case 14:
+127				case 15:
+128					p.offset(7, 4);
+129					break;
+130				case 16:
+131					p.offset(6, 3);
+132					break;
+133				case 17:
+134					p.offset(5, 4);
+135					break;
+136				case 18:
+137					p.offset(7, 3);
+138					break;
+139				case 20:
+140					p.offset(7, 3);
+141					break;
+142				case 21:
+143					p.offset(7, 3);
+144					break;
+145				case 22:
+146					p.offset(6, 4);
+147					break;
+148				case 23:
+149					p.offset(4, 5);
+150					break;
+151				case 24:
+152					p.offset(6, 4);
+153					break;
+154				case 25:
+155					p.offset(6, 5);
+156					break;
+157				case 26:
+158					p.offset(5, 5);
+159					break;
+160				case 27:
+161					p.offset(6, 4);
+162					break;
+163				case 28:
+164					p.offset(3, 5);
+165					break;
+166				case 29:
+167					p.offset(5, 4);
+168					break;
+169				case 30:
+170					p.offset(5, 4);
+171					break;
+172				case 31:
+173					p.offset(5, 5);
+174					break;
+175				case 32:
+176				case 33:
+177					p.offset(7, 4);
+178					break;
+179				case 34:
+180					p.offset(6, 4);
+181					break;
+182				case 35:
+183					p.offset(6, 4);
+184					break;
+185				case 36:
+186					p.offset(6, 5);
+187					break;
+188				case 37:
+189					p.offset(4, 4);
+190					break;
+191				case 38:
+192					p.offset(5, 5);
+193					break;
+194				case 39:
+195					p.offset(5, 4);
+196					break;
+197				case 40:
+198				case 41:
+199				case 42:
+200				case 43:
+201					p.offset(5, 4);
+202					break;
+203				case 44:
+204				case 45:
+205				case 46:
+206				case 47:
+207					p.offset(5, 5);
+208					break;
+209				case 48:
+210				case 49:
+211				case 50:
+212				case 51:
+213					p.offset(7, 4);
+214					break;
+215				case 52:
+216				case 53:
+217				case 54:
+218				case 55:
+219					p.offset(4, 4);
+220					break;
+221				case 56:
+222					p.offset(3, 7);
+223					break;
+224				case 57:
+225					p.offset(4, 5);
+226					break;
+227				case 58:
+228					p.offset(6, 4);
+229					break;
+230				case 59:
+231					p.offset(7, 4);
+232					break;
+233				case 60:
+234				case 61:
+235				case 62:
+236				case 63:
+237					p.offset(4, 4);
+238					break;
+239			}
+240	
+241			p.x *= image.scale.x;
+242			p.y *= image.scale.y;
+243			p.offset(-image.origin.x * (image.scale.x - 1), -image.origin.y
+244					* (image.scale.y - 1));
+245			p.offset(image.point());
+246	
+247			Speck star = new Speck();
+248			star.reset(0, p.x, p.y, Speck.DISCOVER);
+249			star.camera = image.camera();
+250			image.parent.add(star);
+251		}
+252	
+253		public static BadgeBanner show(int image) {
+254			if (current != null) {
+255				current.killAndErase();
+256			}
+257			return (current = new BadgeBanner(image));
+258		}
+259	
+260		public static Image image(int index) {
+261			Image image = new Image(Assets.BADGES);
+262			if (atlas == null) {
+263				atlas = new TextureFilm(image.texture, 16, 16);
+264			}
+265			image.frame(atlas.get(index));
+266			return image;
+267		}
+268	}
+269	

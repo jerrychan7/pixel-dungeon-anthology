@@ -1,0 +1,23 @@
+54	public class WndBag extends WndTabbed {
+58			WAND, SEED, FOOD, POTION, SCROLL, EQUIPMENT, ADAMANT, REINFORCED, UPGRADEABLESIMPLE,
+114			Bag[] bags = {stuff.backpack, stuff.getItem(SeedPouch.class),
+137				return new WndBag(lastBag, listener, mode, title);
+141				return new WndBag(Dungeon.hero.belongings.backpack, listener, mode,
+150			return bag != null ? new WndBag(bag, listener, mode, title) : lastBag(
+241			return 20;
+281				if (bag instanceof SeedPouch) {
+282					return Icons.get(Icons.SEED_POUCH);
+284					return Icons.get(Icons.SCROLL_HOLDER);
+286					return Icons.get(Icons.WAND_HOLSTER);
+288					return Icons.get(Icons.POTION_BANDOLIER);
+290					return Icons.get(Icons.ANKH_CHAIN);
+292					return Icons.get(Icons.KEYRING);
+294					return Icons.get(Icons.BACKPACK);
+310				return true;
+315				return true;
+355				} else if (item instanceof Potion) {
+398								|| mode == Mode.UPGRADEABLE && ((item.isUpgradable() && item.level < 15 && !item.isReinforced()) || item.isUpgradable() && item.isReinforced())
+399								|| mode == Mode.UPGRADEDEW && (item.isUpgradable() && item.level < levelLimit && !(item instanceof Artifact))
+411								|| mode == Mode.SEED && (item instanceof Seed)
+458					return true;
+460					return false;

@@ -1,0 +1,3 @@
+$ oxlint src/render/scenes/visible-cells.ts src/render/scenes/visible-pixels.ts src/render/scenes/visible-cells.test.ts src/wiki/interface/category.test.ts src/ui/webmcp/receipts.test.ts
+Found 0 warnings and 0 errors.
+Finished in 1.0s on 5 files with 141 rules using 28 threads.

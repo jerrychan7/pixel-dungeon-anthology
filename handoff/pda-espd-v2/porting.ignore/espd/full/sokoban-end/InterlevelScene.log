@@ -1,0 +1,574 @@
+**app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java** — 572 lines, 86 symbols · used by 14 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java, app/src/main/java/com/github/epd/sprout/windows/WndGame.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java, +6 more
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.mobs.Mob;
+9	import com.github.epd.sprout.actors.mobs.pets.PET;
+10	import com.github.epd.sprout.items.Generator;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.ui.GameLog;
+14	import com.github.epd.sprout.windows.WndError;
+15	import com.github.epd.sprout.windows.WndStory;
+16	import com.watabou.noosa.Camera;
+17	import com.watabou.noosa.Game;
+18	import com.watabou.noosa.RenderedText;
+19	import com.watabou.noosa.audio.Music;
+20	import com.watabou.noosa.audio.Sample;
+21	import com.watabou.utils.Random;
+22	
+23	import java.io.FileNotFoundException;
+24	import java.io.IOException;
+25	
+26	public class InterlevelScene extends PixelScene {
+27	
+28	
+29		private static final float TIME_TO_FADE = 0.3f;
+30	
+31		private static final String TXT_DESCENDING = Messages.get(InterlevelScene.class, "descend");
+32		private static final String TXT_ASCENDING = Messages.get(InterlevelScene.class, "ascend");
+33		private static final String TXT_LOADING = Messages.get(InterlevelScene.class, "load");
+34		private static final String TXT_RESURRECTING = Messages.get(InterlevelScene.class, "resurrect");
+35		private static final String TXT_RETURNING = Messages.get(InterlevelScene.class, "return");
+36		private static final String TXT_FALLING = Messages.get(InterlevelScene.class, "fall");
+37		//private static final String TXT_PORT = "Descending...";
+38		private static final String TXT_PORTSYOG = Messages.get(InterlevelScene.class, "portsyog");
+39		private static final String TXT_PORTCATA = Messages.get(InterlevelScene.class, "portcata");
+40		private static final String TXT_PORTONI = Messages.get(InterlevelScene.class, "portoni");
+41		private static final String TXT_PORTCHASM = Messages.get(InterlevelScene.class, "portchasm");
+42		private static final String TXT_PORTSEWERS = Messages.get(InterlevelScene.class, "portsewers");
+43		private static final String TXT_PORTPRISON = Messages.get(InterlevelScene.class, "portprison");
+44		private static final String TXT_PORTCAVES = Messages.get(InterlevelScene.class, "portcaves");
+45		private static final String TXT_PORTCITY = Messages.get(InterlevelScene.class, "portcity");
+46		private static final String TXT_PORTHALLS = Messages.get(InterlevelScene.class, "porthalls");
+47		private static final String TXT_PORTCRAB = Messages.get(InterlevelScene.class, "portcrab");
+48		private static final String TXT_PORTTENGU = Messages.get(InterlevelScene.class, "porttengu");
+49		private static final String TXT_PORTCOIN = Messages.get(InterlevelScene.class, "portcoin");
+50		private static final String TXT_PORTBONE = Messages.get(InterlevelScene.class, "portbone");
+51		private static final String TXT_JOURNAL = Messages.get(InterlevelScene.class, "journal");
+52		private static final String TXT_SOKOBANFAIL = Messages.get(InterlevelScene.class, "sokobanfail");
+53		private static final String TXT_PALANTIR = Messages.get(InterlevelScene.class, "palantir");
+54	
+55		private static final String ERR_FILE_NOT_FOUND = Messages.get(InterlevelScene.class, "file_not_found");
+56		private static final String ERR_IO = Messages.get(InterlevelScene.class, "io_error");
+57	
+58		public enum Mode {
+59			DESCEND, ASCEND, CONTINUE, RESURRECT, RETURN, FALL, PORT1, PORT2, PORT3, PORT4,
+60			PORTSEWERS, PORTPRISON, PORTCAVES, PORTCITY, PORTHALLS, PORTCRAB, PORTTENGU, PORTCOIN, PORTBONE, RETURNSAVE,
+61			JOURNAL, SOKOBANFAIL, PALANTIR
+62		}
+63	
+64		public static Mode mode;
+65	
+66		public static int returnDepth;
+67		public static int returnPos;
+68	
+69		public static int journalpage;
+70		public static boolean first;
+71	
+72		public static boolean noStory = false;
+73	
+74		public static boolean fallIntoPit;
+75	
+76		private enum Phase {
+77			FADE_IN, STATIC, FADE_OUT
+78		}
+79	
+80		private Phase phase;
+81		private float timeLeft;
+82	
+83		private RenderedText message;
+84	
+85		private Thread thread;
+86		private Exception error = null;
+87		private float waitingTime;
+88	
+89		@Override
+90		public void create() {
+91			super.create();
+92	
+93			String text = "";
+94			switch (mode) {
+95				case DESCEND:
+96					text = TXT_DESCENDING;
+97					break;
+98				case ASCEND:
+99					text = TXT_ASCENDING;
+100					break;
+101				case CONTINUE:
+102					text = TXT_LOADING;
+103					break;
+104				case RESURRECT:
+105					text = TXT_RESURRECTING;
+106					break;
+107				case RETURN:
+108				case RETURNSAVE:
+109					text = TXT_RETURNING;
+110					break;
+111				case FALL:
+112					text = TXT_FALLING;
+113					break;
+114				case PORT1:
+115					text = TXT_PORTCATA;
+116					break;
+117				case PORT2:
+118					text = TXT_PORTONI;
+119					break;
+120				case PORT3:
+121					text = TXT_PORTCHASM;
+122					break;
+123				case PORT4:
+124					text = TXT_PORTSYOG;
+125					break;
+126				case PORTSEWERS:
+127					text = TXT_PORTSEWERS;
+128					break;
+129				case PORTPRISON:
+130					text = TXT_PORTPRISON;
+131					break;
+132				case PORTCAVES:
+133					text = TXT_PORTCAVES;
+134					break;
+135				case PORTCITY:
+136					text = TXT_PORTCITY;
+137					break;
+138				case PORTHALLS:
+139					text = TXT_PORTHALLS;
+140					break;
+141				case PORTCRAB:
+142					text = TXT_PORTCRAB;
+143					break;
+144				case PORTTENGU:
+145					text = TXT_PORTTENGU;
+146					break;
+147				case PORTCOIN:
+148					text = TXT_PORTCOIN;
+149					break;
+150				case PORTBONE:
+151					text = TXT_PORTBONE;
+152					break;
+153				case JOURNAL:
+154					text = TXT_JOURNAL;
+155					break;
+156				case SOKOBANFAIL:
+157					text = TXT_SOKOBANFAIL;
+158					break;
+159				case PALANTIR:
+160					text = TXT_PALANTIR;
+161					break;
+162			}
+163	
+164			message = PixelScene.renderText(text, 9);
+165			message.x = (Camera.main.width - message.width()) / 2;
+166			message.y = (Camera.main.height - message.height()) / 2;
+167			align(message);
+168			add(message);
+169	
+170			phase = Phase.FADE_IN;
+171			timeLeft = TIME_TO_FADE;
+172	
+173			thread = new Thread() {
+174				@Override
+175				public void run() {
+176	
+177					try {
+178	
+179						Generator.reset();
+180	
+181						switch (mode) {
+182							case DESCEND:
+183								descend();
+184								break;
+185							case ASCEND:
+186								ascend();
+187								break;
+188							case CONTINUE:
+189								restore();
+190								break;
+191							case RESURRECT:
+192								resurrect();
+193								break;
+194							case RETURN:
+195								returnTo();
+196								break;
+197							case RETURNSAVE:
+198								returnToSave();
+199								break;
+200							case FALL:
+201								fall();
+202								break;
+203							case PORT1:
+204								portal(1);
+205								break;
+206							case PORT2:
+207								portal(2);
+208								break;
+209							case PORT3:
+210								portal(3);
+211								break;
+212							case PORT4:
+213								portal(4);
+214								break;
+215							case PORTSEWERS:
+216								portal(5);
+217								break;
+218							case PORTPRISON:
+219								portal(6);
+220								break;
+221							case PORTCAVES:
+222								portal(7);
+223								break;
+224							case PORTCITY:
+225								portal(8);
+226								break;
+227							case PORTHALLS:
+228								portal(9);
+229								break;
+230							case PORTCRAB:
+231								portal(10);
+232								break;
+233							case PORTTENGU:
+234								portal(11);
+235								break;
+236							case PORTCOIN:
+237								portal(12);
+238								break;
+239							case PORTBONE:
+240								portal(13);
+241								break;
+242							case JOURNAL:
+243								journalPortal(journalpage);
+244								break;
+245							case SOKOBANFAIL:
+246								ascend();
+247								break;
+248							case PALANTIR:
+249								portal(14);
+250								break;
+251						}
+252	
+253						if ((Dungeon.depth % 5) == 0) {
+254							Sample.INSTANCE.load(Assets.SND_BOSS);
+255						}
+256	
+257					} catch (Exception e) {
+258	
+259						error = e;
+260	
+261					}
+262	
+263					if (phase == Phase.STATIC && error == null) {
+264						phase = Phase.FADE_OUT;
+265						timeLeft = TIME_TO_FADE;
+266					}
+267				}
+268			};
+269			thread.start();
+270			waitingTime = 0f;
+271		}
+272	
+273		@Override
+274		public void update() {
+275			super.update();
+276	
+277			waitingTime += Game.elapsed;
+278	
+279			float p = timeLeft / TIME_TO_FADE;
+280	
+281			switch (phase) {
+282	
+283				case FADE_IN:
+284					message.alpha(1 - p);
+285					if ((timeLeft -= Game.elapsed) <= 0) {
+286						if (!thread.isAlive() && error == null) {
+287							phase = Phase.FADE_OUT;
+288							timeLeft = TIME_TO_FADE;
+289						} else {
+290							phase = Phase.STATIC;
+291						}
+292					}
+293					break;
+294	
+295				case FADE_OUT:
+296					message.alpha(p);
+297	
+298					if (mode == Mode.CONTINUE
+299							|| (mode == Mode.DESCEND && Dungeon.depth == 1)) {
+300						Music.INSTANCE.volume(p);
+301					}
+302					if ((timeLeft -= Game.elapsed) <= 0) {
+303						Game.switchScene(GameScene.class);
+304					}
+305					break;
+306	
+307				case STATIC:
+308					if (error != null) {
+309						String errorMsg;
+310						if (error instanceof FileNotFoundException)
+311							errorMsg = ERR_FILE_NOT_FOUND;
+312						else if (error instanceof IOException)
+313							errorMsg = ERR_IO;
+314	
+315						else throw new RuntimeException("fatal error occured while moving between floors", error);
+316	
+317						add(new WndError(errorMsg) {
+318							@Override
+319							public void onBackPressed() {
+320								super.onBackPressed();
+321								Game.switchScene(StartScene.class);
+322							}
+323						});
+324						error = null;
+325					} else if ((int)waitingTime == 10){
+326						waitingTime = 11f;
+327						Throwable t = new Throwable();
+328						t.setStackTrace(thread.getStackTrace());
+329						throw new RuntimeException("waited more than 10 seconds on levelgen.", t);
+330					}
+331					break;
+332			}
+333		}
+334	
+335		private void descend() throws IOException {
+336	
+337			Actor.fixTime();
+338			if (Dungeon.hero == null) {
+339				Dungeon.init();
+340				if (noStory) {
+341					Dungeon.chapters.add(WndStory.ID_SEWERS);
+342					noStory = false;
+343				}
+344				GameLog.wipe();
+345			} else {
+346				Dungeon.saveAll();
+347			}
+348	
+349			Level level;
+350			if ((Dungeon.depth > 60) && (Dungeon.depth >= Statistics.realdeepestFloor) && (Dungeon.depth == 65)) {
+351				level = Dungeon.newMineBossLevel();
+352			} else if (Dungeon.townCheck(Dungeon.depth) && (Dungeon.depth >= Statistics.realdeepestFloor || Random.Int(10) < 2)) {
+353				level = Dungeon.newLevel();
+354			} else if (Dungeon.depth >= Statistics.deepestFloor && !Dungeon.townCheck(Dungeon.depth)) {
+355				level = Dungeon.newLevel();
+356			} else {
+357				Dungeon.depth++;
+358				level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+359			}
+360			Dungeon.switchLevel(level, level.entrance);
+361		}
+362	
+363		private void fall() throws IOException {
+364	
+365			checkPetPort();
+366	
+367			Actor.fixTime();
+368			Dungeon.saveAll();
+369	
+370			Level level;
+371			if (Dungeon.depth >= Statistics.deepestFloor) {
+372				level = Dungeon.newLevel();
+373			} else {
+374				Dungeon.depth++;
+375				level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+376			}
+377			Dungeon.switchLevel( level, fallIntoPit ? level.pitCell() : level.randomRespawnCell() );
+378		}
+379	
+380		private void ascend() throws IOException {
+381			Actor.fixTime();
+382	
+383			if (Dungeon.depth == 41) {
+384				Dungeon.depth = 40;
+385				Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+386				Dungeon.switchLevel(level, level.entrance);
+387			} else if (Dungeon.depth > 26 && !Dungeon.townCheck(Dungeon.depth)) {
+388				Dungeon.depth = 1;
+389				Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+390				Dungeon.switchLevel(level, level.entrance);
+391			} else {
+392				Dungeon.depth--;
+393				Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+394				Dungeon.switchLevel(level, level.exit);
+395			}
+396		}
+397	
+398		private void returnTo() throws IOException {
+399			checkPetPort();
+400			Actor.fixTime();
+401			// Dungeon.hero.invisible=0;
+402			Dungeon.saveAll();
+403			Dungeon.depth = returnDepth;
+404			Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+405			Dungeon.switchLevel(level, returnPos);
+406		}
+407	
+408		private void returnToSave() throws IOException {
+409	
+410			checkPetPort();
+411			Actor.fixTime();
+412			// Dungeon.hero.invisible=0;
+413			Dungeon.saveAll();
+414			if (Dungeon.bossLevel(Statistics.deepestFloor)) {
+415				Dungeon.depth = Statistics.deepestFloor - 1;
+416			} else {
+417				Dungeon.depth = Statistics.deepestFloor;
+418			}
+419			Level level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+420			Dungeon.switchLevel(level, level.entrance);
+421		}
+422	
+423		private void restore() throws IOException {
+424	
+425			Actor.fixTime();
+426	
+427			Dungeon.loadGame(StartScene.curClass);
+428			if (Dungeon.depth == -1) {
+429				Dungeon.depth = Statistics.deepestFloor;
+430				Dungeon.switchLevel(Dungeon.loadLevel(StartScene.curClass), -1);
+431			} else {
+432				Level level = Dungeon.loadLevel(StartScene.curClass);
+433				Dungeon.switchLevel(level, Dungeon.hero.pos);
+434			}
+435		}
+436	
+437		private void resurrect() throws IOException {
+438	
+439			Actor.fixTime();
+440	
+441			if (Dungeon.level.locked) {
+442				Dungeon.hero.resurrect(Dungeon.depth);
+443				Dungeon.depth--;
+444				Level level = Dungeon.newLevel();
+445				Dungeon.switchLevel(level, level.entrance);
+446			} else {
+447				Dungeon.hero.resurrect(-1);
+448				Dungeon.resetLevel();
+449			}
+450		}
+451	
+452		private void portal(int branch) throws IOException {
+453	
+454			checkPetPort();
+455			Actor.fixTime();
+456			Dungeon.saveAll();
+457	
+458			Level level;
+459			switch (branch) {
+460				case 1:
+461					level = Dungeon.newCatacombLevel();
+462					break;
+463				case 2:
+464					level = Dungeon.newFortressLevel();
+465					break;
+466				case 3:
+467					level = Dungeon.newChasmLevel();
+468					break;
+469				case 4:
+470					level = Dungeon.newInfestLevel();
+471					break;
+472				case 5:
+473					level = Dungeon.newFieldLevel();
+474					break;
+475				case 6:
+476					level = Dungeon.newBattleLevel();
+477					break;
+478				case 7:
+479					level = Dungeon.newFishLevel();
+480					break;
+481				case 8:
+482					level = Dungeon.newVaultLevel();
+483					break;
+484				case 9:
+485					level = Dungeon.newHallsBossLevel();
+486					break;
+487				case 10:
+488					level = Dungeon.newCrabBossLevel();
+489					break;
+490				case 11:
+491					level = Dungeon.newTenguHideoutLevel();
+492					break;
+493				case 12:
+494					level = Dungeon.newThiefBossLevel();
+495					break;
+496				case 13:
+497					level = Dungeon.newSkeletonBossLevel();
+498					break;
+499				case 14:
+500					level = Dungeon.newZotBossLevel();
+501					break;
+502				default:
+503					level = Dungeon.newLevel();
+504			}
+505			Dungeon.switchLevel(level, level.entrance);
+506		}
+507	
+508		private void journalPortal(int branch) throws IOException {
+509			//checkPetPort();
+510			if (branch == 0 || branch == 5 || branch == 8) {
+511				checkPetPort();
+512			}
+513			Actor.fixTime();
+514			Dungeon.saveAll();
+515	
+516			Level level;
+517	
+518			if (branch == 5 && !first) {
+519				Dungeon.depth = 55;
+520				try {
+521					level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+522				} catch (Exception e) {
+523					level = Dungeon.newJournalLevel(branch, first);
+524				}
+525	
+526			} else if (branch == 0 && !first) {
+527				Dungeon.depth = 50;
+528				try {
+529					level = Dungeon.loadLevel(Dungeon.hero.heroClass);
+530				} catch (Exception e) {
+531					level = Dungeon.newJournalLevel(branch, first);
+532				}
+533	
+534			} else {
+535				level = Dungeon.newJournalLevel(branch, first);
+536			}
+537	
+538			Dungeon.switchLevel(level, level.entrance);
+539		}
+540	
+541		private PET checkpet() {
+542			for (Mob mob : Dungeon.level.mobs) {
+543				if (mob instanceof PET) {
+544					return (PET) mob;
+545				}
+546			}
+547			return null;
+548		}
+549	
+550		private void checkPetPort() {
+551			PET pet = checkpet();
+552			if (pet != null && !fallIntoPit) {
+553				//GLog.i("I see pet");
+554				Dungeon.hero.petType = pet.type;
+555				Dungeon.hero.petLevel = pet.level;
+556				Dungeon.hero.petKills = pet.kills;
+557				Dungeon.hero.petHP = pet.HP;
+558				Dungeon.hero.petExperience = pet.experience;
+559				Dungeon.hero.petCooldown = pet.cooldown;
+560				pet.destroy();
+561				Dungeon.hero.petfollow = true;
+562			} else Dungeon.hero.petfollow = Dungeon.hero.haspet && Dungeon.hero.petfollow;
+563	
+564		}
+565	
+566	
+567		@Override
+568		protected void onBackPressed() {
+569			// Do nothing
+570		}
+571	}
+572	

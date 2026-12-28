@@ -1,0 +1,85 @@
+{
+  "symbol": "Bundle.addAlias",
+  "targets": [
+    {
+      "name": "addAlias",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 410,
+      "id": "method:ba85ee7dd20d8f2a0a765bea7372aa98",
+      "qualifiedName": "com.watabou.utils::Bundle::addAlias",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "addAlias",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 410,
+        "id": "method:ba85ee7dd20d8f2a0a765bea7372aa98",
+        "qualifiedName": "com.watabou.utils::Bundle::addAlias",
+        "language": "java"
+      },
+      "roots": [
+        "method:ba85ee7dd20d8f2a0a765bea7372aa98"
+      ],
+      "callers": [
+        {
+          "id": "method:965ac9c6d3e7f18ab7cff24ecc51c953",
+          "name": "ShatteredPixelDungeon",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+          "startLine": 26,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:965ac9c6d3e7f18ab7cff24ecc51c953",
+          "target": "method:ba85ee7dd20d8f2a0a765bea7372aa98",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.85,
+            "resolvedBy": "qualified-name",
+            "refName": "com.watabou.utils.Bundle.addAlias"
+          },
+          "line": 29,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "ShatteredPixelDungeon",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+      "startLine": 26,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

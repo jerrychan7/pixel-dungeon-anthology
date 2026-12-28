@@ -1,0 +1,5 @@
+
+Callers of "viewDistance" (0):
+
+field com.github.epd.sprout.actors::Char::viewDistance (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:79
+[i] No callers found for "viewDistance"

@@ -1,0 +1,10 @@
+**3 definitions named "BitmapTextMultiline"**
+Returning 3 in full — pick the one you need (no Read required).
+
+**BitmapTextMultiline** (class)
+
+**Location:** app/src/main/java/com/watabou/noosa/BitmapTextMultiline.java:12
+
+**Members (14):**
+
+- maxWidth (field):14 — `int maxWidth`

@@ -1,0 +1,43 @@
+
+Callers of "bossSlain" (13):
+
+method com.github.epd.sprout.scenes::GameScene::bossSlain (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:714
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:127
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:204
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:193
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:107
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:201
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:201
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:88
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:63
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:69
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:203
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:145
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:85
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:105
+

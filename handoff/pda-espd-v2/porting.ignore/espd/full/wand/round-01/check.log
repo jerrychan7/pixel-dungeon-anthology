@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/wand/round-01/wand.md sha256=8e32bf3a2d4bb48fd75d917f54b00dbc3f08aaa4abf8af89aca5a87094e64fda
+porting.ignore/espd/full/wand/targets.txt sha256=bd93ea1d7394466f8d3057055ba07fac4e64cf517b221ef5763b2cbc929d498b
+
+检查了 1 份文档、0 份源码，共 110 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/wands/Wand.java show=64 coverage=64 一致=true 已指到=64 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

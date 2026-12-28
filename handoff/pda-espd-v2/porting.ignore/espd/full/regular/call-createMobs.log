@@ -1,0 +1,182 @@
+
+Callers of "createMobs" — 30 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::BattleLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:193 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::CavesBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:175 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::ChasmLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:148 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:182
+
+
+method com.github.epd.sprout.levels::CityBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:132 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::CrabBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:133 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::DeadEndLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java:66 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::DragonCaveLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:564 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::FieldLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:175 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::FishingLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:195 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::HallsBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:127 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::InfestBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:332 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::LastLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:99 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::LastShopLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:82 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:182
+
+
+method com.github.epd.sprout.levels::Level::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:499 (2):
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:386
+
+method      create
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:347
+
+
+method com.github.epd.sprout.levels::MinesBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:267 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::PrisonBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:55 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::RegularLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:182 (2):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:150
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::SafeLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:440 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::SewerBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::SkeletonBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:162 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::SokobanIntroLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:468 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::SokobanPuzzlesLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:566 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::SokobanTeleportLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:568 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::SokobanVaultLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:514 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::TenguDenLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:59 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::ThiefBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:132 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::ThiefCatchLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::TownLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:517 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::VaultLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:198 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+
+
+method com.github.epd.sprout.levels::ZotBossLevel::createMobs (java) — app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:243 (1):
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:499
+

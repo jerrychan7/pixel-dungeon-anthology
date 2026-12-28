@@ -1,0 +1,179 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java** — 177 lines, 18 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Poison;
+10	import com.github.epd.sprout.effects.CellEmitter;
+11	import com.github.epd.sprout.effects.Speck;
+12	import com.github.epd.sprout.items.consumables.AdamantRing;
+13	import com.github.epd.sprout.items.Gold;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+16	import com.github.epd.sprout.items.weapon.enchantments.Death;
+17	import com.github.epd.sprout.levels.Level;
+18	import com.github.epd.sprout.mechanics.Ballistica;
+19	import com.github.epd.sprout.messages.Messages;
+20	import com.github.epd.sprout.scenes.GameScene;
+21	import com.github.epd.sprout.sprites.TenguSprite;
+22	import com.github.epd.sprout.ui.BossHealthBar;
+23	import com.watabou.noosa.audio.Sample;
+24	import com.watabou.utils.Random;
+25	
+26	import java.util.HashSet;
+27	
+28	public class TenguDen extends Mob {
+29	
+30		private static final int JUMP_DELAY = 5;
+31		protected static final float SPAWN_DELAY = 2f;
+32	
+33		{
+34			name = Messages.get(this, "name");
+35			spriteClass = TenguSprite.class;
+36			baseSpeed = 2f;
+37	
+38			HP = HT = 400;
+39			EXP = 20;
+40			defenseSkill = 30;
+41	
+42			properties.add(Property.UNDEAD);
+43			properties.add(Property.BOSS);
+44		}
+45	
+46		private int timeToJump = JUMP_DELAY;
+47	
+48	
+49		@Override
+50		public int damageRoll() {
+51			return Random.NormalIntRange(15, 25);
+52		}
+53	
+54		@Override
+55		public int attackSkill(Char target) {
+56			return 28;
+57		}
+58	
+59		@Override
+60		public int dr() {
+61			return 20;
+62		}
+63	
+64	
+65		@Override
+66		public void die(Object cause) {
+67	
+68	
+69			GameScene.bossSlain();
+70			Dungeon.tengudenkilled = true;
+71			yell(Messages.get(this, "die"));
+72	
+73			Item.autocollect(new AdamantRing(), pos);
+74			Dungeon.level.drop(new Gold(Random.Int(1900, 4000)), pos).sprite.drop();
+75	
+76			super.die(cause);
+77	
+78		}
+79	
+80		@Override
+81		protected boolean getCloser(int target) {
+82			if (Level.fieldOfView[target]) {
+83				jump();
+84				return true;
+85			} else {
+86				return super.getCloser(target);
+87			}
+88		}
+89	
+90		@Override
+91		protected boolean canAttack(Char enemy) {
+92			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+93		}
+94	
+95		@Override
+96		protected boolean doAttack(Char enemy) {
+97			timeToJump--;
+98			if (timeToJump <= 0) {
+99				jump();
+100				return true;
+101			} else {
+102				return super.doAttack(enemy);
+103			}
+104		}
+105	
+106		private void jump() {
+107			timeToJump = JUMP_DELAY;
+108	
+109			int newPos;
+110			do {
+111				newPos = Random.Int(Dungeon.level.getLength());
+112			} while (!Level.passable[newPos]
+113					|| Dungeon.level.adjacent(newPos, Dungeon.hero.pos)
+114					|| Actor.findChar(newPos) != null);
+115	
+116			sprite.move(pos, newPos);
+117			move(newPos);
+118	
+119			if (Dungeon.visible[newPos]) {
+120				CellEmitter.get(newPos).burst(Speck.factory(Speck.WOOL), 6);
+121				Sample.INSTANCE.play(Assets.SND_PUFF);
+122			}
+123	
+124			spend(1 / speed());
+125	
+126			if (Dungeon.level.mobs.size() < 7) {
+127				Assassin.spawnAt(pos);
+128			}
+129	
+130	
+131		}
+132	
+133		public static TenguDen spawnAt(int pos) {
+134			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+135	
+136				TenguDen w = new TenguDen();
+137				w.pos = pos;
+138				w.state = w.WANDERING;
+139				GameScene.add(w, SPAWN_DELAY);
+140	
+141				//w.sprite.alpha(0);
+142				//w.sprite.parent.add(new AlphaTweener(w.sprite, 1, 0.5f));
+143	
+144				return w;
+145	
+146			} else {
+147				return null;
+148			}
+149		}
+150	
+151		@Override
+152		public void notice() {
+153			super.notice();
+154			BossHealthBar.assignBoss(this);
+155			yell(Messages.get(this, "notice"));
+156		}
+157	
+158		@Override
+159		public String description() {
+160			return Messages.get(Tengu.class, "desc");
+161		}
+162	
+163		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+164	
+165		static {
+166			RESISTANCES.add(ToxicGas.class);
+167			RESISTANCES.add(Poison.class);
+168			RESISTANCES.add(Death.class);
+169			RESISTANCES.add(ScrollOfPsionicBlast.class);
+170		}
+171	
+172		@Override
+173		public HashSet<Class<?>> resistances() {
+174			return RESISTANCES;
+175		}
+176	}
+177	

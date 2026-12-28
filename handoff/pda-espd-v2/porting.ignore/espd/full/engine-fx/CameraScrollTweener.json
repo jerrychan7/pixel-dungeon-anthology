@@ -1,0 +1,71 @@
+{
+  "symbol": "CameraScrollTweener",
+  "targets": [
+    {
+      "name": "CameraScrollTweener",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+      "startLine": 7,
+      "id": "class:95cd179af421902bae93c2896f667545",
+      "qualifiedName": "com.watabou.noosa.tweeners::CameraScrollTweener",
+      "language": "java"
+    },
+    {
+      "name": "CameraScrollTweener",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+      "startLine": 14,
+      "id": "method:c9ea1d1c8cf33deb98130161ddb664b2",
+      "qualifiedName": "com.watabou.noosa.tweeners::CameraScrollTweener::CameraScrollTweener",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "CameraScrollTweener.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "CameraScrollTweener",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+        "startLine": 7,
+        "id": "class:95cd179af421902bae93c2896f667545",
+        "qualifiedName": "com.watabou.noosa.tweeners::CameraScrollTweener",
+        "language": "java"
+      },
+      "roots": [
+        "class:95cd179af421902bae93c2896f667545"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "CameraScrollTweener",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+        "startLine": 14,
+        "id": "method:c9ea1d1c8cf33deb98130161ddb664b2",
+        "qualifiedName": "com.watabou.noosa.tweeners::CameraScrollTweener::CameraScrollTweener",
+        "language": "java"
+      },
+      "roots": [
+        "method:c9ea1d1c8cf33deb98130161ddb664b2"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

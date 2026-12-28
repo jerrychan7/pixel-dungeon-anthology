@@ -1,0 +1,13 @@
+
+Callers of "BlandfruitBush" (3):
+
+class com.github.epd.sprout.plants::BlandfruitBush (java) — app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java:9
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:73
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:12
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:131
+

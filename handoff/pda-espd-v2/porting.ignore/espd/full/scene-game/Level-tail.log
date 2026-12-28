@@ -1,0 +1,414 @@
+**app/src/main/java/com/github/epd/sprout/levels/Level.java** — 1629 lines, 132 symbols · used by 333 files: app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java, app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java, +325 more
+
+1220	
+1221				if (Dungeon.visible[cell])
+1222					Sample.INSTANCE.play(Assets.SND_TRAP);
+1223	
+1224				set(cell, Terrain.INACTIVE_TRAP);
+1225				GameScene.updateMap(cell);
+1226	
+1227			}
+1228	
+1229			Plant plant = plants.get(cell);
+1230			if (plant != null) {
+1231				plant.activate(ch);
+1232			}
+1233		}
+1234	
+1235		public void mobPress(Mob mob) {
+1236	
+1237			int cell = mob.pos;
+1238	
+1239			if (pit[cell] && !mob.flying) {
+1240				Chasm.mobFall(mob);
+1241				return;
+1242			}
+1243	
+1244			boolean trap = true;
+1245			boolean fleece = false;
+1246			boolean sheep = false;
+1247			switch (map[cell]) {
+1248	
+1249				case Terrain.TOXIC_TRAP:
+1250					ToxicTrap.trigger(cell, mob);
+1251					break;
+1252	
+1253				case Terrain.FIRE_TRAP:
+1254					FireTrap.trigger(cell, mob);
+1255					break;
+1256	
+1257				case Terrain.PARALYTIC_TRAP:
+1258					ParalyticTrap.trigger(cell, mob);
+1259					break;
+1260	
+1261				case Terrain.FLEECING_TRAP:
+1262					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner) {
+1263						fleece = true;
+1264					}
+1265					FleecingTrap.trigger(cell, mob);
+1266					break;
+1267	
+1268				case Terrain.CHANGE_SHEEP_TRAP:
+1269					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner) {
+1270						sheep = true;
+1271						ChangeSheepTrap.trigger(cell, mob);
+1272					}
+1273					break;
+1274	
+1275				case Terrain.SOKOBAN_ITEM_REVEAL:
+1276					trap = false;
+1277					if (mob instanceof SheepSokoban || mob instanceof SheepSokobanSwitch || mob instanceof SheepSokobanCorner) {
+1278						HeapGenTrap.trigger(cell, mob);
+1279						sheep = true;
+1280					}
+1281					break;
+1282	
+1283				case Terrain.POISON_TRAP:
+1284					PoisonTrap.trigger(cell, mob);
+1285					break;
+1286	
+1287				case Terrain.ALARM_TRAP:
+1288					AlarmTrap.trigger(cell, mob);
+1289					break;
+1290	
+1291				case Terrain.LIGHTNING_TRAP:
+1292					LightningTrap.trigger(cell, mob);
+1293					break;
+1294	
+1295				case Terrain.GRIPPING_TRAP:
+1296					GrippingTrap.trigger(cell, mob);
+1297					break;
+1298	
+1299				case Terrain.SUMMONING_TRAP:
+1300					SummoningTrap.trigger(cell, mob);
+1301					break;
+1302	
+1303				case Terrain.DOOR:
+1304					Door.enter(cell);
+1305	
+1306				default:
+1307					trap = false;
+1308			}
+1309	
+1310			if (trap && !fleece) {
+1311				if (Dungeon.visible[cell]) {
+1312					Sample.INSTANCE.play(Assets.SND_TRAP);
+1313				}
+1314				set(cell, Terrain.INACTIVE_TRAP);
+1315				GameScene.updateMap(cell);
+1316			}
+1317	
+1318			if (trap && fleece) {
+1319				if (Dungeon.visible[cell]) {
+1320					Sample.INSTANCE.play(Assets.SND_TRAP);
+1321				}
+1322				set(cell, Terrain.WOOL_RUG);
+1323				GameScene.updateMap(cell);
+1324			}
+1325	
+1326			if (trap && sheep) {
+1327				if (Dungeon.visible[cell]) {
+1328					Sample.INSTANCE.play(Assets.SND_TRAP);
+1329				}
+1330				set(cell, Terrain.INACTIVE_TRAP);
+1331				GameScene.updateMap(cell);
+1332			}
+1333	
+1334			if (!trap && sheep) {
+1335				if (Dungeon.visible[cell]) {
+1336					Sample.INSTANCE.play(Assets.SND_TRAP);
+1337				}
+1338				set(cell, Terrain.EMPTY);
+1339				GameScene.updateMap(cell);
+1340			}
+1341	
+1342			Plant plant = plants.get(cell);
+1343			if (plant != null) {
+1344				plant.activate(mob);
+1345			}
+1346		}
+1347	
+1348		public void updateFieldOfView(Char c, boolean[] fieldOfView) {
+1349	
+1350			int cx = c.pos % getWidth();
+1351			int cy = c.pos / getWidth();
+1352	
+1353			boolean sighted = c.buff(Blindness.class) == null && c.buff(Shadows.class) == null
+1354					&& c.buff(TimekeepersHourglass.timeStasis.class) == null && c.isAlive();
+1355			if (sighted) {
+1356				ShadowCaster.castShadow(cx, cy, fieldOfView, c.viewDistance);
+1357			} else {
+1358				BArray.setFalse(fieldOfView);
+1359			}
+1360	
+1361			int sense = 1;
+1362			//Currently only the hero can get mind vision
+1363			if (c.isAlive() && c == Dungeon.hero) {
+1364				for (Buff b : c.buffs(MindVision.class)) {
+1365					sense = Math.max(((MindVision) b).distance, sense);
+1366				}
+1367	
+1368				if (c.buff(TalismanOfForesight.Foresight.class) != null) {
+1369					if (c.buff(TalismanOfForesight.Foresight.class).level() > 35)
+1370						sense = (c.buff(TalismanOfForesight.Foresight.class).level() < 48) ? 2 : 3;
+1371				}
+1372			}
+1373	
+1374			if (!sighted || sense > 1) {
+1375	
+1376				int ax = Math.max(0, cx - sense);
+1377				int bx = Math.min(cx + sense, getWidth() - 1);
+1378				int ay = Math.max(0, cy - sense);
+1379				int by = Math.min(cy + sense, getHeight() - 1);
+1380	
+1381				int len = bx - ax + 1;
+1382				int pos = ax + ay * getWidth();
+1383				for (int y = ay; y <= by; y++, pos += getWidth()) {
+1384					System.arraycopy(discoverable, pos, fieldOfView, pos, len);
+1385				}
+1386			}
+1387	
+1388			//Currently only the hero can get mind vision or awareness
+1389			if (c.isAlive() && c == Dungeon.hero) {
+1390				Dungeon.hero.mindVisionEnemies.clear();
+1391				if (c.buff(MindVision.class) != null) {
+1392					for (Mob mob : mobs) {
+1393						int p = mob.pos;
+1394	
+1395						if (!fieldOfView[p]) {
+1396							Dungeon.hero.mindVisionEnemies.add(mob);
+1397						}
+1398						for (int i : PathFinder.NEIGHBOURS9)
+1399							fieldOfView[p + i] = true;
+1400	
+1401					}
+1402				} else if (((Hero) c).heroClass == HeroClass.HUNTRESS) {
+1403					for (Mob mob : mobs) {
+1404						int p = mob.pos;
+1405						if (distance(c.pos, p) == 2) {
+1406	
+1407							if (!fieldOfView[p]) {
+1408								Dungeon.hero.mindVisionEnemies.add(mob);
+1409							}
+1410							for (int i : PathFinder.NEIGHBOURS9)
+1411								fieldOfView[p + i] = true;
+1412						}
+1413					}
+1414				}
+1415				if (c.buff(Awareness.class) != null) {
+1416					for (Heap heap : heaps.values()) {
+1417						int p = heap.pos;
+1418						for (int i : PathFinder.NEIGHBOURS9)
+1419							fieldOfView[p + i] = true;
+1420					}
+1421				}
+1422			}
+1423	
+1424			if (c == Dungeon.hero) {
+1425				for (Heap heap : heaps.values())
+1426					if (!heap.seen && fieldOfView[heap.pos])
+1427						heap.seen = true;
+1428			}
+1429	
+1430		}
+1431	
+1432		public int distance(int a, int b) {
+1433			int ax = a % getWidth();
+1434			int ay = a / getWidth();
+1435			int bx = b % getWidth();
+1436			int by = b / getWidth();
+1437			return Math.max(Math.abs(ax - bx), Math.abs(ay - by));
+1438		}
+1439	
+1440		public boolean adjacent(int a, int b) {
+1441			return distance(a, b) == 1;
+1442		}
+1443	
+1444		//returns true if the input is a valid tile within the level
+1445		public boolean insideMap(int tile) {
+1446			//top and bottom row and beyond
+1447			return !((tile < getWidth() || tile >= getLength() - getWidth()) ||
+1448					//left and right column
+1449					(tile % getWidth() == 0 || tile % getWidth() == getWidth() - 1));
+1450		}
+1451	
+1452		public boolean insideMapPermissive(int tile) {
+1453			//top and bottom row and beyond
+1454			return !(tile < 0 || tile >= LENGTH);
+1455		}
+1456	
+1457		public String tileName(int tile) {
+1458	
+1459			if (tile >= Terrain.WATER_TILES) {
+1460				return tileName(Terrain.WATER);
+1461			}
+1462			// && tile<Terrain.WOOL_RUG
+1463	
+1464			if (tile != Terrain.CHASM && (Terrain.flags[tile] & Terrain.PIT) != 0) {
+1465				return tileName(Terrain.CHASM);
+1466			}
+1467	
+1468			switch (tile) {
+1469				case Terrain.CHASM:
+1470					return Messages.get(Level.class, "chasm_name");
+1471				case Terrain.EMPTY:
+1472				case Terrain.EMPTY_SP:
+1473				case Terrain.EMPTY_DECO:
+1474				case Terrain.SECRET_TOXIC_TRAP:
+1475				case Terrain.SECRET_FIRE_TRAP:
+1476				case Terrain.SECRET_PARALYTIC_TRAP:
+1477				case Terrain.SECRET_POISON_TRAP:
+1478				case Terrain.SECRET_ALARM_TRAP:
+1479				case Terrain.SECRET_LIGHTNING_TRAP:
+1480					return Messages.get(Level.class, "floor_name");
+1481				case Terrain.GRASS:
+1482					return Messages.get(Level.class, "grass_name");
+1483				case Terrain.WATER:
+1484					return Messages.get(Level.class, "water_name");
+1485				case Terrain.WALL:
+1486				case Terrain.WALL_DECO:
+1487				case Terrain.SECRET_DOOR:
+1488					return Messages.get(Level.class, "wall_name");
+1489				case Terrain.DOOR:
+1490					return Messages.get(Level.class, "closed_door_name");
+1491				case Terrain.OPEN_DOOR:
+1492					return Messages.get(Level.class, "open_door_name");
+1493				case Terrain.ENTRANCE:
+1494					return Messages.get(Level.class, "entrance_name");
+1495				case Terrain.EXIT:
+1496					return Messages.get(Level.class, "exit_name");
+1497				case Terrain.EMBERS:
+1498					return Messages.get(Level.class, "embers_name");
+1499				case Terrain.LOCKED_DOOR:
+1500					return Messages.get(Level.class, "locked_door_name");
+1501				case Terrain.PEDESTAL:
+1502					return Messages.get(Level.class, "pedestal_name");
+1503				case Terrain.BARRICADE:
+1504					return Messages.get(Level.class, "barricade_name");
+1505				case Terrain.HIGH_GRASS:
+1506					return Messages.get(Level.class, "high_grass_name");
+1507				case Terrain.LOCKED_EXIT:
+1508					return Messages.get(Level.class, "locked_exit_name");
+1509				case Terrain.UNLOCKED_EXIT:
+1510					return Messages.get(Level.class, "unlocked_exit_name");
+1511				case Terrain.WELL:
+1512					return Messages.get(Level.class, "well_name");
+1513				case Terrain.EMPTY_WELL:
+1514					return Messages.get(Level.class, "empty_well_name");
+1515				case Terrain.STATUE:
+1516				case Terrain.STATUE_SP:
+1517					return Messages.get(Level.class, "statue_name");
+1518				case Terrain.TOXIC_TRAP:
+1519					return Messages.get(ToxicTrap.class, "name");
+1520				case Terrain.FIRE_TRAP:
+1521					return Messages.get(FireTrap.class, "name");
+1522				case Terrain.PARALYTIC_TRAP:
+1523					return Messages.get(ParalyticTrap.class, "name");
+1524				case Terrain.POISON_TRAP:
+1525					return Messages.get(PoisonTrap.class, "name");
+1526				case Terrain.ALARM_TRAP:
+1527					return Messages.get(AlarmTrap.class, "name");
+1528				case Terrain.LIGHTNING_TRAP:
+1529					return Messages.get(LightningTrap.class, "name");
+1530				case Terrain.GRIPPING_TRAP:
+1531					return Messages.get(GrippingTrap.class, "name");
+1532				case Terrain.SUMMONING_TRAP:
+1533					return Messages.get(SummoningTrap.class, "name");
+1534				case Terrain.INACTIVE_TRAP:
+1535					return Messages.get(Level.class, "inactive_trap_name");
+1536				case Terrain.BOOKSHELF:
+1537					return Messages.get(Level.class, "bookshelf_name");
+1538				case Terrain.ALCHEMY:
+1539					return Messages.get(Level.class, "alchemy_name");
+1540				case Terrain.SHRUB:
+1541					return Messages.get(Level.class, "shrub_name");
+1542				default:
+1543					return "???";
+1544			}
+1545		}
+1546	
+1547		public String tileDesc(int tile) {
+1548	
+1549			switch (tile) {
+1550				case Terrain.CHASM:
+1551					return Messages.get(Level.class, "chasm_desc");
+1552				case Terrain.WATER:
+1553					return Messages.get(Level.class, "water_desc");
+1554				case Terrain.ENTRANCE:
+1555					return Messages.get(Level.class, "entrance_desc");
+1556				case Terrain.EXIT:
+1557				case Terrain.UNLOCKED_EXIT:
+1558					return Messages.get(Level.class, "exit_desc");
+1559				case Terrain.EMBERS:
+1560					return Messages.get(Level.class, "embers_desc");
+1561				case Terrain.HIGH_GRASS:
+1562					return Messages.get(Level.class, "high_grass_desc");
+1563				case Terrain.SHRUB:
+1564					return Messages.get(Level.class, "shrub_desc");
+1565				case Terrain.LOCKED_DOOR:
+1566					return Messages.get(Level.class, "locked_door_desc");
+1567				case Terrain.LOCKED_EXIT:
+1568					return Messages.get(Level.class, "locked_exit_desc");
+1569				case Terrain.BARRICADE:
+1570					return Messages.get(Level.class, "barricade_desc");
+1571				case Terrain.TOXIC_TRAP:
+1572				case Terrain.FIRE_TRAP:
+1573				case Terrain.PARALYTIC_TRAP:
+1574				case Terrain.POISON_TRAP:
+1575				case Terrain.ALARM_TRAP:
+1576				case Terrain.LIGHTNING_TRAP:
+1577				case Terrain.GRIPPING_TRAP:
+1578				case Terrain.SUMMONING_TRAP:
+1579					return Messages.get(Level.class, "actrap_desc");
+1580				case Terrain.INACTIVE_TRAP:
+1581					return Messages.get(Level.class, "inactive_trap_desc");
+1582				case Terrain.STATUE:
+1583				case Terrain.STATUE_SP:
+1584					return Messages.get(Level.class, "statue_desc");
+1585				case Terrain.ALCHEMY:
+1586					return Messages.get(Level.class, "alchemy_desc");
+1587				case Terrain.EMPTY_WELL:
+1588					return Messages.get(Level.class, "empty_well_desc");
+1589				default:
+1590					if (tile >= Terrain.WATER_TILES) {
+1591						return tileDesc(Terrain.WATER);
+1592					}
+1593					if ((Terrain.flags[tile] & Terrain.PIT) != 0) {
+1594						return tileDesc(Terrain.CHASM);
+1595					}
+1596					return "";
+1597			}
+1598		}
+1599	
+1600		public int getWidth() {
+1601			return WIDTH;
+1602		}
+1603	
+1604		public int getHeight() {
+1605			return HEIGHT;
+1606		}
+1607	
+1608		public int getLength() {
+1609			return WIDTH * HEIGHT;
+1610		}
+1611	
+1612		public Point cellToPoint(int cell) {
+1613			return new Point(cell % getWidth(), cell / getWidth());
+1614		}
+1615	
+1616		public int pointToCell(Point p) {
+1617			return p.x + p.y * getWidth();
+1618		}
+1619	
+1620		public Mob findMob(int pos) {
+1621			for (Mob mob : mobs) {
+1622				if (mob.pos == pos) {
+1623					return mob;
+1624				}
+1625			}
+1626			return null;
+1627		}
+1628	}
+1629	
+
+(lines 1220–1629 of 1629 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

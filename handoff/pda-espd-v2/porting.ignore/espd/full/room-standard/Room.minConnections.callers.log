@@ -1,0 +1,5 @@
+
+Callers of "Room.minConnections" (0):
+
+method com.github.epd.sprout.levels.rooms::Room::minConnections (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:131
+[i] No callers found for "Room.minConnections"

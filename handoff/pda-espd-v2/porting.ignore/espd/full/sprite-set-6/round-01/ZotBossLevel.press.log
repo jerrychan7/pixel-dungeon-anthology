@@ -1,0 +1,39 @@
+**press** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:163
+**Signature:** `void (int cell, Char hero)`
+
+```java
+163		@Override
+164		public void press(int cell, Char hero) {
+165	
+166			super.press(cell, hero);
+167	
+168			if (!enteredArena && outsideEntraceRoom(cell) && hero == Dungeon.hero) {
+169	
+170				enteredArena = true;
+171				//locked = true;
+172	
+173				Zot boss = new Zot();
+174				boss.state = boss.WANDERING;
+175				do {
+176					boss.pos = Random.Int(getLength());
+177				} while (!passable[boss.pos] || !outsideEntraceRoom(boss.pos)
+178						|| Dungeon.visible[boss.pos]);
+179				GameScene.add(boss);
+180				GLog.n("...");
+181	
+182	
+183				//set(arenaDoor, Terrain.WALL);
+184				GameScene.updateMap(arenaDoor);
+185				Dungeon.observe();
+186	
+187				CellEmitter.get(arenaDoor).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+188				Camera.main.shake(3, 0.7f);
+189				Sample.INSTANCE.play(Assets.SND_ROCKS);
+190			}
+191		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** shake (app/src/main/java/com/watabou/noosa/Camera.java:215), factory (app/src/main/java/com/github/epd/sprout/effects/Speck.java:434), n (app/src/main/java/com/github/epd/sprout/utils/GLog.java:34), start (app/src/main/java/com/watabou/noosa/particles/Emitter.java:66), observe (app/src/main/java/com/github/epd/sprout/Dungeon.java:1263), add (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:609), play (app/src/main/java/com/watabou/noosa/audio/Sample.java:97), get (app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:11), updateMap (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:664), outsideEntraceRoom (app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:194), Int (app/src/main/java/com/watabou/utils/Random.java:25), press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059), +5 more
+**Called by ←** press (app/src/main/java/com/github/epd/sprout/levels/Level.java:1059) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:163]

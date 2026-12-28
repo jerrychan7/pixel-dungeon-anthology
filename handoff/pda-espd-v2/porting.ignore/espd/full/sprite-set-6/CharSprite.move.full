@@ -1,0 +1,106 @@
+
+Callers of "CharSprite.move" (34):
+
+method com.github.epd.sprout.sprites::CharSprite::move (java) — app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:125
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:100
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:127
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:208
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:257, 262
+
+method      move
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:75
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:198
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:143
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:512
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:138
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:118
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:197
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:80
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:86
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:185
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:88
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:118
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:133
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:50
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:179
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:78
+
+method      moveSprite
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:264
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:116
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:420
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:128
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:165
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:193
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:92
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1420
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:182
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:110, 115
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java:88
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:196, 201
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:84
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:186
+

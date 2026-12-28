@@ -1,0 +1,195 @@
+{
+  "symbol": "Bundle.getClassArray",
+  "targets": [
+    {
+      "name": "getClassArray",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 264,
+      "id": "method:8228dd18d121a8e18346cc8ee809d5ab",
+      "qualifiedName": "com.watabou.utils::Bundle::getClassArray",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getClassArray",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 264,
+        "id": "method:8228dd18d121a8e18346cc8ee809d5ab",
+        "qualifiedName": "com.watabou.utils::Bundle::getClassArray",
+        "language": "java"
+      },
+      "roots": [
+        "method:8228dd18d121a8e18346cc8ee809d5ab"
+      ],
+      "callers": [
+        {
+          "id": "method:14e4d674589180783259fbd5ad534206",
+          "name": "restoreRoomsFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java",
+          "startLine": 123,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            126
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b04a67f66c17f5bed80387f83835b98d",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java",
+          "startLine": 224,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            228
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ba4c8134cceafd49867bf5308312b3d9",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java",
+          "startLine": 205,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            214,
+            215,
+            216
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:14e4d674589180783259fbd5ad534206",
+          "target": "method:8228dd18d121a8e18346cc8ee809d5ab",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getClassArray"
+          },
+          "line": 126,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:b04a67f66c17f5bed80387f83835b98d",
+          "target": "method:8228dd18d121a8e18346cc8ee809d5ab",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getClassArray"
+          },
+          "line": 228,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:ba4c8134cceafd49867bf5308312b3d9",
+          "target": "method:8228dd18d121a8e18346cc8ee809d5ab",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getClassArray"
+          },
+          "line": 214,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:ba4c8134cceafd49867bf5308312b3d9",
+          "target": "method:8228dd18d121a8e18346cc8ee809d5ab",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getClassArray"
+          },
+          "line": 215,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:ba4c8134cceafd49867bf5308312b3d9",
+          "target": "method:8228dd18d121a8e18346cc8ee809d5ab",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getClassArray"
+          },
+          "line": 216,
+          "column": 31,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "restoreRoomsFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java",
+      "startLine": 123,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        126
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java",
+      "startLine": 224,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        228
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java",
+      "startLine": 205,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        214,
+        215,
+        216
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 5000,
+  "truncated": false
+}

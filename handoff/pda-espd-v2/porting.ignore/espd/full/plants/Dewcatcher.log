@@ -1,0 +1,117 @@
+**app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java** — 115 lines, 8 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	
+2	package com.github.epd.sprout.plants;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ShatteredPixelDungeon;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.items.DewVial;
+9	import com.github.epd.sprout.items.RedDewdrop;
+10	import com.github.epd.sprout.items.VioletDewdrop;
+11	import com.github.epd.sprout.items.YellowDewdrop;
+12	import com.github.epd.sprout.items.potions.PotionOfOverHealing;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.levels.features.HighGrass;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+17	import com.github.epd.sprout.ui.QuickSlotButton;
+18	import com.github.epd.sprout.utils.GLog;
+19	import com.watabou.utils.PathFinder;
+20	import com.watabou.utils.Random;
+21	
+22	public class Dewcatcher extends Plant {
+23	
+24		private static final String TXT_DESC = Messages.get(Dewcatcher.class, "desc");
+25	
+26		{
+27			image = 12;
+28			plantName = Messages.get(this, "name");
+29		}
+30	
+31		@Override
+32		public void activate(Char ch) {
+33	
+34			explodeDew(pos);
+35			if (Random.Int(2) == 0) {
+36				super.activate(ch);
+37			}
+38	
+39	
+40		}
+41	
+42		@Override
+43		public String desc() {
+44			return TXT_DESC;
+45		}
+46	
+47		public static class Seed extends Plant.Seed {
+48			{
+49				plantName = Messages.get(Dewcatcher.class, "name");
+50	
+51				name = Messages.get(this, "name");
+52				image = ItemSpriteSheet.SEED_DEWCATCHER;
+53	
+54				plantClass = Dewcatcher.class;
+55				alchemyClass = PotionOfOverHealing.class;
+56			}
+57	
+58			@Override
+59			public String desc() {
+60				return Messages.get(Plant.class, "seeddesc", plantName);
+61			}
+62	
+63		}
+64	
+65		public void explodeDew(int cell) {
+66	
+67			DewVial vial = Dungeon.hero.belongings.getItem(DewVial.class);
+68	
+69			for (int n : PathFinder.NEIGHBOURS8) {
+70				int c = cell + n;
+71				if (c >= 0 && c < Dungeon.level.getLength() && Level.passable[c]) {
+72	
+73					if (Random.Int(10) == 1) {
+74						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+75							if (vial.volume <= (DewVial.MAX_VOLUME() - 45)) {
+76								vial.volume = vial.volume + (Dungeon.superDew ? 200 : 50);
+77								GLog.i(Messages.get(HighGrass.class, "violet"));
+78								if (vial.isFull()) {
+79									vial.volume = DewVial.MAX_VOLUME();
+80									Messages.get(DewVial.class, "full");
+81								}
+82							} else Dungeon.level.drop(new VioletDewdrop(), c).sprite.drop();
+83						} else Dungeon.level.drop(new VioletDewdrop(), c).sprite.drop();
+84					} else if (Random.Int(5) == 1) {
+85						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+86							if (!vial.isFull()) {
+87								vial.volume = vial.volume + (Dungeon.superDew ? 50 : 5);
+88								GLog.i(Messages.get(HighGrass.class, "red"));
+89								if (vial.isFull()) {
+90									vial.volume = DewVial.MAX_VOLUME();
+91									Messages.get(DewVial.class, "full");
+92								}
+93							} else Dungeon.level.drop(new RedDewdrop(), c).sprite.drop();
+94						} else Dungeon.level.drop(new RedDewdrop(), c).sprite.drop();
+95					} else if (Random.Int(3) == 1) {
+96						if (ShatteredPixelDungeon.autocollect() && vial != null) {
+97							if (!vial.isFull()) {
+98								vial.volume = vial.volume + (Dungeon.superDew ? 20 : 2);
+99								GLog.i(Messages.get(HighGrass.class, "yellow"));
+100								if (vial.isFull()) {
+101									vial.volume = DewVial.MAX_VOLUME();
+102									Messages.get(DewVial.class, "full");
+103								}
+104							} else Dungeon.level.drop(new YellowDewdrop(), c).sprite.drop();
+105						} else Dungeon.level.drop(new YellowDewdrop(), c).sprite.drop();
+106					}
+107					QuickSlotButton.refresh();
+108				}
+109			}
+110	
+111		}
+112	
+113	
+114	}
+115	

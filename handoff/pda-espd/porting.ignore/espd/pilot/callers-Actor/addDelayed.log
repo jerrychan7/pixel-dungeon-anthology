@@ -1,0 +1,88 @@
+
+Callers of "addDelayed" (28):
+
+method com.github.epd.sprout.actors::Actor::addDelayed (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:246
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:78
+
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:283
+
+method      spawnPet
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:211
+
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:194
+
+method      throwChar
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:94
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:129
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:98
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:187
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:86
+
+method      init
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:120
+
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:224
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:122
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:99
+
+method      spawnPet
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:657
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:180
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:36
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:85
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:265
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:71
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:74
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:100
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:126
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:71
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:158
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:103
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:166
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:75
+
+method      add
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:617
+

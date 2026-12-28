@@ -1,0 +1,10 @@
+
+Callers of "onAdd" (2):
+
+method com.github.epd.sprout.actors::Actor::onAdd (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:48
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:260, 267
+
+method      onAdd
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:277
+

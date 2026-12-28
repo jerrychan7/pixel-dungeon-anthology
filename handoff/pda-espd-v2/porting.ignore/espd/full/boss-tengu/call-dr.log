@@ -1,0 +1,464 @@
+
+Callers of "dr" — 99 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors::Char::dr (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:228 (17):
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:139
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:58
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:281
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:50, 72
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/GrippingTrap.java:18
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:241
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:136
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:162
+
+method      boneExplode
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:76
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:89
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:133
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:54
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:139
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:117
+
+method      doExplode
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/JupitersHorror.java:80
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:136
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:221
+
+
+method com.github.epd.sprout.actors.hero::Hero::dr (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:352 (3):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:55, 77
+
+method      prick
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:84
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:228
+
+
+method com.github.epd.sprout.actors.mobs::AdultDragonViolet::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::AlbinoPiranha::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:100 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Assassin::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BanditKing::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:46 (1):
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:115
+
+
+method com.github.epd.sprout.actors.mobs::Bat::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueCat::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:105 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueWraith::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:69 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BrokenRobot::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:60 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BrownBat::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:69 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Brute::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:60 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ControlPanel::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java:51 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Crab::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::CrabKing::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:59 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DM300::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:78 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DemonGoo::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:84 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DwarfKingTomb::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:60 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DwarfLich::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:53 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Elemental::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Eye::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FishProtector::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:55 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FlyingProtector::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ForestProtector::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::FossilSkeleton::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:97 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Gnoll::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java:52 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GoldThief::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:136 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Golem::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:43 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Goo::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:81 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GraveProtector::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:55 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GreyOni::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyOni.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GreyRat::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:67 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Gullin::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::HermitCrab::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:84 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::Undead::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:322 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Kupua::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Lichen::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:35 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::LitTower::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:69 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MagicEye::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:55 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MineSentinel::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:178 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Monk::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:59 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MossySkeleton::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:114 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Oni::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Oni.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Otiluke::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:73 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Piranha::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:78 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::PoisonGoo::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:109 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Rat::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:53 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::RatBoss::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RatBoss.java:43 (1):
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:53
+
+
+method com.github.epd.sprout.actors.mobs::Scorpio::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:53 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SeekingBomb::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:34 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SeekingClusterBomb::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:35 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Sentinel::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:91 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ShadowYog::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:69 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Shaman::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:62 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Shell::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:77 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Shielded::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java:16 (1):
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java:60
+
+
+method com.github.epd.sprout.actors.mobs::Skeleton::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:91 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand1::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand2::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:51 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonKing::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:56 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SokobanSentinel::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:87 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SpectralRat::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Spinner::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:47 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Statue::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:86 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Succubus::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:109 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Tengu::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:67 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::TenguDen::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:59 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::TenguEscape::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:62 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Thief::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:115 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ThiefKing::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Tower::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:93 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::VaultProtector::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:54 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Warlock::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:59 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:95 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::RottingFist::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:276 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::BurningFist::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:373 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::InfectingFist::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:499 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::PinningFist::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:594 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::Larva::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:709 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Zot::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:72 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::ZotPhase::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:65 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::FetidRat::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:380 (1):
+
+method      dr
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Rat.java:53
+
+
+method com.github.epd.sprout.actors.mobs.pets::BlueDragon::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:44 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Bunny::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:39 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::GreenDragon::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:48 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::RedDragon::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:47 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Scorpion::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:35 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::ShadowDragon::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:43 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Spider::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:38 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::SugarplumFairy::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:50 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Velocirooster::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:46 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::VioletDragon::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::bee::dr (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:33 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::dr (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:397 (0):
+
+  (no callers)

@@ -1,0 +1,45 @@
+# 简单发芽的怪物：从选种、行动到清层和掉落
+
+怪物不是由一张表一直控制到死亡的。[Bestiary](M/Bestiary#Bestiary,mob,mutable) 只选种和构造；把它摆在哪、是否算本层原有的怪，由[关卡](levels/RegularLevel#L202-L225)决定。行动由每个 [Mob](M/Mob#L49-L66) 自己的状态对象决定。移除就可能给经验，只有继续走[死亡流程](M/Mob#destroy,die)才会检查清层和掉落。
+
+## 什么时候抽怪，什么时候把它放进关卡
+
+[按深度选表](M/Bestiary#mobClass)用传入的整数，不把未列出的深度夹到最近一层：例如 21、26、34 都走 Eye，56 至 70 共用一组；9 要先看 `Dungeon.sporkAvail`，开启时是含 BanditKing 的另一整组。[权重数组](U/Random#L41-L60)按原顺序求和，抽一次后从头累加，取第一个累计值严格大于抽值的下标。单一首领也抽；若没选中返回 −1，[下标访问](M/Bestiary#L249-L255)在构造的异常处理之外，不会变成空怪。
+
+[普通构造](M/Bestiary#mob)直接用所选类的无参构造；[允许变种](M/Bestiary#mutable)在选完后再抽一次 `Int(30)`，即使选到的种类不能变也照抽。抽到零才按**类相等**把 Rat、Thief、Brute、Monk、Scorpio 分别换成 Albino、Bandit、Shielded、Senior、Acidic。两处构造抛 `Exception` 都返回空，不重抽；下列调用直接写位置或状态，不能把失败解释成「这一只略过」。[isUnique](M/Bestiary#isUnique)是另一种判断：用 `instanceof` 接受 Goo、Tengu、DM300、King、Yog 的两只拳头及 Ghost 的三只任务怪和它们的子类，空值为假；并不靠深度，也不因为是 Yog 本体就列入。它没有参与前述抽取。
+
+各入口传的都是当前深度，但负责的事不同：
+
+- [常规层](levels/RegularLevel#L198-L233)轮流取打乱的标准房间，先 `mob` 再抽位置，无怪且可走才扣名额、入集合并置 `originalgen`。还有名额时可能在同房再试一次；第二只成功也扣名额，却**没有**这次置位。失败不扣名额；最后把脚下的高草改成草并解除挡视线。不要在构造函数里统一打标。
+- [下水道](levels/SewerBossLevel#L65-L71)和[追贼层](levels/ThiefCatchLevel#L60-L66)避开入口房，[天狗巢穴](levels/TenguDenLevel#L64-L73)抽到标准房后再避实心格；都是先 `mob` 后放入本层集合。另一些首领等踩格才出现：[监狱](levels/PrisonBossLevel#L95-L104)设游荡、固定位置、加入、警觉、踩格、锁门；[洞穴](levels/CavesBossLevel#L212-L227)要入口外可走且不可见，另造被动塔；[城市](levels/CityBossLevel#L170-L185)对可见格的重试有上限，另加王墓，可见时还会通知首领。
+- [普通补怪](levels/Level#L526-L542)要求已清层或前两层，且数量不足；`mutable` 后先设游荡、抽位置，英雄活着、非 −1、距离至少四格才加入。失败也耗补怪时间，黑暗或已得护符时减半。[田野](levels/FieldLevel#L176-L210)、[金库](levels/VaultLevel#L202-L232)、[战场](levels/BattleLevel#L197-L227)、[虫害层](levels/InfestBossLevel#L336-L366)初建用 `mob`，遇 −1 重选位置；补怪只查数量再用 `mutable`，没有上述清层和距离要求。[渔场](levels/FishingLevel#L196-L239)同样分两次入口，但位置只反复抽到水地，不查占用。
+- [召唤陷阱](levels/traps/SummoningTrap#L20-L73)在首领层直接退出；否则从八邻的空且可走或可避让格中不放回地选，先收齐地点再逐只 `mob`，写游荡、延迟加入、最后才传送到选定格，随后还会处理陷阱上的物品堆。[场景的两种加入](scenes/GameScene#L609-L620)都先入关卡集合，再按有无延迟交给行动者系统并加精灵；不是构造时就排进回合。
+
+## 一次行动怎样找到敌人
+
+[实例初始化](M/Mob#L49-L86)写优先级 2，但[实际调度](actors/Actor#L158-L212)按最小时间，同刻英雄优先，其次是其他角色，非英雄角色同刻后来遍历的可替换前一个；不是按这个字段排序。轮到它时，[父类行动](actors/Char#L84-L87)先把这只角色的视野写到 `Level.fieldOfView`，不是[英雄观察结果](Dungeon#L1273-L1273) `Dungeon.visible`。[怪物行动](M/Mob#act:156-186)取走并清除 `alerted`，隐藏警觉标记；麻痹时清 `enemySeen`、耗一拍、返回真，连这次警报也消耗了。否则先选人，再判断非空、活着、在自身视野且隐形计数不为正，把这个布尔值和刚取出的警报交给状态。
+
+[选敌](M/Mob#chooseEnemy)按以下顺序，`enemy` 是对象，[target](M/Mob#L70-L80) 是格号（起初 −1），两者不必同步：
+
+1. 有恐惧就按来源编号[查行动者](actors/Actor#L293-L295)，强转为角色，非空立即返回，甚至早于判死；查不到才继续。旧敌死亡、自己游荡、或狂乱时还盯着英雄才清掉旧敌；否则即便看不见也沿用。
+2. 没有旧敌且狂乱，先从视野内除自己的敌对怪中[随机取一个](U/Random#L110-L115)，没有才同样取友军，再没有就选英雄。平时把视野内其他友军和**无条件加入的英雄**放入集合，选距离最近者，平手优先英雄；不先过滤隐形或死亡，所以选中的对象不一定能触发追击。[阵营标志](M/Mob#hostile,ally)彼此独立：[宠物](M/pets/PET#L31-L42)非敌对、是友军、初态追击，且[另选敌人](M/pets/PET#L191-L213)；[非玩家角色](M/npcs/NPC#L12-L20)非敌对、被动，不能由非敌对反推友军。
+
+### 五种状态怎样花时间
+
+[AiState](M/Mob#AiState,act:830-830,status:832-832) 的 `act` 返回能否继续调度，`status` 用本状态的词条和怪名组成说明，供[怪物窗口](windows/WndInfoMob#L23-L25)接在[描述](M/Mob#description)后。五个对象[各自属于一只怪](M/Mob#SLEEPING,WANDERING,HUNTING,FLEEING,PASSIVE,state)，初态睡眠，状态名也是各自大写的存档标签。
+
+- [睡眠](M/Mob#Sleeping,TAG:837-837,act:839-862,status:864-867)：能看见才以距离加敌人潜行值（敌人飞行再加二）为上界抽整数；零才标记看见、警觉、转追击、记敌格，耗[醒来时间](M/Mob#TIME_TO_WAKE_UP)。失败清看见标志、耗一拍；都返回真。
+- [游荡](M/Mob#Wandering,TAG:872-872,act:874-901,status:903-906)：看得见且刚受警报，或看得见且半距离整数部分加潜行值的抽数为零，才做同一组发现动作，却**不耗时**就返回真；警报短路不抽数。[上界非正](U/Random#L25-L27)直接得零。未发现则清看见标志，向旧目标走；没有目标或走不动就[随机找可走格](levels/Level#L830-L836)，不排除占用，耗一拍。
+- [追击](M/Mob#Hunting,TAG:911-911,act:913-940,status:942-945)：把看见标志设为这次结果。看见、未被对方魅惑且[可以攻击](M/Mob#canAttack)（默认相邻）就直接返回攻击的结果，不先更新目标格。否则只在看见时刷新格号，向记住的格子走；没有目标或失败则先耗一拍，再转游荡、抽目的地。
+- [逃跑](M/Mob#Fleeing,TAG:950-950,act:952-972,status:977-980)：同样记录是否看见、看见才刷新格号，但要远离它。无目标或失败先耗一拍再调[默认空钩子](M/Mob#nowhereToRun)，返回真；[盗贼替换逃跑对象](M/Thief#L47-L47)，[无路且没有恐惧时](M/Thief#L176-L183)冒怒字并反攻。
+- [被动](M/Mob#Passive,TAG:985-985,act:987-992,status:994-997)：一直清看见标志、耗一拍、返回真。[是否被动](M/Mob#isPassive)比较状态对象身份；[吸血附魔](items/weapon/enchantments/AresLeech#L52-L52)和[电击附魔](items/weapon/enchantments/NeptuneShock#L56-L56)据此排除对象，而非查阵营。
+
+[闪避戒指](items/rings/RingOfEvasion#L40-L59)遍历怪物快照，只要有一只[看见且目标格是英雄所在格](M/Mob#focusingHero)，正等级的有效值就下降，否则回升到上限，非正等级照用。这里不比 `enemy` 身份；例如英雄刚移到相邻新格，追击直接攻击而未刷新旧格，就可能不算被盯上。
+
+### 谁能从外面改状态
+
+[加状态](M/Mob#add)先交父类，再处理狂乱（有精灵才冒[怒字](M/Mob#TXT_RAGE)，转追击）、恐惧（逃跑）、睡眠（改睡眠，调用**新造**的精灵显示睡眠，再[推迟到不早于当前时间加睡眠间隔](actors/Actor#L34-L38)）。[移除恐惧](M/Mob#remove)先交父类，再直接用现有精灵冒怒字、转追击，不恢复原态。[重新显示状态](M/Mob#updateSpriteState)在父类之后看英雄有没有沙漏停时，有就追加麻痹外观，不改怪物的麻痹计数。
+
+[引向某格](M/Mob#beckon)先[显示警觉](M/Mob#notice)，不是追击就改游荡，然后无条件写格号，不写敌人；[非玩家角色](M/npcs/NPC#L33-L35)可完全忽略。[警报陷阱](levels/traps/AlarmTrap#L22-L22)传陷阱格，[褐蝠](M/BrownBat#L85-L85)传敌人格，[塔](M/Tower#L76-L76)、[法杖匠任务物品](M/npcs/Wandmaker#L321-L321)、[米](items/misc/Rice#L116-L116)传英雄格，[狂怒卷轴](items/scrolls/ScrollOfRage#L30-L40)还会向新对象传使用者格。不要把它和[喊话](M/Mob#yell)混淆，后者只把名字与带引号的内容写入日志；[提示常量](M/Mob#TXT_NOTICE1)是 `?!`，基类警觉本身不靠这段字符串决定追击。
+
+[写档](M/Mob#storeInBundle)先写父类，再按对象身份匹配五个状态，匹配不到不写状态；另外写看见标志、目标格、原有怪标记，使用[四个固定键](M/Mob#STATE,SEEN,TARGET,ORIGINAL)。[恢复](M/Mob#restoreFromBundle)先由[父类恢复并重新附加状态效果](actors/Char#L108-L121)，再把标签映射回**本实例当前持有**的状态对象；未知标签不改此前状态。[读取容器](U/Bundle#L65-L79)使用可缺省的读取，缺键得到空串、假或零，目标缺失不是 −1。没有在这里恢复敌人引用、警报或路径。另一个容易混淆的入口是[重置关卡](levels/Level#L379-L388)：遍历快照，剔除 [reset 返回假](M/Mob#reset)的怪，再重新造怪，不经死亡结算。

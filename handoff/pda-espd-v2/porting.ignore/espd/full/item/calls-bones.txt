@@ -1,0 +1,2 @@
+Callers of "bones" (0):
+field com.github.epd.sprout.items::Item::bones (java) — items/Item.java:72

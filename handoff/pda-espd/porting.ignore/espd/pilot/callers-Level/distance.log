@@ -1,0 +1,127 @@
+
+Callers of "distance" (41):
+
+method com.github.epd.sprout.levels::Level::distance (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1432
+method      blast
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:101
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:52
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:135
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:56
+
+method      flood
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:58
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:104
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:62
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:73
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:68
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:534
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:78
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:69
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:81
+
+method      attackSkill
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:311
+
+method      randomRespawnCellSheep
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:807
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:323, 329, 384
+
+method      distance
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:533
+
+method      zapAll
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:159, 185
+
+method      checkEnemies
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:88
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:207
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java:60
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:59
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:100
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:133
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:247, 248
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:69
+
+method      actAttack
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1161
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:107
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:89
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:67
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:257
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java:42
+
+method      updateFieldOfView
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1405
+
+method      countFleeceTraps
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:814
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:107, 114, 123
+
+method      adjacent
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1441
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:365
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:68
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:75
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:484
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:182
+

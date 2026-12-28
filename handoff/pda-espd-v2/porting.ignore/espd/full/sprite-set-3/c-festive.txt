@@ -1,0 +1,5 @@
+
+Callers of "festive" (0):
+
+field com.github.epd.sprout.sprites::RatKingSprite::festive (java) — app/src/main/java/com/github/epd/sprout/sprites/RatKingSprite.java:10
+[i] No callers found for "festive"

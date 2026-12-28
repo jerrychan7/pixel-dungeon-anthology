@@ -1,0 +1,39 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java** — 156 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/watabou/utils/Callback.java
+
+78								Level.set(pos, Terrain.WALL);
+79								GameScene.updateMap(pos);
+80	
+81								DarkGold gold = new DarkGold();
+82								if (Dungeon.depth > 10 && Dungeon.depth < 16 || Dungeon.depth > 55 && Dungeon.depth < 66) {
+83									if (gold.doPickUp(Dungeon.hero)) {
+84										GLog.i(Messages.get(Hero.class, "have"), gold.name());
+85									} else {
+86										Dungeon.level.drop(gold, hero.pos).sprite
+87												.drop();
+88									}
+89								} else if (Dungeon.depth == 27){
+90									Item.autocollect(Generator.random(Generator.Category.MUSHROOM), hero.pos);
+91								}
+92	
+93								Hunger hunger = hero.buff(Hunger.class);
+94								if (hunger != null && !hunger.isStarving()) {
+95									hunger.satisfy(-Hunger.STARVING / 50);
+96									BuffIndicator.refreshHero();
+97								}
+98	
+99								hero.onOperateComplete();
+100							}
+101						});
+102	
+103						return;
+104					} else if (heap != null && heap.type == Heap.Type.HARD_TOMB){
+105	
+106						hero.spend(TIME_TO_MINE);
+107						hero.busy();
+108	
+109						hero.sprite.attack(pos, new Callback() {
+110	
+111							@Override
+112							public void call() {
+
+(lines 78–112 of 156 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

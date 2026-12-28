@@ -1,0 +1,534 @@
+[
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "630c2ceb63fb",
+    "fresh": "dd313b5ffba4",
+    "moved": [
+      "logic/DungeonSetup.ts",
+      "logic/LevelChange.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "e2036b8ddb62",
+    "fresh": "f84d2362c07d",
+    "moved": [
+      "logic/DungeonSetup.ts",
+      "logic/LevelChange.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "a492bcb6879f",
+    "fresh": "ce1e9d0afea9",
+    "moved": [
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "0589c1cea3b3",
+    "fresh": "a6f3344e2748",
+    "moved": [
+      "logic/Bones.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "6fae899839a7",
+    "fresh": "63723f740835",
+    "moved": [
+      "logic/Bones.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "349101e00ce7",
+    "fresh": "cb931006496f",
+    "moved": [
+      "logic/GameInput.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "3e2a2400b998",
+    "fresh": "3549307c9981",
+    "moved": [
+      "logic/LevelChange.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "03431d559caa",
+    "fresh": "e4962165c579",
+    "moved": [
+      "logic/Rankings.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "efd0d44d604a",
+    "fresh": "0431638bb579",
+    "moved": [
+      "logic/DungeonSetup.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "a10c12cbc453",
+    "fresh": "d98f5a64d5c3",
+    "moved": [
+      "logic/Rankings.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "20601c3b3575",
+    "fresh": "e1c19803b734",
+    "moved": [
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "32aeb71c01f5",
+    "fresh": "485343b9ad90",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "ec026ffb4ca0",
+    "fresh": "b9e848d19068",
+    "moved": [
+      "logic/Rankings.ts",
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/badges/text-rules.ts",
+    "digest": "a20e03b660fe",
+    "fresh": "bd9a90f732be",
+    "moved": [
+      "logic/Rankings.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/bosses-characters/text-rules.ts",
+    "digest": "d4760c35fc05",
+    "fresh": "fb178fb2ba34",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/bosses-characters/text-rules.ts",
+    "digest": "0ea9a3f1bbbf",
+    "fresh": "a285f248f0bd",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/bosses-characters/text-rules.ts",
+    "digest": "d8dd172f5248",
+    "fresh": "0bb6abe31943",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/bosses-characters/text-rules.ts",
+    "digest": "aee69ec80c19",
+    "fresh": "fc471d6cc615",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/bosses-characters/text-rules.ts",
+    "digest": "12b304d6d94b",
+    "fresh": "86b3b7dbd29e",
+    "moved": [
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/bosses-characters/text-rules.ts",
+    "digest": "348ed746f261",
+    "fresh": "1670738d8011",
+    "moved": [
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/enchantments/text-rules.ts",
+    "digest": "5b5fda518017",
+    "fresh": "ced6421444ed",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/enchantments/text-rules.ts",
+    "digest": "ab91aacc6ea7",
+    "fresh": "a8d9ab87d4ab",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/equipment/text-rules.ts",
+    "digest": "b1460957b7f9",
+    "fresh": "810f90bf30c2",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/equipment/text-rules.ts",
+    "digest": "cc4781b8e8c8",
+    "fresh": "8922a3ce85b3",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/equipment/text-rules.ts",
+    "digest": "6adb75c3d0f2",
+    "fresh": "42ff7e9b8660",
+    "moved": [
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/equipment/text-rules.ts",
+    "digest": "eb93c789cf2e",
+    "fresh": "345c1ac0b7d0",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/equipment/text-rules.ts",
+    "digest": "d352565b2845",
+    "fresh": "dd0091d0d0e5",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/interface/text-rules.ts",
+    "digest": "225660d5a294",
+    "fresh": "ac9375f0dee4",
+    "moved": [
+      "logic/GameInput.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/interface/text-rules.ts",
+    "digest": "0d6dc1f5c6cb",
+    "fresh": "1031fd9c0b08",
+    "moved": [
+      "logic/GameInput.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/interface/text-rules.ts",
+    "digest": "c18b1a6f4196",
+    "fresh": "47ec7910dce4",
+    "moved": [
+      "render/scenes/CellSelector.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/interface/text-rules.ts",
+    "digest": "f9fafd27f134",
+    "fresh": "6571d2fa4317",
+    "moved": [
+      "ui/back-gesture.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/interface/text-rules.ts",
+    "digest": "a9760a45bc9a",
+    "fresh": "961471ad225d",
+    "moved": [
+      "logic/GameInput.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/interface/text-rules.ts",
+    "digest": "2331417fc6d6",
+    "fresh": "1c0a51130fdc",
+    "moved": [
+      "logic/GameInput.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/interface/text-rules.ts",
+    "digest": "12d1f8c448f7",
+    "fresh": "71295de0791d",
+    "moved": [
+      "render/scenes/CellSelector.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/interface/text-rules.ts",
+    "digest": "be92f9febf13",
+    "fresh": "e26b4d556993",
+    "moved": [
+      "logic/Rankings.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/levels/text-rules.ts",
+    "digest": "667c7f350050",
+    "fresh": "2d147062d863",
+    "moved": [
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/levels/text-rules.ts",
+    "digest": "5085af6d41a1",
+    "fresh": "d8c0891775d7",
+    "moved": [
+      "logic/DungeonSetup.ts",
+      "logic/LevelChange.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/levels/text-rules.ts",
+    "digest": "0de9f4d283ab",
+    "fresh": "d74c44723ed3",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/levels/text-rules.ts",
+    "digest": "6adb75c3d0f2",
+    "fresh": "42ff7e9b8660",
+    "moved": [
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/misc-items/text-rules.ts",
+    "digest": "64b0de793aae",
+    "fresh": "4588e1455821",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/misc-items/text-rules.ts",
+    "digest": "7bfc9dc92cb1",
+    "fresh": "83e98d720e12",
+    "moved": [
+      "logic/LevelChange.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/potions-scrolls/text-rules.ts",
+    "digest": "f0b944b327cb",
+    "fresh": "98fca369aa9f",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/wands-rings/text-rules.ts",
+    "digest": "fd61db2325a9",
+    "fresh": "8daeb7bb04df",
+    "moved": [
+      "logic/items/trade.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/wands-rings/text-rules.ts",
+    "digest": "fc9f0de87533",
+    "fresh": "1872e222dca4",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/combat/en.md",
+    "digest": "a3bb5e534337",
+    "fresh": "0700912c6040",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/combat/en.md",
+    "digest": "8fa376bac8e5",
+    "fresh": "775e36fd86e8",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/combat/en.md",
+    "digest": "82513d7a4173",
+    "fresh": "144b114e1d94",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/identification/en.md",
+    "digest": "f7175b012727",
+    "fresh": "56d4a3490b05",
+    "moved": [
+      "logic/Bones.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/identification/en.md",
+    "digest": "31de8125e175",
+    "fresh": "870afd0bc10d",
+    "moved": [
+      "logic/Bones.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/identification/en.md",
+    "digest": "8d48673fea10",
+    "fresh": "68da3051f2d4",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/levelling/en.md",
+    "digest": "3f28d1779bb9",
+    "fresh": "1c4da6d823aa",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/levelling/en.md",
+    "digest": "6f5a24e844f5",
+    "fresh": "233bd5ead95a",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/tactics/start.en.md",
+    "digest": "b25f54d176d2",
+    "fresh": "ea382e8cdd91",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/tactics/bosses.en.md",
+    "digest": "0de9f4d283ab",
+    "fresh": "d74c44723ed3",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/tactics/bosses.en.md",
+    "digest": "9cbfaa607ab1",
+    "fresh": "9629d15a5500",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/combat/zh-Hans.md",
+    "digest": "a3bb5e534337",
+    "fresh": "0700912c6040",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/combat/zh-Hans.md",
+    "digest": "8fa376bac8e5",
+    "fresh": "775e36fd86e8",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/combat/zh-Hans.md",
+    "digest": "82513d7a4173",
+    "fresh": "144b114e1d94",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/identification/zh-Hans.md",
+    "digest": "f7175b012727",
+    "fresh": "56d4a3490b05",
+    "moved": [
+      "logic/Bones.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/identification/zh-Hans.md",
+    "digest": "31de8125e175",
+    "fresh": "870afd0bc10d",
+    "moved": [
+      "logic/Bones.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/identification/zh-Hans.md",
+    "digest": "8d48673fea10",
+    "fresh": "68da3051f2d4",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/levelling/zh-Hans.md",
+    "digest": "3f28d1779bb9",
+    "fresh": "1c4da6d823aa",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/mechanics/levelling/zh-Hans.md",
+    "digest": "6f5a24e844f5",
+    "fresh": "233bd5ead95a",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/tactics/start.zh-Hans.md",
+    "digest": "b25f54d176d2",
+    "fresh": "ea382e8cdd91",
+    "moved": [
+      "logic/items/weapon/melee/MeleeWeapon.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/tactics/bosses.zh-Hans.md",
+    "digest": "0de9f4d283ab",
+    "fresh": "d74c44723ed3",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  },
+  {
+    "path": "src/wiki/tactics/bosses.zh-Hans.md",
+    "digest": "9cbfaa607ab1",
+    "fresh": "9629d15a5500",
+    "moved": [
+      "logic/actors/mobs/Yog.ts"
+    ]
+  }
+]

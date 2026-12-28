@@ -1,0 +1,5 @@
+
+Callers of "sealedlevel" (0):
+
+field com.github.epd.sprout.levels::Level::sealedlevel (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:151
+[i] No callers found for "sealedlevel"

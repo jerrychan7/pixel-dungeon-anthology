@@ -1,0 +1,1033 @@
+{
+  "symbol": "TouchArea",
+  "targets": [
+    {
+      "name": "TouchArea",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 8,
+      "id": "class:a6343acca46a4c169e084e315d69d272",
+      "qualifiedName": "com.watabou.noosa::TouchArea",
+      "language": "java"
+    },
+    {
+      "name": "TouchArea",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 18,
+      "id": "method:27eb550b3820947a0f6f40d4a1dce9b8",
+      "qualifiedName": "com.watabou.noosa::TouchArea::TouchArea",
+      "language": "java"
+    },
+    {
+      "name": "TouchArea",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 25,
+      "id": "method:d5ef47a7503d794a1abca323ae320b43",
+      "qualifiedName": "com.watabou.noosa::TouchArea::TouchArea",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "TouchArea",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+        "startLine": 8,
+        "id": "class:a6343acca46a4c169e084e315d69d272",
+        "qualifiedName": "com.watabou.noosa::TouchArea",
+        "language": "java"
+      },
+      "roots": [
+        "class:a6343acca46a4c169e084e315d69d272"
+      ],
+      "callers": [
+        {
+          "id": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0a31020044159ceaf8fd8eb8dadd5db4",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:13995c1da5b1ad432a62dd255a1a82bc",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:572736e653adce5d5170c7af7b201db2",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5af7c55418b0ff1da04c4500676d8b2b",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:77fb6b498cd466d06c0332725d23bce4",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:818db5078bedde016e57eb1a000d9b78",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b2f45c7410917e1dcc559cc9e15e3e1a",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:bff8677e731e869717011ec829aba9b5",
+          "name": "com.watabou.noosa.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1b40767717996c967366df16eb1f07c2",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+          "startLine": 46,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            88,
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+          "startLine": 37,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            150,
+            165
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4018dcee8aab8f115828dccca5336f9f",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java",
+          "startLine": 21,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:442b111cf0c87aac6a05ef7219be4a48",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 70,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "name": "Window",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 43,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 50,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8f319ea041b7aa31d7e8ce2a3dee879b",
+          "name": "WndStory",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 88,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            99
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c3f13e88d026ed00a37c6ddb2878ef3b",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 53,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            59
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ca0830200074d5461eb0410813e83e3f",
+          "name": "createChildren",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+          "startLine": 19,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            21
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:06a9b438aace7738df8525f963403627",
+          "name": "hotArea",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+          "startLine": 12,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:22714e08e3b3ba9cc4f71795c092719c",
+          "name": "blocker",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 27,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:a549f9a3519f70aede5f785a7e95584f",
+          "name": "touchArea",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 17,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:02907ab542092688e621cfd5ce1089dd",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0a31020044159ceaf8fd8eb8dadd5db4",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13995c1da5b1ad432a62dd255a1a82bc",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5058b686a14fcb319da3c68dc58f6d74",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 29,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:572736e653adce5d5170c7af7b201db2",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5af7c55418b0ff1da04c4500676d8b2b",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:77fb6b498cd466d06c0332725d23bce4",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:818db5078bedde016e57eb1a000d9b78",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b2f45c7410917e1dcc559cc9e15e3e1a",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bff8677e731e869717011ec829aba9b5",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.TouchArea"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 88,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:1b40767717996c967366df16eb1f07c2",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 130,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 150,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:2dd3d1a53e7edb1a3630465b856ed912",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 165,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:4018dcee8aab8f115828dccca5336f9f",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 26,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:442b111cf0c87aac6a05ef7219be4a48",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 85,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 46,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:85a29ccb4e93702fc9b5dee26fd53599",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 123,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:8f319ea041b7aa31d7e8ce2a3dee879b",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 99,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:c3f13e88d026ed00a37c6ddb2878ef3b",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 59,
+          "column": 6,
+          "provenance": null
+        },
+        {
+          "source": "method:ca0830200074d5461eb0410813e83e3f",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 21,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "field:06a9b438aace7738df8525f963403627",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 12,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "field:22714e08e3b3ba9cc4f71795c092719c",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 27,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "field:a549f9a3519f70aede5f785a7e95584f",
+          "target": "class:a6343acca46a4c169e084e315d69d272",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TouchArea"
+          },
+          "line": 17,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 23,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "TouchArea",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+        "startLine": 18,
+        "id": "method:27eb550b3820947a0f6f40d4a1dce9b8",
+        "qualifiedName": "com.watabou.noosa::TouchArea::TouchArea",
+        "language": "java"
+      },
+      "roots": [
+        "method:27eb550b3820947a0f6f40d4a1dce9b8",
+        "method:d5ef47a7503d794a1abca323ae320b43"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java",
+      "startLine": 46,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        88,
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java",
+      "startLine": 37,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        150,
+        165
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java",
+      "startLine": 21,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 70,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Window",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 43,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 50,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndStory",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 88,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        99
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 53,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        59
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createChildren",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 19,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        21
+      ],
+      "recursive": false
+    },
+    {
+      "name": "hotArea",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 12,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "blocker",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 27,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "touchArea",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 17,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 23,
+  "limit": 3000,
+  "truncated": false
+}

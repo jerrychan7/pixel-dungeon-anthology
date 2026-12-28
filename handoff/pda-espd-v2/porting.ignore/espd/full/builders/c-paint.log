@@ -1,0 +1,5 @@
+
+Callers of "paint" (0):
+
+method com.github.epd.sprout.levels.painters::Painter::paint (java) — app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:18
+[i] No callers found for "paint"

@@ -1,0 +1,71 @@
+{
+  "symbol": "Highlighter",
+  "targets": [
+    {
+      "name": "Highlighter",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/Highlighter.java",
+      "startLine": 6,
+      "id": "class:562f36515f1c6fe9cb9331830d5aa6c0",
+      "qualifiedName": "com.watabou.utils::Highlighter",
+      "language": "java"
+    },
+    {
+      "name": "Highlighter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Highlighter.java",
+      "startLine": 15,
+      "id": "method:6ce350c2acfe7f3ca50022d54383b2c8",
+      "qualifiedName": "com.watabou.utils::Highlighter::Highlighter",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "utils/Highlighter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Highlighter",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/Highlighter.java",
+        "startLine": 6,
+        "id": "class:562f36515f1c6fe9cb9331830d5aa6c0",
+        "qualifiedName": "com.watabou.utils::Highlighter",
+        "language": "java"
+      },
+      "roots": [
+        "class:562f36515f1c6fe9cb9331830d5aa6c0"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Highlighter",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Highlighter.java",
+        "startLine": 15,
+        "id": "method:6ce350c2acfe7f3ca50022d54383b2c8",
+        "qualifiedName": "com.watabou.utils::Highlighter::Highlighter",
+        "language": "java"
+      },
+      "roots": [
+        "method:6ce350c2acfe7f3ca50022d54383b2c8"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

@@ -1,0 +1,38 @@
+diff --git a/docs/research/technical/webmcp.md b/docs/research/technical/webmcp.md
+index 88c4b484..e2c6b9c3 100644
+--- a/docs/research/technical/webmcp.md
++++ b/docs/research/technical/webmcp.md
+@@ -1,8 +1,8 @@
+ # 在地牢界面接入 WebMCP
+ 
+-**把浏览器工具接到玩家已经在用的界面上。** 客户端用 `observe` 取当前可见信息，拿这次观察的版本调用 `wait_once`，网页经过授权检查，走一次等待按钮的短按回调。客户端等网页确认游戏重新允许输入，再观察一次。真人可以只授权读取，让助手解释局面；在隔离的测试局里，也可以让智能体按这个步骤循环操作。决策由客户端做，游戏仍由原来的帧循环推进。
++**把浏览器工具接到玩家已经在用的界面上。** 客户端用 `observe` 取当前可见信息，拿这次观察的版本调用 `wait_once`，网页经过授权检查和玩家确认，走一次等待按钮的短按回调。客户端等网页确认游戏重新允许输入，再观察一次。真人可以只授权读取，也可以在隔离的测试局里允许等待一次。游戏仍由原来的帧循环推进。
+ 
+-资料核对日期：2026-12-27。Web Model Context Protocol（WebMCP）让网页向智能体提供工具。下文链接指向已有源码和外部资料；新增模块、工具、伪代码、调用结果和验收步骤均为接入建议，**项目尚未实现，未实测互通**。
++资料核对日期：2026-12-27。Web Model Context Protocol（WebMCP）让网页向智能体提供工具。**实际授权范围、返回字段和操作步骤见[使用说明](../../operations/webmcp.md)。** 下文对照源码和外部资料，保留设计与验收建议；其中批量授权、连续操作、扩展与模型接入不属于游戏提供的功能。
+ 
+ ## 接到哪里，什么时候启用？
+ 
+(1/3) Stage this hunk [y,n,q,a,d,k,K,j,J,g,/,s,e,p,P,?]? @@ -18,9 +18,9 @@
+ 
+ **生命周期接线建议：**
+ 
+-1. `onSession` 仅表示已有会话。[建立场景和更新帧](../../../src/ui/game-view.ts#startDungeon:197-249)时，`ui.onHud` 也不代表已经轮到玩家。`hud.frame(...)` 之后只记下就绪状态；[镜头随后才更新](../../../src/render/scene-loop.ts#update:71-80)，[绘制还可能跳过](../../../src/platform/Game.ts#onDrawFrame)。建议给 [SceneLoop.draw](../../../src/render/scene-loop.ts#draw:97-105) 加一个通用的可选回调，只在 `endFrame()` 成功后通知界面。复核仍是同层、可输入、已授权，再发布快照。首次发布时启用工具。不要保存上一层的 `hud` 引用。[切换语言](../../../src/ui/game-view.ts#startDungeon:322-339)也会再发 `onHud`，只刷新文案和版本，不重复注册。
+-2. [事件与问题分发](../../../src/ui/game-view.ts#startDungeon:279-320)时只记录中断，不在 `notify`、`ask`、`withdraw` 回调里重入输入。见 `leave` 就先撤权，不等下一帧 `onTravel`；新层重新授权。`halted`、`frozen`、`stopped` 任一成立就不受理。弹窗和选格如何处理见下文。
+-3. 把同步撤权和注销接进 [stopUi 所在的清理过程](../../../src/ui/game-view.ts#startDungeon:341-369)，在 `session.reset()` 前执行。另覆盖 [runGame 帧错误回调](../../../src/ui/game-view.ts#startGame:436-445)和 [pagehide](../../../src/platform/leave-page.ts#L17-L55)。只切标签时可能仅有[暂停帧循环的 visibilitychange](../../../src/platform/game-host.ts#L129-L145)，工具还需单独监听，变成 `hidden` 就同步调用 `stop()`。清理可重复执行，释放订阅和计时器，页面恢复后默认关闭。注册失败只关闭工具，游戏自身抛错仍走原有[报错路径](../../../src/ui/game-view.ts#guardedLogic)。
++1. `onSession` 仅表示已有会话。[建立场景和更新帧](../../../src/ui/game-view.ts#startDungeon)时，`ui.onHud` 也不代表已经轮到玩家。`hud.frame(...)` 之后只记下就绪状态；[镜头随后才更新](../../../src/render/scene-loop.ts#update)，[绘制还可能跳过](../../../src/platform/Game.ts#onDrawFrame)。[SceneLoop.draw](../../../src/render/scene-loop.ts#draw) 的可选回调只在 `endFrame()` 正常返回后通知界面。画面资源丢失时也能正常返回，要另外核对[画面可用](../../../src/render/webgl2/renderer.ts#canDraw)。复核仍是同层、可输入、已授权，再发布快照。首次发布时启用工具。不要保存上一层的 `hud` 引用。[切换语言](../../../src/ui/game-view.ts#startDungeon)也会再发 `onHud`，不应重复注册。
++2. [事件与问题分发](../../../src/ui/game-view.ts#startDungeon)时只记录中断，不在 `notify`、`ask`、`withdraw` 回调里重入输入。见 `leave` 就先撤权，不等下一帧 `onTravel`；新层重新授权。`halted`、`frozen`、`stopped` 任一成立就不受理。弹窗和选格如何处理见下文。
++3. 把同步撤权和注销接进 [stopUi 所在的清理过程](../../../src/ui/game-view.ts#startDungeon)，在 `session.reset()` 前执行。另覆盖 [runGame 帧错误回调](../../../src/ui/game-view.ts#startGame)和 [pagehide](../../../src/platform/leave-page.ts#L17-L55)。只切标签时可能仅有[暂停帧循环的 visibilitychange](../../../src/platform/game-host.ts#L129-L145)，工具还需单独监听，变成 `hidden` 就同步调用 `stop()`。清理可重复执行，释放订阅和计时器，页面恢复后默认关闭。注册失败只关闭工具，游戏自身抛错仍走原有[报错路径](../../../src/ui/game-view.ts#guardedLogic)。
+ 
+ ## 哪一套接口能给谁用？
+ 
+(2/3) Stage this hunk [y,n,q,a,d,k,K,j,J,g,/,e,p,P,?]? @@ -102,7 +102,7 @@ function attach(session) {
+ 
+ ### 不用模型，直接验证浏览器接口
+ 
+-按[开发指南](../../../DEV.md#开发)用 Node.js 26 以上，在游戏仓库运行 `pnpm install`，设 `PD_LAN=off` 以免向局域网开放，再运行 `pnpm dev`（PowerShell：`$env:PD_LAN='off'; pnpm dev`）。用独立 Chrome 配置开启上述测试开关，打开开发服务器实际地址下的 `/original/`（默认 `http://127.0.0.1:5173/original/`），进入可丢弃的新局。以下步骤要求已经按提议接入；未实现时不应发现这两个工具。
++按[开发指南](../../../DEV.md#开发)用 Node.js 26 以上，在游戏仓库运行 `pnpm install`，设 `PD_LAN=off` 以免向局域网开放，再运行 `pnpm dev`（PowerShell：`$env:PD_LAN='off'; pnpm dev`）。用独立 Chrome 配置开启上述测试开关，打开开发服务器实际地址下的 `/original/`（默认 `http://127.0.0.1:5173/original/`），进入可丢弃的新局。游戏页授权前不应发现这两个工具。
+ 
+ 有 [Chrome DevTools 的 WebMCP 面板](https://developer.chrome.com/docs/devtools/application/webmcp)时，在 **Application → WebMCP → Available Tools** 检查授权前后工具列表。选 `observe` 手动测试，点 **Run tool**，复制返回的版本到 `wait_once` 的 `revision`，填新 `requestId` 并执行，在游戏页确认。用 **Invoked Tools** 对照实际参数、输出和取消状态；调用完成不等于动作已结算。这条路径不需要模型密钥或扩展。
+ 
+(3/3) Stage this hunk [y,n,q,a,d,K,J,g,/,e,p,P,?]? 

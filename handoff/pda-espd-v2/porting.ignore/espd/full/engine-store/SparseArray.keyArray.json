@@ -1,0 +1,85 @@
+{
+  "symbol": "SparseArray.keyArray",
+  "targets": [
+    {
+      "name": "keyArray",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+      "startLine": 9,
+      "id": "method:c58c1c9cb5dacf061733ac820b7f0a38",
+      "qualifiedName": "com.watabou.utils::SparseArray::keyArray",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "keyArray",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+        "startLine": 9,
+        "id": "method:c58c1c9cb5dacf061733ac820b7f0a38",
+        "qualifiedName": "com.watabou.utils::SparseArray::keyArray",
+        "language": "java"
+      },
+      "roots": [
+        "method:c58c1c9cb5dacf061733ac820b7f0a38"
+      ],
+      "callers": [
+        {
+          "id": "method:78f9cffb0e83b8848b75648e61a1e22b",
+          "name": "saveGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 918,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            959
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:78f9cffb0e83b8848b75648e61a1e22b",
+          "target": "method:c58c1c9cb5dacf061733ac820b7f0a38",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "droppedItems.keyArray"
+          },
+          "line": 959,
+          "column": 16,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "saveGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 918,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        959
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

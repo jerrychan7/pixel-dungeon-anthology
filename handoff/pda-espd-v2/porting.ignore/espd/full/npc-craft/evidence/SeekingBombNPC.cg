@@ -1,0 +1,111 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java** — 109 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.mobs.Mob;
+7	import com.github.epd.sprout.items.bombs.Bomb;
+8	import com.github.epd.sprout.levels.Level;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.sprites.SeekingBombSprite;
+12	import com.watabou.utils.Random;
+13	
+14	import java.util.HashSet;
+15	
+16	public class SeekingBombNPC extends NPC {
+17	
+18		{
+19			name = Messages.get(SeekingBombNPC.class, "name");
+20			spriteClass = SeekingBombSprite.class;
+21	
+22			state = HUNTING;
+23	
+24		}
+25	
+26		private static final float SPAWN_DELAY = 0.1f;
+27	
+28		@Override
+29		public int attackSkill(Char target) {
+30			return 99;
+31		}
+32	
+33	
+34		@Override
+35		public int attackProc(Char enemy, int damage) {
+36			int dmg = super.attackProc(enemy, damage);
+37	
+38			Bomb bomb = new Bomb();
+39			bomb.explode(pos);
+40			yell(Messages.get(SeekingBombNPC.class, "yell"));
+41	
+42	
+43			destroy();
+44			sprite.die();
+45	
+46			return dmg;
+47		}
+48	
+49		@Override
+50		protected Char chooseEnemy() {
+51	
+52			if (enemy == null || !enemy.isAlive()) {
+53				HashSet<Mob> enemies = new HashSet<Mob>();
+54				for (Mob mob : Dungeon.level.mobs) {
+55					if (mob.hostile && Level.fieldOfView[mob.pos]) {
+56						enemies.add(mob);
+57					}
+58				}
+59	
+60				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+61			}
+62	
+63			return enemy;
+64		}
+65	
+66		@Override
+67		public String description() {
+68			return Messages.get(SeekingBombNPC.class, "desc");
+69		}
+70	
+71	
+72		@Override
+73		public boolean interact() {
+74	
+75			int curPos = pos;
+76	
+77			moveSprite(pos, Dungeon.hero.pos);
+78			move(Dungeon.hero.pos);
+79	
+80			Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+81			Dungeon.hero.move(curPos);
+82	
+83			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+84			Dungeon.hero.busy();
+85	
+86			return true;
+87		}
+88	
+89		public static SeekingBombNPC spawnAt(int pos) {
+90	
+91			SeekingBombNPC b = new SeekingBombNPC();
+92	
+93			b.pos = pos;
+94			b.state = b.HUNTING;
+95			GameScene.add(b, SPAWN_DELAY);
+96	
+97			return b;
+98	
+99		}
+100	
+101		@Override
+102		public void die(Object cause) {
+103			Bomb bomb = new Bomb();
+104			bomb.explode(pos);
+105	
+106			super.die(cause);
+107		}
+108	
+109	}

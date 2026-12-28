@@ -1,0 +1,10 @@
+
+Callers of "LEVEL" (2):
+
+constant com.github.epd.sprout.actors.buffs::Hunger::LEVEL (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:25
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:33
+
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:27
+

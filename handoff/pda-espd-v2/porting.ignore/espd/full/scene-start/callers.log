@@ -1,0 +1,784 @@
+
+Callers of "PixelScene" (84):
+
+class com.github.epd.sprout.scenes::PixelScene (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:24
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:10
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:35
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:6
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Halo.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:9
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:6
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:13
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:14
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:5
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:13
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:23
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:10
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/CheckBox.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:43
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:20
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:15
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:5
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:6
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:11
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:8
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:4
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndMessage.java:5
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:6
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:11
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:8
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:4
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:10
+
+field       setScale [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:43
+
+method      layout [references]
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:32, 34
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:34
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java:22
+
+method      hide [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:352
+
+method      ScrollPane [references]
+  app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java:31
+
+method      Window [references]
+  app/src/main/java/com/github/epd/sprout/ui/Window.java:57, 67, 78
+
+method      onTouchUp [references]
+  app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:88
+
+method      updateList [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:100
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:217, 224, 232
+
+method      WndJournal [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:39
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:90
+
+method      switchNoFade [references]
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:91, 92
+
+method      layout [references]
+  app/src/main/java/com/github/epd/sprout/ui/CheckBox.java:22, 23, 27, 29
+
+method      onDrag [references]
+  app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:110, 111
+
+method      TouchController [references]
+  app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java:80
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:91, 96, 102
+
+method      CellSelector [references]
+  app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:23
+
+method      reset [references]
+  app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:148
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:103, 106, 109
+
+method      GeneralTab [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:109, 110
+
+
+Callers of "TitleScene" (5):
+
+class com.github.epd.sprout.scenes::TitleScene (java) — app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:35
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:10
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ExitButton.java:6
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:8
+
+
+Callers of "StartScene" (3):
+
+class com.github.epd.sprout.scenes::StartScene (java) — app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:31
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:68
+
+method      restore [references]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:427, 430, 432
+
+method      call [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:169
+
+
+Callers of "IntroScene" (0):
+
+class com.github.epd.sprout.scenes::IntroScene (java) — app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java:8
+[i] No callers found for "IntroScene"
+
+Callers of "chooseFont" (4):
+
+method com.github.epd.sprout.scenes::PixelScene::chooseFont (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:134
+method      createMultiline
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:220
+
+method      createText
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:206
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:69
+
+method      chooseFont
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:135
+
+
+Callers of "createText" (3):
+
+method com.github.epd.sprout.scenes::PixelScene::createText (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:200
+method      PerksTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:96
+
+method      createText
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:201
+
+method      WndList
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:31
+
+
+Callers of "createMultiline" (2):
+
+method com.github.epd.sprout.scenes::PixelScene::createMultiline (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:214
+method      WndList
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:40
+
+method      createMultiline
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:215
+
+
+Callers of "renderText" (29):
+
+method com.github.epd.sprout.scenes::PixelScene::renderText (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:229
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:234
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:164
+
+method      NewRedButton
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:26
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:77, 78, 79
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:341
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:36
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:87
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:187
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:260
+
+method      renderText
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:230
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:164
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:65, 107, 161
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:57, 88, 92, 97, 114
+
+method      WndBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:102
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:88
+
+method      WndChallenges
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:30
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:189, 193
+
+method      WndJournal
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:37
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:34
+
+method      GameTab
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:244
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:529, 533
+
+method      WndCatalogus
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:53
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:240, 244
+
+method      BuffSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:398
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:443
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:293
+
+method      MobTitle
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:41
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:340, 344
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:28
+
+
+Callers of "renderMultiline" (45):
+
+method com.github.epd.sprout.scenes::PixelScene::renderMultiline (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:239
+method      MasteryTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:148
+
+method      WndInfoCell
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:46
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:43
+
+method      WndChooseWay
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:34
+
+method      WndOptions
+  app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:23, 29
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:97, 104, 168
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:149, 155
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:221
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:48
+
+method      WndTitledMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:32
+
+method      WndBlacksmith2
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:50
+
+method      WndMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndMessage.java:19
+
+method      WndItem
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:45
+
+method      renderMultiline
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:240
+
+method      WndSadGhost
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:43, 48, 53
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:73, 80, 115, 122, 181
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:91
+
+method      WndDewDrawInfo
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:44, 49, 54, 59
+
+method      WndDewVial
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:56
+
+method      WndOtiluke2
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:30
+
+method      WndInfoBuff
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:40
+
+method      WndAscend
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:35
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:38
+
+method      PerksTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:105
+
+method      onSignal
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:75
+
+method      WndRecoverSave
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:29
+
+method      WndHelp
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java:26
+
+method      WndStory
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:91
+
+method      WndPetHaste
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:39
+
+method      WndTinkerer
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:30
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:42
+
+method      createDescription
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:214
+
+method      WndTinkerer3
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:29
+
+method      fillFields
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:67
+
+method      WndBalance
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:131
+
+method      WndOtilukeMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:34
+
+method      WndResurrect
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:42
+
+method      WndWandmaker
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:46
+
+method      WndBlacksmith
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:44
+
+method      WndTinkerer2
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:53, 80, 97
+
+method      WndDescend
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:36
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:39
+
+method      recreateLines
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:33
+
+method      WndImp
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:39
+
+method      WndOtiluke
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:74
+
+
+Callers of "align" (46):
+
+method com.github.epd.sprout.scenes::PixelScene::align (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:249
+method      placeNumber
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:53
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:59, 60, 72, 100, 101, 105, 108, 116, 117
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:269, 272, 273, 275
+
+method      update
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:180, 181
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/FloatingText.java:77
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:185, 186
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:170, 173
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:244, 245, 257, 264, 268
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:123
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:194
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:65, 66, 113
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:84, 85
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:534
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:245
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:195, 196
+
+method      useTargeting
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:240, 241
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:353, 354, 356
+
+method      align
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:258, 259
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:345
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:103, 107
+
+method      showBanner
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:577, 578
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:32, 34
+
+method      WndChallenges
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:32, 33, 34
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:100
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:120, 121
+
+method      WndJournal
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:39
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/CheckBox.java:22, 23, 27, 29
+
+method      updateMatrix
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:341, 342
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:167
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:244, 248
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:50, 55
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:127
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:60, 71, 78, 86, 102, 113, 120, 128, 167
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:62, 96
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:170
+
+method      updateImage
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:130
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:73, 83, 86
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:92
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:51
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:37
+
+method      point
+  app/src/main/java/com/github/epd/sprout/effects/Halo.java:52
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:40
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:32, 49
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:58, 61
+
+method      align (calls itself)
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:263
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:68
+
+
+Callers of "fadeIn" (12):
+
+method com.github.epd.sprout.scenes::PixelScene::fadeIn (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:268
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:148, 236
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:126
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:200
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:366
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:94
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:161
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:124
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:164
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java:24
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:75
+
+method      fadeIn
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:272
+
+method      flash
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:702
+
+
+Callers of "defaultZoom" (0):
+
+field com.github.epd.sprout.scenes::PixelScene::defaultZoom (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:34
+[i] No callers found for "defaultZoom"
+
+Callers of "pixelFont" (0):
+
+field com.github.epd.sprout.scenes::PixelScene::pixelFont (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:48
+[i] No callers found for "pixelFont"
+
+Callers of "noFade" (0):
+
+field com.github.epd.sprout.scenes::PixelScene::noFade (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:266
+[i] No callers found for "noFade"
+
+Callers of "uiCamera" (0):
+
+field com.github.epd.sprout.scenes::PixelScene::uiCamera (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:40
+[i] No callers found for "uiCamera"
+
+Callers of "maxScreenZoom" (0):
+
+field com.github.epd.sprout.scenes::PixelScene::maxScreenZoom (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:36
+[i] No callers found for "maxScreenZoom"
+
+Callers of "maxDefaultZoom" (0):
+
+field com.github.epd.sprout.scenes::PixelScene::maxDefaultZoom (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:35
+[i] No callers found for "maxDefaultZoom"
+
+Callers of "loadingListener" (0):
+
+field com.github.epd.sprout::Badges::loadingListener (java) — app/src/main/java/com/github/epd/sprout/Badges.java:47
+[i] No callers found for "loadingListener"
+
+Callers of "curClass" (0):
+
+field com.github.epd.sprout.scenes::StartScene::curClass (java) — app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:52
+[i] No callers found for "curClass"

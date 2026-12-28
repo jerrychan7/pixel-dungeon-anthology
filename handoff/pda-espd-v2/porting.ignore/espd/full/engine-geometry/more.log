@@ -1,0 +1,1297 @@
+Blob.java:25		public Rect area = new Rect();
+Blob.java:116					area.union(cell % Dungeon.level.getWidth(), cell / Dungeon.level.getWidth());
+Blob.java:185			area.union(cell%level.getWidth(), cell/level.getWidth());
+CorruptGas.java:36						if (!ch.immunities().contains(ConfusionGas.class) && Random.Int(3) == 0) {
+CorruptGas.java:45							if (Random.Int(40) < (ch.HT + levelDamage) % 40) {
+Fire.java:60							area.union(i, j);
+Freezing.java:24							Frost.duration(ch) * Random.Float(5f, 7.5f));
+Freezing.java:27							Frost.duration(ch) * Random.Float(1.0f, 1.5f));
+ToxicGas.java:31						if (Random.Int(40) < (ch.HT + levelDamage) % 40) {
+WaterOfTransmutation.java:321				switch (Random.Int(4)){
+WaterOfUpgradeEating.java:49			if (Random.Float() < (ups / 10)) {
+WaterOfUpgradeEating.java:53			} else if (Random.Float() < (ups / 5)) {
+WaterOfUpgradeEating.java:57			} else if (Random.Float() < (ups / 3)) {
+WaterOfUpgradeEating.java:73			if (Random.Float() < 0.1f) {
+Bleeding.java:51				if ((level = Random.Int(level / 2, level)) > 0) {
+Bleeding.java:55						Splash.at(target.sprite.center(), -PointF.PI / 2,
+Bleeding.java:56								PointF.PI / 6, target.sprite.blood(),
+Burning.java:55				target.damage(Random.Int(1, 5), this);
+Burning.java:101					|| Random.Float() > (2 + (float) target.HP / target.HT) / 3
+Chill.java:29				if (Random.Float(1f) > speedFactor() && target instanceof Hero) {
+Drowsy.java:21					spend(Random.Int(3, 6));
+FireImbue.java:55			if (Random.Int(2) == 0)
+Hunger.java:47					if (Random.Float() < 0.15f && target.paralysed == 0
+Ooze.java:34				else if (Random.Int(2) == 0)
+Belongings.java:173			return Random.element(backpack.items);
+Belongings.java:176		public void resurrect(int depth) {
+Acidic.java:21			int dmg = Random.IntRange(0, damage);
+AdultDragonViolet.java:42			return Random.NormalIntRange(150, 300);
+Albino.java:19			HP = HT = 10 + (Dungeon.depth * Random.NormalIntRange(1, 3));
+Albino.java:32			if (Random.Int(2) == 0) {
+AlbinoPiranha.java:92			return Random.NormalIntRange(Dungeon.depth, 4 + Dungeon.depth * 2);
+AlbinoPiranha.java:108			if (Random.Int(55 - Math.min(Statistics.albinoPiranhasKilled, 50)) == 0) {
+AlbinoPiranha.java:113			if (!Dungeon.limitedDrops.conchshell.dropped() && Statistics.albinoPiranhasKilled > 30 && Random.Int(10) == 0) {
+Assassin.java:28			HP = HT = 25 + (5 * Random.NormalIntRange(2, 5));
+Assassin.java:36			return Random.NormalIntRange(10, 23);
+Bandit.java:29				Buff.prolong(hero, Blindness.class, Random.Int(5, 12));
+Bandit.java:31						Random.Int(5, 7) * Poison.durationFactor(enemy));
+Bandit.java:45			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.1f){
+BanditKing.java:78					Buff.prolong(hero, Blindness.class, Random.Int(5, 12));
+BanditKing.java:80							Random.Int(5, 7) * Poison.durationFactor(enemy));
+BanditKing.java:107			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.1f){
+Bat.java:22			HP = HT = 50 + (adj(0) * Random.NormalIntRange(2, 5));
+Bat.java:40			return Random.NormalIntRange(15, 22 + adj(0));
+Bee.java:79			return Random.NormalIntRange(HT / 10, HT / 4);
+Bee.java:121					return Random.element(enemies);
+Bestiary.java:25			if (Random.Int(30) == 0) {
+Bestiary.java:255			return classes[Random.chances(chances)];
+BlueCat.java:34			HP = HT = 20 + (adj(0) * Random.NormalIntRange(3, 5));
+BlueCat.java:69			return Random.NormalIntRange(1, 7 + adj(0));
+BlueCat.java:86			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.1f){
+BlueCat.java:97				return new Gold(Random.NormalIntRange(100, 250));
+BlueWraith.java:44			if (Random.Int(10) == 0) {
+BlueWraith.java:61			return Random.NormalIntRange(20, 90);
+BlueWraith.java:116			return Random.NormalIntRange(12, 20);
+BlueWraith.java:154				if (enemy == Dungeon.hero && Random.Int(2) == 0) {
+BlueWraith.java:158				int dmg = Random.Int(12, 18);
+BrownBat.java:49			return Random.NormalIntRange(1, 4);
+BrownBat.java:59			if (Random.Int(10) == 0) {
+BrownBat.java:60				Buff.prolong(enemy, Blindness.class, Random.Int(3, 10));
+BrownBat.java:82			if (Random.Int(5) == 0) {
+BrownBat.java:84					if (Random.Int(2) == 0 && enemy != null) {
+Brute.java:24			HP = HT = 60 + (adj(0) * Random.NormalIntRange(4, 8));
+Brute.java:47			return enraged ? Random.NormalIntRange(30 + adj(0), 70 + adj(0)) : Random.NormalIntRange(15 + adj(0), 40 + adj(0));
+Crab.java:20			HP = HT = 18 + (adj(0) * Random.NormalIntRange(1, 3));
+Crab.java:42			return Random.NormalIntRange(3, 6 + adj(0));
+CrabKing.java:51			return Random.NormalIntRange(20, 50);
+CrabKing.java:87			Dungeon.level.drop(new Gold(Random.Int(1900, 4000)), pos).sprite.drop();
+CrabKing.java:128				newPos = Random.Int(Dungeon.level.getLength());
+DemonGoo.java:42			HP = HT = 200 + (adj(0) * Random.NormalIntRange(4, 7));
+DemonGoo.java:76			return Random.NormalIntRange(30 + adj(1), 60 + adj(1));
+DemonGoo.java:121					clone.pos = Random.element(candidates);
+DemonGoo.java:153			if (Random.Int(3) == 0) {
+DM300.java:70			return Random.NormalIntRange(18, 24) * towerAlive;
+DM300.java:122					int dmg = Random.Int(10, 22);
+DM300.java:157				HP += Random.Int(1, HT - HP);
+DM300.java:169			int cell = cells[Random.Int(cells.length)];
+DwarfKingTomb.java:110			Dungeon.level.drop(new Gold(Random.Int(4900, 10000)), pos).sprite.drop();
+Elemental.java:27			HP = HT = 80 + (adj(0) * Random.NormalIntRange(4, 7));
+Elemental.java:46			return Random.NormalIntRange(16, 20 + adj(1));
+Elemental.java:61			if (Random.Int(2) == 0) {
+Elemental.java:77					damage(Random.NormalIntRange(HT / 2, HT), buff);
+Elemental.java:79					damage(Random.NormalIntRange(1, HT * 2 / 3), buff);
+FishProtector.java:47			return Random.NormalIntRange(12, 20);
+FishProtector.java:84					int dmg = Random.Int(25, 60);
+FlyingProtector.java:46			return Random.NormalIntRange(20, 30);
+FlyingProtector.java:83					int dmg = Random.Int(25, 40);
+ForestProtector.java:48			return Random.NormalIntRange(5, 10);
+ForestProtector.java:84					int dmg = Random.Int(5 + Math.round(Statistics.archersKilled / 10), 10 + Math.round(Statistics.archersKilled / 5));
+Gnoll.java:20			HP = HT = 14 + (Dungeon.depth * Random.NormalIntRange(1, 3));
+Gnoll.java:44			return Random.NormalIntRange(2, 5 + (Dungeon.depth));
+GoldThief.java:72			return Random.NormalIntRange(30, 50);
+GoldThief.java:90			if (!Dungeon.limitedDrops.ancientcoin.dropped() && Statistics.goldThievesKilled > 30 && Random.Int(10) == 0) {
+GoldThief.java:100			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.05f && Statistics.goldThievesKilled > 50){
+GoldThief.java:122			Item item = new Gold(Random.NormalIntRange(goldtodrop + 50, goldtodrop + 100));
+GoldThief.java:162			Gold gold = new Gold(Random.Int(100, 500));
+Golem.java:21			HP = HT = 100 + (adj(0) * Random.NormalIntRange(4, 7));
+Golem.java:30			return Random.NormalIntRange(20 + adj(1), 60 + adj(0));
+GraveProtector.java:47			return Random.NormalIntRange(8 + Math.round(Statistics.skeletonsKilled / 10), 15 + Math.round(Statistics.skeletonsKilled / 5));
+GraveProtector.java:83					int dmg = Random.Int(10 + Math.round(Statistics.skeletonsKilled / 10), 25 + Math.round(Statistics.skeletonsKilled / 5));
+GreyOni.java:31			return Random.NormalIntRange(55, 115);
+Gullin.java:31			HP = HT = 700 + (adj(0) * Random.NormalIntRange(8, 12));
+Gullin.java:46			return Random.NormalIntRange(100 + adj(0), 200 + adj(0));
+Gullin.java:68					&& Random.Int(5) < 3
+Gullin.java:86				dmg = Random.Int(1, max);
+HermitCrab.java:50			return Random.NormalIntRange(10, 20);
+HermitCrab.java:104					int dmg = Random.Int(15, 30);
+Kupua.java:26			HP = HT = 525 + (adj(0) * Random.NormalIntRange(3, 7));
+Kupua.java:42			return Random.NormalIntRange(70 + adj(0), 160 + adj(0));
+Kupua.java:60				dmg = Random.Int(1, max);
+Monk.java:29			HP = HT = 100 + (adj(0) * Random.NormalIntRange(3, 5));
+Monk.java:46			return Random.NormalIntRange(22, 36 + adj(0));
+Monk.java:79			if (Random.Int(12) == 0 && enemy == Dungeon.hero) {
+MrDestructo.java:71				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+MrDestructo.java:143					ch.damage(Random.NormalIntRange(Dungeon.depth, Dungeon.depth + 12), this);
+MrDestructo.java:145					damage(Random.NormalIntRange(5, 10), this);
+MrDestructo.java:150								Random.IntRange(1, 2));
+MrDestructo2dot0.java:71				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+MrDestructo2dot0.java:143					ch.damage(Random.NormalIntRange(Dungeon.depth + 20, Dungeon.depth + 32), this);
+MrDestructo2dot0.java:145					damage(Random.NormalIntRange(5, 10), this);
+MrDestructo2dot0.java:150								Random.IntRange(1, 2));
+Blacksmith.java:182					} else if (Random.Float() < upgradeChance) {
+Blacksmith.java:305					alternative = Random.Int( 2 ) == 0;
+Ghost.java:292						&& Random.Int(5 - Dungeon.depth) == 0) {
+Ghost.java:387				if (Random.Int(3) == 0) {
+Ghost.java:464				int effect = Random.Int(4) + combo;
+Ghost.java:554				// All direct damage from these sources is negated, no exceptions.
+Ghost.java:620				return Random.NormalIntRange(1 + Math.round(Statistics.archersKilled / 10), 8 + Math.round(Statistics.archersKilled / 5));
+Ghost.java:651				if (!Dungeon.limitedDrops.tengukey.dropped() && Dungeon.tengukilled && Statistics.archersKilled > 30 && Random.Int(10) == 0) {
+Ghost.java:661				if (!Dungeon.limitedDrops.safespotpage.dropped() && Statistics.archersKilled > 15 && Random.Int(10) == 0) {
+Imp.java:188					//&& Random.Int(20 - Dungeon.depth) == 0
+Imp.java:198					alternative = Random.Int(2) == 0;
+SeekingBombNPC.java:60				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+SheepSokoban.java:82			GLog.n(Messages.get(SheepSokoban.class, "sheepname") + Random.element(QUOTES));
+SheepSokobanBlack.java:70				GLog.n(Messages.get(SheepSokoban.class, "sheepname") + Random.element(QUOTES));
+SheepSokobanCorner.java:92			GLog.n(Messages.get(SheepSokoban.class, "sheepname") + Random.element(QUOTES));
+SheepSokobanStop.java:49			GLog.n(Messages.get(SheepSokoban.class, "sheepname") + Random.element(QUOTES));
+SheepSokobanSwitch.java:46			GLog.n(Messages.get(SheepSokoban.class, "sheepname") + Random.element(QUOTES));
+Tinkerer5.java:88			} else if (Random.Int(2) == 0) {
+Wandmaker.java:197					alternative = Random.Int(2) == 0;
+Wandmaker.java:228						Random.element(candidates).drop(new CorpseDust());
+Oni.java:33			return Random.NormalIntRange(50, 90);
+OrbOfZotMob.java:72				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+OrbOfZotMob.java:144					ch.damage(Random.NormalIntRange(100, 300), this);
+OrbOfZotMob.java:146					damage(Random.NormalIntRange(10, 20), this);
+OrbOfZotMob.java:160								Random.IntRange(1, 2));
+Otiluke.java:47			HP = HT = 7000 + (adj(0) * Random.NormalIntRange(5, 7));
+Otiluke.java:65			return Random.NormalIntRange(250, 250 + adj(0));
+Otiluke.java:95					if (mob != null && mob instanceof MineSentinel && Random.Int(20) < 1) {
+Otiluke.java:107				dmg = Random.Int(1, max);
+Otiluke.java:149				if (enemy == Dungeon.hero && Random.Int(2) == 0) {
+Otiluke.java:153				int dmg = Random.Int(100, 160 + adj(0));
+bee.java:64			return Random.NormalIntRange(HT / 5, HT / 2);
+bee.java:70			if (Random.Float() < regenChance && HP < HT) {
+BlueDragon.java:68			return Random.NormalIntRange(HT / 5, HT / 2);
+BlueDragon.java:81			if (Random.Float() < regenChance && HP < HT) {
+BlueDragon.java:139					Buff.prolong(enemy, Frost.class, Frost.duration(enemy) * Random.Float(1f, 1.5f));
+Bunny.java:60				dmg = Random.NormalIntRange(HT, HT * 2);
+Bunny.java:64				dmg = Random.NormalIntRange(HT / 5, HT / 2);
+Bunny.java:80			if (Random.Float() < regenChance && HP < HT) {
+Fairy.java:81			return Random.NormalIntRange(defenseSkill / 2, defenseSkill);
+Fairy.java:94			if (cooldown == 0 && Dungeon.level.adjacent(pos, Dungeon.hero.pos) && Random.Int(2) == 0) {
+Fairy.java:96				int bless = Random.Int(level * level);
+Fairy.java:105			if (Random.Float() < regenChance && HP < HT) {
+GreenDragon.java:84			return Random.NormalIntRange(HT / 5, HT / 2);
+GreenDragon.java:97			if (Random.Float() < regenChance && HP < HT) {
+RedDragon.java:71			return Random.NormalIntRange(HT / 5, HT / 2);
+RedDragon.java:90			if (Random.Float() < regenChance && HP < HT) {
+RedDragon.java:142					if (Random.Int(dmg) < level) {
+Scorpion.java:55			return Random.NormalIntRange(HT / 4, HT);
+Scorpion.java:74			if (Random.Float() < regenChance && HP < HT) {
+Scorpion.java:83			if (cooldown > 0 && Random.Int(10) == 0) {
+Scorpion.java:84				Buff.prolong(enemy, Paralysis.class, Random.Float(1, 1.5f + level));
+Scorpion.java:87				Buff.prolong(enemy, Paralysis.class, Random.Float(1, 1.5f + level));
+ShadowDragon.java:72			return Random.NormalIntRange(HT / 5, HT / 2);
+ShadowDragon.java:87			if (Random.Float() < regenChance && HP < HT) {
+Spider.java:63			return Random.NormalIntRange(HT / 5, HT / 2);
+Spider.java:76			if (Random.Float() < regenChance && HP < HT) {
+Spider.java:85			if (cooldown > 0 && Random.Int(10) == 0) {
+Spider.java:86				Buff.affect(enemy, Poison.class).set(Random.Int(7, 9) * Poison.durationFactor(enemy));
+Spider.java:87				GameScene.add(Blob.seed(enemy.pos, Random.Int(5, 7), Web.class));
+Spider.java:90				Buff.affect(enemy, Poison.class).set(Random.Int(10, 25) * Poison.durationFactor(enemy));
+Spider.java:91				GameScene.add(Blob.seed(enemy.pos, Random.Int(8, 9), Web.class));
+SugarplumFairy.java:79			return Random.NormalIntRange(defenseSkill / 2, defenseSkill);
+SugarplumFairy.java:92			if (cooldown == 0 && Dungeon.level.adjacent(pos, Dungeon.hero.pos) && Random.Int(1) == 0) {
+SugarplumFairy.java:94				int bless = Random.Int(level * level);
+SugarplumFairy.java:102				if (Random.Int(20) == 0) {
+SugarplumFairy.java:108				if (Random.Int(50) == 0) {
+SugarplumFairy.java:116			if (Random.Float() < regenChance && HP < HT) {
+Velocirooster.java:61				dmg = Random.NormalIntRange(HT / 2, HT);
+Velocirooster.java:66				dmg = Random.NormalIntRange(HT / 5, HT / 2);
+Velocirooster.java:82			if (Random.Float() < regenChance && HP < HT) {
+VioletDragon.java:78			return Random.NormalIntRange(HT / 5, HT / 2);
+VioletDragon.java:91			if (Random.Float() < regenChance && HP < HT) {
+Piranha.java:70			return Random.NormalIntRange(Dungeon.depth, 4 + Dungeon.depth * 2);
+RatBoss.java:21			HP = HT = 12 + Random.NormalIntRange(2, 5);
+RatBoss.java:35			return Random.NormalIntRange(2 + Dungeon.depth / 2, 8 + (Dungeon.depth));
+Scorpio.java:27			HP = HT = 100 + (adj(0) * Random.NormalIntRange(1, 3));
+Scorpio.java:45			return Random.NormalIntRange(20, 52 + adj(0));
+Scorpio.java:66			if (Random.Int(2) == 0) {
+Scorpio.java:86			if (Random.Int(5) <= 4) {
+SeekingBomb.java:65				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+Senior.java:20			return Random.NormalIntRange(32, 56 + adj(0));
+Senior.java:25			if (Random.Int(10) == 0) {
+Sentinel.java:78			return Random.NormalIntRange(weapon.MIN, weapon.MAX);
+ShadowYog.java:57			return Random.NormalIntRange(45, 125);
+ShadowYog.java:84					trapPos = Random.Int(Dungeon.level.getLength());
+ShadowYog.java:93			if (HP < (HT / 8) && Random.Float() < 0.5f) {
+Shaman.java:35			HP = HT = 22 + (adj(0) * Random.NormalIntRange(2, 5));
+Shaman.java:54			return Random.NormalIntRange(2, 6 + adj(1));
+Shaman.java:90					int dmg = Random.Int(2 + adj(0), 12 + adj(3));
+SkeletonHand1.java:42			return Random.NormalIntRange(10, 30);
+SkeletonHand1.java:68			if (Random.Int(2) == 0) {
+SkeletonHand2.java:43			return Random.NormalIntRange(10, 30);
+SkeletonHand2.java:69			if (Random.Int(2) == 0) {
+SkeletonKing.java:48			return Random.NormalIntRange(20, 40);
+SkeletonKing.java:74			if (Random.Int(2) == 0) {
+SkeletonKing.java:89			Dungeon.level.drop(new Gold(Random.Int(1900, 4000)), pos).sprite.drop();
+SokobanSentinel.java:74			return Random.NormalIntRange(weapon.MIN, weapon.MAX);
+Spinner.java:25			HP = HT = 55 + (adj(0) * Random.NormalIntRange(5, 7));
+Spinner.java:39			return Random.NormalIntRange(12, 26 + adj(0));
+Spinner.java:65			if (Random.Int(2) == 0) {
+Spinner.java:67						Random.Int(7, 9) * Poison.durationFactor(enemy));
+Spinner.java:77				GameScene.add(Blob.seed(pos, Random.Int(5, 7), Web.class));
+Statue.java:73			return Random.NormalIntRange(weapon.MIN, weapon.MAX);
+SteelBee.java:77			return Random.NormalIntRange(HT / 10, HT / 4);
+SteelBee.java:99				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+Succubus.java:36			HP = HT = 100 + (adj(0) * Random.NormalIntRange(5, 7));
+Succubus.java:54			return Random.NormalIntRange(15, 25 + adj(0));
+Succubus.java:60			if (Random.Int(3) == 0) {
+Succubus.java:62						* Random.IntRange(3, 7)).object = id();
+Swarm.java:68			return Random.NormalIntRange(3, 5);
+Swarm.java:90					clone.pos = Random.element(candidates);
+Tengu.java:59			return Random.NormalIntRange(15, 18);
+Tengu.java:148					trapPos = Random.Int(Dungeon.level.getLength());
+Tengu.java:161				newPos = Random.Int(Dungeon.level.getLength());
+TenguDen.java:51			return Random.NormalIntRange(15, 25);
+TenguDen.java:74			Dungeon.level.drop(new Gold(Random.Int(1900, 4000)), pos).sprite.drop();
+TenguDen.java:111				newPos = Random.Int(Dungeon.level.getLength());
+TenguEscape.java:54			return Random.NormalIntRange(15, 18);
+TenguEscape.java:123				newPos = Random.Int(Dungeon.level.getLength());
+Thief.java:35			HP = HT = 25 + (adj(0) * Random.NormalIntRange(3, 5));
+Thief.java:74			return Random.NormalIntRange(1, 7 + adj(0));
+Thief.java:91			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.05f){
+Thief.java:103					return new Gold(Random.NormalIntRange(100, 250));
+Thief.java:105					return new Gold(Random.NormalIntRange(1000, 2000));
+ThiefKing.java:42			return Random.NormalIntRange(20, 70);
+ThiefKing.java:65			Dungeon.level.drop(new Gold(Random.Int(1900, 4000)), pos).sprite.drop();
+ThiefKing.java:68			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.2f){
+VaultProtector.java:46			return Random.NormalIntRange(20, 40);
+VaultProtector.java:82					int dmg = Random.Int(30, 70);
+Warlock.java:34			HP = HT = 80 + (adj(0) * Random.NormalIntRange(5, 7));
+Warlock.java:51			return Random.NormalIntRange(12, 25 + adj(0));
+Warlock.java:94				if (enemy == Dungeon.hero && Random.Int(2) == 0) {
+Warlock.java:98				int dmg = Random.Int(16, 24 + adj(0));
+ZotPhase.java:51			return Random.NormalIntRange(115, 160 + adj(1));
+ZotPhase.java:93					int dmg = Random.Int(80 + adj(0), 160 + adj(3));
+ZotPhase.java:126				dmg = Random.Int(1, max);
+ZotPhase.java:140			return (Random.Int(10) > 2) ? Messages.get(Zot.class, "desc") : "???";
+Bones.java:66			if (Random.Int(2) == 0) {
+Bones.java:67				switch (Random.Int(7)) {
+Bones.java:103				if (Random.Int(3) < items.size()) {
+Bones.java:104					item = Random.element(items);
+Bones.java:107							item.quantity(Random.NormalIntRange(1, item.quantity()));
+Bones.java:109							item.quantity(Random.NormalIntRange(1,
+Bones.java:117					item = new Gold(Random.NormalIntRange(50, Dungeon.gold));
+DungeonTilemap.java:27			Point p = camera().screenToCamera(x, y).offset(this.point().negate())
+DungeonTilemap.java:28					.invScale(SIZE).floor();
+DungeonTilemap.java:35		public boolean overlapsPoint(float x, float y) {
+DungeonTilemap.java:42			tile.point(tileToWorld(pos));
+DungeonTilemap.java:58		public static PointF tileToWorld(int pos) {
+DungeonTilemap.java:59			return new PointF(pos % Dungeon.level.getWidth(), pos / Dungeon.level.getWidth()).scale(SIZE);
+DungeonTilemap.java:62		public static PointF tileCenterToWorld(int pos) {
+DungeonTilemap.java:63			return new PointF((pos % Dungeon.level.getWidth() + 0.5f) * SIZE,
+DungeonTilemap.java:74		public boolean overlapsScreenPoint(int x, int y) {
+BadgeBanner.java:103			PointF p = new PointF();
+BadgeBanner.java:245			p.offset(image.point());
+Beam.java:22		private Beam(PointF s, PointF e, Effects.Type asset, float duration) {
+Beam.java:41			public DeathRay(PointF s, PointF e) {
+Beam.java:47			public LightRay(PointF s, PointF e) {
+Beam.java:53			public HealthRay(PointF s, PointF e){
+BlobEmitter.java:40						float x = (i + Random.Float()) * size;
+BlobEmitter.java:41						float y = (j + Random.Float()) * size;
+CellEmitter.java:13			PointF p = DungeonTilemap.tileToWorld(cell);
+CellEmitter.java:23			PointF p = DungeonTilemap.tileToWorld(cell);
+CellEmitter.java:34			PointF p = DungeonTilemap.tileToWorld(cell);
+Degradation.java:27		public static Degradation weapon(PointF p) {
+Degradation.java:31		public static Degradation armor(PointF p) {
+Degradation.java:35		public static Degradation ring(PointF p) {
+Degradation.java:39		public static Degradation wand(PointF p) {
+Degradation.java:43		private Degradation(PointF p, int[] matrix) {
+Degradation.java:79				PointF p = new PointF().polar(Random.Float(2 * PointF.PI), 8);
+EmoIcon.java:61				scale.set(Random.Float(1, maxSize));
+EmoIcon.java:77				scale.set(Random.Float(1, maxSize));
+Identification.java:18		public Identification(PointF p) {
+Identification.java:54				PointF p = new PointF().polar(Random.Float(2 * PointF.PI), 8);
+Lightning.java:35		public Lightning(PointF from, int to, Callback callback){
+Lightning.java:39		public Lightning(int from, PointF to, Callback callback){
+Lightning.java:43		public Lightning(PointF from, PointF to, Callback callback){
+Lightning.java:99			private PointF start, end;
+Lightning.java:106			public Arc(PointF from, int to){
+Lightning.java:110			public Arc(int from, PointF to){
+Lightning.java:114			public Arc(PointF from, PointF to){
+Lightning.java:135				float x2 = (start.x + end.x) / 2 + Random.Float( -4, +4 );
+Lightning.java:136				float y2 = (start.y + end.y) / 2 + Random.Float( -4, +4 );
+BlastParticle.java:36			left = lifespan = Random.Float();
+BlastParticle.java:39			speed.polar(-Random.Float(3.1415926f), Random.Float(32, 64));
+BloodParticle.java:57			speed.polar( Random.Float(PointF.PI2), Random.Float( 16, 32 ) );
+EnergyParticle.java:31			speed.polar(Random.Float(PointF.PI2), Random.Float(24, 32));
+EnergyParticle.java:49			size(Random.Float(5 * left / lifespan));
+FlowParticle.java:28			angularSpeed = Random.Float(-360, +360);
+FlowParticle.java:69				PointF p = DungeonTilemap.tileToWorld(pos);
+FlowParticle.java:73				delay = Random.Float(DELAY);
+FlowParticle.java:85						delay = Random.Float(DELAY);
+FlowParticle.java:88								+ Random.Float(DungeonTilemap.SIZE), y);
+RainbowParticle.java:25			color(Random.Int(0x1000000));
+RainbowParticle.java:36			speed.set(Random.Float(-5, +5), Random.Float(-5, +5));
+RainbowParticle.java:47			speed.polar(Random.Float(PointF.PI2), Random.Float(16, 32));
+ShaftParticle.java:38			offs = -Random.Float(lifespan);
+SmokeParticle.java:32			left = lifespan = Random.Float(0.6f, 1f);
+SmokeParticle.java:33			speed.set(Random.Float(-4, +4), Random.Float(-8, +8));
+SnowParticle.java:20			speed.set(0, Random.Float(5, 8));
+SparkParticle.java:37			left = lifespan = Random.Float(0.5f, 1.0f);
+SparkParticle.java:39			speed.polar(-Random.Float(3.1415926f), Random.Float(20, 40));
+SparkParticle.java:45			size(Random.Float(5 * left / lifespan));
+WebParticle.java:34			angle = Random.Float(360);
+WindParticle.java:23		private static float angle = Random.Float(PointF.PI2);
+WindParticle.java:24		private static PointF speed = new PointF().polar(angle, 5);
+WindParticle.java:29			lifespan = Random.Float(1, 2);
+WindParticle.java:30			scale.set(size = Random.Float(3));
+WindParticle.java:44			angle += Random.Float(-0.1f, +0.1f);
+WindParticle.java:45			speed = new PointF().polar(angle, 5);
+WindParticle.java:71				PointF p = DungeonTilemap.tileToWorld(pos);
+WindParticle.java:75				delay = Random.Float(5);
+WindParticle.java:87						delay = Random.Float(5);
+WindParticle.java:90										+ Random.Float(DungeonTilemap.SIZE),
+WindParticle.java:91								y + Random.Float(DungeonTilemap.SIZE));
+Pushing.java:51			private PointF end;
+Pushing.java:58				point(sprite.worldToCamera(from));
+Pushing.java:81					sprite.point(end);
+Splash.java:17		public static void at(PointF p, final int color, int n) {
+Splash.java:32		public static void at(PointF p, final float dir, final float cone,
+Splash.java:61				p.reset(x, y, color, 4, Random.Float(0.5f, 1.0f));
+Splash.java:62				p.speed.polar(Random.Float(dir - cone / 2, dir + cone / 2),
+Splash.java:63						Random.Float(40, 80));
+FogOfWar.java:41		private volatile Rect updated;
+FogOfWar.java:42		private Rect updating;
+FogOfWar.java:73			updated = new Rect(0, 0, pWidth, pHeight);
+FogOfWar.java:81			updated.union(x, y);
+FogOfWar.java:82			updated.union(x + w, y + h);
+FogOfWar.java:86			updating = new Rect(updated);
+FogOfWar.java:140						allocateDirect( w * h * 4 ).
+Armor.java:241			if (Random.Float() < 0.4) {
+Armor.java:243				if (Random.Int(3) == 0) {
+Armor.java:245					if (Random.Int(3) == 0) {
+Armor.java:249				if (Random.Int(2) == 0) {
+Armor.java:257			if (Random.Int(10) == 0) {
+Armor.java:384					return ((Class<Glyph>) glyphs[Random.chances(chances)])
+Armor.java:394					return ((Class<Glyph>) glyphs[Random.chances(chancesAdv)])
+AntiEntropy.java:29					&& Random.Int(level + 6) >= 5) {
+AntiEntropy.java:32						* Random.Float(1f, 1.5f));
+Displacement.java:39				int pos = Random.Int(Dungeon.level.getLength());
+Entanglement.java:30			if (Random.Int(4) == 0) {
+Metabolism.java:26			if (Random.Int(level / 2 + 5) >= 4) {
+Metabolism.java:29						Random.Int(1, defender.HT / 5));
+Potential.java:28					&& Random.Int(level + 7) >= 6) {
+Potential.java:30				int dmg = Random.IntRange(1, damage);
+Potential.java:32				//dmg = Random.IntRange(1, dmg);
+Stench.java:30					&& Random.Int(level + 5) >= 4) {
+Viscosity.java:35			if (Random.Int(level + 7) >= 6) {
+AlchemistsToolkit.java:56					potion = cat.classes[Random.chances(cat.probs)];
+AlchemistsToolkit.java:228					if (Random.Int(20) < 10 + level) {
+AlchemistsToolkit.java:229						if (Random.Int(20) < level) {
+Artifact.java:181			if (Random.Float() < 0.3f) {
+CapeOfThorns.java:81					int deflected = Random.NormalIntRange(Math.round(level * 0.004f * damage), Math.round(damage * (0.5f + level * 0.01f)));
+ChaliceOfBlood.java:84			damage -= Random.IntRange(0, hero.dr());
+CloakOfShadows.java:218				if (Random.Int(3) == 0)
+HornOfPlenty.java:97									hero.HP = hero.HP + Random.IntRange(1, hero.HT - hero.HP);
+HornOfPlenty.java:103								if (Random.Float() < 0.7f) {
+HornOfPlenty.java:104									hero.HT += Random.IntRange(5, 10);
+MasterThievesArmband.java:64					if (Random.Float() > chance)
+RingOfFrost.java:103						mob.damage(Random.Int(level(), (level() * level()) / 10 + 1), this);
+RingOfFrost.java:104						Buff.prolong(mob, Frost.class, Frost.duration(mob) * Random.Float(1f * level(), 1.5f * level()));
+TimekeepersHourglass.java:198				} else if (cursed && Random.Int(10) == 0)
+UnstableSpellbook.java:62			int i = Random.chances(probs);
+UnstableSpellbook.java:68				i = Random.chances(probs);
+UnstableSpellbook.java:110								((scroll instanceof ScrollOfIdentify || scroll instanceof ScrollOfMagicMapping || scroll instanceof ScrollOfRemoveCurse) && Random.Int(2) == 0) ||
+UnstableSpellbook.java:111								(scroll instanceof ScrollOfUpgrade || scroll instanceof ScrollOfMagicalInfusion) && Random.Int(3) == 0);
+UnstableSpellbook.java:120								((scroll instanceof ScrollOfIdentify || scroll instanceof ScrollOfMagicMapping || scroll instanceof ScrollOfRemoveCurse) && Random.Int(2) == 0));
+UnstableSpellbook.java:129								((scroll instanceof ScrollOfIdentify || scroll instanceof ScrollOfMagicMapping) && Random.Int(2) == 0) ||
+UnstableSpellbook.java:130								(scroll instanceof ScrollOfRemoveCurse) && Random.Int(5) == 0);
+UnstableSpellbook.java:135								((scroll2 instanceof ScrollOfIdentify || scroll2 instanceof ScrollOfMagicMapping) && Random.Int(2) == 0) ||
+UnstableSpellbook.java:136								(scroll2 instanceof ScrollOfRemoveCurse) && Random.Int(5) == 0);
+DewVial.java:358				if (item != null && Random.Float() < lvlchance && item.isUpgradable() && item.level < levelLimit && !(item instanceof Artifact)) {
+DewVial.java:376						if (bagItem != null && Random.Float() < lvlchance && bagItem.isUpgradable() && bagItem.level < levelLimit) {
+Blackberry.java:32				switch (Random.Int(10)) {
+Blandfruit.java:117						switch (Random.Int(5)) {
+Blueberry.java:52				if (Random.Float() < 0.75f) {
+BlueMilk.java:47				switch (Random.Int(10)) {
+Cloudberry.java:36				switch (Random.Int(10)) {
+DeathCap.java:45				switch (Random.Int(10)) {
+DeathCap.java:52						Buff.prolong(hero, Blindness.class, Random.Int(5, 7));
+DeathCap.java:71						Buff.prolong(hero, Blindness.class, Random.Int(6, 9));
+Earthstar.java:46				switch (Random.Int(10)) {
+Earthstar.java:50								int damage = Math.max(0, (Dungeon.depth + 3) - Random.IntRange(0, mob.dr() / 2));
+Earthstar.java:55						int damage = Math.max(0, (Dungeon.depth) - Random.IntRange(0, hero.dr()));
+Earthstar.java:72								int mobdamage = Math.max(0, (Dungeon.depth + 3) - Random.IntRange(0, mob.dr() / 2));
+Earthstar.java:77						int herodamage = Math.max(0, (Dungeon.depth) - Random.IntRange(0, hero.dr() / 2));
+Food.java:59							hero.HP = Math.min(hero.HP + Random.Int(3, healEnergy), hero.HT);
+Food.java:67							hero.HP = Math.min((hero.HP + Random.Int(1, 3)), hero.HT);
+Food.java:73							hero.HP = Math.min((hero.HP + Random.Int(1, 3)), hero.HT);
+Food.java:78							hero.HP = Math.min((hero.HP + Random.Int(1, 3)), hero.HT);
+FrozenCarpaccio.java:38				switch (Random.Int(5)) {
+FullMoonberry.java:33				switch (Random.Int(2)) {
+GoldenJelly.java:46				switch (Random.Int(10)) {
+GoldenNut.java:28				switch (Random.Int(2)) {
+JackOLantern.java:46				switch (Random.Int(10)) {
+JackOLantern.java:66								if (Random.Int(2) == 0) {
+JackOLantern.java:70						if (Random.Int(5) == 0) {
+Meat.java:30				switch (Random.Int(15)) {
+Moonberry.java:31				switch (Random.Int(2)) {
+MysteryMeat.java:33				switch (Random.Int(5)) {
+Nut.java:30				switch (Random.Int(10)) {
+PixieParasol.java:49				switch (Random.Int(10)) {
+PixieParasol.java:54								Buff.prolong(mob, Paralysis.class, Random.IntRange(10, 16));
+PixieParasol.java:73								Buff.prolong(mob, Paralysis.class, Random.IntRange(10, 16));
+PotionOfConstitution.java:30				hero.HT = hero.HT + (Random.Int(5, 20));
+ToastedNut.java:29				switch (Random.Int(2)) {
+Generator.java:382			return random(Random.chances(categoryProbs));
+Generator.java:400						return ((Item) cat.classes[Random.chances(cat.probs)]
+Generator.java:435				Armor a1 = (Armor) cat.classes[Random.chances(cat.probs)]
+Generator.java:437				Armor a2 = (Armor) cat.classes[Random.chances(cat.probs)]
+Generator.java:462				Weapon w1 = (Weapon) cat.classes[Random.chances(cat.probs)]
+Generator.java:464				Weapon w2 = (Weapon) cat.classes[Random.chances(cat.probs)]
+Generator.java:482				int i = Random.chances(cat.probs);
+Gold.java:59			Sample.INSTANCE.play(Assets.SND_GOLD, 1, 1, Random.Float(0.9f, 1.1f));
+Gold.java:88			quantity = Random.Int(30 + Dungeon.depth * 10, 60 + Dungeon.depth * 20);
+Heap.java:336					if (item instanceof Potion && Random.Float() < 0.10f) {
+Heap.java:378					} else if (!(item.level > 0 || item.unique) && Random.Float() < 0.10f)
+Heap.java:532							Frost.duration(m) * Random.Float(1.0f, 1.5f));
+Heap.java:623				if (Random.Int(count + bonus) == 0) {
+Heap.java:633					Seed proto = (Seed) items.get(Random.chances(chances));
+Heap.java:652					if (Random.Int(1000 / bonus) == 0)
+Heap.java:675					} else if (Random.Int(3) < item.quantity) {
+ItemStatusHandler.java:39				int index = Random.Int(labelsLeft.size());
+ItemStatusHandler.java:105					int index = Random.Int(labelsLeft.size());
+KindOfWeapon.java:80			return Random.NormalIntRange(MIN, MAX);
+MiscEquippable.java:101			if (Random.Float() < 0.3f) {
+MiscEquippable.java:102				level = -Random.Int(1, 3);
+MiscEquippable.java:105				level = Random.Int(1, 2);
+Ring.java:192			if (Random.Int(3) == 0) {
+Ring.java:194				if (Random.Int(5) == 0) {
+Ring.java:199			if (Random.Float() < 0.3f) {
+RingOfElements.java:50				if (Random.Int(level + 2) >= 2) {
+ScrollOfPsionicBlast.java:46			Buff.prolong(curUser, Paralysis.class, Random.Int(4, 6));
+ScrollOfPsionicBlast.java:47			Buff.prolong(curUser, Blindness.class, Random.Int(6, 9));
+RandomWand.java:76			switch (Random.Int(3)) {
+RandomWand.java:81					switch (Random.Int(2)) {
+RandomWand.java:88								Buff.affect(target, Frost.class, Frost.duration(target) * Random.Float(3f, 5f));
+RandomWand.java:110					switch (Random.Int(2)) {
+RandomWand.java:142					switch (Random.Int(5)) {
+RandomWand.java:165			switch (Random.Int(4)) {
+RandomWand.java:220			switch (Random.Int(4)) {
+RandomWand.java:263			switch (Random.Int(2)) {
+RandomWand.java:279					} while (Random.Int(5) != 0);
+RandomWand.java:294							reward = Generator.random(Random.oneOf(Generator.Category.WEAPON, Generator.Category.ARMOR,
+Wand.java:287			if (Random.Int(3) == 0) {
+Wand.java:289				if (Random.Int(5) == 0) {
+WandOfAmok.java:44				if (level > Random.IntRange(0, 50))
+WandOfAmok.java:45					Buff.affect(defender, Amok.class, Random.IntRange(level() / 2, 2 * level));
+WandOfDisintegration.java:69						Random.IntRange(1, 2));
+WandOfDisintegration.java:85				ch.damage(Random.NormalIntRange(dmgMin, dmgMax), this);
+WandOfDisintegration.java:87						Random.IntRange(1, 2));
+WandOfDisintegration.java:113				if (level > Random.IntRange(0, 50)) {
+WandOfDisintegration.java:115					defender.damage(Random.NormalIntRange(level, 2 * level), this);
+WandOfDisintegration2.java:66						Random.IntRange(1, 2));
+WandOfDisintegration2.java:82				ch.damage(Random.NormalIntRange(dmgMin, dmgMax), this);
+WandOfDisintegration2.java:84						Random.IntRange(1, 2));
+WandOfFirebolt.java:50				int damage = Random.Int(1, 8 + level() * 4);
+WandOfFirebolt.java:82				if (level > Random.IntRange(0, 50)) {
+WandOfFirebolt.java:84					defender.damage(Random.Int(1, level + 2), this);
+WandOfFrost.java:37				int damage = Random.NormalIntRange(level, 8 + level * 4);
+WandOfFrost.java:53						if (Random.Int(10) >= 8 - level)
+WandOfFrost.java:54							Buff.affect(ch, Frost.class, Frost.duration(ch) * Random.Float(2f, 4f));
+WandOfFrost.java:84			if (defender.buff(Chill.class) == null && level > Random.IntRange(0, 50)) {
+WandOfFrost.java:86			} else if (defender.buff(Chill.class) != null && level > Random.IntRange(0, 50))
+WandOfMagicMissile.java:63				int damage = Random.Int(level + 3, 6 + level * 2);
+WandOfMagicMissile.java:142						} else if (Random.Float() < upgradeChance) {
+WandOfPoison.java:64			if (level > Random.IntRange(0, 50)){
+WandOfRegrowth.java:66			int effValue = Math.min( Random.IntRange(0, maxValue), attacker.HT - attacker.HP );
+WandOfSlowness.java:47			if (level > Random.IntRange(0, 25))
+WandOfTransfusion.java:98				if (item != null && Random.Float() <= 0.3f+level*0.1f){
+WandOfTransfusion.java:125				if (Random.Float() <= 0.3f+level*0.03f) {
+WandOfTransfusion.java:160			/*if (Random.Int( level() + 10 ) >= 9){
+AresLeech.java:46			int effValue = Math.min(Random.IntRange(0, maxValue), attacker.HT - attacker.HP);
+BuzzSaw.java:45				int hits = Random.Int(Math.round(vial.checkVol() / 10));
+BuzzSaw.java:55						//defender.damage(Random.Int(level), this);
+BuzzSaw.java:59						//defender.damage(Random.Int(level), this);
+BuzzSaw.java:63						//defender.damage(Random.Int(level), this);
+Death.java:32			if (Random.Int(level + 100) >= 92) {
+Death.java:53			if (Random.Int(level + 100) >= 92) {
+Fire.java:34			if (Random.Int(level + 3) >= 2) {
+Fire.java:36				if (Random.Int(2) == 0) {
+Fire.java:39				defender.damage(Random.Int(1, level + 2), this);
+Fire.java:59			if (Random.Int(level + 3) >= 2) {
+Fire.java:61				if (Random.Int(2) == 0) {
+Fire.java:64				defender.damage(Random.Int(1, level + 2), this);
+Horror.java:35			if (Random.Int(level + 5) >= 4) {
+Horror.java:57			if (Random.Int(level + 5) >= 4) {
+JupitersHorror.java:46			if (Random.Int(level + 5) >= 4) {
+JupitersHorror.java:53					if (Random.Int(level + 11) >= 10) {
+JupitersHorror.java:80				int dmg = Random.NormalIntRange(minDamage, maxDamage) - Random.Int(ch.dr());
+JupitersHorror.java:85					if (Random.Int(15) == 1) {
+Leech.java:35			int effValue = Math.min(Random.IntRange(0, maxValue), attacker.HT
+Leech.java:62			int effValue = Math.min(Random.IntRange(0, maxValue), attacker.HT
+LokisPoison.java:42				if (Dungeon.level.distance(attacker.pos, mob.pos) < distance && Random.Int(level + 3) >= 2) {
+LokisPoison.java:52			if (Random.Int(level + 3) >= 2) {
+NeptuneShock.java:56				if (Dungeon.level.distance(attacker.pos, mob.pos) < distance && mob.isAlive() && !mob.isPassive() && Random.Int(10) < 5) {
+NeptuneShock.java:73							Buff.prolong(mob, com.github.epd.sprout.actors.buffs.Paralysis.class, Random.Float(1, 1.5f + level));
+Nomnom.java:40			if (Random.Int(level + 100) >= 75) {
+Nomnom.java:46				int effValue = Math.min(Random.IntRange(0, maxValue), attacker.HT - attacker.HP);
+Paralysis.java:32			if (Random.Int(level + 8) >= 7) {
+Paralysis.java:37						Random.Float(1, 1.5f + level));
+Paralysis.java:52			if (Random.Int(level + 8) >= 7) {
+Paralysis.java:57						Random.Float(1, 1.5f + level));
+Poison.java:32			if (Random.Int(level + 3) >= 2) {
+Poison.java:53			if (Random.Int(level + 3) >= 2) {
+Slow.java:33			if (Random.Int(level + 4) >= 3) {
+Slow.java:36						Random.Float(1, 3f));
+Slow.java:51			if (Random.Int(level + 4) >= 3) {
+Slow.java:54						Random.Float(1, 3f));
+Chainsaw.java:74				defender.damage(Random.Int(damage, damage * 4), this);
+MeleeWeapon.java:182			if (Random.Int(10 + level) == 0) {
+RelicMeleeWeapon.java:137				defender.damage(Random.Int(damage, damage * 2), this);
+RelicMeleeWeapon.java:296			if (Random.Int(10 + level) == 0) {
+RoyalSpork.java:26				defender.damage(Random.Int(damage, damage * 8), this);
+ShortSword.java:97						} else if (Random.Float() < upgradeChance) {
+Spork.java:45				defender.damage(Random.Int(damage, damage * 4), this);
+CurareDart.java:48			quantity = Random.Int(2, 5);
+CurareShuriken.java:50			quantity = Random.Int(5, 15);
+Dart.java:38			quantity = Random.Int(5, 15);
+ForestDart.java:62				defender.damage(Random.Int(damage * 2, damage * 5), this);
+ForestDart.java:64				defender.damage(Random.Int(damage, damage * 2), this);
+ForestDart.java:77			quantity = Random.Int(5, 15);
+IncendiaryDart.java:60			quantity = Random.Int(3, 6);
+Javelin.java:46			quantity = Random.Int(5, 15);
+JupitersWraith.java:281				int dmg = Random.NormalIntRange(minDamage, maxDamage) - Random.Int(ch.dr());
+JupitersWraith.java:286					if (Random.Int(3) == 1 && ch.isAlive()) {
+MissileWeapon.java:67					if (Random.Float() > Math.pow(0.7, bonus)) {
+MissileWeapon.java:84			if (Random.Float() < Math.pow(0.6, -bonus))
+RiceBall.java:117			quantity = Random.Int(5, 15);
+Shuriken.java:39			quantity = Random.Int(5, 15);
+Skull.java:38			quantity = Random.Int(5, 15);
+Tamahawk.java:46			quantity = Random.Int(5, 12);
+Wave.java:38			quantity = Random.Int(5, 15);
+Weapon.java:160					damage += Random.IntRange(0, exStr);
+Weapon.java:168					damage += damage * (Random.IntRange(exStr, totBonus) / 4);
+Weapon.java:176					damage = damage * Random.IntRange(lvlBonus, totBonus);
+Weapon.java:209			if (Random.Float() < 0.4) {
+Weapon.java:211				if (Random.Int(3) == 0) {
+Weapon.java:213					if (Random.Int(3) == 0) {
+Weapon.java:217				if (Random.Int(2) == 0) {
+Weapon.java:391					return ((Class<Enchantment>) enchants[Random.chances(chances)])
+Weapon.java:401					return ((Class<Enchantment>) enchants[Random.chances(chancesAdv)])
+Weapon.java:411					return ((Class<Enchantment>) enchants[Random.chances(chancesLow)])
+Weapon.java:421					return ((Class<Enchantment>) enchants[Random.chances(chancesNom)])
+Weapon.java:431					return ((Class<Enchantment>) enchants[Random.chances(chancesBuzz)])
+Weapon.java:441					return ((Class<Enchantment>) enchants[Random.chances(chancesLuck)])
+Weapon.java:451					return ((Class<Enchantment>) relicenchants[Random.chances(chancesAres)])
+Weapon.java:461					return ((Class<Enchantment>) relicenchants[Random.chances(chancesJupiter)])
+Weapon.java:471					return ((Class<Enchantment>) relicenchants[Random.chances(chancesLoki)])
+Weapon.java:482					return ((Class<Enchantment>) enchants[Random.chances(chancesNeptune)])
+BattleLevel.java:54				if (Random.Int(2) == 0) {
+BattleLevel.java:55					left = Random.Int(1, ROOM_LEFT - 3);
+BattleLevel.java:59					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+BattleLevel.java:61				if (Random.Int(2) == 0) {
+BattleLevel.java:62					top = Random.Int(2, ROOM_TOP - 3);
+BattleLevel.java:66					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+BattleLevel.java:74					exit = Random.Int(left, right) + (top - 1) * getWidth();
+BattleLevel.java:85			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+BattleLevel.java:86					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+BattleLevel.java:110					if (Random.Int(8) <= n) {
+BattleLevel.java:117				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+BattleLevel.java:123				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .20) {
+BattleLevel.java:126				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .25) {
+BattleLevel.java:129				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .30) {
+BranchesBuilder.java:27				placeRoom(branchable, entrance, shop, Random.Float(360f));
+BranchesBuilder.java:41							&& Random.Float() < extraConnectionChance){
+LineBuilder.java:21			float direction = Random.Float(0, 360);
+LineBuilder.java:32			int roomsOnPath = (int)(multiConnections.size()*pathLength) + Random.chances(pathLenJitterChances);
+LineBuilder.java:41				int tunnels = Random.chances(pathTunnelChances);
+LineBuilder.java:44					placeRoom(rooms, curr, t, direction + Random.Float(-pathVariance, pathVariance));
+LineBuilder.java:51				placeRoom(rooms, curr, r, direction + Random.Float(-pathVariance, pathVariance));
+LineBuilder.java:69							&& Random.Float() < extraConnectionChance){
+LoopBuilder.java:23		//Adjusts the starting point along the loop.
+LoopBuilder.java:45					+ 0.25 + 0.5*Math.floor(2*x);
+LoopBuilder.java:60			float startAngle = Random.Float(0, 360);
+LoopBuilder.java:63			int roomsOnLoop = (int)(multiConnections.size()*pathLength) + Random.chances(pathLenJitterChances);
+LoopBuilder.java:73				int tunnels = Random.chances(pathTunnelChances);
+LoopBuilder.java:110					angle = placeRoom(loop, entrance, shop, Random.Float(360f));
+LoopBuilder.java:129							&& Random.Float() < extraConnectionChance){
+RegularBuilder.java:103				curr = Random.element(branchable);
+RegularBuilder.java:105				int connectingRooms = Random.chances(connChances);
+RegularBuilder.java:111						angle = placeRoom(rooms, curr, t, Random.Float(360f));
+RegularBuilder.java:139					angle = placeRoom(rooms, curr, r, Random.Float(360f));
+RegularBuilder.java:153					if (Random.Int(3) <= 1) branchable.add(connectingRoomsThisBranch.get(j));
+RegularBuilder.java:155				if (r.maxConnections(Room.ALL) > 1 && Random.Int(3) == 0) {
+CatacombLevel.java:45					return 20 + Random.chances(new float[]{4, 2, 1});
+CatacombLevel.java:47					return 25 + Random.chances(new float[]{4, 2, 1});
+CatacombLevel.java:49					return 30 + Random.chances(new float[]{4, 2, 1});
+CatacombLevel.java:51					return 5 + Random.chances(new float[]{4, 2, 1});
+CavesBossLevel.java:85				if (Random.Int(2) == 0) {
+CavesBossLevel.java:86					left = Random.Int(1, ROOM_LEFT - 3);
+CavesBossLevel.java:90					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+CavesBossLevel.java:92				if (Random.Int(2) == 0) {
+CavesBossLevel.java:93					top = Random.Int(2, ROOM_TOP - 3);
+CavesBossLevel.java:97					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+CavesBossLevel.java:105					exit = Random.Int(left, right) + (top - 1) * getWidth();
+CavesBossLevel.java:112				if (map[i] == Terrain.EMPTY && Random.Int(6) == 0) {
+CavesBossLevel.java:125			arenaDoor = Random.Int(ROOM_LEFT, ROOM_RIGHT) + (ROOM_BOTTOM + 1)
+CavesBossLevel.java:129			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+CavesBossLevel.java:130					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+CavesBossLevel.java:162					if (Random.Int(8) <= n) {
+CavesBossLevel.java:169				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+CavesBossLevel.java:190					pos = Random.IntRange(ROOM_LEFT, ROOM_RIGHT)
+CavesBossLevel.java:191							+ Random.IntRange(ROOM_TOP + 1, ROOM_BOTTOM) * getWidth();
+CavesBossLevel.java:215					boss.pos = Random.Int(getLength());
+CavesBossLevel.java:223					a.pos = Random.Int(getLength());
+CavesBossLevel.java:238					b.pos = Random.Int(getLength());
+CavesLevel.java:43					return 6 + Random.chances(new float[]{2, 3, 3, 1});
+CavesLevel.java:45					return 14 + Random.chances(new float[]{2, 3, 3, 1});
+CavesLevel.java:47					return 19 + Random.chances(new float[]{2, 3, 3, 1});
+CavesLevel.java:49					return 5 + Random.chances(new float[]{4, 2, 1});
+CavesLevel.java:58					return 2 + Random.chances(new float[]{2, 4, 4});
+CavesLevel.java:60					return 3 + Random.chances(new float[]{2, 4, 4});
+CavesLevel.java:62					return 4 + Random.chances(new float[]{4, 2, 1});
+CavesLevel.java:64					return 1 + Random.chances(new float[]{4, 2, 1});
+CavesLevel.java:105			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(3) == 0) {
+CavesLevel.java:168				delay = Random.Float(2);
+CavesLevel.java:180						delay = Random.Float();
+CavesLevel.java:182						PointF p = DungeonTilemap.tileToWorld(pos);
+CavesLevel.java:184								p.x + Random.Float(DungeonTilemap.SIZE), p.y
+CavesLevel.java:185										+ Random.Float(DungeonTilemap.SIZE));
+ChasmLevel.java:81				if (Random.Float() < 0.3f)
+ChasmLevel.java:88				if (Random.Int(2) == 0) {
+ChasmLevel.java:134				if (map[i] == Terrain.EMPTY_SP && heaps.get(i) == null && Random.Float() < .05) {
+CityBossLevel.java:109			entrance = (TOP + HALL_HEIGHT + 2 + Random.Int(CHAMBER_HEIGHT - 1))
+CityBossLevel.java:110					* getWidth() + LEFT + (/* 1 + */Random.Int(HALL_WIDTH - 2));
+CityBossLevel.java:114				if (map[i] == Terrain.EMPTY && Random.Int(10) == 0) {
+CityBossLevel.java:116				} else if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+CityBossLevel.java:147					pos = Random.IntRange(LEFT + 1, LEFT + HALL_WIDTH - 2)
+CityBossLevel.java:148							+ Random.IntRange(TOP + HALL_HEIGHT + 1, TOP
+CityBossLevel.java:175					boss.pos = Random.Int(getLength());
+CityLevel.java:31					return 7 + Random.chances(new float[]{4, 3, 2, 1});
+CityLevel.java:33					return 16 + Random.chances(new float[]{4, 3, 2, 1});
+CityLevel.java:35					return 20 + Random.chances(new float[]{4, 3, 2, 1});
+CityLevel.java:37					return 5 + Random.chances(new float[]{4, 2, 1});
+CityLevel.java:45					return 2 + Random.chances(new float[]{2, 1});
+CityLevel.java:47					return 3 + Random.chances(new float[]{2, 1});
+CityLevel.java:49					return 4 + Random.chances(new float[]{2, 1});
+CityLevel.java:51					return 1 + Random.chances(new float[]{4, 2, 1});
+CityLevel.java:79			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(1) == 0) {
+CityLevel.java:166				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+CityLevel.java:186				speed.set(Random.Float(8), -Random.Float(8));
+CrabBossLevel.java:102			entrance = (TOP + HALL_HEIGHT + 2 + Random.Int(CHAMBER_HEIGHT - 1))
+CrabBossLevel.java:103					* getWidth() + LEFT + (/* 1 + */Random.Int(HALL_WIDTH - 2));
+CrabBossLevel.java:117				if (map[i] == Terrain.EMPTY && Random.Int(10) == 0) {
+CrabBossLevel.java:119				} else if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+CrabBossLevel.java:148					pos = Random.IntRange(LEFT + 1, LEFT + HALL_WIDTH - 2)
+CrabBossLevel.java:149							+ Random.IntRange(TOP + HALL_HEIGHT + 1, TOP
+CrabBossLevel.java:184					boss.pos = Random.Int(getLength());
+DragonCaveLevel.java:157				Item item = Random.element(heapstogen);
+DragonCaveLevel.java:640					if (first && Random.Int(5) == 0) {
+DragonCaveLevel.java:643						drop(new Gold(Random.Int(goldmin, goldmax)), i).type = Heap.Type.SKELETON;
+Chasm.java:154			hero.damage(Random.IntRange(hero.HT / 3, hero.HT / 2), new Hero.Doom() {
+HighGrass.java:84			if (Random.Int(10) == 0) {
+HighGrass.java:90			if (Random.Int(20) == 0) {
+HighGrass.java:95			if (Random.Int(40) == 0) {
+HighGrass.java:100			if (Random.Int(50) == 0) {
+HighGrass.java:105			if (Random.Int(150) == 0) {
+HighGrass.java:110			if (Random.Int(200) == 0) {
+HighGrass.java:119				if (naturalismLevel < 5 ? (Random.Int(18 - ((int) (naturalismLevel * 3.34))) == 0) : (Random.Int(5) == 0)) {
+HighGrass.java:123						if (Random.Int(Dungeon.moreLoots ? 150 : 15)
+HighGrass.java:132						if (Random.Int(40) - Dungeon.limitedDrops.berries.count >= 0) {
+HighGrass.java:140				if (Dungeon.growLevel(Dungeon.depth) && (naturalismLevel < 9 ? (Random.Int(40 - ((int) (naturalismLevel * 3.34))) == 0) : (Random.Int(10) == 0))) {
+HighGrass.java:146				if (naturalismLevel < 3 ? (Random.Int(3 - naturalismLevel) == 0) : (Random.Int(1) == 0)) {
+HighGrass.java:147					if (naturalismLevel > 20 && (naturalismLevel < 21 ? (Random.Int(30 - naturalismLevel) == 0) : Random.Int(10) == 0)) {
+HighGrass.java:149					} else if (naturalismLevel > 30 && (naturalismLevel < 31 ? (Random.Int(50 - naturalismLevel) == 0) : Random.Int(20) == 0)) {
+HighGrass.java:151					} else if (naturalismLevel > 40 && (naturalismLevel >= 48 ? (Random.Int(100 - naturalismLevel) == 0) : Random.Int(200) == 0)) {
+Maze.java:34		public static boolean[][] generate(Rect r){
+Maze.java:48				//find a random wall point
+Maze.java:50					x = Random.Int(maze.length);
+Maze.java:51					y = Random.Int(maze[0].length);
+Maze.java:67					} while (Random.Int(moves+1) == 0 && checkValidMove(maze, x, y, mov));
+Maze.java:79			if (Random.Int(4) == 0 && //1 in 4 chance
+Maze.java:85			if (Random.Int(3) == 0 && //1 in 3 chance
+Maze.java:91			if (Random.Int(2) == 0 && //1 in 2 chance
+FieldLevel.java:54				if (Random.Int(2) == 0) {
+FieldLevel.java:55					left = Random.Int(1, ROOM_LEFT - 3);
+FieldLevel.java:59					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+FieldLevel.java:61				if (Random.Int(2) == 0) {
+FieldLevel.java:62					top = Random.Int(2, ROOM_TOP - 3);
+FieldLevel.java:66					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+FieldLevel.java:74					exit = Random.Int(left, right) + (top - 1) * getWidth();
+FieldLevel.java:85			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+FieldLevel.java:86					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+FieldLevel.java:110					if (Random.Int(8) <= n) {
+FieldLevel.java:117				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+FieldLevel.java:123				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .20) {
+FieldLevel.java:126				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .25) {
+FieldLevel.java:129				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .30) {
+FishingLevel.java:54				if (Random.Int(2) == 0) {
+FishingLevel.java:55					left = Random.Int(1, ROOM_LEFT - 3);
+FishingLevel.java:59					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+FishingLevel.java:61				if (Random.Int(2) == 0) {
+FishingLevel.java:62					top = Random.Int(2, ROOM_TOP - 3);
+FishingLevel.java:66					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+FishingLevel.java:74					exit = Random.Int(left, right) + (top - 1) * getWidth();
+FishingLevel.java:86			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+FishingLevel.java:87					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+FishingLevel.java:91				if (map[i] == Terrain.EMPTY && Random.Float() < .95) {
+FishingLevel.java:124					if (Random.Int(8) <= n) {
+FishingLevel.java:131				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+FishingLevel.java:211				cell = Random.Int(getLength());
+FortressLevel.java:48					return 8 + Random.chances(new float[]{4, 2, 1});
+FortressLevel.java:50					return 12 + Random.chances(new float[]{4, 2, 1});
+FortressLevel.java:52					return 15 + Random.chances(new float[]{4, 2, 1});
+FortressLevel.java:54					return 5 + Random.chances(new float[]{4, 2, 1});
+FortressLevel.java:62					return 6 + Random.chances(new float[]{4, 2, 1});
+FortressLevel.java:64					return 8 + Random.chances(new float[]{4, 2, 1});
+FortressLevel.java:66					return 10 + Random.chances(new float[]{4, 2, 1});
+FortressLevel.java:68					return 5 + Random.chances(new float[]{4, 2, 1});
+FortressLevel.java:80				if (Random.Float() < 0.3f)
+HallsBossLevel.java:77				int top = Random.IntRange(2, ROOM_TOP - 1);
+HallsBossLevel.java:78				int bottom = Random.IntRange(ROOM_BOTTOM + 1, 22);
+HallsBossLevel.java:87					if (Random.Int(2) == 0) {
+HallsBossLevel.java:88						int y = Random.IntRange(top + 1, bottom - 1);
+HallsBossLevel.java:102			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+HallsBossLevel.java:103					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+HallsBossLevel.java:114				if (map[i] == Terrain.EMPTY && Random.Int(10) == 0) {
+HallsBossLevel.java:142					pos = Random.IntRange(ROOM_LEFT, ROOM_RIGHT)
+HallsBossLevel.java:143							+ Random.IntRange(ROOM_TOP + 1, ROOM_BOTTOM) * getWidth();
+HallsBossLevel.java:180					boss.pos = Random.Int(getLength());
+HallsLevel.java:37					return 8 + Random.chances(new float[]{4, 2, 1});
+HallsLevel.java:39					return 18 + Random.chances(new float[]{4, 2, 1});
+HallsLevel.java:41					return 22 + Random.chances(new float[]{4, 2, 1});
+HallsLevel.java:43					return 5 + Random.chances(new float[]{4, 2, 1});
+HallsLevel.java:51					return 2 + Random.chances(new float[]{1, 1});
+HallsLevel.java:53					return 3 + Random.chances(new float[]{1, 1});
+HallsLevel.java:55					return 4 + Random.chances(new float[]{1, 1});
+HallsLevel.java:57					return 1 + Random.chances(new float[]{4, 2, 1});
+HallsLevel.java:91			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(1) == 0) {
+HallsLevel.java:154				delay = Random.Float(2);
+HallsLevel.java:166						delay = Random.Float(2);
+HallsLevel.java:168						PointF p = DungeonTilemap.tileToWorld(pos);
+HallsLevel.java:170										+ Random.Float(DungeonTilemap.SIZE),
+HallsLevel.java:171								p.y + Random.Float(DungeonTilemap.SIZE));
+InfestBossLevel.java:84				if (Random.Int(2) == 0) {
+InfestBossLevel.java:85					left = Random.Int(1, ROOM_LEFT - 3);
+InfestBossLevel.java:89					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+InfestBossLevel.java:91				if (Random.Int(2) == 0) {
+InfestBossLevel.java:92					top = Random.Int(2, ROOM_TOP - 3);
+InfestBossLevel.java:96					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+InfestBossLevel.java:104					exit = Random.Int(left, right) + (top - 1) * getWidth();
+InfestBossLevel.java:111				if (map[i] == Terrain.EMPTY && Random.Int(20) == 0) {
+InfestBossLevel.java:124			arenaDoor = Random.Int(ROOM_LEFT, ROOM_RIGHT) + (ROOM_BOTTOM + 1)
+InfestBossLevel.java:128			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+InfestBossLevel.java:129					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+InfestBossLevel.java:153					if (Random.Int(8) <= n) {
+InfestBossLevel.java:160				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+InfestBossLevel.java:187					boss.pos = Random.Int(getLength());
+InfestBossLevel.java:196					boss2.pos = Random.Int(getLength());
+InfestBossLevel.java:205					boss3.pos = Random.Int(getLength());
+InfestBossLevel.java:214					boss4.pos = Random.Int(getLength());
+InfestBossLevel.java:223					boss5.pos = Random.Int(getLength());
+InfestBossLevel.java:232					boss6.pos = Random.Int(getLength());
+InfestBossLevel.java:241					boss7.pos = Random.Int(getLength());
+InfestBossLevel.java:250					boss8.pos = Random.Int(getLength());
+InfestBossLevel.java:259					boss9.pos = Random.Int(getLength());
+InfestBossLevel.java:268					boss10.pos = Random.Int(getLength());
+LastLevel.java:88				if (map[i] == Terrain.EMPTY && Random.Int( 10 ) == 0) {
+MineLevel.java:38					return 8 + Random.chances(new float[]{4, 2, 1});
+MineLevel.java:40					return 16 + Random.chances(new float[]{4, 2, 1});
+MineLevel.java:42					return 20 + Random.chances(new float[]{4, 2, 1});
+MineLevel.java:44					return 5 + Random.chances(new float[]{4, 2, 1});
+MineLevel.java:52					return 2 + Random.chances(new float[]{4, 2, 1});
+MineLevel.java:54					return 3 + Random.chances(new float[]{4, 2, 1});
+MineLevel.java:56					return 4 + Random.chances(new float[]{4, 2, 1});
+MineLevel.java:58					return 1 + Random.chances(new float[]{4, 2, 1});
+MineLevel.java:91			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(3) == 0) {
+MineLevel.java:112							&& Random.Int(3) == 0) {
+MineLevel.java:119				if (map[i] == Terrain.WALL && Random.Int(3) == 0) {
+MineLevel.java:134							Rect w = r.intersect(n);
+MineLevel.java:219				delay = Random.Float(2);
+MineLevel.java:231						delay = Random.Float();
+MineLevel.java:233						PointF p = DungeonTilemap.tileToWorld(pos);
+MineLevel.java:235								p.x + Random.Float(DungeonTilemap.SIZE), p.y
+MineLevel.java:236										+ Random.Float(DungeonTilemap.SIZE));
+CavesPainter.java:35				if (Random.Int( s ) > 8) {
+CavesPainter.java:42				if (Random.Int( s ) > 8) {
+CavesPainter.java:49				if (Random.Int( s ) > 8) {
+CavesPainter.java:56				if (Random.Int( s ) > 8) {
+CavesPainter.java:64					if ((n instanceof StandardRoom || n instanceof ConnectionRoom) && Random.Int( 3 ) == 0) {
+CavesPainter.java:85					if (Random.Int( 6 ) <= n) {
+CavesPainter.java:92				if (map[i] == Terrain.WALL && Random.Int( 4 ) == 0) {
+CavesPainter.java:101							Rect i = r.intersect( n );
+CityPainter.java:21				if (map[i] == Terrain.EMPTY && Random.Int( 10 ) == 0) {
+CityPainter.java:25						&& Random.Int( 5 ) == 0) {
+Painter.java:30		public static void set(Level level, Point p, int value) {
+Painter.java:44		public static void fill(Level level, Rect rect, int value) {
+Painter.java:45			fill(level, rect.left, rect.top, rect.width(), rect.height(), value);
+Painter.java:48		public static void fill(Level level, Rect rect, int m, int value) {
+Painter.java:49			fill(level, rect.left + m, rect.top + m, rect.width() - m * 2, rect.height() - m * 2, value);
+Painter.java:52		public static void fill(Level level, Rect rect, int l, int t, int r, int b,
+Painter.java:54			fill(level, rect.left + l, rect.top + t, rect.width() - (l + r), rect.height() - (t + b), value);
+Painter.java:57		public static void drawLine( Level level, Point from, Point to, int value){
+Painter.java:81		public static Point drawInside(Level level, Room room, Point from, int n,
+Painter.java:84			Point step = new Point();
+Painter.java:95			Point p = new Point(from).offset(step);
+PrisonPainter.java:36					if (Random.Float() < c) {
+PrisonPainter.java:45						Random.Int( 6 ) == 0) {
+PrisonPainter.java:55						Random.Int( 3 ) == 0) {
+SewerPainter.java:22						Random.Int( 4 ) == 0) {
+SewerPainter.java:32						Random.Int( 2 ) == 0) {
+SewerPainter.java:47					if (Random.Int( 16 ) < count * count) {
+Patch.java:36				off[i] = Random.Float() < fill;
+Patch.java:109						cell = Random.Int(1, w - 1) + Random.Int(1, h - 1) * w;
+PrisonBossLevel.java:130				cell = Random.IntRange(getWidth() * 2, getWidth() * 8);
+PrisonLevel.java:32					return 6 + Random.chances(new float[]{4, 2, 2});
+PrisonLevel.java:34					return 12 + Random.chances(new float[]{4, 2, 2});
+PrisonLevel.java:36					return 17 + Random.chances(new float[]{4, 2, 2});
+PrisonLevel.java:38					return 5 + Random.chances(new float[]{4, 2, 2});
+PrisonLevel.java:46					return 1 + Random.chances(new float[]{3, 4, 3});
+PrisonLevel.java:48					return 2 + Random.chances(new float[]{3, 4, 3});
+PrisonLevel.java:50					return 3 + Random.chances(new float[]{3, 4, 3});
+PrisonLevel.java:52					return 1 + Random.chances(new float[]{4, 2, 1});
+PrisonLevel.java:80			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(1) == 0) {
+PrisonLevel.java:146				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+PrisonLevel.java:151				add(new Halo(16, 0xFFFFCC, 0.2f).point(p.x, p.y));
+RegularLevel.java:53			Random.shuffle(initRooms);
+RegularLevel.java:110							Random.Float(0.55f, 0.85f),
+RegularLevel.java:111							Random.Float(0f, 0.5f));
+RegularLevel.java:123				int trapPos = Random.Int(getLength());
+RegularLevel.java:126					switch (Random.chances(trapChances)) {
+RegularLevel.java:160			return Random.Int(1, (rooms.size() + Dungeon.depth) / 3);
+RegularLevel.java:174				return (10 + Dungeon.depth + Random.Int(3)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+RegularLevel.java:176				return (5 + Dungeon.depth % 5 + Random.Int(3)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+RegularLevel.java:178				return (10 + (5 - Dungeon.depth % 5) + Random.Int(3)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+RegularLevel.java:198			Random.shuffle(stdRooms);
+RegularLevel.java:215					if (mobsToSpawn > 0 && Random.Int(4) == 0) {
+RegularLevel.java:268				Room room = Random.element(rooms);
+RegularLevel.java:287			while (Random.Float() < (0.4f + bonus * 0.01f)) {
+RegularLevel.java:299				switch (Random.Int(15)) {
+RegularLevel.java:351				if (room.inside(cellToPoint(pos))) {
+BridgeRoom.java:22					Rect i = intersect(r);
+ConnectionRoom.java:34		public boolean canPlaceTrap(Point p) {
+ConnectionRoom.java:76				return rooms.get(Random.chances(chances[Dungeon.depth])).newInstance();
+PerimeterRoom.java:16			ArrayList<Point> pointsToFill = new ArrayList<>();
+PerimeterRoom.java:17			for (Point door : connected.values()) {
+PerimeterRoom.java:18				Point p = new Point(door);
+PerimeterRoom.java:31			ArrayList<Point> pointsFilled = new ArrayList<>();
+PerimeterRoom.java:34			Point from = null, to = null;
+PerimeterRoom.java:38				for (Point f : pointsFilled){
+PerimeterRoom.java:39					for (Point t : pointsToFill){
+PerimeterRoom.java:63		private int distanceBetweenPoints(Point a, Point b){
+PerimeterRoom.java:81		private Point[] corners;
+PerimeterRoom.java:84		private void fillBetweenPoints(Level level, Point from, Point to, int floor){
+PerimeterRoom.java:99				corners = new Point[4];
+PerimeterRoom.java:100				corners[0] = new Point(left+1, top+1);
+PerimeterRoom.java:101				corners[1] = new Point(right-1, top+1);
+PerimeterRoom.java:102				corners[2] = new Point(right-1, bottom-1);
+PerimeterRoom.java:103				corners[3] = new Point(left+1, bottom-1);
+PerimeterRoom.java:107			for (Point c : corners){
+PerimeterRoom.java:116			Point side;
+PerimeterRoom.java:121					side = new Point(left+1, top + height()/2);
+PerimeterRoom.java:123					side = new Point(right-1, top + height()/2);
+PerimeterRoom.java:130					side = new Point(left + width()/2, top+1);
+PerimeterRoom.java:132					side = new Point(left + width()/2, bottom-1);
+TunnelRoom.java:15			Point c = center();
+TunnelRoom.java:18					|| (width() == height() && Random.Int(2) == 0)) {
+WalkwayRoom.java:22					Rect i = intersect(r);
+ArmoryRoom.java:23			Point statue = null;
+ArmoryRoom.java:25				statue = new Point(right - 1,
+ArmoryRoom.java:26						Random.Int(2) == 0 ? top + 1 : bottom - 1);
+ArmoryRoom.java:28				statue = new Point(left + 1, Random.Int(2) == 0 ? top + 1
+ArmoryRoom.java:31				statue = new Point(Random.Int(2) == 0 ? left + 1
+ArmoryRoom.java:34				statue = new Point(Random.Int(2) == 0 ? left + 1
+ArmoryRoom.java:41			int n = Random.IntRange(2, 3);
+ArmoryRoom.java:56			return Random.Int(6) == 0 ? new Bomb().random() : Generator
+ArmoryRoom.java:57					.random(Random.oneOf(Generator.Category.ARMOR,
+CryptRoom.java:21			Point c = center();
+CryptRoom.java:31				Painter.set(level, new Point(right - 1, top + 1), Terrain.STATUE);
+CryptRoom.java:32				Painter.set(level, new Point(right - 1, bottom - 1),
+CryptRoom.java:36				Painter.set(level, new Point(left + 1, top + 1), Terrain.STATUE);
+CryptRoom.java:37				Painter.set(level, new Point(left + 1, bottom - 1),
+CryptRoom.java:41				Painter.set(level, new Point(left + 1, bottom - 1),
+CryptRoom.java:43				Painter.set(level, new Point(right - 1, bottom - 1),
+CryptRoom.java:47				Painter.set(level, new Point(left + 1, top + 1), Terrain.STATUE);
+CryptRoom.java:48				Painter.set(level, new Point(right - 1, top + 1), Terrain.STATUE);
+FoliageRoom.java:26			int bushes = Random.Int(3);
+FoliageRoom.java:31			} else if (Random.Int(5) == 0) {
+FoliageRoom.java:36			if (Random.Int(100) == 0) {
+FoliageRoom.java:45			if (Dungeon.depth == 32 && Random.Float() < 0.75f) {
+FoliageRoom.java:66			if (Dungeon.depth == 32 && Random.Float() < 0.75f) {
+LaboratoryRoom.java:25			Point pot = null;
+LaboratoryRoom.java:27				pot = new Point(right - 1, Random.Int(2) == 0 ? top + 1
+LaboratoryRoom.java:30				pot = new Point(left + 1, Random.Int(2) == 0 ? top + 1
+LaboratoryRoom.java:33				pot = new Point(
+LaboratoryRoom.java:34						Random.Int(2) == 0 ? left + 1 : right - 1,
+LaboratoryRoom.java:37				pot = new Point(
+LaboratoryRoom.java:38						Random.Int(2) == 0 ? left + 1 : right - 1,
+LaboratoryRoom.java:47			int n = Random.IntRange(3, 5);
+LibraryRoom.java:23			Point a = null;
+LibraryRoom.java:24			Point b = null;
+LibraryRoom.java:27				a = new Point(left + 1, entrance.y - 1);
+LibraryRoom.java:28				b = new Point(left + 1, entrance.y + 1);
+LibraryRoom.java:32				a = new Point(right - 1, entrance.y - 1);
+LibraryRoom.java:33				b = new Point(right - 1, entrance.y + 1);
+LibraryRoom.java:37				a = new Point(entrance.x + 1, top + 1);
+LibraryRoom.java:38				b = new Point(entrance.x - 1, top + 1);
+LibraryRoom.java:42				a = new Point(entrance.x + 1, bottom - 1);
+LibraryRoom.java:43				b = new Point(entrance.x - 1, bottom - 1);
+LibraryRoom.java:54			int n = Random.IntRange(4, 5);
+MagicWellRoom.java:26			Point c = center();
+MagicWellRoom.java:33							(Class<? extends WellWater>)Random.element( WATERS );
+PitRoom.java:26			Point well = null;
+PitRoom.java:28				well = new Point(right - 1, Random.Int(2) == 0 ? top + 1
+PitRoom.java:31				well = new Point(left + 1, Random.Int(2) == 0 ? top + 1
+PitRoom.java:34				well = new Point(Random.Int(2) == 0 ? left + 1
+PitRoom.java:37				well = new Point(Random.Int(2) == 0 ? left + 1
+PitRoom.java:48			int loot = Random.Int(3);
+PitRoom.java:54				level.drop(Generator.random(Random.oneOf(Generator.Category.WEAPON,
+PitRoom.java:59			int n = Random.IntRange(1, 2);
+PitRoom.java:67			if (Random.Int(2) != 0) {
+PitRoom.java:73			return Generator.random(Random.oneOf(Generator.Category.POTION,
+PitRoom.java:79		public boolean canPlaceTrap(Point p) {
+PoolRoom.java:52			level.drop(prize(level), pos).type = Random.Int(3) == 0 ? Heap.Type.CHEST
+PoolRoom.java:74			if (Random.Int(3) != 0) {
+PoolRoom.java:80			prize = Generator.random(Random.oneOf(Generator.Category.WEAPON,
+PoolRoom.java:84				Item another = Generator.random(Random.oneOf(
+RatKingRoom.java:65			switch (Random.Int(10)) {
+RatKingRoom.java:73					prize = new Gold(Random.IntRange(100, 500));
+RatKingRoom2.java:72			switch (Random.Int(8)) {
+RatKingRoom2.java:92					prize = new Gold(Random.IntRange(100, 500));
+ShopRoom.java:93			Point itemPlacement = new Point(entrance());
+ShopRoom.java:135					itemsToSpawn.add((Random.Int(2) == 0 ? new Quarterstaff() : new Spear()).identify());
+ShopRoom.java:136					itemsToSpawn.add(Random.Int(2) == 0 ? new IncendiaryDart().quantity(Random.NormalIntRange(2, 4))
+ShopRoom.java:137							: new CurareDart().quantity(Random.NormalIntRange(1, 3)));
+ShopRoom.java:142					itemsToSpawn.add((Random.Int(2) == 0 ? new Sword() : new Mace()).identify());
+ShopRoom.java:143					itemsToSpawn.add(Random.Int(2) == 0 ? new CurareDart().quantity(Random.NormalIntRange(2, 5))
+ShopRoom.java:144							: new Shuriken().quantity(Random.NormalIntRange(3, 6)));
+ShopRoom.java:149					itemsToSpawn.add((Random.Int(2) == 0 ? new Longsword() : new BattleAxe()).identify());
+ShopRoom.java:150					itemsToSpawn.add(Random.Int(2) == 0 ? new Shuriken().quantity(Random.NormalIntRange(4, 7))
+ShopRoom.java:151							: new Javelin().quantity(Random.NormalIntRange(3, 6)));
+ShopRoom.java:165			itemsToSpawn.add(Random.Int(3) == 0 ? new PotionOfOverHealing() : new PotionOfHealing());
+ShopRoom.java:171			itemsToSpawn.add(Random.Int(3) == 0 ? new ScrollOfRegrowth() : new ScrollOfMagicMapping());
+ShopRoom.java:175				itemsToSpawn.add(Random.Int(2) == 0 ? Generator
+ShopRoom.java:180			switch (Random.Int(5)) {
+ShopRoom.java:197				itemsToSpawn.add(Random.Int(2) == 0 ? new Ankh()
+ShopRoom.java:231			switch (Random.Int(10)) {
+ShopRoom.java:257			Random.shuffle(itemsToSpawn);
+SpecialRoom.java:56			guaranteedWellDepth = Random.IntRange( 6, 14 );
+SpecialRoom.java:57			Random.shuffle(runSpecials);
+SpecialRoom.java:102					int newidx = Random.Int( floorSpecials.size() );
+StatueRoom.java:19			Point c = center();
+StorageRoom.java:22			boolean honeyPot = Random.Int(2) == 0;
+StorageRoom.java:24			int n = Random.IntRange(3, 4);
+StorageRoom.java:43			if (Random.Int(2) != 0) {
+StorageRoom.java:49			return Generator.random(Random.oneOf(Generator.Category.POTION,
+TrapsRoom.java:27			Painter.fill(level, this, 1, Random.element(traps));
+TrapsRoom.java:56			if (Random.Int(3) == 0) {
+TrapsRoom.java:73			if (Random.Int(4) != 0) {
+TrapsRoom.java:79			prize = Generator.random(Random.oneOf(Generator.Category.WEAPON,
+TrapsRoom.java:83				Item another = Generator.random(Random.oneOf(
+TreasuryRoom.java:24			Heap.Type heapType = Random.Int(2) == 0 ? Heap.Type.CHEST
+TreasuryRoom.java:27			int n = Random.IntRange(3, 4);
+TreasuryRoom.java:35						Generator.random(Random.oneOf(Generator.Category.POTION, Generator.Category.SCROLL, Generator.Category.FOOD, Generator.Category.BERRY, Generator.Category.MUSHROOM, Generator.Category.SEED))
+TreasuryRoom.java:45					level.drop(new Gold(Random.IntRange(5, 12)), pos);
+WeakFloorRoom.java:22					Painter.drawInside(level, this, new Point(left, i),
+WeakFloorRoom.java:23							Random.IntRange(1, width() - 3), Terrain.EMPTY_SP);
+WeakFloorRoom.java:27					Painter.drawInside(level, this, new Point(right, i),
+WeakFloorRoom.java:28							Random.IntRange(1, width() - 3), Terrain.EMPTY_SP);
+WeakFloorRoom.java:32					Painter.drawInside(level, this, new Point(i, top),
+WeakFloorRoom.java:33							Random.IntRange(1, height() - 3), Terrain.EMPTY_SP);
+WeakFloorRoom.java:37					Painter.drawInside(level, this, new Point(i, bottom),
+WeakFloorRoom.java:38							Random.IntRange(1, height() - 3), Terrain.EMPTY_SP);
+BlacksmithRoom.java:37				level.drop(Generator.random(Random.oneOf(Generator.Category.ARMOR,
+BurnedRoom.java:24			//past 8x8 each point of width/height decreases fill by 3%
+BurnedRoom.java:35					switch (Random.Int( 5 )) {
+BurnedRoom.java:58		public boolean canModifyTerrain(Point p) {
+BurnedRoom.java:63		public boolean canPlaceTrap(Point p) {
+FissureRoom.java:26				Point p = center();
+FissureRoom.java:42								|| (Math.min( v, h ) == floorW && Random.Float() > edgeFloorChance)) {
+GardenRoom.java:38			Point center = center();
+GardenRoom.java:45					Painter.drawLine(level, new Point(left+2, center.y), new Point(right-2, center.y), Terrain.HIGH_GRASS);
+GardenRoom.java:46					Painter.drawLine(level, new Point(center.x, top+2), new Point(center.x, bottom-2), Terrain.HIGH_GRASS);
+GardenRoom.java:47					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y-1)));
+GardenRoom.java:48					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y-1)));
+GardenRoom.java:49					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y+1)));
+GardenRoom.java:50					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y+1)));
+GardenRoom.java:54				} else if (width() > height() || (width() == height() && Random.Int(2) == 0)){
+GardenRoom.java:55					Painter.drawLine(level, new Point(center.x, top+2), new Point(center.x, bottom-2), Terrain.HIGH_GRASS);
+GardenRoom.java:56					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y)));
+GardenRoom.java:57					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y)));
+GardenRoom.java:61					Painter.drawLine(level, new Point(left+2, center.y), new Point(right-2, center.y), Terrain.HIGH_GRASS);
+GardenRoom.java:62					level.plant( randomSeed(), level.pointToCell(new Point(center.x, center.y-1)));
+GardenRoom.java:63					level.plant( randomSeed(), level.pointToCell(new Point(center.x, center.y+1)));
+GrassyGraveRoom.java:27			int index = Random.Int( nGraves );
+GrassyGraveRoom.java:29			int shift = Random.Int( 2 );
+GrassyGraveRoom.java:32						left + 1 + shift + i * 2 + (top + 2 + Random.Int( h-2 )) * level.getWidth() :
+GrassyGraveRoom.java:33						(left + 2 + Random.Int( w-2 )) + (top + 1 + shift + i * 2) * level.getWidth();
+PillarsRoom.java:37			if (minDim == 7 || Random.Int(2) == 0){
+PillarsRoom.java:43				if (Random.Int(2) == 0) {
+PillarsRoom.java:44					pillarX = Random.IntRange(left + 1 + pillarInset, right - pillarSize - pillarInset);
+PillarsRoom.java:48					pillarY = Random.IntRange(top + 1 + pillarInset, bottom - pillarSize - pillarInset);
+PillarsRoom.java:69				float percentSkew = Math.round(Random.Float() * minSpaces) / minSpaces;
+PlatformRoom.java:35			ArrayList<Rect> platforms = new ArrayList<>();
+PlatformRoom.java:36			splitPlatforms( new Rect(left+2, top+2, right-2, bottom-2), platforms);
+PlatformRoom.java:38			for (Rect platform : platforms){
+PlatformRoom.java:49		private void splitPlatforms( Rect curPlatform, ArrayList<Rect> allPlatforms ){
+PlatformRoom.java:53			if (Random.Float() < (curArea-25)/11f){
+PlatformRoom.java:55						(curPlatform.width() == curPlatform.height() && Random.Int(2) == 0)){
+PlatformRoom.java:58					int splitX = Random.IntRange( curPlatform.left+2, curPlatform.right-2);
+PlatformRoom.java:59					splitPlatforms( new Rect( curPlatform.left, curPlatform.top, splitX-1, curPlatform.bottom) , allPlatforms);
+PlatformRoom.java:60					splitPlatforms( new Rect( splitX+1, curPlatform.top, curPlatform.right, curPlatform.bottom) , allPlatforms);
+PlatformRoom.java:63					int bridgeY = Random.NormalIntRange(curPlatform.top, curPlatform.bottom);
+PlatformRoom.java:64					allPlatforms.add( new Rect( splitX - 1, bridgeY, splitX + 1, bridgeY));
+PlatformRoom.java:69					int splitY = Random.IntRange( curPlatform.top+2, curPlatform.bottom-2);
+PlatformRoom.java:70					splitPlatforms( new Rect( curPlatform.left, curPlatform.top, curPlatform.right, splitY-1) , allPlatforms);
+PlatformRoom.java:71					splitPlatforms( new Rect( curPlatform.left, splitY+1, curPlatform.right, curPlatform.bottom) , allPlatforms);
+PlatformRoom.java:74					int bridgeX = Random.NormalIntRange(curPlatform.left, curPlatform.right);
+PlatformRoom.java:75					allPlatforms.add( new Rect( bridgeX, splitY-1, bridgeX, splitY+1));
+SegmentedRoom.java:38			createWalls( level, new Rect(left+1, top+1, right-1, bottom-1));
+SegmentedRoom.java:41		private void createWalls( Level level, Rect area ){
+SegmentedRoom.java:50			if (area.width() > area.height() || (area.width() == area.height() && Random.Int(2) == 0)){
+SegmentedRoom.java:53					int splitX = Random.IntRange(area.left+2, area.right-2);
+SegmentedRoom.java:59						Painter.drawLine(level, new Point(splitX, area.top), new Point(splitX, area.bottom), Terrain.WALL);
+SegmentedRoom.java:61						int spaceTop = Random.IntRange(area.top, area.bottom-1);
+SegmentedRoom.java:65						createWalls(level, new Rect(area.left, area.top, splitX-1, area.bottom));
+SegmentedRoom.java:66						createWalls(level, new Rect(splitX+1, area.top, area.right, area.bottom));
+SegmentedRoom.java:75					int splitY = Random.IntRange(area.top+2, area.bottom-2);
+SegmentedRoom.java:81						Painter.drawLine(level, new Point(area.left, splitY), new Point(area.right, splitY), Terrain.WALL);
+SegmentedRoom.java:83						int spaceLeft = Random.IntRange(area.left, area.right-1);
+SegmentedRoom.java:87						createWalls(level, new Rect(area.left, area.top, area.right, splitY-1));
+SegmentedRoom.java:88						createWalls(level, new Rect(area.left, splitY+1, area.right, area.bottom));
+SewerBossEntranceRoom.java:32		public boolean canConnect(Point p) {
+SewerBossEntranceRoom.java:48			level.exit = level.pointToCell(new Point(left+width()/2, top+1));
+StandardRoom.java:62			int ordinal = Random.chances(probs);
+StandardRoom.java:140				return rooms.get(Random.chances(chances[Dungeon.depth])).newInstance();
+StripedRoom.java:24				if (width() > height() || (width() == height() && Random.Int(2) == 0)) {
+StudyRoom.java:56			Point center = center();
+StudyRoom.java:64				level.drop(Generator.random( Random.oneOf(
+SafeLevel.java:157				Item item = Random.element(heapstogen);
+SafeLevel.java:509					if (Random.Int(5) == 0) {
+SafeLevel.java:512						drop(new Gold(Random.Int(500, 1500)), i).type = Heap.Type.CHEST;
+SewerBossLevel.java:50			return 2+Random.chances(new float[]{1, 1, 1});
+SkeletonBossLevel.java:104			entrance = (TOP + HALL_HEIGHT + 2 + Random.Int(CHAMBER_HEIGHT - 1))
+SkeletonBossLevel.java:105					* getWidth() + LEFT + (/* 1 + */Random.Int(HALL_WIDTH - 2));
+SkeletonBossLevel.java:118				if (map[i] == Terrain.EMPTY && Random.Int(10) == 0) {
+SkeletonBossLevel.java:120				} else if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+SkeletonBossLevel.java:135				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+SkeletonBossLevel.java:141				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .20) {
+SkeletonBossLevel.java:144				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .25) {
+SkeletonBossLevel.java:147				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .30) {
+SkeletonBossLevel.java:177					pos = Random.IntRange(LEFT + 1, LEFT + HALL_WIDTH - 2)
+SkeletonBossLevel.java:178							+ Random.IntRange(TOP + HALL_HEIGHT + 1, TOP
+SkeletonBossLevel.java:208					boss.pos = Random.Int(getLength());
+SokobanCastle.java:227				Item item = Random.element(heapstogen);
+SokobanCastle.java:646					if (first && Random.Int(5) == 0) {
+SokobanCastle.java:649						drop(new Gold(Random.Int(goldmin, goldmax)), i).type = Heap.Type.CHEST;
+SokobanIntroLevel.java:157				Item item = Random.element(heapstogen);
+SokobanIntroLevel.java:592					if (first && Random.Int(5) == 0) {
+SokobanIntroLevel.java:595						drop(new Gold(Random.Int(goldmin, goldmax)), i).type = Heap.Type.CHEST;
+SokobanPuzzlesLevel.java:228				Item item = Random.element(heapstogen);
+SokobanPuzzlesLevel.java:672					if (first && Random.Int(5) == 0) {
+SokobanPuzzlesLevel.java:675						drop(new Gold(Random.Int(goldmin, goldmax)), i).type = Heap.Type.CHEST;
+SokobanTeleportLevel.java:226				Item item = Random.element(heapstogen);
+SokobanTeleportLevel.java:716					if (first && Random.Int(5) == 0) {
+SokobanTeleportLevel.java:719						drop(new Gold(Random.Int(goldmin, goldmax)), i).type = Heap.Type.CHEST;
+SokobanVaultLevel.java:156				Item item = Random.element(heapstogen);
+SokobanVaultLevel.java:502				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .20) {
+SokobanVaultLevel.java:505				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .25) {
+SokobanVaultLevel.java:508				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .30) {
+SokobanVaultLevel.java:590				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Int(100) > 70) {
+SokobanVaultLevel.java:594					} else if (first && Random.Int(50) == 0) {
+SokobanVaultLevel.java:597						drop(new Gold(Random.Int(goldmin, goldmax)), i).type = Heap.Type.CHEST;
+TenguDenLevel.java:46			return 3 + Random.chances(new float[]{1, 1, 1});
+TenguDenLevel.java:67				room = Random.element(rooms);
+ThiefBossLevel.java:103			entrance = (TOP + HALL_HEIGHT + 2 + Random.Int(CHAMBER_HEIGHT - 1))
+ThiefBossLevel.java:104					* getWidth() + LEFT + (/* 1 + */Random.Int(HALL_WIDTH - 2));
+ThiefBossLevel.java:116				if (map[i] == Terrain.EMPTY && Random.Int(10) == 0) {
+ThiefBossLevel.java:118				} else if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+ThiefBossLevel.java:147					pos = Random.IntRange(LEFT + 1, LEFT + HALL_WIDTH - 2)
+ThiefBossLevel.java:148							+ Random.IntRange(TOP + HALL_HEIGHT + 1, TOP
+ThiefBossLevel.java:177					boss.pos = Random.Int(getLength());
+ThiefCatchLevel.java:45			return 4+Random.chances(new float[]{1, 1, 1});
+ThiefCatchLevel.java:80			if (Random.Int(10) == 0 && !Dungeon.limitedDrops.armband.dropped()){
+ThiefCatchLevel.java:85				if (Random.Int(5) == 0) {
+ThiefCatchLevel.java:86					switch (Random.Int(3)) {
+TownLevel.java:154			switch (Random.Int(10)) {
+TownLevel.java:304				if (Random.Int(10)<2 && map[i]==Terrain.EMPTY){
+TownLevel.java:317			switch (Random.Int(10)) {
+TownLevel.java:337					prize = new Gold(Random.IntRange(1, 5));
+FleecingTrap.java:53						item = Random.element(bag.items);
+FleecingTrap.java:60							int n = Random.NormalIntRange(1, (item.quantity() + 1) / 2);
+GrippingTrap.java:18						(Dungeon.depth + 3) - Random.IntRange(0, c.dr() / 2));
+LightningTrap.java:29				ch.damage(Math.max(1, Random.Int(ch.HP / 3, 2 * ch.HP / 3)),
+LightningTrap.java:51					Random.IntRange(3, 4));
+VaultLevel.java:54				if (Random.Int(2) == 0) {
+VaultLevel.java:55					left = Random.Int(1, ROOM_LEFT - 3);
+VaultLevel.java:59					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+VaultLevel.java:61				if (Random.Int(2) == 0) {
+VaultLevel.java:62					top = Random.Int(2, ROOM_TOP - 3);
+VaultLevel.java:66					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+VaultLevel.java:74					exit = Random.Int(left, right) + (top - 1) * getWidth();
+VaultLevel.java:85			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+VaultLevel.java:86					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+VaultLevel.java:110					if (Random.Int(8) <= n) {
+VaultLevel.java:117				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+VaultLevel.java:123				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .15) {
+VaultLevel.java:126				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .10) {
+VaultLevel.java:129				if (map[i] == Terrain.EMPTY && heaps.get(i) == null && Random.Float() < .10) {
+VaultLevel.java:141				drop(new Gold(Random.Int(100, 300)), pos);
+ZotBossLevel.java:79				if (Random.Int(2) == 0) {
+ZotBossLevel.java:80					left = Random.Int(1, ROOM_LEFT - 3);
+ZotBossLevel.java:84					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+ZotBossLevel.java:86				if (Random.Int(2) == 0) {
+ZotBossLevel.java:87					top = Random.Int(2, ROOM_TOP - 3);
+ZotBossLevel.java:91					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+ZotBossLevel.java:99					exit = Random.Int(left, right) + (top - 1) * getWidth();
+ZotBossLevel.java:113			arenaDoor = Random.Int(ROOM_LEFT, ROOM_RIGHT) + (ROOM_BOTTOM + 1)
+ZotBossLevel.java:117			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+ZotBossLevel.java:118					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+ZotBossLevel.java:142					if (Random.Int(8) <= n) {
+ZotBossLevel.java:176					boss.pos = Random.Int(getLength());
+Blindweed.java:31				int len = Random.Int(5, 10);
+Plant.java:80				if (Random.Int(5 - (naturalismLevel / 2)) == 0) {
+Plant.java:85				if (Random.Int(5 - naturalismLevel) == 0) {
+Starflower.java:31			if (Random.Int(3) == 0) {
+QuickSlot.java:24		// direct array interaction methods, everything should build from these
+QuickSlot.java:91			return Random.element(result);
+AmuletScene.java:110				timer = Random.Float(0.5f, 5f);
+InterlevelScene.java:34		private static final String TXT_RESURRECTING = Messages.get(InterlevelScene.class, "resurrect");
+InterlevelScene.java:59			DESCEND, ASCEND, CONTINUE, RESURRECT, RETURN, FALL, PORT1, PORT2, PORT3, PORT4,
+InterlevelScene.java:104				case RESURRECT:
+InterlevelScene.java:191							case RESURRECT:
+InterlevelScene.java:192								resurrect();
+InterlevelScene.java:352			} else if (Dungeon.townCheck(Dungeon.depth) && (Dungeon.depth >= Statistics.realdeepestFloor || Random.Int(10) < 2)) {
+InterlevelScene.java:437		private void resurrect() throws IOException {
+InterlevelScene.java:442				Dungeon.hero.resurrect(Dungeon.depth);
+InterlevelScene.java:447				Dungeon.hero.resurrect(-1);
+SurfaceScene.java:68			Point s = Camera.main.cameraToScreen(vx, vy);
+SurfaceScene.java:84					float size = Random.Float();
+SurfaceScene.java:86					star.x = Random.Float(SKY_WIDTH) - size / 2;
+SurfaceScene.java:87					star.y = Random.Float(SKY_HEIGHT) - size / 2;
+SurfaceScene.java:96						+ Random.Float(range / NCLOUDS), dayTime);
+SurfaceScene.java:245					index = Random.Int(3);
+SurfaceScene.java:265				x = Random.Float(SKY_WIDTH + width()) - width();
+SurfaceScene.java:320			private double a = Random.Float(5);
+SurfaceScene.java:329				frame(88 + Random.Int(4) * WIDTH, 60, WIDTH, HEIGHT);
+SurfaceScene.java:340				a += Random.Float(Game.elapsed * 5);
+AssassinSprite.java:57				if (Random.Int(5) == 0) {
+CharSprite.java:89			turnTo(ch.pos, Random.Int(Dungeon.level.getLength()));
+CharSprite.java:94		public PointF worldToCamera(int cell) {
+CharSprite.java:98			return new PointF(((cell % Dungeon.level.getWidth()) + 0.5f) * csize - width * 0.5f,
+CharSprite.java:103			point(worldToCamera(cell));
+CharSprite.java:224		public void bloodBurstA(PointF from, int damage) {
+CharSprite.java:226				PointF c = center();
+CharSprite.java:228				Splash.at(c, PointF.angle(from, c), 3.1415926f / 2, blood(), n);
+CharSprite.java:450			public PointF start;
+CharSprite.java:451			public PointF end;
+CharSprite.java:455			public JumpTweener(Visual visual, PointF pos, float height, float time) {
+CharSprite.java:459				start = visual.point();
+CharSprite.java:467				visual.point(PointF.inter(start, end, progress).offset(0,
+DemonGooSprite.java:90				speed.polar(-Random.Float(PointF.PI), Random.Float(32, 48));
+GooSprite.java:90				speed.polar(-Random.Float(PointF.PI), Random.Float(32, 48));
+GreyOniSprite.java:40			if (Random.Float() < 0.5f) {
+HeroSprite.java:89		public void bloodBurstA(PointF from, int damage) {
+HeroSprite.java:117			RectF frame = avatar.texture.uvRect(1, 0, FRAME_WIDTH, FRAME_HEIGHT);
+ItemSprite.java:89		public PointF worldToCamera(int cell) {
+ItemSprite.java:92			return new PointF(cell % Dungeon.level.getWidth() * csize + (csize - SIZE) * 0.5f,
+ItemSprite.java:98				point(worldToCamera(p));
+ItemSprite.java:115						Random.Float(0.9f, 1.1f));
+MissileSprite.java:38			point(DungeonTilemap.tileToWorld(from));
+MissileSprite.java:39			PointF dest = DungeonTilemap.tileToWorld(to);
+MissileSprite.java:41			PointF d = PointF.diff(dest, point());
+MissileSprite.java:42			speed.set(d).normalize().scale(SPEED);
+MobSprite.java:41			angularSpeed = Random.Int(2) == 0 ? -720 : 720;
+MobSprite.java:43			parent.add(new ScaleTweener(this, new PointF(0, 0), FALL_TIME) {
+MonkSprite.java:40			if (Random.Float() < 0.5f) {
+OniSprite.java:40			if (Random.Float() < 0.5f) {
+PoisonGooSprite.java:90				speed.polar(-Random.Float(PointF.PI), Random.Float(32, 48));
+RatKingSprite.java:16			festive = (Random.Int(5) == 0);
+SeniorSprite.java:40			if (Random.Float() < 0.3f) {
+SheepSprite.java:27			curFrame = Random.Int(curAnim.frames.length);
+SokobanBlackSheepSprite.java:27			curFrame = Random.Int(curAnim.frames.length);
+SokobanCornerSheepSprite.java:27			curFrame = Random.Int(curAnim.frames.length);
+SokobanSheepSprite.java:27			curFrame = Random.Int(curAnim.frames.length);
+SokobanSheepSwitchSprite.java:27			curFrame = Random.Int(curAnim.frames.length);
+TenguSprite.java:74				if (Random.Int(10) == 0) {
+TenguSprite.java:78				if (Random.Int(20) == 0) {
+ThiefKingSprite.java:90				if (Random.Int(10) == 0) {
+ThiefKingSprite.java:94				if (Random.Int(10) == 0) {
+ThiefKingSprite.java:95					Buff.affect(enemy, Poison.class).set(Random.Int(7, 9) * Poison.durationFactor(enemy));
+TinkererSprite.java:88					PointF p = TinkererSprite.this.center();
+TinkererSprite.java:89					point(p.x, p.y);
+WandmakerSprite.java:88					PointF p = WandmakerSprite.this.center();
+WandmakerSprite.java:89					point(p.x, p.y);
+AttackIndicator.java:99					lastTarget = Random.element(candidates);
+Compass.java:16		private PointF cellCenter;
+Compass.java:18		private PointF lastScroll = new PointF();
+Compass.java:40				PointF scroll = Camera.main.scroll;
+Compass.java:43					PointF center = Camera.main.center().offset(scroll);
+ScrollPane.java:60			Point p = camera().cameraToScreen(x, y);
+ScrollPane.java:91					PointF p = content.camera.screenToCamera((int) touch.current.x,
+ScrollPane.java:99			private PointF lastPos = new PointF();
+ScrollPane.java:107					c.scroll.offset(PointF.diff(lastPos, t.current)
+ScrollPane.java:124				} else if (PointF.distance(t.current, t.start) > dragThreshold) {
+Touchscreen.java:73			public PointF start;
+Touchscreen.java:74			public PointF current;
+Touchscreen.java:82				start = new PointF(x, y);
+Touchscreen.java:83				current = new PointF(x, y);
+BitmapTextMultiline.java:48			PointF metrics = new PointF();
+BitmapTextMultiline.java:76						RectF rect = font.get(word.charAt(k));
+BitmapTextMultiline.java:78						float w = font.width(rect);
+BitmapTextMultiline.java:79						float h = font.height(rect);
+BitmapTextMultiline.java:85							vertices[2] = rect.left;
+BitmapTextMultiline.java:86							vertices[3] = rect.top;
+BitmapTextMultiline.java:91							vertices[6] = rect.right;
+BitmapTextMultiline.java:92							vertices[7] = rect.top;
+BitmapTextMultiline.java:97							vertices[10] = rect.right;
+BitmapTextMultiline.java:98							vertices[11] = rect.bottom;
+BitmapTextMultiline.java:103							vertices[14] = rect.left;
+BitmapTextMultiline.java:104							vertices[15] = rect.bottom;
+BitmapTextMultiline.java:126		private void getWordMetrics(String word, PointF metrics) {
+BitmapTextMultiline.java:134				RectF rect = font.get(word.charAt(i));
+BitmapTextMultiline.java:135				w += font.width(rect) + (w > 0 ? font.tracking : 0);
+BitmapTextMultiline.java:136				h = Math.max(h, font.height(rect));
+BitmapTextMultiline.java:147			PointF metrics = new PointF();
+BitmapTextMultiline.java:248			private PointF metrics = new PointF();
+Camera.java:34		public PointF scroll;
+Camera.java:105			scroll = new PointF();
+Camera.java:148				shakeX = Random.Float(-shakeMagX, +shakeMagX) * damping;
+Camera.java:149				shakeY = Random.Float(-shakeMagY, +shakeMagY) * damping;
+Camera.java:158		public PointF center() {
+Camera.java:159			return new PointF(width / 2, height / 2);
+Camera.java:170		public void focusOn(PointF point) {
+Camera.java:171			focusOn(point.x, point.y);
+Camera.java:178		public PointF screenToCamera(int x, int y) {
+Camera.java:179			return new PointF(
+Camera.java:184		public Point cameraToScreen(float x, float y) {
+Camera.java:185			return new Point(
+BitmaskEmitter.java:37				x = Random.Float(frame.width()) * mapW;
+BitmaskEmitter.java:38				y = Random.Float(frame.height()) * mapH;
+Emitter.java:41		public void pos(PointF p) {
+Emitter.java:75			time = Random.Float(interval);
+Emitter.java:105						x + Random.Float(width),
+Emitter.java:106						y + Random.Float(height));
+Emitter.java:111						target.x + Random.Float(target.width),
+Emitter.java:112						target.y + Random.Float(target.height));
+Tilemap.java:33		private volatile Rect updated;
+Tilemap.java:35		private Rect updating;
+Tilemap.java:52			updated = new Rect();
+Tilemap.java:83			updated.union(cell % mapWidth, cell / mapWidth);
+Tilemap.java:87			updating = new Rect(updated);
+CameraScrollTweener.java:11		public PointF start;
+CameraScrollTweener.java:12		public PointF end;
+CameraScrollTweener.java:14		public CameraScrollTweener(Camera camera, PointF pos, float time) {
+CameraScrollTweener.java:24			camera.scroll = PointF.inter(start, end, progress);
+PosTweener.java:11		public PointF start;
+PosTweener.java:12		public PointF end;
+PosTweener.java:14		public PosTweener(Visual visual, PointF pos, float time) {
+PosTweener.java:18			start = visual.point();
+PosTweener.java:24			visual.point(PointF.inter(start, end, progress));
+ScaleTweener.java:11		public PointF start;
+ScaleTweener.java:12		public PointF end;
+ScaleTweener.java:14		public ScaleTweener(Visual visual, PointF scale, float time) {
+ScaleTweener.java:24			visual.scale = PointF.inter(start, end, progress);
+Visual.java:15		public PointF scale;
+Visual.java:16		public PointF origin;
+Visual.java:29		public PointF speed;
+Visual.java:30		public PointF acc;
+Visual.java:36		private PointF lastScale = new PointF(), lastOrigin = new PointF();
+Visual.java:44			scale = new PointF(1, 1);
+Visual.java:45			origin = new PointF();
+Visual.java:51			speed = new PointF();
+Visual.java:52			acc = new PointF();
+Visual.java:101		public PointF point() {
+Visual.java:102			return new PointF(x, y);
+Visual.java:105		public PointF point(PointF p) {
+Visual.java:111		public Point point(Point p) {
+Visual.java:117		public PointF center() {
+Visual.java:118			return new PointF(x + width / 2, y + height / 2);
+Visual.java:121		public PointF center(PointF p) {
+Visual.java:220		public boolean overlapsPoint(float x, float y) {
+Visual.java:224		public boolean overlapsScreenPoint(int x, int y) {
+Visual.java:227				PointF p = c.screenToCamera(x, y);
+Visual.java:228				return overlapsPoint(p.x, p.y);

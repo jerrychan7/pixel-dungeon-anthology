@@ -1,0 +1,50 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java** — 48 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.scenes.PixelScene;
+8	import com.github.epd.sprout.ui.RenderedTextMultiline;
+9	import com.github.epd.sprout.ui.Window;
+10	import com.watabou.gltextures.SmartTexture;
+11	import com.watabou.gltextures.TextureCache;
+12	import com.watabou.noosa.Image;
+13	import com.watabou.noosa.TextureFilm;
+14	
+15	public class WndInfoBuff extends Window {
+16	
+17		private static final float GAP = 2;
+18	
+19		private static final int WIDTH = 120;
+20	
+21		private SmartTexture icons;
+22		private TextureFilm film;
+23	
+24		public WndInfoBuff(Buff buff) {
+25			super();
+26	
+27			IconTitle titlebar = new IconTitle();
+28	
+29			icons = TextureCache.get(Assets.BUFFS_LARGE);
+30			film = new TextureFilm(icons, 16, 16);
+31	
+32			Image buffIcon = new Image(icons);
+33			buffIcon.frame(film.get(buff.icon()));
+34	
+35			titlebar.icon(buffIcon);
+36			titlebar.label(Messages.titleCase(buff.toString()), Window.TITLE_COLOR);
+37			titlebar.setRect(0, 0, WIDTH, 0);
+38			add(titlebar);
+39	
+40			RenderedTextMultiline txtInfo = PixelScene.renderMultiline(buff.desc(), 6);
+41			txtInfo.maxWidth(WIDTH);
+42			txtInfo.setPos(titlebar.left(), titlebar.bottom() + GAP);
+43			add(txtInfo);
+44	
+45			resize(WIDTH, (int) (txtInfo.top() + txtInfo.height()));
+46		}
+47	}
+48	

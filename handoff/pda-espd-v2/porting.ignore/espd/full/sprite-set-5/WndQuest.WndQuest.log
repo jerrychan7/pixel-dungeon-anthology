@@ -1,0 +1,12 @@
+**WndQuest** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndQuest.java:9
+**Signature:** `(NPC questgiver, String text)`
+
+```java
+9		public WndQuest(NPC questgiver, String text) {
+10			super(questgiver.sprite(), Utils.capitalize(questgiver.name), text);
+11		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** sprite (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147), capitalize (app/src/main/java/com/github/epd/sprout/utils/Utils.java:11), NPC (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java:12)

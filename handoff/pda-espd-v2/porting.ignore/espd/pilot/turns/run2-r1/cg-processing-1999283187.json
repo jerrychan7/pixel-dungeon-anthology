@@ -1,0 +1,126 @@
+{
+  "symbol": "processing",
+  "targets": [
+    {
+      "name": "processing",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 154,
+      "id": "method:6092c809c77d2765994f7c4953586be9",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::processing",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "processing",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 154,
+        "id": "method:6092c809c77d2765994f7c4953586be9",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::processing",
+        "language": "java"
+      },
+      "roots": [
+        "method:6092c809c77d2765994f7c4953586be9"
+      ],
+      "callers": [
+        {
+          "id": "method:44b8c4bbe35b8b3aa355ce26288473eb",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 418,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            429
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6fd95a3b48c888284d51e717043e17fb",
+          "name": "destroy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 369,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            384
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:44b8c4bbe35b8b3aa355ce26288473eb",
+          "target": "method:6092c809c77d2765994f7c4953586be9",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.processing"
+          },
+          "line": 429,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:6fd95a3b48c888284d51e717043e17fb",
+          "target": "method:6092c809c77d2765994f7c4953586be9",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.processing"
+          },
+          "line": 384,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 418,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        429
+      ],
+      "recursive": false
+    },
+    {
+      "name": "destroy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 369,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        384
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 100000,
+  "truncated": false
+}

@@ -1,0 +1,6 @@
+$ node scripts/check-refs.ts
+docs/research/technical/webmcp.md:21:136  行段不在符号 update 内部：update:71-80  ← 1. `onSession` 仅表示已有会话。[建立场景和更新帧](../../../src/ui/game-view.ts#startDungeon:197-249)时，`ui.onHud` 也不代表已经轮到玩家。`hud.frame(...)` 之后只记下就绪状态；[镜头随后才更新](../../../src/render/scene-loop.ts#update:71-80)，[绘制还可能跳过](../../../src/platform/Game.ts#onDrawFrame)。建议给 [SceneLoop.draw](../../../src/render/scene-loop.ts#draw:97-105) 加一个通用的可选回调，只在 `endFrame()` 成功后通知界面。复核仍是同层、可输入、已授权，再发布快照。首次发布时启用工具。不要保存上一层的 `hud` 引用。[切换语言](../../../src/ui/game-view.ts#startDungeon:322-339)也会再发 `onHud`，只刷新文案和版本，不重复注册。
+docs/research/technical/webmcp.md:21:251  行段不在符号 draw 内部：draw:97-105  ← 1. `onSession` 仅表示已有会话。[建立场景和更新帧](../../../src/ui/game-view.ts#startDungeon:197-249)时，`ui.onHud` 也不代表已经轮到玩家。`hud.frame(...)` 之后只记下就绪状态；[镜头随后才更新](../../../src/render/scene-loop.ts#update:71-80)，[绘制还可能跳过](../../../src/platform/Game.ts#onDrawFrame)。建议给 [SceneLoop.draw](../../../src/render/scene-loop.ts#draw:97-105) 加一个通用的可选回调，只在 `endFrame()` 成功后通知界面。复核仍是同层、可输入、已授权，再发布快照。首次发布时启用工具。不要保存上一层的 `hud` 引用。[切换语言](../../../src/ui/game-view.ts#startDungeon:322-339)也会再发 `onHud`，只刷新文案和版本，不重复注册。
+
+检查了 81 份文档、4201 份源码，共 12865 条引用（跳过 299 条外链）：2 个错误，0 个警告。
+[ELIFECYCLE] Command failed with exit code 1.

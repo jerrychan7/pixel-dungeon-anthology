@@ -1,0 +1,46 @@
+
+Callers of "speed" (14):
+
+method com.github.epd.sprout.actors::Char::speed (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:244
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:66, 67
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:77
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:962
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:206
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:892
+
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:68, 69
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:929
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:141
+
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:402
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:124
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:136
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:174
+
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:63, 64
+
+method      speed
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:156
+

@@ -1,0 +1,11 @@
+Callers of "degrade" (9):
+method com.github.epd.sprout.items::Item::degrade (java) — items/Item.java:334
+  items/wands/Wand.java:231
+  items/weapon/melee/relic/RelicMeleeWeapon.java:175
+  items/armor/Armor.java:165
+  items/Item.java:343
+  items/weapon/melee/MeleeWeapon.java:60
+  items/Item.java:497
+  items/weapon/Weapon.java:220
+  Bones.java:177
+  actors/blobs/WaterOfTransmutation.java:183

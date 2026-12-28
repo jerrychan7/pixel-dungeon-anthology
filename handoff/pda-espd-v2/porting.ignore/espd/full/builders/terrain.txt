@@ -1,0 +1,43 @@
+## 先定位门，再由房间和关卡先后写地形
+
+[RegularPainter](P/RegularPainter#RegularPainter,paint) 收到非空引用时，先找最小横纵坐标，再把所有房间原地平移到最小坐标各为一，最大右、下坐标各加二就是新宽高。[设尺寸](L/Level#setSize)重建地图，按楼层感觉填墙或裂隙，重置探索、可见、视野和地形标志数组并通知寻路器。传空列表也会重设为 2×2；传 `null` 才保留原尺寸与地图，长度为零立即返回假，否则局部改用空列表。正常[关卡入口](L/RegularLevel#build)已排除空引用，不能据此把两个分支合并。
+
+- 按列表顺序，每房先[定门位](P/RegularPainter#placeDoors)，紧接着调用该房的 `paint`，不是先定全层的门。按[有序映射](R/Room#connected)检查每个邻房，值为空才从交集枚举双方都准的点，随机选一个，两边换成**同一扇门**。正常建边已检查共同点；若后来位置变了导致候选为空，[集合抽取](U/Random#element:110-115)返回空，不能凭空补一个合法位置。[门](R/Room#Door,Type,set:333-337)初始为空地类型，用 `set` 只能改成声明顺序更靠后的类型，例如[出口房](R/standard/ExitRoom#paint)要求普通门不能降低已锁门的等级。
+- 全部房间画完才[逐房写门](P/RegularPainter#paintDoors)。先试[打通](P/RegularPainter#joinRooms)：双方都是空房，共墙坐标差至少三，含端点长度不等于两房沿墙尺寸最大值，垂直墙两房宽度之和不超过十（水平墙看高度），就把共墙去两端的部分填空，不删连接或门对象。否则空地门写空地，通道门取[本层通道地形](L/Level#tunnelTile)（裂隙层为特殊空地），未锁、隐藏、路障、锁门分别直接写普通门、暗门、路障、锁门。[坑房](R/special/PitRoom#paint:20-24)的单向门在这个分派里没有分支，保留原格。
+- [普通门](P/RegularPainter#paintDoors:141-148)深度不超过一必明，二到五按 `Int(12-depth)` 为零藏门，再深则按 `Int(6)` 为零。双向记录会写两次，第二次能覆盖第一次；[大厅的时间指标](L/HallsLevel#setPar)在写门前读 `secretDoors`，不要顺手把随机暗门回填到这一计算。[墓穴](L/CatacombLevel#build)、[裂隙](L/ChasmLevel#build)、[最后商店](L/LastShopLevel#build)成功后还把地图里的暗门全部改明；前者预设普通感觉，后两者预设裂隙。
+
+## 水、草和陷阱不是同一次采样
+
+[水](P/RegularPainter#waterFill,waterSmoothness,setWater,paintWater)和[草](P/RegularPainter#grassFill,grassSmoothness,setGrass,paintGrass)各有默认零的填充率和平滑次数，设置后返回自身；填充率大于零才按先水后草的顺序各生成一张[斑块图](L/Patch#generate)，开启填充率修正。修正的是整张布尔图，不是最终地形比例：非空列表按[房间允许改动的点](R/Room#terrainModifiablePoints,canModifyTerrain)先列后行枚举，空列表扫全图，均只取命中且当前仍是空地的格。水立即写，所以草不能覆盖水。草先收集再逐项抽高度；统计的是斑块图八邻为真的个数，加一除以十二，随机小于它才写高草，不数地图上的草，也不去重。无边界保护，若自备地图让边界空地入选，八邻索引可能越界。
+
+[陷阱字段与入口](P/RegularPainter#nTraps,trapChances,paint:94-100)是私有数量零、权重未初始化，没有对应配置入口，普通流程跳过。[内部方法](P/RegularPainter#paintTraps)若运行，按房间可放点或全图统计空地，把数量压到至多每五项一个，再按传入层长度抽全图下标，却检查和写全局 `Dungeon.level.map`，不是从候选里抽；非空也耗次数，权重下标决定八种隐藏陷阱，未命中不写。实际走到[常规物品生成末尾](L/RegularLevel#createItems:329-335)时才由[关卡布陷阱](L/RegularLevel#placeTraps)，使用本层配置、接受空地或水，其他格重试，结束重建标志。子类是否走到这里要看覆盖，例如[大厅](L/HallsLevel#createItems)转调父类，[最后商店](L/LastShopLevel#createItems)另写。
+
+## 最后装饰也会改变通行和怪物
+
+[最后调用](P/RegularPainter#decorate,paint:94-100)的是地形生成器的双参数方法，不是[矿区关卡](L/MineLevel#decorate)同名无参方法。以下 `w` 是新宽度，`l` 是总格数，扫描范围是连续的一维下标，不能按每行再排除左右列。
+
+- [下水道](P/SewerPainter#SewerPainter,decorate)：首行墙下方有水时四选一改装饰墙；中间行还要求上方普通墙，二选一。再扫 `[w+1,l-w-1)`，普通空地四邻普通墙数的平方大于 `Int(16)` 才装饰，前一步变过的墙不计。[下水道层](L/SewerLevel#painter)依感觉增水或草，[其首领层](L/SewerBossLevel#SewerBossLevel)继承；[墓穴](L/CatacombLevel#painter)固定低填充率。
+- [监狱](P/PrisonPainter#PrisonPainter,decorate)：同一区间先看空地，基础概率 0.05，每对垂直相邻方向都是普通墙再加 0.2，可叠加。随后墙下必须仍是普通或特殊空地，首行六选一，中间行还要上方普通墙、三选一。[监狱层](L/PrisonLevel#painter)按感觉配水草，[裂隙](L/ChasmLevel#painter)固定低值。
+- [城市](P/CityPainter#CityPainter,decorate)：从零到末行之前，空地十分之一、普通墙五分之一改装饰。调用来自[城市层](L/CityLevel#painter)及固定低水草的[堡垒](L/FortressLevel#painter)、[最后商店](L/LastShopLevel#painter)。
+- [洞穴](P/CavesPainter#CavesPainter,decorate:17-68)：仅宽高都大于四的空房或洞房，按左上、右上、左下、右下各抽一次，面积范围抽值大于八且角外两边都是墙才把内角改墙；对连向标准房或连接房的门另有三分之一机会直接写装饰空地。[随后](P/CavesPainter#decorate:70-124)扫 `[w+1,l-w)`，`Int(6)` 不大于四邻普通墙数就装饰空地（零墙也有机会），再扫末行前普通墙，四选一装饰。最后未连通的相邻空房若共墙坐标差至少五，从起点加二到终点减二含两端挖裂隙；仍受关卡外层清裂隙规则影响。[洞穴层](L/CavesLevel#painter)、[矿区](L/MineLevel#painter)用相同水草配置，[天狗](L/TenguDenLevel#TenguDenLevel)和[追贼](L/ThiefCatchLevel#ThiefCatchLevel)继承洞穴层。
+- [大厅](L/HallsLevel#painter)用[大厅地形生成器](P/HallsPainter#HallsPainter,decorate)：扫 `[w+1,l-w-1)`，用地形定义里的可通行位数八邻，计数大于 `Int(80)` 就装饰空地；墙左、上均不是装饰墙才抽二十分之一。再扫**全图**，深度 24 每个出口都改余烬，保留出口索引，置封层标志，在该格新建守卫加入本层怪物集，并非立即调度。[守卫死亡](S/actors/mobs/Sentinel#die)先交武器给自动收集，深度仍为 24 时再交[大厅钥匙](S/items/teleporter/HallsKey#HallsKey)并爆露珠，再走父类死亡，不在这个分支把余烬改回出口。
+
+## 房间与手工地图共用的写格方法
+
+- [按格号](P/Painter#set:22-24)、[按坐标](P/Painter#set:26-28)、[按点](P/Painter#set:30-32)最终都直接改 `map[x+y*w]`，不更新标志。分别见[出口](R/standard/ExitRoom#paint:30-31)、[隔墙留口](R/standard/SegmentedRoom#createWalls:59-63)、[洞穴的门对象](P/CavesPainter#decorate:63-67)。
+- [按宽高填](P/Painter#fill:34-42)逐行写左闭右开区间，不裁到行边；[完整矩形](P/Painter#fill:44-46)、[统一边距](P/Painter#fill:48-50)、[四边分别缩进](P/Painter#fill:52-55)都动态取宽高再转给它。[出口房](R/standard/ExitRoom#paint:23-24)先整房墙后内缩一圈铺地；[手工战场](L/BattleLevel#L69-L71)自己把两端坐标差加一。四边分别缩进的重载在所查调用中未见直接使用。高度非正不进循环；高度正而宽负会触发区间错误，宽零且起点合法则不写。
+- [连线](P/Painter#drawLine)以绝对差较大的一轴为步长一的主轴，相等选横轴，沿原方向累计浮点坐标，每步四舍五入，含首尾；同点虽归一化时做了零除，写完起点就停。[周边通道](R/connection/PerimeterRoom#fillBetweenPoints:86-112)同边填矩形、邻边经拐点画两段，[花园](R/standard/GardenRoom#paint:45-46)画高草线。
+- [向内画](P/Painter#drawInside)按左、右、上、下优先级确定内向单位步，非边界步为零；先复制并走一步，再写 `n` 格，每次写后再走一步，返回最后写格之后的点。`-1` 地形只走不写，非正步数仍返回初移点。[铁匠房](R/standard/BlacksmithRoom#paint:44-44)从门向内一格，[平台](R/standard/PlatformRoom#paint:44-44)和[书房](R/standard/StudyRoom#paint:35-35)两格，[脆弱地板](R/special/WeakFloorRoom#paint:20-40)沿门侧逐行或逐列抽正长度；这些调用都忽略返回值。
+
+## 网页版放在哪里、怎么验证
+
+建议放在 `src/logic/levels/`。`builders/` 下 `Builder.ts` 保留几何和抽象 `build(rooms: Room[]): Room[] | null`，`RegularBuilder.ts` 管设置、分类和分叉，`BranchesBuilder.ts`、`LineBuilder.ts`、`LoopBuilder.ts` 分别保留各自顺序和失败处理。`painters/` 下 `Painter.ts` 管 `paint(level: Level, rooms: Room[] | null): boolean` 和静态写格，按格号、横纵坐标、点拆名；`RegularPainter.ts` 管平移、门、斑块和陷阱，`SewerPainter.ts`、`PrisonPainter.ts`、`CityPainter.ts`、`CavesPainter.ts`、`HallsPainter.ts` 各只实现本区装饰。关卡工厂选择具体类；父类不反向导入子类，关卡类型用 `import type`，底层所需具体房型、走廊候选和守卫经 `classOf` 登记表取，保留继承判断、房间回调和对象身份。全局深度与当前关卡由逻辑提供，不用全局层替换参数层。
+
+随机和异常报告通过逻辑声明、外层注入的接口；[浮点、整数](U/Random#L11-L39)取自 `Math.random`，[列表洗牌](U/Random#shuffle:117-119)走独立随机对象，不能以一个可复现序列替代两路来验证。建议用两组固定抽值记录调用顺序，保留单项、零偏角与短路不抽的区别。布局和地形同步完成，不向界面询问、不自行存档或等待动画；换层任务在外层执行，等待计时与错误画面留给场景，不能阻塞其检查超时。
+
+可对照上游逐步验证：
+
+1. 用有两个重叠候选的起点，先放较远者再放近者，交换顺序比较第一次裁边；把累计差改成每房清零会改布局。对接近对角线及负坐标的用例按 Java 的 `float` 赋值处保留单精度、三角运算保留双精度，别把取整、向零截断和四舍五入混用。[裁边](B/Builder#findFreeSpace:50-110) · [定位](B/Builder#placeRoom:146-208)
+2. 两个不合并的房间共享普通门，深度六，依次抽零、一，应先暗后明；用 `Map.has` 区分已连但门为 `null` 和未连，若只遍历一次无向边，结果和后续水草抽值都会偏移。[连边](R/Room#connect) · [写门](P/RegularPainter#paintDoors)
+3. 用宽五的地图从列四填两格，只要一维下标合法第二格就写到下一行；最后一行同操作应在该行写入前报错。不能让数组自动扩容或让 `fill` 静默截短。[逐行填充](P/Painter#fill:34-42)
+4. 给深度 24 的大厅两个出口，检查生成后两个余烬、两个守卫和封层标记，读档不再追加；只把装饰当作贴图会保留可下楼的出口。[装饰](P/HallsPainter#decorate:46-57) · [关卡恢复](L/Level#restoreFromBundle)

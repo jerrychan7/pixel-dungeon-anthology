@@ -1,0 +1,18 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java：行数 123；类型 1、方法 10、属性 5；字段 2、常量 3、枚举常量 0；匿名类 0、匿名方法 0。
+类 `HeroSprite` L18–123；字段 2、常量 3
+  常量 `FRAME_WIDTH` L20
+  常量 `FRAME_HEIGHT` L21
+  常量 `RUN_FRAMERATE` L23
+  字段 `tiers` L25
+  字段 `fly` L27
+  构造器 L29–39 `()`
+  `updateArmor` L41–65 `void ()`
+  `place` L67–71 `void (int p)`
+  `move` L73–80 `void (int from, int to)`
+  `jump` L82–86 `void (int from, int to, Callback callback)`
+  `bloodBurstA` L88–90 `void (PointF from, int damage)`
+  `update` L92–97 `void ()`
+  `sprint` L99–102 `boolean (boolean on)`
+  `tiers` L104–111 `TextureFilm ()`
+  `avatar` L113–122 `Image (HeroClass cl, int armorTier)`

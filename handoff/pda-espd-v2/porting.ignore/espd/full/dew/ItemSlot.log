@@ -1,0 +1,227 @@
+**app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java** — 225 lines, 46 symbols · used by 11 files: app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java, app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java, app/src/main/java/com/github/epd/sprout/windows/WndRanking.java, app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java, app/src/main/java/com/github/epd/sprout/windows/WndItem.java, +3 more
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.items.DewVial;
+5	import com.github.epd.sprout.items.Item;
+6	import com.github.epd.sprout.items.keys.Key;
+7	import com.github.epd.sprout.items.keys.SkeletonKey;
+8	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+9	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+10	import com.github.epd.sprout.scenes.PixelScene;
+11	import com.github.epd.sprout.sprites.ItemSprite;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	import com.github.epd.sprout.utils.Utils;
+14	import com.watabou.noosa.BitmapText;
+15	import com.watabou.noosa.Image;
+16	import com.watabou.noosa.ui.Button;
+17	
+18	public class ItemSlot extends Button {
+19	
+20		public static final int DEGRADED = 0xFF4444;
+21		public static final int UPGRADED = 0x44FF44;
+22		public static final int WARNING = 0xFF8800;
+23	
+24		private static final float ENABLED = 1.0f;
+25		private static final float DISABLED = 0.3f;
+26	
+27		protected ItemSprite icon;
+28		protected BitmapText topLeft;
+29		protected BitmapText topRight;
+30		protected BitmapText bottomRight;
+31		protected boolean iconVisible = true;
+32		protected Image bottomRightIcon;
+33	
+34		//	public static final String TXT_STRENGTH = ":%d";
+35	//	public static final String TXT_TYPICAL_STR = "%d?";
+36		public static final String TXT_KEY_DEPTH = "\u007F%d";
+37		public static final String TXT_CHARGE = "%d%%";
+38	
+39		public static final String TXT_LEVEL = "%+d";
+40		public static final String TXT_CURSED = "";// "-";
+41	
+42		// Special "virtual items"
+43		public static final Item CHEST = new Item() {
+44			@Override
+45			public int image() {
+46				return ItemSpriteSheet.CHEST;
+47			}
+48		};
+49		public static final Item LOCKED_CHEST = new Item() {
+50			@Override
+51			public int image() {
+52				return ItemSpriteSheet.LOCKED_CHEST;
+53			}
+54		};
+55		public static final Item CRYSTAL_CHEST = new Item() {
+56			@Override
+57			public int image() {
+58				return ItemSpriteSheet.CRYSTAL_CHEST;
+59			}
+60		};
+61		public static final Item TOMB = new Item() {
+62			@Override
+63			public int image() {
+64				return ItemSpriteSheet.TOMB;
+65			}
+66		};
+67		public static final Item GRAVE = new Item() {
+68			@Override
+69			public int image() {
+70				return ItemSpriteSheet.TOMB;
+71			}
+72		};
+73		public static final Item SKELETON = new Item() {
+74			@Override
+75			public int image() {
+76				return ItemSpriteSheet.BONES;
+77			}
+78		};
+79		public static final Item REMAINS = new Item() {
+80			@Override
+81			public int image() {
+82				return ItemSpriteSheet.REMAINS;
+83			}
+84		};
+85	
+86		public ItemSlot() {
+87			super();
+88		}
+89	
+90		public ItemSlot(Item item) {
+91			this();
+92			item(item);
+93		}
+94	
+95		@Override
+96		protected void createChildren() {
+97	
+98			super.createChildren();
+99	
+100			icon = new ItemSprite();
+101			add(icon);
+102	
+103			topLeft = new BitmapText(PixelScene.font1x);
+104			add(topLeft);
+105	
+106			topRight = new BitmapText(PixelScene.font1x);
+107			add(topRight);
+108	
+109			bottomRight = new BitmapText(PixelScene.font1x);
+110			add(bottomRight);
+111		}
+112	
+113		@Override
+114		protected void layout() {
+115			super.layout();
+116	
+117			icon.x = x + (width - icon.width) / 2;
+118			icon.y = y + (height - icon.height) / 2;
+119	
+120			if (topLeft != null) {
+121				topLeft.measure();
+122				if (topLeft.width > width) {
+123					topLeft.scale.set(PixelScene.align(0.8f));
+124				} else {
+125					topLeft.scale.set(1f);
+126				}
+127				topLeft.x = x;
+128				topLeft.y = y;
+129			}
+130	
+131			if (topRight != null) {
+132				topRight.x = x + (width - topRight.width());
+133				topRight.y = y;
+134			}
+135	
+136			if (bottomRight != null) {
+137				bottomRight.x = x + (width - bottomRight.width());
+138				bottomRight.y = y + (height - bottomRight.height());
+139			}
+140			if (bottomRightIcon != null) {
+141				bottomRightIcon.x = x + (width - bottomRightIcon.width()) - 1;
+142				bottomRightIcon.y = y + (height - bottomRightIcon.height());
+143			}
+144		}
+145	
+146		public static RelicMeleeWeapon relic;
+147	
+148		public void item(Item item) {
+149			if (item == null) {
+150	
+151				active = false;
+152				icon.visible = topLeft.visible = topRight.visible = bottomRight.visible = false;
+153	
+154			} else {
+155	
+156				active = true;
+157				icon.visible = topLeft.visible = topRight.visible = bottomRight.visible = true;
+158	
+159				icon.view(item);
+160	
+161				topLeft.text(item.status());
+162	
+163	//			boolean isArmor = item instanceof Armor;
+164	//			boolean isWeapon = item instanceof Weapon;
+165				if (item instanceof RelicMeleeWeapon) {
+166	
+167					topLeft.text(Utils.format(TXT_CHARGE, Math.round(100 * ((RelicMeleeWeapon) item).charge / ((RelicMeleeWeapon) item).chargeCap)));
+168					topLeft.measure();
+169				} else if (item instanceof JupitersWraith) {
+170					topLeft.text(Utils.format(TXT_CHARGE, Math.round(100 * ((JupitersWraith) item).charge / ((JupitersWraith) item).chargeCap)));
+171					topLeft.measure();
+172				} else if (item instanceof Key && !(item instanceof SkeletonKey)) {
+173					topRight.text(Utils.format(TXT_KEY_DEPTH, ((Key) item).depth));
+174					topRight.measure();
+175				} else {
+176	
+177					topRight.text(null);
+178	
+179				}
+180	
+181				int level = item.visiblyUpgraded();
+182	
+183				if (level != 0) {
+184					bottomRight.text(item.levelKnown ? Utils.format(TXT_LEVEL,
+185							level) : TXT_CURSED);
+186					bottomRight.measure();
+187					bottomRight.hardlight(level > 0 ? UPGRADED : DEGRADED);
+188				} else {
+189					bottomRight.text(null);
+190				}
+191	
+192				if (item instanceof DewVial) {
+193					if (DewVial.MAX_VOLUME() < 5000) {
+194						bottomRight.text(Utils.format("%d", DewVial.MAX_VOLUME()));
+195						bottomRight.measure();
+196					}
+197				}
+198				layout();
+199			}
+200		}
+201	
+202		public void enable(boolean value) {
+203	
+204			active = value;
+205	
+206			float alpha = value ? ENABLED : DISABLED;
+207			icon.alpha(alpha);
+208			topLeft.alpha(alpha);
+209			topRight.alpha(alpha);
+210			bottomRight.alpha(alpha);
+211			if (bottomRightIcon != null) bottomRightIcon.alpha(alpha);
+212		}
+213	
+214		public void showParams(boolean TL, boolean TR, boolean BR) {
+215			if (TL) add(topLeft);
+216			else remove(topLeft);
+217	
+218			if (TR) add(topRight);
+219			else remove(topRight);
+220	
+221			if (BR) add(bottomRight);
+222			else remove(bottomRight);
+223		}
+224	}
+225	

@@ -1,0 +1,7 @@
+
+Callers of "blueLight" (1):
+
+method com.github.epd.sprout.effects::MagicMissile::blueLight (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:56
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:73
+

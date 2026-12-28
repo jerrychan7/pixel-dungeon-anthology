@@ -1,0 +1,128 @@
+**app/src/main/java/com/github/epd/sprout/effects/FloatingText.java** — 126 lines, 16 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java, app/src/main/java/com/watabou/noosa/RenderedText.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.DungeonTilemap;
+5	import com.github.epd.sprout.scenes.GameScene;
+6	import com.github.epd.sprout.scenes.PixelScene;
+7	import com.watabou.noosa.Camera;
+8	import com.watabou.noosa.Game;
+9	import com.watabou.noosa.RenderedText;
+10	import com.watabou.utils.SparseArray;
+11	
+12	import java.util.ArrayList;
+13	
+14	public class FloatingText extends RenderedText {
+15	
+16		private static final float LIFESPAN = 1f;
+17		private static final float DISTANCE = DungeonTilemap.SIZE;
+18	
+19		private float timeLeft;
+20	
+21		private int key = -1;
+22	
+23		private float cameraZoom = -1;
+24	
+25		private static final SparseArray<ArrayList<FloatingText>> stacks = new SparseArray<ArrayList<FloatingText>>();
+26	
+27		public FloatingText() {
+28			super();
+29			speed.y = -DISTANCE / LIFESPAN;
+30		}
+31	
+32		@Override
+33		public void update() {
+34			super.update();
+35	
+36			if (timeLeft > 0) {
+37				if ((timeLeft -= Game.elapsed) <= 0) {
+38					kill();
+39				} else {
+40					float p = timeLeft / LIFESPAN;
+41					alpha(p > 0.5f ? 1 : p * 2);
+42				}
+43			}
+44		}
+45	
+46		@Override
+47		public void kill() {
+48			if (key != -1) {
+49				synchronized (stacks) {
+50					stacks.get(key).remove(this);
+51				}
+52				key = -1;
+53			}
+54			super.kill();
+55		}
+56	
+57		@Override
+58		public void destroy() {
+59			kill();
+60			super.destroy();
+61		}
+62	
+63		public void reset(float x, float y, String text, int color) {
+64	
+65			revive();
+66	
+67			if (cameraZoom != Camera.main.zoom) {
+68				cameraZoom = Camera.main.zoom;
+69				PixelScene.chooseFont(9, cameraZoom);
+70				size(9 * (int) cameraZoom);
+71				scale.set(1 / cameraZoom);
+72			}
+73	
+74			text(text);
+75			hardlight(color);
+76	
+77			this.x = PixelScene.align(x - width() / 2);
+78			this.y = y - height();
+79	
+80			timeLeft = LIFESPAN;
+81		}
+82	
+83		/* STATIC METHODS */
+84	
+85		public static void show(float x, float y, String text, int color) {
+86			GameScene.status().reset(x, y, text, color);
+87		}
+88	
+89		public static void show(float x, float y, int key, String text, int color) {
+90			FloatingText txt = GameScene.status();
+91			txt.reset(x, y, text, color);
+92			push(txt, key);
+93		}
+94	
+95		private static void push(FloatingText txt, int key) {
+96	
+97			synchronized (stacks) {
+98				txt.key = key;
+99	
+100				ArrayList<FloatingText> stack = stacks.get(key);
+101				if (stack == null) {
+102					stack = new ArrayList<FloatingText>();
+103					stacks.put(key, stack);
+104				}
+105	
+106				if (stack.size() > 0) {
+107					FloatingText below = txt;
+108					int aboveIndex = stack.size() - 1;
+109					while (aboveIndex >= 0) {
+110						FloatingText above = stack.get(aboveIndex);
+111						if (above.y + above.height() > below.y) {
+112							above.y = below.y - above.height();
+113	
+114							below = above;
+115							aboveIndex--;
+116						} else {
+117							break;
+118						}
+119					}
+120				}
+121	
+122				stack.add(txt);
+123			}
+124		}
+125	}
+126	

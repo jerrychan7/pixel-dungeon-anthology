@@ -1,0 +1,126 @@
+$ node scripts/porting.ts show app/src/main/java/com/github/epd/sprout/levels/Level.java --variant espd
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/levels/Level.java：行数 1628；类型 2、方法 54、属性 67；字段 39、常量 23、枚举常量 5；匿名类 4、匿名方法 4。
+类 `Level` L93–1628；字段 39、常量 23
+  枚举 `Feeling` L95–97；枚举常量 5
+    枚举常量 `WATER` L96
+    枚举常量 `GRASS` L96
+    枚举常量 `DARK` L96
+    枚举常量 `CHASM` L96
+    枚举常量 `NONE` L96
+  字段 `WIDTH` L105
+  字段 `HEIGHT` L106
+  字段 `LENGTH` L107
+  常量 `TIME_TO_RESPAWN` L109
+  常量 `REGROW_TIMER` L110
+  常量 `DROP_TIMER` L111
+  常量 `PET_TICK` L112
+  常量 `TXT_HIDDEN_PLATE_CLICKS` L114
+  字段 `first` L115
+  字段 `map` L117
+  字段 `visited` L118
+  字段 `mapped` L119
+  字段 `movepar` L121
+  字段 `currentmoves` L122
+  字段 `genpetnext` L123
+  字段 `viewDistance` L125
+  字段 `fieldOfView` L127
+  字段 `passable` L129
+  字段 `losBlocking` L130
+  字段 `flamable` L131
+  字段 `secret` L132
+  字段 `solid` L133
+  字段 `avoid` L134
+  字段 `water` L135
+  字段 `pit` L136
+  字段 `discoverable` L138
+  字段 `feeling` L140
+  字段 `entrance` L143
+  字段 `exit` L144
+  字段 `locked` L147
+  字段 `special` L148
+  字段 `cleared` L149
+  字段 `forcedone` L150
+  字段 `sealedlevel` L151
+  字段 `mobs` L153
+  字段 `heaps` L154
+  字段 `blobs` L155
+  字段 `plants` L156
+  字段 `itemsToSpawn` L158
+  字段 `color1` L160
+  字段 `color2` L161
+  字段 `pitRoomNeeded` L163
+  字段 `weakFloorCreated` L164
+  字段 `reset` L165
+  常量 `MAP` L167
+  常量 `VISITED` L168
+  常量 `MAPPED` L169
+  常量 `ENTRANCE` L170
+  常量 `EXIT` L171
+  常量 `LOCKED` L172
+  常量 `HEAPS` L173
+  常量 `PLANTS` L174
+  常量 `MOBS` L175
+  常量 `BLOBS` L176
+  常量 `FEELING` L177
+  常量 `MOVES` L178
+  常量 `CLEARED` L179
+  常量 `RESET` L180
+  常量 `FORCEDONE` L181
+  常量 `GENPETNEXT` L182
+  常量 `SEALEDLEVEL` L183
+  常量 `VIEW` L184
+  `create` L187–349 `void ()`
+  `setSize` L351–377 `void (int w, int h)`
+  `reset` L379–388 `void ()`
+  `restoreFromBundle` L390–457 `void (Bundle bundle)`
+  `storeInBundle` L459–483 `void (Bundle bundle)`
+  `tunnelTile` L485–487 `int ()`
+  `tilesTex` L489–491 `String ()`
+  `waterTex` L493–495 `String ()`
+  `build` L497 `boolean ()`
+  `createMobs` L499 `void ()`
+  `createItems` L501 `void ()`
+  `addVisuals` L503–512 `void (Scene scene)`
+  `nMobs` L514–516 `int ()`
+  `respawner` L518–544 `Actor ()`
+  `respawnerPet` L546–636 `Actor ()`
+  `checkpet` L638–645 `PET ()`
+  `spawnPet` L647–659 `void (PET pet, Integer petpos, Integer heropos)`
+  `checkOriginalGenMobs` L661–668 `boolean ()`
+  `regrower` L670–701 `Actor ()`
+  `randomRegrowthCell` L703–711 `int ()`
+  `floordropper` L713–772 `Actor ()`
+  `randomChasmCell` L774–782 `int ()`
+  `randomRespawnCell` L784–791 `int ()`
+  `randomRespawnCellMob` L793–800 `int ()`
+  `randomRespawnCellSheep` L802–809 `int (int start, int dist)`
+  `countFleeceTraps` L811–819 `int (int start, int dist)`
+  `randomRespawnCellFish` L822–828 `int ()`
+  `randomDestination` L830–836 `int ()`
+  `addItemToSpawn` L838–842 `void (Item item)`
+  `findPrizeItem` L844–846 `Item ()`
+  `findPrizeItem` L848–866 `Item (Class<? extends Item> match)`
+  `buildFlagMaps` L868–919 `void ()`
+  `cleanWalls` L921–951 `void ()`
+  `set` L953–965 `void (int cell, int terrain)`
+  `checkdew` L967–975 `int ()`
+  `drop` L978–1028 `Heap (Item item, int cell)`
+  `plant` L1030–1049 `Plant (Plant.Seed seed, int pos)`
+  `uproot` L1051–1053 `void (int pos)`
+  `pitCell` L1055–1057 `int ()`
+  `press` L1059–1233 `void (int cell, Char ch)`
+  `mobPress` L1235–1346 `void (Mob mob)`
+  `updateFieldOfView` L1348–1430 `void (Char c, boolean[] fieldOfView)`
+  `distance` L1432–1438 `int (int a, int b)`
+  `adjacent` L1440–1442 `boolean (int a, int b)`
+  `insideMap` L1445–1450 `boolean (int tile)`
+  `insideMapPermissive` L1452–1455 `boolean (int tile)`
+  `tileName` L1457–1545 `String (int tile)`
+  `tileDesc` L1547–1598 `String (int tile)`
+  `getWidth` L1600–1602 `int ()`
+  `getHeight` L1604–1606 `int ()`
+  `getLength` L1608–1610 `int ()`
+  `cellToPoint` L1612–1614 `Point (int cell)`
+  `pointToCell` L1616–1618 `int (Point p)`
+  `findMob` L1620–1627 `Mob (int pos)`

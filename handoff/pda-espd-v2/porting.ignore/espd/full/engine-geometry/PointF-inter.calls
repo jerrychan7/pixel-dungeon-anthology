@@ -1,0 +1,206 @@
+{
+  "symbol": "inter",
+  "targets": [
+    {
+      "name": "inter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 115,
+      "id": "method:eb899ada39877844e3ccdd1e1b8cbeb2",
+      "qualifiedName": "com.watabou.utils::PointF::inter",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "inter",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 115,
+        "id": "method:eb899ada39877844e3ccdd1e1b8cbeb2",
+        "qualifiedName": "com.watabou.utils::PointF::inter",
+        "language": "java"
+      },
+      "roots": [
+        "method:eb899ada39877844e3ccdd1e1b8cbeb2"
+      ],
+      "callers": [
+        {
+          "id": "method:090278e9ff7f0be13f34ac1f8dc460cf",
+          "name": "updateValues",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6e75f16d1f37be660ddacd0490b27bc7",
+          "name": "updateValues",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9be9d1740350cd57b3bc68584b84e658",
+          "name": "updateValues",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f52e8f7d79a325da9fbbc382744a18e3",
+          "name": "updateValues",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 465,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            467
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:090278e9ff7f0be13f34ac1f8dc460cf",
+          "target": "method:eb899ada39877844e3ccdd1e1b8cbeb2",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PointF.inter"
+          },
+          "line": 24,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:6e75f16d1f37be660ddacd0490b27bc7",
+          "target": "method:eb899ada39877844e3ccdd1e1b8cbeb2",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PointF.inter"
+          },
+          "line": 24,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:9be9d1740350cd57b3bc68584b84e658",
+          "target": "method:eb899ada39877844e3ccdd1e1b8cbeb2",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PointF.inter"
+          },
+          "line": 24,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:f52e8f7d79a325da9fbbc382744a18e3",
+          "target": "method:eb899ada39877844e3ccdd1e1b8cbeb2",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PointF.inter"
+          },
+          "line": 467,
+          "column": 16,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "updateValues",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateValues",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateValues",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateValues",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 465,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        467
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 5000,
+  "truncated": false
+}

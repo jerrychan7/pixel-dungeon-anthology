@@ -1,0 +1,15 @@
+**adjustStats** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:69
+**Signature:** `void (int level)`
+
+```java
+69		@Override
+70		public void adjustStats(int level) {
+71			this.level = level;
+72			HT = (3 + level) * 8;
+73			defenseSkill = 5 + (level * level) / 2;
+74		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** adjustStats (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:99) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:69]

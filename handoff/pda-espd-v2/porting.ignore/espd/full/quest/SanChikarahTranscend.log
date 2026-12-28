@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/SanChikarahTranscend.java** — 61 lines, 7 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/items/bags/KeyRing.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.quest;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.quest.SanChikarahDeath;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	
+11	public class SanChikarahTranscend extends Item {
+12	
+13		{
+14			name = Messages.get(this, "name");
+15			image = ItemSpriteSheet.SANCHIKARAH;
+16	
+17			stackable = false;
+18			unique = true;
+19		}
+20	
+21		@Override
+22		public boolean isUpgradable() {
+23			return false;
+24		}
+25	
+26		@Override
+27		public boolean isIdentified() {
+28			return true;
+29		}
+30	
+31	
+32		@Override
+33		public boolean doPickUp(Hero hero) {
+34			if (super.doPickUp(hero)) {
+35	
+36				if (Dungeon.level != null && Dungeon.depth == 33) {
+37					Dungeon.sanchikarahtranscend = true;
+38				}
+39	
+40				return true;
+41			} else {
+42				return false;
+43			}
+44		}
+45	
+46		@Override
+47		public void doDrop(Hero hero) {
+48	
+49			if (Dungeon.level != null && Dungeon.depth == 33) {
+50				Dungeon.sanchikarahtranscend = false;
+51			}
+52	
+53			super.doDrop(hero);
+54		}
+55	
+56		@Override
+57		public String info() {
+58			return Messages.get(SanChikarahDeath.class, "desc");
+59		}
+60	}
+61	

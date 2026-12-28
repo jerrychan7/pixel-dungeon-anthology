@@ -1,0 +1,44 @@
+## 命中时分开结算额外伤害、附魔和普攻
+
+英雄完成攻击动画后调用攻击。命中时，先从掷出的伤害减本次防御减伤，最低取零；英雄优先用远程武器，否则取装备栏，非空且不是法杖时把这个数、英雄和敌人交给武器。武器的 `proc` 没有返回伤害；角色仍会走职业分支和敌方防御处理，再检查敌人是否存活，已死就提前返回，活着才以攻击者为来源结算普攻。[攻击完成与武器分派](@s/actors/hero/Hero.java#onAttackComplete,attackProc) [命中顺序](@s/actors/Char.java#attack:130-160) [遗物处理](@r/RelicMeleeWeapon.java#proc)
+
+遗物只对下列六类及其子类先追加一次以**武器实例**为来源的伤害。正伤害 `d` 时在 `[d, 2d)` 取整数，零伤害时仍抽数并调用 `damage(0, this)`。它们都对非近战遗物且非 `JupitersWraith` 的来源另抽一次削减后的伤害，因此普攻与追加伤害不可合并。绕过这次削减不等于跳过整个受伤方法，例如前两种还会按伤害判断是否放腐蚀气体。[追加伤害](@r/RelicMeleeWeapon.java#proc:128-138) [双参数抽数](@u/Random.java#Int:29-31) [Gullin](@s/actors/mobs/Gullin.java#damage) [Kupua](@s/actors/mobs/Kupua.java#damage) [MineSentinel](@s/actors/mobs/MineSentinel.java#damage) [Otiluke](@s/actors/mobs/Otiluke.java#damage) [Zot](@s/actors/mobs/Zot.java#damage) [ZotPhase](@s/actors/mobs/ZotPhase.java#damage)
+
+无论是否命中这六类，接下来有附魔就以原 `d` 调用**遗物参数**的重载，不先检查存活，也不用布尔返回值。这里不调 `Weapon.proc`，因此不会靠其命中计数鉴定。合成时指定的四种附魔效果并不对称：[遗物调用](@r/RelicMeleeWeapon.java#proc) [普通武器及重载](@s/items/weapon/Weapon.java#proc:63-76,proc:354-355,proc:366-367) [工厂类别和权重](@s/items/weapon/Weapon.java#enchants,relicenchants,chancesAres,chancesLoki,chancesLuck,chancesNeptune)
+
+- 剑的 `AresLeech` 取非负等级，按伤害乘「等级加二」再整除「等级加六」得上界，从零到上界含端点抽一次，以攻击者缺血量封顶。按怪物集合遍历，距离小于一加两倍非负等级、活着且非被动、生命严格大于该值的怪物各受一次该值伤害，武器各加一充能，不封顶也不立即刷新；读了视野但不按它筛选。命中数量为正才提示；值为正就给攻击者回这一个值并显示，哪怕没有合格怪物。[吸取](@e/AresLeech.java#proc:35-84) [含端点抽数](@u/Random.java#IntRange)
+- 三叉戟的 `NeptuneShock` 充能不足十直接返回假，否则先扣十，即使没有目标也不退。用同样的距离和存活、非被动条件，再逐个抽数，十种结果中前五种触发闪电、粒子、闪光和震屏。落水且不飞行的目标使局部伤害翻倍，**后面的目标沿用翻倍后的值**。复查存活后，低于目标生命才照值打，否则传生命减二并延长麻痹（另抽时长），不把负数提前截零。[电击](@e/NeptuneShock.java#cost,proc:35-84)
+- 斧的 `CromLuck` 与连枷的 `LokisPoison` 在遗物重载直接返回假；重掷伤害和施毒写在普通武器重载。即使换成普通火焰附魔，遗物重载也不是普通武器效果。[幸运](@e/CromLuck.java#proc:18-21,proc:28-43) [毒](@e/LokisPoison.java#proc:22-25,proc:32-64) [火](@e/Fire.java#proc:23-25)
+
+## 升降级、信息与价格
+
+升级卷轴按可升级模式选物，默认已强化的遗物可越过普通物品的十五级限制，也不进 `Artifact` 特判；先解咒，再依设置升一次或十次。按次数升级和降级都是循环调单次版本，次数非正不循环。普通灌注卷轴虽然会向武器传真，但它用的可附魔筛选和背包的武器筛选都不接纳这四种遗物。[卷轴](@s/items/scrolls/ScrollOfUpgrade.java#L16-L24,onItemSelected) [可升级与循环](@s/items/Item.java#isUpgradable,isReinforced,upgrade:326-332,degrade:341-347) [筛选](@s/windows/WndBag.java#L398-L408) [灌注](@s/items/scrolls/ScrollOfMagicalInfusion.java#L17-L25,onItemSelected)
+
+无参升级传假，`safeUpgrade` 按已有附魔是否非空传布尔值。每次先减一点力量要求、增加一点伤害下限和一个阶数的上限，传真只提示拒绝附魔，仍然传假给父类，保留原附魔，解咒、标记诅咒已知、增级、刷新并返回自身。降级反向调整三项再减级，不自动加诅咒。[遗物](@r/RelicMeleeWeapon.java#upgrade:147-150,upgrade:152-163,safeUpgrade,degrade) [父类](@s/items/weapon/Weapon.java#upgrade) [物品](@s/items/Item.java#uncurse,upgrade:314-324,degrade:334-339)
+
+若另行调用 `random()`，先按父类的浮点抽数决定是否改等级，命中才用嵌套抽数决定一至三级及升降，降级路径另标诅咒；再按变化后的 `10 + level` 抽整数，零才调用普通随机附魔，返回原武器。非正上限直接给零。普通附魔会重抽与旧类型相同的结果；反射失败工厂返回空时，随后的 `getClass()` 没有保护，和合成指定附魔直接赋值不同。[遗物随机化](@r/RelicMeleeWeapon.java#random) [父类与附魔](@s/items/weapon/Weapon.java#random:207-225,enchant:233-242,random:388-396) [整数随机](@u/Random.java#Int:25-27)
+
+- 物品窗口取 `info()`。从描述起，按已知且非零等级决定升级或降级用语，再接名称和阶数。等级已知显示当前上下限，轻、重分别按 0.75 和 1.5 取整；未知用典型上下限与力量要求，仅典型要求超过英雄力量才提示过重。实际掷伤害轻量系数却是 0.7。[窗口](@s/windows/WndItem.java#L45-L48) [信息](@r/RelicMeleeWeapon.java#info:183-203) [实战](@s/items/weapon/Weapon.java#damageRoll:180-180)
+- 非标准延迟先说快慢，精度也非标准时按快与准是否同向选连接词，否则可单述精度；再接轻重、附魔、强化、已满或当前与上限。等级已知时对比实际力量要求，不要求在背包里；已装备直接按诅咒值提示，未装备只有明知被诅咒才提示。普通近战、链锯和投掷遗物也借用该类的文本键，不代表有相同继承关系。[信息后半](@r/RelicMeleeWeapon.java#info:205-267) [普通近战](@s/items/weapon/melee/MeleeWeapon.java#info:80-88) [链锯](@s/items/weapon/melee/Chainsaw.java#info:140-143) [投掷遗物](@s/items/weapon/missiles/JupitersWraith.java#info:203-220)
+- 背包格与快捷栏直接读取武器的充能、上限，将百倍充能整除上限后才 `round`，并非对小数百分比四舍五入。显示不封顶，基类默认上限为零时整数除法会抛错。[背包格](@s/ui/ItemSlot.java#item:165-168) [快捷栏](@s/ui/QuickSlotButton.java#L118-L122) [字段](@r/RelicMeleeWeapon.java#charge,chargeCap)
+- `price()` 从 20 乘以「1 左移阶数减一位」开始，依次处理有附魔乘 1.5 转整数、已知诅咒减半、已知正等级乘等级加一或负等级除以一减等级，最后至少为一。卖出按这个值给金币；买入另按商店优惠或深度计价。[定价](@r/RelicMeleeWeapon.java#price) [交易](@s/windows/WndTradeItem.java#sell,price)
+
+## 存档后还剩几个计数器
+
+武器先由父类存读物品、鉴定命中数、附魔和轻重，再单独用 `charge` 键存读当前充能，缺键读零，不按上限修正。物品恢复先取已知标志，再按等级正负循环升降以重建力量和伤害，最后读回诅咒和强化；因此正级读档中的升级会写诅咒已知。没有额外写入经验、上限或冷却。[遗物](@r/RelicMeleeWeapon.java#CHARGE,storeInBundle,restoreFromBundle) [武器](@s/items/weapon/Weapon.java#storeInBundle,restoreFromBundle) [物品](@s/items/Item.java#restoreFromBundle:488-503,upgrade:314-324) [缺键](@u/Bundle.java#getInt)
+
+英雄先恢复角色，再恢复随身物品。角色状态集合虽会逐个写类名和内容，但这四个计数器是需要外层实例的非静态内部类，容器按类名无参实例化失败就返回空，角色跳过空条目。武器栏读出非空武器才单独 `activate(owner)` 一次，不走装备；因此正常读档后装备中的武器只新建一个计数器，卸下后残留的计数器不会靠背包物品恢复。复活时如有武器还会直接清诅咒并激活，不是再次 `doEquip`。[英雄](@s/actors/hero/Hero.java#restoreFromBundle:249-273) [角色集合](@s/actors/Char.java#storeInBundle,restoreFromBundle) [容器](@u/Bundle.java#put:337-345,getCollection,get:85-104) [内部类](@r/AresSword.java#RegenCounter) [斧](@r/CromCruachAxe.java#DispelCounter) [连枷](@r/LokisFlail.java#StealthCounter) [三叉戟](@r/NeptunusTrident.java#Flooding) [武器栏](@s/actors/hero/Belongings.java#restoreFromBundle:71-74,resurrect:190-193)
+
+## 网页版怎么拆和验证
+
+建议五个类在 `src/logic/items/weapon/melee/relic/` 各保留一份同名 TypeScript 文件。基类文件放 `RelicMeleeWeapon` 和 `WeaponBuff`；`AresSword` 与 `RegenCounter`、`CromCruachAxe` 与 `DispelCounter`、`LokisFlail` 与 `StealthCounter`、`NeptunusTrident` 与 `Flooding` 分别同文件。四个计数器保留不同类型和显式武器引用，不按类合并实例；字段与工厂分名为 `passiveBuff` 和 `createPassiveBuff()`。静态类表登记四个可无参恢复的武器，状态反序列化保留上述失败语义，不能靠可选参数构造缺少武器的计数器。
+
+- 合成方取具体武器实例并调用继承的指定附魔方法；物品系统用 `actions(hero): string[]`、默认动作与 `executeAction(hero, action): void`，装备方用 `doEquip(hero): boolean`、`doUnequip(hero, collect, single): boolean` 和独立的 `activateHero(hero): void`。无参升级、按次数升级和布尔升级分开命名，前两者保留虚调用；攻击保留 `proc(attacker, defender, damage): void`，向附魔调用独立的 `procRelic`。怪物仍按来源对象的类型判断，避免让武器基类在模块顶层初始化具体怪物或附魔实例。
+- 武器读取当前英雄、关卡和角色调度器；地图和减速由逻辑同步修改。技能不等画面回调，攻击仍由攻击完成回调进入，计数只用行动者时间，不读墙钟。逻辑经 `src/logic/outside.ts` 用注入的随机源、同步存档容器和输出接口；文本与图像编号由 `src/content/` 提供，名称和动作在内容就绪后按同一语言取值。`src/ui/` 显示菜单、日志、物品格和快捷栏，`src/render/` 接格子、视野、粒子通知，声音交平台播放。不要让画面抽数挤占战斗随机序列，也不要在绘制时修改充能。
+
+可用以下输入逐步比对：
+
+1. 二级剑零充能正常装备，让两个状态各跑一次应得四；卸下归零，再让剩余状态跑一次应得二。另从装备状态读档，只让新状态跑一拍应只加二。换装被旧武器诅咒挡住时也要检查新武器的第一次激活。[装备](@r/RelicMeleeWeapon.java#doEquip,doUnequip) [父类](@s/items/KindOfWeapon.java#doEquip) [剑](@r/AresSword.java#act,detach) [恢复](@s/actors/hero/Belongings.java#restoreFromBundle:71-74)
+2. 背包里零充能连枷经快捷栏在第 29 层应只警告，换普通层可隐形；充能 999 的槽位应显示 99 而非 100。整数除法用 `Math.trunc`，上限零单独报错，负数也不要向下取整。[执行](@r/LokisFlail.java#execute) [显示](@s/ui/QuickSlotButton.java#L118-L122)
+3. 十级三叉戟脚下周围放出口、明雷电陷阱和水上友军。出口保留，陷阱能变水，友军也可能减速；对比 `water` 与未同步的其他标志，不能用整图重建替代。验证边列时按原线性偏移索引，不自行裁掉左右列。[地图两遍扫描](@r/NeptunusTrident.java#checkFloodable,flood)
+4. 给电击固定两个成功抽数，先水中不飞行、后干地，二者生命都足够时后者也应吃翻倍伤害；颠倒遍历顺序再比较。测试固定集合枚举顺序，不假定 Java 的散列集合与网页的插入顺序一致。另以零伤害攻击指定怪物，仍应消耗一次额外伤害抽数，再走附魔。[电击循环](@e/NeptuneShock.java#proc:52-79) [追加顺序](@r/RelicMeleeWeapon.java#proc) [随机实现](@u/Random.java#Int:29-31)

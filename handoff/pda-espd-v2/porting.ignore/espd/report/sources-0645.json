@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "assets",
+    "snapshot": "round-01/assets.md",
+    "sha256": "f29bf130ee10682c7abb1b07b51f3798d88fe81fc4d087a982dcf44c69b68693",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-partial.md",
+      "round-01/review.md"
+    ],
+    "digest": "a2f2c1622a04c0f0bbed190881c97f77f7dbf53c2d58fa853f783f78547cff29",
+    "first": "f29bf130ee10682c7abb1b07b51f3798d88fe81fc4d087a982dcf44c69b68693"
+  },
+  {
+    "id": "world",
+    "snapshot": "round-01/world.md",
+    "sha256": "0558ac85637c555c6a4217c1eb7053f752065e79303e88b9e1ae0d81d6f52f1b",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "53154332648a2cfce5787b0fc09f71259a3a0346473b94fd7e32bf353f431ccb",
+    "first": "0558ac85637c555c6a4217c1eb7053f752065e79303e88b9e1ae0d81d6f52f1b"
+  },
+  {
+    "id": "scores",
+    "snapshot": "round-02/scores.md",
+    "sha256": "232697cbb1925412768ee68fc56c264a4bc7c10e9368016b45871b20661caab8",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md",
+      "round-02/interim.md"
+    ],
+    "digest": "99ff817de3064de15fbb2889e14b5041452639fe0357d55f7db1011461fd816d",
+    "first": "d0555c54b295cb22b7e852ccfd18ed186adc9595ff2d8aa8c97bfa3226285fb3"
+  },
+  {
+    "id": "progress",
+    "snapshot": "round-01/progress.md",
+    "sha256": "8ed5976dde2016cbfe7c6f8d3ae894fc61e1f012b26bcffa928a670457c8b8b9",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a7681adc98cd773a415fed79a9422f8e4b37cda37a98bd493d8127368f77744b",
+    "first": "8ed5976dde2016cbfe7c6f8d3ae894fc61e1f012b26bcffa928a670457c8b8b9"
+  },
+  {
+    "id": "settings",
+    "snapshot": "round-01/settings.md",
+    "sha256": "bc6cc69395c31f5d1dded131275a8daf7bb6736350f6c50c1b288ac4e21e62f0",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "43b4c310cbaa9c419c4e3025377988153cff665184ab37bd5f8a85583875b0a8",
+    "first": "bc6cc69395c31f5d1dded131275a8daf7bb6736350f6c50c1b288ac4e21e62f0"
+  },
+  {
+    "id": "terrain-view",
+    "snapshot": "round-02/terrain-view.md",
+    "sha256": "a5a973c60ccc71ccbf677bdf9e099aeca1c7579b7324ccbd5b3f3e9cc2fe8166",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.txt"
+    ],
+    "digest": "44f65894403705cdb12fe238b7cacd4a38263d1f2982defbac3774c1dba9f412",
+    "first": "83707ae28a17327193fe83cb0b6f84d770a7faacf76ad7909b6a294d2218e12d"
+  },
+  {
+    "id": "character",
+    "snapshot": "round-01/character.md",
+    "sha256": "70b57008586a47b27823b5a8958302acf36a80fdcace7275a1caf87402862c5d",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "fbd2c2b1ba6c7c5a0414912886056835cc749d344debc1f49abb6091b7a7f21c",
+    "first": "70b57008586a47b27823b5a8958302acf36a80fdcace7275a1caf87402862c5d"
+  },
+  {
+    "id": "hero",
+    "snapshot": "round-01/hero.md",
+    "sha256": "ba8bd26d3d57cb8c15f1f273f444dcd2652126b1e2f7717516d2cf3bc5e42184",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.txt"
+    ],
+    "digest": "eba1b5928007e0c61fe51c46b25a836b6a464ba77ebea37d123375dd4aa2a522",
+    "first": "ba8bd26d3d57cb8c15f1f273f444dcd2652126b1e2f7717516d2cf3bc5e42184"
+  },
+  {
+    "id": "hero-types",
+    "snapshot": "round-01/hero-types.md",
+    "sha256": "f49f2c9c64300c6a66f7a1e856c3d073f0060835e5c667c8052954d333135055",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "8cccc1d05ecec5b43ec7612ed288a4697aad0b2377fecc73b13fe8ec086e2552",
+    "first": "f49f2c9c64300c6a66f7a1e856c3d073f0060835e5c667c8052954d333135055"
+  },
+  {
+    "id": "blob-gas",
+    "snapshot": "round-02/blob-gas.md",
+    "sha256": "73738470e6459ad292106baca801644bceaaf696638c7f33fd8d21eaa27cff28",
+    "docs": [
+      "STATUS.md",
+      "round-01/progress.md",
+      "round-01/review.md"
+    ],
+    "digest": "7d9ed255ea11d31b4c528e2e2e0045b05cabe0cd7f928e7ecdfe4add76bb78f1",
+    "first": "500820de8c65c06797914f84a515d8d8444a35bfd934c4e98f0dddfd9d8339e5"
+  },
+  {
+    "id": "wells",
+    "snapshot": "round-02/wells.md",
+    "sha256": "dcf7f88294e70202900565a6b86a300cf455a6039efaceece228584a9a511770",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-partial.md",
+      "round-01/review.md"
+    ],
+    "digest": "580b00dbb25cd905b72d8417c6efa4fda9cbc97c52f06ce6c9b84e7772babebd",
+    "first": "794ac7243b549622b37803ffacd9b9b6092a7c584c1a7ddbb84eb8416b9fc927"
+  },
+  {
+    "id": "buff-life",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e2e6bce619a6e161de7251850e4a4d30d2564d2033c88e35051488fa92b6f560",
+    "first": ""
+  },
+  {
+    "id": "buff-combat",
+    "snapshot": "round-01/buff-combat.md",
+    "sha256": "077065fee9554d6ac4eec2d506e44626a22c6e7295d6409ea2d6123bc1c2832f",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "01c8436d9251ca9d181be0da484bd74549fcc5ae58942bdfcd3f560fc937fd82",
+    "first": "077065fee9554d6ac4eec2d506e44626a22c6e7295d6409ea2d6123bc1c2832f"
+  },
+  {
+    "id": "buff-status",
+    "snapshot": "round-01/buff-status.md",
+    "sha256": "40c8a1728864374dd1c5b42af692d8a4d7d373e471df9cdfc407c8b1690c06b5",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "2314d7ae05bc280c7d6335820a229e85e64f26f384232b1c0678dbddbd2ac302",
+    "first": "40c8a1728864374dd1c5b42af692d8a4d7d373e471df9cdfc407c8b1690c06b5"
+  },
+  {
+    "id": "buff-mind",
+    "snapshot": "round-01/buff-mind.md",
+    "sha256": "3c49c0d0eb82c074df48cc1378d78bfd735e02ee00ce5ed18041836e87f94921",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a17a0d446ceeacfc527c15f27fd2f968eff2a9d8d4343da8a609bdfc4f0b55ec",
+    "first": "3c49c0d0eb82c074df48cc1378d78bfd735e02ee00ce5ed18041836e87f94921"
+  },
+  {
+    "id": "mob",
+    "snapshot": "round-01/mob.md",
+    "sha256": "0426cfe7a7e75ec093f4e5be432581d010e7c060faba77d1c8662e481423a88e",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-part1.md",
+      "round-01/review-part2.md"
+    ],
+    "digest": "842eb325575d479db1e6fa1c52edff33b70bc2e4bc13668b2d92de756f10d61f",
+    "first": "0426cfe7a7e75ec093f4e5be432581d010e7c060faba77d1c8662e481423a88e"
+  },
+  {
+    "id": "boss-yog",
+    "snapshot": "round-02/boss-yog.md",
+    "sha256": "b6c96c93156e83013290c1bbff1a7837e67f3be5a1a4227fa218c326128f8e3a",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "812a0eb1be870e7020ad12a5073c59d5a86b5c0b421657d30c25d302ec1f809e",
+    "first": "f69e32c717d36e6fe42f3a0f80d145ec3750bd351673f1e6a58d0c9bf6f11957"
+  },
+  {
+    "id": "boss-zot",
+    "snapshot": "round-01/boss-zot.md",
+    "sha256": "8096b42199068f2bc60ded510683b085d0ce9e7f3f82124326790300ad00a120",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "38c2bc18aed64a67b98e8bd6fed2813f9e97334b3644a90d8aa26feaba9ea69e",
+    "first": "8096b42199068f2bc60ded510683b085d0ce9e7f3f82124326790300ad00a120"
+  },
+  {
+    "id": "boss-king",
+    "snapshot": "round-01/boss-king.md",
+    "sha256": "772f772f58b67b6521d1a3e83d39b97653d8ed0906033fd186522b9c1f0c015d",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-progress.md",
+      "round-01/review.md"
+    ],
+    "digest": "f665466e1135c860ae1d63aafa3b4e603377f075a7bf49c874890298b8cdcb7b",
+    "first": "772f772f58b67b6521d1a3e83d39b97653d8ed0906033fd186522b9c1f0c015d"
+  },
+  {
+    "id": "boss-goo",
+    "snapshot": "round-02/boss-goo.md",
+    "sha256": "dd6399dcf6693821768380b1f61f73f62e141af848abd444513a31b2eb79ddb8",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "b6ecc34f67e92cb1c8e0aec6d2f28d22205f07ff9cdea18e722d974c00f2c70e",
+    "first": "d15c7efe097cdd9524fa976171d65043ac0d7cbb9ade491650c6cf95829f8e68"
+  },
+  {
+    "id": "boss-tengu",
+    "snapshot": "round-01/boss-tengu.md",
+    "sha256": "c7243b8d61632b2e56f5f048389e57ed2e4466bb0b3a2b4c2a0f52813c1e9d04",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a33942262a6bd0b7ef23f350c7b8d92ac65e286cfe499e61f539b75ae4ab98c5",
+    "first": "c7243b8d61632b2e56f5f048389e57ed2e4466bb0b3a2b4c2a0f52813c1e9d04"
+  },
+  {
+    "id": "mob-robots",
+    "snapshot": "round-01/mob-robots.md",
+    "sha256": "1295bf8847d7112f61f84882ba70db7d974371d557b546266e08785ecd90ddcd",
+    "docs": [
+      "STATUS.md",
+      "round-01/progress.md",
+      "round-01/review.md"
+    ],
+    "digest": "53fbb8a9bb583868d2c178f387905d9c3fc06a018b4cdfeb588d7c64c5cb5b76",
+    "first": "1295bf8847d7112f61f84882ba70db7d974371d557b546266e08785ecd90ddcd"
+  },
+  {
+    "id": "mob-guards",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7ff76c7c3d0b73c79087ac70c1aad5f2adcf2adb6d2e4299f95ff0672e550f5f",
+    "first": ""
+  },
+  {
+    "id": "mob-water",
+    "snapshot": "round-01/mob-water.md",
+    "sha256": "1769e04481ddba96e601695890f0c307d7e8412d5afa7be8791e30b0c759b3b7",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "db7299af88c23de33ee67dd46cf772ba8178088fd3b70dad4451bb3e13244615",
+    "first": "1769e04481ddba96e601695890f0c307d7e8412d5afa7be8791e30b0c759b3b7"
+  },
+  {
+    "id": "mob-rats",
+    "snapshot": "round-01/mob-rats.md",
+    "sha256": "7e082e69b525d1cf1d0dc6f4ddd3a5628484c2d97cb264515c55f3c0e7be6666",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "4bea415a8b9735b9df9833754b830cb380fd8314bd59bfdd05ac45dfd451abfe",
+    "first": "7e082e69b525d1cf1d0dc6f4ddd3a5628484c2d97cb264515c55f3c0e7be6666"
+  },
+  {
+    "id": "mob-humans",
+    "snapshot": "round-01/mob-humans.md",
+    "sha256": "195e98613022f4b40483ab26ce86206374e3567fffbd2cac16cd5834a8f1c710",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ff39fa71eeb1e0e3c509cc9670d6427812cb35cceb5775df576bd293243fccd1",
+    "first": "195e98613022f4b40483ab26ce86206374e3567fffbd2cac16cd5834a8f1c710"
+  },
+  {
+    "id": "mob-other",
+    "snapshot": "round-01/mob-other.md",
+    "sha256": "5c672042481a3a0952616798ee6558e56eac13fd2b2ac29b9e3ec9127d2950c5",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "42f5c36b204dbcfaf5c445301d230c02fb83edf4af7c246b496b4c86904787ec",
+    "first": "5c672042481a3a0952616798ee6558e56eac13fd2b2ac29b9e3ec9127d2950c5"
+  },
+  {
+    "id": "npc-ghost",
+    "snapshot": "round-01/npc-ghost.md",
+    "sha256": "accdd637b72a9ef5bfed9f9c7ecb6da6818152a498f519ed85c4c04efe900c5c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "4c79353c54dac7666d132405af51c7c37bbaa74e321128e1ba893dfaed45f2f6",
+    "first": "accdd637b72a9ef5bfed9f9c7ecb6da6818152a498f519ed85c4c04efe900c5c"
+  },
+  {
+    "id": "npc-trade",
+    "snapshot": "round-01/npc-trade.md",
+    "sha256": "8ec7964a9147224b2c3bdc8f2aef9ce5a8f1672c42fbdb6e864e88a33b89a5a5",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "5daab4b866d2025abeb11b0745387dd8ad34ee885417a5ebbc9b6a7fd744b787",
+    "first": "8ec7964a9147224b2c3bdc8f2aef9ce5a8f1672c42fbdb6e864e88a33b89a5a5"
+  },
+  {
+    "id": "npc-craft",
+    "snapshot": "round-01/npc-craft.md",
+    "sha256": "d4b0925596a2c846d56473e731fb7d925333dfb36b25fa59c3c7bf2948282f76",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7ebf22755ae78a914ab5850b2f00d400ebf4f3451f528f43ad8ed77a6f299dcb",
+    "first": "d4b0925596a2c846d56473e731fb7d925333dfb36b25fa59c3c7bf2948282f76"
+  },
+  {
+    "id": "npc-sheep",
+    "snapshot": "round-01/npc-sheep.md",
+    "sha256": "d69e60aad307294b9c3044bdfe3e5ea734662ffecbee3cda1fab003a1028d472",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-progress.md"
+    ],
+    "digest": "c560210de126cfca84d66536532168facf54e99dccdb6fee3bce392fdb6dc15f",
+    "first": "d69e60aad307294b9c3044bdfe3e5ea734662ffecbee3cda1fab003a1028d472"
+  },
+  {
+    "id": "pet-dragons",
+    "snapshot": "round-02/pet-dragons.md",
+    "sha256": "6efc73563465e1925767f8ae9940494add368b8722693c29427961cb616b2ae7",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.txt",
+      "round-01/review.md"
+    ],
+    "digest": "25d4e2fe2636ef0d2a3ae720be521cf002143335666a91d7df83b792324c80b0",
+    "first": "d219cccf18f9a3103f65beb12deeb1aadb57aad311172cc2f8c6d368cb8ef967"
+  },
+  {
+    "id": "pet-others",
+    "snapshot": "round-01/pet-others.md",
+    "sha256": "935d06e452832e6019895b79f93e18fde4ca98b3a3b27b5045134d6de3462e55",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.md"
+    ],
+    "digest": "8721b9f6b6bfd24684e12217c2f05bea900d90ff948519e933bd6f6d6f5b4662",
+    "first": "935d06e452832e6019895b79f93e18fde4ca98b3a3b27b5045134d6de3462e55"
+  },
+  {
+    "id": "fx-spells",
+    "snapshot": "round-01/fx-spells.md",
+    "sha256": "3fd97cdb0943a98c7e79209c53253974e511e783402b07ee0770b3c4a5ae2fc7",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b6884a169fc86f7c6812c678114c6069c40411025ef04a83f8d0a4ae16aadbe3",
+    "first": "3fd97cdb0943a98c7e79209c53253974e511e783402b07ee0770b3c4a5ae2fc7"
+  },
+  {
+    "id": "fx-environment",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "064dcc8a7f33a00126036203019907c64b5cb1c685b992fbdb3b1a34614e181b",
+    "first": ""
+  },
+  {
+    "id": "fx-labels",
+    "snapshot": "round-01/fx-labels.md",
+    "sha256": "88063a0251fc8dcb930771703afec32aaba5c08f418ebd371aaeebef32666338",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "9004a4a300ae5d14a16e4f00495dbcd20d1fa3c867fc33bc0684995af4ff5761",
+    "first": "88063a0251fc8dcb930771703afec32aaba5c08f418ebd371aaeebef32666338"
+  },
+  {
+    "id": "fx-particles",
+    "snapshot": "round-01/fx-particles.md",
+    "sha256": "38057354e1206a3bb3ff753eb188850b6905df71372b2237fb8171abd09e12a9",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "f1c963d5e708ef54c8c4b3de59cf0e80cedce748d4ab06b09bc23d0a9a754dac",
+    "first": "38057354e1206a3bb3ff753eb188850b6905df71372b2237fb8171abd09e12a9"
+  },
+  {
+    "id": "item",
+    "snapshot": "round-01/item.md",
+    "sha256": "27f0d1eecf467ab729a7840d87ab6b3e9e7fee2a14d95ab6640f4bc0f38b5d34",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b3fc5f194395bb8d8f8f4d82e2d8f6825cc8a390de145a0816466a8959cf4628",
+    "first": "27f0d1eecf467ab729a7840d87ab6b3e9e7fee2a14d95ab6640f4bc0f38b5d34"
+  },
+  {
+    "id": "equipment",
+    "snapshot": "round-01/equipment.md",
+    "sha256": "5ef5eb94f63c3d7efb45b31c8e7cdf3f7eba2d434d2a6c58d9da7d4dcd9ab942",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7cc81ead80a675801f7aa7f33cadff85d7bd274b1f782119c0633ccc4b65bfdd",
+    "first": "5ef5eb94f63c3d7efb45b31c8e7cdf3f7eba2d434d2a6c58d9da7d4dcd9ab942"
+  },
+  {
+    "id": "eggs",
+    "snapshot": "round-01/eggs.md",
+    "sha256": "78663d2bc1e805ac2b2a50d8be62e2894f1e9a8b98f87629be63882b3b5dae57",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "d137f32808a263b8bba5a17952362beeeed409cfbc03885619a69e49f11cf8fd",
+    "first": "78663d2bc1e805ac2b2a50d8be62e2894f1e9a8b98f87629be63882b3b5dae57"
+  },
+  {
+    "id": "dew",
+    "snapshot": "round-01/dew.md",
+    "sha256": "c87c304d7b9b2d6ff87b5bd01bc5274433016ff8aa28d888b463821538b3f693",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e452b5e2f64555ceb166eff892502a59d13f2b98ac99c3c6e9db207fda0ad612",
+    "first": "c87c304d7b9b2d6ff87b5bd01bc5274433016ff8aa28d888b463821538b3f693"
+  },
+  {
+    "id": "armor",
+    "snapshot": "round-01/armor.md",
+    "sha256": "c8dbc25428a54826463918c5dce980da5564b5934f4552d9c1e37a96f2974a63",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "f1e66fce89433c130df54a069744b4b6ae74fcecd87a0fb89c0ce46f40a9ecf2",
+    "first": "c8dbc25428a54826463918c5dce980da5564b5934f4552d9c1e37a96f2974a63"
+  },
+  {
+    "id": "glyphs",
+    "snapshot": "round-02/glyphs.md",
+    "sha256": "2b09571965e19d507359c05643559c2bc864a8093b1dc45b558c059699c02acd",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.md"
+    ],
+    "digest": "f2cc95f0d0674670d7bad3639d6913a8eb1c6e783caa4ea4403d8bccd0237dc9",
+    "first": "e0f0c12579bb70e5c2085c3fbac469e694a15eba5e571c4f3a0856510628b1da"
+  },
+  {
+    "id": "bags",
+    "snapshot": "round-01/bags.md",
+    "sha256": "52cf99ad3c2942e11a523b9079f57c10474cc03b2920ae613382c84685649989",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7e933620d12e32bb9c5017a29c74dd6489636de9a52e30a847bc111945853679",
+    "first": "52cf99ad3c2942e11a523b9079f57c10474cc03b2920ae613382c84685649989"
+  },
+  {
+    "id": "artifact-core",
+    "snapshot": "round-01/artifact-core.md",
+    "sha256": "f2a4006f1234e18d7534e2682fa7b30feb9c126c75fb6c8a465f2f8e13252b98",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ddbea9c01b80cdbd2d8f867ea0a2872d3caeaa134c1061530276247b6ce14db8",
+    "first": "f2a4006f1234e18d7534e2682fa7b30feb9c126c75fb6c8a465f2f8e13252b98"
+  },
+  {
+    "id": "artifact-time",
+    "snapshot": "round-01/artifact-time.md",
+    "sha256": "7e7f624e9968155a16f398c4405239f17926e6cf14936351440f74e96eba9b66",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-first.md"
+    ],
+    "digest": "9e319b18879e1ee064b2ab5d3b83d048c5456f23126b8c4300aa2c60c13a0856",
+    "first": "7e7f624e9968155a16f398c4405239f17926e6cf14936351440f74e96eba9b66"
+  },
+  {
+    "id": "artifact-rose",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "661087ef831d9e4adb323ccbdb975ba2ecbb1b31cd7ae44434ea5e5b76ba9ef9",
+    "first": ""
+  },
+  {
+    "id": "bombs",
+    "snapshot": "round-01/bombs.md",
+    "sha256": "111451dfd72adff35cc52099666d23355fbb3920901a4d342a5323bcc80f64b1",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "539a108fb4a3c930d7503abef94eeb2ec47a098d92a56d889b07715202bfaa64",
+    "first": "111451dfd72adff35cc52099666d23355fbb3920901a4d342a5323bcc80f64b1"
+  },
+  {
+    "id": "bomb-devices",
+    "snapshot": "round-01/bomb-devices.md",
+    "sha256": "1172b2c9c0f4619908295d0124a3480e02ccb878041eed4b8d5014ea2a5cfa45",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "fc63feb08b6048713279c149b8c04225207244ddfa47ee84bd6fa952503d7ac6",
+    "first": "1172b2c9c0f4619908295d0124a3480e02ccb878041eed4b8d5014ea2a5cfa45"
+  },
+  {
+    "id": "consumables",
+    "snapshot": "round-01/consumables.md",
+    "sha256": "1465efe03acaabad7d81f6064eeb35cc2a3ed765f54dc9b54708689d8f949616",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b19d3c2a6f074006fe6b1d713ce479e63493c3e909ac9beeb28bcd1fc6b0cee1",
+    "first": "1465efe03acaabad7d81f6064eeb35cc2a3ed765f54dc9b54708689d8f949616"
+  },
+  {
+    "id": "upgrade",
+    "snapshot": "round-01/upgrade.md",
+    "sha256": "66310680c9baa4a5f3c5b78f233e4550155a809ab6bdce89f567e9a553f2aab1",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ef214b85becda58d57a6a564c51976f983bea1d587499c8b78a8c4116b24cfc2",
+    "first": "66310680c9baa4a5f3c5b78f233e4550155a809ab6bdce89f567e9a553f2aab1"
+  },
+  {
+    "id": "food",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "c4bbfd3ae7b4bf3e379d71694b47207d09932977c92829f0faa66081b375e115",
+    "first": ""
+  },
+  {
+    "id": "help",
+    "snapshot": "round-01/help.md",
+    "sha256": "eaf51e8c25fcc690cbd9c293e41e955ce19b3b69fc3c1b8ddb21988fd1303b86",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "c191713cf91e8facb3f70fcdb39ad725ceea9430d0eb68241211125be36a5779",
+    "first": "eaf51e8c25fcc690cbd9c293e41e955ce19b3b69fc3c1b8ddb21988fd1303b86"
+  },
+  {
+    "id": "misc",
+    "snapshot": "round-01/misc.md",
+    "sha256": "ea337895048cb1d5c0b65ea9f2b00ed5ae2ec0931a27a0d60081c847460536a0",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "aab933d26c844b743d16e16ef879f23e6336816fcc73a76d40f4ff714ef66f91",
+    "first": "ea337895048cb1d5c0b65ea9f2b00ed5ae2ec0931a27a0d60081c847460536a0"
+  },
+  {
+    "id": "potions",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "6122f4db5423e82a9b41b9df90caf6cfcfbe5dcc6f25d80b0d87005dd557b717",
+    "first": ""
+  },
+  {
+    "id": "quest",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ee910137d41b690f6e13129641d784391cc048a0cf99a0abc18baa0a19997129",
+    "first": ""
+  },
+  {
+    "id": "rings",
+    "snapshot": "round-01/rings.md",
+    "sha256": "990f5919fedf5bbe1c9c7c8971b5a7864f1e713d5be4f7b9433f6ad8239b5de3",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "91b4e87d70c0b99e83dbc7207e5c700a0d924036d6e62b1291d4a14d4999d117",
+    "first": "990f5919fedf5bbe1c9c7c8971b5a7864f1e713d5be4f7b9433f6ad8239b5de3"
+  },
+  {
+    "id": "scrolls",
+    "snapshot": "round-01/scrolls.md",
+    "sha256": "1a7884a6d4bb81a8581ed0dd50769eba104b70fe92199cf8a4f8f241a7253e10",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "6cc70c4d414f97771dc9ebed3eb267beb26bd656c008ddddc00f1fa9b2dd6af6",
+    "first": "1a7884a6d4bb81a8581ed0dd50769eba104b70fe92199cf8a4f8f241a7253e10"
+  },
+  {
+    "id": "teleport",
+    "snapshot": "round-01/teleport.md",
+    "sha256": "34e6c35f37d782407a2db12ca0524c90d75a456b26fd0660d5d5dfec6cc5e273",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "69f83ef94053917aa158d0a01e43531881dffc611679b4b6ae11dc98c89d3172",
+    "first": "34e6c35f37d782407a2db12ca0524c90d75a456b26fd0660d5d5dfec6cc5e273"
+  },
+  {
+    "id": "wand",
+    "snapshot": "round-01/wand.md",
+    "sha256": "8e32bf3a2d4bb48fd75d917f54b00dbc3f08aaa4abf8af89aca5a87094e64fda",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "3e6222df706eed90e6a5ae7fa7efc67600b30ec7709aa77ae1c206ec7d1b529f",
+    "first": "8e32bf3a2d4bb48fd75d917f54b00dbc3f08aaa4abf8af89aca5a87094e64fda"
+  },
+  {
+    "id": "wand-types",
+    "snapshot": "round-01/wand-types.md",
+    "sha256": "d558cfcbaeead448001662983d51978b0254da7542427ba5c8ce0649ee928a69",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "586d2ea27322e0697cde3e950d37ae6868d9be07162c905bace9399e1044a8e2",
+    "first": "d558cfcbaeead448001662983d51978b0254da7542427ba5c8ce0649ee928a69"
+  },
+  {
+    "id": "weapon",
+    "snapshot": "round-01/weapon.md",
+    "sha256": "57ee5877f93dcd0b2f469acad1ccea27ac597e79edc82f066b1d478790964adb",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "fdd14b3cc27843cdc213e989f23db9f0a333d475da3e28846e51909ad9210ce4",
+    "first": "57ee5877f93dcd0b2f469acad1ccea27ac597e79edc82f066b1d478790964adb"
+  },
+  {
+    "id": "enchant",
+    "snapshot": "round-01/enchant.md",
+    "sha256": "eb9aa1e5aeb16a1a14b8a0f6867f2740028594bb57e7a5e8eb5401bff83021f2",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e2319dfca5a01574094132426dea2472e20b17be2ca7901201505fb221b501de",
+    "first": "eb9aa1e5aeb16a1a14b8a0f6867f2740028594bb57e7a5e8eb5401bff83021f2"
+  },
+  {
+    "id": "melee",
+    "snapshot": "round-01/melee.md",
+    "sha256": "70a88e8dcd0c8c0c34d01249c40759f7b92cad59459a2ed941080e455c18d87c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "fb183e6a354f10cdc31457f066e542de0c7d3bab04292e3832ff64d9f45acc92",
+    "first": "70a88e8dcd0c8c0c34d01249c40759f7b92cad59459a2ed941080e455c18d87c"
+  },
+  {
+    "id": "relic",
+    "snapshot": "round-01/relic.md",
+    "sha256": "fa2734711e649f500552dbb76b0f56c7eec48a9cfc090bd723ba190ae2916606",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a12ee31e88f2e4f60bcc18c2e6e534052f977ac9e9d705763d4c06e8cedd1481",
+    "first": "fa2734711e649f500552dbb76b0f56c7eec48a9cfc090bd723ba190ae2916606"
+  },
+  {
+    "id": "missile",
+    "snapshot": "round-01/missile.md",
+    "sha256": "d2de9a78a57766b6a2025d2978e4d5e5e5e271e952a095351cda80edc4d6d8ad",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "bcb8c5d7565107426ada49942e7e30f2d84f4f3b9233fca6af6d80b12fd4f829",
+    "first": "d2de9a78a57766b6a2025d2978e4d5e5e5e271e952a095351cda80edc4d6d8ad"
+  },
+  {
+    "id": "terrain",
+    "snapshot": "round-01/terrain.md",
+    "sha256": "ae47ad5e8f88671e931b1542d55de9b89b0a839bc72c23685d8dc0dcf800ab3c",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md"
+    ],
+    "digest": "b29cbc13c1e516c74801bd2f88d8afa88ddf7fa7a6fd0eb30ad8c6ece6d8077e",
+    "first": "ae47ad5e8f88671e931b1542d55de9b89b0a839bc72c23685d8dc0dcf800ab3c"
+  },
+  {
+    "id": "regular",
+    "snapshot": "round-01/regular.md",
+    "sha256": "f65decf4d116d54624b6776a779bd8117acbae1fc9c115a5321cb2c3c8c622cc",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "503b0c5294e235d02d27f5fc744b641ea93fb071bf0bbd903d6dbb2250cf5f93",
+    "first": "f65decf4d116d54624b6776a779bd8117acbae1fc9c115a5321cb2c3c8c622cc"
+  },
+  {
+    "id": "level-boss",
+    "snapshot": "round-01/level-boss.md",
+    "sha256": "28f469ca999a838ea5ec98a63b7d713a4b6b4ee765b46b3eb00d8fe79498786b",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "8519d2931a5fe973c90e4884e0888b812dacd7600e0f44a7baf1e99bb1167c3d",
+    "first": "28f469ca999a838ea5ec98a63b7d713a4b6b4ee765b46b3eb00d8fe79498786b"
+  },
+  {
+    "id": "level-mine",
+    "snapshot": "round-01/level-mine.md",
+    "sha256": "d3e44f2dddb6ff5f723e60005393210397d0ad5f45c0615fd0d73fecfafd7a80",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "47c0324cc8c3898a04eb60d715c35f581d9f4a53ccdca6be1d9f82fcd8722c35",
+    "first": "d3e44f2dddb6ff5f723e60005393210397d0ad5f45c0615fd0d73fecfafd7a80"
+  },
+  {
+    "id": "level-town",
+    "snapshot": "round-01/level-town.md",
+    "sha256": "dabb508a5841cbb7095de9e3a8a299d4c95288da2e31c7bb8516a651a83d4fc1",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "0d2b7cd1be4ba5c4b0fb3abd2fbb6f879d6d02da9daf8fd265bd076a3400ba31",
+    "first": "dabb508a5841cbb7095de9e3a8a299d4c95288da2e31c7bb8516a651a83d4fc1"
+  },
+  {
+    "id": "sokoban",
+    "snapshot": "round-01/sokoban.md",
+    "sha256": "c0c4b9b637ec935868db9fded766c9b7ccb69b52d19b826db551af4bc9e1ec55",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "8ae3ed354e1c46d3b957b83f97da268f35758555dfcd785cb5ae4866104fdc06",
+    "first": "c0c4b9b637ec935868db9fded766c9b7ccb69b52d19b826db551af4bc9e1ec55"
+  },
+  {
+    "id": "sokoban-end",
+    "snapshot": "round-01/sokoban-end.md",
+    "sha256": "acdefd010017304bb9977d416b049260c73c594beae1f304a6fcb98b6165a89f",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a1258681a4144e3cfdf8eae982c6023e3ab69abfcc04bc39dcba50798585306b",
+    "first": "acdefd010017304bb9977d416b049260c73c594beae1f304a6fcb98b6165a89f"
+  },
+  {
+    "id": "level-extra",
+    "snapshot": "round-01/level-extra.md",
+    "sha256": "b549f8e7270e2a6155847b9a90e704205c6a97a19d7c72ceb2ef9805ca9a7f39",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "37c0829f5f0d990b8b18ef910ef1013061bb74e0f16d95172e27ab708b2cff8c",
+    "first": "b549f8e7270e2a6155847b9a90e704205c6a97a19d7c72ceb2ef9805ca9a7f39"
+  },
+  {
+    "id": "builders",
+    "snapshot": "round-01/builders.md",
+    "sha256": "bbd7b295c97e055be06498a3ebba9a8261fb231b17316b218feb1cb447d267d8",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "77282afad9a976b918ededb990c85211079e4c0a73acafffd2f23df2f8f63dc9",
+    "first": "bbd7b295c97e055be06498a3ebba9a8261fb231b17316b218feb1cb447d267d8"
+  },
+  {
+    "id": "features",
+    "snapshot": "round-01/features.md",
+    "sha256": "25f643212ada2414029e5791dec2026826f1ce96ae851420292085cccfb31e46",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "da026b238ea99ad01cb5155da3b68fada419a7906a12e53eaed26f29d2d17694",
+    "first": "25f643212ada2414029e5791dec2026826f1ce96ae851420292085cccfb31e46"
+  },
+  {
+    "id": "rooms",
+    "snapshot": "round-01/rooms.md",
+    "sha256": "4100aa259f2d5c9f71d15a11c2de8ae67c257c0edc8bba59ba504cfb4b808a89",
+    "docs": [
+      "STATUS.md",
+      "round-01/progress.md"
+    ],
+    "digest": "05fe55b1fc1f4554605939b8afc3f91a167ff379dacba8402a2eeb470f6d241a",
+    "first": "4100aa259f2d5c9f71d15a11c2de8ae67c257c0edc8bba59ba504cfb4b808a89"
+  },
+  {
+    "id": "room-special",
+    "snapshot": "round-01/room-special.md",
+    "sha256": "4c536aca49a2238cebcde910671d2e2d081118c47f40d138fffd081c4859aa79",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "3f7884f6eac0a030830434e4bdf55b93a15148f7a6efd18473cf9769b5fedcd9",
+    "first": "4c536aca49a2238cebcde910671d2e2d081118c47f40d138fffd081c4859aa79"
+  },
+  {
+    "id": "room-standard",
+    "snapshot": "round-01/room-standard.md",
+    "sha256": "76956a962332981f3f0e5f157ea1da9c5539db383f0eef8e8c8dde581f0f9d90",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "3b6804ad846cebe1a2590e60905a7b6bbbcbaf0f783b3046ab2188992fbdc19a",
+    "first": "76956a962332981f3f0e5f157ea1da9c5539db383f0eef8e8c8dde581f0f9d90"
+  },
+  {
+    "id": "mechanics",
+    "snapshot": "round-02/mechanics.md",
+    "sha256": "84fcedb96d548c2a383c022d9593c35838def4c58d2ab046713f7cc04d4295f6",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "897b5b5361146746f3d4163aac28784f4de1ced90e5b60d816d67de4ce7392b4",
+    "first": "24ebf049241a9e0dfdbf6159ed1927f5b71c20246048136bf5f10c209ba613a6"
+  },
+  {
+    "id": "messages",
+    "snapshot": "round-01/messages.md",
+    "sha256": "953df59c500675644102e726c9737aa647f22412c4a596c887a23c9351921b67",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "9ba46afe612c7c1d0d02aebc0cb0df688c41c4950c9fa8c3c6b9bea967e810a2",
+    "first": "953df59c500675644102e726c9737aa647f22412c4a596c887a23c9351921b67"
+  },
+  {
+    "id": "plants",
+    "snapshot": "round-01/plants.md",
+    "sha256": "189a1ac223000f1d6ec1e089aa16c840ae19f90bc96e335b68212e26f376d6c2",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "45100da37f4ad0d0b13bdfa8f6bece137fce7e7f1a7c9a1eafe0dbd774aaa3a2",
+    "first": "189a1ac223000f1d6ec1e089aa16c840ae19f90bc96e335b68212e26f376d6c2"
+  },
+  {
+    "id": "scene-game",
+    "snapshot": "round-01/scene-game.md",
+    "sha256": "4074351604fd685862fe349230a55d7c8ca5f042f3464e1e35a186d3dd53ea77",
+    "docs": [
+      "STATUS.md",
+      "round-01/review-part.md"
+    ],
+    "digest": "1db9946ecf626bd33ee21cdee9d25cd85ef5ea35ed7cfadb985ef47448249085",
+    "first": "4074351604fd685862fe349230a55d7c8ca5f042f3464e1e35a186d3dd53ea77"
+  },
+  {
+    "id": "scene-change",
+    "snapshot": "round-02/scene-change.md",
+    "sha256": "f1420a25ce552f07501b496f69563ce5f35124a9c5e3e23c20d315f221f0b97c",
+    "docs": [
+      "STATUS.md",
+      "round-01/review.md"
+    ],
+    "digest": "e99ee319c7575c86753c1433eb3104c0d8f18cc6c1e76553c32383cdade0b7ae",
+    "first": "c0741899fba5972e0a1c133b215cff66f95fa630b50403059f25d36f9bd96406"
+  },
+  {
+    "id": "scene-start",
+    "snapshot": "round-01/scene-start.md",
+    "sha256": "94f21aa650167011fccb64fee2084b71f202425d400e5e450eab33ac7d9f7474",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "9f1598bd92f8688d0aff24d81fe603cc0015552dd37fce39bf44cc81b7223e26",
+    "first": "94f21aa650167011fccb64fee2084b71f202425d400e5e450eab33ac7d9f7474"
+  },
+  {
+    "id": "scene-ends",
+    "snapshot": "round-01/scene-ends.md",
+    "sha256": "5737467bdd013ece267b1cf6106f6b6bf84e8b8988f74009190fe47e58fc785a",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a64dec98686c1684a94f21aa59030c1fd54581dc25a5c38048ce579f7183f291",
+    "first": "5737467bdd013ece267b1cf6106f6b6bf84e8b8988f74009190fe47e58fc785a"
+  },
+  {
+    "id": "sprite-char",
+    "snapshot": "round-02/sprite-char.md",
+    "sha256": "b453d1dc2aed5891dd701306ed2688e5e666d90c172fbe5c74818fe4d645f101",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.txt",
+      "round-01/review.txt",
+      "round-02/interim.txt"
+    ],
+    "digest": "3e6f89fa5d0152ab155c6d9ededb5aa73bb32acd3746f097cebf06df3c009587",
+    "first": "2fb1116fd1a8fe60f2067dd2d45a8b5a4a63f0182df612799f45f0868e4fd0a3"
+  },
+  {
+    "id": "sprite-items",
+    "snapshot": "round-01/sprite-items.md",
+    "sha256": "f44af27b9fa1d236d5263fe47ba9ddcd61418319b43f689d335b35388da2c729",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "0cf6c627ddf776c7b1a802f6065bf138de2436360dca48cd000dcb0b818e9631",
+    "first": "f44af27b9fa1d236d5263fe47ba9ddcd61418319b43f689d335b35388da2c729"
+  },
+  {
+    "id": "ui-status",
+    "snapshot": "round-01/ui-status.md",
+    "sha256": "920ff775389437e4e8ccf58a679056714eb52b3e93242a9beaeb2bbc28a31664",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "d05066b6d86ddf09913ed6c0b4cf5e6b472ad986f2434c6a3c6f3ad78a88f3da",
+    "first": "920ff775389437e4e8ccf58a679056714eb52b3e93242a9beaeb2bbc28a31664"
+  },
+  {
+    "id": "ui-actions",
+    "snapshot": "round-01/ui-actions.md",
+    "sha256": "f11c9476d368d8bb33e4d0604eebc1f2f7968a1d5e85912bc4ba3ebe8d1c2c74",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "055e765e55c2cf0e04dfdb3fea56bea0984f0a97a76301027b684007e05c796d",
+    "first": "f11c9476d368d8bb33e4d0604eebc1f2f7968a1d5e85912bc4ba3ebe8d1c2c74"
+  },
+  {
+    "id": "ui-controls",
+    "snapshot": "round-01/ui-controls.md",
+    "sha256": "19e6ecf03184b7b27b711e2c40eeae72f7f62b4b0dbb9105a0932fcbbe0c8c13",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b45d93cabd2bb233575be2113d6b5786f4d00ad26b10d962018dc3fc1774a7f2",
+    "first": "19e6ecf03184b7b27b711e2c40eeae72f7f62b4b0dbb9105a0932fcbbe0c8c13"
+  },
+  {
+    "id": "ui-display",
+    "sha256": "",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "02e23129cd29da0630e6cd12da214807bda136fc5d82bc5b281028d7228c2b5d",
+    "first": ""
+  },
+  {
+    "id": "window-bag",
+    "snapshot": "round-01/window-bag.md",
+    "sha256": "6fd56eb214f0b3407f7fa435513912841ca8bee0fc132bfe90c71b39a62ae31d",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "7c1c2f31a383d57f3bc689f24d2c53f9aef89ac4a59186e3224c9e88731f9e04",
+    "first": "6fd56eb214f0b3407f7fa435513912841ca8bee0fc132bfe90c71b39a62ae31d"
+  },
+  {
+    "id": "window-hero",
+    "snapshot": "round-01/window-hero.md",
+    "sha256": "b9490094d6a1607d178be25a812bd2283f242c47a3ce0b2ea4216fe800a1fa74",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "677a9224139ddd8e4ade1c5b27c5daac9d72a99514ad50cf807003e621e1ec1d",
+    "first": "b9490094d6a1607d178be25a812bd2283f242c47a3ce0b2ea4216fe800a1fa74"
+  },
+  {
+    "id": "window-settings",
+    "snapshot": "round-01/window-settings.md",
+    "sha256": "09e3cf15ffa2ac1ef5b6d7dab25599ec795945683ed17547040ca74ca0fb8d6c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "506d12f45825c10269ebb237d79486a658b1d2f940ed442c631ae54e37e1e94f",
+    "first": "09e3cf15ffa2ac1ef5b6d7dab25599ec795945683ed17547040ca74ca0fb8d6c"
+  },
+  {
+    "id": "window-quests",
+    "snapshot": "round-01/window-quests.md",
+    "sha256": "841d19e2190b8d3a5b0ccc8dcc0bdf27863c6118c913e8a41a4cc617058bb57c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b4ddb4959705dedcace81692a4765d18bc66a04230dac226057da58ed1bf7326",
+    "first": "841d19e2190b8d3a5b0ccc8dcc0bdf27863c6118c913e8a41a4cc617058bb57c"
+  },
+  {
+    "id": "window-info",
+    "snapshot": "round-01/window-info.md",
+    "sha256": "433cdb68d06507dac7cc6b2e9704e796d4907c38c8d1f321f6f845c5e7d75f2b",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "b4f3fcf44a503545e821892f83558641ec2200fc87849fdcad0420715af785f9",
+    "first": "433cdb68d06507dac7cc6b2e9704e796d4907c38c8d1f321f6f845c5e7d75f2b"
+  },
+  {
+    "id": "window-story",
+    "snapshot": "round-01/window-story.md",
+    "sha256": "b8f75de974bf7a2fc24173ea07386c4d9265d874ea68078975243127307ba302",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "300387acfc2e33873b9813097e7dcdfe4773ce74bc0ce9ac20cb12314bba856a",
+    "first": "b8f75de974bf7a2fc24173ea07386c4d9265d874ea68078975243127307ba302"
+  },
+  {
+    "id": "gl-textures",
+    "snapshot": "round-02/gl-textures.md",
+    "sha256": "cfab971fa7e1c0d543b2126300ba95f7b9715c5e350c0ba57ee269ab986f1692",
+    "docs": [
+      "STATUS.md",
+      "round-01/initial-review.md",
+      "round-01/review.md"
+    ],
+    "digest": "500fb43379e9ecb87c482b806b6915e798bd1479d9112062652c6aa0d039b8db",
+    "first": "2ca546a10d838cdba54eae86dc771557bdc7cbf9c75397950925d6b02e67e91a"
+  },
+  {
+    "id": "gl-wrap",
+    "snapshot": "round-01/gl-wrap.md",
+    "sha256": "d978e67ffec4180d9339c0b5d392f9d2211a364a950ab1f547535825342200d8",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "a8b3a0cf1a04e28c016de48384b986f37bf3e929af10a957595cb6c4e419e261",
+    "first": "d978e67ffec4180d9339c0b5d392f9d2211a364a950ab1f547535825342200d8"
+  },
+  {
+    "id": "input",
+    "snapshot": "round-01/input.md",
+    "sha256": "5b36c04673adc6b20f1f8b7b08f62f8e184556e2a2bb08e9e7040b5d7015f469",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "fef28a8d26082c808a71ff81ec53e05d07dfa541f361009fe89d7b791c10a5c1",
+    "first": "5b36c04673adc6b20f1f8b7b08f62f8e184556e2a2bb08e9e7040b5d7015f469"
+  },
+  {
+    "id": "engine-game",
+    "snapshot": "round-01/engine-game.md",
+    "sha256": "2c3fad08f7ad2cd999420a3b673f04555dc206206767706e9cc1adbe5d84af5c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "d350cb7d900b4452fc9d9bc359cbc899a6dcc1f48971450ab7b75d7342d6460d",
+    "first": "2c3fad08f7ad2cd999420a3b673f04555dc206206767706e9cc1adbe5d84af5c"
+  },
+  {
+    "id": "engine-visual",
+    "snapshot": "round-01/engine-visual.md",
+    "sha256": "6952d53038f01287a0956e099e7c7baeb02db9d0d7fa16ba3212caf3a2d49647",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "48e482c45ee56f02c2530229311202d74503f689cfaf91eda861bf07d6fec71b",
+    "first": "6952d53038f01287a0956e099e7c7baeb02db9d0d7fa16ba3212caf3a2d49647"
+  },
+  {
+    "id": "engine-text",
+    "snapshot": "round-02/engine-text.md",
+    "sha256": "896afb36460dfc59b530b76c3c40961e3301b885bca6cc26ae1e384d1e7ee641",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "32976127fb727a0875cec82c924c93f95553eb4350d23750f7bc5212fbd33c83",
+    "first": "d9ad60c4e7f1ce0080a87636d8c2facb54e9b92adc822de074a8200df6d88316"
+  },
+  {
+    "id": "engine-image",
+    "snapshot": "round-01/engine-image.md",
+    "sha256": "e1753c9deab10d0f75bcb8de7584de4b1aef58913ca5b8002d2dee1f51a8b9de",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e45d528056f8304666914f8ea93711636f886789d39800291564e661041447ee",
+    "first": "e1753c9deab10d0f75bcb8de7584de4b1aef58913ca5b8002d2dee1f51a8b9de"
+  },
+  {
+    "id": "engine-draw",
+    "snapshot": "round-01/engine-draw.md",
+    "sha256": "8b550d01019cfbd4bd2bbc5448bce68f8c476b19baf39b4af2812f948afa1e77",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "25e8061d9fa2cbfc1e5329701613e469857d8c7bcd33d6db9fa7b81afc01e9c0",
+    "first": "8b550d01019cfbd4bd2bbc5448bce68f8c476b19baf39b4af2812f948afa1e77"
+  },
+  {
+    "id": "engine-fx",
+    "snapshot": "round-01/engine-fx.md",
+    "sha256": "b0d6f67dad292c00e467dccce61416b2a5d09674e5b29e833a292b8e257480c4",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "287ad7a7a6a0afce96a627f4f2ff82e1ab9582218dd4936d761d1ffbccc87ec3",
+    "first": "b0d6f67dad292c00e467dccce61416b2a5d09674e5b29e833a292b8e257480c4"
+  },
+  {
+    "id": "engine-store",
+    "snapshot": "round-01/engine-store.md",
+    "sha256": "8739c69b5e6ca162db5b26f7d99189fdc123ab9751f0d2e836cf480ac2296285",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ff94eef97e5a234fca1c8b349ea4696bbf18e1d53ec792bffe263159358fb576",
+    "first": "8739c69b5e6ca162db5b26f7d99189fdc123ab9751f0d2e836cf480ac2296285"
+  },
+  {
+    "id": "engine-geometry",
+    "snapshot": "round-01/engine-geometry.md",
+    "sha256": "e869073daef38f079d09f2f7ff5321af044045467c893cbec729d2d9d3facdf3",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "f9dc64e6767aec278608c2c84ef0b3f7b18ddda2a1cb0419f05a53d9e9cccc58",
+    "first": "e869073daef38f079d09f2f7ff5321af044045467c893cbec729d2d9d3facdf3"
+  },
+  {
+    "id": "sprite-set-1",
+    "snapshot": "round-01/sprite-set-1.md",
+    "sha256": "851b47f6e455a122f12c994d6bf90cdc0cb23b30b832a9234943ca01bffbf211",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "adff521c17d1223f1e934ddcd14d832d53dd35842d29513194035a84395648a5",
+    "first": "851b47f6e455a122f12c994d6bf90cdc0cb23b30b832a9234943ca01bffbf211"
+  },
+  {
+    "id": "sprite-set-2",
+    "snapshot": "round-01/sprite-set-2.md",
+    "sha256": "4ad23aa3ccc998fbab2724d0a4d636110970b1e4de830e79d9cd59159432691c",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "1ca5efbd3066d3bd117239b3dad8a7b878839a8bf05d887bac84230b95e332a3",
+    "first": "4ad23aa3ccc998fbab2724d0a4d636110970b1e4de830e79d9cd59159432691c"
+  },
+  {
+    "id": "sprite-set-3",
+    "snapshot": "round-01/sprite-set-3.md",
+    "sha256": "96a22ffd16c2ffaa45334bf664d98d064ea7fb282af5474bf286951b1c2dacfe",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "ffcfee659f81639dfc52d0d7034a488ab5670d3dafa7e299e438b39669b92d1b",
+    "first": "96a22ffd16c2ffaa45334bf664d98d064ea7fb282af5474bf286951b1c2dacfe"
+  },
+  {
+    "id": "sprite-set-4",
+    "snapshot": "round-01/sprite-set-4.md",
+    "sha256": "c813b2bcc1029dd9dba486c6cdb41507495e5972dbfbcf46e6c27e42f9a98b13",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "e820a99c99f7762dddc8e269c26b809aff51db9c8b1b1ad291aa0db689ae80d8",
+    "first": "c813b2bcc1029dd9dba486c6cdb41507495e5972dbfbcf46e6c27e42f9a98b13"
+  },
+  {
+    "id": "sprite-set-5",
+    "snapshot": "round-01/sprite-set-5.md",
+    "sha256": "8defec8565029663239039848d8c83cdaf80baed98a51be0ffe57ec6ac453022",
+    "docs": [
+      "STATUS.md"
+    ],
+    "digest": "47f48815f3c07ee3fd63dd142e72363ff85cf9e8b5131eba1719b11a97589e38",
+    "first": "8defec8565029663239039848d8c83cdaf80baed98a51be0ffe57ec6ac453022"
+  },
+  {
+    "id": "sprite-set-6",
+    "snapshot": "round-02/sprite-set-6.md",
+    "sha256": "e32b7c7dc00317f0da751a50c5c3ce016777efbfbd06ccde4992096d7f77e32e",
+    "docs": [
+      "STATUS.md",
+      "round-01/interim.md",
+      "round-01/review.md"
+    ],
+    "digest": "47cf724cdbac6a14eb6d89f9eec6b7a2996a74717bb9601a2f18219e57462c92",
+    "first": "85bc70ddde92b35bbe0b175f4fe5553b667da7bebc02b3ed2c97bccb07b83a0b"
+  }
+]

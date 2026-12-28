@@ -1,0 +1,67 @@
+
+Callers of "restoreFromBundle" (21):
+
+method com.github.epd.sprout.levels::Level::restoreFromBundle (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:390
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:68
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:70
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:64
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:95
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:151
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:165
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:69
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:68
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:86
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:95
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:41
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:94
+
+method      restoreFromBundle
+  app/src/main/java/com/watabou/utils/Bundlable.java:6
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:62
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:393
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:166
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:69
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:164
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:95
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:70
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:64
+

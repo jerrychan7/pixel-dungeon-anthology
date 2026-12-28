@@ -1,0 +1,405 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/Armor.java** — 403 lines, 52 symbols · used by 31 files: app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/ClothArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/LeatherArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/MailArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/PlateArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/ScaleArmor.java, app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, +23 more
+
+1	
+2	package com.github.epd.sprout.items.armor;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.items.EquipableItem;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.armor.glyphs.Affection;
+11	import com.github.epd.sprout.items.armor.glyphs.AntiEntropy;
+12	import com.github.epd.sprout.items.armor.glyphs.Bounce;
+13	import com.github.epd.sprout.items.armor.glyphs.Displacement;
+14	import com.github.epd.sprout.items.armor.glyphs.Entanglement;
+15	import com.github.epd.sprout.items.armor.glyphs.Metabolism;
+16	import com.github.epd.sprout.items.armor.glyphs.Multiplicity;
+17	import com.github.epd.sprout.items.armor.glyphs.Potential;
+18	import com.github.epd.sprout.items.armor.glyphs.Stench;
+19	import com.github.epd.sprout.items.armor.glyphs.Viscosity;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.sprites.HeroSprite;
+22	import com.github.epd.sprout.sprites.ItemSprite;
+23	import com.github.epd.sprout.utils.GLog;
+24	import com.github.epd.sprout.utils.Utils;
+25	import com.watabou.utils.Bundlable;
+26	import com.watabou.utils.Bundle;
+27	import com.watabou.utils.Random;
+28	
+29	import java.util.ArrayList;
+30	
+31	public class Armor extends EquipableItem {
+32	
+33		private static final int HITS_TO_KNOW = 10;
+34	
+35		private static final float TIME_TO_EQUIP = 1f;
+36	
+37		private static final String TXT_EQUIP_CURSED = Messages.get(Armor.class, "equip_cursed");
+38	
+39		private static final String TXT_IDENTIFY = Messages.get(Armor.class, "identify");
+40	
+41		private static final String TXT_TO_STRING = "%s :%d";
+42	
+43		private static final String TXT_INCOMPATIBLE = Messages.get(Armor.class, "incompatible");
+44	
+45		public int tier;
+46	
+47		public int STR;
+48		public int DR;
+49	
+50		private int hitsToKnow = HITS_TO_KNOW;
+51	
+52		public Glyph glyph;
+53	
+54		public Armor(int tier) {
+55	
+56			this.tier = tier;
+57	
+58			STR = typicalSTR();
+59			DR = typicalDR();
+60		}
+61	
+62		private static final String UNFAMILIRIARITY = "unfamiliarity";
+63		private static final String GLYPH = "glyph";
+64	
+65		@Override
+66		public void storeInBundle(Bundle bundle) {
+67			super.storeInBundle(bundle);
+68			bundle.put(UNFAMILIRIARITY, hitsToKnow);
+69			bundle.put(GLYPH, glyph);
+70		}
+71	
+72		@Override
+73		public void restoreFromBundle(Bundle bundle) {
+74			super.restoreFromBundle(bundle);
+75			if ((hitsToKnow = bundle.getInt(UNFAMILIRIARITY)) == 0) {
+76				hitsToKnow = HITS_TO_KNOW;
+77			}
+78			inscribe((Glyph) bundle.get(GLYPH));
+79		}
+80	
+81		@Override
+82		public ArrayList<String> actions(Hero hero) {
+83			ArrayList<String> actions = super.actions(hero);
+84			actions.add(isEquipped(hero) ? AC_UNEQUIP : AC_EQUIP);
+85			return actions;
+86		}
+87	
+88		@Override
+89		public boolean doEquip(Hero hero) {
+90	
+91			detach(hero.belongings.backpack);
+92	
+93			if (hero.belongings.armor == null
+94					|| hero.belongings.armor.doUnequip(hero, true, false)) {
+95	
+96				hero.belongings.armor = this;
+97	
+98				cursedKnown = true;
+99				if (cursed) {
+100					equipCursed(hero);
+101					GLog.n(TXT_EQUIP_CURSED, toString());
+102				}
+103	
+104				((HeroSprite) hero.sprite).updateArmor();
+105	
+106				hero.spendAndNext(TIME_TO_EQUIP);
+107				return true;
+108	
+109			} else {
+110	
+111				collect(hero.belongings.backpack);
+112				return false;
+113	
+114			}
+115		}
+116	
+117		@Override
+118		protected float time2equip(Hero hero) {
+119			return 2;
+120		}
+121	
+122		@Override
+123		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+124			if (super.doUnequip(hero, collect, single)) {
+125	
+126				hero.belongings.armor = null;
+127				((HeroSprite) hero.sprite).updateArmor();
+128	
+129				return true;
+130	
+131			} else {
+132	
+133				return false;
+134	
+135			}
+136		}
+137	
+138		@Override
+139		public boolean isEquipped(Hero hero) {
+140			return hero.belongings.armor == this;
+141		}
+142	
+143		@Override
+144		public Item upgrade() {
+145			return upgrade(false);
+146		}
+147	
+148		public Item upgrade(boolean inscribe) {
+149	
+150			if (inscribe) {
+151				inscribe(Glyph.random());
+152			}
+153	
+154			DR += tier;
+155			STR--;
+156	
+157			return super.upgrade();
+158		}
+159	
+160		@Override
+161		public Item degrade() {
+162			DR -= tier;
+163			STR++;
+164	
+165			return super.degrade();
+166		}
+167	
+168		public int proc(Char attacker, Char defender, int damage) {
+169	
+170			if (glyph != null) {
+171				damage = glyph.proc(this, attacker, defender, damage);
+172			}
+173	
+174			if (!levelKnown) {
+175				if (--hitsToKnow <= 0) {
+176					levelKnown = true;
+177					GLog.w(TXT_IDENTIFY, name(), toString());
+178				}
+179			}
+180	
+181			return damage;
+182		}
+183	
+184		@Override
+185		public String toString() {
+186			return levelKnown ? Utils.format(TXT_TO_STRING, super.toString(), STR)
+187					: super.toString();
+188		}
+189	
+190		@Override
+191		public String name() {
+192			return glyph == null ? super.name() : glyph.name(super.name());
+193		}
+194	
+195		@Override
+196		public String info() {
+197			String name = name();
+198			StringBuilder info = new StringBuilder(desc());
+199	
+200			if (levelKnown) {
+201				info.append(Messages.get(this, "curr_absorb", Math.max(DR, 0)));
+202	
+203				if (STR > Dungeon.hero.STR()) {
+204	
+205					info.append(Messages.get(this, "too_heavy"));
+206	
+207				}
+208			} else {
+209				info.append(Messages.get(this, "avg_absorb", typicalDR()));
+210				if (typicalSTR() > Dungeon.hero.STR()) {
+211					info.append(Messages.get(this, "probably_too_heavy"));
+212				}
+213			}
+214	
+215			if (glyph != null) {
+216				info.append(Messages.get(this, "inscribed", glyph.name()));
+217				info.append(glyph.desc());
+218			}
+219	
+220			if (reinforced) {
+221				info.append(Messages.get(this, "reinforced"));
+222			}
+223	
+224			if (isEquipped(Dungeon.hero)) {
+225				if (cursed) {
+226					info.append(Messages.get(this, "wearing", name) + Messages.get(this, "cursed_worn"));
+227				} else {
+228					info.append(Messages.get(this, "wearing", name));
+229				}
+230			} else {
+231				if (cursedKnown && cursed) {
+232					info.append(Messages.get(this, "cursed"));
+233				}
+234			}
+235	
+236			return info.toString();
+237		}
+238	
+239		@Override
+240		public Item random() {
+241			if (Random.Float() < 0.4) {
+242				int n = 1;
+243				if (Random.Int(3) == 0) {
+244					n++;
+245					if (Random.Int(3) == 0) {
+246						n++;
+247					}
+248				}
+249				if (Random.Int(2) == 0) {
+250					upgrade(n);
+251				} else {
+252					degrade(n);
+253					cursed = true;
+254				}
+255			}
+256	
+257			if (Random.Int(10) == 0) {
+258				inscribe();
+259			}
+260	
+261			return this;
+262		}
+263	
+264		public int typicalSTR() {
+265			return 7 + tier * 2;
+266		}
+267	
+268		public int typicalDR() {
+269			return tier * 2;
+270		}
+271	
+272		@Override
+273		public int price() {
+274			int price = 10 * (1 << (tier - 1));
+275			if (glyph != null) {
+276				price *= 1.5;
+277			}
+278			if (cursed && cursedKnown) {
+279				price /= 2;
+280			}
+281			if (levelKnown) {
+282				if (level > 0) {
+283					price *= (level + 1);
+284				} else if (level < 0) {
+285					price /= (1 - level);
+286				}
+287			}
+288			if (price < 1) {
+289				price = 1;
+290			}
+291			return price;
+292		}
+293	
+294		public Armor inscribe(Glyph glyph) {
+295	
+296			if (glyph != null && this.glyph == null) {
+297				DR += tier;
+298			} else if (glyph == null && this.glyph != null) {
+299				DR -= tier;
+300			}
+301	
+302			this.glyph = glyph;
+303	
+304			return this;
+305		}
+306	
+307		public Armor inscribe() {
+308	
+309			Class<? extends Glyph> oldGlyphClass = glyph != null ? glyph.getClass()
+310					: null;
+311			Glyph gl = Glyph.random();
+312			while (gl.getClass() == oldGlyphClass) {
+313				gl = Armor.Glyph.random();
+314			}
+315	
+316			return inscribe(gl);
+317		}
+318	
+319		public boolean isInscribed() {
+320			return glyph != null;
+321		}
+322	
+323		@Override
+324		public ItemSprite.Glowing glowing() {
+325			return glyph != null ? glyph.glowing() : null;
+326		}
+327	
+328		public static abstract class Glyph implements Bundlable {
+329	
+330			private static final Class<?>[] glyphs = new Class<?>[]{Bounce.class,
+331					Affection.class, AntiEntropy.class, Multiplicity.class,
+332					Potential.class, Metabolism.class, Stench.class,
+333					Viscosity.class, Displacement.class, Entanglement.class};
+334	
+335			private static final float[] chances = new float[]{1, 1, 1, 1, 1, 1,
+336					1, 1, 1, 1};
+337	
+338			private static final float[] chancesAdv = new float[]{1, 1, 1, 1, 1, 1,
+339					1, 1, 1, 1};
+340	
+341			public abstract int proc(Armor armor, Char attacker, Char defender,
+342			                         int damage);
+343	
+344			public String name() {
+345				return name(Messages.get(Armor.class, "gname"));
+346			}
+347	
+348			public String name(String armorName) {
+349				return armorName;
+350			}
+351	
+352			public String desc() {
+353				return Messages.get(this, "desc");
+354			}
+355	
+356			@Override
+357			public void restoreFromBundle(Bundle bundle) {
+358			}
+359	
+360			@Override
+361			public void storeInBundle(Bundle bundle) {
+362			}
+363	
+364			public ItemSprite.Glowing glowing() {
+365				return ItemSprite.Glowing.WHITE;
+366			}
+367	
+368			public boolean checkOwner(Char owner) {
+369				if (!owner.isAlive() && owner instanceof Hero) {
+370	
+371					Dungeon.fail(Utils.format(ResultDescriptions.GLYPH, name()));
+372					GLog.n(Messages.get(Armor.class, "gkilled"), name());
+373	
+374					return true;
+375	
+376				} else {
+377					return false;
+378				}
+379			}
+380	
+381			@SuppressWarnings("unchecked")
+382			public static Glyph random() {
+383				try {
+384					return ((Class<Glyph>) glyphs[Random.chances(chances)])
+385							.newInstance();
+386				} catch (Exception e) {
+387					return null;
+388				}
+389			}
+390	
+391			@SuppressWarnings("unchecked")
+392			public static Glyph randomAdv() {
+393				try {
+394					return ((Class<Glyph>) glyphs[Random.chances(chancesAdv)])
+395							.newInstance();
+396				} catch (Exception e) {
+397					return null;
+398				}
+399			}
+400	
+401		}
+402	}
+403	

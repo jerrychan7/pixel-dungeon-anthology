@@ -1,0 +1,217 @@
+**app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java** — 215 lines, 24 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/LastLevel.java, app/src/main/java/com/watabou/noosa/Group.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.Dungeon;
+8	import com.github.epd.sprout.DungeonTilemap;
+9	import com.github.epd.sprout.actors.hero.HeroClass;
+10	import com.github.epd.sprout.items.bombs.Bomb;
+11	import com.github.epd.sprout.items.consumables.Torch;
+12	import com.github.epd.sprout.levels.painters.HallsPainter;
+13	import com.github.epd.sprout.levels.painters.Painter;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.watabou.noosa.Game;
+16	import com.watabou.noosa.Group;
+17	import com.watabou.noosa.Scene;
+18	import com.watabou.noosa.particles.PixelParticle;
+19	import com.watabou.utils.PointF;
+20	import com.watabou.utils.Random;
+21	
+22	import javax.microedition.khronos.opengles.GL10;
+23	
+24	public class HallsLevel extends RegularLevel {
+25	
+26		{
+27			viewDistance = Math.max(25 - Dungeon.depth, 1);
+28	
+29			color1 = 0x801500;
+30			color2 = 0xa68521;
+31		}
+32	
+33		@Override
+34		protected int standardRooms() {
+35			switch (Dungeon.mapSize){
+36				case 1:
+37					return 8 + Random.chances(new float[]{4, 2, 1});
+38				case 2:
+39					return 18 + Random.chances(new float[]{4, 2, 1});
+40				case 3:
+41					return 22 + Random.chances(new float[]{4, 2, 1});
+42				default:
+43					return 5 + Random.chances(new float[]{4, 2, 1});
+44			}
+45		}
+46	
+47		@Override
+48		protected int specialRooms() {
+49			switch (Dungeon.mapSize){
+50				case 1:
+51					return 2 + Random.chances(new float[]{1, 1});
+52				case 2:
+53					return 3 + Random.chances(new float[]{1, 1});
+54				case 3:
+55					return 4 + Random.chances(new float[]{1, 1});
+56				default:
+57					return 1 + Random.chances(new float[]{4, 2, 1});
+58			}
+59		}
+60	
+61		@Override
+62		public void create() {
+63			addItemToSpawn(new Torch());
+64			super.create();
+65		}
+66	
+67		@Override
+68		public String tilesTex() {
+69			return Assets.TILES_HALLS;
+70		}
+71	
+72		@Override
+73		public String waterTex() {
+74			return Assets.WATER_HALLS;
+75		}
+76	
+77		@Override
+78		protected void setPar() {
+79			Dungeon.pars[Dungeon.depth] = (250 + (Dungeon.depth * 50) + (secretDoors * 20)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+80		}
+81	
+82		@Override
+83		protected Painter painter() {
+84			return new HallsPainter()
+85					.setWater(feeling == Feeling.WATER ? 0.70f : 0.15f, 6)
+86					.setGrass(feeling == Feeling.GRASS ? 0.65f : 0.10f, 3);
+87		}
+88	
+89		@Override
+90		protected void createItems() {
+91			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(1) == 0) {
+92				addItemToSpawn(new Bomb());
+93			}
+94			super.createItems();
+95		}
+96	
+97		@Override
+98		public String tileName(int tile) {
+99			switch (tile) {
+100				case Terrain.WATER:
+101					return Messages.get(HallsLevel.class, "water_name");
+102				case Terrain.GRASS:
+103					return Messages.get(HallsLevel.class, "grass_name");
+104				case Terrain.HIGH_GRASS:
+105					return Messages.get(HallsLevel.class, "high_grass_name");
+106				case Terrain.STATUE:
+107				case Terrain.STATUE_SP:
+108					return Messages.get(HallsLevel.class, "statue_name");
+109				default:
+110					return super.tileName(tile);
+111			}
+112		}
+113	
+114		@Override
+115		public String tileDesc(int tile) {
+116			switch (tile) {
+117				case Terrain.WATER:
+118					return Messages.get(HallsLevel.class, "water_desc");
+119				case Terrain.STATUE:
+120				case Terrain.STATUE_SP:
+121					return Messages.get(HallsLevel.class, "statue_desc");
+122				case Terrain.BOOKSHELF:
+123					return Messages.get(HallsLevel.class, "bookshelf_desc");
+124				default:
+125					return super.tileDesc(tile);
+126			}
+127		}
+128	
+129		@Override
+130		public void addVisuals(Scene scene) {
+131			super.addVisuals(scene);
+132			addVisuals(this, scene);
+133		}
+134	
+135		public static void addVisuals(Level level, Scene scene) {
+136			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+137				if (level.map[i] == 63) {
+138					scene.add(new Stream(i));
+139				}
+140			}
+141		}
+142	
+143		private static class Stream extends Group {
+144	
+145			private int pos;
+146	
+147			private float delay;
+148	
+149			public Stream(int pos) {
+150				super();
+151	
+152				this.pos = pos;
+153	
+154				delay = Random.Float(2);
+155			}
+156	
+157			@Override
+158			public void update() {
+159	
+160				if (visible = Dungeon.visible[pos]) {
+161	
+162					super.update();
+163	
+164					if ((delay -= Game.elapsed) <= 0) {
+165	
+166						delay = Random.Float(2);
+167	
+168						PointF p = DungeonTilemap.tileToWorld(pos);
+169						((FireParticle) recycle(FireParticle.class)).reset(p.x
+170										+ Random.Float(DungeonTilemap.SIZE),
+171								p.y + Random.Float(DungeonTilemap.SIZE));
+172					}
+173				}
+174			}
+175	
+176			@Override
+177			public void draw() {
+178				GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+179				super.draw();
+180				GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+181			}
+182		}
+183	
+184		public static class FireParticle extends PixelParticle.Shrinking {
+185	
+186			public FireParticle() {
+187				super();
+188	
+189				color(0xEE7722);
+190				lifespan = 1f;
+191	
+192				acc.set(0, +80);
+193			}
+194	
+195			public void reset(float x, float y) {
+196				revive();
+197	
+198				this.x = x;
+199				this.y = y;
+200	
+201				left = lifespan;
+202	
+203				speed.set(0, -40);
+204				size = 4;
+205			}
+206	
+207			@Override
+208			public void update() {
+209				super.update();
+210				float p = left / lifespan;
+211				am = p > 0.8f ? (1 - p) * 5 : 1;
+212			}
+213		}
+214	}
+215	

@@ -1,0 +1,43 @@
+**app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java** — 41 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.effects.Speck;
+6	import com.github.epd.sprout.effects.particles.ShadowParticle;
+7	import com.watabou.noosa.TextureFilm;
+8	
+9	public class SuccubusSprite extends MobSprite {
+10	
+11		public SuccubusSprite() {
+12			super();
+13	
+14			texture(Assets.SUCCUBUS);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 15);
+17	
+18			idle = new Animation(8, true);
+19			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2,
+20					2, 2, 1);
+21	
+22			run = new Animation(15, true);
+23			run.frames(frames, 3, 4, 5, 6, 7, 8);
+24	
+25			attack = new Animation(12, false);
+26			attack.frames(frames, 9, 10, 11);
+27	
+28			die = new Animation(10, false);
+29			die.frames(frames, 12);
+30	
+31			play(idle);
+32		}
+33	
+34		@Override
+35		public void die() {
+36			super.die();
+37			emitter().burst(Speck.factory(Speck.HEART), 6);
+38			emitter().burst(ShadowParticle.UP, 8);
+39		}
+40	}
+41	

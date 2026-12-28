@@ -1,0 +1,211 @@
+{
+  "symbol": "distance",
+  "targets": [
+    {
+      "name": "distance",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 78,
+      "id": "method:a00d61844ac7a31f78a2b0b88a1e6ca9",
+      "qualifiedName": "com.watabou.utils::Graph::Node::distance",
+      "language": "java"
+    },
+    {
+      "name": "distance",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 80,
+      "id": "method:070bb480136dab325208634a3c763b3a",
+      "qualifiedName": "com.watabou.utils::Graph::Node::distance",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Graph.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "distance",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+        "startLine": 78,
+        "id": "method:a00d61844ac7a31f78a2b0b88a1e6ca9",
+        "qualifiedName": "com.watabou.utils::Graph::Node::distance",
+        "language": "java"
+      },
+      "roots": [
+        "method:a00d61844ac7a31f78a2b0b88a1e6ca9",
+        "method:070bb480136dab325208634a3c763b3a"
+      ],
+      "callers": [
+        {
+          "id": "method:61e9017637bcf08ca24178a4c2755faf",
+          "name": "buildPath",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+          "startLine": 43,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            51,
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a489979315bd6928196dd7e91afede07",
+          "name": "buildDistanceMap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            20,
+            25,
+            31,
+            35,
+            37
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:61e9017637bcf08ca24178a4c2755faf",
+          "target": "method:a00d61844ac7a31f78a2b0b88a1e6ca9",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "room.distance"
+          },
+          "line": 51,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:61e9017637bcf08ca24178a4c2755faf",
+          "target": "method:a00d61844ac7a31f78a2b0b88a1e6ca9",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "edge.distance"
+          },
+          "line": 58,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:a489979315bd6928196dd7e91afede07",
+          "target": "method:a00d61844ac7a31f78a2b0b88a1e6ca9",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.distance"
+          },
+          "line": 31,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:a489979315bd6928196dd7e91afede07",
+          "target": "method:a00d61844ac7a31f78a2b0b88a1e6ca9",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "edge.distance"
+          },
+          "line": 35,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:a489979315bd6928196dd7e91afede07",
+          "target": "method:070bb480136dab325208634a3c763b3a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.distance"
+          },
+          "line": 20,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:a489979315bd6928196dd7e91afede07",
+          "target": "method:070bb480136dab325208634a3c763b3a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "focus.distance"
+          },
+          "line": 25,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a489979315bd6928196dd7e91afede07",
+          "target": "method:070bb480136dab325208634a3c763b3a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "edge.distance"
+          },
+          "line": 37,
+          "column": 5,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "buildPath",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 43,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        51,
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "buildDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        20,
+        25,
+        31,
+        35,
+        37
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

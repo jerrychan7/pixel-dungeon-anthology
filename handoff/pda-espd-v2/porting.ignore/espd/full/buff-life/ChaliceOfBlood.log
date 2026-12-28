@@ -1,0 +1,160 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java** — 158 lines, 17 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.effects.particles.ShadowParticle;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.plants.Earthroot;
+11	import com.github.epd.sprout.scenes.GameScene;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.github.epd.sprout.utils.Utils;
+15	import com.github.epd.sprout.windows.WndOptions;
+16	import com.watabou.noosa.audio.Sample;
+17	import com.watabou.utils.Random;
+18	
+19	import java.util.ArrayList;
+20	
+21	public class ChaliceOfBlood extends Artifact {
+22	
+23		private static final String TXT_CHALICE = Messages.get(ChaliceOfBlood.class, "name");
+24		private static final String TXT_YES = Messages.get(ChaliceOfBlood.class, "yes");
+25		private static final String TXT_NO = Messages.get(ChaliceOfBlood.class, "no");
+26		private static final String TXT_PRICK = Messages.get(ChaliceOfBlood.class, "prick_warn");
+27	
+28		{
+29			name = Messages.get(this, "name");
+30			image = ItemSpriteSheet.ARTIFACT_CHALICE1;
+31	
+32			level = 0;
+33			levelCap = 10;
+34			reinforced = true;
+35		}
+36	
+37		public static final String AC_PRICK = Messages.get(ChaliceOfBlood.class, "ac_prick");
+38	
+39		@Override
+40		public ArrayList<String> actions(Hero hero) {
+41			ArrayList<String> actions = super.actions(hero);
+42			if (isEquipped(hero) && level < levelCap && !cursed)
+43				actions.add(AC_PRICK);
+44			return actions;
+45		}
+46	
+47		@Override
+48		public boolean isUpgradable() {
+49			return true;
+50		}
+51	
+52		@Override
+53		public void execute(Hero hero, String action) {
+54			super.execute(hero, action);
+55			if (action.equals(AC_PRICK)) {
+56	
+57				int damage = 3 * (level * level);
+58	
+59				if (damage > hero.HP * 0.75) {
+60	
+61					GameScene.show(new WndOptions(TXT_CHALICE, TXT_PRICK, TXT_YES,
+62							TXT_NO) {
+63						@Override
+64						protected void onSelect(int index) {
+65							if (index == 0)
+66								prick(Dungeon.hero);
+67						}
+68					});
+69	
+70				} else {
+71					prick(hero);
+72				}
+73			}
+74		}
+75	
+76		private void prick(Hero hero) {
+77			int damage = 3 * (level * level);
+78	
+79			Earthroot.Armor armor = hero.buff(Earthroot.Armor.class);
+80			if (armor != null) {
+81				damage = armor.absorb(damage);
+82			}
+83	
+84			damage -= Random.IntRange(0, hero.dr());
+85	
+86			hero.sprite.operate(hero.pos);
+87			hero.busy();
+88			hero.spend(3f);
+89			if (damage <= 0) {
+90				GLog.i(Messages.get(this, "onprick2"));
+91			} else if (damage < 25) {
+92				GLog.w(Messages.get(this, "onprick3"));
+93				Sample.INSTANCE.play(Assets.SND_CURSED);
+94				hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+95			} else if (damage < 100) {
+96				GLog.w(Messages.get(this, "onprick"));
+97				Sample.INSTANCE.play(Assets.SND_CURSED);
+98				hero.sprite.emitter().burst(ShadowParticle.CURSE, 12);
+99			} else {
+100				GLog.w(Messages.get(this, "onprick4"));
+101				Sample.INSTANCE.play(Assets.SND_CURSED);
+102				hero.sprite.emitter().burst(ShadowParticle.CURSE, 18);
+103			}
+104	
+105			if (damage > 0)
+106				hero.damage(damage, this);
+107	
+108			if (!hero.isAlive()) {
+109				Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+110				GLog.n(Messages.get(this, "ondeath"));
+111			} else {
+112				upgrade();
+113			}
+114		}
+115	
+116		@Override
+117		public Item upgrade() {
+118			if (level >= 6)
+119				image = ItemSpriteSheet.ARTIFACT_CHALICE3;
+120			else if (level >= 2)
+121				image = ItemSpriteSheet.ARTIFACT_CHALICE2;
+122			return super.upgrade();
+123		}
+124	
+125		@Override
+126		protected ArtifactBuff passiveBuff() {
+127			return new chaliceRegen();
+128		}
+129	
+130		@Override
+131		public String desc() {
+132			String desc = Messages.get(this, "desc");
+133			if (level < levelCap)
+134				desc += Messages.get(this, "desc_5");
+135			else
+136				desc += Messages.get(this, "desc_4");
+137	
+138			if (isEquipped(Dungeon.hero)) {
+139				desc += "\n\n";
+140				if (cursed)
+141					desc += Messages.get(this, "desc_cursed");
+142				else if (level == 0)
+143					desc += Messages.get(this, "desc_1");
+144				else if (level < levelCap)
+145					desc += Messages.get(this, "desc_2");
+146				else
+147					desc += Messages.get(this, "desc_3");
+148			}
+149	
+150			return desc;
+151		}
+152	
+153		public class chaliceRegen extends ArtifactBuff {
+154	
+155		}
+156	
+157	}
+158	

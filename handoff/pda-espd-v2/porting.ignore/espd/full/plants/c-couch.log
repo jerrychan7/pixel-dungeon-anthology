@@ -1,0 +1,26 @@
+
+Callers of "couch" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.plants::Flytrap::Seed::couch (java) — app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:53 (1):
+
+method      couch
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:191
+
+
+method com.github.epd.sprout.plants::Phaseshift::Seed::couch (java) — app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:53 (1):
+
+method      couch
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:191
+
+
+method com.github.epd.sprout.plants::Plant::Seed::couch (java) — app/src/main/java/com/github/epd/sprout/plants/Plant.java:191 (3):
+
+method      couch
+  app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:56
+
+method      couch
+  app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:56
+
+method      plant
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1043
+

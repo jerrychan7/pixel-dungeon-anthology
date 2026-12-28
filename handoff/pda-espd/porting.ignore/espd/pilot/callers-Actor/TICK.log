@@ -1,0 +1,5 @@
+
+Callers of "TICK" (0):
+
+constant com.github.epd.sprout.actors::Actor::TICK (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:20
+[i] No callers found for "TICK"

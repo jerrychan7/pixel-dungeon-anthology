@@ -1,0 +1,16 @@
+**findChar** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Actor.java:285
+**Signature:** `Char ( int pos )`
+
+```java
+285		public static Char findChar( int pos ) {
+286			for (Char ch : chars){
+287				if (ch.pos == pos)
+288					return ch;
+289			}
+290			return null;
+291		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** onThrow (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:80, 81), storeStock (app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:109, 114, 122), onThrow (app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:54), spawnAroundChance (app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:138), teleportHeroLocation (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:79, 86, 90), explode (app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:115), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:52), burn (app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:78), act (app/src/main/java/com/github/epd/sprout/levels/Level.java:558, 565), randomRespawnCellFish (app/src/main/java/com/github/epd/sprout/levels/Level.java:826), commonEffect (app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:80), randomRespawnCell (app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:255), +156 more

@@ -1,0 +1,13 @@
+
+Callers of "whiteLight" (3):
+
+method com.github.epd.sprout.effects::MagicMissile::whiteLight (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:105
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:65
+
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:261
+
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:55
+

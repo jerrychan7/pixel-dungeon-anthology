@@ -1,0 +1,7 @@
+
+Callers of "uncurseEquipped" (1):
+
+method com.github.epd.sprout.actors.hero::Belongings::uncurseEquipped (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:168
+method      affectHero
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:29
+

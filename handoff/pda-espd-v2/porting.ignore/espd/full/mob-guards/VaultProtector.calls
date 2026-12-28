@@ -1,0 +1,7 @@
+
+Callers of "VaultProtector" (1):
+
+class com.github.epd.sprout.actors.mobs::VaultProtector (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:23
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java:5
+

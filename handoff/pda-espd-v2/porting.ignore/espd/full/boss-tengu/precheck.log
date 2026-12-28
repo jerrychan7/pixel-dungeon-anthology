@@ -1,0 +1,16 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/boss-tengu/work.md sha256=172c800acb754373b683d81710e3af1b5aab854d476947ac6cc8fc1523175c2c
+porting.ignore/espd/full/boss-tengu/targets.txt sha256=74d173f45f4dd77dec67dbaa4163d88acdb213c56d394c954ecb883b7069e386
+docs/research/espd/work.md:77:706  行段不在符号 die 内部：die:578-645  ← [普通死亡](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#die,destroy)经[角色死亡](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#die,destroy,onRemove)清生命、从[调度与角色集合](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#remove)移除、逐个脱离状态并从楼层移除，然后才播死亡动画。英雄活着时敌对怪计击杀，经验正数就先给英雄，再给 `checkpet()` 找到的宠物，未在这里按 `maxLvl` 拦截；[英雄](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#earnExp)可连续升级，[宠物](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#earnExp)加击杀数，达标且不足百级时升一级调整属性并清经验。`Mob.die` 还处理露珠充能、清层和战利品：满足深度和非首领层等条件、最后一个初始怪消失才清层；按臂章状态高于十级的部分修正概率，先抽主掉落，失败才另抽副掉落，最后刷新快捷栏并在英雄活着而死亡格不可见时提示。[顺序](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#die:578-645,checkOriginalGenMobs)
+
+检查了 1 份文档、0 份源码，共 212 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java show=21 coverage=21 一致=true 已指到=21 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java show=20 coverage=20 一致=true 已指到=20 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java show=12 coverage=12 一致=true 已指到=12 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=9

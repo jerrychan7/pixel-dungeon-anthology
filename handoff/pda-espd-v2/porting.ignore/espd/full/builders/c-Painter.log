@@ -1,0 +1,238 @@
+
+Callers of "Painter" (78):
+
+class com.github.epd.sprout.levels.painters::Painter (java) — app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:12
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java:6
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EmptyRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:11
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:9
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java:7
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GrassyGraveRoom.java:8
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java:5
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:41
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:10
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:10
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java:6
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java:5
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:17
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PillarsRoom.java:5
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:6
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:14
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:10
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java:6
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:12
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:10
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BossExitRoom.java:6
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:8
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:16
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:13
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:11
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:11
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:59
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:18
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:14
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:12
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:12
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:13
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:17
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:12
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:15
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:14
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:19
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RingRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java:6
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StripedRoom.java:5
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java:5
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:15
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:13
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java:5
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ExitRoom.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:13
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:12
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:15
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:10
+
+namespace   com.github.epd.sprout.levels.rooms.connection [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java:4
+
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java:5
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:76
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:57
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:66
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:99
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:91
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:104
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:114
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:63
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:83
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:63
+
+method      painter [references]
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:69
+

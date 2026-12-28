@@ -1,0 +1,108 @@
+**app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java** — 106 lines, 12 symbols · used by 69 files: app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java, app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, +61 more
+
+1	
+2	package com.github.epd.sprout.levels.painters;
+3	
+4	import com.github.epd.sprout.levels.Level;
+5	import com.github.epd.sprout.levels.rooms.Room;
+6	import com.watabou.utils.Point;
+7	import com.watabou.utils.Rect;
+8	
+9	import java.util.ArrayList;
+10	import java.util.Arrays;
+11	
+12	public abstract class Painter {
+13	
+14		//If painters require additional parameters, they should
+15		// request them in their constructor or other methods
+16	
+17		//Painters take a level and its collection of rooms, and paint all the specific tile values
+18		public abstract boolean paint(Level level, ArrayList<Room> rooms);
+19	
+20		// Static methods
+21	
+22		public static void set(Level level, int cell, int value) {
+23			level.map[cell] = value;
+24		}
+25	
+26		public static void set(Level level, int x, int y, int value) {
+27			set(level, x + y * level.getWidth(), value);
+28		}
+29	
+30		public static void set(Level level, Point p, int value) {
+31			set(level, p.x, p.y, value);
+32		}
+33	
+34		public static void fill(Level level, int x, int y, int w, int h, int value) {
+35	
+36			int width = level.getWidth();
+37	
+38			int pos = y * width + x;
+39			for (int i = y; i < y + h; i++, pos += width) {
+40				Arrays.fill(level.map, pos, pos + w, value);
+41			}
+42		}
+43	
+44		public static void fill(Level level, Rect rect, int value) {
+45			fill(level, rect.left, rect.top, rect.width(), rect.height(), value);
+46		}
+47	
+48		public static void fill(Level level, Rect rect, int m, int value) {
+49			fill(level, rect.left + m, rect.top + m, rect.width() - m * 2, rect.height() - m * 2, value);
+50		}
+51	
+52		public static void fill(Level level, Rect rect, int l, int t, int r, int b,
+53		                        int value) {
+54			fill(level, rect.left + l, rect.top + t, rect.width() - (l + r), rect.height() - (t + b), value);
+55		}
+56	
+57		public static void drawLine( Level level, Point from, Point to, int value){
+58			float x = from.x;
+59			float y = from.y;
+60			float dx = to.x - from.x;
+61			float dy = to.y - from.y;
+62	
+63			boolean movingbyX = Math.abs(dx) >= Math.abs(dy);
+64			//normalize
+65			if (movingbyX){
+66				dy /= Math.abs(dx);
+67				dx /= Math.abs(dx);
+68			} else {
+69				dx /= Math.abs(dy);
+70				dy /= Math.abs(dy);
+71			}
+72	
+73			set(level, Math.round(x), Math.round(y), value);
+74			while((movingbyX && to.x != x) || (!movingbyX && to.y != y)){
+75				x += dx;
+76				y += dy;
+77				set(level, Math.round(x), Math.round(y), value);
+78			}
+79		}
+80	
+81		public static Point drawInside(Level level, Room room, Point from, int n,
+82		                               int value) {
+83	
+84			Point step = new Point();
+85			if (from.x == room.left) {
+86				step.set(+1, 0);
+87			} else if (from.x == room.right) {
+88				step.set(-1, 0);
+89			} else if (from.y == room.top) {
+90				step.set(0, +1);
+91			} else if (from.y == room.bottom) {
+92				step.set(0, -1);
+93			}
+94	
+95			Point p = new Point(from).offset(step);
+96			for (int i = 0; i < n; i++) {
+97				if (value != -1) {
+98					set(level, p, value);
+99				}
+100				p.offset(step);
+101			}
+102	
+103			return p;
+104		}
+105	}
+106	

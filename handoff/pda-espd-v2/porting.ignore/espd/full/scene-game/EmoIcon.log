@@ -1,0 +1,84 @@
+**app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java** — 82 lines, 12 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.scenes.GameScene;
+5	import com.github.epd.sprout.sprites.CharSprite;
+6	import com.github.epd.sprout.ui.Icons;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.noosa.Image;
+9	import com.watabou.utils.Random;
+10	
+11	public class EmoIcon extends Image {
+12	
+13		protected float maxSize = 2;
+14		protected float timeScale = 1;
+15	
+16		protected boolean growing = true;
+17	
+18		protected CharSprite owner;
+19	
+20		public EmoIcon(CharSprite owner) {
+21			super();
+22	
+23			this.owner = owner;
+24			GameScene.add(this);
+25		}
+26	
+27		@Override
+28		public void update() {
+29			super.update();
+30	
+31			if (visible) {
+32				if (growing) {
+33					scale.set(Math.min(scale.x + Game.elapsed * timeScale, maxSize));
+34					if (scale.x >= maxSize) {
+35						growing = false;
+36					}
+37				} else {
+38					scale.set(Math.max(scale.x - Game.elapsed * timeScale, 1f));
+39					if (scale.x <= 1) {
+40						growing = true;
+41					}
+42				}
+43	
+44				x = owner.x + owner.width - width / 2;
+45				y = owner.y - height;
+46			}
+47		}
+48	
+49		public static class Sleep extends EmoIcon {
+50	
+51			public Sleep(CharSprite owner) {
+52	
+53				super(owner);
+54	
+55				copy(Icons.get(Icons.SLEEP));
+56	
+57				maxSize = 1.2f;
+58				timeScale = 0.5f;
+59	
+60				origin.set(width / 2, height / 2);
+61				scale.set(Random.Float(1, maxSize));
+62			}
+63		}
+64	
+65		public static class Alert extends EmoIcon {
+66	
+67			public Alert(CharSprite owner) {
+68	
+69				super(owner);
+70	
+71				copy(Icons.get(Icons.ALERT));
+72	
+73				maxSize = 1.3f;
+74				timeScale = 2;
+75	
+76				origin.set(2.5f, height - 2.5f);
+77				scale.set(Random.Float(1, maxSize));
+78			}
+79		}
+80	
+81	}
+82	

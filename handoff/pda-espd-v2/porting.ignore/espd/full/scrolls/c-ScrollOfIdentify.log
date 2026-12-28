@@ -1,0 +1,25 @@
+
+Callers of "ScrollOfIdentify" (7):
+
+class com.github.epd.sprout.items.scrolls::ScrollOfIdentify (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfIdentify.java:10
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:25
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:26
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:78
+
+method      playtest [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:275
+
+method      initMage [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:189
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:169
+

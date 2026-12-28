@@ -1,0 +1,22 @@
+**summon** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/Heap.java:500
+**Signature:** `void ()`
+
+```java
+500		public void summon() {
+501			if (type != Type.HEAP) {
+502				return;
+503			}
+504			for (Item item : items.toArray(new Item[0])) {
+505				if (item instanceof Egg) {
+506					((Egg) item).summons++;
+507				} else if (item instanceof EasterEgg) {
+508					((EasterEgg) item).summons++;
+509				}
+510			}
+511		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Type (app/src/main/java/com/github/epd/sprout/items/Heap.java:73)
+**Called by ←** trigger (app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:72)

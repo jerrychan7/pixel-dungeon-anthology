@@ -1,0 +1,142 @@
+2	package com.github.epd.sprout.windows;
+21	public class WndTinkerer2 extends Window {
+23		private static final String TXT_MESSAGE1 = Messages.get(WndTinkerer2.class, "msg1");
+25		private static final String TXT_MESSAGE2 = Messages.get(WndTinkerer2.class, "msg2");
+27		private static final String TXT_MESSAGE3 = Messages.get(WndTinkerer2.class, "msg3");
+29		private static final String TXT_UPGRADE = Messages.get(WndTinkerer2.class, "upgrade");
+30		private static final String TXT_RECHARGE = Messages.get(WndTinkerer2.class, "recharge");
+31		private static final String TXT_NEW = Messages.get(WndTinkerer2.class, "new");
+33		private static final String TXT_FARAWELL = Messages.get(WndTinkerer2.class, "farewell");
+35		private static final int WIDTH = 120;
+36		private static final int BTN_HEIGHT = 20;
+37		private static final float GAP = 2;
+40		public WndTinkerer2(final Tinkerer2 tinkerer, final Item item, final Item mrd) {
+42			super();
+44			IconTitle titlebar = new IconTitle();
+45			titlebar.icon(new ItemSprite(item.image(), null));
+46			titlebar.label(Utils.capitalize(item.name()));
+47			titlebar.setRect(0, 0, WIDTH, 0);
+48			add(titlebar);
+50			if (mrd instanceof InactiveMrDestructo) {
+53				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE1, 6);
+54				message.maxWidth(WIDTH);
+55				message.setPos(0, titlebar.bottom() + GAP);
+56				add(message);
+58				NewRedButton btnUpgrade = new NewRedButton(TXT_UPGRADE) {
+59					@Override
+60					protected void onClick() {
+61						selectUpgrade(tinkerer);
+62					}
+63				};
+64				btnUpgrade.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+65				add(btnUpgrade);
+67				NewRedButton btnRecharge = new NewRedButton(TXT_RECHARGE) {
+68					@Override
+69					protected void onClick() {
+70						selectRecharge(tinkerer);
+71					}
+72				};
+73				btnRecharge.setRect(0, btnUpgrade.bottom() + GAP, WIDTH, BTN_HEIGHT);
+74				add(btnRecharge);
+76				resize(WIDTH, (int) btnRecharge.bottom());
+79			} else if (mrd instanceof ActiveMrDestructo) {
+80				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE2, 6);
+81				message.maxWidth(WIDTH);
+82				message.setPos(0, titlebar.bottom() + GAP);
+83				add(message);
+85				NewRedButton btnUpgrade = new NewRedButton(TXT_UPGRADE) {
+86					@Override
+87					protected void onClick() {
+88						selectUpgradePlus(tinkerer);
+89					}
+90				};
+91				btnUpgrade.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+92				add(btnUpgrade);
+94				resize(WIDTH, (int) btnUpgrade.bottom());
+96			} else {
+97				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE3, 6);
+98				message.maxWidth(WIDTH);
+99				message.setPos(0, titlebar.bottom() + GAP);
+100				add(message);
+102				NewRedButton btnNew = new NewRedButton(TXT_NEW) {
+103					@Override
+104					protected void onClick() {
+105						selectNew(tinkerer);
+106					}
+107				};
+108				btnNew.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+109				add(btnNew);
+111				resize(WIDTH, (int) btnNew.bottom());
+112			}
+114		}
+117		private void selectUpgrade(Tinkerer2 tinkerer) {
+119			hide();
+121			Mushroom mushroom = Dungeon.hero.belongings.getItem(Mushroom.class);
+122			mushroom.detach(Dungeon.hero.belongings.backpack);
+124			InactiveMrDestructo inmrd = Dungeon.hero.belongings.getItem(InactiveMrDestructo.class);
+125			inmrd.detach(Dungeon.hero.belongings.backpack);
+127			ActiveMrDestructo2 mrd2 = new ActiveMrDestructo2();
+128			if (mrd2.doPickUp(Dungeon.hero)) {
+129				GLog.i(Messages.get(Hero.class, "have"), mrd2.name());
+130			} else {
+131				Dungeon.level.drop(mrd2, Dungeon.hero.pos).sprite.drop();
+132			}
+134			tinkerer.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+135			tinkerer.destroy();
+137			tinkerer.sprite.die();
+139			//Wandmaker.Quest.complete();
+140		}
+142		private void selectUpgradePlus(Tinkerer2 tinkerer) {
+144			hide();
+146			Mushroom mushroom = Dungeon.hero.belongings.getItem(Mushroom.class);
+147			mushroom.detach(Dungeon.hero.belongings.backpack);
+149			ActiveMrDestructo2 mrd2 = new ActiveMrDestructo2();
+150			if (mrd2.doPickUp(Dungeon.hero)) {
+151				GLog.i(Messages.get(Hero.class, "have"), mrd2.name());
+152			} else {
+153				Dungeon.level.drop(mrd2, Dungeon.hero.pos).sprite.drop();
+154			}
+156			tinkerer.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+157			tinkerer.destroy();
+159			tinkerer.sprite.die();
+161			//Wandmaker.Quest.complete();
+162		}
+164		private void selectRecharge(Tinkerer2 tinkerer) {
+166			hide();
+168			Mushroom mushroom = Dungeon.hero.belongings.getItem(Mushroom.class);
+169			mushroom.detach(Dungeon.hero.belongings.backpack);
+171			InactiveMrDestructo inmrd = Dungeon.hero.belongings.getItem(InactiveMrDestructo.class);
+172			inmrd.detach(Dungeon.hero.belongings.backpack);
+174			ActiveMrDestructo mrd = new ActiveMrDestructo();
+175			if (mrd.doPickUp(Dungeon.hero)) {
+176				GLog.i(Messages.get(Hero.class, "have"), mrd.name());
+177			} else {
+178				Dungeon.level.drop(mrd, Dungeon.hero.pos).sprite.drop();
+179			}
+181			ActiveMrDestructo mrds = new ActiveMrDestructo();
+182			if (mrds.doPickUp(Dungeon.hero)) {
+183				GLog.i(Messages.get(Hero.class, "have"), mrds.name());
+184			} else {
+185				Dungeon.level.drop(mrds, Dungeon.hero.pos).sprite.drop();
+186			}
+188			tinkerer.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+189			tinkerer.destroy();
+191			tinkerer.sprite.die();
+193			//Wandmaker.Quest.complete();
+194		}
+196		private void selectNew(Tinkerer2 tinkerer) {
+198			hide();
+200			Mushroom mushroom = Dungeon.hero.belongings.getItem(Mushroom.class);
+201			mushroom.detach(Dungeon.hero.belongings.backpack);
+203			ActiveMrDestructo mrd = new ActiveMrDestructo();
+204			if (mrd.doPickUp(Dungeon.hero)) {
+205				GLog.i(Messages.get(Hero.class, "have"), mrd.name());
+206			} else {
+207				Dungeon.level.drop(mrd, Dungeon.hero.pos).sprite.drop();
+208			}
+210			tinkerer.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+211			tinkerer.destroy();
+213			tinkerer.sprite.die();
+215			//Wandmaker.Quest.complete();
+216		}
+218	}

@@ -1,0 +1,71 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java** — 69 lines, 12 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java, app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java, app/src/main/java/com/github/epd/sprout/items/food/Moonberry.java, app/src/main/java/com/github/epd/sprout/items/food/Nut.java, +4 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.ui.BuffIndicator;
+6	import com.watabou.utils.Bundle;
+7	
+8	public class Barkskin extends Buff {
+9	
+10		private int barkleft = 0;
+11	
+12		private static final String BARKLEFT = "barkleft";
+13	
+14		@Override
+15		public void storeInBundle(Bundle bundle) {
+16			super.storeInBundle(bundle);
+17			bundle.put(BARKLEFT, barkleft);
+18		}
+19	
+20		@Override
+21		public void restoreFromBundle(Bundle bundle) {
+22			super.restoreFromBundle(bundle);
+23			barkleft = bundle.getInt(BARKLEFT);
+24		}
+25	
+26		@Override
+27		public boolean act() {
+28			if (target.isAlive()) {
+29	
+30				spend(TICK);
+31				if (--barkleft <= 0) {
+32					detach();
+33				}
+34	
+35			} else {
+36	
+37				detach();
+38	
+39			}
+40	
+41			return true;
+42		}
+43	
+44		public int level() {
+45			return barkleft;
+46		}
+47	
+48		public void level(int value) {
+49			if (barkleft < value) {
+50				barkleft = value;
+51			}
+52		}
+53	
+54		@Override
+55		public int icon() {
+56			return BuffIndicator.BARKSKIN;
+57		}
+58	
+59		@Override
+60		public String toString() {
+61			return Messages.get(this, "name");
+62		}
+63	
+64		@Override
+65		public String desc() {
+66			return Messages.get(this, "desc", barkleft);
+67		}
+68	}
+69	

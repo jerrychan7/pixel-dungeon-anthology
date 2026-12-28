@@ -1,0 +1,9 @@
+15	public class Blackberry extends Food {
+19			image = ItemSpriteSheet.SEED_BLACKBERRY;
+32				switch (Random.Int(10)) {
+37						if (Dungeon.level.mobs.size() > 0) {
+42						Buff.affect(hero, BerryRegeneration.class).level(hero.HT + hero.HT);
+56						Buff.affect(hero, BerryRegeneration.class).level(hero.HT / 2);
+64			return Messages.get(this, "desc");
+69			return 20 * quantity;
+77			this.quantity = value;

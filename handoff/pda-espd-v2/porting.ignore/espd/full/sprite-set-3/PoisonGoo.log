@@ -1,0 +1,114 @@
+**app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java** — 112 lines, 17 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	import com.watabou.noosa.particles.Emitter;
+7	import com.watabou.noosa.particles.Emitter.Factory;
+8	import com.watabou.noosa.particles.PixelParticle;
+9	import com.watabou.utils.PointF;
+10	import com.watabou.utils.Random;
+11	
+12	public class PoisonGooSprite extends MobSprite {
+13	
+14		private Animation pump;
+15		private Animation pumpAttack;
+16	
+17		public PoisonGooSprite() {
+18			super();
+19	
+20			texture(Assets.POISONGOO);
+21	
+22			TextureFilm frames = new TextureFilm(texture, 20, 14);
+23	
+24			idle = new Animation(10, true);
+25			idle.frames(frames, 2, 1, 0, 0, 1);
+26	
+27			run = new Animation(15, true);
+28			run.frames(frames, 3, 2, 1, 2);
+29	
+30			pump = new Animation(20, true);
+31			pump.frames(frames, 4, 3, 2, 1, 0);
+32	
+33			pumpAttack = new Animation(20, false);
+34			pumpAttack.frames(frames, 4, 3, 2, 1, 0, 7);
+35	
+36			attack = new Animation(10, false);
+37			attack.frames(frames, 8, 9, 10);
+38	
+39			die = new Animation(10, false);
+40			die.frames(frames, 5, 6, 7);
+41	
+42			play(idle);
+43		}
+44	
+45		public void pumpUp() {
+46			play(pump);
+47		}
+48	
+49		public void pumpAttack() {
+50			play(pumpAttack);
+51		}
+52	
+53		@Override
+54		public void play(Animation anim, boolean force) {
+55			super.play(anim, force);
+56		}
+57	
+58		@Override
+59		public int blood() {
+60			return 0xFF000000;
+61		}
+62	
+63		public static class GooParticle extends PixelParticle.Shrinking {
+64	
+65			public static final Emitter.Factory FACTORY = new Factory() {
+66				@Override
+67				public void emit(Emitter emitter, int index, float x, float y) {
+68					((GooParticle) emitter.recycle(GooParticle.class)).reset(x, y);
+69				}
+70			};
+71	
+72			public GooParticle() {
+73				super();
+74	
+75				color(0x000000);
+76				lifespan = 0.3f;
+77	
+78				acc.set(0, +50);
+79			}
+80	
+81			public void reset(float x, float y) {
+82				revive();
+83	
+84				this.x = x;
+85				this.y = y;
+86	
+87				left = lifespan;
+88	
+89				size = 4;
+90				speed.polar(-Random.Float(PointF.PI), Random.Float(32, 48));
+91			}
+92	
+93			@Override
+94			public void update() {
+95				super.update();
+96				float p = left / lifespan;
+97				am = p > 0.5f ? (1 - p) * 2f : 1;
+98			}
+99		}
+100	
+101		@Override
+102		public void onComplete(Animation anim) {
+103			super.onComplete(anim);
+104	
+105			if (anim == pumpAttack) {
+106	
+107				idle();
+108				ch.onAttackComplete();
+109			}
+110		}
+111	}
+112	

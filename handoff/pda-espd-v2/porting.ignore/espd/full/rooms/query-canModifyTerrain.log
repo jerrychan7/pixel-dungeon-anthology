@@ -1,0 +1,11 @@
+
+Search Results for "canModifyTerrain":
+
+method      canModifyTerrain
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java:57
+  boolean (Point p)
+
+method      canModifyTerrain
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:233
+  boolean (Point p)
+

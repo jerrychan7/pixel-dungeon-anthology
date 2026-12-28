@@ -1,0 +1,7 @@
+
+Callers of "innerWidth" (1):
+
+method com.watabou.noosa::NinePatch::innerWidth (java) — app/src/main/java/com/watabou/noosa/NinePatch.java:147
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:58, 62, 67
+

@@ -1,0 +1,46 @@
+
+## 骷髅怎样给下一场首领战提供入口
+
+普通层创建时按深度由工厂取怪、查空格和通行；补怪走可变工厂，改为游荡，还检查英雄存活、重生位置有效且离英雄足够远。普通骷髅在第 4、6 至 9 层候选中，化石骷髅在第 7 至 9 层，9 层开启 `sporkAvail` 则排除化石；巫妖不只由王召唤，还在 18、19、31 层候选中，苔藓骷髅在 28 层。工厂按权重选类，变种替换不含这几类。[工厂](Bestiary#mob,mutable,L79-L113,L154-L168,L192-L195,L205-L208,L255) [初始](levels/RegularLevel#L207-L222) [补怪](levels/Level#L526-L536) 监狱布置物品时在 9 层另加一只苔藓骷髅，取到 `-1` 就重试，无次数上限。[监狱](levels/PrisonLevel#createItems,spawnSkeleton)
+
+[普通骷髅](Skeleton#L18-L36) 与[化石骷髅](FossilSkeleton#L18-L36) 都直接继承怪物、标亡灵、设武器掉落，初始生命基数、攻击伤害下限不同；命中与减伤都加 `adj(0)`，化石的伤害上限用 `adj(3)`，攻击耗时改为 1.2，防御词和说明各按本类查。[普通战斗](Skeleton#damageRoll,attackSkill,dr,defenseVerb,description) [化石战斗](FossilSkeleton#damageRoll,attackDelay,attackSkill,dr,defenseVerb,description) 不要按深度重新平衡：`adj` 的分支没有 `break`，最终一律赋成一。巫妖构造还用了倒序的 `NormalIntRange(7,5)`，两次随机数相加后乘负一再除二，向零截断恒为零，故构造生命为 107，不能交换端点或省略两次抽数。[调整](Mob#adj) [巫妖](DwarfLich#L29-L30) [随机]( !Random#NormalIntRange)
+
+武器掉落通过父类判定后，两类都连取三件武器，只用严格更低等级的替换当前件，同级保留先抽到的。先自动拾取再返回该件；工厂每次都会减半该类权重，遇异常可返回空，这里比较等级并无空值保护，不应默默补抽。[普通](Skeleton#createLoot) [化石](FossilSkeleton#createLoot) [工厂](items/Generator#random:385-406)
+
+[苔藓骷髅](MossySkeleton#L22-L46) 也是独立亡灵，生命随机，掉落黄、红露珠而非武器；命中和减伤固定，防御词与描述读本类文本。基础速度只在构造时按击杀数每满五十加一、最多加二，攻击延迟则每次按当前数重新算，最多减 1.5；伤害上下界的 `round` 之前已分别作除十、除五的整数除法。[战斗](MossySkeleton#damageRoll,attackDelay,attackSkill,dr,defenseVerb,description) [速度修正](actors/Char#speed) 计数随统计重置、保存和恢复，角色存生命、位置、盾和状态而非基础速度；解包重新构造时会重新读计数。[统计](Statistics#skeletonsKilled,L37,L78,L99) [角色](actors/Char#storeInBundle,restoreFromBundle) [构造]( !Bundle#L93-L96)
+
+它先完成父类死亡，再递增并显示计数，深度小于 27 多给监狱钥匙，两路都散露珠。在包括中心的九格中只试界内可通行格，先判红，没中才判黄；开启自动且缓存瓶子未满则直接加量，按超级露珠标志选量并封顶，否则落地，最后刷新快捷栏。[击杀](MossySkeleton#die:60-72,TXT_KILLCOUNT) [散落](Mob#L724-L759) 然后若骨头尚未掉过且新计数超过三十，抽十分之一；仍未掉且超过五十则必给。两路都是先登记限量掉落再自动拾取，故第五十一只仍先耗随机数，命中也不会给两次。[骨头](MossySkeleton#die:74-82)
+
+三种骷髅最终都在父类死亡之后炸八邻格，苔藓的额外奖励也在爆炸前。依右、左、下、上、右下、右上、左下、左上实时查人，活人逐个受 `max(0, 正态区间掷值 − 闭区间随机(0, trunc(减伤/2)))`，来源是已死的自己，零也调用。邻居可当场死亡并递归爆炸，不先缓存目标。每次打到英雄后立即记录其是否已死，遍历完可见才播骨声，记录为死则用本怪名字报败并打印本类击杀提示；报败先写描述，无重生十字架才提交失败排名，然后尝试保存并吞掉保存异常。[普通](Skeleton#die,TXT_HERO_KILLED) [化石](FossilSkeleton#die,TXT_HERO_KILLED) [苔藓](MossySkeleton#die:84-105,TXT_HERO_KILLED) [顺序]( !PathFinder#L44-L48) [报败](Dungeon#fail)
+
+日记从 28 层返回时移除找到的圣手雷，计数超过 49 发一组，超过 79 另发果实，然后清零；30 层返回的金坚果也要同时核对四项计数。[日记奖励](items/teleporter/OtilukesJournal#execute:150-164,execute:189-195) 骨头本身是第 14 号书页；通过日记选择并消耗书页才开启相应房间与首次标志。点该房间按钮记录返回信息，走 `PORTBONE`，实际向传送方法传 13，建深度 37 的新层，不是按书页号直接调第 14 分支。[骨头](items/teleporter/Bone#L7-L13) [添加](items/teleporter/OtilukesJournal#L394-L413) [窗口](windows/WndOtiluke#L375-L393,L590-L592,L617-L620) [换层](scenes/InterlevelScene#L239-L241,L452-L459,L496-L505) [建层](Dungeon#newSkeletonBossLevel)
+
+## 骷髅王和两只手何时逃跑
+
+英雄第一次走出入口房，王游荡、双手追猎；王随机选格并像矮人王一样有限次避开可见格，手固定在相邻两格，按王、手一、手二加入，王可见才立刻警觉淡入。这段没有执行锁层和砌墙。[入场](levels/SkeletonBossLevel#press) 三者都是飞行的亡灵首领，有液火药剂掉落机会，近战命中固定，王伤害区间和减伤较高；各用自己的说明、静态免疫集合，均免疫燃烧、火焰和火焰法杖。[王](SkeletonKing#L25-L44,damageRoll,attackSkill,dr,description,IMMUNITIES,L121-L125,immunities) [手一](SkeletonHand1#L18-L37,damageRoll,attackSkill,dr,description,IMMUNITIES,L86-L90,immunities) [手二](SkeletonHand2#L19-L38,damageRoll,attackSkill,dr,description,IMMUNITIES,L87-L91,immunities)
+
+三者的攻击处理都先抽二选一，再查目标是否正是英雄；成功分支王按英雄抗性调整后的时长延长虚弱，手一取得或施加燃烧并重设剩余时间，手二延长缠绕二十拍。之后攻击者转逃跑，原伤害照返；例如飞行目标挂不上缠绕也不阻止手二切状态。[王](SkeletonKing#attackProc) [手一](SkeletonHand1#attackProc) [手二](SkeletonHand2#attackProc) [时长](actors/buffs/Weakness#duration) [重燃](actors/buffs/Burning#reignite) [缠绕](actors/buffs/Roots#attachTo)
+
+先执行父类行动，逃跑时尝试远离目标，没路也花一拍。之后若仍在逃跑、自己没恐惧、敌人存在且看得见、敌人已无各自施加的那种状态，才由子类改回追猎，不额外走一步，原样返回父类结果。父类另有移除恐惧直接转追猎的入口。可见攻击时切逃跑发生在回调，不能把回调提前到这次行动的复查之前。[王](SkeletonKing#act) [手一](SkeletonHand1#act) [手二](SkeletonHand2#act) [父类](Mob#L290-L296,L953-L975,doAttack,onAttackComplete)
+
+王警觉时先走父类、绑定血条并按英雄名字喊话，读档也在父类之后绑定。王死时先通知击杀、掉金币、自动拾取精金武器道具、写死亡标记，再走父类并喊话，没有清除双手或掉骷髅钥匙的步骤。[王](SkeletonKing#notice,restoreFromBundle,die) 标记开局重置并随局保存恢复；日记返回动作先花使用时间，37 层未击杀就警告返回，已击杀则关闭房间 14，后续设置返回场景和位置并清掉返回深度。[标记](Dungeon#skeletonkingkilled,L236,L952,L1144) [日记](items/teleporter/OtilukesJournal#actions,execute:132-136,execute:230-237,execute:325-332)
+
+## 共同结算与不能按亡灵属性合并的分支
+
+- 父类死亡经动态分派把生命置零，移出调度和关卡，英雄活着才统计敌对击杀，正经验则给英雄以及找到的宠物各一份，不用 `maxLvl` 筛掉；随后精灵死亡。故非敌对王墓也有经验，士兵没有。[角色](actors/Char#destroy,die) [怪物](Mob#destroy,die:567-569)
+- 父类接着处理露珠充能、原生怪清场及剩余步数；盗贼臂章的高等级加成对单、双掉落的上限不同，先掷主项，不中才另抽副项，最后刷新快捷栏。普通生成方法处理非露珠自动拾取，关闭自动时直接掉落，返回的露珠在死亡方法还会再调用一次掉落；不要把这两个调用合成一个。两种选武器的覆盖方法返回非露珠，死亡方法不会再次放下武器。[父类死亡](Mob#die:571-639) [生成](Mob#createLoot,createLootOther)
+- 显式 `Item.autocollect(item,pos)` 开启自动时调用拾取，成功记消息，失败落在英雄脚下，关闭时落在传入位置；默认拾取成功在自动模式还会调用英雄的零耗时结束行动。[物品](items/Item#autocollect,doPickUp)
+- 圣手雷对本组中的普通与苔藓骷髅、王墓、巫妖、矮人王及士兵尝试恐惧并写来源编号，再分两路掷伤害，一路先按减伤随机降低上界，另一路不减，正数才交给目标，最后更新观察。化石骷髅和骷髅王一家不在这张表。饺子炸弹和饭团则把普通骷髅、巫妖排除在对应的催眠分支之外，不能让化石、苔藓继承普通骷髅来复用爆炸。[圣手雷](items/bombs/HolyHandGrenade#L132-L155) [饺子](items/bombs/DumplingBomb#L130-L139) [饭团](items/weapon/missiles/RiceBall#L69-L82)
+
+## 网页版怎样拆和验证
+
+建议在 `src/logic/actors/mobs/` 保留九个同名文件。`King` 同文件导出独立的 `Undead`，便于维护共享计数，但两者分别登记稳定的类型编号；`DwarfKingTomb` 留下集合快照与奖励次序，`DwarfLich` 暴露 `spawnAround(pos): void` 和 `spawnAt(pos): DwarfLich`，关卡提供位置、通行和掉落接口。`Skeleton`、`FossilSkeleton`、`MossySkeleton` 只把炸邻格提成接收死亡怪物与消息键的同步函数，前两个再共用三抽选武器函数；`SkeletonKing`、`SkeletonHand1`、`SkeletonHand2` 各自保留状态判定，免疫集合不要共用同一可变对象。类型表延迟解析跨文件依赖，不在模块加载时实例化怪物。
+
+由逻辑层 `Mob` 调用 `canAttack(enemy): boolean`、`getCloser(cell): boolean`、`attack(enemy): boolean`、`attackProc(enemy, damage): number` 等覆盖方法，区分命中返回值与 `act(): boolean` 的调度返回值。调度器提供占位、添加、移除和行动时间；用 `src/logic/outside.ts` 注入的随机源，不读墙上时钟。保存由关卡与局状态通过同步存档容器完成，怪物父类保留状态标签、看见敌人与否、目标格和原生标记，别序列化运行时对象地址。[父类存取](Mob#storeInBundle,restoreFromBundle) 文件读写由 `src/platform/` 实现并在入口接入；逻辑只依赖内容、共享工具和逻辑内部接口。
+
+把加入关卡、延迟调度、踩格与奖励留在逻辑，按原顺序通过输出接口通知 `src/render/` 建精灵、播放攻击、粒子、声音与掉落动画，`src/ui/` 负责血条、日志、信息窗和日记按钮，文字放 `src/content/`。可见攻击回调只向仍在等这次攻击的逻辑对象提交一次完成信号；无画面测试也须在 `act` 返回后模拟回调，不能在通知内部同步完成。建议固定随机源和角色集合顺序，对照以下输入：
+
+- 同一王在 499 点生命的两种可见性下，检查前述 500 与 503 的分歧；再让敌人占台座且攻击落空，确认照样换边。整数除法必须向零截断，超上限时向下取整会错误取消名额。[王](King#act,attack,maxArmySize)
+- 构造时已有 49 次击杀，再杀另一只使其变为 50；老苔藓基础速度仍是 0.5，但新攻击延迟已是一拍，新建者速度是 1.5。若直接用小数除法，49 次时就已提前加速。[苔藓](MossySkeleton#L37,attackDelay,die:62-65)
+- 给墓安排一个尚在集合但生命为零的王，确认普通伤害被挡；再直接调用墓死亡，确认新增巫妖不被本轮清理。用集合副本，固定测试的遍历顺序，但不要假定 Java 散列集合按位置排序。[墓](DwarfKingTomb#checkKing,damage,die) [集合](levels/Level#L153)
+- 巫妖中心置顶边时首先访问负下标，按 Java 数组越界处理，不能把 `undefined` 当作不可走而静默跳过；骷髅爆炸却调用按位置遍历的查人函数，不能误套相同数组判断。[巫妖](DwarfLich#spawnAround) [查人](actors/Actor#findChar) [八邻格](Skeleton#die)

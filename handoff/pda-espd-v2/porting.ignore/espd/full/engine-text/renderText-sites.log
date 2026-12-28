@@ -1,0 +1,91 @@
+
+Callers of "renderText" (29):
+
+method com.github.epd.sprout.scenes::PixelScene::renderText (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:229
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:234
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:164
+
+method      NewRedButton
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:26
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:77, 78, 79
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:341
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:36
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:87
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:187
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:260
+
+method      renderText
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:230
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:164
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:65, 107, 161
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:57, 88, 92, 97, 114
+
+method      WndBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:102
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:88
+
+method      WndChallenges
+  app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java:30
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:189, 193
+
+method      WndJournal
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:37
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:34
+
+method      GameTab
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:244
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:529, 533
+
+method      WndCatalogus
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:53
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:240, 244
+
+method      BuffSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:398
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:443
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:293
+
+method      MobTitle
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:41
+
+method      statSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:340, 344
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:28
+

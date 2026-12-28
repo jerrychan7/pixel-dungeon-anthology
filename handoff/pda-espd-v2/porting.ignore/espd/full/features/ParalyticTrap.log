@@ -1,0 +1,23 @@
+**app/src/main/java/com/github/epd/sprout/levels/traps/ParalyticTrap.java** — 21 lines, 3 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, +2 more
+
+1	
+2	package com.github.epd.sprout.levels.traps;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.ParalyticGas;
+8	import com.github.epd.sprout.scenes.GameScene;
+9	
+10	public class ParalyticTrap {
+11	
+12		// 0xCCCC55
+13	
+14		public static void trigger(int pos, Char ch) {
+15	
+16			GameScene.add(Blob
+17					.seed(pos, 80 + 5 * Dungeon.depth, ParalyticGas.class));
+18	
+19		}
+20	}
+21	

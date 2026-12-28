@@ -1,0 +1,143 @@
+actors/Char
+368		}
+369	
+370		public synchronized void add(Buff buff) {
+371	
+372			buffs.add(buff);
+373			Actor.add(buff);
+374	
+375			if (sprite != null) {
+376				if (buff instanceof Poison) {
+actors/Char
+424	
+425					sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Haste.class, "name"));
+426	
+427				} else if (buff instanceof Sleep) {
+428					sprite.idle();
+429				} else if (buff instanceof Burning) {
+430					sprite.add(CharSprite.State.BURNING);
+431				} else if (buff instanceof Levitation) {
+432					sprite.add(CharSprite.State.LEVITATING);
+433				} else if (buff instanceof Frost) {
+434					sprite.add(CharSprite.State.FROZEN);
+435				} else if (buff instanceof Invisibility
+436						|| buff instanceof CloakOfShadows.cloakStealth) {
+437					if (!(buff instanceof Shadows)) {
+438						sprite.showStatus(CharSprite.POSITIVE, Messages.get(Invisibility.class, "name"));
+439					}
+440					sprite.add(CharSprite.State.INVISIBLE);
+441				}
+442			}
+actors/mobs/Mob
+273		public void add(Buff buff) {
+274			super.add(buff);
+275			if (buff instanceof Amok) {
+276				if (sprite != null) {
+277					sprite.showStatus(CharSprite.NEGATIVE, TXT_RAGE);
+278				}
+279				state = HUNTING;
+280			} else if (buff instanceof Terror) {
+281				state = FLEEING;
+282			} else if (buff instanceof Sleep) {
+283				state = SLEEPING;
+284				this.sprite().showSleep();
+285				postpone(Sleep.SWS);
+286			}
+scenes/GameScene
+547		private void addMobSprite(Mob mob) {
+548			CharSprite sprite = mob.sprite();
+549			sprite.visible = Dungeon.visible[mob.pos];
+550			mobs.add(sprite);
+551			sprite.link(mob);
+552		}
+553	
+items/wands/RandomWand
+46		@Override
+47		protected void onZap(Ballistica bolt) {
+48			float COMMON_CHANCE = 0.5f;
+49			float UNCOMMON_CHANCE = 0.5f;
+50			//float RARE_CHANCE = 0.09f;
+51			//float VERY_RARE_CHANCE = 0.01f;
+52			switch (2) {
+53				case 0:
+54				default:
+55					commonEffect(bolt);
+56					break;
+57				case 1:
+58					uncommonEffect(bolt);
+59					break;
+60			}
+61		}
+62	
+actors/hero/Hero
+1199			if (wep != null && !(wep instanceof Wand))
+1200				wep.proc(this, enemy, damage);
+1201	
+1202			switch (subClass) {
+1203				case GLADIATOR:
+1204					if (wep instanceof MeleeWeapon || wep == null) {
+1205						damage += Buff.affect(this, Combo.class).hit(enemy, damage);
+1206					}
+1207					break;
+1208				case BATTLEMAGE:
+1209					if (wep instanceof Wand) {
+1210						Wand wand = (Wand) wep;
+1211						wand.proc(this, enemy, damage);
+1212	
+1213						if (wand.curCharges < wand.maxCharges && damage > 0) {
+1214	
+1215							wand.curCharges++;
+1216							if (Dungeon.quickslot.contains(wand)) {
+1217								QuickSlotButton.refresh();
+1218							}
+1219	
+1220							ScrollOfRecharging.charge(this);
+1221						}
+1222						damage += wand.curCharges;
+1223					}
+items/wands/WandOfMagicMissile
+103		@Override
+104		public void proc(Char attacker, Char defender, int damage) {
+105			if (curCharges < maxCharges){
+106				SpellSprite.show(attacker, SpellSprite.CHARGE);
+107				curCharges++;
+108			}
+109		}
+110	
+items/scrolls/ScrollOfRecharging
+46		public static void charge(Hero hero) {
+47			hero.sprite.centerEmitter().burst(EnergyParticle.FACTORY, 15);
+48		}
+49	
+actors/Char
+293			if (dmg > 0 || src instanceof Char) {
+294				sprite.showStatus(HP > HT / 2 ? CharSprite.WARNING
+295						: CharSprite.NEGATIVE, Integer.toString(dmg));
+296			}
+297			if (HP <= 0) {
+298				die(src);
+299			}
+300		}
+items/wands/WandOfTransfusion
+61				if (((Mob) ch).ally){
+62	
+63					int healing = Dungeon.hero.HP / 10;
+64					ch.HP = Math.min(ch.HP + healing, ch.HT);
+65					ch.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1 + level / 2);
+66					ch.sprite.showStatus(CharSprite.POSITIVE, "%d", healing);
+67					damageHero(healing);
+68	
+actors/mobs/Mob
+545				if (EXP > 0) {
+546					Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, TXT_EXP, EXP);
+547					Dungeon.hero.earnExp(EXP);
+548	
+549					if (Dungeon.hero.checkpet() != null) {
+550						Dungeon.hero.checkpet().sprite.showStatus(CharSprite.POSITIVE, TXT_EXP, EXP);
+551						Dungeon.hero.checkpet().earnExp(EXP);
+552					}
+utils/Utils
+15		public static String format(String format, Object... args) {
+16			return String.format(Locale.ENGLISH, format, args);
+17		}
+18	

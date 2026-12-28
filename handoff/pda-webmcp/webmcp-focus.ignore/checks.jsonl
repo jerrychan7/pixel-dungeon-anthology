@@ -1,0 +1,26 @@
+{"at":"2026-12-26T21:12:32.742Z","step":"versions","node":"v26.15.1","playwright":"1.66.1","chrome":"159.0.8154.113"}
+{"at":"2026-12-26T21:12:37.874Z","step":"trial confirmed; consent via settings","tools":9,"focused":true,"visibility":"visible"}
+{"at":"2026-12-26T21:12:37.931Z","step":"before switch; observe ready","focused":true,"visibility":"visible","added":9,"removed":0,"events":[]}
+{"at":"2026-12-26T21:12:37.949Z","step":"emulation disabled","focused":true,"visibility":"visible","added":9,"removed":0,"events":[]}
+{"at":"2026-12-26T21:12:38.386Z","step":"blank in front","focused":false,"visibility":"visible","added":9,"removed":9,"events":[{"event":"blur","trusted":true,"focused":false,"visibility":"visible"}]}
+{"at":"2026-12-26T21:12:38.395Z","step":"blank state","focused":true,"visibility":"visible"}
+{"at":"2026-12-26T21:12:38.402Z","step":"while away","tools":0,"previousObserve":"NotFoundError"}
+{"at":"2026-12-26T21:12:38.766Z","step":"game in front","focused":true,"visibility":"visible","added":18,"removed":9,"events":[{"event":"focus","trusted":true,"focused":true,"visibility":"visible"}]}
+{"at":"2026-12-26T21:12:38.768Z","step":"rediscovered without UI input","tools":9,"previousObserve":"NotFoundError","added":9,"removed":9}
+{"at":"2026-12-26T21:12:38.775Z","step":"checks","newReady":true,"changed":true,"oldVersion":"stale","repeatedReady":true,"stable":true,"blocked":0,"errors":0}
+{"at":"2026-12-26T21:12:38.776Z","step":"pass"}
+{"at":"2026-12-26T21:14:17.445Z","step":"deadline","stage":"new observation and stale revision"}
+{"at":"2026-12-26T21:14:30.703Z","step":"browser closed","disconnected":true}
+{"at":"2026-12-26T21:15:45.550Z","step":"versions","node":"v26.15.1","playwright":"1.66.1","chrome":"159.0.8154.113"}
+{"at":"2026-12-26T21:15:49.935Z","step":"trial confirmed; consent via settings","tools":9,"focused":true,"visibility":"visible"}
+{"at":"2026-12-26T21:15:49.975Z","step":"before switch; observe ready","focused":true,"visibility":"visible","added":9,"removed":0,"events":[]}
+{"at":"2026-12-26T21:15:49.991Z","step":"emulation disabled","focused":true,"visibility":"visible","added":9,"removed":0,"events":[]}
+{"at":"2026-12-26T21:15:50.423Z","step":"blank in front","focused":false,"visibility":"visible","added":9,"removed":9,"events":[{"event":"blur","trusted":true,"focused":false,"visibility":"visible"}]}
+{"at":"2026-12-26T21:15:50.437Z","step":"blank state","focused":true,"visibility":"visible"}
+{"at":"2026-12-26T21:15:50.447Z","step":"while away","tools":0,"previousObserve":"NotFoundError"}
+{"at":"2026-12-26T21:15:50.823Z","step":"game in front","focused":true,"visibility":"visible","added":18,"removed":9,"events":[{"event":"focus","trusted":true,"focused":true,"visibility":"visible"}]}
+{"at":"2026-12-26T21:15:50.833Z","step":"rediscovered without UI input","tools":9,"previousObserve":"NotFoundError","added":9,"removed":9}
+{"at":"2026-12-26T21:15:50.848Z","step":"checks","newReady":true,"changed":true,"oldVersion":"stale","repeatedReady":true,"stable":true,"blocked":0,"errors":0}
+{"at":"2026-12-26T21:15:50.848Z","step":"focus checks passed"}
+{"at":"2026-12-26T21:15:50.877Z","step":"context closed"}
+{"at":"2026-12-26T21:17:30.018Z","step":"browser closed","disconnected":true}

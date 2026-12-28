@@ -1,0 +1,39 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java** — 37 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Paralysis;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.sprites.SeniorSprite;
+9	import com.watabou.utils.Random;
+10	
+11	public class Senior extends Monk {
+12	
+13		{
+14			name = Messages.get(this, "name");
+15			spriteClass = SeniorSprite.class;
+16		}
+17	
+18		@Override
+19		public int damageRoll() {
+20			return Random.NormalIntRange(32, 56 + adj(0));
+21		}
+22	
+23		@Override
+24		public int attackProc(Char enemy, int damage) {
+25			if (Random.Int(10) == 0) {
+26				Buff.prolong(enemy, Paralysis.class, 1.1f);
+27			}
+28			return super.attackProc(enemy, damage);
+29		}
+30	
+31		@Override
+32		public void die(Object cause) {
+33			super.die(cause);
+34	
+35		}
+36	}
+37	

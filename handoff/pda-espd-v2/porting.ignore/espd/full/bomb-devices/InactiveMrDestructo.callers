@@ -1,0 +1,25 @@
+
+Callers of "InactiveMrDestructo" (7):
+
+class com.github.epd.sprout.items.bombs::InactiveMrDestructo (java) — app/src/main/java/com/github/epd/sprout/items/bombs/InactiveMrDestructo.java:8
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:22
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:9
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:29
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:12
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:8
+
+method      die [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:180
+

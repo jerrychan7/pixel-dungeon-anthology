@@ -1,0 +1,18 @@
+**app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java** — 52 lines, 4 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/bags/Bag.java
+
+31		public boolean grab(Item item) {
+32			return item instanceof Scroll
+33					|| item instanceof Bomb
+34					|| item instanceof DizzyBomb
+35					|| item instanceof SmartBomb
+36					|| item instanceof SeekingBombItem
+37					|| item instanceof ClusterBomb
+38					|| item instanceof SeekingClusterBombItem
+39					|| item instanceof ActiveMrDestructo
+40					|| item instanceof ActiveMrDestructo2
+41					|| item instanceof InactiveMrDestructo
+42					|| item instanceof InactiveMrDestructo2
+43					|| item instanceof OrbOfZot
+44					|| item instanceof HolyHandGrenade;
+
+(lines 31–44 of 52 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

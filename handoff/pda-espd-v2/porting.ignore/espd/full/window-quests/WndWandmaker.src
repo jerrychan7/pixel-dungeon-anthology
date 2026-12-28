@@ -1,0 +1,115 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java** — 113 lines, 17 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.Ghost;
+8	import com.github.epd.sprout.actors.mobs.npcs.Wandmaker;
+9	import com.github.epd.sprout.items.consumables.AdamantWand;
+10	import com.github.epd.sprout.items.Item;
+11	import com.github.epd.sprout.items.quest.CorpseDust;
+12	import com.github.epd.sprout.items.wands.Wand;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.scenes.PixelScene;
+15	import com.github.epd.sprout.sprites.ItemSprite;
+16	import com.github.epd.sprout.ui.NewRedButton;
+17	import com.github.epd.sprout.ui.RenderedTextMultiline;
+18	import com.github.epd.sprout.ui.Window;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.github.epd.sprout.utils.Utils;
+21	
+22	public class WndWandmaker extends Window {
+23	
+24		private static final String TXT_MESSAGE = Messages.get(WndWandmaker.class, "msg");
+25		private static final String TXT_BATTLE = Messages.get(WndWandmaker.class, "battle");
+26		private static final String TXT_NON_BATTLE = Messages.get(WndWandmaker.class, "nonbattle");
+27	
+28		private static final String TXT_ADAMANT = Messages.get(WndWandmaker.class, "adamant");
+29		private static final String TXT_WOW = Messages.get(WndWandmaker.class, "wow");
+30		private static final String TXT_FARAWELL = Messages.get(WndWandmaker.class, "farewell");
+31	
+32		private static final int WIDTH = 120;
+33		private static final int BTN_HEIGHT = 20;
+34		private static final float GAP = 2;
+35	
+36		public WndWandmaker(final Wandmaker wandmaker, final Item item) {
+37	
+38			super();
+39	
+40			IconTitle titlebar = new IconTitle();
+41			titlebar.icon(new ItemSprite(item.image(), null));
+42			titlebar.label(Utils.capitalize(item.name()));
+43			titlebar.setRect(0, 0, WIDTH, 0);
+44			add(titlebar);
+45	
+46			RenderedTextMultiline message = PixelScene
+47					.renderMultiline(TXT_MESSAGE, 6);
+48			message.maxWidth(WIDTH);
+49			message.setPos(0, titlebar.bottom() + GAP);
+50			add(message);
+51	
+52			NewRedButton btnWand1 = new NewRedButton(Wandmaker.Quest.wand1.name()) {
+53				@Override
+54				protected void onClick() {
+55					selectReward(wandmaker, item, Wandmaker.Quest.wand1);
+56				}
+57			};
+58			btnWand1.setRect(0, message.top() + message.height() + GAP, WIDTH,
+59					BTN_HEIGHT);
+60			add(btnWand1);
+61	
+62			NewRedButton btnWand2 = new NewRedButton(Wandmaker.Quest.wand2.name()) {
+63				@Override
+64				protected void onClick() {
+65					selectReward(wandmaker, item, Wandmaker.Quest.wand2);
+66				}
+67			};
+68			btnWand2.setRect(0, btnWand1.bottom() + GAP, WIDTH, BTN_HEIGHT);
+69			add(btnWand2);
+70	
+71			resize(WIDTH, (int) btnWand2.bottom());
+72		}
+73	
+74		private void selectReward(Wandmaker wandmaker, Item item, Wand reward) {
+75	
+76			hide();
+77	
+78			if (item != null && item == Dungeon.hero.belongings.getItem(CorpseDust.class)) {
+79				if (!item.cursed) {
+80					wandmaker.yell(Messages.get(this, "uncursed"));
+81					Dungeon.level.drop(new AdamantWand(), wandmaker.pos).sprite.drop();
+82				}
+83			} else if (item != null && item == Dungeon.hero.belongings.getItem(Wandmaker.Rotberry.Seed.class)) {
+84				if (item.quantity() > 1) {
+85					wandmaker.yell("good");
+86					Dungeon.level.drop(new AdamantWand(), wandmaker.pos).sprite.drop();
+87				}
+88			}
+89	
+90			if (Dungeon.questTweaks){
+91				GLog.h(Messages.get(Ghost.class, "challenge"));
+92			}
+93	
+94			if (item != null)
+95			item.detach(Dungeon.hero.belongings.backpack);
+96	
+97			if (item != null)
+98				item.detachAll(Dungeon.hero.belongings.backpack);
+99	
+100			reward.identify();
+101			if (reward.doPickUp(Dungeon.hero)) {
+102				GLog.i(Messages.get(Hero.class, "have"), reward.name());
+103			} else {
+104				Dungeon.level.drop(reward, wandmaker.pos).sprite.drop();
+105			}
+106	
+107			wandmaker.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+108			wandmaker.destroy();
+109			wandmaker.sprite.die();
+110			Wandmaker.Quest.complete();
+111		}
+112	}
+113	

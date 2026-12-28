@@ -1,0 +1,28 @@
+
+Callers of "discoverTile" (8):
+
+method com.github.epd.sprout.scenes::GameScene::discoverTile (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:670
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:54
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:74, 119
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:64
+
+method      affectHero
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:43
+
+method      search
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1900
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:75, 93, 118
+
+method      evolve
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:49
+
+method      affectMap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:92
+

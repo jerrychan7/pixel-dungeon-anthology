@@ -1,0 +1,13 @@
+
+Callers of "cancel" (3):
+
+method com.github.epd.sprout.scenes::GameScene::cancel (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:771
+method      onClose
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:565
+
+method      onBackPressed
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:508
+
+method      select
+  app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:47
+

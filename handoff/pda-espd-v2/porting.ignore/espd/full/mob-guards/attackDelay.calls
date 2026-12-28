@@ -1,0 +1,16 @@
+
+Callers of "attackDelay" (4):
+
+method com.github.epd.sprout.actors.mobs::Mob::attackDelay (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:425
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:128, 144, 165
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:387
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:617
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:439
+

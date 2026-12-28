@@ -1,0 +1,10 @@
+
+Callers of "Tinkerer4" (2):
+
+class com.github.epd.sprout.actors.mobs.npcs::Tinkerer4 (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:14
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:17
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:230
+

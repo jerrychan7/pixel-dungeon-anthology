@@ -1,0 +1,86 @@
+{
+  "symbol": "discover",
+  "targets": [
+    {
+      "name": "discover",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 39,
+      "id": "method:55a9baf280a94681be53a7070ad9dabb",
+      "qualifiedName": "com.github.epd.sprout::DungeonTilemap::discover",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "DungeonTilemap.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "discover",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+        "startLine": 39,
+        "id": "method:55a9baf280a94681be53a7070ad9dabb",
+        "qualifiedName": "com.github.epd.sprout::DungeonTilemap::discover",
+        "language": "java"
+      },
+      "roots": [
+        "method:55a9baf280a94681be53a7070ad9dabb"
+      ],
+      "callers": [
+        {
+          "id": "method:83d205f053ad8b1b419a648f01c2242e",
+          "name": "discoverTile",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 670,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            672
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:83d205f053ad8b1b419a648f01c2242e",
+          "target": "method:55a9baf280a94681be53a7070ad9dabb",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "scene.tiles.discover"
+          },
+          "line": 672,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "discoverTile",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 670,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        672
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 500,
+  "truncated": false
+}

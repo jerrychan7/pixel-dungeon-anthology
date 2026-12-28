@@ -1,0 +1,6 @@
+app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java

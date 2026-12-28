@@ -1,0 +1,64 @@
+
+Callers of "ScrollOfMagicalInfusion" (20):
+
+class com.github.epd.sprout.items.scrolls::ScrollOfMagicalInfusion (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicalInfusion.java:13
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:39
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:22
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:8
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:23
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:16
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:21
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:28
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:20
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:54
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:13
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:81
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:84
+
+class       Crab [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java:30
+
+class       Wraith [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:51, 58
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:689, 690
+
+method      changeScroll [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:246
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:736, 737
+
+method      playtest [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:270
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:216
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:666, 667
+

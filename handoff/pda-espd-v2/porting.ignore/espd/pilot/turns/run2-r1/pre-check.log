@@ -1,0 +1,3 @@
+docs/research/espd/turns.md:126:93  行段不在符号 add 内部：add:609-619  ← - 场景中的规则部分放 `src/logic/`，加怪时依次更新本层、调 `Actor.add(actor)` 或 `addDelayed(actor, delay)`、发登场通知，像[两种加怪入口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#add:609-619)那样分开。两者内部都调私有的 `addAtOffset(actor, offset)`，传入已算好的偏移，不要再加一次 `now`；[移除才接受空值](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#add:250-260,remove:272-282)。这些方法均不返回对象。
+
+检查了 1 份文档、0 份源码，共 331 条引用（跳过 0 条外链）：1 个错误，0 个警告。

@@ -1,0 +1,15 @@
+2026-12-26T21:19:24.217Z 2026-12-26T21:19:24.217Z 159.0.8154.113 de-DE-320x480-1
+2026-12-26T21:19:28.186Z tools 0
+2026-12-26T21:19:28.352Z .pd-dashboard-item
+2026-12-26T21:19:28.488Z .pd-start-actions button
+2026-12-26T21:19:28.652Z dialog[open] .pd-story
+2026-12-26T21:19:30.045Z locale de-DE,de,320,480,1
+2026-12-26T21:19:30.157Z click .pd-menu 9,288,2,32,30,0,0
+2026-12-26T21:19:30.396Z click dialog.pd-window[open] button.pd-button 9,40,167,240,32,0,0
+2026-12-26T21:19:30.804Z click .pd-webmcp-setting 9,48,312,224,32,0,0
+2026-12-26T21:19:31.177Z check .pd-webmcp-off[aria-pressed=true] 9,145,293,39,28,0,0
+2026-12-26T21:19:31.254Z check .pd-webmcp-operate 9,175,327,117,28,0,0
+2026-12-26T21:19:31.340Z click .pd-webmcp-read 9,190,293,102,28,0,0
+2026-12-26T21:19:31.470Z tools 1
+2026-12-26T21:19:31.475Z FAIL observe Error
+2026-12-26T21:19:31.632Z context closed

@@ -1,0 +1,43 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java** — 41 lines, 4 symbols · no other indexed file depends on it
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	
+7	public class RuinsRoom extends PatchRoom {
+8	
+9		@Override
+10		public float[] sizeCatProbs() {
+11			return new float[]{9, 3, 1};
+12		}
+13	
+14		@Override
+15		public void paint(Level level) {
+16			Painter.fill( level, this, Terrain.WALL );
+17			Painter.fill( level, this, 1 , Terrain.EMPTY );
+18			for (Door door : connected.values()) {
+19				door.set( Door.Type.REGULAR );
+20			}
+21	
+22			//fill scales from ~10% at 4x4, to ~25% at 18x18
+23			// normal   ~20% to ~25%
+24			// large    ~25% to ~30%
+25			// giant    ~30% to ~35%
+26			float fill = .2f + (width()*height())/2048f;
+27	
+28			setupPatch(level, fill, 0, true);
+29			cleanDiagonalEdges();
+30	
+31			for (int i = top + 1; i < bottom; i++) {
+32				for (int j = left + 1; j < right; j++) {
+33					if (patch[xyToPatchCoords(j, i)]) {
+34						int cell = i * level.getWidth() + j;
+35						level.map[cell] = Terrain.WALL;
+36					}
+37				}
+38			}
+39		}
+40	}
+41	

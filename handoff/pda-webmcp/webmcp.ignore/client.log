@@ -1,0 +1,26 @@
+pageerror __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 158.0.8127.108 http://127.0.0.1:5378/original/
++ observe {"readOnly":true,"untrustedContent":false,"consequential":false,"debugging":false}
+observe Completed 8ms object
+result ready 80
+- observe
++ observe {"readOnly":true,"untrustedContent":false,"consequential":false,"debugging":false}
++ wait_once {"readOnly":false,"untrustedContent":false,"consequential":true,"debugging":false}
+observe Completed 6ms object
+result ready 80
+wait_once Completed 59ms object
+result settled 121
+observe Completed 1ms object
+result ready 80
+- observe
+- wait_once
++ observe {"readOnly":true,"untrustedContent":false,"consequential":false,"debugging":false}
++ wait_once {"readOnly":false,"untrustedContent":false,"consequential":true,"debugging":false}
+observe Completed 3ms object
+result ready 80
+wait_once Canceled 10ms undefined
+observe Completed 1ms object
+result ready 80
+- observe
+- wait_once
+CDP native grant + settle + reread + cancellation + removal verified

@@ -1,0 +1,295 @@
+{
+  "symbol": "Bundle.read",
+  "targets": [
+    {
+      "name": "read",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 352,
+      "id": "method:2388364a25b54f9d02f6dde99b2443cf",
+      "qualifiedName": "com.watabou.utils::Bundle::read",
+      "language": "java"
+    },
+    {
+      "name": "read",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 373,
+      "id": "method:5068cc2ff232c3ad378d0cb81614cf79",
+      "qualifiedName": "com.watabou.utils::Bundle::read",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "read",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 352,
+        "id": "method:2388364a25b54f9d02f6dde99b2443cf",
+        "qualifiedName": "com.watabou.utils::Bundle::read",
+        "language": "java"
+      },
+      "roots": [
+        "method:2388364a25b54f9d02f6dde99b2443cf",
+        "method:5068cc2ff232c3ad378d0cb81614cf79"
+      ],
+      "callers": [
+        {
+          "id": "method:1b8ecd5cff0e74fd2341ba8dca445ae6",
+          "name": "loadGlobal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+          "startLine": 89,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4599f49498597d6a5075be7d5f5b2030",
+          "name": "gameBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1226,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1229
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:73b4ddce4851461881f3c878b820a52e",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 177,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            223
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9821aba7253f16baf4bd1c377778cbdc",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+          "startLine": 125,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a166c73b484822b496fec3d0dd0cc045",
+          "name": "loadLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1190,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1197
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fbf17d8363f45eaca8fca320ee0c5af9",
+          "name": "load",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 118,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            128
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:1b8ecd5cff0e74fd2341ba8dca445ae6",
+          "target": "method:2388364a25b54f9d02f6dde99b2443cf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.read"
+          },
+          "line": 93,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:4599f49498597d6a5075be7d5f5b2030",
+          "target": "method:2388364a25b54f9d02f6dde99b2443cf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.read"
+          },
+          "line": 1229,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:73b4ddce4851461881f3c878b820a52e",
+          "target": "method:2388364a25b54f9d02f6dde99b2443cf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.read"
+          },
+          "line": 223,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:9821aba7253f16baf4bd1c377778cbdc",
+          "target": "method:2388364a25b54f9d02f6dde99b2443cf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.read"
+          },
+          "line": 130,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:a166c73b484822b496fec3d0dd0cc045",
+          "target": "method:2388364a25b54f9d02f6dde99b2443cf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.read"
+          },
+          "line": 1197,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf17d8363f45eaca8fca320ee0c5af9",
+          "target": "method:2388364a25b54f9d02f6dde99b2443cf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Bundle.read"
+          },
+          "line": 128,
+          "column": 19,
+          "provenance": null
+        }
+      ],
+      "total": 6,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "loadGlobal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+      "startLine": 89,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "gameBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1226,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1229
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 177,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        223
+      ],
+      "recursive": false
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+      "startLine": 125,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "loadLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1190,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1197
+      ],
+      "recursive": false
+    },
+    {
+      "name": "load",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 118,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        128
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 6,
+  "limit": 5000,
+  "truncated": false
+}

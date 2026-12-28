@@ -1,0 +1,7 @@
+
+Callers of "chooseEnemy" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:190
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+

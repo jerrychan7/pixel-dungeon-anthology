@@ -1,0 +1,29 @@
+# 简单发芽的药水：喝下、掷出和意外碎裂
+
+药水有三个不同的入口。背包里的「喝」先检查能否使用，再扣物品和时间；果实或自动治疗可以直接调用 `apply`；冻结和掉层直接调用 `shatter`，既不问玩家，也不检查落点是不是井。不能把三个入口都实现成「使用一次药水」。[喝药](@P#execute,drink,apply) [食用](@items/food/Blandfruit#L106-L157) [自动治疗](@actors/hero/Hero#L1290-L1298) [冻结](@items/Heap#L538-L552) [掉层](@scenes/GameScene#L345-L360)
+
+## 先给一局游戏分配颜色，再构造物品
+
+[药水](@P#L31-L33)继承物品。新局先[初始化颜色再建英雄](@Dungeon#L194-L194,L222-L222)，[静态处理器](@P#handler,initColors)按[药水类的固定次序](@P#potions,colors,images)逐一从剩余颜色中抽一个下标，取出并移除同下标的本地化颜色名和图片。这是每种药水一次随机调用，不是每瓶一次，更不是两次独立洗牌。[分配算法](@items/ItemStatusHandler#L21-L47)
+
+- [保存、恢复入口](@Dungeon#L991-L991,L1078-L1078,L1130-L1130)调用[药水的存取方法](@P#save,restore)，恢复会在解出英雄之前换掉处理器。[保存](@items/ItemStatusHandler#L61-L72)以 Java 类的字符串加后缀分别写图、标签、是否已知。[读档](@items/ItemStatusHandler#L49-L59,L74-L119)逐类处理，只有版本大于 4 且有标签键才按档案取标签和图，分别按**值**从候选列表移除；否则立即从剩余列表随机取一对，仍能继承已存的已知标志。它不是先统一预留所有旧颜色再填空，亦不在恢复时重跑最后一种的推断。
+- [构造器与外观同步](@P#Potion:106-109,syncVisuals,color:81-81,color:244-246)按对象的实际类取图号和标签，后者由 `color()` 原样返回；[遗骨回收](@Bones#L183-L183)也会同步。映射中没有的类取图会在 `Integer` 转 `int` 时因空值失败；这也限制了直接构造基类和未登记的加速药水。[查询](@items/ItemStatusHandler#image,label) [加速药水](@Haste#PotionOfHaste)
+- [判断与登记](@P#isKnown,setKnown,ownedByFruit,identify,isIdentified,isUpgradable)：已鉴定就等于该类已知，不能升级；`identify` 尝试登记并返回原对象，不走普通物品的鉴定。果实的内嵌药水或已知类都不做事，否则先登记再更新快捷栏；[登记](@items/ItemStatusHandler#know,isKnown)发现只剩一个未知类时顺便登记它。[战士的力量、女猎手的心灵视野](@actors/hero/HeroClass#L158-L158,L257-L257)直接登记，[鉴定卷轴](@items/scrolls/ScrollOfIdentify#L28-L28)和[整包鉴定](@actors/hero/Belongings#L138-L141)则走物品多态。
+- [图鉴](@windows/WndCatalogus#L110-L127)分别取[已知、未知集合](@P#getKnown,getUnknown,allKnown)，前者是原集合，后者是新算的差集，全知判据是已知数量等于登记表长度。[集合实现](@items/ItemStatusHandler#known,unknown) [物品名与说明](@P#name,info)未知时使用颜色占位，已知时改用真名和子类的 `desc`；[图标编号](@P#initials:43-43,initials:300-302)未知时返回 `null`，已知时才给实例的编号。[背包](@windows/WndBag#L352-L365)和[快捷栏](@ui/QuickSlotButton#L146-L158)还要允许显示图标；编号零是有效的第一列，不能按真假过滤。[经验药水初始化](@Experience#L7-L15)
+
+## 确认、扣瓶和恢复行动分别在什么时候
+
+[基类初始化块与动作列表](@P#L85-L88,actions)把物品设为可叠加，默认喝，在[丢下、投掷](@items/Item#L82-L88)之后追加喝。[物品窗口](@windows/WndItem#L51-L59)传动作，[快捷栏普通点击](@ui/QuickSlotButton#L71-L85)走[无动作参数的重载](@items/Item#L138-L140)，它再调用带默认动作的重载。毒气、麻痹气体和液火只在各自初始化时检查已知并改成默认投掷；[登记本身](@P#setKnown)不会重写原瓶的默认动作。[毒气](@ToxicGas#L12-L21) [麻痹](@ParalyticGas#L12-L21) [液火](@LiquidFlame#L17-L25)
+
+1. [动作和询问文字](@P#AC_DRINK,TXT_HARMFUL,TXT_BENEFICIAL,TXT_YES,TXT_NO,TXT_R_U_SURE_DRINK,TXT_R_U_SURE_THROW)都来自消息资源。[喝药分支](@P#execute)只对已知的上述三种危险药弹确认，不含冰霜。非喝药动作交[父类](@items/Item#L122-L136)记录当前英雄与物品，再分派丢下或投掷；[投掷分支](@P#doThrow)只对已知的经验、治疗、心灵视野、力量、隐身、强力、过量治疗和修复询问。两个匿名回调仅接受索引零，分别直接继续喝、调用父类选格；拒绝不花时间也不消耗。
+2. [喝](@P#TIME_TO_DRINK,drink)先从背包分离一瓶，忽略返回值；英雄花费一个单位时间、置忙，再对原对象执行效果，随后发饮用声和操作动画。[花费](@actors/hero/Hero#L460-L470,L580-L582)先让沙漏尝试处理，再经[角色状态调速](@actors/Char#L317-L333)，不是直接给时钟加一。[操作动画结束](@sprites/CharSprite#L433-L440)转到[英雄](@actors/hero/Hero#L1805-L1840)处理当前操作并清掉动作，再由[角色](@actors/Char#L543-L545)调用 [next](@actors/Actor#L148-L152)，只有自己正被调度才让出行动权。
+3. [选格](@items/Item#L118-L120,L552-L560)收到 `null` 就停。否则[药水的 cast](@P#cast)原样交给[物品的投掷](@items/Item#L514-L550)：按投射物弹道取碰撞格，播放施放、置忙、发声并记目标。药水不是飞弹武器，用普通投掷耗时。**飞行回调**才分离一瓶，对分出来的对象执行 `onThrow`，最后 `spendAndNext`；不是选格时扣瓶，也不是碎裂前交回调度。
+4. [分离](@items/Item#L204-L237,L276-L294)数量非正返回空；仅一瓶时转快捷栏占位，递归在袋中按身份移除，没找到也会返回自身；多瓶先减量、刷新，再构造同类，通过存档字段复制，限定一瓶。复制异常返回空，不回滚数量。因此喝药仍会调用效果，投掷回调却会解引用空值，不能擅自补成两种都取消。[两处使用返回值的差别](@P#drink) [投掷回调](@items/Item#L544-L548)
+
+## 落点不是普通地面时
+
+[落点分派](@P#onThrow)只在井、坑或[相位植物与捕蝇草](@plants/Plant#checkPhase)调用[普通落地](@items/Item#L142-L146)，其余直接碎裂。[关卡放物](@levels/Level#L978-L1027)可把物品从炼金格或特定锁箱移到邻格；新建堆遇深渊或坑先登记掉层，普通堆则放进关卡，随后仍对局部堆执行放入并在有关卡时 `press(cell,null)`。[堆叠](@items/Heap#L204-L224)会合并同类，待售堆例外。
+
+- [掉层](@Dungeon#dropToChasm,L959-L960,L1185-L1185)按当前深度加一排队并随存档保存；[建场景](@scenes/GameScene#L345-L360)遍历该层队列，为每个物品取随机重生格，药水直接碎一次，最后移除本层队列，不再经过落点分派。
+- [踩井或触发植物](@levels/Level#L1164-L1166,L1229-L1232)时，[井水](@actors/blobs/WellWater#L51-L100,L119-L154)优先让同格英雄尝试使用，否则处理堆顶。变成新对象时，叠堆扣一个后放新品，单件直接替换；返回原物也耗水，返回空则把拾出的物品抛到随机可走或可避让邻格，不耗水。井成功就变空井；两种植物只在传入角色为空且水生效时才调用父类枯萎。[相位植物](@plants/Phaseshift#L24-L30,L54-L57) [捕蝇草](@plants/Flytrap#L24-L30,L54-L57) [枯萎](@plants/Plant#activate,wither)
+- [嬗变水](@actors/blobs/WaterOfTransmutation#L68-L69,L90-L93,changePotion,changeAnkh)力量和强力互换，修复变治疗，其他药水重抽到不同类，护符 Ankh 可变成过量治疗。这里有实际的强制转换风险：[生成器](@items/Generator#L227-L242,L385-L408)的药水类别包含有正权重的[蛋](@items/Egg#L31-L31)，它继承物品而非药水；抽中蛋强转失败，生成器内部异常返回空又会在取类时失败，不能把两种情况悄悄改成重抽。[捕蝇草的水](@actors/blobs/WaterOfUpgradeEating#affectItem,eatStandard)将不可升级的药水当普通材料，有机会给黄色升级物，否则从 `SEEDRICH` 抽取。

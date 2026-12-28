@@ -1,0 +1,5 @@
+
+Callers of "restoreFromBundle" (0):
+
+method com.github.epd.sprout.actors.buffs::Hunger::restoreFromBundle (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:33
+[i] No callers found for "restoreFromBundle"

@@ -1,0 +1,294 @@
+
+Callers of "WndDewDrawInfo" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndDewDrawInfo (java) — app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:13 (1):
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:59
+
+
+method com.github.epd.sprout.windows::WndDewDrawInfo::WndDewDrawInfo (java) — app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:32 (0):
+
+  (no callers)
+
+Callers of "WndDewVial" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndDewVial (java) — app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:19 (2):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:23
+
+method      onLongClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:196
+
+
+method com.github.epd.sprout.windows::WndDewVial::WndDewVial (java) — app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:36 (0):
+
+  (no callers)
+
+Callers of "WndList" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndList (java) — app/src/main/java/com/github/epd/sprout/windows/WndList.java:9 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.windows::WndList::WndList (java) — app/src/main/java/com/github/epd/sprout/windows/WndList.java:17 (0):
+
+  (no callers)
+
+Callers of "WndMessage" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndMessage (java) — app/src/main/java/com/github/epd/sprout/windows/WndMessage.java:9 (18):
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:16
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:24
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:6
+
+namespace   com.github.epd.sprout.windows.help [imports]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:9
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:110
+
+method      onSelect [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:94
+
+method      examineObject [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:336
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:205
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java:31
+
+method      onSelect [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:102
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:219
+
+method      onSelect [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:270
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:172
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:191
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:51
+
+method      actAscend [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1000
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:42
+
+
+method com.github.epd.sprout.windows::WndMessage::WndMessage (java) — app/src/main/java/com/github/epd/sprout/windows/WndMessage.java:15 (0):
+
+  (no callers)
+
+Callers of "WndOptions" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndOptions (java) — app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:10 (25):
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:15
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:15
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:12
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:25
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:24
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:10
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:25
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:18
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:16
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:21
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:7
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:132
+
+method      onClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:95
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:61
+
+method      doEquip [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/KindofMisc.java:26
+
+method      onSelect [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:311
+
+method      doEquip [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:105
+
+method      confirmChasmLevel [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:66
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:141
+
+method      operate [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java:44
+
+method      heroJump [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:44, 54
+
+method      getPrize [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:627
+
+method      doThrow [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:166
+
+method      confirmCancelation [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:36
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:70
+
+
+method com.github.epd.sprout.windows::WndOptions::WndOptions (java) — app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:18 (0):
+
+  (no callers)
+
+Callers of "WndOtiluke" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndOtiluke (java) — app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:31 (2):
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:36
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:128
+
+
+method com.github.epd.sprout.windows::WndOtiluke::WndOtiluke (java) — app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:46 (0):
+
+  (no callers)
+
+Callers of "WndOtiluke2" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndOtiluke2 (java) — app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:16 (2):
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:27
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:108
+
+
+method com.github.epd.sprout.windows::WndOtiluke2::WndOtiluke2 (java) — app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:26 (0):
+
+  (no callers)
+
+Callers of "WndOtilukeMessage" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndOtilukeMessage (java) — app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:13 (2):
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:37
+
+method      press [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:76
+
+
+method com.github.epd.sprout.windows::WndOtilukeMessage::WndOtilukeMessage (java) — app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:22 (0):
+
+  (no callers)
+
+Callers of "WndPetHaste" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndPetHaste (java) — app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:15 (2):
+
+namespace   com.github.epd.sprout.items.rings [imports]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:12
+
+method      doEquip [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:53
+
+
+method com.github.epd.sprout.windows::WndPetHaste::WndPetHaste (java) — app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:29 (0):
+
+  (no callers)
+
+Callers of "WndStory" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndStory (java) — app/src/main/java/com/github/epd/sprout/windows/WndStory.java:16 (7):
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java:5
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:15
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:58
+
+method      showChapter [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:127
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java:16
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:302, 307, 310, 313, 316, 323, 326, 329, 332, 335, +1 more
+
+method      descend [references]
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:341
+
+
+method com.github.epd.sprout.windows::WndStory::WndStory (java) — app/src/main/java/com/github/epd/sprout/windows/WndStory.java:88 (0):
+
+  (no callers)
+
+Callers of "WndTabbed" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndTabbed (java) — app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:16 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.windows::WndTabbed::WndTabbed (java) — app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:21 (0):
+
+  (no callers)
+
+Callers of "WndTitledMessage" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndTitledMessage (java) — app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:11 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.windows::WndTitledMessage::WndTitledMessage (java) — app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:17 (0):
+
+  (no callers)

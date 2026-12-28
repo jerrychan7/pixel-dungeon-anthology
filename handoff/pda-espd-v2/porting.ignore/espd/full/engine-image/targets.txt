@@ -1,0 +1,5 @@
+app/src/main/java/com/watabou/noosa/Image.java
+app/src/main/java/com/watabou/noosa/MovieClip.java
+app/src/main/java/com/watabou/noosa/NinePatch.java
+app/src/main/java/com/watabou/noosa/SkinnedBlock.java
+app/src/main/java/com/watabou/noosa/TextureFilm.java

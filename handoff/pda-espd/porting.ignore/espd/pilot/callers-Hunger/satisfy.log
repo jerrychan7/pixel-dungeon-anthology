@@ -1,0 +1,13 @@
+
+Callers of "satisfy" (3):
+
+method com.github.epd.sprout.actors.buffs::Hunger::satisfy (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:92
+method      call
+  app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:95
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1017, 1059, 1107
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:221
+

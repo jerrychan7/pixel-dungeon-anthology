@@ -1,0 +1,16 @@
+
+Callers of "inside" (4):
+
+method com.github.epd.sprout.levels.rooms::Room::inside (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:113
+method      room
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:351
+
+method      inside
+  app/src/main/java/com/watabou/utils/Rect.java:104
+
+method      canPlaceTrap
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:250
+
+method      canModifyTerrain
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:234
+

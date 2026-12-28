@@ -1,0 +1,172 @@
+**app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java** — 170 lines, 20 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/levels/builders/BranchesBuilder.java, app/src/main/java/com/github/epd/sprout/levels/builders/LineBuilder.java, app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java, app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java, app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java, app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java
+
+1	package com.github.epd.sprout.levels.builders;
+2	
+3	import com.github.epd.sprout.levels.rooms.Room;
+4	import com.github.epd.sprout.levels.rooms.connection.ConnectionRoom;
+5	import com.github.epd.sprout.levels.rooms.special.ShopRoom;
+6	import com.github.epd.sprout.levels.rooms.standard.EntranceRoom;
+7	import com.github.epd.sprout.levels.rooms.standard.StandardRoom;
+8	import com.watabou.utils.Random;
+9	
+10	import java.util.ArrayList;
+11	
+12	//Introduces the concept of a major path, and branches
+13	// with tunnels padding rooms placed in them
+14	public abstract class RegularBuilder extends Builder {
+15	
+16		// *** Parameter values for level building logic ***
+17		// note that implementations do not have to use al of these variables
+18	
+19		protected float pathVariance = 45f;
+20	
+21		public RegularBuilder setPathVariance( float var ){
+22			pathVariance = var;
+23			return this;
+24		}
+25	
+26		//path length is the percentage of pathable rooms that are on
+27		protected float pathLength = 0.67f;
+28		//The chance weights for extra rooms to be added to the path
+29		protected float[] pathLenJitterChances = new float[]{1, 0, 0};
+30	
+31		public RegularBuilder setPathLength( float len, float[] jitter ){
+32			pathLength = len;
+33			pathLenJitterChances = jitter;
+34			return this;
+35		}
+36	
+37		protected float[] pathTunnelChances = new float[]{2, 6, 2};
+38		protected float[] branchTunnelChances = new float[]{5, 4, 1};
+39	
+40		public RegularBuilder setTunnelLength( float[] path, float[] branch){
+41			pathTunnelChances = path;
+42			branchTunnelChances = branch;
+43			return this;
+44		}
+45	
+46		protected float extraConnectionChance = 0.1f;
+47	
+48		public RegularBuilder setExtraConnectionChance( float chance ){
+49			extraConnectionChance = chance;
+50			return this;
+51		}
+52	
+53		// *** Room Setup ***
+54	
+55		protected Room entrance = null;
+56		protected Room exit = null;
+57		protected Room shop = null;
+58	
+59		protected ArrayList<Room> multiConnections = new ArrayList<>();
+60		protected ArrayList<Room> singleConnections = new ArrayList<>();
+61	
+62		protected void setupRooms(ArrayList<Room> rooms){
+63			entrance = exit = shop = null;
+64			singleConnections.clear();
+65			multiConnections.clear();
+66			for (Room r : rooms){
+67				if (r instanceof EntranceRoom){
+68					entrance = r;
+69				} else if (r instanceof ShopRoom && r.maxConnections(Room.ALL) == 1){
+70					shop = r;
+71				} else if (r.maxConnections(Room.ALL) > 1){
+72					multiConnections.add(r);
+73				} else if (r.maxConnections(Room.ALL) == 1){
+74					singleConnections.add(r);
+75				}
+76			}
+77		}
+78	
+79		// *** Branch Placement ***
+80	
+81		protected static void weightRooms(ArrayList<Room> rooms){
+82			for (Room r : rooms.toArray(new Room[0])){
+83				if (r instanceof StandardRoom){
+84					for (int i = 0; i < ((StandardRoom) r).sizeCat.connectionWeight(); i++)
+85						rooms.add(r);
+86				}
+87			}
+88		}
+89	
+90		//places the rooms in roomsToBranch into branches from rooms in branchable.
+91		//note that the three arrays should be separate, they may contain the same rooms however
+92		protected static void createBranches(ArrayList<Room> rooms, ArrayList<Room> branchable,
+93		                                     ArrayList<Room> roomsToBranch, float[] connChances){
+94	
+95			int i = 0;
+96			float angle;
+97			int tries;
+98			Room curr;
+99			ArrayList<Room> connectingRoomsThisBranch = new ArrayList<>();
+100			while (i < roomsToBranch.size()){
+101	
+102				connectingRoomsThisBranch.clear();
+103				curr = Random.element(branchable);
+104	
+105				int connectingRooms = Random.chances(connChances);
+106				for (int j = 0; j < connectingRooms; j++){
+107					ConnectionRoom t = ConnectionRoom.createRoom();
+108					tries = 10;
+109	
+110					do {
+111						angle = placeRoom(rooms, curr, t, Random.Float(360f));
+112						tries--;
+113					} while (angle == -1 && tries >= 0);
+114	
+115					if (angle == -1) {
+116						for (Room r : connectingRoomsThisBranch){
+117							r.clearConnections();
+118							rooms.remove(r);
+119						}
+120						connectingRoomsThisBranch.clear();
+121						break;
+122					} else {
+123						connectingRoomsThisBranch.add(t);
+124						rooms.add(t);
+125					}
+126	
+127					curr = t;
+128				}
+129	
+130				if (connectingRoomsThisBranch.size() != connectingRooms){
+131					continue;
+132				}
+133	
+134				Room r = roomsToBranch.get(i);
+135	
+136				tries = 10;
+137	
+138				do {
+139					angle = placeRoom(rooms, curr, r, Random.Float(360f));
+140					tries--;
+141				} while (angle == -1 && tries >= 0);
+142	
+143				if (angle == -1){
+144					for (Room t : connectingRoomsThisBranch){
+145						t.clearConnections();
+146						rooms.remove(t);
+147					}
+148					connectingRoomsThisBranch.clear();
+149					continue;
+150				}
+151	
+152				for (int j = 0; j <connectingRoomsThisBranch.size(); j++){
+153					if (Random.Int(3) <= 1) branchable.add(connectingRoomsThisBranch.get(j));
+154				}
+155				if (r.maxConnections(Room.ALL) > 1 && Random.Int(3) == 0) {
+156					if (r instanceof StandardRoom){
+157						for (int j = 0; j < ((StandardRoom) r).sizeCat.connectionWeight(); j++){
+158							branchable.add(r);
+159						}
+160					} else {
+161						branchable.add(r);
+162					}
+163				}
+164	
+165				i++;
+166			}
+167		}
+168	
+169	}
+170	

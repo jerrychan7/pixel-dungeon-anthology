@@ -1,0 +1,7 @@
+
+Callers of "resetNextID" (1):
+
+method com.github.epd.sprout.actors::Actor::resetNextID (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:143
+method      init
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:191
+

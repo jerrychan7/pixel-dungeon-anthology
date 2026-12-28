@@ -1,0 +1,4 @@
+2026-12-27T04:59:16.4522234+08:00 tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-39、109。原写者 espd-v2/turns，独立复审 espd-v2/turns/turns-r3。
+三稿通过，已停笔，SHA256 9EAF6800352279F73C68CA1E583B914B4305B3885B81FA5A12C953DA18906FE3。未采纳非必改措辞，以保持审核版本。
+三检查见 check-all.log，396引用零错警、单目标41/41零缺失。完整差异 r2-r3.diff，复审原文、依据见 review-final.txt。最新时间限制见 deadline-update.txt。
+未完成：主管验收及正式目录登记、全量检查；本单元不写正式目录、索引或 Git。若获授权复核，从仓库根执行 node porting.ignore/espd/tools/check.mjs porting.ignore/espd/pilot/turns/run2-r3/turns.md porting.ignore/espd/full/turns/targets.txt 。不自动续做。

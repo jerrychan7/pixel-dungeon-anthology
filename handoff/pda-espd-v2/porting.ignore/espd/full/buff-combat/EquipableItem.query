@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:262cc9097d87b513f503fb6d68cac9ca",
+    "kind": "class",
+    "name": "EquipableItem",
+    "qualifiedName": "com.github.epd.sprout.items::EquipableItem",
+    "filePath": "app/src/main/java/com/github/epd/sprout/items/EquipableItem.java",
+    "language": "java",
+    "startLine": 13,
+    "endLine": 103,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293147869
+  },
+  "score": 118.39403657351345
+}

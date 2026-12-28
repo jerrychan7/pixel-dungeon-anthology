@@ -1,0 +1,16 @@
+com.github.epd.sprout.actors.buffs::PinCushion::stick 0 truncated=False 
+com.github.epd.sprout.actors.buffs::Combo::hit 0 truncated=False 
+com.github.epd.sprout.actors.buffs::SnipersMark::object 0 truncated=False 
+com.github.epd.sprout.actors.buffs::Combo::count 0 truncated=False 
+com.github.epd.sprout.actors.buffs::Bleeding::LEVEL 2 truncated=False app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java,app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java
+com.github.epd.sprout.actors.buffs::Fury::LEVEL 0 truncated=False 
+com.github.epd.sprout.actors.buffs::Shield::LEVEL 0 truncated=False 
+com.github.epd.sprout.actors.buffs::Strength::LEVEL 0 truncated=False 
+com.github.epd.sprout.actors.buffs::Barkskin::level 1 truncated=False app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+com.github.epd.sprout.actors.buffs::Bleeding::level 0 truncated=False 
+com.github.epd.sprout.actors.buffs::EarthImbue::proc 0 truncated=False 
+com.github.epd.sprout.actors.buffs::FireImbue::proc 0 truncated=False 
+com.github.epd.sprout.actors.buffs::Bleeding::set 0 truncated=False 
+com.github.epd.sprout.actors.buffs::FireImbue::set 0 truncated=False 
+com.github.epd.sprout.actors.buffs::ToxicImbue::set 0 truncated=False 
+com.github.epd.sprout.actors.buffs::Weakness::duration 4 truncated=False app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java,app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java,app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java,app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java

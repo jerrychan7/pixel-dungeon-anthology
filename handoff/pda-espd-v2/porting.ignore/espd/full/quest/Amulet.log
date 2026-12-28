@@ -1,0 +1,82 @@
+**app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java** — 80 lines, 10 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.quest;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.scenes.AmuletScene;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.noosa.Game;
+11	
+12	import java.io.IOException;
+13	import java.util.ArrayList;
+14	
+15	public class Amulet extends Item {
+16	
+17		private static final String AC_END = Messages.get(Amulet.class, "ac_end");
+18	
+19		{
+20			name = Messages.get(this, "name");
+21			image = ItemSpriteSheet.AMULET;
+22	
+23			unique = true;
+24		}
+25	
+26		@Override
+27		public ArrayList<String> actions(Hero hero) {
+28			ArrayList<String> actions = super.actions(hero);
+29			actions.add(AC_END);
+30			return actions;
+31		}
+32	
+33		@Override
+34		public void execute(Hero hero, String action) {
+35			if (action == AC_END) {
+36	
+37				showAmuletScene(false);
+38	
+39			} else {
+40	
+41				super.execute(hero, action);
+42	
+43			}
+44		}
+45	
+46		@Override
+47		public boolean doPickUp(Hero hero) {
+48			if (super.doPickUp(hero)) {
+49				showAmuletScene(true);
+50				return true;
+51			} else {
+52				return false;
+53			}
+54		}
+55	
+56		private void showAmuletScene(boolean showText) {
+57			try {
+58				Dungeon.saveAll();
+59				AmuletScene.noText = !showText;
+60				Game.switchScene(AmuletScene.class);
+61			} catch (IOException e) {
+62			}
+63		}
+64	
+65		@Override
+66		public boolean isIdentified() {
+67			return true;
+68		}
+69	
+70		@Override
+71		public boolean isUpgradable() {
+72			return false;
+73		}
+74	
+75		@Override
+76		public String info() {
+77			return Messages.get(this, "desc");
+78		}
+79	}
+80	

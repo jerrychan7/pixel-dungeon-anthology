@@ -1,0 +1,5 @@
+
+Callers of "ImpShopRoom.spawnShop" (0):
+
+method com.github.epd.sprout.levels.rooms.standard::ImpShopRoom::spawnShop (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:74
+[i] No callers found for "ImpShopRoom.spawnShop"

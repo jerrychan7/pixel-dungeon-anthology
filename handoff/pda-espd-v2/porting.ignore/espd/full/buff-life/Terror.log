@@ -1,0 +1,53 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java** — 51 lines, 11 symbols · used by 39 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java, +31 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.BuffIndicator;
+7	import com.watabou.utils.Bundle;
+8	
+9	public class Terror extends FlavourBuff {
+10	
+11		public static final float DURATION = 10f;
+12	
+13		public int object = 0;
+14	
+15		private static final String OBJECT = "object";
+16	
+17		@Override
+18		public void storeInBundle(Bundle bundle) {
+19			super.storeInBundle(bundle);
+20			bundle.put(OBJECT, object);
+21		}
+22	
+23		@Override
+24		public void restoreFromBundle(Bundle bundle) {
+25			super.restoreFromBundle(bundle);
+26			object = bundle.getInt(OBJECT);
+27		}
+28	
+29		@Override
+30		public int icon() {
+31			return BuffIndicator.TERROR;
+32		}
+33	
+34		@Override
+35		public String toString() {
+36			return Messages.get(this, "name");
+37		}
+38	
+39		@Override
+40		public String desc() {
+41			return Messages.get(this, "desc", dispTurns());
+42		}
+43	
+44		public static void recover(Char target) {
+45			Terror terror = target.buff(Terror.class);
+46			if (terror != null && terror.cooldown() < DURATION) {
+47				target.remove(terror);
+48			}
+49		}
+50	}
+51	

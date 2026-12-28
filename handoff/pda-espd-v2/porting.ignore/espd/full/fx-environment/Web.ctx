@@ -1,0 +1,11 @@
+
+  40		public void use(BlobEmitter emitter) {
+  41			super.use(emitter);
+  42	
+> 43			emitter.pour(WebParticle.FACTORY, 0.4f);
+  44		}
+  45	
+  46		public void seed(Level level, int cell, int amount ) {
+  47			if (cur == null) cur = new int[level.getLength()];
+  48			if (off == null) off = new int[cur.length];
+

@@ -1,0 +1,24 @@
+
+Callers of "Belongings" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.actors.hero::Belongings (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:20 (5):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:10
+
+method      Hero [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:190
+
+field       belongings [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:168
+
+method      WndBag [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:96, 97
+
+
+method com.github.epd.sprout.actors.hero::Belongings::Belongings (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:35 (0):
+
+  (no callers)

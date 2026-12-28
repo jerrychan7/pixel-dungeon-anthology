@@ -1,0 +1,375 @@
+
+Callers of "DewVial" (20):
+
+class com.github.epd.sprout.items::DewVial (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:38
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:22
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:6
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:7
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:12
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:7
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:5
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:14
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:4
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:9
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:4
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:15
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:6
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:8
+
+method      WndDewDrawInfo [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:36
+
+method      WndAscend [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:27
+
+method      initCommon [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:109
+
+method      onLongClick [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:196
+
+method      WndDescend [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:28
+
+field       vial [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:724
+
+
+Callers of "Dewdrop" (8):
+
+class com.github.epd.sprout.items::Dewdrop (java) — app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:14
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:23
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:19
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:19
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:16
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:49
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:154
+
+method      wither [instantiates]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:86
+
+method      collectDew [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:444
+
+
+Callers of "RedDewdrop" (22):
+
+class com.github.epd.sprout.items::RedDewdrop (java) — app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:14
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:27
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:14
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:19
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:19
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:17
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java:6
+
+class       RedWraith [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:48
+
+class       MossySkeleton [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:42
+
+class       BrokenRobot [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:53
+
+class       LitTower [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:47
+
+class       DwarfKingTomb [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:32
+
+class       BlueWraith [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:29
+
+class       ControlPanel [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java:24
+
+method      explodeDew [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:743, 744
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:150
+
+method      explodeDewHigh [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:790, 791
+
+method      explodeDew [instantiates]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:93, 94
+
+method      collectDew [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:460
+
+
+Callers of "YellowDewdrop" (9):
+
+class com.github.epd.sprout.items::YellowDewdrop (java) — app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:14
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:29
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:12
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:21
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:11
+
+class       MossySkeleton [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:39
+
+method      explodeDew [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:754, 755
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:148
+
+method      explodeDew [instantiates]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:104, 105
+
+method      collectDew [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:476
+
+
+Callers of "VioletDewdrop" (17):
+
+class com.github.epd.sprout.items::VioletDewdrop (java) — app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:14
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:28
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:19
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:8
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:20
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:9
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:10
+
+class       GraveProtector [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:41
+
+class       Tower [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:52
+
+class       FishProtector [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:41
+
+class       ForestProtector [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:42
+
+class       VaultProtector [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:40
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:152
+
+method      explodeDewHigh [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:779, 780
+
+method      explodeDew [instantiates]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:82, 83
+
+method      collectDew [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:492
+
+
+Callers of "ReturnBeacon" (0):
+
+class com.github.epd.sprout.items::ReturnBeacon (java) — app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:18
+[i] No callers found for "ReturnBeacon"
+
+Callers of "TownReturnBeacon" (4):
+
+class com.github.epd.sprout.items::TownReturnBeacon (java) — app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:23
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:12
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:8
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:114
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:87
+
+
+Callers of "checkVol" (1):
+
+method com.github.epd.sprout.items::DewVial::checkVol (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:84
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:45, 49, 54, 58
+
+
+Callers of "setVol" (0):
+
+method com.github.epd.sprout.items::DewVial::setVol (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:88
+[i] No callers found for "setVol"
+
+Callers of "isFullBless" (1):
+
+method com.github.epd.sprout.items::DewVial::isFullBless (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:435
+method      actions
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:56
+
+
+Callers of "collectDew" (4):
+
+method com.github.epd.sprout.items::DewVial::collectDew (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:444
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:46
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:46
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:46
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:46
+
+
+Callers of "MAX_VOLUME" (12):
+
+method com.github.epd.sprout.items::DewVial::MAX_VOLUME (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:43
+method      explodeDew
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:740, 751
+
+method      collectDew
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:484, 485
+
+method      dropDew
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:173
+
+method      toString
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:530
+
+method      collectDew
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:468, 469
+
+method      fill
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:511, 512
+
+method      isFull
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:441
+
+method      collectDew
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:500, 501
+
+method      explodeDewHigh
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:772, 776, 787
+
+method      item
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:193, 194
+
+method      explodeDew
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:75, 79, 90, 101
+
+method      collectDew
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:452, 453
+
+
+Callers of "sip" (1):
+
+method com.github.epd.sprout.items::DewVial::sip (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:420
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:50
+
+
+Callers of "empty" (1):
+
+method com.github.epd.sprout.items::DewVial::empty (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:415
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:68
+
+
+Callers of "fill" (0):
+
+method com.github.epd.sprout.items::DewVial::fill (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:509
+[i] No callers found for "fill"
+
+Callers of "uncurse" (1):
+
+method com.github.epd.sprout.items::DewVial::uncurse (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:330
+method      uncurse
+  app/src/main/java/com/github/epd/sprout/items/Item.java:303
+
+
+Callers of "volume" (0):
+
+field com.github.epd.sprout.items::DewVial::volume (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:82
+[i] No callers found for "volume"

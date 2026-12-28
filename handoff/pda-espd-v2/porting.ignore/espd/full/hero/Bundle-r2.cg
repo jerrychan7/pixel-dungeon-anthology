@@ -1,0 +1,134 @@
+**app/src/main/java/com/watabou/utils/Bundle.java** — 414 lines, 43 symbols · used by 149 files: app/src/main/java/com/github/epd/sprout/Badges.java, app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/GamesInProgress.java, app/src/main/java/com/github/epd/sprout/Journal.java, app/src/main/java/com/github/epd/sprout/QuickSlot.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/Statistics.java, +141 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import org.json.JSONArray;
+5	import org.json.JSONException;
+6	import org.json.JSONObject;
+7	import org.json.JSONTokener;
+8	
+9	import java.io.BufferedReader;
+10	import java.io.BufferedWriter;
+11	import java.io.File;
+12	import java.io.FileWriter;
+13	import java.io.IOException;
+14	import java.io.InputStream;
+15	import java.io.InputStreamReader;
+16	import java.io.OutputStream;
+17	import java.io.OutputStreamWriter;
+18	import java.util.ArrayList;
+19	import java.util.Collection;
+20	import java.util.HashMap;
+21	import java.util.Iterator;
+22	
+23	import static com.github.epd.sprout.ShatteredPixelDungeon.reportException;
+24	
+25	public class Bundle {
+26	
+27		private static final String CLASS_NAME = "__className";
+28	
+29		private static HashMap<String, String> aliases = new HashMap<String, String>();
+30	
+31		private JSONObject data;
+32	
+33		public Bundle() {
+34			this(new JSONObject());
+35		}
+36	
+37		public String toString() {
+38			return data.toString();
+39		}
+40	
+41		private Bundle(JSONObject data) {
+42			this.data = data;
+43		}
+44	
+45		public boolean isNull() {
+46			return data == null;
+47		}
+48	
+49		public ArrayList<String> fields() {
+50			ArrayList<String> result = new ArrayList<String>();
+51	
+52			@SuppressWarnings("unchecked")
+53			Iterator<String> iterator = data.keys();
+54			while (iterator.hasNext()) {
+55				result.add(iterator.next());
+56			}
+57	
+58			return result;
+59		}
+60	
+61		public boolean contains(String key) {
+62			return !data.isNull(key);
+63		}
+64	
+65		public boolean getBoolean(String key) {
+66			return data.optBoolean(key);
+67		}
+68	
+69		public int getInt(String key) {
+70			return data.optInt(key);
+71		}
+72	
+73		public float getFloat(String key) {
+74			return (float) data.optDouble(key);
+75		}
+76	
+77		public String getString(String key) {
+78			return data.optString(key);
+79		}
+80	
+81		public Bundle getBundle(String key) {
+82			return new Bundle(data.optJSONObject(key));
+83		}
+84	
+85		private Bundlable get() {
+86			try {
+87				String clName = getString(CLASS_NAME);
+88				if (aliases.containsKey(clName)) {
+89					clName = aliases.get(clName);
+90				}
+91	
+92				Class<?> cl = Class.forName(clName);
+93				if (cl != null) {
+94					Bundlable object = (Bundlable) cl.newInstance();
+95					object.restoreFromBundle(this);
+96					return object;
+97				} else {
+98					return null;
+99				}
+100			} catch (Exception e) {
+101				e = null;
+102				return null;
+103			}
+104		}
+105	
+106		public Bundlable get(String key) {
+107			return getBundle(key).get();
+108		}
+109	
+110		public <E extends Enum<E>> E getEnum(String key, Class<E> enumClass) {
+111			try {
+112				return Enum.valueOf(enumClass, data.getString(key));
+113			} catch (JSONException e) {
+114				return enumClass.getEnumConstants()[0];
+115			}
+116		}
+117	
+118		public int[] getIntArray(String key) {
+119			try {
+120				JSONArray array = data.getJSONArray(key);
+121				int length = array.length();
+122				int[] result = new int[length];
+123				for (int i = 0; i < length; i++) {
+124					result[i] = array.getInt(i);
+125				}
+126				return result;
+127			} catch (JSONException e) {
+128				return null;
+129			}
+130		}
+
+(lines 1–130 of 414 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

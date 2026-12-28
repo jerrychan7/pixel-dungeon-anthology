@@ -1,0 +1,85 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java** — 83 lines, 12 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java, app/src/main/java/com/github/epd/sprout/levels/builders/LineBuilder.java, app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java, app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java, app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java, app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java
+
+1	package com.github.epd.sprout.levels.rooms.connection;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	import com.github.epd.sprout.levels.rooms.Room;
+6	import com.watabou.utils.Point;
+7	import com.watabou.utils.Random;
+8	
+9	import java.util.ArrayList;
+10	
+11	public abstract class ConnectionRoom extends Room {
+12	
+13		@Override
+14		public int minWidth() { return 3; }
+15		public int maxWidth() { return 10; }
+16	
+17		@Override
+18		public int minHeight() { return 3; }
+19		public int maxHeight() { return 10; }
+20	
+21		@Override
+22		public int minConnections(int direction) {
+23			if (direction == ALL)   return 2;
+24			else                    return 0;
+25		}
+26	
+27		@Override
+28		public int maxConnections(int direction) {
+29			if (direction == ALL)   return 16;
+30			else                    return 4;
+31		}
+32	
+33		@Override
+34		public boolean canPlaceTrap(Point p) {
+35			//traps cannot appear in connection rooms on floor 1
+36			return super.canPlaceTrap(p) && Dungeon.depth > 1;
+37		}
+38	
+39		private static ArrayList<Class<?extends ConnectionRoom>> rooms = new ArrayList<>();
+40		static {
+41			rooms.add(TunnelRoom.class);
+42			rooms.add(BridgeRoom.class);
+43	
+44			rooms.add(PerimeterRoom.class);
+45			rooms.add(WalkwayRoom.class);
+46	
+47			rooms.add(MazeConnectionRoom.class);
+48		}
+49	
+50		private static float[][] chances = new float[99][];
+51		static {
+52			chances[1] =  new float[]{10, 1,  0, 1,  0};
+53			chances[4] =  chances[3] = chances[2] = chances[1];
+54			chances[5] =  new float[]{1, 0,  0, 0,  0};
+55	
+56			chances[6] =  new float[]{0, 0,  10, 2,  0};
+57			chances[10] = chances[9] = chances[8] = chances[7] = chances[6];
+58	
+59			chances[11] = new float[]{10, 0,  0, 5,  0};
+60			chances[15] = chances[14] = chances[13] = chances[12] = chances[11];
+61	
+62			chances[56] = chances[57] = chances[58] = chances[59] = chances[60] =
+63					chances[61] = chances[62] = chances[63] = chances[64] = chances[65] = chances[11];
+64	
+65			chances[16] = new float[]{0, 1,  10, 1,  0};
+66			chances[20] = chances[19] = chances[18] = chances[17] = chances[16];
+67	
+68			chances[36] = chances[32] = chances[41] = chances[33] = chances[31] = chances[21] = chances[5];
+69	
+70			chances[22] = new float[]{10, 3,  0, 2,  0};
+71			chances[26] = chances[25] = chances[24] = chances[23] = chances[22];
+72		}
+73	
+74		public static ConnectionRoom createRoom(){
+75			try {
+76				return rooms.get(Random.chances(chances[Dungeon.depth])).newInstance();
+77			} catch (Exception e) {
+78				ShatteredPixelDungeon.reportException(e);
+79				return null;
+80			}
+81		}
+82	}
+83	

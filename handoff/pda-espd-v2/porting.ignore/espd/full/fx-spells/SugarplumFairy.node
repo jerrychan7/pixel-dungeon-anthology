@@ -1,0 +1,29 @@
+**SugarplumFairy** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:27
+
+**Members (18):**
+
+- TIME_TO_ZAP (constant):39 — `float TIME_TO_ZAP`
+- TXT_LIGHTNING_KILLED (constant):40 — `String TXT_LIGHTNING_KILLED`
+- attackDelay (method):42 — `float ()`
+- dr (method):50 — `int ()`
+- regen (field):55 — `int regen`
+- regenChance (field):56 — `float regenChance`
+- adjustStats (method):59 — `void (int level)`
+- flee (method):66 — `void ()`
+- attackSkill (method):72 — `int (Char target)`
+- damageRoll (method):77 — `int ()`
+- act (method):82 — `boolean ()`
+- canAttack (method):124 — `boolean (Char enemy)`
+- doAttack (method):130 — `boolean (Char enemy)`
+- call (method):180 — `void ()`
+- interact (method):186 — `boolean ()`
+- description (method):218 — `String ()`
+- RESISTANCES (constant):223 — `HashSet<Class<?>> RESISTANCES`
+- resistances (method):229 — `HashSet<Class<?>> ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82)
+**Called by ←** com.github.epd.sprout.items.misc (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:17), com.github.epd.sprout.sprites (app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:7), com.github.epd.sprout.items (app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:9), com.github.epd.sprout.levels (app/src/main/java/com/github/epd/sprout/levels/Level.java:33), act (app/src/main/java/com/github/epd/sprout/levels/Level.java:622), execute (app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:146), petCall (app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:168)

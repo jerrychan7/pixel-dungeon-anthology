@@ -1,0 +1,25 @@
+
+Callers of "attackProc" (7):
+
+method com.github.epd.sprout.actors::Char::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:236
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:75
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:36
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:37
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:43
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:138
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:73
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:42
+

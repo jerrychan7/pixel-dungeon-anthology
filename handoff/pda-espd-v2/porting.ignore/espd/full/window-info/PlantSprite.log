@@ -1,0 +1,62 @@
+12	public class PlantSprite extends Image {
+14		private static final float DELAY = 0.2f;
+16		private enum State {
+17			GROWING, NORMAL, WITHERING
+18		}
+20		private State state = State.NORMAL;
+21		private float time;
+23		private static TextureFilm frames;
+25		private int pos = -1;
+27		public PlantSprite() {
+28			super(Assets.PLANTS);
+30			if (frames == null) {
+31				frames = new TextureFilm(texture, 16, 16);
+32			}
+34			origin.set(8, 12);
+35		}
+37		public PlantSprite(int image) {
+38			this();
+39			reset(image);
+40		}
+42		public void reset(Plant plant) {
+44			revive();
+46			reset(plant.image);
+47			alpha(1f);
+49			pos = plant.pos;
+50			x = (pos % Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+51			y = (pos / Dungeon.level.getWidth()) * DungeonTilemap.SIZE;
+53			state = State.GROWING;
+54			time = DELAY;
+55		}
+57		public void reset(int image) {
+58			frame(frames.get(image));
+59		}
+61		@Override
+62		public void update() {
+63			super.update();
+65			visible = pos == -1 || Dungeon.visible[pos];
+67			switch (state) {
+68				case GROWING:
+69					if ((time -= Game.elapsed) <= 0) {
+70						state = State.NORMAL;
+71						scale.set(1);
+72					} else {
+73						scale.set(1 - time / DELAY);
+74					}
+75					break;
+76				case WITHERING:
+77					if ((time -= Game.elapsed) <= 0) {
+78						super.kill();
+79					} else {
+80						alpha(time / DELAY);
+81					}
+82					break;
+83				default:
+84			}
+85		}
+87		@Override
+88		public void kill() {
+89			state = State.WITHERING;
+90			time = DELAY;
+91		}
+92	}

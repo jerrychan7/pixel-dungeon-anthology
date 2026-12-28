@@ -1,0 +1,16 @@
+
+Callers of "loadGlobal" (4):
+
+method com.github.epd.sprout::Badges::loadGlobal (java) — app/src/main/java/com/github/epd/sprout/Badges.java:89
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:41
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:59
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/Badges.java:51
+
+method      disown
+  app/src/main/java/com/github/epd/sprout/Badges.java:191
+

@@ -1,0 +1,43 @@
+{
+  "symbol": "speed",
+  "targets": [
+    {
+      "name": "speed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/GameMath.java",
+      "startLine": 8,
+      "id": "method:22a5bbc34ce66094451db78e20f02b6d",
+      "qualifiedName": "com.watabou.utils::GameMath::speed",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/GameMath.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "speed",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/GameMath.java",
+        "startLine": 8,
+        "id": "method:22a5bbc34ce66094451db78e20f02b6d",
+        "qualifiedName": "com.watabou.utils::GameMath::speed",
+        "language": "java"
+      },
+      "roots": [
+        "method:22a5bbc34ce66094451db78e20f02b6d"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

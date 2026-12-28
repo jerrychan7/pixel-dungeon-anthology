@@ -1,0 +1,541 @@
+{
+  "symbol": "gate",
+  "targets": [
+    {
+      "name": "gate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/GameMath.java",
+      "startLine": 17,
+      "id": "method:f2dfe408f107d0cffb94133c2aabab64",
+      "qualifiedName": "com.watabou.utils::GameMath::gate",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/GameMath.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "gate",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/GameMath.java",
+        "startLine": 17,
+        "id": "method:f2dfe408f107d0cffb94133c2aabab64",
+        "qualifiedName": "com.watabou.utils::GameMath::gate",
+        "language": "java"
+      },
+      "roots": [
+        "method:f2dfe408f107d0cffb94133c2aabab64"
+      ],
+      "callers": [
+        {
+          "id": "method:1c9121b78c7a2ee9e10e395416338333",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            67
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5e3622099f74193c153b46e88575a3e4",
+          "name": "proc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java",
+          "startLine": 23,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7ec5ab5fddb69f419c6f5e4d400001ca",
+          "name": "getCloser",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 302,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            367
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:873f02d8d4d106ea460ff0a8e370e147",
+          "name": "onDrag",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 96,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            100
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:99e1131431ac7980b44f6a2d4e17b56a",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 124,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            158
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a102f170fb1ed32391dfe6eddfc76534",
+          "name": "getInt",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Preferences.java",
+          "startLine": 62,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a4415df8d4afba0d67742e4da1c9a2a8",
+          "name": "onDrag",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 102,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d7e1d61fc97dbf00fc859a7a6616e9d4",
+          "name": "onTouchDown",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 88,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            92
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dc90798a4f46caaf4709519b651353c3",
+          "name": "getCloser",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+          "startLine": 1348,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1389
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f58c933a2df083b6fd0d774ae47b1cf8",
+          "name": "onTouchUp",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+          "startLine": 104,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            108
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "name": "placeRoom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 138,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            175,
+            177
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:1c9121b78c7a2ee9e10e395416338333",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 67,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 130,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:5e3622099f74193c153b46e88575a3e4",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 26,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:7ec5ab5fddb69f419c6f5e4d400001ca",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 367,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:873f02d8d4d106ea460ff0a8e370e147",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 100,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:99e1131431ac7980b44f6a2d4e17b56a",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 158,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:a102f170fb1ed32391dfe6eddfc76534",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 66,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:a4415df8d4afba0d67742e4da1c9a2a8",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 110,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:d7e1d61fc97dbf00fc859a7a6616e9d4",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 92,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:dc90798a4f46caaf4709519b651353c3",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 1389,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:f58c933a2df083b6fd0d774ae47b1cf8",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 108,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 175,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "method:f2dfe408f107d0cffb94133c2aabab64",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameMath.gate"
+          },
+          "line": 177,
+          "column": 19,
+          "provenance": null
+        }
+      ],
+      "total": 12,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        67
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 121,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "proc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java",
+      "startLine": 23,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "getCloser",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 302,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        367
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onDrag",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 96,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        100
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 124,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        158
+      ],
+      "recursive": false
+    },
+    {
+      "name": "getInt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Preferences.java",
+      "startLine": 62,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onDrag",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+      "startLine": 102,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onTouchDown",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 88,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        92
+      ],
+      "recursive": false
+    },
+    {
+      "name": "getCloser",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java",
+      "startLine": 1348,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1389
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onTouchUp",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java",
+      "startLine": 104,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        108
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeRoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 138,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        175,
+        177
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 12,
+  "limit": 5000,
+  "truncated": false
+}

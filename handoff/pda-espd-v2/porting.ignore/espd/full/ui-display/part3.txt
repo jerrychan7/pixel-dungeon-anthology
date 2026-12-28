@@ -1,0 +1,19 @@
+
+## 网页版放在哪里、怎么拆
+
+以下是移植方案。界面文件放 `src/ui/espd/`，除特别说明外各保留同名的 TypeScript 文件。由界面入口调画面提供的测量、贴图与坐标换算，组织网页元素和样式；不让画布中的场景去导入按钮或窗口，也不把浏览器对象放进逻辑。具体接口约束如下：
+
+- `Window` 保留嵌套的高亮计算和可覆盖的 `resize(w,h)`、`offset(y)`、返回、菜单、隐藏和销毁方法。入口向平台订阅按键、触点和视口，维护按注册顺序逆序分发的监听器，回调时允许删窗；可见性和活动分开。`TroubleshootingButton` 只向界面父组开窗，外部网址交平台打开，恢复存档由后续窗口向逻辑请求，逻辑只用注入的存档接口。@Window#onSignal,hide,destroy @WndHlpCatTS#L22-L36
+- `RenderedTextMultiline` 把读写分别命名为 `getText()`、`setText(value)`、`setTextWithWidth(value,width)`、`getMaxWidth()`、`setMaxWidth(width)`；返回可读行数与尺寸，保留逐词测量、显式定位和上次宽度，不用浏览器自动换行。`GameLog` 和内部 `Entry` 放一起，订阅逻辑公开的 `GLog` 字符串，不另发画面事件。按收到的顺序串行执行合并、换行、清空、布局，换场换订阅者，历史在界面会话内保留，不放入存档。@RenderedTextMultiline#build,layout @GameLog#onSignal,newLine,wipe @GLog#i
+- `Toast` 的关闭钩子和 `Tag` 的闪烁、翻转留给界面子类。界面只提交“取消当前动作或选格”、点击目标格等命令；需玩家选格或选物品时，逻辑用 `ask` 给问题编号和普通数据，保留后续处理，等回答编号和格号、物品编号或 `null` 才继续，主动撤回用 `withdraw`。清动作但未取消选格时不能擅自答空；恢复默认选格和清提示按逻辑处理结果执行。界面监听器不跨边界传函数。@GameScene#cancel,cancelCellSelector,selectCell,ready @WndBag#onBackPressed,L435-L449
+- `ItemSlot` 接 `bind(view | null)`、`enable(boolean)` 和 `showParams(tl,tr,br)`。逻辑公开只读物品视图：稳定编号、数量、图片、发光、状态文字、可见等级及已知标志、钥匙类别和深度、充能与上限、露珠容量、消耗品缩写和各模式是否可选；地面显示另给堆类型和堆顶编号。界面以不同稳定标记表示七种虚拟物，不凭贴图相等判断同一对象。背包和快捷格分别定制绑定；装备、出售、快捷分配、拾取和执行都把编号作为命令交逻辑复核，不从界面改英雄或背包。@ItemSlot#item @LootIndicator#update @WndBag#L372-L420 @QuickSlotButton#L104-L164
+- `Icons` 把裁剪矩形拆到 `src/content/espd/` 的只读数据；界面 `icon(type)` 每次返回独立图像，`heroIcon(heroClass)` 另行映射。画面层表情也读相同矩形，自行建图，不能反向依赖界面。@Icons#get:17-21,get:124-136 @EmoIcon#L55,L71
+- `GoldIndicator` 取公开的本帧金币总数；`Archs` 保留两份跨场景纵向值；`Banner` 区分样图和纹理入口。入口把平台帧时长传给这三者及 `Tag`，只在原本能更新的帧推进，不用逻辑回合、墙钟定时器或动画结束来恢复行动。逻辑在原检查点决定是否发死亡、首领、清层通知，界面按种类呈现并请求平台播音。金币音高随机和攻击目标抽取由调用方通过注入的随机源在原位置决定，不能让标签刷新或重绘额外抽数。@GoldIndicator#update @Archs#update @Banner#update @Tag#update @Gold#doPickUp @AttackIndicator#L94-L103 @GameScene#gameOver,bossSlain,levelCleared
+
+## 容易写错的地方与验证办法
+
+- 充能取 2、上限取 3，应显示 66% 而不是 67%。两个类字段都是整数，先按 Java 有符号整数乘法再向零整除，之后才有 `Math.round` 的浮点转换。用 `Math.imul`、显式零除检查、截断并保留单精度转换；基类上限声明为零，不要在零除时显示无穷。顺序绑定钥匙和充能武器还要检查右上旧字是否仍在。@RelicMeleeWeapon#charge,chargeCap @JupitersWraith#charge,chargeCap @ItemSlot#item:165-179 @QuickSlotButton#L120-L133
+- 给多行控件设置长串、缩短、再清空，分别比较 `width`、`text()` 和实际词组；测试首词恰好等宽和超一单位，后者的首行应空着。`_a b_` 在多行控件切换颜色，在窗口高亮器则得到含空格的 `a b` 和前两位真、后两位假的数组；用显式填假的布尔数组，否则稀疏数组取反会跳过空位。汉字夹英文应整串切分，补充平面字符的实际字形宽度与安卓字体差异需用相同字体样本核对。@RenderedTextMultiline#text:40-54,build,layout @Window#Highlighter:161-186,inverted
+- 用三个各占一行且不同色的旧项再加一个多行新项，不应删旧项；再换色追加，才按前四项的行数删。先写 `_a_` 再同色续写 `b`，比较首次统一着色与重建后的局部高亮。@GameLog#onSignal:66-105 @RenderedTextMultiline#hardlight,build
+- 模拟两层窗口，返回键按下关闭顶层、松开不能关底层；顶层改成复活窗，点外面也不能关闭。构造带物品的背包格时要验证父构造创建的底色与文字未被 TypeScript 子类字段初始化重新置空，必要时显式分阶段构造。@Window#onSignal,Window:46-58 @WndResurrect#onBackPressed @WndBag#L327-L370 @Component#L13-L16
+- 淡入时间取一秒，第一帧直接超过一秒应进停留且仍透明；恰一秒则先画完整再等下一帧切换。金币在淡出途中变化，变化当帧应沿用先前计算的透明度，下一帧才恢复。两类都用可控帧时长验证，不让样式自动补齐最后一帧。@Banner#update @GoldIndicator#update

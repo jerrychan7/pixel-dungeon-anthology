@@ -1,0 +1,28 @@
+**app/src/main/java/com/github/epd/sprout/levels/traps/SokobanPortalTrap.java** — 26 lines, 5 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java
+
+1	
+2	package com.github.epd.sprout.levels.traps;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+7	import com.github.epd.sprout.messages.Messages;
+8	
+9	public class SokobanPortalTrap {
+10	
+11		private static final String name = Messages.get(SokobanPortalTrap.class, "name");
+12		public static int portPos = 0;
+13	
+14		// 00x66CCEE
+15	
+16		public static void trigger(int pos, Char ch, int dest) {
+17	
+18			if (ch instanceof Hero) {
+19				//teleport ch to dest from pos teleport scroll
+20				ScrollOfTeleportation.teleportHeroLocation((Hero) ch, dest);
+21				//GLog.i("teleport to,  %s",dest);
+22	
+23			}
+24		}
+25	}
+26	

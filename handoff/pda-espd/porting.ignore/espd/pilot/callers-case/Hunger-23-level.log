@@ -1,0 +1,5 @@
+
+Callers of "level" (0):
+
+field com.github.epd.sprout.actors.buffs::Hunger::level (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:23
+[i] No callers found for "level"

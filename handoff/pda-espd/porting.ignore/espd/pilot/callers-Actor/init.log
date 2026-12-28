@@ -1,0 +1,7 @@
+
+Callers of "init" (1):
+
+method com.github.epd.sprout.actors::Actor::init (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:118
+method      switchLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:748
+

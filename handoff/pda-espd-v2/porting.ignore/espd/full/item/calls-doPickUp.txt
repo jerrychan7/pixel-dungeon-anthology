@@ -1,0 +1,37 @@
+Callers of "doPickUp" (35):
+method com.github.epd.sprout.items::Item::doPickUp (java) — items/Item.java:91
+  items/bombs/Bomb.java:134, 166
+  items/ShadowDragonEgg.java:98
+  items/EasterEgg.java:125
+  levels/features/HighGrass.java:161
+  items/quest/Pickaxe.java:83
+  items/quest/PuddingCup.java:27
+  items/consumables/Honeypot.java:153
+  actors/hero/Hero.java:773
+  items/bombs/DumplingBomb.java:106
+  items/bombs/OrbOfZot.java:91
+  items/bombs/DizzyBomb.java:99
+  items/quest/Amulet.java:48
+  items/Egg.java:131
+  windows/WndTradeItem.java:150
+  items/wands/WandOfTelekinesis.java:142
+  windows/WndWandmaker.java:101
+  actors/mobs/npcs/Wandmaker.java:317
+  windows/WndTinkerer2.java:175, 182
+  windows/WndTinkerer2.java:128
+  items/consumables/SteelHoneypot.java:160
+  items/quest/SanChikarahTranscend.java:34
+  items/teleporter/OtilukesJournal.java:161, 174, 176, 178, 180, 182, 193
+  items/consumables/TomeOfMastery.java:90
+  windows/WndTinkerer2.java:204
+  windows/WndSadGhost.java:93
+  windows/WndTinkerer2.java:150
+  items/bombs/HolyHandGrenade.java:108
+  items/bombs/Bomb.java:201
+  items/bombs/SmartBomb.java:96
+  items/Item.java:196
+  items/bombs/ClusterBomb.java:96
+  windows/WndImp.java:65
+  items/misc/Rice.java:112
+  windows/WndTradeItem.java:269
+  items/bombs/FishingBomb.java:92

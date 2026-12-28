@@ -1,0 +1,12 @@
+
+Callers of "DiscardedItemSprite" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.sprites::DiscardedItemSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java:6 (1):
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:37
+
+
+method com.github.epd.sprout.sprites::DiscardedItemSprite::DiscardedItemSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/DiscardedItemSprite.java:8 (0):
+
+  (no callers)

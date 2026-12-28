@@ -1,0 +1,10 @@
+
+Callers of "NEXTID" (2):
+
+constant com.github.epd.sprout.actors::Actor::NEXTID (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:133
+method      restoreNextID [references]
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:139
+
+method      storeNextID [references]
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:135
+

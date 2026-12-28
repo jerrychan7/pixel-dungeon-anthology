@@ -1,0 +1,4319 @@
+{
+  "symbol": "Point",
+  "targets": [
+    {
+      "name": "Point",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 4,
+      "id": "class:bb407a299a32c3aa44c9746e87cb4f52",
+      "qualifiedName": "com.watabou.utils::Point",
+      "language": "java"
+    },
+    {
+      "name": "Point",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 9,
+      "id": "method:98d2861b9b834d85e025c8801f9e46cc",
+      "qualifiedName": "com.watabou.utils::Point::Point",
+      "language": "java"
+    },
+    {
+      "name": "Point",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 12,
+      "id": "method:7d4a144fcc3a62ebe2c2f23d18579122",
+      "qualifiedName": "com.watabou.utils::Point::Point",
+      "language": "java"
+    },
+    {
+      "name": "Point",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 17,
+      "id": "method:93ca38f962d68e8e39141c89ad4eee0a",
+      "qualifiedName": "com.watabou.utils::Point::Point",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "utils/Point.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Point",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+        "startLine": 4,
+        "id": "class:bb407a299a32c3aa44c9746e87cb4f52",
+        "qualifiedName": "com.watabou.utils::Point",
+        "language": "java"
+      },
+      "roots": [
+        "class:bb407a299a32c3aa44c9746e87cb4f52"
+      ],
+      "callers": [
+        {
+          "id": "namespace:0c1ed71ede23f7c469232c96c4eafe19",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0dc83363e9640828e3ea69337f4c530e",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0f40b3c6017d31f61193f7e183e4eb3a",
+          "name": "com.github.epd.sprout.levels.rooms.standard",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:13995c1da5b1ad432a62dd255a1a82bc",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1d061aedfbbc9968d2513ecd250c300f",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:208ad66ba0a2f62f1e9e78356786c1db",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:295cdb108d577aaf0abb66fbc38421eb",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:3c30416d67d36f94d2553cf4b75e0cc2",
+          "name": "com.github.epd.sprout.levels.rooms.connection",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:42d65d03920db52047cd421d10811961",
+          "name": "com.github.epd.sprout.levels.rooms.standard",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4cdf2f8058078f6e5f2e762d61d80703",
+          "name": "com.github.epd.sprout.levels.rooms.connection",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:54b27dee92f9739ada626c223212f0d9",
+          "name": "com.github.epd.sprout.levels.rooms.standard",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5bc4a318dee38e5ba9b1dba0c87f04ef",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:63660f60dcabf48a7c5c6be648822fc5",
+          "name": "com.github.epd.sprout.levels.painters",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:68bb467f65490e7db35b3f7555618c0c",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7c8808b17bdb62bd465d985cff7d8952",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9247619b562242961fb570c39c11a848",
+          "name": "com.github.epd.sprout.levels.painters",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:933052e56d73afb2417b7875378a1a3c",
+          "name": "com.github.epd.sprout.levels.builders",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a0d12069788478912f81c9c87a10dbbf",
+          "name": "com.github.epd.sprout.levels.rooms",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b24eb75f8b7b345f7b745e363eabf5a4",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b2f45c7410917e1dcc559cc9e15e3e1a",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b4e1418c84ec379f621d439f64c4b8fe",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c57eb88d8443f5fa85742d2f6edd463e",
+          "name": "com.github.epd.sprout.levels.rooms.standard",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ce1fbb42ac691343e9561ff9250db1f8",
+          "name": "com.github.epd.sprout.levels.rooms.special",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d385252166594d14cb04b7753f0c66c7",
+          "name": "com.github.epd.sprout.levels.rooms.standard",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ee767befe9d61d857fb8e7aa3d0b4f25",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Visual.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f03ab1982c11c6a739bc5abf94a9866e",
+          "name": "com.github.epd.sprout.levels.rooms.connection",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f06fcf7b1ab36432c123d9c87ee9e43a",
+          "name": "com.github.epd.sprout.levels.rooms.standard",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:000f62cea9b79b019ef65023dc335857",
+          "name": "fillBetweenPoints",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+          "startLine": 84,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            84,
+            100,
+            101,
+            102,
+            103,
+            121,
+            123,
+            130,
+            132
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:00ccffd16a5ca64360e20d5c4a1249b9",
+          "name": "random",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 108,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            108,
+            109
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+          "startLine": 18,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            28,
+            31,
+            34,
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1392cd2f0cb73dc21ef35f2095264b0e",
+          "name": "cellToPoint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 1612,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            1612,
+            1613
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "name": "createWalls",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+          "startLine": 41,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            59,
+            81
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1e7c8e6cfd78fdc8aa0ee6eb45964044",
+          "name": "center",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 117,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            117,
+            118
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:29ed78ce714f1955e9f15959c1715efd",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java",
+          "startLine": 17,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            27,
+            28,
+            32,
+            33,
+            37,
+            38,
+            42,
+            43
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "name": "drawInside",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 81,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            81,
+            84,
+            95
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3cf5370395edd2828822915f20a98aa2",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java",
+          "startLine": 16,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            31,
+            32,
+            36,
+            37,
+            41,
+            43,
+            47,
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6798f7b4445e2c694d3ed01b3b71234a",
+          "name": "trapPlaceablePoints",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 253,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            253,
+            257
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:72c5bbd5108b11726587c423d0f10609",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java",
+          "startLine": 12,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            22,
+            27,
+            32,
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:91f798074072ffc8ee346220743f8e9b",
+          "name": "cameraToScreen",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 184,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            184,
+            185
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java",
+          "startLine": 28,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            55,
+            56,
+            57,
+            61,
+            62,
+            63
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bddcf86cec3875e259e97963f70351e4",
+          "name": "placeItems",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java",
+          "startLine": 88,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            93
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c4ce1c3f89abc8407d5ef26997d9ac1f",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java",
+          "startLine": 18,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            27,
+            30,
+            33,
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c535c5122efd1b46f0c8e106ffc0318e",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java",
+          "startLine": 17,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            25,
+            28,
+            31,
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ca22735359f501a6bca4110a474da055",
+          "name": "terrainModifiablePoints",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 237,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            237,
+            241
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d28f692dedef8fe80f6e46bd7032d75a",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java",
+          "startLine": 39,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ddf6591e1cfe3a8fb836990c30a74a7f",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+          "startLine": 12,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:eb7809bdb0163ce0ee88f1c93e9177a8",
+          "name": "floor",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+          "startLine": 99,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            99,
+            100
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f359fb4acb9c72f374aba3f2990eb130",
+          "name": "getPoints",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 116,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            116,
+            120
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f37462faffc09c9eb72f2d85843861b6",
+          "name": "clone",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+          "startLine": 34,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "name": "placeRoom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 138,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            158,
+            161,
+            166,
+            169
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:bed62de7044630e5f1605f4b03a4b62a",
+          "name": "corners",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+          "startLine": 81,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            81
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:105dc97c759c23f3e8ad29441aeb7564",
+          "name": "PointF",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+          "startLine": 29,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:12defa9781972c56e7236636cfc08a6f",
+          "name": "distanceBetweenPoints",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+          "startLine": 63,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            63
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2adc94ad16bf1a19c587862208498caf",
+          "name": "canPlaceTrap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java",
+          "startLine": 62,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            63
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2d1ec4aa849e7d65e72a6da7cc236b12",
+          "name": "set",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 30,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            30
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:41254828560d74341d8faf82989d7ea9",
+          "name": "inside",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 113,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:50bfd5d4dcdc81767a64685bbfb451d7",
+          "name": "Door",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 325,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            325
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5c484554d2c68e888fb0f0176d252271",
+          "name": "random",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 104,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            104
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6b467a13f6ebe80bd351bd3e7c227b3c",
+          "name": "pointToCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 1616,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            1616
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6ced341104999fe55816dc988e8d2116",
+          "name": "drawLine",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 57,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6d9efcdeb92af387eada39367ee61454",
+          "name": "canModifyTerrain",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java",
+          "startLine": 57,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:74d47637e396b3ddce650fd35bd40036",
+          "name": "canPlaceTrap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+          "startLine": 78,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            79
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8b18e2223eca3d6bd6c59098ad24db98",
+          "name": "point",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Visual.java",
+          "startLine": 111,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            111
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:90434c8c9883c64f34b0810f54f433bc",
+          "name": "canConnect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java",
+          "startLine": 31,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a833c03fcd908f4f5dcfc2a14d24013f",
+          "name": "union",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 100,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            100
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c6e5809752c5c94f5cd258f1ab08e147",
+          "name": "canConnect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 158,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            158
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d5fc8ffbc8f76a2f3df3e651bd576f00",
+          "name": "inside",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 104,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            104
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:de7534528260bbc80790570059a1e536",
+          "name": "findFreeSpace",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 32,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            32
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:eb11ecba93ea1d8a2f2e2fa397504325",
+          "name": "canPlaceTrap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 249,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            249
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ed96241820d1cc0c14fd765b6699a7c9",
+          "name": "canPlaceTrap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java",
+          "startLine": 33,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f191b2d06911c8da91e8d965e8362a01",
+          "name": "canModifyTerrain",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 233,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            233
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:0c1ed71ede23f7c469232c96c4eafe19",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0dc83363e9640828e3ea69337f4c530e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0f40b3c6017d31f61193f7e183e4eb3a",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13995c1da5b1ad432a62dd255a1a82bc",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1d061aedfbbc9968d2513ecd250c300f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 42,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:208ad66ba0a2f62f1e9e78356786c1db",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:295cdb108d577aaf0abb66fbc38421eb",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3c30416d67d36f94d2553cf4b75e0cc2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:42d65d03920db52047cd421d10811961",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4cdf2f8058078f6e5f2e762d61d80703",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:54b27dee92f9739ada626c223212f0d9",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5bc4a318dee38e5ba9b1dba0c87f04ef",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:63660f60dcabf48a7c5c6be648822fc5",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:68bb467f65490e7db35b3f7555618c0c",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 83,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7c8808b17bdb62bd465d985cff7d8952",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9247619b562242961fb570c39c11a848",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:933052e56d73afb2417b7875378a1a3c",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a0d12069788478912f81c9c87a10dbbf",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b24eb75f8b7b345f7b745e363eabf5a4",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b2f45c7410917e1dcc559cc9e15e3e1a",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b4e1418c84ec379f621d439f64c4b8fe",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c57eb88d8443f5fa85742d2f6edd463e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ce1fbb42ac691343e9561ff9250db1f8",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d385252166594d14cb04b7753f0c66c7",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ee767befe9d61d857fb8e7aa3d0b4f25",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f03ab1982c11c6a739bc5abf94a9866e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f06fcf7b1ab36432c123d9c87ee9e43a",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Point"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 100,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 101,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 102,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 103,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 121,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 123,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 130,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 132,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 84,
+          "column": 45,
+          "provenance": null
+        },
+        {
+          "source": "method:000f62cea9b79b019ef65023dc335857",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 84,
+          "column": 57,
+          "provenance": null
+        },
+        {
+          "source": "method:00ccffd16a5ca64360e20d5c4a1249b9",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 109,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:00ccffd16a5ca64360e20d5c4a1249b9",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 108,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 28,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 31,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 34,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 37,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "method:1392cd2f0cb73dc21ef35f2095264b0e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 1613,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:1392cd2f0cb73dc21ef35f2095264b0e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 1612,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 59,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 59,
+          "column": 58,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 81,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 81,
+          "column": 59,
+          "provenance": null
+        },
+        {
+          "source": "method:1e7c8e6cfd78fdc8aa0ee6eb45964044",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 118,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:1e7c8e6cfd78fdc8aa0ee6eb45964044",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 117,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 27,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 28,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 32,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 33,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 37,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 38,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 42,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:29ed78ce714f1955e9f15959c1715efd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 43,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 84,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 95,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 81,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:3bab4cb8ccefafec34c44aea603dd4e6",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 81,
+          "column": 56,
+          "provenance": null
+        },
+        {
+          "source": "method:3cf5370395edd2828822915f20a98aa2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 31,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3cf5370395edd2828822915f20a98aa2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 32,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3cf5370395edd2828822915f20a98aa2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 36,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3cf5370395edd2828822915f20a98aa2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 37,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3cf5370395edd2828822915f20a98aa2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 41,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3cf5370395edd2828822915f20a98aa2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 43,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3cf5370395edd2828822915f20a98aa2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 47,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:3cf5370395edd2828822915f20a98aa2",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 48,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:6798f7b4445e2c694d3ed01b3b71234a",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 257,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:6798f7b4445e2c694d3ed01b3b71234a",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 253,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:72c5bbd5108b11726587c423d0f10609",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 22,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:72c5bbd5108b11726587c423d0f10609",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 27,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:72c5bbd5108b11726587c423d0f10609",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 32,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:72c5bbd5108b11726587c423d0f10609",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 37,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:91f798074072ffc8ee346220743f8e9b",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 185,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:91f798074072ffc8ee346220743f8e9b",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 184,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 45,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 45,
+          "column": 57,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 46,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 46,
+          "column": 56,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 47,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 48,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 49,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 50,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 55,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 55,
+          "column": 56,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 56,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 57,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 61,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 61,
+          "column": 57,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 62,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "method:966229794e125f13b9d7ce2d3e3055bd",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 63,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "method:bddcf86cec3875e259e97963f70351e4",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 93,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:c4ce1c3f89abc8407d5ef26997d9ac1f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 27,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:c4ce1c3f89abc8407d5ef26997d9ac1f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 30,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:c4ce1c3f89abc8407d5ef26997d9ac1f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 33,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:c4ce1c3f89abc8407d5ef26997d9ac1f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 37,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:c535c5122efd1b46f0c8e106ffc0318e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 25,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:c535c5122efd1b46f0c8e106ffc0318e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 28,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:c535c5122efd1b46f0c8e106ffc0318e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 31,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:c535c5122efd1b46f0c8e106ffc0318e",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 34,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:ca22735359f501a6bca4110a474da055",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 241,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:ca22735359f501a6bca4110a474da055",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 237,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:d28f692dedef8fe80f6e46bd7032d75a",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 48,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:ddf6591e1cfe3a8fb836990c30a74a7f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 18,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:eb7809bdb0163ce0ee88f1c93e9177a8",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 100,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:eb7809bdb0163ce0ee88f1c93e9177a8",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 99,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:f359fb4acb9c72f374aba3f2990eb130",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 120,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:f359fb4acb9c72f374aba3f2990eb130",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 116,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:f37462faffc09c9eb72f2d85843861b6",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 35,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 158,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 161,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 166,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:fef90fecd669366c3f82c4483b7d5a19",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 169,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "field:bed62de7044630e5f1605f4b03a4b62a",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 81,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:105dc97c759c23f3e8ad29441aeb7564",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 29,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:12defa9781972c56e7236636cfc08a6f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 63,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:12defa9781972c56e7236636cfc08a6f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 63,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:2adc94ad16bf1a19c587862208498caf",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 63,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:2d1ec4aa849e7d65e72a6da7cc236b12",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 30,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:41254828560d74341d8faf82989d7ea9",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 113,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:50bfd5d4dcdc81767a64685bbfb451d7",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 325,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:5c484554d2c68e888fb0f0176d252271",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 104,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:6b467a13f6ebe80bd351bd3e7c227b3c",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 1616,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:6ced341104999fe55816dc988e8d2116",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 57,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:6ced341104999fe55816dc988e8d2116",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 57,
+          "column": 55,
+          "provenance": null
+        },
+        {
+          "source": "method:6d9efcdeb92af387eada39367ee61454",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 58,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:74d47637e396b3ddce650fd35bd40036",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 79,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:8b18e2223eca3d6bd6c59098ad24db98",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 111,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:8b18e2223eca3d6bd6c59098ad24db98",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 111,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:90434c8c9883c64f34b0810f54f433bc",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 32,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:a833c03fcd908f4f5dcfc2a14d24013f",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 100,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:c6e5809752c5c94f5cd258f1ab08e147",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 158,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:d5fc8ffbc8f76a2f3df3e651bd576f00",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 104,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:de7534528260bbc80790570059a1e536",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 32,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:eb11ecba93ea1d8a2f2e2fa397504325",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 249,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:ed96241820d1cc0c14fd765b6699a7c9",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 34,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:f191b2d06911c8da91e8d965e8362a01",
+          "target": "class:bb407a299a32c3aa44c9746e87cb4f52",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Point"
+          },
+          "line": 233,
+          "column": 33,
+          "provenance": null
+        }
+      ],
+      "total": 72,
+      "limit": 5000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Point",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+        "startLine": 9,
+        "id": "method:98d2861b9b834d85e025c8801f9e46cc",
+        "qualifiedName": "com.watabou.utils::Point::Point",
+        "language": "java"
+      },
+      "roots": [
+        "method:98d2861b9b834d85e025c8801f9e46cc",
+        "method:7d4a144fcc3a62ebe2c2f23d18579122",
+        "method:93ca38f962d68e8e39141c89ad4eee0a"
+      ],
+      "callers": [
+        {
+          "id": "method:25e4325e9135e4d9181b1b0f8184ccfb",
+          "name": "set",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+          "startLine": 28,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:31cc7b0caf66944b611308414af4fb45",
+          "name": "set",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+          "startLine": 22,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5aaf9a674663d918da8e5861445c7849",
+          "name": "offset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+          "startLine": 44,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:83c785dc3afeaee13345fab163f4cf03",
+          "name": "offset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+          "startLine": 50,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            50
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "name": "Point",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+          "startLine": 17,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": true
+        },
+        {
+          "id": "method:f37462faffc09c9eb72f2d85843861b6",
+          "name": "clone",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+          "startLine": 34,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fffc05e168c56167f3e4c302ba26f6e8",
+          "name": "scale",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+          "startLine": 38,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:25e4325e9135e4d9181b1b0f8184ccfb",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 28,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:25e4325e9135e4d9181b1b0f8184ccfb",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 28,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:31cc7b0caf66944b611308414af4fb45",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 22,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:5aaf9a674663d918da8e5861445c7849",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 44,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:83c785dc3afeaee13345fab163f4cf03",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 50,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:83c785dc3afeaee13345fab163f4cf03",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 50,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 17,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:f37462faffc09c9eb72f2d85843861b6",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 34,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:fffc05e168c56167f3e4c302ba26f6e8",
+          "target": "method:93ca38f962d68e8e39141c89ad4eee0a",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Point"
+          },
+          "line": 38,
+          "column": 8,
+          "provenance": null
+        }
+      ],
+      "total": 7,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.standard",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.connection",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.standard",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.connection",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.standard",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.painters",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        83
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.painters",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.builders",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.standard",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.special",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.standard",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Visual.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.connection",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.standard",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fillBetweenPoints",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+      "startLine": 84,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        84,
+        100,
+        101,
+        102,
+        103,
+        121,
+        123,
+        130,
+        132
+      ],
+      "recursive": false
+    },
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 108,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        108,
+        109
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+      "startLine": 18,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        28,
+        31,
+        34,
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "cellToPoint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 1612,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        1612,
+        1613
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createWalls",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+      "startLine": 41,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        59,
+        81
+      ],
+      "recursive": false
+    },
+    {
+      "name": "center",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 117,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        117,
+        118
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java",
+      "startLine": 17,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        27,
+        28,
+        32,
+        33,
+        37,
+        38,
+        42,
+        43
+      ],
+      "recursive": false
+    },
+    {
+      "name": "drawInside",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 81,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        81,
+        84,
+        95
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java",
+      "startLine": 16,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        31,
+        32,
+        36,
+        37,
+        41,
+        43,
+        47,
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "trapPlaceablePoints",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 253,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        253,
+        257
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java",
+      "startLine": 12,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        22,
+        27,
+        32,
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "cameraToScreen",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 184,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        184,
+        185
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java",
+      "startLine": 28,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        55,
+        56,
+        57,
+        61,
+        62,
+        63
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeItems",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java",
+      "startLine": 88,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        93
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java",
+      "startLine": 18,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        27,
+        30,
+        33,
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java",
+      "startLine": 17,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        25,
+        28,
+        31,
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "terrainModifiablePoints",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 237,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        237,
+        241
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java",
+      "startLine": 39,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+      "startLine": 12,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "floor",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 99,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        99,
+        100
+      ],
+      "recursive": false
+    },
+    {
+      "name": "getPoints",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 116,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        116,
+        120
+      ],
+      "recursive": false
+    },
+    {
+      "name": "clone",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 34,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        34,
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeRoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 138,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        158,
+        161,
+        166,
+        169
+      ],
+      "recursive": false
+    },
+    {
+      "name": "corners",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+      "startLine": 81,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        81
+      ],
+      "recursive": false
+    },
+    {
+      "name": "PointF",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 29,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    },
+    {
+      "name": "distanceBetweenPoints",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java",
+      "startLine": 63,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        63
+      ],
+      "recursive": false
+    },
+    {
+      "name": "canPlaceTrap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java",
+      "startLine": 62,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        63
+      ],
+      "recursive": false
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 30,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        30
+      ],
+      "recursive": false
+    },
+    {
+      "name": "inside",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 113,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Door",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 325,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        325
+      ],
+      "recursive": false
+    },
+    {
+      "name": "random",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 104,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        104
+      ],
+      "recursive": false
+    },
+    {
+      "name": "pointToCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 1616,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        1616
+      ],
+      "recursive": false
+    },
+    {
+      "name": "drawLine",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 57,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "canModifyTerrain",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java",
+      "startLine": 57,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "canPlaceTrap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+      "startLine": 78,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        79
+      ],
+      "recursive": false
+    },
+    {
+      "name": "point",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Visual.java",
+      "startLine": 111,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        111
+      ],
+      "recursive": false
+    },
+    {
+      "name": "canConnect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java",
+      "startLine": 31,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "union",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 100,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        100
+      ],
+      "recursive": false
+    },
+    {
+      "name": "canConnect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 158,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        158
+      ],
+      "recursive": false
+    },
+    {
+      "name": "inside",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 104,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        104
+      ],
+      "recursive": false
+    },
+    {
+      "name": "findFreeSpace",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 32,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        32
+      ],
+      "recursive": false
+    },
+    {
+      "name": "canPlaceTrap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 249,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        249
+      ],
+      "recursive": false
+    },
+    {
+      "name": "canPlaceTrap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java",
+      "startLine": 33,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "canModifyTerrain",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 233,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        233
+      ],
+      "recursive": false
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 28,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 22,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "offset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 44,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "offset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 50,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        50
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Point",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 17,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": true
+    },
+    {
+      "name": "scale",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Point.java",
+      "startLine": 38,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 78,
+  "limit": 5000,
+  "truncated": false
+}

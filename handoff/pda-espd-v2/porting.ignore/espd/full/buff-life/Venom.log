@@ -1,0 +1,64 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java** — 62 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java
+
+1	package com.github.epd.sprout.actors.buffs;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.hero.Hero;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.BuffIndicator;
+7	import com.watabou.utils.Bundle;
+8	
+9	public class Venom extends Poison implements Hero.Doom {
+10	
+11		private int damage = 1 + Dungeon.depth / 5;
+12	
+13		private static final String DAMAGE = "damage";
+14	
+15		@Override
+16		public void storeInBundle(Bundle bundle) {
+17			super.storeInBundle(bundle);
+18			bundle.put(DAMAGE, damage);
+19	
+20		}
+21	
+22		@Override
+23		public void restoreFromBundle(Bundle bundle) {
+24			super.restoreFromBundle(bundle);
+25			damage = bundle.getInt(DAMAGE);
+26		}
+27	
+28		@Override
+29		public int icon() {
+30			return BuffIndicator.POISON;
+31		}
+32	
+33		@Override
+34		public String toString() {
+35			return Messages.get(this, "name");
+36		}
+37	
+38		@Override
+39		public String desc() {
+40			return Messages.get(this, "desc", dispTurns(left), damage);
+41		}
+42	
+43		@Override
+44		public boolean act() {
+45			if (target.isAlive()) {
+46				target.damage(damage, this);
+47				damage = Math.min(damage + 1 + Dungeon.depth / 10, Dungeon.depth + 1);
+48	
+49				//want it to act after the cloud of venom it came from.
+50				spend(TICK + 0.1f);
+51				if ((left -= TICK) <= 0) {
+52					detach();
+53				}
+54			} else {
+55				detach();
+56			}
+57	
+58			return true;
+59		}
+60	
+61	}
+62	

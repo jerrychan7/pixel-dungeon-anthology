@@ -1,0 +1,5 @@
+app/src/main/java/com/github/epd/sprout/effects/Beam.java
+app/src/main/java/com/github/epd/sprout/effects/Degradation.java
+app/src/main/java/com/github/epd/sprout/effects/Fireball.java
+app/src/main/java/com/github/epd/sprout/effects/Lightning.java
+app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java

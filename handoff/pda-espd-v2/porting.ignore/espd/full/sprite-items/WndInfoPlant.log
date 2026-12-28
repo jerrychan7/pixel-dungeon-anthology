@@ -1,0 +1,17 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java** — 15 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/ui/Toolbar.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.plants.Plant;
+5	import com.github.epd.sprout.sprites.PlantSprite;
+6	
+7	public class WndInfoPlant extends WndTitledMessage {
+8	
+9		public WndInfoPlant(Plant plant) {
+10	
+11			super(new PlantSprite(plant.image), plant.plantName, plant.desc());
+12	
+13		}
+14	}
+15	

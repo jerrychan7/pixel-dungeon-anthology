@@ -1,0 +1,15 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java** — 240 lines, 18 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+155					if (ch != null) {
+156						// those not at the center of the blast take damage less
+157						// consistently.
+158						int minDamage = c == cell ? Dungeon.depth + 5 : 1;
+159						int maxDamage = 10 + Dungeon.depth * 2;
+160	
+161						int dmg = Random.NormalIntRange(minDamage, maxDamage)
+162								- Random.Int(ch.dr());
+163						if (dmg > 0) {
+164							ch.damage(dmg, this);
+165						}
+166	
+

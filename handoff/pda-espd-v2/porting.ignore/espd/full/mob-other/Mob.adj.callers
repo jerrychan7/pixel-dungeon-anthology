@@ -1,0 +1,27 @@
+
+Callers of "Mob.adj" (93):
+
+method com.github.epd.sprout.actors.mobs::Mob::adj (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:498
+class       MagicEye
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:39, 40
+
+class       FossilSkeleton
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:26, 27
+
+class       Monk
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:29, 30
+
+class       Thief
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:35, 36
+
+class       Spinner
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:25, 26
+
+class       Succubus
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:36, 37
+
+class       Otiluke
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:47, 48
+
+class       Elemental
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:27, 28

@@ -1,0 +1,193 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java** — 191 lines, 15 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.melee.relic;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Slow;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.github.epd.sprout.ui.BuffIndicator;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.watabou.utils.PathFinder;
+18	
+19	import java.util.ArrayList;
+20	
+21	public class NeptunusTrident extends RelicMeleeWeapon {
+22	
+23		public NeptunusTrident() {
+24			super(6, 1f, 1f);
+25	
+26		}
+27	
+28	
+29		{
+30			name = Messages.get(this, "name");
+31			image = ItemSpriteSheet.TRIDENT;
+32	
+33			level = 0;
+34			exp = 0;
+35			levelCap = 15;
+36	
+37			charge = 0;
+38			chargeCap = 1000;
+39	
+40			cooldown = 0;
+41			bones = false;
+42	
+43			defaultAction = AC_FLOOD;
+44		}
+45	
+46	
+47		private int distance() {
+48			return Math.round(level / 5);
+49		}
+50	
+51		private void flood(int distance, Hero hero) {
+52			charge = 0;
+53			ArrayList<Integer> affected = new ArrayList<Integer>();
+54	
+55			int length = Dungeon.level.getLength();
+56			int width = Dungeon.level.getWidth();
+57			for (int i = width; i < length - width; i++) {
+58				int dist = Dungeon.level.distance(hero.pos, i);
+59				if (dist < distance) {
+60					//GLog.i("TRI2 %s", dist);
+61					if (checkFloodable(i)) {
+62						affected.add(i);
+63						Dungeon.level.map[i] = Terrain.WATER;
+64						Level.water[i] = true;
+65					}
+66				}
+67	
+68			}
+69			//GLog.i("TRI1 %s", length);
+70			for (int n : affected) {
+71				int t = Terrain.WATER_TILES;
+72				for (int j = 0; j < PathFinder.NEIGHBOURS4.length; j++) {
+73					if ((Terrain.flags[Dungeon.level.map[n + PathFinder.NEIGHBOURS4[j]]] & Terrain.UNSTITCHABLE) != 0) {
+74						t += 1 << j;
+75	
+76					}
+77				}
+78	
+79				Char ch = Actor.findChar(n);
+80				if (ch != null && ch != hero) {
+81					Buff.affect(ch, Slow.class, Slow.duration(ch) / 3 + level);
+82				}
+83	
+84				Dungeon.level.map[n] = t;
+85				//Level.water[i] = true;
+86				GameScene.updateMap(n);
+87			}
+88			Dungeon.observe();
+89	
+90		}
+91	
+92		private boolean checkFloodable(int cell) {
+93	
+94			boolean check = false;
+95	
+96			if ((Dungeon.level.map[cell] == Terrain.EMPTY ||
+97					Dungeon.level.map[cell] == Terrain.GRASS ||
+98					Dungeon.level.map[cell] == Terrain.HIGH_GRASS ||
+99					Dungeon.level.map[cell] == Terrain.EMBERS ||
+100					Dungeon.level.map[cell] == Terrain.EMPTY_DECO ||
+101					Dungeon.level.map[cell] == Terrain.SHRUB ||
+102					Dungeon.level.map[cell] == Terrain.STATUE ||
+103					Dungeon.level.map[cell] == Terrain.SECRET ||
+104					Dungeon.level.map[cell] == Terrain.AVOID)
+105					&&
+106					!(Dungeon.level.map[cell] == Terrain.UNSTITCHABLE || Dungeon.level.map[cell] == Terrain.WELL)
+107					) {
+108				check = true;
+109			}
+110	
+111			if (Level.water[cell]) {
+112				check = true;
+113			}
+114	
+115			if (Dungeon.level.map[cell] == Terrain.ENTRANCE || Dungeon.level.map[cell] == Terrain.EXIT) {
+116				check = false;
+117			}
+118	
+119			return check;
+120		}
+121	
+122	
+123		public static final String AC_FLOOD = Messages.get(NeptunusTrident.class, "ac_flood");
+124	
+125		@Override
+126		public ArrayList<String> actions(Hero hero) {
+127			ArrayList<String> actions = super.actions(hero);
+128			if (isEquipped(hero) && charge >= chargeCap)
+129				actions.add(AC_FLOOD);
+130			return actions;
+131		}
+132	
+133		@Override
+134		public void execute(Hero hero, String action) {
+135			if (action.equals(AC_FLOOD)) {
+136				int distance = distance();
+137				GLog.p(Messages.get(this, "ready"));
+138				flood(distance, hero);
+139			} else
+140				super.execute(hero, action);
+141		}
+142	
+143	
+144		public class Flooding extends WeaponBuff {
+145	
+146			@Override
+147			public boolean act() {
+148				if (charge < chargeCap) {
+149					charge += level;
+150					if (charge >= chargeCap) {
+151						charge = chargeCap;
+152						GLog.p(Messages.get(NeptunusTrident.class, "buffdesc"));
+153					}
+154					updateQuickslot();
+155				}
+156				spend(TICK);
+157				return true;
+158			}
+159	
+160	
+161			@Override
+162			public String toString() {
+163				return Messages.get(NeptunusTrident.class, "buffname");
+164			}
+165	
+166			@Override
+167			public int icon() {
+168				if (cooldown == 0)
+169					return BuffIndicator.NONE;
+170				else
+171					return BuffIndicator.NONE;
+172			}
+173	
+174			@Override
+175			public void detach() {
+176				cooldown = 0;
+177				charge = 0;
+178				super.detach();
+179			}
+180	
+181		}
+182	
+183		@Override
+184		protected WeaponBuff passiveBuff() {
+185			return new Flooding();
+186		}
+187	
+188	}
+189	
+190	
+191	

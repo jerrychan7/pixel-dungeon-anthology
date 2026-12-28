@@ -1,0 +1,63 @@
+**app/src/main/java/com/watabou/utils/Random.java** — 147 lines, 20 symbols · used by 407 files: app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/QuickSlot.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java, +399 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import java.util.Collection;
+5	import java.util.Collections;
+6	import java.util.HashMap;
+7	import java.util.List;
+8	
+9	public class Random {
+10	
+11		private static java.util.Random rand = new java.util.Random();
+12	
+13		public static float Float(float min, float max) {
+14			return (float) (min + Math.random() * (max - min));
+15		}
+16	
+17		public static float Float(float max) {
+18			return (float) (Math.random() * max);
+19		}
+20	
+21		public static float Float() {
+22			return (float) Math.random();
+23		}
+24	
+25		public static int Int(int max) {
+26			return max > 0 ? (int) (Math.random() * max) : 0;
+27		}
+28	
+29		public static int Int(int min, int max) {
+30			return min + (int) (Math.random() * (max - min));
+31		}
+32	
+33		public static int IntRange(int min, int max) {
+34			return min + (int) (Math.random() * (max - min + 1));
+35		}
+36	
+37		public static int NormalIntRange(int min, int max) {
+38			return min + (int) ((Math.random() + Math.random()) * (max - min + 1) / 2f);
+39		}
+40	
+41		public static int chances(float[] chances) {
+42	
+43			int length = chances.length;
+44	
+45			float sum = chances[0];
+46			for (int i = 1; i < length; i++) {
+47				sum += chances[i];
+48			}
+49	
+50			float value = Float(sum);
+51			sum = 0;
+52			for (int i = 0; i < length; i++) {
+53				sum += chances[i];
+54				if (value < sum) {
+55					return i;
+56				}
+57			}
+58	
+59			return -1;
+60		}
+61	

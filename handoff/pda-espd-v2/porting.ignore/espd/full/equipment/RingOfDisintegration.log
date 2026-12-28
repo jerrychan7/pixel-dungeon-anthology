@@ -1,0 +1,311 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java** — 309 lines, 30 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/bags/AnkhChain.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Strength;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.effects.Beam;
+12	import com.github.epd.sprout.effects.CellEmitter;
+13	import com.github.epd.sprout.effects.particles.ElmoParticle;
+14	import com.github.epd.sprout.effects.particles.PurpleParticle;
+15	import com.github.epd.sprout.items.Item;
+16	import com.github.epd.sprout.items.scrolls.Scroll;
+17	import com.github.epd.sprout.levels.Level;
+18	import com.github.epd.sprout.levels.Terrain;
+19	import com.github.epd.sprout.mechanics.Ballistica;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.scenes.GameScene;
+22	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+23	import com.github.epd.sprout.utils.GLog;
+24	import com.github.epd.sprout.windows.WndBag;
+25	import com.watabou.noosa.audio.Sample;
+26	import com.watabou.utils.Bundle;
+27	import com.watabou.utils.Callback;
+28	import com.watabou.utils.PathFinder;
+29	import com.watabou.utils.Random;
+30	
+31	import java.util.ArrayList;
+32	
+33	public class RingOfDisintegration extends Artifact {
+34	
+35		{
+36			name = Messages.get(this, "name");
+37			image = ItemSpriteSheet.RING_DISINTEGRATION;
+38	
+39			level = 0;
+40			exp = 0;
+41			levelCap = 10;
+42	
+43			charge = 0;
+44			partialCharge = 0;
+45			chargeCap = 100;
+46			reinforced = true;
+47	
+48			defaultAction = AC_BLAST;
+49		}
+50	
+51		protected String inventoryTitle = Messages.get(RingOfDisintegration.class, "invtitle");
+52		protected WndBag.Mode mode = WndBag.Mode.SCROLL;
+53	
+54		public static int consumedpts = 0;
+55	
+56		public static final String AC_BLAST = Messages.get(RingOfDisintegration.class, "ac_blast");
+57		public static final String AC_ADD = Messages.get(RingOfDisintegration.class, "ac_add");
+58	
+59	
+60		@Override
+61		public ArrayList<String> actions(Hero hero) {
+62			ArrayList<String> actions = super.actions(hero);
+63			if (isEquipped(hero) && charge == 100 && !cursed)
+64				actions.add(AC_BLAST);
+65			if (isEquipped(hero) && level < levelCap && !cursed)
+66				actions.add(AC_ADD);
+67			return actions;
+68		}
+69	
+70		@Override
+71		public boolean isUpgradable() {
+72			return true;
+73		}
+74	
+75		@Override
+76		public void execute(Hero hero, String action) {
+77			super.execute(hero, action);
+78			if (action.equals(AC_BLAST)) {
+79	
+80				if (!isEquipped(hero))
+81					GLog.i(Messages.get(this, "equip"));
+82				else if (charge != chargeCap)
+83					GLog.i(Messages.get(this, "no_charge"));
+84				else {
+85	
+86					blast(hero.pos);
+87					charge = 0;
+88					updateQuickslot();
+89	
+90				}
+91	
+92			} else if (action.equals(AC_ADD)) {
+93				GameScene.selectItem(itemSelector, mode, inventoryTitle);
+94			}
+95		}
+96	
+97		private int distance() {
+98			return level() + 2;
+99		}
+100	
+101		public int level() {
+102			return level;
+103		}
+104	
+105		public void blast(int cell) {
+106	
+107			if (level() < 5) {
+108				for (int n : PathFinder.NEIGHBOURS4) {
+109					int c = cell + n;
+110					discharge(c);
+111				}
+112	
+113			} else if (level() < 10) {
+114				for (int n : PathFinder.NEIGHBOURS8) {
+115					int c = cell + n;
+116					discharge(c);
+117				}
+118	
+119			} else {
+120				for (int n : PathFinder.NEIGHBOURS8DIST2) {
+121					int c = cell + n;
+122					discharge(c);
+123				}
+124			}
+125		}
+126	
+127		protected void discharge(int cell) {
+128	
+129			final int hitcell = Ballistica.cast(curUser.pos, cell, true, false);
+130			fx(cell, new Callback() {
+131				public void call() {
+132					zap(hitcell);
+133					updateQuickslot();
+134				}
+135			});
+136	
+137		}
+138	
+139		protected void zap(int cell) {
+140	
+141			boolean terrainAffected = false;
+142	
+143			int level = level();
+144	
+145			int maxDistance = distance();
+146			Ballistica.distance = Math.min(Ballistica.distance, maxDistance);
+147	
+148			ArrayList<Char> chars = new ArrayList<Char>();
+149	
+150			for (int i = 1; i < Ballistica.distance; i++) {
+151	
+152				int c = Ballistica.trace[i];
+153	
+154				Char ch;
+155				if ((ch = Actor.findChar(c)) != null) {
+156					chars.add(ch);
+157				}
+158	
+159				int terr = Dungeon.level.map[c];
+160				if (terr == Terrain.DOOR || terr == Terrain.BARRICADE) {
+161	
+162					Level.set(c, Terrain.EMBERS);
+163					GameScene.updateMap(c);
+164					terrainAffected = true;
+165	
+166				} else if (terr == Terrain.HIGH_GRASS) {
+167	
+168					Level.set(c, Terrain.GRASS);
+169					GameScene.updateMap(c);
+170					terrainAffected = true;
+171	
+172				}
+173	
+174				CellEmitter.center(c).burst(PurpleParticle.BURST,
+175						Random.IntRange(1, 2));
+176			}
+177	
+178			if (terrainAffected) {
+179				Dungeon.observe();
+180			}
+181	
+182			int lvl = level + chars.size();
+183			int dmgMin = lvl * lvl / 32;
+184			int dmgMax = 10 + (3 * lvl * lvl) / 40;
+185			if (Dungeon.hero.buff(Strength.class) != null) {
+186				dmgMin *= (int) 4f;
+187				dmgMax *= (int) 4f;
+188				Buff.detach(Dungeon.hero, Strength.class);
+189			}
+190			for (Char ch : chars) {
+191				ch.damage(Random.NormalIntRange(dmgMin, dmgMax), this);
+192				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+193						Random.IntRange(1, 2));
+194				ch.sprite.flash();
+195	
+196			}
+197		}
+198	
+199		protected void fx(int cell, Callback callback) {
+200	
+201			cell = Ballistica.trace[Math.min(Ballistica.distance, distance()) - 1];
+202			curUser.sprite.parent.add(new Beam.DeathRay(curUser.sprite.center(),
+203					DungeonTilemap.tileCenterToWorld(cell)));
+204			callback.call();
+205		}
+206	
+207	
+208		@Override
+209		protected ArtifactBuff passiveBuff() {
+210			return new ringRecharge();
+211		}
+212	
+213		@Override
+214		public String desc() {
+215			String desc = Messages.get(this, "desc1");
+216			if (isEquipped(Dungeon.hero)) {
+217				desc += "\n\n";
+218				if (charge < 100)
+219					desc += Messages.get(this, "desc2");
+220				else
+221					desc += Messages.get(this, "desc3");
+222			}
+223	
+224			return desc;
+225		}
+226	
+227		public class ringRecharge extends ArtifactBuff {
+228			@Override
+229			public boolean act() {
+230				if (charge < chargeCap) {
+231	
+232					partialCharge += 1 + (level * level);
+233	
+234					if (partialCharge >= 10) {
+235						charge++;
+236						partialCharge = 0;
+237						if (charge == chargeCap) {
+238							partialCharge = 0;
+239						}
+240	
+241					}
+242				} else
+243					partialCharge = 0;
+244	
+245	
+246				updateQuickslot();
+247	
+248				spend(TICK);
+249	
+250				return true;
+251			}
+252	
+253		}
+254	
+255		private static final String PARTIALCHARGE = "partialCharge";
+256		private static final String CHARGE = "charge";
+257		private static final String CONSUMED = "consumedpts";
+258	
+259		@Override
+260		public void storeInBundle(Bundle bundle) {
+261			super.storeInBundle(bundle);
+262			bundle.put(PARTIALCHARGE, partialCharge);
+263			bundle.put(CHARGE, charge);
+264			bundle.put(CONSUMED, consumedpts);
+265		}
+266	
+267		@Override
+268		public void restoreFromBundle(Bundle bundle) {
+269			super.restoreFromBundle(bundle);
+270			partialCharge = bundle.getInt(PARTIALCHARGE);
+271			charge = bundle.getInt(CHARGE);
+272			consumedpts = bundle.getInt(CONSUMED);
+273		}
+274	
+275		protected WndBag.Listener itemSelector = new WndBag.Listener() {
+276			@Override
+277			public void onSelect(Item item) {
+278				if (item != null && item instanceof Scroll && item.isIdentified()) {
+279					Hero hero = Dungeon.hero;
+280					int scrollWorth = item.consumedValue;
+281					consumedpts += scrollWorth;
+282	
+283					hero.sprite.operate(hero.pos);
+284					hero.busy();
+285					hero.spend(2f);
+286					Sample.INSTANCE.play(Assets.SND_BURNING);
+287					hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+288	
+289					item.detach(hero.belongings.backpack);
+290					GLog.i(Messages.get(RingOfDisintegration.class, "points", consumedpts));
+291	
+292					int levelChk = ((level() * level() / 2) + 1) * 5;
+293	
+294					if (consumedpts > levelChk && level() < 10) {
+295						upgrade();
+296						GLog.p(Messages.get(RingOfDisintegration.class, "better"));
+297					}
+298	
+299	
+300				} else if (item instanceof Scroll && !item.isIdentified()) {
+301					GLog.w(Messages.get(RingOfDisintegration.class, "notsure"));
+302				} else if (item != null) {
+303					GLog.w(Messages.get(RingOfDisintegration.class, "unable"));
+304				}
+305			}
+306		};
+307	
+308	}
+309	

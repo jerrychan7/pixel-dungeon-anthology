@@ -1,0 +1,28 @@
+
+Callers of "Tinkerer2" (8):
+
+class com.github.epd.sprout.actors.mobs.npcs::Tinkerer2 (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:18
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:9
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:94
+
+method      selectRecharge [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:164
+
+method      selectUpgrade [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:117
+
+method      selectNew [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:196
+
+method      selectUpgradePlus [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:142
+
+method      WndTinkerer2 [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:40
+

@@ -1,0 +1,10 @@
+
+Callers of "flash" (2):
+
+method com.github.epd.sprout.scenes::GameScene::flash (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:701
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:34
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:76, 83
+

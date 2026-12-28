@@ -1,0 +1,44 @@
+# 矮人王、王墓与骷髅王：召唤、追逃和死亡结算
+
+**矮人王死后还要打王墓；骷髅王死后不必打完双手才能用日记返回。** 前一战靠墓掉下的钥匙开门，后一战读的是骷髅王自己的死亡标记。[王墓](DwarfKingTomb#die) [城门](levels/CityBossLevel#drop) [骷髅王](SkeletonKing#die) [日记](items/teleporter/OtilukesJournal#execute:230-237)
+
+## 两场战斗都在什么时候算命中
+
+怪物先走角色行动，麻痹时清掉看见敌人的标志并花一拍，否则选敌，按存活、视野和隐形判断能否看见，再让当前状态行动。[行动入口](Mob#act:157-185) 睡眠和游荡有各自的发现判定，发现会通知并改追猎；追猎先更新 `enemySeen`，看得到、没被对方魅惑且能攻击才出手，否则尝试向目标移动，失败花一拍并转游荡、另选目的地。[状态分支](Mob#L840-L938)
+
+攻击耗时取 `attackDelay()`，默认一拍；攻击者格不可见时先调用 `attack(enemy)` 再计时，返回真继续调度；可见时发起动画、计时并返回假，直到精灵普通攻击动画结束才以怪物的 `enemy` 字段结算，再经角色的 `next()` 释放当前行动者。[攻击与回调](Mob#L425-L448) [动画](sprites/CharSprite#L426-L435) [结束](actors/Char#onAttackComplete) [释放条件](actors/Actor#next) 调度线程在返回假时通知场景并等待，场景更新见无当前行动者且英雄存活才启动或唤醒它；移动则在选中行动者后另等精灵移动结束。[调度](actors/Actor#L182-L236) [唤醒](scenes/GameScene#L429-L441)
+
+普通攻击比较命中技能与防御技能各自的随机结果；本组怪物命中后先抽对方减伤，再掷伤害，扣减后最低为零，依次过攻击方、被击方处理，再把攻击者作为来源传给受伤者；落空且战斗可见才显示对方的防御用语。[命中](actors/Char#hit) [结算](actors/Char#attack:124-160,attack:199-202) 怪物信息窗则把描述与当前状态拼起来。[信息窗](windows/WndInfoMob#L23-L27)
+
+受伤不是简单扣血：怪物先处理恐惧、睡眠并置警觉，角色已死则退回，否则会移除冰冻、魔法睡眠，再取来源的实际类，免疫使伤害为零，抗性改在零到原伤害间重抽；还要检查麻痹、护盾、生命和死亡。零伤害也不能提前跳过，活目标收到空来源会在 `getClass()` 出错。[怪物](Mob#damage) [角色](actors/Char#damage) 附加状态也查实际类的免疫；`affect` 优先复用，创建时即使挂接失败也可能返回对象，`prolong` 把到期时间至少推到现在加指定时长，不是累加。[挂接与创建](actors/buffs/Buff#L23-L32,L58-L65,L75-L95) [推迟](actors/Actor#postpone)
+
+## 矮人王怎样在两座台座间召兵
+
+英雄首次踏到入口房外先锁层。深度 20 的怪物表只有矮人王，工厂反射失败会返回空，这里却直接设置游荡状态；王墓固定在大厅上方，王随机取可通行且在门外的格，前二十次符合这些条件却可见的候选会被拒绝，没有另查占位。先加王再加墓，可见时王立即警觉并淡入，然后锁门，移动跟随的宠物与幽灵英雄到门上并刷新观察；进场和钥匙掉落标志随关卡保存。[选王](Bestiary#mob,mobClass:165-168,isUnique) [入场](levels/CityBossLevel#press,outsideEntraceRoom,storeInBundle,restoreFromBundle)
+
+[矮人王](King#L37-L55) 是亡灵首领，构造会把所有王共用的士兵数清零；普通近战掷区间伤害，命中和减伤固定，防御词、说明分别读本类文本。[战斗](King#damageRoll:75-76,attackSkill:80-81,dr:85-86,defenseVerb:90-91,description:228-229) 它抵抗毒气、死亡附魔、灵能爆震卷轴和解离法杖，免疫麻痹与眩晕，方法直接交回各自的静态集合。[抗性](King#RESISTANCES,resistances,L234-L239) [免疫](King#IMMUNITIES:246-246,immunities:254-255,L248-L251) 警觉时先走父类提示，再绑定血条、喊话；保存时父类写完才记下次台座，恢复时先读父类，再绑定血条，最后读布尔值，缺键按假而非构造时的真。[通知与存取](King#notice,nextPedestal,PEDESTAL,storeInBundle,restoreFromBundle) [缺键]( !Bundle#getBoolean) [绑定会清除流血显示](ui/BossHealthBar#assignBoss)
+
+1. 下次台座初始在左，两格位置公式写死行宽 48。上限是 `1 + trunc(5 × (HT − HP) / HT)`，只有士兵数严格小于上限且该台座没人或查到王自己，才尝试召唤；按格查的是角色集合中首个匹配者，没找到返回空。[台座](levels/CityBossLevel#pedestal) [人数和条件](King#MAX_ARMY_SIZE,maxArmySize,canTryToSummon) [查占位](actors/Actor#findChar)
+2. 此时靠近改向台座，能否出手只看是否已在台座上；否则朝原目标走，按相邻判断攻击。真正结算时重查，满足则召唤并直接返回真，不作命中判定；否则如果目标敌人正占下次台座，先换边再普通攻击，落空也换。[追赶和攻击](King#getCloser,canAttack,attack)
+3. 召唤先换边并发出效果；复制可通行数组，把当前角色位置全封住，用缺额作距离上限从王脚下建图，再把起点距离作废。外循环固定跑缺额次，距离从一开始，每次按格号升序取第一个匹配者，用掉的距离写最大整数，直接进入下一轮且保留当前距离。没找到才递增距离，内循环只在小于缺额时续扫；但下一轮是先扫后判，不能简化成绝不扫到上限。例如缺额二、只有一个可用邻格时，第二轮扫空距离一后就结束，不补距离二。[召唤](King#summon:174-213) [距离图]( !PathFinder#L199-L229)
+4. 每个士兵先登记到本层和调度器、添加精灵，再闪现并画光。闪现会让角色向同格 `move`，非飞行怪物会触发踩格，可能碰到陷阱或植物，不能只做特效。[登记](scenes/GameScene#add:609-613) [闪现](items/wands/WandOfBlink#appear) [移动](Mob#move) [踩格](levels/Level#mobPress) 即便没有空位也喊话并增加 `Random.Int(1, HT-HP)`，双参上界不含且乘差后向零截断，满血时仍加一。[回血](King#summon:215-217) [随机数]( !Random#Int:29-30)
+
+另一次回血在每次父类行动返回后：低于上限就显示治疗并加三，不封顶，原样返回父类结果。[行动](King#REGEN,act) 因而同是 499/500、无兵且站对台座，隐蔽出手先召兵加一到 500，随后不再回；可见出手先回到 502，动画回调仍有一个名额，若双参随机的底数为零则再加一到 503。[时序](Mob#doAttack,onAttackComplete) [上限与回血](King#maxArmySize,attack,summon:215-217)
+
+### 士兵并不是普通骷髅
+
+[王的士兵](King#Undead,count,L262-L272) 独立继承怪物，初始游荡、无经验，这段初始化没有加亡灵属性。加入与移除分别先增减静态计数再调父类；重复添加会被挡住，非空移除则即使不在集合内也调移除钩子，整批清空并不逐个调。[计数](King#onAdd,onRemove) [集合](actors/Actor#clear,L250-L283) 读档先构造再恢复，关卡收集非空怪物，切层设好地图尺寸和关卡后逐个加入，故有王时可由构造清零后重数；无王不能凭空假定清零。[解包]( !Bundle#L93-L96) [集合](levels/Level#L437-L443,L470-L472) [切层](Dungeon#switchLevel:743-750) [重加](actors/Actor#init)
+
+士兵另掷较低区间的伤害，命中与减伤固定，防御词和说明取王的另一对文本。命中即使有效伤害为零仍按五分之一机会延长麻痹一拍，返回原伤害。自身免疫死亡附魔与麻痹；先走父类受伤，即使因此死亡也继续清来源毒气在本格的浓度并扣总体积；死亡先走父类，仅可见时播碎骨声，不炸邻格。[战斗与文字](King#damageRoll:287-288,attackSkill:292-293,dr:323-324,defenseVerb:328-329,description:333-334,attackProc) [受伤与死亡](King#IMMUNITIES:337-337,L339-L342,immunities:345-346,damage,die:314-320) [清气](actors/blobs/Blob#clear)
+
+## 杀王后谁能伤墓
+
+[王墓](DwarfKingTomb#L18-L37) 是非敌对、被动的亡灵首领，有经验和红露珠机会；招引和添加状态都是空操作，故不会像一般怪物被招走或挂上恐惧，命中、伤害都返回零，减伤固定，信息窗照常读描述。[王墓接口](DwarfKingTomb#beckon,add,attackSkill,damageRoll,dr,description) [被动行动](Mob#L988-L992) 受伤时扫描本层怪物，有任何王实例就只喊话，不检查其生命；集合为空引用按没有王处理。没有王时先把血条指向墓再走父类伤害，即使传入零也先换血条。[检查](DwarfKingTomb#checkKing,damage)
+
+王死亡先以英雄格为后备，喊话并扫描全层，取遍历中最后一座墓的位置。先自动拾取第四张推箱子道具，有信标就升级并提示，升级先加充能上限再走父类；然后围绕选中位置生成巫妖、发消息，最后才交父类移除王。因此出生检查时王仍可能占着候选格。[王死亡](King#die:146-167,summonLiches) [信标](items/artifacts/LloydsBeacon#upgrade) [移除](Mob#destroy)
+
+[矮人巫妖](DwarfLich#L21-L41) 是亡灵，主副掉落分别为治疗药水和黑莓。围绕中心依上右下左逐格试，只要可通行且无人就生成，不额外检查边界；单格入口自己不验证，直接设置位置和追猎，立即登记并返回新实例，只把行动时间推迟两拍。[邻格]( !PathFinder#L44-L48) [生成](DwarfLich#spawnAround,spawnAt,SPAWN_DELAY) [延迟](scenes/GameScene#add:615-619) [调度时间](actors/Actor#addDelayed,L256-L264)
+
+巫妖先按遇人、遇地形停止的魔法弹道计算，只有不相邻且碰撞点就是敌人格才可攻击，实际仍走前述普通攻击而非另发法术。追猎中若不能打，只在看得见敌人时尝试远离目标，失败或失去视野导致追猎分支退回游荡；其他状态照常靠近。[弹道](mechanics/Ballistica#MAGIC_BOLT,L30-L37) [判断](DwarfLich#canAttack,getCloser) [后退和失败](Mob#getFurther,L914-L938) 伤害掷固定区间，命中与减伤加父类调整，抵抗吸血附魔与毒，描述取自身文本。[战斗和抗性](DwarfLich#damageRoll,attackSkill,dr,description,RESISTANCES,L103-L106,resistances)
+
+墓死亡遍历怪物集合的浅副本，直接把同一死因传给每个巫妖、王、王的士兵和幽灵 `Wraith` 的 `die`，不走受伤。若强制杀墓时王还在，王死亡新召出的巫妖不属于这份副本。随后通知首领被杀（英雄活着才有横幅和声音）、自动拾取护甲工具、在墓格掉当前深度的骷髅钥匙和金币，最后才调父类。城内首次掉该钥匙在父类落地之前就解锁、开门、刷新地图和观察，不等拾取。[墓死亡](DwarfKingTomb#die) [横幅](scenes/GameScene#bossSlain) [门锁](levels/CityBossLevel#drop)

@@ -1,0 +1,5 @@
+
+Callers of "path" (0):
+
+field com.github.epd.sprout.actors::Char::path (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:72
+[i] No callers found for "path"

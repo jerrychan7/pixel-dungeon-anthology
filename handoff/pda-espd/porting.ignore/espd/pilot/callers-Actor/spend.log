@@ -1,0 +1,136 @@
+
+Callers of "spend" (44):
+
+method com.github.epd.sprout.actors::Actor::spend (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:30
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:147
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java:88
+
+method      act
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:82
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java:53
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:256
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Fury.java:17
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:282
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:57
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:307
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:81
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java:198
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:57
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:307
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:124
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:156
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:248
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java:50
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java:30
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:97
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:46
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java:59
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:232
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:92
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java:50
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java:40
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:433
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:65
+
+method      spend
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:332
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java:36, 38, 41
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:75
+
+method      append
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:71
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:203
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:215
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:193
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java:21
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java:73
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java:151
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java:39
+
+method      act
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:108
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java:65
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java:236
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java:72
+
+method      affect
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:87
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:162
+

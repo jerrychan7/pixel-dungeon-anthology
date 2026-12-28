@@ -1,0 +1,260 @@
+**app/src/main/java/com/watabou/noosa/Group.java** — 258 lines, 24 symbols · used by 146 files: app/src/main/java/com/github/epd/sprout/effects/Degradation.java, app/src/main/java/com/github/epd/sprout/effects/Identification.java, app/src/main/java/com/github/epd/sprout/effects/Lightning.java, app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java, app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java, app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java, app/src/main/java/com/github/epd/sprout/levels/MineLevel.java, +138 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import java.util.ArrayList;
+5	
+6	public class Group extends Gizmo {
+7	
+8		protected ArrayList<Gizmo> members;
+9	
+10		// Accessing it is a little faster,
+11		// than calling memebers.getSize()
+12		public int length;
+13	
+14		public static boolean freezeEmitters = false;
+15	
+16		public Group() {
+17			members = new ArrayList<Gizmo>();
+18			length = 0;
+19		}
+20	
+21		@Override
+22		public synchronized void destroy() {
+23			for (int i = 0; i < length; i++) {
+24				Gizmo g = members.get(i);
+25				if (g != null) {
+26					g.destroy();
+27				}
+28			}
+29	
+30			members.clear();
+31			members = null;
+32			length = 0;
+33		}
+34	
+35		@Override
+36		public synchronized void update() {
+37			for (int i = 0; i < length; i++) {
+38				Gizmo g = members.get(i);
+39				if (g != null && g.exists && g.active) {
+40					g.update();
+41				}
+42			}
+43		}
+44	
+45		@Override
+46		public synchronized void draw() {
+47			for (int i = 0; i < length; i++) {
+48				Gizmo g = members.get(i);
+49				if (g != null && g.exists && g.isVisible()) {
+50					g.draw();
+51				}
+52			}
+53		}
+54	
+55		@Override
+56		public synchronized void kill() {
+57			// A killed group keeps all its members,
+58			// but they get killed too
+59			for (int i = 0; i < length; i++) {
+60				Gizmo g = members.get(i);
+61				if (g != null && g.exists) {
+62					g.kill();
+63				}
+64			}
+65	
+66			super.kill();
+67		}
+68	
+69		public synchronized int indexOf(Gizmo g) {
+70			return members.indexOf(g);
+71		}
+72	
+73		public synchronized Gizmo add(Gizmo g) {
+74	
+75			if (g.parent == this) {
+76				return g;
+77			}
+78	
+79			if (g.parent != null) {
+80				g.parent.remove(g);
+81			}
+82	
+83			// Trying to find an empty space for a new member
+84			for (int i = 0; i < length; i++) {
+85				if (members.get(i) == null) {
+86					members.set(i, g);
+87					g.parent = this;
+88					return g;
+89				}
+90			}
+91	
+92			members.add(g);
+93			g.parent = this;
+94			length++;
+95			return g;
+96		}
+97	
+98		public synchronized Gizmo addToBack(Gizmo g) {
+99	
+100			if (g.parent == this) {
+101				sendToBack(g);
+102				return g;
+103			}
+104	
+105			if (g.parent != null) {
+106				g.parent.remove(g);
+107			}
+108	
+109			if (members.get(0) == null) {
+110				members.set(0, g);
+111				g.parent = this;
+112				return g;
+113			}
+114	
+115			members.add(0, g);
+116			g.parent = this;
+117			length++;
+118			return g;
+119		}
+120	
+121		public synchronized Gizmo recycle(Class<? extends Gizmo> c) {
+122	
+123			Gizmo g = getFirstAvailable(c);
+124			if (g != null) {
+125	
+126				return g;
+127	
+128			} else if (c == null) {
+129	
+130				return null;
+131	
+132			} else {
+133	
+134				try {
+135					return add(c.newInstance());
+136				} catch (Exception e) {
+137					e.printStackTrace();
+138				}
+139			}
+140	
+141			return null;
+142		}
+143	
+144		// Fast removal - replacing with null
+145		public synchronized Gizmo erase(Gizmo g) {
+146			int index = members.indexOf(g);
+147			if (index != -1) {
+148				members.set(index, null);
+149				g.parent = null;
+150				return g;
+151			} else {
+152				return null;
+153			}
+154		}
+155	
+156		// Real removal
+157		public synchronized Gizmo remove(Gizmo g) {
+158			if (members.remove(g)) {
+159				length--;
+160				g.parent = null;
+161				return g;
+162			} else {
+163				return null;
+164			}
+165		}
+166	
+167		public synchronized Gizmo replace(Gizmo oldOne, Gizmo newOne) {
+168			int index = members.indexOf(oldOne);
+169			if (index != -1) {
+170				members.set(index, newOne);
+171				newOne.parent = this;
+172				oldOne.parent = null;
+173				return newOne;
+174			} else {
+175				return null;
+176			}
+177		}
+178	
+179		public synchronized Gizmo getFirstAvailable(Class<? extends Gizmo> c) {
+180	
+181			for (int i = 0; i < length; i++) {
+182				Gizmo g = members.get(i);
+183				if (g != null && !g.exists && ((c == null) || g.getClass() == c)) {
+184					return g;
+185				}
+186			}
+187	
+188			return null;
+189		}
+190	
+191		public synchronized int countLiving() {
+192	
+193			int count = 0;
+194	
+195			for (int i = 0; i < length; i++) {
+196				Gizmo g = members.get(i);
+197				if (g != null && g.exists && g.alive) {
+198					count++;
+199				}
+200			}
+201	
+202			return count;
+203		}
+204	
+205		public synchronized int countDead() {
+206	
+207			int count = 0;
+208	
+209			for (int i = 0; i < length; i++) {
+210				Gizmo g = members.get(i);
+211				if (g != null && !g.alive) {
+212					count++;
+213				}
+214			}
+215	
+216			return count;
+217		}
+218	
+219		public synchronized Gizmo random() {
+220			if (length > 0) {
+221				return members.get((int) (Math.random() * length));
+222			} else {
+223				return null;
+224			}
+225		}
+226	
+227		public synchronized void clear() {
+228			for (int i = 0; i < length; i++) {
+229				Gizmo g = members.get(i);
+230				if (g != null) {
+231					g.parent = null;
+232				}
+233			}
+234			members.clear();
+235			length = 0;
+236		}
+237	
+238		public synchronized Gizmo bringToFront(Gizmo g) {
+239			if (members.contains(g)) {
+240				members.remove(g);
+241				members.add(g);
+242				return g;
+243			} else {
+244				return null;
+245			}
+246		}
+247	
+248		public synchronized Gizmo sendToBack(Gizmo g) {
+249			if (members.contains(g)) {
+250				members.remove(g);
+251				members.add(0, g);
+252				return g;
+253			} else {
+254				return null;
+255			}
+256		}
+257	}
+258	

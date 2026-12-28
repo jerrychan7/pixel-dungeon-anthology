@@ -1,0 +1,22 @@
+
+Callers of "setSize" (6):
+
+method com.github.epd.sprout.levels.rooms::Room::setSize (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:56
+method      setSizeWithLimit
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:68
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/builders/BranchesBuilder.java:22
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/builders/LoopBuilder.java:57
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/builders/LineBuilder.java:24
+
+method      setSize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:57
+
+method      forceSize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:61
+

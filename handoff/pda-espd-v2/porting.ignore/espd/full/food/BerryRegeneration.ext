@@ -1,0 +1,76 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java** — 74 lines, 12 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java, app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java, app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java, app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java, app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.ui.BuffIndicator;
+6	import com.watabou.utils.Bundle;
+7	
+8	public class BerryRegeneration extends Buff {
+9	
+10		private int regenleft = 0;
+11	
+12		private static final String REGENLEFT = "regenleft";
+13	
+14		@Override
+15		public void storeInBundle(Bundle bundle) {
+16			super.storeInBundle(bundle);
+17			bundle.put(REGENLEFT, regenleft);
+18		}
+19	
+20		@Override
+21		public void restoreFromBundle(Bundle bundle) {
+22			super.restoreFromBundle(bundle);
+23			regenleft = bundle.getInt(REGENLEFT);
+24		}
+25	
+26		public int level() {
+27			return regenleft;
+28		}
+29	
+30		public void level(int value) {
+31			if (regenleft < value) {
+32				regenleft = value;
+33			}
+34		}
+35	
+36		@Override
+37		public int icon() {
+38			return BuffIndicator.REGEN;
+39		}
+40	
+41		@Override
+42		public String toString() {
+43			return Messages.get(this, "name");
+44		}
+45	
+46		@Override
+47		public String desc() {
+48			return Messages.get(this, "desc", regenleft);
+49		}
+50	
+51		@Override
+52		public boolean act() {
+53			if (target.isAlive()) {
+54	
+55				if (target.HP < target.HT) {
+56					target.HP += Math.min(1 + Math.round(regenleft / 25), (target.HT - target.HP));
+57				}
+58	
+59				spend(TICK);
+60				if (--regenleft <= 0) {
+61					detach();
+62				}
+63	
+64			} else {
+65	
+66				detach();
+67	
+68			}
+69	
+70			return true;
+71		}
+72	
+73	}
+74	

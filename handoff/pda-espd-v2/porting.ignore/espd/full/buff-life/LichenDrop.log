@@ -1,0 +1,12 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/LichenDrop.java** — 10 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	
+5	public class LichenDrop extends FlavourBuff {
+6	
+7		public static final float DURATION = 5f;
+8	
+9	}
+10	

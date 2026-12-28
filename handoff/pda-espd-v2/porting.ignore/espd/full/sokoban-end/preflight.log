@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/sokoban-end/work.md sha256=b7c66864384a4e832e790fca6a27737abef3f07e799e9b9eb0d2d254903431a1
+porting.ignore/espd/full/sokoban-end/targets.txt sha256=415a622f13a7011b3e4d6828883ee926e58a86f5e1268cb72777abc0fa5dd717
+
+检查了 1 份文档、0 份源码，共 137 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java show=35 coverage=35 一致=true 已指到=35 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java show=34 coverage=34 一致=true 已指到=34 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java show=31 coverage=31 一致=true 已指到=31 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

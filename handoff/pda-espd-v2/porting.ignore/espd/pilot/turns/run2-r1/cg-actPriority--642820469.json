@@ -1,0 +1,43 @@
+{
+  "symbol": "actPriority",
+  "targets": [
+    {
+      "name": "actPriority",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 26,
+      "id": "field:09303a28394a5edd698b54928dcd5e76",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::actPriority",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "actPriority",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 26,
+        "id": "field:09303a28394a5edd698b54928dcd5e76",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::actPriority",
+        "language": "java"
+      },
+      "roots": [
+        "field:09303a28394a5edd698b54928dcd5e76"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 100000,
+  "truncated": false
+}

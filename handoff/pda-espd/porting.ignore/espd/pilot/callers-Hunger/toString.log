@@ -1,0 +1,5 @@
+
+Callers of "toString" (0):
+
+method com.github.epd.sprout.actors.buffs::Hunger::toString (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:128
+[i] No callers found for "toString"

@@ -1,0 +1,7 @@
+
+Callers of "gameOver" (1):
+
+method com.github.epd.sprout.scenes::GameScene::gameOver (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:705
+method      reallyDie
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1762
+

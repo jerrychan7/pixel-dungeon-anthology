@@ -1,0 +1,19 @@
+
+Search Results for "canPlaceTrap":
+
+method      canPlaceTrap
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java:33
+  boolean (Point p)
+
+method      canPlaceTrap
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:78
+  boolean (Point p)
+
+method      canPlaceTrap
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java:62
+  boolean (Point p)
+
+method      canPlaceTrap
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:249
+  boolean (Point p)
+

@@ -1,0 +1,352 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/King.java** — 350 lines, 41 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.ToxicGas;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Paralysis;
+11	import com.github.epd.sprout.actors.buffs.Vertigo;
+12	import com.github.epd.sprout.effects.Flare;
+13	import com.github.epd.sprout.effects.Speck;
+14	import com.github.epd.sprout.effects.particles.ElmoParticle;
+15	import com.github.epd.sprout.items.Item;
+16	import com.github.epd.sprout.items.artifacts.LloydsBeacon;
+17	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+18	import com.github.epd.sprout.items.teleporter.Sokoban4;
+19	import com.github.epd.sprout.items.wands.WandOfBlink;
+20	import com.github.epd.sprout.items.wands.WandOfDisintegration;
+21	import com.github.epd.sprout.items.weapon.enchantments.Death;
+22	import com.github.epd.sprout.levels.CityBossLevel;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.KingSprite;
+27	import com.github.epd.sprout.sprites.UndeadSprite;
+28	import com.github.epd.sprout.ui.BossHealthBar;
+29	import com.github.epd.sprout.utils.GLog;
+30	import com.watabou.noosa.audio.Sample;
+31	import com.watabou.utils.Bundle;
+32	import com.watabou.utils.PathFinder;
+33	import com.watabou.utils.Random;
+34	
+35	import java.util.HashSet;
+36	
+37	public class King extends Mob {
+38	
+39		private static final int MAX_ARMY_SIZE = 5;
+40		private static final int REGEN = 3;
+41	
+42	
+43		{
+44			name = Messages.get(this, "name");
+45			spriteClass = KingSprite.class;
+46	
+47			HP = HT = 500;
+48			EXP = 40;
+49			defenseSkill = 25; //25
+50	
+51			Undead.count = 0;
+52	
+53			properties.add(Property.UNDEAD);
+54			properties.add(Property.BOSS);
+55		}
+56	
+57		private boolean nextPedestal = true;
+58	
+59		private static final String PEDESTAL = "pedestal";
+60	
+61		@Override
+62		public void storeInBundle(Bundle bundle) {
+63			super.storeInBundle(bundle);
+64			bundle.put(PEDESTAL, nextPedestal);
+65		}
+66	
+67		@Override
+68		public void restoreFromBundle(Bundle bundle) {
+69			super.restoreFromBundle(bundle);
+70			BossHealthBar.assignBoss(this);
+71			nextPedestal = bundle.getBoolean(PEDESTAL);
+72		}
+73	
+74		@Override
+75		public int damageRoll() {
+76			return Random.NormalIntRange(20, 38);
+77		}
+78	
+79		@Override
+80		public int attackSkill(Char target) {
+81			return 32;
+82		}
+83	
+84		@Override
+85		public int dr() {
+86			return 14; //14
+87		}
+88	
+89		@Override
+90		public String defenseVerb() {
+91			return Messages.get(this, "def");
+92		}
+93	
+94		@Override
+95		protected boolean getCloser(int target) {
+96			return canTryToSummon() ? super.getCloser(CityBossLevel
+97					.pedestal(nextPedestal)) : super.getCloser(target);
+98		}
+99	
+100		@Override
+101		protected boolean canAttack(Char enemy) {
+102			return canTryToSummon() ? pos == CityBossLevel.pedestal(nextPedestal)
+103					: Dungeon.level.adjacent(pos, enemy.pos);
+104		}
+105	
+106		private boolean canTryToSummon() {
+107			if (Undead.count < maxArmySize()) {
+108				Char ch = Actor.findChar(CityBossLevel.pedestal(nextPedestal));
+109				return ch == this || ch == null;
+110			} else {
+111				return false;
+112			}
+113		}
+114	
+115		@Override
+116		public boolean attack(Char enemy) {
+117			if (canTryToSummon() && pos == CityBossLevel.pedestal(nextPedestal)) {
+118				summon();
+119				return true;
+120			} else {
+121				if (Actor.findChar(CityBossLevel.pedestal(nextPedestal)) == enemy) {
+122					nextPedestal = !nextPedestal;
+123				}
+124				return super.attack(enemy);
+125			}
+126		}
+127	
+128	
+129		@Override
+130		protected boolean act() {
+131			boolean result = super.act();
+132	
+133			if (HP < HT) {
+134				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+135				HP = HP + REGEN;
+136			}
+137			return result;
+138		}
+139	
+140	
+141		private void summonLiches(int pos) {
+142			DwarfLich.spawnAround(pos);
+143		}
+144	
+145		@Override
+146		public void die(Object cause) {
+147	
+148			int findTomb = Dungeon.hero.pos;
+149			yell(Messages.get(this, "die", Dungeon.hero.givenName()));
+150			for (Mob mob : Dungeon.level.mobs) {
+151				if (mob instanceof DwarfKingTomb) {
+152					findTomb = mob.pos;
+153				}
+154			}
+155	
+156			Item.autocollect(new Sokoban4(), pos);
+157	
+158			LloydsBeacon beacon = Dungeon.hero.belongings.getItem(LloydsBeacon.class);
+159			if (beacon != null) {
+160				beacon.upgrade();
+161				GLog.p(Messages.get(LloydsBeacon.class, "stronger"));
+162			}
+163	
+164			summonLiches(findTomb);
+165			GLog.n(Messages.get(this, "release"));
+166			super.die(cause);
+167	
+168		}
+169	
+170		private int maxArmySize() {
+171			return 1 + MAX_ARMY_SIZE * (HT - HP) / HT;
+172		}
+173	
+174		private void summon() {
+175	
+176			nextPedestal = !nextPedestal;
+177	
+178			sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
+179			Sample.INSTANCE.play(Assets.SND_CHALLENGE);
+180	
+181			boolean[] passable = Level.passable.clone();
+182			for (Char c : Actor.chars()) {
+183				passable[c.pos] = false;
+184			}
+185	
+186			int undeadsToSummon = maxArmySize() - Undead.count;
+187	
+188			PathFinder.buildDistanceMap(pos, passable, undeadsToSummon);
+189			PathFinder.distance[pos] = Integer.MAX_VALUE;
+190			int dist = 1;
+191	
+192			undeadLabel:
+193			for (int i = 0; i < undeadsToSummon; i++) {
+194				do {
+195					for (int j = 0; j < Dungeon.level.getLength(); j++) {
+196						if (PathFinder.distance[j] == dist) {
+197	
+198							Undead undead = new Undead();
+199							undead.pos = j;
+200							GameScene.add(undead);
+201	
+202							WandOfBlink.appear(undead, j);
+203							new Flare(3, 32).color(0x000000, false).show(
+204									undead.sprite, 2f);
+205	
+206							PathFinder.distance[j] = Integer.MAX_VALUE;
+207	
+208							continue undeadLabel;
+209						}
+210					}
+211					dist++;
+212				} while (dist < undeadsToSummon);
+213			}
+214	
+215			yell(Messages.get(this, "summon"));
+216			HP += Random.Int(1, HT - HP);
+217			sprite.emitter().burst(ElmoParticle.FACTORY, 5);
+218		}
+219	
+220		@Override
+221		public void notice() {
+222			super.notice();
+223			BossHealthBar.assignBoss(this);
+224			yell(Messages.get(this, "notice"));
+225		}
+226	
+227		@Override
+228		public String description() {
+229			return Messages.get(this, "desc");
+230		}
+231	
+232		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+233	
+234		static {
+235			RESISTANCES.add(ToxicGas.class);
+236			RESISTANCES.add(Death.class);
+237			RESISTANCES.add(ScrollOfPsionicBlast.class);
+238			RESISTANCES.add(WandOfDisintegration.class);
+239		}
+240	
+241		@Override
+242		public HashSet<Class<?>> resistances() {
+243			return RESISTANCES;
+244		}
+245	
+246		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+247	
+248		static {
+249			IMMUNITIES.add(Paralysis.class);
+250			IMMUNITIES.add(Vertigo.class);
+251		}
+252	
+253		@Override
+254		public HashSet<Class<?>> immunities() {
+255			return IMMUNITIES;
+256		}
+257	
+258		public static class Undead extends Mob {
+259	
+260			public static int count = 0;
+261	
+262			{
+263				name = Messages.get(King.class, "dname");
+264				spriteClass = UndeadSprite.class;
+265	
+266				HP = HT = 50;
+267				defenseSkill = 15;
+268	
+269				EXP = 0;
+270	
+271				state = WANDERING;
+272			}
+273	
+274			@Override
+275			protected void onAdd() {
+276				count++;
+277				super.onAdd();
+278			}
+279	
+280			@Override
+281			protected void onRemove() {
+282				count--;
+283				super.onRemove();
+284			}
+285	
+286			@Override
+287			public int damageRoll() {
+288				return Random.NormalIntRange(12, 16);
+289			}
+290	
+291			@Override
+292			public int attackSkill(Char target) {
+293				return 16;
+294			}
+295	
+296			@Override
+297			public int attackProc(Char enemy, int damage) {
+298				if (Random.Int(MAX_ARMY_SIZE) == 0) {
+299					Buff.prolong(enemy, Paralysis.class, 1);
+300				}
+301	
+302				return damage;
+303			}
+304	
+305			@Override
+306			public void damage(int dmg, Object src) {
+307				super.damage(dmg, src);
+308				if (src instanceof ToxicGas) {
+309					((ToxicGas) src).clear(pos);
+310				}
+311			}
+312	
+313			@Override
+314			public void die(Object cause) {
+315				super.die(cause);
+316	
+317				if (Dungeon.visible[pos]) {
+318					Sample.INSTANCE.play(Assets.SND_BONES);
+319				}
+320			}
+321	
+322			@Override
+323			public int dr() {
+324				return 5;
+325			}
+326	
+327			@Override
+328			public String defenseVerb() {
+329				return Messages.get(King.class, "ddef");
+330			}
+331	
+332			@Override
+333			public String description() {
+334				return Messages.get(King.class, "ddesc");
+335			}
+336	
+337			private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+338	
+339			static {
+340				IMMUNITIES.add(Death.class);
+341				IMMUNITIES.add(Paralysis.class);
+342			}
+343	
+344			@Override
+345			public HashSet<Class<?>> immunities() {
+346				return IMMUNITIES;
+347			}
+348		}
+349	}
+350	

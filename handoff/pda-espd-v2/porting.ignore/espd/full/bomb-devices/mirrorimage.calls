@@ -1,0 +1,5 @@
+
+Callers of "mirrorimage" (0):
+
+field com.github.epd.sprout.items.bombs::SeekingBombItem::mirrorimage (java) — app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:27
+[i] No callers found for "mirrorimage"

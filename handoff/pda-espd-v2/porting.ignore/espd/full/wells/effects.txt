@@ -1,0 +1,27 @@
+## 英雄和物品各得到什么
+
+### 生命与察觉
+
+[生命水](B/WaterOfHealth#WaterOfHealth,affectHero)先放饮用声，[治疗](items/potions/PotionOfHealing#heal)只在低于上限时补到上限，但总会解除中毒、伤残、虚弱、流血。随后[解除装备诅咒](actors/hero/Belongings#uncurseEquipped)传护甲、武器和四个饰品位；[解咒](items/scrolls/ScrollOfRemoveCurse#uncurse)对诅咒物先解除，再对仍为负的等级调用两倍绝对值次数的升级，也检查传入袋里的物品。接着直接取饥饿状态并传入饥饿上限，不检查状态为空；[满足饥饿](actors/buffs/Hunger#satisfy)受诅咒丰饶之角影响时先折减并取整，再扣除和限制范围，不保证完全吃饱。最后发光、[中断行动](actors/hero/Hero#interrupt)、提示、删该井记录并返回真；即使原本满血也照做。[生命水顺序](B/WaterOfHealth#affectHero:28-40)
+
+[生命水对物品](B/WaterOfHealth#affectItem)只接受未满露珠瓶，调用 [fill](items/DewVial#isFull,fill)增加 50，达到上限才截断并提示满，更新快捷栏，删除井记录，返回原瓶。空余超过 50 时不会一次装满；满瓶或其他物品返回空，走弹出分支。
+
+[察觉水](B/WaterOfAwareness#WaterOfAwareness,affectHero)饮用时发声并在井中心显示鉴定效果。[观察随身物品](actors/hero/Belongings#observe)鉴定武器、护甲、四个饰品位，背包遍历到的物品只把诅咒信息设为已知。然后逐格找地形带秘密标志的格子，不要求可见或已探索；改成揭露后的地形并刷新该格，只有当时可见才用旧地形播揭露动画。[揭露循环](B/WaterOfAwareness#affectHero:32-46)
+
+之后[加察觉状态](B/WaterOfAwareness#affectHero:48-57)，[按类型复用或附加再花持续时间](actors/buffs/Buff#affect:75-82,affect:84-89)，重算视野，中断、提示、删记录并成功。[视野计算](levels/Level#updateFieldOfView:1415-1428)给存活英雄显示每个堆及其八邻格并记下看到的堆；[观察](Dungeon#observe:1263-1265,observe:1267-1294)只在英雄周围指定矩形合并访问记录，察觉时刷新全图迷雾，不等于把全图标成已访问。[状态结束](actors/buffs/Awareness#DURATION,detach)再观察和刷新迷雾。[物品分支](B/WaterOfAwareness#affectItem)对已鉴定物返回空，否则鉴定原物、显示效果、删记录、返回原对象，不揭图。
+
+### 转化按实际类型选择，不是任意同类互换
+
+[转化水](B/WaterOfTransmutation#WaterOfTransmutation,affectItem)从近战武器、卷轴、药水、戒指、法杖、种子、神器一路按 `instanceof` 判断，再处理特殊物品；只走第一个命中项，未命中返回空，只有非空才删转化井记录。以下各分支造的是新物，不是原地改变类型。
+
+- [近战](B/WaterOfTransmutation#changeWeapon)只在指虎与匕首、叉勺与皇家叉勺、矛与短棍、剑与钉锤、长剑与战斧、长柄刀与战锤这六对之间换，其他近战返回空。正级逐次升级，负级按绝对值降级，再复制附魔引用、等级已知、诅咒已知、诅咒、灌注和强化标志，不是克隆全部字段。[逐次升级](items/Item#upgrade:314-323,upgrade:326-332)
+- [卷轴](B/WaterOfTransmutation#changeScroll)升级与魔力灌注互换；[药水](B/WaterOfTransmutation#changePotion)力量与根骨（`PotionOfMight`）互换，修复变治疗，治疗却没有指定逆向。其余分别按卷轴、药水类别抽；[种子](B/WaterOfTransmutation#changeSeed)走 `SEED2`。这些随机分支及戒指、法杖都反复生成，直到新旧**具体类**不同，不是比较物品引用。[按类别生成](items/Generator#random:385-409)每次都先将该类别权重减半，再按类权重构造并随机化；异常返回空，这些循环随后直接取新对象的类，会抛错，不是普通失败弹出。只有原类可抽时没有终止保护。
+- [戒指](B/WaterOfTransmutation#changeRing)抽到不同类后等级归零，再按旧级正升负降。若新戒是疾速且旧级超过十，升十次并立即在水所在格落下超额数量的升级卷轴；最后才复制等级已知、诅咒已知、诅咒和强化。[疾速自身的升级](items/rings/RingOfHaste#upgrade)有警告及限级，不能直接写最终等级。
+- [法杖](B/WaterOfTransmutation#changeWand)归零后先[重算上限、限制现存充能和计算伤害](items/wands/Wand#updateLevel)，再以旧等级调用[重复升级](items/Item#upgrade:326-332)，每次[升级充能并更新快捷栏](items/wands/Wand#upgrade)，最后复制同戒指的四项。旧级为负时循环一次也不执行，不像戒指降级；不复制旧充能和充能已知。
+- [神器](B/WaterOfTransmutation#changeArtifact)直接用[神器抽取](items/Generator#randomArtifact)，不是通用类别耗尽后退回戒指的[入口](items/Generator#random:395-398)。无可选项或异常返回空；抽到后相应权重置零、记入已生成列表、随机化。先复制诅咒已知、诅咒、等级已知，旧级未超过上限就将旧级乘十再整除旧上限，传给新神器的[等级转移](items/artifacts/Artifact#transferUpgrade)，其基础实现乘新上限除十并四舍五入后升级；超过则先置新上限再升级超出部分。顺序与戒指不同，[基础升级](items/Item#upgrade:314-323)会解咒并标成诅咒已知，不能在最后重新覆盖。
+- [普通碎蜜罐](B/WaterOfTransmutation#changeHoneypot:290-292)换名字像药水、实际是[食物](items/food/PotionOfConstitution#PotionOfConstitution)的体质药剂；[钢碎罐](B/WaterOfTransmutation#changeHoneypot:294-296)和[普通整罐](B/WaterOfTransmutation#changeHoneypot:298-300)都换钢蜜罐。[钢整罐](items/consumables/SteelHoneypot#SteelHoneypot,SteelShatteredPot)不是普通整罐的子类。[十字架与蛋](B/WaterOfTransmutation#changeAnkh,changeEgg)分别变过量治疗药水、彩蛋。
+- [第一代停机、第一代激活、第二代停机](B/WaterOfTransmutation#rechargeDestructo,upgradeDestructo,rechargeDestructo2)分别给激活的一代、二代、二代；[激活的二代](items/bombs/ActiveMrDestructo2#ActiveMrDestructo2)直接继承物品，不是激活一代。[四种 Adamant 材料](B/WaterOfTransmutation#changeAdamant)每次按四个等可能编号构造护甲、戒指、法杖或武器材料，默认分支造法杖材料，同具体类重抽。[特殊项的判断顺序](B/WaterOfTransmutation#affectItem:78-99)
+
+### 吞升级的水
+
+[物品分派](B/WaterOfUpgradeEating#WaterOfUpgradeEating,affectItem)先调用物品自己的 `isUpgradable()`，为真用原始等级，否则只有卷轴、药水、刻笔进普通分支，其余返回空。[可升级分支](B/WaterOfUpgradeEating#eatUpgradable)按紫、红、黄顺序，每到一步才另抽一次浮点随机数，与等级分别整除 10、5、3 的商作严格小于比较。通常（每次抽值均小于一）十级起给紫色，五至九级给红色，三级与四级给黄色，低于三级包括负级都抽 `SEEDRICH`，但仍消耗前面的随机数。[随机实现](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#Float:21-23)把双精度值转成单精度，极接近一时能舍入成一，商恰为一时还可能落入下一分支。[普通分支](B/WaterOfUpgradeEating#eatStandard)只抽一次，低于一成给黄色，否则也抽 `SEEDRICH`。两种种子类别[候选相同但权重不同](items/Generator#L329-L359)，这里会直接传回[生成器](items/Generator#random:385-409)的空结果，不像转化水要取类比较。

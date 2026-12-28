@@ -1,0 +1,96 @@
+{
+  "symbol": "shrink",
+  "targets": [
+    {
+      "name": "shrink",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 108,
+      "id": "method:4e6ccc9de40817822e58af41a1080d4e",
+      "qualifiedName": "com.watabou.utils::Rect::shrink",
+      "language": "java"
+    },
+    {
+      "name": "shrink",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 112,
+      "id": "method:85855181cd7cae5e71633bfd9515fc8b",
+      "qualifiedName": "com.watabou.utils::Rect::shrink",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "shrink",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 108,
+        "id": "method:4e6ccc9de40817822e58af41a1080d4e",
+        "qualifiedName": "com.watabou.utils::Rect::shrink",
+        "language": "java"
+      },
+      "roots": [
+        "method:4e6ccc9de40817822e58af41a1080d4e",
+        "method:85855181cd7cae5e71633bfd9515fc8b"
+      ],
+      "callers": [
+        {
+          "id": "method:85855181cd7cae5e71633bfd9515fc8b",
+          "name": "shrink",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 112,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            113
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:85855181cd7cae5e71633bfd9515fc8b",
+          "target": "method:4e6ccc9de40817822e58af41a1080d4e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "shrink"
+          },
+          "line": 113,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "shrink",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 112,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        113
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

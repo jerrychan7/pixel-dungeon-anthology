@@ -1,0 +1,279 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndEasySettings.java** — 277 lines, 49 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/github/epd/sprout/ui/DonateButton.java, app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java, app/src/main/java/com/github/epd/sprout/ui/CheckBox.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.ui.CheckBox;
+7	import com.watabou.noosa.Group;
+8	
+9	/* Easy Settings */
+10	
+11	public class WndEasySettings extends WndTabbed {
+12	
+13		private static final int WIDTH = 112;
+14		private static final int WIDTH_L = 226;
+15		private static final int BTN_HEIGHT = 20;
+16		private static final int HEIGHT = 170;
+17		private static final int HEIGHT_L = 120;
+18		private static final int SLIDER_HEIGHT = 25;
+19		private static final int GAP_SML = 2;
+20		private static final int GAP_LRG = 5;
+21	
+22		private HeroTab herotab;
+23		private ItemTab itemtab;
+24		private ActorTab actortab;
+25	
+26		private static int last_index = 0;
+27	
+28		public WndEasySettings() {
+29			super();
+30	
+31			itemtab = new ItemTab();
+32			add(itemtab);
+33	
+34			herotab = new HeroTab();
+35			add(herotab);
+36	
+37			actortab = new ActorTab();
+38			add(actortab);
+39	
+40	
+41			add(new LabeledTab(Messages.get(this, "herotab")) {
+42				@Override
+43				protected void select(boolean value) {
+44					super.select(value);
+45					herotab.visible = herotab.active = value;
+46					if (value) last_index = 0;
+47				}
+48			});
+49	
+50			add(new LabeledTab(Messages.get(this,"itemtab")) {
+51				@Override
+52				protected void select(boolean value) {
+53					super.select(value);
+54					itemtab.visible = itemtab.active = value;
+55					if (value) last_index = 1;
+56				}
+57			});
+58	
+59			add(new LabeledTab(Messages.get(this,"actortab")) {
+60				@Override
+61				protected void select(boolean value) {
+62					super.select(value);
+63					actortab.visible = actortab.active = value;
+64					if (value) last_index = 2;
+65				}
+66			});
+67	
+68			if (!ShatteredPixelDungeon.landscape()) {
+69				resize(WIDTH, HEIGHT);
+70			} else {
+71				resize(WIDTH_L, HEIGHT_L);
+72			}
+73	
+74			layoutTabs();
+75	
+76			select(last_index);
+77	
+78		}
+79	
+80		private class HeroTab extends Group {
+81	
+82			public HeroTab() {
+83	
+84				CheckBox moreherohp = new CheckBox(Messages.get(WndEasySettings.class, "moreherohp")) {
+85					@Override
+86					protected void onClick() {
+87						super.onClick();
+88						ShatteredPixelDungeon.moreHeroHP(checked());
+89					}
+90				};
+91				if (!ShatteredPixelDungeon.landscape()) {
+92					moreherohp.setRect(0, 0, WIDTH, BTN_HEIGHT);
+93				} else {
+94					moreherohp.setRect(0, 0, WIDTH_L / 2 - 1, BTN_HEIGHT);
+95				}
+96				moreherohp.checked(ShatteredPixelDungeon.moreHeroHP());
+97				add(moreherohp);
+98	
+99				CheckBox moreheroatk = new CheckBox(Messages.get(WndEasySettings.class, "moreheroatk")) {
+100					@Override
+101					protected void onClick() {
+102						super.onClick();
+103						ShatteredPixelDungeon.moreHeroAtk(checked());
+104					}
+105				};
+106				if (!ShatteredPixelDungeon.landscape()) {
+107					moreheroatk.setRect(0, moreherohp.bottom() + GAP_SML, WIDTH, BTN_HEIGHT);
+108				} else {
+109					moreheroatk.setRect(WIDTH_L / 2 + 1, 0, WIDTH_L / 2 - 1, BTN_HEIGHT);
+110				}
+111				moreheroatk.checked(ShatteredPixelDungeon.moreHeroAtk());
+112				add(moreheroatk);
+113	
+114				CheckBox moreherodef = new CheckBox(Messages.get(WndEasySettings.class, "moreherodef")) {
+115					@Override
+116					protected void onClick() {
+117						super.onClick();
+118						ShatteredPixelDungeon.moreHeroDef(checked());
+119					}
+120				};
+121				if (!ShatteredPixelDungeon.landscape()) {
+122					moreherodef.setRect(0, moreheroatk.bottom() + GAP_SML, WIDTH, BTN_HEIGHT);
+123				} else {
+124					moreherodef.setRect(0, moreheroatk.bottom() + GAP_SML, WIDTH_L / 2 - 1, BTN_HEIGHT);
+125				}
+126				moreherodef.checked(ShatteredPixelDungeon.moreHeroDef());
+127				add(moreherodef);
+128	
+129				CheckBox moreherostr = new CheckBox(Messages.get(WndEasySettings.class, "moreherostr")) {
+130					@Override
+131					protected void onClick() {
+132						super.onClick();
+133						ShatteredPixelDungeon.moreHeroStr(checked());
+134					}
+135				};
+136				if (!ShatteredPixelDungeon.landscape()) {
+137					moreherostr.setRect(0, moreherodef.bottom() + GAP_SML, WIDTH, BTN_HEIGHT);
+138				} else {
+139					moreherostr.setRect(WIDTH_L / 2 + 1, moreheroatk.bottom() + GAP_SML, WIDTH_L / 2 - 1, BTN_HEIGHT);
+140				}
+141				moreherostr.checked(ShatteredPixelDungeon.moreHeroStr());
+142				add(moreherostr);
+143	
+144			}
+145	
+146		}
+147	
+148		private class ItemTab extends Group {
+149			public ItemTab() {
+150				super();
+151	
+152				CheckBox moreshops = new CheckBox(Messages.get(WndEasySettings.class, "moreshops")) {
+153					@Override
+154					protected void onClick() {
+155						super.onClick();
+156						ShatteredPixelDungeon.moreShops(checked());
+157					}
+158				};
+159				if (!ShatteredPixelDungeon.landscape()) {
+160					moreshops.setRect(0, 0, WIDTH, BTN_HEIGHT);
+161				} else {
+162					moreshops.setRect(0, 0, WIDTH_L / 2 - 1, BTN_HEIGHT);
+163				}
+164				moreshops.checked(ShatteredPixelDungeon.moreShops());
+165				add(moreshops);
+166	
+167				CheckBox shopcheaper = new CheckBox(Messages.get(WndEasySettings.class, "shopcheaper")) {
+168					@Override
+169					protected void onClick() {
+170						super.onClick();
+171						ShatteredPixelDungeon.ShopCheaper(checked());
+172					}
+173				};
+174				if (!ShatteredPixelDungeon.landscape()) {
+175					shopcheaper.setRect(0, moreshops.bottom() + GAP_SML, WIDTH, BTN_HEIGHT);
+176				} else {
+177					shopcheaper.setRect(WIDTH_L / 2 + 1, 0, WIDTH_L / 2 - 1, BTN_HEIGHT);
+178				}
+179				shopcheaper.checked(ShatteredPixelDungeon.ShopCheaper());
+180				add(shopcheaper);
+181	
+182				CheckBox vialunlimit = new CheckBox(Messages.get(WndEasySettings.class, "vialunlimit")) {
+183					@Override
+184					protected void onClick() {
+185						super.onClick();
+186						ShatteredPixelDungeon.VialUnLimit(checked());
+187					}
+188				};
+189				if (!ShatteredPixelDungeon.landscape()) {
+190					vialunlimit.setRect(0, shopcheaper.bottom() + GAP_SML, WIDTH, BTN_HEIGHT);
+191				} else {
+192					vialunlimit.setRect(0, shopcheaper.bottom(), WIDTH_L / 2 - 1, BTN_HEIGHT);
+193				}
+194				vialunlimit.checked(ShatteredPixelDungeon.VialUnLimit());
+195				add(vialunlimit);
+196	
+197				CheckBox superdew = new CheckBox(Messages.get(WndEasySettings.class, "superdew")) {
+198					@Override
+199					protected void onClick() {
+200						super.onClick();
+201						ShatteredPixelDungeon.SuperDew(checked());
+202					}
+203				};
+204				if (!ShatteredPixelDungeon.landscape()) {
+205					superdew.setRect(0, vialunlimit.bottom() + GAP_SML, WIDTH, BTN_HEIGHT);
+206				} else {
+207					superdew.setRect(WIDTH_L / 2 + 1, shopcheaper.bottom(), WIDTH_L / 2 - 1, BTN_HEIGHT);
+208				}
+209				superdew.checked(ShatteredPixelDungeon.SuperDew());
+210				add(superdew);
+211	
+212				CheckBox upgradetweaks = new CheckBox(Messages.get(WndEasySettings.class, "upgradetweaks")) {
+213					@Override
+214					protected void onClick() {
+215						super.onClick();
+216						ShatteredPixelDungeon.UpgradeTweaks(checked());
+217					}
+218				};
+219				if (!ShatteredPixelDungeon.landscape()) {
+220					upgradetweaks.setRect(0, superdew.bottom() + GAP_SML, WIDTH, BTN_HEIGHT);
+221				} else {
+222					upgradetweaks.setRect(0, superdew.bottom(), WIDTH_L / 2 - 1, BTN_HEIGHT);
+223				}
+224				upgradetweaks.checked(ShatteredPixelDungeon.UpgradeTweaks());
+225				add(upgradetweaks);
+226			}
+227		}
+228	
+229		private class ActorTab extends Group {
+230			public ActorTab() {
+231				super();
+232	
+233				CheckBox moreloots = new CheckBox(Messages.get(WndEasySettings.class, "moreloots")) {
+234					@Override
+235					protected void onClick() {
+236						super.onClick();
+237						ShatteredPixelDungeon.MoreLoots(checked());
+238					}
+239				};
+240				if (!ShatteredPixelDungeon.landscape()) {
+241					moreloots.setRect(0, 0, WIDTH, BTN_HEIGHT);
+242				} else {
+243					moreloots.setRect(0, 0, WIDTH_L / 2 - 1, BTN_HEIGHT);
+244				}
+245				moreloots.checked(ShatteredPixelDungeon.MoreLoots());
+246				add(moreloots);
+247	
+248				CheckBox questtweaks = new CheckBox(Messages.get(WndEasySettings.class, "questtweaks")) {
+249					@Override
+250					protected void onClick() {
+251						super.onClick();
+252						ShatteredPixelDungeon.QuestTweaks(checked());
+253					}
+254				};
+255				if (!ShatteredPixelDungeon.landscape()) {
+256					questtweaks.setRect(0, moreloots.bottom() + GAP_SML, WIDTH, BTN_HEIGHT);
+257				} else {
+258					questtweaks.setRect(WIDTH_L / 2 + 1, 0, WIDTH_L / 2 - 1, BTN_HEIGHT);
+259				}
+260				questtweaks.checked(ShatteredPixelDungeon.QuestTweaks());
+261				add(questtweaks);
+262			}
+263		}
+264	}
+265	/*OptionSlider slots = new OptionSlider("", "0", "4", 0, 4) {
+266					@Override
+267					protected void onChange() {
+268						//ShatteredPixelDungeon.quickSlots(getSelectedValue());
+269					}
+270				};
+271				slots.setSelectedValue(ShatteredPixelDungeon.quickSlots());
+272				if (!ShatteredPixelDungeon.landscape()) {
+273					slots.setRect(0, 0, WIDTH, SLIDER_HEIGHT);
+274				} else {
+275					slots.setRect(0, 0, WIDTH_L / 2 - 1, SLIDER_HEIGHT);
+276				}
+277				add(slots);*/

@@ -1,0 +1,5 @@
+
+Callers of "ownedByFruit" (0):
+
+field com.github.epd.sprout.items.potions::Potion::ownedByFruit (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:83
+[i] No callers found for "ownedByFruit"

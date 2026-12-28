@@ -1,0 +1,34 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java** — 752 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+723	
+724			addItemToGen(new IronKey(Dungeon.depth), 0, 8 + getWidth() * 18);
+725			addItemToGen(new IronKey(Dungeon.depth), 1, 8 + getWidth() * 18);
+726			addItemToGen(new IronKey(Dungeon.depth), 2, 8 + getWidth() * 18);
+727			addItemToGen(new IronKey(Dungeon.depth), 3, 8 + getWidth() * 18);
+728			addItemToGen(new IronKey(Dungeon.depth), 4, 8 + getWidth() * 18);
+729			addItemToGen(new IronKey(Dungeon.depth), 5, 8 + getWidth() * 18);
+730	
+731	
+732			//	if (first){
+733			addItemToGen(new Phaseshift.Seed(), 6, 36 + getWidth() * 28);
+734			addItemToGen(new Starflower.Seed(), 7, 36 + getWidth() * 28);
+735			addItemToGen(new AutoPotion(), 8, 36 + getWidth() * 28);
+736			addItemToGen(new ScrollOfMagicalInfusion(), 9, 36 + getWidth() * 28);
+737			addItemToGen(new ScrollOfMagicalInfusion(), 10, 36 + getWidth() * 28);
+738			addItemToGen(new ScrollOfRegrowth(), 11, 36 + getWidth() * 28);
+739			addItemToGen(new Starflower.Seed(), 12, 36 + getWidth() * 28);
+740			//	}
+741	
+742			//drop(new PotionOfLiquidFlame(), 9 + getWidth() * 24).type = Heap.Type.CHEST;
+743		}
+744	
+745		@Override
+746		public int randomRespawnCell() {
+747			return -1;
+748		}
+749	
+750	
+751	}
+752	
+
+(lines 723–752 of 752 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

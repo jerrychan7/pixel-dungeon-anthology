@@ -1,0 +1,4 @@
+# rooms 记录
+
+2026-12-27 北京 04:59:49 开始。tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79 → task-133，espd-v2/rooms 编写及修订。基线 c2e4500d，ESPD a370e2d785e630e8eeab4d96a7c5199d70431b6b。目标 targets.txt 七文件。调研中，未自检未审。恢复：从 pda-espd-v2 运行 `Get-Date -Format o; Push-Location pd.ignore/espd; ../../node_modules/.bin/codegraph.cmd node Room; Pop-Location`，按 START.md 复核时限、约定及版本。
+05:00–05:15 阅读约定与调研、写作。CodeGraph 证据 calls-*.log、query-*.log；正文 work.md，预检 precheck.log。05:16:11 自检 round-01/rooms.md SHA256 4100aa259f2d5c9f71d15a11c2de8ae67c257c0edc8bba59ba504cfb4b808a89；round-01/check.log 为 165 引用零错误警告、7 文件 90 成员双零，无排除。复现 `node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/rooms/round-01/rooms.md porting.ignore/espd/full/rooms/targets.txt`。拟于 05:16 派 espd-v2/rooms/rooms-initial-01 task-246 独立初审此快照及 targets.txt 全范围，等待意见；未审结不得通过。以上基线、任务及角色沿用。

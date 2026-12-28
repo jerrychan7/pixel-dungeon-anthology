@@ -1,0 +1,49 @@
+**app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatTS.java** — 47 lines, 12 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java
+
+1	package com.github.epd.sprout.windows.help;
+2	
+3	import android.content.Intent;
+4	import android.net.Uri;
+5	
+6	import com.github.epd.sprout.items.help.mechanics.BugSolve;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.ui.NewRedButton;
+9	import com.github.epd.sprout.ui.Window;
+10	import com.watabou.noosa.Game;
+11	
+12	public class WndHlpCatTS extends Window {
+13		private static final int WIDTH = 120;
+14		private static final int BTN_HEIGHT = 20;
+15		private static final int GAP = 2;
+16		private int pos;
+17	
+18		public WndHlpCatTS() {
+19	
+20			super();
+21	
+22			addButton(new NewRedButton(Messages.get(WndHlpCatMec.class, "3")) {
+23				@Override
+24				protected void onClick() {
+25					Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://gitlab.com/K.W.W.T/espd/tags"));
+26					Game.instance.startActivity(intent);
+27				}
+28			});
+29	
+30			addButton(new NewRedButton(Messages.get(WndHlpCatMec.class, "4")) {
+31				@Override
+32				protected void onClick() {
+33					hide();
+34					Game.scene().add(new WndRecoverSave());
+35				}
+36			});
+37	
+38			resize(WIDTH, pos);
+39		}
+40	
+41		private void addButton(NewRedButton btn) {
+42			add(btn);
+43			btn.setRect(0, pos > 0 ? pos += GAP : 0, WIDTH, BTN_HEIGHT);
+44			pos += BTN_HEIGHT;
+45		}
+46	}
+47	

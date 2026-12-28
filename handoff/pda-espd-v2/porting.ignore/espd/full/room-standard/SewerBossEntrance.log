@@ -1,0 +1,68 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java** — 66 lines, 8 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java, app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	import com.github.epd.sprout.levels.rooms.Room;
+7	import com.watabou.utils.Point;
+8	
+9	public class SewerBossEntranceRoom extends EntranceRoom {
+10	
+11		@Override
+12		public int minWidth() {
+13			return 9;
+14		}
+15	
+16		@Override
+17		public int maxWidth() {
+18			return 9;
+19		}
+20	
+21		@Override
+22		public int minHeight() {
+23			return 6;
+24		}
+25	
+26		@Override
+27		public int maxHeight() {
+28			return 10;
+29		}
+30	
+31		@Override
+32		public boolean canConnect(Point p) {
+33			//refuses connections on the center 3 tiles on the top side, and the top tile along left/right
+34			return super.canConnect(p)
+35					&& !(p.y == top && p.x >= (left + (width()/2 - 1)) && p.x <= (left + (width()/2 + 1)))
+36					&& p.y != top+1;
+37		}
+38	
+39		public void paint(Level level ) {
+40	
+41			Painter.fill( level, this, Terrain.WALL );
+42			Painter.fill( level, this, 1, Terrain.EMPTY );
+43	
+44			Painter.fill( level, left+1, top+1, width()-2, 1, Terrain.WALL_DECO);
+45			Painter.fill( level, left+1, top+2, width()-2, 1, Terrain.WATER);
+46	
+47			Painter.set( level, left+width()/2, top+1, Terrain.LOCKED_EXIT);
+48			level.exit = level.pointToCell(new Point(left+width()/2, top+1));
+49	
+50			do {
+51				level.entrance = level.pointToCell(random(3));
+52			} while (level.findMob(level.entrance) != null);
+53			Painter.set( level, level.entrance, Terrain.ENTRANCE );
+54	
+55			for (Room.Door door : connected.values()) {
+56				door.set( Room.Door.Type.REGULAR );
+57	
+58				if (door.y == top){
+59					Painter.set( level, door.x, door.y+1, Terrain.WATER);
+60				}
+61			}
+62	
+63		}
+64	
+65	}
+66	

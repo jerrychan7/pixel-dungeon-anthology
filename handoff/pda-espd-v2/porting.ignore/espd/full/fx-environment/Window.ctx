@@ -1,0 +1,29 @@
+
+  81			camera.scroll.set(chrome.x, chrome.y);
+  82			Camera.add(camera);
+  83	
+> 84			shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom,
+  85					chrome.width(), chrome.height);
+  86	
+  87			Keys.event.add(this);
+  88		}
+  89	
+  97			camera.x = (int) (Game.width - camera.screenWidth()) / 2;
+  98			camera.y = (int) (Game.height - camera.screenHeight()) / 2;
+  99	
+> 100			shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom,
+  101					chrome.width(), chrome.height);
+  102		}
+  103	
+  104		public void offset(int yOffset) {
+  105			camera.y -= this.yOffset * camera.zoom;
+  106			this.yOffset = yOffset;
+  107			camera.y += yOffset * camera.zoom;
+  108	
+> 109			shadow.boxRect(camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height);
+  110		}
+  111	
+  112		public void hide() {
+  113			if (parent != null) {
+  114				parent.erase(this);
+

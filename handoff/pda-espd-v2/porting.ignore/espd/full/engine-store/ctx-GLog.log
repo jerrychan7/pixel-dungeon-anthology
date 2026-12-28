@@ -1,0 +1,48 @@
+**app/src/main/java/com/github/epd/sprout/utils/GLog.java** — 46 lines, 13 symbols · used by 237 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java, +229 more
+
+1	
+2	package com.github.epd.sprout.utils;
+3	
+4	import android.util.Log;
+5	
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.watabou.utils.Signal;
+8	
+9	public class GLog {
+10	
+11		public static final String TAG = "GAME";
+12	
+13		public static final String POSITIVE = "++ ";
+14		public static final String NEGATIVE = "-- ";
+15		public static final String WARNING = "** ";
+16		public static final String HIGHLIGHT = "@@ ";
+17	
+18		public static Signal<String> update = new Signal<String>();
+19	
+20		public static void i(String text, Object... args) {
+21	
+22			if (args.length > 0) {
+23				text = Messages.format(text, args);
+24			}
+25	
+26			Log.i(TAG, text);
+27			update.dispatch(text);
+28		}
+29	
+30		public static void p(String text, Object... args) {
+31			i(POSITIVE + text, args);
+32		}
+33	
+34		public static void n(String text, Object... args) {
+35			i(NEGATIVE + text, args);
+36		}
+37	
+38		public static void w(String text, Object... args) {
+39			i(WARNING + text, args);
+40		}
+41	
+42		public static void h(String text, Object... args) {
+43			i(HIGHLIGHT + text, args);
+44		}
+45	}
+46	

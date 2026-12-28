@@ -1,0 +1,79 @@
+**app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java** — 77 lines, 8 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java, app/src/main/java/com/watabou/noosa/tweeners/Tweener.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.DungeonTilemap;
+5	import com.github.epd.sprout.items.Item;
+6	import com.watabou.noosa.tweeners.PosTweener;
+7	import com.watabou.noosa.tweeners.Tweener;
+8	import com.watabou.utils.Callback;
+9	import com.watabou.utils.PointF;
+10	
+11	public class MissileSprite extends ItemSprite implements Tweener.Listener {
+12	
+13		private static final float SPEED = 240f;
+14	
+15		private Callback callback;
+16	
+17		public MissileSprite() {
+18			super();
+19			originToCenter();
+20		}
+21	
+22		public void reset(int from, int to, Item item, Callback listener) {
+23			if (item == null) {
+24				reset(from, to, 0, null, listener);
+25			} else {
+26				reset(from, to, item.image(), item.glowing(), listener);
+27			}
+28		}
+29	
+30		public void reset(int from, int to, int image, Glowing glowing,
+31		                  Callback listener) {
+32			revive();
+33	
+34			view(image, glowing);
+35	
+36			this.callback = listener;
+37	
+38			point(DungeonTilemap.tileToWorld(from));
+39			PointF dest = DungeonTilemap.tileToWorld(to);
+40	
+41			PointF d = PointF.diff(dest, point());
+42			speed.set(d).normalize().scale(SPEED);
+43	
+44			if (image == ItemSpriteSheet.DART
+45					|| image == ItemSpriteSheet.INCENDIARY_DART
+46					|| image == ItemSpriteSheet.CURARE_DART
+47					|| image == ItemSpriteSheet.JAVELIN) {
+48	
+49				angularSpeed = 0;
+50				angle = 135 - (float) (Math.atan2(d.x, d.y) / 3.1415926 * 180);
+51	
+52			} else if (image == ItemSpriteSheet.WAVE
+53					|| image == ItemSpriteSheet.SKULLWEP) {
+54	
+55				angularSpeed = 0;
+56				angle = 90 - (float) (Math.atan2(d.x, d.y) / 3.1415926 * 180);
+57	
+58			} else {
+59	
+60				angularSpeed = image == 15 || image == 106 ? 1440 : 720;
+61	
+62			}
+63	
+64			PosTweener tweener = new PosTweener(this, dest, d.length() / SPEED);
+65			tweener.listener = this;
+66			parent.add(tweener);
+67		}
+68	
+69		@Override
+70		public void onComplete(Tweener tweener) {
+71			kill();
+72			if (callback != null) {
+73				callback.call();
+74			}
+75		}
+76	}
+77	

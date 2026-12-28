@@ -1,0 +1,7 @@
+
+Callers of "IMMUNITIES" (1):
+
+constant com.github.epd.sprout.actors.mobs.pets::PET::IMMUNITIES (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:283
+method      immunities [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:295
+

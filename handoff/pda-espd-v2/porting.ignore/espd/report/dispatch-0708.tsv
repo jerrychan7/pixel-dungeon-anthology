@@ -1,0 +1,5 @@
+assets	部分交付后暂停	STATUS:10 仅修工作稿
+regular	部分交付后暂停	STATUS:7 原审已停
+engine-store	初审在途	STATUS:7 原审在办
+armor	差异审在途	STATUS:6 明确实派二稿
+wand	有快照，派审或收件未经证实	二稿 L94 遗留问题暂缓，仅按三稿计

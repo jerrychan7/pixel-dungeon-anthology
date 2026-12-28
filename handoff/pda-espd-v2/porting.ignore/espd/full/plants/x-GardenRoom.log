@@ -1,0 +1,18 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GardenRoom.java** — 83 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java
+7	import com.github.epd.sprout.plants.Plant;
+11	public class GardenRoom extends StandardRoom {
+40			//place at least 2 plants for rooms with at least 9 in one dimensions
+43				//place 4 plants for very large rooms
+47					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y-1)));
+48					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y-1)));
+49					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y+1)));
+50					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y+1)));
+52					//place 2 plants otherwise
+56					level.plant( randomSeed(), level.pointToCell(new Point(center.x-1, center.y)));
+57					level.plant( randomSeed(), level.pointToCell(new Point(center.x+1, center.y)));
+62					level.plant( randomSeed(), level.pointToCell(new Point(center.x, center.y-1)));
+63					level.plant( randomSeed(), level.pointToCell(new Point(center.x, center.y+1)));
+67				//place just one plant for smaller sized rooms
+69				level.plant( randomSeed(), level.pointToCell(center));
+79		private static Plant.Seed randomSeed(){
+80			return (Plant.Seed) Generator.random(Generator.Category.REALSEED);

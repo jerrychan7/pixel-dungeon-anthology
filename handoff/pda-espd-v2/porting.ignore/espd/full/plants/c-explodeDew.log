@@ -1,0 +1,35 @@
+
+Callers of "explodeDew" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::Mob::explodeDew (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:727 (8):
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:98
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:122
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:209
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:85, 87
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:90
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:69, 71
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:107
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:646, 648
+
+
+method com.github.epd.sprout.plants::Dewcatcher::explodeDew (java) — app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:65 (1):
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:34
+

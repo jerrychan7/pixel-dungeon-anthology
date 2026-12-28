@@ -1,0 +1,142 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java** — 140 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Invisibility;
+8	import com.github.epd.sprout.effects.particles.SparkParticle;
+9	import com.github.epd.sprout.items.VioletDewdrop;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.traps.LightningTrap;
+12	import com.github.epd.sprout.mechanics.Ballistica;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.CharSprite;
+15	import com.github.epd.sprout.sprites.FishProtectorSprite;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.github.epd.sprout.utils.Utils;
+18	import com.watabou.noosa.Camera;
+19	import com.watabou.utils.Callback;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.HashSet;
+23	
+24	public class FishProtector extends Mob implements Callback {
+25	
+26		private static final float TIME_TO_ZAP = 2f;
+27	
+28		private static final String TXT_LIGHTNING_KILLED = Messages.get(FishProtector.class, "kill");
+29	
+30		{
+31			name = Messages.get(this, "name");
+32			spriteClass = FishProtectorSprite.class;
+33	
+34			EXP = 15;
+35			state = HUNTING;
+36			flying = true;
+37	
+38			HP = HT = 90;
+39			defenseSkill = 25;
+40	
+41			loot = new VioletDewdrop();
+42			lootChance = 1f;
+43		}
+44	
+45		@Override
+46		public int damageRoll() {
+47			return Random.NormalIntRange(12, 20);
+48		}
+49	
+50		@Override
+51		public int attackSkill(Char target) {
+52			return 25;
+53		}
+54	
+55		@Override
+56		public int dr() {
+57			return 15;
+58		}
+59	
+60	
+61		@Override
+62		protected boolean canAttack(Char enemy) {
+63			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+64		}
+65	
+66		@Override
+67		protected boolean doAttack(Char enemy) {
+68	
+69			if (Dungeon.level.distance(pos, enemy.pos) <= 1) {
+70	
+71				return super.doAttack(enemy);
+72	
+73			} else {
+74	
+75				boolean visible = Level.fieldOfView[pos]
+76						|| Level.fieldOfView[enemy.pos];
+77				if (visible) {
+78					sprite.zap(enemy.pos);
+79				}
+80	
+81				spend(TIME_TO_ZAP);
+82	
+83				if (hit(this, enemy, true)) {
+84					int dmg = Random.Int(25, 60);
+85					if (Level.water[enemy.pos] && !enemy.flying) {
+86						dmg *= 1.5f;
+87					}
+88					enemy.damage(dmg, LightningTrap.LIGHTNING);
+89	
+90					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+91					enemy.sprite.flash();
+92	
+93					if (enemy == Dungeon.hero) {
+94	
+95						Camera.main.shake(2, 0.3f);
+96	
+97						if (!enemy.isAlive()) {
+98							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+99									Utils.indefinite(name)));
+100							GLog.n(TXT_LIGHTNING_KILLED, name);
+101						}
+102					}
+103				} else {
+104					enemy.sprite
+105							.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+106				}
+107	
+108				return !visible;
+109			}
+110		}
+111	
+112		@Override
+113		public void call() {
+114			next();
+115		}
+116	
+117		@Override
+118		public void notice() {
+119			super.notice();
+120			yell(Messages.get(this, "leave"));
+121		}
+122	
+123		@Override
+124		public String description() {
+125			return Messages.get(this, "desc");
+126		}
+127	
+128		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+129	
+130		static {
+131			RESISTANCES.add(LightningTrap.Electricity.class);
+132			RESISTANCES.add(Invisibility.class);
+133		}
+134	
+135		@Override
+136		public HashSet<Class<?>> resistances() {
+137			return RESISTANCES;
+138		}
+139	}
+140	

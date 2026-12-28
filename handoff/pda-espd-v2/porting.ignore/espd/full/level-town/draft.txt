@@ -1,0 +1,44 @@
+# 城镇补货、安全屋机关、金库与主线的两种特殊楼层
+
+城镇不是最后商店。前者从日记进入，货物随最深记录更新；后者在主线第 21 层，由房间画出商店。日记的金库页也不是这里的金库：它创建的是 `SokobanVaultLevel`，这里研究的是普通传送分支 8。[日记选层](@Dungeon#newJournalLevel) [主线选层](@Dungeon#newLevel:641-643) [普通传送](@scenes/InterlevelScene#portal:481-483) [金库](@Dungeon#newVaultLevel)
+
+## 新建、重进和换层的区别
+
+- 主线先清空当前层引用和行动者，深度加一并更新记录。第 21 层跳过新层末尾的露珠充能；没有匹配分支才创建死路，深度小于 27 时还会回减 `deepestFloor`，不回减 `realdeepestFloor`。[Dungeon](@Dungeon#newLevel:584-597,newLevel:674-685)
+- 日记页 0、5 先检查宠物、校正时间并保存。非首次分别将深度设成 50、55，按英雄职业读层，捕获异常才重新创建，传的仍是 `first=false`；首次直接创建。新建才会清行动者、按页确定深度、更新满足条件的最深记录、写共享的 `Level.first` 再 `create`；成功读档则不靠这个静态值重建物品。两路最后都从入口切入。[journalPortal](@scenes/InterlevelScene#journalPortal) [newJournalLevel](@Dungeon#newJournalLevel) [first](%Level#first)
+- 即使子类不放普通物品，非首领层仍先经过父类的食物、限量物品、额外奖励和花瓣等判定，可能消耗随机数、递增掉落计数或改变蔷薇。每次尝试重新建怪物、物品堆、气体和植物集合，`build` 返回假就重试；成功后按下一层是否为首领或当前是否为 65 处理深渊，再建标志、清墙、建怪、放物品。`setSize` 会换掉地图和可见、通行等数组，设置寻路尺寸；不能先填地图再设尺寸。[Level] (%Level#create:187-227,create:322-349,setSize) [首领规则](@Dungeon#bossLevel:714-717)
+- 恢复则先按保存的宽高设尺寸，任一缺失用旧尺寸；读回地图、入口出口、状态和各集合后重算标志、清墙，不走 `build`。重置又不同：从集合副本逐个检查怪物，移除不保留的，只重跑 `createMobs` 并置重置标志，不重放物品。[读档和重置](%Level#restoreFromBundle,reset)
+- `switchLevel` 重设寻路，安装当前层，登记英雄、层内怪物和气体后重建可见数组。补怪器非空时再取一次，加入的是第二个对象；生长、掉落和宠物另行处理。位置参数仅 `-1` 改用出口，随后设置视距、清英雄动作、观察、尝试保存。[切换](@Dungeon#switchLevel:743-783) [登记](@actors/Actor#init)
+
+## 为什么城镇会有重叠的店主
+
+[TownLevel](%TownLevel#TownLevel,L56-L60,build,createMobs) 设两种颜色并把 `special` 置假。地图按 48 列、48 行复制，再建标志、清墙、记入口出口；不是按布局注释的尺寸，也不在这一步画楼梯。[TownLayouts](%TownLayouts#TownLayouts,W,Z,D,Y,E,X,M,P,F,O,B,U,TOWN_LAYOUT) 用 W、Z、D 表示墙、高草和门，Y 和 E 都是空地，X 是出口；M、P、F、O、B、U 分别区分装饰墙、台座、装饰地、特殊地面、书架和雕像。保留这些值而非按外观合并；每次复制，不能让改出口污染下次新建。
+
+`createMobs` 为空，但 [createItems](%TownLevel#createItems:212-263,createItems:280-299) 先向 `mobs` 加两个店主、蓝猫和两位工匠，按固定顺序填升级卷轴格和杂货格，然后调用 `storeStock`，再在台座位置播种并登记 `Alter`，最后依次放十一只箱子。[每箱](%TownLevel#addChest) 单独抽十选一，蛋、相移种子、随机浆果、星花种子、第一种自动攻击装置、追踪集束炸弹各占一个分支，其余抽两端都含的小额金币，给返回的堆标宝箱。[随机区间](@@Random#Int,IntRange)
+
+[补货](%TownLevel#storeStock:109-129,checkOtiluke) 先按 `Actor.findChar` 分别检查两个柜台，无人就在层集合再加店主。新建时 [清空和查询](@actors/Actor#clear,findChar) 操作的是行动者的角色集合，[登记](@actors/Actor#init,add:261-265) 在切层时才发生，所以先放的两人不会挡住第二对；不能改用层内按位置去重。后续补人也只加到层集合，并非立即加入调度。奥提鲁克另有两道条件：[本局救援徽章](@Badges#checkOtilukeRescued) 已有且层内扫描不到本人；此时目标格空才加人，但即使被占也把出口直接改成雕像。这里没有走 [同步通行标志的 set](%Level#set:953-965)，不能顺手刷新标志；读档重建标志才会按保存的地图再算。[层存读](%Level#storeInBundle,restoreFromBundle:451-456)
+
+[进度和格子](%TownLevel#mineDepth,scrollspots,storespots,MINEDEPTH,SCROLLSPOTS,STORESPOTS,storeInBundle,restoreFromBundle) 在父类之后按各自键存读，初始记录为零，读档不直接补货。[storeRefresh](%TownLevel#storeRefresh,storeStock:131-149) 只在 `realdeepestFloor` 严格增大时先写新记录再返回真；即使全有堆也用掉这次机会。先补无堆的升级卷轴格，再给无堆的杂货格逐个抽货，均把返回堆标成待售。[storeItem](%TownLevel#storeItem) 的十种抽签中普通治疗含缺省分支，超量治疗和成组暗金也各占两份；其余分别走随机富种子、第二种自动攻击装置、追踪集束炸弹和成组阳光草种子，不是箱子的分布。
+
+[首次按格](%TownLevel#press:345-356) 先补货，返回才置 `special=true`；[父类存档](%Level#special,storeInBundle) 和该层存档都不记这个开关。新建时当前层为空，[drop](%Level#drop:995-1027) 不会回调按格；重进后若首次按格补出货物，物品入堆后、外层赋待售类型前就会 `press(cell,null)`，此刻开关仍假，会再检查人员，但进度已写入，不再递归补货。故既不能在进入场景时无条件补货，也不能把开关提前到补货之前。
+
+## 安全屋预留了什么，哪些机关真的能踩到
+
+[SafeLevel](%SafeLevel#SafeLevel,L53-L56,create,build,createSwitches,createSheep,createMobs) 设置配色，先建空奖品集合和六个各十格的零数组再调父类。建图复制 15×7 的[默认房间](%Layouts#W,Z,D,P,E,SAFE_ROOM_DEFAULT)，建标志、清墙，调用空的开关初始化，再扫描普通、转角、开关和黑羊标记，按标记创建相应角色并设位置，不清标记，传送井播种只有注释。入口是中央空地，出口编号为零。普通建怪为空；默认图只有墙、空地、门和高草，既不产羊也没有机关和宝箱标记，以下机关逻辑是输入相应地形时的行为，不当成默认房间的事件。
+
+[首次放物](%SafeLevel#createItems,addItemToGen,heapstogen,heapgenspots,prizeNo) 才逐格检查宝箱标记，五分之一给升级卷轴，否则另抽金币，均标箱；无论有没有标记，都向待发集合加一件物品，首次为本层铁钥匙，否则为食物，记录第零个落点。传空物品则集合和落点都不改；集合和落点并非一对一，落点按已发次数取。`23 + 15 × 17` 超出默认地图，登记数字不访问地图，若真的在该图人为触发发奖，才会在 [drop 读地形](%Level#drop:978-983) 时越界。
+
+[取奖](%SafeLevel#genPrizeItem:136-138,genPrizeItem:141-163) 空集合先返回空。否则用给定类型匹配，首个匹配即移除返回；没有匹配才随机移除一件。无参版传空类型，非空集合在 `isInstance` 就出错，不能按后面的空判断推断为随机。实际[揭奖](%SafeLevel#mobPress:301-309) 传铁钥匙类型，先调[陷阱](%traps/HeapGenTrap#trigger)，再取奖、取落点、掉落，成功返回才加计数。集合耗尽仍会把空值交给掉落流程；普通有效格上 [Heap.drop](@items/Heap#drop:204-206) 访问物品属性会失败。
+
+[开关和井](%SafeLevel#portswitchspots,teleportassign,destinationassign,teleportspots,destinationspots,mobPress:311-350) 用两套下标。先调[开关陷阱](%traps/ActivatePortalTrap#trigger)，在开关格数组找首个匹配，用该序号查指派的井格和终点，记录调试消息；再按井格在井列表找首个匹配，地图上仍是传送井才写入该井的当前终点。开关没找到会拿负下标读指派；井没找到但地形为井会拿负下标写终点。英雄[踩井](%SafeLevel#press:198-219) 则查不到井或终点非正都不传送；否则[传给指定位置](%traps/SokobanPortalTrap#trigger)，[传送卷轴](@items/scrolls/ScrollOfTeleportation#teleportHeroLocation) 要求可走且空或有普通、开关、转角、魔杖羊，后者先移除并改羊毛毯，再现身、再次按目标格、观察并提示。不能落地时尝试随机格，本层恒失败；外层仍按原格处理植物。
+
+[保存和恢复](%SafeLevel#HEAPSTOGEN,HEAPGENSPOTS,TELEPORTSPOTS,PORTSWITCHSPOTS,DESTINATIONSPOTS,TELEPORTASSIGN,DESTINATIONASSIGN,PRIZENO,storeInBundle,restoreFromBundle) 先调父类，再处理待发集合、六数组和已发次数；读回时建新集合，跳过空物品，不重新分配开关。两层读数组都要保留 [Bundle 缺键或格式错误返回空](@@Bundle#getIntArray) 的行为，不能擅自补成十格或重建货架。
+
+## 谁触发地形
+
+[英雄移动](@actors/hero/Hero#L1778-L1784) 和[怪物移动](@actors/mobs/Mob#L415-L422) 分别能走 `press(cell,ch)` 和 `mobPress(mob)`，但不能按角色类型自行重选：[冲击波](@items/wands/WandOfBlastWave#L44-L44,L96-L103) 也向前者交被推角色或空值，[念力](@items/wands/WandOfTelekinesis#L84-L90,L110-L110) 可推怪走后者、空格走前者，[羊群杖](@items/wands/WandOfFlock#L68-L68) 对新羊直接走后者；[沙漏重放](@items/artifacts/TimekeepersHourglass#L284-L284) 和掉落都可传空。
+
+- [城镇](%TownLevel#press) 和[安全屋](%SafeLevel#press) 的 `press` 在英雄踩坑时交给坠落并提前返回；非空角色虽查时间冻结，却不据此延迟。高草践踏、井水生效、门打开，炼金只接受空角色，城镇台座也只在空角色时调用 `Alter.transmute`。城镇两个布尔开关始终为假，不走陷阱或额外打断。安全屋只有英雄触发剃毛、普通羊/开关羊/转角羊/魔杖羊触发变羊才走陷阱收尾：可见则响，英雄则打断，改失效陷阱并刷新。井传送不置这个标志。最后用原角色（可空）激活原格植物。
+- [两层的怪物处理](%TownLevel#mobPress) 都从怪物位置取格，非飞行踩坑先坠落返回；毒气、火、麻痹、毒、警报、闪电、夹持和召唤分别触发，可见才响，改失效陷阱并刷新；门进入后贯穿默认分支清除陷阱判断，不能再写失效地形。最后激活原格植物并重新观察。[安全屋分支](%SafeLevel#mobPress)
+- 安全屋的怪物剃毛不筛掉其他怪，只对上述四种羊加黑羊置换毯标志。[剃毛](%traps/FleecingTrap#trigger) 会销毁羊，其他怪仅走表现；英雄则尝试从未装备物品中取走物品，抽到包再抽内部，空、等级过高或唯一物品使英雄改受按当前生命取整的伤害，可能死亡结算；可扣的非堆叠整件移除，堆叠随机扣，部分特殊多件物品只扣一件，最后调用英雄 `next`。外层对羊改毯、其他改失效；[变羊](%traps/ChangeSheepTrap#trigger) 销毁旧羊，普通换转角、转角换停止、开关换普通，原格延时加入，魔杖羊虽未替换仍耗掉陷阱。黑羊和停止羊各自直接继承非玩家角色，不因名字而通过变羊判断。[黑羊]( @actors/mobs/npcs/SheepSokobanBlack#SheepSokobanBlack) [停止羊](@actors/mobs/npcs/SheepSokobanStop#SheepSokobanStop)
+- [揭奖和开关](%SafeLevel#mobPress:301-350,mobPress:379-409) 接受四种羊加黑羊，两个陷阱自身只对普通、转角、开关羊置 `gen`，外层不检查它。两处分支都先令 `trap=false`，所以即使后来置了 `sheep=true`，也进不了要求两者都真的清空地形分支，不能在发奖后自动消格。

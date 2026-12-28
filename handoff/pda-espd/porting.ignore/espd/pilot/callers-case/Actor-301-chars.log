@@ -1,0 +1,22 @@
+
+Callers of "chars" (6):
+
+field com.github.epd.sprout.actors::Actor::chars (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:83
+method      findPath
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1315
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:44
+
+method      findStep
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1338
+
+method      summon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:182
+
+method      flee
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1357
+
+method      useTargeting
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:237
+

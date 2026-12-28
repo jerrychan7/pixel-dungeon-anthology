@@ -1,0 +1,5 @@
+
+Callers of "ZotPhaseSprite.zap" (0):
+
+method com.github.epd.sprout.sprites::ZotPhaseSprite::zap (java) — app/src/main/java/com/github/epd/sprout/sprites/ZotPhaseSprite.java:36
+[i] No callers found for "ZotPhaseSprite.zap"

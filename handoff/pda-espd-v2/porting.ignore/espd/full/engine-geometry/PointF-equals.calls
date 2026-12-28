@@ -1,0 +1,86 @@
+{
+  "symbol": "equals",
+  "targets": [
+    {
+      "name": "equals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 134,
+      "id": "method:9620f70bfd1cd7c2a63bb8af19cf990b",
+      "qualifiedName": "com.watabou.utils::PointF::equals",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "equals",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 134,
+        "id": "method:9620f70bfd1cd7c2a63bb8af19cf990b",
+        "qualifiedName": "com.watabou.utils::PointF::equals",
+        "language": "java"
+      },
+      "roots": [
+        "method:9620f70bfd1cd7c2a63bb8af19cf990b"
+      ],
+      "callers": [
+        {
+          "id": "method:f384a4a0f07d1356ae792ecf4c0723b4",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+          "startLine": 31,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:f384a4a0f07d1356ae792ecf4c0723b4",
+          "target": "method:9620f70bfd1cd7c2a63bb8af19cf990b",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "scroll.equals"
+          },
+          "line": 41,
+          "column": 8,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+      "startLine": 31,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

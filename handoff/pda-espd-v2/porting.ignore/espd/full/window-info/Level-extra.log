@@ -1,0 +1,161 @@
+1457		public String tileName(int tile) {
+1459			if (tile >= Terrain.WATER_TILES) {
+1460				return tileName(Terrain.WATER);
+1461			}
+1462			// && tile<Terrain.WOOL_RUG
+1464			if (tile != Terrain.CHASM && (Terrain.flags[tile] & Terrain.PIT) != 0) {
+1465				return tileName(Terrain.CHASM);
+1466			}
+1468			switch (tile) {
+1469				case Terrain.CHASM:
+1470					return Messages.get(Level.class, "chasm_name");
+1471				case Terrain.EMPTY:
+1472				case Terrain.EMPTY_SP:
+1473				case Terrain.EMPTY_DECO:
+1474				case Terrain.SECRET_TOXIC_TRAP:
+1475				case Terrain.SECRET_FIRE_TRAP:
+1476				case Terrain.SECRET_PARALYTIC_TRAP:
+1477				case Terrain.SECRET_POISON_TRAP:
+1478				case Terrain.SECRET_ALARM_TRAP:
+1479				case Terrain.SECRET_LIGHTNING_TRAP:
+1480					return Messages.get(Level.class, "floor_name");
+1481				case Terrain.GRASS:
+1482					return Messages.get(Level.class, "grass_name");
+1483				case Terrain.WATER:
+1484					return Messages.get(Level.class, "water_name");
+1485				case Terrain.WALL:
+1486				case Terrain.WALL_DECO:
+1487				case Terrain.SECRET_DOOR:
+1488					return Messages.get(Level.class, "wall_name");
+1489				case Terrain.DOOR:
+1490					return Messages.get(Level.class, "closed_door_name");
+1491				case Terrain.OPEN_DOOR:
+1492					return Messages.get(Level.class, "open_door_name");
+1493				case Terrain.ENTRANCE:
+1494					return Messages.get(Level.class, "entrance_name");
+1495				case Terrain.EXIT:
+1496					return Messages.get(Level.class, "exit_name");
+1497				case Terrain.EMBERS:
+1498					return Messages.get(Level.class, "embers_name");
+1499				case Terrain.LOCKED_DOOR:
+1500					return Messages.get(Level.class, "locked_door_name");
+1501				case Terrain.PEDESTAL:
+1502					return Messages.get(Level.class, "pedestal_name");
+1503				case Terrain.BARRICADE:
+1504					return Messages.get(Level.class, "barricade_name");
+1505				case Terrain.HIGH_GRASS:
+1506					return Messages.get(Level.class, "high_grass_name");
+1507				case Terrain.LOCKED_EXIT:
+1508					return Messages.get(Level.class, "locked_exit_name");
+1509				case Terrain.UNLOCKED_EXIT:
+1510					return Messages.get(Level.class, "unlocked_exit_name");
+1511				case Terrain.WELL:
+1512					return Messages.get(Level.class, "well_name");
+1513				case Terrain.EMPTY_WELL:
+1514					return Messages.get(Level.class, "empty_well_name");
+1515				case Terrain.STATUE:
+1516				case Terrain.STATUE_SP:
+1517					return Messages.get(Level.class, "statue_name");
+1518				case Terrain.TOXIC_TRAP:
+1519					return Messages.get(ToxicTrap.class, "name");
+1520				case Terrain.FIRE_TRAP:
+1521					return Messages.get(FireTrap.class, "name");
+1522				case Terrain.PARALYTIC_TRAP:
+1523					return Messages.get(ParalyticTrap.class, "name");
+1524				case Terrain.POISON_TRAP:
+1525					return Messages.get(PoisonTrap.class, "name");
+1526				case Terrain.ALARM_TRAP:
+1527					return Messages.get(AlarmTrap.class, "name");
+1528				case Terrain.LIGHTNING_TRAP:
+1529					return Messages.get(LightningTrap.class, "name");
+1530				case Terrain.GRIPPING_TRAP:
+1531					return Messages.get(GrippingTrap.class, "name");
+1532				case Terrain.SUMMONING_TRAP:
+1533					return Messages.get(SummoningTrap.class, "name");
+1534				case Terrain.INACTIVE_TRAP:
+1535					return Messages.get(Level.class, "inactive_trap_name");
+1536				case Terrain.BOOKSHELF:
+1537					return Messages.get(Level.class, "bookshelf_name");
+1538				case Terrain.ALCHEMY:
+1539					return Messages.get(Level.class, "alchemy_name");
+1540				case Terrain.SHRUB:
+1541					return Messages.get(Level.class, "shrub_name");
+1542				default:
+1543					return "???";
+1544			}
+1545		}
+1547		public String tileDesc(int tile) {
+1549			switch (tile) {
+1550				case Terrain.CHASM:
+1551					return Messages.get(Level.class, "chasm_desc");
+1552				case Terrain.WATER:
+1553					return Messages.get(Level.class, "water_desc");
+1554				case Terrain.ENTRANCE:
+1555					return Messages.get(Level.class, "entrance_desc");
+1556				case Terrain.EXIT:
+1557				case Terrain.UNLOCKED_EXIT:
+1558					return Messages.get(Level.class, "exit_desc");
+1559				case Terrain.EMBERS:
+1560					return Messages.get(Level.class, "embers_desc");
+1561				case Terrain.HIGH_GRASS:
+1562					return Messages.get(Level.class, "high_grass_desc");
+1563				case Terrain.SHRUB:
+1564					return Messages.get(Level.class, "shrub_desc");
+1565				case Terrain.LOCKED_DOOR:
+1566					return Messages.get(Level.class, "locked_door_desc");
+1567				case Terrain.LOCKED_EXIT:
+1568					return Messages.get(Level.class, "locked_exit_desc");
+1569				case Terrain.BARRICADE:
+1570					return Messages.get(Level.class, "barricade_desc");
+1571				case Terrain.TOXIC_TRAP:
+1572				case Terrain.FIRE_TRAP:
+1573				case Terrain.PARALYTIC_TRAP:
+1574				case Terrain.POISON_TRAP:
+1575				case Terrain.ALARM_TRAP:
+1576				case Terrain.LIGHTNING_TRAP:
+1577				case Terrain.GRIPPING_TRAP:
+1578				case Terrain.SUMMONING_TRAP:
+1579					return Messages.get(Level.class, "actrap_desc");
+1580				case Terrain.INACTIVE_TRAP:
+1581					return Messages.get(Level.class, "inactive_trap_desc");
+1582				case Terrain.STATUE:
+1583				case Terrain.STATUE_SP:
+1584					return Messages.get(Level.class, "statue_desc");
+1585				case Terrain.ALCHEMY:
+1586					return Messages.get(Level.class, "alchemy_desc");
+1587				case Terrain.EMPTY_WELL:
+1588					return Messages.get(Level.class, "empty_well_desc");
+1589				default:
+1590					if (tile >= Terrain.WATER_TILES) {
+1591						return tileDesc(Terrain.WATER);
+1592					}
+1593					if ((Terrain.flags[tile] & Terrain.PIT) != 0) {
+1594						return tileDesc(Terrain.CHASM);
+1595					}
+1596					return "";
+1597			}
+1598		}
+1600		public int getWidth() {
+1601			return WIDTH;
+1602		}
+1604		public int getHeight() {
+1605			return HEIGHT;
+1606		}
+1608		public int getLength() {
+1609			return WIDTH * HEIGHT;
+1610		}
+1612		public Point cellToPoint(int cell) {
+1613			return new Point(cell % getWidth(), cell / getWidth());
+1614		}
+1616		public int pointToCell(Point p) {
+1617			return p.x + p.y * getWidth();
+1618		}
+1620		public Mob findMob(int pos) {
+1621			for (Mob mob : mobs) {
+1622				if (mob.pos == pos) {
+1623					return mob;
+1624				}
+1625			}
+1626			return null;
+1627		}
+1628	}

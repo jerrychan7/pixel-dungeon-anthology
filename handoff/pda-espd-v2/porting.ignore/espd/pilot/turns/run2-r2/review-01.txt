@@ -1,0 +1,1 @@
+tree-d786b6d5fe7665da / run2,gate2 / task-39、47、65：两稿摘要一致，原四项的基类路径和两项建议均已解决。差异新增的 162–164 行有直接反例，正在归纳：WandOfBlink:43–46、63–68 传英雄，HeroSprite:68–71 的 place 还重设 Camera.main.target，并非「只改坐标」；镜头拖动后这会影响可见性。CrabKing:113–118、123–141 直接 sprite.move 绕过 Mob.moveSprite，CrabKingSprite:42–54、79–89 只播 run，不建移动补间，靠动画完成唤醒。请保持停笔，等最终结论。

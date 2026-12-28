@@ -1,0 +1,8 @@
+app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java

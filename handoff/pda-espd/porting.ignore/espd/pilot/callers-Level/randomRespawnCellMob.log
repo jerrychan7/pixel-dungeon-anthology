@@ -1,0 +1,46 @@
+
+Callers of "randomRespawnCellMob" (14):
+
+method com.github.epd.sprout.levels::Level::randomRespawnCellMob (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:793
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:219
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:201
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:204
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:132
+
+method      spawnFists
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:82, 83, 84, 85
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:358
+
+method      act
+  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:224
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:82
+
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:143
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:96
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:181
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:199
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:121
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:338
+

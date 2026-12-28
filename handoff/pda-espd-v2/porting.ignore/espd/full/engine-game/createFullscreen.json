@@ -1,0 +1,125 @@
+{
+  "symbol": "createFullscreen",
+  "targets": [
+    {
+      "name": "createFullscreen",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 83,
+      "id": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+      "qualifiedName": "com.watabou.noosa::Camera::createFullscreen",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "createFullscreen",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 83,
+        "id": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+        "qualifiedName": "com.watabou.noosa::Camera::createFullscreen",
+        "language": "java"
+      },
+      "roots": [
+        "method:08195d8c0e5b073a12ee1bde0c8a179e"
+      ],
+      "callers": [
+        {
+          "id": "method:5350817f8b7042e95bb6a8252f178b2e",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 45,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            46
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 50,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            88
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:5350817f8b7042e95bb6a8252f178b2e",
+          "target": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "createFullscreen"
+          },
+          "line": 46,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "method:08195d8c0e5b073a12ee1bde0c8a179e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Camera.createFullscreen"
+          },
+          "line": 88,
+          "column": 13,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 45,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        46
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 50,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        88
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 3000,
+  "truncated": false
+}

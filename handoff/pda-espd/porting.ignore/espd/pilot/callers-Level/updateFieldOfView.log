@@ -1,0 +1,19 @@
+
+Callers of "updateFieldOfView" (5):
+
+method com.github.epd.sprout.levels::Level::updateFieldOfView (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1348
+method      observe
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1273
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:85
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:125
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:48
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:64
+

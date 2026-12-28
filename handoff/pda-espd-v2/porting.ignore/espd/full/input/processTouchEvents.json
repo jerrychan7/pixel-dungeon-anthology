@@ -1,0 +1,86 @@
+{
+  "symbol": "processTouchEvents",
+  "targets": [
+    {
+      "name": "processTouchEvents",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+      "startLine": 19,
+      "id": "method:a4b6ef7bf0b877c171381505d4fa0a57",
+      "qualifiedName": "com.watabou.input::Keys::processTouchEvents",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "input/Keys.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "processTouchEvents",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+        "startLine": 19,
+        "id": "method:a4b6ef7bf0b877c171381505d4fa0a57",
+        "qualifiedName": "com.watabou.input::Keys::processTouchEvents",
+        "language": "java"
+      },
+      "roots": [
+        "method:a4b6ef7bf0b877c171381505d4fa0a57"
+      ],
+      "callers": [
+        {
+          "id": "method:7c57a86de5c1d6657bcc9e10abb36fb3",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 294,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            302
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:7c57a86de5c1d6657bcc9e10abb36fb3",
+          "target": "method:a4b6ef7bf0b877c171381505d4fa0a57",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Keys.processTouchEvents"
+          },
+          "line": 302,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 294,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        302
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 2000,
+  "truncated": false
+}

@@ -1,0 +1,108 @@
+**app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java** — 106 lines, 12 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.effects.Halo;
+9	import com.github.epd.sprout.effects.particles.ElmoParticle;
+10	import com.watabou.noosa.Game;
+11	import com.watabou.noosa.TextureFilm;
+12	import com.watabou.utils.PointF;
+13	
+14	import javax.microedition.khronos.opengles.GL10;
+15	
+16	public class TinkererSprite extends MobSprite {
+17	
+18		private Shield shield;
+19	
+20		public TinkererSprite() {
+21			super();
+22	
+23			texture(Assets.TINKERER1);
+24	
+25			TextureFilm frames = new TextureFilm(texture, 12, 14);
+26	
+27			idle = new Animation(10, true);
+28			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3,
+29					3, 3, 3, 3, 3, 2, 1);
+30	
+31			run = new Animation(20, true);
+32			run.frames(frames, 0);
+33	
+34			die = new Animation(20, false);
+35			die.frames(frames, 0);
+36	
+37			play(idle);
+38		}
+39	
+40		@Override
+41		public void link(Char ch) {
+42			super.link(ch);
+43	
+44			if (shield == null) {
+45				parent.add(shield = new Shield());
+46			}
+47		}
+48	
+49		@Override
+50		public void die() {
+51			super.die();
+52	
+53			if (shield != null) {
+54				shield.putOut();
+55			}
+56			emitter().start(ElmoParticle.FACTORY, 0.03f, 60);
+57		}
+58	
+59		public class Shield extends Halo {
+60	
+61			private float phase;
+62	
+63			public Shield() {
+64	
+65				super(14, 0xBBAACC, 1f);
+66	
+67				am = -1;
+68				aa = +1;
+69	
+70				phase = 1;
+71			}
+72	
+73			@Override
+74			public void update() {
+75				super.update();
+76	
+77				if (phase < 1) {
+78					if ((phase -= Game.elapsed) <= 0) {
+79						killAndErase();
+80					} else {
+81						scale.set((2 - phase) * radius / RADIUS);
+82						am = phase * (-1);
+83						aa = phase * (+1);
+84					}
+85				}
+86	
+87				if (visible = TinkererSprite.this.visible) {
+88					PointF p = TinkererSprite.this.center();
+89					point(p.x, p.y);
+90				}
+91			}
+92	
+93			@Override
+94			public void draw() {
+95				GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+96				super.draw();
+97				GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+98			}
+99	
+100			public void putOut() {
+101				phase = 0.999f;
+102			}
+103		}
+104	
+105	}
+106	

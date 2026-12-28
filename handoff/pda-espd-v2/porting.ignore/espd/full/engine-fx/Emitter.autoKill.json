@@ -1,0 +1,43 @@
+{
+  "symbol": "autoKill",
+  "targets": [
+    {
+      "name": "autoKill",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 30,
+      "id": "field:7ecf463474868aa463f12e99bbfb3f09",
+      "qualifiedName": "com.watabou.noosa.particles::Emitter::autoKill",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Emitter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "autoKill",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+        "startLine": 30,
+        "id": "field:7ecf463474868aa463f12e99bbfb3f09",
+        "qualifiedName": "com.watabou.noosa.particles::Emitter::autoKill",
+        "language": "java"
+      },
+      "roots": [
+        "field:7ecf463474868aa463f12e99bbfb3f09"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

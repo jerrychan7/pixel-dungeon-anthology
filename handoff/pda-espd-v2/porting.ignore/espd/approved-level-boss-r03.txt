@@ -1,0 +1,1 @@
+level-boss|full/level-boss/round-03|8203a05b1f0c203eab0e7fb42476e757b629fe748d322c454b8ef9c8b0804fec|说明首领层的触发和解封|简单发芽的五场首领战怎样触发、掉钥匙后哪些门会开，以及第26层祭台和读档行为

@@ -1,0 +1,17 @@
+
+Callers of "pitCell" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::Level::pitCell (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1055 (2):
+
+method      fall
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:377
+
+method      pitCell
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:379
+
+
+method com.github.epd.sprout.levels::RegularLevel::pitCell (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:371 (1):
+
+method      pitCell
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1055
+

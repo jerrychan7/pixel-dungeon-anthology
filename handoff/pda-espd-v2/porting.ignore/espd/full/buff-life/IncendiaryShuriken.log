@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java** — 61 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.Fire;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Burning;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.scenes.GameScene;
+13	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+14	
+15	public class IncendiaryShuriken extends MissileWeapon {
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			image = ItemSpriteSheet.SHURIKEN;
+20	
+21			STR = 13;
+22	
+23			MIN = 2;
+24			MAX = 6;
+25	
+26			DLY = 0.5f;
+27		}
+28	
+29		public IncendiaryShuriken() {
+30			this(1);
+31		}
+32	
+33		public IncendiaryShuriken(int number) {
+34			super();
+35			quantity = number;
+36		}
+37	
+38		@Override
+39		protected void onThrow(int cell) {
+40			Char enemy = Actor.findChar(cell);
+41			if ((enemy == null || enemy == curUser) && Level.flamable[cell])
+42				GameScene.add(Blob.seed(cell, 4, Fire.class));
+43	
+44			else
+45				super.onThrow(cell);
+46		}
+47	
+48		@Override
+49		public void proc(Char attacker, Char defender, int damage) {
+50			Buff.affect(defender, Burning.class).reignite(defender);
+51			super.proc(attacker, defender, damage);
+52		}
+53	
+54		@Override
+55		public String desc() {
+56			return Messages.get(Shuriken.class, "desc");
+57		}
+58	
+59	
+60	}
+61	

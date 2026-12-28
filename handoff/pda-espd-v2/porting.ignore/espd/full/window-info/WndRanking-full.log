@@ -1,0 +1,268 @@
+27	public class WndRanking extends WndTabbed {
+29		private static final String TXT_ERROR = Messages.get(WndRanking.class, "error");
+31		private static final String TXT_STATS = Messages.get(WndRanking.class, "stats");
+32		private static final String TXT_ITEMS = Messages.get(WndRanking.class, "items");
+34		private static final int WIDTH = 115;
+35		private static final int HEIGHT = 202;
+37		private Thread thread;
+38		private String error = null;
+40		private Image busy;
+42		public WndRanking(final String gameFile) {
+44			super();
+45			resize(WIDTH, HEIGHT);
+47			thread = new Thread() {
+48				@Override
+49				public void run() {
+50					try {
+51						Dungeon.loadGame(gameFile);
+52					} catch (Exception e) {
+53						error = TXT_ERROR;
+54					}
+55				}
+56			};
+57			thread.start();
+59			busy = Icons.BUSY.get();
+60			busy.origin.set(busy.width / 2, busy.height / 2);
+61			busy.angularSpeed = 720;
+62			busy.x = (WIDTH - busy.width) / 2;
+63			busy.y = (HEIGHT - busy.height) / 2;
+64			add(busy);
+65		}
+67		@Override
+68		public void update() {
+69			super.update();
+71			if (thread != null && !thread.isAlive()) {
+72				thread = null;
+73				if (error == null) {
+74					remove(busy);
+75					createControls();
+76				} else {
+77					hide();
+78					Game.scene().add(new WndError(TXT_ERROR));
+79				}
+80			}
+81		}
+83		private void createControls() {
+85			String[] labels = {TXT_STATS, TXT_ITEMS};
+86			Group[] pages = {new StatsTab(), new ItemsTab()};
+88			for (int i = 0; i < pages.length; i++) {
+90				add(pages[i]);
+92				Tab tab = new RankingTab(labels[i], pages[i]);
+93				add(tab);
+94			}
+96			layoutTabs();
+98			select(0);
+99		}
+101		private class RankingTab extends LabeledTab {
+103			private Group page;
+105			public RankingTab(String label, Group page) {
+106				super(label);
+107				this.page = page;
+108			}
+110			@Override
+111			protected void select(boolean value) {
+112				super.select(value);
+113				if (page != null) {
+114					page.visible = page.active = selected;
+115				}
+116			}
+117		}
+119		private class StatsTab extends Group {
+121			private static final int GAP = 4;
+123			private final String TXT_TITLE = Messages.get(WndRanking.class, "title");
+125			private final String TXT_CHALLENGES = Messages.get(WndRanking.class, "challenges");
+127			private final String TXT_HEALTH = Messages.get(WndRanking.class, "health");
+128			private final String TXT_STR = Messages.get(WndRanking.class, "str");
+129			private final String TXT_TEST = Messages.get(WndRanking.class, "test");
+131			private final String TXT_DURATION = Messages.get(WndRanking.class, "duration");
+133			private final String TXT_DEPTH = Messages.get(WndRanking.class, "depth");
+134			private final String TXT_ENEMIES = Messages.get(WndRanking.class, "enemies");
+135			private final String TXT_ANKHS = Messages.get(WndRanking.class, "ankhs");
+136			private final String TXT_WATERS = Messages.get(WndRanking.class, "waters");
+137			private final String TXT_SHADOW = Messages.get(WndRanking.class, "shadow");
+139			public StatsTab() {
+140				super();
+142				String heroClass = Dungeon.hero.className();
+144				IconTitle title = new IconTitle();
+145				title.icon(HeroSprite.avatar(Dungeon.hero.heroClass,
+146						Dungeon.hero.tier()));
+147				title.label(Utils.format(TXT_TITLE, Dungeon.hero.lvl, heroClass)
+148						.toUpperCase(Locale.ENGLISH));
+149				title.color(Window.SHPX_COLOR);
+150				title.setRect(0, 0, WIDTH, 0);
+151				add(title);
+153				float pos = title.bottom();
+155				pos += GAP + GAP;
+157				pos = statSlot(this, TXT_STR, Integer.toString(Dungeon.hero.STR),
+158						pos);
+159				pos = statSlot(this, TXT_HEALTH, Integer.toString(Dungeon.hero.HT),
+160						pos);
+162				pos += GAP;
+164				pos = statSlot(this, (Dungeon.playtest ? TXT_TEST : TXT_DURATION),
+165						Integer.toString((int) Statistics.duration), pos);
+167				pos += GAP;
+169				pos = statSlot(this, TXT_DEPTH,
+170						Integer.toString(Statistics.deepestFloor), pos);
+171				pos = statSlot(this, TXT_ENEMIES,
+172						Integer.toString(Statistics.enemiesSlain), pos);
+174				pos += GAP;
+176				pos = statSlot(this, TXT_ANKHS,
+177						Integer.toString(Statistics.ankhsUsed), pos);
+179				pos += GAP;
+180				pos = statSlot(this, TXT_WATERS,
+181						Integer.toString(Statistics.waters), pos);
+182				pos = statSlot(this, TXT_SHADOW,
+183						Integer.toString(Statistics.shadowYogsKilled), pos);
+184			}
+186			private float statSlot(Group parent, String label, String value,
+187			                       float pos) {
+189				RenderedText txt = PixelScene.renderText(label, 7);
+190				txt.y = pos;
+191				parent.add(txt);
+193				txt = PixelScene.renderText(value, 7);
+194				txt.x = PixelScene.align(WIDTH * 0.65f);
+195				txt.y = pos;
+196				parent.add(txt);
+198				return pos + GAP + txt.baseLine();
+199			}
+200		}
+202		private class ItemsTab extends Group {
+204			private float pos;
+206			public ItemsTab() {
+207				super();
+209				Belongings stuff = Dungeon.hero.belongings;
+210				if (stuff.weapon != null) {
+211					addItem(stuff.weapon);
+212				}
+213				if (stuff.armor != null) {
+214					addItem(stuff.armor);
+215				}
+216				if (stuff.misc1 != null) {
+217					addItem(stuff.misc1);
+218				}
+219				if (stuff.misc2 != null) {
+220					addItem(stuff.misc2);
+221				}
+222				if (stuff.misc3 != null) {
+223					addItem(stuff.misc3);
+224				}
+225				if (stuff.misc4 != null) {
+226					addItem(stuff.misc4);
+227				}
+229				pos = 0;
+230				for (int i = 0; i < 4; i++) {
+231					if (Dungeon.quickslot.getItem(i) != null) {
+232						QuickSlotButton slot = new QuickSlotButton(
+233								Dungeon.quickslot.getItem(i));
+235						slot.setRect(pos, 173, 28, 28);
+237						add(slot);
+239					} else {
+240						ColorBlock bg = new ColorBlock(28, 28, 0xFF4A4D44);
+241						bg.x = pos;
+242						bg.y = 173;
+243						add(bg);
+244					}
+245					pos += 29;
+246				}
+247			}
+249			private void addItem(Item item) {
+250				ItemButton slot = new ItemButton(item);
+251				slot.setRect(0, pos, width, ItemButton.HEIGHT);
+252				add(slot);
+254				pos += slot.height() + 1;
+255			}
+256		}
+258		private class ItemButton extends Button {
+260			public static final int HEIGHT = 28;
+262			private Item item;
+264			private ItemSlot slot;
+265			private ColorBlock bg;
+266			private RenderedText name;
+268			public ItemButton(Item item) {
+270				super();
+272				this.item = item;
+274				slot.item(item);
+275				if (item.cursed && item.cursedKnown) {
+276					bg.ra = +0.2f;
+277					bg.ga = -0.1f;
+278				} else if (!item.isIdentified()) {
+279					bg.ra = 0.1f;
+280					bg.ba = 0.1f;
+281				}
+282			}
+284			@Override
+285			protected void createChildren() {
+287				bg = new ColorBlock(HEIGHT, HEIGHT, 0xFF4A4D44);
+288				add(bg);
+290				slot = new ItemSlot();
+291				add(slot);
+293				name = PixelScene.renderText("?", 7);
+294				add(name);
+296				super.createChildren();
+297			}
+299			@Override
+300			protected void layout() {
+301				bg.x = x;
+302				bg.y = y;
+304				slot.setRect(x, y, HEIGHT, HEIGHT);
+306				name.x = slot.right() + 2;
+307				name.y = y + (height - name.baseLine()) / 2;
+309				String str = Utils.capitalize(item.name());
+310				name.text(str);
+311				if (name.width() > width - name.x) {
+312					do {
+313						str = str.substring(0, str.length() - 1);
+314						name.text(str + "...");
+315					} while (name.width() > width - name.x);
+316				}
+318				super.layout();
+319			}
+321			@Override
+322			protected void onTouchDown() {
+323				bg.brightness(1.5f);
+324				Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
+325			}
+327			@Override
+328			protected void onTouchUp() {
+329				bg.brightness(1.0f);
+330			}
+332			@Override
+333			protected void onClick() {
+334				Game.scene().add(new WndItem(null, item));
+335			}
+336		}
+338		private class QuickSlotButton extends ItemSlot {
+340			public static final int HEIGHT = 28;
+342			private Item item;
+343			private ColorBlock bg;
+345			QuickSlotButton(Item item) {
+346				super(item);
+347				this.item = item;
+348			}
+350			@Override
+351			protected void createChildren() {
+352				bg = new ColorBlock(HEIGHT, HEIGHT, 0xFF4A4D44);
+353				add(bg);
+355				super.createChildren();
+356			}
+358			@Override
+359			protected void layout() {
+360				bg.x = x;
+361				bg.y = y;
+363				super.layout();
+364			}
+366			@Override
+367			protected void onTouchDown() {
+368				bg.brightness(1.5f);
+369				Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
+370			}
+372			@Override
+373			protected void onTouchUp() {
+374				bg.brightness(1.0f);
+375			}
+377			@Override
+378			protected void onClick() {
+379				Game.scene().add(new WndItem(null, item));
+380			}
+381		}
+382	}

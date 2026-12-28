@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Javelin.java** — 55 lines, 8 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Cripple;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.watabou.utils.Random;
+11	
+12	public class Javelin extends MissileWeapon {
+13	
+14		{
+15			name = Messages.get(this, "name");
+16			image = ItemSpriteSheet.JAVELIN;
+17	
+18			STR = 15;
+19	
+20			MIN = 2;
+21			MAX = 15;
+22		}
+23	
+24		public Javelin() {
+25			this(1);
+26		}
+27	
+28		public Javelin(int number) {
+29			super();
+30			quantity = number;
+31		}
+32	
+33		@Override
+34		public void proc(Char attacker, Char defender, int damage) {
+35			super.proc(attacker, defender, damage);
+36			Buff.prolong(defender, Cripple.class, Cripple.DURATION);
+37		}
+38	
+39		@Override
+40		public String desc() {
+41			return Messages.get(this, "desc");
+42		}
+43	
+44		@Override
+45		public Item random() {
+46			quantity = Random.Int(5, 15);
+47			return this;
+48		}
+49	
+50		@Override
+51		public int price() {
+52			return 12 * quantity;
+53		}
+54	}
+55	

@@ -1,0 +1,80 @@
+
+Callers of "mobPress" — 10 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::DragonCaveLevel::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:314 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+
+
+method com.github.epd.sprout.levels::Level::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1235 (7):
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:127
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:42
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:68
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:421
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:131
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:84, 86
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:101
+
+
+method com.github.epd.sprout.levels::MinesBossLevel::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:144 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+
+
+method com.github.epd.sprout.levels::SafeLevel::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:259 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+
+
+method com.github.epd.sprout.levels::SokobanCastle::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:375 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+
+
+method com.github.epd.sprout.levels::SokobanIntroLevel::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:282 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+
+
+method com.github.epd.sprout.levels::SokobanPuzzlesLevel::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:375 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+
+
+method com.github.epd.sprout.levels::SokobanTeleportLevel::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:377 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+
+
+method com.github.epd.sprout.levels::SokobanVaultLevel::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:313 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+
+
+method com.github.epd.sprout.levels::TownLevel::mobPress (java) — app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:420 (1):
+
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1235
+

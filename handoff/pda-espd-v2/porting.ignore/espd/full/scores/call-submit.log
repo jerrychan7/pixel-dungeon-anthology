@@ -1,0 +1,13 @@
+
+Callers of "submit" (3):
+
+method com.github.epd.sprout::Rankings::submit (java) — app/src/main/java/com/github/epd/sprout/Rankings.java:36
+method      win
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1260
+
+method      fail
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1247
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:67
+

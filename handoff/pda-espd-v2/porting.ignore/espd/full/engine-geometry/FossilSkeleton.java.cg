@@ -1,0 +1,114 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java** — 112 lines, 11 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.items.Generator;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.FossilSkeletonSprite;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.github.epd.sprout.utils.Utils;
+14	import com.watabou.noosa.audio.Sample;
+15	import com.watabou.utils.PathFinder;
+16	import com.watabou.utils.Random;
+17	
+18	public class FossilSkeleton extends Mob {
+19	
+20		private static final String TXT_HERO_KILLED = Messages.get(FossilSkeleton.class, "kill");
+21	
+22		{
+23			name = Messages.get(this, "name");
+24			spriteClass = FossilSkeletonSprite.class;
+25	
+26			HP = HT = 30 + (adj(0) * Random.NormalIntRange(3, 7));
+27			defenseSkill = 9 + adj(1);
+28	
+29			EXP = 5;
+30			maxLvl = 10;
+31	
+32			loot = Generator.Category.WEAPON;
+33			lootChance = 0.2f;
+34	
+35			properties.add(Property.UNDEAD);
+36		}
+37	
+38		@Override
+39		public int damageRoll() {
+40			return Random.NormalIntRange(10 + adj(0), 16 + adj(3));
+41		}
+42	
+43		@Override
+44		protected float attackDelay() {
+45			return 1.2f;
+46		}
+47	
+48		@Override
+49		public void die(Object cause) {
+50	
+51			super.die(cause);
+52	
+53			boolean heroKilled = false;
+54			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+55				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+56				if (ch != null && ch.isAlive()) {
+57					int damage = Math.max(0,
+58							Random.NormalIntRange(3, 8) - Random.IntRange(0, ch.dr() / 2));
+59					ch.damage(damage, this);
+60					if (ch == Dungeon.hero && !ch.isAlive()) {
+61						heroKilled = true;
+62					}
+63				}
+64			}
+65	
+66			if (Dungeon.visible[pos]) {
+67				Sample.INSTANCE.play(Assets.SND_BONES);
+68			}
+69	
+70			if (heroKilled) {
+71				Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+72						Utils.indefinite(name)));
+73				GLog.n(TXT_HERO_KILLED);
+74			}
+75		}
+76	
+77		@Override
+78		protected Item createLoot() {
+79			Item loot = Generator.random(Generator.Category.WEAPON);
+80			for (int i = 0; i < 2; i++) {
+81				Item l = Generator.random(Generator.Category.WEAPON);
+82				if (l.level < loot.level) {
+83					loot = l;
+84				}
+85			}
+86	
+87			Item.autocollect(loot, pos);
+88	
+89			return loot;
+90		}
+91	
+92		@Override
+93		public int attackSkill(Char target) {
+94			return 12 + adj(0);
+95		}
+96	
+97		@Override
+98		public int dr() {
+99			return 5 + adj(0);
+100		}
+101	
+102		@Override
+103		public String defenseVerb() {
+104			return Messages.get(this, "def");
+105		}
+106	
+107		@Override
+108		public String description() {
+109			return Messages.get(this, "desc");
+110		}
+111	}
+112	

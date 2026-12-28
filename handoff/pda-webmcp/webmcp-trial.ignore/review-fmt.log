@@ -1,0 +1,2 @@
+$ oxfmt src/ui/trial.ts src/ui/trial.test.ts src/ui/trial.browser.test.tsx src/ui/main.tsx
+Finished in 5ms on 4 files using 28 threads.

@@ -1,0 +1,18 @@
+
+Callers of "onThrow" (20):
+
+method com.github.epd.sprout.items::Item::onThrow (java) — app/src/main/java/com/github/epd/sprout/items/Item.java:142
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:90
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/ActiveMrDestructo.java:72
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:168
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:140, 142, 144, 146, 148, 151, 154, 157
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:74

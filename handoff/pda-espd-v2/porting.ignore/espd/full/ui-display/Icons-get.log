@@ -1,0 +1,76 @@
+
+Callers of "get" (24):
+
+method com.github.epd.sprout.ui::Icons::get (java) — app/src/main/java/com/github/epd/sprout/ui/Icons.java:13
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:57, 97
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/ExitButton.java:27
+
+method      WndRanking
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:59
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:37
+
+method      Compass
+  app/src/main/java/com/github/epd/sprout/ui/Compass.java:23
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:171
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java:25
+
+method      Record
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:192, 206
+
+method      BusyIndicator
+  app/src/main/java/com/github/epd/sprout/ui/BusyIndicator.java:11
+
+method      WndError
+  app/src/main/java/com/github/epd/sprout/windows/WndError.java:12
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/HelpButton.java:25
+
+method      icon
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:282, 284, 286, 288, 290, 292, 294
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java:26
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:26
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java:25
+
+method      checked
+  app/src/main/java/com/github/epd/sprout/ui/CheckBox.java:39
+
+method      Sleep
+  app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java:55
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:93
+
+method      CheckBox
+  app/src/main/java/com/github/epd/sprout/ui/CheckBox.java:13
+
+method      WndGame
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:62
+
+method      get
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:14
+
+method      get
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:127, 129, 131, 133
+
+method      Alert
+  app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java:71
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:24
+

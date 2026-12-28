@@ -1,0 +1,13 @@
+
+Callers of "resume" (3):
+
+method com.github.epd.sprout.actors.hero::Hero::resume (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:604
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:40
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:71
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:49
+

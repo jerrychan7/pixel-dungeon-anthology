@@ -1,0 +1,119 @@
+map	pilot/map	task-79/map	c2e4500d:a370e2d	pilot	1	123	1628	Level
+turns	pilot/turns	task-79/turns	c2e4500d:a370e2d	pilot	1	41	302	Actor
+hunger	pilot/hunger	task-79/hunger	c2e4500d:a370e2d	pilot	1	16	156	Hunger
+pet-experience	pilot/pet-experience	task-79/pet-experience	c2e4500d:a370e2d	pilot	1	39	299	PET
+assets	espd-v2/assets	task-79/assets	c2e4500d:a370e2d	full/assets	1	188	206	Assets
+world	espd-v2/world	task-79/world	c2e4500d:a370e2d	full/world	1	165	1373	Dungeon
+scores	espd-v2/scores	task-79/scores	c2e4500d:a370e2d	full/scores	4	120	588	Badges Rankings ResultDescriptions Statistics
+progress	espd-v2/progress	task-79/progress	c2e4500d:a370e2d	full/progress	5	80	513	Bones Challenges GamesInProgress Journal QuickSlot
+settings	espd-v2/settings	task-79/settings	c2e4500d:a370e2d	full/settings	2	114	543	Preferences ShatteredPixelDungeon
+terrain-view	espd-v2/terrain-view	task-79/terrain-view	c2e4500d:a370e2d	full/terrain-view	3	51	334	Chrome DungeonTilemap FogOfWar
+character	espd-v2/character	task-79/character	c2e4500d:a370e2d	full/character	1	63	569	Char
+hero	espd-v2/hero	task-79/hero	c2e4500d:a370e2d	full/hero	1	113	1973	Hero
+hero-types	espd-v2/hero-types	task-79/hero-types	c2e4500d:a370e2d	full/hero-types	4	106	823	Belongings HeroAction HeroClass HeroSubClass
+blob-gas	espd-v2/blob-gas	task-79/blob-gas	c2e4500d:a370e2d	full/blob-gas	13	72	926	Blob ConfusionGas CorruptGas Fire Foliage Freezing GooWarn ParalyticGas Regrowth StenchGas ToxicGas VenomGas Web
+wells	espd-v2/wells	task-79/wells	c2e4500d:a370e2d	full/wells	9	69	965	Alchemy Alter Portal Water WaterOfAwareness WaterOfHealth WaterOfTransmutation WaterOfUpgradeEating WellWater
+buff-life	espd-v2/buff-life	task-79/buff-life	c2e4500d:a370e2d	full/buff-life	11	87	749	BerryRegeneration Buff Burning Chill Drowsy FlavourBuff Frost MagicalSleep Paralysis Regeneration Sleep
+buff-combat	espd-v2/buff-combat	task-79/buff-combat	c2e4500d:a370e2d	full/buff-combat	12	98	634	Barkskin Bleeding Combo EarthImbue FireImbue Fury PinCushion Shield SnipersMark Strength ToxicImbue Weakness
+buff-status	espd-v2/buff-status	task-79/buff-status	c2e4500d:a370e2d	full/buff-status	14	100	698	Cripple GasesImmunity Haste Invisibility Levitation LokisPoison MagicImmunity Ooze Poison Roots Shadows Slow Speed Venom
+buff-mind	espd-v2/buff-mind	task-79/buff-mind	c2e4500d:a370e2d	full/buff-mind	12	78	456	Amok Awareness Blindness Charm CountDown Dewcharge FullMoonStrength LichenDrop Light MindVision Terror Vertigo
+mob	espd-v2/mob	task-79/mob	c2e4500d:a370e2d	full/mob	2	100	1268	Bestiary Mob
+boss-yog	espd-v2/boss-yog	task-79/boss-yog	c2e4500d:a370e2d	full/boss-yog	2	92	913	ShadowYog Yog
+boss-zot	espd-v2/boss-zot	task-79/boss-zot	c2e4500d:a370e2d	full/boss-zot	6	111	1285	Eye MagicEye OrbOfZotMob Otiluke Zot ZotPhase
+boss-king	espd-v2/boss-king	task-79/boss-king	c2e4500d:a370e2d	full/boss-king	9	121	1245	DwarfKingTomb DwarfLich FossilSkeleton King MossySkeleton Skeleton SkeletonHand1 SkeletonHand2 SkeletonKing
+boss-goo	espd-v2/boss-goo	task-79/boss-goo	c2e4500d:a370e2d	full/boss-goo	6	102	1059	Acidic DemonGoo Goo Lichen PoisonGoo Swarm
+boss-tengu	espd-v2/boss-tengu	task-79/boss-tengu	c2e4500d:a370e2d	full/boss-tengu	9	132	1328	Assassin Bandit BanditKing GoldThief Tengu TenguDen TenguEscape Thief ThiefKing
+mob-robots	espd-v2/mob-robots	task-79/mob-robots	c2e4500d:a370e2d	full/mob-robots	9	156	1749	BrokenRobot ControlPanel DM300 LitTower MrDestructo MrDestructo2dot0 SeekingBomb SeekingClusterBomb Tower
+mob-guards	espd-v2/mob-guards	task-79/mob-guards	c2e4500d:a370e2d	full/mob-guards	8	131	1295	FishProtector FlyingProtector ForestProtector GraveProtector MineSentinel Sentinel SokobanSentinel VaultProtector
+mob-water	espd-v2/mob-water	task-79/mob-water	c2e4500d:a370e2d	full/mob-water	8	126	1337	AlbinoPiranha Bee Crab CrabKing HermitCrab Piranha Shell SteelBee
+mob-rats	espd-v2/mob-rats	task-79/mob-rats	c2e4500d:a370e2d	full/mob-rats	11	131	1391	Albino Bat BlueCat BlueWraith BrownBat GreyRat Rat RatBoss RedWraith SpectralRat Wraith
+mob-humans	espd-v2/mob-humans	task-79/mob-humans	c2e4500d:a370e2d	full/mob-humans	10	98	910	Brute Gnoll GreyOni Monk Oni Senior Shaman Shielded Succubus Warlock
+mob-other	espd-v2/mob-other	task-79/mob-other	c2e4500d:a370e2d	full/mob-other	10	136	1270	AdultDragonViolet Elemental Golem Gullin Kupua Mimic MonsterBox Scorpio Spinner Statue
+npc-ghost	espd-v2/npc-ghost	task-79/npc-ghost	c2e4500d:a370e2d	full/npc-ghost	3	119	1180	Blacksmith Blacksmith2 Ghost
+npc-trade	espd-v2/npc-trade	task-79/npc-trade	c2e4500d:a370e2d	full/npc-trade	6	112	860	Imp ImpShopkeeper NPC OtilukeNPC Shopkeeper Wandmaker
+npc-craft	espd-v2/npc-craft	task-79/npc-craft	c2e4500d:a370e2d	full/npc-craft	8	108	862	MirrorImage SeekingBombNPC SeekingClusterBombNPC Tinkerer1 Tinkerer2 Tinkerer3 Tinkerer4 Tinkerer5
+npc-sheep	espd-v2/npc-sheep	task-79/npc-sheep	c2e4500d:a370e2d	full/npc-sheep	7	53	555	RatKing RatKingDen SheepSokoban SheepSokobanBlack SheepSokobanCorner SheepSokobanStop SheepSokobanSwitch
+pet-dragons	espd-v2/pet-dragons	task-79/pet-dragons	c2e4500d:a370e2d	full/pet-dragons	5	94	1053	BlueDragon GreenDragon RedDragon ShadowDragon VioletDragon
+pet-others	espd-v2/pet-others	task-79/pet-others	c2e4500d:a370e2d	full/pet-others	7	98	1131	Bunny Fairy Scorpion Spider SugarplumFairy Velocirooster bee
+fx-spells	espd-v2/fx-spells	task-79/fx-spells	c2e4500d:a370e2d	full/fx-spells	5	129	901	Beam Degradation Fireball Lightning MagicMissile
+fx-environment	espd-v2/fx-environment	task-79/fx-environment	c2e4500d:a370e2d	full/fx-environment	11	120	1093	BlobEmitter CellEmitter Flare Halo IceBlock Pushing Ripple ShadowBox Speck Splash TorchHalo
+fx-labels	espd-v2/fx-labels	task-79/fx-labels	c2e4500d:a370e2d	full/fx-labels	10	124	930	BadgeBanner BannerSprites CheckedCell Effects EmoIcon FloatingText Identification SpellSprite Surprise Wound
+fx-particles	espd-v2/fx-particles	task-79/fx-particles	c2e4500d:a370e2d	full/fx-particles	19	124	1101	BlastParticle BloodParticle EarthParticle ElmoParticle EnergyParticle FlameParticle FlowParticle LeafParticle PoisonParticle PurpleParticle RainbowParticle ShadowParticle ShaftParticle SmokeParticle SnowParticle SparkParticle WebParticle WindParticle WoolParticle
+item	espd-v2/item	task-79/item	c2e4500d:a370e2d	full/item	2	102	727	Item ItemStatusHandler
+equipment	espd-v2/equipment	task-79/equipment	c2e4500d:a370e2d	full/equipment	6	144	1799	EquipableItem Generator Gold Heap KindOfWeapon KindofMisc
+eggs	espd-v2/eggs	task-79/eggs	c2e4500d:a370e2d	full/eggs	3	126	856	EasterEgg Egg ShadowDragonEgg
+dew	espd-v2/dew	task-79/dew	c2e4500d:a370e2d	full/dew	7	88	1035	DewVial Dewdrop RedDewdrop ReturnBeacon TownReturnBeacon VioletDewdrop YellowDewdrop
+armor	espd-v2/armor	task-79/armor	c2e4500d:a370e2d	full/armor	11	118	1018	Armor ClassArmor ClothArmor HuntressArmor LeatherArmor MageArmor MailArmor PlateArmor RogueArmor ScaleArmor WarriorArmor
+glyphs	espd-v2/glyphs	task-79/glyphs	c2e4500d:a370e2d	full/glyphs	10	69	665	Affection AntiEntropy Bounce Displacement Entanglement Metabolism Multiplicity Potential Stench Viscosity
+bags	espd-v2/bags	task-79/bags	c2e4500d:a370e2d	full/bags	12	76	613	AnkhChain Bag KeyRing PotionBandolier ScrollHolder SeedPouch WandHolster GoldenKey GoldenSkeletonKey IronKey Key SkeletonKey
+artifact-core	espd-v2/artifact-core	task-79/artifact-core	c2e4500d:a370e2d	full/artifact-core	5	104	1039	AlchemistsToolkit Artifact CapeOfThorns ChaliceOfBlood HornOfPlenty
+artifact-time	espd-v2/artifact-time	task-79/artifact-time	c2e4500d:a370e2d	full/artifact-time	4	103	1045	CloakOfShadows LloydsBeacon MasterThievesArmband TimekeepersHourglass
+artifact-rose	espd-v2/artifact-rose	task-79/artifact-rose	c2e4500d:a370e2d	full/artifact-rose	6	155	1794	DriedRose RingOfDisintegration RingOfFrost SandalsOfNature TalismanOfForesight UnstableSpellbook
+bombs	espd-v2/bombs	task-79/bombs	c2e4500d:a370e2d	full/bombs	6	150	1637	Bomb ClusterBomb DizzyBomb DumplingBomb FishingBomb SmartBomb
+bomb-devices	espd-v2/bomb-devices	task-79/bomb-devices	c2e4500d:a370e2d	full/bomb-devices	8	82	819	ActiveMrDestructo ActiveMrDestructo2 HolyHandGrenade InactiveMrDestructo InactiveMrDestructo2 OrbOfZot SeekingBombItem SeekingClusterBombItem
+consumables	espd-v2/consumables	task-79/consumables	c2e4500d:a370e2d	full/consumables	5	93	783	Ankh Honeypot SteelHoneypot TomeOfMastery Torch
+upgrade	espd-v2/upgrade	task-79/upgrade	c2e4500d:a370e2d	full/upgrade	10	108	880	AdamantArmor AdamantRing AdamantWand AdamantWeapon ArmorKit Stylus UpgradeBlobRed UpgradeBlobViolet UpgradeBlobYellow Weightstone
+food	espd-v2/food	task-79/food	c2e4500d:a370e2d	full/food	23	150	2045	Blackberry Blandfruit BlueMilk Blueberry ChargrilledMeat Cloudberry DeathCap Earthstar Food FrozenCarpaccio FullMoonberry GoldenJelly GoldenNut JackOLantern Meat Moonberry MysteryMeat Nut OverpricedRation Pasty PixieParasol PotionOfConstitution ToastedNut
+help	espd-v2/help	task-79/help	c2e4500d:a370e2d	full/help	16	70	544	HelpIntro HelpAdamant HelpMrdestructo HelpPortalItem ItemIntro BugSolve DemonFloors GameProgress HelpIndex WndHelp WndHlpCatIntro WndHlpCatItem WndHlpCatItemMisc WndHlpCatMec WndHlpCatTS WndRecoverSave
+misc	espd-v2/misc	task-79/misc	c2e4500d:a370e2d	full/misc	6	74	769	AutoPotion MiscEquippable Rice Spectacles Towel Whistle
+potions	espd-v2/potions	task-79/potions	c2e4500d:a370e2d	full/potions	16	122	1134	Potion PotionOfExperience PotionOfFrost PotionOfHaste PotionOfHealing PotionOfInvisibility PotionOfLevitation PotionOfLiquidFlame PotionOfMending PotionOfMight PotionOfMindVision PotionOfOverHealing PotionOfParalyticGas PotionOfPurity PotionOfStrength PotionOfToxicGas
+quest	espd-v2/quest	task-79/quest	c2e4500d:a370e2d	full/quest	20	113	998	Amulet Anvil BlueNornStone CorpseDust DarkGold DwarfHammer DwarfToken GreenNornStone Mushroom NornStone OrangeNornStone Pickaxe PuddingCup PurpleNornStone RatSkull SanChikarahDeath SanChikarahLife SanChikarahTranscend StoneOre YellowNornStone
+rings	espd-v2/rings	task-79/rings	c2e4500d:a370e2d	full/rings	12	97	697	Ring RingOfAccuracy RingOfElements RingOfEvasion RingOfForce RingOfFuror RingOfHaste RingOfMagic RingOfMight RingOfSharpshooting RingOfTenacity RingOfWealth
+scrolls	espd-v2/scrolls	task-79/scrolls	c2e4500d:a370e2d	full/scrolls	16	115	1314	InventoryScroll Scroll ScrollOfIdentify ScrollOfLullaby ScrollOfMagicMapping ScrollOfMagicalInfusion ScrollOfMirrorImage ScrollOfMultiUpgrade ScrollOfPsionicBlast ScrollOfRage ScrollOfRecharging ScrollOfRegrowth ScrollOfRemoveCurse ScrollOfTeleportation ScrollOfTerror ScrollOfUpgrade
+teleport	espd-v2/teleport	task-79/teleport	c2e4500d:a370e2d	full/teleport	24	77	889	AncientCoin Bone BookOfDead BookOfLife BookOfTranscendence CavesKey CityKey ConchShell DragonCave HallsKey JournalPage OtilukesJournal Palantir PrisonKey SafeSpotPage SanChikarah SewersKey Sokoban1 Sokoban2 Sokoban3 Sokoban4 TenguKey Town Vault
+wand	espd-v2/wand	task-79/wand	c2e4500d:a370e2d	full/wand	6	110	1323	RandomWand Wand WandOfDisintegration WandOfDisintegration2 WandOfLightning WandOfMagicMissile
+wand-types	espd-v2/wand-types	task-79/wand-types	c2e4500d:a370e2d	full/wand-types	15	101	1555	WandOfAmok WandOfAvalanche WandOfBlastWave WandOfBlink WandOfFirebolt WandOfFlock WandOfFrost WandOfPoison WandOfPrismaticLight WandOfRegrowth WandOfSlowness WandOfTelekinesis WandOfTeleportation WandOfTransfusion WandOfVenom
+weapon	espd-v2/weapon	task-79/weapon	c2e4500d:a370e2d	full/weapon	1	72	489	Weapon
+enchant	espd-v2/enchant	task-79/enchant	c2e4500d:a370e2d	full/enchant	18	147	1476	AresLeech BuzzSaw CromLuck Death Fire Horror Instability JupitersHorror Leech LokisPoison Luck NeptuneShock Nomnom Paralysis Poison Shock Slashing Slow
+melee	espd-v2/melee	task-79/melee	c2e4500d:a370e2d	full/melee	15	86	834	BattleAxe Chainsaw Dagger Glaive Knuckles Longsword Mace MeleeWeapon Quarterstaff RoyalSpork ShortSword Spear Spork Sword WarHammer
+relic	espd-v2/relic	task-79/relic	c2e4500d:a370e2d	full/relic	5	80	843	AresSword CromCruachAxe LokisFlail NeptunusTrident RelicMeleeWeapon
+missile	espd-v2/missile	task-79/missile	c2e4500d:a370e2d	full/missile	15	146	1365	Boomerang CurareDart CurareShuriken Dart ForestDart IncendiaryDart IncendiaryShuriken Javelin JupitersWraith MissileWeapon RiceBall Shuriken Skull Tamahawk Wave
+terrain	espd-v2/terrain	task-79/terrain	c2e4500d:a370e2d	full/terrain	3	90	402	Layouts Patch Terrain
+regular	espd-v2/regular	task-79/regular	c2e4500d:a370e2d	full/regular	6	132	1414	CavesLevel CityLevel HallsLevel PrisonLevel RegularLevel SewerLevel
+level-boss	espd-v2/level-boss	task-79/level-boss	c2e4500d:a370e2d	full/level-boss	6	129	1325	CavesBossLevel CityBossLevel HallsBossLevel LastLevel PrisonBossLevel SewerBossLevel
+level-mine	espd-v2/level-mine	task-79/level-mine	c2e4500d:a370e2d	full/level-mine	7	140	2119	BattleLevel ChasmLevel DragonCaveLevel FieldLevel FishingLevel MineLevel MinesBossLevel
+level-town	espd-v2/level-town	task-79/level-town	c2e4500d:a370e2d	full/level-town	6	114	1616	DeadEndLevel LastShopLevel SafeLevel TownLayouts TownLevel VaultLevel
+sokoban	espd-v2/sokoban	task-79/sokoban	c2e4500d:a370e2d	full/sokoban	5	136	2324	SokobanCastle SokobanIntroLevel SokobanLayouts SokobanLayouts2 SokobanPuzzlesLevel
+sokoban-end	espd-v2/sokoban-end	task-79/sokoban-end	c2e4500d:a370e2d	full/sokoban-end	5	118	1834	SokobanTeleportLevel SokobanVaultLevel TenguDenLevel ThiefBossLevel ThiefCatchLevel
+level-extra	espd-v2/level-extra	task-79/level-extra	c2e4500d:a370e2d	full/level-extra	6	139	1511	CatacombLevel CrabBossLevel FortressLevel InfestBossLevel SkeletonBossLevel ZotBossLevel
+builders	espd-v2/builders	task-79/builders	c2e4500d:a370e2d	full/builders	12	76	1434	BranchesBuilder Builder LineBuilder LoopBuilder RegularBuilder CavesPainter CityPainter HallsPainter Painter PrisonPainter RegularPainter SewerPainter
+features	espd-v2/features	task-79/features	c2e4500d:a370e2d	full/features	18	86	1079	AlchemyPot Chasm Door HighGrass Maze ActivatePortalTrap AlarmTrap ChangeSheepTrap FireTrap FleecingTrap GrippingTrap HeapGenTrap LightningTrap ParalyticTrap PoisonTrap SokobanPortalTrap SummoningTrap ToxicTrap
+rooms	espd-v2/rooms	task-79/rooms	c2e4500d:a370e2d	full/rooms	7	90	764	Room BridgeRoom ConnectionRoom MazeConnectionRoom PerimeterRoom TunnelRoom WalkwayRoom
+room-special	espd-v2/room-special	task-79/room-special	c2e4500d:a370e2d	full/room-special	18	85	1548	ArmoryRoom CryptRoom FoliageRoom LaboratoryRoom LibraryRoom MagicWellRoom PitRoom PoolRoom RatKingRoom RatKingRoom2 ShopRoom SpecialRoom StatueRoom StorageRoom TrapsRoom TreasuryRoom VaultRoom WeakFloorRoom
+room-standard	espd-v2/room-standard	task-79/room-standard	c2e4500d:a370e2d	full/room-standard	22	124	1354	AquariumRoom BlacksmithRoom BossExitRoom BurnedRoom CaveRoom EmptyRoom EntranceRoom ExitRoom FissureRoom GardenRoom GrassyGraveRoom ImpShopRoom PatchRoom PillarsRoom PlatformRoom RingRoom RuinsRoom SegmentedRoom SewerBossEntranceRoom StandardRoom StripedRoom StudyRoom
+mechanics	espd-v2/mechanics	task-79/mechanics	c2e4500d:a370e2d	full/mechanics	2	35	327	Ballistica ShadowCaster
+messages	espd-v2/messages	task-79/messages	c2e4500d:a370e2d	full/messages	5	61	431	Languages Messages BArray GLog Utils
+plants	espd-v2/plants	task-79/plants	c2e4500d:a370e2d	full/plants	15	163	1377	BlandfruitBush Blindweed Dewcatcher Dreamfoil Earthroot Fadeleaf Firebloom Flytrap Icecap Phaseshift Plant Sorrowmoss Starflower Stormvine Sungrass
+scene-game	espd-v2/scene-game	task-79/scene-game	c2e4500d:a370e2d	full/scene-game	2	106	967	CellSelector GameScene
+scene-change	espd-v2/scene-change	task-79/scene-change	c2e4500d:a370e2d	full/scene-change	1	81	571	InterlevelScene
+scene-start	espd-v2/scene-start	task-79/scene-start	c2e4500d:a370e2d	full/scene-start	4	114	1040	IntroScene PixelScene StartScene TitleScene
+scene-ends	espd-v2/scene-ends	task-79/scene-ends	c2e4500d:a370e2d	full/scene-ends	6	115	1211	AboutScene AmuletScene BadgesScene ChangesScene RankingsScene SurfaceScene
+sprite-char	espd-v2/sprite-char	task-79/sprite-char	c2e4500d:a370e2d	full/sprite-char	4	104	742	CharSprite CrabKingSprite HeroSprite MobSprite
+sprite-items	espd-v2/sprite-items	task-79/sprite-items	c2e4500d:a370e2d	full/sprite-items	5	363	794	DiscardedItemSprite ItemSprite ItemSpriteSheet MissileSprite PlantSprite
+ui-status	espd-v2/ui-status	task-79/ui-status	c2e4500d:a370e2d	full/ui-status	6	135	684	BossHealthBar BuffIndicator BusyIndicator HealthBar HealthIndicator StatusPane
+ui-actions	espd-v2/ui-actions	task-79/ui-actions	c2e4500d:a370e2d	full/ui-actions	8	144	1322	ActionIndicator AttackIndicator Compass DangerIndicator LootIndicator QuickSlotButton ResumeIndicator Toolbar
+ui-controls	espd-v2/ui-controls	task-79/ui-controls	c2e4500d:a370e2d	full/ui-controls	11	129	893	CheckBox DonateButton ExitButton HelpButton LanguageButton NewRedButton OptionSlider PrefsButton ScrollPane SimpleButton SpellButton
+ui-display	espd-v2/ui-display	task-79/ui-display	c2e4500d:a370e2d	full/ui-display	11	203	1317	Archs Banner GameLog GoldIndicator Icons ItemSlot RenderedTextMultiline Tag Toast TroubleshootingButton Window
+window-bag	espd-v2/window-bag	task-79/window-bag	c2e4500d:a370e2d	full/window-bag	5	125	1001	IconTitle WndBag WndInfoItem WndItem WndTradeItem
+window-hero	espd-v2/window-hero	task-79/window-hero	c2e4500d:a370e2d	full/window-hero	4	120	1004	WndChooseWay WndClass WndHero WndInfoBuff
+window-settings	espd-v2/window-settings	task-79/window-settings	c2e4500d:a370e2d	full/window-settings	9	106	1222	WndAscend WndChallenges WndDescend WndEasySettings WndError WndGame WndLangs WndResurrect WndSettings
+window-quests	espd-v2/window-quests	task-79/window-quests	c2e4500d:a370e2d	full/window-quests	9	104	976	WndBlacksmith WndBlacksmith2 WndImp WndQuest WndSadGhost WndTinkerer WndTinkerer2 WndTinkerer3 WndWandmaker
+window-info	espd-v2/window-info	task-79/window-info	c2e4500d:a370e2d	full/window-info	6	116	834	WndCatalogus WndInfoCell WndInfoMob WndInfoPlant WndJournal WndRanking
+window-story	espd-v2/window-story	task-79/window-story	c2e4500d:a370e2d	full/window-story	12	133	1955	WndDewDrawInfo WndDewVial WndList WndMessage WndOptions WndOtiluke WndOtiluke2 WndOtilukeMessage WndPetHaste WndStory WndTabbed WndTitledMessage
+gl-textures	espd-v2/gl-textures	task-79/gl-textures	c2e4500d:a370e2d	full/gl-textures	4	59	397	Script Atlas SmartTexture TextureCache
+gl-wrap	espd-v2/gl-wrap	task-79/gl-wrap	c2e4500d:a370e2d	full/gl-wrap	10	128	764	Attribute Framebuffer Matrix Program Quad Renderbuffer Shader Texture Uniform Vertexbuffer
+input	espd-v2/input	task-79/input	c2e4500d:a370e2d	full/input	5	66	350	Keys Touchscreen Button CheckBox Component
+engine-game	espd-v2/engine-game	task-79/engine-game	c2e4500d:a370e2d	full/engine-game	4	113	694	Camera Game Scene TouchArea
+engine-visual	espd-v2/engine-visual	task-79/engine-visual	c2e4500d:a370e2d	full/engine-visual	4	99	604	Gizmo Group Resizable Visual
+engine-text	espd-v2/engine-text	task-79/engine-text	c2e4500d:a370e2d	full/engine-text	3	99	860	BitmapText BitmapTextMultiline RenderedText
+engine-image	espd-v2/engine-image	task-79/engine-image	c2e4500d:a370e2d	full/engine-image	5	109	700	Image MovieClip NinePatch SkinnedBlock TextureFilm
+engine-draw	espd-v2/engine-draw	task-79/engine-draw	c2e4500d:a370e2d	full/engine-draw	5	72	551	ColorBlock NoosaScript NoosaScriptNoLighting PseudoPixel Tilemap
+engine-fx	espd-v2/engine-fx	task-79/engine-fx	c2e4500d:a370e2d	full/engine-fx	11	118	648	Music Sample BitmaskEmitter Emitter PixelParticle AlphaTweener CameraScrollTweener Delayer PosTweener ScaleTweener Tweener
+engine-store	espd-v2/engine-store	task-79/engine-store	c2e4500d:a370e2d	full/engine-store	8	93	787	BitmapCache BitmapFilm Bundlable Bundle Callback FileOperations Signal SparseArray
+engine-geometry	espd-v2/engine-geometry	task-79/engine-geometry	c2e4500d:a370e2d	full/engine-geometry	10	140	1074	ColorMath GameMath Graph Highlighter PathFinder Point PointF Random Rect SystemTime
+sprite-set-1	espd-v2/sprite-set-1	task-79/sprite-set-1	c2e4500d:a370e2d	full/sprite-set-1	23	100	1232	AcidicSprite AdultDragonVioletSprite AlbinoPiranhaSprite AlbinoSprite AssassinSprite BanditKingSprite BanditSprite BatSprite BeeSprite BlacksmithSprite BlueDragonSprite BlueWraithSprite BrokenRobotSprite BrownBatSprite BruteSprite BunnySprite BurningFistSprite CrabSprite DM300Sprite DemonGooSprite DewProtectorSprite DwarfKingTombSprite DwarfLichSprite
+sprite-set-2	espd-v2/sprite-set-2	task-79/sprite-set-2	c2e4500d:a370e2d	full/sprite-set-2	23	106	1215	ElementalSprite EyeSprite FairySprite FetidRatSprite FishProtectorSprite FlyingProtectorSprite ForestProtectorSprite FossilSkeletonSprite GhostSprite GnollArcherSprite GnollSprite GnollTricksterSprite GoldThiefSprite GolemSprite GooSprite GraveProtectorSprite GreatCrabSprite GreenDragonSprite GreyOniSprite GreyRatSprite GullinSprite HermitCrabSprite ImpSprite
+sprite-set-3	espd-v2/sprite-set-3	task-79/sprite-set-3	c2e4500d:a370e2d	full/sprite-set-3	23	97	1066	InfectingFistSprite KingSprite KupuaSprite LarvaSprite LitTowerSprite MagicEyeSprite MimicSprite MirrorSprite MonkSprite MonsterBoxSprite MossySkeletonSprite MrDestructo2dot0Sprite MrDestructoSprite OniSprite OrbOfZotSprite OtilukeNPCSprite OtilukeSprite PinningFistSprite PiranhaSprite PoisonGooSprite RatBossSprite RatKingSprite RatSprite
+sprite-set-4	espd-v2/sprite-set-4	task-79/sprite-set-4	c2e4500d:a370e2d	full/sprite-set-4	23	88	1068	RedDragonSprite RedWraithSprite RottingFistSprite ScorpioSprite ScorpionSprite SeekingBombSprite SeekingClusterBombSprite SeniorSprite SentinelSprite ShadowDragonSprite ShadowYogSprite ShamanSprite SheepSprite ShellSprite ShieldedSprite ShopkeeperSprite SkeletonHand1Sprite SkeletonHand2Sprite SkeletonKingSprite SkeletonSprite SokobanBlackSheepSprite SokobanCornerSheepSprite SokobanSentinelSprite
+sprite-set-5	espd-v2/sprite-set-5	task-79/sprite-set-5	c2e4500d:a370e2d	full/sprite-set-5	23	116	1400	SokobanSheepSprite SokobanSheepSwitchSprite SpectralRatSprite SpiderSprite SpinnerSprite StatueSprite SteelBeeSprite SuccubusSprite SugarplumFairySprite SwarmSprite TenguSprite ThiefKingSprite ThiefSprite TinkererSprite TowerSprite UndeadSprite VaultProtectorSprite VelociroosterSprite VillagerSprite VioletDragonSprite WandmakerSprite WarlockSprite WraithSprite
+sprite-set-6	espd-v2/sprite-set-6	task-79/sprite-set-6	c2e4500d:a370e2d	full/sprite-set-6	3	13	232	YogSprite ZotPhaseSprite ZotSprite

@@ -1,0 +1,86 @@
+{
+  "symbol": "stop",
+  "targets": [
+    {
+      "name": "stop",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+      "startLine": 42,
+      "id": "method:6b3aad26a8ab452459e79c2f7d82e54f",
+      "qualifiedName": "com.watabou.noosa.tweeners::Tweener::stop",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Tweener.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "stop",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+        "startLine": 42,
+        "id": "method:6b3aad26a8ab452459e79c2f7d82e54f",
+        "qualifiedName": "com.watabou.noosa.tweeners::Tweener::stop",
+        "language": "java"
+      },
+      "roots": [
+        "method:6b3aad26a8ab452459e79c2f7d82e54f"
+      ],
+      "callers": [
+        {
+          "id": "method:4faccd9fe44e1ccd274e693723dff26a",
+          "name": "interruptMotion",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 142,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            144
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:4faccd9fe44e1ccd274e693723dff26a",
+          "target": "method:6b3aad26a8ab452459e79c2f7d82e54f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "motion.stop"
+          },
+          "line": 144,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "interruptMotion",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 142,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        144
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 3000,
+  "truncated": false
+}

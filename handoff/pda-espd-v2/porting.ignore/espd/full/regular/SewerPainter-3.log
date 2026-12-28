@@ -1,0 +1,56 @@
+**app/src/main/java/com/github/epd/sprout/levels/painters/SewerPainter.java** — 54 lines, 3 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java, app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java
+
+1	package com.github.epd.sprout.levels.painters;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.rooms.Room;
+6	import com.watabou.utils.Random;
+7	
+8	import java.util.ArrayList;
+9	
+10	public class SewerPainter extends RegularPainter {
+11	
+12		@Override
+13		protected void decorate(Level level, ArrayList<Room> rooms) {
+14	
+15			int[] map = level.map;
+16			int w = level.getWidth();
+17			int l = level.getLength();
+18	
+19			for (int i=0; i < w; i++) {
+20				if (map[i] == Terrain.WALL &&
+21						map[i + w] == Terrain.WATER &&
+22						Random.Int( 4 ) == 0) {
+23	
+24					map[i] = Terrain.WALL_DECO;
+25				}
+26			}
+27	
+28			for (int i=w; i < l - w; i++) {
+29				if (map[i] == Terrain.WALL &&
+30						map[i - w] == Terrain.WALL &&
+31						map[i + w] == Terrain.WATER &&
+32						Random.Int( 2 ) == 0) {
+33	
+34					map[i] = Terrain.WALL_DECO;
+35				}
+36			}
+37	
+38			for (int i=w + 1; i < l - w - 1; i++) {
+39				if (map[i] == Terrain.EMPTY) {
+40	
+41					int count =
+42							(map[i + 1] == Terrain.WALL ? 1 : 0) +
+43									(map[i - 1] == Terrain.WALL ? 1 : 0) +
+44									(map[i + w] == Terrain.WALL ? 1 : 0) +
+45									(map[i - w] == Terrain.WALL ? 1 : 0);
+46	
+47					if (Random.Int( 16 ) < count * count) {
+48						map[i] = Terrain.EMPTY_DECO;
+49					}
+50				}
+51			}
+52		}
+53	}
+54	

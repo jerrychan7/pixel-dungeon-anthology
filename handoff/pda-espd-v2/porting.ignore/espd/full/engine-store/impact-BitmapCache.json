@@ -1,0 +1,449 @@
+{
+  "symbol": "BitmapCache",
+  "depth": 1,
+  "targets": [
+    {
+      "name": "BitmapCache",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 12,
+      "id": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+      "qualifiedName": "com.watabou.utils::BitmapCache",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "BitmapCache",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+        "startLine": 12,
+        "id": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+        "qualifiedName": "com.watabou.utils::BitmapCache",
+        "language": "java"
+      },
+      "roots": [
+        "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233"
+      ],
+      "nodeCount": 17,
+      "edgeCount": 18,
+      "affected": [
+        {
+          "id": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "name": "BitmapCache",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 12
+        },
+        {
+          "id": "class:f482832c1e869cd9f95cb66c4c00bfef",
+          "name": "Layer",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 95
+        },
+        {
+          "id": "method:652642503a93a84e3329b6f848d0ded6",
+          "name": "clear",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 98
+        },
+        {
+          "id": "method:b81475304a7a9cbeb345dc00216315a4",
+          "name": "clear",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 88
+        },
+        {
+          "id": "method:37e005e66c2d3061dc430c59b0a03335",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 30
+        },
+        {
+          "id": "method:ca382f26e3b872ef07f01b54dfeca3c2",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 60
+        },
+        {
+          "id": "field:312002a1738030bd76366eba7c6b19b2",
+          "name": "layers",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 16
+        },
+        {
+          "id": "constant:76560d76e5bf332103230cfdfe70e748",
+          "name": "DEFAULT",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 14
+        },
+        {
+          "id": "method:648154104d3b69bdb7d3f7835a25e2c9",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 26
+        },
+        {
+          "id": "method:65d84d26e6729bf602f9bffe2696aba7",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 56
+        },
+        {
+          "id": "field:73861fed6454715b37abdd584b74fa00",
+          "name": "opts",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 18
+        },
+        {
+          "id": "field:e8936649d0435de7da599aa70c1a16b6",
+          "name": "context",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 24
+        },
+        {
+          "id": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 50
+        },
+        {
+          "id": "method:96f2daa7673e341f45877971b73fd242",
+          "name": "clear",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+          "startLine": 81
+        },
+        {
+          "id": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:9c9b5a211d4efa23da55d93b646f0fb9",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 2
+        },
+        {
+          "id": "method:776ee7c43fa5daa5c9c3fd5fb4f5522f",
+          "name": "onCreate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 82
+        }
+      ],
+      "edges": [
+        {
+          "source": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "target": "class:f482832c1e869cd9f95cb66c4c00bfef",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:f482832c1e869cd9f95cb66c4c00bfef",
+          "target": "method:652642503a93a84e3329b6f848d0ded6",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:b81475304a7a9cbeb345dc00216315a4",
+          "target": "method:652642503a93a84e3329b6f848d0ded6",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "layer.clear"
+          },
+          "line": 90,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:37e005e66c2d3061dc430c59b0a03335",
+          "target": "class:f482832c1e869cd9f95cb66c4c00bfef",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Layer"
+          },
+          "line": 34,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:ca382f26e3b872ef07f01b54dfeca3c2",
+          "target": "class:f482832c1e869cd9f95cb66c4c00bfef",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Layer"
+          },
+          "line": 64,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "field:312002a1738030bd76366eba7c6b19b2",
+          "target": "class:f482832c1e869cd9f95cb66c4c00bfef",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Layer"
+          },
+          "line": 16,
+          "column": 32,
+          "provenance": null
+        },
+        {
+          "source": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "target": "constant:76560d76e5bf332103230cfdfe70e748",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:648154104d3b69bdb7d3f7835a25e2c9",
+          "target": "constant:76560d76e5bf332103230cfdfe70e748",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:65d84d26e6729bf602f9bffe2696aba7",
+          "target": "constant:76560d76e5bf332103230cfdfe70e748",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "target": "field:73861fed6454715b37abdd584b74fa00",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "target": "field:e8936649d0435de7da599aa70c1a16b6",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:648154104d3b69bdb7d3f7835a25e2c9",
+          "target": "method:37e005e66c2d3061dc430c59b0a03335",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "get"
+          },
+          "line": 27,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:a0a97d1e1c696ef91c55d3afafc708b6",
+          "target": "method:648154104d3b69bdb7d3f7835a25e2c9",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BitmapCache.get"
+          },
+          "line": 118,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "target": "method:96f2daa7673e341f45877971b73fd242",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:65d84d26e6729bf602f9bffe2696aba7",
+          "target": "method:ca382f26e3b872ef07f01b54dfeca3c2",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "get"
+          },
+          "line": 57,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "target": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.BitmapCache"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9c9b5a211d4efa23da55d93b646f0fb9",
+          "target": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.BitmapCache"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:776ee7c43fa5daa5c9c3fd5fb4f5522f",
+          "target": "class:7ae3957ceb9ddbf9b9d1b77bbb2e7233",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BitmapCache"
+          },
+          "line": 86,
+          "column": 2,
+          "provenance": null
+        }
+      ]
+    }
+  ],
+  "nodeCount": 17,
+  "edgeCount": 18,
+  "affected": [
+    {
+      "name": "BitmapCache",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 12
+    },
+    {
+      "name": "Layer",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 95
+    },
+    {
+      "name": "clear",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 98
+    },
+    {
+      "name": "clear",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 88
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 30
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 60
+    },
+    {
+      "name": "layers",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 16
+    },
+    {
+      "name": "DEFAULT",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 14
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 26
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 56
+    },
+    {
+      "name": "opts",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 18
+    },
+    {
+      "name": "context",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 24
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 50
+    },
+    {
+      "name": "clear",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/BitmapCache.java",
+      "startLine": 81
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 2
+    },
+    {
+      "name": "onCreate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 82
+    }
+  ]
+}

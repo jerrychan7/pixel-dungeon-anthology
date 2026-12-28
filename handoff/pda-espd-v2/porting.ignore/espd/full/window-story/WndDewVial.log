@@ -1,0 +1,138 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java** — 136 lines, 27 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.scenes.GameScene;
+9	import com.github.epd.sprout.scenes.PixelScene;
+10	import com.github.epd.sprout.sprites.ItemSprite;
+11	import com.github.epd.sprout.ui.NewRedButton;
+12	import com.github.epd.sprout.ui.QuickSlotButton;
+13	import com.github.epd.sprout.ui.RenderedTextMultiline;
+14	import com.github.epd.sprout.ui.Window;
+15	import com.github.epd.sprout.utils.Utils;
+16	
+17	import static com.github.epd.sprout.ui.QuickSlotButton.refresh;
+18	
+19	public class WndDewVial extends Window {
+20	
+21		//if people don't get it after this, I quit. I just quit.
+22	
+23		private static final String TXT_MESSAGE = Messages.get(WndDewVial.class, "msg");
+24		private static final String TXT_WINDOW = Messages.get(WndDewVial.class, "window");
+25		private static final String TXT_DRINK = Messages.get(WndDewVial.class, "drink");
+26		private static final String TXT_WATER = Messages.get(WndDewVial.class, "water");
+27		private static final String TXT_SPLASH = Messages.get(WndDewVial.class, "splash");
+28		private static final String TXT_BLESS = Messages.get(WndDewVial.class, "bless");
+29		private static final String TXT_OTHER = Messages.get(WndDewVial.class, "other");
+30	
+31	
+32		private static final int WIDTH = 120;
+33		private static final int BTN_HEIGHT = 20;
+34		private static final float GAP = 2;
+35	
+36		public WndDewVial(final Item item, final int slotNum) {
+37	
+38			super();
+39	
+40			final WndBag.Listener itemSelector = new WndBag.Listener() {
+41				@Override
+42				public void onSelect(Item item) {
+43					if (item != null) {
+44						Dungeon.quickslot.setSlot(slotNum, item);
+45						refresh();
+46					}
+47				}
+48			};
+49	
+50			IconTitle titlebar = new IconTitle();
+51			titlebar.icon(new ItemSprite(item.image(), null));
+52			titlebar.label(Utils.capitalize(item.name()));
+53			titlebar.setRect(0, 0, WIDTH, 0);
+54			add(titlebar);
+55	
+56			RenderedTextMultiline message = PixelScene
+57					.renderMultiline(TXT_MESSAGE, 6);
+58			message.maxWidth(WIDTH);
+59			message.setPos(0, titlebar.bottom() + GAP);
+60			add(message);
+61	
+62			NewRedButton btnWindow = new NewRedButton(TXT_WINDOW) {
+63				@Override
+64				protected void onClick() {
+65					ShatteredPixelDungeon.dewmode(0);
+66					hide();
+67				}
+68			};
+69			btnWindow.setRect(0, message.top() + message.height() + GAP, WIDTH,
+70					BTN_HEIGHT);
+71			add(btnWindow);
+72	
+73			NewRedButton btnDrink = new NewRedButton(TXT_DRINK) {
+74				@Override
+75				protected void onClick() {
+76					ShatteredPixelDungeon.dewmode(1);
+77					hide();
+78				}
+79			};
+80			btnDrink.setRect(0, btnWindow.top() + btnWindow.height() + GAP, WIDTH,
+81					BTN_HEIGHT);
+82			add(btnDrink);
+83	
+84			NewRedButton btnWater = new NewRedButton(TXT_WATER) {
+85				@Override
+86				protected void onClick() {
+87					ShatteredPixelDungeon.dewmode(2);
+88					hide();
+89				}
+90			};
+91			btnWater.setRect(0, btnDrink.top() + btnDrink.height() + GAP, WIDTH,
+92					BTN_HEIGHT);
+93			add(btnWater);
+94	
+95			NewRedButton btnSplash = new NewRedButton(TXT_SPLASH) {
+96				@Override
+97				protected void onClick() {
+98					ShatteredPixelDungeon.dewmode(3);
+99					hide();
+100				}
+101			};
+102			btnSplash.setRect(0, btnWater.top() + btnWater.height() + GAP, WIDTH,
+103					BTN_HEIGHT);
+104			add(btnSplash);
+105	
+106			NewRedButton btnBless = new NewRedButton(TXT_BLESS) {
+107				@Override
+108				protected void onClick() {
+109					ShatteredPixelDungeon.dewmode(4);
+110					hide();
+111				}
+112			};
+113			btnBless.setRect(0, btnSplash.top() + btnSplash.height() + GAP, WIDTH,
+114					BTN_HEIGHT);
+115			add(btnBless);
+116	
+117			NewRedButton btnOther = new NewRedButton(TXT_OTHER) {
+118				@Override
+119				protected void onClick() {
+120					hide();
+121					GameScene.selectItem(itemSelector, WndBag.Mode.QUICKSLOT, QuickSlotButton.TXT_SELECT_ITEM);
+122				}
+123			};
+124			btnOther.setRect(0, btnBless.top() + btnBless.height() + GAP, WIDTH,
+125					BTN_HEIGHT);
+126			add(btnOther);
+127	
+128			resize(WIDTH, (int) btnOther.bottom());
+129	
+130		}
+131	
+132	
+133	
+134	
+135	}
+136	

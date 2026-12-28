@@ -1,0 +1,5 @@
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java

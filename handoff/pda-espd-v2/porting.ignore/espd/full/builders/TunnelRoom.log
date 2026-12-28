@@ -1,0 +1,108 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java** — 106 lines, 3 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java, app/src/main/java/com/github/epd/sprout/levels/MineLevel.java
+
+1	
+2	package com.github.epd.sprout.levels.rooms.connection;
+3	
+4	import com.github.epd.sprout.levels.Level;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	import com.watabou.utils.Point;
+7	import com.watabou.utils.Random;
+8	
+9	public class TunnelRoom extends ConnectionRoom {
+10	
+11		public void paint(Level level) {
+12	
+13			int floor = level.tunnelTile();
+14	
+15			Point c = center();
+16	
+17			if (width() > height()
+18					|| (width() == height() && Random.Int(2) == 0)) {
+19	
+20				int from = right - 1;
+21				int to = left + 1;
+22	
+23				for (Door door : connected.values()) {
+24	
+25					int step = door.y < c.y ? +1 : -1;
+26	
+27					if (door.x == left) {
+28	
+29						from = left + 1;
+30						for (int i = door.y; i != c.y; i += step) {
+31							Painter.set(level, from, i, floor);
+32						}
+33	
+34					} else if (door.x == right) {
+35	
+36						to = right - 1;
+37						for (int i = door.y; i != c.y; i += step) {
+38							Painter.set(level, to, i, floor);
+39						}
+40	
+41					} else {
+42						if (door.x < from) {
+43							from = door.x;
+44						}
+45						if (door.x > to) {
+46							to = door.x;
+47						}
+48	
+49						for (int i = door.y + step; i != c.y; i += step) {
+50							Painter.set(level, door.x, i, floor);
+51						}
+52					}
+53				}
+54	
+55				for (int i = from; i <= to; i++) {
+56					Painter.set(level, i, c.y, floor);
+57				}
+58	
+59			} else {
+60	
+61				int from = bottom - 1;
+62				int to = top + 1;
+63	
+64				for (Door door : connected.values()) {
+65	
+66					int step = door.x < c.x ? +1 : -1;
+67	
+68					if (door.y == top) {
+69	
+70						from = top + 1;
+71						for (int i = door.x; i != c.x; i += step) {
+72							Painter.set(level, i, from, floor);
+73						}
+74	
+75					} else if (door.y == bottom) {
+76	
+77						to = bottom - 1;
+78						for (int i = door.x; i != c.x; i += step) {
+79							Painter.set(level, i, to, floor);
+80						}
+81	
+82					} else {
+83						if (door.y < from) {
+84							from = door.y;
+85						}
+86						if (door.y > to) {
+87							to = door.y;
+88						}
+89	
+90						for (int i = door.x + step; i != c.x; i += step) {
+91							Painter.set(level, i, door.y, floor);
+92						}
+93					}
+94				}
+95	
+96				for (int i = from; i <= to; i++) {
+97					Painter.set(level, c.x, i, floor);
+98				}
+99			}
+100	
+101			for (Door door : connected.values()) {
+102				door.set(Door.Type.TUNNEL);
+103			}
+104		}
+105	}
+106	

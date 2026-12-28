@@ -1,0 +1,1147 @@
+**2 definitions named "SokobanSheepSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SokobanSheepSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSprite.java:8
+
+**Members (1):**
+
+- SokobanSheepSprite (method):10 — `()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokoban.java:9)
+
+---
+
+**SokobanSheepSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSprite.java:10
+**Signature:** `()`
+
+```java
+10		public SokobanSheepSprite() {
+11			super();
+12	
+13			texture(Assets.SOKOBANSHEEP);
+14	
+15			TextureFilm frames = new TextureFilm(texture, 16, 15);
+16	
+17			idle = new Animation(8, true);
+18			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 0);
+19	
+20			run = idle.clone();
+21			attack = idle.clone();
+22	
+23			die = new Animation(20, false);
+24			die.frames(frames, 0);
+25	
+26			play(idle);
+27			curFrame = Random.Int(curAnim.frames.length);
+28		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), Int (app/src/main/java/com/watabou/utils/Random.java:25), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "SokobanSheepSwitchSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SokobanSheepSwitchSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSwitchSprite.java:8
+
+**Members (1):**
+
+- SokobanSheepSwitchSprite (method):10 — `()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSwitchSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanSwitch.java:7)
+
+---
+
+**SokobanSheepSwitchSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SokobanSheepSwitchSprite.java:10
+**Signature:** `()`
+
+```java
+10		public SokobanSheepSwitchSprite() {
+11			super();
+12	
+13			texture(Assets.SOKOBANSHEEP);
+14	
+15			TextureFilm frames = new TextureFilm(texture, 16, 15);
+16	
+17			idle = new Animation(8, true);
+18			idle.frames(frames, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 10, 11, 8);
+19	
+20			run = idle.clone();
+21			attack = idle.clone();
+22	
+23			die = new Animation(20, false);
+24			die.frames(frames, 8);
+25	
+26			play(idle);
+27			curFrame = Random.Int(curAnim.frames.length);
+28		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), Int (app/src/main/java/com/watabou/utils/Random.java:25), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "SpectralRatSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SpectralRatSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java:11
+
+**Members (3):**
+
+- SpectralRatSprite (method):13 — `()`
+- zap (method):37 — `void (int cell)`
+- onComplete (method):52 — `void (Animation anim)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:16)
+
+---
+
+**SpectralRatSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java:13
+**Signature:** `()`
+
+```java
+13		public SpectralRatSprite() {
+14			super();
+15	
+16			texture(Assets.SPECTRALRAT);
+17	
+18			TextureFilm frames = new TextureFilm(texture, 16, 15);
+19	
+20			idle = new Animation(2, true);
+21			idle.frames(frames, 0, 0, 0, 1);
+22	
+23			run = new Animation(10, true);
+24			run.frames(frames, 6, 7, 8, 9, 10);
+25	
+26			attack = new Animation(15, false);
+27			attack.frames(frames, 2, 3, 4, 5, 0);
+28	
+29			zap = attack.clone();
+30	
+31			die = new Animation(10, false);
+32			die.frames(frames, 11, 12, 13, 14);
+33	
+34			play(idle);
+35		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "SpiderSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SpiderSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java:12
+
+**Members (6):**
+
+- hpBar (field):14 — `HealthBar hpBar`
+- SpiderSprite (method):16 — `()`
+- link (method):38 — `void (Char ch)`
+- blood (method):56 — `int ()`
+- die (method):61 — `void ()`
+- killAndErase (method):70 — `void ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.pets (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:16)
+
+---
+
+**SpiderSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java:16
+**Signature:** `()`
+
+```java
+16		public SpiderSprite() {
+17			super();
+18	
+19			texture(Assets.SPINNER);
+20	
+21			TextureFilm frames = new TextureFilm(texture, 16, 16);
+22	
+23			idle = new Animation(10, true);
+24			idle.frames(frames, 16, 16, 16, 16, 16, 17, 16, 17);
+25	
+26			run = new Animation(15, true);
+27			run.frames(frames, 16, 18, 16, 19);
+28	
+29			attack = new Animation(12, false);
+30			attack.frames(frames, 16, 20, 21, 16);
+31	
+32			die = new Animation(12, false);
+33			die.frames(frames, 22, 23, 24, 25);
+34	
+35			play(idle);
+36		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "SpinnerSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SpinnerSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SpinnerSprite.java:7
+
+**Members (2):**
+
+- SpinnerSprite (method):9 — `()`
+- blood (method):31 — `int ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SpinnerSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:14)
+
+---
+
+**SpinnerSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SpinnerSprite.java:9
+**Signature:** `()`
+
+```java
+9		public SpinnerSprite() {
+10			super();
+11	
+12			texture(Assets.SPINNER);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 16, 16);
+15	
+16			idle = new Animation(10, true);
+17			idle.frames(frames, 0, 0, 0, 0, 0, 1, 0, 1);
+18	
+19			run = new Animation(15, true);
+20			run.frames(frames, 0, 2, 0, 3);
+21	
+22			attack = new Animation(12, false);
+23			attack.frames(frames, 0, 4, 5, 0);
+24	
+25			die = new Animation(12, false);
+26			die.frames(frames, 6, 7, 8, 9);
+27	
+28			play(idle);
+29		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "StatueSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**StatueSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/StatueSprite.java:7
+
+**Members (2):**
+
+- StatueSprite (method):9 — `()`
+- blood (method):31 — `int ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/StatueSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:17)
+
+---
+
+**StatueSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/StatueSprite.java:9
+**Signature:** `()`
+
+```java
+9		public StatueSprite() {
+10			super();
+11	
+12			texture(Assets.STATUE);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 12, 15);
+15	
+16			idle = new Animation(2, true);
+17			idle.frames(frames, 0, 0, 0, 0, 0, 1, 1);
+18	
+19			run = new Animation(15, true);
+20			run.frames(frames, 2, 3, 4, 5, 6, 7);
+21	
+22			attack = new Animation(12, false);
+23			attack.frames(frames, 8, 9, 10);
+24	
+25			die = new Animation(5, false);
+26			die.frames(frames, 11, 12, 13, 14, 15, 15);
+27	
+28			play(idle);
+29		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "SteelBeeSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SteelBeeSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java:12
+
+**Members (6):**
+
+- hpBar (field):14 — `HealthBar hpBar`
+- SteelBeeSprite (method):16 — `()`
+- link (method):39 — `void (Char ch)`
+- blood (method):57 — `int ()`
+- die (method):62 — `void ()`
+- killAndErase (method):71 — `void ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.pets (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:12), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:10)
+
+---
+
+**SteelBeeSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java:16
+**Signature:** `()`
+
+```java
+16		public SteelBeeSprite() {
+17			super();
+18	
+19			texture(Assets.BEE);
+20	
+21			TextureFilm frames = new TextureFilm(texture, 16, 16);
+22	
+23			idle = new Animation(12, true);
+24			idle.frames(frames, 16, 17, 17, 16, 18, 18);
+25	
+26			run = new Animation(15, true);
+27			run.frames(frames, 16, 17, 17, 16, 18, 18);
+28	
+29			attack = new Animation(20, false);
+30			attack.frames(frames, 19, 20, 21, 22);
+31	
+32			die = new Animation(20, false);
+33			die.frames(frames, 23, 24, 25, 26);
+34	
+35	
+36			play(idle);
+37		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "SuccubusSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SuccubusSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java:9
+
+**Members (2):**
+
+- SuccubusSprite (method):11 — `()`
+- die (method):34 — `void ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:20)
+
+---
+
+**SuccubusSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java:11
+**Signature:** `()`
+
+```java
+11		public SuccubusSprite() {
+12			super();
+13	
+14			texture(Assets.SUCCUBUS);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 15);
+17	
+18			idle = new Animation(8, true);
+19			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2,
+20					2, 2, 1);
+21	
+22			run = new Animation(15, true);
+23			run.frames(frames, 3, 4, 5, 6, 7, 8);
+24	
+25			attack = new Animation(12, false);
+26			attack.frames(frames, 9, 10, 11);
+27	
+28			die = new Animation(10, false);
+29			die.frames(frames, 12);
+30	
+31			play(idle);
+32		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "SugarplumFairySprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SugarplumFairySprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:13
+
+**Members (7):**
+
+- hpBar (field):15 — `HealthBar hpBar`
+- SugarplumFairySprite (method):19 — `()`
+- link (method):43 — `void (Char ch)`
+- zap (method):61 — `void (int pos)`
+- blood (method):70 — `int ()`
+- die (method):75 — `void ()`
+- killAndErase (method):84 — `void ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.pets (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:18)
+
+---
+
+**SugarplumFairySprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:19
+**Signature:** `()`
+
+Frames 0,2 are idle, 0,1,2 are moving, 0,3,4,1 are attack and 5,6,7 are for death
+
+```java
+19		public SugarplumFairySprite() {
+20			super();
+21	
+22			texture(Assets.FAIRY);
+23	
+24			TextureFilm frames = new TextureFilm(texture, 15, 15);
+25	
+26			idle = new Animation(2, true);
+27			idle.frames(frames, 16, 18, 19, 16);
+28	
+29			run = new Animation(8, true);
+30			run.frames(frames, 16, 17, 18, 16);
+31	
+32			attack = new Animation(8, false);
+33			attack.frames(frames, 16, 19, 20, 17);
+34	
+35			zap = attack.clone();
+36	
+37			die = new Animation(8, false);
+38			die.frames(frames, 21, 22, 23, 23);
+39	
+40			play(idle);
+41		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "SwarmSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**SwarmSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SwarmSprite.java:7
+
+**Members (2):**
+
+- SwarmSprite (method):9 — `()`
+- blood (method):31 — `int ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/SwarmSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:20)
+
+---
+
+**SwarmSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/SwarmSprite.java:9
+**Signature:** `()`
+
+```java
+9		public SwarmSprite() {
+10			super();
+11	
+12			texture(Assets.SWARM);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 16, 16);
+15	
+16			idle = new Animation(15, true);
+17			idle.frames(frames, 0, 1, 2, 3, 4, 5);
+18	
+19			run = new Animation(15, true);
+20			run.frames(frames, 0, 1, 2, 3, 4, 5);
+21	
+22			attack = new Animation(20, false);
+23			attack.frames(frames, 6, 7, 8, 9);
+24	
+25			die = new Animation(15, false);
+26			die.frames(frames, 10, 11, 12, 13, 14);
+27	
+28			play(idle);
+29		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "TenguSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**TenguSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:18
+
+**Members (6):**
+
+- DURATION (constant):20 — `float DURATION`
+- cast (field):21 — `Animation cast`
+- TenguSprite (method):23 — `()`
+- move (method):47 — `void (int from, int to)`
+- attack (method):62 — `void (int cell)`
+- onComplete (method):92 — `void (Animation anim)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:21), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:22), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:28)
+
+---
+
+**TenguSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java:23
+**Signature:** `()`
+
+```java
+23		public TenguSprite() {
+24			super();
+25	
+26			texture(Assets.TENGU);
+27	
+28			TextureFilm frames = new TextureFilm(texture, 14, 16);
+29	
+30			idle = new Animation(2, true);
+31			idle.frames(frames, 0, 0, 0, 1);
+32	
+33			run = new Animation(15, false);
+34			run.frames(frames, 2, 3, 4, 5, 0);
+35	
+36			attack = new Animation(15, false);
+37			attack.frames(frames, 6, 7, 7, 0);
+38	
+39			cast = attack.clone();
+40	
+41			die = new Animation(8, false);
+42			die.frames(frames, 8, 9, 10, 10, 10, 10, 10, 10);
+43	
+44			play(run.clone());
+45		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "ThiefKingSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**ThiefKingSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:18
+
+**Members (8):**
+
+- DURATION (constant):20 — `float DURATION`
+- cast (field):21 — `Animation cast`
+- ThiefKingSprite (method):24 — `()`
+- link (method):49 — `void (Char ch)`
+- die (method):55 — `void ()`
+- move (method):61 — `void (int from, int to)`
+- attack (method):77 — `void (int cell)`
+- onComplete (method):108 — `void (Animation anim)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:14)
+
+---
+
+**ThiefKingSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:24
+**Signature:** `()`
+
+```java
+24		public ThiefKingSprite() {
+25			super();
+26	
+27			texture(Assets.THIEFKING);
+28	
+29			TextureFilm frames = new TextureFilm(texture, 16, 16);
+30	
+31			idle = new Animation(2, true);
+32			idle.frames(frames, 0, 0, 0, 0);
+33	
+34			run = new Animation(15, false);
+35			run.frames(frames, 1, 2, 3, 4, 5);
+36	
+37			attack = new Animation(15, false);
+38			attack.frames(frames, 6, 7, 8);
+39	
+40			cast = new Animation(15, false);
+41			cast.frames(frames, 9, 10);
+42	
+43			die = new Animation(8, false);
+44			die.frames(frames, 11, 12, 13, 14);
+45	
+46			play(run.clone());
+47		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "ThiefSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**ThiefSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/ThiefSprite.java:7
+
+**Members (1):**
+
+- ThiefSprite (method):9 — `()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/ThiefSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:15), com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:16)
+
+---
+
+**ThiefSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/ThiefSprite.java:9
+**Signature:** `()`
+
+```java
+9		public ThiefSprite() {
+10			super();
+11	
+12			texture(Assets.THIEF);
+13			TextureFilm film = new TextureFilm(texture, 12, 13);
+14	
+15			idle = new Animation(1, true);
+16			idle.frames(film, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+17	
+18			run = new Animation(15, true);
+19			run.frames(film, 0, 0, 2, 3, 3, 4);
+20	
+21			die = new Animation(10, false);
+22			die.frames(film, 5, 6, 7, 8, 9);
+23	
+24			attack = new Animation(12, false);
+25			attack.frames(film, 10, 11, 12, 0);
+26	
+27			idle();
+28		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), texture (app/src/main/java/com/watabou/noosa/Image.java:49), idle (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:119), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "TinkererSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**TinkererSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:16
+
+**Members (5):**
+
+- shield (field):18 — `Shield shield`
+- TinkererSprite (method):20 — `()`
+- link (method):40 — `void (Char ch)`
+- die (method):49 — `void ()`
+- Shield (class):59
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:12), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:12), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:13)
+
+---
+
+**TinkererSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:20
+**Signature:** `()`
+
+```java
+20		public TinkererSprite() {
+21			super();
+22	
+23			texture(Assets.TINKERER1);
+24	
+25			TextureFilm frames = new TextureFilm(texture, 12, 14);
+26	
+27			idle = new Animation(10, true);
+28			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3,
+29					3, 3, 3, 3, 3, 2, 1);
+30	
+31			run = new Animation(20, true);
+32			run.frames(frames, 0);
+33	
+34			die = new Animation(20, false);
+35			die.frames(frames, 0);
+36	
+37			play(idle);
+38		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**Called by ←** update (app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:87)
+**2 definitions named "TowerSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**TowerSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/TowerSprite.java:7
+
+**Members (1):**
+
+- TowerSprite (method):10 — `()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/TowerSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:28)
+
+---
+
+**TowerSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/TowerSprite.java:10
+**Signature:** `()`
+
+```java
+10		public TowerSprite() {
+11			super();
+12	
+13			texture(Assets.TOWER);
+14			TextureFilm frames = new TextureFilm(texture, 16, 16);
+15	
+16			idle = new Animation(10, true);
+17			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+18	
+19			run = idle.clone();
+20			die = idle.clone();
+21			attack = idle.clone();
+22	
+23			idle();
+24		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), idle (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:119), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "UndeadSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**UndeadSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/UndeadSprite.java:9
+
+**Members (3):**
+
+- UndeadSprite (method):11 — `()`
+- die (method):33 — `void ()`
+- blood (method):41 — `int ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/UndeadSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:27)
+
+---
+
+**UndeadSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/UndeadSprite.java:11
+**Signature:** `()`
+
+```java
+11		public UndeadSprite() {
+12			super();
+13	
+14			texture(Assets.UNDEAD);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 16);
+17	
+18			idle = new Animation(12, true);
+19			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3);
+20	
+21			run = new Animation(15, true);
+22			run.frames(frames, 4, 5, 6, 7, 8, 9);
+23	
+24			attack = new Animation(15, false);
+25			attack.frames(frames, 14, 15, 16);
+26	
+27			die = new Animation(12, false);
+28			die.frames(frames, 10, 11, 12, 13);
+29	
+30			play(idle);
+31		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "VaultProtectorSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**VaultProtectorSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java:9
+
+**Members (3):**
+
+- VaultProtectorSprite (method):11 — `()`
+- zap (method):35 — `void (int pos)`
+- blood (method):44 — `int ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:14)
+
+---
+
+**VaultProtectorSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java:11
+**Signature:** `()`
+
+```java
+11		public VaultProtectorSprite() {
+12			super();
+13	
+14			texture(Assets.DEWPROTECTOR);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 15);
+17	
+18			idle = new Animation(2, true);
+19			idle.frames(frames, 0, 0, 0, 0, 0, 1, 1);
+20	
+21			run = new Animation(15, true);
+22			run.frames(frames, 2, 3, 4, 5, 6, 7);
+23	
+24			attack = new Animation(12, false);
+25			attack.frames(frames, 8, 9, 10);
+26	
+27			zap = attack.clone();
+28	
+29			die = new Animation(5, false);
+30			die.frames(frames, 11, 12, 13, 14, 15, 15);
+31	
+32			play(idle);
+33		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "VelociroosterSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**VelociroosterSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java:12
+
+**Members (6):**
+
+- hpBar (field):14 — `HealthBar hpBar`
+- VelociroosterSprite (method):16 — `()`
+- link (method):38 — `void (Char ch)`
+- blood (method):56 — `int ()`
+- die (method):61 — `void ()`
+- killAndErase (method):70 — `void ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.pets (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:12)
+
+---
+
+**VelociroosterSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/VelociroosterSprite.java:16
+**Signature:** `()`
+
+```java
+16		public VelociroosterSprite() {
+17			super();
+18	
+19			texture(Assets.VELOCIROOSTER);
+20	
+21			TextureFilm frames = new TextureFilm(texture, 16, 16);
+22	
+23			idle = new Animation(2, true);
+24			idle.frames(frames, 0, 0, 1);
+25	
+26			run = new Animation(10, true);
+27			run.frames(frames, 3, 4, 5, 4);
+28	
+29			attack = new Animation(14, false);
+30			attack.frames(frames, 1, 2, 1);
+31	
+32			die = new Animation(10, false);
+33			die.frames(frames, 1, 6, 7);
+34	
+35			play(idle);
+36		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "VillagerSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**VillagerSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/VillagerSprite.java:7
+
+**Members (1):**
+
+- VillagerSprite (method):9 — `()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/VillagerSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:9), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:11)
+
+---
+
+**VillagerSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/VillagerSprite.java:9
+**Signature:** `()`
+
+```java
+9		public VillagerSprite() {
+10			super();
+11	
+12			texture(Assets.TINKERER1);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 12, 14);
+15	
+16			idle = new Animation(10, true);
+17			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3,
+18					3, 3, 3, 3, 3, 2, 1);
+19	
+20			run = new Animation(20, true);
+21			run.frames(frames, 0);
+22	
+23			die = new Animation(20, false);
+24			die.frames(frames, 0);
+25	
+26			play(idle);
+27		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "VioletDragonSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**VioletDragonSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:15
+
+**Members (7):**
+
+- hpBar (field):17 — `HealthBar hpBar`
+- VioletDragonSprite (method):21 — `()`
+- zap (method):45 — `void (int cell)`
+- link (method):60 — `void (Char ch)`
+- blood (method):78 — `int ()`
+- die (method):83 — `void ()`
+- killAndErase (method):92 — `void ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.pets (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:15)
+
+---
+
+**VioletDragonSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:21
+**Signature:** `()`
+
+Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death
+
+```java
+21		public VioletDragonSprite() {
+22			super();
+23	
+24			texture(Assets.PETDRAGON);
+25	
+26			TextureFilm frames = new TextureFilm(texture, 16, 16);
+27	
+28			idle = new Animation(2, true);
+29			idle.frames(frames, 32, 33, 34, 35);
+30	
+31			run = new Animation(8, true);
+32			run.frames(frames, 36, 37, 38, 39);
+33	
+34			attack = new Animation(8, false);
+35			attack.frames(frames, 40, 41, 42, 43);
+36	
+37			zap = attack.clone();
+38	
+39			die = new Animation(8, false);
+40			die.frames(frames, 44, 45, 46, 47);
+41	
+42			play(idle);
+43		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "WandmakerSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WandmakerSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:16
+
+**Members (5):**
+
+- shield (field):18 — `Shield shield`
+- WandmakerSprite (method):20 — `()`
+- link (method):40 — `void (Char ch)`
+- die (method):49 — `void ()`
+- Shield (class):59
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:29)
+
+---
+
+**WandmakerSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:20
+**Signature:** `()`
+
+```java
+20		public WandmakerSprite() {
+21			super();
+22	
+23			texture(Assets.MAKER);
+24	
+25			TextureFilm frames = new TextureFilm(texture, 12, 14);
+26	
+27			idle = new Animation(10, true);
+28			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3,
+29					3, 3, 3, 3, 3, 2, 1);
+30	
+31			run = new Animation(20, true);
+32			run.frames(frames, 0);
+33	
+34			die = new Animation(20, false);
+35			die.frames(frames, 0);
+36	
+37			play(idle);
+38		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**Called by ←** update (app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:87)
+**2 definitions named "WarlockSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WarlockSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java:11
+
+**Members (3):**
+
+- WarlockSprite (method):13 — `()`
+- zap (method):37 — `void (int cell)`
+- onComplete (method):52 — `void (Animation anim)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:16)
+
+---
+
+**WarlockSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java:13
+**Signature:** `()`
+
+```java
+13		public WarlockSprite() {
+14			super();
+15	
+16			texture(Assets.WARLOCK);
+17	
+18			TextureFilm frames = new TextureFilm(texture, 12, 15);
+19	
+20			idle = new Animation(2, true);
+21			idle.frames(frames, 0, 0, 0, 1, 0, 0, 1, 1);
+22	
+23			run = new Animation(15, true);
+24			run.frames(frames, 0, 2, 3, 4);
+25	
+26			attack = new Animation(12, false);
+27			attack.frames(frames, 0, 5, 6);
+28	
+29			zap = attack.clone();
+30	
+31			die = new Animation(15, false);
+32			die.frames(frames, 0, 7, 8, 8, 9, 10);
+33	
+34			play(idle);
+35		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), clone (app/src/main/java/com/watabou/noosa/MovieClip.java:111), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)
+**2 definitions named "WraithSprite"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WraithSprite** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/WraithSprite.java:7
+
+**Members (2):**
+
+- WraithSprite (method):9 — `()`
+- blood (method):31 — `int ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/sprites/WraithSprite.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:27)
+
+---
+
+**WraithSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/sprites/WraithSprite.java:9
+**Signature:** `()`
+
+```java
+9		public WraithSprite() {
+10			super();
+11	
+12			texture(Assets.WRAITH);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 14, 15);
+15	
+16			idle = new Animation(5, true);
+17			idle.frames(frames, 0, 1);
+18	
+19			run = new Animation(10, true);
+20			run.frames(frames, 0, 1);
+21	
+22			attack = new Animation(10, false);
+23			attack.frames(frames, 0, 2, 3);
+24	
+25			die = new Animation(8, false);
+26			die.frames(frames, 0, 4, 5, 6, 7);
+27	
+28			play(idle);
+29		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** frames (app/src/main/java/com/watabou/noosa/MovieClip.java:103), play (app/src/main/java/com/watabou/noosa/MovieClip.java:66), texture (app/src/main/java/com/watabou/noosa/Image.java:49), TextureFilm (app/src/main/java/com/watabou/noosa/TextureFilm.java:11), Animation (app/src/main/java/com/watabou/noosa/MovieClip.java:87), Assets (app/src/main/java/com/github/epd/sprout/Assets.java:4)

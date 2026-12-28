@@ -1,0 +1,1474 @@
+{
+  "symbol": "PixelParticle",
+  "targets": [
+    {
+      "name": "PixelParticle",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/PixelParticle.java",
+      "startLine": 7,
+      "id": "class:797e53002a650d7f20645142322e18f1",
+      "qualifiedName": "com.watabou.noosa.particles::PixelParticle",
+      "language": "java"
+    },
+    {
+      "name": "PixelParticle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/PixelParticle.java",
+      "startLine": 14,
+      "id": "method:18238b9957b870206990bfe52651c871",
+      "qualifiedName": "com.watabou.noosa.particles::PixelParticle::PixelParticle",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "PixelParticle.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "PixelParticle",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/particles/PixelParticle.java",
+        "startLine": 7,
+        "id": "class:797e53002a650d7f20645142322e18f1",
+        "qualifiedName": "com.watabou.noosa.particles::PixelParticle",
+        "language": "java"
+      },
+      "roots": [
+        "class:797e53002a650d7f20645142322e18f1"
+      ],
+      "callers": [
+        {
+          "id": "namespace:09218691949d61e9ca4aa8cea9162378",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0b4246882d0bade9306d6d3d0ec81807",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:183f1519bfbe8d53c3d1fee9bf1fc0d0",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/SmokeParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1aabc8221fadbf533d02569839e1d377",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:32ff3738630bf6c7a8fad7af02021498",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:375221d9173cc130a5a9cd7dedb63db2",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4443b6f0a4e066d5d0119bf821ecb541",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4a9924a643e8417ebee2cea1cb595356",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4b410b29ad38a8502c3e745c6c1d4698",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4d7035ac22bf2bb16e32af07f5494b8c",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Identification.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:681dc84767f5786b86990c68a33a04fb",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShaftParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6f2364fdc6433d64dfd96901d0e3df01",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8780281ca8d00938710afd22e53234c7",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8ae970d55341c03a7ef2af3414220d11",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShopkeeperSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8c60bcf76af9a96bf0eb866497f84856",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8c8320de65e29cb469249b60bf127594",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:971f75f20eabb1388783b80f43459ffb",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Degradation.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9740241f9018f7eec9934619300441c6",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:98dc6fb797f918ffa55d7cdee8c2215e",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a19e8d4b612f90bc2791b435197e6223",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:be43c75d77ac26877941685de700d435",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d101aec340961f0402aa6cca0359d578",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d731b944726dd07b74ffaf6624141d4d",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:da4f70f50cb9ef6788f5153396586e5d",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlameParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:dedbd61c8838e2fd29fa2688ef6fb195",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/SnowParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ecd9e9707ef34b6c4a2007ddaf431281",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ed07f7a9287f4e11c5c111c77fd35cbb",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f0a76f081c3f2cad8f554e9f8b7fb490",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f16f7fa5ae5fe0f4760c391caaf05422",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:fb4d96dec789b55b2f1a716142bbf2d1",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:fff105cc5768719962af693d156a282a",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a4d27be000a9ab3d6d325922a2163ddb",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShopkeeperSprite.java",
+          "startLine": 28,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:1c653932313b7e5eba7e4d18d3d9bdd5",
+          "name": "coin",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShopkeeperSprite.java",
+          "startLine": 10,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:09218691949d61e9ca4aa8cea9162378",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0b4246882d0bade9306d6d3d0ec81807",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:183f1519bfbe8d53c3d1fee9bf1fc0d0",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1aabc8221fadbf533d02569839e1d377",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:32ff3738630bf6c7a8fad7af02021498",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:375221d9173cc130a5a9cd7dedb63db2",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4443b6f0a4e066d5d0119bf821ecb541",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4a9924a643e8417ebee2cea1cb595356",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4b410b29ad38a8502c3e745c6c1d4698",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4d7035ac22bf2bb16e32af07f5494b8c",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:681dc84767f5786b86990c68a33a04fb",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6f2364fdc6433d64dfd96901d0e3df01",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8780281ca8d00938710afd22e53234c7",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8ae970d55341c03a7ef2af3414220d11",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8c60bcf76af9a96bf0eb866497f84856",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8c8320de65e29cb469249b60bf127594",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:971f75f20eabb1388783b80f43459ffb",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9740241f9018f7eec9934619300441c6",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:98dc6fb797f918ffa55d7cdee8c2215e",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a19e8d4b612f90bc2791b435197e6223",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:be43c75d77ac26877941685de700d435",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d101aec340961f0402aa6cca0359d578",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d731b944726dd07b74ffaf6624141d4d",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:da4f70f50cb9ef6788f5153396586e5d",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:dedbd61c8838e2fd29fa2688ef6fb195",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ecd9e9707ef34b6c4a2007ddaf431281",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ed07f7a9287f4e11c5c111c77fd35cbb",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f0a76f081c3f2cad8f554e9f8b7fb490",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f16f7fa5ae5fe0f4760c391caaf05422",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fb4d96dec789b55b2f1a716142bbf2d1",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fff105cc5768719962af693d156a282a",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.particles.PixelParticle"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:a4d27be000a9ab3d6d325922a2163ddb",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PixelParticle"
+          },
+          "line": 34,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "field:1c653932313b7e5eba7e4d18d3d9bdd5",
+          "target": "class:797e53002a650d7f20645142322e18f1",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PixelParticle"
+          },
+          "line": 10,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 35,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "PixelParticle",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/particles/PixelParticle.java",
+        "startLine": 14,
+        "id": "method:18238b9957b870206990bfe52651c871",
+        "qualifiedName": "com.watabou.noosa.particles::PixelParticle::PixelParticle",
+        "language": "java"
+      },
+      "roots": [
+        "method:18238b9957b870206990bfe52651c871"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/SmokeParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Fireball.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Identification.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShaftParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShopkeeperSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Degradation.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlameParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/SnowParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PoisonGooSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShopkeeperSprite.java",
+      "startLine": 28,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "coin",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShopkeeperSprite.java",
+      "startLine": 10,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 35,
+  "limit": 3000,
+  "truncated": false
+}

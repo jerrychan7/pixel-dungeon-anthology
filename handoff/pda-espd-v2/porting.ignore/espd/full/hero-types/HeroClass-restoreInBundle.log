@@ -1,0 +1,10 @@
+
+Callers of "restoreInBundle" (2):
+
+method com.github.epd.sprout.actors.hero::HeroClass::restoreInBundle (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:356
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/Rankings.java:184
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:252
+

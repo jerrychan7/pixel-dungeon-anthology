@@ -1,0 +1,5 @@
+
+Callers of "listener" (0):
+
+field com.watabou.noosa::MovieClip::listener (java) — app/src/main/java/com/watabou/noosa/MovieClip.java:15
+[i] No callers found for "listener"

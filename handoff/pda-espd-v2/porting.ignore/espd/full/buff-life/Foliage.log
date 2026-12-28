@@ -1,0 +1,69 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java** — 67 lines, 5 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Journal;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Shadows;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.effects.BlobEmitter;
+10	import com.github.epd.sprout.effects.particles.ShaftParticle;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	
+15	public class Foliage extends Blob {
+16	
+17		@Override
+18		protected void evolve() {
+19	
+20			int[] map = Dungeon.level.map;
+21	
+22			boolean visible = false;
+23	
+24			int cell;
+25			for (int i = area.left; i < area.right; i++) {
+26				for (int j = area.top; j < area.bottom; j++) {
+27					cell = i + j * Dungeon.level.getWidth();
+28					if (cur[cell] > 0) {
+29	
+30						off[cell] = cur[cell];
+31						volume += off[cell];
+32	
+33						if (map[cell] == Terrain.EMBERS) {
+34							map[cell] = Terrain.GRASS;
+35							GameScene.updateMap(cell);
+36						}
+37	
+38						visible = visible || Dungeon.visible[cell];
+39	
+40					} else {
+41						off[cell] = 0;
+42					}
+43				}
+44	
+45				Hero hero = Dungeon.hero;
+46				if (hero.isAlive() && hero.visibleEnemies() == 0 && cur[hero.pos] > 0) {
+47					Buff.affect(hero, Shadows.class).prolong();
+48				}
+49	
+50				if (visible) {
+51					Journal.add(Journal.Feature.GARDEN);
+52				}
+53			}
+54		}
+55	
+56		@Override
+57		public void use(BlobEmitter emitter) {
+58			super.use(emitter);
+59			emitter.start(ShaftParticle.FACTORY, 0.9f, 0);
+60		}
+61	
+62		@Override
+63		public String tileDesc() {
+64			return Messages.get(this, "desc");
+65		}
+66	}
+67	

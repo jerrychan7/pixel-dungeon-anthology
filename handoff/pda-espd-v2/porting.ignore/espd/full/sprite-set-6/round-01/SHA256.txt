@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 85BC70DDDE92B35BBE0B175F4FE5553B667DA7BEBC02B3ED2C97BCCB07B83A0B
+Path      : C:\Users\mao-sta\Documents\git\pda-espd-v2\porting.ignore\espd\full\sprite-set-6\round-01\sprite-set-6.md
+

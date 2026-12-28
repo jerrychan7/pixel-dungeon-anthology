@@ -1,0 +1,29 @@
+**app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java** — 347 lines, 17 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/features/AlchemyPot.java, app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+37	import com.github.epd.sprout.plants.Blindweed;
+38	import com.github.epd.sprout.plants.Dreamfoil;
+39	import com.github.epd.sprout.plants.Earthroot;
+40	import com.github.epd.sprout.plants.Fadeleaf;
+41	import com.github.epd.sprout.plants.Firebloom;
+42	import com.github.epd.sprout.plants.Flytrap;
+43	import com.github.epd.sprout.plants.Icecap;
+44	import com.github.epd.sprout.plants.Phaseshift;
+45	import com.github.epd.sprout.plants.Plant.Seed;
+46	import com.github.epd.sprout.plants.Sorrowmoss;
+47	import com.github.epd.sprout.plants.Stormvine;
+48	import com.github.epd.sprout.plants.Sungrass;
+56	public class Blandfruit extends Food {
+190		public Item cook(Seed seed) {
+193				return imbuePotion((Potion) seed.alchemyClass.newInstance());
+313				if (name.equals("Healthfruit"))
+314					cook(new Sungrass.Seed());
+316					cook(new Wandmaker.Rotberry.Seed());
+318					cook(new Earthroot.Seed());
+320					cook(new Blindweed.Seed());
+322					cook(new Firebloom.Seed());
+324					cook(new Icecap.Seed());
+326					cook(new Fadeleaf.Seed());
+328					cook(new Sorrowmoss.Seed());
+330					cook(new Stormvine.Seed());
+332					cook(new Dreamfoil.Seed());
+334					cook(new Phaseshift.Seed());
+336					cook(new Flytrap.Seed());

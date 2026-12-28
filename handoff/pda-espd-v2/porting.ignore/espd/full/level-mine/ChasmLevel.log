@@ -1,0 +1,191 @@
+**app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java** — 189 lines, 16 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.Sentinel;
+6	import com.github.epd.sprout.items.Generator;
+7	import com.github.epd.sprout.items.quest.SanChikarahTranscend;
+8	import com.github.epd.sprout.items.food.PotionOfConstitution;
+9	import com.github.epd.sprout.levels.builders.Builder;
+10	import com.github.epd.sprout.levels.builders.LineBuilder;
+11	import com.github.epd.sprout.levels.painters.Painter;
+12	import com.github.epd.sprout.levels.painters.PrisonPainter;
+13	import com.github.epd.sprout.levels.rooms.Room;
+14	import com.github.epd.sprout.levels.rooms.special.MagicWellRoom;
+15	import com.github.epd.sprout.levels.rooms.special.StatueRoom;
+16	import com.github.epd.sprout.levels.rooms.standard.EmptyRoom;
+17	import com.github.epd.sprout.levels.rooms.standard.EntranceRoom;
+18	import com.github.epd.sprout.levels.rooms.standard.ExitRoom;
+19	import com.github.epd.sprout.levels.rooms.standard.StudyRoom;
+20	import com.github.epd.sprout.messages.Messages;
+21	import com.github.epd.sprout.plants.Flytrap;
+22	import com.github.epd.sprout.plants.Phaseshift;
+23	import com.watabou.noosa.Scene;
+24	import com.watabou.utils.Random;
+25	
+26	import java.util.ArrayList;
+27	
+28	public class ChasmLevel extends RegularLevel {
+29	
+30		{
+31			color1 = 0x6a723d;
+32			color2 = 0x88924c;
+33		}
+34	
+35		@Override
+36		public String tilesTex() {
+37			return Assets.TILES_PRISON;
+38		}
+39	
+40		@Override
+41		public String waterTex() {
+42			return Assets.WATER_PRISON;
+43		}
+44	
+45		@Override
+46		protected int standardRooms() {
+47			return 9;
+48		}
+49	
+50		@Override
+51		protected int specialRooms() {
+52			return 7;
+53		}
+54	
+55		@Override
+56		protected boolean build() {
+57			feeling = Feeling.CHASM;
+58			if (super.build()) {
+59	
+60				for (int i = 0; i < getLength(); i++) {
+61					if (map[i] == Terrain.SECRET_DOOR) {
+62						map[i] = Terrain.DOOR;
+63					}
+64				}
+65	
+66				return true;
+67			} else {
+68				return false;
+69			}
+70		}
+71	
+72		@Override
+73		protected ArrayList<Room> initRooms() {
+74	
+75			ArrayList<Room> initRooms = new ArrayList<>();
+76			initRooms.add(roomEntrance = new EntranceRoom());
+77			initRooms.add(roomExit = new ExitRoom());
+78	
+79			int standards = standardRooms();
+80			for (int i = 0; i < standards; i++) {
+81				if (Random.Float() < 0.3f)
+82					initRooms.add(new StudyRoom());
+83				else initRooms.add(new EmptyRoom());
+84			}
+85	
+86			int specials = specialRooms();
+87			for (int i = 0; i < specials; i++) {
+88				if (Random.Int(2) == 0) {
+89					initRooms.add(new MagicWellRoom());
+90				} else {
+91					initRooms.add(new StatueRoom());
+92				}
+93			}
+94	
+95			return initRooms;
+96		}
+97	
+98		@Override
+99		protected Builder builder() {
+100			return new LineBuilder();
+101		}
+102	
+103		@Override
+104		protected Painter painter() {
+105			return new PrisonPainter()
+106					.setWater(0.10f, 4)
+107					.setGrass(0.10f, 3);
+108		}
+109	
+110		@Override
+111		protected void createItems() {
+112			for (int i = 0; i < getLength(); i++) {
+113				if (map[i] == Terrain.ENTRANCE) {
+114					map[i] = Terrain.PEDESTAL;
+115				}
+116				if (map[i] == Terrain.EXIT) {
+117					map[i] = Terrain.PEDESTAL;
+118					drop(new SanChikarahTranscend(), i);
+119				}
+120			}
+121	
+122			addItemToSpawn(new Phaseshift.Seed());
+123			addItemToSpawn(new Phaseshift.Seed());
+124			addItemToSpawn(new Phaseshift.Seed());
+125			addItemToSpawn(new Flytrap.Seed());
+126			addItemToSpawn(new Flytrap.Seed());
+127			addItemToSpawn(new Flytrap.Seed());
+128			addItemToSpawn(new PotionOfConstitution());
+129			addItemToSpawn(Generator.random(Generator.Category.BERRY));
+130			addItemToSpawn(Generator.random(Generator.Category.BERRY));
+131			addItemToSpawn(Generator.random(Generator.Category.BERRY));
+132	
+133			for (int i = 0; i < getLength(); i++) {
+134				if (map[i] == Terrain.EMPTY_SP && heaps.get(i) == null && Random.Float() < .05) {
+135					Sentinel sentinel = new Sentinel();
+136					sentinel.pos = i;
+137					mobs.add(sentinel);
+138				}
+139			}
+140	
+141			super.createItems();
+142		}
+143	
+144		public int nMobs() {
+145			return 10;
+146		}
+147	
+148		@Override
+149		protected void createMobs() {
+150			super.createMobs();
+151	
+152		}
+153	
+154		@Override
+155		public String tileName(int tile) {
+156			switch (tile) {
+157				case Terrain.WATER:
+158					return Messages.get(CityLevel.class, "water_name");
+159				case Terrain.HIGH_GRASS:
+160					return Messages.get(CityLevel.class, "high_grass_name");
+161				default:
+162					return super.tileName(tile);
+163			}
+164		}
+165	
+166		@Override
+167		public String tileDesc(int tile) {
+168			switch (tile) {
+169				case Terrain.ENTRANCE:
+170					return Messages.get(CityLevel.class, "entrance_desc");
+171				case Terrain.EXIT:
+172					return Messages.get(CityLevel.class, "exit_desc");
+173				case Terrain.WALL_DECO:
+174				case Terrain.EMPTY_DECO:
+175					return Messages.get(CityLevel.class, "deco_desc");
+176				case Terrain.EMPTY_SP:
+177					return Messages.get(CityLevel.class, "sp_desc");
+178				default:
+179					return super.tileDesc(tile);
+180			}
+181		}
+182	
+183		@Override
+184		public void addVisuals(Scene scene) {
+185			super.addVisuals(scene);
+186			PrisonLevel.addVisuals(this, scene);
+187		}
+188	}
+189	

@@ -1,0 +1,5 @@
+
+Callers of "offset" (0):
+
+method com.github.epd.sprout.ui::Window::offset (java) — app/src/main/java/com/github/epd/sprout/ui/Window.java:104
+[i] No callers found for "offset"

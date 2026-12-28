@@ -1,0 +1,86 @@
+{
+  "symbol": "getStepBack",
+  "targets": [
+    {
+      "name": "getStepBack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+      "startLine": 125,
+      "id": "method:5a38ede60a1849d14ca92318a166d4ca",
+      "qualifiedName": "com.watabou.utils::PathFinder::getStepBack",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PathFinder.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getStepBack",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PathFinder.java",
+        "startLine": 125,
+        "id": "method:5a38ede60a1849d14ca92318a166d4ca",
+        "qualifiedName": "com.watabou.utils::PathFinder::getStepBack",
+        "language": "java"
+      },
+      "roots": [
+        "method:5a38ede60a1849d14ca92318a166d4ca"
+      ],
+      "callers": [
+        {
+          "id": "method:dab3ea6a36faba8ff2b8610027cbe2bb",
+          "name": "flee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1348,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1364
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:dab3ea6a36faba8ff2b8610027cbe2bb",
+          "target": "method:5a38ede60a1849d14ca92318a166d4ca",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PathFinder.getStepBack"
+          },
+          "line": 1364,
+          "column": 9,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "flee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1348,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1364
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 5000,
+  "truncated": false
+}

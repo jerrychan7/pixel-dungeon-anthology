@@ -1,0 +1,34 @@
+**app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java** — 32 lines, 6 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/ui/Window.java, app/src/main/java/com/watabou/noosa/NinePatch.java, app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.glwrap.Texture;
+6	import com.watabou.noosa.NinePatch;
+7	
+8	public class ShadowBox extends NinePatch {
+9	
+10		public static final float SIZE = 16;
+11	
+12		public ShadowBox() {
+13			super(Assets.SHADOW, 1);
+14	
+15			if (texture.id == -1)
+16				texture.filter(Texture.LINEAR, Texture.LINEAR);
+17	
+18			scale.set(SIZE, SIZE);
+19		}
+20	
+21		@Override
+22		public void size(float width, float height) {
+23			super.size(width / SIZE, height / SIZE);
+24		}
+25	
+26		public void boxRect(float x, float y, float width, float height) {
+27			this.x = x - SIZE;
+28			this.y = y - SIZE;
+29			size(width + SIZE * 2, height + SIZE * 2);
+30		}
+31	}
+32	

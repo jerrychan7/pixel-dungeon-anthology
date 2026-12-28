@@ -1,0 +1,85 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Horror.java** — 83 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Terror;
+8	import com.github.epd.sprout.actors.buffs.Vertigo;
+9	import com.github.epd.sprout.items.wands.Wand;
+10	import com.github.epd.sprout.items.weapon.Weapon;
+11	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.ItemSprite;
+14	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+15	import com.watabou.utils.Random;
+16	
+17	public class Horror extends Weapon.Enchantment {
+18	
+19		private static final String TXT_ELDRITCH = Messages.get(Horror.class, "name");
+20	
+21		private static ItemSprite.Glowing GREY = new ItemSprite.Glowing(0x222222);
+22	
+23		@Override
+24		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+25			return false;
+26		}
+27	
+28		@Override
+29		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+30			// lvl 0 - 20%
+31			// lvl 1 - 33%
+32			// lvl 2 - 43%
+33			int level = Math.max(0, weapon.level);
+34	
+35			if (Random.Int(level + 5) >= 4) {
+36	
+37				if (defender == Dungeon.hero) {
+38					Buff.affect(defender, Vertigo.class, Vertigo.duration(defender));
+39				} else {
+40					Buff.affect(defender, Terror.class, Terror.DURATION).object = attacker
+41							.id();
+42				}
+43	
+44				return true;
+45			} else {
+46				return false;
+47			}
+48		}
+49	
+50		@Override
+51		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+52			// lvl 0 - 20%
+53			// lvl 1 - 33%
+54			// lvl 2 - 43%
+55			int level = Math.max(0, weapon.level);
+56	
+57			if (Random.Int(level + 5) >= 4) {
+58	
+59				if (defender == Dungeon.hero) {
+60					Buff.affect(defender, Vertigo.class, Vertigo.duration(defender));
+61				} else {
+62					Buff.affect(defender, Terror.class, Terror.DURATION).object = attacker
+63							.id();
+64				}
+65	
+66				return true;
+67			} else {
+68				return false;
+69			}
+70		}
+71	
+72		@Override
+73		public Glowing glowing() {
+74			return GREY;
+75		}
+76	
+77		@Override
+78		public String name(String weaponName) {
+79			return String.format(TXT_ELDRITCH, weaponName);
+80		}
+81	
+82	}
+83	

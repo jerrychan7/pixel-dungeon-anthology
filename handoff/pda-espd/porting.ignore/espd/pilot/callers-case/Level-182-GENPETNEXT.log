@@ -1,0 +1,10 @@
+
+Callers of "GENPETNEXT" (2):
+
+constant com.github.epd.sprout.levels::Level::GENPETNEXT (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:182
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:459
+
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:390
+

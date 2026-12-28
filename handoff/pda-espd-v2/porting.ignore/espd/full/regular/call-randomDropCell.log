@@ -1,0 +1,7 @@
+
+Callers of "randomDropCell" (1):
+
+method com.github.epd.sprout.levels::RegularLevel::randomDropCell (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:359
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:315, 319, 323, 331
+

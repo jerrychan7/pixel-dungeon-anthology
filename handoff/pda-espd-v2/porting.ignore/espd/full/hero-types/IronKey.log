@@ -1,0 +1,58 @@
+**app/src/main/java/com/github/epd/sprout/items/keys/IronKey.java** — 56 lines, 10 symbols · used by 20 files: app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, +12 more
+
+1	
+2	package com.github.epd.sprout.items.keys;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.bags.Bag;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+8	import com.github.epd.sprout.utils.Utils;
+9	
+10	public class IronKey extends Key {
+11	
+12		private static final String TXT_FROM_DEPTH = Messages.get(IronKey.class, "depth");
+13	
+14		public static int curDepthQuantity = 0;
+15	
+16		{
+17			name = Messages.get(this, "name");
+18			image = ItemSpriteSheet.IRON_KEY;
+19		}
+20	
+21		public IronKey() {
+22			this(0);
+23		}
+24	
+25		public IronKey(int depth) {
+26			super();
+27			this.depth = depth;
+28		}
+29	
+30		@Override
+31		public boolean collect(Bag bag) {
+32			boolean result = super.collect(bag);
+33			if (result && depth == Dungeon.depth && Dungeon.hero != null) {
+34				Dungeon.hero.belongings.countIronKeys();
+35			}
+36			return result;
+37		}
+38	
+39		@Override
+40		public void onDetach() {
+41			if (depth == Dungeon.depth) {
+42				Dungeon.hero.belongings.countIronKeys();
+43			}
+44		}
+45	
+46		@Override
+47		public String toString() {
+48			return Utils.format(TXT_FROM_DEPTH, depth);
+49		}
+50	
+51		@Override
+52		public String info() {
+53			return Messages.get(this, "desc");
+54		}
+55	}
+56	

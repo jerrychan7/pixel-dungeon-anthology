@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/ui-status/work.md sha256=920ff775389437e4e8ccf58a679056714eb52b3e93242a9beaeb2bbc28a31664
+porting.ignore/espd/full/ui-status/targets.txt sha256=e4d74e22833ccb385ba095d244b33e680842edc1f226c7e9a46e09c90fff8a71
+
+检查了 1 份文档、0 份源码，共 141 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java show=66 coverage=66 一致=true 已指到=66 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/BusyIndicator.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/HealthBar.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/HealthIndicator.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/ui/StatusPane.java show=29 coverage=29 一致=true 已指到=29 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

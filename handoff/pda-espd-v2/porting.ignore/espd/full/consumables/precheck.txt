@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/consumables/work.md sha256=c450d0ca70e80f20158af80a2650eabdb9fe77e3422ca5d4d56703f0f2539c83
+porting.ignore/espd/full/consumables/targets.txt sha256=3cee879f58be70f00c584e9ab11df9a4d6310f3b8ec0d639ba8ad6e551ab5343
+
+检查了 1 份文档、0 份源码，共 180 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java show=19 coverage=19 一致=true 已指到=19 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java show=27 coverage=27 一致=true 已指到=27 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java show=27 coverage=27 一致=true 已指到=27 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java show=9 coverage=9 一致=true 已指到=9 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

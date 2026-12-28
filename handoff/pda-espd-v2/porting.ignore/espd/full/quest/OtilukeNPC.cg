@@ -1,0 +1,140 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java** — 138 lines, 20 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Badges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.items.quest.Amulet;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.TownReturnBeacon;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.GameScene;
+16	import com.github.epd.sprout.sprites.OtilukeNPCSprite;
+17	import com.github.epd.sprout.utils.Utils;
+18	import com.github.epd.sprout.windows.WndQuest;
+19	import com.watabou.utils.Bundle;
+20	
+21	public class OtilukeNPC extends NPC {
+22	
+23		{
+24			name = Messages.get(this, "name");
+25			spriteClass = OtilukeNPCSprite.class;
+26	
+27			properties.add(Property.IMMOVABLE);
+28		}
+29	
+30		protected static final float SPAWN_DELAY = 2f;
+31	
+32		private static final String TXT_DUNGEON = Messages.get(OtilukeNPC.class, "one");
+33	
+34		private static final String TXT_DUNGEON2 = Messages.get(OtilukeNPC.class, "two");
+35	
+36		private static final String TXT_DUNGEON4 = Messages.get(OtilukeNPC.class, "four");
+37	
+38	
+39		@Override
+40		protected boolean act() {
+41			throwItem();
+42			return super.act();
+43		}
+44	
+45		private boolean first = true;
+46	
+47		private static final String FIRST = "first";
+48	
+49		@Override
+50		public void storeInBundle(Bundle bundle) {
+51			super.storeInBundle(bundle);
+52			bundle.put(FIRST, first);
+53		}
+54	
+55		@Override
+56		public void restoreFromBundle(Bundle bundle) {
+57			super.restoreFromBundle(bundle);
+58			first = bundle.getBoolean(FIRST);
+59		}
+60	
+61		@Override
+62		public int defenseSkill(Char enemy) {
+63			return 1000;
+64		}
+65	
+66		@Override
+67		public String defenseVerb() {
+68			return Messages.get(OtilukeNPC.class, "def");
+69		}
+70	
+71		@Override
+72		protected Char chooseEnemy() {
+73			return null;
+74		}
+75	
+76		@Override
+77		public void damage(int dmg, Object src) {
+78		}
+79	
+80		@Override
+81		public void add(Buff buff) {
+82		}
+83	
+84		public static OtilukeNPC spawnAt(int pos) {
+85			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+86	
+87				OtilukeNPC w = new OtilukeNPC();
+88				w.pos = pos;
+89				GameScene.add(w, SPAWN_DELAY);
+90	
+91				return w;
+92	
+93			} else {
+94				return null;
+95			}
+96		}
+97	
+98	
+99		@Override
+100		public boolean interact() {
+101	
+102			sprite.turnTo(pos, Dungeon.hero.pos);
+103	
+104			TownReturnBeacon beacon = Dungeon.hero.belongings.getItem(TownReturnBeacon.class);
+105	
+106			if (Badges.checkOtilukeRescued()) {
+107				tell(TXT_DUNGEON4);
+108				if (!Statistics.orbObtained)
+109					Dungeon.level.drop(new Amulet(), Dungeon.hero.pos);
+110			} else if (first && beacon == null) {
+111				Badges.validateOtilukeRescued();
+112				first = false;
+113				tell(TXT_DUNGEON2);
+114				Dungeon.level.drop(new TownReturnBeacon(), Dungeon.hero.pos);
+115				if (!Statistics.orbObtained)
+116					Item.autocollect(new Amulet(), Dungeon.hero.pos);
+117			} else {
+118				Badges.validateOtilukeRescued();
+119				tell(TXT_DUNGEON);
+120				if (!Statistics.orbObtained)
+121					Dungeon.level.drop(new Amulet(), Dungeon.hero.pos);
+122			}
+123	
+124			Statistics.orbObtained = true;
+125			return false;
+126		}
+127	
+128		private void tell(String format, Object... args) {
+129			GameScene.show(new WndQuest(this, Utils.format(format, args)));
+130		}
+131	
+132		@Override
+133		public String description() {
+134			return Messages.get(OtilukeNPC.class, "desc");
+135		}
+136	
+137	}
+138	

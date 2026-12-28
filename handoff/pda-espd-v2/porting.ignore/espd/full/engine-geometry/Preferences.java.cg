@@ -1,0 +1,123 @@
+**app/src/main/java/com/github/epd/sprout/Preferences.java** — 121 lines, 44 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import android.content.Context;
+5	import android.content.SharedPreferences;
+6	
+7	import com.watabou.noosa.Game;
+8	import com.watabou.utils.GameMath;
+9	
+10	enum Preferences {
+11	
+12		INSTANCE;
+13	
+14		public static final String KEY_LANDSCAPE = "landscape";
+15		public static final String KEY_IMMERSIVE = "immersive";
+16		public static final String KEY_SCALE = "scale";
+17		public static final String KEY_MUSIC = "music";
+18		public static final String KEY_SOUND_FX = "soundfx";
+19		public static final String KEY_FLIPTOOLBAR = "flipped_ui";
+20		public static final String KEY_FLIPTAGS = "flip_tags";
+21		public static final String KEY_BARMODE = "toolbar_mode";
+22		public static final String KEY_ZOOM = "zoom";
+23		public static final String KEY_LAST_CLASS = "last_class";
+24		public static final String KEY_CHALLENGES = "challenges";
+25		public static final String KEY_QUICKSLOTS = "quickslots";
+26		public static final String KEY_INTRO = "intro";
+27		public static final String KEY_BRIGHTNESS = "brightness";
+28		public static final String KEY_VERSION = "version";
+29		public static final String KEY_LANG = "language";
+30		public static final String KEY_CLASSICFONT = "classic_font";
+31		public static final String KEY_AUTOCOLLECT = "auto_collect";
+32		public static final String KEY_DEWMODE = "dew_mode";
+33		public static final String KEY_MAPSIZE = "map_size";
+34	
+35		/* Easy Settings */
+36		public static final String KEY_HEROHP = "hero_hp";
+37		public static final String KEY_HEROATK = "hero_atk";
+38		public static final String KEY_HERODEF = "hero_def";
+39		public static final String KEY_HEROSTR = "hero_str";
+40		public static final String KEY_MORESHOPS = "more_shops";
+41		public static final String KEY_SHOPCHEAPER = "shop_cheaper";
+42		public static final String KEY_VIALUNLIMIT = "vial_unlimit";
+43		public static final String KEY_SUPERDEW = "super_dew";
+44		public static final String KEY_UPGRADETWEAKS = "upgrade_tweaks";
+45		public static final String KEY_MORELOOTS = "more_loots";
+46		public static final String KEY_QUESTTWEAKS = "more_loots";
+47	
+48	
+49		private SharedPreferences prefs;
+50	
+51		private SharedPreferences get() {
+52			if (prefs == null) {
+53				prefs = Game.instance.getPreferences(Context.MODE_PRIVATE);
+54			}
+55			return prefs;
+56		}
+57	
+58		int getInt(String key, int defValue) {
+59			return getInt(key, defValue, Integer.MIN_VALUE, Integer.MAX_VALUE);
+60		}
+61	
+62		int getInt(String key, int defValue, int min, int max) {
+63			try {
+64				int i = get().getInt(key, defValue);
+65				if (i < min || i > max) {
+66					int val = (int) GameMath.gate(min, i, max);
+67					put(key, val);
+68					return val;
+69				} else {
+70					return i;
+71				}
+72			} catch (ClassCastException e) {
+73				ShatteredPixelDungeon.reportException(e);
+74				put(key, defValue);
+75				return defValue;
+76			}
+77		}
+78	
+79		boolean getBoolean(String key, boolean defValue) {
+80			try {
+81				return get().getBoolean(key, defValue);
+82			} catch (ClassCastException e) {
+83				ShatteredPixelDungeon.reportException(e);
+84				put(key, defValue);
+85				return defValue;
+86			}
+87		}
+88	
+89		String getString(String key, String defValue) {
+90			return getString(key, defValue, Integer.MAX_VALUE);
+91		}
+92	
+93		String getString(String key, String defValue, int maxLength) {
+94			try {
+95				String s = get().getString(key, defValue);
+96				if (s != null && s.length() > maxLength) {
+97					put(key, defValue);
+98					return defValue;
+99				} else {
+100					return s;
+101				}
+102			} catch (ClassCastException e) {
+103				ShatteredPixelDungeon.reportException(e);
+104				put(key, defValue);
+105				return defValue;
+106			}
+107		}
+108	
+109		void put(String key, int value) {
+110			get().edit().putInt(key, value).apply();
+111		}
+112	
+113		void put(String key, boolean value) {
+114			get().edit().putBoolean(key, value).apply();
+115		}
+116	
+117		void put(String key, String value) {
+118			get().edit().putString(key, value).apply();
+119		}
+120	}
+121	

@@ -1,0 +1,2 @@
+const fs=require('node:fs');const path=require('node:path');const dir=__dirname;
+const get=n=>fs.readFileSync(path.join(dir,n),'utf8');const src=get('draft.txt').replace(/\[([^\]]+)\]\(([A-Za-z0-9]+)#([^)]*)\)/g,(_,label,name,symbol)=>{const file=get(name+'.log').match(/\*\*(app\/[^*]+\.java)\*\*/)[1];return `[${label}](/pd.ignore/espd/${file}#${symbol})`});fs.writeFileSync(path.join(dir,'work.md'),src,{flag:'wx'});

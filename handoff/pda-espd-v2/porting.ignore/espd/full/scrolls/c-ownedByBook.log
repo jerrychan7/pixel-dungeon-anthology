@@ -1,0 +1,6 @@
+[!] no definition of "ownedByBook" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "ownedByBook" (0):
+
+field com.github.epd.sprout.items.scrolls::Scroll::ownedByBook (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:61
+[i] No callers found for "ownedByBook"

@@ -1,0 +1,58 @@
+**app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java** — 56 lines, 8 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.sprites.CharSprite;
+7	import com.watabou.noosa.Game;
+8	
+9	import javax.microedition.khronos.opengles.GL10;
+10	
+11	public class TorchHalo extends Halo {
+12	
+13		private CharSprite target;
+14	
+15		private float phase = 0;
+16	
+17		public TorchHalo(CharSprite sprite) {
+18			super(24, 0xFFDDCC, 0.15f);
+19			target = sprite;
+20			am = 0;
+21		}
+22	
+23		@Override
+24		public void update() {
+25			super.update();
+26	
+27			if (phase < 0) {
+28				if ((phase += Game.elapsed) >= 0) {
+29					killAndErase();
+30				} else {
+31					scale.set((2 + phase) * radius / RADIUS);
+32					am = -phase * brightness;
+33				}
+34			} else if (phase < 1) {
+35				if ((phase += Game.elapsed) >= 1) {
+36					phase = 1;
+37				}
+38				scale.set(phase * radius / RADIUS);
+39				am = phase * brightness;
+40			}
+41	
+42			point(target.x + target.width / 2, target.y + target.height / 2);
+43		}
+44	
+45		@Override
+46		public void draw() {
+47			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+48			super.draw();
+49			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+50		}
+51	
+52		public void putOut() {
+53			phase = -1;
+54		}
+55	}
+56	

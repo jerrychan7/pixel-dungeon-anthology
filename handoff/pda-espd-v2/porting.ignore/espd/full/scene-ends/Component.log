@@ -1,0 +1,92 @@
+**app/src/main/java/com/watabou/noosa/ui/Component.java** — 90 lines, 22 symbols · used by 92 files: app/src/main/java/com/github/epd/sprout/effects/Fireball.java, app/src/main/java/com/github/epd/sprout/ui/Archs.java, app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java, app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java, app/src/main/java/com/github/epd/sprout/ui/GameLog.java, app/src/main/java/com/github/epd/sprout/ui/GoldIndicator.java, app/src/main/java/com/github/epd/sprout/ui/HealthBar.java, app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java, +84 more
+
+1	
+2	package com.watabou.noosa.ui;
+3	
+4	import com.watabou.noosa.Group;
+5	
+6	public class Component extends Group {
+7	
+8		protected float x;
+9		protected float y;
+10		protected float width;
+11		protected float height;
+12	
+13		public Component() {
+14			super();
+15			createChildren();
+16		}
+17	
+18		public Component setPos(float x, float y) {
+19			this.x = x;
+20			this.y = y;
+21			layout();
+22	
+23			return this;
+24		}
+25	
+26		public Component setSize(float width, float height) {
+27			this.width = width;
+28			this.height = height;
+29			layout();
+30	
+31			return this;
+32		}
+33	
+34		public Component setRect(float x, float y, float width, float height) {
+35			this.x = x;
+36			this.y = y;
+37			this.width = width;
+38			this.height = height;
+39			layout();
+40	
+41			return this;
+42		}
+43	
+44		public boolean inside(float x, float y) {
+45			return x >= this.x && y >= this.y && x < this.x + width && y < this.y + height;
+46		}
+47	
+48		public void fill(Component c) {
+49			setRect(c.x, c.y, c.width, c.height);
+50		}
+51	
+52		public float left() {
+53			return x;
+54		}
+55	
+56		public float right() {
+57			return x + width;
+58		}
+59	
+60		public float centerX() {
+61			return x + width / 2;
+62		}
+63	
+64		public float top() {
+65			return y;
+66		}
+67	
+68		public float bottom() {
+69			return y + height;
+70		}
+71	
+72		public float centerY() {
+73			return y + height / 2;
+74		}
+75	
+76		public float width() {
+77			return width;
+78		}
+79	
+80		public float height() {
+81			return height;
+82		}
+83	
+84		protected void createChildren() {
+85		}
+86	
+87		protected void layout() {
+88		}
+89	}
+90	

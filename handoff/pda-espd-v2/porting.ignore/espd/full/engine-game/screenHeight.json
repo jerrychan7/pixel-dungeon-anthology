@@ -1,0 +1,135 @@
+{
+  "symbol": "screenHeight",
+  "targets": [
+    {
+      "name": "screenHeight",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 30,
+      "id": "field:28eecca04ae433ed5ad2684c8d3f0420",
+      "qualifiedName": "com.watabou.noosa::Camera::screenHeight",
+      "language": "java"
+    },
+    {
+      "name": "screenHeight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 194,
+      "id": "method:ea34b45cbf4f8e8adbb5eaad93ea393e",
+      "qualifiedName": "com.watabou.noosa::Camera::screenHeight",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "screenHeight",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 30,
+        "id": "field:28eecca04ae433ed5ad2684c8d3f0420",
+        "qualifiedName": "com.watabou.noosa::Camera::screenHeight",
+        "language": "java"
+      },
+      "roots": [
+        "field:28eecca04ae433ed5ad2684c8d3f0420",
+        "method:ea34b45cbf4f8e8adbb5eaad93ea393e"
+      ],
+      "callers": [
+        {
+          "id": "method:22fbe0aedf58d157600b512e5556035b",
+          "name": "resize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            98
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:50acc6fc3ca7a588be93bfada7225e12",
+          "name": "resize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+          "startLine": 56,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            67
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:22fbe0aedf58d157600b512e5556035b",
+          "target": "method:ea34b45cbf4f8e8adbb5eaad93ea393e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "camera.screenHeight"
+          },
+          "line": 98,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "method:50acc6fc3ca7a588be93bfada7225e12",
+          "target": "method:ea34b45cbf4f8e8adbb5eaad93ea393e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.8,
+            "resolvedBy": "instance-method",
+            "refName": "camera.screenHeight"
+          },
+          "line": 67,
+          "column": 34,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        98
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java",
+      "startLine": 56,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        67
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 3000,
+  "truncated": false
+}

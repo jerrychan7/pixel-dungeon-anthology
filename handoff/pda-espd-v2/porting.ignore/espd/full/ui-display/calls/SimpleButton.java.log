@@ -1,0 +1,55 @@
+**app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java** — 53 lines, 11 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/ui/Toast.java, app/src/main/java/com/watabou/noosa/ui/Component.java, app/src/main/java/com/watabou/noosa/TouchArea.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.watabou.input.Touchscreen.Touch;
+5	import com.watabou.noosa.Image;
+6	import com.watabou.noosa.TouchArea;
+7	import com.watabou.noosa.ui.Component;
+8	
+9	public class SimpleButton extends Component {
+10	
+11		private Image image;
+12	
+13		public SimpleButton(Image image) {
+14			super();
+15	
+16			this.image.copy(image);
+17			width = image.width;
+18			height = image.height;
+19		}
+20	
+21		@Override
+22		protected void createChildren() {
+23			image = new Image();
+24			add(image);
+25	
+26			add(new TouchArea(image) {
+27				@Override
+28				protected void onTouchDown(Touch touch) {
+29					image.brightness(1.2f);
+30				}
+31	
+32				@Override
+33				protected void onTouchUp(Touch touch) {
+34					image.brightness(1.0f);
+35				}
+36	
+37				@Override
+38				protected void onClick(Touch touch) {
+39					SimpleButton.this.onClick();
+40				}
+41			});
+42		}
+43	
+44		@Override
+45		protected void layout() {
+46			image.x = x;
+47			image.y = y;
+48		}
+49	
+50		protected void onClick() {
+51		}
+52	}
+53	

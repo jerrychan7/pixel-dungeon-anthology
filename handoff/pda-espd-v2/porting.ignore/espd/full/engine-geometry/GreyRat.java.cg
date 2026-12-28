@@ -1,0 +1,119 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java** — 117 lines, 11 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.blobs.CorruptGas;
+9	import com.github.epd.sprout.actors.blobs.StenchGas;
+10	import com.github.epd.sprout.actors.blobs.ToxicGas;
+11	import com.github.epd.sprout.actors.buffs.Burning;
+12	import com.github.epd.sprout.actors.buffs.Chill;
+13	import com.github.epd.sprout.actors.buffs.Paralysis;
+14	import com.github.epd.sprout.actors.buffs.Poison;
+15	import com.github.epd.sprout.actors.buffs.Vertigo;
+16	import com.github.epd.sprout.items.Generator;
+17	import com.github.epd.sprout.items.food.Meat;
+18	import com.github.epd.sprout.levels.Level;
+19	import com.github.epd.sprout.messages.Messages;
+20	import com.github.epd.sprout.scenes.GameScene;
+21	import com.github.epd.sprout.sprites.GreyRatSprite;
+22	import com.watabou.utils.PathFinder;
+23	import com.watabou.utils.Random;
+24	
+25	import java.util.HashSet;
+26	
+27	public class GreyRat extends Mob {
+28	
+29	
+30		private static final float SPAWN_DELAY = 2f;
+31	
+32		{
+33			name = Messages.get(this, "name");
+34			spriteClass = GreyRatSprite.class;
+35	
+36			HP = HT = 12 + (Dungeon.depth * Random.NormalIntRange(1, 3));
+37			defenseSkill = 3 + (Math.round((Dungeon.depth) / 2));
+38	
+39			if (Dungeon.moreLoots) {
+40				loot = Generator.Category.SEED;
+41				lootChance = 0.75f;
+42	
+43				lootOther = new Meat();
+44				lootChanceOther = 1f;
+45			} else {
+46				loot = new Meat();
+47				lootChance = 0.5f;
+48	
+49	
+50				lootOther = Generator.Category.MUSHROOM;
+51				lootChanceOther = 0.25f;
+52			}
+53	
+54		}
+55	
+56	
+57		@Override
+58		public int damageRoll() {
+59			return Random.NormalIntRange(2, 5 + Dungeon.depth);
+60		}
+61	
+62		@Override
+63		public int attackSkill(Char target) {
+64			return 5 + Dungeon.depth;
+65		}
+66	
+67		@Override
+68		public int dr() {
+69			return 2;
+70		}
+71	
+72		@Override
+73		public String description() {
+74			return Messages.get(this, "desc");
+75		}
+76	
+77		public static void spawnAround(int pos) {
+78			for (int n : PathFinder.NEIGHBOURS4) {
+79				int cell = pos + n;
+80				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+81					spawnAt(cell);
+82				}
+83			}
+84		}
+85	
+86		public static GreyRat spawnAt(int pos) {
+87	
+88			GreyRat b = new GreyRat();
+89	
+90			b.pos = pos;
+91			b.state = b.HUNTING;
+92			GameScene.add(b, SPAWN_DELAY);
+93	
+94			return b;
+95	
+96		}
+97	
+98		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+99	
+100		static {
+101			RESISTANCES.add(ToxicGas.class);
+102			RESISTANCES.add(Burning.class);
+103			RESISTANCES.add(Vertigo.class);
+104			RESISTANCES.add(Poison.class);
+105			RESISTANCES.add(StenchGas.class);
+106			RESISTANCES.add(CorruptGas.class);
+107			RESISTANCES.add(Chill.class);
+108			RESISTANCES.add(Paralysis.class);
+109		}
+110	
+111		@Override
+112		public HashSet<Class<?>> resistances() {
+113			return RESISTANCES;
+114		}
+115	
+116	}
+117	

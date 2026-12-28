@@ -1,0 +1,60 @@
+
+Impact of changing "Frost" — 28 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Frost (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:18
+app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java
+  class       Frost:18
+  constant    DURATION:20
+  method      duration:84
+  method      desc:89
+  method      attachTo:22
+  method      toString:79
+  method      detach:64
+  method      icon:74
+
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java
+  method      blast:98
+  namespace   com.github.epd.sprout.items.artifacts:1
+
+app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java
+  method      commonEffect:75
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java
+  method      proc:23
+  namespace   com.github.epd.sprout.items.armor.glyphs:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java
+  method      onZap:30
+  namespace   com.github.epd.sprout.items.wands:1
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java
+  method      zap:126
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/Heap.java
+  method      freeze:526
+  namespace   com.github.epd.sprout.items:2
+
+app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java
+  method      affect:18
+  namespace   com.github.epd.sprout.actors.blobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+

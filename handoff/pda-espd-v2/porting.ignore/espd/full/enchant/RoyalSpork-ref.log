@@ -1,0 +1,40 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java** — 38 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.melee;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	import com.watabou.utils.Random;
+8	
+9	public class RoyalSpork extends MeleeWeapon {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			image = ItemSpriteSheet.ROYALSPORK;
+14			reinforced = true;
+15		}
+16	
+17		public RoyalSpork() {
+18			super(1, 1f, 0.15f);
+19		}
+20	
+21	
+22		@Override
+23		public void proc(Char attacker, Char defender, int damage) {
+24	
+25			if (defender.properties().contains(Char.Property.EVIL))
+26				defender.damage(Random.Int(damage, damage * 8), this);
+27	
+28			if (enchantment != null)
+29				enchantment.proc(this, attacker, defender, damage);
+30	
+31		}
+32	
+33		@Override
+34		public String desc() {
+35			return Messages.get(this, "desc");
+36		}
+37	}
+38	

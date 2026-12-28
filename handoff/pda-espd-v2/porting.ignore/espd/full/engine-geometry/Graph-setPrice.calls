@@ -1,0 +1,43 @@
+{
+  "symbol": "setPrice",
+  "targets": [
+    {
+      "name": "setPrice",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 11,
+      "id": "method:08d1286e50d63f099b122339a0da6aeb",
+      "qualifiedName": "com.watabou.utils::Graph::setPrice",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Graph.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "setPrice",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+        "startLine": 11,
+        "id": "method:08d1286e50d63f099b122339a0da6aeb",
+        "qualifiedName": "com.watabou.utils::Graph::setPrice",
+        "language": "java"
+      },
+      "roots": [
+        "method:08d1286e50d63f099b122339a0da6aeb"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

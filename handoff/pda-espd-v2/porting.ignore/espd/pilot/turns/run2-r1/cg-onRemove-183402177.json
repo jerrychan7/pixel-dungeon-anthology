@@ -1,0 +1,86 @@
+{
+  "symbol": "onRemove",
+  "targets": [
+    {
+      "name": "onRemove",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 51,
+      "id": "method:69692325515330c2bef921a43cd4daeb",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::onRemove",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "onRemove",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 51,
+        "id": "method:69692325515330c2bef921a43cd4daeb",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::onRemove",
+        "language": "java"
+      },
+      "roots": [
+        "method:69692325515330c2bef921a43cd4daeb"
+      ],
+      "callers": [
+        {
+          "id": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "name": "remove",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 272,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            277
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:b43bea338d2b3e33adcabdd3d2c52aa0",
+          "target": "method:69692325515330c2bef921a43cd4daeb",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "actor.onRemove"
+          },
+          "line": 277,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "remove",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 272,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        277
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 100000,
+  "truncated": false
+}

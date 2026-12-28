@@ -1,0 +1,158 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java** — 156 lines, 15 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.mobs.FlyingProtector;
+10	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+11	import com.github.epd.sprout.effects.CellEmitter;
+12	import com.github.epd.sprout.effects.MagicMissile;
+13	import com.github.epd.sprout.effects.Speck;
+14	import com.github.epd.sprout.levels.Level;
+15	import com.github.epd.sprout.mechanics.Ballistica;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.github.epd.sprout.sprites.SheepSprite;
+20	import com.github.epd.sprout.utils.BArray;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.watabou.noosa.audio.Sample;
+23	import com.watabou.utils.Callback;
+24	import com.watabou.utils.PathFinder;
+25	import com.watabou.utils.Random;
+26	
+27	public class WandOfFlock extends Wand {
+28	
+29		{
+30			name = Messages.get(this, "name");
+31			image = ItemSpriteSheet.WAND_FLOCK;
+32		}
+33	
+34		@Override
+35		protected void onZap(Ballistica bolt) {
+36	
+37			int level = level();
+38	
+39			int n = level + 2;
+40	
+41			int cell = bolt.collisionPos;
+42	
+43			boolean[] passable = BArray.or(Level.passable, Level.avoid, null);
+44			for (Char c : Actor.chars()) {
+45				passable[c.pos] = false;
+46			}
+47	
+48			PathFinder.buildDistanceMap(cell, passable, n);
+49			int dist = 0;
+50	
+51			if (Actor.findChar(cell) != null) {
+52				PathFinder.distance[cell] = Integer.MAX_VALUE;
+53				dist = 1;
+54			}
+55	
+56			float lifespan = (level <= 17) ? level + 3 : 20;
+57	
+58			sheepLabel:
+59			for (int i = 0; i < n; i++) {
+60				do {
+61					for (int j = 0; j < Dungeon.level.getLength(); j++) {
+62						if (PathFinder.distance[j] == dist) {
+63	
+64							Sheep sheep = new Sheep();
+65							sheep.lifespan = lifespan;
+66							sheep.pos = j;
+67							GameScene.add(sheep);
+68							Dungeon.level.mobPress(sheep);
+69	
+70							CellEmitter.get(j).burst(Speck.factory(Speck.WOOL), 4);
+71	
+72							PathFinder.distance[j] = Integer.MAX_VALUE;
+73	
+74							continue sheepLabel;
+75						}
+76					}
+77					dist++;
+78				} while (dist < n);
+79			}
+80	
+81			if (Dungeon.depth > 50 && Dungeon.depth < 55) {
+82				int spawnCell = Dungeon.level.randomRespawnCellMob();
+83				if (spawnCell > 0) {
+84					FlyingProtector.spawnAt(spawnCell);
+85					GLog.w(Messages.get(this, "s1"));
+86					GLog.w(Messages.get(this, "s2"));
+87				}
+88			}
+89		}
+90	
+91		@Override
+92		protected void fx(Ballistica bolt, Callback callback) {
+93			MagicMissile.wool(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+94			Sample.INSTANCE.play(Assets.SND_ZAP);
+95		}
+96	
+97		@Override
+98		public String desc() {
+99			return Messages.get(this, "desc");
+100		}
+101	
+102		@Override
+103		public void proc(Char attacker, Char defender, int damage) {
+104			// TODO: add special effect <sheep transmutation>
+105		}
+106	
+107		public static class Sheep extends NPC {
+108	
+109			private static final String[] QUOTES = {Messages.get(WandOfFlock.class, "1"), Messages.get(WandOfFlock.class, "2"), Messages.get(WandOfFlock.class, "3"),
+110					Messages.get(WandOfFlock.class, "4")};
+111	
+112			{
+113				name = Messages.get(WandOfFlock.class, "sname");
+114				spriteClass = SheepSprite.class;
+115			}
+116	
+117			public float lifespan;
+118	
+119			private boolean initialized = false;
+120	
+121			@Override
+122			protected boolean act() {
+123				if (initialized) {
+124					HP = 0;
+125	
+126					destroy();
+127					sprite.die();
+128	
+129				} else {
+130					initialized = true;
+131					spend(lifespan + Random.Float(2));
+132				}
+133				return true;
+134			}
+135	
+136			@Override
+137			public void damage(int dmg, Object src) {
+138			}
+139	
+140			@Override
+141			public void add(Buff buff) {
+142			}
+143	
+144			@Override
+145			public String description() {
+146				return Messages.get(WandOfFlock.class, "sdesc");
+147			}
+148	
+149			@Override
+150			public boolean interact() {
+151				yell(Random.element(QUOTES));
+152				return false;
+153			}
+154		}
+155	}
+156	

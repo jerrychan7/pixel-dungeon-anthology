@@ -1,0 +1,10 @@
+
+Callers of "TIME_TO_RESPAWN" (2):
+
+constant com.github.epd.sprout.levels::Level::TIME_TO_RESPAWN (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:109
+method      respawner [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:518
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:525
+

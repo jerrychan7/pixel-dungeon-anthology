@@ -1,0 +1,23 @@
+**set** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:953
+**Signature:** `void (int cell, int terrain)`
+
+```java
+953		public static void set(int cell, int terrain) {
+954			Painter.set(Dungeon.level, cell, terrain);
+955	
+956			int flags = Terrain.flags[terrain];
+957			passable[cell] = (flags & Terrain.PASSABLE) != 0;
+958			losBlocking[cell] = (flags & Terrain.LOS_BLOCKING) != 0;
+959			flamable[cell] = (flags & Terrain.FLAMABLE) != 0;
+960			secret[cell] = (flags & Terrain.SECRET) != 0;
+961			solid[cell] = (flags & Terrain.SOLID) != 0;
+962			avoid[cell] = (flags & Terrain.AVOID) != 0;
+963			pit[cell] = (flags & Terrain.PIT) != 0;
+964			water[cell] = terrain == Terrain.WATER || (terrain >= Terrain.WATER_TILES && terrain < Terrain.WOOL_RUG);
+965		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** set (app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java:22), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Terrain (app/src/main/java/com/github/epd/sprout/levels/Terrain.java:4)
+**Called by ←** trample (app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:42), doRead (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:50), doMagic (app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:191), execute (app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java:70, 115), teleportHeroLocation (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:95), explode (app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:121), call (app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java:78), actCollect (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:721, 725, 729, +2 more), mobPress (app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:383, 391, 399), press (app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:133), mobPress (app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:510, 518, 526), drop (app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:286), +59 more

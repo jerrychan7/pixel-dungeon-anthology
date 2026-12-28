@@ -1,0 +1,31 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Shield.java** — 29 lines, 6 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Statistics;
+6	import com.github.epd.sprout.messages.Messages;
+7	
+8	public class Shield extends Buff {
+9	
+10		public static float LEVEL = 0.4f;
+11	
+12		private int hits = (Math.max(2, Math.round(Statistics.deepestFloor / 5) + 3));
+13	
+14		//private int hits = Math.max(2, Math.round(Statistics.deepestFloor/5)+3);
+15		@Override
+16		public String toString() {
+17			return Messages.get(this, "name");
+18		}
+19	
+20		@Override
+21		public void detach() {
+22			hits--;
+23			if (hits == 0) {
+24				super.detach();
+25			}
+26		}
+27	
+28	}
+29	

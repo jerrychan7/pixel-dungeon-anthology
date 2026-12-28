@@ -1,0 +1,13 @@
+
+Callers of "ScrollOfLullaby" (3):
+
+class com.github.epd.sprout.items.scrolls::ScrollOfLullaby (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java:16
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:14
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:79
+
+class       Succubus [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:43
+

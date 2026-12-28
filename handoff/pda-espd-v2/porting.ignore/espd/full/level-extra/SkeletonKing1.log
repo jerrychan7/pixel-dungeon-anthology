@@ -1,0 +1,134 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java** — 132 lines, 13 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Burning;
+8	import com.github.epd.sprout.actors.buffs.Terror;
+9	import com.github.epd.sprout.actors.buffs.Weakness;
+10	import com.github.epd.sprout.items.consumables.AdamantWeapon;
+11	import com.github.epd.sprout.items.Gold;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.potions.PotionOfLiquidFlame;
+14	import com.github.epd.sprout.items.wands.WandOfFirebolt;
+15	import com.github.epd.sprout.items.weapon.enchantments.Fire;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.github.epd.sprout.sprites.SkeletonKingSprite;
+19	import com.github.epd.sprout.ui.BossHealthBar;
+20	import com.watabou.utils.Bundle;
+21	import com.watabou.utils.Random;
+22	
+23	import java.util.HashSet;
+24	
+25	public class SkeletonKing extends Mob {
+26	
+27		{
+28			name = Messages.get(this, "name");
+29			spriteClass = SkeletonKingSprite.class;
+30	
+31			HP = HT = 550;
+32			defenseSkill = 30;
+33	
+34			EXP = 10;
+35			maxLvl = 20;
+36	
+37			flying = true;
+38	
+39			loot = new PotionOfLiquidFlame();
+40			lootChance = 0.1f;
+41	
+42			properties.add(Property.UNDEAD);
+43			properties.add(Property.BOSS);
+44		}
+45	
+46		@Override
+47		public int damageRoll() {
+48			return Random.NormalIntRange(20, 40);
+49		}
+50	
+51		@Override
+52		public int attackSkill(Char target) {
+53			return 25;
+54		}
+55	
+56		@Override
+57		public int dr() {
+58			return 25;
+59		}
+60	
+61		@Override
+62		protected boolean act() {
+63			boolean result = super.act();
+64	
+65			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+66					&& enemySeen && enemy.buff(Weakness.class) == null) {
+67				state = HUNTING;
+68			}
+69			return result;
+70		}
+71	
+72		@Override
+73		public int attackProc(Char enemy, int damage) {
+74			if (Random.Int(2) == 0) {
+75				if (enemy == Dungeon.hero) {
+76					Buff.prolong(enemy, Weakness.class, Weakness.duration(enemy));
+77					state = FLEEING;
+78				}
+79			}
+80	
+81			return damage;
+82		}
+83	
+84	
+85		@Override
+86		public void die(Object cause) {
+87	
+88			GameScene.bossSlain();
+89			Dungeon.level.drop(new Gold(Random.Int(1900, 4000)), pos).sprite.drop();
+90			Item.autocollect(new AdamantWeapon(), pos);
+91			Dungeon.skeletonkingkilled = true;
+92	
+93			super.die(cause);
+94	
+95			yell(Messages.get(this, "die"));
+96	
+97		}
+98	
+99	
+100		@Override
+101		public void notice() {
+102			super.notice();
+103			BossHealthBar.assignBoss(this);
+104			yell(Messages.get(this, "notice", Dungeon.hero.givenName()));
+105		}
+106	
+107		@Override
+108		public void restoreFromBundle(Bundle bundle) {
+109			super.restoreFromBundle(bundle);
+110			BossHealthBar.assignBoss(this);
+111		}
+112	
+113	
+114		@Override
+115		public String description() {
+116			return Messages.get(this, "desc");
+117		}
+118	
+119		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+120	
+121		static {
+122			IMMUNITIES.add(Burning.class);
+123			IMMUNITIES.add(Fire.class);
+124			IMMUNITIES.add(WandOfFirebolt.class);
+125		}
+126	
+127		@Override
+128		public HashSet<Class<?>> immunities() {
+129			return IMMUNITIES;
+130		}
+131	}
+132	

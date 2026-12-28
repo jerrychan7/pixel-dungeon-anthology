@@ -1,0 +1,19 @@
+[
+["露珠、沙袋、花瓣省去普通提示", "`Dewdrop`、沙袋、花瓣省去普通提示；[红](items/RedDewdrop#RedDewdrop)、[黄](items/YellowDewdrop#YellowDewdrop)、[紫](items/VioletDewdrop#VioletDewdrop)三种露珠直接继承 `Item`，成功仍有普通提示"],
+["### 放进哪一个袋子", "[盗贼死亡](actors/mobs/Thief#die:83-94)传死亡位置，开关会改变背包已满时的落点。[高草](levels/features/HighGrass#dropItems)则直接尝试拾取，成功提示不加前导换行，失败或关掉开关都回产生格。[怪物两种战利品](actors/mobs/Mob#createLoot:666-683,createLootOther:705-721)开启自动收取时金币直接记账并处理臂章，不调金币拾取也不扣时；四种露珠绕过自动收取，由[死亡分支](actors/mobs/Mob#die:625-636)另放到怪物格。关掉时生成函数本身已放置，死亡分支对返回的露珠仍再调放置；普通战利品为空时也会进放置分支，第二种则先判空。\n\n### 放进哪一个袋子"],
+["还比楼层，", "默认还比楼层，[骷髅钥匙](items/keys/SkeletonKey#L8-L14,isSimilar)不可堆叠且相似判断恒假。[炸弹](items/bombs/Bomb#isSimilar,doPickUp)只要求对方也是炸弹且引信为同一引用（包括两者都为空），拾取前先清引信，即使满包失败也不恢复；"],
+["这些都是保留虚调用的理由。", "[法杖收取](items/wands/Wand#collect,charge:126-129)从内袋递归返回后外层仍执行充能判断，复用已有充能对象；[杖套](items/bags/WandHolster#collect,onDetach)整袋收取成功且有主人时还逐杖充能，离袋先执行袋子钩子再逐杖停止。"],
+["仍在袋内且数量为零**，", "暂时仍在袋内且数量为零**，重新查询后立即整堆移除；"],
+["放进共享字段再读。", "放进共享字段，但仍在原对象上调用 `doRead()`。"],
+["非书本卷轴取消时，首次识别需再选放弃并扣时或重新选物，已知则把拆出的卷轴收回。", "取消时若拆出物的 `ownedByBook` 为假，首次识别需再选放弃并扣时或重新选物，已知则仅尝试收回拆出的卷轴，不处理收取失败；标志为真时两者都不做。[不稳定法术书](items/artifacts/UnstableSpellbook#L105-L155)低于四十五级的两档会写这个标志，之后二选一不写；传入的读动作字符串若匹配卷轴的读动作，后者走普通卷轴分支。"],
+["通过植物阶段检查就走普通落地，否则碎裂，基类碎裂只在可见时提示、播音和溅射。", "格上有 [Phaseshift 或 Flytrap](plants/Plant#checkPhase)就走普通落地，否则碎裂；基类碎裂只在可见时提示、播音和[溅射](items/potions/Potion#splash)，后者还要在逻辑里清该格火焰、解除角色燃烧和污泥。"],
+["重新查角色：空格或自己时", "基类重新查角色：[燃烧飞镖](items/weapon/missiles/IncendiaryDart#onThrow)和[燃烧手里剑](items/weapon/missiles/IncendiaryShuriken#onThrow)遇空格或自己且可燃时会先自行生火，不进入这段；进入后，空格或自己时"],
+["回来重装、退装备时间并替换快捷项", "回来只写回武器栏、退装备时间并替换快捷项，不走装备或激活流程，因此 [JupitersWraith 卸下时摘掉的被动效果](items/weapon/missiles/JupitersWraith#doUnequip:87-103)不会在这里重挂"],
+["复活时[遍历背包快照]", "复活时只[遍历背包顶层快照]"],
+["其余未装备者整件移除。", "其余未装备者整件移除。[开局发放](actors/hero/HeroClass#L155-L156)的[钥匙袋](items/bags/KeyRing#grab)能收钥匙，[袋子本身独特](items/bags/Bag#L21-L25)，其中本层钥匙不受顶层清理影响。"],
+["来自书时也不新增认识", "在 `ownedByBook` 为真时也不新增认识"],
+["判断袋子、回旋武器等子类时在方法里从 `classOf` 取构造器", "袋子用 `isBag()` 判断，投掷武器用 `isMissile()` 和 `throwDelay` 保留速度分派；判断两种回旋武器时在方法里从 `classOf` 取构造器"],
+["保留查询方法与真名的区别。", "保留查询方法与真名的区别。[背包空装备格](windows/WndBag#L299-L317,L387-L389)用空引用作名字以禁用按钮，界面单独表示它，不能与零数量快捷占位混用。等级字段用 `levelValue`，存档只取该值，不能调 [法杖的有效等级](items/wands/Wand#level:148-159)把魔力加成存进去；[冰霜](items/artifacts/RingOfFrost#level:94-96)和[解离](items/artifacts/RingOfDisintegration#level:101-103)的同名方法则直接返回字段。"],
+["登记表另存稳定 Java 类名用于存档", "网页存档用 `src/logic/class-ids.ts` 的 `idOfClass` 与 `classOfId` 互查稳定编号，若兼容 Java 旧档则另外映射完整旧类名和前述后缀，不能用运行时类名。编号表已填但找不到旧编号可返回空；未登记引起的 `NotRegisteredError` 必须穿透读档、拆堆和占位创建的异常处理，不能吞成空"],
+["动画完成只送一次 `finishWait`；无画面测试也要显式完成。", "画面在动画完成后只调用一次 `GameInput.finish(wait)`，逻辑内部才调用 `finishWait`。在 `process` 内发出的编号须等该次 `process` 返回，在 `answer`、`finish` 等处发出的须等下一次 `process` 返回，不能同步完成；换层清等待表，无画面测试也遵守同一顺序。"]
+]

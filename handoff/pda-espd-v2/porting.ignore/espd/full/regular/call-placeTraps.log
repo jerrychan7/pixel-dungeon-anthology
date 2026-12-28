@@ -1,0 +1,7 @@
+
+Callers of "placeTraps" (1):
+
+method com.github.epd.sprout.levels::RegularLevel::placeTraps (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:116
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:334
+

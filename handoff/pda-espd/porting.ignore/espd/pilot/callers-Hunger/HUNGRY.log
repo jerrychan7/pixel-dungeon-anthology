@@ -1,0 +1,10 @@
+
+Callers of "HUNGRY" (2):
+
+constant com.github.epd.sprout.actors.buffs::Hunger::HUNGRY (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:20
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:39
+
+method      icon [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:117
+

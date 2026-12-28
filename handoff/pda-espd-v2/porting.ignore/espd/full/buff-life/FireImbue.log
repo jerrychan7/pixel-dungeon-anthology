@@ -1,0 +1,82 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java** — 80 lines, 13 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	package com.github.epd.sprout.actors.buffs;
+2	
+3	import com.github.epd.sprout.Dungeon;
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.effects.particles.FlameParticle;
+6	import com.github.epd.sprout.levels.Level;
+7	import com.github.epd.sprout.levels.Terrain;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.scenes.GameScene;
+10	import com.github.epd.sprout.ui.BuffIndicator;
+11	import com.watabou.utils.Bundle;
+12	import com.watabou.utils.Random;
+13	
+14	public class FireImbue extends Buff {
+15	
+16		public static final float DURATION = 30f;
+17	
+18		protected float left;
+19	
+20		private static final String LEFT = "left";
+21	
+22		@Override
+23		public void storeInBundle(Bundle bundle) {
+24			super.storeInBundle(bundle);
+25			bundle.put(LEFT, left);
+26	
+27		}
+28	
+29		@Override
+30		public void restoreFromBundle(Bundle bundle) {
+31			super.restoreFromBundle(bundle);
+32			left = bundle.getFloat(LEFT);
+33		}
+34	
+35		public void set(float duration) {
+36			this.left = duration;
+37		}
+38	
+39		@Override
+40		public boolean act() {
+41			if (Dungeon.level.map[target.pos] == Terrain.GRASS) {
+42				Level.set(target.pos, Terrain.EMBERS);
+43				GameScene.updateMap(target.pos);
+44			}
+45	
+46			spend(TICK);
+47			left -= TICK;
+48			if (left <= 0)
+49				detach();
+50	
+51			return true;
+52		}
+53	
+54		public void proc(Char enemy) {
+55			if (Random.Int(2) == 0)
+56				Buff.affect(enemy, Burning.class).reignite(enemy);
+57	
+58			enemy.sprite.emitter().burst(FlameParticle.FACTORY, 2);
+59		}
+60	
+61		@Override
+62		public int icon() {
+63			return BuffIndicator.FIRE;
+64		}
+65	
+66		@Override
+67		public String toString() {
+68			return Messages.get(this, "name");
+69		}
+70	
+71		@Override
+72		public String desc() {
+73			return Messages.get(this, "desc", dispTurns(left));
+74		}
+75	
+76		{
+77			immunities.add(Burning.class);
+78		}
+79	}
+80	

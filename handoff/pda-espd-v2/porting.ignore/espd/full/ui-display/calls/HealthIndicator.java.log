@@ -1,0 +1,48 @@
+**app/src/main/java/com/github/epd/sprout/ui/HealthIndicator.java** — 46 lines, 8 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java, app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java, app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.sprites.CharSprite;
+6	
+7	public class HealthIndicator extends HealthBar {
+8	
+9		public static HealthIndicator instance;
+10	
+11		private Char target;
+12	
+13		public HealthIndicator() {
+14			super();
+15	
+16			instance = this;
+17		}
+18	
+19		@Override
+20		public void update() {
+21			super.update();
+22	
+23			if (target != null && target.isAlive() && target.sprite.visible) {
+24				CharSprite sprite = target.sprite;
+25				width = sprite.width;
+26				x = sprite.x;
+27				y = sprite.y - 3;
+28				level(target);
+29				visible = true;
+30			} else {
+31				visible = false;
+32			}
+33		}
+34	
+35		public void target(Char ch) {
+36			if (ch != null && ch.isAlive()) {
+37				target = ch;
+38			} else {
+39				target = null;
+40			}
+41		}
+42	
+43		public Char target() {
+44			return target;
+45		}
+46	}

@@ -1,0 +1,7 @@
+
+Callers of "effect" (1):
+
+method com.github.epd.sprout.scenes::GameScene::effect (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:625
+method      add
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:265
+

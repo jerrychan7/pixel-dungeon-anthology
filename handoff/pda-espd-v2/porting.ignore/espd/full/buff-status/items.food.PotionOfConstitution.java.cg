@@ -1,0 +1,55 @@
+**app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java** — 53 lines, 5 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.actors.buffs.Bleeding;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Cripple;
+7	import com.github.epd.sprout.actors.buffs.Poison;
+8	import com.github.epd.sprout.actors.buffs.Weakness;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	import com.watabou.utils.Random;
+14	
+15	public class PotionOfConstitution extends Food {
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			image = ItemSpriteSheet.POTION_HONEY;
+20			bones = true;
+21			message = Messages.get(this, "eat");
+22		}
+23	
+24		@Override
+25		public void execute(Hero hero, String action) {
+26	
+27			super.execute(hero, action);
+28	
+29			if (action.equals(AC_EAT)) {
+30				hero.HT = hero.HT + (Random.Int(5, 20));
+31				hero.HP = hero.HP + Math.min(((hero.HT - hero.HP) / 2), hero.HT - hero.HP);
+32				Buff.detach(hero, Poison.class);
+33				Buff.detach(hero, Cripple.class);
+34				Buff.detach(hero, Weakness.class);
+35				Buff.detach(hero, Bleeding.class);
+36	
+37				hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 4);
+38	
+39			}
+40		}
+41	
+42		@Override
+43		public String info() {
+44			return Messages.get(this, "desc");
+45		}
+46	
+47	
+48		@Override
+49		public int price() {
+50			return 900 * quantity;
+51		}
+52	}
+53	

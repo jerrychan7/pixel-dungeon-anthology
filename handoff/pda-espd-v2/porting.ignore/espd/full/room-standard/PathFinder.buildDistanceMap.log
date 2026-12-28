@@ -1,0 +1,204 @@
+**4 definitions named "PathFinder.buildDistanceMap"**
+Returning 4 in full — pick the one you need (no Read required).
+
+**buildDistanceMap** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/PathFinder.java:331
+**Signature:** `void ( int to, boolean[] passable )`
+
+```java
+331		public static void buildDistanceMap( int to, boolean[] passable ) {
+332	
+333			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+334	
+335			int head = 0;
+336			int tail = 0;
+337	
+338			// Add to queue
+339			queue[tail++] = to;
+340			distance[to] = 0;
+341	
+342			while (head < tail) {
+343	
+344				// Remove from queue
+345				int step = queue[head++];
+346				int nextDistance = distance[step] + 1;
+347	
+348				int start = (step % width == 0 ? 3 : 0);
+349				int end   = ((step+1) % width == 0 ? 3 : 0);
+350				for (int i = start; i < dirLR.length - end; i++) {
+351	
+352					int n = step + dirLR[i];
+353					if (n >= 0 && n < size && passable[n] && (distance[n] > nextDistance)) {
+354						// Add to queue
+355						queue[tail++] = n;
+356						distance[n] = nextDistance;
+357					}
+358	
+359				}
+360			}
+361		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** setupPatch (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java:42)
+
+---
+
+**buildDistanceMap** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/PathFinder.java:155
+**Signature:** `boolean (int from, int to, boolean[] passable)`
+
+```java
+155		private static boolean buildDistanceMap(int from, int to, boolean[] passable) {
+156	
+157			if (from == to) {
+158				return false;
+159			}
+160	
+161			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+162	
+163			boolean pathFound = false;
+164	
+165			int head = 0;
+166			int tail = 0;
+167	
+168			// Add to queue
+169			queue[tail++] = to;
+170			distance[to] = 0;
+171	
+172			while (head < tail) {
+173	
+174				// Remove from queue
+175				int step = queue[head++];
+176				if (step == from) {
+177					pathFound = true;
+178					break;
+179				}
+180				int nextDistance = distance[step] + 1;
+181	
+182				int start = (step % width == 0 ? 3 : 0);
+183				int end   = ((step+1) % width == 0 ? 3 : 0);
+184				for (int i = start; i < dirLR.length - end; i++) {
+185	
+186					int n = step + dirLR[i];
+187					if (n == from || (n >= 0 && n < size && passable[n] && (distance[n] > nextDistance))) {
+188						// Add to queue
+189						queue[tail++] = n;
+190						distance[n] = nextDistance;
+191					}
+192	
+193				}
+194			}
+195	
+196			return pathFound;
+197		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** find (app/src/main/java/com/watabou/utils/PathFinder.java:72), getStep (app/src/main/java/com/watabou/utils/PathFinder.java:104)
+
+---
+
+**buildDistanceMap** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/PathFinder.java:199
+**Signature:** `void (int to, boolean[] passable, int limit)`
+
+```java
+199		public static void buildDistanceMap(int to, boolean[] passable, int limit) {
+200	
+201			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+202	
+203			int head = 0;
+204			int tail = 0;
+205	
+206			// Add to queue
+207			queue[tail++] = to;
+208			distance[to] = 0;
+209	
+210			while (head < tail) {
+211	
+212				// Remove from queue
+213				int step = queue[head++];
+214	
+215				int nextDistance = distance[step] + 1;
+216				if (nextDistance > limit) {
+217					return;
+218				}
+219	
+220				int start = (step % width == 0 ? 3 : 0);
+221				int end   = ((step+1) % width == 0 ? 3 : 0);
+222				for (int i = start; i < dirLR.length - end; i++) {
+223	
+224					int n = step + dirLR[i];
+225					if (n >= 0 && n < size && passable[n] && (distance[n] > nextDistance)) {
+226						// Add to queue
+227						queue[tail++] = n;
+228						distance[n] = nextDistance;
+229					}
+230	
+231				}
+232			}
+233		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:44), onZap (app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:48), shatter (app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:40), summon (app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:188), activate (app/src/main/java/com/github/epd/sprout/plants/Icecap.java:28), shatter (app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:27)
+
+---
+
+**buildDistanceMap** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/PathFinder.java:235
+**Signature:** `boolean (int from, boolean[] to, boolean[] passable)`
+
+```java
+235		private static boolean buildDistanceMap(int from, boolean[] to, boolean[] passable) {
+236	
+237			if (to[from]) {
+238				return false;
+239			}
+240	
+241			System.arraycopy(maxVal, 0, distance, 0, maxVal.length);
+242	
+243			boolean pathFound = false;
+244	
+245			int head = 0;
+246			int tail = 0;
+247	
+248			// Add to queue
+249			for (int i = 0; i < size; i++) {
+250				if (to[i]) {
+251					queue[tail++] = i;
+252					distance[i] = 0;
+253				}
+254			}
+255	
+256			while (head < tail) {
+257	
+258				// Remove from queue
+259				int step = queue[head++];
+260				if (step == from) {
+261					pathFound = true;
+262					break;
+263				}
+264				int nextDistance = distance[step] + 1;
+265	
+266				int start = (step % width == 0 ? 3 : 0);
+267				int end   = ((step+1) % width == 0 ? 3 : 0);
+268				for (int i = start; i < dirLR.length - end; i++) {
+269	
+270					int n = step + dirLR[i];
+271					if (n == from || (n >= 0 && n < size && passable[n] && (distance[n] > nextDistance))) {
+272						// Add to queue
+273						queue[tail++] = n;
+274						distance[n] = nextDistance;
+275					}
+276	
+277				}
+278			}
+279	
+280			return pathFound;
+281		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** getStepBack (app/src/main/java/com/watabou/utils/PathFinder.java:131)

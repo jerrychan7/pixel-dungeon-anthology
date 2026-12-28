@@ -1,0 +1,182 @@
+**app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java** — 180 lines, 19 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.mobs.Bestiary;
+9	import com.github.epd.sprout.actors.mobs.Mob;
+10	import com.github.epd.sprout.actors.mobs.pets.PET;
+11	import com.github.epd.sprout.items.Heap;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.items.artifacts.DriedRose;
+14	import com.github.epd.sprout.items.keys.IronKey;
+15	import com.github.epd.sprout.items.keys.SkeletonKey;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.GameScene;
+18	import com.watabou.noosa.Scene;
+19	import com.watabou.utils.Bundle;
+20	import com.watabou.utils.Random;
+21	
+22	public class PrisonBossLevel extends Level {
+23	
+24		{
+25			color1 = 0x6a723d;
+26			color2 = 0x88924c;
+27		}
+28	
+29	
+30		private boolean enteredArena = false;
+31		private static final String ENTERED = "entered";
+32	
+33		@Override
+34		public void storeInBundle(Bundle bundle) {
+35			super.storeInBundle(bundle);
+36			bundle.put(ENTERED, enteredArena);
+37		}
+38	
+39		@Override
+40		public void restoreFromBundle(Bundle bundle) {
+41			super.restoreFromBundle(bundle);
+42			enteredArena = bundle.getBoolean(ENTERED);
+43		}
+44	
+45		@Override
+46		public String tilesTex() {
+47			return Assets.TILES_PRISON;
+48		}
+49	
+50		@Override
+51		public String waterTex() {
+52			return Assets.WATER_PRISON;
+53		}
+54	
+55		@Override
+56		protected void createMobs() {
+57		}
+58	
+59		@Override
+60		protected boolean build() {
+61	
+62			setSize(8, 13);
+63	
+64			map = Layouts.PRISON_BOSS.clone();
+65	
+66			buildFlagMaps();
+67			cleanWalls();
+68	
+69			entrance = 3 + getWidth() * 11;
+70			exit = 3 + getWidth();
+71	
+72			return true;
+73		}
+74	
+75		@Override
+76		public Actor respawner() {
+77			return null;
+78		}
+79	
+80		@Override
+81		protected void createItems() {
+82			drop(new IronKey(Dungeon.depth), entrance + 1).type = Heap.Type.CHEST;
+83		}
+84	
+85		@Override
+86		public void press(int cell, Char ch) {
+87	
+88			super.press(cell, ch);
+89	
+90			if (ch == Dungeon.hero && !enteredArena && cell < 8 * getWidth()) {
+91	
+92				locked = true;
+93				enteredArena = true;
+94	
+95				Mob boss = Bestiary.mob(Dungeon.depth);
+96				boss.state = boss.WANDERING;
+97				boss.pos = 1 + getWidth() * 2;
+98				GameScene.add(boss);
+99				boss.notice();
+100	
+101				mobPress(boss);
+102	
+103				set(3 + getWidth() * 8, Terrain.LOCKED_DOOR);
+104				GameScene.updateMap(3 + getWidth() * 8);
+105	
+106				for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+107					if (mob instanceof PET) {
+108						if (!((PET) mob).stay) {
+109							((PET) mob).pos = 3 + getWidth() * 8;
+110							mob.sprite.move(Dungeon.hero.pos, mob.pos);
+111						}
+112					}
+113					if (mob instanceof DriedRose.GhostHero) {
+114						((DriedRose.GhostHero) mob).pos = 3 + getWidth() * 8;
+115						mob.sprite.move(Dungeon.hero.pos, mob.pos);
+116					}
+117				}
+118	
+119				Dungeon.observe();
+120	
+121			}
+122		}
+123	
+124		@Override
+125		public int randomDestination() {
+126	
+127			int cell = -1;
+128	
+129			do {
+130				cell = Random.IntRange(getWidth() * 2, getWidth() * 8);
+131			} while (Level.passable[cell]);
+132			return cell;
+133	
+134		}
+135	
+136		@Override
+137		public Heap drop(Item item, int cell) {
+138	
+139			if (item instanceof SkeletonKey) {
+140				locked = false;
+141	
+142				set(3 + getWidth() * 8, Terrain.DOOR);
+143				GameScene.updateMap(3 + getWidth() * 8);
+144				Dungeon.observe();
+145			}
+146	
+147			return super.drop(item, cell);
+148		}
+149	
+150		@Override
+151		public int randomRespawnCell() {
+152			return -1;
+153		}
+154	
+155		@Override
+156		public String tileName(int tile) {
+157			switch (tile) {
+158				case Terrain.WATER:
+159					return Messages.get(PrisonLevel.class, "water_name");
+160				default:
+161					return super.tileName(tile);
+162			}
+163		}
+164	
+165		@Override
+166		public String tileDesc(int tile) {
+167			switch (tile) {
+168				case Terrain.EMPTY_DECO:
+169					return Messages.get(PrisonLevel.class, "empty_deco_desc");
+170				default:
+171					return super.tileDesc(tile);
+172			}
+173		}
+174	
+175		@Override
+176		public void addVisuals(Scene scene) {
+177			PrisonLevel.addVisuals(this, scene);
+178		}
+179	}
+180	

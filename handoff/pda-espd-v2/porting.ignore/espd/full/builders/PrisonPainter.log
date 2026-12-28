@@ -1,0 +1,64 @@
+**app/src/main/java/com/github/epd/sprout/levels/painters/PrisonPainter.java** — 62 lines, 3 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java, app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java
+
+1	package com.github.epd.sprout.levels.painters;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.rooms.Room;
+6	import com.watabou.utils.Random;
+7	
+8	import java.util.ArrayList;
+9	
+10	public class PrisonPainter extends RegularPainter {
+11	
+12		@Override
+13		protected void decorate(Level level, ArrayList<Room> rooms) {
+14	
+15			int w = level.getWidth();
+16			int l = level.getLength();
+17			int[] map = level.map;
+18	
+19			for (int i=w + 1; i < l - w - 1; i++) {
+20				if (map[i] == Terrain.EMPTY) {
+21	
+22					float c = 0.05f;
+23					if (map[i + 1] == Terrain.WALL && map[i + w] == Terrain.WALL) {
+24						c += 0.2f;
+25					}
+26					if (map[i - 1] == Terrain.WALL && map[i + w] == Terrain.WALL) {
+27						c += 0.2f;
+28					}
+29					if (map[i + 1] == Terrain.WALL && map[i - w] == Terrain.WALL) {
+30						c += 0.2f;
+31					}
+32					if (map[i - 1] == Terrain.WALL && map[i - w] == Terrain.WALL) {
+33						c += 0.2f;
+34					}
+35	
+36					if (Random.Float() < c) {
+37						map[i] = Terrain.EMPTY_DECO;
+38					}
+39				}
+40			}
+41	
+42			for (int i=0; i < w; i++) {
+43				if (map[i] == Terrain.WALL &&
+44						(map[i + w] == Terrain.EMPTY || map[i + w] == Terrain.EMPTY_SP) &&
+45						Random.Int( 6 ) == 0) {
+46	
+47					map[i] = Terrain.WALL_DECO;
+48				}
+49			}
+50	
+51			for (int i=w; i < l - w; i++) {
+52				if (map[i] == Terrain.WALL &&
+53						map[i - w] == Terrain.WALL &&
+54						(map[i + w] == Terrain.EMPTY || map[i + w] == Terrain.EMPTY_SP) &&
+55						Random.Int( 3 ) == 0) {
+56	
+57					map[i] = Terrain.WALL_DECO;
+58				}
+59			}
+60		}
+61	}
+62	

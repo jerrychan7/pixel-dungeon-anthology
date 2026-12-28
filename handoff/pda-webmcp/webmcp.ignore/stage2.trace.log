@@ -1,0 +1,58 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial en-US
+read only
+read ready field near 8 choices undefined chars 353
+goal health done 0
+detached 9 [] {
+  had: [],
+  trace: [
+    [ 'blur', 'pd-button frame--button pd-webmcp-setting', true ],
+    [ 'focus', 'pd-menu', true ],
+    [ 'tools', 1 ],
+    [ 'pointerdown', 'pd-webmcp-mode', true ],
+    [ 'blur', 'pd-menu', true ],
+    [ 'focus', 'pd-webmcp-mode', true ],
+    [ 'pointerup', 'pd-webmcp-mode', true ],
+    [ 'click', 'pd-webmcp-mode', true ],
+    [ 'blur', 'pd-webmcp-mode', true ],
+    [ 'focus', '', true ],
+    [ 'tools', 0 ],
+    [ 'pointerdown', 'pd-webmcp-operate', true ],
+    [ 'blur', '', true ],
+    [ 'focus', 'pd-webmcp-operate', true ],
+    [ 'pointerup', 'pd-webmcp-operate', true ],
+    [ 'click', 'pd-webmcp-operate', true ],
+    [ 'blur', 'pd-webmcp-operate', true ],
+    [ 'focus', '', true ],
+    [ 'pointerdown', 'pd-webmcp-allow', true ],
+    [ 'blur', '', true ],
+    [ 'focus', 'pd-webmcp-allow', true ],
+    [ 'pointerup', 'pd-webmcp-allow', true ],
+    [ 'click', 'pd-webmcp-allow', true ],
+    [ 'blur', 'pd-webmcp-allow', true ]
+  ]
+}
+write []
+old after regrant NotFoundError
+{
+  focus: true,
+  state: 'visible',
+  dialogs: [],
+  toolbar: [ 'pd-webmcp' ]
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: tool missing observe
+    at eval (eval at evaluate (:377:30), <anonymous>:1:120)
+    at async <anonymous>:388:23
+    at execute (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\stage2.mjs:18:37)
+    at observe (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\stage2.mjs:19:39)
+    at settings (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\stage2.mjs:23:1023)
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:28:237 {
+  log: []
+}
+
+Node.js v26.15.1

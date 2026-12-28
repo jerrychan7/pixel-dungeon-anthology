@@ -1,0 +1,103 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java** — 101 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.effects.Lightning;
+9	import com.github.epd.sprout.effects.particles.SparkParticle;
+10	import com.github.epd.sprout.items.wands.Wand;
+11	import com.github.epd.sprout.items.weapon.Weapon;
+12	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.levels.traps.LightningTrap;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.watabou.noosa.Camera;
+17	import com.watabou.utils.Random;
+18	
+19	public class NeptuneShock extends Weapon.Enchantment {
+20	
+21		private static final String TXT_SHOCKING = Messages.get(NeptuneShock.class, "name");
+22		private int cost = 10;
+23	
+24		@Override
+25		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+26	
+27			return false;
+28		}
+29	
+30		@Override
+31		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+32			return false;
+33		}
+34	
+35		@Override
+36		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+37			// lvl 0 - 25%
+38			// lvl 1 - 40%
+39			// lvl 2 - 50%
+40	
+41	
+42			if (weapon.charge >= cost) {
+43				weapon.charge -= cost;
+44			} else {
+45				return false;
+46			}
+47	
+48			int level = Math.max(0, weapon.level);
+49			boolean procced = false;
+50			int distance = 1 + level * 2;
+51	
+52			for (Mob mob : Dungeon.level.mobs) {
+53	
+54				boolean visible = Level.fieldOfView[mob.pos];
+55	
+56				if (Dungeon.level.distance(attacker.pos, mob.pos) < distance && mob.isAlive() && !mob.isPassive() && Random.Int(10) < 5) {
+57	
+58					// int dmg = 20;
+59					attacker.sprite.parent.add(new Lightning(mob.pos, attacker.pos, null));
+60	
+61					mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+62					mob.sprite.flash();
+63	
+64					if (Level.water[mob.pos] && !mob.flying) {
+65						damage *= 2;
+66					}
+67	
+68					if (mob.isAlive()) {
+69						if (damage < mob.HP) {
+70							mob.damage(damage, weapon);
+71						} else {
+72							mob.damage(mob.HP - 2, weapon);
+73							Buff.prolong(mob, com.github.epd.sprout.actors.buffs.Paralysis.class, Random.Float(1, 1.5f + level));
+74						}
+75					}
+76	
+77					Camera.main.shake(2, 0.3f);
+78					procced = true;
+79				}
+80			}
+81	
+82	
+83			return procced;
+84		}
+85	
+86		private void hit(Mob ch, int mobdamage) {
+87			if (mobdamage < 1 || !ch.isAlive()) {
+88				return;
+89			}
+90			ch.damage(Level.water[ch.pos] && !ch.flying ? mobdamage * 2 : mobdamage, LightningTrap.LIGHTNING);
+91		}
+92	
+93	
+94		@Override
+95		public String name(String weaponName) {
+96			return String.format(TXT_SHOCKING, weaponName);
+97		}
+98	
+99	
+100	}
+101	

@@ -1,0 +1,31 @@
+**app/src/main/java/com/github/epd/sprout/levels/Level.java** — 1629 lines, 132 symbols · used by 333 files: app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java, app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java, +325 more
+
+1388			//Currently only the hero can get mind vision or awareness
+1389			if (c.isAlive() && c == Dungeon.hero) {
+1390				Dungeon.hero.mindVisionEnemies.clear();
+1391				if (c.buff(MindVision.class) != null) {
+1392					for (Mob mob : mobs) {
+1393						int p = mob.pos;
+1394	
+1395						if (!fieldOfView[p]) {
+1396							Dungeon.hero.mindVisionEnemies.add(mob);
+1397						}
+1398						for (int i : PathFinder.NEIGHBOURS9)
+1399							fieldOfView[p + i] = true;
+1400	
+1401					}
+1402				} else if (((Hero) c).heroClass == HeroClass.HUNTRESS) {
+1403					for (Mob mob : mobs) {
+1404						int p = mob.pos;
+1405						if (distance(c.pos, p) == 2) {
+1406	
+1407							if (!fieldOfView[p]) {
+1408								Dungeon.hero.mindVisionEnemies.add(mob);
+1409							}
+1410							for (int i : PathFinder.NEIGHBOURS9)
+1411								fieldOfView[p + i] = true;
+1412						}
+1413					}
+1414				}
+
+(lines 1388–1414 of 1629 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

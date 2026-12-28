@@ -1,0 +1,165 @@
+**app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java** — 163 lines, 14 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Bones;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.items.Heap;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.quest.SanChikarahDeath;
+10	import com.github.epd.sprout.levels.builders.BranchesBuilder;
+11	import com.github.epd.sprout.levels.builders.Builder;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.github.epd.sprout.levels.painters.SewerPainter;
+14	import com.github.epd.sprout.levels.rooms.Room;
+15	import com.github.epd.sprout.levels.rooms.standard.EntranceRoom;
+16	import com.github.epd.sprout.levels.rooms.standard.ExitRoom;
+17	import com.github.epd.sprout.levels.rooms.standard.GrassyGraveRoom;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.watabou.noosa.Scene;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.ArrayList;
+23	
+24	public class CatacombLevel extends RegularLevel {
+25	
+26		{
+27			color1 = 0x48763c;
+28			color2 = 0x59994a;
+29		}
+30	
+31		@Override
+32		public String tilesTex() {
+33			return Assets.TILES_SEWERS;
+34		}
+35	
+36		@Override
+37		public String waterTex() {
+38			return Assets.WATER_SEWERS;
+39		}
+40	
+41		@Override
+42		protected int standardRooms() {
+43			switch (Dungeon.mapSize){
+44				case 1:
+45					return 20 + Random.chances(new float[]{4, 2, 1});
+46				case 2:
+47					return 25 + Random.chances(new float[]{4, 2, 1});
+48				case 3:
+49					return 30 + Random.chances(new float[]{4, 2, 1});
+50				default:
+51					return 5 + Random.chances(new float[]{4, 2, 1});
+52			}
+53		}
+54	
+55		@Override
+56		protected boolean build() {
+57			feeling = Feeling.NONE;
+58			if (super.build()) {
+59	
+60				for (int i = 0; i < getLength(); i++) {
+61					if (map[i] == Terrain.SECRET_DOOR) {
+62						map[i] = Terrain.DOOR;
+63					}
+64				}
+65	
+66				return true;
+67			} else {
+68				return false;
+69			}
+70		}
+71	
+72		@Override
+73		protected ArrayList<Room> initRooms() {
+74			ArrayList<Room> initRooms = new ArrayList<>();
+75			initRooms.add(new EntranceRoom());
+76			initRooms.add(new ExitRoom());
+77	
+78			int standards = standardRooms();
+79			for (int i = 0; i < standards; i++) {
+80				initRooms.add(new GrassyGraveRoom());
+81			}
+82			return initRooms;
+83		}
+84	
+85		@Override
+86		protected Builder builder() {
+87			return new BranchesBuilder();
+88		}
+89	
+90		@Override
+91		protected Painter painter() {
+92			return new SewerPainter()
+93					.setWater(0.10f, 4)
+94					.setGrass(0.10f, 3);
+95		}
+96	
+97		public int nMobs() {
+98			return 10;
+99		}
+100	
+101		@Override
+102		protected void createItems() {
+103			Item item = Bones.get();
+104			if (item != null) {
+105				int pos;
+106				do {
+107					pos = pointToCell(roomEntrance.random());
+108				} while (pos == entrance);
+109				drop(item, pos).type = Heap.Type.REMAINS;
+110			}
+111	
+112			for (int i = 0; i < getLength(); i++) {
+113	
+114				if (map[i] == Terrain.ENTRANCE) {
+115					map[i] = Terrain.PEDESTAL;
+116				}
+117				if (map[i] == Terrain.EXIT) {
+118					map[i] = Terrain.PEDESTAL;
+119					drop(new SanChikarahDeath(), i);
+120				}
+121				if (map[i] == Terrain.CHASM) {
+122					map[i] = Terrain.EMPTY;
+123				}
+124	
+125			}
+126		}
+127	
+128		@Override
+129		public String tileName(int tile) {
+130			switch (tile) {
+131				case Terrain.WATER:
+132					return Messages.get(CityLevel.class, "water_name");
+133				case Terrain.HIGH_GRASS:
+134					return Messages.get(CityLevel.class, "high_grass_name");
+135				default:
+136					return super.tileName(tile);
+137			}
+138		}
+139	
+140		@Override
+141		public String tileDesc(int tile) {
+142			switch (tile) {
+143				case Terrain.ENTRANCE:
+144					return Messages.get(CityLevel.class, "entrance_desc");
+145				case Terrain.EXIT:
+146					return Messages.get(CityLevel.class, "exit_desc");
+147				case Terrain.WALL_DECO:
+148				case Terrain.EMPTY_DECO:
+149					return Messages.get(CityLevel.class, "deco_desc");
+150				case Terrain.EMPTY_SP:
+151					return Messages.get(CityLevel.class, "sp_desc");
+152				default:
+153					return super.tileDesc(tile);
+154			}
+155		}
+156	
+157		@Override
+158		public void addVisuals(Scene scene) {
+159			super.addVisuals(scene);
+160			SewerLevel.addVisuals(this, scene);
+161		}
+162	}
+163	

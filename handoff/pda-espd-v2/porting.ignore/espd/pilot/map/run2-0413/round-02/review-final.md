@@ -1,0 +1,5 @@
+tree-d786b6d5fe7665da / run2,gate2 / task-38 → task-68 已完成。**第二轮通过，无遗留必改项。** 已读完整 [149 行差异](</C:/Users/mao-sta/Documents/git/pda-espd-v2/porting.ignore/espd/pilot/map/run2-0413/round-02/round-01-to-02.diff>)、四批初审意见和终审记录，两份快照哈希前缀与差异头一致（`9dac37e4` → `0e612723`）。
+
+用 ESPD CodeGraph 核实：房间引用和商店恢复、返回层和坑房标记、监狱反向抽格、推移移除及等待、出现与二次踩格、城镇重入、首次绘制和缓冲更新均已修正。数组替换与写权限的设计已说明和原版的区别。取消点选、空物品、特殊水格建议也已处理。
+
+仅建议：[第 128 行](</C:/Users/mao-sta/Documents/git/pda-espd-v2/porting.ignore/espd/pilot/map/run2-0413/round-02/map.md#L128>)和[第 228 行](</C:/Users/mao-sta/Documents/git/pda-espd-v2/porting.ignore/espd/pilot/map/run2-0413/round-02/map.md#L228>)的“延迟加入／登记”可表述为“立即登记，推迟首次行动”。[GameScene:615–619](</C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#L615-L619>) 与 [Actor:246–269](</C:/Users/mao-sta/Documents/git/pda-espd-v2/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#L246-L269>)确认怪物当场进入集合，延迟加在行动时间上。现稿已明确同步连锁和先登记再访问场景，不影响通过。未改文件。

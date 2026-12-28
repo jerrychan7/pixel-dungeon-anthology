@@ -1,0 +1,2 @@
+Callers of "curItem" (0):
+field com.github.epd.sprout.items::Item::curItem (java) — items/Item.java:553

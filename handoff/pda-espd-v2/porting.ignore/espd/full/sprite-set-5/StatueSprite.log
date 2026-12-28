@@ -1,0 +1,38 @@
+**app/src/main/java/com/github/epd/sprout/sprites/StatueSprite.java** — 36 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class StatueSprite extends MobSprite {
+8	
+9		public StatueSprite() {
+10			super();
+11	
+12			texture(Assets.STATUE);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 12, 15);
+15	
+16			idle = new Animation(2, true);
+17			idle.frames(frames, 0, 0, 0, 0, 0, 1, 1);
+18	
+19			run = new Animation(15, true);
+20			run.frames(frames, 2, 3, 4, 5, 6, 7);
+21	
+22			attack = new Animation(12, false);
+23			attack.frames(frames, 8, 9, 10);
+24	
+25			die = new Animation(5, false);
+26			die.frames(frames, 11, 12, 13, 14, 15, 15);
+27	
+28			play(idle);
+29		}
+30	
+31		@Override
+32		public int blood() {
+33			return 0xFFcdcdb7;
+34		}
+35	}
+36	

@@ -1,0 +1,39 @@
+Callers of "autocollect" (37):
+method com.github.epd.sprout.items::Item::autocollect (java) — items/Item.java:194
+  actors/mobs/npcs/Imp.java:218
+  actors/mobs/Bandit.java:47
+  actors/mobs/Thief.java:88, 93
+  actors/mobs/HermitCrab.java:140
+  actors/mobs/Sentinel.java:119, 121
+  items/quest/Pickaxe.java:90
+  actors/hero/Hero.java:720, 724, 736, 746, 752
+  actors/mobs/npcs/Blacksmith.java:111
+  actors/mobs/npcs/Ghost.java:572
+  actors/mobs/DwarfKingTomb.java:108
+  actors/mobs/BanditKing.java:100, 109
+  actors/mobs/Statue.java:114
+  actors/mobs/Mob.java:715
+  actors/mobs/Goo.java:205
+  actors/mobs/GoldThief.java:84, 92, 97, 101, 106, 115
+  actors/mobs/MineSentinel.java:213
+  actors/mobs/Piranha.java:85, 88
+  actors/mobs/SkeletonKing.java:90
+  actors/mobs/MossySkeleton.java:68, 76, 81
+  actors/mobs/Gullin.java:71, 73
+  actors/mobs/npcs/OtilukeNPC.java:116
+  actors/mobs/AlbinoPiranha.java:110, 115, 120
+  actors/mobs/npcs/Blacksmith.java:73
+  actors/mobs/ThiefKing.java:64, 70
+  actors/mobs/TenguEscape.java:79
+  actors/mobs/Skeleton.java:82
+  actors/mobs/TenguDen.java:73
+  actors/mobs/npcs/Tinkerer5.java:87
+  actors/mobs/DM300.java:213
+  actors/mobs/ShadowYog.java:132, 148
+  actors/mobs/King.java:156
+  actors/mobs/npcs/Ghost.java:637, 645, 653, 658, 663, 668
+  actors/mobs/CrabKing.java:88
+  actors/mobs/Tengu.java:92, 94, 103
+  actors/mobs/Mob.java:673
+  actors/mobs/BlueCat.java:83, 88
+  actors/mobs/FossilSkeleton.java:87

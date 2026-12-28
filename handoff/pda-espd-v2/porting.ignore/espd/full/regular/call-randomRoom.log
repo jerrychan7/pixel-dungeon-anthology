@@ -1,0 +1,16 @@
+
+Callers of "randomRoom" (4):
+
+method com.github.epd.sprout.levels::RegularLevel::randomRoom (java) — app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:337
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:248
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:68
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:63
+
+method      randomDropCell
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:361
+

@@ -1,0 +1,21 @@
+
+Callers of "MissileSprite" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.sprites::MissileSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:11 (4):
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Item.java:22
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java:23
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java:10
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:13
+
+
+method com.github.epd.sprout.sprites::MissileSprite::MissileSprite (java) — app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java:17 (0):
+
+  (no callers)

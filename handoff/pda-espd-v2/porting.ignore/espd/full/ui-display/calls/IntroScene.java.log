@@ -1,0 +1,29 @@
+**app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java** — 27 lines, 6 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.windows.WndStory;
+6	import com.watabou.noosa.Game;
+7	
+8	public class IntroScene extends PixelScene {
+9	
+10		private static final String TEXT = Messages.get(IntroScene.class, "text");
+11	
+12		@Override
+13		public void create() {
+14			super.create();
+15	
+16			add(new WndStory(TEXT) {
+17				@Override
+18				public void hide() {
+19					super.hide();
+20					Game.switchScene(InterlevelScene.class);
+21				}
+22			});
+23	
+24			fadeIn();
+25		}
+26	}
+27	

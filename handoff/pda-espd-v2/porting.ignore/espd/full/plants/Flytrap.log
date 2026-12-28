@@ -1,0 +1,69 @@
+**app/src/main/java/com/github/epd/sprout/plants/Flytrap.java** — 67 lines, 9 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	
+2	package com.github.epd.sprout.plants;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.WaterOfUpgradeEating;
+8	import com.github.epd.sprout.actors.blobs.WellWater;
+9	import com.github.epd.sprout.items.potions.PotionOfOverHealing;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.scenes.GameScene;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	
+14	public class Flytrap extends Plant {
+15	
+16		private static final String TXT_DESC = Messages.get(Flytrap.class, "desc");
+17	
+18		{
+19			image = 15;
+20			plantName = Messages.get(this, "name");
+21		}
+22	
+23		@Override
+24		public void activate(Char ch) {
+25			if (ch == null) {
+26				if (WellWater.affectCellPlant(pos)) {
+27					super.activate(null);
+28				}
+29			}
+30		}
+31	
+32		@Override
+33		public String desc() {
+34			return TXT_DESC;
+35		}
+36	
+37		public static class Seed extends Plant.Seed {
+38			{
+39				plantName = Messages.get(Flytrap.class, "name");
+40	
+41				name = Messages.get(this, "name");
+42				image = ItemSpriteSheet.SEED_FLYTRAP;
+43	
+44				plantClass = Flytrap.class;
+45				alchemyClass = PotionOfOverHealing.class;
+46			}
+47	
+48			@Override
+49			public String desc() {
+50				return Messages.get(Plant.class, "seeddesc", plantName);
+51			}
+52	
+53			@Override
+54			public Plant couch(int pos) {
+55				GameScene.add(Blob.seed(pos, 1, WaterOfUpgradeEating.class));
+56				return super.couch(pos);
+57			}
+58		}
+59	
+60	
+61		public static boolean checkWater() {
+62	
+63			WellWater water = (WellWater) Dungeon.level.blobs.get(WaterOfUpgradeEating.class);
+64			return water != null && !(water.volume == 0);
+65		}
+66	}
+67	

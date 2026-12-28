@@ -1,0 +1,96 @@
+ ❯ |node| scripts/licenses.plugin.test.ts (4 tests | 1 failed) 13ms
+   × 游戏里的许可清单和产物里的许可文件对得上 5ms
+ ❯ |node| scripts/lib/i18n/glossary-column.test.ts (8 tests | 1 failed) 10ms
+   ❯ 写表 (1)
+     × 在锁里重新读表，写完放开锁、不留别的文件 6ms
+ ❯ |node| scripts/lib/refs/paths.test.ts (12 tests | 1 failed) 31ms
+   ❯ resolveExistingPath (6)
+     × 弯引号文件名与直引号引用互相能找到 10ms
+ ❯ |node| scripts/lib/refs/check-refs.index.test.ts (10 tests | 10 skipped) 492ms
+ ❯ |node| scripts/wiki/load.test.ts (1 test | 1 failed) 131ms
+   × 显示不出来的对象抛错，文字、数和组件照常 130ms
+ ❯ |node| scripts/lib/refs/lock.test.ts (15 tests | 1 failed) 8378ms
+   ❯ git 调用的参数 (1)
+     × 读钉住提交、看仓库状态的调用都带 --no-optional-locks，位置在 -C 前面：只读的调用不去写仓库的 index.lock 525ms
+ ❯ |node| scripts/lib/refs/check-refs.test.ts (18 tests | 17 failed) 16246ms
+   ❯ check-refs.ts 的命令行入口 (2)
+     × 认不出的子命令打印用法，退出码 2 897ms
+     × 不带参数是全量核对，不是用法错误：读不到 upstream.lock.json 时退出码 2 并说明原因 1228ms
+   ❯ Java 引用要不要索引 (3)
+     × 只写行号段的 Java 引用不需要索引：没有 .codegraph 也不报错，行号照常核对 1061ms
+     × 片段里有符号项时仍然要索引：pd.ignore/ 之外的 .java 没有索引，照样报错 899ms
+   ❯ 文档整篇检查 (8)
+     × docs/ 下的文档缺一级标题时报错 1159ms
+     × docs/ 下的文档有多个一级标题时，报在每一条多出来的标题所在行 904ms
+     × 围栏代码和 HTML 注释里的 # 不算标题 795ms
+     × docs/ 下多出一份没列入索引的文档时报错 1183ms
+     × 索引表的行指向 docs/ 之外的文件时报错 552ms
+     × 索引表列了不存在的 docs/ 文档时只报目标不存在，不重复报索引问题 621ms
+     × 合法仓库通过：索引表完整且 docs/ 下每份文档恰好一个一级标题（./、URL 编码、锚点都认） 562ms
+     × 仓库根目录的文档没有一级标题时不报错 575ms
+   ❯ check：只核对给定的几个文件 (5)
+     × 只报给定文件里的问题，每一行都和全量核对里的相同；没给的文件和索引表不报 951ms
+     × 给定的文件没有问题时退出码 0，别的文件有错也不影响；同一个文件写两次只核对一次 503ms
+     × 给的是 docs/README.md 时，索引表按仓库里的全部文档核对 508ms
+     × 文件不存在或不在检查范围里：每个都说明，什么都不核对，退出码 1 487ms
+     × 不给文件、给了 --strict 或不支持的选项：用法不对，退出码 2 534ms
+ FAIL  |node| scripts/lib/refs/check-refs.index.test.ts [ scripts/lib/refs/check-refs.index.test.ts ]
+Error: 在 C:\Users\mao-sta\AppData\Local\Temp\refs-check-refs-index-CJcBwj\pd.ignore\original 下跑 codegraph init --yes --local-only 没有跑成：spawnSync C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\node_modules\.bin\codegraph ENOENT
+ ❯ runCodegraph scripts/lib/refs/check-refs.index.test.ts:143:11
+ ❯ buildIndex scripts/lib/refs/check-refs.index.test.ts:132:3
+ ❯ scripts/lib/refs/check-refs.index.test.ts:89:3
+ FAIL  |node| scripts/licenses.plugin.test.ts > 游戏里的许可清单和产物里的许可文件对得上
+ ❯ scripts/licenses.plugin.test.ts:48:5
+ FAIL  |node| scripts/wiki/load.test.ts > 显示不出来的对象抛错，文字、数和组件照常
+Error: Failed to load url C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\src\wiki\sample.tsx (resolved id: C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\src\wiki\sample.tsx). Does the file exist?
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.4_@types+node@26.6.12/node_modules/vite/dist/node/chunks/node.js:19355:31
+ FAIL  |node| scripts/lib/i18n/glossary-column.test.ts > 写表 > 在锁里重新读表，写完放开锁、不留别的文件
+Error: spawnSync C:\Users\mao-sta\Documents\git\pixel-dungeon-anthology\node_modules\.bin\oxfmt ENOENT
+ ❯ scripts/lib/i18n/glossary-column.ts:230:5
+ ❯ locked scripts/lib/i18n/glossary-column.ts:199:12
+ ❯ updateTable scripts/lib/i18n/glossary-column.ts:226:3
+ ❯ scripts/lib/i18n/glossary-column.test.ts:101:7
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check-refs.ts 的命令行入口 > 认不出的子命令打印用法，退出码 2
+ ❯ scripts/lib/refs/check-refs.test.ts:78:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check-refs.ts 的命令行入口 > 不带参数是全量核对，不是用法错误：读不到 upstream.lock.json 时退出码 2 并说明原因
+ ❯ scripts/lib/refs/check-refs.test.ts:85:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > Java 引用要不要索引 > 只写行号段的 Java 引用不需要索引：没有 .codegraph 也不报错，行号照常核对
+ ❯ scripts/lib/refs/check-refs.test.ts:102:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > Java 引用要不要索引 > 片段里有符号项时仍然要索引：pd.ignore/ 之外的 .java 没有索引，照样报错
+ ❯ scripts/lib/refs/check-refs.test.ts:117:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > docs/ 下的文档缺一级标题时报错
+ ❯ scripts/lib/refs/check-refs.test.ts:164:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > docs/ 下的文档有多个一级标题时，报在每一条多出来的标题所在行
+ ❯ scripts/lib/refs/check-refs.test.ts:172:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 围栏代码和 HTML 注释里的 # 不算标题
+ ❯ scripts/lib/refs/check-refs.test.ts:185:26
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > docs/ 下多出一份没列入索引的文档时报错
+ ❯ scripts/lib/refs/check-refs.test.ts:198:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 索引表的行指向 docs/ 之外的文件时报错
+ ❯ scripts/lib/refs/check-refs.test.ts:212:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 索引表列了不存在的 docs/ 文档时只报目标不存在，不重复报索引问题
+ ❯ scripts/lib/refs/check-refs.test.ts:228:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 合法仓库通过：索引表完整且 docs/ 下每份文档恰好一个一级标题（./、URL 编码、锚点都认）
+ ❯ scripts/lib/refs/check-refs.test.ts:251:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > 文档整篇检查 > 仓库根目录的文档没有一级标题时不报错
+ ❯ scripts/lib/refs/check-refs.test.ts:259:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 只报给定文件里的问题，每一行都和全量核对里的相同；没给的文件和索引表不报
+ ❯ scripts/lib/refs/check-refs.test.ts:276:25
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 给定的文件没有问题时退出码 0，别的文件有错也不影响；同一个文件写两次只核对一次
+ ❯ scripts/lib/refs/check-refs.test.ts:291:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 给的是 docs/README.md 时，索引表按仓库里的全部文档核对
+ ❯ scripts/lib/refs/check-refs.test.ts:297:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 文件不存在或不在检查范围里：每个都说明，什么都不核对，退出码 1
+ ❯ scripts/lib/refs/check-refs.test.ts:306:27
+ FAIL  |node| scripts/lib/refs/check-refs.test.ts > check：只核对给定的几个文件 > 不给文件、给了 --strict 或不支持的选项：用法不对，退出码 2
+ ❯ scripts/lib/refs/check-refs.test.ts:314:33
+ FAIL  |node| scripts/lib/refs/lock.test.ts > git 调用的参数 > 读钉住提交、看仓库状态的调用都带 --no-optional-locks，位置在 -C 前面：只读的调用不去写仓库的 index.lock
+Error: spawnSync sh ENOENT
+ ❯ scripts/lib/refs/lock.test.ts:232:21
+ FAIL  |node| scripts/lib/refs/paths.test.ts > resolveExistingPath > 弯引号文件名与直引号引用互相能找到
+Error: ENOENT: no such file or directory, open 'C:\Users\mao-sta\AppData\Local\Temp\refs-paths-j46W9M\docs\"直引号"文件.md'
+ ❯ write scripts/lib/refs/paths.test.ts:63:5
+ ❯ scripts/lib/refs/paths.test.ts:77:5
+ Test Files  7 failed | 91 passed | 1 skipped (99)
+      Tests  22 failed | 3114 passed | 39 skipped (3175)
+   Duration  493.87s (tests 96%, import 3%, transform 1%)

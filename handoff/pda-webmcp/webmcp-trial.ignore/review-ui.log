@@ -1,0 +1,37 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/trial.browser.test.tsx
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ❯ |app| src/ui/trial.browser.test.tsx (3 tests | 1 failed) 38402ms
+   × 首页忽略游戏的试用参数，地址或列表里选的语言仍存到普通设置 20064ms
+   ✓ 普通局持有锁时也能开测试局；刷新或从后退缓存恢复后为空，常规记录和备份不变 17932ms
+   ✓ 启动、改地址、写进度、徽章和排行不访问浏览器存储和锁 405ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |app| src/ui/trial.browser.test.tsx > 首页忽略游戏的试用参数，地址或列表里选的语言仍存到普通设置
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/ui/trial.browser.test.tsx:158:78
+    156|   try {
+    157|     await vi.waitFor(() => {
+    158|       expect(frame.contentDocument?.body.classList.contains('hub-scrip…
+       |                                                                              ^
+    159|       expect(localStorage.getItem(language)).toBe('en');
+    160|     }, WAIT);
+
+ Test Files  1 failed (1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+      Tests  1 failed | 2 passed (3)
+   Start at  04:28:46
+   Duration  40.31s (tests 99%, worker 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.

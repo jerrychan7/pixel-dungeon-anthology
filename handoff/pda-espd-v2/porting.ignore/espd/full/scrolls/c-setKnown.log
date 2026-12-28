@@ -1,0 +1,120 @@
+[!] no definition of "setKnown" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "setKnown" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::setKnown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:228 (20):
+
+method      identify
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:240
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:30
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:24
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:19
+
+method      initHuntress
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:257
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:25
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:31
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMight.java:20
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java:23
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfStrength.java:20
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java:27
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:25
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:88, 100
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java:27
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:41
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:110
+
+method      initWarrior
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:158
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:43
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:29
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:25
+
+
+method com.github.epd.sprout.items.rings::Ring::setKnown (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:141 (2):
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:266
+
+method      identify
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:185
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::setKnown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:132 (14):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:73
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java:55
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:50
+
+method      identify
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:141
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:51
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:45
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java:44
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:38, 83
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:36
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:42, 72
+
+method      initRogue
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:228
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:47
+
+method      initMage
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:189
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:26
+

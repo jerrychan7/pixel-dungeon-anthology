@@ -1,0 +1,566 @@
+{
+  "symbol": "ripple",
+  "targets": [
+    {
+      "name": "ripple",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 629,
+      "id": "method:4b30a8fb97e9281125185adcaf074bea",
+      "qualifiedName": "com.github.epd.sprout.scenes::GameScene::ripple",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "GameScene.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "ripple",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+        "startLine": 629,
+        "id": "method:4b30a8fb97e9281125185adcaf074bea",
+        "qualifiedName": "com.github.epd.sprout.scenes::GameScene::ripple",
+        "language": "java"
+      },
+      "roots": [
+        "method:4b30a8fb97e9281125185adcaf074bea"
+      ],
+      "callers": [
+        {
+          "id": "method:0097f9a1c8f399f2799a89a857c64260",
+          "name": "move",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 125,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            138
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:20e89a2ac1a55eee991bd5b76e0b9952",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 397,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            402
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5f75755c81ef4c4bd094e9b23125173f",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+          "startLine": 147,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            163
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5fd96fce67c6db269b04816bf1cc5333",
+          "name": "move",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+          "startLine": 151,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            177
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6371fe72b71b0cc1ad80d058fa89c709",
+          "name": "move",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java",
+          "startLine": 47,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:87721036abebf58e750a126cbc1cdc16",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PiranhaSprite.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b45eaaa696ba39fd4bdf3a271145b13f",
+          "name": "onZap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+          "startLine": 48,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            118
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bc86a10b3afa7dd90f7150109a20ae04",
+          "name": "move",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java",
+          "startLine": 61,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            72
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:be3b21b6f15b8a5efac259a84ddfc0ad",
+          "name": "move",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d04c230c5230b737093f12baea0450bb",
+          "name": "move",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+          "startLine": 51,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            62
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ecc3541b4c7c208aa95ca9a5a203b328",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AlbinoPiranhaSprite.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fc006e1576f508dafc50c504ba3a3864",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 177,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            184
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fc620f474b84acce76917be123d68a6d",
+          "name": "seal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java",
+          "startLine": 100,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            107
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0097f9a1c8f399f2799a89a857c64260",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 138,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:20e89a2ac1a55eee991bd5b76e0b9952",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 402,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:5f75755c81ef4c4bd094e9b23125173f",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 163,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:5fd96fce67c6db269b04816bf1cc5333",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 177,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:6371fe72b71b0cc1ad80d058fa89c709",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 58,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:87721036abebf58e750a126cbc1cdc16",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 37,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:b45eaaa696ba39fd4bdf3a271145b13f",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 118,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:bc86a10b3afa7dd90f7150109a20ae04",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 72,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:be3b21b6f15b8a5efac259a84ddfc0ad",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 52,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:d04c230c5230b737093f12baea0450bb",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 62,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:ecc3541b4c7c208aa95ca9a5a203b328",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 37,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:fc006e1576f508dafc50c504ba3a3864",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 184,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:fc620f474b84acce76917be123d68a6d",
+          "target": "method:4b30a8fb97e9281125185adcaf074bea",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "GameScene.ripple"
+          },
+          "line": 107,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 13,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "move",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 125,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        138
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 397,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        402
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+      "startLine": 147,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        163
+      ],
+      "recursive": false
+    },
+    {
+      "name": "move",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+      "startLine": 151,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        177
+      ],
+      "recursive": false
+    },
+    {
+      "name": "move",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java",
+      "startLine": 47,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PiranhaSprite.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onZap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+      "startLine": 48,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        118
+      ],
+      "recursive": false
+    },
+    {
+      "name": "move",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java",
+      "startLine": 61,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        72
+      ],
+      "recursive": false
+    },
+    {
+      "name": "move",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "move",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+      "startLine": 51,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        62
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AlbinoPiranhaSprite.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 177,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        184
+      ],
+      "recursive": false
+    },
+    {
+      "name": "seal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java",
+      "startLine": 100,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        107
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 13,
+  "limit": 2000,
+  "truncated": false
+}

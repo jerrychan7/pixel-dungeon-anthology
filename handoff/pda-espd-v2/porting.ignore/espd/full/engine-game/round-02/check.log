@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/engine-game/round-02/engine-game.md sha256=226bd097cfc6b5ddc92b32e182c68c891a98cb1d38bd2dbc3b890a7b59f73673
+porting.ignore/espd/full/engine-game/targets.txt sha256=909c027bc6ec45344afbe0e6c38064dee90ffdc4b3329914fdbffe97fa71121d
+
+检查了 1 份文档、0 份源码，共 135 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/noosa/Camera.java show=45 coverage=45 一致=true 已指到=45 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/Game.java show=45 coverage=45 一致=true 已指到=45 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/Scene.java show=10 coverage=10 一致=true 已指到=10 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/TouchArea.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=4

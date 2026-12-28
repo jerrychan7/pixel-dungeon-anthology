@@ -1,0 +1,54 @@
+## 开始游戏时，哪些值进入存档
+
+[上次职业](G/ShatteredPixelDungeon.java#lastClass:261-263,lastClass:265-267)默认零，读时限制到 0 至 3，供[选人页](G/scenes/StartScene.java#L161-L164)按声明顺序取职业；写入发生在[游戏场景创建](G/scenes/GameScene.java#L124-L130)，取实际英雄的职业序号，不是每点一次头像就记住。[该职业有存档时须先确认](G/scenes/StartScene.java#L91-L111)，[新游戏](G/scenes/StartScene.java#L225-L236)清英雄、指定下行，若[序章偏好](G/ShatteredPixelDungeon.java#intro:309-311,intro:313-315)仍为默认真就先写假再去序章，[故事窗口隐藏后才换层](G/scenes/IntroScene.java#L16-L22)，否则直接进换层场景。另一路[游戏菜单重新开始](G/windows/WndGame.java#L47-L62)只在英雄已死时提供，清日志和英雄，把本局挑战写回偏好，设置跳过故事再下行；[下行](G/scenes/InterlevelScene.java#L337-L347)在英雄为空时才初始化新局，跳过故事时记下首章并清该标志，有英雄则走保存。
+
+[徽章页创建挑战窗口的代码整段被注释](G/scenes/BadgesScene.java#L49-L115)，[标题页的徽章按钮](G/scenes/TitleScene.java#L98-L104)实际打开简单设置，未查到有效的挑战窗口构造调用。不要补出编辑入口；[窗口返回逻辑](G/windows/WndChallenges.java#L60-L72)仅在可编辑时才从零按位或入勾选掩码并写入。[挑战读取](G/ShatteredPixelDungeon.java#challenges:269-271,challenges:273-275)默认零，限制在零到[最大值](G/Challenges.java#MAX_VALUE)，不是按位截掉高位。[地图滑块](G/windows/WndSettings.java#L327-L334)写[地图大小](G/ShatteredPixelDungeon.java#mapSize:218-220,mapSize:222-224)，默认一，读取限一至三。[新局](G/Dungeon.java#L174-L190)同时取这两项；例如[非首领层](G/levels/Level.java#L187-L196)会随大小再随机生成一或两份食物，[普通层物品数](G/levels/RegularLevel.java#L291-L299)也在循环前按大小放大取整。改变偏好时不能提前消耗这些随机数。
+
+### 简单模式的两个开关会互相影响
+
+[简单设置窗口](G/windows/WndEasySettings.java#L84-L141,L153-L224,L230-L262)逐项用偏好设置初始勾选，点击只写自己的勾选状态。以下开关缺键都为假；[新局复制到局内字段](G/Dungeon.java#L121-L132,L174-L188)后才[创建英雄并按职业初始化](G/Dungeon.java#L222-L227)。
+
+- [生命](G/ShatteredPixelDungeon.java#moreHeroHP:336-338,moreHeroHP:340-342)与[攻击](G/ShatteredPixelDungeon.java#moreHeroAtk:344-346,moreHeroAtk:348-350)是[不同键](G/Preferences.java#L36-L39)，但[开局连续两次赋给 moreHeroHP](G/Dungeon.java#L175-L178)，攻击偏好覆盖生命偏好，没有给 `moreHeroATK` 赋值。后者静态初值是假，也可能保留[前一次读档](G/Dungeon.java#L1150-L1156)的值。[防御](G/ShatteredPixelDungeon.java#moreHeroDef:352-354,moreHeroDef:356-358)和[力量](G/ShatteredPixelDungeon.java#moreHeroStr:360-362,moreHeroStr:364-366)各自复制。看[战士](G/actors/hero/HeroClass.java#L131-L146)：力量决定加十还是加一，生命加上限并补满，攻击和防御分别加对应技能；不能按按钮名字直接改英雄。
+- [更多商店](G/ShatteredPixelDungeon.java#moreShops:368-370,moreShops:372-374)改变[允许开店的深度](G/Dungeon.java#L700-L708)，例如第一层也符合；[降价](G/ShatteredPixelDungeon.java#ShopCheaper:376-378,ShopCheaper:380-382)使[购买和偷窃用的价格](G/windows/WndTradeItem.java#L115-L144,L255-L265)为一而非按价格和深度计算，[卖出](G/windows/WndTradeItem.java#L233-L252)仍按物品价格。[露瓶不限量](G/ShatteredPixelDungeon.java#VialUnLimit:384-386,VialUnLimit:388-390)仍有[有限上限](G/items/DewVial.java#L43-L49)，不用无穷大；[超级露珠](G/ShatteredPixelDungeon.java#SuperDew:392-394,SuperDew:396-398)选[加量分支](G/levels/features/HighGrass.java#L168-L178)。这四项与[升级调整](G/ShatteredPixelDungeon.java#UpgradeTweaks:400-402,UpgradeTweaks:404-406)的[持久化键](G/Preferences.java#L40-L44)彼此独立。
+- [升级卷轴](G/items/scrolls/ScrollOfUpgrade.java#L29-L49)先尝试解除诅咒；神器等级低于自身 `levelCap` 或不低于 50 时，警告、尝试收回一张新卷轴并返回。通过检查后，开升级调整才改用[循环十次调用实际物品的无参升级方法](G/items/Item.java#L314-L332)，否则只调一次；最后神器超过 50 再降至 50。
+- [更多掉落](G/ShatteredPixelDungeon.java#MoreLoots:408-410,MoreLoots:412-414)与[任务调整](G/ShatteredPixelDungeon.java#QuestTweaks:416-418,QuestTweaks:420-422)的[键值都是 `more_loots`](G/Preferences.java#L45-L46)。所以同一窗口里[点完其中一个](G/windows/WndEasySettings.java#L233-L261)不会主动改另一个框的外观，但重新打开时两者读到最后一次写入的同一值，[新局](G/Dungeon.java#L184-L185)也如此；不可据此推断它们在旧存档中必相等。
+
+[保存](G/Dungeon.java#L879-L890,L924-L939)用各自独立的局内键保存十一项以及挑战、地图大小。[续局](G/scenes/InterlevelScene.java#L427)从存档[取挑战和大小](G/Dungeon.java#L1067-L1072)，缺大小用一；[十一项逐个恢复](G/Dungeon.java#L1150-L1171)，缺布尔键走 [optBoolean](W/utils/Bundle.java#L65-L66)，不从全局设置补齐。因此读档不能重放新局的覆盖顺序，也不能把任务与掉落合并存档。例如仅开掉落时，[蝇群](G/actors/mobs/Swarm.java#L130-L137)死前把掉落概率设为一，但[法杖匠](G/actors/mobs/npcs/Wandmaker.java#L202-L213)不会为两把奖励杖各额外升级三十次，后者看任务调整。
+
+另有一项[版本偏好](G/ShatteredPixelDungeon.java#version:317-319,version:321-323)，整数默认零，不能和[父类读取的应用版本](W/noosa/Game.java#L94-L104)混用。[排行榜恢复等级](G/Rankings.java#L218-L231)时，缺等级键无条件尝试打开旧局文件；有键但值为零才需要再判断版本偏好小于 30。尝试时从英雄数据取等级，异常取零，否则不走旧文件的分支直接用记录值。没有在这里把运行版本写回偏好的步骤。
+
+## 局中读偏好的动作
+
+[自动拾取](G/ShatteredPixelDungeon.java#autocollect:192-194,autocollect:196-198)默认关，[勾选](G/windows/WndSettings.java#L230-L241)只改偏好。它改变的不只是掉落位置：
+
+- [普通物品拾取成功](G/items/Item.java#L91-L105)先通知画面、播放声音，开着时仍调 `spendAndNext(0)`，关着时传正常耗时；收不下返回假。[英雄](G/actors/hero/Hero.java#L460-L470,L580-L582)即使传零也先取消就绪、调用耗时方法（先让时间冻结状态处理），再调 `next()`。[自动拾取辅助方法](G/items/Item.java#L194-L202)开着时失败掉在英雄脚下，关着掉在传入位置；[高草](G/levels/features/HighGrass.java#L160-L166)则失败也掉在原位置。
+- [怪物基类主掉落](G/actors/mobs/Mob.java#L666-L683)开着且有物品时，金币直接入账并通知已有的盗窃状态，四种露珠排除在普通拾取外，其他走上述辅助方法；条件不成立走怪物位置掉落，空物品在普通格经[关卡](G/levels/Level.java#L995-L1021)传入[物品堆](G/items/Heap.java#L204-L206)会解引用空值。[另一组掉落](G/actors/mobs/Mob.java#L705-L721)先排除空物品。[死亡外层](G/actors/mobs/Mob.java#L625-L637)只对两路返回的四种露珠再掉落一次，因此基类关自动拾取时露珠内外各掉一次，开时只掉外面那次。
+- [金币盗贼](G/actors/mobs/GoldThief.java#L121-L128)关着时改掉在英雄位置，处理完仍返回物品；[盗贼](G/actors/mobs/Thief.java#L98-L107)和[蓝猫](G/actors/mobs/BlueCat.java#L93-L98)在臂章已掉落后直接返回金币，绕过基类入账，[死亡外层](G/actors/mobs/Mob.java#L625-L637)也不替它们收钱。
+- [高草](G/levels/features/HighGrass.java#L151-L152,L168-L178)和[露珠草](G/plants/Dewcatcher.java#L65-L99)当场取露瓶，[怪物](G/actors/mobs/Mob.java#L724,L731-L749,L767-L795)用实例字段初始化时取得的露瓶。自动拾取开启且有瓶、容量符合条件才直接加量并封顶，否则掉地；加量取本局超级露珠字段。怪物和露珠草的紫露珠要求至少还空 45，高草却只要求未满，余一也能收。
+
+[长按露瓶快捷槽](G/ui/QuickSlotButton.java#L194-L198)会用新建的露瓶打开设置窗口，[五个模式按钮](G/windows/WndDewVial.java#L62-L112)写入模式后隐藏窗口；[另选物品](G/windows/WndDewVial.java#L40-L47,L117-L122)只请求换快捷槽内容，不写模式。非瞄准状态下[点按](G/ui/QuickSlotButton.java#L69-L85)执行槽中实际物品的[默认动作](G/items/Item.java#L138-L140)，露瓶默认是[选择](G/items/DewVial.java#L73-L78)，此时才[读取模式](G/ShatteredPixelDungeon.java#dewmode:226-228,dewmode:230-232)，默认零，不限于五个按钮的范围。
+
+[选择分支](G/items/DewVial.java#L297-L327)中零开物品窗口，一转饮用；二按局内 `dewWater` 选择浇水（超过 50）或小口喝（大于零）；三泼洒要超过 29，四祝福要超过 99。二至四量不足警告，其他未知整数不执行这些动作，也不会退回父类。门槛不是扣量：
+
+- [饮用与小口喝](G/items/DewVial.java#L146-L221)分别至多扣十、三，先花时、置忙、播放声音，再做操作动画；模式一空瓶会由饮用动作报告瓶空。[浇水](G/items/DewVial.java#L223-L274)只扣二，先发操作动画，再置忙、花时；[泼洒](G/items/DewVial.java#L276-L289)扣十，加速、隐身并按层数等条件处理浮空，没有显式花时或操作动画。
+- [祝福](G/items/DewVial.java#L291-L295)要先选物品，[背包](G/windows/WndBag.java#L226-L229,L391-L399,L443)只允许可升级、低于按进度与职业算出的门槛且不是神器的物品；返回传空值。[选择回调](G/items/DewVial.java#L392-L412)取消不扣，选中才升级、发操作动画并置忙，随后扣五十并更新快捷槽。
+- [操作动画](G/sprites/CharSprite.java#L159-L162,L424-L439)完成时优先执行专用回调；没有专用回调才回到待机、通知[角色调用 next](G/actors/Char.java#L543-L545)，且仅[当前行动者是自己](G/actors/Actor.java#L148-L152)才清空当前行动者。不能把选择模式、选中物品和操作结束当成同一步。
+
+## 网页版怎么拆
+
+以下是移植建议，按[架构边界](../../architecture/boundaries.md)和[逻辑约定](../../architecture/logic-core.md)分开，不把活动类原样搬进规则。
+
+1. `src/platform/preferences.ts` 对应 `Preferences`，按变体隔离一份类型明确的键值存储。提供 `getInt(key, fallback, min?, max?): number`、`getBoolean(key, fallback): boolean`、`getString(key, fallback, maxLength?): string | null` 和分类型、无返回值的写入。同步更新内存，磁盘落地可延后，字符串写 `null` 按安卓删除键处理；类型错误经平台日志报告再修复。`src/platform` 另负责屏幕能力、系统语言、音频、帧时钟和异常日志，不查游戏枚举、不直接调场景。
+2. `src/ui/settings.ts` 接收平台存储，承接 `ShatteredPixelDungeon` 的各对读写与副作用，拆成无参读取和显式写入；默认语言和布局在读时算，写音效和写亮度的顺序不同。`src/ui` 启动入口负责登记旧存档别名、绑定服务、准备音频和字体、安排首场景；窗口负责保存、勾选反转和重排。界面把表面实际尺寸、倍率、亮度交给 `src/render` 的镜头和雾，画面回传结束捏合后的差值，不反向引用界面。切场景请求先记录，帧驱动在尺寸有效时执行；重获焦点与尺寸通知分开，不把沉浸设置的回调当作一次游戏回合。
+3. 界面在确认新局、进入下行初始化时按[原顺序](G/Dungeon.java#L175-L188)取各布尔值、挑战和大小，连同职业、运行版本作为 `DungeonSetup.init` 的参数传给 `src/logic`，不是让地牢从平台再读。由逻辑保留两次写生命字段的顺序，职业初始化时单独读 `quickSlots(): number`；续局则恢复存档。改倍率时窗口只请求逻辑[保存](G/Dungeon.java#L1027-L1043)，存活时由逻辑校正时间、写游戏和关卡、更新进度；若走复活窗口分支则通知界面收起窗口，由逻辑处理真正死亡。文件经逻辑的 `files` 服务读写。
+4. `src/logic/outside.ts` 声明局中需要的 `quickSlots()`、`autocollect(): boolean`、`dewmode(): number` 等同步读取接口和异常报告接口，启动入口通过 `connect` 注入；规则不导入平台。排行榜恢复另传 `readRankingVersion(): number` 回调，只在有等级键且值为零时才调用，不能预先读取并修复偏好；需要旧局时通过 `files` 取，不把这项偏好当运行版本。平台存档容器自身的异常直接用平台日志。
+5. 拾取通知和声音由逻辑发出、外部实现，消耗时间与推进回合仍由英雄负责。露瓶祝福通过 `ask` 等待选物或取消，在答案回调继续；操作动画发出时登记等待编号，画面完成后交还编号，逻辑再执行相应完成分支，不在设置回调内同步恢复。随机数仍由规则原调用处从注入服务取得；切换设置不替生成器取随机数、不读回合时钟、不自行推进行动。
+
+浏览器不能保证接受方向和全屏请求。具体不支持时怎样提示玩家未定；应保留请求值与实测尺寸的区别，不能伪造尺寸事件或为失败的请求直接重建场景。
+
+## 容易写错的地方
+
+- 按[语言差异](../../conventions/java-to-typescript.md)区分缺失、错类型与有效的假值。在中文环境存英文空代码、零槽和关闭序章，重启仍应显示英文、隐藏所有快捷按钮、不再播序章；用逻辑或取默认会改掉这些结果。[语言](G/ShatteredPixelDungeon.java#L238-L245)、[槽位](G/ui/Toolbar.java#L144-L151)、[序章](G/scenes/StartScene.java#L230-L235)。把亮度存成字符串 `"0"` 应报告并回写整数 2，存整数 −3 则无该报告而回写 −2。[类型和范围处理](G/Preferences.java#L62-L77)
+- 先在干净进程只开攻击，战士应加生命而非攻击；再载入攻击字段为真的存档、关掉两项重开，观察攻击字段仍可能为真。若新局统一清空这批字段或按名称配对，就会改变[原赋值](G/Dungeon.java#L175-L178)和[职业结果](G/actors/hero/HeroClass.java#L137-L146)。另用任务真、掉落假的存档验证[独立恢复](G/Dungeon.java#L1169-L1171)，不能用偏好键作存档键。
+- 用默认倍率三、缩放差 −1 验证镜头为二；极端输入取 Java 最大整数时，先做有符号 32 位加法再限幅，否则 TypeScript 会取上限而不是下限。[镜头调用](G/scenes/GameScene.java#L129-L130)与[范围](G/scenes/PixelScene.java#L82-L83)。用不认识的模式名验证[枚举查找](G/ui/Toolbar.java#L185)确实失败，不要让普通对象属性查找静默返回 `undefined`。
+- 依次模拟写沉浸偏好、尺寸通知、界面回调、获焦、第二次尺寸通知。只有最后一次应因沉浸标志请求重建；在这之前重读偏好不等于回调已完成。[写入与标志](G/ShatteredPixelDungeon.java#L120-L131)、[焦点](G/ShatteredPixelDungeon.java#L81-L89)、[尺寸](G/ShatteredPixelDungeon.java#L133-L141)。

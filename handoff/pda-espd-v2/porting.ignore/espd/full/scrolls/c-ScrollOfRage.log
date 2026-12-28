@@ -1,0 +1,7 @@
+
+Callers of "ScrollOfRage" (1):
+
+class com.github.epd.sprout.items.scrolls::ScrollOfRage (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:18
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:84
+

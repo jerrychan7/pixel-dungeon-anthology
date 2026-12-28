@@ -1,0 +1,21 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndHero.java** — 730 lines, 112 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/ui/StatusPane.java, app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java, app/src/main/java/com/watabou/noosa/ui/Button.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+33	import com.github.epd.sprout.plants.Plant;
+39	import com.github.epd.sprout.ui.HealthBar;
+55	public class WndHero extends WndTabbed {
+73		private static final String TXT_HEALTH = Messages.get(WndHero.class, "health");
+167		private class StatsTab extends Group {
+199						if (Level.water[heroToBuff.pos] && heroToBuff.belongings.armor == null) {
+223				statSlot(TXT_HEALTH, (hero.HP + hero.SHLD) + "/" + hero.HT);
+261		private class LevelStatsTab extends Group {
+362		private class BuffsTab extends Group {
+383			private class BuffSlot extends Button {
+421		private class PetTab extends Group {
+433			private HealthBar health;
+450				health = new HealthBar();
+451				health.level((float) heropet.HP / heropet.HT);
+452				add(health);
+506				statSlot(TXT_HEALTH, heropet.HP + "/" + heropet.HT);
+616				if (item instanceof Plant.Seed
+636						|| item instanceof Plant.Seed
+664						|| item instanceof Plant.Seed
+713						|| item instanceof Plant.Seed

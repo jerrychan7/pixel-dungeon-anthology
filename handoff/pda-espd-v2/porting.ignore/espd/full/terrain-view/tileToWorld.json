@@ -1,0 +1,541 @@
+{
+  "symbol": "tileToWorld",
+  "targets": [
+    {
+      "name": "tileToWorld",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 58,
+      "id": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+      "qualifiedName": "com.github.epd.sprout::DungeonTilemap::tileToWorld",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "DungeonTilemap.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "tileToWorld",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+        "startLine": 58,
+        "id": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+        "qualifiedName": "com.github.epd.sprout::DungeonTilemap::tileToWorld",
+        "language": "java"
+      },
+      "roots": [
+        "method:4e7bd3eabfbc867d30336ff5f3bb45d1"
+      ],
+      "callers": [
+        {
+          "id": "method:07317ce7b0683d42273d8ac996902680",
+          "name": "Flow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+          "startLine": 64,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0bf0f2181ed0ded4364d91a78eacf7b6",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 157,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            168
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4c7ce02dad0d4afac940c88f37a5d886",
+          "name": "center",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 21,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:55a9baf280a94681be53a7070ad9dabb",
+          "name": "discover",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5610181559e3842339325bb9e29bf56e",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 11,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6cd53f227dd3dd413339086de71f68dc",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 222,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            233
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8bc2d2752b605a30ce40439e252e7445",
+          "name": "bottom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 32,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:919da7857f7256095e17ed0dc8d9f47b",
+          "name": "CheckedCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+          "startLine": 13,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:beb9c89c4b3488c07dc94a3070e0acda",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 171,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            182
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            38,
+            39
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e114c3b5cb00066093f5eac06b655e6d",
+          "name": "Wind",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+          "startLine": 67,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e29fb3cf18f3acc27b819ff336dc1855",
+          "name": "useTargeting",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+          "startLine": 231,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            239
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:07317ce7b0683d42273d8ac996902680",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 69,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:0bf0f2181ed0ded4364d91a78eacf7b6",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 168,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:4c7ce02dad0d4afac940c88f37a5d886",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 23,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:55a9baf280a94681be53a7070ad9dabb",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "tileToWorld"
+          },
+          "line": 42,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:5610181559e3842339325bb9e29bf56e",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 13,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:6cd53f227dd3dd413339086de71f68dc",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 233,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:8bc2d2752b605a30ce40439e252e7445",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 34,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:919da7857f7256095e17ed0dc8d9f47b",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 18,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:beb9c89c4b3488c07dc94a3070e0acda",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 182,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 38,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 39,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:e114c3b5cb00066093f5eac06b655e6d",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 71,
+          "column": 14,
+          "provenance": null
+        },
+        {
+          "source": "method:e29fb3cf18f3acc27b819ff336dc1855",
+          "target": "method:4e7bd3eabfbc867d30336ff5f3bb45d1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tileToWorld"
+          },
+          "line": 239,
+          "column": 17,
+          "provenance": null
+        }
+      ],
+      "total": 12,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "Flow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+      "startLine": 64,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 157,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        168
+      ],
+      "recursive": false
+    },
+    {
+      "name": "center",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 21,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "discover",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 11,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 222,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        233
+      ],
+      "recursive": false
+    },
+    {
+      "name": "bottom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 32,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "CheckedCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+      "startLine": 13,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 171,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        182
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        38,
+        39
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Wind",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+      "startLine": 67,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "useTargeting",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+      "startLine": 231,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        239
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 12,
+  "limit": 500,
+  "truncated": false
+}

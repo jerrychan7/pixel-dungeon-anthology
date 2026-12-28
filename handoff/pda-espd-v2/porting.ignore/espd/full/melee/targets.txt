@@ -1,0 +1,15 @@
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/BattleAxe.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Dagger.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Glaive.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Knuckles.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Longsword.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Mace.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Quarterstaff.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/RoyalSpork.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spear.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Spork.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/Sword.java
+app/src/main/java/com/github/epd/sprout/items/weapon/melee/WarHammer.java

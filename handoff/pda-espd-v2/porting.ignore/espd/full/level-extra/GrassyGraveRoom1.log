@@ -1,0 +1,40 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/standard/GrassyGraveRoom.java** — 38 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java
+
+1	package com.github.epd.sprout.levels.rooms.standard;
+2	
+3	import com.github.epd.sprout.items.Generator;
+4	import com.github.epd.sprout.items.Gold;
+5	import com.github.epd.sprout.items.Heap;
+6	import com.github.epd.sprout.levels.Level;
+7	import com.github.epd.sprout.levels.Terrain;
+8	import com.github.epd.sprout.levels.painters.Painter;
+9	import com.watabou.utils.Random;
+10	
+11	public class GrassyGraveRoom extends StandardRoom {
+12	
+13		@Override
+14		public void paint(Level level) {
+15	
+16			Painter.fill( level, this, Terrain.WALL );
+17			for (Door door : connected.values()) {
+18				door.set( Door.Type.REGULAR );
+19			}
+20	
+21			Painter.fill( level, this, 1 , Terrain.GRASS );
+22	
+23			int w = width() - 2;
+24			int h = height() - 2;
+25			int nGraves = Math.max( w, h ) / 2;
+26	
+27			int index = Random.Int( nGraves );
+28	
+29			int shift = Random.Int( 2 );
+30			for (int i=0; i < nGraves; i++) {
+31				int pos = w > h ?
+32						left + 1 + shift + i * 2 + (top + 2 + Random.Int( h-2 )) * level.getWidth() :
+33						(left + 2 + Random.Int( w-2 )) + (top + 1 + shift + i * 2) * level.getWidth();
+34				level.drop( i == index ? Generator.random() : new Gold().random(), pos ).type = Heap.Type.TOMB;
+35			}
+36		}
+37	}
+38	

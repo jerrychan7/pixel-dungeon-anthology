@@ -1,0 +1,43 @@
+{
+  "symbol": "on",
+  "targets": [
+    {
+      "name": "on",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+      "startLine": 28,
+      "id": "field:dec6fd5556c470f1008c658694634011",
+      "qualifiedName": "com.watabou.noosa.particles::Emitter::on",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Emitter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "on",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/particles/Emitter.java",
+        "startLine": 28,
+        "id": "field:dec6fd5556c470f1008c658694634011",
+        "qualifiedName": "com.watabou.noosa.particles::Emitter::on",
+        "language": "java"
+      },
+      "roots": [
+        "field:dec6fd5556c470f1008c658694634011"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

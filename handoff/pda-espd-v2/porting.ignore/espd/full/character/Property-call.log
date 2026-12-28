@@ -1,0 +1,10 @@
+
+Callers of "Property" (2):
+
+enum com.github.epd.sprout.actors::Char::Property (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:563
+field       properties [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:557
+
+method      properties [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:559
+

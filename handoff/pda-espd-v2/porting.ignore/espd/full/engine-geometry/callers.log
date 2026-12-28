@@ -1,0 +1,76 @@
+PathFinder.buildDistanceMap 10 PathFinder.java:70 PathFinder.java:102 WandOfAvalanche.java:36 WandOfFlock.java:34 PotionOfPurity.java:37 King.java:174 Icecap.java:24 PotionOfFrost.java:24 PathFinder.java:125 PatchRoom.java:14
+PathFinder.buildEscapeDistanceMap 1 PathFinder.java:125
+PathFinder.find 1 Dungeon.java:1306
+PathFinder.getStep 1 Dungeon.java:1325
+PathFinder.getStepBack 1 Dungeon.java:1348
+PathFinder.Path 3 PathFinder.java:70 Char.java:72 Dungeon.java:1306
+PathFinder.PathFinder 196 SmartBomb.java:2 PotionOfPurity.java:2 ScrollOfMirrorImage.java:2 WandOfFlock.java:2 Zot.java:2 PotionOfFrost.java:2 Skeleton.java:2 HallsPainter.java:1 Lichen.java:2 WndHero.java:2 Dungeon.java:2 MonsterBox.java:2
+PathFinder.setMapSize 3 PatchRoom.java:14 Level.java:351 Dungeon.java:742
+Random.chances 47 SewerLevel.java:34 Heap.java:576 Generator.java:478 FortressLevel.java:44 PrisonLevel.java:42 SewerBossLevel.java:47 Weapon.java:398 Weapon.java:458 FortressLevel.java:58 ThiefCatchLevel.java:42 UnstableSpellbook.java:57 HallsLevel.java:33
+Random.element 79 Level.java:848 DizzyBomb.java:75 ActiveMrDestructo.java:51 MagicWellRoom.java:21 DragonCaveLevel.java:141 Level.java:553 MrDestructo.java:60 QuickSlot.java:84 SokobanCastle.java:211 SeekingBombItem.java:53 TenguDenLevel.java:59 OrbOfZot.java:64
+Random.Float 171 WindParticle.java:33 RingOfFrost.java:98 Slow.java:26 Lightning.java:133 EnergyParticle.java:25 NeptuneShock.java:35 RandomWand.java:75 SmokeParticle.java:26 DemonGooSprite.java:81 MagicMissile.java:364 AntiEntropy.java:23 SparkParticle.java:31
+Random.index 2 SummoningTrap.java:27 ScrollOfMirrorImage.java:34
+Random.Int 361 SewerLevel.java:85 AlchemistsToolkit.java:221 ThiefBossLevel.java:160 RelicMeleeWeapon.java:292 Goo.java:117 PitRoom.java:18 Senior.java:23 Mob.java:839 BuzzSaw.java:34 Heap.java:576 MysteryMeat.java:26 SokobanSheepSprite.java:10
+Random.IntRange 68 Shell.java:30 WandOfDisintegration.java:110 Room.java:108 PitRoom.java:18 SkeletonBossLevel.java:171 AresLeech.java:35 WandOfFirebolt.java:79 TownLevel.java:314 WandOfAvalanche.java:36 Potential.java:22 PixieParasol.java:32 SegmentedRoom.java:41
+Random.NormalIntRange 164 SpectralRat.java:23 MagicEye.java:30 FossilSkeleton.java:18 Monk.java:21 Thief.java:22 Spinner.java:19 GreyRat.java:27 Tower.java:38 RatBoss.java:14 Succubus.java:26 Otiluke.java:37 Elemental.java:21
+Random.oneOf 11 PitRoom.java:18 ArmoryRoom.java:55 VaultRoom.java:60 BlacksmithRoom.java:25 StorageRoom.java:41 TrapsRoom.java:69 TreasuryRoom.java:17 PoolRoom.java:70 VaultRoom.java:66 PitRoom.java:65 StudyRoom.java:28
+Random.Random 402 TimekeepersHourglass.java:1 SmartBomb.java:2 AmuletScene.java:2 Emitter.java:2 Tamahawk.java:2 ScrollOfMirrorImage.java:2 Affection.java:2 WandOfFlock.java:2 Senior.java:2 TrapsRoom.java:2 Zot.java:2 CatacombLevel.java:2
+Random.shuffle 4 RegularLevel.java:182 SpecialRoom.java:52 RegularLevel.java:46 ShopRoom.java:129
+Graph.buildDistanceMap 0 
+Graph.buildPath 0 
+Graph.distance 2 Graph.java:43 Graph.java:17
+Graph.edges 2 Graph.java:43 Graph.java:17
+Graph.Graph 1 Room.java:2
+Graph.Node 2 Graph.java:86 Graph.java:17
+Graph.price 2 Graph.java:17 Graph.java:11
+Graph.setPrice 0 
+GameMath.GameMath 10 Affection.java:2 Mob.java:2 OptionSlider.java:2 CellSelector.java:2 Char.java:2 Builder.java:1 RankingsScene.java:2 Preferences.java:2 GameScene.java:2 Hero.java:2
+GameMath.gate 12 RankingsScene.java:41 GameScene.java:121 Affection.java:23 Mob.java:302 OptionSlider.java:96 Char.java:124 Preferences.java:62 CellSelector.java:102 OptionSlider.java:88 Hero.java:1348 OptionSlider.java:104 Builder.java:138
+GameMath.speed 0 
+ColorMath.ColorMath 11 StatusPane.java:2 PoisonParticle.java:2 LeafParticle.java:2 PurpleParticle.java:2 Fireball.java:2 WoolParticle.java:2 Speck.java:2 MagicMissile.java:2 EarthParticle.java:2 ShadowParticle.java:2 SewerLevel.java:2
+ColorMath.interpolate 7 PurpleParticle.java:62 ShadowParticle.java:71 Speck.java:316 ColorMath.java:41 ColorMath.java:31 PoisonParticle.java:68 StatusPane.java:144
+ColorMath.random 7 MagicMissile.java:235 LeafParticle.java:17 WoolParticle.java:19 LeafParticle.java:27 SewerLevel.java:193 Fireball.java:80 EarthParticle.java:19
+SystemTime.SystemTime 3 Rankings.java:2 Game.java:2 Rankings.java:36
+SystemTime.tick 1 Game.java:190
+PointF.angle 1 CharSprite.java:224
+PointF.clone 0 
+PointF.diff 4 MagicMissile.java:30 ScrollPane.java:101 CellSelector.java:102 MissileSprite.java:30
+PointF.distance 3 ScrollPane.java:101 CellSelector.java:102 CellSelector.java:57
+PointF.equals 1 Compass.java:31
+PointF.floor 0 
+PointF.inter 4 ScaleTweener.java:22 CameraScrollTweener.java:22 PosTweener.java:22 CharSprite.java:465
+PointF.invScale 2 ScrollPane.java:101 CellSelector.java:102
+PointF.length 3 MagicMissile.java:30 PointF.java:92 MissileSprite.java:30
+PointF.negate 0 
+PointF.normalize 0 
+PointF.offset 5 BadgeBanner.java:101 CheckedCell.java:13 CharSprite.java:465 ItemSprite.java:119 ScrollPane.java:101
+PointF.PointF 151 Emitter.java:2 WindParticle.java:2 CharSprite.java:2 WandmakerSprite.java:2 DungeonTilemap.java:2 Bleeding.java:2 HeroSprite.java:2 Lightning.java:2 PurpleParticle.java:2 RainbowParticle.java:1 MissileSprite.java:2 Splash.java:2
+PointF.polar 18 WindParticle.java:24 WindParticle.java:33 EnergyParticle.java:25 Identification.java:46 DemonGooSprite.java:81 Degradation.java:71 SparkParticle.java:31 PoisonParticle.java:57 GooSprite.java:81 BloodParticle.java:51 Speck.java:70 RainbowParticle.java:41
+PointF.scale 0 
+PointF.set 96 Wound.java:17 HallsLevel.java:195 MagicMissile.java:376 Camera.java:166 MagicMissile.java:235 Pushing.java:55 ShaftParticle.java:23 Beam.java:22 SparkParticle.java:23 Identification.java:46 SmokeParticle.java:26 ShadowBox.java:12
+PointF.sum 0 
+PointF.toString 0 
+Point.clone 0 
+Point.equals 0 
+Point.offset 1 Painter.java:81
+Point.Point 78 PitRoom.java:2 StatueRoom.java:2 StudyRoom.java:1 SurfaceScene.java:2 ShopRoom.java:2 DungeonTilemap.java:2 MagicWellRoom.java:1 TunnelRoom.java:2 BurnedRoom.java:1 ConnectionRoom.java:1 GardenRoom.java:1 LaboratoryRoom.java:2
+Point.scale 0 
+Point.set 1 Painter.java:81
+Rect.getPoints 2 Room.java:169 RegularPainter.java:105
+Rect.height 20 PlatformRoom.java:28 SegmentedRoom.java:41 Room.java:169 Painter.java:52 Room.java:133 BridgeRoom.java:11 MineLevel.java:99 WalkwayRoom.java:11 Painter.java:44 PlatformRoom.java:49 Maze.java:34 RegularPainter.java:165
+Rect.inside 0 
+Rect.intersect 9 Room.java:169 RegularPainter.java:105 Room.java:133 BridgeRoom.java:11 MineLevel.java:99 WalkwayRoom.java:11 RegularPainter.java:165 CavesPainter.java:17 Room.java:193
+Rect.isEmpty 5 FogOfWar.java:203 Tilemap.java:173 Blob.java:89 Rect.java:82 BlobEmitter.java:22
+Rect.Rect 45 FogOfWar.java:1 BridgeRoom.java:1 WalkwayRoom.java:1 CavesPainter.java:1 Maze.java:1 Painter.java:2 Blob.java:2 RegularPainter.java:1 Builder.java:1 MineLevel.java:2 Room.java:2 Tilemap.java:2
+Rect.resize 2 Room.java:64 Room.java:78
+Rect.set 9 Rect.java:56 Rect.java:48 Rect.java:52 Tilemap.java:76 Rect.java:60 Rect.java:82 FogOfWar.java:76 Builder.java:32 Room.java:32
+Rect.setEmpty 7 Tilemap.java:86 FogOfWar.java:85 Alchemy.java:40 FogOfWar.java:203 Tilemap.java:173 Blob.java:89 Alter.java:35
+Rect.setPos 4 BranchesBuilder.java:11 LoopBuilder.java:48 LineBuilder.java:12 Builder.java:138
+Rect.shift 2 RegularPainter.java:39 Builder.java:138
+Rect.shrink 1 Rect.java:112
+Rect.square 2 FissureRoom.java:16 CavesPainter.java:17
+Rect.union 11 Alchemy.java:40 Blob.java:113 Alter.java:29 Alchemy.java:30 Rect.java:100 Blob.java:178 WellWater.java:34 Tilemap.java:82 FogOfWar.java:80 Fire.java:23 Alter.java:35
+Rect.width 20 PlatformRoom.java:28 SegmentedRoom.java:41 Room.java:169 Painter.java:52 Room.java:133 BridgeRoom.java:11 MineLevel.java:99 WalkwayRoom.java:11 Painter.java:44 PlatformRoom.java:49 Maze.java:34 RegularPainter.java:165
+Highlighter.Highlighter 0 
+Highlighter.inverted 0 
+Highlighter.isHighlighted 0 

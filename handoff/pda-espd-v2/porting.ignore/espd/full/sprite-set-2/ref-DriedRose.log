@@ -1,0 +1,511 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java** — 509 lines, 54 symbols · used by 15 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, +7 more
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ConfusionGas;
+8	import com.github.epd.sprout.actors.blobs.CorruptGas;
+9	import com.github.epd.sprout.actors.blobs.ParalyticGas;
+10	import com.github.epd.sprout.actors.blobs.ToxicGas;
+11	import com.github.epd.sprout.actors.buffs.Buff;
+12	import com.github.epd.sprout.actors.buffs.Ooze;
+13	import com.github.epd.sprout.actors.buffs.Roots;
+14	import com.github.epd.sprout.actors.hero.Hero;
+15	import com.github.epd.sprout.actors.mobs.Mob;
+16	import com.github.epd.sprout.actors.mobs.RedWraith;
+17	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+18	import com.github.epd.sprout.effects.CellEmitter;
+19	import com.github.epd.sprout.effects.Speck;
+20	import com.github.epd.sprout.effects.particles.ShaftParticle;
+21	import com.github.epd.sprout.items.Item;
+22	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.GhostSprite;
+27	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+28	import com.github.epd.sprout.utils.GLog;
+29	import com.github.epd.sprout.windows.WndQuest;
+30	import com.watabou.noosa.audio.Sample;
+31	import com.watabou.utils.Bundle;
+32	import com.watabou.utils.PathFinder;
+33	import com.watabou.utils.Random;
+34	
+35	import java.util.ArrayList;
+36	import java.util.HashSet;
+37	
+38	public class DriedRose extends Artifact {
+39	
+40		{
+41			name = Messages.get(this, "name");
+42			image = ItemSpriteSheet.ARTIFACT_ROSE1;
+43	
+44			level = 0;
+45			levelCap = 10;
+46	
+47			charge = 100;
+48			chargeCap = 100;
+49	
+50			reinforced = true;
+51	
+52			defaultAction = AC_SUMMON;
+53		}
+54	
+55		protected static boolean talkedTo = false;
+56		protected static boolean firstSummon = false;
+57		protected static boolean spawned = false;
+58	
+59		public int droppedPetals = 0;
+60	
+61		public static final String AC_SUMMON = Messages.get(DriedRose.class, "ac_summon");
+62	
+63		public DriedRose() {
+64			super();
+65			talkedTo = firstSummon = spawned = false;
+66		}
+67	
+68		@Override
+69		public ArrayList<String> actions(Hero hero) {
+70			ArrayList<String> actions = super.actions(hero);
+71			if (isEquipped(hero) && charge == chargeCap && !cursed)
+72				actions.add(AC_SUMMON);
+73			return actions;
+74		}
+75	
+76		@Override
+77		public boolean isUpgradable() {
+78			return true;
+79		}
+80	
+81		@Override
+82		public void execute(Hero hero, String action) {
+83			if (action.equals(AC_SUMMON)) {
+84	
+85				if (spawned)
+86					GLog.n(Messages.get(this, "spawned"));
+87				else if (!isEquipped(hero))
+88					GLog.i(Messages.get(this, "equip"));
+89				else if (charge != chargeCap)
+90					GLog.i(Messages.get(this, "no_charge"));
+91				else if (cursed)
+92					GLog.i(Messages.get(this, "cursed"));
+93				else {
+94					ArrayList<Integer> spawnPoints = new ArrayList<Integer>();
+95					for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+96						int p = hero.pos + PathFinder.NEIGHBOURS8[i];
+97						if (Actor.findChar(p) == null
+98								&& (Level.passable[p] || Level.avoid[p])) {
+99							spawnPoints.add(p);
+100						}
+101					}
+102	
+103					if (spawnPoints.size() > 0) {
+104						GhostHero ghost = new GhostHero(level);
+105						ghost.pos = Random.element(spawnPoints);
+106	
+107						GameScene.add(ghost, 1f);
+108						CellEmitter.get(ghost.pos).start(ShaftParticle.FACTORY,
+109								0.3f, 4);
+110						CellEmitter.get(ghost.pos).start(
+111								Speck.factory(Speck.LIGHT), 0.2f, 3);
+112	
+113						hero.spend(1f);
+114						hero.busy();
+115						hero.sprite.operate(hero.pos);
+116	
+117						if (!firstSummon) {
+118							ghost.yell(Messages.get(DriedRose.class, "hello", Dungeon.hero.givenName()));
+119							Sample.INSTANCE.play(Assets.SND_GHOST);
+120							firstSummon = true;
+121						} else
+122							ghost.saySpawned();
+123	
+124						spawned = true;
+125						charge = 0;
+126						updateQuickslot();
+127	
+128					} else
+129						GLog.i(Messages.get(this, "no_space"));
+130				}
+131	
+132			} else {
+133				super.execute(hero, action);
+134			}
+135		}
+136	
+137		@Override
+138		public String desc() {
+139			String desc = Messages.get(this, "desc");
+140	
+141			if (isEquipped(Dungeon.hero)) {
+142				if (!cursed) {
+143					desc += Messages.get(this, "warm");
+144					desc += Messages.get(this, "desc_hint");
+145				} else
+146					desc += Messages.get(this, "desc_cursed");
+147			}
+148	
+149			return desc;
+150		}
+151	
+152		@Override
+153		protected ArtifactBuff passiveBuff() {
+154			return new roseRecharge();
+155		}
+156	
+157		@Override
+158		public Item upgrade() {
+159			if (level >= 9)
+160				image = ItemSpriteSheet.ARTIFACT_ROSE3;
+161			else if (level >= 4)
+162				image = ItemSpriteSheet.ARTIFACT_ROSE2;
+163	
+164			// For upgrade transferring via well of transmutation
+165			droppedPetals = Math.max(level, droppedPetals);
+166	
+167			return super.upgrade();
+168		}
+169	
+170		private static final String TALKEDTO = "talkedto";
+171		private static final String FIRSTSUMMON = "firstsummon";
+172		private static final String SPAWNED = "spawned";
+173		private static final String PETALS = "petals";
+174	
+175		@Override
+176		public void storeInBundle(Bundle bundle) {
+177			super.storeInBundle(bundle);
+178	
+179			bundle.put(TALKEDTO, talkedTo);
+180			bundle.put(FIRSTSUMMON, firstSummon);
+181			bundle.put(SPAWNED, spawned);
+182			bundle.put(PETALS, droppedPetals);
+183		}
+184	
+185		@Override
+186		public void restoreFromBundle(Bundle bundle) {
+187			super.restoreFromBundle(bundle);
+188	
+189			talkedTo = bundle.getBoolean(TALKEDTO);
+190			firstSummon = bundle.getBoolean(FIRSTSUMMON);
+191			spawned = bundle.getBoolean(SPAWNED);
+192			droppedPetals = bundle.getInt(PETALS);
+193		}
+194	
+195		public class roseRecharge extends ArtifactBuff {
+196	
+197			@Override
+198			public boolean act() {
+199	
+200				if (charge < chargeCap && !cursed) {
+201	
+202					partialCharge += 10 / 75f;
+203					if (partialCharge > 1) {
+204						charge++;
+205						partialCharge--;
+206						if (charge == chargeCap) {
+207							partialCharge = 0f;
+208							GLog.p(Messages.get(DriedRose.class, "charged"));
+209						}
+210					}
+211				} else if (cursed && Random.Int(100) == 0) {
+212	
+213					ArrayList<Integer> spawnPoints = new ArrayList<Integer>();
+214	
+215					for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+216						int p = target.pos + PathFinder.NEIGHBOURS8[i];
+217						if (Actor.findChar(p) == null
+218								&& (Level.passable[p] || Level.avoid[p])) {
+219							spawnPoints.add(p);
+220						}
+221					}
+222	
+223					if (spawnPoints.size() > 0) {
+224						RedWraith.spawnAt(Random.element(spawnPoints));
+225						Sample.INSTANCE.play(Assets.SND_CURSED);
+226					}
+227	
+228				}
+229	
+230				updateQuickslot();
+231	
+232				spend(TICK);
+233	
+234				return true;
+235			}
+236		}
+237	
+238		public static class Petal extends Item {
+239	
+240			{
+241				name = Messages.get(this, "name");
+242				stackable = true;
+243				image = ItemSpriteSheet.PETAL;
+244			}
+245	
+246			@Override
+247			public boolean doPickUp(Hero hero) {
+248				DriedRose rose = hero.belongings.getItem(DriedRose.class);
+249	
+250				if (rose == null) {
+251					GLog.w(Messages.get(this, "no_rose"));
+252					return false;
+253				}
+254				if (rose.level >= rose.levelCap) {
+255					GLog.i(Messages.get(this, "no_room"));
+256					hero.spendAndNext(TIME_TO_PICK_UP);
+257					return true;
+258				} else {
+259	
+260					rose.upgrade();
+261					if (rose.level == rose.levelCap) {
+262						GLog.p(Messages.get(this, "maxlevel"));
+263						Sample.INSTANCE.play(Assets.SND_GHOST);
+264						GLog.n(Messages.get(DriedRose.class, "ghost"));
+265					} else
+266						GLog.i(Messages.get(this, "levelup"));
+267	
+268					Sample.INSTANCE.play(Assets.SND_DEWDROP);
+269					hero.spendAndNext(TIME_TO_PICK_UP);
+270					return true;
+271	
+272				}
+273			}
+274	
+275			@Override
+276			public String info() {
+277				return Messages.get(this, "desc");
+278			}
+279	
+280		}
+281	
+282		public static class GhostHero extends NPC {
+283	
+284			{
+285				name = Messages.get(this, "name");
+286				spriteClass = GhostSprite.class;
+287	
+288				flying = true;
+289	
+290				state = WANDERING;
+291				enemy = null;
+292	
+293				ally = true;
+294			}
+295	
+296			public GhostHero() {
+297				super();
+298	
+299				// double heroes defence skill
+300				defenseSkill = (Dungeon.hero.lvl + 4) * 2;
+301			}
+302	
+303			public GhostHero(int roseLevel) {
+304				this();
+305				HP = HT = 10 + roseLevel * 4;
+306			}
+307	
+308			public void saySpawned() {
+309				int i = (Dungeon.depth - 1) / 5;
+310				if (!(Dungeon.depth >= 26)) {
+311					if (chooseEnemy() == null)
+312						yell(Random.element(VOICE_AMBIENT[i]));
+313					else
+314						yell(Random.element(VOICE_ENEMIES[i][Dungeon.bossLevel() ? 1
+315								: 0]));
+316					Sample.INSTANCE.play(Assets.SND_GHOST);
+317				} else {
+318					Sample.INSTANCE.play(Assets.SND_GHOST);
+319				}
+320			}
+321	
+322			public void sayAnkh() {
+323				yell(Random.element(VOICE_BLESSEDANKH));
+324				Sample.INSTANCE.play(Assets.SND_GHOST);
+325			}
+326	
+327			public void sayDefeated() {
+328				yell(Random.element(VOICE_DEFEATED[Dungeon.bossLevel() ? 1 : 0]));
+329				Sample.INSTANCE.play(Assets.SND_GHOST);
+330			}
+331	
+332			public void sayHeroKilled() {
+333				yell(Random.element(VOICE_HEROKILLED));
+334				Sample.INSTANCE.play(Assets.SND_GHOST);
+335			}
+336	
+337			public void sayBossBeaten() {
+338				yell(Random.element(VOICE_BOSSBEATEN[Dungeon.depth == 25 ? 1 : 0]));
+339				Sample.INSTANCE.play(Assets.SND_GHOST);
+340			}
+341	
+342			@Override
+343			public String defenseVerb() {
+344				return Messages.get(this, "def_verb");
+345			}
+346	
+347			@Override
+348			protected boolean act() {
+349				if (Random.Int(20) == 0)
+350					damage(1, this);
+351				if (!isAlive())
+352					return true;
+353				if (!Dungeon.hero.isAlive()) {
+354					sayHeroKilled();
+355					sprite.die();
+356					destroy();
+357					return true;
+358				}
+359				return super.act();
+360			}
+361	
+362			@Override
+363			protected boolean getCloser(int target) {
+364				if (state == WANDERING
+365						|| Dungeon.level.distance(target, Dungeon.hero.pos) > 6)
+366					this.target = target = Dungeon.hero.pos;
+367				return super.getCloser(target);
+368			}
+369	
+370			@Override
+371			protected Char chooseEnemy() {
+372				if (enemy == null || !enemy.isAlive() || state == WANDERING) {
+373	
+374					HashSet<Mob> enemies = new HashSet<Mob>();
+375					for (Mob mob : Dungeon.level.mobs) {
+376						if (mob.hostile && Level.fieldOfView[mob.pos]
+377								&& mob.state != mob.PASSIVE) {
+378							enemies.add(mob);
+379						}
+380					}
+381					enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+382				}
+383				return enemy;
+384			}
+385	
+386			@Override
+387			public int attackSkill(Char target) {
+388				// same accuracy as the hero.
+389				return (defenseSkill / 2) + 5;
+390			}
+391	
+392			@Override
+393			public int damageRoll() {
+394				return Random.NormalIntRange(HT - 7, 8 + 5 * (HT - 10));
+395			}
+396	
+397			@Override
+398			public int dr() {
+399				// defence is equal to the level of rose.
+400				return HT - 10;
+401			}
+402	
+403			@Override
+404			public void add(Buff buff) {
+405				// in other words, can't be directly affected by buffs/debuffs.
+406			}
+407	
+408			@Override
+409			public boolean interact() {
+410				if (!DriedRose.talkedTo) {
+411					DriedRose.talkedTo = true;
+412					GameScene.show(new WndQuest(this, VOICE_INTRODUCE));
+413					return false;
+414				} else {
+415					int curPos = pos;
+416	
+417					moveSprite(pos, Dungeon.hero.pos);
+418					move(Dungeon.hero.pos);
+419	
+420					Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+421					Dungeon.hero.move(curPos);
+422	
+423					Dungeon.hero.spend(1 / Dungeon.hero.speed());
+424					Dungeon.hero.busy();
+425					return true;
+426				}
+427			}
+428	
+429			@Override
+430			public void die(Object cause) {
+431				sayDefeated();
+432				super.die(cause);
+433			}
+434	
+435			@Override
+436			public void destroy() {
+437				DriedRose.spawned = false;
+438				super.destroy();
+439			}
+440	
+441			@Override
+442			public String description() {
+443				return Messages.get(this, "desc");
+444			}
+445	
+446			private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+447	
+448			static {
+449				IMMUNITIES.add(ToxicGas.class);
+450				IMMUNITIES.add(ScrollOfPsionicBlast.class);
+451				IMMUNITIES.add(CorruptGas.class);
+452				IMMUNITIES.add(Ooze.class);
+453				IMMUNITIES.add(ConfusionGas.class);
+454				IMMUNITIES.add(ParalyticGas.class);
+455				IMMUNITIES.add(Roots.class);
+456			}
+457	
+458			@Override
+459			public HashSet<Class<?>> immunities() {
+460				return IMMUNITIES;
+461			}
+462	
+463			// ************************************************************************************
+464			// This is a bunch strings & string arrays, used in all of the sad
+465			// ghost's voice lines.
+466			// ************************************************************************************
+467	
+468			private static final String VOICE_INTRODUCE = Messages.get(DriedRose.class, "1");
+469	
+470			// 1st index - depth type, 2nd index - specific line.
+471			public static final String[][] VOICE_AMBIENT = {
+472					{Messages.get(DriedRose.class, "2")},
+473					{Messages.get(DriedRose.class, "3")},
+474					{Messages.get(DriedRose.class, "4")},
+475					{Messages.get(DriedRose.class, "5")},
+476					{Messages.get(DriedRose.class, "6")},
+477					{Messages.get(DriedRose.class, "7")}};
+478	
+479			// 1st index - depth type, 2nd index - boss or not, 3rd index - specific
+480			// line.
+481			public static final String[][][] VOICE_ENEMIES = {
+482					{{Messages.get(DriedRose.class, "8")}, {Messages.get(DriedRose.class, "9")}},
+483					{{Messages.get(DriedRose.class, "10")}, {Messages.get(DriedRose.class, "11")}},
+484					{{Messages.get(DriedRose.class, "12")}, {Messages.get(DriedRose.class, "13")}},
+485					{{Messages.get(DriedRose.class, "14")}, {Messages.get(DriedRose.class, "15")}},
+486					{{Messages.get(DriedRose.class, "16")}, {Messages.get(DriedRose.class, "17")}},
+487					{{Messages.get(DriedRose.class, "18")},
+488							{"Hello source viewer, I'm writing this here as this line should never trigger. Have a nice day!"}}};
+489	
+490			// 1st index - Yog or not, 2nd index - specific line.
+491			public static final String[][] VOICE_BOSSBEATEN = {
+492					{Messages.get(DriedRose.class, "19")},
+493					{Messages.get(DriedRose.class, "20")}};
+494	
+495			// 1st index - boss or not, 2nd index - specific line.
+496			public static final String[][] VOICE_DEFEATED = {
+497					{Messages.get(DriedRose.class, "21"), Messages.get(DriedRose.class, "22"),
+498							Messages.get(DriedRose.class, "23")},
+499					{Messages.get(DriedRose.class, "24"), Messages.get(DriedRose.class, "25"),
+500							Messages.get(DriedRose.class, "26")}};
+501	
+502			public static final String[] VOICE_HEROKILLED = {Messages.get(DriedRose.class, "27"),
+503					Messages.get(DriedRose.class, "28"), Messages.get(DriedRose.class, "29")};
+504	
+505			public static final String[] VOICE_BLESSEDANKH = {Messages.get(DriedRose.class, "30"),
+506					Messages.get(DriedRose.class, "31"), Messages.get(DriedRose.class, "32")};
+507		}
+508	}
+509	

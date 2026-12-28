@@ -1,0 +1,35 @@
+
+Search Results for "setSize":
+
+method      setSize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:56
+  boolean ()
+
+method      setSize
+  app/src/main/java/com/watabou/noosa/ui/Component.java:26
+  Component (float width, float height)
+
+method      setSize
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:351
+  void (int w, int h)
+
+method      setSize
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:78
+  boolean (int minW, int maxW, int minH, int maxH)
+
+method      setSizeCat
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java:43
+  boolean ()
+
+method      setSizeCat
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java:48
+  boolean ( int maxRoomValue )
+
+method      setSizeCat
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java:53
+  boolean ( int minOrdinal, int maxOrdinal )
+
+method      setSizeWithLimit
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:64
+  boolean ( int w, int h )
+

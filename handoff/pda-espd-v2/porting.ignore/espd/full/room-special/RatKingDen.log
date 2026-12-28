@@ -1,0 +1,72 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java** — 70 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.RatKingSprite;
+10	
+11	public class RatKingDen extends NPC {
+12	
+13		{
+14			name = Messages.get(RatKing.class, "name");
+15			spriteClass = RatKingSprite.class;
+16	
+17			state = SLEEPING;
+18		}
+19	
+20		@Override
+21		public int defenseSkill(Char enemy) {
+22			return 1000;
+23		}
+24	
+25		@Override
+26		public float speed() {
+27			return 2f;
+28		}
+29	
+30		@Override
+31		protected Char chooseEnemy() {
+32			return null;
+33		}
+34	
+35		@Override
+36		public void damage(int dmg, Object src) {
+37		}
+38	
+39		@Override
+40		public void add(Buff buff) {
+41		}
+42	
+43		@Override
+44		public boolean reset() {
+45			return true;
+46		}
+47	
+48	
+49		@Override
+50		public boolean interact() {
+51	
+52			sprite.turnTo(pos, Dungeon.hero.pos);
+53			if (state == SLEEPING) {
+54				notice();
+55				yell(Messages.get(RatKing.class, "yone"));
+56				state = WANDERING;
+57	
+58			} else {
+59				yell(Messages.get(RatKing.class, "yell"));
+60			}
+61			return true;
+62		}
+63	
+64		@Override
+65		public String description() {
+66			return ((RatKingSprite) sprite).festive ? Messages.get(RatKing.class, "descone")
+67					: Messages.get(RatKing.class, "desctwo");
+68		}
+69	}
+70	

@@ -1,0 +1,44 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java** — 87 lines, 17 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/ui/Window.java
+
+48			NewRedButton btnYes = new NewRedButton(TXT_YES) {
+49				@Override
+50				protected void onClick() {
+51					hide();
+52	
+53					Statistics.ankhsUsed++;
+54	
+55					InterlevelScene.mode = InterlevelScene.Mode.RESURRECT;
+56					Game.switchScene(InterlevelScene.class);
+57				}
+58			};
+59			btnYes.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+60			add(btnYes);
+61	
+62			NewRedButton btnNo = new NewRedButton(TXT_NO) {
+63				@Override
+64				protected void onClick() {
+65					hide();
+66	
+67					Rankings.INSTANCE.submit(false);
+68					Hero.reallyDie(WndResurrect.causeOfDeath);
+69				}
+70			};
+71			btnNo.setRect(0, btnYes.bottom() + GAP, WIDTH, BTN_HEIGHT);
+72			add(btnNo);
+73	
+74			resize(WIDTH, (int) btnNo.bottom());
+75		}
+76	
+77		@Override
+78		public void destroy() {
+79			super.destroy();
+80			instance = null;
+81		}
+82	
+83		@Override
+84		public void onBackPressed() {
+85		}
+86	}
+87	
+
+(lines 48–87 of 87 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

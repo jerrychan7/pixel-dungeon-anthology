@@ -1,0 +1,13 @@
+**app/src/main/java/com/github/epd/sprout/ui/Toolbar.java** — 488 lines, 65 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/windows/WndSettings.java, app/src/main/java/com/watabou/noosa/ui/Component.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java, app/src/main/java/com/watabou/noosa/ui/Button.java, app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java
+13	import com.github.epd.sprout.plants.Plant;
+23	import com.github.epd.sprout.windows.WndInfoPlant;
+36	public class Toolbar extends Component {
+300				Plant plant = Dungeon.level.plants.get(cell);
+301				if (plant != null) {
+302					objects.add(plant);
+303					names.add(Messages.titleCase(plant.plantName));
+333				} else if (o instanceof Plant) {
+334					GameScene.show(new WndInfoPlant((Plant) o));
+346		private static class Tool extends Button {
+407		private static class QuickslotTool extends Tool {
+439		private static class PickedUpItem extends ItemSprite {

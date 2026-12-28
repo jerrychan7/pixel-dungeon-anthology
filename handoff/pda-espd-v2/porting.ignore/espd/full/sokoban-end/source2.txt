@@ -1,0 +1,44 @@
+## 盗王大厅为何会重新出现坑
+
+`ThiefBossLevel` 初设配色及已清空。顶部、厅宽高和下室高度确定一座 48 格宽地图上的中厅；整数除法算出左列 17、中心列 23。先填空厅与中线，在中心两侧隔行挖坑，北面先置锁出口，南面设普通门 `arenaDoor`，门下小室两侧铺水。入口先抽行再抽列，横向从左边界而非左边界加一开始，故可把左侧水改成基座；出口被改成墙，随后装饰按格给空地或墙各自掷一次，出口也可能是装饰墙。静态 `pedestal(left)` 用当前层宽取中间行左或右坑位，不是随机入口，也不是建图步骤。@B#ThiefBossLevel,L25-L29,TOP,HALL_WIDTH,HALL_HEIGHT,CHAMBER_HEIGHT,LEFT,CENTER,arenaDoor,build,decorate,pedestal @Random#Int:25-27
+
+40 的下一层 41 算首领，父类收尾把原先挖的裸坑填平。但 `switchLevel` 在 40 另加塌地行动者：最多尝试二十次取非 −1，实际 `randomChasmCell` 最多抽 99 次便返回最后格，即使非空也不返回 −1。仅空地且无人时按上方墙、坑或其他地形设置坑的样式，必要时改下方格；取得非 −1 就刷新本格、上下格并观察。花的是父类定义的 10 而非子类同名常量 5；静态常量不会动态分派。@Dungeon#bossLevel:714-716,dropLevel,switchLevel:762-765 @L#create:336-344,floordropper,randomChasmCell,DROP_TIMER @B#DROP_TIMER
+
+英雄落坑由父类处理，清冻结、隐身和幽灵伙伴等，活着则打断并切换坠落场景，死亡则隐藏精灵。大厅不是普通房间层，所以不是弱地板专用落点，通常由 41 的 `randomRespawnCell` 接住；怪物坠落则 `die(null)` 后播坠落。注意父类 `press` 内部提前返回不等于下述子类也返回。@L#press:1059-1064 @levels/features/Chasm#heroFall,mobFall @scenes/InterlevelScene#fall @C#randomRespawnCell @B#press:160-167
+
+### 生成、进入和开门是三个独立时机
+
+建怪为空、普通补怪器为空、随机重生返回 −1。物品只问遗骨，有才从下室内侧按横、纵顺序取含端点随机格，撞入口就重抽，将返回堆标为遗骨。@B#createMobs,respawner,randomRespawnCell,createItems
+
+`press` 先完整调父类，再要求未进入、原格所在行严格小于门行且传入者与当前英雄同一对象。先记已进入，再造一名盗王、两名匪王并置游荡；盗王抽全图格直到可通行且在门上方，符合这两项才计算可见次数，前二十次可见候选拒绝，第二十一次可见也接受。匪王固定在大厅第二行中线两侧，三者都没有占用检查。按盗王、两匪王顺序加入本层、调度与画面；盗王可见才通知、挂首领血条并喊话，从透明淡入，不等动画完成就观察。没有在这里落锁。@B#enteredArena,outsideEntraceRoom,press @scenes/GameScene#add:609-613 @actors/mobs/ThiefKing#notice
+
+仅第一次传入 `SkeletonKey` 的 `drop` 会在父类处理物品之前置 `keyDropped`、清 `locked`，把门改回普通门、刷新并观察；无须已进场，不看钥匙深度和落点，最后仍返回父类的堆。不能把盗王死亡直接接到开门：其死亡代码通知胜利、给戒指和金币、调父类死亡，再按限量与概率给臂章并置击杀标志，未直接投放该钥匙；两处匪王在这些深度也跳过浅层叉勺奖励，但仍可判臂章。门格、已进入和已掉钥匙都在父类之后写读，最后一键实际拼作 `droppped`，不可改拼写。@B#keyDropped,drop,DOOR,ENTERED,DROPPED,storeInBundle,restoreFromBundle @actors/mobs/ThiefKing#die @actors/mobs/BanditKing#die @L#drop
+
+大厅用宝库地砖、监狱水纹。水与高草名、出入口及特殊空地和雕像说明借城市文字，装饰墙与装饰地用本层说明，书架说明为空，其他回退。场景调用的视觉方法直接委托城市静态版本，只在装饰墙加烟，不走城市实例的父类调用。@B#tilesTex,waterTex,tileName,tileDesc,addVisuals @levels/CityLevel#addVisuals:133-137,addVisuals:139-145 @scenes/GameScene#create:160-160
+
+## 天狗巢穴和追盗层怎样复用洞穴
+
+两者继承洞穴视距与画师、覆盖配色；不是直接使用洞穴的铁匠任务房间初始化。把同一个下水道首领入口房同时赋给入口房和出口房，只加入一次；房内另画锁出口、随机入口，所以房间相同不代表格号相同。天狗巢穴以 3 加三个等权选项的下标确定空房数，再加第二种鼠王房；追盗层实际为 4 加下标，即通常 4 至 6，不是注释里的 2 至 4。@D#TenguDenLevel,L24-L27,initRooms,standardRooms @C#ThiefCatchLevel,L25-L28,initRooms,standardRooms @levels/CavesLevel#L25-L36,painter @levels/rooms/standard/SewerBossEntranceRoom#paint @Random#chances:41-60
+
+普通关卡先取各自配置的环形构造器（路径比例为一，路径与两组隧道权重均只有一个选项），再初始化、打乱房间；每次清邻接和连接，用浅拷贝列表尝试构造，返回空就重试，画师失败则交外层生成循环重建。两者 `nTraps` 都给零，但只有追盗层在物品阶段经父类进入布陷阱方法，仍取权重、跳过放置循环、重算地形标志。@D#builder,nTraps @C#builder,nTraps @R#build,createItems:329-335,placeTraps @L#create:327-348
+
+两层普通补怪器都为空。按深度造怪仍经过加权选择，36 为巢穴天狗，41 为匪王；反射实例化异常返回空，调用处没有空保护。@D#respawner,createMobs @C#respawner,createMobs @actors/mobs/Bestiary#mob,L222-L229,L255-L255
+
+- 天狗已死直接不造；否则从房间列表反复抽到标准房，再在该房重抽到非实心，不排除入口房（也是标准房）、占位或入口格。天狗死亡置全局标志、给戒指和金币后调父类，标志随游戏保存和恢复。物品阶段只在有遗骨时于入口房抽非入口、非实心格放遗骨堆；不论有无都把入口写成基座、出口写成墙。@D#createMobs,createItems @levels/rooms/standard/SewerBossEntranceRoom#SewerBossEntranceRoom @levels/rooms/standard/EntranceRoom#EntranceRoom @actors/mobs/TenguDen#die @Dungeon#L950-L950,L1142-L1142
+- 追盗层每次调用 `randomRoom` 原地洗牌，取首个标准房或兼容旧档的标准房，遇入口房就再洗；取房内一点直接放怪，不查实心。找不到房返回空后仍会取点，只有入口房合格则可能一直重试。@C#createMobs @R#randomRoom @levels/rooms/Room#random:104-106,random:108-111
+- 追盗层按神器、法杖、戒指、富种子类别各生成一次，非空才加入待放清单；先掷十分之一再查臂章限量，成功加臂章并立即记掉落。随后十次各掷五分之一，命中才取 `Int(3)`，分支没有 `break`，从 0、1、2 开始分别追加四、三、两次生成请求，最后都走到不能直接抽中的 3。洞穴父类在此深度仍可能给盗贼职业加炸弹，普通父类再铺随机物、待放物和遗骨，待放物选非入口标准房的可通行格，卷轴避火陷阱，最后布陷阱。返回后只把出口写墙，不改入口。@C#createItems @L#addItemToSpawn @levels/CavesLevel#createItems @R#createItems,randomDropCell @Random#Int:25-27
+
+两类都在入口房重抽非入口且非实心格作为随机重生位置，不看占位、能否通行或是否可见。最后直接写 `map` 不等于 `Level.set`，不会同步更新标志。读档经父类按尺寸恢复地图、出入口格号并重算标志；普通层另读房间集合、调房间加载钩子，但所示路径没有把 `roomEntrance`、`roomExit` 重新指向集合元素，默认房间钩子为空。用新实例读档后应专测随机重生的空引用风险，不要假设格号足以恢复房间引用。@D#randomRespawnCell,createItems @C#randomRespawnCell,createItems @L#set,restoreFromBundle:390-414,restoreFromBundle:455-455 @R#roomEntrance,roomExit,storeInBundle,restoreFromBundle @levels/rooms/Room#onLevelLoad
+
+## 网页版怎样拆和验证
+
+建议在 `src/logic/levels/` 下按五个类名各放一个同名 TypeScript 文件，维持原继承和动态调用。`SokobanTeleportLevel` 保留井表和奖励登记，`SokobanVaultLevel` 保留独立的空表、装饰和空角色打断；只把两者相同的查奖和读写步骤抽为显式接收当前实例的函数。`ThiefBossLevel` 保留进入与掉钥匙两个布尔值，塌地仍归 `Level`；`TenguDenLevel` 与 `ThiefCatchLevel` 各自覆盖房间和物品阶段，不能用同一套筛选条件造怪。依据是上述[开关与井](#开关与井是两次不同的踩格)、[进场与开门](#生成进入和开门是三个独立时机)和[洞穴生成](#天狗巢穴和追盗层怎样复用洞穴)的先后关系。
+
+逻辑只向 `src/content/`、`src/shared/` 取数据与工具；布局常量放内容层，克隆后才准改。入口把平台的同步存档、随机源和画面输出接入 `src/logic/outside.ts`；逻辑通过 `Random` 完成洗牌和抽取，存档按稳定类型编号恢复实体，关卡只接收容器，不自己读磁盘或墙钟。`GameScene.add` 中加入集合与行动队列的部分留在逻辑；按原顺序发出地图、音效、烟、粒子、淡入和血条通知给 `src/render/`，`src/ui/` 按文字键展示地形与日志、处理切场，绘制不回调推进回合。羊替换的延时归调度，英雄 `next` 仅在本人当前行动时清当前对象，不能用动画计时器代替。@scenes/GameScene#add:609-613,add:615-619 @actors/Actor#next @levels/traps/ChangeSheepTrap#trigger @levels/traps/FleecingTrap#trigger
+
+建议逐次记录抽取、状态变化和输出，至少比较以下输入：
+
+1. 同页首次与重复各建一张宝库，装饰第一抽即中时不得再取后两次随机数；换回传送层后原布局不带上次改过的地毯。共享 `first` 和尺寸只写声明类。@V#decorate,createItems @T#build @Dungeon#newJournalLevel @L#setSize
+2. 改写初始为零的井后存读，再压另一开关；确认只改同一井目标。构造失配表应显式报越界；若发奖计数已等于落点长度，先从集合移除奖品才在取落点时失败，计数不增。@T#createSwitches,mobPress:419-475,restoreFromBundle
+3. 给大厅门同行、门左侧的格号，必须用 `Math.trunc` 分别截断两个行号，否则会提前生成首领。混入不可走候选和二十个可见合法候选后再给一个可见合法格，验证入场只触发一次；回读已掉钥匙档案再掉同类钥匙不重复刷新门。@B#outsideEntraceRoom,press,drop,restoreFromBundle
+4. 令追盗层额外奖励只命中一次且分支为 2，核对戒指后还有富种子生成；不要为防贯穿补 `break`。读档后的入口房引用及异常是否实际能在玩家路径触发，留待用旧档验证，不在移植时顺手补房间。@C#createItems,randomRespawnCell @R#restoreFromBundle

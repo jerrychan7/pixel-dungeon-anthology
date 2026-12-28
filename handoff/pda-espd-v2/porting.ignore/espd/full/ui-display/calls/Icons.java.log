@@ -1,0 +1,141 @@
+**app/src/main/java/com/github/epd/sprout/ui/Icons.java** — 139 lines, 38 symbols · used by 20 files: app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java, app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/windows/WndError.java, app/src/main/java/com/github/epd/sprout/windows/WndGame.java, app/src/main/java/com/github/epd/sprout/windows/WndJournal.java, app/src/main/java/com/github/epd/sprout/windows/WndRanking.java, +12 more
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.hero.HeroClass;
+6	import com.watabou.noosa.Image;
+7	
+8	public enum Icons {
+9	
+10		SKULL, BUSY, COMPASS, INFO, PREFS, WARNING, TARGET, MASTERY, WATA, SHPX, WARRIOR, MAGE, ROGUE, HUNTRESS, CLOSE, DEPTH, DEPTH_LG, SLEEP, ALERT,
+11		BACKPACK, SEED_POUCH, SCROLL_HOLDER, POTION_BANDOLIER, WAND_HOLSTER, CHECKED, UNCHECKED, EXIT, RESUME, ANKH_CHAIN, LANGS, KEYRING, DONATE, T_S;
+12	
+13		public Image get() {
+14			return get(this);
+15		}
+16	
+17		public static Image get(Icons type) {
+18			Image icon = new Image(Assets.ICONS);
+19			switch (type) {
+20				case SKULL:
+21					icon.frame(icon.texture.uvRect(0, 0, 8, 8));
+22					break;
+23				case BUSY:
+24					icon.frame(icon.texture.uvRect(8, 0, 16, 8));
+25					break;
+26				case COMPASS:
+27					icon.frame(icon.texture.uvRect(0, 8, 7, 13));
+28					break;
+29				case INFO:
+30					icon.frame(icon.texture.uvRect(16, 0, 30, 14));
+31					break;
+32				case PREFS:
+33					icon.frame(icon.texture.uvRect(30, 0, 46, 16));
+34					break;
+35				case WARNING:
+36					icon.frame(icon.texture.uvRect(46, 0, 58, 12));
+37					break;
+38				case TARGET:
+39					icon.frame(icon.texture.uvRect(0, 13, 16, 29));
+40					break;
+41				case MASTERY:
+42					icon.frame(icon.texture.uvRect(16, 14, 30, 28));
+43					break;
+44				case WATA:
+45					icon.frame(icon.texture.uvRect(30, 16, 45, 26));
+46					break;
+47				case SHPX:
+48					icon.frame(icon.texture.uvRect(64, 44, 80, 60));
+49					break;
+50				case WARRIOR:
+51					icon.frame(icon.texture.uvRect(0, 29, 16, 45));
+52					break;
+53				case MAGE:
+54					icon.frame(icon.texture.uvRect(16, 29, 32, 45));
+55					break;
+56				case ROGUE:
+57					icon.frame(icon.texture.uvRect(32, 29, 48, 45));
+58					break;
+59				case HUNTRESS:
+60					icon.frame(icon.texture.uvRect(48, 29, 64, 45));
+61					break;
+62				case CLOSE:
+63					icon.frame(icon.texture.uvRect(0, 45, 13, 58));
+64					break;
+65				case DEPTH:
+66					icon.frame(icon.texture.uvRect(45, 12, 54, 20));
+67					break;
+68				case DEPTH_LG:
+69					icon.frame(icon.texture.uvRect(34, 46, 50, 62));
+70					break;
+71				case SLEEP:
+72					icon.frame(icon.texture.uvRect(13, 45, 22, 53));
+73					break;
+74				case ALERT:
+75					icon.frame(icon.texture.uvRect(22, 45, 30, 53));
+76					break;
+77				case BACKPACK:
+78					icon.frame(icon.texture.uvRect(58, 0, 68, 10));
+79					break;
+80				case SCROLL_HOLDER:
+81					icon.frame(icon.texture.uvRect(68, 0, 78, 10));
+82					break;
+83				case SEED_POUCH:
+84					icon.frame(icon.texture.uvRect(78, 0, 88, 10));
+85					break;
+86				case WAND_HOLSTER:
+87					icon.frame(icon.texture.uvRect(88, 0, 98, 10));
+88					break;
+89				case POTION_BANDOLIER:
+90					icon.frame(icon.texture.uvRect(98, 0, 108, 10));
+91					break;
+92				case CHECKED:
+93					icon.frame(icon.texture.uvRect(54, 12, 66, 24));
+94					break;
+95				case UNCHECKED:
+96					icon.frame(icon.texture.uvRect(66, 12, 78, 24));
+97					break;
+98				case EXIT:
+99					icon.frame(icon.texture.uvRect(108, 0, 124, 16));
+100					break;
+101				case RESUME:
+102					icon.frame(icon.texture.uvRect(13, 53, 24, 64));
+103					break;
+104				case ANKH_CHAIN:
+105					icon.frame(icon.texture.uvRect(82, 47, 92, 57));
+106					break;
+107				case KEYRING:
+108					icon.frame(icon.texture.uvRect(66, 29, 72, 39));
+109					break;
+110				case LANGS:
+111					icon.frame(icon.texture.uvRect(78, 16, 94, 32));
+112					break;
+113				case DONATE:
+114					icon.frame(icon.texture.uvRect(111, 40, 128, 56));
+115					break;
+116				case T_S:
+117					icon.frame(icon.texture.uvRect(96, 16, 112, 32));
+118					break;
+119			}
+120	
+121			return icon;
+122		}
+123	
+124		public static Image get(HeroClass cl) {
+125			switch (cl) {
+126				case WARRIOR:
+127					return get(WARRIOR);
+128				case MAGE:
+129					return get(MAGE);
+130				case ROGUE:
+131					return get(ROGUE);
+132				case HUNTRESS:
+133					return get(HUNTRESS);
+134				default:
+135					return null;
+136			}
+137		}
+138	}
+139	

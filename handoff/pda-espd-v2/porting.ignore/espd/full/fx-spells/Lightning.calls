@@ -1,0 +1,144 @@
+
+Callers of "Lightning" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::Lightning (java) — app/src/main/java/com/github/epd/sprout/effects/Lightning.java:21 (45):
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ShamanSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/LitTowerSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:8
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ForestProtectorSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:8
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/HermitCrabSprite.java:6
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:8
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:9
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ShellSprite.java:6
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotPhaseSprite.java:6
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:8
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:6
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:9
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java:40
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/ForestProtectorSprite.java:38
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:59
+
+method      fx [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:115
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java:38
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java:38
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java:64
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:72
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:45
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/ShamanSprite.java:38
+
+method      trigger [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:47
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/ShellSprite.java:32
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java:37
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java:64
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java:38
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java:38
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:140
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotPhaseSprite.java:39
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/LitTowerSprite.java:32
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/VaultProtectorSprite.java:38
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/HermitCrabSprite.java:38
+
+method      zap [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java:46
+
+field       arcs [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:35
+
+field       arcs [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:90
+
+field       arcs2 [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:126
+
+
+method com.github.epd.sprout.effects::Lightning::Lightning (java) — app/src/main/java/com/github/epd/sprout/effects/Lightning.java:31 (0):
+
+  (no callers)

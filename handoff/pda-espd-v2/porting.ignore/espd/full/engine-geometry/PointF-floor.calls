@@ -1,0 +1,43 @@
+{
+  "symbol": "floor",
+  "targets": [
+    {
+      "name": "floor",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 99,
+      "id": "method:eb7809bdb0163ce0ee88f1c93e9177a8",
+      "qualifiedName": "com.watabou.utils::PointF::floor",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "floor",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 99,
+        "id": "method:eb7809bdb0163ce0ee88f1c93e9177a8",
+        "qualifiedName": "com.watabou.utils::PointF::floor",
+        "language": "java"
+      },
+      "roots": [
+        "method:eb7809bdb0163ce0ee88f1c93e9177a8"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

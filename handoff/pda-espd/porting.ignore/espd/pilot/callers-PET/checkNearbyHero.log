@@ -1,0 +1,7 @@
+
+Callers of "checkNearbyHero" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::checkNearbyHero (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:239
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:221
+

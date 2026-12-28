@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java** — 55 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.items.teleporter.Palantir;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.scenes.PixelScene;
+7	import com.github.epd.sprout.sprites.ItemSprite;
+8	import com.github.epd.sprout.ui.NewRedButton;
+9	import com.github.epd.sprout.ui.RenderedTextMultiline;
+10	import com.github.epd.sprout.ui.Window;
+11	import com.github.epd.sprout.utils.Utils;
+12	
+13	public class WndOtilukeMessage extends Window {
+14	
+15		private static final String TXT_MESSAGE = Messages.get(WndOtilukeMessage.class, "msg");
+16		private static final String TXT_REWARD = Messages.get(WndOtilukeMessage.class, "ok");
+17	
+18		private static final int WIDTH = 120;
+19		private static final int BTN_HEIGHT = 20;
+20		private static final int GAP = 2;
+21	
+22		public WndOtilukeMessage() {
+23	
+24			super();
+25	
+26			Palantir palantir = new Palantir();
+27	
+28			IconTitle titlebar = new IconTitle();
+29			titlebar.icon(new ItemSprite(palantir.image(), null));
+30			titlebar.label(Utils.capitalize(palantir.name()));
+31			titlebar.setRect(0, 0, WIDTH, 0);
+32			add(titlebar);
+33	
+34			RenderedTextMultiline message = PixelScene
+35					.renderMultiline(TXT_MESSAGE, 6);
+36			message.maxWidth(WIDTH);
+37			message.setPos(0, titlebar.bottom() + GAP);
+38			add(message);
+39	
+40			NewRedButton btnReward = new NewRedButton(TXT_REWARD) {
+41				@Override
+42				protected void onClick() {
+43					hide();
+44				}
+45			};
+46			btnReward.setRect(0, message.top() + message.height() + GAP, WIDTH,
+47					BTN_HEIGHT);
+48			add(btnReward);
+49	
+50			resize(WIDTH, (int) btnReward.bottom());
+51		}
+52	
+53	
+54	}
+55	

@@ -1,0 +1,108 @@
+**app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java** — 106 lines, 9 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Bleeding;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Cripple;
+8	import com.github.epd.sprout.actors.buffs.Hunger;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.utils.Random;
+15	
+16	public class Earthstar extends Food {
+17	
+18		{
+19			name = Messages.get(this, "name");
+20			image = ItemSpriteSheet.MUSHROOM_EARTHSTAR;
+21			energy = (Hunger.STARVING - Hunger.HUNGRY) / 10;
+22			message = Messages.get(BlueMilk.class, "eat");
+23			bones = false;
+24		}
+25	
+26		private static final String TXT_PREVENTING = Messages.get(BlueMilk.class, "prevent");
+27		private static final String TXT_EFFECT = Messages.get(Earthstar.class, "effect");
+28	
+29		@Override
+30		public void execute(Hero hero, String action) {
+31	
+32			if (action.equals(AC_EAT)) {
+33	
+34				if (Dungeon.bossLevel()) {
+35					GLog.w(TXT_PREVENTING);
+36					return;
+37				}
+38	
+39			}
+40	
+41			if (action.equals(AC_EAT)) {
+42	
+43	
+44				GLog.w(TXT_EFFECT);
+45	
+46				switch (Random.Int(10)) {
+47					case 1:
+48						for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+49							if (mob.hostile) {
+50								int damage = Math.max(0, (Dungeon.depth + 3) - Random.IntRange(0, mob.dr() / 2));
+51								Buff.affect(mob, Bleeding.class).set(damage);
+52								Buff.prolong(mob, Cripple.class, Cripple.DURATION * 2);
+53							}
+54						}
+55						int damage = Math.max(0, (Dungeon.depth) - Random.IntRange(0, hero.dr()));
+56						hero.damage(Math.max(1, Math.round(hero.HP / 2)), this);
+57						Buff.affect(hero, Bleeding.class).set(damage);
+58						Buff.prolong(hero, Cripple.class, Cripple.DURATION);
+59						break;
+60					case 0:
+61					case 2:
+62					case 3:
+63					case 4:
+64					case 5:
+65					case 6:
+66					case 7:
+67					case 8:
+68					case 9:
+69					case 10:
+70						for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+71							if (mob.hostile) {
+72								int mobdamage = Math.max(0, (Dungeon.depth + 3) - Random.IntRange(0, mob.dr() / 2));
+73								Buff.affect(mob, Bleeding.class).set(mobdamage);
+74								Buff.prolong(mob, Cripple.class, Cripple.DURATION * 2);
+75							}
+76						}
+77						int herodamage = Math.max(0, (Dungeon.depth) - Random.IntRange(0, hero.dr() / 2));
+78						hero.damage(Math.max(1, Math.round(hero.HP / 2)), this);
+79						Buff.affect(hero, Bleeding.class).set(herodamage);
+80						Buff.prolong(hero, Cripple.class, Cripple.DURATION);
+81						break;
+82				}
+83			}
+84	
+85			super.execute(hero, action);
+86		}
+87	
+88		@Override
+89		public String info() {
+90			return Messages.get(this, "desc");
+91		}
+92	
+93		@Override
+94		public int price() {
+95			return 20 * quantity;
+96		}
+97	
+98		public Earthstar() {
+99			this(1);
+100		}
+101	
+102		public Earthstar(int value) {
+103			this.quantity = value;
+104		}
+105	}
+106	

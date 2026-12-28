@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java** — 55 lines, 4 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.effects.BlobEmitter;
+6	import com.github.epd.sprout.effects.particles.LeafParticle;
+7	import com.github.epd.sprout.levels.Level;
+8	import com.github.epd.sprout.levels.Terrain;
+9	import com.github.epd.sprout.scenes.GameScene;
+10	
+11	public class Water extends Blob {
+12	
+13		@Override
+14		protected void evolve() {
+15			super.evolve();
+16	
+17			if (volume > 0) {
+18	
+19				boolean mapUpdated = false;
+20	
+21				for (int i = 0; i < Dungeon.level.getLength(); i++) {
+22					if (off[i] > 0) {
+23						int c = Dungeon.level.map[i];
+24						if (c == Terrain.EMPTY || c == Terrain.EMBERS
+25								|| c == Terrain.EMPTY_DECO) {
+26	
+27							Level.set(i, cur[i] > 9 ? Terrain.HIGH_GRASS
+28									: Terrain.GRASS);
+29							mapUpdated = true;
+30	
+31						} else if (c == Terrain.GRASS && cur[i] > 9) {
+32	
+33							Level.set(i, Terrain.HIGH_GRASS);
+34							mapUpdated = true;
+35	
+36						}
+37	
+38					}
+39				}
+40	
+41				if (mapUpdated) {
+42					GameScene.updateMap();
+43					Dungeon.observe();
+44				}
+45			}
+46		}
+47	
+48		@Override
+49		public void use(BlobEmitter emitter) {
+50			super.use(emitter);
+51	
+52			emitter.start(LeafParticle.LEVEL_SPECIFIC, 0.2f, 0);
+53		}
+54	}
+55	

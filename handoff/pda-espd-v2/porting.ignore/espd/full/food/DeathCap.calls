@@ -1,0 +1,15 @@
+
+Callers of "DeathCap" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.food::DeathCap (java) — app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:15 (2):
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java:5
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:34
+
+
+method com.github.epd.sprout.items.food::DeathCap::DeathCap (java) — app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:89 (0):
+
+  (no callers)

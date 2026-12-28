@@ -1,0 +1,73 @@
+**app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java** — 71 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java
+
+1	
+2	package com.github.epd.sprout.plants;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Bleeding;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Cripple;
+8	import com.github.epd.sprout.actors.buffs.Drowsy;
+9	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+10	import com.github.epd.sprout.actors.buffs.Poison;
+11	import com.github.epd.sprout.actors.buffs.Slow;
+12	import com.github.epd.sprout.actors.buffs.Vertigo;
+13	import com.github.epd.sprout.actors.buffs.Weakness;
+14	import com.github.epd.sprout.actors.hero.Hero;
+15	import com.github.epd.sprout.actors.mobs.Mob;
+16	import com.github.epd.sprout.items.potions.PotionOfPurity;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+19	import com.github.epd.sprout.utils.GLog;
+20	
+21	public class Dreamfoil extends Plant {
+22	
+23		private static final String TXT_DESC = Messages.get(Dreamfoil.class, "desc");
+24	
+25		{
+26			image = 10;
+27			plantName = Messages.get(this, "name");
+28		}
+29	
+30		@Override
+31		public void activate(Char ch) {
+32			super.activate(ch);
+33	
+34			if (ch != null) {
+35				if (ch instanceof Mob)
+36					Buff.affect(ch, MagicalSleep.class);
+37				else if (ch instanceof Hero) {
+38					GLog.i(Messages.get(this, "refreshed"));
+39					Buff.detach(ch, Poison.class);
+40					Buff.detach(ch, Cripple.class);
+41					Buff.detach(ch, Weakness.class);
+42					Buff.detach(ch, Bleeding.class);
+43					Buff.detach(ch, Drowsy.class);
+44					Buff.detach(ch, Slow.class);
+45					Buff.detach(ch, Vertigo.class);
+46				}
+47			}
+48		}
+49	
+50		@Override
+51		public String desc() {
+52			return TXT_DESC;
+53		}
+54	
+55		public static class Seed extends Plant.Seed {
+56			{
+57				plantName = Messages.get(Dreamfoil.class, "name");
+58	
+59				name = Messages.get(this, "name");
+60				image = ItemSpriteSheet.SEED_DREAMFOIL;
+61	
+62				plantClass = Dreamfoil.class;
+63				alchemyClass = PotionOfPurity.class;
+64			}
+65	
+66			@Override
+67			public String desc() {
+68				return Messages.get(Plant.class, "seeddesc", plantName);
+69			}
+70		}
+71	}

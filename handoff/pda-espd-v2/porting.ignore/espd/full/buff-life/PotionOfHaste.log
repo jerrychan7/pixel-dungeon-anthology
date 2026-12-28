@@ -1,0 +1,50 @@
+**app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java** — 48 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+
+1	
+2	package com.github.epd.sprout.items.potions;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Haste;
+8	import com.github.epd.sprout.actors.hero.Hero;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.utils.GLog;
+11	import com.watabou.noosa.audio.Sample;
+12	import com.watabou.noosa.tweeners.AlphaTweener;
+13	
+14	public class PotionOfHaste extends Potion {
+15	
+16		private static final float ALPHA = 0.4f;
+17	
+18		{
+19			name = Messages.get(this, "name");
+20		}
+21	
+22		@Override
+23		public void apply(Hero hero) {
+24			setKnown();
+25			Buff.affect(hero, Haste.class, Haste.DURATION);
+26			GLog.i(Messages.get(this, "effect"));
+27			Sample.INSTANCE.play(Assets.SND_MELD);
+28		}
+29	
+30		@Override
+31		public String desc() {
+32			return Messages.get(this, "desc");
+33		}
+34	
+35		@Override
+36		public int price() {
+37			return isKnown() ? 40 * quantity : super.price();
+38		}
+39	
+40		public static void melt(Char ch) {
+41			if (ch.sprite.parent != null) {
+42				ch.sprite.parent.add(new AlphaTweener(ch.sprite, ALPHA, 0.4f));
+43			} else {
+44				ch.sprite.alpha(ALPHA);
+45			}
+46		}
+47	}
+48	

@@ -1,0 +1,40 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java** — 38 lines, 5 symbols · used by 34 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java, +26 more
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.mobs.Mob;
+6	import com.github.epd.sprout.items.Heap;
+7	import com.github.epd.sprout.levels.Level;
+8	import com.watabou.utils.PathFinder;
+9	import com.watabou.utils.Random;
+10	
+11	// TODO: 增加一个允许进行批量转换物品的NPC（生命之书关卡）
+12	public abstract class NPC extends Mob {
+13	
+14		{
+15			HP = HT = 1;
+16			EXP = 0;
+17	
+18			hostile = false;
+19			state = PASSIVE;
+20		}
+21	
+22		protected void throwItem() {
+23			Heap heap = Dungeon.level.heaps.get(pos);
+24			if (heap != null) {
+25				int n;
+26				do {
+27					n = pos + PathFinder.NEIGHBOURS8[Random.Int(8)];
+28				} while (!Level.passable[n] && !Level.avoid[n]);
+29				Dungeon.level.drop(heap.pickUp(), n).sprite.drop(pos);
+30			}
+31		}
+32	
+33		@Override
+34		public void beckon(int cell) {
+35		}
+36	
+37		abstract public boolean interact();
+38	}

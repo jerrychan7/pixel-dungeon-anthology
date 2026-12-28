@@ -1,0 +1,260 @@
+{
+  "symbol": "Bundle.isNull",
+  "targets": [
+    {
+      "name": "isNull",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 45,
+      "id": "method:27b99cdcbfee95d0d8abdf2fd06f86b8",
+      "qualifiedName": "com.watabou.utils::Bundle::isNull",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "isNull",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 45,
+        "id": "method:27b99cdcbfee95d0d8abdf2fd06f86b8",
+        "qualifiedName": "com.watabou.utils::Bundle::isNull",
+        "language": "java"
+      },
+      "roots": [
+        "method:27b99cdcbfee95d0d8abdf2fd06f86b8"
+      ],
+      "callers": [
+        {
+          "id": "method:17c5d6eb63d50998c723fe7e422ebfb1",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java",
+          "startLine": 173,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            177
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "name": "loadGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1053,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1107,
+            1123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:98a38daf5d80c213227966106c452537",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java",
+          "startLine": 286,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            290
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c5a12792d8129b77e4c79974d5d275b4",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java",
+          "startLine": 168,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            172
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6201ca2c9376381588f721f22db206c",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+          "startLine": 271,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            275
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:17c5d6eb63d50998c723fe7e422ebfb1",
+          "target": "method:27b99cdcbfee95d0d8abdf2fd06f86b8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.isNull"
+          },
+          "line": 177,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:27b99cdcbfee95d0d8abdf2fd06f86b8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "quests.isNull"
+          },
+          "line": 1107,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:27b99cdcbfee95d0d8abdf2fd06f86b8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "badges.isNull"
+          },
+          "line": 1123,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:98a38daf5d80c213227966106c452537",
+          "target": "method:27b99cdcbfee95d0d8abdf2fd06f86b8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.isNull"
+          },
+          "line": 290,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:c5a12792d8129b77e4c79974d5d275b4",
+          "target": "method:27b99cdcbfee95d0d8abdf2fd06f86b8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.isNull"
+          },
+          "line": 172,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:e6201ca2c9376381588f721f22db206c",
+          "target": "method:27b99cdcbfee95d0d8abdf2fd06f86b8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.isNull"
+          },
+          "line": 275,
+          "column": 8,
+          "provenance": null
+        }
+      ],
+      "total": 5,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java",
+      "startLine": 173,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        177
+      ],
+      "recursive": false
+    },
+    {
+      "name": "loadGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1053,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1107,
+        1123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java",
+      "startLine": 286,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        290
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java",
+      "startLine": 168,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        172
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+      "startLine": 271,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        275
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 5,
+  "limit": 5000,
+  "truncated": false
+}

@@ -1,0 +1,5 @@
+
+Callers of "heaps" (0):
+
+field com.github.epd.sprout.levels::Level::heaps (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:154
+[i] No callers found for "heaps"

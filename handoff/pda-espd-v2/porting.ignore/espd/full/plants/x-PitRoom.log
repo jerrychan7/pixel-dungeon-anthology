@@ -1,0 +1,5 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java** — 83 lines, 5 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java
+12	import com.github.epd.sprout.plants.Fadeleaf;
+16	public class PitRoom extends SpecialRoom {
+55						Generator.Category.ARMOR)), remains);
+58			level.drop(new Fadeleaf.Seed(), remains);

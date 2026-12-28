@@ -1,0 +1,16 @@
+
+Callers of "isUnlocked" (4):
+
+method com.github.epd.sprout::Badges::isUnlocked (java) — app/src/main/java/com/github/epd/sprout/Badges.java:186
+method      ClassShield
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:318
+
+method      WndClass
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:37
+
+method      initHero
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:96
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:91
+

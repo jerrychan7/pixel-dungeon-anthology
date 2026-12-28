@@ -1,0 +1,27 @@
+const fs=require('node:fs');let s=fs.readFileSync('round-01/mob.md','utf8');
+function rep(a,b){if(s.split(a).length!==2)throw Error(a);s=s.replace(a,b.replace(/\]\(([\w/]+)#/g,(_,n)=>'](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/'+n.replace(/^M\//,'actors/mobs/')+'.java#'))}
+rep('移除就可能给经验，只有继续走','就怪物自身而言，移除就可能给经验，只有继续走');
+rep('轮流取打乱的标准房间','轮流取打乱的标准房间（[首层固定十只，其他层调数量方法；非入口标准房按大小权重重复加入，未走这一支而旧类型为 STANDARD 的加入一次](levels/RegularLevel#L183-L198)）');
+rep('TenguDenLevel.java#L64-L73)抽到','TenguDenLevel.java#L60-L73)已击杀则直接返回，否则抽到');
+rep('且数量不足；`mutable`','且数量不足。三段条件逐项短路，各自调用数量方法；已清的第一或第二层若首次比较失败，还会在对应层号分支再比较一次。[常规层每次都重抽数量](levels/RegularLevel#L172-L179)，不能先缓存。`mutable`');
+rep('补怪只查数量再用 `mutable`，没有上述清层和距离要求','补怪构造前只查数量再用 `mutable`，设游荡、选位置，英雄活着且位置非 −1 才加入，没有上述清层和距离要求');
+rep('随后还会处理陷阱上的物品堆。','随后还会处理陷阱上的物品堆。[传送](items/wands/WandOfBlink#L63-L76)先中断动作，再调用可覆盖的 `move`，然后才摆精灵和放特效；非飞行者可在这里[踩格](M/Mob#move)并[连锁触发召唤](levels/Level#L1299-L1301)。');
+rep('初态睡眠，状态名也是各自大写的存档标签。','初态睡眠，状态名也是各自大写的存档标签。\n\n下文一拍、延时、速度倒数指传给 `spend` 的值。[速度](actors/Char#L244-L254)先判残废减半，否则急速加倍；[实际计时](actors/Char#L317-L333)再除以时间倍率（迟缓减半，否则看寒冷系数，随后 Speed、Haste 各自再翻倍）。例如基础速度一且只有 Haste，走一步加四分之一拍，默认普通攻击加半拍。');
+rep('就[随机找可走格]','就调用关卡的目的地方法，基类[随机找可走格]');
+rep('不排除占用，耗一拍。','不排除占用，耗一拍。这里和追击失败都走虚调用：[常规层](levels/RegularLevel#L265-L276)先随机挑房，空房引用重试，再在房中找可走格；[监狱首领层](levels/PrisonBossLevel#L125-L132)反而在两倍宽到八倍宽的闭区间内抽到**不可走**才返回。');
+rep('冒怒字并反攻。','冒怒字并反攻；[蜘蛛](M/Spinner#L109-L115)无恐惧时也转追击，却不冒怒字。');
+rep('Actor.java#L34-L38)）。','Actor.java#L34-L38)，[间隔为 1.5](actors/buffs/Sleep#L6-L6)，走 `postpone` 而非 `spend`）。');
+rep('另一个容易混淆的入口是','[宝箱怪](M/Mimic#L54-L58,L76-L84)先调属性再恢复父类，[怪物箱](M/MonsterBox#L53-L58,L71-L79)次序相反；若档里 `seen=false` 且生命上限不同于计算值，前者保留档中假值与上限，后者改成真与重算上限。另一个容易混淆的入口是');
+rep('## 从命中到移除','[镜像](M/npcs/MirrorImage#L138-L147)和[兔子](M/pets/Bunny#L111-L122)与英雄换位时先 `moveSprite` 再 `move`，此时怪物当前格还是起点；接着移动英雄，由英雄花时间并进入忙碌。[食人鱼](M/Piranha#L42-L65)离水直接 `die(null)`；在水中追击丢敌转游荡，至多尝试接近 99 次，第 100 次抽好目标就返回，成功则移动后才显示，这段不调 `spend`。[白化食人鱼](M/AlbinoPiranha#L54-L85)离水改用自身作来源传满额上限伤害，追击丢敌改查对方是否在水里而非是否隐形；走到父类行动前还直接把敌人的隐形计数写成水外或飞行时一、否则零。\n\n[萨满远程可见时](M/Shaman#L81-L120)返回假，[精灵](sprites/ShamanSprite#L36-L41)把萨满交给[闪电](effects/Lightning#L65-L71)作回调，闪电寿命结束才经 `call` 调 `next`，不走普通攻击完成方法；不可见返回真。\n\n## 从命中到移除');
+rep('让拳头和幼虫指向攻击者。','让拳头和幼虫指向攻击者。[狂乱脱离](actors/buffs/Amok#L16-L19)先调父类，目标为怪物就传 `aggro(null)`，清敌人引用但不清目标格，仍按是否被动决定转追击。[宠物召回](windows/WndHero#L478-L482)则直接置 `callback=true`、`stay=false`、`enemy=null`，不经过这个方法。');
+rep('## 哪些死亡会影响后续楼层','[Zot 死亡](M/Zot#L124-L137)遍历克隆集合，对 [ZotPhase](M/ZotPhase#L35-L42) 和 [MagicEye](M/MagicEye#L40-L44) 先 `die` 再 `destroy`，最后移除精灵。英雄一直活着且怪物敌对时各计两次击杀，分别发两次 36 或两次 16 经验，死亡掉落流程只执行一次。反例是[塔](M/Tower#L47-L53)，非敌对仍可给 25 经验。\n\n## 哪些死亡会影响后续楼层');
+rep('也能安全传空。','也能安全传空。[随机法杖](items/wands/RandomWand#L187-L197)传的是类对象，`src.getClass()` 得到 Class 而非法杖类；[萨满](M/Shaman#L89-L94)传[电击实例](levels/traps/LightningTrap#L60-L62)，来源类是 Electricity。移植要区分这两种值，不能统一换成攻击者或来源名字。\n\n伤害入口不能再截到非负。[电击附魔](items/weapon/enchantments/NeptuneShock#L52-L73)抽中范围内非被动活怪且伤害不小于生命时，传生命减二再延长麻痹；只剩一点就传 −1。[吸血附魔](items/weapon/enchantments/AresLeech#L46-L56)也可因攻击者满血或超出上限而传零或负数。以无免疫、无抗性、零盾的睡眠怪为例，传 −1 已经唤醒并置警报，而[盾值减去负伤害](actors/Char#L284-L291)会变成一，生命不降。');
+rep('术士另有超额恢复。','术士另有超额恢复。[此后即使没有升级](actors/hero/Hero#L1552-L1566)，术士也会按深度在缺血时回血并调用 `satisfy(100)`，有号角充能且等级超过 30 还会另调 `satisfy(经验×5)`；均先于查宠物。');
+rep('[直接下楼]','[下楼前](actors/hero/Hero#L935-L941)未强制通过、未清且不在例外名单时，先弹窗、恢复就绪并返回假。[确认](windows/WndDescend#L42-L49)置 `forcedone`，仍未清就清零余步，关闭窗口但不直接置清；[再下楼且位于未封锁的出口]');
+rep('### 掉落是两次有先后的试验','[灵能冲击卷轴](items/scrolls/ScrollOfPsionicBlast#L39-L83)还有独立判断。按快照对 `Level.fieldOfView` 内敌对怪传生命上限伤害，自伤、延长麻痹和失明、重新观察、识别、耗时并继续后，若尚未清、剩余快照无任何原有怪（不排除店主）、深度 3 至 24 且非首领层，仍置清、请求横幅、计余步并记日志，最后才判使用者是否死亡。即使没杀带标记的怪也能触发；若前面的怪物死亡已经置清则不重复。\n\n### 掉落是两次有先后的试验');
+rep('主项为空也会进落物分支','主项为空即使开启自动收集也会进落物分支');
+rep('保存关卡引用用 `levelOrNull` 取值并与','保存关卡引用用 `levelOrNull` 取值，字段改名 `levelAtCreation`，与[宝箱怪](M/Mimic#L31-L31)、[怪物箱](M/MonsterBox#L29-L29)和');
+rep('`enemy: Char | null`、','`aggro(ch: Char | null): void` 接受清空敌人的调用。不同于防御计算，`attackSkill(target: Char | null): number` 必须允许无目标：两种箱怪和[怨灵](M/Wraith#L77-L96)调属性时靠它算防御，[宠物面板](windows/WndHero#L504-L504)也传空查询攻击。`enemy: Char | null`、');
+rep('窗口用 `GameQueries` 取描述、状态和外观。','窗口用 `GameQueries` 取状态、外观和已经产生的描述结果。[工具栏查看怪物](ui/Toolbar#L321-L325)会在[窗口构造](windows/WndInfoMob#L15-L25)时调用一次描述，[ZotPhase](M/ZotPhase#L137-L141)抽 `Int(10)` 大于二取 Zot 描述，否则显示 `???`。由打开窗口的逻辑命令调用一次并传出结果，不能让只读查询或重绘推进随机序列。');
+rep('不可见不发等待。','不可见不发等待。萨满远程另发闪电等待编号，交还只继续调度，不结算第二次伤害。');
+fs.writeFileSync('work.md',s);

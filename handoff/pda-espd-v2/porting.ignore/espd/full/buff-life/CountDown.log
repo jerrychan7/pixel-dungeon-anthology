@@ -1,0 +1,82 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java** — 80 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.mobs.BanditKing;
+7	import com.github.epd.sprout.actors.mobs.Mob;
+8	import com.github.epd.sprout.effects.Speck;
+9	import com.github.epd.sprout.effects.particles.ShadowParticle;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.ui.BuffIndicator;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.watabou.utils.Bundle;
+14	
+15	public class CountDown extends Buff {
+16	
+17		private int ticks = 0;
+18	
+19		private static final String TICKS = "ticks";
+20	
+21		@Override
+22		public void storeInBundle(Bundle bundle) {
+23			super.storeInBundle(bundle);
+24			bundle.put(TICKS, ticks);
+25		}
+26	
+27		@Override
+28		public void restoreFromBundle(Bundle bundle) {
+29			super.restoreFromBundle(bundle);
+30			ticks = bundle.getInt(TICKS);
+31		}
+32	
+33	
+34		@Override
+35		public int icon() {
+36			return BuffIndicator.COUNTDOWN;
+37		}
+38	
+39		@Override
+40		public String toString() {
+41			return Messages.get(this, "name");
+42		}
+43	
+44		@Override
+45		public String desc() {
+46			return Messages.get(this, "desc");
+47		}
+48	
+49		@Override
+50		public boolean act() {
+51			if (target.isAlive()) {
+52				ticks++;
+53				GLog.w(Messages.get(CountDown.class, "cd", (6 - ticks)));
+54				if (ticks > 5) {
+55	
+56					GLog.w(Messages.get(CountDown.class, "cdup"));
+57					target.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+58					target.damage(Math.round(target.HT / 4), this);
+59					for (Mob mob : Dungeon.level.mobs) {
+60						if (mob instanceof BanditKing) {
+61							mob.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+62							mob.HP = Math.min(mob.HP + (Math.round(target.HT / 8)), mob.HT);
+63						}
+64					}
+65					GLog.w(Messages.get(CountDown.class, "feed"));
+66					detach();
+67				}
+68			}
+69	
+70			if (!target.isAlive() && target == Dungeon.hero) {
+71				Dungeon.fail(ResultDescriptions.COUNTDOWN);
+72				GLog.n(Messages.get(this, "die"), toString());
+73			}
+74	
+75			spend(TICK);
+76	
+77			return true;
+78		}
+79	}
+80	

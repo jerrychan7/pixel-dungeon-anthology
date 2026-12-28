@@ -1,0 +1,15 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/Chrome.java：行数 39；类型 2、方法 1、属性 10；字段 0、常量 0、枚举常量 10；匿名类 0、匿名方法 0。
+类 `Chrome` L6–39
+  枚举 `Type` L8–10；枚举常量 10
+    枚举常量 `SCROLL` L9
+    枚举常量 `TAB_SELECTED` L9
+    枚举常量 `GEM` L9
+    枚举常量 `TAG` L9
+    枚举常量 `TAB_UNSELECTED` L9
+    枚举常量 `BUTTON` L9
+    枚举常量 `TOAST_TR` L9
+    枚举常量 `TAB_SET` L9
+    枚举常量 `WINDOW` L9
+    枚举常量 `TOAST` L9
+  `get` L12–38 `NinePatch (Type type)`

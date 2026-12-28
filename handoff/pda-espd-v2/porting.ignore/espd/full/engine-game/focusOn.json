@@ -1,0 +1,305 @@
+{
+  "symbol": "focusOn",
+  "targets": [
+    {
+      "name": "focusOn",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 166,
+      "id": "method:098e1dc00f6047bd7008397c7d7f28c4",
+      "qualifiedName": "com.watabou.noosa::Camera::focusOn",
+      "language": "java"
+    },
+    {
+      "name": "focusOn",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 170,
+      "id": "method:307eda38263979129284f492b1b9ee91",
+      "qualifiedName": "com.watabou.noosa::Camera::focusOn",
+      "language": "java"
+    },
+    {
+      "name": "focusOn",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 174,
+      "id": "method:fb6705c374161028113664c051a6134a",
+      "qualifiedName": "com.watabou.noosa::Camera::focusOn",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "focusOn",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+        "startLine": 166,
+        "id": "method:098e1dc00f6047bd7008397c7d7f28c4",
+        "qualifiedName": "com.watabou.noosa::Camera::focusOn",
+        "language": "java"
+      },
+      "roots": [
+        "method:098e1dc00f6047bd7008397c7d7f28c4",
+        "method:307eda38263979129284f492b1b9ee91",
+        "method:fb6705c374161028113664c051a6134a"
+      ],
+      "callers": [
+        {
+          "id": "method:307eda38263979129284f492b1b9ee91",
+          "name": "focusOn",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 170,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            171
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bf93ade82e6d8ee597f9daeab9c6e5ce",
+          "name": "zoom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 122,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            128
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fb6705c374161028113664c051a6134a",
+          "name": "focusOn",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 174,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            175
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b1b9c17e14451bb9b4e85fa4309e8f16",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java",
+          "startLine": 78,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            90
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c722c93c0b25c1c9ecda264456659fc7",
+          "name": "onClick",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+          "startLine": 60,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            64
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ed84898ac912d8f81d0220ce59818662",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+          "startLine": 138,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            143
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:307eda38263979129284f492b1b9ee91",
+          "target": "method:098e1dc00f6047bd7008397c7d7f28c4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "focusOn"
+          },
+          "line": 171,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:bf93ade82e6d8ee597f9daeab9c6e5ce",
+          "target": "method:098e1dc00f6047bd7008397c7d7f28c4",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "focusOn"
+          },
+          "line": 128,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:fb6705c374161028113664c051a6134a",
+          "target": "method:307eda38263979129284f492b1b9ee91",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "focusOn"
+          },
+          "line": 175,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b1b9c17e14451bb9b4e85fa4309e8f16",
+          "target": "method:fb6705c374161028113664c051a6134a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Camera.main.focusOn"
+          },
+          "line": 90,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:c722c93c0b25c1c9ecda264456659fc7",
+          "target": "method:fb6705c374161028113664c051a6134a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Camera.main.focusOn"
+          },
+          "line": 64,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:ed84898ac912d8f81d0220ce59818662",
+          "target": "method:fb6705c374161028113664c051a6134a",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "focusOn"
+          },
+          "line": 143,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 6,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "focusOn",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 170,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        171
+      ],
+      "recursive": false
+    },
+    {
+      "name": "zoom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 122,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        128
+      ],
+      "recursive": false
+    },
+    {
+      "name": "focusOn",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 174,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        175
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java",
+      "startLine": 78,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        90
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onClick",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/StatusPane.java",
+      "startLine": 60,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        64
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Camera.java",
+      "startLine": 138,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        143
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 6,
+  "limit": 3000,
+  "truncated": false
+}

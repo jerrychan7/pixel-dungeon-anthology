@@ -1,0 +1,62 @@
+8	public class Button extends Component {
+10		public static float longClick = 1f;
+12		protected TouchArea hotArea;
+14		protected boolean pressed;
+15		protected float pressTime;
+17		protected boolean processed;
+19		@Override
+20		protected void createChildren() {
+21			hotArea = new TouchArea(0, 0, 0, 0) {
+22				@Override
+23				protected void onTouchDown(Touch touch) {
+24					pressed = true;
+25					pressTime = 0;
+26					processed = false;
+27					Button.this.onTouchDown();
+28				}
+30				@Override
+31				protected void onTouchUp(Touch touch) {
+32					pressed = false;
+33					Button.this.onTouchUp();
+34				}
+36				@Override
+37				protected void onClick(Touch touch) {
+38					if (!processed) {
+39						Button.this.onClick();
+40					}
+41				}
+42			};
+43			add(hotArea);
+44		}
+46		@Override
+47		public void update() {
+48			super.update();
+50			hotArea.active = visible;
+52			if (pressed) {
+53				if ((pressTime += Game.elapsed) >= longClick) {
+54					pressed = false;
+55					if (onLongClick()) {
+57						hotArea.reset();
+58						processed = true;
+59						onTouchUp();
+60					}
+61				}
+62			}
+63		}
+65		protected void onTouchDown() {
+66		}
+68		protected void onTouchUp() {
+69		}
+71		protected void onClick() {
+72		}
+74		protected boolean onLongClick() {
+75			return false;
+76		}
+78		@Override
+79		protected void layout() {
+80			hotArea.x = x;
+81			hotArea.y = y;
+82			hotArea.width = width;
+83			hotArea.height = height;
+84		}
+85	}

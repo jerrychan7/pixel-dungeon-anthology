@@ -1,0 +1,210 @@
+
+Callers of "DriedRose" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.artifacts::DriedRose (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:38 (14):
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:15
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:15
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:13
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:14
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:48
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:9
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:21
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:17
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:13
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:20
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:59
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:410, 411
+
+method      destroy [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:437
+
+
+method com.github.epd.sprout.items.artifacts::DriedRose::DriedRose (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:63 (0):
+
+  (no callers)
+
+Callers of "GhostHero" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.artifacts::DriedRose::GhostHero (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:282 (1):
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:104
+
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::GhostHero (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:296 (0):
+
+  (no callers)
+
+Callers of "Petal" (1):
+
+class com.github.epd.sprout.items.artifacts::DriedRose::Petal (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:238
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:224
+
+
+Callers of "roseRecharge" (1):
+
+class com.github.epd.sprout.items.artifacts::DriedRose::roseRecharge (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:195
+method      passiveBuff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:154
+
+
+Callers of "RingOfFrost" (3):
+
+class com.github.epd.sprout.items.artifacts::RingOfFrost (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:25
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:41
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/AnkhChain.java:8
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:24
+
+
+Callers of "RingOfDisintegration" (3):
+
+class com.github.epd.sprout.items.artifacts::RingOfDisintegration (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:33
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:40
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/AnkhChain.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:23
+
+
+Callers of "ringRecharge" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.artifacts::RingOfDisintegration::ringRecharge (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:227 (1):
+
+method      passiveBuff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:210
+
+
+class com.github.epd.sprout.items.artifacts::RingOfFrost::ringRecharge (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:131 (1):
+
+method      passiveBuff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:114
+
+
+Callers of "SandalsOfNature" (3):
+
+class com.github.epd.sprout.items.artifacts::SandalsOfNature (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:25
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:22
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:22
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:25
+
+
+Callers of "Naturalism" (1):
+
+class com.github.epd.sprout.items.artifacts::SandalsOfNature::Naturalism (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:190
+method      passiveBuff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:111
+
+
+Callers of "TalismanOfForesight" (5):
+
+class com.github.epd.sprout.items.artifacts::TalismanOfForesight (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:21
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:23
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:9
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:43
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:26
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:61
+
+
+Callers of "Foresight" (1):
+
+class com.github.epd.sprout.items.artifacts::TalismanOfForesight::Foresight (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:157
+method      passiveBuff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java:138
+
+
+Callers of "UnstableSpellbook" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.artifacts::UnstableSpellbook (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:29 (2):
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:8
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:28
+
+
+method com.github.epd.sprout.items.artifacts::UnstableSpellbook::UnstableSpellbook (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:57 (0):
+
+  (no callers)
+
+Callers of "bookRecharge" (1):
+
+class com.github.epd.sprout.items.artifacts::UnstableSpellbook::bookRecharge (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:231
+method      passiveBuff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:167
+
+
+Callers of "sayBossBeaten" (0):
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::sayBossBeaten (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:337
+[i] No callers found for "sayBossBeaten"
+
+Callers of "sayAnkh" (0):
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::sayAnkh (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:322
+[i] No callers found for "sayAnkh"
+
+Callers of "consumedpts" — 2 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout.items.artifacts::RingOfDisintegration::consumedpts (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:54 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.artifacts::RingOfFrost::consumedpts (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:46 (0):
+
+  (no callers)
+
+Callers of "droppedPetals" (0):
+
+field com.github.epd.sprout.items.artifacts::DriedRose::droppedPetals (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:59
+[i] No callers found for "droppedPetals"

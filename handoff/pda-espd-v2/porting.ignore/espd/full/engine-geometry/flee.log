@@ -1,0 +1,13 @@
+
+Callers of "flee" (3):
+
+method com.github.epd.sprout::Dungeon::flee (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:1348
+method      getFurther
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:154
+
+method      getFurther
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:399
+
+method      getFurther
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:121
+

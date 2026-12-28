@@ -1,0 +1,50 @@
+**app/src/main/java/com/github/epd/sprout/items/keys/Key.java** — 48 lines, 10 symbols · used by 10 files: app/src/main/java/com/github/epd/sprout/items/keys/GoldenKey.java, app/src/main/java/com/github/epd/sprout/items/keys/GoldenSkeletonKey.java, app/src/main/java/com/github/epd/sprout/items/keys/IronKey.java, app/src/main/java/com/github/epd/sprout/items/keys/SkeletonKey.java, app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/bags/KeyRing.java, app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java, +2 more
+
+1	
+2	package com.github.epd.sprout.items.keys;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.watabou.utils.Bundle;
+6	
+7	public class Key extends Item {
+8	
+9		public static final float TIME_TO_UNLOCK = 1f;
+10	
+11		{
+12			stackable = true;
+13			unique = true;
+14		}
+15	
+16		public int depth;
+17	
+18		@Override
+19		public boolean isSimilar(Item item) {
+20			return item.getClass() == getClass() && ((Key) item).depth == depth;
+21		}
+22	
+23		private static final String DEPTH = "depth";
+24	
+25		@Override
+26		public void storeInBundle(Bundle bundle) {
+27			super.storeInBundle(bundle);
+28			bundle.put(DEPTH, depth);
+29		}
+30	
+31		@Override
+32		public void restoreFromBundle(Bundle bundle) {
+33			super.restoreFromBundle(bundle);
+34			depth = bundle.getInt(DEPTH);
+35		}
+36	
+37		@Override
+38		public boolean isUpgradable() {
+39			return false;
+40		}
+41	
+42		@Override
+43		public boolean isIdentified() {
+44			return true;
+45		}
+46	
+47	}
+48	

@@ -1,0 +1,8 @@
+[!] no definition of "initLabels" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "initLabels" (1):
+
+method com.github.epd.sprout.items.scrolls::Scroll::initLabels (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:68
+method      init
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:193
+

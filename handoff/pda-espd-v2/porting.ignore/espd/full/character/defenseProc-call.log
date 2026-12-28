@@ -1,0 +1,7 @@
+
+Callers of "defenseProc" (1):
+
+method com.github.epd.sprout.actors::Char::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:240
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:139
+

@@ -1,0 +1,44 @@
+// 独立测试客户端。通过 Chrome DevTools Protocol 调用，不往页面注入 JS；只在一次性测试局验证。
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+const browser = await chromium.launch({channel:'chrome',args:['--enable-features=WebMCP']});
+try {
+  const page = await browser.newPage({viewport:{width:390,height:844},locale:'en-US'});
+  page.setDefaultTimeout(35000);
+  const url=process.argv[2]??'http://127.0.0.1:5378/original/';
+  const errors=[];
+  page.on('pageerror', e=>{errors.push(e.message);console.log('pageerror', e.message)});
+  await page.goto(url,{timeout:120000});
+  console.log('Chrome',browser.version(),url);
+  const client=await page.context().newCDPSession(page);
+  const {frameTree}=await client.send('Page.getFrameTree');
+  const frameId=frameTree.frame.id;
+  const commands=new Map();
+  const added='WebMCP.toolsAdded',removed='WebMCP.toolsRemoved',response='WebMCP.toolResponded';
+  client.on(added,e=>{for(const t of e.tools)if(t.frameId===frameId){commands.set(t.name,t); console.log('+',t.name, JSON.stringify(t.annotations))}});
+  client.on(removed,e=>{for(const t of e.tools)if(t.frameId===frameId){commands.delete(t.name);console.log('-',t.name)}});
+  const waitEvent=(name)=>once(client,name,{signal:AbortSignal.timeout(16000)});
+  await client.send('WebMCP.enable');
+  const click=sel=>page.locator(sel).first().click();
+  await page.locator('.pd-dashboard-item').first().waitFor({timeout:120000});
+  await click('.pd-dashboard-item');await click('.pd-start-actions button');
+  await click('dialog[open] .pd-story');await page.locator('.pd-story').waitFor({state:'detached'});
+  await page.locator('.pd-toolbar .pd-tool:not([aria-disabled])').first().waitFor();
+  await page.locator('.pd-interlevel').waitFor({state:'detached'});
+  if(await page.locator('dialog[open] .pd-story').count())await click('dialog[open] .pd-story');
+  await page.locator('button.pd-webmcp').waitFor();assert.equal(commands.size,0);
+  const grant=async write=>{await click('button.pd-webmcp');await click(write?'.pd-webmcp-once':'.pd-webmcp-read');const count=write?2:1;while(commands.size<count)await waitEvent(added);assert.equal(commands.get('observe').annotations.readOnly,true);if(write)assert.equal(commands.get('wait_once').annotations.consequential,true)};
+  const stop=async()=>{await click('aside.pd-webmcp button');while(commands.size)await waitEvent(removed)};
+  const start=async (toolName,input={})=>{assert.ok(commands.has(toolName));const pending=waitEvent(response);const began=performance.now();const {invocationId}=await client.send('WebMCP.invokeTool',{toolName,input,frameId});return {invocationId,done:pending.then(([event])=>{assert.equal(event.invocationId,invocationId);console.log(toolName,event.status,Math.round(performance.now()-began)+'ms',typeof event.output);if(event.status!=='Completed')return event.status;const reply=typeof event.output==='string'?JSON.parse(event.output):event.output;console.log('result',reply.status??reply.state,JSON.stringify(reply).length);return reply})}};
+  const observe=async()=>{const r=await (await start('observe')).done;assert.equal(r.state,'ready');assert.equal(r.hp,[(await page.locator('.pd-hp').getAttribute('aria-valuenow')),(await page.locator('.pd-hp').getAttribute('aria-valuemax'))].join('/'));return r};
+  await grant(false);assert.equal(commands.size,1);const old=await observe();await stop();
+  await grant(true);const before=await observe();assert.notEqual(before.revision,old.revision);
+  const request={revision:before.revision,requestId:crypto.randomUUID()};
+  const wait=await start('wait_once',request);await click('.pd-webmcp-confirm');const settled=await wait.done;assert.equal(settled.status,'settled');assert.equal(settled.requestId,request.requestId);const after=await observe();assert.equal(settled.revision,after.revision);assert.notEqual(settled.revision,before.revision);await stop();
+  await grant(true);const b=await observe();const cancel=await start('wait_once',{revision:b.revision,requestId:crypto.randomUUID()});await page.locator('.pd-webmcp-confirm').waitFor();await client.send('WebMCP.cancelInvocation',{invocationId:cancel.invocationId});assert.equal(await cancel.done,'Canceled');await page.locator('.pd-webmcp-confirm').waitFor({state:'detached'});assert.deepEqual(await observe(),b);await stop();
+  await client.send('WebMCP.disable');console.log('CDP native grant + settle + reread + cancellation + removal verified');
+  const placeholder='__ENTRY_FAILURE_TEXT__ is not defined';
+  console.log('known Windows fallback placeholder count',errors.filter(m=>m===placeholder).length);
+  assert.deepEqual(errors.filter(m=>m!==placeholder),[]);
+}finally{await browser.close()}

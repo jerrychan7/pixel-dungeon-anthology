@@ -1,0 +1,37 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Instability.java** — 35 lines, 7 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java, app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.items.wands.Wand;
+6	import com.github.epd.sprout.items.weapon.Weapon;
+7	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+8	import com.github.epd.sprout.messages.Messages;
+9	
+10	public class Instability extends Weapon.Enchantment {
+11	
+12		private static final String TXT_UNSTABLE = Messages.get(Instability.class, "name");
+13	
+14		@Override
+15		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+16			return false;
+17		}
+18	
+19		@Override
+20		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+21			return random().proc(weapon, attacker, defender, damage);
+22		}
+23	
+24		@Override
+25		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+26			return random().proc(weapon, attacker, defender, damage);
+27		}
+28	
+29		@Override
+30		public String name(String weaponName) {
+31			return String.format(TXT_UNSTABLE, weaponName);
+32		}
+33	
+34	}
+35	

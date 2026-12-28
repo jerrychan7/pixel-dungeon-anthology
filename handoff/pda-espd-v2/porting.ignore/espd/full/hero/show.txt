@@ -1,0 +1,115 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java：行数 1973；类型 2、方法 64、属性 47；字段 30、常量 17、枚举常量 0；匿名类 0、匿名方法 0。
+类 `Hero` L126–1973；字段 30、常量 17
+  常量 `STARTING_STR` L132
+  常量 `TIME_TO_REST` L134
+  常量 `TIME_TO_SEARCH` L135
+  字段 `heroClass` L137
+  字段 `subClass` L138
+  字段 `attackSkill` L140
+  字段 `defenseSkill` L141
+  字段 `ready` L143
+  字段 `haspet` L145
+  字段 `petfollow` L146
+  字段 `petType` L147
+  字段 `petLevel` L148
+  字段 `petKills` L149
+  字段 `petHP` L150
+  字段 `petExperience` L151
+  字段 `petCooldown` L152
+  字段 `petCount` L154
+  字段 `damageInterrupt` L156
+  字段 `curAction` L157
+  字段 `lastAction` L158
+  字段 `enemy` L160
+  字段 `theKey` L162
+  字段 `theSkeletonKey` L163
+  字段 `resting` L165
+  字段 `rangedWeapon` L167
+  字段 `belongings` L168
+  字段 `STR` L170
+  字段 `weakened` L171
+  字段 `awareness` L173
+  字段 `lvl` L175
+  字段 `exp` L176
+  字段 `visibleEnemies` L178
+  字段 `mindVisionEnemies` L180
+  构造器 L182–193 `()`
+  `STR` L195–203 `int ()`
+  常量 `ATTACK` L205
+  常量 `DEFENSE` L206
+  常量 `STRENGTH` L207
+  常量 `LEVEL` L208
+  常量 `EXPERIENCE` L209
+  常量 `HASPET` L210
+  常量 `PETFOLLOW` L211
+  常量 `PETTYPE` L212
+  常量 `PETLEVEL` L213
+  常量 `PETKILLS` L214
+  常量 `PETHP` L215
+  常量 `PETEXP` L216
+  常量 `PETCOOLDOWN` L217
+  常量 `PETCOUNT` L218
+  `storeInBundle` L220–246 `void (Bundle bundle)`
+  `restoreFromBundle` L248–274 `void (Bundle bundle)`
+  `preview` L276–278 `void (GamesInProgress.Info info, Bundle bundle)`
+  `className` L280–283 `String ()`
+  `givenName` L285–287 `String ()`
+  `live` L289–292 `void ()`
+  `tier` L294–296 `int ()`
+  `shoot` L298–306 `boolean (Char enemy, MissileWeapon wep)`
+  `attackSkill` L308–322 `int (Char target)`
+  `defenseSkill` L324–350 `int (Char enemy)`
+  `dr` L352–361 `int ()`
+  `damageRoll` L363–396 `int ()`
+  `speed` L399–436 `float ()`
+  `attackDelay` L438–457 `float ()`
+  `spend` L459–464 `void (float time)`
+  `spendAndNext` L466–470 `void (float time)`
+  `act` L472–578 `boolean ()`
+  `busy` L580–582 `void ()`
+  `ready` L584–593 `void ()`
+  `interrupt` L595–602 `void ()`
+  `resume` L604–609 `void ()`
+  `actMove` L612–620 `boolean (HeroAction.Move action)`
+  `actInteract` L622–644 `boolean (HeroAction.Interact action)`
+  `actInteractPet` L646–668 `boolean (HeroAction.InteractPet action)`
+  `actBuy` L670–691 `boolean (HeroAction.Buy action)`
+  `actCook` L693–709 `boolean (HeroAction.Cook action)`
+  `actCollect` L711–764 `boolean (HeroAction.Collect action)`
+  `actPickUp` L766–811 `boolean (HeroAction.PickUp action)`
+  `actOpenChest` L813–870 `boolean (HeroAction.OpenChest action)`
+  `actUnlock` L872–911 `boolean (HeroAction.Unlock action)`
+  `checkpet` L913–920 `PET ()`
+  `checkpetNear` L922–930 `boolean ()`
+  `actDescend` L932–991 `boolean (HeroAction.Descend action)`
+  `actAscend` L993–1154 `boolean (HeroAction.Ascend action)`
+  `actAttack` L1156–1183 `boolean (HeroAction.Attack action)`
+  `rest` L1185–1192 `void (boolean fullRest)`
+  `attackProc` L1194–1234 `int (Char enemy, int damage)`
+  `defenseProc` L1236–1254 `int (Char enemy, int damage)`
+  `damage` L1256–1302 `void (int dmg, Object src)`
+  `checkVisibleMobs` L1304–1338 `void ()`
+  `visibleEnemies` L1340–1342 `int ()`
+  `visibleEnemy` L1344–1346 `Mob (int index)`
+  `getCloser` L1348–1434 `boolean (final int target)`
+  `handle` L1436–1504 `boolean (int cell)`
+  `earnExp` L1506–1567 `void (int exp)`
+  `maxExp` L1569–1571 `int ()`
+  `updateAwareness` L1573–1576 `void ()`
+  `isStarving` L1578–1581 `boolean ()`
+  `add` L1583–1631 `void (Buff buff)`
+  `remove` L1633–1647 `void (Buff buff)`
+  `stealth` L1649–1656 `int ()`
+  `die` L1658–1708 `void (Object cause)`
+  `reallyDie` L1710–1769 `void (Object cause)`
+  `move` L1771–1789 `void (int step)`
+  `onAttackComplete` L1791–1802 `void ()`
+  `onOperateComplete` L1804–1841 `void ()`
+  `search` L1843–1936 `boolean (boolean intentional)`
+  `resurrect` L1938–1947 `void (int resetLevel)`
+  `resistances` L1949–1953 `HashSet<Class<?>> ()`
+  `immunities` L1955–1963 `HashSet<Class<?>> ()`
+  `next` L1965–1968 `void ()`
+  接口 `Doom` L1970–1972
+    `onDeath` L1971 `void ()`

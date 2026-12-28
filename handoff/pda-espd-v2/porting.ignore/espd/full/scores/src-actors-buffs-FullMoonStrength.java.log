@@ -1,0 +1,52 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java** — 50 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Statistics;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.watabou.utils.Bundle;
+8	
+9	public class FullMoonStrength extends Buff {
+10	
+11		public static float LEVEL = 0.4f;
+12	
+13		private int hits = (Math.max(2, Math.round(Statistics.deepestFloor / 5) + 3));
+14	
+15	
+16		private static final String HITS = "hits";
+17	
+18		@Override
+19		public void storeInBundle(Bundle bundle) {
+20			super.storeInBundle(bundle);
+21			bundle.put(HITS, hits);
+22		}
+23	
+24		@Override
+25		public void restoreFromBundle(Bundle bundle) {
+26			super.restoreFromBundle(bundle);
+27			hits = bundle.getInt(HITS);
+28		}
+29	
+30		//private int hits = Math.max(2, Math.round(Statistics.deepestFloor/5)+3);
+31		@Override
+32		public String toString() {
+33			return Messages.get(this, "name");
+34		}
+35	
+36		@Override
+37		public String desc() {
+38			return Messages.get(this, "desc", hits);
+39		}
+40	
+41		@Override
+42		public void detach() {
+43			hits--;
+44			if (hits == 0) {
+45				super.detach();
+46			}
+47		}
+48	
+49	}
+50	

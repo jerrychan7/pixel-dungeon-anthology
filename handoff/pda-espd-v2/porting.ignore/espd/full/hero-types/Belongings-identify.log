@@ -1,0 +1,10 @@
+
+Callers of "identify" (2):
+
+method com.github.epd.sprout.actors.hero::Belongings::identify (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:138
+method      win
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1257
+
+method      reallyDie
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1736
+

@@ -1,0 +1,12 @@
+**isCompleted** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:230
+**Signature:** `boolean ()`
+
+```java
+230			public static boolean isCompleted() {
+231				return completed;
+232			}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** onLevelLoad (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:97)

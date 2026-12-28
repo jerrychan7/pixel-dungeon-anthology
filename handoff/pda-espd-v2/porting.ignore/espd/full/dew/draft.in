@@ -1,0 +1,58 @@
+# 简单发芽的露珠、露珠瓶与返回信标
+
+捡露珠前才决定是治疗还是装瓶；草、集露草和怪物还可能跳过拾取，直接改瓶里的量。[普通露珠](~items/Dewdrop#doPickUp) [高草](~levels/features/HighGrass#dropDew) [集露草](~plants/Dewcatcher#explodeDew) [怪物](~actors/mobs/Mob#explodeDew,explodeDewHigh) 两种信标则要追到换层场景：普通信标写下的层和格并不是它最后送人去的地方。[普通信标](~items/ReturnBeacon#execute) [换层](~scenes/InterlevelScene#returnToSave,returnTo)
+
+## 露珠落地后怎样消失
+
+[四种](~items/Dewdrop#Dewdrop,TXT_VALUE,L18-L23,info)[露珠](~items/RedDewdrop#RedDewdrop,TXT_VALUE,L18-L23,info)都是可堆叠的 `Item`，不是普通露珠和它的子类。各自取本类的名字和图标；普通、红色各用自己的治疗提示和说明，[黄色](~items/YellowDewdrop#YellowDewdrop,TXT_VALUE,L18-L23,info)和[紫色](~items/VioletDewdrop#VioletDewdrop,TXT_VALUE,L18-L23,info)这两项却借用红色的文字。
+
+- [物品堆](~items/Heap#drop,pickUp)在非售卖时按[实际类相同](~items/Item#isSimilar)合并数量，移走合并后的对象再放到尾部；售卖时不合并、放头部。取走头一项后，空堆销毁，否则有精灵就更新外观。[本层清点](~levels/Level#checkdew)只在[普通地面堆](~items/Heap#dewdrops)按露珠对象数计，不按数量；[火烧](~items/Heap#burn:250-263)遍历快照，四种中只有普通露珠会在这里蒸发。
+- [英雄走到目标](~actors/hero/Hero#actPickUp)才取物，靠近途中能走就继续，不能走或没有堆就恢复待命。成功清当前动作，失败放回并待命。四种露珠的 `doPickUp(hero)` 正常都返回真，即使没有治到任何血；英雄和[念力魔杖](~items/wands/WandOfTelekinesis#L139-L166)只对普通露珠省略常规取得提示，彩色仍可显示提示，并不代表进了背包。[普通](~items/Dewdrop#doPickUp) [红](~items/RedDewdrop#doPickUp) [黄](~items/YellowDewdrop#doPickUp) [紫](~items/VioletDewdrop#doPickUp)
+- 每次先在传入英雄的[随身物品中找首个符合类型的对象](~actors/hero/Belongings#getItem)。没有瓶或[已经达到当前上限](~items/DewVial#isFull,MAX_VOLUME)才直接治：每滴基础量普通为 1、红为 5、黄和紫为 2，加上 `(当前深度 − 1) / 5` 的整数商，女猎手再加一，然后乘整堆数量。与缺血量取小，只有正值才加血、放一次治疗粒子并显示实得值；没有超级露珠加成。[普通](~items/Dewdrop#doPickUp:28-46) [红](~items/RedDewdrop#doPickUp:28-46) [黄](~items/YellowDewdrop#doPickUp:28-46) [紫](~items/VioletDewdrop#doPickUp:28-46)
+- 瓶未满就整堆交给相应重载。先记收集消息，再加数量乘单滴入瓶量：[普通](~items/DewVial#collectDew:444-458)常规 1、超级 10；[红](~items/DewVial#collectDew:460-474)为 5、50；[黄](~items/DewVial#collectDew:476-490)为 2、20；[紫](~items/DewVial#collectDew:492-506)为 50、200，不能统一乘十。达到或超过上限时截到上限并提示满，最后刷新快捷栏。余量既不补血也不留地上。
+- 两条路都播放露珠声，调用 `spendAndNext(TIME_TO_PICK_UP)`，不走[一般物品自动收集时传零的分支](~items/Item#TIME_TO_PICK_UP,doPickUp)。[普通](~items/Dewdrop#doPickUp:50-53) [红](~items/RedDewdrop#doPickUp:50-53) [黄](~items/YellowDewdrop#doPickUp:50-53) [紫](~items/VioletDewdrop#doPickUp:50-53) [英雄](~actors/hero/Hero#spendAndNext,busy,spend,next)先取消就绪，耗时由时停优先处理，否则经[角色时间倍率](~actors/Char#spend)；随后直接 `next`，仅当自己是[当前行动者](~actors/Actor#next)才释放调度。
+
+## 哪些来源绕过拾取
+
+[植物枯萎](~plants/Plant#wither)时若英雄是守望者，种子判定后另判普通露珠，命中直接落地。另一条路是[踩高草](~levels/features/HighGrass#trample,createItems)：自然之力受诅咒时等级为负，跳过生成；非负时在前面的物品判定后才判露珠，依次尝试满足等级的黄、红、紫，否则普通。[投放露珠](~levels/features/HighGrass#dropDew)现查瓶，有瓶、开自动收集且未满才直接加调用方传的超级或常规量，封顶并按颜色提示；否则落地。刷新在踩草流程，不在 `dropDew`，不要换成旁边会调用 `doPickUp` 的[一般投放](~levels/features/HighGrass#dropItems)。
+
+[集露草](~plants/Dewcatcher#activate,explodeDew)每次爆开重新找瓶，依八邻格次序只对下标有效且可通行的格子抽取，先紫、未中再红、再黄，仍可能什么都没有，每个合格格子末刷新。[怪物](~actors/mobs/Mob#vial,explodeDew,explodeDewHigh)却在实例字段初始化时就记下瓶引用，爆开时遍历含中心的九格，普通先红再黄，高级先紫再红，整轮后刷新；[死亡](~actors/mobs/Mob#die:567-580)时英雄有露珠充能、非非玩家角色且代数为零才走这次高级爆开，代数只从虫群读取，其他默认为零。
+
+这两种爆开都按命中颜色加单滴入瓶量，未开自动收集或无瓶就落地；红黄要求未满，紫要求至少空出 45，否则也落地。直接加量后达到上限会截断，取满瓶文案但没有把它传给日志，不播放拾取声、不调用英雄耗时。[集露草](~plants/Dewcatcher#explodeDew) [怪物](~actors/mobs/Mob#explodeDew,explodeDewHigh) 普通爆开传的是怪物自己的位置，来自[红怨灵](~actors/mobs/RedWraith#L98-L98)、[哨兵](~actors/mobs/Sentinel#L122-L122)、[塔](~actors/mobs/Tower#L209-L209)、[食人鱼](~actors/mobs/Piranha#L90-L90)和[白化食人鱼](~actors/mobs/AlbinoPiranha#L107-L107)等；[金贼](~actors/mobs/GoldThief#L83-L89)、[苔藓骷髅](~actors/mobs/MossySkeleton#L67-L73)、[幽灵任务中的怪物](~actors/mobs/npcs/Ghost#L644-L650)各有两处调用，不能按同一位置去重。
+
+还要分清怪物配置的战利品。红色可作[发光塔](~actors/mobs/LitTower#L47-L48)、[矮人王墓](~actors/mobs/DwarfKingTomb#L32-L33)、[红怨灵](~actors/mobs/RedWraith#L48-L49)、[蓝怨灵](~actors/mobs/BlueWraith#L29-L30)、[控制面板](~actors/mobs/ControlPanel#L24-L25)的主掉落，也可作[损坏机器人](~actors/mobs/BrokenRobot#L53-L57)或[苔藓骷髅](~actors/mobs/MossySkeleton#L39-L43)的次掉落，后者主掉落是黄。紫色见[塔](~actors/mobs/Tower#L52-L53)及[墓地](~actors/mobs/GraveProtector#L41-L42)、[鱼](~actors/mobs/FishProtector#L41-L42)、[森林](~actors/mobs/ForestProtector#L42-L43)、[宝库](~actors/mobs/VaultProtector#L40-L41)守卫。
+
+[死亡时](~actors/mobs/Mob#die:597-639)按臂章加成修正概率，先判主，失败才另抽次；[主](~actors/mobs/Mob#createLoot)和[次](~actors/mobs/Mob#createLootOther)生成器在自动收集时排除了四种露珠，返回后死亡流程仍让它们落地。关闭自动收集时生成器已落地，返回同一露珠对象又落一次；若两次都进同一普通堆，[合并](~items/Heap#drop)会再次累加，初次堆空时甚至是对象与自身相加。不能把这些路径都改成自动装瓶。
+
+## 瓶里的量由谁保存和修改
+
+[共同开局](~actors/hero/HeroClass#initCommon)创建、鉴定并收取[露珠瓶](~items/DewVial#DewVial,L73-L80,isIdentified,isUpgradable)，它是唯一物品，始终已鉴定，不可升级，默认动作为 `Choose`。[存取](~items/DewVial#volume,checkVol,setVol,VOLUME,storeInBundle,restoreFromBundle)以零开始，读写方法只取值、赋值；在父类之后另存或读取 `volume`，没有按上限调整或自动刷新。[容量](~items/DewVial#MAX_VOLUME,isFull)每次重算，普通上限 100，开启浇水后 300，无限设置优先，实际仍是有限整数。新局从设置取无限和超级开关，重置浇水，生成第 26 层时打开浇水；三项跟随[整局存读](~Dungeon#L181-L182,L241-L241,L652-L655,L931-L932,L954-L954,L1146-L1146,L1163-L1165)，不是按当前深度反算。
+
+[瓶的状态、说明和名称](~items/DewVial#TXT_STATUS,status,info,toString)分别是十进制当前量、本类说明、父类文字加括号内用量，上限大于一千才省略分母；[物品格](~ui/ItemSlot#L192-L197)另以小于五千为显示上限条件。[两个](~windows/WndAscend#L27-L31)[楼梯窗口](~windows/WndDescend#L28-L32)和[露珠说明窗](~windows/WndDewDrawInfo#L36-L39)新建瓶取标题素材，不是读取持有量。[工匠一](~actors/mobs/npcs/Tinkerer1#interact)和[工匠三](~actors/mobs/npcs/Tinkerer3#interact)只问有无瓶：有瓶有蘑菇才开各自任务窗，有瓶无菇与无瓶分别说不同台词。
+
+- [生命之泉](~actors/blobs/WaterOfHealth#affectItem)只接收未满瓶，调用 [fill](~items/DewVial#fill) 加 50、封顶时提示并刷新，然后移除泉的日志标记，返回原对象；不满足返回空。
+- [护符](~items/consumables/Ankh#actions,execute)未祝福且瓶量至少达到[祝福线](~items/DewVial#BLESS_VOLUME,isFullBless,empty)才列祝福。执行只重查瓶是否存在；先把护符标成已祝福，再调 `empty()` 减十而非清空，刷新、提示、耗时、忙碌、播放饮用声和光效、做操作动画。
+- [电锯附魔](~items/weapon/enchantments/BuzzSaw#L40-L74)有瓶才用 `checkVol()` 整除十再取整作随机上界，[非正上界返回零](^Random#Int:25-26)，仍尝试一次。至多抽得次数加一，每轮有量且开机才用 [sip](~items/DewVial#sip,checkVol) 减一刷新，再按本次攻击掷伤减轮次、翻倍且至少一点追加伤害，目标死亡即停。空瓶开机提示缺燃料，有量关机提示开机，其余停止；没再保护电锯为空的解引用。这里的 `sip()` 与英雄小口喝不是同一入口。
+
+## 菜单、快捷栏和实际执行是三次不同判断
+
+[父类菜单](~items/Item#actions)不给瓶丢弃和投掷；[瓶菜单](~items/DewVial#actions,AC_DRINK,AC_SIP,AC_WATER,AC_SPLASH,AC_BLESS,AC_CHOOSE)按顺序追加：量至少三才有大口喝；只要为正就有小口喝，但达到五十且已开浇水时替换成浇水；至少三十再加泼洒，至少一百再加祝福。除 `Choose` 外用消息取动作文字。[物品窗](~windows/WndItem#L53-L61)在英雄存活且允许操作时按列表建按钮，把原动作交回物品，执行后关闭窗口。
+
+[快捷栏](~ui/QuickSlotButton#L80-L85,L194-L198)点击用[默认动作](~items/Item#execute:138-140)，长按瓶可打开[设置窗](~windows/WndDewVial#L36-L47,L62-L123)，传入的新瓶只供展示；各按钮存[偏好](~ShatteredPixelDungeon#dewmode:226-228,dewmode:230-232)后关闭，另选物品才以非空结果重绑该槽并刷新。[Choose](~items/DewVial#execute:297-326)按偏好分派：默认零打开可操作物品窗；一直接大口喝；二在已开浇水时严格大于五十才浇，否则未开时正量才小口喝；三至少三十泼洒；四至少一百祝福。后二、三、四不够则提示不足；未知模式什么都不做。未知动作交[父类](~items/Item#execute:122-136)记当前使用者、物品并处理丢弃或投掷，不是对所有动作先调用父类。
+
+### 喝、浇、泼各在什么时候结束
+
+- [小口喝](~items/DewVial#execute:146-185,TXT_VALUE,TIME_TO_DRINK,TXT_EMPTY)按普通露珠每滴治疗公式乘最多三滴，扣实际用量。[大口喝](~items/DewVial#execute:188-221)只要有量就取缺血和最大生命的较小值，不按滴缩小治疗，扣最多十；粒子数取决于扣前是否超过五。两者量非正只报空，正量时即使满血也照扣；实际治疗为正才提示、放粒子。随后都花一个时间单位，设忙，播放饮用声，在自身格操作，刷新快捷栏。
+- [浇水](~items/DewVial#execute:223-274,TIME_TO_WATER,TXT_WATERED)先增浇水统计；两个修正量都是零，距离为一，不进非正距离下调整物品等级的分支。按当前宽度取余、整除得到中心，矩形裁到本层边界，先行后列，含中心，只在可见的普通草格播入 40 单位水。即使无一格符合，也减二、提示、使[树皮剩余量](~actors/buffs/Barkskin#level)至少为十三，先做操作动画请求再忙碌、耗三单位时间、刷新。
+- [播入](~actors/blobs/Blob#seed:178-186,seed:199-215)按层和类型复用或新建，累加该格和总量、扩展区域；[场景](~scenes/GameScene#add:590-595)交给[调度器](~actors/Actor#add:250-260)去重，有场景才添加表现。播入异常上报后返回空，调用处没有跳过，正常未登记空值时会在调度器取编号时报错。不是当即改草；[水演化](~actors/blobs/Water#evolve)先调父类，剩余总量为正时检查新缓冲中有量的格，按旧缓冲是否大于九让空地、余烬、装饰空地长草或高草，普通草够浓才升高；有变化才更新地图并重新观察。
+- [泼洒](~items/DewVial#execute:276-289,TXT_REFRESHED)先加急速、隐身，深度 33 只就浮空发警告，否则已开浇水且深度小于 51 再加浮空并提示。接着报告清爽、隐身、急速，扣十刷新，不花英雄时间，不进入忙碌。传给[附加状态](~actors/buffs/Buff#affect:75-82,affect:84-88)的是各自固定时长，已有实例继续在其上 `spend`，不是重建。[急速](~actors/buffs/Haste#DURATION,duration)这里不调用修正时长函数，影响[耗时和速度](~actors/Char#spend,speed)；[隐身](~actors/buffs/Invisibility#attachTo,detach,DURATION)附着时增加计数，[浮空](~actors/buffs/Levitation#attachTo,DURATION)成功附着会设飞行并解除扎根。直接执行泼洒和浇水都不再核量。
+
+[操作动画](~sprites/CharSprite#operate:159-162,L435-L440)完成才回调[英雄](~actors/hero/Hero#onOperateComplete)：解锁、开箱有专门处理，普通物品操作直接清动作并交给[角色](~actors/Char#onOperateComplete)调 `next`。因此耗时不等于释放当前行动者，动画请求也不能同步回调，尤其是浇水时请求发出后才改忙碌和时间。[快捷栏刷新](~items/Item#updateQuickslot)只是显示通知。
+
+### 瓶的祝福不抽签
+
+[祝福动作](~items/DewVial#execute:291-295,TXT_SELECT)写父类的当前使用者，以本瓶监听器请求[选择物品](~scenes/GameScene#selectItem)，模式 `UPGRADEDEW`，先刷新一次。 [背包](~windows/WndBag#L387-L399,L435-L443,L225-L230)排除无名项，要求可升级、不是神器、等级严格低于 `max(5, 5 + 最深层整除三)`，法师再放宽一级。已不在包中且没装备的项只关窗；返回传空，正常选中先关窗再回调。
+
+[监听器与升级](~items/DewVial#itemSelector,onSelect,upgrade)收到空就结束。非空直接让所选物品升级一次，当前使用者在原地操作、放升级粒子、设忙，再从开窗的瓶扣五十并刷新。不复查资格或余额，不额外花时间，但仍等操作完成。升级是对物品的动态调用，[基类实现](~items/Item#upgrade:314-324,upgrade:326-332,uncurse)解咒、标记诅咒已知、升一级并刷新，多级版本逐次调用单级版。
+
+另有[静态解咒方法](~items/DewVial#uncurse,TXT_BLESSED,TXT_PROCEED)，没有在上述监听器中调用，`TXT_PROCEED` 也未用于该操作。它收英雄和可变长物品序列，使用同样等级上限；每项先对带咒者解咒，若仍为负级就按相反数逐次升级，之后不再带咒才记解咒成功，外层带咒项还发暗影粒子。每个非空项先抽一次浮点数，再看能否升级、等级和是否神器，法师概率较高；成功另升一级、发粒子。包本身判过后按原顺序处理一层内容，不递归，内层没有排神器的显式条件，升级粒子数也不同。只要有随机升级就提示祝福，返回布尔值却只表示有没有成功解咒。[调用点区别](~items/DewVial#uncurse:343-389,onSelect)是 `item.uncurse()` 接收者为物品，并不能反证瓶的静态方法被调用。

@@ -1,0 +1,5 @@
+
+Callers of "WIDTH" (0):
+
+field com.github.epd.sprout.levels::Level::WIDTH (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:105
+[i] No callers found for "WIDTH"

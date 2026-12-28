@@ -1,0 +1,101 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java** — 99 lines, 12 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.effects.Speck;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.food.Meat;
+8	import com.github.epd.sprout.items.potions.PotionOfMending;
+9	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.BatSprite;
+12	import com.watabou.utils.Random;
+13	
+14	import java.util.HashSet;
+15	
+16	public class Bat extends Mob {
+17	
+18		{
+19			name = Messages.get(this, "name");
+20			spriteClass = BatSprite.class;
+21	
+22			HP = HT = 50 + (adj(0) * Random.NormalIntRange(2, 5));
+23			defenseSkill = 15 + adj(0);
+24			baseSpeed = 2f;
+25	
+26			EXP = 7;
+27			maxLvl = 15;
+28	
+29			flying = true;
+30	
+31			loot = new PotionOfMending();
+32			lootChance = 0.1667f; // by default, see die()
+33	
+34			lootOther = new Meat();
+35			lootChanceOther = 0.5f; // by default, see die()
+36		}
+37	
+38		@Override
+39		public int damageRoll() {
+40			return Random.NormalIntRange(15, 22 + adj(0));
+41		}
+42	
+43		@Override
+44		public int attackSkill(Char target) {
+45			return 16 + adj(0);
+46		}
+47	
+48		@Override
+49		public int dr() {
+50			return 4 + adj(0);
+51		}
+52	
+53		@Override
+54		public String defenseVerb() {
+55			return Messages.get(this, "def");
+56		}
+57	
+58		@Override
+59		public int attackProc(Char enemy, int damage) {
+60	
+61			int reg = Math.min(damage, HT - HP);
+62	
+63			if (reg > 0) {
+64				HP += reg;
+65				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+66			}
+67	
+68			return damage;
+69		}
+70	
+71		@Override
+72		public void die(Object cause) {
+73			// sets drop chance
+74			lootChance = 1f / 6;
+75			super.die(cause);
+76		}
+77	
+78		@Override
+79		protected Item createLoot() {
+80			return super.createLoot();
+81		}
+82	
+83		@Override
+84		public String description() {
+85			return Messages.get(this, "desc");
+86		}
+87	
+88		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+89	
+90		static {
+91			RESISTANCES.add(Leech.class);
+92		}
+93	
+94		@Override
+95		public HashSet<Class<?>> resistances() {
+96			return RESISTANCES;
+97		}
+98	}
+99	

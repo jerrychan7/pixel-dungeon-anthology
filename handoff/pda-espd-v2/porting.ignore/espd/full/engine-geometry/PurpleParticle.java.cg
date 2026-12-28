@@ -1,0 +1,72 @@
+**app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java** — 70 lines, 13 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java, app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java, +5 more
+
+1	
+2	package com.github.epd.sprout.effects.particles;
+3	
+4	import com.watabou.noosa.particles.Emitter;
+5	import com.watabou.noosa.particles.Emitter.Factory;
+6	import com.watabou.noosa.particles.PixelParticle;
+7	import com.watabou.utils.ColorMath;
+8	import com.watabou.utils.PointF;
+9	import com.watabou.utils.Random;
+10	
+11	public class PurpleParticle extends PixelParticle {
+12	
+13		public static final Emitter.Factory MISSILE = new Factory() {
+14			@Override
+15			public void emit(Emitter emitter, int index, float x, float y) {
+16				((PurpleParticle) emitter.recycle(PurpleParticle.class))
+17						.reset(x, y);
+18			}
+19		};
+20	
+21		public static final Emitter.Factory BURST = new Factory() {
+22			@Override
+23			public void emit(Emitter emitter, int index, float x, float y) {
+24				((PurpleParticle) emitter.recycle(PurpleParticle.class))
+25						.resetBurst(x, y);
+26			}
+27	
+28			@Override
+29			public boolean lightMode() {
+30				return true;
+31			}
+32		};
+33	
+34		public PurpleParticle() {
+35			super();
+36	
+37			lifespan = 0.5f;
+38		}
+39	
+40		public void reset(float x, float y) {
+41			revive();
+42	
+43			this.x = x;
+44			this.y = y;
+45	
+46			speed.set(Random.Float(-5, +5), Random.Float(-5, +5));
+47	
+48			left = lifespan;
+49		}
+50	
+51		public void resetBurst(float x, float y) {
+52			revive();
+53	
+54			this.x = x;
+55			this.y = y;
+56	
+57			speed.polar(Random.Float(PointF.PI2), Random.Float(16, 32));
+58	
+59			left = lifespan;
+60		}
+61	
+62		@Override
+63		public void update() {
+64			super.update();
+65			// alpha: 1 -> 0; size: 1 -> 5
+66			size(5 - (am = left / lifespan) * 4);
+67			// color: 0xFF0044 -> 0x220066
+68			color(ColorMath.interpolate(0x220066, 0xFF0044, am));
+69		}
+70	}

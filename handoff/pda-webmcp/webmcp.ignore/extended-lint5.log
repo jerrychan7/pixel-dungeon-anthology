@@ -1,0 +1,3 @@
+$ oxlint src/ui/webmcp
+Found 0 warnings and 0 errors.
+Finished in 996ms on 68 files with 141 rules using 28 threads.

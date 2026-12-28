@@ -1,0 +1,94 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java** — 92 lines, 14 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/ImpShopkeeper.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.effects.CellEmitter;
+7	import com.github.epd.sprout.effects.particles.ElmoParticle;
+8	import com.github.epd.sprout.items.Heap;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.scenes.GameScene;
+12	import com.github.epd.sprout.sprites.ShopkeeperSprite;
+13	import com.github.epd.sprout.windows.WndBag;
+14	import com.github.epd.sprout.windows.WndTradeItem;
+15	
+16	public class Shopkeeper extends NPC {
+17	
+18		public static final String TXT_THIEF = Messages.get(Shopkeeper.class, "thief");
+19	
+20		{
+21			name = Messages.get(Shopkeeper.class, "name");
+22			spriteClass = ShopkeeperSprite.class;
+23	
+24			properties.add(Property.IMMOVABLE);
+25		}
+26	
+27		@Override
+28		protected boolean act() {
+29	
+30			throwItem();
+31	
+32			sprite.turnTo(pos, Dungeon.hero.pos);
+33			spend(TICK);
+34			return true;
+35		}
+36	
+37		@Override
+38		public void damage(int dmg, Object src) {
+39			//flee();
+40		}
+41	
+42		@Override
+43		public void add(Buff buff) {
+44			//flee();
+45		}
+46	
+47		public void flee() {
+48			for (Heap heap : Dungeon.level.heaps.values()) {
+49				if (heap.type == Heap.Type.FOR_SALE) {
+50					CellEmitter.get(heap.pos).burst(ElmoParticle.FACTORY, 4);
+51					heap.destroy();
+52				}
+53			}
+54	
+55			destroy();
+56	
+57			sprite.killAndErase();
+58			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+59		}
+60	
+61		@Override
+62		public boolean reset() {
+63			return true;
+64		}
+65	
+66		@Override
+67		public String description() {
+68			return Messages.get(Shopkeeper.class, "desc");
+69		}
+70	
+71		public static WndBag sell() {
+72			return GameScene.selectItem(itemSelector, WndBag.Mode.FOR_SALE,
+73					Messages.get(Shopkeeper.class, "sell"));
+74		}
+75	
+76		private static WndBag.Listener itemSelector = new WndBag.Listener() {
+77			@Override
+78			public void onSelect(Item item) {
+79				if (item != null) {
+80					WndBag parentWnd = sell();
+81					GameScene.show(new WndTradeItem(item, parentWnd));
+82				}
+83			}
+84		};
+85	
+86		@Override
+87		public boolean interact() {
+88			sell();
+89			return false;
+90		}
+91	}
+92	

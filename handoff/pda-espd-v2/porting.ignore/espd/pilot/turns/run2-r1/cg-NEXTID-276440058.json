@@ -1,0 +1,110 @@
+{
+  "symbol": "NEXTID",
+  "targets": [
+    {
+      "name": "NEXTID",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 133,
+      "id": "constant:6e25fda9c1cbf6437f60dac886204d23",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::NEXTID",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "NEXTID",
+        "kind": "constant",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 133,
+        "id": "constant:6e25fda9c1cbf6437f60dac886204d23",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::NEXTID",
+        "language": "java"
+      },
+      "roots": [
+        "constant:6e25fda9c1cbf6437f60dac886204d23"
+      ],
+      "callers": [
+        {
+          "id": "method:1d6df5f4ab66023950a2243c6f4f041d",
+          "name": "restoreNextID",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 139,
+          "relationships": [
+            "references"
+          ],
+          "lines": [],
+          "recursive": false
+        },
+        {
+          "id": "method:cb2a17c3f160d1168f523484d4e08572",
+          "name": "storeNextID",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 135,
+          "relationships": [
+            "references"
+          ],
+          "lines": [],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:1d6df5f4ab66023950a2243c6f4f041d",
+          "target": "constant:6e25fda9c1cbf6437f60dac886204d23",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:cb2a17c3f160d1168f523484d4e08572",
+          "target": "constant:6e25fda9c1cbf6437f60dac886204d23",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "restoreNextID",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 139,
+      "relationships": [
+        "references"
+      ],
+      "lines": [],
+      "recursive": false
+    },
+    {
+      "name": "storeNextID",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 135,
+      "relationships": [
+        "references"
+      ],
+      "lines": [],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 100000,
+  "truncated": false
+}

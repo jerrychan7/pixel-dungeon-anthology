@@ -1,0 +1,90 @@
+# 简单发芽：武器附魔怎样改变一次命中
+
+一次命中可以先造成几次附加伤害，最后才扣普通攻击的血。**附魔返回的不是新伤害，甚至不是扣血成功的标志。** 武器不接收它的布尔值；主攻击仍用自己的伤害继续算。[武器入口](@WWeapon#proc:63-75) [攻击顺序](@actors/Char#attack:129-160)
+
+## 谁把什么交给附魔
+
+- 命中后先抽护甲减伤（狙击手远程例外），再掷攻击伤害，差值最低为零，连零也交给攻击方处理。随后执行防守方的 `defenseProc` 和可见时的音效，**到此才检查死亡**：已死就返回命中，否则再以攻击者为来源结算主伤害。[Char](@actors/Char#attack:124-160)
+- 英雄优先取投射中的武器，否则取装备。非空且不是法杖才直接调用武器，之后才算角斗士连击或狙击标记。战斗法师用法杖时先调杖的 `proc`，伤害为正且未满才补一次充能并处理快捷栏和充能效果，最后把当前充能加进主伤害。[Hero](@actors/hero/Hero#attackProc)
+- 攻击者也可能是怪物，不能把参数改为英雄。雕像、哨兵和推箱子关的哨兵直接装普通随机附魔，矿洞哨兵用低级池，命中时都把自身和敌人传给武器，返回原伤害。[Statue](@actors/mobs/Statue#L39-L43,attackProc) [Sentinel](@actors/mobs/Sentinel#L45-L45,attackProc) [SokobanSentinel](@actors/mobs/SokobanSentinel#L45-L45,attackProc) [MineSentinel](@actors/mobs/MineSentinel#L63-L63,attackProc)
+
+先由实际武器选中覆盖的三参数方法，再由方法内 `this` 的**静态类型**决定附魔四参数方法的重载。下面将三种首参分别称为普通武器、法杖和遗物近战武器；其余都是攻击者、守方和整数伤害。[三种声明](@WWeapon#L354-L355,L366-L370)
+
+1. [Weapon](@WWeapon#proc:63-75) 有附魔才转给普通武器重载，然后即便没有触发效果，未鉴定的也递减鉴定计数，到零揭示等级并记日志。[MissileWeapon](@Wmissiles/MissileWeapon#proc) 先走这条路，再把攻击者转成英雄，近战使用可堆叠投射物时卸下最后一个或拆出一个。并非所有投射物都会经过这里：[ForestDart](@Wmissiles/ForestDart#proc) 自己结算，不调父类；[RiceBall](@Wmissiles/RiceBall#proc:94-112) 则可能先把守方传送，再调父类，所以附魔看到的可以是新位置。
+2. [Spork](@Wmelee/Spork#proc) 和 [RoyalSpork](@Wmelee/RoyalSpork#proc) 先对恶属性敌人分别追加 `Int(d,4d)` 和 `Int(d,8d)`；[Chainsaw](@Wmelee/Chainsaw#proc) 对指定的六类目标追加 `Int(d,4d)`。三者都直接转普通武器重载，传入原值 `d`，不走上述鉴定，也不等守方存活检查。
+3. [RelicMeleeWeapon](@Wmelee/relic/RelicMeleeWeapon#proc) 对电锯所列的同六类目标先追加 `Int(d,2d)`，然后直接以遗物类型传原值，不调父类。与之相反，[JupitersWraith](@Wmissiles/JupitersWraith#JupitersWraith,proc) 是投射物，对这六类把局部参数乘四再经父类转普通武器重载，英雄以它远攻时随后调用回旋；并没有把四倍值交还给英雄。
+4. [Wand](@items/wands/Wand#Wand,proc) 本身的三参数方法为空。[随机杖](@items/wands/RandomWand#proc)、[念力杖](@items/wands/WandOfTelekinesis#proc) 和[传送杖](@items/wands/WandOfTeleportation#proc) 每次新建不稳定附魔，传入杖自身，丢弃结果。不要因此把相似的杖效果都转来：例如[火焰杖](@items/wands/WandOfFirebolt#proc) 另查存活和等级，伤害来源也是杖。
+
+## 怎样装上、显示和恢复
+
+普通、低级、高级按同一类数组和不同权重抽取；普通和高级只有前十项有权重，低级还排除了即死、麻痹、不稳定和恐怖。无参换附魔会重抽直到类不同，直接传对象则原样覆盖，可传空。要求附魔的升级在已有附魔时走高级池，否则普通池，再升级；遗物近战会提示拒绝并向上转 `false`。[类与权重](@WWeapon#enchants,chances,chancesLow,chancesAdv) [换附魔](@WWeapon#L227-L264,upgrade:183-194) [遗物升级](@Wmelee/relic/RelicMeleeWeapon#upgrade:152-162)
+
+生成武器与换附魔不同：[Weapon.random](@WWeapon#random:207-225) 自己只管等级和诅咒。[近战生成](@Wmelee/MeleeWeapon#random) 在父类之后判 `Int(10+level)==0` 才附魔；[遗物生成](@Wmelee/relic/RelicMeleeWeapon#random) 也在自己的父类之后这样判。专用方法不排旧类，即便只有一个有权重也会抽随机数；`enchantLuck` 选的是 CromLuck 而非 Luck。Nomnom 有 `enchantNom`，此次没查到外部调用；Slashing 在两张类表里都没有。[专用入口](@WWeapon#L266-L307,L335-L352,L418-L486)
+
+[物品堆祝圣](@items/Heap#consecrate:684-724) 数量不够返回空，够则先发粒子、放声音、销毁堆，再按类型创建武器并装附魔。朱庇特投射物走上面的普通重载；[阿瑞斯剑](@Wmelee/relic/AresSword#L14-L14)（也是默认项）和[海神戟](@Wmelee/relic/NeptunusTrident#L21-L21) 能调用各自的遗物效果。**[克罗姆斧](@Wmelee/relic/CromCruachAxe#L14-L14) 和[洛基连枷](@Wmelee/relic/LokisFlail#L18-L18) 也是遗物，所以装上的附魔实际只返回假**，不能因为有下面的普通实现就改走普通重载。[遗物调用](@Wmelee/relic/RelicMeleeWeapon#proc) [斧](@ECromLuck#proc:19-20) [连枷](@ELokisPoison#proc:23-24)
+
+抽取按累计权重严格大于浮点抽值的第一项，找不到得 −1；工厂捕获下标、反射等 `Exception` 返回空。普通换装随即读类会失败，专用方法直接赋空则会消除附魔。[随机选择](@Uutils/Random#chances:41-60) [工厂](@WWeapon#L388-L426) [赋值与重抽](@WWeapon#L227-L241,enchantNom)
+
+[武器名称与光晕](@WWeapon#name:202-205,glowing:313-316) 在无附魔时用原名、无光；有则把原名交给子类的 `name(String)`，各用自己的消息模板格式化，光晕取各类静态颜色，未覆盖则白色。以下各类链接同时标出模板、颜色与取值方法。[无参名称](@WWeapon#name:357-359,desc,glowing:384-386) 以 `enchant` 文本代入，说明用 `desc`；[投射物信息](@Wmissiles/MissileWeapon#info:157-159) 取无参名并直接查说明。
+
+[武器存取](@WWeapon#storeInBundle:83-88,restoreFromBundle:91-98) 保存附魔对象；[容器](@Uutils/Bundle#put:243-250,get:85-104,get:106-108) 记类名，读时过别名、无参构造、恢复，异常返回空。[附魔基类](@WWeapon#L376-L382) 读写为空，故不恢复上次电弧、点数组或费用的临时改动；[遗物充能](@Wmelee/relic/RelicMeleeWeapon#storeInBundle,restoreFromBundle) 与[电锯开关](@Wmelee/Chainsaw#storeInBundle,restoreFromBundle) 各由武器自己存。
+
+## 效果如何结算
+
+下面 `L` 是不小于零的武器等级（Nomnom 另算），`d` 是传来的伤害。`Int(n)` 在正上界时取零到 `n−1`，非正直接给零而不抽；`Int(a,b)` 是 `a+截断(随机小数×(b−a))`，等界或反向也抽。`IntRange` 在差值上加一，正常时两端都能取；`Float` 最后转单精度。[随机数](@Uutils/Random#L13-L39)
+
+附加扣血必须走守方的 `damage`，不是直接减生命。[怪物受伤](@actors/mobs/Mob#damage) 先处理恐惧、唤醒睡眠并警觉；[角色受伤](@actors/Char#damage) 已死则停，否则解除冰冻、魔法睡眠，按来源的实际类先判免疫，再判抗性（在零到伤害之间重抽），然后即使伤害为零也可能解除麻痹，再抵盾、扣血、显示数字，生命不正则死亡。[怪物销毁](@actors/mobs/Mob#destroy:533-549) 会从本层集合移除并在英雄存活时处理击杀和经验。
+
+状态也不保证挂上。[Buff](@actors/buffs/Buff#attachTo,append:58-66,affect:75-82,affect:84-89,prolong) 优先复用现有实例；新建时免疫可拒绝挂载，但仍返回该对象，构造或附着抛异常才返回空，后续未判空的链式调用会失败。带时长的 `affect` 累加时间，`prolong` 则[仅把过早的行动推到当前时间加指定时长](@actors/Actor#postpone)。
+
+### 普通武器与法杖都有的效果
+
+本节每类的两个有效重载规则相同，判定不通过返回假，通过则按下述顺序操作；遗物重载均直接返回假。
+
+- [Instability](@EInstability#Instability,TXT_UNSTABLE,name,proc:15-16,proc:20-21,proc:25-26) 每次从[普通池](@WWeapon#enchants,chances,random:389-395) 新抽，原样转交四个参数和返回值，不替换装备。可再抽中自己并递归，没有重抽保护，抽到空也没保护。
+- [Death](@EDeath#Death,TXT_GRIM,BLACK,name,glowing,proc:21-22,proc:26-43,proc:47-64) 在 `Int(L+100)≥92` 时用自身为来源打当前生命值，再喷暗影粒子并返回真。不是强制死亡：[矿洞哨兵](@actors/mobs/MineSentinel#L234-L236,resistances,immunities) 同时列入抗性和免疫，免疫优先；[雕像](@actors/mobs/Statue#L141-L142,resistances) 列为抗性。
+- [Fire](@EFire#Fire,TXT_BLAZING,ORANGE,name,glowing,proc:23-24,proc:28-49,proc:53-74) 在 `Int(L+3)≥2` 时再掷 `Int(2)`，零才重燃；不论是否重燃都以附魔为来源打 `Int(1,L+2)`，喷最多十个、通常 `L+1` 个火粒子并返回真。[元素怪](@actors/mobs/Elemental#L94-L94,immunities) 的 Fire 免疫与 Burning 状态判定分开；[重燃](@actors/buffs/Burning#reignite,duration,act:54-56,act:97-106) 按抵抗修正重置时长，后续行动才另扣血、去寒冷，过期、随机熄灭或在水中未飞行可终止。
+- [Poison](@EPoison#Poison,TXT_VENOMOUS,PURPLE,name,glowing,proc:21-22,proc:26-43,proc:47-64) 在 `Int(L+3)≥2` 时把守方[中毒状态](@actors/buffs/Poison#set,durationFactor,act) 剩余时间覆盖为抵抗系数乘 `L+1` 并返回真。状态每次行动对活目标造成 `截断(剩余时间/2)+1`，再消耗一拍并扣时，到期或已死则脱离。
+- [Paralysis](@EParalysis#Paralysis,TXT_STUNNING,YELLOW,name,glowing,proc:21-22,proc:26-42,proc:46-62) 在 `Int(L+8)≥7` 时用 `Float(1,1.5+L)` 延长[麻痹](@actors/buffs/Paralysis#attachTo,detach) 并返回真；成功新挂才增加计数，脱离时正数才减。[同一击后续扣血](@actors/Char#damage:275-282) 就可能因 `Int(伤害)≥Int(生命)` 解掉。
+- [Slow](@ESlow#Slow,TXT_CHILLING,BLUE,name,glowing,proc:22-23,proc:27-41,proc:45-59) 在 `Int(L+4)≥3` 时累加 `Float(1,3)` 的 **Chill** 并返回真，不是 Slow 状态。[寒冷](@actors/buffs/Chill#attachTo,speedFactor) 遇冰冻拒绝挂载，初挂成功去燃烧并在追加本次时长前执行物品冻结判定；[角色耗时](@actors/Char#spend:319-326) 有 Slow 时优先用它，否则寒冷按剩余时间降低速度，最低一半。
+- [Horror](@EHorror#Horror,TXT_ELDRITCH,GREY,name,glowing,proc:24-25,proc:29-47,proc:51-69) 在 `Int(L+5)≥4` 时，若守方就是全局英雄，累加[眩晕时长](@actors/buffs/Vertigo#duration)，相邻移动会[改抽方向，不可走或有人就停](@actors/Char#move:506-515)；否则累加恐惧固定时长并写入攻击者编号，两路都返回真。[怪物](@actors/mobs/Mob#add:280-282,chooseEnemy:190-196,remove:290-295) 转逃跑并优先按编号查来源，查不到再照常选敌，移除后转追猎。[受伤恢复](@actors/buffs/Terror#recover) 只在剩余时间严格小于初始时长才去除，不是刚挂上就必被主伤害打断。
+- [Leech](@ELeech#Leech,TXT_VAMPIRIC,RED,name,glowing,proc:22-23,proc:27-50,proc:54-77) 算整数上限 `d×(L+2)/(L+6)`，抽 `IntRange(0,上限)` 和攻击者缺血量取小，只在正数时直接加血、发治疗粒子、显示正数并返回真。没有调用守方受伤，所以即使[蝙蝠](@actors/mobs/Bat#L91-L91) 有 Leech 抗性也不在这一步判。
+- [Luck](@ELuck#Luck,TXT_LUCKY,GREEN,name,glowing,proc:19-20,proc:24-37,proc:41-54) 从 `d` 起，依次与攻击者重新掷出的伤害减序号（从 1 到 `L+1`）取大。仅变大时以自身为来源打差值并返回真；[英雄重掷](@actors/hero/Hero#damageRoll:364-385) 重新选远程或装备并带力量戒指加成，不重新扣防御。
+
+### 闪电沿哪条路走
+
+[Shock](@EShock#Shock,TXT_SHOCKING,name,proc:25-26,proc:30-53,proc:57-80,affected,arcs) 遗物返回假，普通和法杖在 `Int(L+4)≥3` 时才清空实例上的两张列表，把攻击者记为已访问，先连到守方，再以 `Int(1,d/2)` 调 `hit`；递归完才交出整组电弧，无回调，返回真，未触发时不清列表。
+
+[hit](@EShock#hit) 小于 1 就停，连已访问也不记。否则先记角色，以闪电陷阱的 `LIGHTNING` 为来源打伤，在水中且没有飞行只把本次伤害翻倍，发火花并闪白。随后按寻路八邻偏移逐个[查实时角色](@actors/Actor#findChar)，不分敌我、不再查生死；非空且未访问就先画一段，再用 `Int(本次原值/2,本次原值)` 立刻递归。临时集合 `ns` 未参与去重，不能改成逐圈传播；零伤分支仍有电弧，也可能再从别处连来。
+
+### 只实现普通武器重载的效果
+
+以下各类的遗物与法杖重载都直接返回假。
+
+- [CromLuck](@ECromLuck#CromLuck,TXT_LUCKY,RED,name,glowing,proc:19-20,proc:24-25,proc:29-42) 与 Luck 一样重掷并仅在提高时返回真，但不减序号，差额来源是武器。[Slashing](@ESlashing#Slashing,TXT_SLASHING,GREEN,name,glowing,proc:20-21,proc:25-26,points,nPoints,NEIGHBOURS8,proc:50-94) 则仍减序号且来源是附魔。它有两个点的数组、点数和按类初始化时层宽生成的静态偏移，但按位置差和当前宽度区分的各方向分支全空，不打邻居。
+- [Nomnom](@ENomnom#Nomnom,TXT_NOM,RED,name,glowing,proc:24-25,proc:29-30,proc:34-65) 先把等级乘三再与零取大得 `N`。`Int(N+100)<75` 返回假；否则以自身为来源打守方当前生命值，再按 `d×(N+2)/(N+3)` 的整数上限像吸血一样抽血量、限缺血、正数才治疗并显示。无论实际治疗多少都把**上限**交给攻击者[饥饿状态](@actors/buffs/Hunger#satisfy)，诅咒号角可能先折减取整，饥饿值扣后限制到零与饥饿上限之间并刷新；随后显示食物图标、返回真。没有饥饿状态时没有空值保护。
+- [BuzzSaw](@EBuzzSaw#BuzzSaw,TXT_BUZZ,RED,name,glowing,proc:25-26,proc:30-31,proc:35-74) 来自 [Goo 的额外战利品](@actors/mobs/Goo#L50-L50)。在全局英雄的[随身物品](@actors/hero/Belongings#getItem) 中各取第一个露珠瓶和电锯，而非直接读参数武器。没瓶也返回真；有瓶则最多尝试 `Int(round(容量/10))+1` 次，除法先做整数截断。每轮重新查[容量](@items/DewVial#checkVol,sip) 和[开关](@Wmelee/Chainsaw#turnedOn,execute)，有露且开机才先喝掉一单位、刷新快捷栏，再打 `max(1,(攻击者重掷−轮次)×2)`，来源为附魔，记成功日志，死了才中止。空瓶开机报缺燃料，有露关机报需开机，均停；空瓶关机或负量静默停，正常退出仍真。有瓶、非负量但没电锯则读开关会失败。
+- [JupitersHorror](@EJupitersHorror#JupitersHorror,TXT_ELDRITCH,GREY,name,glowing,proc:30-31,proc:35-36,proc:40-61) 判定和返回同 Horror，非英雄成功后还抽 `Int(L+11)` 比较 10，**不爆炸**。独立的 [doExplode](@EJupitersHorror#doExplode) 没查到有效调用：若调用则先震屏，可见且可走才出碎石；该格有非英雄则抽 `NormalIntRange(深度+5,10+3×深度)−Int(护甲)`，正值才以附魔为来源扣血，再以 `Int(15)==1` 延长一拍麻痹。不要与[投射物主动爆炸](@Wmissiles/JupitersWraith#explode,doExplode) 混用。
+- [LokisPoison](@ELokisPoison#LokisPoison,TXT_VENOMOUS,PURPLE,name,glowing,proc:23-24,proc:28-29,proc:33-63) 对层内距攻击者严格小于 `1+2L` 的每只怪抽 `Int(L+3)≥2`，不查是否被动、存活或可见；每次成功都给**原守方**重设[洛基毒](@actors/buffs/LokisPoison#set,durationFactor,act)，系数、时长公式和逐拍扣血同普通毒，类不同。循环后无条件再判一次，只有最后一次成功才重设并返回真，故返回假也可能已上毒。
+
+### 只有遗物重载会执行的两种范围效果
+
+两者的普通和法杖重载均返回假。遗物方法遍历本层的[怪物集合](@levels/Level#mobs)，以[当前层宽换算坐标，取横纵差绝对值的较大者](@levels/Level#distance)，距离严格小于 `1+2L`、活着且[不是被动状态](@actors/mobs/Mob#isPassive) 才继续；读取视野数组但没用结果筛选，也不要求是守方或敌人。[阿瑞斯](@EAresLeech#proc:48-59) [海神](@ENeptuneShock#proc:52-57)
+
+- [AresLeech](@EAresLeech#AresLeech,TXT_DRAWING,PURPLE,name,glowing,proc:26-27,proc:31-32,proc:36-83) 按 Leech 公式只抽一次有效治疗量。仅当它严格小于怪物生命时以武器为来源打这个值，给武器加一充能、不限上限，计数加一。有计数就记日志。循环后只要治疗量为正便给攻击者回复一次并显示，返回真，否则假。因此满血也能以零伤充能，周围没有怪也能回血；若超出最大生命，取小甚至能得到负值。[剑的被动充能](@Wmelee/relic/AresSword#act:64-67) 在低于上限时才加并截顶，不会在这里替附魔截顶。
+- [NeptuneShock](@ENeptuneShock#NeptuneShock,TXT_SHOCKING,name,cost,proc:25-27,proc:31-32,proc:36-83) 先查充能是否够实例费用 10，不够立即假，够就先扣，空场不退。合格者还要 `Int(10)<5`，成功才从怪向攻击者放电、火花、闪白。在水中且没飞行会把**循环共用的伤害变量**翻倍。再次查存活，伤害小于生命就照打，否则打生命减二，再用与麻痹附魔相同的随机时长延长麻痹；均以武器为来源。每次通过筛选都震屏，至少一次才返回真。另有未被该流程调用的[私有 hit](@ENeptuneShock#hit)，会跳过小于一或已死的情况，仅按本格水面、飞行修正并以闪电陷阱为来源，不能拿它替换循环。
+
+## 网页版怎样拆与核验
+
+建议在 `src/logic/items/weapon/enchantments/` 保留以上十八个同名文件和各自类标识。把 `Weapon` 内部的附魔基类拆到同层 `Enchantment.ts`，用三种显式方法 `procWeapon`、`procWand`、`procRelic`，各接对应武器、两个角色与整数伤害，返回布尔值；保留 `name` 的带参和无参入口、说明和光晕查询。武器层只依赖基类与登记表，表按源码顺序放稳定编号，启动时登记具体构造器，兼容容器的旧类名；不在模块初始化时去读关卡，Slashing 的偏移推迟到首次主动使用类时初始化一次。Instability 从表抽取后按原入口转发，不做运行时类型猜测。
+
+- Death、Fire、Luck、CromLuck、Slashing 各自传准来源对象；Leech 和 Nomnom 共享的可以只是限缺血与治疗通知，不能把满足饥饿或致死尝试挪进通用流程。BuzzSaw 需要随身物品查询、喝露、开关和攻击者重新掷伤接口，不替玩家自动开机。
+- Poison、LokisPoison、Slow、Paralysis、Horror、JupitersHorror 从逻辑层状态登记表取类，附魔和状态即使同名也分开编号；续时、覆盖、延长仍由状态与行动者处理。Shock 用角色引用做访问记录，实时查位置；NeptuneShock、AresLeech 和 LokisPoison 取本层集合和距离，不能共用一个过滤可见敌人的查询。保存由武器写入逻辑层容器，平台只经 `outside.files` 提供读写。
+- 随机数只走 `src/logic/outside.ts` 的 `Random`，不另取墙钟。模板放 `src/content/`；逻辑同步发日志、数值、格子、颜色和电弧快照到 `GameOutput`，`src/render/` 做粒子、闪白、震屏与闪电，`src/ui/` 显示物品说明、日志和快捷栏。附魔不暂停回合，不等动画完成；电弧数组不能交出会被下次触发清空的引用。[闪电提交与复用](@EShock#proc:65-74)
+
+建议用固定抽值、记录每次伤害来源和输出顺序的替身验证：
+
+1. [零伤触电](@EShock#proc:63-74,hit) 仍调用 `Int(1,0)`，Java 向零截断使它得到 1，不能用向下取整或先排好上下界。下跳 `Int(0,1)` 得零，留下弧但不扣血。[随机公式](@Uutils/Random#Int:29-31)
+2. [海神](@ENeptuneShock#proc:56-78) 固定遍历为水、水、陆，三个都通过、非飞行且生命足够，输入 3 应依次打 6、12、12。另测生命 1、盾 0 时，传 −1 会让[盾值增到 1](@actors/Char#damage:284-291)，不要截到零。Java 的散列集合无固定顺序，测试明确指定次序，不要把某一次排序当通则；大数连乘要按有符号 32 位回绕。
+3. [阿瑞斯](@EAresLeech#proc:45-80) 满血打两只合格怪应记录两次零伤、两点充能和日志但返回假；将抽值换成恰等于唯一怪生命的正数且攻击者缺血足够，应跳过那只却治疗一次。两种范围伤害直接遍历原集合，如特殊受伤处理导致[移除怪物](@actors/mobs/Mob#destroy:533-539)，需检验 Java 迭代器在继续取下一项时的并发修改异常，不要默认复制后继续。
+4. 让[普通武器重载的洛基毒](@ELokisPoison#proc:40-63) 循环成功、末次失败，应只有守方中毒且返回假；改从[祝圣连枷](@items/Heap#consecrate:706-709) 真实命中则根本不抽这两次。用[电锯](@EBuzzSaw#proc:43-68) 余量 9 验证整数除法使单参上界为零，不消耗抽值，开机仍打一次。

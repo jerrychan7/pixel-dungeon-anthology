@@ -1,0 +1,7 @@
+$ vite --config webmcp.ignore/validation.config.mts --host 127.0.0.1 --port 5378 --strictPort
+05:01:43 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.4  ready in 2258 ms
+
+  ➜  Local:   http://127.0.0.1:5378/
+05:01:44 [vite] (client) [optimizer] scanning dependencies...

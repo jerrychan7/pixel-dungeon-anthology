@@ -1,0 +1,84 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java** — 82 lines, 17 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfIdentify.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicalInfusion.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java, app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java, app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java, app/src/main/java/com/github/epd/sprout/windows/WndOptions.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.buffs.Invisibility;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.scenes.GameScene;
+9	import com.github.epd.sprout.windows.WndBag;
+10	import com.github.epd.sprout.windows.WndOptions;
+11	import com.watabou.noosa.audio.Sample;
+12	
+13	public abstract class InventoryScroll extends Scroll {
+14	
+15		protected String inventoryTitle = Messages.get(InventoryScroll.class, "title");
+16		protected WndBag.Mode mode = WndBag.Mode.ALL;
+17	
+18		private static final String TXT_WARNING = Messages.get(InventoryScroll.class, "warning");
+19		private static final String TXT_YES = Messages.get(InventoryScroll.class, "yes");
+20		private static final String TXT_NO = Messages.get(InventoryScroll.class, "no");
+21	
+22		@Override
+23		protected void doRead() {
+24	
+25			if (!isKnown()) {
+26				setKnown();
+27				identifiedByUse = true;
+28			} else {
+29				identifiedByUse = false;
+30			}
+31	
+32			GameScene.selectItem(itemSelector, mode, inventoryTitle);
+33		}
+34	
+35		private void confirmCancelation() {
+36			GameScene.show(new WndOptions(name(), TXT_WARNING, TXT_YES, TXT_NO) {
+37				@Override
+38				protected void onSelect(int index) {
+39					switch (index) {
+40						case 0:
+41							curUser.spendAndNext(TIME_TO_READ);
+42							identifiedByUse = false;
+43							break;
+44						case 1:
+45							GameScene.selectItem(itemSelector, mode, inventoryTitle);
+46							break;
+47					}
+48				}
+49	
+50				@Override
+51				public void onBackPressed() {
+52				}
+53			});
+54		}
+55	
+56		protected abstract void onItemSelected(Item item);
+57	
+58		protected static boolean identifiedByUse = false;
+59		protected static WndBag.Listener itemSelector = new WndBag.Listener() {
+60			@Override
+61			public void onSelect(Item item) {
+62				if (item != null) {
+63	
+64					((InventoryScroll) curItem).onItemSelected(item);
+65					curUser.spendAndNext(TIME_TO_READ);
+66	
+67					Sample.INSTANCE.play(Assets.SND_READ);
+68					Invisibility.dispel();
+69	
+70				} else if (identifiedByUse && !((Scroll) curItem).ownedByBook) {
+71	
+72					((InventoryScroll) curItem).confirmCancelation();
+73	
+74				} else if (!((Scroll) curItem).ownedByBook) {
+75	
+76					curItem.collect(curUser.belongings.backpack);
+77	
+78				}
+79			}
+80		};
+81	}
+82	

@@ -1,0 +1,10 @@
+**ghostHP** (field)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:119
+**Signature:** `Group ghostHP`
+
+```java
+119		public Group ghostHP;
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Group (app/src/main/java/com/watabou/noosa/Group.java:6)

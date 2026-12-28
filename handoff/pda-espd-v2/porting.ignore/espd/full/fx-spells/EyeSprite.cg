@@ -1,0 +1,56 @@
+**app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java** — 54 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.effects.Beam;
+8	import com.watabou.noosa.TextureFilm;
+9	
+10	public class EyeSprite extends MobSprite {
+11	
+12		private int attackPos;
+13	
+14		public EyeSprite() {
+15			super();
+16	
+17			texture(Assets.EYE);
+18	
+19			TextureFilm frames = new TextureFilm(texture, 16, 18);
+20	
+21			idle = new Animation(8, true);
+22			idle.frames(frames, 0, 1, 2);
+23	
+24			run = new Animation(12, true);
+25			run.frames(frames, 5, 6);
+26	
+27			attack = new Animation(8, false);
+28			attack.frames(frames, 4, 3);
+29	
+30			die = new Animation(8, false);
+31			die.frames(frames, 7, 8, 9);
+32	
+33			play(idle);
+34		}
+35	
+36		@Override
+37		public void attack(int pos) {
+38			attackPos = pos;
+39			super.attack(pos);
+40		}
+41	
+42		@Override
+43		public void onComplete(Animation anim) {
+44			super.onComplete(anim);
+45	
+46			if (anim == attack) {
+47				if (Dungeon.visible[ch.pos] || Dungeon.visible[attackPos]) {
+48					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+49							.tileCenterToWorld(attackPos)));
+50				}
+51			}
+52		}
+53	}
+54	

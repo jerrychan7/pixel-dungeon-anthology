@@ -1,0 +1,10 @@
+
+Callers of "storeStock" (2):
+
+method com.github.epd.sprout.levels::TownLevel::storeStock (java) — app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:106
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:280
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:349
+

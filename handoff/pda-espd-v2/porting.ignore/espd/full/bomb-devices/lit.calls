@@ -1,0 +1,10 @@
+
+Callers of "lit" (2):
+
+method com.github.epd.sprout.items::Heap::lit (java) — app/src/main/java/com/github/epd/sprout/items/Heap.java:470
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:55
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:59
+

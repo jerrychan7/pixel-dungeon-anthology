@@ -1,0 +1,7 @@
+
+Callers of "FishProtector" (1):
+
+class com.github.epd.sprout.actors.mobs::FishProtector (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:24
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java:5
+

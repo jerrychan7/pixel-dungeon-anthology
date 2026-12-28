@@ -1,0 +1,1 @@
+messages|full/messages/round-02|9751f31ecbd2cfc8d3a0cdca912a5fed29a2155a867eccfda29df177c0babb5b|说明语言选择与物品标签|简单发芽的语言选择与取词如何影响物品识别存档和日志显示，以及视野与寻路如何共用布尔数组

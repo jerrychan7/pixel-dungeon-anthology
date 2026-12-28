@@ -1,0 +1,6 @@
+app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java
+app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java

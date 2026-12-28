@@ -1,0 +1,265 @@
+**app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java** — 263 lines, 30 symbols · used by 9 files: app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/ui/ExitButton.java, app/src/main/java/com/github/epd/sprout/windows/WndGame.java, app/src/main/java/com/github/epd/sprout/windows/WndLangs.java, app/src/main/java/com/github/epd/sprout/windows/WndSettings.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/watabou/noosa/Image.java, app/src/main/java/com/watabou/noosa/TouchArea.java, +1 more
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.github.epd.sprout.Badges;
+8	import com.github.epd.sprout.ShatteredPixelDungeon;
+9	import com.github.epd.sprout.effects.BannerSprites;
+10	import com.github.epd.sprout.effects.Fireball;
+11	import com.github.epd.sprout.messages.Languages;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.ui.Archs;
+14	import com.github.epd.sprout.ui.DonateButton;
+15	import com.github.epd.sprout.ui.ExitButton;
+16	import com.github.epd.sprout.ui.HelpButton;
+17	import com.github.epd.sprout.ui.LanguageButton;
+18	import com.github.epd.sprout.ui.PrefsButton;
+19	import com.github.epd.sprout.ui.RenderedTextMultiline;
+20	import com.github.epd.sprout.ui.TroubleshootingButton;
+21	import com.github.epd.sprout.windows.WndChallenges;
+22	import com.github.epd.sprout.windows.WndEasySettings;
+23	import com.watabou.input.Touchscreen;
+24	import com.watabou.noosa.BitmapText;
+25	import com.watabou.noosa.Camera;
+26	import com.watabou.noosa.Game;
+27	import com.watabou.noosa.Image;
+28	import com.watabou.noosa.RenderedText;
+29	import com.watabou.noosa.TouchArea;
+30	import com.watabou.noosa.audio.Sample;
+31	import com.watabou.noosa.ui.Button;
+32	
+33	import javax.microedition.khronos.opengles.GL10;
+34	
+35	public class TitleScene extends PixelScene {
+36	
+37		@Override
+38		public void create() {
+39	
+40			super.create();
+41			Badges.loadGlobal();
+42	
+43			uiCamera.visible = false;
+44	
+45			int w = Camera.main.width;
+46			int h = Camera.main.height;
+47	
+48			Archs archs = new Archs();
+49			archs.setSize(w, h);
+50			add(archs);
+51	
+52			Image title = BannerSprites.get(BannerSprites.Type.PIXEL_DUNGEON);
+53	
+54			float topRegion = Math.max(95f, h * 0.45f);
+55	
+56			title.x = (w - title.width()) / 2f;
+57			if (ShatteredPixelDungeon.landscape())
+58				title.y = (topRegion - title.height()) / 2f;
+59			else
+60				title.y = 16 + (topRegion - title.height() - 16) / 2f;
+61	
+62			align(title);
+63	
+64			Image signs = new Image(BannerSprites.get(BannerSprites.Type.PIXEL_DUNGEON_SIGNS)) {
+65				private float time = 0;
+66	
+67				@Override
+68				public void update() {
+69					super.update();
+70					am = Math.max(0f, (float)Math.sin( time += Game.elapsed ));
+71					if (time >= 1.5f*Math.PI) time = 0;
+72				}
+73	
+74				@Override
+75				public void draw() {
+76					GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+77					super.draw();
+78					GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+79				}
+80			};
+81			signs.x = title.x + (title.width() - signs.width()) / 2f;
+82			signs.y = title.y;
+83	
+84			//if (Badges.isUnlocked(Badges.Badge.SUPPORTER2)) {}
+85			add(title);
+86			add(signs);
+87			placeTorch(title.x + 22, title.y + 46);
+88			placeTorch(title.x + title.width - 22, title.y + 46);
+89	
+90	
+91			RenderedTextMultiline hint = renderMultiline("请先查看设定->帮助后再开始游戏！\n前面加星号的为推荐阅读项目。", 7);
+92			hint.hardlight(0xFFFF00);
+93			//if (!Badges.isUnlocked(Badges.Badge.SUPPORTER2)) add(hint);
+94	
+95			hint.setPos((topRegion - title.height()) / 2f, 16 + (topRegion - title.height() - 16) / 2f);
+96			align(hint);
+97	
+98			DashboardItem btnBadges = new DashboardItem(Messages.get(this, "badges"), 3) {
+99				@Override
+100				protected void onClick() {
+101					parent.add(new WndEasySettings());
+102				}
+103			};
+104			add(btnBadges);
+105	
+106			DashboardItem btnAbout = new DashboardItem(Messages.get(this, "about"), 1) {
+107				@Override
+108				protected void onClick() {
+109					ShatteredPixelDungeon.switchNoFade(AboutScene.class);
+110				}
+111			};
+112			add(btnAbout);
+113	
+114			DashboardItem btnPlay = new DashboardItem(Messages.get(this, "play"), 0) {
+115				@Override
+116				protected void onClick() {
+117					ShatteredPixelDungeon.switchNoFade(StartScene.class);
+118				}
+119			};
+120			//if (Badges.isUnlocked(Badges.Badge.SUPPORTER2))
+121			add(btnPlay);
+122	
+123			DashboardItem btnRankings = new DashboardItem(Messages.get(this, "rankings"), 2) {
+124				@Override
+125				protected void onClick() {
+126					ShatteredPixelDungeon.switchNoFade(RankingsScene.class);
+127				}
+128			};
+129			add(btnRankings);
+130	
+131			if (ShatteredPixelDungeon.landscape()) {
+132				btnRankings.setPos(w / 2 - btnRankings.width(), topRegion);
+133				btnBadges.setPos(w / 2, topRegion);
+134				btnPlay.setPos(btnRankings.left() - btnPlay.width(), topRegion);
+135				btnAbout.setPos(btnBadges.right(), topRegion);
+136			} else {
+137				btnPlay.setPos(w / 2 - btnPlay.width(), topRegion);
+138				btnRankings.setPos(w / 2, btnPlay.top());
+139				btnBadges.setPos(w / 2 - btnBadges.width(), btnPlay.top() + DashboardItem.SIZE);
+140				btnAbout.setPos(w / 2, btnBadges.top());
+141			}
+142	
+143			BitmapText source = new BitmapText("PD v 1.7.5", font1x);
+144			source.measure();
+145			source.hardlight(0x444444);
+146			source.x = w - source.width();
+147			source.y = h - source.height();
+148			add(source);
+149	
+150			TouchArea changes = new TouchArea(source.x, source.y, source.width, source.height) {
+151				@Override
+152				protected void onClick(Touchscreen.Touch touch) {
+153					ShatteredPixelDungeon.switchNoFade(ChangesScene.class);
+154				}
+155			};
+156			add(changes);
+157	
+158			BitmapText version = new BitmapText("v " + Game.version + "", font1x);
+159			version.measure();
+160			version.hardlight(0xCCCCCC);
+161			version.x = w - version.width();
+162			version.y = h - version.height() - source.height();
+163			add(version);
+164	
+165			TouchArea changes2 = new TouchArea(version.x, version.y, version.width, version.height) {
+166				@Override
+167				protected void onClick(Touchscreen.Touch touch) {
+168					ShatteredPixelDungeon.switchNoFade(ChangesScene.class);
+169				}
+170			};
+171			add(changes2);
+172	
+173			PrefsButton btnPrefs = new PrefsButton();
+174			btnPrefs.setPos(0, 0);
+175			add(btnPrefs);
+176	
+177			LanguageButton btnLang = new LanguageButton();
+178			btnLang.setPos(16, 1);
+179			add(btnLang);
+180	
+181			ExitButton btnExit = new ExitButton();
+182			btnExit.setPos(w - btnExit.width(), 0);
+183			add(btnExit);
+184	
+185			HelpButton btnHelp = new HelpButton();
+186			btnHelp.setPos(w / 4 - (btnHelp.width() / 2), (5 * h) / 6);
+187			if (Messages.lang() == Languages.CHINESE)
+188			add(btnHelp);
+189	
+190			DonateButton btnDonate = new DonateButton();
+191			btnDonate.setPos(w / 2 - (btnDonate.width() / 2), (5 * h) / 6);
+192			if (Messages.lang() == Languages.CHINESE)
+193			add(btnDonate);
+194	
+195			TroubleshootingButton btnTs = new TroubleshootingButton();
+196			btnTs.setPos((3 * w) / 4 - (btnTs.width() / 2), (5 * h) / 6);
+197			if (Messages.lang() == Languages.CHINESE)
+198			add(btnTs);
+199	
+200			fadeIn();
+201		}
+202	
+203		private void placeTorch(float x, float y) {
+204			Fireball fb = new Fireball();
+205			fb.setPos(x, y);
+206			add(fb);
+207		}
+208	
+209		private static class DashboardItem extends Button {
+210	
+211			public static final float SIZE = 48;
+212	
+213			private static final int IMAGE_SIZE = 32;
+214	
+215			private Image image;
+216			private RenderedText label;
+217	
+218			DashboardItem(String text, int index) {
+219				super();
+220	
+221				image.frame(image.texture.uvRect(index * IMAGE_SIZE, 0, (index + 1) * IMAGE_SIZE, IMAGE_SIZE));
+222				this.label.text(text);
+223	
+224				setSize(SIZE, SIZE);
+225			}
+226	
+227			@Override
+228			protected void createChildren() {
+229				super.createChildren();
+230	
+231				image = new Image(Assets.DASHBOARD);
+232				add(image);
+233	
+234				label = renderText(9);
+235				add(label);
+236			}
+237	
+238			@Override
+239			protected void layout() {
+240				super.layout();
+241	
+242				image.x = x + (width - image.width()) / 2;
+243				image.y = y;
+244				align(image);
+245	
+246				label.x = x + (width - label.width()) / 2;
+247				label.y = image.y + image.height() + 2;
+248				align(label);
+249			}
+250	
+251			@Override
+252			protected void onTouchDown() {
+253				image.brightness(1.5f);
+254				Sample.INSTANCE.play(Assets.SND_CLICK, 1, 1, 0.8f);
+255			}
+256	
+257			@Override
+258			protected void onTouchUp() {
+259				image.resetColor();
+260			}
+261		}
+262	}
+263	

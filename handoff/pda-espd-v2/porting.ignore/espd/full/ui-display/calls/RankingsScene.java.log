@@ -1,0 +1,283 @@
+**app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java** — 281 lines, 32 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/windows/WndGame.java, app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/watabou/noosa/ui/Button.java
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import com.github.epd.sprout.Rankings;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.effects.Flare;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.sprites.ItemSprite;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.github.epd.sprout.ui.Archs;
+11	import com.github.epd.sprout.ui.ExitButton;
+12	import com.github.epd.sprout.ui.Icons;
+13	import com.github.epd.sprout.ui.RenderedTextMultiline;
+14	import com.github.epd.sprout.ui.Window;
+15	import com.github.epd.sprout.windows.WndError;
+16	import com.github.epd.sprout.windows.WndRanking;
+17	import com.watabou.noosa.BitmapText;
+18	import com.watabou.noosa.Camera;
+19	import com.watabou.noosa.Image;
+20	import com.watabou.noosa.RenderedText;
+21	import com.watabou.noosa.ui.Button;
+22	import com.watabou.utils.GameMath;
+23	
+24	public class RankingsScene extends PixelScene {
+25	
+26		private static final String TXT_TITLE = Messages.get(RankingsScene.class, "title");
+27		private static final String TXT_TOTAL = Messages.get(RankingsScene.class, "total");
+28		private static final String TXT_NO_GAMES = Messages.get(RankingsScene.class, "no_games");
+29	
+30		private static final String TXT_NO_INFO = Messages.get(RankingsScene.class, "no_info");
+31	
+32		private static final float ROW_HEIGHT_MAX = 20;
+33		private static final float ROW_HEIGHT_MIN = 12;
+34	
+35		private static final float MAX_ROW_WIDTH = 160;
+36	
+37		private static final float GAP = 4;
+38	
+39		private Archs archs;
+40	
+41		@Override
+42		public void create() {
+43	
+44			super.create();
+45	
+46			uiCamera.visible = false;
+47	
+48			int w = Camera.main.width;
+49			int h = Camera.main.height;
+50	
+51			archs = new Archs();
+52			archs.setSize(w, h);
+53			add(archs);
+54	
+55			Rankings.INSTANCE.load();
+56	
+57			RenderedText title = PixelScene.renderText(TXT_TITLE, 9);
+58			title.hardlight(Window.SHPX_COLOR);
+59			title.x = align((w - title.width()) / 2);
+60			title.y = align(GAP);
+61			add(title);
+62	
+63			if (Rankings.INSTANCE.records.size() > 0) {
+64	
+65				// attempts to give each record as much space as possible, ideally
+66				// as much space as portrait mode
+67				float rowHeight = GameMath.gate(ROW_HEIGHT_MIN,
+68						(uiCamera.height - 26) / Rankings.INSTANCE.records.size(),
+69						ROW_HEIGHT_MAX);
+70	
+71				float left = (w - Math.min(MAX_ROW_WIDTH, w)) / 2 + GAP;
+72				float top = align((h - rowHeight * Rankings.INSTANCE.records.size()) / 2);
+73	
+74				int pos = 0;
+75	
+76				for (Rankings.Record rec : Rankings.INSTANCE.records) {
+77					Record row = new Record(pos,
+78							pos == Rankings.INSTANCE.lastRecord, rec);
+79					float offset = rowHeight <= 14 ? pos % 2 == 1 ? 5 : -5 : 0;
+80					row.setRect(left + offset, top + pos * rowHeight, w - left * 2,
+81							rowHeight);
+82					add(row);
+83	
+84					pos++;
+85				}
+86	
+87				if (Rankings.INSTANCE.totalNumber >= Rankings.TABLE_SIZE) {
+88					RenderedText label = PixelScene.renderText(TXT_TOTAL, 8);
+89					label.hardlight(0xCCCCCC);
+90					add(label);
+91	
+92					RenderedText won = PixelScene.renderText(
+93							Integer.toString(Rankings.INSTANCE.wonNumber), 8);
+94					won.hardlight(Window.SHPX_COLOR);
+95					add(won);
+96	
+97					RenderedText total = PixelScene.renderText("/"
+98							+ Rankings.INSTANCE.totalNumber, 8);
+99					total.hardlight(0xCCCCCC);
+100					total.x = align((w - total.width()) / 2);
+101					total.y = align(top + pos * rowHeight + GAP);
+102					add(total);
+103	
+104					float tw = label.width() + won.width() + total.width();
+105					label.x = align((w - tw) / 2);
+106					won.x = label.x + label.width();
+107					total.x = won.x + won.width();
+108					label.y = won.y = total.y = align(h - label.height() - GAP);
+109	
+110				}
+111	
+112			} else {
+113	
+114				RenderedText noRec = PixelScene.renderText(TXT_NO_GAMES, 8);
+115				noRec.hardlight(0xCCCCCC);
+116				noRec.x = align((w - noRec.width()) / 2);
+117				noRec.y = align((h - noRec.height()) / 2);
+118				add(noRec);
+119	
+120			}
+121	
+122			ExitButton btnExit = new ExitButton();
+123			btnExit.setPos(Camera.main.width - btnExit.width(), 0);
+124			add(btnExit);
+125	
+126			fadeIn();
+127		}
+128	
+129		@Override
+130		protected void onBackPressed() {
+131			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+132		}
+133	
+134		public static class Record extends Button {
+135	
+136			private static final float GAP = 4;
+137	
+138			private static final int[] TEXT_WIN = {0xFFFF88, 0xB2B25F};
+139			private static final int[] TEXT_LOSE = {0xDDDDDD, 0x888888};
+140			private static final int FLARE_WIN = 0x888866;
+141			private static final int FLARE_LOSE = 0x666666;
+142	
+143			private Rankings.Record rec;
+144	
+145			protected ItemSprite shield;
+146			private Flare flare;
+147			private BitmapText position;
+148			private RenderedTextMultiline desc;
+149			private Image steps;
+150			private BitmapText depth;
+151			private Image classIcon;
+152			private BitmapText level;
+153	
+154			public Record(int pos, boolean latest, Rankings.Record rec) {
+155				super();
+156	
+157				this.rec = rec;
+158	
+159				if (latest) {
+160					flare = new Flare(6, 24);
+161					flare.angularSpeed = 90;
+162					flare.color(rec.win ? FLARE_WIN : FLARE_LOSE);
+163					addToBack(flare);
+164				}
+165	
+166				if (pos != Rankings.TABLE_SIZE - 1) {
+167					position.text(Integer.toString(pos + 1));
+168				} else
+169					position.text(" ");
+170				position.measure();
+171	
+172				desc.text(rec.info);
+173	
+174	
+175				int odd = pos % 2;
+176	
+177				if (rec.win) {
+178					shield.view(ItemSpriteSheet.AMULET, null);
+179					position.hardlight(TEXT_WIN[odd]);
+180					desc.hardlight(TEXT_WIN[odd]);
+181					depth.hardlight(TEXT_WIN[odd]);
+182					level.hardlight(TEXT_WIN[odd]);
+183				} else {
+184					position.hardlight(TEXT_LOSE[odd]);
+185					desc.hardlight(TEXT_LOSE[odd]);
+186					depth.hardlight(TEXT_LOSE[odd]);
+187					level.hardlight(TEXT_LOSE[odd]);
+188	
+189					if (rec.depth != 0) {
+190						depth.text(Integer.toString(rec.depth));
+191						depth.measure();
+192						steps.copy(Icons.DEPTH_LG.get());
+193	
+194						add(steps);
+195						add(depth);
+196					}
+197	
+198				}
+199	
+200				if (rec.herolevel != 0) {
+201					level.text(Integer.toString(rec.herolevel));
+202					level.measure();
+203					add(level);
+204				}
+205	
+206				classIcon.copy(Icons.get(rec.heroClass));
+207			}
+208	
+209			@Override
+210			protected void createChildren() {
+211	
+212				super.createChildren();
+213	
+214				shield = new ItemSprite(ItemSpriteSheet.TOMB, null);
+215				add(shield);
+216	
+217				position = new BitmapText(PixelScene.font1x);
+218				position.alpha(0.8f);
+219				add(position);
+220	
+221				desc = renderMultiline(7);
+222				add(desc);
+223	
+224				depth = new BitmapText(PixelScene.font1x);
+225				depth.alpha(0.8f);
+226	
+227				steps = new Image();
+228	
+229				classIcon = new Image();
+230				add(classIcon);
+231	
+232				level = new BitmapText(PixelScene.font1x);
+233				level.alpha(0.8f);
+234			}
+235	
+236			@Override
+237			protected void layout() {
+238	
+239				super.layout();
+240	
+241				shield.x = x;
+242				shield.y = y + (height - shield.height) / 2;
+243	
+244				position.x = align(shield.x + (shield.width - position.width()) / 2);
+245				position.y = align(shield.y + (shield.height - position.height())
+246						/ 2 + 1);
+247	
+248				if (flare != null) {
+249					flare.point(shield.center());
+250				}
+251	
+252				classIcon.x = x + width - classIcon.width;
+253				classIcon.y = shield.y;
+254	
+255				level.x = classIcon.x + (classIcon.width - level.width()) / 2f;
+256				level.y = classIcon.y + (classIcon.height - level.height()) / 2f + 1;
+257				align(level);
+258	
+259				steps.x = x + width - steps.width - classIcon.width;
+260				steps.y = shield.y;
+261	
+262				depth.x = steps.x + (steps.width - depth.width()) / 2f;
+263				depth.y = steps.y + (steps.height - depth.height()) / 2f + 1;
+264				align(depth);
+265	
+266				desc.maxWidth((int) (steps.x - (shield.x + shield.width + GAP)));
+267				desc.setPos(shield.x + shield.width + GAP, shield.y + (shield.height - desc.height()) / 2f + 1);
+268				align(desc);
+269			}
+270	
+271			@Override
+272			protected void onClick() {
+273				if (rec.gameFile.length() > 0) {
+274					parent.add(new WndRanking(rec.gameFile));
+275				} else {
+276					parent.add(new WndError(TXT_NO_INFO));
+277				}
+278			}
+279		}
+280	}
+281	

@@ -1,0 +1,21 @@
+{
+  "node": {
+    "id": "class:d47589a034a1c898d095f07032a8e2da",
+    "kind": "class",
+    "name": "Multiplicity",
+    "qualifiedName": "com.github.epd.sprout.items.armor.glyphs::Multiplicity",
+    "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java",
+    "language": "java",
+    "startLine": 21,
+    "endLine": 68,
+    "startColumn": 0,
+    "endColumn": 1,
+    "visibility": "public",
+    "isExported": false,
+    "isAsync": false,
+    "isStatic": false,
+    "isAbstract": false,
+    "updatedAt": 1798293147910
+  },
+  "score": 118.10667958328074
+}

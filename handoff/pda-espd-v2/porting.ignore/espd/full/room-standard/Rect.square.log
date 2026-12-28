@@ -1,0 +1,13 @@
+**square** (method)
+
+**Location:** app/src/main/java/com/watabou/utils/Rect.java:36
+**Signature:** `int ()`
+
+```java
+36		public int square() {
+37			return width() * height();
+38		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** height (app/src/main/java/com/watabou/utils/Rect.java:32), width (app/src/main/java/com/watabou/utils/Rect.java:28)
+**Called by ←** paint (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/FissureRoom.java:24), decorate (app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java:33)

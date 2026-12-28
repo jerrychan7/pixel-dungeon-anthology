@@ -1,0 +1,126 @@
+{
+  "symbol": "tile",
+  "targets": [
+    {
+      "name": "tile",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 67,
+      "id": "method:b69ef9df56bbf395d5baddf41b0efe96",
+      "qualifiedName": "com.github.epd.sprout::DungeonTilemap::tile",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "DungeonTilemap.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "tile",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+        "startLine": 67,
+        "id": "method:b69ef9df56bbf395d5baddf41b0efe96",
+        "qualifiedName": "com.github.epd.sprout::DungeonTilemap::tile",
+        "language": "java"
+      },
+      "roots": [
+        "method:b69ef9df56bbf395d5baddf41b0efe96"
+      ],
+      "callers": [
+        {
+          "id": "method:1fab6875aa9faad89016228180670e40",
+          "name": "WndInfoCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java",
+          "startLine": 23,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:55a9baf280a94681be53a7070ad9dabb",
+          "name": "discover",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:1fab6875aa9faad89016228180670e40",
+          "target": "method:b69ef9df56bbf395d5baddf41b0efe96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap.tile"
+          },
+          "line": 40,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:55a9baf280a94681be53a7070ad9dabb",
+          "target": "method:b69ef9df56bbf395d5baddf41b0efe96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "tile"
+          },
+          "line": 41,
+          "column": 21,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "WndInfoCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java",
+      "startLine": 23,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "discover",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 500,
+  "truncated": false
+}

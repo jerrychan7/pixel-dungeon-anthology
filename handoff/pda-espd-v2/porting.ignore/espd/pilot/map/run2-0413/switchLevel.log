@@ -1,0 +1,34 @@
+
+Callers of "switchLevel" (10):
+
+method com.github.epd.sprout::Dungeon::switchLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:742
+method      portal
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:505
+
+method      fall
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:377
+
+method      restore
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:430, 433
+
+method      returnToSave
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:420
+
+method      resetLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:697
+
+method      returnTo
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:405
+
+method      descend
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:360
+
+method      journalPortal
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:538
+
+method      ascend
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:386, 390, 394
+
+method      resurrect
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:445
+

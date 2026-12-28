@@ -1,0 +1,111 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java** — 109 lines, 17 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.Ghost;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.PixelScene;
+11	import com.github.epd.sprout.sprites.FetidRatSprite;
+12	import com.github.epd.sprout.sprites.GnollTricksterSprite;
+13	import com.github.epd.sprout.sprites.GreatCrabSprite;
+14	import com.github.epd.sprout.ui.NewRedButton;
+15	import com.github.epd.sprout.ui.RenderedTextMultiline;
+16	import com.github.epd.sprout.ui.Window;
+17	import com.github.epd.sprout.utils.GLog;
+18	
+19	public class WndSadGhost extends Window {
+20	
+21		private static final String TXT_RAT = Messages.get(WndSadGhost.class, "rat");
+22		private static final String TXT_GNOLL = Messages.get(WndSadGhost.class, "gnoll");
+23		private static final String TXT_CRAB = Messages.get(WndSadGhost.class, "crab");
+24		private static final String TXT_GIVEITEM = Messages.get(WndSadGhost.class, "giveitem");
+25		private static final String TXT_WEAPON = Messages.get(WndSadGhost.class, "weapon");
+26		private static final String TXT_ARMOR = Messages.get(WndSadGhost.class, "armor");
+27	
+28		private static final int WIDTH = 120;
+29		private static final int BTN_HEIGHT = 20;
+30		private static final float GAP = 2;
+31	
+32		public WndSadGhost(final Ghost ghost, final int type) {
+33	
+34			super();
+35	
+36			IconTitle titlebar = new IconTitle();
+37			RenderedTextMultiline message;
+38			switch (type) {
+39				case 1:
+40				default:
+41					titlebar.icon(new FetidRatSprite());
+42					titlebar.label(Messages.get(WndSadGhost.class, "dr"));
+43					message = PixelScene.renderMultiline(TXT_RAT + TXT_GIVEITEM, 6);
+44					break;
+45				case 2:
+46					titlebar.icon(new GnollTricksterSprite());
+47					titlebar.label(Messages.get(WndSadGhost.class, "dt"));
+48					message = PixelScene.renderMultiline(TXT_GNOLL + TXT_GIVEITEM, 6);
+49					break;
+50				case 3:
+51					titlebar.icon(new GreatCrabSprite());
+52					titlebar.label(Messages.get(WndSadGhost.class, "dc"));
+53					message = PixelScene.renderMultiline(TXT_CRAB + TXT_GIVEITEM, 6);
+54					break;
+55	
+56			}
+57	
+58			titlebar.setRect(0, 0, WIDTH, 0);
+59			add(titlebar);
+60	
+61			message.maxWidth(WIDTH);
+62			message.setPos(0, titlebar.bottom() + GAP);
+63			add(message);
+64	
+65			NewRedButton btnWeapon = new NewRedButton(TXT_WEAPON) {
+66				@Override
+67				protected void onClick() {
+68					selectReward(ghost, Ghost.Quest.weapon);
+69				}
+70			};
+71			btnWeapon.setRect(0, message.top() + message.height() + GAP, WIDTH,
+72					BTN_HEIGHT);
+73			add(btnWeapon);
+74	
+75	
+76			NewRedButton btnArmor = new NewRedButton(TXT_ARMOR) {
+77				@Override
+78				protected void onClick() {
+79					selectReward(ghost, Ghost.Quest.armor);
+80				}
+81			};
+82			btnArmor.setRect(0, btnWeapon.bottom() + GAP, WIDTH, BTN_HEIGHT);
+83			add(btnArmor);
+84	
+85			resize(WIDTH, (int) btnArmor.bottom());
+86	
+87		}
+88	
+89		private void selectReward(Ghost ghost, Item reward) {
+90	
+91			hide();
+92	
+93			if (reward.doPickUp(Dungeon.hero)) {
+94				GLog.i(Messages.get(Hero.class, "have"), reward.name());
+95			} else {
+96				Dungeon.level.drop(reward, ghost.pos).sprite.drop();
+97			}
+98	
+99			if (Dungeon.questTweaks){
+100				GLog.h(Messages.get(Ghost.class, "challenge"));
+101			}
+102	
+103			ghost.yell(Messages.get(WndSadGhost.class, "farewell"));
+104			ghost.die(null);
+105	
+106			Ghost.Quest.complete();
+107		}
+108	}
+109	

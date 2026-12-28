@@ -1,0 +1,43 @@
+
+## 火焰和冻结不是互为反向的操作
+
+火焰不取均值。火焰法杖给可燃路径格和碰撞格分别加一；液火药水若落点可见先飞溅，再看九格，可燃、有角色或有物堆就加火，否则只冒粒子。还有按单格投放的火焰陷阱、植物、燃烧飞镖和宠物吐息，不筛可燃性的九格投放，以及南瓜灯对怪物和英雄的不同用量。[法杖](items/wands/WandOfFirebolt#onZap:35-57) [液火](items/potions/PotionOfLiquidFlame#shatter) [陷阱](levels/traps/FireTrap#trigger) [植物](plants/Firebloom#activate) [飞镖](items/weapon/missiles/IncendiaryDart#onThrow) [吐息](actors/mobs/pets/RedDragon#zap:143-143) [九格](actors/mobs/Yog#act:416-421) [南瓜灯](items/food/JackOLantern#execute:50-71)
+
+`Fire` 按列扫矩形外加一圈，没有默认扩散的 `insideMap` 保护。旧值为正先执行 `burn`，再读取当前值减一；减到非正且可燃才记下旧地形、用 `Level.set` 改余烬并更新格子，可见才通知揭示旧图块。原来没火的可燃格只要四邻有旧火，就直接给四拍、当场烧并扩大范围；其余写零。新火写到 `off` 并计入总量，不能在同轮再沿新火传出去。只要发生过地形转换，从该列起**每列结束**都调用观察，不是全场只调一次。[火势](Fire#Fire,evolve) [地形标志同步](levels/Level#set:953-965)
+
+`burn` 先对角色取燃烧状态，按抵抗情况重设剩余时间，伤害由状态自己行动时处理；然后取当前物堆点燃。宝箱怪生成成功会被点燃并销毁原堆；普通堆遍历物品副本，卷轴与露珠移除，蛋累计受热，肉与坚果烤熟，炸弹移除后爆炸并提前结束。因此不能等换完数组再统一处理物堆。[点燃](Fire#burn) [燃烧](actors/buffs/Burning#reignite,duration,act) [物堆](items/Heap#burn)
+
+`Freezing` 不是行动者。`affect(cell, fire)` 若找到角色，按角色位置是否在水中取不同的随机浮点倍数（水中更长），乘考虑抵抗后的冻结时长并延后到期。首次成功附着还会增加麻痹计数、去掉燃烧与寒冷，并可能打碎随身药水。随后仅当传入火对象时清这一格，再冻物堆，最后才看可见性：可见就发雪粒并返回真，否则假；这个返回值不表示冻结成功。物堆冻结可生成冻结的宝箱怪，也会把神秘肉冻成生肉片、打碎药水、给蛋计数或停掉炸弹引信，药水回调仍可能改变现场。[冻结](Freezing#Freezing,affect) [角色](actors/buffs/Frost#duration,attachTo) [物堆](items/Heap#freeze)
+
+冰霜药水和冰冠花先取一次本层火对象，按限距图逐格调用；药水写成 `affect(...) || visible`，即使前面已有可见格也要继续处理，任一可见才飞溅、播声和鉴定。冰霜法杖只在碰撞格无角色时走这个入口，有角色时有自己的伤害与冻结分支。霜冻戒指的攻击触发传空火对象，即使现场有火也不会由这里直接清火。[药水](items/potions/PotionOfFrost#shatter) [冰冠花](plants/Icecap#activate) [冰杖](items/wands/WandOfFrost#onZap) [戒指](actors/Char#attack:176-180)
+
+## 植被、蛛网和蓄力预警
+
+- `Regrowth` 来自再生法杖或随机法杖，前者先沿路径改草，碰撞格地形合适才按等级播种，后者有固定量分支。默认扩散后总量仍正才按列扫；只处理 `off` 为正的格，却用 `cur > 9` 决定高草。空地、余烬、装饰空地改草或高草，普通草满足阈值才升高。无论地形变没变，都试着给格中角色延长一拍扎根；飞行者不能新附着。第一次改地形后，从这列起每列结束都刷新全图再观察。[杖](items/wands/WandOfRegrowth#onZap:33-48) [随机杖](items/wands/RandomWand#commonEffect:94-106) [生长](Regrowth#Regrowth,evolve) [扎根](actors/buffs/Roots#attachTo,detach)
+- `Foliage` 保持正值不衰减，其余写零；正值格的余烬直接写地图为草并通知更新，不走 `Level.set` 重算标志。每列结束若英雄存活、没有可见敌人且所在格旧值为正，就取阴影状态并重置剩余次数；从第一次遇到可见正值格起每列都尝试登记花园。阴影自己行动时减次数，看到敌人或到期就解除。[花园](Foliage#Foliage,evolve) [阴影](actors/buffs/Shadows#prolong,act)
+- 逃跑的蜘蛛移动前在原位布网，宠物蜘蛛在攻击目标处布网，冷却期间概率触发与冷却结束时用的随机区间不同。黏咕初次蓄力给九格预警，下一阶段改查更远的偏移并要求地图内部且可通行；攻击与等待动画由怪物处理，不由预警伤人。[移动](actors/mobs/Spinner#move) [宠物](actors/mobs/pets/Spider#attackProc) [蓄力](actors/mobs/Goo#doAttack)
+- `Web` 和 `GooWarn` 都懒分配数组，用新量减旧量，差为正才覆盖并加差值，**都没把位置并入矩形**。两者只扫现有矩形，正值减一，否则写零，减后仍正才累加；只有网在此时还尝试给角色延长一拍扎根。预警的 `pos` 字段没有参与定位。矩形为空时基类会重建，但已有非空范围后在远处追加的格可能不被本轮扫描。[蛛网](Web#Web,seed,evolve) [预警](GooWarn#GooWarn,pos,seed,evolve) [何时重建](Blob#act)
+
+## 存档、显示与接口
+
+关卡把表的值作为集合存入，读回按实际类重新放入表。每个对象先交父类存读时间与编号；总量正才按当前层长度找首尾正值，把首下标、原数组长度、包含首尾的连续副本分别写入 `START`、`LENGTH`、`CUR`，中间零值保留，`trim` 的结束参数不含在内。读到 `CUR` 才按存长新建两张零数组，旧档无长度回退到 1024，偏移写回并把每项加进总量，不预先清总量，也不在这里重建范围。缺 `CUR` 的新对象仍可没有数组；不能按读档时当前层的尺寸擅自变长。[关卡](levels/Level#BLOBS,L445-L449,L472-L472) [父类](actors/Actor#storeInBundle,restoreFromBundle) [裁剪与恢复](Blob#CUR,START,LENGTH,storeInBundle,trim,restoreFromBundle)
+
+场景创建时遍历全部对象，把旧发射器引用置空再绑定，之后追加只在引用为空时创建。发射器构造调用 `use`，基类保存引用；发射时总量非正就退出，范围为空会先调用逻辑的 `setupArea`，再取这时的 `cur`，只在可见正值格随机取横纵偏移。读格说明则遍历表，仅总量与该格都正且有说明才追加段落；基类返回空，生长沿用，不能把无说明误当无效果。[场景](scenes/GameScene#create:197-200,addBlobSprite) [绑定与发射](effects/BlobEmitter#BlobEmitter:14-20,emit) [基类](Blob#emitter,use,tileDesc) [格子窗口](windows/WndInfoCell#L49-L60) [生长](Regrowth#use)
+
+各子类 `use` 先调用父类，以下链接也给出各自粒子间隔和格子说明的文字来源：
+
+- 六种气体用各自的气体粒子持续喷发，混乱额外传布尔开关，剧毒雾间隔较长。说明取本类 `desc`。[混乱](ConfusionGas#use,tileDesc) [麻痹](ParalyticGas#use,tileDesc) [恶臭](StenchGas#use,tileDesc) [毒气](ToxicGas#use,tileDesc) [腐化](CorruptGas#use,tileDesc) [剧毒雾](VenomGas#use,tileDesc)
+- 网与蓄力预警也持续喷发，但分别用网粒子与黏咕粒子。火焰、花园、生长则调用 `start`，分别用火苗、光束、当前关卡的叶片。[网](Web#use,tileDesc) [预警](GooWarn#use,tileDesc) [火](Fire#use,tileDesc) [花园](Foliage#use,tileDesc) [生长](Regrowth#use)
+
+## 网页版建议怎么拆
+
+1. `src/logic/actors/blobs/` 下保留同名文件。`Blob.ts` 继承行动者，保留静态 `seed<T>(cell, amount, type): T | null` 和 `volumeAt(cell, type): number`，实例方法另名 `seedAt(level, cell, amount): void`，由静态入口动态分派，房间也可直接调。`clear(cell)`、`setupArea()` 原地修改，`act(): boolean` 只由调度器驱动，`evolve()` 留给子类。关卡持有按具体类区分的表，存档类型用登记编号而非打包后的类名；存读只操作传入容器，外层通过 `outside.files` 同步读写。不要缓存换层前的宽度或换数组前的引用。[投放与行动](Blob#seed:202-210,act,restoreFromBundle) [关卡恢复](levels/Level#L445-L449)
+2. `ConfusionGas`、`ParalyticGas`、`StenchGas`、`VenomGas` 保留不同状态与扫描次序；`ToxicGas`、`CorruptGas` 可共享一个在调用时才抽样的伤害函数，仍传各自实例并保留死亡回调。`Fire`、`Foliage`、`Regrowth` 经逻辑关卡、物堆和英雄接口同步改变地形、状态、观察与日记；`Web`、`GooWarn` 各自覆盖投放与衰减。`Freezing.ts` 单独导出 `affect(cell, fire: Fire | null): boolean`，不用注册行动者。规则抽样用 `outside` 提供的 `Random`，时间只用行动者时钟，不依赖墙钟。[不同抽样](CorruptGas#evolve) [即时冻结](Freezing#affect) [地形](Fire#evolve)
+3. 把场景里加入调度的部分留在逻辑，随后经 `GameOutput` 通知画面；把 `use` 的发射配置及发射器引用移到 `src/render/effects/`，按对象绑定、重建场景时清掉，画面调用逻辑提供的取格接口，按原条件先补空范围再读当前数组。无画面时不能因此跳过行动或强制提前建范围。画面用独立随机源，承担粒子、揭示和地图刷新；逻辑仍同步执行观察、失败和日志通知，不等粒子完成。文字放 `src/content/`，逻辑提供可空说明键，`src/ui/` 按格显示并处理复活选择，不让逻辑引入窗口。[添加](scenes/GameScene#add:590-595) [发射](effects/BlobEmitter#emit) [最终死亡](actors/hero/Hero#reallyDie:1762-1768)
+
+## 容易写错的地方及验证办法
+
+- 取内圈一个四周通畅、旧浓度为 1 的毒气格，放一个最大生命 30 的角色，深度 1。扩散写零，仍应抽一次余数随机并送出 1 点原始伤害。再换成毒气免疫且冻结的普通角色，仍走解除冻结再归零的路径。用整数截断而非浮点除法，保留抽样次数和顺序。[扩散](Blob#evolve:155-169) [伤害](ToxicGas#evolve:29-35) [免疫](actors/Char#damage:256-273)
+- 在空地图中央投足量生长，使邻格从零扩成正值。邻格即使新量很高也只应长普通草；飞行者不扎根。对照一条可燃走廊只在首格投一拍火：第二格当拍就烧物堆，第三格不会因第二格刚起火而着火。记录每列后的观察调用，不能只比最后的地图。[生长](Regrowth#evolve) [飞行](actors/buffs/Roots#attachTo) [火焰](Fire#evolve)
+- 网先投一处并行动一次，再向远处追加，记录矩形、两张数组和总量；远处不在旧矩形内时，可能出现交换后远处为零而另一张数组仍有旧值，主动扩大范围会改变结果。另做读档后首次发射再投网与未发射先投网的对照，验证发射路径也会重建范围。[投网](Web#seed,evolve) [交换](Blob#act) [发射](effects/BlobEmitter#emit)
+- 在第零格投火与越界投火是两种错误位置：前者投放能写，演化扫外圈可读到负下标；后者静态投放中就会报告并返回空。网页数组必须显式检查越界并零初始化，不能用 `undefined` 或自动扩容掩盖失败。再用缺长度且带非零起点的旧档验证数组长度、偏移和累计总量。[入口与恢复](Blob#seed:178-186,seed:198-216,restoreFromBundle) [火焰外圈](Fire#evolve:33-38)

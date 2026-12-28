@@ -1,0 +1,113 @@
+
+Callers of "chooseEnemy" — 20 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::Bee::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:90 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.actors.mobs::Lichen::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:58 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.actors.mobs::Mob::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188 (4):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:126
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:172
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:49
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:65
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:60 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:60 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:61 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.actors.mobs::SeekingBomb::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:54 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.actors.mobs::SeekingClusterBomb::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:62 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.actors.mobs::SteelBee::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:88 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:110 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::MirrorImage::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:83 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::OtilukeNPC::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:71 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::RatKing::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java:33 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::RatKingDen::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKingDen.java:30 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::SeekingBombNPC::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:49 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::SeekingClusterBombNPC::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Tinkerer4::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:51 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Tinkerer5::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:39 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::PET::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:190 (1):
+
+method      chooseEnemy
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:188
+
+
+method com.github.epd.sprout.items.artifacts::DriedRose::GhostHero::chooseEnemy (java) — app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:370 (1):
+
+method      saySpawned
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:311
+

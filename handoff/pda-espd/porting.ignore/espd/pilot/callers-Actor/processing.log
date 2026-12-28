@@ -1,0 +1,10 @@
+
+Callers of "processing" (2):
+
+method com.github.epd.sprout.actors::Actor::processing (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:154
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:429
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:384
+

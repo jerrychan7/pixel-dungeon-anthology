@@ -1,0 +1,144 @@
+**app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java** — 142 lines, 16 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java, app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Bones;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.mobs.Bestiary;
+8	import com.github.epd.sprout.actors.mobs.Mob;
+9	import com.github.epd.sprout.items.Heap;
+10	import com.github.epd.sprout.items.Item;
+11	import com.github.epd.sprout.levels.builders.Builder;
+12	import com.github.epd.sprout.levels.builders.LoopBuilder;
+13	import com.github.epd.sprout.levels.rooms.Room;
+14	import com.github.epd.sprout.levels.rooms.special.RatKingRoom;
+15	import com.github.epd.sprout.levels.rooms.standard.EmptyRoom;
+16	import com.github.epd.sprout.levels.rooms.standard.SewerBossEntranceRoom;
+17	import com.github.epd.sprout.levels.rooms.standard.StandardRoom;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.watabou.utils.Bundle;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.ArrayList;
+23	
+24	public class SewerBossLevel extends SewerLevel {
+25	
+26		{
+27			color1 = 0x48763c;
+28			color2 = 0x59994a;
+29		}
+30	
+31		private int stairs = 0;
+32	
+33		@Override
+34		protected ArrayList<Room> initRooms() {
+35			ArrayList<Room> initRooms = new ArrayList<>();
+36			initRooms.add ( roomEntrance = roomExit = new SewerBossEntranceRoom());
+37	
+38			int standards = standardRooms();
+39			for (int i = 0; i < standards; i++) {
+40				initRooms.add(new EmptyRoom());
+41			}
+42	
+43			initRooms.add(new RatKingRoom());
+44			return initRooms;
+45		}
+46	
+47		@Override
+48		protected int standardRooms() {
+49			//2 to 4, average 3
+50			return 2+Random.chances(new float[]{1, 1, 1});
+51		}
+52	
+53		protected Builder builder(){
+54			return new LoopBuilder()
+55					.setPathLength(1f, new float[]{1})
+56					.setTunnelLength(new float[]{1}, new float[]{1});
+57		}
+58	
+59		protected int nTraps() {
+60			return 0;
+61		}
+62	
+63		@Override
+64		protected void createMobs() {
+65			Mob mob = Bestiary.mob( Dungeon.depth );
+66			Room room;
+67			do {
+68				room = randomRoom(StandardRoom.class);
+69			} while (room == roomEntrance);
+70			mob.pos = pointToCell(room.random());
+71			mobs.add( mob );
+72		}
+73	
+74		@Override
+75		public Actor respawner() {
+76			return null;
+77		}
+78	
+79		@Override
+80		protected void createItems() {
+81			Item item = Bones.get();
+82			if (item != null) {
+83				int pos;
+84				do {
+85					pos = pointToCell(roomEntrance.random());
+86				} while (pos == entrance || solid[pos]);
+87				drop( item, pos ).type = Heap.Type.REMAINS;
+88			}
+89		}
+90	
+91		@Override
+92		public int randomRespawnCell() {
+93			int pos;
+94			do {
+95				pos = pointToCell(roomEntrance.random());
+96			} while (pos == entrance || solid[pos]);
+97			return pos;
+98		}
+99	
+100		public void seal() {
+101			if (entrance != 0) {
+102	
+103				locked = true;
+104	
+105				set(entrance, Terrain.WATER_TILES);
+106				GameScene.updateMap(entrance);
+107				GameScene.ripple(entrance);
+108	
+109				stairs = entrance;
+110				entrance = 0;
+111			}
+112		}
+113	
+114		public void unseal() {
+115			if (stairs != 0) {
+116	
+117				locked = false;
+118	
+119				entrance = stairs;
+120				stairs = 0;
+121	
+122				set(entrance, Terrain.ENTRANCE);
+123				GameScene.updateMap(entrance);
+124	
+125			}
+126		}
+127	
+128		private static final String STAIRS = "stairs";
+129	
+130		@Override
+131		public void storeInBundle(Bundle bundle) {
+132			super.storeInBundle(bundle);
+133			bundle.put(STAIRS, stairs);
+134		}
+135	
+136		@Override
+137		public void restoreFromBundle(Bundle bundle) {
+138			super.restoreFromBundle(bundle);
+139			stairs = bundle.getInt(STAIRS);
+140		}
+141	}
+142	

@@ -1,0 +1,10 @@
+
+Callers of "SokobanTeleportLevel.genPrizeItem" (2):
+
+method com.github.epd.sprout.levels::SokobanTeleportLevel::genPrizeItem (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:205
+method      mobPress
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:423
+
+method      genPrizeItem
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:206
+

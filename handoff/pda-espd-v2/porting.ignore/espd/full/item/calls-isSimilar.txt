@@ -1,0 +1,6 @@
+Callers of "isSimilar" (4):
+method com.github.epd.sprout.items::Item::isSimilar (java) — items/Item.java:296
+  items/Item.java:165
+  actors/buffs/PinCushion.java:17
+  QuickSlot.java:71
+  items/Heap.java:209

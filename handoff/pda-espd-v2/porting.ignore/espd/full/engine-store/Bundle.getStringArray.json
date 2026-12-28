@@ -1,0 +1,165 @@
+{
+  "symbol": "Bundle.getStringArray",
+  "targets": [
+    {
+      "name": "getStringArray",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 161,
+      "id": "method:6ffc11826fb8d3f73d6cb6ab92afda77",
+      "qualifiedName": "com.watabou.utils::Bundle::getStringArray",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "getStringArray",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 161,
+        "id": "method:6ffc11826fb8d3f73d6cb6ab92afda77",
+        "qualifiedName": "com.watabou.utils::Bundle::getStringArray",
+        "language": "java"
+      },
+      "roots": [
+        "method:6ffc11826fb8d3f73d6cb6ab92afda77"
+      ],
+      "callers": [
+        {
+          "id": "method:1e53318e146560adea7abf925386b118",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java",
+          "startLine": 182,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            187
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:be95368df4eccad6e488950f82984790",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+          "startLine": 541,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            546
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e4f3dbe2eff0e85c7fe64f2549448b34",
+          "name": "restore",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:1e53318e146560adea7abf925386b118",
+          "target": "method:6ffc11826fb8d3f73d6cb6ab92afda77",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getStringArray"
+          },
+          "line": 187,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:be95368df4eccad6e488950f82984790",
+          "target": "method:6ffc11826fb8d3f73d6cb6ab92afda77",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getStringArray"
+          },
+          "line": 546,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:e4f3dbe2eff0e85c7fe64f2549448b34",
+          "target": "method:6ffc11826fb8d3f73d6cb6ab92afda77",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.getStringArray"
+          },
+          "line": 60,
+          "column": 19,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java",
+      "startLine": 182,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        187
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Generator.java",
+      "startLine": 541,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        546
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restore",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 5000,
+  "truncated": false
+}

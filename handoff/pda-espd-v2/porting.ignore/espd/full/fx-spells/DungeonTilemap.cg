@@ -1,0 +1,85 @@
+**app/src/main/java/com/github/epd/sprout/DungeonTilemap.java** — 83 lines, 15 symbols · used by 45 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java, app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java, app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java, app/src/main/java/com/github/epd/sprout/effects/FloatingText.java, app/src/main/java/com/github/epd/sprout/effects/Lightning.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, +37 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.watabou.noosa.Image;
+6	import com.watabou.noosa.TextureFilm;
+7	import com.watabou.noosa.Tilemap;
+8	import com.watabou.noosa.tweeners.AlphaTweener;
+9	import com.watabou.utils.Point;
+10	import com.watabou.utils.PointF;
+11	
+12	public class DungeonTilemap extends Tilemap {
+13	
+14		public static final int SIZE = 16;
+15	
+16		private static DungeonTilemap instance;
+17	
+18		public DungeonTilemap() {
+19			super(Dungeon.level.tilesTex(), new TextureFilm(
+20					Dungeon.level.tilesTex(), SIZE, SIZE));
+21			map(Dungeon.level.map, Dungeon.level.getWidth());
+22	
+23			instance = this;
+24		}
+25	
+26		public int screenToTile(int x, int y) {
+27			Point p = camera().screenToCamera(x, y).offset(this.point().negate())
+28					.invScale(SIZE).floor();
+29			return p.x >= 0 && p.x < Dungeon.level.getWidth() && p.y >= 0 && p.y < Dungeon.level.getHeight() ? p.x
+30					+ p.y * Dungeon.level.getWidth()
+31					: -1;
+32		}
+33	
+34		@Override
+35		public boolean overlapsPoint(float x, float y) {
+36			return true;
+37		}
+38	
+39		public void discover(int pos, int oldValue) {
+40	
+41			final Image tile = tile(oldValue);
+42			tile.point(tileToWorld(pos));
+43	
+44			// For bright mode
+45			tile.rm = tile.gm = tile.bm = rm;
+46			tile.ra = tile.ga = tile.ba = ra;
+47			parent.add(tile);
+48	
+49			parent.add(new AlphaTweener(tile, 0, 0.6f) {
+50				@Override
+51				protected void onComplete() {
+52					tile.killAndErase();
+53					killAndErase();
+54				}
+55			});
+56		}
+57	
+58		public static PointF tileToWorld(int pos) {
+59			return new PointF(pos % Dungeon.level.getWidth(), pos / Dungeon.level.getWidth()).scale(SIZE);
+60		}
+61	
+62		public static PointF tileCenterToWorld(int pos) {
+63			return new PointF((pos % Dungeon.level.getWidth() + 0.5f) * SIZE,
+64					(pos / Dungeon.level.getWidth() + 0.5f) * SIZE);
+65		}
+66	
+67		public static Image tile(int index) {
+68			Image img = new Image(instance.texture);
+69			img.frame(instance.tileset.get(index));
+70			return img;
+71		}
+72	
+73		@Override
+74		public boolean overlapsScreenPoint(int x, int y) {
+75			return true;
+76		}
+77	
+78		@Override
+79		protected boolean needsRender(int pos) {
+80			return (Dungeon.level.discoverable[pos] || Dungeon.level.map[pos] == Terrain.CHASM) && Dungeon.level.map[pos] != Terrain.WATER;
+81		}
+82	}
+83	

@@ -1,0 +1,537 @@
+{
+  "symbol": "SparseArray",
+  "depth": 1,
+  "targets": [
+    {
+      "name": "SparseArray",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+      "startLine": 7,
+      "id": "class:aecc2133dbb2fb245b69223397c131dd",
+      "qualifiedName": "com.watabou.utils::SparseArray",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "SparseArray",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+        "startLine": 7,
+        "id": "class:aecc2133dbb2fb245b69223397c131dd",
+        "qualifiedName": "com.watabou.utils::SparseArray",
+        "language": "java"
+      },
+      "roots": [
+        "class:aecc2133dbb2fb245b69223397c131dd"
+      ],
+      "nodeCount": 19,
+      "edgeCount": 20,
+      "affected": [
+        {
+          "id": "class:aecc2133dbb2fb245b69223397c131dd",
+          "name": "SparseArray",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+          "startLine": 7
+        },
+        {
+          "id": "method:02ceec6ab878abc2c471732624311af3",
+          "name": "values",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+          "startLine": 18
+        },
+        {
+          "id": "method:0ee67a524cf91e06d6585289b2591a46",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 459
+        },
+        {
+          "id": "method:e42baba6adbbc29c9a19c0dc241a9613",
+          "name": "updateFieldOfView",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 1348
+        },
+        {
+          "id": "method:c58c1c9cb5dacf061733ac820b7f0a38",
+          "name": "keyArray",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+          "startLine": 9
+        },
+        {
+          "id": "method:78f9cffb0e83b8848b75648e61a1e22b",
+          "name": "saveGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 918
+        },
+        {
+          "id": "namespace:14dbc189431fd527514754de8634fb86",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:818db5078bedde016e57eb1a000d9b78",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:b19557bf7770552ab00b24ff7ce6d8c7",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+          "startLine": 2
+        },
+        {
+          "id": "constant:ac3a0edd51c2b4daaf8a8b25eb9ba4af",
+          "name": "CHAPTERS",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+          "startLine": 39
+        },
+        {
+          "id": "constant:be6af6d576453b047eebaa5f9bf27bf9",
+          "name": "stacks",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+          "startLine": 25
+        },
+        {
+          "id": "method:40b2460696306f0301c0717fa6b1a816",
+          "name": "init",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 172
+        },
+        {
+          "id": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "name": "loadGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1053
+        },
+        {
+          "id": "method:d770d86511cdbdcfcfff6c7c73e9a2c2",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 187
+        },
+        {
+          "id": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 390
+        },
+        {
+          "id": "field:389a817236ccea7c93fc87ea980eb19d",
+          "name": "droppedItems",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 168
+        },
+        {
+          "id": "field:461339884777ab7fa2dec1878896c082",
+          "name": "heaps",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 154
+        },
+        {
+          "id": "field:53e0c76b9387a012defd72d2529495fc",
+          "name": "plants",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 156
+        }
+      ],
+      "edges": [
+        {
+          "source": "class:aecc2133dbb2fb245b69223397c131dd",
+          "target": "method:02ceec6ab878abc2c471732624311af3",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:0ee67a524cf91e06d6585289b2591a46",
+          "target": "method:02ceec6ab878abc2c471732624311af3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "plants.values"
+          },
+          "line": 470,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:e42baba6adbbc29c9a19c0dc241a9613",
+          "target": "method:02ceec6ab878abc2c471732624311af3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "heaps.values"
+          },
+          "line": 1425,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "class:aecc2133dbb2fb245b69223397c131dd",
+          "target": "method:c58c1c9cb5dacf061733ac820b7f0a38",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:78f9cffb0e83b8848b75648e61a1e22b",
+          "target": "method:c58c1c9cb5dacf061733ac820b7f0a38",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "droppedItems.keyArray"
+          },
+          "line": 959,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "namespace:14dbc189431fd527514754de8634fb86",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.SparseArray"
+          },
+          "line": 80,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.SparseArray"
+          },
+          "line": 85,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:818db5078bedde016e57eb1a000d9b78",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.SparseArray"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b19557bf7770552ab00b24ff7ce6d8c7",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.SparseArray"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "constant:ac3a0edd51c2b4daaf8a8b25eb9ba4af",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 39,
+          "column": 53,
+          "provenance": null
+        },
+        {
+          "source": "constant:be6af6d576453b047eebaa5f9bf27bf9",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 25,
+          "column": 68,
+          "provenance": null
+        },
+        {
+          "source": "method:40b2460696306f0301c0717fa6b1a816",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 206,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 1178,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:d770d86511cdbdcfcfff6c7c73e9a2c2",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 332,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:fbf8ecd3705b9ed7425634939349d51c",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 401,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "constant:ac3a0edd51c2b4daaf8a8b25eb9ba4af",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 39,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "constant:be6af6d576453b047eebaa5f9bf27bf9",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 25,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "field:389a817236ccea7c93fc87ea980eb19d",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 168,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:461339884777ab7fa2dec1878896c082",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 154,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "field:53e0c76b9387a012defd72d2529495fc",
+          "target": "class:aecc2133dbb2fb245b69223397c131dd",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SparseArray"
+          },
+          "line": 156,
+          "column": 8,
+          "provenance": null
+        }
+      ]
+    }
+  ],
+  "nodeCount": 19,
+  "edgeCount": 20,
+  "affected": [
+    {
+      "name": "SparseArray",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+      "startLine": 7
+    },
+    {
+      "name": "values",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+      "startLine": 18
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 459
+    },
+    {
+      "name": "updateFieldOfView",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 1348
+    },
+    {
+      "name": "keyArray",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+      "startLine": 9
+    },
+    {
+      "name": "saveGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 918
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+      "startLine": 2
+    },
+    {
+      "name": "CHAPTERS",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndStory.java",
+      "startLine": 39
+    },
+    {
+      "name": "stacks",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+      "startLine": 25
+    },
+    {
+      "name": "init",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 172
+    },
+    {
+      "name": "loadGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1053
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 187
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 390
+    },
+    {
+      "name": "droppedItems",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 168
+    },
+    {
+      "name": "heaps",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 154
+    },
+    {
+      "name": "plants",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 156
+    }
+  ]
+}

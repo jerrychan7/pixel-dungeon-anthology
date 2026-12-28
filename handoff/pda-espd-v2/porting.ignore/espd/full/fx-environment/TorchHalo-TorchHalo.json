@@ -1,0 +1,194 @@
+{
+  "symbol": "TorchHalo",
+  "targets": [
+    {
+      "name": "TorchHalo",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java",
+      "startLine": 11,
+      "id": "class:bc18a55e8a87510a9e49f8f140f02de7",
+      "qualifiedName": "com.github.epd.sprout.effects::TorchHalo",
+      "language": "java"
+    },
+    {
+      "name": "TorchHalo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java",
+      "startLine": 17,
+      "id": "method:7a06813648a9db813db9563c672fdc4d",
+      "qualifiedName": "com.github.epd.sprout.effects::TorchHalo::TorchHalo",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "TorchHalo.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "TorchHalo",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java",
+        "startLine": 11,
+        "id": "class:bc18a55e8a87510a9e49f8f140f02de7",
+        "qualifiedName": "com.github.epd.sprout.effects::TorchHalo",
+        "language": "java"
+      },
+      "roots": [
+        "class:bc18a55e8a87510a9e49f8f140f02de7"
+      ],
+      "callers": [
+        {
+          "id": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5675e85c99032bb2823b8fe576b3c4e9",
+          "name": "add",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 241,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            265
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:72c357cff8cf2ad077cff8d29b158a8f",
+          "name": "halo",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 64,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            64
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "target": "class:bc18a55e8a87510a9e49f8f140f02de7",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.TorchHalo"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:5675e85c99032bb2823b8fe576b3c4e9",
+          "target": "class:bc18a55e8a87510a9e49f8f140f02de7",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TorchHalo"
+          },
+          "line": 265,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "field:72c357cff8cf2ad077cff8d29b158a8f",
+          "target": "class:bc18a55e8a87510a9e49f8f140f02de7",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "TorchHalo"
+          },
+          "line": 64,
+          "column": 11,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 2000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "TorchHalo",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java",
+        "startLine": 17,
+        "id": "method:7a06813648a9db813db9563c672fdc4d",
+        "qualifiedName": "com.github.epd.sprout.effects::TorchHalo::TorchHalo",
+        "language": "java"
+      },
+      "roots": [
+        "method:7a06813648a9db813db9563c672fdc4d"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "add",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 241,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        265
+      ],
+      "recursive": false
+    },
+    {
+      "name": "halo",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 64,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        64
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 2000,
+  "truncated": false
+}

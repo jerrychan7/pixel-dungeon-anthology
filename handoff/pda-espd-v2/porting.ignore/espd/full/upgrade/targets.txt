@@ -1,0 +1,10 @@
+app/src/main/java/com/github/epd/sprout/items/consumables/AdamantArmor.java
+app/src/main/java/com/github/epd/sprout/items/consumables/AdamantRing.java
+app/src/main/java/com/github/epd/sprout/items/consumables/AdamantWand.java
+app/src/main/java/com/github/epd/sprout/items/consumables/AdamantWeapon.java
+app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java
+app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java
+app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobRed.java
+app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobViolet.java
+app/src/main/java/com/github/epd/sprout/items/consumables/UpgradeBlobYellow.java
+app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java

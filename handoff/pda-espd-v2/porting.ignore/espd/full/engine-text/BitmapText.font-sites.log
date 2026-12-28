@@ -1,0 +1,5 @@
+
+Callers of "BitmapText.font" (0):
+
+field com.watabou.noosa::BitmapText::font (java) — app/src/main/java/com/watabou/noosa/BitmapText.java:18
+[i] No callers found for "BitmapText.font"

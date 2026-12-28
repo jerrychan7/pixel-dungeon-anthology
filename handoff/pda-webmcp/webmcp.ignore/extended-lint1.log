@@ -1,0 +1,229 @@
+$ oxlint src/ui/webmcp/WebMcp.tsx src/ui/webmcp/lifecycle.ts src/ui/webmcp/dungeon.ts src/ui/webmcp/chrome.ts src/ui/webmcp/requests.ts src/ui/webmcp/views.ts src/ui/webmcp/actions.ts src/ui/webmcp/webmcp.css src/ui/game-view.ts src/ui/windows/WindowHost.tsx src/ui/windows/GameWindow.tsx src/ui/windows/WndSettings.tsx src/ui/windows/settings-game.ts src/ui/pages/DungeonPage.tsx
+
+  x eslint(max-params): Function 'connectSettings' has too many parameters (6). Maximum allowed is 5.
+     ,-[src/ui/game-view.ts:145:25]
+ 144 |     
+ 145 | ,-> function connectSettings(
+ 146 | |     scene: GameScene,
+ 147 | |     hud: HudState,
+ 148 | |     queries: typeof GameQueries,
+ 149 | |     input: GameInput,
+ 150 | |     webMcp: ToolSetting | undefined,
+ 151 | |     setFrozen: (on: boolean) => void,
+ 152 | `-> ) {
+ 153 |       setSettingsGame({
+     `----
+  help: This rule enforces a maximum number of parameters allowed in function definitions.
+
+  x eslint(max-lines-per-function): The function `startDungeon` has too many lines (203). Maximum allowed is 200.
+     ,-[src/ui/game-view.ts:175:1]
+ 174 |     /** 接上逻辑的事件和提问，开一局新的，返回地牢场景的类和撤销的办法。 */
+ 175 | ,-> function startDungeon({ images, launch, switchScene, exit, onError, ui, canDraw }: DungeonOptions) {
+ 176 | |     let hud: HudState | null = null;
+ 177 | |     let stopLog = () => {};
+ 178 | |     const diagnostics = createDiagnostics(launch.kind, () => ({ halted, leaving }));
+ 179 | |     const { queries, input } = guardedLogic(diagnostics, onError);
+ ... : |   
+ 404 | |         stopped = true;
+ 405 | |         stopUi();
+ 406 | |       },
+ 407 | |     };
+ 408 | `-> }
+ 409 |     
+     `----
+  help: Consider splitting it into smaller functions.
+
+  x eslint(complexity): function `view` has a complexity of 17. Maximum allowed is 15.
+     ,-[src/ui/webmcp/dungeon.ts:184:3]
+ 183 |     
+ 184 | ,->   function view(active: boolean): State {
+ 185 | |       const hud = options.hud();
+ 186 | |       if (!drawn || !hud) return null;
+ 187 | |       if (!drawn.alive || hud.aim() !== null) return 'blocked';
+ 188 | |       if (stack.top) return active ? menu(stack.top) : 'blocked';
+ ... : |   
+ 201 | |       const health = { hp: state.hp, ht: state.ht };
+ 202 | |       if (!cells) return health;
+ 203 | |       const nearby = cells.filter(({ dx, dy }) => Math.max(Math.abs(dx), Math.abs(dy)) === 1);
+ 204 | |       return { ...health, nearby };
+ 205 | `->   }
+ 206 |     
+     `----
+
+  x eslint(complexity): function `clicked` has a complexity of 19. Maximum allowed is 15.
+     ,-[src/ui/webmcp/dungeon.ts:212:3]
+ 211 |     
+ 212 | ,->   function clicked(command: Command, plan: Plan, before: HudView): Receipt {
+ 213 | |       const previous = stack.top;
+ 214 | |       question = null;
+ 215 | |       if (command.action === 'tap_neighbor') {
+ 216 | |         const cell = relativeCell(before.pos, command.dx, command.dy);
+ ... : |   
+ 230 | |         return after.ready ? 'not_accepted' : 'unknown';
+ 231 | |       }
+ 232 | |       // 仅收起详情和背包不能证明使用成功。要看到新的问题、角色动作、耗时或生命值变化。
+ 233 | |       return pose || !after.ready || after.hp !== before.hp ? 'field' : 'unknown';
+ 234 | `->   }
+ 235 |     
+     `----
+
+  x eslint(complexity): private method `check` has a complexity of 17. Maximum allowed is 15.
+     ,-[src/ui/webmcp/actions.ts:160:16]
+ 159 |     
+ 160 | ,->   private check(reg: Registration, command: Command): Plan | Result {
+ 161 | |       if (this.mode !== 'operate') return { status: 'denied' };
+ 162 | |       if (reg.pending || this.settling) return { status: 'busy' };
+ 163 | |       const previous = this.used.get(command.requestId);
+ 164 | |       if (previous !== undefined)
+ ... : |   
+ 177 | |       // 对话和选物品是回复游戏已经提出的问题，不要求英雄能开始下一回合。
+ 178 | |       if (command.action !== 'answer_dialog' && command.action !== 'pick_item' && !this.game.ready())
+ 179 | |         return { status: 'busy' };
+ 180 | |       return plan;
+ 181 | `->   }
+ 182 |     
+     `----
+
+  x eslint(complexity): method `drawn` has a complexity of 20. Maximum allowed is 15.
+     ,-[src/ui/webmcp/actions.ts:243:8]
+ 242 |     
+ 243 | ,->   drawn() {
+ 244 | |       if (this.disposed || this.panel.mode === 'consent') return;
+ 245 | |       if (!this.game.foreground()) {
+ 246 | |         this.suspend();
+ 247 | |         return;
+ ... : |   
+ 270 | |         void this.connect(reg);
+ 271 | |       }
+ 272 | |       const pending = reg.pending;
+ 273 | |       if (pending?.receipt) pending.finish(outcome(pending, reg.frame));
+ 274 | `->   }
+ 275 |     }
+     `----
+
+  x typescript(strict-boolean-expressions): Unexpected value in conditional. A union of different types has inconsistent truthiness.
+     ,-[src/ui/webmcp/actions.ts:251:12]
+ 250 |     if (this.mode === 'off') {
+ 251 |       if (!view || view === 'blocked') this.show({ mode: 'hidden' });
+     :            ^^^^
+ 252 |       else if (this.panel.mode === 'hidden') this.show({ mode: 'off' });
+     `----
+
+  x typescript(strict-boolean-expressions): Unexpected value in conditional. A union of different types has inconsistent truthiness.
+     ,-[src/ui/webmcp/actions.ts:255:10]
+ 254 |     }
+ 255 |     if (!view || view === 'blocked') {
+     :          ^^^^
+ 256 |       this.invalidate();
+     `----
+
+  x typescript(strict-boolean-expressions): Unexpected nullable boolean value in conditional.
+     ,-[src/ui/webmcp/dungeon.ts:107:18]
+ 106 |   const canvas = document.querySelector<HTMLCanvasElement>('canvas.game-canvas');
+ 107 |   if (!scene || !canvas?.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
+     :                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 108 |     return null;
+     `----
+  help: Handle the nullish case explicitly.
+
+  x typescript(strict-boolean-expressions): Unexpected nullable boolean value in conditional.
+     ,-[src/ui/webmcp/dungeon.ts:159:10]
+ 158 |     const element = dialogFor(top);
+ 159 |     if (!element?.open) return null;
+     :          ^^^^^^^^^^^^^
+ 160 |     if (document.querySelectorAll('.pd-window[open]').length !== stack.entries.length) return null;
+     `----
+  help: Handle the nullish case explicitly.
+
+  x typescript(strict-boolean-expressions): Unexpected nullable number value in conditional.
+     ,-[src/ui/webmcp/dungeon.ts:170:10]
+ 169 |     const tiles = shownCells(options.scene(), pos, true);
+ 170 |     if (!tiles?.length) return null;
+     :          ^^^^^^^^^^^^^
+ 171 |     return {
+     `----
+  help: Handle the nullish and zero cases explicitly.
+
+  x typescript(strict-boolean-expressions): Unexpected value in conditional. A union of different types has inconsistent truthiness.
+     ,-[src/ui/webmcp/dungeon.ts:202:10]
+ 201 |     const health = { hp: state.hp, ht: state.ht };
+ 202 |     if (!cells) return health;
+     :          ^^^^^
+ 203 |     const nearby = cells.filter(({ dx, dy }) => Math.max(Math.abs(dx), Math.abs(dy)) === 1);
+     `----
+
+  x typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`.
+     ,-[src/ui/game-view.ts:193:14]
+ 192 |     exit: leaveDungeon,
+ 193 |     content: windows.content,
+     :              ^^^^^^^^^^^^^^^|
+     :                     |       `-- This reference may be unbound and lose `this` context
+ 194 |     wide: () => window.innerWidth > window.innerHeight,
+     `----
+  help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+
+  x typescript(no-unnecessary-condition): Unnecessary conditional, value is always falsy.
+     ,-[src/ui/webmcp/dungeon.ts:223:9]
+ 222 |     }
+ 223 |     if (question) return 'question';
+     :         ^^^^^^^^
+ 224 |     if (command.action === 'answer_dialog' || command.action === 'pick_item') {
+     `----
+  help: The checked value has type `null`.
+
+  x typescript(strict-boolean-expressions): Unexpected nullish value in conditional. The expression is always falsy.
+     ,-[src/ui/webmcp/dungeon.ts:223:9]
+ 222 |     }
+ 223 |     if (question) return 'question';
+     :         ^^^^^^^^
+ 224 |     if (command.action === 'answer_dialog' || command.action === 'pick_item') {
+     `----
+
+  x typescript(no-confusing-void-expression): Returning a void expression from an arrow function shorthand is forbidden.
+    ,-[src/ui/webmcp/WebMcp.tsx:89:34]
+ 88 |                   aria-pressed={mode === 'off'}
+ 89 |                   onClick={() => panel.choose('off')}
+    :                                  ^^^^^^^^^^^^^^^^^^^
+ 90 |                 >
+    `----
+  help: Add braces to the arrow function.
+
+  x typescript(no-confusing-void-expression): Returning a void expression from an arrow function shorthand is forbidden.
+    ,-[src/ui/webmcp/WebMcp.tsx:97:41]
+ 96 |                   aria-pressed={mode === 'read'}
+ 97 |                   onClick={choose(() => panel.choose('read'))}
+    :                                         ^^^^^^^^^^^^^^^^^^^^
+ 98 |                 >
+    `----
+  help: Add braces to the arrow function.
+
+  x typescript(no-confusing-void-expression): Returning a void expression from an arrow function shorthand is forbidden.
+     ,-[src/ui/webmcp/WebMcp.tsx:115:37]
+ 114 |               class="pd-webmcp-allow"
+ 115 |               onClick={choose(() => panel.choose('operate'))}
+     :                                     ^^^^^^^^^^^^^^^^^^^^^^^
+ 116 |             >
+     `----
+  help: Add braces to the arrow function.
+
+  x typescript(strict-boolean-expressions): Unexpected nullable boolean value in conditional.
+     ,-[src/ui/webmcp/WebMcp.tsx:131:12]
+ 130 |   if (panel.mode === 'consent')
+ 131 |     return props.inWindow ? null : <PermissionDialog panel={panel} mode={mode()} />;
+     :            ^^^^^^^^^^^^^^
+ 132 |   if (panel.mode === 'off' || panel.mode === 'failed') {
+     `----
+  help: Handle the nullish case explicitly.
+
+  x typescript(strict-boolean-expressions): Unexpected nullable boolean value in conditional.
+     ,-[src/ui/webmcp/WebMcp.tsx:133:9]
+ 132 |   if (panel.mode === 'off' || panel.mode === 'failed') {
+ 133 |     if (props.inWindow) return null;
+     :         ^^^^^^^^^^^^^^
+ 134 |     let trigger: HTMLButtonElement | undefined;
+     `----
+  help: Handle the nullish case explicitly.
+
+Found 0 warnings and 20 errors.
+Finished in 902ms on 13 files with 141 rules using 28 threads.
+[ELIFECYCLE] Command failed with exit code 1.

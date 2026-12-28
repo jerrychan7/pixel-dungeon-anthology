@@ -1,0 +1,68 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java** — 66 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+
+1	
+2	package com.github.epd.sprout.items.armor.glyphs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Invisibility;
+9	import com.github.epd.sprout.items.armor.Armor;
+10	import com.github.epd.sprout.items.armor.Armor.Glyph;
+11	import com.github.epd.sprout.items.wands.WandOfBlink;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.scenes.GameScene;
+15	import com.github.epd.sprout.sprites.ItemSprite;
+16	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+17	import com.watabou.utils.Random;
+18	
+19	public class Displacement extends Glyph {
+20	
+21		private static final String TXT_DISPLACEMENT = Messages.get(Displacement.class, "name");
+22	
+23		private static ItemSprite.Glowing BLUE = new ItemSprite.Glowing(0x66AAFF);
+24	
+25		@Override
+26		public int proc(Armor armor, Char attacker, Char defender, int damage) {
+27	
+28			if (Dungeon.bossLevel()) {
+29				return damage;
+30			}
+31	
+32			float LEVEL = 0.333f;
+33			if (defender.HP > defender.HT * LEVEL) {
+34				return damage;
+35			}
+36	
+37			int nTries = (armor.level < 0 ? 1 : armor.level + 1) * 5;
+38			for (int i = 0; i < nTries; i++) {
+39				int pos = Random.Int(Dungeon.level.getLength());
+40				if (Dungeon.visible[pos] && Level.passable[pos]
+41						&& Actor.findChar(pos) == null) {
+42	
+43					WandOfBlink.appear(defender, pos);
+44					Dungeon.level.press(pos, defender);
+45					Buff.affect(defender, Invisibility.class, Invisibility.DURATION);
+46					Dungeon.observe();
+47					GameScene.updateFog();
+48	
+49					break;
+50				}
+51			}
+52	
+53			return damage;
+54		}
+55	
+56		@Override
+57		public String name(String weaponName) {
+58			return String.format(TXT_DISPLACEMENT, weaponName);
+59		}
+60	
+61		@Override
+62		public Glowing glowing() {
+63			return BLUE;
+64		}
+65	}
+66	

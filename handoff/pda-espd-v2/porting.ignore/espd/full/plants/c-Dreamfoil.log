@@ -1,0 +1,10 @@
+
+Callers of "Dreamfoil" (2):
+
+class com.github.epd.sprout.plants::Dreamfoil (java) — app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java:21
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:38
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:134
+

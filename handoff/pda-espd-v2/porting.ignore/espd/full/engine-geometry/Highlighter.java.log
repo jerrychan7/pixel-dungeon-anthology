@@ -1,0 +1,63 @@
+**app/src/main/java/com/watabou/utils/Highlighter.java** — 61 lines, 9 symbols · no other indexed file depends on it
+
+1	package com.watabou.utils;
+2	
+3	import java.util.regex.Matcher;
+4	import java.util.regex.Pattern;
+5	
+6	public class Highlighter {
+7	
+8		private static final Pattern HIGHLIGHTER = Pattern.compile("_(.*?)_");
+9		private static final Pattern STRIPPER = Pattern.compile("[ \n]");
+10	
+11		public String text;
+12	
+13		public boolean[] mask;
+14	
+15		public Highlighter(String text) {
+16	
+17			String stripped = STRIPPER.matcher(text).replaceAll("");
+18			mask = new boolean[stripped.length()];
+19	
+20			Matcher m = HIGHLIGHTER.matcher(stripped);
+21	
+22			int pos = 0;
+23			int lastMatch = 0;
+24	
+25			while (m.find()) {
+26				pos += (m.start() - lastMatch);
+27				int groupLen = m.group(1).length();
+28				for (int i = pos; i < pos + groupLen; i++) {
+29					mask[i] = true;
+30				}
+31				pos += groupLen;
+32				lastMatch = m.end();
+33			}
+34	
+35			m.reset(text);
+36			StringBuffer sb = new StringBuffer();
+37			while (m.find()) {
+38				m.appendReplacement(sb, m.group(1));
+39			}
+40			m.appendTail(sb);
+41	
+42			this.text = sb.toString();
+43		}
+44	
+45		public boolean[] inverted() {
+46			boolean[] result = new boolean[mask.length];
+47			for (int i = 0; i < result.length; i++) {
+48				result[i] = !mask[i];
+49			}
+50			return result;
+51		}
+52	
+53		public boolean isHighlighted() {
+54			for (int i = 0; i < mask.length; i++) {
+55				if (mask[i]) {
+56					return true;
+57				}
+58			}
+59			return false;
+60		}
+61	}

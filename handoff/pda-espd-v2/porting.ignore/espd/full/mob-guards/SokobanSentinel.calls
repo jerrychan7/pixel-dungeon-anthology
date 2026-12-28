@@ -1,0 +1,27 @@
+
+Callers of "SokobanSentinel" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.actors.mobs::SokobanSentinel (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:22 (6):
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:10
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:10
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:10
+
+method      createMobs [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:570
+
+method      createMobs [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:575
+
+method      createMobs [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:572, 576
+
+
+method com.github.epd.sprout.actors.mobs::SokobanSentinel::SokobanSentinel (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:37 (0):
+
+  (no callers)

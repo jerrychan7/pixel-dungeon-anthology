@@ -1,0 +1,163 @@
+
+Callers of "switchScene" (53):
+
+method com.watabou.noosa::Game::switchScene (java) — app/src/main/java/com/watabou/noosa/Game.java:244
+method      showAmuletScene
+  app/src/main/java/com/github/epd/sprout/items/quest/Amulet.java:60
+
+method      update
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:303
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:237
+
+method      onBackPressed
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:100
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:59
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:381
+
+method      port
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:620
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:73
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:365
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:176
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:115, 139
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:253
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:205
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:349
+
+method      hide
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:354
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:154
+
+method      startNewGame
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:232, 234
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:285
+
+method      heroFall
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:137
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:84
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:119
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:333
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:269
+
+method      actDescend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:979
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:157
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:221
+
+method      switchNoFade
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:93
+
+method      onBackPressed
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:321
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:51
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:45
+
+method      scale
+  app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:113
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:77
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:189
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1006, 1051, 1093, 1141
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:317
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:109
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:52
+
+method      onChange
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:105
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:141
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:331
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:301
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndGame.java:68
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:125
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:61
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:173
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:153
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:397
+
+method      resetScene
+  app/src/main/java/com/watabou/noosa/Game.java:241
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:413
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:56
+
+method      hide
+  app/src/main/java/com/github/epd/sprout/scenes/IntroScene.java:20
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:93
+
+method      step
+  app/src/main/java/com/watabou/noosa/Game.java:265
+

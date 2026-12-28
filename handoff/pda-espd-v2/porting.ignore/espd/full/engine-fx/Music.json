@@ -1,0 +1,206 @@
+{
+  "symbol": "Music",
+  "targets": [
+    {
+      "name": "Music",
+      "kind": "enum",
+      "filePath": "app/src/main/java/com/watabou/noosa/audio/Music.java",
+      "startLine": 12,
+      "id": "enum:4f74ace99759d0479dad96db3b00e343",
+      "qualifiedName": "com.watabou.noosa.audio::Music",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "Music.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Music",
+        "kind": "enum",
+        "filePath": "app/src/main/java/com/watabou/noosa/audio/Music.java",
+        "startLine": 12,
+        "id": "enum:4f74ace99759d0479dad96db3b00e343",
+        "qualifiedName": "com.watabou.noosa.audio::Music",
+        "language": "java"
+      },
+      "roots": [
+        "enum:4f74ace99759d0479dad96db3b00e343"
+      ],
+      "callers": [
+        {
+          "id": "namespace:45f2df296f9c1c677d16feec4aeb3e34",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:559fb0047f128c4f8df5213265755c86",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            66
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:45f2df296f9c1c677d16feec4aeb3e34",
+          "target": "enum:4f74ace99759d0479dad96db3b00e343",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Music"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:559fb0047f128c4f8df5213265755c86",
+          "target": "enum:4f74ace99759d0479dad96db3b00e343",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Music"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "target": "enum:4f74ace99759d0479dad96db3b00e343",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Music"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "enum:4f74ace99759d0479dad96db3b00e343",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.audio.Music"
+          },
+          "line": 66,
+          "column": 0,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        66
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 3000,
+  "truncated": false
+}

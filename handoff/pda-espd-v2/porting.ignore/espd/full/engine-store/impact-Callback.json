@@ -1,0 +1,5641 @@
+{
+  "symbol": "Callback",
+  "depth": 1,
+  "targets": [
+    {
+      "name": "Callback",
+      "kind": "interface",
+      "filePath": "app/src/main/java/com/watabou/utils/Callback.java",
+      "startLine": 4,
+      "id": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+      "qualifiedName": "com.watabou.utils::Callback",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Callback",
+        "kind": "interface",
+        "filePath": "app/src/main/java/com/watabou/utils/Callback.java",
+        "startLine": 4,
+        "id": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+        "qualifiedName": "com.watabou.utils::Callback",
+        "language": "java"
+      },
+      "roots": [
+        "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf"
+      ],
+      "nodeCount": 212,
+      "edgeCount": 217,
+      "affected": [
+        {
+          "id": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "name": "Callback",
+          "kind": "interface",
+          "filePath": "app/src/main/java/com/watabou/utils/Callback.java",
+          "startLine": 4
+        },
+        {
+          "id": "method:8757213737e36b9f078d0a1f32e3b015",
+          "name": "call",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Callback.java",
+          "startLine": 6
+        },
+        {
+          "id": "method:09f7267198266d72bab1aa7f618dc91b",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+          "startLine": 150
+        },
+        {
+          "id": "method:0d73e74638fb359e0ad29cf2782697c4",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 423
+        },
+        {
+          "id": "method:1ccbfb13a510e5023f9f3664711f286d",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 64
+        },
+        {
+          "id": "method:20e89a2ac1a55eee991bd5b76e0b9952",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 397
+        },
+        {
+          "id": "method:237a464570d336eb1233ce077f406a5b",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+          "startLine": 98
+        },
+        {
+          "id": "method:3a72d33b9d1da120f712cbc010e6147b",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 69
+        },
+        {
+          "id": "method:4183777e72dd149f74b9093e750f5175",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 170
+        },
+        {
+          "id": "method:6a6ced8af5eeb913689334154b1ec237",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+          "startLine": 93
+        },
+        {
+          "id": "method:8220fb92201ecdd6afd18a59163cc187",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+          "startLine": 96
+        },
+        {
+          "id": "method:b0da14d33b6cead9fccf1ffcef659cae",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+          "startLine": 107
+        },
+        {
+          "id": "method:bfcf1df563ef14b0835dbb3abf29bb37",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 199
+        },
+        {
+          "id": "class:0030c8d15d42cdc427d5bf67c77ada9a",
+          "name": "GraveProtector",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java",
+          "startLine": 24
+        },
+        {
+          "id": "class:0fcfe333a22660bc5aabf82988e35b36",
+          "name": "SpectralRat",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java",
+          "startLine": 23
+        },
+        {
+          "id": "class:22a5ebe30310ca4283cc9cd5dced470f",
+          "name": "<Callback$anon@69>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+          "startLine": 69
+        },
+        {
+          "id": "class:233faaf3a46d7a8fe00e9ee741906416",
+          "name": "<Callback$anon@109>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+          "startLine": 109
+        },
+        {
+          "id": "class:2424a4d69606c6a6eb2412d0aadfbb1d",
+          "name": "HermitCrab",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java",
+          "startLine": 25
+        },
+        {
+          "id": "class:32881604f7ad9be4555f688941cc0b8a",
+          "name": "<Callback$anon@47>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java",
+          "startLine": 47
+        },
+        {
+          "id": "class:344c062615546d9e07bb1b5c5b9fe9e3",
+          "name": "<Callback$anon@82>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java",
+          "startLine": 82
+        },
+        {
+          "id": "class:38ca366f40d4b339ca76feccc96e3095",
+          "name": "<Callback$anon@71>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+          "startLine": 71
+        },
+        {
+          "id": "class:412dcbcb9df9ec442cd84a008ba5a5c1",
+          "name": "<Callback$anon@47>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java",
+          "startLine": 47
+        },
+        {
+          "id": "class:44b0d216f6ab68d7c45571239ed05a79",
+          "name": "Tower",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+          "startLine": 38
+        },
+        {
+          "id": "class:4861fc1828cf805bf273564950750508",
+          "name": "<Callback$anon@47>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java",
+          "startLine": 47
+        },
+        {
+          "id": "class:487c887f78b45e3fa77f4651bc02e18a",
+          "name": "<Callback$anon@85>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java",
+          "startLine": 85
+        },
+        {
+          "id": "class:4b27a8e564296fda1d1677f04de15def",
+          "name": "Otiluke",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java",
+          "startLine": 37
+        },
+        {
+          "id": "class:4f3562efd6ba2fbb2721b8b4efe11179",
+          "name": "FishProtector",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java",
+          "startLine": 24
+        },
+        {
+          "id": "class:4fa5702532f3b391108a413bc6b1d5b5",
+          "name": "<Callback$anon@51>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java",
+          "startLine": 51
+        },
+        {
+          "id": "class:55704175917a0d41ebfa75e9d5188537",
+          "name": "RedDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+          "startLine": 25
+        },
+        {
+          "id": "class:55e5ff2071567aece060cc630b10050d",
+          "name": "<Callback$anon@46>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java",
+          "startLine": 46
+        },
+        {
+          "id": "class:566c2c78098ad0489c76be4e41b3e922",
+          "name": "<Callback$anon@49>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java",
+          "startLine": 49
+        },
+        {
+          "id": "class:596a309396839cd6782b95960a0eb30d",
+          "name": "<Callback$anon@43>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java",
+          "startLine": 43
+        },
+        {
+          "id": "class:5b85c0c200c61dbb67aaab4dc6c041f4",
+          "name": "FlyingProtector",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java",
+          "startLine": 23
+        },
+        {
+          "id": "class:62eac6d45ff661ebea2647c66bc3754f",
+          "name": "Warlock",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java",
+          "startLine": 24
+        },
+        {
+          "id": "class:64cf8734158d12b5c03fa674c17a649e",
+          "name": "ForestProtector",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java",
+          "startLine": 24
+        },
+        {
+          "id": "class:6a4bd29366335b76b8f42e774cfc7cf2",
+          "name": "<Callback$anon@130>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 130
+        },
+        {
+          "id": "class:6d7ea81d3d591287e6f8579f29e5ab21",
+          "name": "<Callback$anon@43>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java",
+          "startLine": 43
+        },
+        {
+          "id": "class:6e07cd20a16f6fb4b238ed917ba6a054",
+          "name": "BlueDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+          "startLine": 22
+        },
+        {
+          "id": "class:707321d38c3ef7e3416fe2da49da0714",
+          "name": "<Callback$anon@51>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java",
+          "startLine": 51
+        },
+        {
+          "id": "class:7171964dc91cff4bed2129dc8e9bde3d",
+          "name": "ShadowDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+          "startLine": 21
+        },
+        {
+          "id": "class:79569ac2ac495ae55f6c23b5464da870",
+          "name": "<Callback$anon@43>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java",
+          "startLine": 43
+        },
+        {
+          "id": "class:8879671a59e63580750083e9ac8c3e59",
+          "name": "LitTower",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java",
+          "startLine": 29
+        },
+        {
+          "id": "class:89b7151b74abc5955405376fe10ccad4",
+          "name": "<Callback$anon@166>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 166
+        },
+        {
+          "id": "class:8d602ca575d50a4b2f48b33e16c0dc8f",
+          "name": "<Callback$anon@53>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java",
+          "startLine": 53
+        },
+        {
+          "id": "class:90986d1cf3d2da57fec05bb1ef822faa",
+          "name": "<Callback$anon@542>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+          "startLine": 542
+        },
+        {
+          "id": "class:90b39464f4ed184d213c351dd8ce81ca",
+          "name": "ThiefKing",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java",
+          "startLine": 22
+        },
+        {
+          "id": "class:9d4d44917552e89e0b1fc9b38ad41ea6",
+          "name": "DM300",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+          "startLine": 44
+        },
+        {
+          "id": "class:a107f71044cb87fe980bfe7675f268aa",
+          "name": "VaultProtector",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java",
+          "startLine": 23
+        },
+        {
+          "id": "class:a558117aa814d6ddfc7868d1ea0dce49",
+          "name": "<Callback$anon@64>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java",
+          "startLine": 64
+        },
+        {
+          "id": "class:bb167925da34191f1ebc0cb585190156",
+          "name": "Shaman",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java",
+          "startLine": 25
+        },
+        {
+          "id": "class:bd5d417c2f04b917552bb9235cb678dc",
+          "name": "SugarplumFairy",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+          "startLine": 27
+        },
+        {
+          "id": "class:c1c5c672290bc31a869ebe7f91b66639",
+          "name": "Fairy",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+          "startLine": 27
+        },
+        {
+          "id": "class:c76566db88558e4104d41a42c99bd632",
+          "name": "VioletDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+          "startLine": 22
+        },
+        {
+          "id": "class:cd1523429583e776b62fa0e25a715150",
+          "name": "ZotPhase",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java",
+          "startLine": 25
+        },
+        {
+          "id": "class:d10267d8ae7b4e2d63bc81518949dfae",
+          "name": "<Callback$anon@43>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java",
+          "startLine": 43
+        },
+        {
+          "id": "class:d2fde5c72c54e0b96cdcca99e3a80931",
+          "name": "<Callback$anon@67>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java",
+          "startLine": 67
+        },
+        {
+          "id": "class:da585b6434f002aba22fd0f63a783a53",
+          "name": "Shell",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+          "startLine": 30
+        },
+        {
+          "id": "class:daf806a954444a683e69bce0162ecd30",
+          "name": "<Callback$anon@51>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java",
+          "startLine": 51
+        },
+        {
+          "id": "class:dd49941a290c4ae04ab51713129f588e",
+          "name": "<Callback$anon@42>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java",
+          "startLine": 42
+        },
+        {
+          "id": "class:dee361919620b1a0e0bd20c23bbf76df",
+          "name": "<Callback$anon@384>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+          "startLine": 384
+        },
+        {
+          "id": "class:e19ae29645c592ec87e1f58ed974f5ea",
+          "name": "<Callback$anon@61>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java",
+          "startLine": 61
+        },
+        {
+          "id": "class:e8716d031c10560bdb67f4b9932251e9",
+          "name": "AdultDragonViolet",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java",
+          "startLine": 21
+        },
+        {
+          "id": "class:eaa184c8c2fd055404d85b0dd3d52211",
+          "name": "GreenDragon",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+          "startLine": 27
+        },
+        {
+          "id": "class:eff046eba30cad0dc3d4f938c3254c58",
+          "name": "<Callback$anon@215>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+          "startLine": 215
+        },
+        {
+          "id": "namespace:035029f83a42b5f042a3375d2a7e9d76",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:051efb55e00ae2f4fe7260debe1d0a8a",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:07174b07008d2fbd60e648776f3791c0",
+          "name": "com.github.epd.sprout.items",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:10e3c10f3f76bd7f98f6813c4c24ea8e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:16340699391b19ec3694444769dae7c5",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:199f3146a2efd93f059fdbf3900ce936",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:22b4d3c09365d2ed94c40dcece193644",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:23167c8360a388c6468a619ecf967ad5",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:2348f8712c67c0b2f305c63babbb91da",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:2686c40b8c22038b946b89b736aa9480",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:278a938580b6fe7021de1d6f5f9fc127",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:287d6988235d34372bc5932d92a494ed",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:28f5025af521aae50280657e12b6853d",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:29203aa198fae0ac5c6268e93061c5f3",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:33e7652d2ab89d83d86670f5afc2c36f",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:363dfb4471956f33e0c3786f71b616c5",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:36edcda79a3ea3761964ef524b648ce9",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:36fc12c85c077e790b1f487369285d42",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:38dc758bae41a4c1c201c9711e8e0644",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:3a6df2115b5acedecd10c790fc2d3efa",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:3b4eee35669d4ff3fb653b544ea8959b",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:4498a0b04d038681dc882287f83c1663",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:4549558c15aeeff1c1a026bdc94720db",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:4553e0efd16e885e96ecc301aad67094",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:47012f47ba7588df1e96cda0dcd65f30",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:49cc55162c768997fcf706489cb44637",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:4bbd01664f3f26864e20cc5db3aa7f84",
+          "name": "com.github.epd.sprout.items.armor",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:4f93503939427855b47a454ea895eb55",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:524b7ede10a40974a2b50fe394bdee07",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:548a0b06c1275d6cfc942cc27b02e3f0",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:54939e406557a08fafa9076c3b17a655",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:55fb0e0e2ec0a213577fd84572b0f80a",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:5a69d74190ff270a0a9843225964bd67",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:5b3462d4f47f936f2370fb2557c81581",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:5cd35da924f6566f2b1a7eeb6c13aa91",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:5da27f23b4e15ab40a7f891e37fe9808",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:5e4befa8f11cfcb8fa430dc142e642bc",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:60c9e289fc4de2a87684983b80db5497",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:6123c39d405254d28a2726f688acbd5c",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:6827c16aaa8146c8c94f26eb6a7d1476",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:6b738ec614e1ca38029794809150c535",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:75451789b60ed9525f3bf31c455e1b2d",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:792e5572a34f0234886e90a4ab2b3db3",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:7beff8a2e8580af4a830e15fde4d6236",
+          "name": "com.github.epd.sprout.items.armor",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:7e64aa2fab9aa7da509ebf477e42b037",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:7ed8afdda65845b46bfa25d4280e0dd8",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:818b9255f7aa011f311dfe78d0c1f9a1",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:84cb4141cb885b7dd6e76f843c78ff0d",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:84fcdec3739deb6264b424ae343492f5",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:8b4b9b44289f46137309d98b9ff8f8de",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:99465e73c90bd8484376e9058434c5f8",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a127fe26ed29d8cde34f7e0dbf4a6c25",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a12ab3b3c570c81ef6a84a02ef4c13df",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a6d510cdea47451ced4434e40f4f8b9c",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:a9f978e67754b286144fe6d8d0012253",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:ad77d4ce8baaa519fbab98ef9f6a0157",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:aebb68d3cdf74aea7109ff38254e7ec5",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:c1d84bd19ddb7a64c51ae827f1805649",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:c3537377b85a3e3afa5d39338dc2b493",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:c60496db4d0687c7d67800c245aa779f",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:c7aa08308b7effa257d7583629dbd49f",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:c7f5cc274bcc2f1808f0e6c64adcba21",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:ceece92696a076d2faba1f40d2a26dfc",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 1
+        },
+        {
+          "id": "namespace:d1eff386cab7ef2c4a7626805cf2e79f",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:e598f5af65d5ac13ef920e50daf111a9",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:e9fa5d6a2b8f1948b2262e11ea3c2bf6",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:ea6126f16bc46ed7c8ab73f6f9e618df",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:ec1de142a8265adc9f8d75978cc82145",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:ee67f2dc2a4a46c261088aa05553e7bb",
+          "name": "com.github.epd.sprout.actors.mobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:f83a752847cec5357b4e4b390db086ff",
+          "name": "com.github.epd.sprout.actors.mobs.pets",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:fac2dcfae1233e1b971f66b0f9c8699e",
+          "name": "com.github.epd.sprout.items.quest",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:ff9b79557b86864e9dc8433752c4f75c",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java",
+          "startLine": 2
+        },
+        {
+          "id": "method:1ddbec5b11d11d4d829d8859b9ab7770",
+          "name": "execute",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+          "startLine": 50
+        },
+        {
+          "id": "method:21cbca5c4cbcd9c84144719b916e6cfb",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java",
+          "startLine": 38
+        },
+        {
+          "id": "method:2b19f72cd198e0f5a1f18304878a2aa3",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java",
+          "startLine": 37
+        },
+        {
+          "id": "method:32d7c11ee6791eeb80347afb60ed2052",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java",
+          "startLine": 37
+        },
+        {
+          "id": "method:337f7f108fba4320de3371a6c38a08a0",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java",
+          "startLine": 62
+        },
+        {
+          "id": "method:3983641776fc7406695511f2e373110a",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+          "startLine": 66
+        },
+        {
+          "id": "method:4662c8a713d21f3ca9ca2995157e13df",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java",
+          "startLine": 37
+        },
+        {
+          "id": "method:55a5d9758a72a37076352514724b392f",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java",
+          "startLine": 56
+        },
+        {
+          "id": "method:648dfc693ebbc140e1b89dfc94c3a3e6",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java",
+          "startLine": 45
+        },
+        {
+          "id": "method:66a9ae91e9f32faaa515f08f0d89d4a9",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java",
+          "startLine": 42
+        },
+        {
+          "id": "method:692de0f36a235a645e8340f246f76240",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java",
+          "startLine": 47
+        },
+        {
+          "id": "method:86776eb77991a18402ea295984671028",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java",
+          "startLine": 45
+        },
+        {
+          "id": "method:8afc32998fcc164e4e80cc09eb5f3b0c",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java",
+          "startLine": 41
+        },
+        {
+          "id": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+          "startLine": 54
+        },
+        {
+          "id": "method:9e1ce0edeebd154fe8e9e739569d57f1",
+          "name": "discharge",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 127
+        },
+        {
+          "id": "method:a482afb5403230f06dad15df0a13e919",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java",
+          "startLine": 77
+        },
+        {
+          "id": "method:ba39c3eade1f5fa8ab77978e20b8ed2b",
+          "name": "onSelect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+          "startLine": 353
+        },
+        {
+          "id": "method:bc56b8c9067bfaf449b828bea3e5eb53",
+          "name": "doSpecial",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java",
+          "startLine": 38
+        },
+        {
+          "id": "method:c091d8979e427af14b23f7d35483a8c9",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java",
+          "startLine": 45
+        },
+        {
+          "id": "method:cdd90dc90284755feb72b950a675de11",
+          "name": "zap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java",
+          "startLine": 37
+        },
+        {
+          "id": "method:d1309db27102cc123a382903f3b88bd5",
+          "name": "cast",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+          "startLine": 514
+        },
+        {
+          "id": "method:d17db4b8eb3ecf90463bc6e282b34b3a",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java",
+          "startLine": 44
+        },
+        {
+          "id": "method:dda925e8a1f583cbc401147cbd5c62e9",
+          "name": "onSelect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+          "startLine": 189
+        },
+        {
+          "id": "method:e70c4e853315ca900b78e71af6e68f5d",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java",
+          "startLine": 58
+        },
+        {
+          "id": "method:fa2985cf21e384b604600601e5a44017",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java",
+          "startLine": 42
+        },
+        {
+          "id": "method:ff3299509bd9990369941429e120c57c",
+          "name": "onSelect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java",
+          "startLine": 66
+        },
+        {
+          "id": "field:0168d935224b9c632e10e3b2cfa33222",
+          "name": "callback",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 15
+        },
+        {
+          "id": "field:0e288d2392f5197d63d7995ace67f531",
+          "name": "jumpCallback",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 69
+        },
+        {
+          "id": "field:66188463af09a91c43e02159e2baa651",
+          "name": "targets",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java",
+          "startLine": 31
+        },
+        {
+          "id": "field:a1005de161bbf26ba0c47dff05bb0e59",
+          "name": "callback",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 29
+        },
+        {
+          "id": "field:a3638f69ff57bb50c3026c0b6d1c9fe3",
+          "name": "loadingListener",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+          "startLine": 47
+        },
+        {
+          "id": "field:bdddfbe2ac6acc084011e1d1afa9e3a4",
+          "name": "callback",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 24
+        },
+        {
+          "id": "field:ca4cca254ad44b34d6a8afbcf0350b66",
+          "name": "animCallback",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 55
+        },
+        {
+          "id": "method:050513f53c938f3c0cfb12c32ef0e346",
+          "name": "shadow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 162
+        },
+        {
+          "id": "method:16b1b9aa9089ac8c5894a510944bd1ff",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java",
+          "startLine": 63
+        },
+        {
+          "id": "method:2551b2dbeec2bde7f1bcdf9f6605b27b",
+          "name": "jump",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+          "startLine": 82
+        },
+        {
+          "id": "method:259ab142d55ce5884a0606b976c48765",
+          "name": "firelarge",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 80
+        },
+        {
+          "id": "method:2c809e873a53c4bfdebf2892c153c4c9",
+          "name": "force",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 145
+        },
+        {
+          "id": "method:39e555f8423991df7c912e1a392de4a7",
+          "name": "wool",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 114
+        },
+        {
+          "id": "method:4125dcab54bf13cbb8dfb1f4ed3e3568",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java",
+          "startLine": 65
+        },
+        {
+          "id": "method:42ce7505f6b2ab4607c8c4c639f3f98d",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 30
+        },
+        {
+          "id": "method:43c293643f1fbcea570ead256e71a13a",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java",
+          "startLine": 39
+        },
+        {
+          "id": "method:441781c67a7752e05d9a083c910c53ce",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java",
+          "startLine": 51
+        },
+        {
+          "id": "method:46da60825586f8c9b0f549aacd9e7dc8",
+          "name": "blueLight",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 56
+        },
+        {
+          "id": "method:4a37400d0432de0cf79a372cca81c838",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+          "startLine": 90
+        },
+        {
+          "id": "method:4d7da6b7da397cd92c785280153edf45",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+          "startLine": 169
+        },
+        {
+          "id": "method:54b04549f37bc2ed06584e642500f405",
+          "name": "coldLight",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 153
+        },
+        {
+          "id": "method:5a519dd45885118e793dd00bed125383",
+          "name": "whiteLight",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 105
+        },
+        {
+          "id": "method:63516a1a453135dc125f2e35b2d39481",
+          "name": "Lightning",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 31
+        },
+        {
+          "id": "method:75b582ddd1488d6231d6838b32fc573d",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java",
+          "startLine": 71
+        },
+        {
+          "id": "method:7d0f13378fe1996cfbcb62b3ad6c6b76",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+          "startLine": 260
+        },
+        {
+          "id": "method:8f5cd2bff421f58413be2de06e046524",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+          "startLine": 53
+        },
+        {
+          "id": "method:9d77f20abc0635af9fe15283f162e9a8",
+          "name": "poison",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 122
+        },
+        {
+          "id": "method:9f65c9b278fdbd35b947d1e9d0ea4385",
+          "name": "firesmall",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 72
+        },
+        {
+          "id": "method:a31064aeac90425d001895962c183909",
+          "name": "Lightning",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 35
+        },
+        {
+          "id": "method:aa5e20801c6b469d34033e2327c6f05f",
+          "name": "fire",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 64
+        },
+        {
+          "id": "method:bf9143a554f9a97e9d9ab0bf5a461523",
+          "name": "attack",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 153
+        },
+        {
+          "id": "method:c01893800f0be39dd670e1da82dea19c",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java",
+          "startLine": 57
+        },
+        {
+          "id": "method:c28e0c49676526ce379a985a31f30307",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 110
+        },
+        {
+          "id": "method:c4ccbe062c4a8fd499191d1f0569c922",
+          "name": "foliage",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 130
+        },
+        {
+          "id": "method:c6badd6a717736d4ac6aba7abdb8165e",
+          "name": "slowness",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 138
+        },
+        {
+          "id": "method:c8f53192d19143409a51513833a0f56c",
+          "name": "Lightning",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 47
+        },
+        {
+          "id": "method:d2d2c02b07f9969639bfe3bb42de8565",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java",
+          "startLine": 29
+        },
+        {
+          "id": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 30
+        },
+        {
+          "id": "method:d555c0ca3b4d176632ce3695cd035395",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java",
+          "startLine": 35
+        },
+        {
+          "id": "method:dcd698df90bb07dc362f123b8c6ff42f",
+          "name": "purpleLight",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 96
+        },
+        {
+          "id": "method:dedfea7fd604ec47c1cefadfe1f6829e",
+          "name": "Lightning",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 39
+        },
+        {
+          "id": "method:e1d7c3a9f89eb05399a3cba0f1fa3510",
+          "name": "earth",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 88
+        },
+        {
+          "id": "method:e990f9c9860aa63fb02884c90a8e158d",
+          "name": "Lightning",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 43
+        },
+        {
+          "id": "method:f0dfb09c8089176748b1d79e3dd1ef6d",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java",
+          "startLine": 68
+        },
+        {
+          "id": "method:f8a11de81fd0f6276295a484df354f81",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+          "startLine": 91
+        },
+        {
+          "id": "method:fc8a1b5742e2905a2771607688fb0e1f",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 22
+        },
+        {
+          "id": "method:fe9ec20e4bb23a419518d6faad1e9e02",
+          "name": "jump",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 179
+        }
+      ],
+      "edges": [
+        {
+          "source": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:09f7267198266d72bab1aa7f618dc91b",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 154,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:0d73e74638fb359e0ad29cf2782697c4",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "animCallback.call"
+          },
+          "line": 427,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1ccbfb13a510e5023f9f3664711f286d",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 70,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:20e89a2ac1a55eee991bd5b76e0b9952",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "jumpCallback.call"
+          },
+          "line": 405,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:237a464570d336eb1233ce077f406a5b",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 116,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3a72d33b9d1da120f712cbc010e6147b",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 73,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:4183777e72dd149f74b9093e750f5175",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 179,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:6a6ced8af5eeb913689334154b1ec237",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 99,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8220fb92201ecdd6afd18a59163cc187",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 102,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b0da14d33b6cead9fccf1ffcef659cae",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 111,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:bfcf1df563ef14b0835dbb3abf29bb37",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 204,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "class:0030c8d15d42cdc427d5bf67c77ada9a",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 24,
+          "column": 51,
+          "provenance": null
+        },
+        {
+          "source": "class:0fcfe333a22660bc5aabf82988e35b36",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 23,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "class:22a5ebe30310ca4283cc9cd5dced470f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 68,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "class:233faaf3a46d7a8fe00e9ee741906416",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 108,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "class:2424a4d69606c6a6eb2412d0aadfbb1d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 25,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "class:32881604f7ad9be4555f688941cc0b8a",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 46,
+          "column": 54,
+          "provenance": null
+        },
+        {
+          "source": "class:344c062615546d9e07bb1b5c5b9fe9e3",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 81,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "class:38ca366f40d4b339ca76feccc96e3095",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 70,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "class:412dcbcb9df9ec442cd84a008ba5a5c1",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 46,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "class:44b0d216f6ab68d7c45571239ed05a79",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 38,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "class:4861fc1828cf805bf273564950750508",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 46,
+          "column": 55,
+          "provenance": null
+        },
+        {
+          "source": "class:487c887f78b45e3fa77f4651bc02e18a",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 84,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "class:4b27a8e564296fda1d1677f04de15def",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 37,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "class:4f3562efd6ba2fbb2721b8b4efe11179",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 24,
+          "column": 50,
+          "provenance": null
+        },
+        {
+          "source": "class:4fa5702532f3b391108a413bc6b1d5b5",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 50,
+          "column": 51,
+          "provenance": null
+        },
+        {
+          "source": "class:55704175917a0d41ebfa75e9d5188537",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 25,
+          "column": 46,
+          "provenance": null
+        },
+        {
+          "source": "class:55e5ff2071567aece060cc630b10050d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 45,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "class:566c2c78098ad0489c76be4e41b3e922",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 48,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "class:596a309396839cd6782b95960a0eb30d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 42,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "class:5b85c0c200c61dbb67aaab4dc6c041f4",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 23,
+          "column": 52,
+          "provenance": null
+        },
+        {
+          "source": "class:62eac6d45ff661ebea2647c66bc3754f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 24,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "class:64cf8734158d12b5c03fa674c17a649e",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 24,
+          "column": 52,
+          "provenance": null
+        },
+        {
+          "source": "class:6a4bd29366335b76b8f42e774cfc7cf2",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 129,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "class:6d7ea81d3d591287e6f8579f29e5ab21",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 42,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "class:6e07cd20a16f6fb4b238ed917ba6a054",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 22,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "class:707321d38c3ef7e3416fe2da49da0714",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 50,
+          "column": 46,
+          "provenance": null
+        },
+        {
+          "source": "class:7171964dc91cff4bed2129dc8e9bde3d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 21,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "class:79569ac2ac495ae55f6c23b5464da870",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 42,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "class:8879671a59e63580750083e9ac8c3e59",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 29,
+          "column": 45,
+          "provenance": null
+        },
+        {
+          "source": "class:89b7151b74abc5955405376fe10ccad4",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 165,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "class:8d602ca575d50a4b2f48b33e16c0dc8f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 52,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "class:90986d1cf3d2da57fec05bb1ef822faa",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 541,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "class:90b39464f4ed184d213c351dd8ce81ca",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 22,
+          "column": 46,
+          "provenance": null
+        },
+        {
+          "source": "class:9d4d44917552e89e0b1fc9b38ad41ea6",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 44,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "class:a107f71044cb87fe980bfe7675f268aa",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 23,
+          "column": 51,
+          "provenance": null
+        },
+        {
+          "source": "class:a558117aa814d6ddfc7868d1ea0dce49",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 63,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "class:bb167925da34191f1ebc0cb585190156",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 25,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "class:bd5d417c2f04b917552bb9235cb678dc",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 27,
+          "column": 51,
+          "provenance": null
+        },
+        {
+          "source": "class:c1c5c672290bc31a869ebe7f91b66639",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 27,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "class:c76566db88558e4104d41a42c99bd632",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 22,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "class:cd1523429583e776b62fa0e25a715150",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 25,
+          "column": 45,
+          "provenance": null
+        },
+        {
+          "source": "class:d10267d8ae7b4e2d63bc81518949dfae",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 42,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "class:d2fde5c72c54e0b96cdcca99e3a80931",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 66,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "class:da585b6434f002aba22fd0f63a783a53",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 30,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "class:daf806a954444a683e69bce0162ecd30",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 50,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "class:dd49941a290c4ae04ab51713129f588e",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 41,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "class:dee361919620b1a0e0bd20c23bbf76df",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 383,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "class:e19ae29645c592ec87e1f58ed974f5ea",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 60,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "class:e8716d031c10560bdb67f4b9932251e9",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 21,
+          "column": 54,
+          "provenance": null
+        },
+        {
+          "source": "class:eaa184c8c2fd055404d85b0dd3d52211",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 27,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "class:eff046eba30cad0dc3d4f938c3254c58",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback",
+            "refKind": "extends"
+          },
+          "line": 214,
+          "column": 86,
+          "provenance": null
+        },
+        {
+          "source": "namespace:035029f83a42b5f042a3375d2a7e9d76",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:051efb55e00ae2f4fe7260debe1d0a8a",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:07174b07008d2fbd60e648776f3791c0",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 29,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:10e3c10f3f76bd7f98f6813c4c24ea8e",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 27,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:16340699391b19ec3694444769dae7c5",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 34,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:199f3146a2efd93f059fdbf3900ce936",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:22b4d3c09365d2ed94c40dcece193644",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:23167c8360a388c6468a619ecf967ad5",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2348f8712c67c0b2f305c63babbb91da",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2686c40b8c22038b946b89b736aa9480",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:278a938580b6fe7021de1d6f5f9fc127",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 32,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:287d6988235d34372bc5932d92a494ed",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:28f5025af521aae50280657e12b6853d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:29203aa198fae0ac5c6268e93061c5f3",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:33e7652d2ab89d83d86670f5afc2c36f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:363dfb4471956f33e0c3786f71b616c5",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:36edcda79a3ea3761964ef524b648ce9",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:36fc12c85c077e790b1f487369285d42",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 31,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:38dc758bae41a4c1c201c9711e8e0644",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3a6df2115b5acedecd10c790fc2d3efa",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 32,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:3b4eee35669d4ff3fb653b544ea8959b",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4498a0b04d038681dc882287f83c1663",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4549558c15aeeff1c1a026bdc94720db",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4553e0efd16e885e96ecc301aad67094",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:47012f47ba7588df1e96cda0dcd65f30",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:49cc55162c768997fcf706489cb44637",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4bbd01664f3f26864e20cc5db3aa7f84",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4f93503939427855b47a454ea895eb55",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:524b7ede10a40974a2b50fe394bdee07",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:548a0b06c1275d6cfc942cc27b02e3f0",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:54939e406557a08fafa9076c3b17a655",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:55fb0e0e2ec0a213577fd84572b0f80a",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5a69d74190ff270a0a9843225964bd67",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5b3462d4f47f936f2370fb2557c81581",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5cd35da924f6566f2b1a7eeb6c13aa91",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5da27f23b4e15ab40a7f891e37fe9808",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 39,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5e4befa8f11cfcb8fa430dc142e642bc",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 33,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:60c9e289fc4de2a87684983b80db5497",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6123c39d405254d28a2726f688acbd5c",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6827c16aaa8146c8c94f26eb6a7d1476",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6b738ec614e1ca38029794809150c535",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6b794a39e502f979a7bdaf7ef9810756",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 27,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:75451789b60ed9525f3bf31c455e1b2d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:792e5572a34f0234886e90a4ab2b3db3",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7beff8a2e8580af4a830e15fde4d6236",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7e64aa2fab9aa7da509ebf477e42b037",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7ed8afdda65845b46bfa25d4280e0dd8",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:818b9255f7aa011f311dfe78d0c1f9a1",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:84cb4141cb885b7dd6e76f843c78ff0d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:84fcdec3739deb6264b424ae343492f5",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8b4b9b44289f46137309d98b9ff8f8de",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:99465e73c90bd8484376e9058434c5f8",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a127fe26ed29d8cde34f7e0dbf4a6c25",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a12ab3b3c570c81ef6a84a02ef4c13df",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 35,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a6d510cdea47451ced4434e40f4f8b9c",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 24,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a9f978e67754b286144fe6d8d0012253",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ad77d4ce8baaa519fbab98ef9f6a0157",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:aebb68d3cdf74aea7109ff38254e7ec5",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c1d84bd19ddb7a64c51ae827f1805649",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c3537377b85a3e3afa5d39338dc2b493",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c60496db4d0687c7d67800c245aa779f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c7aa08308b7effa257d7583629dbd49f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c7f5cc274bcc2f1808f0e6c64adcba21",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ceece92696a076d2faba1f40d2a26dfc",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 27,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d1eff386cab7ef2c4a7626805cf2e79f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e598f5af65d5ac13ef920e50daf111a9",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e9fa5d6a2b8f1948b2262e11ea3c2bf6",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ea6126f16bc46ed7c8ab73f6f9e618df",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ec1de142a8265adc9f8d75978cc82145",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ee67f2dc2a4a46c261088aa05553e7bb",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f83a752847cec5357b4e4b390db086ff",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:fac2dcfae1233e1b971f66b0f9c8699e",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ff9b79557b86864e9dc8433752c4f75c",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Callback"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:1ddbec5b11d11d4d829d8859b9ab7770",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 109,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:21cbca5c4cbcd9c84144719b916e6cfb",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 43,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:2b19f72cd198e0f5a1f18304878a2aa3",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 43,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:32d7c11ee6791eeb80347afb60ed2052",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 43,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:337f7f108fba4320de3371a6c38a08a0",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 67,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:3983641776fc7406695511f2e373110a",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 71,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:4662c8a713d21f3ca9ca2995157e13df",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 42,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:55a5d9758a72a37076352514724b392f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 61,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:648dfc693ebbc140e1b89dfc94c3a3e6",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 51,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:66a9ae91e9f32faaa515f08f0d89d4a9",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 47,
+          "column": 51,
+          "provenance": null
+        },
+        {
+          "source": "method:692de0f36a235a645e8340f246f76240",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 53,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:86776eb77991a18402ea295984671028",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 51,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "method:8afc32998fcc164e4e80cc09eb5f3b0c",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 47,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:9deb6028a35fdd91f991b2cd4c8ee701",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 166,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:9e1ce0edeebd154fe8e9e739569d57f1",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 130,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:a482afb5403230f06dad15df0a13e919",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 82,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:ba39c3eade1f5fa8ab77978e20b8ed2b",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 384,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:bc56b8c9067bfaf449b828bea3e5eb53",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 46,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:c091d8979e427af14b23f7d35483a8c9",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 51,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:cdd90dc90284755feb72b950a675de11",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 43,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:d1309db27102cc123a382903f3b88bd5",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 542,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:d17db4b8eb3ecf90463bc6e282b34b3a",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 49,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:dda925e8a1f583cbc401147cbd5c62e9",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 215,
+          "column": 82,
+          "provenance": null
+        },
+        {
+          "source": "method:e70c4e853315ca900b78e71af6e68f5d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 64,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:fa2985cf21e384b604600601e5a44017",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 47,
+          "column": 50,
+          "provenance": null
+        },
+        {
+          "source": "method:ff3299509bd9990369941429e120c57c",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 85,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "field:0168d935224b9c632e10e3b2cfa33222",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 15,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:0e288d2392f5197d63d7995ace67f531",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 69,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:66188463af09a91c43e02159e2baa651",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 31,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "field:a1005de161bbf26ba0c47dff05bb0e59",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 29,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:a3638f69ff57bb50c3026c0b6d1c9fe3",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 47,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:bdddfbe2ac6acc084011e1d1afa9e3a4",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 24,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:ca4cca254ad44b34d6a8afbcf0350b66",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 55,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:050513f53c938f3c0cfb12c32ef0e346",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 162,
+          "column": 58,
+          "provenance": null
+        },
+        {
+          "source": "method:09f7267198266d72bab1aa7f618dc91b",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 151,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:16b1b9aa9089ac8c5894a510944bd1ff",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 64,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:237a464570d336eb1233ce077f406a5b",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 99,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:2551b2dbeec2bde7f1bcdf9f6605b27b",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 83,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:259ab142d55ce5884a0606b976c48765",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 80,
+          "column": 61,
+          "provenance": null
+        },
+        {
+          "source": "method:2c809e873a53c4bfdebf2892c153c4c9",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 145,
+          "column": 57,
+          "provenance": null
+        },
+        {
+          "source": "method:39e555f8423991df7c912e1a392de4a7",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 114,
+          "column": 56,
+          "provenance": null
+        },
+        {
+          "source": "method:4125dcab54bf13cbb8dfb1f4ed3e3568",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 66,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:42ce7505f6b2ab4607c8c4c639f3f98d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 30,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "method:43c293643f1fbcea570ead256e71a13a",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 40,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:441781c67a7752e05d9a083c910c53ce",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 52,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:46da60825586f8c9b0f549aacd9e7dc8",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 57,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:4a37400d0432de0cf79a372cca81c838",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 91,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:4d7da6b7da397cd92c785280153edf45",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 170,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:54b04549f37bc2ed06584e642500f405",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 154,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:5a519dd45885118e793dd00bed125383",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 106,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:63516a1a453135dc125f2e35b2d39481",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 31,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:6a6ced8af5eeb913689334154b1ec237",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 94,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:75b582ddd1488d6231d6838b32fc573d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 72,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:7d0f13378fe1996cfbcb62b3ad6c6b76",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 260,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:8220fb92201ecdd6afd18a59163cc187",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 97,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:8f5cd2bff421f58413be2de06e046524",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 54,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:9d77f20abc0635af9fe15283f162e9a8",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 122,
+          "column": 58,
+          "provenance": null
+        },
+        {
+          "source": "method:9f65c9b278fdbd35b947d1e9d0ea4385",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 72,
+          "column": 61,
+          "provenance": null
+        },
+        {
+          "source": "method:a31064aeac90425d001895962c183909",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 35,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:aa5e20801c6b469d34033e2327c6f05f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 64,
+          "column": 56,
+          "provenance": null
+        },
+        {
+          "source": "method:b0da14d33b6cead9fccf1ffcef659cae",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 108,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:bf9143a554f9a97e9d9ab0bf5a461523",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 153,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:bfcf1df563ef14b0835dbb3abf29bb37",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 199,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:c01893800f0be39dd670e1da82dea19c",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 58,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:c28e0c49676526ce379a985a31f30307",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 111,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:c4ccbe062c4a8fd499191d1f0569c922",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 130,
+          "column": 59,
+          "provenance": null
+        },
+        {
+          "source": "method:c6badd6a717736d4ac6aba7abdb8165e",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 138,
+          "column": 60,
+          "provenance": null
+        },
+        {
+          "source": "method:c8f53192d19143409a51513833a0f56c",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 47,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:d2d2c02b07f9969639bfe3bb42de8565",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 30,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 31,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:d555c0ca3b4d176632ce3695cd035395",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 36,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:dcd698df90bb07dc362f123b8c6ff42f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 97,
+          "column": 32,
+          "provenance": null
+        },
+        {
+          "source": "method:dedfea7fd604ec47c1cefadfe1f6829e",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 39,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:e1d7c3a9f89eb05399a3cba0f1fa3510",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 88,
+          "column": 57,
+          "provenance": null
+        },
+        {
+          "source": "method:e990f9c9860aa63fb02884c90a8e158d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 43,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:f0dfb09c8089176748b1d79e3dd1ef6d",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 69,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:f8a11de81fd0f6276295a484df354f81",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 92,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:fc8a1b5742e2905a2771607688fb0e1f",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 22,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "method:fe9ec20e4bb23a419518d6faad1e9e02",
+          "target": "interface:b2ac9367b2aeaddf7e2a9f93f95d35cf",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Callback"
+          },
+          "line": 179,
+          "column": 36,
+          "provenance": null
+        }
+      ]
+    }
+  ],
+  "nodeCount": 212,
+  "edgeCount": 217,
+  "affected": [
+    {
+      "name": "Callback",
+      "kind": "interface",
+      "filePath": "app/src/main/java/com/watabou/utils/Callback.java",
+      "startLine": 4
+    },
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Callback.java",
+      "startLine": 6
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+      "startLine": 150
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 423
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 64
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 397
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+      "startLine": 98
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 69
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 170
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+      "startLine": 93
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+      "startLine": 96
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+      "startLine": 107
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 199
+    },
+    {
+      "name": "GraveProtector",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java",
+      "startLine": 24
+    },
+    {
+      "name": "SpectralRat",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java",
+      "startLine": 23
+    },
+    {
+      "name": "<Callback$anon@69>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+      "startLine": 69
+    },
+    {
+      "name": "<Callback$anon@109>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+      "startLine": 109
+    },
+    {
+      "name": "HermitCrab",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java",
+      "startLine": 25
+    },
+    {
+      "name": "<Callback$anon@47>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java",
+      "startLine": 47
+    },
+    {
+      "name": "<Callback$anon@82>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java",
+      "startLine": 82
+    },
+    {
+      "name": "<Callback$anon@71>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+      "startLine": 71
+    },
+    {
+      "name": "<Callback$anon@47>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java",
+      "startLine": 47
+    },
+    {
+      "name": "Tower",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+      "startLine": 38
+    },
+    {
+      "name": "<Callback$anon@47>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java",
+      "startLine": 47
+    },
+    {
+      "name": "<Callback$anon@85>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java",
+      "startLine": 85
+    },
+    {
+      "name": "Otiluke",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java",
+      "startLine": 37
+    },
+    {
+      "name": "FishProtector",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java",
+      "startLine": 24
+    },
+    {
+      "name": "<Callback$anon@51>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java",
+      "startLine": 51
+    },
+    {
+      "name": "RedDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+      "startLine": 25
+    },
+    {
+      "name": "<Callback$anon@46>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java",
+      "startLine": 46
+    },
+    {
+      "name": "<Callback$anon@49>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java",
+      "startLine": 49
+    },
+    {
+      "name": "<Callback$anon@43>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java",
+      "startLine": 43
+    },
+    {
+      "name": "FlyingProtector",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java",
+      "startLine": 23
+    },
+    {
+      "name": "Warlock",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java",
+      "startLine": 24
+    },
+    {
+      "name": "ForestProtector",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java",
+      "startLine": 24
+    },
+    {
+      "name": "<Callback$anon@130>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 130
+    },
+    {
+      "name": "<Callback$anon@43>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java",
+      "startLine": 43
+    },
+    {
+      "name": "BlueDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+      "startLine": 22
+    },
+    {
+      "name": "<Callback$anon@51>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java",
+      "startLine": 51
+    },
+    {
+      "name": "ShadowDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+      "startLine": 21
+    },
+    {
+      "name": "<Callback$anon@43>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java",
+      "startLine": 43
+    },
+    {
+      "name": "LitTower",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java",
+      "startLine": 29
+    },
+    {
+      "name": "<Callback$anon@166>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 166
+    },
+    {
+      "name": "<Callback$anon@53>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java",
+      "startLine": 53
+    },
+    {
+      "name": "<Callback$anon@542>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+      "startLine": 542
+    },
+    {
+      "name": "ThiefKing",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java",
+      "startLine": 22
+    },
+    {
+      "name": "DM300",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+      "startLine": 44
+    },
+    {
+      "name": "VaultProtector",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java",
+      "startLine": 23
+    },
+    {
+      "name": "<Callback$anon@64>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java",
+      "startLine": 64
+    },
+    {
+      "name": "Shaman",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java",
+      "startLine": 25
+    },
+    {
+      "name": "SugarplumFairy",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+      "startLine": 27
+    },
+    {
+      "name": "Fairy",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+      "startLine": 27
+    },
+    {
+      "name": "VioletDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+      "startLine": 22
+    },
+    {
+      "name": "ZotPhase",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java",
+      "startLine": 25
+    },
+    {
+      "name": "<Callback$anon@43>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java",
+      "startLine": 43
+    },
+    {
+      "name": "<Callback$anon@67>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java",
+      "startLine": 67
+    },
+    {
+      "name": "Shell",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+      "startLine": 30
+    },
+    {
+      "name": "<Callback$anon@51>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java",
+      "startLine": 51
+    },
+    {
+      "name": "<Callback$anon@42>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java",
+      "startLine": 42
+    },
+    {
+      "name": "<Callback$anon@384>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+      "startLine": 384
+    },
+    {
+      "name": "<Callback$anon@61>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java",
+      "startLine": 61
+    },
+    {
+      "name": "AdultDragonViolet",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java",
+      "startLine": 21
+    },
+    {
+      "name": "GreenDragon",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+      "startLine": 27
+    },
+    {
+      "name": "<Callback$anon@215>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+      "startLine": 215
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.armor",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.actors.mobs.pets",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.items.quest",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java",
+      "startLine": 2
+    },
+    {
+      "name": "execute",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java",
+      "startLine": 50
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java",
+      "startLine": 38
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java",
+      "startLine": 37
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java",
+      "startLine": 37
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/TenguSprite.java",
+      "startLine": 62
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java",
+      "startLine": 66
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java",
+      "startLine": 37
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java",
+      "startLine": 56
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java",
+      "startLine": 45
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java",
+      "startLine": 42
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java",
+      "startLine": 47
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java",
+      "startLine": 45
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java",
+      "startLine": 41
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/StartScene.java",
+      "startLine": 54
+    },
+    {
+      "name": "discharge",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 127
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java",
+      "startLine": 77
+    },
+    {
+      "name": "onSelect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+      "startLine": 353
+    },
+    {
+      "name": "doSpecial",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java",
+      "startLine": 38
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java",
+      "startLine": 45
+    },
+    {
+      "name": "zap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/WarlockSprite.java",
+      "startLine": 37
+    },
+    {
+      "name": "cast",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/Item.java",
+      "startLine": 514
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java",
+      "startLine": 44
+    },
+    {
+      "name": "onSelect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java",
+      "startLine": 189
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java",
+      "startLine": 58
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java",
+      "startLine": 42
+    },
+    {
+      "name": "onSelect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java",
+      "startLine": 66
+    },
+    {
+      "name": "callback",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 15
+    },
+    {
+      "name": "jumpCallback",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 69
+    },
+    {
+      "name": "targets",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java",
+      "startLine": 31
+    },
+    {
+      "name": "callback",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 29
+    },
+    {
+      "name": "loadingListener",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Badges.java",
+      "startLine": 47
+    },
+    {
+      "name": "callback",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 24
+    },
+    {
+      "name": "animCallback",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 55
+    },
+    {
+      "name": "shadow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 162
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java",
+      "startLine": 63
+    },
+    {
+      "name": "jump",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java",
+      "startLine": 82
+    },
+    {
+      "name": "firelarge",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 80
+    },
+    {
+      "name": "force",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 145
+    },
+    {
+      "name": "wool",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 114
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java",
+      "startLine": 65
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 30
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java",
+      "startLine": 39
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java",
+      "startLine": 51
+    },
+    {
+      "name": "blueLight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 56
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java",
+      "startLine": 90
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java",
+      "startLine": 169
+    },
+    {
+      "name": "coldLight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 153
+    },
+    {
+      "name": "whiteLight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 105
+    },
+    {
+      "name": "Lightning",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 31
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java",
+      "startLine": 71
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/Wand.java",
+      "startLine": 260
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java",
+      "startLine": 53
+    },
+    {
+      "name": "poison",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 122
+    },
+    {
+      "name": "firesmall",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 72
+    },
+    {
+      "name": "Lightning",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 35
+    },
+    {
+      "name": "fire",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 64
+    },
+    {
+      "name": "attack",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 153
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java",
+      "startLine": 57
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 110
+    },
+    {
+      "name": "foliage",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 130
+    },
+    {
+      "name": "slowness",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 138
+    },
+    {
+      "name": "Lightning",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 47
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java",
+      "startLine": 29
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 30
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java",
+      "startLine": 35
+    },
+    {
+      "name": "purpleLight",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 96
+    },
+    {
+      "name": "Lightning",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 39
+    },
+    {
+      "name": "earth",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 88
+    },
+    {
+      "name": "Lightning",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 43
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java",
+      "startLine": 68
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java",
+      "startLine": 91
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 22
+    },
+    {
+      "name": "jump",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 179
+    }
+  ]
+}

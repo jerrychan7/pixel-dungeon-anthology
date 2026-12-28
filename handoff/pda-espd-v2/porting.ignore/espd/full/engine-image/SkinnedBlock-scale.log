@@ -1,0 +1,5 @@
+
+Callers of "scale" (0):
+
+method com.watabou.noosa::SkinnedBlock::scale (java) — app/src/main/java/com/watabou/noosa/SkinnedBlock.java:98
+[i] No callers found for "scale"

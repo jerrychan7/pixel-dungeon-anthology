@@ -1,0 +1,5 @@
+
+Callers of "kills" (0):
+
+field com.github.epd.sprout.actors.mobs.pets::PET::kills (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:43
+[i] No callers found for "kills"

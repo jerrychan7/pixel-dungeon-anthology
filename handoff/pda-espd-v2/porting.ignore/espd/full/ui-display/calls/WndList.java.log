@@ -1,0 +1,59 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndList.java** — 57 lines, 7 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.scenes.PixelScene;
+5	import com.github.epd.sprout.ui.Window;
+6	import com.watabou.noosa.BitmapText;
+7	import com.watabou.noosa.BitmapTextMultiline;
+8	
+9	public class WndList extends Window {
+10	
+11		private static final int WIDTH = 120;
+12		private static final int MARGIN = 4;
+13		private static final int GAP = 4;
+14	
+15		private static final String DOT = "\u007F";
+16	
+17		public WndList(String[] items) {
+18	
+19			super();
+20	
+21			float pos = MARGIN;
+22			float dotWidth = 0;
+23			float maxWidth = 0;
+24	
+25			for (int i = 0; i < items.length; i++) {
+26	
+27				if (i > 0) {
+28					pos += GAP;
+29				}
+30	
+31				BitmapText dot = PixelScene.createText(DOT, 6);
+32				dot.x = MARGIN;
+33				dot.y = pos;
+34				if (dotWidth == 0) {
+35					dot.measure();
+36					dotWidth = dot.width();
+37				}
+38				add(dot);
+39	
+40				BitmapTextMultiline item = PixelScene.createMultiline(items[i], 6);
+41				item.x = dot.x + dotWidth;
+42				item.y = pos;
+43				item.maxWidth = (int) (WIDTH - MARGIN * 2 - dotWidth);
+44				item.measure();
+45				add(item);
+46	
+47				pos += item.height();
+48				float w = item.width();
+49				if (w > maxWidth) {
+50					maxWidth = w;
+51				}
+52			}
+53	
+54			resize((int) (maxWidth + dotWidth + MARGIN * 2), (int) (pos + MARGIN));
+55		}
+56	}
+57	

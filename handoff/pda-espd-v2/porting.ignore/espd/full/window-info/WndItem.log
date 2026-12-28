@@ -1,0 +1,56 @@
+16	public class WndItem extends Window {
+18		private static final float BUTTON_WIDTH = 36;
+19		private static final float BUTTON_HEIGHT = 16;
+21		private static final float GAP = 2;
+23		private static final int WIDTH = 120;
+25		public WndItem(final WndBag owner, final Item item) {
+26			this(owner, item, owner != null);
+27		}
+29		public WndItem(final WndBag owner, final Item item, final boolean options) {
+31			super();
+33			IconTitle titlebar = new IconTitle();
+34			titlebar.icon(new ItemSprite(item));
+35			titlebar.label(Utils.capitalize(item.toString()));
+36			titlebar.setRect(0, 0, WIDTH, 0);
+37			add(titlebar);
+39			if (item.levelKnown && item.level > 0) {
+40				titlebar.color(ItemSlot.UPGRADED);
+41			} else if (item.levelKnown && item.level < 0) {
+42				titlebar.color(ItemSlot.DEGRADED);
+43			}
+45			RenderedTextMultiline info = PixelScene.renderMultiline(item.info(), 6);
+46			info.maxWidth(WIDTH);
+47			info.setPos(titlebar.left(), titlebar.bottom() + GAP);
+48			add(info);
+50			float y = info.top() + info.height() + GAP;
+51			float x = 0;
+53			if (Dungeon.hero.isAlive() && options) {
+54				for (final String action : item.actions(Dungeon.hero)) {
+56					NewRedButton btn = new NewRedButton(action) {
+57						@Override
+58						protected void onClick() {
+59							item.execute(Dungeon.hero, action);
+60							hide();
+61							if (owner != null) owner.hide();
+62							if (action.equals(EquipableItem.AC_UNEQUIP)) {
+63								GameScene.show(new WndBag(Dungeon.hero.belongings.backpack, null, WndBag.Mode.ALL, null));
+64							}
+65						}
+66					};
+67					btn.setSize(Math.max(BUTTON_WIDTH, btn.reqWidth()),
+68							BUTTON_HEIGHT);
+69					if (x + btn.width() > WIDTH) {
+70						x = 0;
+71						y += BUTTON_HEIGHT + GAP;
+72					}
+73					btn.setPos(x, y);
+74					add(btn);
+76					if (action == item.defaultAction) {
+77						btn.textColor(TITLE_COLOR);
+78					}
+80					x += btn.width() + GAP;
+81				}
+82			}
+84			resize(WIDTH, (int) (y + (x > 0 ? BUTTON_HEIGHT : 0)));
+85		}
+86	}

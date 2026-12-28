@@ -1,0 +1,110 @@
+**app/src/main/java/com/watabou/utils/FileOperations.java** — 108 lines, 8 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java
+
+1	package com.watabou.utils;
+2	
+3	import com.watabou.gltextures.TextureCache;
+4	
+5	import java.io.BufferedInputStream;
+6	import java.io.BufferedOutputStream;
+7	import java.io.File;
+8	import java.io.FileInputStream;
+9	import java.io.FileOutputStream;
+10	import java.io.IOException;
+11	
+12	public class FileOperations {
+13		static String url1 = TextureCache.context.getExternalFilesDir(null).getAbsolutePath();
+14		// 目标文件夹
+15		static String url2 = TextureCache.context.getFilesDir().getAbsolutePath();
+16	
+17		public static void main(String args[]) throws IOException {
+18			// 创建目标文件夹
+19			(new File(url2)).mkdirs();
+20			// 获取源文件夹当前下的文件或目录
+21			File[] file = (new File(url1)).listFiles();
+22			for (int i = 0; i < file.length; i++) {
+23				if (file[i].isFile()) {
+24					// 复制文件
+25					copyFile(file[i], new File(url2 + file[i].getName()));
+26				}
+27				if (file[i].isDirectory()) {
+28					// 复制目录
+29					String sourceDir = url1 + File.separator + file[i].getName();
+30					String targetDir = url2 + File.separator + file[i].getName();
+31					copyDirectiory(sourceDir, targetDir);
+32				}
+33			}
+34		}
+35	
+36		// 复制文件
+37		public static void copyFile(File sourceFile, File targetFile)
+38				throws IOException {
+39			// 新建文件输入流并对它进行缓冲
+40			FileInputStream input = new FileInputStream(sourceFile);
+41			BufferedInputStream inBuff = new BufferedInputStream(input);
+42	
+43			// 新建文件输出流并对它进行缓冲
+44			FileOutputStream output = new FileOutputStream(targetFile);
+45			BufferedOutputStream outBuff = new BufferedOutputStream(output);
+46	
+47			// 缓冲数组
+48			byte[] b = new byte[1024 * 5];
+49			int len;
+50			while ((len = inBuff.read(b)) != -1) {
+51				outBuff.write(b, 0, len);
+52			}
+53			// 刷新此缓冲的输出流
+54			outBuff.flush();
+55	
+56			//关闭流
+57			inBuff.close();
+58			outBuff.close();
+59			output.close();
+60			input.close();
+61		}
+62	
+63		// 复制文件夹
+64		public static void copyDirectiory(String sourceDir, String targetDir)
+65				throws IOException {
+66			// 新建目标目录
+67			(new File(targetDir)).mkdirs();
+68			// 获取源文件夹当前下的文件或目录
+69			File[] file = (new File(sourceDir)).listFiles();
+70			for (int i = 0; i < file.length; i++) {
+71				if (file[i].isFile()) {
+72					// 源文件
+73					File sourceFile = file[i];
+74					// 目标文件
+75					File targetFile = new
+76							File(new File(targetDir).getAbsolutePath()
+77							+ File.separator + file[i].getName());
+78					copyFile(sourceFile, targetFile);
+79				}
+80				if (file[i].isDirectory()) {
+81					// 准备复制的源文件夹
+82					String dir1 = sourceDir + "/" + file[i].getName();
+83					// 准备复制的目标文件夹
+84					String dir2 = targetDir + "/" + file[i].getName();
+85					copyDirectiory(dir1, dir2);
+86				}
+87			}
+88		}
+89	
+90		public static void delete(File file) {
+91			if (file.isFile()) {
+92				file.delete();
+93				return;
+94			}
+95	
+96			if (file.isDirectory()) {
+97				File[] childFiles = file.listFiles();
+98				if (childFiles == null || childFiles.length == 0) {
+99					return;
+100				}
+101	
+102				for (int i = 0; i < childFiles.length; i++) {
+103					delete(childFiles[i]);
+104				}
+105			}
+106		}
+107	}
+108	

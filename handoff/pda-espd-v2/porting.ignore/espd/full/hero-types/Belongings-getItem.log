@@ -1,0 +1,148 @@
+
+Callers of "getItem" (48):
+
+method com.github.epd.sprout.actors.hero::Belongings::getItem (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:102
+field       vial
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:724
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:65, 66, 67
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:347
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/BuzzSaw.java:40, 41
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:28
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:93
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/RatKing.java:64
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:120
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java:130
+
+method      dropDew
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:169
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:173
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:84, 96
+
+method      actions
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:55
+
+method      WndBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:114, 115, 116, 117, 118, 119
+
+method      getBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:149
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:126
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:248
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:94
+
+method      selectReward
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:78, 83
+
+method      selectRecharge
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:168, 171
+
+method      checkAdamant
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:138, 139, 140, 141
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:120, 123
+
+method      selectUpgrade
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:121, 124
+
+method      heroFall
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:104, 111
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:489, 494, 499
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:104
+
+method      fail
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1246
+
+method      checksan
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:208, 209, 210
+
+method      actAscend
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:999
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:49
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:138, 151, 168, 202, 213, 261, 272, 283
+
+method      selectNew
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:200
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:207
+
+method      selectUpgradePlus
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:146
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1291
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:158
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:28
+
+method      explodeDew
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:67
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:66, 67
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:28
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:92, 93
+
+method      create
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:221
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Ankh.java:65
+
+method      steal
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:130
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:28
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:65, 66
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:97
+
+method      generateItems
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:201
+

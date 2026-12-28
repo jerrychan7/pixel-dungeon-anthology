@@ -1,0 +1,1 @@
+tree-d786b6d5fe7665da/drafts/task-79→108，task-108-r03 已审结：通过。上轮唯一必改已解决，两处改动未发现新错。第 15 行与 Tilemap.java:217–238 一致：跳过未分配格后 topLeft >= bufferPositions.length || bottomRight <= 0 时长度置零，否则才取位置差加一；长度非正不画。第 77 行补入正确的回归用例：按 DungeonTilemap.java:78–80，仅第 0 格 CHASM、其余全 WATER 时只有第 0 格分配位置，首帧覆盖全图则 bottomRight == 0，地形图零提交。两轮快照 SHA-256 和 ESPD 提交均匹配。仅静态定点复审，未运行用例、未改文件。本次直接回传已有终报，未重审重查。

@@ -1,0 +1,208 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java** — 206 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.mechanics.Ballistica;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.CharSprite;
+14	import com.github.epd.sprout.sprites.ShadowDragonSprite;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.watabou.utils.Callback;
+17	import com.watabou.utils.Random;
+18	
+19	import java.util.HashSet;
+20	
+21	public class ShadowDragon extends PET implements Callback {
+22	
+23		{
+24			name = Messages.get(ShadowDragon.class, "name");
+25			spriteClass = ShadowDragonSprite.class;
+26			flying = true;
+27			state = HUNTING;
+28			level = 1;
+29			type = 12;
+30			cooldown = 1000;
+31	
+32		}
+33	
+34		private static final float TIME_TO_ZAP = 1f;
+35	
+36		//Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death
+37	
+38		//flame on!
+39		//spits fire
+40		//feed meat
+41	
+42	
+43		@Override
+44		public int dr() {
+45			return level * 5;
+46		}
+47	
+48		protected int regen = 1;
+49		protected float regenChance = 0.1f;
+50	
+51	
+52		@Override
+53		public void adjustStats(int level) {
+54			this.level = level;
+55			HT = (5 + level) * 15;
+56			defenseSkill = 1 + level * level;
+57		}
+58	
+59		@Override
+60		public void flee() {
+61			((ShadowDragonSprite) sprite).hpBar.killAndErase();
+62			super.flee();
+63		}
+64	
+65		@Override
+66		public int attackSkill(Char target) {
+67			return defenseSkill;
+68		}
+69	
+70		@Override
+71		public int damageRoll() {
+72			return Random.NormalIntRange(HT / 5, HT / 2);
+73		}
+74	
+75		@Override
+76		protected boolean act() {
+77	
+78			if (cooldown > 0) {
+79				cooldown = Math.max(cooldown - (level * level), 0);
+80				if (level < 50 && cooldown == 0) {
+81	
+82					GLog.p(Messages.get(ShadowDragon.class, "ready"));
+83	
+84				}
+85			}
+86	
+87			if (Random.Float() < regenChance && HP < HT) {
+88				HP += regen;
+89			}
+90	
+91			return super.act();
+92		}
+93	
+94	
+95		@Override
+96		protected boolean canAttack(Char enemy) {
+97			if (cooldown > 0) {
+98				return Dungeon.level.adjacent(pos, enemy.pos);
+99			} else {
+100				return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+101			}
+102		}
+103	
+104		@Override
+105		protected boolean doAttack(Char enemy) {
+106	
+107			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+108	
+109				return super.doAttack(enemy);
+110	
+111			} else {
+112	
+113				boolean visible = Level.fieldOfView[pos]
+114						|| Level.fieldOfView[enemy.pos];
+115				if (visible) {
+116					sprite.zap(enemy.pos);
+117				} else {
+118					zap();
+119				}
+120	
+121				return !visible;
+122			}
+123		}
+124	
+125	
+126		private void zap() {
+127			spend(TIME_TO_ZAP);
+128	
+129			cooldown = 1000;
+130	
+131			if (level < 50)
+132				yell(Messages.get(GreenDragon.class, "atk"));
+133	
+134	
+135			if (hit(this, enemy, true)) {
+136	
+137				int dmg = damageRoll() * 3;
+138				enemy.damage(dmg, this);
+139	
+140			} else {
+141				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+142			}
+143	
+144		}
+145	
+146		public void onZapComplete() {
+147			zap();
+148			next();
+149		}
+150	
+151		@Override
+152		public void call() {
+153			next();
+154		}
+155	
+156	
+157		@Override
+158		public boolean interact() {
+159	
+160			if (this.buff(MagicalSleep.class) != null) {
+161				Buff.detach(this, MagicalSleep.class);
+162			}
+163	
+164			if (state == SLEEPING) {
+165				state = HUNTING;
+166			}
+167			if (buff(Paralysis.class) != null) {
+168				Buff.detach(this, Paralysis.class);
+169				GLog.i(Messages.get(bee.class, "shake"), name);
+170			}
+171	
+172			int curPos = pos;
+173	
+174			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+175	
+176				moveSprite(pos, Dungeon.hero.pos);
+177				move(Dungeon.hero.pos);
+178	
+179				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+180				Dungeon.hero.move(curPos);
+181	
+182				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+183				Dungeon.hero.busy();
+184	
+185			}
+186	
+187			return true;
+188		}
+189	
+190	
+191		@Override
+192		public String description() {
+193			return Messages.get(ShadowDragon.class, "desc");
+194		}
+195	
+196		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+197	
+198		static {
+199		}
+200	
+201		@Override
+202		public HashSet<Class<?>> resistances() {
+203			return RESISTANCES;
+204		}
+205	
+206	}

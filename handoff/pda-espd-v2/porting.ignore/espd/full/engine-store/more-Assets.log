@@ -1,0 +1,209 @@
+**app/src/main/java/com/github/epd/sprout/Assets.java** — 207 lines, 189 symbols · used by 313 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java, +305 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	public class Assets {
+5	
+6		public static final String ARCS_BG = "arcs1.png";
+7		public static final String ARCS_FG = "arcs2.png";
+8		public static final String DASHBOARD = "dashboard.png";
+9	
+10		public static final String BANNERS = "banners.png";
+11		public static final String BADGES = "badges.png";
+12		public static final String AMULET = "amulet.png";
+13	
+14		public static final String CHROME = "chrome.png";
+15		public static final String ICONS = "icons.png";
+16		public static final String STATUS = "status_pane.png";
+17		public static final String HP_BAR = "hp_bar.png";
+18		public static final String SHLD_BAR = "shield_bar.png";
+19		public static final String XP_BAR = "exp_bar.png";
+20		public static final String TOOLBAR = "toolbar.png";
+21		public static final String SHADOW = "shadow.png";
+22		public static final String BOSSHP = "boss_hp.png";
+23	
+24		public static final String WARRIOR = "warrior.png";
+25		public static final String MAGE = "mage.png";
+26		public static final String ROGUE = "rogue.png";
+27		public static final String HUNTRESS = "ranger.png";
+28		public static final String AVATARS = "avatars.png";
+29		public static final String PET = "pet.png";
+30		public static final String SURFACE = "surface.png";
+31		public static final String FIREBALL = "fireball.png";
+32		public static final String SPECKS = "specks.png";
+33		public static final String EFFECTS = "effects.png";
+34	
+35		public static final String RAT = "rat.png";
+36		public static final String GNOLL = "gnoll.png";
+37		public static final String GNOLLARCHER = "gnollarcher.png";
+38		public static final String CRAB = "crab.png";
+39		public static final String GOO = "goo.png";
+40		public static final String POISONGOO = "poisongoo.png";
+41		public static final String SWARM = "swarm.png";
+42		public static final String SKELETON = "skeleton.png";
+43		public static final String MOSSYSKELETON = "mossyskeleton.png";
+44		public static final String SHAMAN = "shaman.png";
+45		public static final String THIEF = "thief.png";
+46		public static final String TENGU = "tengu.png";
+47		public static final String SHEEP = "sheep.png";
+48		public static final String SOKOBANSHEEP = "sokobansheep.png";
+49		public static final String KEEPER = "shopkeeper.png";
+50		public static final String BAT = "bat.png";
+51		public static final String BRUTE = "brute.png";
+52		public static final String SPINNER = "spinner.png";
+53		public static final String DM300 = "dm300.png";
+54		public static final String WRAITH = "wraith.png";
+55		public static final String BLUEWRAITH = "bluewraith.png";
+56		public static final String ELEMENTAL = "elemental.png";
+57		public static final String MONK = "monk.png";
+58		public static final String WARLOCK = "warlock.png";
+59		public static final String GOLEM = "golem.png";
+60		public static final String UNDEAD = "undead.png";
+61		public static final String KING = "king.png";
+62		public static final String STATUE = "statue.png";
+63		public static final String PIRANHA = "piranha.png";
+64		public static final String ALBINOPIRANHA = "albinopiranha.png";
+65		public static final String EYE = "eye.png";
+66		public static final String SUCCUBUS = "succubus.png";
+67		public static final String SCORPIO = "scorpio.png";
+68		public static final String ROTTING = "rotting_fist.png";
+69		public static final String BURNING = "burning_fist.png";
+70		public static final String PINNING = "pinning_fist.png";
+71		public static final String INFECTING = "infecting_fist.png";
+72		public static final String YOG = "yog.png";
+73		public static final String LARVA = "larva.png";
+74		public static final String GHOST = "ghost.png";
+75		public static final String MAKER = "wandmaker.png";
+76		public static final String TROLL = "blacksmith.png";
+77		public static final String IMP = "demon.png";
+78		public static final String RATKING = "ratking.png";
+79		public static final String BEE = "bee.png";
+80		public static final String MIMIC = "mimic.png";
+81		public static final String RATBOSS = "ratboss.png";
+82		public static final String ASSASSIN = "assassin.png";
+83		public static final String MONSTERBOX = "monsterbox.png";
+84		public static final String BROKENROBOT = "robot.png";
+85		public static final String TOWER = "tower.png";
+86		public static final String DWARFLICH = "dwarflich.png";
+87		public static final String DEMONGOO = "demongoo.png";
+88		public static final String BANDITKING = "banditking.png";
+89		public static final String DWARFKINGTOMB = "dwarfkingtomb.png";
+90		public static final String FLYINGPROTECTOR = "flyingprotector.png";
+91		public static final String SENTINEL = "sentinel.png";
+92		public static final String ONI = "oni.png";
+93		public static final String SHADOWYOG = "shadowyog.png";
+94		public static final String SPECTRALRAT = "spectralrat.png";
+95		public static final String REDWRAITH = "redwraith.png";
+96		public static final String GOLDTHIEF = "goldthief.png";
+97		public static final String MRDESTRUCTO = "mrdestructo.png";
+98		public static final String MRDESTRUCTO2 = "mrdestructo2.png";
+99		public static final String GREYONI = "greyoni.png";
+100		public static final String TINKERER1 = "tinkerer.png";
+101		public static final String DEWPROTECTOR = "dewprotector.png";
+102		public static final String ORBOFZOT = "orbofzot.png";
+103		public static final String SEEKINGBOMB = "seekingbomb.png";
+104		public static final String CRABKING = "crabking.png";
+105		public static final String HERMITCRAB = "hermitcrab.png";
+106		public static final String SHELL = "shell.png";
+107		public static final String FOSSILSKELETON = "fossilskeleton.png";
+108		public static final String THIEFKING = "thiefking.png";
+109		public static final String SKELETONKING = "skeletonkingskull.png";
+110		public static final String SKELETONHAND1 = "skeletonhand1.png";
+111		public static final String SKELETONHAND2 = "skeletonhand2.png";
+112		public static final String PETDRAGON = "petreddragon.png";
+113		public static final String VELOCIROOSTER = "velocirooster.png";
+114		public static final String FAIRY = "fairy.png";
+115		public static final String KUPUA = "kupua.png";
+116		public static final String GULLIN = "gullin.png";
+117		public static final String BUNNY = "rabbit.png";
+118		public static final String LITTOWER = "littower.png";
+119		public static final String OTILUKESTONE = "otilukestone.png";
+120		public static final String OTILUKE = "otiluke.png";
+121		public static final String ZOT = "zot.png";
+122		public static final String ZOTPHASE = "zotphase.png";
+123		public static final String MAGICEYE = "magiceye.png";
+124		public static final String DRAGON = "adultdragon.png";
+125	
+126		public static final String ITEMS = "items.png";
+127		public static final String PLANTS = "plants.png";
+128		public static final String CONS_ICONS = "consumable_icons.png";
+129	
+130	
+131		public static final String TILES_SEWERS = "tiles0.png";
+132		public static final String TILES_PRISON = "tiles1.png";
+133		public static final String TILES_CAVES = "tiles2.png";
+134		public static final String TILES_CITY = "tiles3.png";
+135		public static final String TILES_HALLS = "tiles4.png";
+136		public static final String TILES_SEAL = "tiles_magic_cave.png";
+137		public static final String TILES_BEACH = "tiles_beach.png";
+138		public static final String TILES_SKELETON = "tiles_skeleton.png";
+139		public static final String TILES_VAULT = "tiles_vault.png";
+140		public static final String TILES_FOREST = "tiles_forest.png";
+141		public static final String TILES_TOWN = "tiles_town.png";
+142	
+143		public static final String WATER_SEWERS = "water0.png";
+144		public static final String WATER_PRISON = "water1.png";
+145		public static final String WATER_CAVES = "water2.png";
+146		public static final String WATER_CITY = "water3.png";
+147		public static final String WATER_HALLS = "water4.png";
+148	
+149		public static final String BUFFS_SMALL = "buffs.png";
+150		public static final String BUFFS_LARGE = "large_buffs.png";
+151		public static final String SPELL_ICONS = "spell_icons.png";
+152	
+153		public static final String FONTS1X = "font1x.png";
+154		public static final String FONTS15X = "font15x.png";
+155		public static final String FONTS2X = "font2x.png";
+156		public static final String FONTS25X = "font25x.png";
+157		public static final String FONTS3X = "font3x.png";
+158	
+159		public static final String TUNE = "game.ogg";
+160	
+161		public static final String SND_CLICK = "snd_click.mp3";
+162		public static final String SND_GOLD = "snd_gold.mp3";
+163	
+164		public static final String SND_OPEN = "snd_door_open.mp3";
+165		public static final String SND_UNLOCK = "snd_unlock.mp3";
+166		public static final String SND_ITEM = "snd_item.mp3";
+167		public static final String SND_DEWDROP = "snd_dewdrop.mp3";
+168		public static final String SND_HIT = "snd_hit.mp3";
+169		public static final String SND_MISS = "snd_miss.mp3";
+170		public static final String SND_STEP = "snd_step.mp3";
+171		public static final String SND_WATER = "snd_water.mp3";
+172		public static final String SND_DESCEND = "snd_descend.mp3";
+173		public static final String SND_EAT = "snd_eat.mp3";
+174		public static final String SND_READ = "snd_read.mp3";
+175		public static final String SND_LULLABY = "snd_lullaby.mp3";
+176		public static final String SND_DRINK = "snd_drink.mp3";
+177		public static final String SND_SHATTER = "snd_shatter.mp3";
+178		public static final String SND_ZAP = "snd_zap.mp3";
+179		public static final String SND_LIGHTNING = "snd_lightning.mp3";
+180		public static final String SND_LEVELUP = "snd_levelup.mp3";
+181		public static final String SND_DEATH = "snd_death.mp3";
+182		public static final String SND_CHALLENGE = "snd_challenge.mp3";
+183		public static final String SND_CURSED = "snd_cursed.mp3";
+184		public static final String SND_TRAP = "snd_trap.mp3";
+185		public static final String SND_EVOKE = "snd_evoke.mp3";
+186		public static final String SND_TOMB = "snd_tomb.mp3";
+187		public static final String SND_ALERT = "snd_alert.mp3";
+188		public static final String SND_MELD = "snd_meld.mp3";
+189		public static final String SND_BOSS = "snd_boss.mp3";
+190		public static final String SND_BLAST = "snd_blast.mp3";
+191		public static final String SND_PLANT = "snd_plant.mp3";
+192		public static final String SND_RAY = "snd_ray.mp3";
+193		public static final String SND_BEACON = "snd_beacon.mp3";
+194		public static final String SND_TELEPORT = "snd_teleport.mp3";
+195		public static final String SND_CHARMS = "snd_charms.mp3";
+196		public static final String SND_MASTERY = "snd_mastery.mp3";
+197		public static final String SND_PUFF = "snd_puff.mp3";
+198		public static final String SND_ROCKS = "snd_rocks.mp3";
+199		public static final String SND_BURNING = "snd_burning.mp3";
+200		public static final String SND_FALLING = "snd_falling.mp3";
+201		public static final String SND_GHOST = "snd_ghost.mp3";
+202		public static final String SND_SECRET = "snd_secret.mp3";
+203		public static final String SND_BONES = "snd_bones.mp3";
+204		public static final String SND_BEE = "snd_bee.mp3";
+205		public static final String SND_MIMIC = "snd_mimic.mp3";
+206	}
+207	

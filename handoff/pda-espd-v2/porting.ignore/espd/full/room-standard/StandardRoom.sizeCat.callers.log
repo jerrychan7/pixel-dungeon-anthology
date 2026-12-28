@@ -1,0 +1,5 @@
+
+Callers of "StandardRoom.sizeCat" (0):
+
+field com.github.epd.sprout.levels.rooms.standard::StandardRoom::sizeCat (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StandardRoom.java:33
+[i] No callers found for "StandardRoom.sizeCat"

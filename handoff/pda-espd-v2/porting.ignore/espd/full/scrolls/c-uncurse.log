@@ -1,0 +1,43 @@
+[!] no definition of "uncurse" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "uncurse" — 4 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items::DewVial::uncurse (java) — app/src/main/java/com/github/epd/sprout/items/DewVial.java:330 (1):
+
+method      uncurse
+  app/src/main/java/com/github/epd/sprout/items/Item.java:303
+
+
+method com.github.epd.sprout.items::Item::uncurse (java) — app/src/main/java/com/github/epd/sprout/items/Item.java:303 (3):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/Item.java:316
+
+method      uncurse
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:67, 78
+
+method      uncurse
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:348, 367
+
+
+method com.github.epd.sprout.items.scrolls::ScrollOfRemoveCurse::uncurse (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:61 (5):
+
+method      uncurseEquipped
+  app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:169
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:35, 37
+
+method      onItemSelected
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMultiUpgrade.java:25
+
+method      onItemSelected
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfUpgrade.java:29
+
+method      onItemSelected
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicalInfusion.java:30
+
+
+method com.github.epd.sprout.items.weapon.melee::Chainsaw::uncurse (java) — app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java:102 (0):
+
+  (no callers)

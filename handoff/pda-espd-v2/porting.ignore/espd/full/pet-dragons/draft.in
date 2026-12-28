@@ -1,0 +1,51 @@
+# 简单发芽的五种宠物龙
+
+**能吐息不等于会吐息。** 蓄好以后先检查射线，真到攻击时还要再判距离；相邻仍走普通攻击，不消耗蓄好的吐息。远处的绿龙在放出闪电时已经结算伤害，另外四种龙通常要等飞弹到达才结算。以[绿龙](@P/GreenDragon.java#canAttack,doAttack)和[蓝龙](@P/BlueDragon.java#canAttack,doAttack,onZapComplete)对照最容易看出这两个区别。
+
+## 从蛋到可以行动的龙
+
+[普通蛋](@/items/Egg.java#L144-L197)破壳时按顺序只取第一项满足的条件：召唤计数到 5 先孵仙女，否则依次看冻结、毒、雷电计数是否到 5，各对应蓝、紫、绿龙，最后才检查燃烧是否到 30 出红龙；不足 30 但至少 1 已会进入另一宠物的分支。[暗影龙蛋](@/items/ShadowDragonEgg.java#L124-L140)单看移动计数是否到 10，未到就扣蛋并提示，破壳分支最后让英雄 `next()`。
+
+五者都继承 [PET](@P/PET.java#L31-L49)，初始是非敌对的盟友，生命和上限都只有 1，经验奖励为零。各龙实现 `Callback`，用本类取名称、指定同色精灵，设为飞行、追猎、一级，吐息冷却从 1000 开始。区分它们的是宠物编号：[红 4](@P/RedDragon.java#L25-L36)、[绿 5](@P/GreenDragon.java#L27-L37)、[紫 6](@P/VioletDragon.java#L22-L33)、[蓝 7](@P/BlueDragon.java#L22-L33)、[暗影 12](@P/ShadowDragon.java#L21-L32)。
+
+[普通蛋](@/items/Egg.java#getSpawnPos,eggHatch,assignPet)和[暗影龙蛋](@/items/ShadowDragonEgg.java#getSpawnPos,eggHatch,assignPet)都先在英雄八邻中随机选可通行且无角色的格子。无候选返回 −1，或已有宠物，都会扣使用时间并提示，保留蛋；外层已选中种类就把 `hatch` 置真，不再走打碎无所得的分支。成功才调 `spawn(1)`，再把当前生命补到新上限，定位、设追猎、[加入怪物集合与调度并创建精灵](@/scenes/GameScene.java#L609-L613)，登记延迟 −1 的推出动作并淡入，然后扣蛋、提示、标记持有并把宠物数据写给英雄。[普通蛋分支](@/items/Egg.java#L150-L197) [暗影龙蛋分支](@/items/ShadowDragonEgg.java#L128-L140)
+
+### 等级改了，当前生命不跟着改
+
+[生成、读档、升级](@P/PET.java#spawn,restoreFromBundle,earnExp)都调用 `adjustStats(L)`，只写等级、生命上限 `HT` 和防御技能字段。`attackSkill(target)` 忽略参数，原样返回该字段，不是调用还要看是否察觉敌人、是否麻痹的[防御方法](@/actors/mobs/Mob.java#defenseSkill)。[宠物页](@/windows/WndHero.java#L504-L509)确实传 `null`。`dr()` 返回的是普通攻击抽减伤时的上界，不是固定扣除值。[普通命中](@/actors/Char.java#L129-L139)
+
+- [红龙](@P/RedDragon.java#adjustStats,attackSkill,dr,damageRoll)和[蓝龙](@P/BlueDragon.java#adjustStats,attackSkill,dr,damageRoll)上限为 `(3+L)×8`，技能为 `1+截断(L²/2)`，减伤上界为 `3L`。
+- [绿龙](@P/GreenDragon.java#adjustStats,attackSkill,dr,damageRoll,attackDelay)和[紫龙](@P/VioletDragon.java#adjustStats,attackSkill,dr,damageRoll,attackDelay)把技能公式的常数改为 5，同样的上限与减伤，但近战耗时从[默认的 1](@/actors/mobs/Mob.java#attackDelay)降为 0.8。
+- [暗影龙](@P/ShadowDragon.java#adjustStats,attackSkill,dr,damageRoll)上限为 `(5+L)×15`，技能 `1+L²`，减伤上界 `5L`。五者的伤害都按上限而不是当前生命算，`damageRoll()` 取 `HT/5` 到 `HT/2`，两个整数端点先截断；[NormalIntRange](@R#NormalIntRange)将两次随机值相加乘以闭区间长度，再除以二截断后加下界，不是均匀抽一次。
+
+[怪物移除](@/actors/mobs/Mob.java#destroy)时先移出本层，再在英雄存活且经验奖励为正时给英雄、给能找到的宠物各一份，不以龙完成最后一击为条件。[宠物](@P/PET.java#earnExp)先增击杀数、累加经验，达到 `5+5L` 且不足百级时只升一级，重算属性后经验清零；不会因多余经验连升，也不是重新孵化补满生命。
+
+## 一次行动怎样决定打谁
+
+1. 先处理正冷却，减去 `L²`，最低为零；[蓝龙](@P/BlueDragon.java#regen,regenChance,act)只减截断后的 `L²/4`，所以一级蓝龙不会自然蓄好。只有这次从正值降到零并且不足 50 级才发提示，蓝龙用 `ready1`，其余用 `ready`。随后先抽一次 `Random.Float()`，再看生命是否不足上限；通过才加 1，即使满血也抽。[红](@P/RedDragon.java#regen,regenChance,act)、[暗影](@P/ShadowDragon.java#regen,regenChance,act)和蓝龙阈值是 0.1，[绿](@P/GreenDragon.java#regen,regenChance,act)、[紫](@P/VioletDragon.java#regen,regenChance,act)是 0.2，比较都用严格小于。
+2. [PET.act](@P/PET.java#act,assignPet)此时把种类、等级、击杀、当前生命、经验、冷却写入英雄，随后才轮到[刷新视野](@/actors/Char.java#act)和[怪物行动](@/actors/mobs/Mob.java#L158-L185)。麻痹计数大于零时清除看见敌人的标志，花一拍返回真；所以麻痹既不阻止冷却、回血，也不阻止这次记录。反过来，本次攻击重置的冷却不会自动回写到刚才的记录。
+3. [选敌](@P/PET.java#chooseEnemy,defenseProc,aggro)保留活目标；没有才在当前视野里的敌对、非被动怪物中选最近者，同距不替换。受击时无目标或攻击者更近会尝试转向，`aggro` 不把英雄写成敌人，但 `target` 格仍可改变。[追猎](@/actors/mobs/Mob.java#L914-L940)要求目标存在、存活、在视野内、不隐形、没有魅惑这条龙并且 `canAttack` 为真才调用 `doAttack`。否则可见时记住目标格，能靠近便按速度耗时并移动；没有有效目标格或靠近失败则花一拍切游荡，另选随机目的地。[召回按钮](@/windows/WndHero.java#L478-L494)会置 `callback`、取消停留、清敌人；[靠近](@P/PET.java#getCloser,checkNearbyHero)在有敌人且没召回时朝敌人走，否则朝英雄走，邻近英雄的相应分支清召回；`stay` 禁止靠近，不禁止原地攻击。
+4. 冷却为正只准[距离为一](@/levels/Level.java#adjacent)；否则从自己到敌格发 `MAGIC_BOLT`，首次碰撞格必须等于敌格。[蓝](@P/BlueDragon.java#canAttack)、[红](@P/RedDragon.java#canAttack)、[绿](@P/GreenDragon.java#canAttack)、[紫](@P/VioletDragon.java#canAttack)、[暗影](@P/ShadowDragon.java#canAttack)都如此。[射线](@/mechanics/Ballistica.java#L21-L36,L80-L110)不以指定终点为强制停止条件；非起点的角色、遮挡视线的格子会挡住它，既不可通行又不属 `avoid` 的墙先记墙前一格，后续碰撞不覆盖首次记录。因此中间站了盟友不是改打盟友，而是不通过检查。
+
+## 攻击何时扣时，何时放行下一位
+
+[蓝](@P/BlueDragon.java#doAttack)、[红](@P/RedDragon.java#doAttack)、[紫](@P/VioletDragon.java#doAttack)、[暗影](@P/ShadowDragon.java#doAttack)、[绿](@P/GreenDragon.java#doAttack)都先看相邻与否。相邻委托[怪物近战](@/actors/mobs/Mob.java#doAttack,onAttackComplete)，只看 `Dungeon.visible[龙的位置]`：可见就请求攻击动画，否则立即攻击；接着两路都扣近战时间，返回可见性的反值。可见时由[攻击动画结束](@/sprites/CharSprite.java#L425-L437)触发 `attack(enemy)`，再由[父类](@/actors/Char.java#onAttackComplete)调用 `next()`。[近战](@/actors/Char.java#L126-L160)做非魔法命中，抽目标减伤，再抽伤害，差值最低为零，经攻防处理后若目标已死便中断，否则以龙为来源交给目标扣血。
+
+非相邻改查 `Level.fieldOfView` 两端任一为真，仍返回可见性的反值；普通追猎已要求敌格在该数组内，所以即使玩家看不到也通常会等动画。两端都不可见的备用路径直接结算并返回真，不等回调。[追猎入口](@/actors/mobs/Mob.java#L183-L185,L914-L918) [两种执行时序](@P/BlueDragon.java#doAttack,onZapComplete) [绿龙特例](@P/GreenDragon.java#doAttack,call)
+
+- [冰光](@/sprites/BlueDragonSprite.java#zap)、[火焰](@/sprites/RedDragonSprite.java#zap)、[毒液](@/sprites/VioletDragonSprite.java#zap)、[暗影](@/sprites/ShadowDragonSprite.java#zap)把目标格交给飞弹。[飞弹完成](@/effects/MagicMissile.java#L171-L181)调的是匿名回调，由它调用龙的 `onZapComplete()`，先 `zap()` 再 `next()`；`zap()` 没有目标参数，读的是龙当时的 `enemy` 字段，不按动画格重新找人。四条龙自身实现的 `call()` 都只 `next()`，不能用它代替飞弹回调。[蓝](@P/BlueDragon.java#onZapComplete,call,zap) [红](@P/RedDragon.java#onZapComplete,call,zap) [紫](@P/VioletDragon.java#onZapComplete,call,zap) [暗影](@P/ShadowDragon.java#onZapComplete,call,zap)
+- [绿龙精灵](@/sprites/GreenDragonSprite.java#zap)把龙本身传给闪电。[绿龙](@P/GreenDragon.java#doAttack,call)发出动画请求后不等返回通知，直接用 `doAttack` 的参数结算。[闪电结束](@/effects/Lightning.java#L63-L73)调用 `call()` 只放行，不再造成第二次伤害。
+
+[调度器](@/actors/Actor.java#next,processing,L186-L239)在行动返回假时让处理线程等待；`next()` 只在调用者还是当前行动者时清空它，不负责直接递归执行下一次行动。[游戏场景](@/scenes/GameScene.java#L429-L441)在没有当前行动者且英雄存活时启动或唤醒处理线程。返回真通常可继续选人，但英雄已死时也要停下。[扣时](@/actors/Actor.java#spend)增加行动者的时间，不是等待同样长的动画。
+
+### 吐息的共同判定和五种结果
+
+结算先扣 `TIME_TO_ZAP`、重置冷却为 1000，低于 50 级才喊话，之后才做[魔法命中](@/actors/Char.java#hit)：依次按攻击技能和对方防御技能抽浮点数，前者乘二大于等于后者就中。未中只显示对方的防御用语，不抽伤害也不退冷却。命中不用近战的减伤抽取与攻防处理，直接调目标 `damage`。除绿龙耗时 2 外都耗时 1；蓝龙喊自己的 `atk1`，其余四种用绿龙的 `atk`。各分支如下：
+
+- [蓝龙](@P/BlueDragon.java#TIME_TO_ZAP,zap)以自身为来源打两倍，目标仍活着才按[冻结时长](@/actors/buffs/Frost.java#duration)乘 `Random.Float(1,1.5)` 请求冻结并在目标格发六个雪粒。[延长](@/actors/buffs/Buff.java#prolong)把到期时间[至少推到当前时间加这段时长](@/actors/Actor.java#postpone)，不是直接累加。普通[受伤](@/actors/Char.java#L256-L274)先解除旧冻结；[冻结附着成功](@/actors/buffs/Frost.java#attachTo,detach)才增加麻痹计数并解除燃烧和寒冷，解除冻结会减计数，在水中还会请求寒冷。抗性状态参与时长计算，不等于免疫。
+- [红龙](@P/RedDragon.java#TIME_TO_ZAP,zap)以自身打两倍，只有幸存才用传给 `damage` 的原伤害 `d` 抽 [Random.Int(d)](@R#L25-L27)，小于等级才在对方此刻的位置放 1 单位火。不是按实扣生命计算，也不是立即给该敌人燃烧。[布火](@/actors/blobs/Blob.java#L198-L216)复用或创建本层火场；[加入调度](@/scenes/GameScene.java#L590-L595)后由[火场演化](@/actors/blobs/Fire.java#evolve,burn)点燃当时占格的角色，可燃地面烧尽变余烬。创建异常会上报并返回 `null`，调用处仍往下传，[登记行动者](@/actors/Actor.java#L242-L260)会访问其编号，并非可靠的静默失败。
+- [紫龙](@P/VioletDragon.java#TIME_TO_ZAP,zap)也以自身打两倍，幸存才取已有或新建的毒，按[抗性系数乘 `L+1` 覆写剩余时长](@/actors/buffs/Poison.java#set,durationFactor,act)，可缩短原毒；后续每拍对活目标造成剩余时长除以二截断再加一的伤害，扣一拍，耗尽或目标死亡则解除。[状态创建](@/actors/buffs/Buff.java#L24-L32,L58-L66,L75-L82,L91-L96)遇免疫可返回未附着的实例，异常则可能返回空；调用 `set` 或 `postpone` 前并没有额外判空。
+- [暗影龙](@P/ShadowDragon.java#TIME_TO_ZAP,zap)以自身打三倍，不检查幸存来追加效果。
+- [绿龙](@P/GreenDragon.java#TIME_TO_ZAP,TXT_LIGHTNING_KILLED,doAttack)先翻倍，只在目标格有水且目标不飞时再乘 1.5，来源是[电击对象](@/levels/traps/LightningTrap.java#LIGHTNING)，不是龙。命中就放三个火花并闪光，即使致死也做；若对象恰为英雄还震屏，此时已死亡才以龙名记录失败并用静态缓存的 `kill` 文本提示。这是保留的条件分支，不代表[平常选敌](@P/PET.java#chooseEnemy,aggro)会主动找英雄。
+
+[普通受伤流程](@/actors/Char.java#L256-L300)先排除已死者、解除冻结和魔法睡眠，按来源的运行时类先判免疫归零，再判抗性从零到伤害闭区间重抽，随后处理麻痹、护盾、生命和死亡。[红龙](@P/RedDragon.java#RESISTANCES,resistances)返回本类共享的燃烧抗性集合，[绿龙](@P/GreenDragon.java#RESISTANCES,resistances)是电击类，[紫龙](@P/VioletDragon.java#RESISTANCES,resistances)是毒，[暗影龙](@P/ShadowDragon.java#RESISTANCES,resistances)有自己的空集合，蓝龙沿用[默认空集合](@/actors/Char.java#resistances)。五者都还继承[宠物免疫](@P/PET.java#L283-L298)，其中已包括毒，所以紫龙不是先对毒随机减伤；同理红龙抗燃烧也不等于免疫以另一条红龙为来源的吐息。

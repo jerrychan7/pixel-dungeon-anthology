@@ -1,0 +1,9 @@
+
+  38		@Override
+  39		public void use(BlobEmitter emitter) {
+  40			super.use(emitter);
+> 41			emitter.start(ShaftParticle.FACTORY, 0.9f, 0);
+  42		}
+  43	}
+  44	
+

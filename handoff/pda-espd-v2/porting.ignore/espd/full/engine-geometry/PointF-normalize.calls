@@ -1,0 +1,43 @@
+{
+  "symbol": "normalize",
+  "targets": [
+    {
+      "name": "normalize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 92,
+      "id": "method:83d8bda8591283f2c97ff6539c040901",
+      "qualifiedName": "com.watabou.utils::PointF::normalize",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "normalize",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 92,
+        "id": "method:83d8bda8591283f2c97ff6539c040901",
+        "qualifiedName": "com.watabou.utils::PointF::normalize",
+        "language": "java"
+      },
+      "roots": [
+        "method:83d8bda8591283f2c97ff6539c040901"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

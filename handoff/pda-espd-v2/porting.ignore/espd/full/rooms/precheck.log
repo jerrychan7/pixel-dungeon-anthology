@@ -1,0 +1,13 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/rooms/work.md sha256=4100aa259f2d5c9f71d15a11c2de8ae67c257c0edc8bba59ba504cfb4b808a89
+porting.ignore/espd/full/rooms/targets.txt sha256=c99f3fbf5453b0322793677957bba3f640ddbc459da8875ddb6b047510c1812e
+
+检查了 1 份文档、0 份源码，共 165 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java show=65 coverage=65 一致=true 已指到=65 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/connection/ConnectionRoom.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/connection/TunnelRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=7

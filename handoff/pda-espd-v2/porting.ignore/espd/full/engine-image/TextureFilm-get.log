@@ -1,0 +1,49 @@
+
+Callers of "get" (15):
+
+method com.watabou.noosa::TextureFilm::get (java) — app/src/main/java/com/watabou/noosa/TextureFilm.java:79
+method      image
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:265
+
+method      frames
+  app/src/main/java/com/watabou/noosa/MovieClip.java:106
+
+method      Tilemap
+  app/src/main/java/com/watabou/noosa/Tilemap.java:46
+
+method      WndInfoBuff
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:33
+
+method      TextureFilm
+  app/src/main/java/com/watabou/noosa/TextureFilm.java:59
+
+method      BadgeBanner
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:41
+
+method      updateIcon
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:183
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:76, 82, 85, 95, 98
+
+method      get
+  app/src/main/java/com/watabou/noosa/BitmapText.java:318
+
+method      view
+  app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java:140
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:58
+
+method      BuffSlot
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:394
+
+method      reset
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:49
+
+method      updateVertices
+  app/src/main/java/com/watabou/noosa/Tilemap.java:127
+
+method      BuffIcon
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:178
+

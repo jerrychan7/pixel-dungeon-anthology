@@ -1,0 +1,94 @@
+**app/src/main/java/com/github/epd/sprout/effects/Pushing.java** — 92 lines, 14 symbols · used by 19 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java, app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/items/EasterEgg.java, +11 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.sprites.CharSprite;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.noosa.Visual;
+9	import com.watabou.utils.PointF;
+10	
+11	public class Pushing extends Actor {
+12	
+13		{
+14			actPriority = Integer.MIN_VALUE; //it's a visual effect, gets priority no matter what
+15		}
+16	
+17		private CharSprite sprite;
+18		private int from;
+19		private int to;
+20	
+21		private Effect effect;
+22	
+23		public Pushing(Char ch, int from, int to) {
+24			sprite = ch.sprite;
+25			this.from = from;
+26			this.to = to;
+27		}
+28	
+29		@Override
+30		protected boolean act() {
+31			if (sprite != null) {
+32	
+33				if (effect == null) {
+34					new Effect();
+35				}
+36			}
+37			Actor.remove(Pushing.this);
+38	
+39			//so that all pushing effects at the same time go simultaneously
+40			for (Actor actor : Actor.all()) {
+41				if (actor instanceof Pushing && ((Pushing) actor).cooldown() == 0)
+42					return true;
+43			}
+44			return false;
+45		}
+46	
+47		public class Effect extends Visual {
+48	
+49			private static final float DELAY = 0.15f;
+50	
+51			private PointF end;
+52	
+53			private float delay;
+54	
+55			public Effect() {
+56				super(0, 0, 0, 0);
+57	
+58				point(sprite.worldToCamera(from));
+59				end = sprite.worldToCamera(to);
+60	
+61				speed.set(2 * (end.x - x) / DELAY, 2 * (end.y - y) / DELAY);
+62				acc.set(-speed.x / DELAY, -speed.y / DELAY);
+63	
+64				delay = 0;
+65	
+66				if (sprite.parent != null)
+67					sprite.parent.add(this);
+68			}
+69	
+70			@Override
+71			public void update() {
+72				super.update();
+73	
+74				if ((delay += Game.elapsed) < DELAY) {
+75	
+76					sprite.x = x;
+77					sprite.y = y;
+78	
+79				} else {
+80	
+81					sprite.point(end);
+82	
+83					killAndErase();
+84					Actor.remove(Pushing.this);
+85	
+86					next();
+87				}
+88			}
+89		}
+90	
+91	}
+92	

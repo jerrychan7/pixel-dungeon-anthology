@@ -1,0 +1,492 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java** — 490 lines, 73 symbols · used by 40 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java, +32 more
+
+1	
+2	package com.github.epd.sprout.items.weapon;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.hero.HeroClass;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.KindOfWeapon;
+10	import com.github.epd.sprout.items.rings.RingOfFuror;
+11	import com.github.epd.sprout.items.rings.RingOfSharpshooting;
+12	import com.github.epd.sprout.items.wands.Wand;
+13	import com.github.epd.sprout.items.weapon.enchantments.AresLeech;
+14	import com.github.epd.sprout.items.weapon.enchantments.BuzzSaw;
+15	import com.github.epd.sprout.items.weapon.enchantments.CromLuck;
+16	import com.github.epd.sprout.items.weapon.enchantments.Death;
+17	import com.github.epd.sprout.items.weapon.enchantments.Fire;
+18	import com.github.epd.sprout.items.weapon.enchantments.Horror;
+19	import com.github.epd.sprout.items.weapon.enchantments.Instability;
+20	import com.github.epd.sprout.items.weapon.enchantments.JupitersHorror;
+21	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+22	import com.github.epd.sprout.items.weapon.enchantments.LokisPoison;
+23	import com.github.epd.sprout.items.weapon.enchantments.Luck;
+24	import com.github.epd.sprout.items.weapon.enchantments.NeptuneShock;
+25	import com.github.epd.sprout.items.weapon.enchantments.Nomnom;
+26	import com.github.epd.sprout.items.weapon.enchantments.Paralysis;
+27	import com.github.epd.sprout.items.weapon.enchantments.Poison;
+28	import com.github.epd.sprout.items.weapon.enchantments.Shock;
+29	import com.github.epd.sprout.items.weapon.enchantments.Slow;
+30	import com.github.epd.sprout.items.weapon.melee.MeleeWeapon;
+31	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+32	import com.github.epd.sprout.items.weapon.missiles.MissileWeapon;
+33	import com.github.epd.sprout.messages.Messages;
+34	import com.github.epd.sprout.sprites.ItemSprite;
+35	import com.github.epd.sprout.utils.GLog;
+36	import com.github.epd.sprout.utils.Utils;
+37	import com.watabou.utils.Bundlable;
+38	import com.watabou.utils.Bundle;
+39	import com.watabou.utils.Random;
+40	
+41	public class Weapon extends KindOfWeapon {
+42	
+43		private static final int HITS_TO_KNOW = 20;
+44	
+45		private static final String TXT_IDENTIFY = Messages.get(Weapon.class, "identify");
+46		//private static final String TXT_INCOMPATIBLE = "Interaction of different types of magic has negated the enchantment on this weapon!";
+47		private static final String TXT_TO_STRING = "%s :%d";
+48	
+49		public int STR = 10;
+50		public float ACU = 1; // Accuracy modifier
+51		public float DLY = 1f; // Speed modifier
+52	
+53		public enum Imbue {
+54			NONE, LIGHT, HEAVY
+55		}
+56	
+57		public Imbue imbue = Imbue.NONE;
+58	
+59		private int hitsToKnow = HITS_TO_KNOW;
+60	
+61		public Enchantment enchantment;
+62	
+63		@Override
+64		public void proc(Char attacker, Char defender, int damage) {
+65	
+66			if (enchantment != null) {
+67				enchantment.proc(this, attacker, defender, damage);
+68			}
+69	
+70			if (!levelKnown) {
+71				if (--hitsToKnow <= 0) {
+72					levelKnown = true;
+73					GLog.i(TXT_IDENTIFY, name(), toString());
+74				}
+75			}
+76		}
+77	
+78		private static final String UNFAMILIRIARITY = "unfamiliarity";
+79		private static final String ENCHANTMENT = "enchantment";
+80		private static final String IMBUE = "imbue";
+81	
+82		@Override
+83		public void storeInBundle(Bundle bundle) {
+84			super.storeInBundle(bundle);
+85			bundle.put(UNFAMILIRIARITY, hitsToKnow);
+86			bundle.put(ENCHANTMENT, enchantment);
+87			bundle.put(IMBUE, imbue);
+88		}
+89	
+90		@Override
+91		public void restoreFromBundle(Bundle bundle) {
+92			super.restoreFromBundle(bundle);
+93			if ((hitsToKnow = bundle.getInt(UNFAMILIRIARITY)) == 0) {
+94				hitsToKnow = HITS_TO_KNOW;
+95			}
+96			enchantment = (Enchantment) bundle.get(ENCHANTMENT);
+97			imbue = bundle.getEnum(IMBUE, Imbue.class);
+98		}
+99	
+100		@Override
+101		public float acuracyFactor(Hero hero) {
+102	
+103			int encumbrance = STR - hero.STR();
+104	
+105			float ACU = this.ACU;
+106	
+107			if (this instanceof MissileWeapon) {
+108				switch (hero.heroClass) {
+109					case WARRIOR:
+110						encumbrance += 3;
+111						break;
+112					case HUNTRESS:
+113						encumbrance -= 2;
+114						break;
+115					default:
+116				}
+117				int bonus = 0;
+118				for (Buff buff : hero.buffs(RingOfSharpshooting.Aim.class)) {
+119					bonus += ((RingOfSharpshooting.Aim) buff).level;
+120				}
+121				ACU *= (float) (Math.pow(1.1, bonus));
+122			}
+123	
+124			return encumbrance > 0 ? (float) (ACU / Math.pow(1.5, encumbrance))
+125					: ACU;
+126		}
+127	
+128		@Override
+129		public float speedFactor(Hero hero) {
+130	
+131			int encumrance = STR - hero.STR();
+132			if (this instanceof MissileWeapon
+133					&& hero.heroClass == HeroClass.HUNTRESS) {
+134				encumrance -= 2;
+135			}
+136	
+137			float DLY = this.DLY
+138					* (imbue == Imbue.LIGHT ? 0.667f
+139					: (imbue == Imbue.HEAVY ? 1.667f : 1.0f));
+140	
+141			int bonus = 0;
+142			for (Buff buff : hero.buffs(RingOfFuror.Furor.class)) {
+143				bonus += ((RingOfFuror.Furor) buff).level;
+144			}
+145	
+146			DLY = (float) (0.25 + (DLY - 0.25) * Math.pow(0.8, bonus));
+147	
+148			return (encumrance > 0 ? (float) (DLY * Math.pow(1.2, encumrance))
+149					: DLY);
+150		}
+151	
+152		@Override
+153		public int damageRoll(Hero hero) {
+154	
+155			int damage = super.damageRoll(hero);
+156	
+157			if (this instanceof MeleeWeapon) {
+158				int exStr = hero.STR() - STR;
+159				if (exStr > 0) {
+160					damage += Random.IntRange(0, exStr);
+161				}
+162			}
+163			if (this instanceof MissileWeapon && hero.heroClass == HeroClass.HUNTRESS) {
+164				int exStr = Math.max(Math.round((hero.STR() - STR) / 5), 0);
+165				int lvlBonus = Math.round(hero.lvl / 10);
+166				int totBonus = exStr + lvlBonus + 1;
+167				if (totBonus > 0) {
+168					damage += damage * (Random.IntRange(exStr, totBonus) / 4);
+169				}
+170			}
+171			if (this instanceof MissileWeapon && hero.heroClass != HeroClass.HUNTRESS) {
+172				int exStr = Math.max(Math.round((hero.STR() - STR) / 5), 0);
+173				int lvlBonus = Math.round(hero.lvl / 10);
+174				int totBonus = exStr + lvlBonus;
+175				if (totBonus > 0) {
+176					damage = damage * Random.IntRange(lvlBonus, totBonus);
+177				}
+178			}
+179	
+180			return Math.round(damage * (imbue == Imbue.LIGHT ? 0.7f : (imbue == Imbue.HEAVY ? 1.5f : 1f)));
+181		}
+182	
+183		public Item upgrade(boolean enchant) {
+184	
+185			if (enchant) {
+186				if (enchantment != null) {
+187					enchantAdv();
+188				} else {
+189					enchant();
+190				}
+191			}
+192	
+193			return super.upgrade();
+194		}
+195	
+196		@Override
+197		public String toString() {
+198			return levelKnown ? Utils.format(TXT_TO_STRING, super.toString(), STR)
+199					: super.toString();
+200		}
+201	
+202		@Override
+203		public String name() {
+204			return enchantment == null ? super.name() : enchantment.name(super.name());
+205		}
+206	
+207		@Override
+208		public Item random() {
+209			if (Random.Float() < 0.4) {
+210				int n = 1;
+211				if (Random.Int(3) == 0) {
+212					n++;
+213					if (Random.Int(3) == 0) {
+214						n++;
+215					}
+216				}
+217				if (Random.Int(2) == 0) {
+218					upgrade(n);
+219				} else {
+220					degrade(n);
+221					cursed = true;
+222				}
+223			}
+224			return this;
+225		}
+226	
+227		public Weapon enchant(Enchantment ench) {
+228			enchantment = ench;
+229			return this;
+230		}
+231	
+232	
+233		public Weapon enchant() {
+234	
+235			Class<? extends Enchantment> oldEnchantment = enchantment != null ? enchantment.getClass() : null;
+236			Enchantment ench = Enchantment.random();
+237			while (ench.getClass() == oldEnchantment) {
+238				ench = Enchantment.random();
+239			}
+240	
+241			return enchant(ench);
+242		}
+243	
+244		public Weapon enchantAdv() {
+245	
+246			Class<? extends Enchantment> oldEnchantment = enchantment != null ? enchantment.getClass() : null;
+247			Enchantment ench = Enchantment.randomAdv();
+248			while (ench.getClass() == oldEnchantment) {
+249				ench = Enchantment.randomAdv();
+250			}
+251	
+252			return enchant(ench);
+253		}
+254	
+255		public Weapon enchantLow() {
+256	
+257			Class<? extends Enchantment> oldEnchantment = enchantment != null ? enchantment.getClass() : null;
+258			Enchantment ench = Enchantment.randomLow();
+259			while (ench.getClass() == oldEnchantment) {
+260				ench = Enchantment.randomLow();
+261			}
+262	
+263			return enchant(ench);
+264		}
+265	
+266		public Weapon enchantNom() {
+267	
+268			Enchantment ench = Enchantment.randomNom();
+269			return enchant(ench);
+270		}
+271	
+272		public Weapon enchantLuck() {
+273	
+274			Enchantment ench = Enchantment.randomLuck();
+275			return enchant(ench);
+276		}
+277	
+278		public Weapon enchantBuzz() {
+279	
+280			Enchantment ench = Enchantment.randomBuzz();
+281			return enchant(ench);
+282		}
+283	
+284		public Weapon enchantNeptune() {
+285	
+286			Enchantment ench = Enchantment.randomNeptune();
+287			return enchant(ench);
+288		}
+289	
+290		public Weapon enchantAres() {
+291	
+292			Enchantment ench = Enchantment.Ares();
+293			return enchant(ench);
+294		}
+295	
+296	
+297		public Weapon enchantJupiter() {
+298	
+299			Enchantment ench = Enchantment.Jupiter();
+300			return enchant(ench);
+301		}
+302	
+303		public Weapon enchantLoki() {
+304	
+305			Enchantment ench = Enchantment.Loki();
+306			return enchant(ench);
+307		}
+308	
+309		public boolean isEnchanted() {
+310			return enchantment != null;
+311		}
+312	
+313		@Override
+314		public ItemSprite.Glowing glowing() {
+315			return enchantment != null ? enchantment.glowing() : null;
+316		}
+317	
+318		public static abstract class Enchantment implements Bundlable {
+319	
+320			private static final Class<?>[] enchants = new Class<?>[]{
+321					Fire.class, Poison.class, Death.class, Paralysis.class, Leech.class,
+322					Slow.class, Shock.class, Instability.class, Horror.class, Luck.class,
+323					Nomnom.class, BuzzSaw.class, NeptuneShock.class, CromLuck.class, AresLeech.class};
+324			private static final float[] chances = new float[]{
+325					8, 8, 1, 2, 1,
+326					2, 6, 3, 2, 2,
+327					0, 0, 0, 0, 0};
+328	
+329			private static final float[] chancesLow = new float[]{10, 10, 0, 0, 1,
+330					2, 6, 0, 0, 2, 0, 0, 0, 0, 0};
+331	
+332			private static final float[] chancesAdv = new float[]{2, 2, 2, 2, 2,
+333					2, 2, 2, 2, 2, 0, 0, 0, 0, 0};
+334	
+335			private static final float[] chancesNom = new float[]{0, 0, 0, 0, 0,
+336					0, 0, 0, 0, 0, 1, 0, 0, 0, 0};
+337	
+338			private static final float[] chancesBuzz = new float[]{0, 0, 0, 0, 0,
+339					0, 0, 0, 0, 0, 0, 1, 0, 0, 0};
+340	
+341			private static final float[] chancesNeptune = new float[]{0, 0, 0, 0, 0,
+342					0, 0, 0, 0, 0, 0, 0, 1, 0, 0};
+343	
+344			private static final float[] chancesLuck = new float[]{0, 0, 0, 0, 0,
+345					0, 0, 0, 0, 0, 0, 0, 0, 1, 0};
+346	
+347			private static final Class<?>[] relicenchants = new Class<?>[]{NeptuneShock.class,
+348					CromLuck.class, AresLeech.class, JupitersHorror.class, LokisPoison.class};
+349	
+350			private static final float[] chancesAres = new float[]{0, 0, 1, 0, 0};
+351			private static final float[] chancesJupiter = new float[]{0, 0, 0, 1, 0};
+352			private static final float[] chancesLoki = new float[]{0, 0, 0, 0, 1};
+353	
+354			public abstract boolean proc(Weapon weapon, Char attacker,
+355			                             Char defender, int damage);
+356	
+357			public String name() {
+358				return name(Messages.get(this, "enchant"));
+359			}
+360	
+361			public String desc() {
+362				return Messages.get(this, "desc");
+363			}
+364	
+365	
+366			public abstract boolean proc(RelicMeleeWeapon weapon, Char attacker,
+367			                             Char defender, int damage);
+368	
+369			public abstract boolean proc(Wand weapon, Char attacker,
+370			                             Char defender, int damage);
+371	
+372			public String name(String weaponName) {
+373				return weaponName;
+374			}
+375	
+376			@Override
+377			public void restoreFromBundle(Bundle bundle) {
+378			}
+379	
+380			@Override
+381			public void storeInBundle(Bundle bundle) {
+382			}
+383	
+384			public ItemSprite.Glowing glowing() {
+385				return ItemSprite.Glowing.WHITE;
+386			}
+387	
+388			@SuppressWarnings("unchecked")
+389			public static Enchantment random() {
+390				try {
+391					return ((Class<Enchantment>) enchants[Random.chances(chances)])
+392							.newInstance();
+393				} catch (Exception e) {
+394					return null;
+395				}
+396			}
+397	
+398			@SuppressWarnings("unchecked")
+399			public static Enchantment randomAdv() {
+400				try {
+401					return ((Class<Enchantment>) enchants[Random.chances(chancesAdv)])
+402							.newInstance();
+403				} catch (Exception e) {
+404					return null;
+405				}
+406			}
+407	
+408			@SuppressWarnings("unchecked")
+409			public static Enchantment randomLow() {
+410				try {
+411					return ((Class<Enchantment>) enchants[Random.chances(chancesLow)])
+412							.newInstance();
+413				} catch (Exception e) {
+414					return null;
+415				}
+416			}
+417	
+418			@SuppressWarnings("unchecked")
+419			public static Enchantment randomNom() {
+420				try {
+421					return ((Class<Enchantment>) enchants[Random.chances(chancesNom)])
+422							.newInstance();
+423				} catch (Exception e) {
+424					return null;
+425				}
+426			}
+427	
+428			@SuppressWarnings("unchecked")
+429			public static Enchantment randomBuzz() {
+430				try {
+431					return ((Class<Enchantment>) enchants[Random.chances(chancesBuzz)])
+432							.newInstance();
+433				} catch (Exception e) {
+434					return null;
+435				}
+436			}
+437	
+438			@SuppressWarnings("unchecked")
+439			public static Enchantment randomLuck() {
+440				try {
+441					return ((Class<Enchantment>) enchants[Random.chances(chancesLuck)])
+442							.newInstance();
+443				} catch (Exception e) {
+444					return null;
+445				}
+446			}
+447	
+448			@SuppressWarnings("unchecked")
+449			public static Enchantment Ares() {
+450				try {
+451					return ((Class<Enchantment>) relicenchants[Random.chances(chancesAres)])
+452							.newInstance();
+453				} catch (Exception e) {
+454					return null;
+455				}
+456			}
+457	
+458			@SuppressWarnings("unchecked")
+459			public static Enchantment Jupiter() {
+460				try {
+461					return ((Class<Enchantment>) relicenchants[Random.chances(chancesJupiter)])
+462							.newInstance();
+463				} catch (Exception e) {
+464					return null;
+465				}
+466			}
+467	
+468			@SuppressWarnings("unchecked")
+469			public static Enchantment Loki() {
+470				try {
+471					return ((Class<Enchantment>) relicenchants[Random.chances(chancesLoki)])
+472							.newInstance();
+473				} catch (Exception e) {
+474					return null;
+475				}
+476			}
+477	
+478	
+479			@SuppressWarnings("unchecked")
+480			public static Enchantment randomNeptune() {
+481				try {
+482					return ((Class<Enchantment>) enchants[Random.chances(chancesNeptune)])
+483							.newInstance();
+484				} catch (Exception e) {
+485					return null;
+486				}
+487			}
+488		}
+489	}
+490	

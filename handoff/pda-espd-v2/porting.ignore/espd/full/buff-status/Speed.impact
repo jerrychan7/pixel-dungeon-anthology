@@ -1,0 +1,11 @@
+
+Impact of changing "Speed" — 3 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Speed (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Speed.java:4
+app/src/main/java/com/github/epd/sprout/actors/buffs/Speed.java
+  class       Speed:4
+  constant    DURATION:6
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+

@@ -1,0 +1,25 @@
+
+Callers of "RedDragon" (7):
+
+class com.github.epd.sprout.actors.mobs.pets::RedDragon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:25
+namespace   com.github.epd.sprout.items.misc [imports]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:13
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:29
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:11
+
+method      act [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:594
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:171
+
+method      petCall [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:140
+

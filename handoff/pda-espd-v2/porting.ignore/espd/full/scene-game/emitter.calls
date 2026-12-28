@@ -1,0 +1,28 @@
+
+Callers of "emitter" (8):
+
+method com.github.epd.sprout.scenes::GameScene::emitter (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:639
+method      at
+  app/src/main/java/com/github/epd/sprout/effects/Splash.java:23
+
+method      at
+  app/src/main/java/com/github/epd/sprout/effects/Splash.java:39
+
+method      center
+  app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:25
+
+method      bottomEmitter
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:213
+
+method      get
+  app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:15
+
+method      bottom
+  app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:36
+
+method      emitter
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:201
+
+method      centerEmitter
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:207
+

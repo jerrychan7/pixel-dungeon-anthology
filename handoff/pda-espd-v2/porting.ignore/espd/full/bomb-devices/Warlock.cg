@@ -1,0 +1,86 @@
+2	package com.github.epd.sprout.actors.mobs;
+24	public class Warlock extends Mob implements Callback {
+26		private static final float TIME_TO_ZAP = 1f;
+28		private static final String TXT_SHADOWBOLT_KILLED = Messages.get(Warlock.class, "kill");
+30		{
+31			name = Messages.get(this, "name");
+32			spriteClass = WarlockSprite.class;
+34			HP = HT = 80 + (adj(0) * Random.NormalIntRange(5, 7));
+35			defenseSkill = 20 + adj(0);
+37			EXP = 11;
+38			maxLvl = 21;
+40			loot = Generator.Category.POTION;
+41			lootChance = 0.83f;
+43			lootOther = new Meat();
+44			lootChanceOther = 0.5f; // by default, see die()
+46			properties.add(Property.UNDEAD);
+47		}
+49		@Override
+50		public int damageRoll() {
+51			return Random.NormalIntRange(12, 25 + adj(0));
+52		}
+54		@Override
+55		public int attackSkill(Char target) {
+56			return 25 + adj(0);
+57		}
+59		@Override
+60		public int dr() {
+61			return 8 + adj(1);
+62		}
+64		@Override
+65		protected boolean canAttack(Char enemy) {
+66			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+67		}
+69		@Override
+70		protected boolean doAttack(Char enemy) {
+72			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+74				return super.doAttack(enemy);
+76			} else {
+78				boolean visible = Level.fieldOfView[pos]
+79						|| Level.fieldOfView[enemy.pos];
+80				if (visible) {
+81					sprite.zap(enemy.pos);
+82				} else {
+83					zap();
+84				}
+86				return !visible;
+87			}
+88		}
+90		private void zap() {
+91			spend(TIME_TO_ZAP);
+93			if (hit(this, enemy, true)) {
+94				if (enemy == Dungeon.hero && Random.Int(2) == 0) {
+95					Buff.prolong(enemy, Weakness.class, Weakness.duration(enemy));
+96				}
+98				int dmg = Random.Int(16, 24 + adj(0));
+99				enemy.damage(dmg, this);
+101				if (!enemy.isAlive() && enemy == Dungeon.hero) {
+102					Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+103							Utils.indefinite(name)));
+104					GLog.n(TXT_SHADOWBOLT_KILLED, name);
+105				}
+106			} else {
+107				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+108			}
+109		}
+111		public void onZapComplete() {
+112			zap();
+113			next();
+114		}
+116		@Override
+117		public void call() {
+118			next();
+119		}
+121		@Override
+122		public String description() {
+123			return Messages.get(this, "desc");
+124		}
+126		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+128		static {
+129			RESISTANCES.add(Death.class);
+130		}
+132		@Override
+133		public HashSet<Class<?>> resistances() {
+134			return RESISTANCES;
+135		}
+136	}

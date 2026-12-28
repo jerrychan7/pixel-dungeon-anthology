@@ -1,0 +1,11 @@
+app/src/main/java/com/watabou/noosa/audio/Music.java
+app/src/main/java/com/watabou/noosa/audio/Sample.java
+app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java
+app/src/main/java/com/watabou/noosa/particles/Emitter.java
+app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+app/src/main/java/com/watabou/noosa/tweeners/AlphaTweener.java
+app/src/main/java/com/watabou/noosa/tweeners/CameraScrollTweener.java
+app/src/main/java/com/watabou/noosa/tweeners/Delayer.java
+app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java
+app/src/main/java/com/watabou/noosa/tweeners/ScaleTweener.java
+app/src/main/java/com/watabou/noosa/tweeners/Tweener.java

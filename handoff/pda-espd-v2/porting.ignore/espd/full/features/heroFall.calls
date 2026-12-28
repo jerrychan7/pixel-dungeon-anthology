@@ -1,0 +1,37 @@
+
+Callers of "heroFall" (11):
+
+method com.github.epd.sprout.levels.features::Chasm::heroFall (java) — app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:78
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:81
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:238
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:240
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:169
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:169
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:239
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:354
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1370
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1062
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:169
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:168
+

@@ -1,0 +1,50 @@
+
+Callers of "regenChance" — 12 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout.actors.mobs.pets::BlueDragon::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:50 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::Bunny::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java:28 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::Fairy::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:63 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::GreenDragon::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:66 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::RedDragon::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:53 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::Scorpion::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:32 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::ShadowDragon::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:49 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::Spider::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:36 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::SugarplumFairy::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:56 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::Velocirooster::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:30 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::VioletDragon::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:44 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.actors.mobs.pets::bee::regenChance (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:30 (0):
+
+  (no callers)

@@ -1,0 +1,68 @@
+
+Callers of "createLoot" — 9 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::Bat::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:78 (1):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+
+
+method com.github.epd.sprout.actors.mobs::BlueCat::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:92 (1):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+
+
+method com.github.epd.sprout.actors.mobs::FossilSkeleton::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:77 (1):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+
+
+method com.github.epd.sprout.actors.mobs::GoldThief::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:120 (1):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+
+
+method com.github.epd.sprout.actors.mobs::Mob::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651 (5):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:80
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:142
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:95
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:100
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:626
+
+
+method com.github.epd.sprout.actors.mobs::Scorpio::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:82 (1):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+
+
+method com.github.epd.sprout.actors.mobs::Skeleton::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:73 (1):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+
+
+method com.github.epd.sprout.actors.mobs::Swarm::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:140 (1):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+
+
+method com.github.epd.sprout.actors.mobs::Thief::createLoot (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:97 (1):
+
+method      createLoot
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:651
+

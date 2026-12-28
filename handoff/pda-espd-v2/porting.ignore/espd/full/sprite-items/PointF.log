@@ -1,0 +1,143 @@
+**app/src/main/java/com/watabou/utils/PointF.java** — 141 lines, 31 symbols · used by 81 files: app/src/main/java/com/github/epd/sprout/DungeonTilemap.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java, app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java, app/src/main/java/com/github/epd/sprout/effects/Beam.java, app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java, app/src/main/java/com/github/epd/sprout/effects/Degradation.java, app/src/main/java/com/github/epd/sprout/effects/Identification.java, app/src/main/java/com/github/epd/sprout/effects/Lightning.java, +73 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import android.annotation.SuppressLint;
+5	
+6	@SuppressLint("FloatMath")
+7	public class PointF {
+8	
+9		public static final float PI = 3.1415926f;
+10		public static final float PI2 = PI * 2;
+11		public static final float G2R = PI / 180;
+12	
+13		public float x;
+14		public float y;
+15	
+16		public PointF() {
+17		}
+18	
+19		public PointF(float x, float y) {
+20			this.x = x;
+21			this.y = y;
+22		}
+23	
+24		public PointF(PointF p) {
+25			this.x = p.x;
+26			this.y = p.y;
+27		}
+28	
+29		public PointF(Point p) {
+30			this.x = p.x;
+31			this.y = p.y;
+32		}
+33	
+34		public PointF clone() {
+35			return new PointF(this);
+36		}
+37	
+38		public PointF scale(float f) {
+39			this.x *= f;
+40			this.y *= f;
+41			return this;
+42		}
+43	
+44		public PointF invScale(float f) {
+45			this.x /= f;
+46			this.y /= f;
+47			return this;
+48		}
+49	
+50		public PointF set(float x, float y) {
+51			this.x = x;
+52			this.y = y;
+53			return this;
+54		}
+55	
+56		public PointF set(PointF p) {
+57			this.x = p.x;
+58			this.y = p.y;
+59			return this;
+60		}
+61	
+62		public PointF set(float v) {
+63			this.x = v;
+64			this.y = v;
+65			return this;
+66		}
+67	
+68		public PointF polar(float a, float l) {
+69			this.x = l * (float) Math.cos(a);
+70			this.y = l * (float) Math.sin(a);
+71			return this;
+72		}
+73	
+74		public PointF offset(float dx, float dy) {
+75			x += dx;
+76			y += dy;
+77			return this;
+78		}
+79	
+80		public PointF offset(PointF p) {
+81			x += p.x;
+82			y += p.y;
+83			return this;
+84		}
+85	
+86		public PointF negate() {
+87			x = -x;
+88			y = -y;
+89			return this;
+90		}
+91	
+92		public PointF normalize() {
+93			float l = length();
+94			x /= l;
+95			y /= l;
+96			return this;
+97		}
+98	
+99		public Point floor() {
+100			return new Point((int) x, (int) y);
+101		}
+102	
+103		public float length() {
+104			return (float) Math.sqrt(x * x + y * y);
+105		}
+106	
+107		public static PointF sum(PointF a, PointF b) {
+108			return new PointF(a.x + b.x, a.y + b.y);
+109		}
+110	
+111		public static PointF diff(PointF a, PointF b) {
+112			return new PointF(a.x - b.x, a.y - b.y);
+113		}
+114	
+115		public static PointF inter(PointF a, PointF b, float d) {
+116			return new PointF(a.x + (b.x - a.x) * d, a.y + (b.y - a.y) * d);
+117		}
+118	
+119		public static float distance(PointF a, PointF b) {
+120			float dx = a.x - b.x;
+121			float dy = a.y - b.y;
+122			return (float) Math.sqrt(dx * dx + dy * dy);
+123		}
+124	
+125		public static float angle(PointF start, PointF end) {
+126			return (float) Math.atan2(end.y - start.y, end.x - start.x);
+127		}
+128	
+129		@Override
+130		public String toString() {
+131			return "" + x + ", " + y;
+132		}
+133	
+134		@Override
+135		public boolean equals(Object o) {
+136			if (super.equals(o))
+137				return true;
+138			return o instanceof PointF && (((PointF) o).x == x && ((PointF) o).y == y);
+139		}
+140	}
+141	

@@ -1,0 +1,7 @@
+
+Callers of "act" (1):
+
+method com.github.epd.sprout.actors::Actor::act (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:28
+method      process
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:206
+

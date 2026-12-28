@@ -1,0 +1,64 @@
+**2 definitions named "WndRanking"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndRanking** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:27
+
+**Members (16):**
+
+- TXT_ERROR (constant):29 — `String TXT_ERROR`
+- TXT_STATS (constant):31 — `String TXT_STATS`
+- TXT_ITEMS (constant):32 — `String TXT_ITEMS`
+- WIDTH (constant):34 — `int WIDTH`
+- HEIGHT (constant):35 — `int HEIGHT`
+- thread (field):37 — `Thread thread`
+- error (field):38 — `String error`
+- busy (field):40 — `Image busy`
+- WndRanking (method):42 — `(final String gameFile)`
+- update (method):67 — `void ()`
+- createControls (method):83 — `void ()`
+- RankingTab (class):101
+- StatsTab (class):119
+- ItemsTab (class):202
+- ItemButton (class):258
+- QuickSlotButton (class):338
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndRanking.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:16), onClick (app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:274)
+
+---
+
+**WndRanking** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:42
+**Signature:** `(final String gameFile)`
+
+```java
+42		public WndRanking(final String gameFile) {
+43	
+44			super();
+45			resize(WIDTH, HEIGHT);
+46	
+47			thread = new Thread() {
+48				@Override
+49				public void run() {
+50					try {
+51						Dungeon.loadGame(gameFile);
+52					} catch (Exception e) {
+53						error = TXT_ERROR;
+54					}
+55				}
+56			};
+57			thread.start();
+58	
+59			busy = Icons.BUSY.get();
+60			busy.origin.set(busy.width / 2, busy.height / 2);
+61			busy.angularSpeed = 720;
+62			busy.x = (WIDTH - busy.width) / 2;
+63			busy.y = (HEIGHT - busy.height) / 2;
+64			add(busy);
+65		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**

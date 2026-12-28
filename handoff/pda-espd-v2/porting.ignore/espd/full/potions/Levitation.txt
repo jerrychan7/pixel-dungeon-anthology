@@ -1,0 +1,48 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java** — 46 lines, 8 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.ui.BuffIndicator;
+8	
+9	public class Levitation extends FlavourBuff {
+10	
+11		public static final float DURATION = 20f;
+12	
+13		@Override
+14		public boolean attachTo(Char target) {
+15			if (super.attachTo(target)) {
+16				target.flying = true;
+17				Buff.detach(target, Roots.class);
+18				return true;
+19			} else {
+20				return false;
+21			}
+22		}
+23	
+24		@Override
+25		public void detach() {
+26			target.flying = false;
+27			Dungeon.level.press(target.pos, target);
+28			super.detach();
+29		}
+30	
+31		@Override
+32		public int icon() {
+33			return BuffIndicator.LEVITATION;
+34		}
+35	
+36		@Override
+37		public String toString() {
+38			return Messages.get(this, "name");
+39		}
+40	
+41		@Override
+42		public String desc() {
+43			return Messages.get(this, "desc", dispTurns());
+44		}
+45	}
+46	

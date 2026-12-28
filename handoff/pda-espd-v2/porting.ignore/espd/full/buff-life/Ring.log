@@ -1,0 +1,290 @@
+**app/src/main/java/com/github/epd/sprout/items/rings/Ring.java** — 288 lines, 42 symbols · used by 20 files: app/src/main/java/com/github/epd/sprout/items/rings/RingOfAccuracy.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfEvasion.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfForce.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfFuror.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfMagic.java, app/src/main/java/com/github/epd/sprout/items/rings/RingOfMight.java, +12 more
+
+1	
+2	package com.github.epd.sprout.items.rings;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.actors.hero.HeroClass;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.ItemStatusHandler;
+11	import com.github.epd.sprout.items.KindofMisc;
+12	import com.github.epd.sprout.items.artifacts.Artifact;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.watabou.utils.Bundle;
+17	import com.watabou.utils.Random;
+18	
+19	import java.util.ArrayList;
+20	
+21	public class Ring extends KindofMisc {
+22	
+23		private static final int TICKS_TO_KNOW = 200;
+24	
+25		private static final String TXT_UNEQUIP_TITLE = Messages.get(Artifact.class, "unequip_title");
+26		private static final String TXT_UNEQUIP_MESSAGE = Messages.get(Artifact.class, "unequip_msg");
+27	
+28		private static final String TXT_IDENTIFY = Messages.get(Ring.class, "identify");
+29	
+30		protected Buff buff;
+31	
+32		private static final Class<?>[] rings = {RingOfAccuracy.class,
+33				RingOfEvasion.class, RingOfElements.class, RingOfForce.class,
+34				RingOfFuror.class, RingOfHaste.class, RingOfMagic.class,
+35				RingOfMight.class, RingOfSharpshooting.class, RingOfTenacity.class,
+36				RingOfWealth.class,};
+37		private static final String[] gems = {
+38				Messages.get(Ring.class, "diamond"),
+39				Messages.get(Ring.class, "opal"),
+40				Messages.get(Ring.class, "garnet"),
+41				Messages.get(Ring.class, "ruby"),
+42				Messages.get(Ring.class, "amethyst"),
+43				Messages.get(Ring.class, "topaz"),
+44				Messages.get(Ring.class, "onyx"),
+45				Messages.get(Ring.class, "tourmaline"),
+46				Messages.get(Ring.class, "emerald"),
+47				Messages.get(Ring.class, "sapphire"),
+48				Messages.get(Ring.class, "quartz"),
+49				Messages.get(Ring.class, "agate")};
+50		private static final Integer[] images = {ItemSpriteSheet.RING_DIAMOND,
+51				ItemSpriteSheet.RING_OPAL, ItemSpriteSheet.RING_GARNET,
+52				ItemSpriteSheet.RING_RUBY, ItemSpriteSheet.RING_AMETHYST,
+53				ItemSpriteSheet.RING_TOPAZ, ItemSpriteSheet.RING_ONYX,
+54				ItemSpriteSheet.RING_TOURMALINE, ItemSpriteSheet.RING_EMERALD,
+55				ItemSpriteSheet.RING_SAPPHIRE, ItemSpriteSheet.RING_QUARTZ,
+56				ItemSpriteSheet.RING_AGATE};
+57	
+58		private static ItemStatusHandler<Ring> handler;
+59	
+60		private String gem;
+61	
+62		private int ticksToKnow = TICKS_TO_KNOW;
+63	
+64		@SuppressWarnings("unchecked")
+65		public static void initGems() {
+66			handler = new ItemStatusHandler<Ring>((Class<? extends Ring>[]) rings,
+67					gems, images);
+68		}
+69	
+70		public static void save(Bundle bundle) {
+71			handler.save(bundle);
+72		}
+73	
+74		@SuppressWarnings("unchecked")
+75		public static void restore(Bundle bundle) {
+76			handler = new ItemStatusHandler<Ring>((Class<? extends Ring>[]) rings,
+77					gems, images, bundle);
+78		}
+79	
+80		public Ring() {
+81			super();
+82			syncVisuals();
+83		}
+84	
+85		@Override
+86		public void syncVisuals() {
+87			image = handler.image(this);
+88			gem = handler.label(this);
+89		}
+90	
+91		@Override
+92		public ArrayList<String> actions(Hero hero) {
+93			ArrayList<String> actions = super.actions(hero);
+94			actions.add(isEquipped(hero) ? AC_UNEQUIP : AC_EQUIP);
+95			return actions;
+96		}
+97	
+98		@Override
+99		public void activate(Char ch) {
+100			buff = buff();
+101			buff.attachTo(ch);
+102		}
+103	
+104		@Override
+105		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+106			if (super.doUnequip(hero, collect, single)) {
+107	
+108				hero.remove(buff);
+109				buff = null;
+110	
+111				return true;
+112	
+113			} else {
+114	
+115				return false;
+116	
+117			}
+118		}
+119	
+120		@Override
+121		public Item upgrade() {
+122	
+123			super.upgrade();
+124	
+125			if (buff != null) {
+126	
+127				Char owner = buff.target;
+128				buff.detach();
+129				if ((buff = buff()) != null) {
+130					buff.attachTo(owner);
+131				}
+132			}
+133	
+134			return this;
+135		}
+136	
+137		public boolean isKnown() {
+138			return handler.isKnown(this);
+139		}
+140	
+141		protected void setKnown() {
+142			if (!isKnown()) {
+143				handler.know(this);
+144			}
+145		}
+146	
+147		@Override
+148		public String name() {
+149			return isKnown() ? super.name() : Messages.get(this, "unknown_name", gem);
+150		}
+151	
+152		@Override
+153		public String desc() {
+154			return Messages.get(this, "unknown_desc", gem);
+155		}
+156	
+157		@Override
+158		public String info() {
+159			if (isEquipped(Dungeon.hero)) {
+160	
+161				return desc()
+162						+ "\n\n" + Messages.get(this, "on_finger", name())
+163						+ (cursed ? Messages.get(this, "cursed_worn") : "")
+164						+ (reinforced ? Messages.get(this, "reinforced") : "");
+165	
+166			} else if (cursed && cursedKnown) {
+167	
+168				return desc()
+169						+ "\n\n" + Messages.get(this, "curse_known", name());
+170	
+171			} else {
+172	
+173				return desc() + (reinforced ? Messages.get(this, "reinforced") : "");
+174	
+175			}
+176		}
+177	
+178		@Override
+179		public boolean isIdentified() {
+180			return super.isIdentified() && isKnown();
+181		}
+182	
+183		@Override
+184		public Item identify() {
+185			setKnown();
+186			return super.identify();
+187		}
+188	
+189		@Override
+190		public Item random() {
+191			int n = 1;
+192			if (Random.Int(3) == 0) {
+193				n++;
+194				if (Random.Int(5) == 0) {
+195					n++;
+196				}
+197			}
+198	
+199			if (Random.Float() < 0.3f) {
+200				level = -n;
+201				cursed = true;
+202			} else
+203				level = n;
+204			return this;
+205		}
+206	
+207		public static boolean allKnown() {
+208			return handler.known().size() == rings.length - 2;
+209		}
+210	
+211		@Override
+212		public int price() {
+213			int price = 75;
+214			if (cursed && cursedKnown) {
+215				price /= 2;
+216			}
+217			if (levelKnown) {
+218				if (level > 0) {
+219					price *= (level + 1);
+220				} else if (level < 0) {
+221					price /= (1 - level);
+222				}
+223			}
+224			if (price < 1) {
+225				price = 1;
+226			}
+227			return price;
+228		}
+229	
+230		protected RingBuff buff() {
+231			return null;
+232		}
+233	
+234		private static final String UNFAMILIRIARITY = "unfamiliarity";
+235	
+236		@Override
+237		public void storeInBundle(Bundle bundle) {
+238			super.storeInBundle(bundle);
+239			bundle.put(UNFAMILIRIARITY, ticksToKnow);
+240		}
+241	
+242		@Override
+243		public void restoreFromBundle(Bundle bundle) {
+244			super.restoreFromBundle(bundle);
+245			if ((ticksToKnow = bundle.getInt(UNFAMILIRIARITY)) == 0) {
+246				ticksToKnow = TICKS_TO_KNOW;
+247			}
+248		}
+249	
+250		public class RingBuff extends Buff {
+251	
+252			private final String TXT_KNOWN = Messages.get(Ring.class, "known");
+253	
+254			public int level;
+255	
+256			public RingBuff() {
+257				level = Ring.this.level;
+258			}
+259	
+260			@Override
+261			public boolean attachTo(Char target) {
+262	
+263				if (target instanceof Hero
+264						&& ((Hero) target).heroClass == HeroClass.ROGUE
+265						&& !isKnown()) {
+266					setKnown();
+267					GLog.i(TXT_KNOWN, name());
+268				}
+269	
+270				return super.attachTo(target);
+271			}
+272	
+273			@Override
+274			public boolean act() {
+275	
+276				if (!isIdentified() && --ticksToKnow <= 0) {
+277					String gemName = name();
+278					identify();
+279					GLog.w(TXT_IDENTIFY, gemName, Ring.this.toString());
+280				}
+281	
+282				spend(TICK);
+283	
+284				return true;
+285			}
+286		}
+287	}
+288	

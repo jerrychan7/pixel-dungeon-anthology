@@ -1,0 +1,5 @@
+
+Callers of "passable" (0):
+
+field com.github.epd.sprout.levels::Level::passable (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:129
+[i] No callers found for "passable"

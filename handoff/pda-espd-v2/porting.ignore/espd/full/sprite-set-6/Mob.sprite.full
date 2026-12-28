@@ -1,0 +1,31 @@
+
+Callers of "Mob.sprite" (9):
+
+method com.github.epd.sprout.actors.mobs::Mob::sprite (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147
+method      WndBlacksmith2
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:45
+
+method      addMobSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:548
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:284
+
+method      WndQuest
+  app/src/main/java/com/github/epd/sprout/windows/WndQuest.java:10
+
+method      WndPetHaste
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:34
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:447
+
+method      MobTitle
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:45
+
+method      WndBlacksmith
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:39
+
+method      sprite
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:117
+

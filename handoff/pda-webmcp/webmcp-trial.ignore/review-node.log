@@ -1,0 +1,11 @@
+$ node scripts/test-lock.ts -- vitest run --project node src/ui/trial.test.ts
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ✓ |node| src/ui/trial.test.ts (12 tests) 26ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  04:28:46
+   Duration  234ms (transform 44%, tests 34%, import 13%, worker 9%)
+

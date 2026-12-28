@@ -1,0 +1,19 @@
+$ node scripts/porting.ts show app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java --variant espd
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java：行数 156；类型 1、方法 10、属性 5；字段 1、常量 4、枚举常量 0；匿名类 0、匿名方法 0。
+类 `Hunger` L16–156；字段 1、常量 4
+  常量 `STEP` L18
+  常量 `HUNGRY` L20
+  常量 `STARVING` L21
+  字段 `level` L23
+  常量 `LEVEL` L25
+  `storeInBundle` L27–31 `void (Bundle bundle)`
+  `restoreFromBundle` L33–37 `void (Bundle bundle)`
+  `act` L39–90 `boolean ()`
+  `satisfy` L92–107 `void (float energy)`
+  `isStarving` L109–111 `boolean ()`
+  `hungerLevel` L113–115 `int ()`
+  `icon` L117–126 `int ()`
+  `toString` L128–135 `String ()`
+  `desc` L137–149 `String ()`
+  `onDeath` L151–155 `void ()`

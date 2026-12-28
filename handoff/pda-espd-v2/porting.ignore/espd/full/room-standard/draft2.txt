@@ -1,0 +1,43 @@
+## 房内物品、草木和角色
+
+- [条纹房](~:Striped#StripedRoom,sizeCatProbs,paint)只选普通或大。普通在特殊地板上每隔一格铺高草，宽大于高时竖条，高大于宽时横条，正方形才抽方向。大房按短边减一整除二取层数，从外到内交替铺特殊地板和高草；强制巨型没有对应分支，只剩先填的墙和普通门请求。
+- [花园](~:Garden#GardenRoom,minWidth,minHeight,sizeCatProbs,paint,randomSeed)下限五，普通为主也可选大。墙内先草再高草，短边至少七再补草心；先定一次中心，长边不到九只种中心，否则短边至少十一就画十字高草，依左上、右上、左下、右下种四株。其余宽房画竖线种左右，高房画横线种上下，等宽高才随机定向。每株单独从 `REALSEED` 抽，[种植](~Level#plant)先令原株枯萎，遇高草等改草并通知地图，再 `couch`、登记、通知新增。最后设普通门，父类[空实现](~rooms/Room#paint)不再改图。
+- [鱼池](~:Aquarium#AquariumRoom,minWidth,minHeight,sizeCatProbs,paint)下限七，尺寸倾向与花园相同。从外到内墙、空地、特殊地板、水；按短边减四整除三逐条构造食人鱼，在内缩三格范围反复抽到水且[怪物集合](~Level#findMob)无人，再加入集合。没有重试上限。之后设普通门并调用[空实现](~rooms/Room#paint)。
+- [草墓房](~:GrassyGrave#GrassyGraveRoom,paint)普通门，草地内长边整除二决定墓数；先抽唯一随机物品墓序号，再抽统一起始偏移。内宽较大沿横轴隔格排，否则沿纵轴，另一轴逐墓随机；内短边为二时[单参整数抽样](~!Random#Int:25-27)收到零，直接返回零。其余墓给随机数量金币，每次都把[掉落返回的堆](~Level#drop)改成墓，不是另存墓地形。
+- [书房](~:Study#StudyRoom,minWidth,minHeight,sizeCatProbs,paint)下限七，普通或大；墙内书架再铺特殊地板，门内清出两格特殊地板并请求普通门。大房再在四角用横竖书架拼折角，长度由宽、高分别减七整除二。中心立台座，[无参取奖](~Level#findPrizeItem:844-846,findPrizeItem:848-855)以空过滤条件随机**移除**待生成物品，取不到才随机选药水或卷轴类别生成，掉在台座；[后续生成](~RegularLevel#createItems:318-327)只遍历余下物品，卷轴还会避开两种火陷阱。
+- [洞穴层](~CavesLevel#initRooms)把父类列表交给[铁匠任务](~^actors/mobs/npcs/Blacksmith#spawn:300-311)，深度十一且尚未生成才追加房间、置生成标志、随机任务分支、清已领取标志。[铁匠房](~:Blacksmith#BlacksmithRoom,minWidth,minHeight,paint)下限六，墙内一圈明火陷阱，里面特殊地板。两次分别重抽到特殊地板才选护甲或武器并掉落，不排已有堆。门请求 `UNLOCKED` 并向里开一格空地。两个铁匠都在内缩二格范围重抽，第一位只避堆，加入关卡后第二位还避 `Actor.findChar` 和第一人的明确坐标；不能把行动者查询等同于[关卡查怪](~Level#findMob)。
+
+[掉落](~Level#drop)可复用堆；锁箱、水晶箱或硬墓会递归改投可通过或需避让的邻格。新堆会读可见性、登记或按深渊处理并通知画面，随后向堆加物品，全局关卡非空才另以空角色踩格。[新层入口](~^Dungeon#newLevel)在局部层 `create` 前清空全局关卡，因此生成期不能把传入的层直接当成已切换的全局层。
+
+### 最后一间商店为什么另存一个标志
+
+[最后商店层](~LastShopLevel#initRooms)直接加入入口、店、出口。这里的[小恶魔商店](~:ImpShop#ImpShopRoom,minWidth,minHeight,maxWidth,maxHeight,maxConnections)虽在标准房目录，却继承特殊房里的商店；固定九乘九，各方向和总连接上限都返回二，所以[布局](~builders/RegularBuilder#setupRooms)按多连接房处理。覆盖宽高还绕开了[父类最小尺寸时预生成货品](~rooms/special/ShopRoom#minWidth,minHeight)。
+
+[正常绘制](~:ImpShop#impSpawned,paint,placeShopkeeper)不查任务：墙内特殊地板，内缩三格铺水，普通门，先把初始为假的标志设真，摆货后才把小恶魔店主放进中心水格的怪物集合，不查堆。[摆货](~rooms/special/ShopRoom#placeItems,generateItems)列表为空引用才生成，深度二十一含火把和三种书；从[首个连接门](~rooms/special/SpecialRoom#entrance)内侧开始，先沿内圈走一步再放，已有堆才改为屋内随机避堆避怪，掉落后改为待售。无连接时[替代门](~:ImpShop#entrance)在左边距顶两格，不补进连接表；非空表仍走父类。另一个私有[开店方法](~:ImpShop#spawnShop)设真后调用[父类绘制](~rooms/special/ShopRoom#paint)，没有水，且先店主后货物，索引未见调用，不是读档分支。
+
+[标志读写与补货](~:ImpShop#IMP,storeInBundle,restoreFromBundle,onLevelLoad)均先调用父类。`imp_spawned` [缺键读假](~!Bundle#getBoolean)，只有[任务已完成](~^actors/mobs/npcs/Imp#isCompleted:230-232)且标志假才先置真、再摆货和店主，不重画地形，也不查旧店主是否存在。因此普通新建后即使任务刚完成，读档也不应复制货物。
+
+## 哪些状态在房间生成后仍起作用
+
+[普通层初次放怪](~RegularLevel#createMobs)把非入口标准房按名额份数加入临时列表，旧类型 `STANDARD` 另有单份分支。洗牌后循环用，空列表而尚需生成时直接取下一项会失败。随机内格须可通行且无本层怪，成功才减数并给首只设初始生成标记；还有余量时有四分之一机会在同房再试一次，第二只没有这句赋值。最后遍历所有怪，把脚下高草变草并清遮挡。
+
+[抽房、重生和掉落](~RegularLevel#randomRoom,randomRespawnCell,randomDropCell)则用 `Collections.shuffle` 原地打乱整个列表，取首个标准房实例或旧类型匹配者，不按名额加权；无匹配返回空。重生最多三十次，空房引用或入口消耗一次，要求不可见、无行动者、可通行且非出口格，耗尽返回 −1；掉落无限重试，只要求有非入口房且格可通行。
+
+[存读房间](~RegularLevel#storeInBundle,restoreFromBundle)先交给关卡父类，存在 `rooms` 键才恢复列表，依序调用载入钩子，碰到弱地板房或相应旧类型就设标志并中止，后面的房不会收到回调。[基础房数据](~rooms/Room#storeInBundle,restoreFromBundle,onLevelLoad)只存边界和可选旧类型，不含邻接、门、尺寸档或斑块；[按类重建](~!Bundle#get:85-103,getCollection)先无参构造再恢复，标准房因此又抽初始档，而不是按矩形反推。单项构造或恢复异常可能留下空项，数组解析异常可留下已读前缀；房间循环没有过滤空项。常规恢复本身不重新画房，也不把入口对象重新绑定到 `roomEntrance`。[初始化](~:Standard#L33-L34) [常规恢复](~RegularLevel#restoreFromBundle)
+
+## 网页版放在哪里、怎么拆
+
+建议全放在 `src/logic/levels/rooms/standard/`，仅为简单发芽设计；建图、地形、怪物和物品都属于规则。以下是拟议接口，不是已实现的功能。
+
+- `standard-room.ts` 保留 StandardRoom、SizeCategory、档位顺序、权重和工厂。用 `createRoom(): StandardRoom | null`，三种选档入口分为无参、按预算、按闭区间，均返回布尔值；不能把预算零当缺参。工厂存有序登记名，调用时 `classOf` 获取构造器；基类不运行时导入子类，只有类型使用 `import type`。构造期间子类权重函数只返回新数组，不依赖尚未初始化的字段。保留真正的继承和对象身份以支持[布局和分支](~builders/RegularBuilder#setupRooms,weightRooms)。
+- `patch-room.ts` 单放 PatchRoom，洞穴、废墟、烧毁分别放 `cave-room.ts`、`ruins-room.ts`、`burned-room.ts`，共用内格寻路计算，不能把保护地形的条件提到父类。`paint(level): void` 同步修改传入关卡，`canModifyTerrain(point)`、`canPlaceTrap(point)` 返回布尔值；不得在[临时切换寻路尺寸](~:Patch#setupPatch)期间让出执行权。
+- `entrance-room.ts` 单放 EntranceRoom；`sewer-boss-entrance-room.ts` 保留其子类和按点的连接条件，另给按方向、按房间的判断独立方法名。`stairs.ts` 放 ExitRoom、BossExitRoom；`empty-room.ts` 独立保留 EmptyRoom 身份。[空房合并](~painters/RegularPainter#joinRooms)不能改成看地面是否为空。`walls.ts` 放 RingRoom、PillarsRoom、SegmentedRoom；`chasms.ts` 放 PlatformRoom、FissureRoom，保留各自私有递归和普通矩形的尺寸语义。
+- `grass.ts` 放 StripedRoom、GardenRoom、GrassyGraveRoom；`aquarium-room.ts`、`study-room.ts`、`blacksmith-room.ts` 各保留同名类，调用逻辑层生成器、关卡查怪、种植、取奖和掉落接口，不重复实现堆合并。`imp-shop-room.ts` 只放 ImpShopRoom，继承 ShopRoom，保留 `entrance(): Door`、摆货和店主分派，交给存档登记表用原类名复建，逻辑只读写 Bundle，由平台负责文件。合并文件在头注列明各 Java 来源和方法。
+- 所有随机器由逻辑声明、启动时注入，保留常规随机调用与[集合洗牌](~RegularLevel#randomRoom)的区别。关卡向外通知[堆新增或丢弃](~Level#drop)和[植株、地图变化](~Level#plant)，由画面接收；不导入场景，不等动画、时钟或交互，也不让界面决定落点。
+
+## 怎样验证差异
+
+1. 固定一条随机序列，让普通层只剩一个名额且首次构造抽到大房，断言还有一次只允许普通档的抽取；再走要塞直接构造，对照它没有该次抽取。把枚举按名称排序或省略构造抽样，都会改变后续房型。[预算](~RegularLevel#initRooms) [直接构造](~FortressLevel#initRooms)
+2. 给隔间房的候选切线末端正对门，验临时空格能阻止切墙，十次失败后不换轴；给两个普通房共享一扇门，验门按双方顺序可能抽两次。不能按坐标去重。[隔间](~:Segmented#createWalls,paint) [门](~painters/RegularPainter#paintDoors)
+3. 取七乘七鱼池，中心仅一个水格，整数除法只放一条鱼；再取短边八，若不截断，循环会多放一条。六格高的首领入口要核对随机调用次数；裂隙边界用等于阈值和刚超过阈值的单精度输入验证严格大于，必要时用 `Math.fround` 对齐中间值。[鱼池](~:Aquarium#paint) [首领入口](~:SewerBossEntrance#paint) [裂隙](~:Fissure#paint)
+4. 构造只有斜向连通的洞穴图，检验八邻搜索和就地清斜角，结束后从关卡下一行取格确认恢复行宽。用缺店铺标志、任务已完成、连接表为空的存档连续执行两次载入钩子，只应补一次货，第一件从左上内角开始。若先重画再检查，会破坏旧地形。[寻路](~:Patch#setupPatch,cleanDiagonalEdges) [店铺](~:ImpShop#entrance,onLevelLoad) [货位](~rooms/special/ShopRoom#placeItems)

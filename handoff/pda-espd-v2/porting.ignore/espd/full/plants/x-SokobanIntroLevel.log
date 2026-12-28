@@ -1,0 +1,10 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java** — 618 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+39	import com.github.epd.sprout.plants.Plant;
+50	public class SokobanIntroLevel extends Level {
+243					WellWater.affectCell(cell);
+275			Plant plant = plants.get(cell);
+276			if (plant != null) {
+277				plant.activate(ch);
+431			Plant plant = plants.get(cell);
+432			if (plant != null) {
+433				plant.activate(mob);

@@ -1,0 +1,5 @@
+boss-yog|full/boss-yog/round-02|b6c96c93156e83013290c1bbff1a7837e67f3be5a1a4227fa218c326128f8e3a|说明首领召唤、陷阱及清场|简单发芽的 Yog 如何召拳和幼虫，ShadowYog 怎样重设陷阱，以及两场战斗的伤害、读档与清场顺序
+sprite-set-6|full/sprite-set-6/round-02|e32b7c7dc00317f0da751a50c5c3ce016777efbfbd06ccde4992096d7f77e32e|说明首领精灵与动作结算|简单发芽的 Yog 传送和死亡、Zot 跳跃与爆炸、ZotPhase 闪电何时结算并恢复行动
+pet-dragons|full/pet-dragons/round-02|6efc73563465e1925767f8ae9940494add368b8722693c29427961cb616b2ae7|说明宠物龙的行动和跨层状态|简单发芽的五种宠物龙如何孵化、蓄力与吐息，喂食、召回和换层怎样影响宠物状态
+wells|full/wells/round-02|dcf7f88294e70202900565a6b86a300cf455a6039efaceece228584a9a511770|说明井水与落物触发顺序|简单发芽的井水如何作用于英雄和物品，炼金锅、祭坛与灌溉如何响应落物和回合
+glyphs|full/glyphs/round-02|2b09571965e19d507359c05643559c2bc864a8093b1dc45b558c059699c02acd|说明护甲刻印触发顺序|简单发芽的十种护甲刻印在受击、移位、镜像自伤与延后扣血时的触发顺序和死亡处理

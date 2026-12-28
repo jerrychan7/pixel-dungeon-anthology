@@ -1,0 +1,113 @@
+**2 definitions named "WndQuest"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndQuest** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndQuest.java:7
+
+**Members (1):**
+
+- WndQuest (method):9 — `(NPC questgiver, String text)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndQuest.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:18), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:22), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:14), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:25), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:14), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:11), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:51), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:29), com.github.epd.sprout.items.artifacts (app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:29), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:32), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:15), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:13), +13 more
+
+---
+
+**WndQuest** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndQuest.java:9
+**Signature:** `(NPC questgiver, String text)`
+
+```java
+9		public WndQuest(NPC questgiver, String text) {
+10			super(questgiver.sprite(), Utils.capitalize(questgiver.name), text);
+11		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** sprite (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147), capitalize (app/src/main/java/com/github/epd/sprout/utils/Utils.java:11), NPC (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java:12)
+
+Callers of "WndQuest" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndQuest (java) — app/src/main/java/com/github/epd/sprout/windows/WndQuest.java:7 (25):
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:18
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:22
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:14
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:25
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:14
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:11
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:51
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:29
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:29
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:32
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:15
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:13
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer3.java:79
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:122
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:59
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java:97
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java:81
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:129
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:116
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer1.java:78
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:142, 145, 148, 193
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:412
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:115
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer4.java:89
+
+method      tell [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:133
+
+
+method com.github.epd.sprout.windows::WndQuest::WndQuest (java) — app/src/main/java/com/github/epd/sprout/windows/WndQuest.java:9 (0):
+
+  (no callers)

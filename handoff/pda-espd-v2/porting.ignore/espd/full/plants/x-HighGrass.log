@@ -1,0 +1,21 @@
+**app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java** — 181 lines, 7 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java, +4 more
+31	import com.github.epd.sprout.plants.Flytrap;
+37	public class HighGrass {
+71			if (ch instanceof Hero && ((Hero) ch).subClass == HeroSubClass.WARDEN) {
+83			// Seed
+85				Item seed = Generator.random(Generator.Category.SEED);
+86				dropItems(level, seed, pos);
+101				Item seed2 = Generator.random(Generator.Category.SEEDRICH);
+102				dropItems(level, seed2, pos);
+106				Item seed3 = new Wandmaker.Rotberry.Seed();
+107				dropItems(level, seed3, pos);
+118				// Seed
+120					Item seed = Generator.random(Generator.Category.SEED);
+122					if (seed instanceof Flytrap.Seed) {
+124								- Dungeon.limitedDrops.upgradeEaterSeed.count >= 0) {
+125							dropItems(level, seed, pos);
+126							Dungeon.limitedDrops.upgradeEaterSeed.count++;
+129					} else if (seed instanceof Blackberry || seed instanceof Cloudberry
+130							|| seed instanceof Blueberry || seed instanceof Moonberry) {
+133							dropItems(level, seed, pos);
+136					} else dropItems(level, seed, pos);

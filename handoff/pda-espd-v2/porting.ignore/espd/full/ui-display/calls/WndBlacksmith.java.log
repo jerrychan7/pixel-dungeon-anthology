@@ -1,0 +1,159 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java** — 157 lines, 32 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/watabou/noosa/ui/Component.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Chrome;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.Blacksmith;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.scenes.PixelScene;
+12	import com.github.epd.sprout.ui.ItemSlot;
+13	import com.github.epd.sprout.ui.NewRedButton;
+14	import com.github.epd.sprout.ui.RenderedTextMultiline;
+15	import com.github.epd.sprout.ui.Window;
+16	import com.github.epd.sprout.utils.Utils;
+17	import com.watabou.noosa.NinePatch;
+18	import com.watabou.noosa.audio.Sample;
+19	import com.watabou.noosa.ui.Component;
+20	
+21	public class WndBlacksmith extends Window {
+22	
+23		private static final int BTN_SIZE = 36;
+24		private static final float GAP = 2;
+25		private static final float BTN_GAP = 10;
+26		private static final int WIDTH = 116;
+27	
+28		private ItemButton btnPressed;
+29	
+30		private ItemButton btnItem1;
+31		private ItemButton btnItem2;
+32		private NewRedButton btnReforge;
+33	
+34		public WndBlacksmith(Blacksmith troll, Hero hero) {
+35	
+36			super();
+37	
+38			IconTitle titlebar = new IconTitle();
+39			titlebar.icon(troll.sprite());
+40			titlebar.label(Utils.capitalize(troll.name));
+41			titlebar.setRect(0, 0, WIDTH, 0);
+42			add(titlebar);
+43	
+44			RenderedTextMultiline message = PixelScene.renderMultiline(Messages.get(WndBlacksmith.class, "prompt"), 6);
+45			message.maxWidth(WIDTH);
+46			message.setPos(0, titlebar.bottom() + GAP);
+47			add(message);
+48	
+49			btnItem1 = new ItemButton() {
+50				@Override
+51				protected void onClick() {
+52					btnPressed = btnItem1;
+53					GameScene.selectItem(itemSelector, WndBag.Mode.UPGRADEABLESIMPLE, Messages.get(WndBlacksmith.class, "select1"));
+54				}
+55			};
+56			btnItem1.setRect((WIDTH - BTN_GAP) / 2 - BTN_SIZE, message.top() + message.height() + BTN_GAP, BTN_SIZE, BTN_SIZE);
+57			add(btnItem1);
+58	
+59			btnItem2 = new ItemButton() {
+60				@Override
+61				protected void onClick() {
+62					btnPressed = btnItem2;
+63					GameScene.selectItem(itemSelector, WndBag.Mode.UPGRADEABLESIMPLE,
+64							Messages.get(WndBlacksmith.class, "select2"));
+65				}
+66			};
+67			btnItem2.setRect(btnItem1.right() + BTN_GAP, btnItem1.top(), BTN_SIZE, BTN_SIZE);
+68			add(btnItem2);
+69	
+70			btnReforge = new NewRedButton(Messages.get(WndBlacksmith.class, "reforge")) {
+71				@Override
+72				protected void onClick() {
+73					Blacksmith.upgrade(btnItem1.item, btnItem2.item);
+74					hide();
+75				}
+76			};
+77			btnReforge.enable(false);
+78			btnReforge.setRect(0, btnItem1.bottom() + BTN_GAP, WIDTH, 20);
+79			add(btnReforge);
+80	
+81			resize(WIDTH, (int) btnReforge.bottom());
+82		}
+83	
+84		protected WndBag.Listener itemSelector = new WndBag.Listener() {
+85			@Override
+86			public void onSelect(Item item) {
+87				if (item != null) {
+88					btnPressed.item(item);
+89	
+90					if (btnItem1.item != null && btnItem2.item != null) {
+91						String result = Blacksmith.verify(btnItem1.item,
+92								btnItem2.item);
+93						if (result != null) {
+94							GameScene.show(new WndMessage(result));
+95							btnReforge.enable(false);
+96						} else {
+97							btnReforge.enable(true);
+98						}
+99					}
+100				}
+101			}
+102		};
+103	
+104		public static class ItemButton extends Component {
+105	
+106			protected NinePatch bg;
+107			protected ItemSlot slot;
+108	
+109			public Item item = null;
+110	
+111			@Override
+112			protected void createChildren() {
+113				super.createChildren();
+114	
+115				bg = Chrome.get(Chrome.Type.BUTTON);
+116				add(bg);
+117	
+118				slot = new ItemSlot() {
+119					@Override
+120					protected void onTouchDown() {
+121						bg.brightness(1.2f);
+122						Sample.INSTANCE.play(Assets.SND_CLICK);
+123					}
+124	
+125					@Override
+126					protected void onTouchUp() {
+127						bg.resetColor();
+128					}
+129	
+130					@Override
+131					protected void onClick() {
+132						ItemButton.this.onClick();
+133					}
+134				};
+135				add(slot);
+136			}
+137	
+138			protected void onClick() {
+139			}
+140	
+141			@Override
+142			protected void layout() {
+143				super.layout();
+144	
+145				bg.x = x;
+146				bg.y = y;
+147				bg.size(width, height);
+148	
+149				slot.setRect(x + 2, y + 2, width - 4, height - 4);
+150			}
+151	
+152			public void item(Item item) {
+153				slot.item(this.item = item);
+154			}
+155		}
+156	}
+157	

@@ -1,0 +1,6 @@
+
+Callers of "ZotSprite.explode" (1):
+
+method com.github.epd.sprout.sprites::ZotSprite::explode (java) — app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:90
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:81

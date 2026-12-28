@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/window-bag/round-01/window-bag.md sha256=6fd56eb214f0b3407f7fa435513912841ca8bee0fc132bfe90c71b39a62ae31d
+porting.ignore/espd/full/window-bag/targets.txt sha256=e67b4087868353bb3d94c400afef9512452cd3da0b7bac67d776c06a5a1a7a36
+
+检查了 1 份文档、0 份源码，共 164 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/windows/IconTitle.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndBag.java show=72 coverage=72 一致=true 已指到=72 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndItem.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

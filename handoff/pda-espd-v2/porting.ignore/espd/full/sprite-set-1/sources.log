@@ -1,0 +1,1301 @@
+**app/src/main/java/com/github/epd/sprout/sprites/AcidicSprite.java** — 39 lines, 4 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java, app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java, app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class AcidicSprite extends ScorpioSprite {
+8	
+9		public AcidicSprite() {
+10			super();
+11	
+12			texture(Assets.SCORPIO);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 18, 17);
+15	
+16			idle = new Animation(12, true);
+17			idle.frames(frames, 14, 14, 14, 14, 14, 14, 14, 14, 15, 16, 15, 16, 15,
+18					16);
+19	
+20			run = new Animation(4, true);
+21			run.frames(frames, 19, 20);
+22	
+23			attack = new Animation(15, false);
+24			attack.frames(frames, 14, 17, 18);
+25	
+26			zap = attack.clone();
+27	
+28			die = new Animation(12, false);
+29			die.frames(frames, 14, 21, 22, 23, 24);
+30	
+31			play(idle);
+32		}
+33	
+34		@Override
+35		public int blood() {
+36			return 0xFF66FF22;
+37		}
+38	}
+39	
+**app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java** — 56 lines, 8 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java, app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java, app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java, app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.AdultDragonViolet;
+6	import com.github.epd.sprout.effects.MagicMissile;
+7	import com.watabou.noosa.TextureFilm;
+8	import com.watabou.noosa.audio.Sample;
+9	import com.watabou.utils.Callback;
+10	
+11	public class AdultDragonVioletSprite extends MobSprite {
+12	
+13		private static final float DURATION = 2f;
+14		private Animation cast;
+15	
+16		public AdultDragonVioletSprite() {
+17			super();
+18	
+19			texture(Assets.DRAGON);
+20	
+21			TextureFilm frames = new TextureFilm(texture, 16, 16);
+22	
+23			idle = new Animation(2, true);
+24			idle.frames(frames, 0, 1, 0, 1, 0, 1, 0);
+25	
+26			run = new Animation(6, false);
+27			run.frames(frames, 0, 2, 1);
+28	
+29			attack = new Animation(6, false);
+30			attack.frames(frames, 0, 2, 3, 4, 5);
+31	
+32			cast = attack.clone();
+33	
+34			die = new Animation(8, false);
+35			die.frames(frames, 0, 5, 6, 7, 8, 9, 9, 9);
+36	
+37			play(run.clone());
+38		}
+39	
+40	
+41		@Override
+42		public void zap(int cell) {
+43	
+44			turnTo(ch.pos, cell);
+45			play(zap);
+46	
+47			MagicMissile.poison(parent, ch.pos, cell, new Callback() {
+48				@Override
+49				public void call() {
+50					((AdultDragonViolet) ch).onZapComplete();
+51				}
+52			});
+53			Sample.INSTANCE.play(Assets.SND_ZAP);
+54		}
+55	}
+56	
+**app/src/main/java/com/github/epd/sprout/sprites/AlbinoPiranhaSprite.java** — 41 lines, 4 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.scenes.GameScene;
+6	import com.watabou.noosa.TextureFilm;
+7	
+8	public class AlbinoPiranhaSprite extends MobSprite {
+9	
+10		public AlbinoPiranhaSprite() {
+11			super();
+12	
+13			texture(Assets.ALBINOPIRANHA);
+14	
+15			TextureFilm frames = new TextureFilm(texture, 12, 16);
+16	
+17			idle = new Animation(8, true);
+18			idle.frames(frames, 0, 1, 2, 1);
+19	
+20			run = new Animation(20, true);
+21			run.frames(frames, 0, 1, 2, 1);
+22	
+23			attack = new Animation(20, false);
+24			attack.frames(frames, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+25	
+26			die = new Animation(4, false);
+27			die.frames(frames, 12, 13, 14);
+28	
+29			play(idle);
+30		}
+31	
+32		@Override
+33		public void onComplete(Animation anim) {
+34			super.onComplete(anim);
+35	
+36			if (anim == attack) {
+37				GameScene.ripple(ch.pos);
+38			}
+39		}
+40	}
+41	
+**app/src/main/java/com/github/epd/sprout/sprites/AlbinoSprite.java** — 31 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Albino.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class AlbinoSprite extends MobSprite {
+8	
+9		public AlbinoSprite() {
+10			super();
+11	
+12			texture(Assets.RAT);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 16, 15);
+15	
+16			idle = new Animation(2, true);
+17			idle.frames(frames, 16, 16, 16, 17);
+18	
+19			run = new Animation(10, true);
+20			run.frames(frames, 22, 23, 24, 25, 26);
+21	
+22			attack = new Animation(15, false);
+23			attack.frames(frames, 18, 19, 20, 21);
+24	
+25			die = new Animation(10, false);
+26			die.frames(frames, 27, 28, 29, 30);
+27	
+28			play(idle);
+29		}
+30	}
+31	
+**app/src/main/java/com/github/epd/sprout/sprites/AssassinSprite.java** — 85 lines, 8 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java, app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Slow;
+10	import com.github.epd.sprout.items.weapon.missiles.Shuriken;
+11	import com.watabou.noosa.TextureFilm;
+12	import com.watabou.utils.Callback;
+13	import com.watabou.utils.Random;
+14	
+15	public class AssassinSprite extends MobSprite {
+16	
+17		private Animation cast;
+18	
+19		public AssassinSprite() {
+20			super();
+21	
+22			texture(Assets.ASSASSIN);
+23	
+24			TextureFilm frames = new TextureFilm(texture, 14, 16);
+25	
+26			idle = new Animation(2, true);
+27			idle.frames(frames, 0, 0, 0, 1);
+28	
+29			run = new Animation(15, false);
+30			run.frames(frames, 2, 3, 4, 5, 0);
+31	
+32			attack = new Animation(15, false);
+33			attack.frames(frames, 6, 7, 7, 0);
+34	
+35			cast = attack.clone();
+36	
+37			die = new Animation(8, false);
+38			die.frames(frames, 8, 9, 10, 10);
+39	
+40			play(run.clone());
+41		}
+42	
+43	
+44		@Override
+45		public void attack(int cell) {
+46			if (!Dungeon.level.adjacent(cell, ch.pos)) {
+47				Char enemy = Actor.findChar(cell);
+48				((MissileSprite) parent.recycle(MissileSprite.class)).reset(ch.pos,
+49						cell, new Shuriken(), new Callback() {
+50							@Override
+51							public void call() {
+52								ch.onAttackComplete();
+53							}
+54						});
+55	
+56	
+57				if (Random.Int(5) == 0) {
+58					Buff.affect(enemy, Slow.class, Slow.duration(enemy));
+59				}
+60	
+61	
+62				play(cast);
+63				turnTo(ch.pos, cell);
+64	
+65			} else {
+66	
+67				super.attack(cell);
+68	
+69			}
+70		}
+71	
+72		@Override
+73		public void onComplete(Animation anim) {
+74			if (anim == run) {
+75				synchronized (this) {
+76					isMoving = false;
+77					idle();
+78					notifyAll();
+79				}
+80			} else {
+81				super.onComplete(anim);
+82			}
+83		}
+84	}
+85	
+**app/src/main/java/com/github/epd/sprout/sprites/BanditKingSprite.java** — 43 lines, 5 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java, app/src/main/java/com/github/epd/sprout/items/quest/Pickaxe.java, app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java, app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java, app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java, app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.watabou.noosa.TextureFilm;
+7	
+8	public class BanditKingSprite extends MobSprite {
+9	
+10		public BanditKingSprite() {
+11			super();
+12	
+13			texture(Assets.BANDITKING);
+14			TextureFilm film = new TextureFilm(texture, 12, 13);
+15	
+16			idle = new Animation(1, true);
+17			idle.frames(film, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+18	
+19			run = new Animation(15, true);
+20			run.frames(film, 0, 0, 2, 3, 3, 4);
+21	
+22			die = new Animation(10, false);
+23			die.frames(film, 1, 1, 5, 5, 5);
+24	
+25			attack = new Animation(12, false);
+26			attack.frames(film, 10, 11, 12, 0);
+27	
+28			idle();
+29		}
+30	
+31		@Override
+32		public void link(Char ch) {
+33			super.link(ch);
+34			add(State.LEVITATING);
+35		}
+36	
+37		@Override
+38		public void die() {
+39			super.die();
+40			remove(State.LEVITATING);
+41		}
+42	}
+43	
+**app/src/main/java/com/github/epd/sprout/sprites/BanditSprite.java** — 30 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class BanditSprite extends MobSprite {
+8	
+9		public BanditSprite() {
+10			super();
+11	
+12			texture(Assets.THIEF);
+13			TextureFilm film = new TextureFilm(texture, 12, 13);
+14	
+15			idle = new Animation(1, true);
+16			idle.frames(film, 21, 21, 21, 22, 21, 21, 21, 21, 22);
+17	
+18			run = new Animation(15, true);
+19			run.frames(film, 21, 21, 23, 24, 24, 25);
+20	
+21			die = new Animation(10, false);
+22			die.frames(film, 25, 27, 28, 29, 30);
+23	
+24			attack = new Animation(12, false);
+25			attack.frames(film, 31, 32, 33);
+26	
+27			idle();
+28		}
+29	}
+30	
+**app/src/main/java/com/github/epd/sprout/sprites/BatSprite.java** — 31 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class BatSprite extends MobSprite {
+8	
+9		public BatSprite() {
+10			super();
+11	
+12			texture(Assets.BAT);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 15, 15);
+15	
+16			idle = new Animation(8, true);
+17			idle.frames(frames, 0, 1);
+18	
+19			run = new Animation(12, true);
+20			run.frames(frames, 0, 1);
+21	
+22			attack = new Animation(12, false);
+23			attack.frames(frames, 2, 3, 0, 1);
+24	
+25			die = new Animation(12, false);
+26			die.frames(frames, 4, 5, 6);
+27	
+28			play(idle);
+29		}
+30	}
+31	
+**app/src/main/java/com/github/epd/sprout/sprites/BeeSprite.java** — 36 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class BeeSprite extends MobSprite {
+8	
+9		public BeeSprite() {
+10			super();
+11	
+12			texture(Assets.BEE);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 16, 16);
+15	
+16			idle = new Animation(12, true);
+17			idle.frames(frames, 0, 1, 1, 0, 2, 2);
+18	
+19			run = new Animation(15, true);
+20			run.frames(frames, 0, 1, 1, 0, 2, 2);
+21	
+22			attack = new Animation(20, false);
+23			attack.frames(frames, 3, 4, 5, 6);
+24	
+25			die = new Animation(20, false);
+26			die.frames(frames, 7, 8, 9, 10);
+27	
+28			play(idle);
+29		}
+30	
+31		@Override
+32		public int blood() {
+33			return 0xffd500;
+34		}
+35	}
+36	
+**app/src/main/java/com/github/epd/sprout/sprites/BlacksmithSprite.java** — 66 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.effects.Speck;
+8	import com.watabou.noosa.TextureFilm;
+9	import com.watabou.noosa.audio.Sample;
+10	import com.watabou.noosa.particles.Emitter;
+11	
+12	public class BlacksmithSprite extends MobSprite {
+13	
+14		private Emitter emitter;
+15	
+16		public BlacksmithSprite() {
+17			super();
+18	
+19			texture(Assets.TROLL);
+20	
+21			TextureFilm frames = new TextureFilm(texture, 13, 16);
+22	
+23			idle = new Animation(15, true);
+24			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 3);
+25	
+26			run = new Animation(20, true);
+27			run.frames(frames, 0);
+28	
+29			die = new Animation(20, false);
+30			die.frames(frames, 0);
+31	
+32			play(idle);
+33		}
+34	
+35		@Override
+36		public void link(Char ch) {
+37			super.link(ch);
+38	
+39			emitter = new Emitter();
+40			emitter.autoKill = false;
+41			emitter.pos(x + 7, y + 12);
+42			parent.add(emitter);
+43		}
+44	
+45		@Override
+46		public void update() {
+47			super.update();
+48	
+49			if (emitter != null) {
+50				emitter.visible = visible;
+51			}
+52		}
+53	
+54		@Override
+55		public void onComplete(Animation anim) {
+56			super.onComplete(anim);
+57	
+58			if (visible && emitter != null && anim == idle) {
+59				emitter.burst(Speck.factory(Speck.FORGE), 3);
+60				float volume = 0.2f / (Dungeon.level.distance(ch.pos, Dungeon.hero.pos));
+61				Sample.INSTANCE.play(Assets.SND_EVOKE, volume, volume, 0.8f);
+62			}
+63		}
+64	
+65	}
+66	
+**app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java** — 102 lines, 13 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.mobs.pets.BlueDragon;
+8	import com.github.epd.sprout.effects.MagicMissile;
+9	import com.github.epd.sprout.scenes.GameScene;
+10	import com.github.epd.sprout.ui.HealthBar;
+11	import com.watabou.noosa.TextureFilm;
+12	import com.watabou.noosa.audio.Sample;
+13	import com.watabou.utils.Callback;
+14	
+15	public class BlueDragonSprite extends MobSprite {
+16	
+17		public HealthBar hpBar;
+18	
+19		//Frames 1-4 are idle, 5-8 are moving, 9-12 are attack and the last are for death RBVG
+20	
+21		public BlueDragonSprite() {
+22			super();
+23	
+24			texture(Assets.PETDRAGON);
+25	
+26			TextureFilm frames = new TextureFilm(texture, 16, 16);
+27	
+28			idle = new Animation(2, true);
+29			idle.frames(frames, 16, 17, 18, 19);
+30	
+31			run = new Animation(8, true);
+32			run.frames(frames, 20, 21, 22, 23);
+33	
+34			attack = new Animation(8, false);
+35			attack.frames(frames, 24, 25, 26, 27);
+36	
+37			zap = attack.clone();
+38	
+39			die = new Animation(8, false);
+40			die.frames(frames, 28, 29, 30, 31);
+41	
+42			play(idle);
+43		}
+44	
+45		@Override
+46		public void zap(int cell) {
+47	
+48			turnTo(ch.pos, cell);
+49			play(zap);
+50	
+51			MagicMissile.coldLight(parent, ch.pos, cell, new Callback() {
+52				@Override
+53				public void call() {
+54					((BlueDragon) ch).onZapComplete();
+55				}
+56			});
+57			Sample.INSTANCE.play(Assets.SND_ZAP);
+58		}
+59	
+60		@Override
+61		public void link(Char ch) {
+62			super.link(ch);
+63			if (ch instanceof BlueDragon) {
+64				final Char finalCH = ch;
+65				hpBar = new HealthBar() {
+66					@Override
+67					public synchronized void update() {
+68						super.update();
+69						hpBar.setRect(finalCH.sprite.x, finalCH.sprite.y - 3, finalCH.sprite.width, hpBar.height());
+70						hpBar.level(finalCH);
+71						visible = finalCH.sprite.visible;
+72					}
+73				};
+74				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+75			}
+76		}
+77	
+78		@Override
+79		public int blood() {
+80			return 0xFFcdcdb7;
+81		}
+82	
+83		@Override
+84		public void die() {
+85			super.die();
+86	
+87			if (hpBar != null) {
+88				hpBar.killAndErase();
+89			}
+90		}
+91	
+92		@Override
+93		public void killAndErase(){
+94	
+95			if (hpBar != null) {
+96				hpBar.killAndErase();
+97			}
+98	
+99			super.killAndErase();
+100		}
+101	}
+102	
+**app/src/main/java/com/github/epd/sprout/sprites/BlueWraithSprite.java** — 36 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class BlueWraithSprite extends MobSprite {
+8	
+9		public BlueWraithSprite() {
+10			super();
+11	
+12			texture(Assets.BLUEWRAITH);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 14, 15);
+15	
+16			idle = new Animation(5, true);
+17			idle.frames(frames, 0, 1);
+18	
+19			run = new Animation(10, true);
+20			run.frames(frames, 0, 1);
+21	
+22			attack = new Animation(10, false);
+23			attack.frames(frames, 0, 2, 3);
+24	
+25			die = new Animation(8, false);
+26			die.frames(frames, 0, 4, 5, 6, 7);
+27	
+28			play(idle);
+29		}
+30	
+31		@Override
+32		public int blood() {
+33			return 0x88000000;
+34		}
+35	}
+36	
+**app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java** — 55 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.effects.Beam;
+8	import com.watabou.noosa.TextureFilm;
+9	
+10	public class BrokenRobotSprite extends MobSprite {
+11	
+12		private int attackPos;
+13	
+14		public BrokenRobotSprite() {
+15			super();
+16	
+17			texture(Assets.BROKENROBOT);
+18	
+19			TextureFilm frames = new TextureFilm(texture, 16, 18);
+20	
+21			idle = new Animation(2, true);
+22			idle.frames(frames, 0, 1, 0, 1);
+23	
+24			run = new Animation(12, true);
+25			run.frames(frames, 2, 3, 4, 5, 6, 7);
+26	
+27			attack = new Animation(8, false);
+28			attack.frames(frames, 8, 9);
+29	
+30			die = new Animation(8, false);
+31			die.frames(frames, 10, 11, 12, 13);
+32	
+33			play(idle);
+34		}
+35	
+36		@Override
+37		public void attack(int pos) {
+38			attackPos = pos;
+39			super.attack(pos);
+40		}
+41	
+42	
+43		@Override
+44		public void onComplete(Animation anim) {
+45			super.onComplete(anim);
+46	
+47			if (anim == attack) {
+48				if (Dungeon.visible[ch.pos] || Dungeon.visible[attackPos]) {
+49					parent.add(new Beam.DeathRay(center(), DungeonTilemap
+50							.tileCenterToWorld(attackPos)));
+51				}
+52			}
+53		}
+54	}
+55	
+**app/src/main/java/com/github/epd/sprout/sprites/BrownBatSprite.java** — 31 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class BrownBatSprite extends MobSprite {
+8	
+9		public BrownBatSprite() {
+10			super();
+11	
+12			texture(Assets.BAT);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 15, 15);
+15	
+16			idle = new Animation(8, true);
+17			idle.frames(frames, 16, 17);
+18	
+19			run = new Animation(12, true);
+20			run.frames(frames, 16, 17);
+21	
+22			attack = new Animation(12, false);
+23			attack.frames(frames, 18, 19, 16, 17);
+24	
+25			die = new Animation(12, false);
+26			die.frames(frames, 20, 21, 22);
+27	
+28			play(idle);
+29		}
+30	}
+31	
+**app/src/main/java/com/github/epd/sprout/sprites/BruteSprite.java** — 31 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class BruteSprite extends MobSprite {
+8	
+9		public BruteSprite() {
+10			super();
+11	
+12			texture(Assets.BRUTE);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 12, 16);
+15	
+16			idle = new Animation(2, true);
+17			idle.frames(frames, 0, 0, 0, 1, 0, 0, 1, 1);
+18	
+19			run = new Animation(12, true);
+20			run.frames(frames, 4, 5, 6, 7);
+21	
+22			attack = new Animation(12, false);
+23			attack.frames(frames, 2, 3, 0);
+24	
+25			die = new Animation(12, false);
+26			die.frames(frames, 8, 9, 10);
+27	
+28			play(idle);
+29		}
+30	}
+31	
+**app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java** — 85 lines, 10 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.mobs.pets.Bunny;
+8	import com.github.epd.sprout.scenes.GameScene;
+9	import com.github.epd.sprout.ui.HealthBar;
+10	import com.watabou.noosa.TextureFilm;
+11	
+12	public class BunnySprite extends MobSprite {
+13	
+14		public HealthBar hpBar;
+15	
+16		//Frames 0,2 are idle, 0,1,2 are moving, 0,3,4,1 are attack and 5,6,7 are for death
+17	
+18	
+19		public BunnySprite() {
+20			super();
+21	
+22			texture(Assets.BUNNY);
+23	
+24			TextureFilm frames = new TextureFilm(texture, 14, 16);
+25	
+26			idle = new Animation(2, true);
+27			idle.frames(frames, 0, 1, 0, 0);
+28	
+29			run = new Animation(8, true);
+30			run.frames(frames, 0, 0, 0, 2);
+31	
+32			attack = new Animation(8, false);
+33			attack.frames(frames, 0, 2, 3, 4);
+34	
+35			zap = attack.clone();
+36	
+37			die = new Animation(8, false);
+38			die.frames(frames, 5, 6, 7, 8);
+39	
+40			play(idle);
+41		}
+42	
+43		@Override
+44		public void link(Char ch) {
+45			super.link(ch);
+46			if (ch instanceof Bunny) {
+47				final Char finalCH = ch;
+48				hpBar = new HealthBar() {
+49					@Override
+50					public synchronized void update() {
+51						super.update();
+52						hpBar.setRect(finalCH.sprite.x, finalCH.sprite.y - 3, finalCH.sprite.width, hpBar.height());
+53						hpBar.level(finalCH);
+54						visible = finalCH.sprite.visible;
+55					}
+56				};
+57				((GameScene) ShatteredPixelDungeon.scene()).ghostHP.add(hpBar);
+58			}
+59		}
+60	
+61		@Override
+62		public int blood() {
+63			return 0xFFcdcdb7;
+64		}
+65	
+66		@Override
+67		public void die() {
+68			super.die();
+69	
+70			if (hpBar != null) {
+71				hpBar.killAndErase();
+72			}
+73		}
+74	
+75		@Override
+76		public void killAndErase(){
+77	
+78			if (hpBar != null) {
+79				hpBar.killAndErase();
+80			}
+81	
+82			super.killAndErase();
+83		}
+84	}
+85	
+**app/src/main/java/com/github/epd/sprout/sprites/BurningFistSprite.java** — 61 lines, 8 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.effects.MagicMissile;
+6	import com.watabou.noosa.TextureFilm;
+7	import com.watabou.noosa.audio.Sample;
+8	import com.watabou.utils.Callback;
+9	
+10	public class BurningFistSprite extends MobSprite {
+11	
+12		public BurningFistSprite() {
+13			super();
+14	
+15			texture(Assets.BURNING);
+16	
+17			TextureFilm frames = new TextureFilm(texture, 24, 17);
+18	
+19			idle = new Animation(2, true);
+20			idle.frames(frames, 0, 0, 1);
+21	
+22			run = new Animation(3, true);
+23			run.frames(frames, 0, 1);
+24	
+25			attack = new Animation(8, false);
+26			attack.frames(frames, 0, 5, 6);
+27	
+28			die = new Animation(10, false);
+29			die.frames(frames, 0, 2, 3, 4);
+30	
+31			play(idle);
+32		}
+33	
+34		private int posToShoot;
+35	
+36		@Override
+37		public void attack(int cell) {
+38			posToShoot = cell;
+39			super.attack(cell);
+40		}
+41	
+42		@Override
+43		public void onComplete(Animation anim) {
+44			if (anim == attack) {
+45	
+46				Sample.INSTANCE.play(Assets.SND_ZAP);
+47				MagicMissile.shadow(parent, ch.pos, posToShoot, new Callback() {
+48					@Override
+49					public void call() {
+50						ch.onAttackComplete();
+51					}
+52				});
+53	
+54				idle();
+55	
+56			} else {
+57				super.onComplete(anim);
+58			}
+59		}
+60	}
+61	
+**app/src/main/java/com/github/epd/sprout/sprites/CrabSprite.java** — 36 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class CrabSprite extends MobSprite {
+8	
+9		public CrabSprite() {
+10			super();
+11	
+12			texture(Assets.CRAB);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 16, 16);
+15	
+16			idle = new Animation(5, true);
+17			idle.frames(frames, 0, 1, 0, 2);
+18	
+19			run = new Animation(15, true);
+20			run.frames(frames, 3, 4, 5, 6);
+21	
+22			attack = new Animation(12, false);
+23			attack.frames(frames, 7, 8, 9);
+24	
+25			die = new Animation(12, false);
+26			die.frames(frames, 10, 11, 12, 13);
+27	
+28			play(idle);
+29		}
+30	
+31		@Override
+32		public int blood() {
+33			return 0xFFFFEA80;
+34		}
+35	}
+36	
+**app/src/main/java/com/github/epd/sprout/sprites/DM300Sprite.java** — 58 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.DM300;
+6	import com.github.epd.sprout.effects.Lightning;
+7	import com.github.epd.sprout.effects.Speck;
+8	import com.watabou.noosa.TextureFilm;
+9	
+10	public class DM300Sprite extends MobSprite {
+11	
+12		public DM300Sprite() {
+13			super();
+14	
+15			texture(Assets.DM300);
+16	
+17			TextureFilm frames = new TextureFilm(texture, 22, 20);
+18	
+19			idle = new Animation(10, true);
+20			idle.frames(frames, 0, 1);
+21	
+22			run = new Animation(10, true);
+23			run.frames(frames, 2, 3);
+24	
+25			attack = new Animation(15, false);
+26			attack.frames(frames, 4, 5, 6);
+27	
+28			die = new Animation(20, false);
+29			die.frames(frames, 0, 7, 0, 7, 0, 7, 0, 7, 0, 7, 0, 7, 8);
+30	
+31			play(idle);
+32		}
+33	
+34		@Override
+35		public void zap(int pos) {
+36	
+37			parent.add(new Lightning(ch.pos, pos, (DM300) ch));
+38	
+39			turnTo(ch.pos, pos);
+40			play(zap);
+41		}
+42	
+43		@Override
+44		public void onComplete(Animation anim) {
+45	
+46			super.onComplete(anim);
+47	
+48			if (anim == die) {
+49				emitter().burst(Speck.factory(Speck.WOOL), 15);
+50			}
+51		}
+52	
+53		@Override
+54		public int blood() {
+55			return 0xFFFFFF88;
+56		}
+57	}
+58	
+**app/src/main/java/com/github/epd/sprout/sprites/DemonGooSprite.java** — 112 lines, 17 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	import com.watabou.noosa.particles.Emitter;
+7	import com.watabou.noosa.particles.Emitter.Factory;
+8	import com.watabou.noosa.particles.PixelParticle;
+9	import com.watabou.utils.PointF;
+10	import com.watabou.utils.Random;
+11	
+12	public class DemonGooSprite extends MobSprite {
+13	
+14		private Animation pump;
+15		private Animation pumpAttack;
+16	
+17		public DemonGooSprite() {
+18			super();
+19	
+20			texture(Assets.DEMONGOO);
+21	
+22			TextureFilm frames = new TextureFilm(texture, 20, 14);
+23	
+24			idle = new Animation(10, true);
+25			idle.frames(frames, 2, 1, 0, 0, 1);
+26	
+27			run = new Animation(15, true);
+28			run.frames(frames, 3, 2, 1, 2);
+29	
+30			pump = new Animation(20, true);
+31			pump.frames(frames, 4, 3, 2, 1, 0);
+32	
+33			pumpAttack = new Animation(20, false);
+34			pumpAttack.frames(frames, 4, 3, 2, 1, 0, 7);
+35	
+36			attack = new Animation(10, false);
+37			attack.frames(frames, 8, 9, 10);
+38	
+39			die = new Animation(10, false);
+40			die.frames(frames, 5, 6, 7);
+41	
+42			play(idle);
+43		}
+44	
+45		public void pumpUp() {
+46			play(pump);
+47		}
+48	
+49		public void pumpAttack() {
+50			play(pumpAttack);
+51		}
+52	
+53		@Override
+54		public void play(Animation anim, boolean force) {
+55			super.play(anim, force);
+56		}
+57	
+58		@Override
+59		public int blood() {
+60			return 0xFF000000;
+61		}
+62	
+63		public static class GooParticle extends PixelParticle.Shrinking {
+64	
+65			public static final Emitter.Factory FACTORY = new Factory() {
+66				@Override
+67				public void emit(Emitter emitter, int index, float x, float y) {
+68					((GooParticle) emitter.recycle(GooParticle.class)).reset(x, y);
+69				}
+70			};
+71	
+72			public GooParticle() {
+73				super();
+74	
+75				color(0x000000);
+76				lifespan = 0.3f;
+77	
+78				acc.set(0, +50);
+79			}
+80	
+81			public void reset(float x, float y) {
+82				revive();
+83	
+84				this.x = x;
+85				this.y = y;
+86	
+87				left = lifespan;
+88	
+89				size = 4;
+90				speed.polar(-Random.Float(PointF.PI), Random.Float(32, 48));
+91			}
+92	
+93			@Override
+94			public void update() {
+95				super.update();
+96				float p = left / lifespan;
+97				am = p > 0.5f ? (1 - p) * 2f : 1;
+98			}
+99		}
+100	
+101		@Override
+102		public void onComplete(Animation anim) {
+103			super.onComplete(anim);
+104	
+105			if (anim == pumpAttack) {
+106	
+107				idle();
+108				ch.onAttackComplete();
+109			}
+110		}
+111	}
+112	
+**app/src/main/java/com/github/epd/sprout/sprites/DewProtectorSprite.java** — 49 lines, 5 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.FlyingProtector;
+6	import com.github.epd.sprout.effects.Lightning;
+7	import com.watabou.noosa.TextureFilm;
+8	
+9	public class DewProtectorSprite extends MobSprite {
+10	
+11		public DewProtectorSprite() {
+12			super();
+13	
+14			texture(Assets.DEWPROTECTOR);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 15);
+17	
+18			idle = new Animation(2, true);
+19			idle.frames(frames, 0, 0, 0, 0, 0, 1, 1);
+20	
+21			run = new Animation(15, true);
+22			run.frames(frames, 2, 3, 4, 5, 6, 7);
+23	
+24			attack = new Animation(12, false);
+25			attack.frames(frames, 8, 9, 10);
+26	
+27			zap = attack.clone();
+28	
+29			die = new Animation(5, false);
+30			die.frames(frames, 11, 12, 13, 14, 15, 15);
+31	
+32			play(idle);
+33		}
+34	
+35		@Override
+36		public void zap(int pos) {
+37	
+38			parent.add(new Lightning(ch.pos, pos, (FlyingProtector) ch));
+39	
+40			turnTo(ch.pos, pos);
+41			play(zap);
+42		}
+43	
+44		@Override
+45		public int blood() {
+46			return 0xFFcdcdb7;
+47		}
+48	}
+49	
+**app/src/main/java/com/github/epd/sprout/sprites/DwarfKingTombSprite.java** — 27 lines, 3 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class DwarfKingTombSprite extends MobSprite {
+8	
+9	
+10		public DwarfKingTombSprite() {
+11			super();
+12	
+13			texture(Assets.DWARFKINGTOMB);
+14			TextureFilm frames = new TextureFilm(texture, 16, 16);
+15	
+16			idle = new Animation(10, true);
+17			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+18	
+19			run = idle.clone();
+20			die = idle.clone();
+21			attack = idle.clone();
+22	
+23			idle();
+24		}
+25	
+26	}
+27	
+**app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java** — 114 lines, 6 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Paralysis;
+11	import com.github.epd.sprout.actors.mobs.RedWraith;
+12	import com.github.epd.sprout.effects.CellEmitter;
+13	import com.github.epd.sprout.effects.Speck;
+14	import com.github.epd.sprout.levels.Level;
+15	import com.github.epd.sprout.utils.Utils;
+16	import com.watabou.noosa.Camera;
+17	import com.watabou.noosa.TextureFilm;
+18	import com.watabou.noosa.audio.Sample;
+19	import com.watabou.utils.PathFinder;
+20	import com.watabou.utils.Random;
+21	
+22	public class DwarfLichSprite extends MobSprite {
+23	
+24		public DwarfLichSprite() {
+25			super();
+26	
+27			texture(Assets.DWARFLICH);
+28	
+29			TextureFilm frames = new TextureFilm(texture, 12, 16);
+30	
+31			idle = new Animation(12, true);
+32			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3);
+33	
+34			run = new Animation(15, true);
+35			run.frames(frames, 4, 5, 6, 7, 8, 9);
+36	
+37			attack = new Animation(15, false);
+38			attack.frames(frames, 14, 15, 16);
+39	
+40			die = new Animation(12, false);
+41			die.frames(frames, 10, 11, 12, 13);
+42	
+43			play(idle);
+44		}
+45	
+46		@Override
+47		public int blood() {
+48			return 0xFF44FF22;
+49		}
+50	
+51		public void boneExplode(int cell) {
+52	
+53			Camera.main.shake(3, 0.7f);
+54			for (int n : PathFinder.NEIGHBOURS9) {
+55				int c = cell + n;
+56				if (c >= 0 && c < Dungeon.level.getLength()) {
+57					if (Dungeon.visible[c] && Level.passable[c]) {
+58						Sample.INSTANCE.play(Assets.SND_BONES);
+59						CellEmitter.center(c).start(Speck.factory(Speck.RATTLE), 0.1f, 3);
+60						CellEmitter.center(c).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+61					}
+62	
+63					if (Random.Int(100) == 42) {
+64						RedWraith.spawnAt(c);
+65					}
+66	
+67	
+68					Char ch = Actor.findChar(c);
+69					if (ch != null && ch == Dungeon.hero) {
+70						// those not at the center of the blast take damage less
+71						// consistently.
+72						int minDamage = c == cell ? Dungeon.depth + 5 : 1;
+73						int maxDamage = 10 + Dungeon.depth * 3;
+74	
+75	
+76						int dmg = Random.NormalIntRange(minDamage, maxDamage) - Random.Int(ch.dr());
+77	
+78	
+79						if (dmg > 0) {
+80							ch.damage(dmg, this);
+81							if (Random.Int(15) == 1) {
+82								Buff.prolong(ch, Paralysis.class, 1);
+83							}
+84						}
+85	
+86	
+87						if (ch == Dungeon.hero && !ch.isAlive()) {
+88							Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+89									"bone explosion"));
+90						}
+91					}
+92				}
+93			}
+94	
+95		}
+96	
+97		@Override
+98		public void attack(int cell) {
+99			if (!Dungeon.level.adjacent(cell, ch.pos)) {
+100	
+101				turnTo(ch.pos, cell);
+102				boneExplode(cell);
+103				play(attack);
+104	
+105			} else {
+106	
+107				super.attack(cell);
+108	
+109			}
+110		}
+111	
+112	
+113	}
+114	

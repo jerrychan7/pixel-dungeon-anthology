@@ -1,0 +1,516 @@
+{
+  "symbol": "oneOf",
+  "targets": [
+    {
+      "name": "oneOf",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+      "startLine": 96,
+      "id": "method:022e3c12267973794737741559339738",
+      "qualifiedName": "com.watabou.utils::Random::oneOf",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Random.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "oneOf",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Random.java",
+        "startLine": 96,
+        "id": "method:022e3c12267973794737741559339738",
+        "qualifiedName": "com.watabou.utils::Random::oneOf",
+        "language": "java"
+      },
+      "roots": [
+        "method:022e3c12267973794737741559339738"
+      ],
+      "callers": [
+        {
+          "id": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+          "startLine": 18,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1c6307d6f879b07095a2fbee7cfecd1a",
+          "name": "prize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java",
+          "startLine": 55,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1cbdaeaf26effda635f501eb42609e89",
+          "name": "prize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java",
+          "startLine": 60,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2da885a170f33fa188fc5b9f7e413297",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java",
+          "startLine": 25,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33738df6a48a618b746403be4a5f99c2",
+          "name": "prize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java",
+          "startLine": 41,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:366032ebcc10f5bfd1498a2c199460a6",
+          "name": "prize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java",
+          "startLine": 69,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            79,
+            83
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3732c9cb7588e53631f8ee1f54995d38",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:570459a4dd08bfb3ece555ab232cc22c",
+          "name": "prize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            80,
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9cbb56231ab000121aee8f99cf643633",
+          "name": "prizeUncursed",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java",
+          "startLine": 66,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a697e01f60a659ec0fe00145e6472603",
+          "name": "prize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+          "startLine": 65,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f9d22f711c47fdb9bab18f6ff9b72838",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java",
+          "startLine": 28,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            64
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:01f5d1113286a09885dc523f2d3fe6b1",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 54,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:1c6307d6f879b07095a2fbee7cfecd1a",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 57,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:1cbdaeaf26effda635f501eb42609e89",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 61,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:2da885a170f33fa188fc5b9f7e413297",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 37,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:33738df6a48a618b746403be4a5f99c2",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 49,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:366032ebcc10f5bfd1498a2c199460a6",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 79,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:366032ebcc10f5bfd1498a2c199460a6",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 83,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:3732c9cb7588e53631f8ee1f54995d38",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 35,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:570459a4dd08bfb3ece555ab232cc22c",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 80,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "method:570459a4dd08bfb3ece555ab232cc22c",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 84,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "method:9cbb56231ab000121aee8f99cf643633",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 68,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "method:a697e01f60a659ec0fe00145e6472603",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 73,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:f9d22f711c47fdb9bab18f6ff9b72838",
+          "target": "method:022e3c12267973794737741559339738",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Random.oneOf"
+          },
+          "line": 64,
+          "column": 32,
+          "provenance": null
+        }
+      ],
+      "total": 11,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+      "startLine": 18,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java",
+      "startLine": 55,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java",
+      "startLine": 60,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java",
+      "startLine": 25,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java",
+      "startLine": 41,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java",
+      "startLine": 69,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        79,
+        83
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        80,
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prizeUncursed",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java",
+      "startLine": 66,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java",
+      "startLine": 65,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/StudyRoom.java",
+      "startLine": 28,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        64
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 11,
+  "limit": 5000,
+  "truncated": false
+}

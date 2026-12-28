@@ -1,0 +1,7 @@
+
+Callers of "resurrect" (1):
+
+method com.github.epd.sprout.actors.hero::Belongings::resurrect (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:176
+method      resurrect
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1944
+

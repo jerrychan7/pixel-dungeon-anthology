@@ -1,0 +1,71 @@
+{
+  "symbol": "BitmaskEmitter",
+  "targets": [
+    {
+      "name": "BitmaskEmitter",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java",
+      "startLine": 10,
+      "id": "class:e90c7adf123ec646935f6657ea3af664",
+      "qualifiedName": "com.watabou.noosa.particles::BitmaskEmitter",
+      "language": "java"
+    },
+    {
+      "name": "BitmaskEmitter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java",
+      "startLine": 18,
+      "id": "method:29ec4c2bf909a84e71d4df6395221977",
+      "qualifiedName": "com.watabou.noosa.particles::BitmaskEmitter::BitmaskEmitter",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "BitmaskEmitter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "BitmaskEmitter",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java",
+        "startLine": 10,
+        "id": "class:e90c7adf123ec646935f6657ea3af664",
+        "qualifiedName": "com.watabou.noosa.particles::BitmaskEmitter",
+        "language": "java"
+      },
+      "roots": [
+        "class:e90c7adf123ec646935f6657ea3af664"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "BitmaskEmitter",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java",
+        "startLine": 18,
+        "id": "method:29ec4c2bf909a84e71d4df6395221977",
+        "qualifiedName": "com.watabou.noosa.particles::BitmaskEmitter::BitmaskEmitter",
+        "language": "java"
+      },
+      "roots": [
+        "method:29ec4c2bf909a84e71d4df6395221977"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

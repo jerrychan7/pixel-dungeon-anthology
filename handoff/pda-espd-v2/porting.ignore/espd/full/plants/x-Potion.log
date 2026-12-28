@@ -1,0 +1,4 @@
+**app/src/main/java/com/github/epd/sprout/items/potions/Potion.java** — 304 lines, 48 symbols · used by 34 files: app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java, +26 more
+19	import com.github.epd.sprout.plants.Plant;
+31	public class Potion extends Item {
+196			if (Dungeon.level.map[cell] == Terrain.WELL || Level.pit[cell] || Plant.checkPhase(cell)) {

@@ -1,0 +1,106 @@
+
+Callers of "random" (34):
+
+method com.github.epd.sprout.levels.rooms::Room::random (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:104
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:42, 44
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:85
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:28, 30, 32, 33, 39, 48, 54, 60, 69
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:253
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:208, 217
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:58
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:100
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:107
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:97
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:35, 49, 56
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:70
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:70
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:31, 43
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:115, 122
+
+method      spawn
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:190
+
+method      createMobs
+  app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:65
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:28
+
+method      randomDropCell
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:363
+
+method      pitCell
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:375
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:61
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:107
+
+method      createItems
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:87
+
+method      placeItems
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:120
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:51
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:45
+
+method      randomRespawnCell
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:95
+
+method      randomDestination
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:272
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:53
+
+method      random
+  app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:105
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:60
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ExitRoom.java:30
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SewerBossEntranceRoom.java:51
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java:38
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/EntranceRoom.java:30
+

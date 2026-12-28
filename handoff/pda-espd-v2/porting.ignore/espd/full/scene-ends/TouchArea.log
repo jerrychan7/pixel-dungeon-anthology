@@ -1,0 +1,102 @@
+**app/src/main/java/com/watabou/noosa/TouchArea.java** — 100 lines, 14 symbols · used by 12 files: app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java, app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java, app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java, app/src/main/java/com/github/epd/sprout/ui/ScrollPane.java, app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java, app/src/main/java/com/github/epd/sprout/ui/StatusPane.java, +4 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import com.watabou.input.Touchscreen;
+5	import com.watabou.input.Touchscreen.Touch;
+6	import com.watabou.utils.Signal;
+7	
+8	public class TouchArea extends Visual implements Signal.Listener<Touchscreen.Touch> {
+9	
+10		// Its target can be toucharea itself
+11		public Visual target;
+12	
+13		protected Touchscreen.Touch touch = null;
+14	
+15		//if true, this TouchArea will always block input, even when it is inactive
+16		public boolean blockWhenInactive = false;
+17	
+18		public TouchArea(Visual target) {
+19			super(0, 0, 0, 0);
+20			this.target = target;
+21	
+22			Touchscreen.event.add(this);
+23		}
+24	
+25		public TouchArea(float x, float y, float width, float height) {
+26			super(x, y, width, height);
+27			this.target = this;
+28	
+29			visible = false;
+30	
+31			Touchscreen.event.add(this);
+32		}
+33	
+34		@Override
+35		public void onSignal(Touch touch) {
+36	
+37			boolean hit = touch != null && target.overlapsScreenPoint((int) touch.current.x, (int) touch.current.y);
+38	
+39			if (!isActive()) {
+40				if (hit && blockWhenInactive) Touchscreen.event.cancel();
+41				return;
+42			}
+43	
+44			if (hit) {
+45	
+46				if (touch.down || touch == this.touch) Touchscreen.event.cancel();
+47	
+48				if (touch.down) {
+49	
+50					if (this.touch == null) {
+51						this.touch = touch;
+52					}
+53					onTouchDown(touch);
+54	
+55				} else {
+56	
+57					onTouchUp(touch);
+58	
+59					if (this.touch == touch) {
+60						this.touch = null;
+61						onClick(touch);
+62					}
+63	
+64				}
+65	
+66			} else {
+67	
+68				if (touch == null && this.touch != null) {
+69					onDrag(this.touch);
+70				} else if (this.touch != null && !touch.down) {
+71					onTouchUp(touch);
+72					this.touch = null;
+73				}
+74	
+75			}
+76		}
+77	
+78		protected void onTouchDown(Touch touch) {
+79		}
+80	
+81		protected void onTouchUp(Touch touch) {
+82		}
+83	
+84		protected void onClick(Touch touch) {
+85		}
+86	
+87		protected void onDrag(Touch touch) {
+88		}
+89	
+90		public void reset() {
+91			touch = null;
+92		}
+93	
+94		@Override
+95		public void destroy() {
+96			Touchscreen.event.remove(this);
+97			super.destroy();
+98		}
+99	}
+100	

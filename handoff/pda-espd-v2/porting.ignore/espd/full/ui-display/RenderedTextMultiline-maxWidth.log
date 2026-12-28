@@ -1,0 +1,112 @@
+
+Callers of "maxWidth" (36):
+
+field com.github.epd.sprout.ui::RenderedTextMultiline::maxWidth (java) — app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:14
+method      WndBlacksmith2
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:51
+
+method      WndMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndMessage.java:20
+
+method      WndItem
+  app/src/main/java/com/github/epd/sprout/windows/WndItem.java:46
+
+method      WndSadGhost
+  app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:61
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:74, 81, 116, 123, 182
+
+method      WndInfoCell
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:61
+
+method      WndDewDrawInfo
+  app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java:45, 50, 55, 60
+
+method      WndDewVial
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:58
+
+method      WndOtiluke2
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke2.java:32
+
+method      WndInfoBuff
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:41
+
+method      WndOptions
+  app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:26
+
+method      WndAscend
+  app/src/main/java/com/github/epd/sprout/windows/WndAscend.java:37
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:113
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:39
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:266
+
+method      PerksTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:106
+
+method      WndRecoverSave
+  app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java:31
+
+method      WndHelp
+  app/src/main/java/com/github/epd/sprout/windows/help/WndHelp.java:27
+
+method      WndStory
+  app/src/main/java/com/github/epd/sprout/windows/WndStory.java:92
+
+method      WndPetHaste
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:41
+
+method      WndTinkerer
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java:32
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java:43
+
+method      createDescription
+  app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java:215
+
+method      WndTinkerer3
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer3.java:31
+
+method      fillFields
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoItem.java:68
+
+method      WndBalance
+  app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:132
+
+method      WndOtilukeMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndOtilukeMessage.java:36
+
+method      WndResurrect
+  app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java:44
+
+method      WndWandmaker
+  app/src/main/java/com/github/epd/sprout/windows/WndWandmaker.java:48
+
+method      WndBlacksmith
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:45
+
+method      layout
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:64, 71
+
+method      WndTinkerer2
+  app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java:54, 81, 98
+
+method      WndDescend
+  app/src/main/java/com/github/epd/sprout/windows/WndDescend.java:38
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:58
+
+method      WndImp
+  app/src/main/java/com/github/epd/sprout/windows/WndImp.java:41
+
+method      WndOtiluke
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:75
+

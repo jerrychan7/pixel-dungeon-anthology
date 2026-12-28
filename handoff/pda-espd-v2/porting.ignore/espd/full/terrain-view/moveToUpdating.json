@@ -1,0 +1,86 @@
+{
+  "symbol": "moveToUpdating",
+  "targets": [
+    {
+      "name": "moveToUpdating",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 85,
+      "id": "method:1d64ca58e631c64db9d8191633e77812",
+      "qualifiedName": "com.github.epd.sprout::FogOfWar::moveToUpdating",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "FogOfWar.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "moveToUpdating",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+        "startLine": 85,
+        "id": "method:1d64ca58e631c64db9d8191633e77812",
+        "qualifiedName": "com.github.epd.sprout::FogOfWar::moveToUpdating",
+        "language": "java"
+      },
+      "roots": [
+        "method:1d64ca58e631c64db9d8191633e77812"
+      ],
+      "callers": [
+        {
+          "id": "method:cfbdbb38c71c963d5cbbc2d8971d0c7a",
+          "name": "updateTexture",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            92
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:cfbdbb38c71c963d5cbbc2d8971d0c7a",
+          "target": "method:1d64ca58e631c64db9d8191633e77812",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "moveToUpdating"
+          },
+          "line": 92,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "updateTexture",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        92
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 500,
+  "truncated": false
+}

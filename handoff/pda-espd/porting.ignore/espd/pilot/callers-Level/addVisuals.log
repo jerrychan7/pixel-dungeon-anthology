@@ -1,0 +1,40 @@
+
+Callers of "addVisuals" (12):
+
+method com.github.epd.sprout.levels::Level::addVisuals (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:503
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:125
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:196
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:117
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:185
+
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:160
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:139
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:173
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:131
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:145
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:135
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:145
+
+method      addVisuals
+  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:159
+

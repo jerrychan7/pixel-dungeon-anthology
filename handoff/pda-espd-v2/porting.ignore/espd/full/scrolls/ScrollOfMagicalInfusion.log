@@ -1,0 +1,48 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicalInfusion.java** — 46 lines, 5 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Crab.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, +5 more
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.effects.Speck;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.armor.Armor;
+8	import com.github.epd.sprout.items.weapon.Weapon;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.utils.GLog;
+11	import com.github.epd.sprout.windows.WndBag;
+12	
+13	public class ScrollOfMagicalInfusion extends InventoryScroll {
+14	
+15		private static final String TXT_INFUSE = Messages.get(ScrollOfMagicalInfusion.class, "infuse");
+16	
+17		{
+18			initials = 2;
+19			name = Messages.get(this, "name");
+20			inventoryTitle = Messages.get(this, "inv_title");
+21			mode = WndBag.Mode.ENCHANTABLE;
+22			consumedValue = 15;
+23	
+24			bones = true;
+25		}
+26	
+27		@Override
+28		protected void onItemSelected(Item item) {
+29	
+30			ScrollOfRemoveCurse.uncurse(Dungeon.hero, item);
+31			if (item instanceof Weapon)
+32				((Weapon) item).upgrade(true);
+33			else
+34				((Armor) item).upgrade(true);
+35	
+36			GLog.p(TXT_INFUSE, item.name());
+37	
+38			curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+39		}
+40	
+41		@Override
+42		public String desc() {
+43			return Messages.get(this, "desc");
+44		}
+45	}
+46	

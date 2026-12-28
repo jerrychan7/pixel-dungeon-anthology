@@ -1,0 +1,126 @@
+{
+  "symbol": "Node",
+  "targets": [
+    {
+      "name": "Node",
+      "kind": "interface",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 76,
+      "id": "interface:503a39fb2f93beb7dc831d3ba9e268eb",
+      "qualifiedName": "com.watabou.utils::Graph::Node",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Graph.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Node",
+        "kind": "interface",
+        "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+        "startLine": 76,
+        "id": "interface:503a39fb2f93beb7dc831d3ba9e268eb",
+        "qualifiedName": "com.watabou.utils::Graph::Node",
+        "language": "java"
+      },
+      "roots": [
+        "interface:503a39fb2f93beb7dc831d3ba9e268eb"
+      ],
+      "callers": [
+        {
+          "id": "method:79480ec354051b77683b12ea03db1392",
+          "name": "edges",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+          "startLine": 86,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            86
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a489979315bd6928196dd7e91afede07",
+          "name": "buildDistanceMap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+          "startLine": 17,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:79480ec354051b77683b12ea03db1392",
+          "target": "interface:503a39fb2f93beb7dc831d3ba9e268eb",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Node"
+          },
+          "line": 86,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:a489979315bd6928196dd7e91afede07",
+          "target": "interface:503a39fb2f93beb7dc831d3ba9e268eb",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Node"
+          },
+          "line": 17,
+          "column": 75,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "edges",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 86,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        86
+      ],
+      "recursive": false
+    },
+    {
+      "name": "buildDistanceMap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Graph.java",
+      "startLine": 17,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

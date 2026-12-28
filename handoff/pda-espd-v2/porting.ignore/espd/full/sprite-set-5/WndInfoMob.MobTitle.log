@@ -1,0 +1,17 @@
+**MobTitle** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:30
+
+**Members (7):**
+
+- GAP (constant):32 — `int GAP`
+- image (field):34 — `CharSprite image`
+- name (field):35 — `RenderedText name`
+- health (field):36 — `HealthBar health`
+- buffs (field):37 — `BuffIndicator buffs`
+- MobTitle (method):39 — `(Mob mob)`
+- layout (method):56 — `void ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** WndInfoMob (app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:17)

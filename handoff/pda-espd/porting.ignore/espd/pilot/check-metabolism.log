@@ -1,0 +1,40 @@
+**proc** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:22
+**Signature:** `int (Armor armor, Char attacker, Char defender, int damage)`
+
+```java
+22		@Override
+23		public int proc(Armor armor, Char attacker, Char defender, int damage) {
+24	
+25			int level = Math.max(0, armor.level);
+26			if (Random.Int(level / 2 + 5) >= 4) {
+27	
+28				int healing = Math.min(defender.HT - defender.HP,
+29						Random.Int(1, defender.HT / 5));
+30	
+31				if (healing > 0) {
+32	
+33					Hunger hunger = defender.buff(Hunger.class);
+34	
+35					if (hunger != null && !hunger.isStarving()) {
+36	
+37						//hunger.satisfy(-Hunger.STARVING / 10);
+38						BuffIndicator.refreshHero();
+39	
+40						defender.HP += healing;
+41						defender.sprite.emitter().burst(
+42								Speck.factory(Speck.HEALING), 1);
+43						defender.sprite.showStatus(CharSprite.POSITIVE,
+44								Integer.toString(healing));
+45					}
+46				}
+47	
+48			}
+49	
+50			return damage;
+51		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** factory (app/src/main/java/com/github/epd/sprout/effects/Speck.java:434), buff (app/src/main/java/com/github/epd/sprout/actors/Char.java:350), Int (app/src/main/java/com/watabou/utils/Random.java:25), refreshHero (app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:199), emitter (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:200), showStatus (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:106), Int (app/src/main/java/com/watabou/utils/Random.java:29), isStarving (app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:109), Armor (app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:31), CharSprite (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:31), Speck (app/src/main/java/com/github/epd/sprout/effects/Speck.java:16)
+**Called by ←** proc (app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:341) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java:22]

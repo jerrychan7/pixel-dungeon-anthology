@@ -1,0 +1,901 @@
+
+Callers of "Potion" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.potions::Potion (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:31 (20):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:6
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:30
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:24
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:11
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:9
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:33
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/PotionBandolier.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:42
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:13
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:9
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:30
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:21
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:50
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java:13
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:69
+
+field       potionAttrib [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:61
+
+method      imbuePotion [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:200
+
+method      changePotion [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:262
+
+method      changeAnkh [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:286
+
+
+method com.github.epd.sprout.items.potions::Potion::Potion (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:106 (3):
+
+field       handler [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:79
+
+method      getUnknown [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:272
+
+method      getKnown [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:268
+
+
+Callers of "PotionOfExperience" (7):
+
+class com.github.epd.sprout.items.potions::PotionOfExperience (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:7
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Starflower.java:9
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:43
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:10
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:22
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:51
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:70
+
+method      transmute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:653
+
+
+Callers of "PotionOfFrost" (3):
+
+class com.github.epd.sprout.items.potions::PotionOfFrost (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:14
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Icecap.java:8
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:23
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:52
+
+
+Callers of "PotionOfHaste" (0):
+
+class com.github.epd.sprout.items.potions::PotionOfHaste (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:14
+[i] No callers found for "PotionOfHaste"
+
+Callers of "PotionOfHealing" (19):
+
+class com.github.epd.sprout.items.potions::PotionOfHealing (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:15
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:31
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:23
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:13
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:9
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:13
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:28
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:12
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:24
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:53
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:71
+
+class       Scorpio [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:34
+
+class       Eye [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:49
+
+class       Swarm [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:42
+
+class       DwarfLich [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:34
+
+method      changePotion [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:273
+
+method      storeItem [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:156, 183
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:165
+
+
+Callers of "PotionOfInvisibility" (7):
+
+class com.github.epd.sprout.items.potions::PotionOfInvisibility (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:16
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:16
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Blindweed.java:12
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:25
+
+namespace   com.github.epd.sprout.items.weapon.melee.relic [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java:9
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:54
+
+method      paint [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:56
+
+
+Callers of "PotionOfLevitation" (9):
+
+class com.github.epd.sprout.items.potions::PotionOfLevitation (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:16
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:8
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Stormvine.java:6
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:22
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:12
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:26
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:55
+
+method      paint [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:66
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:146
+
+
+Callers of "PotionOfLiquidFlame" (19):
+
+class com.github.epd.sprout.items.potions::PotionOfLiquidFlame (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:17
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:10
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:13
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:21
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:22
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:9
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:16
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:27
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:56
+
+class       Elemental [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:35
+
+class       SkeletonHand2 [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:33
+
+class       SkeletonHand1 [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:32
+
+class       SkeletonKing [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:39
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:700
+
+method      paint [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:38
+
+method      decorate [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:132
+
+method      createItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:671
+
+
+Callers of "PotionOfMending" (12):
+
+class com.github.epd.sprout.items.potions::PotionOfMending (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:15
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:32
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:17
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:14
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:57
+
+class       MagicEye [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:48
+
+class       DemonGoo [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:50
+
+class       Swarm [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:40
+
+class       PoisonGoo [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:54
+
+class       Bat [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:31
+
+
+Callers of "PotionOfMight" (8):
+
+class com.github.epd.sprout.items.potions::PotionOfMight (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMight.java:9
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:33
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:52
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:28
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:58
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:72
+
+method      changePotion [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:265
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:218
+
+
+Callers of "PotionOfMindVision" (5):
+
+class com.github.epd.sprout.items.potions::PotionOfMindVision (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java:12
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:23
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java:10
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:29
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:59
+
+method      initHuntress [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:257
+
+
+Callers of "PotionOfOverHealing" (12):
+
+class com.github.epd.sprout.items.potions::PotionOfOverHealing (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:15
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:34
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:24
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:9
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java:11
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:29
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:30
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java:12
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:60
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:73
+
+method      changeAnkh [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:287
+
+method      storeItem [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:162, 165
+
+method      generateItems [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:165
+
+
+Callers of "PotionOfParalyticGas" (3):
+
+class com.github.epd.sprout.items.potions::PotionOfParalyticGas (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java:12
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:9
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:31
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:61
+
+
+Callers of "PotionOfPurity" (3):
+
+class com.github.epd.sprout.items.potions::PotionOfPurity (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:25
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java:16
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:32
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:62
+
+
+Callers of "PotionOfStrength" (13):
+
+class com.github.epd.sprout.items.potions::PotionOfStrength (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfStrength.java:9
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:35
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:23
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:14
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:24
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:53
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:20
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:33
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:63
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:74
+
+method      changePotion [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:269
+
+method      shatter [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:112
+
+method      initWarrior [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:158
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:198
+
+
+Callers of "PotionOfToxicGas" (3):
+
+class com.github.epd.sprout.items.potions::PotionOfToxicGas (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java:12
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java:11
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:34
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:64
+
+
+Callers of "ownedByFruit" (0):
+
+field com.github.epd.sprout.items.potions::Potion::ownedByFruit (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:83
+[i] No callers found for "ownedByFruit"
+
+Callers of "shatter" — 9 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.consumables::Honeypot::shatter (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:70 (2):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:52
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java:66
+
+
+method com.github.epd.sprout.items.consumables::SteelHoneypot::shatter (java) — app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:73 (2):
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:69
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:55
+
+
+method com.github.epd.sprout.items.potions::Potion::shatter (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:211 (3):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:208
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:202
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:96
+
+
+method com.github.epd.sprout.items.potions::PotionOfFrost::shatter (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:24 (1):
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:211
+
+
+method com.github.epd.sprout.items.potions::PotionOfLevitation::shatter (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:26 (1):
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:211
+
+
+method com.github.epd.sprout.items.potions::PotionOfLiquidFlame::shatter (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:27 (1):
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:211
+
+
+method com.github.epd.sprout.items.potions::PotionOfParalyticGas::shatter (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java:23 (1):
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:211
+
+
+method com.github.epd.sprout.items.potions::PotionOfPurity::shatter (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:37 (1):
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:211
+
+
+method com.github.epd.sprout.items.potions::PotionOfToxicGas::shatter (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java:23 (1):
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:211
+
+
+Callers of "apply" — 13 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.consumables::Weightstone::apply (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java:73 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.potions::Potion::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207 (2):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:153
+
+method      drink
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:187
+
+
+method com.github.epd.sprout.items.potions::PotionOfExperience::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:17 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfHaste::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:22 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfHealing::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:23 (2):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1295
+
+
+method com.github.epd.sprout.items.potions::PotionOfInvisibility::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:27 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfLevitation::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:39 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfMending::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:23 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfMight::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMight.java:18 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfMindVision::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java:21 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfOverHealing::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:23 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfPurity::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:106 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+method com.github.epd.sprout.items.potions::PotionOfStrength::apply (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfStrength.java:18 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:207
+
+
+Callers of "drink" (2):
+
+method com.github.epd.sprout.items.potions::Potion::drink (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:181
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:143
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:137
+
+
+Callers of "setKnown" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::setKnown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:228 (20):
+
+method      identify
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:240
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:30
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:24
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfExperience.java:19
+
+method      initHuntress
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:257
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:25
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:31
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMight.java:20
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMindVision.java:23
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfStrength.java:20
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java:27
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:25
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:88, 100
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java:27
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:41
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:110
+
+method      initWarrior
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:158
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:43
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfInvisibility.java:29
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:25
+
+
+method com.github.epd.sprout.items.rings::Ring::setKnown (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:141 (2):
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:266
+
+method      identify
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:185
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::setKnown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:132 (14):
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:73
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java:55
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:50
+
+method      identify
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:141
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:51
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:45
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfLullaby.java:44
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java:38, 83
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:36
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:42, 72
+
+method      initRogue
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:228
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:47
+
+method      initMage
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:189
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/InventoryScroll.java:26
+
+
+Callers of "syncVisuals" — 4 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items::Item::syncVisuals (java) — app/src/main/java/com/github/epd/sprout/items/Item.java:114 (1):
+
+method      get
+  app/src/main/java/com/github/epd/sprout/Bones.java:183
+
+
+method com.github.epd.sprout.items.potions::Potion::syncVisuals (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:111 (2):
+
+method      syncVisuals
+  app/src/main/java/com/github/epd/sprout/items/Item.java:114
+
+method      Potion
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:108
+
+
+method com.github.epd.sprout.items.rings::Ring::syncVisuals (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:85 (1):
+
+method      Ring
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:82
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::syncVisuals (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:89 (2):
+
+method      syncVisuals
+  app/src/main/java/com/github/epd/sprout/items/Item.java:114
+
+method      Scroll
+  app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:86
+
+
+Callers of "getKnown" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::getKnown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:268 (1):
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:110
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::getKnown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:166 (1):
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:111
+
+
+Callers of "getUnknown" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::getUnknown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:272 (1):
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:120
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::getUnknown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:170 (1):
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:121
+
+
+Callers of "allKnown" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:276 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.rings::Ring::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:207 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.scrolls::Scroll::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:174 (0):
+
+  (no callers)
+
+Callers of "initials" — 2 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout.items.potions::Potion::initials (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:43 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.scrolls::Scroll::initials (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:19 (0):
+
+  (no callers)
+
+Callers of "heal" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::PotionOfHealing::heal (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:30 (2):
+
+method      affectHero
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:28
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java:26
+
+
+method com.github.epd.sprout.items.potions::PotionOfMending::heal (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:30 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java:26
+
+
+method com.github.epd.sprout.items.potions::PotionOfOverHealing::heal (java) — app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:30 (1):
+
+method      apply
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java:26
+
+[i] Symbol "cure" not found — did you mean: CUR, CURSE, cur?

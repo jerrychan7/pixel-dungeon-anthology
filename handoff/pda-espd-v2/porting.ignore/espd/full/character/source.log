@@ -1,0 +1,391 @@
+NeptuneShock.proc
+24		@Override
+25		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+27			return false;
+30		@Override
+31		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+32			return false;
+35		@Override
+36		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+37			// lvl 0 - 25%
+38			// lvl 1 - 40%
+39			// lvl 2 - 50%
+42			if (weapon.charge >= cost) {
+43				weapon.charge -= cost;
+44			} else {
+45				return false;
+48			int level = Math.max(0, weapon.level);
+49			boolean procced = false;
+50			int distance = 1 + level * 2;
+52			for (Mob mob : Dungeon.level.mobs) {
+54				boolean visible = Level.fieldOfView[mob.pos];
+56				if (Dungeon.level.distance(attacker.pos, mob.pos) < distance && mob.isAlive() && !mob.isPassive() && Random.Int(10) < 5) {
+58					// int dmg = 20;
+59					attacker.sprite.parent.add(new Lightning(mob.pos, attacker.pos, null));
+61					mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+62					mob.sprite.flash();
+64					if (Level.water[mob.pos] && !mob.flying) {
+65						damage *= 2;
+68					if (mob.isAlive()) {
+69						if (damage < mob.HP) {
+70							mob.damage(damage, weapon);
+71						} else {
+72							mob.damage(mob.HP - 2, weapon);
+73							Buff.prolong(mob, com.github.epd.sprout.actors.buffs.Paralysis.class, Random.Float(1, 1.5f + level));
+77					Camera.main.shake(2, 0.3f);
+78					procced = true;
+83			return procced;
+Chasm.mobFall
+163		public static void mobFall(Mob mob) {
+164			mob.die(null);
+166			((MobSprite) mob.sprite).fall();
+LightningTrap.LIGHTNING
+60		public static final Electricity LIGHTNING = new Electricity();
+Actor.next
+148		public void next() {
+149			if (current == this) {
+150				current = null;
+Buff.attachTo
+23		public boolean attachTo(Char target) {
+25			if (target.immunities().contains(getClass())) {
+26				return false;
+29			this.target = target;
+30			target.add(this);
+32			return target.buffs().contains(this);
+Hero.shoot
+298		public boolean shoot(Char enemy, MissileWeapon wep) {
+300			rangedWeapon = wep;
+301			boolean result = attack(enemy);
+302			Invisibility.dispel();
+303			rangedWeapon = null;
+305			return result;
+Level.distance
+1432		public int distance(int a, int b) {
+1433			int ax = a % getWidth();
+1434			int ay = a / getWidth();
+1435			int bx = b % getWidth();
+1436			int by = b / getWidth();
+1437			return Math.max(Math.abs(ax - bx), Math.abs(ay - by));
+Level.adjacent
+1440		public boolean adjacent(int a, int b) {
+1441			return distance(a, b) == 1;
+Actor.process
+158		public static void process() {
+160			boolean doNext;
+161			boolean interrupted = false;
+163			do {
+165				current = null;
+167				if (!interrupted) {
+168					now = Float.MAX_VALUE;
+169					for (Actor actor : all) {
+170						//Order of actions when time is equal:
+171						//1. Hero
+172						//2. Other Chars
+173						//3. Other Actors (e.g. blobs)
+174						if (actor.time < now || (actor instanceof Hero && actor.time == now)
+175								|| (actor instanceof Char && actor.time == now && !(current instanceof Hero))) {
+176							now = actor.time;
+177							current = actor;
+182				if (current != null) {
+184					Actor acting = current;
+186					if (acting instanceof Char && ((Char) acting).sprite != null) {
+187						// If it's character's turn to act, but its sprite
+188						// is moving, wait till the movement is over
+189						try {
+190							synchronized (((Char) acting).sprite) {
+191								if (((Char) acting).sprite.isMoving) {
+192									((Char) acting).sprite.wait();
+195						} catch (InterruptedException e) {
+196							interrupted = true;
+200					interrupted = interrupted || Thread.interrupted();
+202					if (interrupted) {
+203						doNext = false;
+204						current = null;
+205					} else {
+206						doNext = acting.act();
+207						if (doNext && !Dungeon.hero.isAlive()) {
+208							doNext = false;
+209							current = null;
+212				} else {
+213					doNext = false;
+216				if (!doNext) {
+217					synchronized (Thread.currentThread()) {
+219						interrupted = interrupted || Thread.interrupted();
+221						if (interrupted) {
+222							current = null;
+223							interrupted = false;
+226						synchronized (GameScene.class) {
+227							//signals to the gamescene that actor processing is finished for now
+228							GameScene.class.notify();
+231						try {
+232							Thread.currentThread().wait();
+233						} catch (InterruptedException e) {
+234							interrupted = true;
+239			} while (true);
+CharSprite.onComplete
+397		@Override
+398		public void onComplete(Tweener tweener) {
+399			if (tweener == jumpTweener) {
+401				if (visible && Level.water[ch.pos] && !ch.flying) {
+402					GameScene.ripple(ch.pos);
+404				if (jumpCallback != null) {
+405					jumpCallback.call();
+408			} else if (tweener == motion) {
+410				synchronized (this) {
+411					isMoving = false;
+413					motion.killAndErase();
+414					motion = null;
+415					ch.onMotionComplete();
+417					notifyAll();
+423		@Override
+424		public void onComplete(Animation anim) {
+426			if (animCallback != null) {
+427				animCallback.call();
+428				animCallback = null;
+429			} else {
+431				if (anim == attack) {
+433					idle();
+434					ch.onAttackComplete();
+436				} else if (anim == operate) {
+438					idle();
+439					ch.onOperateComplete();
+Hero.actAttack
+1156		private boolean actAttack(HeroAction.Attack action) {
+1158			enemy = action.target;
+1160			boolean inRange = belongings.weapon != null ?
+1161					Dungeon.level.distance(pos, enemy.pos) <= belongings.weapon.reachFactor(this)
+1162					: Dungeon.level.adjacent(pos, enemy.pos);
+1164			if (inRange && enemy.isAlive() && !isCharmedBy(enemy)) {
+1166				spend(attackDelay());
+1167				sprite.attack(enemy.pos);
+1169				return false;
+1171			} else {
+1173				if (Level.fieldOfView[enemy.pos] && getCloser(enemy.pos)) {
+1175					return true;
+1177				} else {
+1178					ready();
+1179					return false;
+Mob.doAttack
+429		protected boolean doAttack(Char enemy) {
+431			boolean visible = Dungeon.visible[pos];
+433			if (visible) {
+434				sprite.attack(enemy.pos);
+435			} else {
+436				attack(enemy);
+439			spend(attackDelay());
+441			return !visible;
+Mob.getCloser
+302		protected boolean getCloser(int target) {
+304			if (rooted || target == pos) {
+305				return false;
+308			int step = -1;
+310			if (Dungeon.level.adjacent(pos, target)) {
+312				path = null;
+314				if (Actor.findChar(target) == null && Level.passable[target]) {
+315					step = target;
+318			} else {
+320				boolean newPath = false;
+321				if (path == null || path.isEmpty()
+322						|| !Dungeon.level.adjacent(pos, path.getFirst())
+323						|| path.size() > 2 * Dungeon.level.distance(pos, target))
+324					newPath = true;
+325				else if (path.getLast() != target) {
+326					//if the new target is adjacent to the end of the path, adjust for that
+327					//rather than scrapping the whole path. Unless the path is very long,
+328					//in which case re-checking will likely result in a much better path
+329					if (Dungeon.level.adjacent(target, path.getLast()) && path.size() < Dungeon.level.distance(pos, target)) {
+330						int last = path.removeLast();
+332						if (path.isEmpty()) {
+334							//shorten for a closer one
+335							if (Dungeon.level.adjacent(target, pos)) {
+336								path.add(target);
+337								//extend the path for a further target
+338							} else {
+339								path.add(last);
+340								path.add(target);
+343						} else if (!path.isEmpty()) {
+344							//if the new target is simply 1 earlier in the path shorten the path
+345							if (path.getLast() == target) {
+347								//if the new target is closer/same, need to modify end of path
+348							} else if (Dungeon.level.adjacent(target, path.getLast())) {
+349								path.add(target);
+351								//if the new target is further away, need to extend the path
+352							} else {
+353								path.add(last);
+354								path.add(target);
+358					} else {
+359						newPath = true;
+365				if (!newPath) {
+366					//looks ahead for path validity, up to length-1 or 4, but always at least 1.
+367					int lookAhead = (int) GameMath.gate(1, path.size() - 1, 4);
+368					for (int i = 0; i < lookAhead; i++) {
+369						int cell = path.get(i);
+370						if (!Level.passable[cell] || (Dungeon.visible[cell] && Actor.findChar(cell) != null)) {
+371							newPath = true;
+372							break;
+377				if (newPath) {
+378					path = Dungeon.findPath(this, pos, target,
+379							Level.passable,
+380							Level.fieldOfView);
+383				if (path == null ||
+384						(state == HUNTING && path.size() > Math.max(9, 2 * Dungeon.level.distance(pos, target)))) {
+385					return false;
+388				step = path.removeFirst();
+390			if (step != -1) {
+391				move(step);
+392				return true;
+393			} else {
+394				return false;
+Mob.Hunting
+Actor.remove
+272		public static synchronized void remove(Actor actor) {
+274			if (actor != null) {
+275				all.remove(actor);
+276				chars.remove( actor );
+277				actor.onRemove();
+279				if (actor.id > 0) {
+280					ids.remove(actor.id);
+Hero.getCloser
+1348		private boolean getCloser(final int target) {
+1350			if (target == pos)
+1351				return false;
+1353			if (rooted) {
+1354				Camera.main.shake(1, 1f);
+1355				return false;
+1358			int step = -1;
+1360			if (Dungeon.level.adjacent(pos, target)) {
+1362				path = null;
+1364				if (Actor.findChar(target) == null) {
+1365					if (Level.pit[target] && !flying && !Level.solid[target]) {
+1366						if (!Chasm.jumpConfirmed) {
+1367							Chasm.heroJump(this);
+1368							interrupt();
+1369						} else {
+1370							Chasm.heroFall(target);
+1372						return false;
+1374					if (Level.passable[target] || Level.avoid[target]) {
+1375						step = target;
+1379			} else {
+1381				boolean newPath = false;
+1382				if (path == null || path.isEmpty() || !Dungeon.level.adjacent(pos, path.getFirst()))
+1383					newPath = true;
+1384				else if (path.getLast() != target)
+1385					newPath = true;
+1386				else {
+1387					//looks ahead for path validity, up to length-1 or 2.
+1388					//Note that this is shorter than for mobs, so that mobs usually yield to the hero
+1389					int lookAhead = (int) GameMath.gate(0, path.size() - 1, 2);
+1390					for (int i = 0; i < lookAhead; i++) {
+1391						int cell = path.get(i);
+1392						if (!Level.passable[cell] || (Dungeon.visible[cell] && Actor.findChar(cell) != null)) {
+1393							newPath = true;
+1394							break;
+1399				if (newPath) {
+1401					int len = Dungeon.level.getLength();
+1402					boolean[] p = Level.passable;
+1403					boolean[] v = Dungeon.level.visited;
+1404					boolean[] m = Dungeon.level.mapped;
+1405					boolean[] passable = new boolean[len];
+1406					for (int i = 0; i < len; i++) {
+1407						passable[i] = p[i] && (v[i] || m[i]);
+1410					path = Dungeon.findPath(this, pos, target, passable, Level.fieldOfView);
+1413				if (path == null) return false;
+1414				step = path.removeFirst();
+1418			if (step != -1) {
+1420				sprite.move(pos, step);
+1421				move(step);
+1422				spend(1 / speed());
+1424				search(false);
+1426				return true;
+1428			} else {
+1430				return false;
+GameScene.update
+418		@Override
+419		public synchronized void update() {
+420			if (Dungeon.hero == null || scene == null) {
+421				return;
+424			super.update();
+426			if (!freezeEmitters)
+427				water.offset(0, -5 * Game.elapsed);
+429			if (!Actor.processing() && Dungeon.hero.isAlive()) {
+430				if (!actorThread.isAlive()) {
+431					//if cpu cores are limited, game should prefer drawing the current frame
+432					if (Runtime.getRuntime().availableProcessors() == 1) {
+433						actorThread.setPriority(Thread.NORM_PRIORITY - 1);
+435					actorThread.start();
+436				} else {
+437					synchronized (actorThread) {
+438						actorThread.notify();
+443			if (Dungeon.hero.ready && Dungeon.hero.paralysed == 0) {
+444				log.newLine();
+447			if (tagAttack != attack.active ||
+448					tagLoot != loot.visible ||
+449					tagAction != action.visible ||
+450					tagResume != resume.visible) {
+452				//we only want to change the layout when new tags pop in, not when existing ones leave.
+453				boolean tagAppearing = (attack.active && !tagAttack) ||
+454						(loot.visible && !tagLoot) ||
+455						(action.visible && !tagAction) ||
+456						(resume.visible && !tagResume);
+458				tagAttack = attack.active;
+459				tagLoot = loot.visible;
+460				tagAction = action.visible;
+461				tagResume = resume.visible;
+463				if (tagAppearing) layoutTags();
+466			cellSelector.enable(Dungeon.hero.ready);
+Tweener.stop
+42		public void stop(boolean complete) {
+43			elapsed = complete ? interval : -1;
+Actor.clear
+90		public static synchronized void clear() {
+92			now = 0;
+94			all.clear();
+95			chars.clear();
+97			ids.clear();
+Hero.restoreFromBundle
+248		@Override
+249		public void restoreFromBundle(Bundle bundle) {
+250			super.restoreFromBundle(bundle);
+252			heroClass = HeroClass.restoreInBundle(bundle);
+253			subClass = HeroSubClass.restoreInBundle(bundle);
+255			attackSkill = bundle.getInt(ATTACK);
+256			defenseSkill = bundle.getInt(DEFENSE);
+258			STR = bundle.getInt(STRENGTH);
+259			updateAwareness();
+261			lvl = bundle.getInt(LEVEL);
+262			exp = bundle.getInt(EXPERIENCE);
+263			haspet = bundle.getBoolean(HASPET);
+264			petfollow = bundle.getBoolean(PETFOLLOW);
+265			petType = bundle.getInt(PETTYPE);
+266			petLevel = bundle.getInt(PETLEVEL);
+267			petKills = bundle.getInt(PETKILLS);
+268			petHP = bundle.getInt(PETHP);
+269			petExperience = bundle.getInt(PETEXP);
+270			petCooldown = bundle.getInt(PETCOOLDOWN);
+271			petCount = bundle.getInt(PETCOUNT);
+273			belongings.restoreFromBundle(bundle);
+Mob.restoreFromBundle
+122		@Override
+123		public void restoreFromBundle(Bundle bundle) {
+125			super.restoreFromBundle(bundle);
+127			String state = bundle.getString(STATE);
+128			if (state.equals(Sleeping.TAG)) {
+129				this.state = SLEEPING;
+130			} else if (state.equals(Wandering.TAG)) {
+131				this.state = WANDERING;
+132			} else if (state.equals(Hunting.TAG)) {
+133				this.state = HUNTING;
+134			} else if (state.equals(Fleeing.TAG)) {
+135				this.state = FLEEING;
+136			} else if (state.equals(Passive.TAG)) {
+137				this.state = PASSIVE;
+140			enemySeen = bundle.getBoolean(SEEN);
+142			target = bundle.getInt(TARGET);
+144			originalgen = bundle.getBoolean(ORIGINAL);
+Hero.checkpet
+913		public PET checkpet() {
+914			for (Mob mob : Dungeon.level.mobs) {
+915				if (mob instanceof PET) {
+916					return (PET) mob;
+919			return null;
+Hero.isAlive

@@ -1,0 +1,17 @@
+
+## 玩家看到什么
+
+场景按水纹理、地面纹理和场景特效分别取值；查格窗口将水归一到水地形，再取名称、说明并追加气体说明。以下未覆盖的名称或说明委托父类，显式空字符串不应触发回退。[场景](%scenes/GameScene#create:136-160) [地面](%DungeonTilemap#L19-L20) [查格](%windows/WndInfoCell#L26-L56)
+
+- 战场两套纹理与水名、装饰地和书架说明来自监狱；田野用森林地面和下水道水，自带路障名及装饰地、路障、灌木说明；渔场用海滩地面、监狱水及水名，高草名、装饰、雕像和书架说明取螃蟹首领层，入口、出口、特殊地说明为空。三者直接加洞穴装饰墙矿脉，不先调基础坑风效果。[战场](%levels/BattleLevel#tilesTex,waterTex,tileName,tileDesc,addVisuals) [田野](%levels/FieldLevel#tilesTex,waterTex,tileName,tileDesc,addVisuals) [渔场](%levels/FishingLevel#tilesTex,waterTex,tileName,tileDesc,addVisuals) [矿脉](%levels/CavesLevel#addVisuals:149-154)
+- 深渊、矿洞首领和龙穴都是监狱地面和水。深渊和首领用城市的水、高草名；深渊还用城市的楼梯、装饰和特殊地说明，基础坑风、水流之后加监狱火把；首领装饰地说明取监狱。龙穴四种羊标记名为地板且说明为空，机关和毯用本层文字，水名、装饰地和书架说明取监狱。[深渊](%levels/ChasmLevel#tilesTex,waterTex,tileName,tileDesc,addVisuals) [首领](%levels/MinesBossLevel#tilesTex,waterTex,tileName,tileDesc) [龙穴](%levels/DragonCaveLevel#tilesTex,waterTex,tileName,tileDesc) [基础效果](%levels/Level#addVisuals) [火把](%levels/PrisonLevel#addVisuals:129-134)
+- 矿洞两套纹理及草、高草、水名、楼梯、高草、装饰墙和书架说明取洞穴。实例方法先加基础效果，再调静态重载，循环上界取当前全局层长度，按传入地图装饰墙建立 `Vein`。每个矿脉记格号和初始随机延迟；每帧赋值可见性，只有可见时更新子粒子并扣帧时，耗尽后重抽延迟，转世界坐标并在格内随机两轴偏移，复用 `Sparkle`。重置会复活、定位、设半秒寿命；更新先走父类，再用剩余寿命比例让透明度先升后降，尺寸为它的两倍。[资源与挂载](%levels/MineLevel#tilesTex,waterTex,tileName,tileDesc,addVisuals:195-198,addVisuals:200-205) [矿脉](%levels/MineLevel#L208-L212,Vein:214-220,update:223-239) [粒子](%levels/MineLevel#Sparkle,reset,update:254-259)
+
+## 网页版怎样拆与验证
+
+以下是移植方案，不改变上述判定，也不决定与其他变体共用哪些文件。
+
+- `src/logic/levels/` 每类保留同名文件。BattleLevel、FieldLevel 各自保留计时与掉落，FishingLevel 独立保留水格抽取；三者只抽出共同的矩形绘制段，入口后的随机调用各自执行。补怪器保持闭包持有本层集合，读取实时深度和英雄；注册、耗时、返回值归逻辑，不能等精灵播放才继续。测试用固定抽数使两次初放同格，切入后再验证陆地避开已有角色而水中仍允许重叠。[初放和补充](%levels/BattleLevel#createMobs,respawner) [水格](%levels/FishingLevel#randomRespawnCellFishMob)
+- MineLevel 和 ChasmLevel 各自实现房间钩子，布局器、绘制器依赖逻辑层房间及格子接口，不导入场景。构造一次布局失败、一次绘制失败，分别核对是否重抽初始房间；给 65 层两个相邻未连的长边房，检查路障在散放后才重算标志，同时验证两次标准步数写入。别将房间列表浅拷贝变为深拷贝，也不要让 TypeScript 的集合插入顺序变成额外的排序规则。[重试](%levels/RegularLevel#build) [路障](%levels/MineLevel#decorate)
+- MinesBossLevel 自管进入标志，DragonCaveLevel 自管发放集合与开关数组；两者都保留两种踩格方法。模板置 `src/content/`，每次复制，读档按稳定类型编号还原，不依赖打包后类名。用初进、击杀后各存读一次，再用人造开关验证同一格怪物开启、英雄关闭、空对象不变；整数数组显式填零并检查下标，静态首次标志只写 `Level.first`。空集合和空匹配类型分开测，避免把异常改成随机发奖。[首领存取](%levels/MinesBossLevel#storeInBundle,restoreFromBundle) [龙穴存取](%levels/DragonCaveLevel#storeInBundle,restoreFromBundle,genPrizeItem:141-163)
+- 入口由 `src/ui/` 接入 `src/logic/outside.ts` 声明的随机源、同步存档与输出；平台服务实现读写，换层负责保存和恢复，关卡只操作传入容器。规则用注入随机源，保留半开区间、短路与正整数截断（如剪毛堆叠数量上界），不读取墙钟。逻辑发出格子刷新、观察结果、音效及消息请求；`src/render/levels/` 按层型和地形挂载特效，矿洞的 Vein、Sparkle 放同一渲染文件，用独立画面随机源和帧时，隐藏期间应连粒子寿命一起暂停；`src/ui/` 用内容文字展示格子和消息，关闭不回调解锁。[剪毛数量](%levels/traps/FleecingTrap#trigger:55-70) [帧时](%levels/MineLevel#update:223-239) [消息](%windows/WndOtilukeMessage#L40-L45)

@@ -1,0 +1,19 @@
+
+Callers of "remove" (5):
+
+method com.github.epd.sprout.actors::Char::remove (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:445
+method      remove
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1635
+
+method      remove
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:468
+
+method      detach
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:36
+
+method      remove
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:291
+
+method      recover
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java:47
+

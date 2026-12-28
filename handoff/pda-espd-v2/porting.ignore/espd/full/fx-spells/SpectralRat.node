@@ -1,0 +1,26 @@
+**SpectralRat** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:23
+
+**Members (15):**
+
+- TIME_TO_ZAP (constant):25 — `float TIME_TO_ZAP`
+- TXT_SHADOWBOLT_KILLED (constant):27 — `String TXT_SHADOWBOLT_KILLED`
+- SPAWN_DELAY (constant):29 — `float SPAWN_DELAY`
+- damageRoll (method):48 — `int ()`
+- attackSkill (method):53 — `int (Char target)`
+- dr (method):58 — `int ()`
+- canAttack (method):63 — `boolean (Char enemy)`
+- doAttack (method):68 — `boolean (Char enemy)`
+- zap (method):89 — `void ()`
+- onZapComplete (method):110 — `void ()`
+- call (method):115 — `void ()`
+- description (method):121 — `String ()`
+- spawnAround (method):126 — `void (int pos)`
+- spawnAroundChance (method):135 — `void (int pos)`
+- spawnAt (method):144 — `SpectralRat (int pos)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** NormalIntRange (app/src/main/java/com/watabou/utils/Random.java:37), get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82), Meat (app/src/main/java/com/github/epd/sprout/items/food/Meat.java:13)
+**Called by ←** com.github.epd.sprout.items.bombs (app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:19), com.github.epd.sprout.items.weapon.missiles (app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:16), com.github.epd.sprout.sprites (app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java:5), com.github.epd.sprout.items.weapon.missiles (app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java:14), com.github.epd.sprout.items.bombs (app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:19), spawnAt (app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:144, 146)

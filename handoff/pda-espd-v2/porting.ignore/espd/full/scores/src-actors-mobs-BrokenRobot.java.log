@@ -1,0 +1,271 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java** — 269 lines, 20 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.ResultDescriptions;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.blobs.ToxicGas;
+10	import com.github.epd.sprout.actors.buffs.Light;
+11	import com.github.epd.sprout.actors.buffs.Terror;
+12	import com.github.epd.sprout.effects.CellEmitter;
+13	import com.github.epd.sprout.effects.particles.BlastParticle;
+14	import com.github.epd.sprout.effects.particles.PurpleParticle;
+15	import com.github.epd.sprout.effects.particles.SmokeParticle;
+16	import com.github.epd.sprout.items.Heap;
+17	import com.github.epd.sprout.items.RedDewdrop;
+18	import com.github.epd.sprout.items.scrolls.ScrollOfRecharging;
+19	import com.github.epd.sprout.items.weapon.enchantments.Death;
+20	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+21	import com.github.epd.sprout.levels.Level;
+22	import com.github.epd.sprout.levels.Terrain;
+23	import com.github.epd.sprout.mechanics.Ballistica;
+24	import com.github.epd.sprout.messages.Messages;
+25	import com.github.epd.sprout.scenes.GameScene;
+26	import com.github.epd.sprout.sprites.BrokenRobotSprite;
+27	import com.github.epd.sprout.sprites.CharSprite;
+28	import com.github.epd.sprout.utils.GLog;
+29	import com.github.epd.sprout.utils.Utils;
+30	import com.watabou.noosa.audio.Sample;
+31	import com.watabou.utils.PathFinder;
+32	import com.watabou.utils.Random;
+33	
+34	import java.util.HashSet;
+35	
+36	public class BrokenRobot extends Mob {
+37	
+38		private static final String TXT_DEATHGAZE_KILLED = Messages.get(BrokenRobot.class, "kill");
+39		private static final float SPAWN_DELAY = 2f;
+40	
+41		{
+42			name = Messages.get(this, "name");
+43			spriteClass = BrokenRobotSprite.class;
+44	
+45			HP = HT = 75 + (adj(0) * Random.NormalIntRange(4, 7));
+46			defenseSkill = 20 + adj(1);
+47			viewDistance = Light.DISTANCE;
+48	
+49			EXP = 10;
+50			maxLvl = 25;
+51	
+52	
+53			lootOther = new RedDewdrop();
+54			lootChanceOther = 0.3f;
+55	
+56			loot = new ScrollOfRecharging();
+57			lootChance = 0.3f; // by default, see die()
+58		}
+59	
+60		@Override
+61		public int dr() {
+62			return 5;
+63		}
+64	
+65		@Override
+66		public boolean act() {
+67	
+68			boolean result = super.act();
+69	
+70			if (enemySeen) {
+71				switch (Random.Int(50)) {
+72					case 1:
+73						GLog.n(Messages.get(BrokenRobot.class, "broken"));
+74						explode(pos);
+75						if (HP < 1) {
+76							die(null);
+77						}
+78						break;
+79				}
+80			}
+81	
+82			return result;
+83		}
+84	
+85	
+86		private Ballistica beam;
+87	
+88		@Override
+89		protected boolean canAttack(Char enemy) {
+90			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+91			return beam.subPath(1, beam.dist).contains(enemy.pos);
+92		}
+93	
+94		@Override
+95		public int attackSkill(Char target) {
+96			return 20 + adj(0);
+97		}
+98	
+99		@Override
+100		protected float attackDelay() {
+101			return 3f;
+102		}
+103	
+104		@Override
+105		protected boolean doAttack(Char enemy) {
+106	
+107			spend(attackDelay());
+108	
+109			boolean rayVisible = false;
+110	
+111			for (int i : beam.subPath(0, beam.dist)) {
+112				if (Dungeon.visible[i]) {
+113					rayVisible = true;
+114				}
+115			}
+116	
+117			if (rayVisible) {
+118				sprite.attack(beam.collisionPos);
+119				return false;
+120			} else {
+121				attack(enemy);
+122				return true;
+123			}
+124		}
+125	
+126		@Override
+127		public boolean attack(Char enemy) {
+128	
+129			for (int pos : beam.subPath(1, beam.dist)) {
+130	
+131				Char ch = Actor.findChar(pos);
+132				if (ch == null) {
+133					continue;
+134				}
+135	
+136				if (hit(this, ch, true)) {
+137					ch.damage(Random.NormalIntRange(10, 12 + adj(0)), this);
+138	
+139					if (Dungeon.visible[pos]) {
+140						ch.sprite.flash();
+141						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+142								Random.IntRange(1, 2));
+143					}
+144	
+145					if (!ch.isAlive() && ch == Dungeon.hero) {
+146						Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+147								Utils.indefinite(name)));
+148						GLog.n(TXT_DEATHGAZE_KILLED, name);
+149					}
+150				} else {
+151					ch.sprite.showStatus(CharSprite.NEUTRAL, ch.defenseVerb());
+152				}
+153			}
+154	
+155			return true;
+156		}
+157	
+158		@Override
+159		public String description() {
+160			return Messages.get(this, "desc");
+161		}
+162	
+163		public static void spawnAround(int pos) {
+164			for (int n : PathFinder.NEIGHBOURS4) {
+165				int cell = pos + n;
+166				if (Level.passable[cell] && Actor.findChar(cell) == null) {
+167					spawnAt(cell);
+168				}
+169			}
+170		}
+171	
+172		public static BrokenRobot spawnAt(int pos) {
+173	
+174			BrokenRobot b = new BrokenRobot();
+175	
+176			b.pos = pos;
+177			b.state = b.HUNTING;
+178			GameScene.add(b, SPAWN_DELAY);
+179	
+180			return b;
+181	
+182		}
+183	
+184	
+185		public void explode(int cell) {
+186			// We're blowing up, so no need for a fuse anymore.
+187	
+188			Sample.INSTANCE.play(Assets.SND_BLAST, 2);
+189	
+190			if (Dungeon.visible[cell]) {
+191				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+192			}
+193	
+194			boolean terrainAffected = false;
+195			for (int n : PathFinder.NEIGHBOURS9) {
+196				int c = cell + n;
+197				if (c >= 0 && c < Dungeon.level.getLength()) {
+198					if (Dungeon.visible[c]) {
+199						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+200					}
+201	
+202					if (Level.flamable[c]) {
+203						Level.set(c, Terrain.EMBERS);
+204						GameScene.updateMap(c);
+205						terrainAffected = true;
+206					}
+207	
+208					// destroys items / triggers bombs caught in the blast.
+209					Heap heap = Dungeon.level.heaps.get(c);
+210					if (heap != null)
+211						heap.explode();
+212	
+213					Char ch = Actor.findChar(c);
+214					if (ch != null) {
+215						// those not at the center of the blast take damage less
+216						// consistently.
+217						int minDamage = c == cell ? Dungeon.depth + 5 : 1;
+218						int maxDamage = 10 + Dungeon.depth * 2;
+219	
+220						int dmg = Random.NormalIntRange(minDamage, maxDamage)
+221								- Random.Int(ch.dr());
+222						if (dmg > 0) {
+223							ch.damage(dmg, this);
+224						}
+225	
+226						if (ch == this && HP < 1) {
+227							die(this);
+228							if (sprite != null)
+229								sprite.killAndErase();
+230						}
+231						if (ch == Dungeon.hero && !ch.isAlive())
+232							// constant is used here in the rare instance a player
+233							// is killed by a double bomb.
+234							Dungeon.fail(Utils.format(ResultDescriptions.ITEM,
+235									"bomb"));
+236					}
+237				}
+238			}
+239	
+240			if (terrainAffected) {
+241				Dungeon.observe();
+242			}
+243		}
+244	
+245		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+246	
+247		static {
+248			RESISTANCES.add(Death.class);
+249			RESISTANCES.add(Leech.class);
+250		}
+251	
+252		@Override
+253		public HashSet<Class<?>> resistances() {
+254			return RESISTANCES;
+255		}
+256	
+257		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+258	
+259		static {
+260			IMMUNITIES.add(Terror.class);
+261			IMMUNITIES.add(ToxicGas.class);
+262		}
+263	
+264		@Override
+265		public HashSet<Class<?>> immunities() {
+266			return IMMUNITIES;
+267		}
+268	}
+269	

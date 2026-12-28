@@ -1,0 +1,35 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java** — 200 lines, 18 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+
+161		public boolean interact() {
+162	
+163			if (this.buff(MagicalSleep.class) != null) {
+164				Buff.detach(this, MagicalSleep.class);
+165			}
+166	
+167			if (state == SLEEPING) {
+168				state = HUNTING;
+169			}
+170			if (buff(Paralysis.class) != null) {
+171				Buff.detach(this, Paralysis.class);
+172				GLog.i(Messages.get(bee.class, "shake"), name);
+173			}
+174	
+175			int curPos = pos;
+176	
+177			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+178	
+179				moveSprite(pos, Dungeon.hero.pos);
+180				move(Dungeon.hero.pos);
+181	
+182				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+183				Dungeon.hero.move(curPos);
+184	
+185				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+186				Dungeon.hero.busy();
+187	
+188			}
+189	
+190			return true;
+191		}
+
+(lines 161–191 of 200 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

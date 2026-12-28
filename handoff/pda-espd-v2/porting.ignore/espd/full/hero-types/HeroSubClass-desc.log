@@ -1,0 +1,10 @@
+
+Callers of "desc" (2):
+
+method com.github.epd.sprout.actors.hero::HeroSubClass::desc (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroSubClass.java:34
+method      MasteryTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:135, 138, 141, 144
+
+method      WndChooseWay
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:35
+

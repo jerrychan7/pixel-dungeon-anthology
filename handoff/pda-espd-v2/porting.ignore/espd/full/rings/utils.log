@@ -1,0 +1,565 @@
+**app/src/main/java/com/watabou/utils/Random.java** — 147 lines, 20 symbols · used by 407 files: app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/QuickSlot.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java, +399 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import java.util.Collection;
+5	import java.util.Collections;
+6	import java.util.HashMap;
+7	import java.util.List;
+8	
+9	public class Random {
+10	
+11		private static java.util.Random rand = new java.util.Random();
+12	
+13		public static float Float(float min, float max) {
+14			return (float) (min + Math.random() * (max - min));
+15		}
+16	
+17		public static float Float(float max) {
+18			return (float) (Math.random() * max);
+19		}
+20	
+21		public static float Float() {
+22			return (float) Math.random();
+23		}
+24	
+25		public static int Int(int max) {
+26			return max > 0 ? (int) (Math.random() * max) : 0;
+27		}
+28	
+29		public static int Int(int min, int max) {
+30			return min + (int) (Math.random() * (max - min));
+31		}
+32	
+33		public static int IntRange(int min, int max) {
+34			return min + (int) (Math.random() * (max - min + 1));
+35		}
+36	
+37		public static int NormalIntRange(int min, int max) {
+38			return min + (int) ((Math.random() + Math.random()) * (max - min + 1) / 2f);
+39		}
+40	
+41		public static int chances(float[] chances) {
+42	
+43			int length = chances.length;
+44	
+45			float sum = chances[0];
+46			for (int i = 1; i < length; i++) {
+47				sum += chances[i];
+48			}
+49	
+50			float value = Float(sum);
+51			sum = 0;
+52			for (int i = 0; i < length; i++) {
+53				sum += chances[i];
+54				if (value < sum) {
+55					return i;
+56				}
+57			}
+58	
+59			return -1;
+60		}
+61	
+62		@SuppressWarnings("unchecked")
+63		public static <K> K chances(HashMap<K, Float> chances) {
+64	
+65			int size = chances.size();
+66	
+67			Object[] values = chances.keySet().toArray();
+68			float[] probs = new float[size];
+69			float sum = 0;
+70			for (int i = 0; i < size; i++) {
+71				probs[i] = chances.get(values[i]);
+72				sum += probs[i];
+73			}
+74	
+75			if (sum <= 0) {
+76				return null;
+77			}
+78	
+79			float value = Float(sum);
+80	
+81			sum = probs[0];
+82			for (int i = 0; i < size; i++) {
+83				if (value < sum) {
+84					return (K) values[i];
+85				}
+86				sum += probs[i + 1];
+87			}
+88	
+89			return null;
+90		}
+91	
+92		public static int index(Collection<?> collection) {
+93			return (int) (Math.random() * collection.size());
+94		}
+95	
+96		@SafeVarargs
+97		public static <T> T oneOf(T... array) {
+98			return array[(int) (Math.random() * array.length)];
+99		}
+100	
+101		public static <T> T element(T[] array) {
+102			return element(array, array.length);
+103		}
+104	
+105		public static <T> T element(T[] array, int max) {
+106			return array[(int) (Math.random() * max)];
+107		}
+108	
+109		@SuppressWarnings("unchecked")
+110		public static <T> T element(Collection<? extends T> collection) {
+111			int size = collection.size();
+112			return size > 0 ?
+113					(T) collection.toArray()[Int(size)] :
+114					null;
+115		}
+116	
+117		public static<T> void shuffle( List<?extends T> list){
+118			Collections.shuffle(list, rand);
+119		}
+120	
+121		public static <T> void shuffle(T[] array) {
+122			for (int i = 0; i < array.length - 1; i++) {
+123				int j = Int(i, array.length);
+124				if (j != i) {
+125					T t = array[i];
+126					array[i] = array[j];
+127					array[j] = t;
+128				}
+129			}
+130		}
+131	
+132		public static <U, V> void shuffle(U[] u, V[] v) {
+133			for (int i = 0; i < u.length - 1; i++) {
+134				int j = Int(i, u.length);
+135				if (j != i) {
+136					U ut = u[i];
+137					u[i] = u[j];
+138					u[j] = ut;
+139	
+140					V vt = v[i];
+141					v[i] = v[j];
+142					v[j] = vt;
+143				}
+144			}
+145		}
+146	}
+147	
+**app/src/main/java/com/watabou/utils/Bundle.java** — 414 lines, 43 symbols · used by 149 files: app/src/main/java/com/github/epd/sprout/Badges.java, app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/GamesInProgress.java, app/src/main/java/com/github/epd/sprout/Journal.java, app/src/main/java/com/github/epd/sprout/QuickSlot.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/Statistics.java, +141 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	import org.json.JSONArray;
+5	import org.json.JSONException;
+6	import org.json.JSONObject;
+7	import org.json.JSONTokener;
+8	
+9	import java.io.BufferedReader;
+10	import java.io.BufferedWriter;
+11	import java.io.File;
+12	import java.io.FileWriter;
+13	import java.io.IOException;
+14	import java.io.InputStream;
+15	import java.io.InputStreamReader;
+16	import java.io.OutputStream;
+17	import java.io.OutputStreamWriter;
+18	import java.util.ArrayList;
+19	import java.util.Collection;
+20	import java.util.HashMap;
+21	import java.util.Iterator;
+22	
+23	import static com.github.epd.sprout.ShatteredPixelDungeon.reportException;
+24	
+25	public class Bundle {
+26	
+27		private static final String CLASS_NAME = "__className";
+28	
+29		private static HashMap<String, String> aliases = new HashMap<String, String>();
+30	
+31		private JSONObject data;
+32	
+33		public Bundle() {
+34			this(new JSONObject());
+35		}
+36	
+37		public String toString() {
+38			return data.toString();
+39		}
+40	
+41		private Bundle(JSONObject data) {
+42			this.data = data;
+43		}
+44	
+45		public boolean isNull() {
+46			return data == null;
+47		}
+48	
+49		public ArrayList<String> fields() {
+50			ArrayList<String> result = new ArrayList<String>();
+51	
+52			@SuppressWarnings("unchecked")
+53			Iterator<String> iterator = data.keys();
+54			while (iterator.hasNext()) {
+55				result.add(iterator.next());
+56			}
+57	
+58			return result;
+59		}
+60	
+61		public boolean contains(String key) {
+62			return !data.isNull(key);
+63		}
+64	
+65		public boolean getBoolean(String key) {
+66			return data.optBoolean(key);
+67		}
+68	
+69		public int getInt(String key) {
+70			return data.optInt(key);
+71		}
+72	
+73		public float getFloat(String key) {
+74			return (float) data.optDouble(key);
+75		}
+76	
+77		public String getString(String key) {
+78			return data.optString(key);
+79		}
+80	
+81		public Bundle getBundle(String key) {
+82			return new Bundle(data.optJSONObject(key));
+83		}
+84	
+85		private Bundlable get() {
+86			try {
+87				String clName = getString(CLASS_NAME);
+88				if (aliases.containsKey(clName)) {
+89					clName = aliases.get(clName);
+90				}
+91	
+92				Class<?> cl = Class.forName(clName);
+93				if (cl != null) {
+94					Bundlable object = (Bundlable) cl.newInstance();
+95					object.restoreFromBundle(this);
+96					return object;
+97				} else {
+98					return null;
+99				}
+100			} catch (Exception e) {
+101				e = null;
+102				return null;
+103			}
+104		}
+105	
+106		public Bundlable get(String key) {
+107			return getBundle(key).get();
+108		}
+109	
+110		public <E extends Enum<E>> E getEnum(String key, Class<E> enumClass) {
+111			try {
+112				return Enum.valueOf(enumClass, data.getString(key));
+113			} catch (JSONException e) {
+114				return enumClass.getEnumConstants()[0];
+115			}
+116		}
+117	
+118		public int[] getIntArray(String key) {
+119			try {
+120				JSONArray array = data.getJSONArray(key);
+121				int length = array.length();
+122				int[] result = new int[length];
+123				for (int i = 0; i < length; i++) {
+124					result[i] = array.getInt(i);
+125				}
+126				return result;
+127			} catch (JSONException e) {
+128				return null;
+129			}
+130		}
+131	
+132		public float[] getFloatArray(String key) {
+133			try {
+134				JSONArray array = data.getJSONArray(key);
+135				int length = array.length();
+136				float[] result = new float[length];
+137				for (int i = 0; i < length; i++) {
+138					result[i] = (float) array.optDouble(i, 0.0);
+139				}
+140				return result;
+141			} catch (JSONException e) {
+142				reportException(e);
+143				return null;
+144			}
+145		}
+146	
+147		public boolean[] getBooleanArray(String key) {
+148			try {
+149				JSONArray array = data.getJSONArray(key);
+150				int length = array.length();
+151				boolean[] result = new boolean[length];
+152				for (int i = 0; i < length; i++) {
+153					result[i] = array.getBoolean(i);
+154				}
+155				return result;
+156			} catch (JSONException e) {
+157				return null;
+158			}
+159		}
+160	
+161		public String[] getStringArray(String key) {
+162			try {
+163				JSONArray array = data.getJSONArray(key);
+164				int length = array.length();
+165				String[] result = new String[length];
+166				for (int i = 0; i < length; i++) {
+167					result[i] = array.getString(i);
+168				}
+169				return result;
+170			} catch (JSONException e) {
+171				return null;
+172			}
+173		}
+174	
+175		public Collection<Bundlable> getCollection(String key) {
+176	
+177			ArrayList<Bundlable> list = new ArrayList<Bundlable>();
+178	
+179			try {
+180				JSONArray array = data.getJSONArray(key);
+181				for (int i = 0; i < array.length(); i++) {
+182					list.add(new Bundle(array.getJSONObject(i)).get());
+183				}
+184			} catch (JSONException e) {
+185	
+186			}
+187	
+188			return list;
+189		}
+190	
+191		public void put(String key, boolean value) {
+192			try {
+193				data.put(key, value);
+194			} catch (JSONException e) {
+195	
+196			}
+197		}
+198	
+199		public void put(String key, Class[] array) {
+200			try {
+201				JSONArray jsonArray = new JSONArray();
+202				for (int i = 0; i < array.length; i++) {
+203					jsonArray.put(i, array[i]);
+204				}
+205				data.put(key, jsonArray);
+206			} catch (JSONException e) {
+207				reportException(e);
+208			}
+209		}
+210	
+211		public void put(String key, int value) {
+212			try {
+213				data.put(key, value);
+214			} catch (JSONException e) {
+215	
+216			}
+217		}
+218	
+219		public void put(String key, float value) {
+220			try {
+221				data.put(key, value);
+222			} catch (JSONException e) {
+223	
+224			}
+225		}
+226	
+227		public void put(String key, String value) {
+228			try {
+229				data.put(key, value);
+230			} catch (JSONException e) {
+231	
+232			}
+233		}
+234	
+235		public void put(String key, Bundle bundle) {
+236			try {
+237				data.put(key, bundle.data);
+238			} catch (JSONException e) {
+239	
+240			}
+241		}
+242	
+243		public void put(String key, Bundlable object) {
+244			if (object != null) {
+245				try {
+246					Bundle bundle = new Bundle();
+247					bundle.put(CLASS_NAME, object.getClass().getName());
+248					object.storeInBundle(bundle);
+249					data.put(key, bundle.data);
+250				} catch (JSONException e) {
+251				}
+252			}
+253		}
+254	
+255		public void put(String key, Enum<?> value) {
+256			if (value != null) {
+257				try {
+258					data.put(key, value.name());
+259				} catch (JSONException e) {
+260				}
+261			}
+262		}
+263	
+264		public Class[] getClassArray(String key) {
+265			try {
+266				JSONArray array = data.getJSONArray(key);
+267				int length = array.length();
+268				Class[] result = new Class[length];
+269				for (int i = 0; i < length; i++) {
+270					String clName = array.getString(i).replace("class ", "");
+271					if (aliases.containsKey(clName)) {
+272						clName = aliases.get(clName);
+273					}
+274					try {
+275						Class cl = Class.forName(clName);
+276						result[i] = cl;
+277					} catch (ClassNotFoundException e) {
+278						reportException(e);
+279						result[i] = null;
+280					}
+281				}
+282				return result;
+283			} catch (JSONException e) {
+284				reportException(e);
+285				return null;
+286			}
+287		}
+288	
+289		public void put(String key, int[] array) {
+290			try {
+291				JSONArray jsonArray = new JSONArray();
+292				for (int i = 0; i < array.length; i++) {
+293					jsonArray.put(i, array[i]);
+294				}
+295				data.put(key, jsonArray);
+296			} catch (JSONException e) {
+297	
+298			}
+299		}
+300	
+301		public void put(String key, float[] array) {
+302			try {
+303				JSONArray jsonArray = new JSONArray();
+304				for (int i = 0; i < array.length; i++) {
+305					jsonArray.put(i, array[i]);
+306				}
+307				data.put(key, jsonArray);
+308			} catch (JSONException e) {
+309				reportException(e);
+310			}
+311		}
+312	
+313		public void put(String key, boolean[] array) {
+314			try {
+315				JSONArray jsonArray = new JSONArray();
+316				for (int i = 0; i < array.length; i++) {
+317					jsonArray.put(i, array[i]);
+318				}
+319				data.put(key, jsonArray);
+320			} catch (JSONException e) {
+321	
+322			}
+323		}
+324	
+325		public void put(String key, String[] array) {
+326			try {
+327				JSONArray jsonArray = new JSONArray();
+328				for (int i = 0; i < array.length; i++) {
+329					jsonArray.put(i, array[i]);
+330				}
+331				data.put(key, jsonArray);
+332			} catch (JSONException e) {
+333	
+334			}
+335		}
+336	
+337		public void put(String key, Collection<? extends Bundlable> collection) {
+338			JSONArray array = new JSONArray();
+339			for (Bundlable object : collection) {
+340				Bundle bundle = new Bundle();
+341				bundle.put(CLASS_NAME, object.getClass().getName());
+342				object.storeInBundle(bundle);
+343				array.put(bundle.data);
+344			}
+345			try {
+346				data.put(key, array);
+347			} catch (JSONException e) {
+348	
+349			}
+350		}
+351	
+352		public static Bundle read(InputStream stream) {
+353	
+354			try {
+355				BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
+356	
+357				StringBuilder all = new StringBuilder();
+358				String line = reader.readLine();
+359				while (line != null) {
+360					all.append(line);
+361					line = reader.readLine();
+362				}
+363	
+364				JSONObject json = (JSONObject) new JSONTokener(all.toString()).nextValue();
+365				reader.close();
+366	
+367				return new Bundle(json);
+368			} catch (Exception e) {
+369				return null;
+370			}
+371		}
+372	
+373		public static Bundle read(byte[] bytes) {
+374			try {
+375	
+376				JSONObject json = (JSONObject) new JSONTokener(new String(bytes)).nextValue();
+377				return new Bundle(json);
+378	
+379			} catch (JSONException e) {
+380				return null;
+381			}
+382		}
+383	
+384		public static boolean write(Bundle bundle, OutputStream stream) {
+385			try {
+386				BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(stream));
+387				writer.write(bundle.data.toString());
+388				writer.close();
+389	
+390				return true;
+391			} catch (IOException e) {
+392				return false;
+393			}
+394		}
+395	
+396		public static boolean writeext(Bundle bundle, File file) {
+397			try {
+398				//	File file = new File(TextureCache.context.getExternalFilesDir(null), Utils.format(Dungeon.depthFile(Dungeon.hero.heroClass)));
+399				BufferedWriter writer = new BufferedWriter(new FileWriter(file));
+400				writer.write(bundle.data.toString());
+401				writer.close();
+402	
+403	
+404				return true;
+405			} catch (Exception e) {
+406				return false;
+407			}
+408		}
+409	
+410		public static void addAlias(Class<?> cl, String alias) {
+411			aliases.put(alias, cl.getName());
+412		}
+413	}
+414	

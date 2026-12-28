@@ -1,0 +1,70 @@
+{
+  "symbol": "timeScale",
+  "targets": [
+    {
+      "name": "timeScale",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java",
+      "startLine": 14,
+      "id": "field:0a5acfc17f62d9c57d579c58451bd2db",
+      "qualifiedName": "com.github.epd.sprout.effects::EmoIcon::timeScale",
+      "language": "java"
+    },
+    {
+      "name": "timeScale",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 65,
+      "id": "field:6809a5705f813022916f367c0a0f6afc",
+      "qualifiedName": "com.watabou.noosa::Game::timeScale",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "timeScale",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java",
+        "startLine": 14,
+        "id": "field:0a5acfc17f62d9c57d579c58451bd2db",
+        "qualifiedName": "com.github.epd.sprout.effects::EmoIcon::timeScale",
+        "language": "java"
+      },
+      "roots": [
+        "field:0a5acfc17f62d9c57d579c58451bd2db"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "timeScale",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+        "startLine": 65,
+        "id": "field:6809a5705f813022916f367c0a0f6afc",
+        "qualifiedName": "com.watabou.noosa::Game::timeScale",
+        "language": "java"
+      },
+      "roots": [
+        "field:6809a5705f813022916f367c0a0f6afc"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 3000,
+  "truncated": false
+}

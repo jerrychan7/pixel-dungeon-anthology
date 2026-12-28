@@ -1,0 +1,11 @@
+app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java
+app/src/main/java/com/github/epd/sprout/actors/buffs/Sleep.java

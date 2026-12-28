@@ -1,0 +1,5 @@
+
+Callers of "sprite" (0):
+
+field com.github.epd.sprout.actors::Char::sprite (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:63
+[i] No callers found for "sprite"

@@ -1,0 +1,49 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Dart.java** — 47 lines, 7 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java, app/src/main/java/com/github/epd/sprout/sprites/ScorpioSprite.java, app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	import com.watabou.utils.Random;
+8	
+9	public class Dart extends MissileWeapon {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			image = ItemSpriteSheet.DART;
+14	
+15			MIN = 1;
+16			MAX = 4;
+17	
+18			bones = false; // Finding them in bones would be semi-frequent and
+19			// disappointing.
+20		}
+21	
+22		public Dart() {
+23			this(1);
+24		}
+25	
+26		public Dart(int number) {
+27			super();
+28			quantity = number;
+29		}
+30	
+31		@Override
+32		public String desc() {
+33			return Messages.get(this, "desc");
+34		}
+35	
+36		@Override
+37		public Item random() {
+38			quantity = Random.Int(5, 15);
+39			return this;
+40		}
+41	
+42		@Override
+43		public int price() {
+44			return quantity * 2;
+45		}
+46	}
+47	

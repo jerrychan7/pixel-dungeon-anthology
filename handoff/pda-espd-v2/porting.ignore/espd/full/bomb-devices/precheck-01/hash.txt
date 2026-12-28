@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 7ED12474EA7638C86F3499ABB61E045B5B1E09E3579C47D3EE00034460EB62EF
+Path      : C:\Users\mao-sta\Documents\git\pda-espd-v2\porting.ignore\espd\full\bomb-devices\round-01\bomb-devices.md
+

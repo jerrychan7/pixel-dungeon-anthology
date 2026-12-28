@@ -1,0 +1,94 @@
+
+Callers of "defenseProc" — 14 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors::Char::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:240 (1):
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:139
+
+
+method com.github.epd.sprout.actors.hero::Hero::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1236 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:240
+
+
+method com.github.epd.sprout.actors.mobs::Acidic::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java:18 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueCat::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:119 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+
+
+method com.github.epd.sprout.actors.mobs::DemonGoo::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:102 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+
+
+method com.github.epd.sprout.actors.mobs::GoldThief::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:150 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+
+
+method com.github.epd.sprout.actors.mobs::Mob::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466 (5):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:399
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Acidic.java:26
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:118
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:240
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:176
+
+
+method com.github.epd.sprout.actors.mobs::PoisonGoo::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:126 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+
+
+method com.github.epd.sprout.actors.mobs::ShadowYog::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:116 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+
+
+method com.github.epd.sprout.actors.mobs::Swarm::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:71 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+
+
+method com.github.epd.sprout.actors.mobs::Thief::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:129 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+
+
+method com.github.epd.sprout.actors.mobs::Yog::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:148 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::FetidRat::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:394 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::PET::defenseProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:131 (1):
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:466
+

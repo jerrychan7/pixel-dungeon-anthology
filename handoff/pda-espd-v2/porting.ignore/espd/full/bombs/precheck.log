@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/bombs/work.md sha256=41a3cbcb28a81018893573cd1a8fe4c2e61efbed892b3d855be7205ff619a93b
+porting.ignore/espd/full/bombs/targets.txt sha256=4654d73ee799db638b40757ede5e465477b0073e7afd383985c4e3a4d26bcfd8
+
+检查了 1 份文档、0 份源码，共 162 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java show=33 coverage=33 一致=true 已指到=33 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java show=26 coverage=26 一致=true 已指到=26 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java show=25 coverage=25 一致=true 已指到=25 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

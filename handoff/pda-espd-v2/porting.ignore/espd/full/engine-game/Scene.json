@@ -1,0 +1,2605 @@
+{
+  "symbol": "Scene",
+  "targets": [
+    {
+      "name": "Scene",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 7,
+      "id": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+      "qualifiedName": "com.watabou.noosa::Scene",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Scene",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+        "startLine": 7,
+        "id": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+        "qualifiedName": "com.watabou.noosa::Scene",
+        "language": "java"
+      },
+      "roots": [
+        "class:58d04bad42fc17c1d5acb6e5f0130b3e"
+      ],
+      "callers": [
+        {
+          "id": "namespace:07a384478b94620a3b6fcaada9ddb54e",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:14dda502321ba3d86d48dc12d4bbc706",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4047bbcd09d5db3f8eaeaafd7884955d",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:44efe6325ea16da7116210eb9932e234",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5add4214d6e21846a6e0cd6b6acf6e4d",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6600fd878de62b23947aeddbc068d686",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:66dd5e7158fe3378af7ac4f136fbf4a3",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:73555431e20e12af83eda1deaeefe769",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            78
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7a2b7d6f9e0e144ca9426146f7ede425",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8c60bcf76af9a96bf0eb866497f84856",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            14
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9740241f9018f7eec9934619300441c6",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:98dc6fb797f918ffa55d7cdee8c2215e",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:99a7f26f9bcd4322ee4948e8eef3015b",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9c9b5a211d4efa23da55d93b646f0fb9",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9dd9d3af69afc5ad06ff0cddedb8eb98",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9f65c3d97600e533fb913a76fb951989",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a4d07e74f74790c97cfc990c56906edb",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a57033801e8f112306a0750e6c03da22",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:bdebd081c6073a0148ed871f43f79dd5",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c8c60a9ecbdebb35e1f73196de88cfb4",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:cb7711d4e9b515e23a46bb1fcac915e7",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d1e1750121eccd1796bc4a2ef05eac33",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d731b944726dd07b74ffaf6624141d4d",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:eead766f3e89aca3ea6f62e399ce668a",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            15
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:0646148b6b83dcfa5bd29d2317237b3a",
+          "name": "requestedScene",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 54,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            54
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:40be97ba3ac956997a339164434fb46e",
+          "name": "sceneClass",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 58,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:89ca75596f790d0e85f63676833074ae",
+          "name": "scene",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 52,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:069e73676b49dfd2571b03f4ed252b7a",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+          "startLine": 279,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            280
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:085da53e680460c650ffb4558bdcda63",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 200,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            200
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1a5accddeb00f27e6d9503f69baf4285",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 139,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            139
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1abe323bec76bfd59ce0122627a86b2b",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 149,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            149
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1df0ddd1c3373b2b8f5ba57988e5f967",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 123,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            124
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2892ab14d6ee6646997c2510c96865be",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 194,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            195
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33ea13a9b86113d3aeb627ac362a0b4d",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 115,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            116
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3533ca9ece3a8f7eaacbc65d7ed101c3",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java",
+          "startLine": 183,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            184
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3843522cefdc01bf75a89f41fa668ea5",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+          "startLine": 331,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            332
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3daf5facd8561ac61efc13a31b573ba6",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+          "startLine": 253,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            254
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:443a73683b9561f3e35861f3e48a0f05",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 503,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            503
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4d6de50a3df54643c46d445f43c3c88b",
+          "name": "scene",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 255,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            255
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:56a632cbd58ba8be33689944dbe757c8",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+          "startLine": 240,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            241
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5863da439762abd983681dd76edb154e",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java",
+          "startLine": 137,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            138
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:66dbc4a323fdda43fed57c2915b07d73",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java",
+          "startLine": 183,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            184
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6cd1431bad04c11fae965cc3ce0c9e09",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+          "startLine": 322,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            323
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6e1b115998ed116a0bb1e1d304105a2a",
+          "name": "switchScene",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 249,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            249
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6fb84dacedf5ce086607b76dd8246ae4",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java",
+          "startLine": 175,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            176
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7645eb6ecf320833d0c818e3cbb39aaf",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+          "startLine": 171,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            172
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7db9a7be4eac3d36e0d356c6fd0b7a08",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 121,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            121
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:87bccdda8da6b6dedf6e116d16cc4b06",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 129,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9d710c669c9c750ad26e360d4e04fdec",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java",
+          "startLine": 188,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            189
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a18c948be71f1189121bba61180d5254",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+          "startLine": 233,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            234
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ad521d6735d73a2c2a3b86e165fcc4d3",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+          "startLine": 268,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            269
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bdc5c5b3e5f1bce1828a183ad1005f58",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 143,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            144
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c00340d5d757e277daab20634c6ea58f",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 133,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c7d8ef7fe4f0efee08c9d0605b7b8c6f",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 135,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            135
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cfaa4f8a0570078d9e7dee8bf7efbe9a",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+          "startLine": 143,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            144
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d3e32adb2829f0df4726e1c7d71dcc31",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 129,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            129
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d6c46f6a677f549fa2bec1fb44b1eddb",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+          "startLine": 262,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            263
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dde433b7e5e0faeecb307200e07e65db",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+          "startLine": 157,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            158
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "name": "switchScene",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 244,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            244
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6ed214fa9ece3fab109f8d76ac48c09",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java",
+          "startLine": 165,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            166
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ea927b597b0dd2878a2cdd9f6f59966b",
+          "name": "addVisuals",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+          "startLine": 185,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            186
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ebc98be2b05454711421f49fca932e01",
+          "name": "Game",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 77,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            77
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:07a384478b94620a3b6fcaada9ddb54e",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:14dda502321ba3d86d48dc12d4bbc706",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4047bbcd09d5db3f8eaeaafd7884955d",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:44efe6325ea16da7116210eb9932e234",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5add4214d6e21846a6e0cd6b6acf6e4d",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6600fd878de62b23947aeddbc068d686",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:66dd5e7158fe3378af7ac4f136fbf4a3",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:73555431e20e12af83eda1deaeefe769",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:76377eca5f7f4236645b1e7c416932d5",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 78,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7a2b7d6f9e0e144ca9426146f7ede425",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8c60bcf76af9a96bf0eb866497f84856",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 14,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9740241f9018f7eec9934619300441c6",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 19,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:98dc6fb797f918ffa55d7cdee8c2215e",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:99a7f26f9bcd4322ee4948e8eef3015b",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9c9b5a211d4efa23da55d93b646f0fb9",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9dd9d3af69afc5ad06ff0cddedb8eb98",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9f65c3d97600e533fb913a76fb951989",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a4d07e74f74790c97cfc990c56906edb",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 22,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a57033801e8f112306a0750e6c03da22",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:bdebd081c6073a0148ed871f43f79dd5",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c8c60a9ecbdebb35e1f73196de88cfb4",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:cb7711d4e9b515e23a46bb1fcac915e7",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 16,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d1e1750121eccd1796bc4a2ef05eac33",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d731b944726dd07b74ffaf6624141d4d",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 18,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 20,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:eead766f3e89aca3ea6f62e399ce668a",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.Scene"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:0646148b6b83dcfa5bd29d2317237b3a",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Scene"
+          },
+          "line": 54,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "field:40be97ba3ac956997a339164434fb46e",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Scene"
+          },
+          "line": 58,
+          "column": 27,
+          "provenance": null
+        },
+        {
+          "source": "field:89ca75596f790d0e85f63676833074ae",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Scene"
+          },
+          "line": 52,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:069e73676b49dfd2571b03f4ed252b7a",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 280,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:085da53e680460c650ffb4558bdcda63",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 200,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:1a5accddeb00f27e6d9503f69baf4285",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 139,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:1abe323bec76bfd59ce0122627a86b2b",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 149,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:1df0ddd1c3373b2b8f5ba57988e5f967",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 124,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:2892ab14d6ee6646997c2510c96865be",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 195,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:33ea13a9b86113d3aeb627ac362a0b4d",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 116,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:3533ca9ece3a8f7eaacbc65d7ed101c3",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 184,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:3843522cefdc01bf75a89f41fa668ea5",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 332,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:3daf5facd8561ac61efc13a31b573ba6",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 254,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:443a73683b9561f3e35861f3e48a0f05",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 503,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:4d6de50a3df54643c46d445f43c3c88b",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Scene"
+          },
+          "line": 255,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:56a632cbd58ba8be33689944dbe757c8",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 241,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:5863da439762abd983681dd76edb154e",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 138,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:66dbc4a323fdda43fed57c2915b07d73",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 184,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:6cd1431bad04c11fae965cc3ce0c9e09",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 323,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:6e1b115998ed116a0bb1e1d304105a2a",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Scene"
+          },
+          "line": 249,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "method:6fb84dacedf5ce086607b76dd8246ae4",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 176,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:7645eb6ecf320833d0c818e3cbb39aaf",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 172,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:7db9a7be4eac3d36e0d356c6fd0b7a08",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 121,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:87bccdda8da6b6dedf6e116d16cc4b06",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 130,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:9d710c669c9c750ad26e360d4e04fdec",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 189,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:a18c948be71f1189121bba61180d5254",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 234,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:ad521d6735d73a2c2a3b86e165fcc4d3",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 269,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:bdc5c5b3e5f1bce1828a183ad1005f58",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 144,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:c00340d5d757e277daab20634c6ea58f",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 134,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:c7d8ef7fe4f0efee08c9d0605b7b8c6f",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 135,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:cfaa4f8a0570078d9e7dee8bf7efbe9a",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 144,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:d3e32adb2829f0df4726e1c7d71dcc31",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 129,
+          "column": 44,
+          "provenance": null
+        },
+        {
+          "source": "method:d6c46f6a677f549fa2bec1fb44b1eddb",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 263,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:dde433b7e5e0faeecb307200e07e65db",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 158,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:e6e069b34d43d1d7efd0f7c2f8ead8be",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Scene"
+          },
+          "line": 244,
+          "column": 48,
+          "provenance": null
+        },
+        {
+          "source": "method:e6ed214fa9ece3fab109f8d76ac48c09",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 166,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:ea927b597b0dd2878a2cdd9f6f59966b",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Scene"
+          },
+          "line": 186,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:ebc98be2b05454711421f49fca932e01",
+          "target": "class:58d04bad42fc17c1d5acb6e5f0130b3e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Scene"
+          },
+          "line": 77,
+          "column": 29,
+          "provenance": null
+        }
+      ],
+      "total": 64,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        78
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        14
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        15
+      ],
+      "recursive": false
+    },
+    {
+      "name": "requestedScene",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 54,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        54
+      ],
+      "recursive": false
+    },
+    {
+      "name": "sceneClass",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 58,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "scene",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 52,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java",
+      "startLine": 279,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        280
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 200,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        200
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 139,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        139
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 149,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        149
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 123,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        124
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 194,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        195
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 115,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        116
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java",
+      "startLine": 183,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        184
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java",
+      "startLine": 331,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        332
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java",
+      "startLine": 253,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        254
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 503,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        503
+      ],
+      "recursive": false
+    },
+    {
+      "name": "scene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 255,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        255
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java",
+      "startLine": 240,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        241
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java",
+      "startLine": 137,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        138
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java",
+      "startLine": 183,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        184
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java",
+      "startLine": 322,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        323
+      ],
+      "recursive": false
+    },
+    {
+      "name": "switchScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 249,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        249
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java",
+      "startLine": 175,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        176
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java",
+      "startLine": 171,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        172
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 121,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        121
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 129,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java",
+      "startLine": 188,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        189
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java",
+      "startLine": 233,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        234
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java",
+      "startLine": 268,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        269
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 143,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        144
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 133,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 135,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        135
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/LastLevel.java",
+      "startLine": 143,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        144
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 129,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        129
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java",
+      "startLine": 262,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        263
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java",
+      "startLine": 157,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        158
+      ],
+      "recursive": false
+    },
+    {
+      "name": "switchScene",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 244,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        244
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java",
+      "startLine": 165,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        166
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addVisuals",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java",
+      "startLine": 185,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        186
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Game",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 77,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        77
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 64,
+  "limit": 3000,
+  "truncated": false
+}

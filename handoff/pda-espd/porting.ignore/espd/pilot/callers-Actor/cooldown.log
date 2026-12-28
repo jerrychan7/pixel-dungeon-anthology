@@ -1,0 +1,25 @@
+
+Callers of "cooldown" (7):
+
+method com.github.epd.sprout.actors::Actor::cooldown (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:40
+method      dispTurns
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java:18
+
+method      dispTurnsInt
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FlavourBuff.java:24
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1679
+
+method      speedFactor
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Chill.java:63
+
+method      desc
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java:42
+
+method      attachTo
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java:20
+
+method      recover
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java:46
+

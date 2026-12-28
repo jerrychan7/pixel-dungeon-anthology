@@ -1,0 +1,106 @@
+**app/src/main/java/com/github/epd/sprout/items/EquipableItem.java** — 104 lines, 14 symbols · used by 32 files: app/src/main/java/com/github/epd/sprout/items/KindOfWeapon.java, app/src/main/java/com/github/epd/sprout/items/KindofMisc.java, app/src/main/java/com/github/epd/sprout/items/armor/Armor.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/windows/WndItem.java, app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java, app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java, +24 more
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.effects.particles.ShadowParticle;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.utils.GLog;
+11	import com.watabou.noosa.audio.Sample;
+12	
+13	public abstract class EquipableItem extends Item {
+14	
+15		private static final String TXT_UNEQUIP_CURSED = Messages.get(EquipableItem.class, "unequipcursed");
+16	
+17		public static final String AC_EQUIP = Messages.get(EquipableItem.class, "ac_equip");
+18		public static final String AC_UNEQUIP = Messages.get(EquipableItem.class, "ac_unequip");
+19	
+20		{
+21			bones = true;
+22		}
+23	
+24		@Override
+25		public void execute(Hero hero, String action) {
+26			if (action.equals(AC_EQUIP)) {
+27				// In addition to equipping itself, item reassigns itself to the
+28				// quickslot
+29				// This is a special case as the item is being removed from
+30				// inventory, but is staying with the hero.
+31				int slot = Dungeon.quickslot.getSlot(this);
+32				doEquip(hero);
+33				if (slot != -1) {
+34					Dungeon.quickslot.setSlot(slot, this);
+35					updateQuickslot();
+36				}
+37			} else if (action.equals(AC_UNEQUIP)) {
+38				doUnequip(hero, true);
+39			} else {
+40				super.execute(hero, action);
+41			}
+42		}
+43	
+44		@Override
+45		public void doDrop(Hero hero) {
+46			if (!isEquipped(hero) || doUnequip(hero, false, false)) {
+47				super.doDrop(hero);
+48			}
+49		}
+50	
+51		@Override
+52		public void cast(final Hero user, int dst) {
+53	
+54			if (isEquipped(user)) {
+55				if (quantity == 1 && !this.doUnequip(user, false, false)) {
+56					return;
+57				}
+58			}
+59	
+60			super.cast(user, dst);
+61		}
+62	
+63		protected static void equipCursed(Hero hero) {
+64			hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+65			Sample.INSTANCE.play(Assets.SND_CURSED);
+66		}
+67	
+68		protected float time2equip(Hero hero) {
+69			return 1;
+70		}
+71	
+72		public abstract boolean doEquip(Hero hero);
+73	
+74		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+75	
+76			if (cursed) {
+77				GLog.w(TXT_UNEQUIP_CURSED, name());
+78				return false;
+79			}
+80	
+81			if (single) {
+82				hero.spendAndNext(time2equip(hero));
+83			} else {
+84				hero.spend(time2equip(hero));
+85			}
+86	
+87			if (collect && !collect(hero.belongings.backpack)) {
+88				onDetach();
+89				Dungeon.quickslot.clearItem(this);
+90				updateQuickslot();
+91				Dungeon.level.drop(this, hero.pos);
+92			}
+93	
+94			return true;
+95		}
+96	
+97		final public boolean doUnequip(Hero hero, boolean collect) {
+98			return doUnequip(hero, collect, true);
+99		}
+100	
+101		public void activate(Char ch) {
+102		}
+103	}
+104	

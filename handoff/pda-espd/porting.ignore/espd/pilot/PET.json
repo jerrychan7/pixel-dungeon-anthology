@@ -1,0 +1,415 @@
+{
+  "file": "app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java",
+  "lines": 299,
+  "parsed": true,
+  "types": 1,
+  "methods": 21,
+  "fields": 8,
+  "constants": 9,
+  "enumMembers": 0,
+  "anonymousClasses": 0,
+  "anonymousMethods": 0,
+  "items": [
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#PET",
+      "kind": "class",
+      "name": "PET",
+      "owner": null,
+      "startLine": 31,
+      "endLine": 299,
+      "declEndLine": 31,
+      "fields": 8,
+      "constants": 9,
+      "enumMembers": 0,
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#level@42",
+      "kind": "field",
+      "name": "level",
+      "owner": "PET",
+      "startLine": 42,
+      "endLine": 42
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#kills@43",
+      "kind": "field",
+      "name": "kills",
+      "owner": "PET",
+      "startLine": 43,
+      "endLine": 43
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#type@44",
+      "kind": "field",
+      "name": "type",
+      "owner": "PET",
+      "startLine": 44,
+      "endLine": 44
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#experience@45",
+      "kind": "field",
+      "name": "experience",
+      "owner": "PET",
+      "startLine": 45,
+      "endLine": 45
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#cooldown@46",
+      "kind": "field",
+      "name": "cooldown",
+      "owner": "PET",
+      "startLine": 46,
+      "endLine": 46
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#goaways@47",
+      "kind": "field",
+      "name": "goaways",
+      "owner": "PET",
+      "startLine": 47,
+      "endLine": 47
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#callback@48",
+      "kind": "field",
+      "name": "callback",
+      "owner": "PET",
+      "startLine": 48,
+      "endLine": 48
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#stay@49",
+      "kind": "field",
+      "name": "stay",
+      "owner": "PET",
+      "startLine": 49,
+      "endLine": 49
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#KILLS@51",
+      "kind": "constant",
+      "name": "KILLS",
+      "owner": "PET",
+      "startLine": 51,
+      "endLine": 51
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#LEVEL@52",
+      "kind": "constant",
+      "name": "LEVEL",
+      "owner": "PET",
+      "startLine": 52,
+      "endLine": 52
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#TYPE@53",
+      "kind": "constant",
+      "name": "TYPE",
+      "owner": "PET",
+      "startLine": 53,
+      "endLine": 53
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#EXPERIENCE@54",
+      "kind": "constant",
+      "name": "EXPERIENCE",
+      "owner": "PET",
+      "startLine": 54,
+      "endLine": 54
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#COOLDOWN@55",
+      "kind": "constant",
+      "name": "COOLDOWN",
+      "owner": "PET",
+      "startLine": 55,
+      "endLine": 55
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#GOAWAYS@56",
+      "kind": "constant",
+      "name": "GOAWAYS",
+      "owner": "PET",
+      "startLine": 56,
+      "endLine": 56
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#CALLBACK@57",
+      "kind": "constant",
+      "name": "CALLBACK",
+      "owner": "PET",
+      "startLine": 57,
+      "endLine": 57
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#STAY@58",
+      "kind": "constant",
+      "name": "STAY",
+      "owner": "PET",
+      "startLine": 58,
+      "endLine": 58
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#storeInBundle@61",
+      "kind": "method",
+      "name": "storeInBundle",
+      "owner": "PET",
+      "startLine": 61,
+      "endLine": 72,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Bundle bundle)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#restoreFromBundle@74",
+      "kind": "method",
+      "name": "restoreFromBundle",
+      "owner": "PET",
+      "startLine": 74,
+      "endLine": 86,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Bundle bundle)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#throwItem@88",
+      "kind": "method",
+      "name": "throwItem",
+      "owner": "PET",
+      "startLine": 88,
+      "endLine": 97,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#adjustStats@99",
+      "kind": "method",
+      "name": "adjustStats",
+      "owner": "PET",
+      "startLine": 99,
+      "endLine": 100,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int level)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#spawn@102",
+      "kind": "method",
+      "name": "spawn",
+      "owner": "PET",
+      "startLine": 102,
+      "endLine": 105,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int level)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#act@107",
+      "kind": "method",
+      "name": "act",
+      "owner": "PET",
+      "startLine": 107,
+      "endLine": 112,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#damage@115",
+      "kind": "method",
+      "name": "damage",
+      "owner": "PET",
+      "startLine": 115,
+      "endLine": 129,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int dmg, Object src)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#defenseProc@131",
+      "kind": "method",
+      "name": "defenseProc",
+      "owner": "PET",
+      "startLine": 131,
+      "endLine": 140,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int (Char enemy, int damage)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#die@142",
+      "kind": "method",
+      "name": "die",
+      "owner": "PET",
+      "startLine": 142,
+      "endLine": 151,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Object cause)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#speed@153",
+      "kind": "method",
+      "name": "speed",
+      "owner": "PET",
+      "startLine": 153,
+      "endLine": 168,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "float ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#flee@170",
+      "kind": "method",
+      "name": "flee",
+      "owner": "PET",
+      "startLine": 170,
+      "endLine": 176,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#earnExp@178",
+      "kind": "method",
+      "name": "earnExp",
+      "owner": "PET",
+      "startLine": 178,
+      "endLine": 188,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int exp)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#chooseEnemy@190",
+      "kind": "method",
+      "name": "chooseEnemy",
+      "owner": "PET",
+      "startLine": 190,
+      "endLine": 215,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "Char ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#getCloser@217",
+      "kind": "method",
+      "name": "getCloser",
+      "owner": "PET",
+      "startLine": 217,
+      "endLine": 237,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean (int target)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#checkNearbyHero@239",
+      "kind": "method",
+      "name": "checkNearbyHero",
+      "owner": "PET",
+      "startLine": 239,
+      "endLine": 241,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "boolean ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#wanderLocation@243",
+      "kind": "method",
+      "name": "wanderLocation",
+      "owner": "PET",
+      "startLine": 243,
+      "endLine": 258,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "int ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#aggro@260",
+      "kind": "method",
+      "name": "aggro",
+      "owner": "PET",
+      "startLine": 260,
+      "endLine": 264,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (Char ch)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#beckon@266",
+      "kind": "method",
+      "name": "beckon",
+      "owner": "PET",
+      "startLine": 266,
+      "endLine": 268,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (int cell)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#assignPet@271",
+      "kind": "method",
+      "name": "assignPet",
+      "owner": "PET",
+      "startLine": 271,
+      "endLine": 279,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "void (PET pet)",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#interact@281",
+      "kind": "method",
+      "name": "interact",
+      "owner": "PET",
+      "startLine": 281,
+      "endLine": 281,
+      "constructor": false,
+      "hasBody": false,
+      "signature": "boolean ()",
+      "anonymous": 0
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#IMMUNITIES@283",
+      "kind": "constant",
+      "name": "IMMUNITIES",
+      "owner": "PET",
+      "startLine": 283,
+      "endLine": 283
+    },
+    {
+      "id": "espd:app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java#immunities@295",
+      "kind": "method",
+      "name": "immunities",
+      "owner": "PET",
+      "startLine": 295,
+      "endLine": 298,
+      "constructor": false,
+      "hasBody": true,
+      "signature": "HashSet<Class<?>> ()",
+      "anonymous": 0
+    }
+  ]
+}

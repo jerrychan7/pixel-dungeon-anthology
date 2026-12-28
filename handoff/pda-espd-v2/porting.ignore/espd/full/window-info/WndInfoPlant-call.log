@@ -1,0 +1,15 @@
+
+Callers of "WndInfoPlant" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndInfoPlant (java) — app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java:7 (2):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:23
+
+method      examineObject [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:334
+
+
+method com.github.epd.sprout.windows::WndInfoPlant::WndInfoPlant (java) — app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java:9 (0):
+
+  (no callers)

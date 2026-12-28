@@ -1,0 +1,431 @@
+
+Callers of "Image" — 2 distinct definitions (narrow with --file):
+
+class com.watabou.noosa::Image (java) — app/src/main/java/com/watabou/noosa/Image.java:13 (139):
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:14
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:17
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:6
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/BusyIndicator.java:5
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:20
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/FogOfWar.java:8
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:21
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:47
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:7
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Halo.java:11
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:5
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:13
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Wound.java:9
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:10
+
+namespace   com.watabou.noosa.particles [imports]
+  app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:5
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ExitButton.java:8
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Effects.java:5
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:20
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:11
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:27
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/HelpButton.java:6
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java:5
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:8
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:29
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Banner.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:11
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/EmoIcon.java:8
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:22
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Surprise.java:9
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Speck.java:9
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Ripple.java:7
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:20
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java:6
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:19
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:12
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:51
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:24
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/BannerSprites.java:5
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/Beam.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:13
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:15
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:9
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java:6
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java:7
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:8
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:12
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Compass.java:7
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:5
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:6
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:13
+
+method      avatar [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:113, 116
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:231
+
+method      image [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:260, 261
+
+method      Arc [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:118, 124
+
+method      WndInfoCell [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:36
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:64
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java:23
+
+method      WndInfoBuff [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoBuff.java:32
+
+method      get [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:17, 18
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:338
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:175
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:43
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:227, 229
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:45
+
+method      create [instantiates]
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:137
+
+method      layout [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:361
+
+method      get [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/effects/BannerSprites.java:13, 14
+
+method      get [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/effects/Effects.java:20, 21
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:40, 58
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:214
+
+method      tile [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/DungeonTilemap.java:67, 68
+
+method      BuffSlot [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:393
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:369
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:35, 41, 44
+
+method      createChildren [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:79, 82, 85
+
+method      item [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:156
+
+method      BuffIcon [instantiates]
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:177
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/ui/HelpButton.java:12
+
+field       icon5 [references]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:21
+
+field       shield [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:34
+
+field       base [references]
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:350
+
+field       exp [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:36
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:9
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:201
+
+field       icon1 [references]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:17
+
+field       crossB [references]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:38
+
+field       hp [references]
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:15
+
+field       avatar [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:301
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:385
+
+field       imIcon [references]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:20
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/ui/PrefsButton.java:12
+
+field       classIcon [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:151
+
+field       skull [references]
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:19
+
+field       hp [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:35
+
+field       icon4 [references]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:20
+
+field       icon2 [references]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:18
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/ui/ResumeIndicator.java:9
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/ui/TroubleshootingButton.java:12
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/ui/LanguageButton.java:13
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndJournal.java:69
+
+field       bar [references]
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:14
+
+field       fLight [references]
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:30
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:246
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:215
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java:11
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:17
+
+field       arc2 [references]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:96
+
+field       steps [references]
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:149
+
+field       busy [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:40
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/ui/BuffIndicator.java:171
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/ui/DonateButton.java:13
+
+field       avatar [references]
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:29
+
+field       icon [references]
+  app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java:16
+
+field       bLight [references]
+  app/src/main/java/com/github/epd/sprout/effects/Fireball.java:29
+
+field       icon3 [references]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:19
+
+field       bottomRightIcon [references]
+  app/src/main/java/com/github/epd/sprout/ui/ItemSlot.java:32
+
+field       image [references]
+  app/src/main/java/com/github/epd/sprout/ui/ExitButton.java:14
+
+field       crossM [references]
+  app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java:39
+
+field       arc1 [references]
+  app/src/main/java/com/github/epd/sprout/effects/Lightning.java:96
+
+field       amulet [references]
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:30
+
+method      SimpleButton [references]
+  app/src/main/java/com/github/epd/sprout/ui/SimpleButton.java:13
+
+method      icon [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:280
+
+method      BitmaskEmitter [references]
+  app/src/main/java/com/watabou/noosa/particles/BitmaskEmitter.java:18
+
+method      highlight [references]
+  app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java:101
+
+method      Banner [references]
+  app/src/main/java/com/github/epd/sprout/ui/Banner.java:21
+
+method      icon [references]
+  app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:99
+
+method      IconTitle [references]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:36
+
+method      WndTitledMessage [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:17
+
+method      icon [references]
+  app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java:84
+
+method      icon [references]
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:78
+
+method      get [references]
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:13
+
+method      get [references]
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:124
+
+method      getIcon [references]
+  app/src/main/java/com/github/epd/sprout/ui/ActionIndicator.java:92
+
+
+method com.watabou.noosa::Image::Image (java) — app/src/main/java/com/watabou/noosa/Image.java:27 (2):
+
+method      Image (calls itself) [references]
+  app/src/main/java/com/watabou/noosa/Image.java:34
+
+method      copy [references]
+  app/src/main/java/com/watabou/noosa/Image.java:72
+

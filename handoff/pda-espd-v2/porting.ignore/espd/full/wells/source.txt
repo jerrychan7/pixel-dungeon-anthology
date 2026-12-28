@@ -1,0 +1,31 @@
+# 井水、炼金锅、祭坛和灌溉
+
+井水的效果不在每回合扩散时发生。踩井或把东西落进井里会立即尝试用水，井水下一次行动只维持位置、登记可见的井。炼金锅和祭坛更不依赖特效是否还在：关卡根据地形和按压参数直接处理物品堆。只有灌溉用的 `Water` 靠逐回合扩散改变地形。[井水](B/WellWater#evolve,affectCell) [关卡](levels/Level#press:1164-1172) [城镇](levels/TownLevel#press:373-387) [灌溉](B/Water#evolve)
+
+## 同类井水只有一个位置
+
+[特殊房间](levels/rooms/special/SpecialRoom#initForRun,createRoom:80-92,disableGuaranteedWell)在开局抽取保证出井的深度，创建时先满足指定深度的坑房，再看是否已到保证深度；触发后指定转化井并取消保证。[井房](levels/rooms/special/MagicWellRoom#WATERS,overrideWater,paint)先画中心井，有指定类型就采用，否则从察觉、生命、转化中随机取；选到转化也会取消保证。它从**传入关卡**按类找水，缺失才构造，异常则上报并返回，此时井已画出、还未设普通门。正常时在中心播入一份，按类写回，再设门。
+
+[井水基类](B/WellWater#WellWater,pos,seed)的 `pos` 默认是零。实例 `seed(level, cell, amount)` 按需分配两组零数组，清旧位置的 `cur`，换位置并用传入量覆盖该格和总量 `volume`，不累加、不清 `off`、不重建范围 `area`。所以再次播种同类会移动效果，而不是增加第二口井；旧地形并不随之搬走。[井房的写回](levels/rooms/special/MagicWellRoom#paint:39-52) [普通 Blob 的累加方式](B/Blob#seed:178-186)
+
+- 关卡保存所有效果，恢复时以实际类作键。[Level](levels/Level#storeInBundle:470-473,restoreFromBundle:445-449) [Blob](B/Blob#storeInBundle,trim,restoreFromBundle)只在总量为正时另存首尾正值之间的 `cur`、起点和原长度，读到这段才建立数组，旧档缺长度按 1024，逐格回填并累加总量；不另存位置、备用数组或范围。[井水恢复](B/WellWater#restoreFromBundle)在父类恢复后只对正总量从头找第一个正格，不取最大值。耗尽后本局仍记旧位置，空量读成新对象则位置回到零，这会影响后面投种子的判断。[投种](plants/Plant#onThrow:134-146)
+- 进层时[行动者初始化](actors/Actor#init)把全层效果加入调度。运行中[静态播种](B/Blob#seed:198-216)查当前层，不存在则先构造、登记再调用实例方法；异常上报并返回空，不撤销已登记项。[场景添加](scenes/GameScene#add:590-595)先交给[行动者表](actors/Actor#add:242-244,add:250-260)，同一实例不反复加时间，再在有场景时尝试挂粒子。调用处直接传播种结果，不能把返回空解释成后续必然安全。[捕蝇草](plants/Flytrap#couch) [行动者取编号](actors/Actor#add:250-257)
+- [Blob 行动](B/Blob#act,setupArea)先花一个时间单位，总量非正只清范围；否则范围空时按非零格重算，清总量，调用 `evolve`，交换 `cur` 和 `off`，正常返回真，不等动画。[井水](B/WellWater#evolve)只把本格旧值写给备用数组本格和总量，按当前层宽度扩入范围；可见时根据类型登记察觉、生命或转化，吞升级的水没有这一项。登记与移除都按特征及当前深度比较，重复登记无效，因此植物产生的转化水也可能记作井。[日志](Journal#add,remove) [移相植物](plants/Phaseshift#couch)
+
+## 什么会用掉井水
+
+[英雄移动](actors/hero/Hero#move:1771-1784)先移动，非飞行才按新位置并传自己；[落地](actors/buffs/Levitation#detach)和[传送](items/scrolls/ScrollOfTeleportation#L67-L70)也能带角色按压。[落物](levels/Level#drop:995-1027)在落到锁箱、晶箱或硬墓时另找可通行或可避让的邻格递归落下，新堆遇深坑走掉层和丢弃显示的分支；正常入堆后有当前层便同步 `press(cell, null)`，再返回堆。空角色不一定有新物品：[念动力](items/wands/WandOfTelekinesis#L98-L110)处理堆后仍按格，[沙漏](items/artifacts/TimekeepersHourglass#triggerPresses)回放延迟按压也传空，[冲击波](items/wands/WandOfBlastWave#onZap:42-45)则逐格找角色，可能为空。
+
+[普通关卡](levels/Level#press:1164-1172,press:1229-1233)遇井不检查角色，遇炼金锅只在角色为空时处理，之后还会查植物并把原角色交给它。相同的井和锅条件也写在[矿井](levels/MinesBossLevel#press:110-118)、[龙洞](levels/DragonCaveLevel#press:274-282)、[安全层](levels/SafeLevel#press:225-233)、[推箱入口](levels/SokobanIntroLevel#press:242-250)、[城堡](levels/SokobanCastle#press:341-349)、[谜题](levels/SokobanPuzzlesLevel#press:341-349)、[传送层](levels/SokobanTeleportLevel#press:343-351)、[宝库](levels/SokobanVaultLevel#press:273-281)和[城镇](levels/TownLevel#press:373-387)。不要把怪物的 `mobPress` 合并成这个入口；[普通层怪物按压](levels/Level#mobPress)会把怪物传给植物，却没有井和锅分支。
+
+[井格入口](B/WellWater#affectCell)按生命、察觉、转化、吞升级顺序查当前层，实例存在、总量正、位置匹配才尝试。第一次成功就用 [Level.set](levels/Level#set:953-965)改成空井并更新地形标志，通知单格刷新，立即返回。[植物入口](B/WellWater#affectCellPlant)顺序和筛选相同，但每次成功只通知刷新，继续尝试后面的水，返回是否至少成功一次。两者查的都是当时的状态，前一次尝试可以改变下一次看到的堆。
+
+1. [实际结算](B/WellWater#affect:51-64,affectHero,affectItem)重新比较英雄位置，而不是看按压传来的角色。英雄同格且专有效果返回真，立即把总量、两数组本格清零，不碰堆。基类英雄效果返回假，物品效果返回空；转化和吞升级没有英雄效果。英雄不匹配或不受影响，才查堆，无堆返回假。
+2. 有堆只取队首。物品效果返回原对象时保留原堆和整组数量；返回不同对象时，旧数量大于一就减一并调用堆的 `drop`，否则按旧对象当前索引替换。前者可合并相似物品并重排，后者不合并、找不到旧物就不替换。三种非空结果都重新关联堆图像，再清水、返回真。[井水](B/WellWater#affect:62-81) [堆](items/Heap#peek,drop,replace)
+3. 返回空则反复随机抽八邻格，直到 `passable` 或 `avoid` 成立；取走整个队首，空堆销毁，否则更新外观，走关卡落物并从井位播掉落动画，返回假，不主动清水。这里没有重试上限或边界检查，且新落点也会按压。[失败路径](B/WellWater#affect:83-98) [取走与销毁](items/Heap#pickUp,destroy) [再落物](levels/Level#drop)
+
+### 两种植物怎样借用井水
+
+[种子投掷](plants/Plant#onThrow)先看吞升级、察觉、生命、转化四个对象是否有一个位置吻合，**不看总量**，命中就走[普通落物](items/Item#onThrow)；遇非玩家角色中的 `NPC` 也如此。否则移相种子和捕蝇草种子分别检查全层相应水是否存在且总量非零，成立则警告并落物；锅、坑、入口、出口也只落物。其余才[种下](levels/Level#plant)，使旧植物枯萎、按地形改草，再调用 `couch` 登记新植物。[两种检查](plants/Phaseshift#checkWater) [捕蝇草检查](plants/Flytrap#checkWater)
+
+[移相](plants/Phaseshift#couch,activate)和[捕蝇草](plants/Flytrap#couch,activate)在父类栽种前分别播一份转化水和吞升级水。角色不为空时两者都不处理，空角色且植物入口返回真才调用[父类](plants/Plant#activate,wither)；传空不授树肤，但会拔除植物、关闭精灵，可见时落叶，英雄是守望者还可随机掉种子和露珠。[药水投掷](items/potions/Potion#onThrow)碰井、坑或[这两种植物](plants/Plant#checkPhase)改用普通落物，不走通常的摔碎路径。

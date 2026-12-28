@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/hero-types/work.md sha256=5f1f01c91f02d1026b0b8eba6c38c8fe72406322ced2af76016483e63538913e
+porting.ignore/espd/full/hero-types/targets.txt sha256=2c14df81820f99cdf7cba72f4b6255c5e25bbeba3373f6f40c6ccd3b1621ecb2
+docs/research/espd/work.md:30:15  行段不在符号 onLongClick 内部：onLongClick:197-204  ← 两个图鉴按钮的长按并不等价：[属性页](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndHero.java#onLongClick:197-204)只有站水中且无甲才调用，条件不满足仍返回真；[楼层统计页](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndHero.java#onLongClick:291-304)无此前提，调用后还提示、再次设置生命和上限、加力量并收日志和两张页面。第二次长按后者即使 `playtest` 已不做事，外面的操作仍执行。
+
+检查了 1 份文档、0 份源码，共 234 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java show=38 coverage=38 一致=true 已指到=38 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/HeroAction.java show=29 coverage=29 一致=true 已指到=29 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/hero/HeroSubClass.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=4

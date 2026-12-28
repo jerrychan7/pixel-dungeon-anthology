@@ -1,0 +1,64 @@
+**createMobs** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:182
+**Signature:** `void ()`
+
+```java
+182		@Override
+183		protected void createMobs() {
+184			//on floor 1, 10 rats are created so the player can get level 2.
+185			int mobsToSpawn = Dungeon.depth == 1 ? 10 : nMobs();
+186	
+187			ArrayList<Room> stdRooms = new ArrayList<>();
+188			for (Room room : rooms) {
+189				if (room instanceof StandardRoom && room != roomEntrance) {
+190					for (int i = 0; i < ((StandardRoom) room).sizeCat.roomValue; i++) {
+191						stdRooms.add(room);
+192					}
+193					//pre-0.6.0 save compatibility
+194				} else if (room.legacyType.equals("STANDARD")){
+195					stdRooms.add(room);
+196				}
+197			}
+198			Random.shuffle(stdRooms);
+199			Iterator<Room> stdRoomIter = stdRooms.iterator();
+200	
+201	
+202			while (mobsToSpawn > 0) {
+203				if (!stdRoomIter.hasNext())
+204					stdRoomIter = stdRooms.iterator();
+205				Room roomToSpawn = stdRoomIter.next();
+206	
+207				Mob mob = Bestiary.mob(Dungeon.depth);
+208				mob.pos = pointToCell(roomToSpawn.random());
+209	
+210				if (findMob(mob.pos) == null && Level.passable[mob.pos]) {
+211					mobsToSpawn--;
+212					mobs.add(mob);
+213					mob.originalgen = true;
+214	
+215					if (mobsToSpawn > 0 && Random.Int(4) == 0) {
+216						mob = Bestiary.mob(Dungeon.depth);
+217						mob.pos = pointToCell(roomToSpawn.random());
+218	
+219						if (findMob(mob.pos) == null && Level.passable[mob.pos]) {
+220							mobsToSpawn--;
+221							mobs.add(mob);
+222						}
+223					}
+224				}
+225			}
+226	
+227			for (Mob m : mobs) {
+228				if (map[m.pos] == Terrain.HIGH_GRASS) {
+229					map[m.pos] = Terrain.GRASS;
+230					losBlocking[m.pos] = false;
+231				}
+232	
+233			}
+234	
+235		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** shuffle (app/src/main/java/com/watabou/utils/Random.java:117), mob (app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java:11), createMobs (app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:148) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:148], random (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:104), findMob (app/src/main/java/com/github/epd/sprout/levels/Level.java:1620), pointToCell (app/src/main/java/com/github/epd/sprout/levels/Level.java:1616), nMobs (app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:171), Int (app/src/main/java/com/watabou/utils/Random.java:25), createMobs (app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:82) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:82], Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93), Terrain (app/src/main/java/com/github/epd/sprout/levels/Terrain.java:4)
+**Called by ←** createMobs (app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:150), createMobs (app/src/main/java/com/github/epd/sprout/levels/Level.java:499) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:182]

@@ -1,0 +1,251 @@
+
+Callers of "canAttack" — 44 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::AdultDragonViolet::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:65 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Assassin::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:55 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::BrokenRobot::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:88 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::CrabKing::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:107 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::DM300::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:98 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::DwarfLich::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:58 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Eye::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:65 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::FishProtector::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:61 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::FlyingProtector::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:59 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::ForestProtector::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:61 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Goo::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:98 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::GraveProtector::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:60 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::HermitCrab::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:81 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::King::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:100 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::LitTower::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:130 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::MagicEye::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:62 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Mob::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298 (2):
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:916
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:100
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:92 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:92 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:93 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Otiluke::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:119 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Scorpio::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:58 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Shaman::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:67 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Shell::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:96 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::SpectralRat::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:63 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Tengu::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:126 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::TenguDen::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:90 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::TenguEscape::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:98 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::ThiefKing::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:55 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::VaultProtector::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:59 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Warlock::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:64 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Yog::BurningFist::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:378 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Yog::PinningFist::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:599 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::Zot::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:152 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs::ZotPhase::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:70 (1):
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GnollTrickster::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:449 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GnollArcher::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:612 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::BlueDragon::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:89 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Fairy::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:113 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::GreenDragon::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:105 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::RedDragon::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:98 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::ShadowDragon::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:95 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::SugarplumFairy::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:124 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::VioletDragon::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:99 (0):
+
+  (no callers)

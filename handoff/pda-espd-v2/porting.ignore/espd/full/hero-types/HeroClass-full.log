@@ -1,0 +1,285 @@
+
+Callers of "HeroClass" — 2 distinct definitions (narrow with --file):
+
+enum com.github.epd.sprout.actors.hero::HeroClass (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:58 (92):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:16
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/GamesInProgress.java:4
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:7
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:15
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:10
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:9
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Rankings.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:10
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:7
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:7
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:9
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:18
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:11
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:7
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:7
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:9
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:12
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:10
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:17
+
+namespace   com.github.epd.sprout.items.weapon [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:7
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:7
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:7
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:7
+
+namespace   com.github.epd.sprout.items.rings [imports]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:8
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:10
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:5
+
+field       cl [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:19
+
+field       state [references]
+  app/src/main/java/com/github/epd/sprout/GamesInProgress.java:11
+
+field       shields [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:42
+
+field       heroClass [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:137
+
+field       cl [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:299
+
+field       heroClass [references]
+  app/src/main/java/com/github/epd/sprout/Rankings.java:168
+
+field       curClass [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:52
+
+method      createItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:97
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java:33
+
+method      depthFile [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:905
+
+method      avatar [references]
+  app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java:113
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:63
+
+method      setUnknown [references]
+  app/src/main/java/com/github/epd/sprout/GamesInProgress.java:47
+
+method      createItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:79
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:79
+
+method      createItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:105
+
+method      checkEyes [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:231
+
+method      delete [references]
+  app/src/main/java/com/github/epd/sprout/GamesInProgress.java:51
+
+method      defenseSkill [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:344
+
+method      ClassShield [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:310
+
+method      speedFactor [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:133
+
+method      attachTo [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:264
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:79
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java:78
+
+method      damageRoll [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java:163, 171
+
+method      info [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:188
+
+method      set [references]
+  app/src/main/java/com/github/epd/sprout/GamesInProgress.java:38
+
+method      check [references]
+  app/src/main/java/com/github/epd/sprout/GamesInProgress.java:13
+
+method      checkPhases [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:215
+
+method      Avatar [references]
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:292
+
+method      WndClass [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:24
+
+method      deleteGame [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1209
+
+method      damage [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:249
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:70
+
+method      createItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:91
+
+method      createItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:80
+
+method      restoreInBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:356
+
+method      create [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:126
+
+method      loadLevel [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1190
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:66, 69, 72, 75, 78
+
+method      genBomb [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:262
+
+method      updateAwareness [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1574
+
+method      item [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:392
+
+method      onThrow [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:63
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:151
+
+method      gameFile [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:892
+
+method      get [references]
+  app/src/main/java/com/github/epd/sprout/ui/Icons.java:124
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/VioletDewdrop.java:33
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/RedDewdrop.java:33
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:51
+
+method      actions [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:38, 39
+
+method      updateFieldOfView [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1402
+
+method      doPickUp [references]
+  app/src/main/java/com/github/epd/sprout/items/Dewdrop.java:33
+
+method      info [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java:146
+
+method      updateClass [references]
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:186
+
+method      doEquip [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:47
+
+method      loadGame [references]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:1045
+
+method      createItems [references]
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:91
+
+method      uncurse [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:334, 339
+
+
+method com.github.epd.sprout.actors.hero::HeroClass::HeroClass (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:64 (0):
+
+  (no callers)

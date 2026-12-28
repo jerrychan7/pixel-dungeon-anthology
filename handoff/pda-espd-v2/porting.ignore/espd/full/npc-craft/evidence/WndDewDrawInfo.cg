@@ -1,0 +1,83 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndDewDrawInfo.java** — 81 lines, 13 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/windows/WndTinkerer.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.items.DewVial;
+5	import com.github.epd.sprout.items.Item;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.scenes.PixelScene;
+8	import com.github.epd.sprout.sprites.ItemSprite;
+9	import com.github.epd.sprout.ui.NewRedButton;
+10	import com.github.epd.sprout.ui.RenderedTextMultiline;
+11	import com.github.epd.sprout.ui.Window;
+12	
+13	public class WndDewDrawInfo extends Window {
+14	
+15		//if people don't get it after this, I quit. I just quit.
+16	
+17		private static final String TXT_MESSAGE = Messages.get(WndDewDrawInfo.class, "msg1");
+18	
+19		private static final String TXT_MESSAGE2 = Messages.get(WndDewDrawInfo.class, "msg2");
+20	
+21		private static final String TXT_MESSAGE3 = Messages.get(WndDewDrawInfo.class, "msg3");
+22	
+23		private static final String TXT_MESSAGE4 = Messages.get(WndDewDrawInfo.class, "msg4");
+24	
+25		private static final String TXT_WATER = Messages.get(WndDewDrawInfo.class, "ok");
+26	
+27	
+28		private static final int WIDTH = 120;
+29		private static final int BTN_HEIGHT = 20;
+30		private static final float GAP = 2;
+31	
+32		public WndDewDrawInfo(final Item item) {
+33	
+34			super();
+35	
+36			Item dewvial = new DewVial();
+37	
+38			IconTitle titlebar = new IconTitle();
+39			titlebar.icon(new ItemSprite(dewvial.image(), null));
+40			titlebar.label(Messages.get(this, "title"));
+41			titlebar.setRect(0, 0, WIDTH, 0);
+42			add(titlebar);
+43	
+44			RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE, 6);
+45			message.maxWidth(WIDTH);
+46			message.setPos(0, titlebar.bottom() + GAP);
+47			add(message);
+48	
+49			RenderedTextMultiline message2 = PixelScene.renderMultiline(TXT_MESSAGE2, 6);
+50			message2.maxWidth(WIDTH);
+51			message2.setPos(0, message.top() + message.height() + GAP);
+52			add(message2);
+53	
+54			RenderedTextMultiline message3 = PixelScene.renderMultiline(TXT_MESSAGE3, 6);
+55			message3.maxWidth(WIDTH);
+56			message3.setPos(0, message2.top() + message2.height() + GAP);
+57			add(message3);
+58	
+59			RenderedTextMultiline message4 = PixelScene.renderMultiline(TXT_MESSAGE4, 6);
+60			message4.maxWidth(WIDTH);
+61			message4.setPos(0, message3.top() + message3.height() + GAP);
+62			add(message4);
+63	
+64	
+65			NewRedButton btnBattle = new NewRedButton(TXT_WATER) {
+66				@Override
+67				protected void onClick() {
+68					hide();
+69				}
+70			};
+71			btnBattle.setRect(0, message4.top() + message4.height() + GAP, WIDTH,
+72					BTN_HEIGHT);
+73			add(btnBattle);
+74	
+75	
+76			resize(WIDTH, (int) btnBattle.bottom());
+77		}
+78	
+79	
+80	}
+81	

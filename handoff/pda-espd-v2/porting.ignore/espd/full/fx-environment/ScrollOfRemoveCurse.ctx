@@ -1,0 +1,11 @@
+
+  28		@Override
+  29		protected void doRead() {
+  30	
+> 31			new Flare(6, 32).show(curUser.sprite, 2f);
+  32			Sample.INSTANCE.play(Assets.SND_READ);
+  33			Invisibility.dispel();
+  34	
+  35			boolean procced = uncurse(curUser,
+  36					curUser.belongings.backpack.items.toArray(new Item[0]));
+

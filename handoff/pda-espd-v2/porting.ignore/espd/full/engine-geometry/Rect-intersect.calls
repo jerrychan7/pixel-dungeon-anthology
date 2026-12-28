@@ -1,0 +1,406 @@
+{
+  "symbol": "intersect",
+  "targets": [
+    {
+      "name": "intersect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 73,
+      "id": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+      "qualifiedName": "com.watabou.utils::Rect::intersect",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "intersect",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 73,
+        "id": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+        "qualifiedName": "com.watabou.utils::Rect::intersect",
+        "language": "java"
+      },
+      "roots": [
+        "method:94a58d59498e6fc44d02224d2c2e3a2f"
+      ],
+      "callers": [
+        {
+          "id": "method:32c2cc765123f6d00dc36b73293d7da4",
+          "name": "canConnect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 169,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            170
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:424a12eeb3667b17bac5602d1d36e915",
+          "name": "placeDoors",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 105,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:723f926b09797c67266da35ce0f8cf0e",
+          "name": "curConnections",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 133,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            140
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8de5c4a527dd7d67a3c64edabbf92ad3",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java",
+          "startLine": 11,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:93432632f961d1cc2640054ebb027e9d",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 99,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9eb1e8eb9ad443d654231433974d1547",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java",
+          "startLine": 11,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c6a7b31a53b7ddcbdafd11d4f0e235a1",
+          "name": "joinRooms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 165,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            171
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e805cdf34b6a0f5ff1b3413fb2f6b3c8",
+          "name": "decorate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            101
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:eae59ad91cdbe95daddf728a8de593a3",
+          "name": "addNeigbour",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 193,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            197
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:32c2cc765123f6d00dc36b73293d7da4",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "intersect"
+          },
+          "line": 170,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:424a12eeb3667b17bac5602d1d36e915",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "r.intersect"
+          },
+          "line": 110,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:723f926b09797c67266da35ce0f8cf0e",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "intersect"
+          },
+          "line": 140,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:8de5c4a527dd7d67a3c64edabbf92ad3",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "intersect"
+          },
+          "line": 22,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:93432632f961d1cc2640054ebb027e9d",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "r.intersect"
+          },
+          "line": 134,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:9eb1e8eb9ad443d654231433974d1547",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "intersect"
+          },
+          "line": 22,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:c6a7b31a53b7ddcbdafd11d4f0e235a1",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "r.intersect"
+          },
+          "line": 171,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:e805cdf34b6a0f5ff1b3413fb2f6b3c8",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "r.intersect"
+          },
+          "line": 101,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:eae59ad91cdbe95daddf728a8de593a3",
+          "target": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "intersect"
+          },
+          "line": 197,
+          "column": 11,
+          "provenance": null
+        }
+      ],
+      "total": 9,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "canConnect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 169,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        170
+      ],
+      "recursive": false
+    },
+    {
+      "name": "placeDoors",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 105,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "curConnections",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 133,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        140
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java",
+      "startLine": 11,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 99,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java",
+      "startLine": 11,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "joinRooms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 165,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        171
+      ],
+      "recursive": false
+    },
+    {
+      "name": "decorate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        101
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addNeigbour",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 193,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        197
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 9,
+  "limit": 5000,
+  "truncated": false
+}

@@ -1,0 +1,154 @@
+**Dungeon** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/Dungeon.java:90
+
+**Members (144):**
+
+- limitedDrops (enum):95
+- pars (field):119 — `int[] pars`
+- moreHeroHP (field):122 — `boolean moreHeroHP`
+- moreHeroATK (field):123 — `boolean moreHeroATK`
+- moreHeroDEF (field):124 — `boolean moreHeroDEF`
+- moreHeroSTR (field):125 — `boolean moreHeroSTR`
+- moreShops (field):126 — `boolean moreShops`
+- shopCheaper (field):127 — `boolean shopCheaper`
+- vialUnlimit (field):128 — `boolean vialUnlimit`
+- superDew (field):129 — `boolean superDew`
+- upgradeTweaks (field):130 — `boolean upgradeTweaks`
+- moreLoots (field):131 — `boolean moreLoots`
+- questTweaks (field):132 — `boolean questTweaks`
+- playtest (field):135 — `boolean playtest`
+- sanchikarahtranscend (field):136 — `boolean sanchikarahtranscend`
+- shadowyogkilled (field):137 — `boolean shadowyogkilled`
+- crabkingkilled (field):138 — `boolean crabkingkilled`
+- banditkingkilled (field):139 — `boolean banditkingkilled`
+- skeletonkingkilled (field):140 — `boolean skeletonkingkilled`
+- tengukilled (field):141 — `boolean tengukilled`
+- tengudenkilled (field):142 — `boolean tengudenkilled`
+- dewWater (field):143 — `boolean dewWater`
+- challenges (field):145 — `int challenges`
+- mapSize (field):146 — `int mapSize`
+- ratChests (field):148 — `int ratChests`
+- petHasteLevel (field):149 — `int petHasteLevel`
+- shellCharge (field):150 — `int shellCharge`
+- sporkAvail (field):151 — `boolean sporkAvail`
+- hero (field):153 — `Hero hero`
+- level (field):154 — `Level level`
+- quickslot (field):156 — `QuickSlot quickslot`
+- depth (field):158 — `int depth`
+- gold (field):159 — `int gold`
+- resultDescription (field):161 — `String resultDescription`
+- chapters (field):163 — `HashSet<Integer> chapters`
+- visible (field):166 — `boolean[] visible`
+- droppedItems (field):168 — `SparseArray<ArrayList<Item>> droppedItems`
+- version (field):170 — `int version`
+- init (method):172 — `void ()`
+- newFieldLevel (method):247 — `Level ()`
+- newBattleLevel (method):265 — `Level ()`
+- newFishLevel (method):283 — `Level ()`
+- newVaultLevel (method):301 — `Level ()`
+- newHallsBossLevel (method):319 — `Level ()`
+- newCatacombLevel (method):339 — `Level ()`
+- newFortressLevel (method):358 — `Level ()`
+- newChasmLevel (method):376 — `Level ()`
+- newInfestLevel (method):394 — `Level ()`
+- newTenguHideoutLevel (method):417 — `Level ()`
+- newSkeletonBossLevel (method):435 — `Level ()`
+- newCrabBossLevel (method):453 — `Level ()`
+- newThiefBossLevel (method):471 — `Level ()`
+- newMineBossLevel (method):489 — `Level ()`
+- newZotBossLevel (method):507 — `Level ()`
+- newJournalLevel (method):525 — `Level (int page, Boolean first)`
+- newLevel (method):582 — `Level ()`
+- resetLevel (method):692 — `void ()`
+- shopOnLevel (method):700 — `boolean ()`
+- bossLevel (method):710 — `boolean ()`
+- bossLevel (method):714 — `boolean (int depth)`
+- notClearableLevel (method):720 — `boolean (int depth)`
+- townCheck (method):725 — `boolean (int depth)`
+- growLevel (method):729 — `boolean (int depth)`
+- sokobanLevel (method):733 — `boolean (int depth)`
+- dropLevel (method):737 — `boolean (int depth)`
+- switchLevel (method):742 — `void (final Level level, int pos)`
+- dropToChasm (method):793 — `void (Item item)`
+- posNeeded (method):803 — `boolean ()`
+- souNeeded (method):808 — `boolean ()`
+- chance (method):813 — `boolean (int[] quota, int number)`
+- asNeeded (method):827 — `boolean ()`
+- RG_GAME_FILE (constant):831 — `String RG_GAME_FILE`
+- RG_DEPTH_FILE (constant):832 — `String RG_DEPTH_FILE`
+- WR_GAME_FILE (constant):834 — `String WR_GAME_FILE`
+- WR_DEPTH_FILE (constant):835 — `String WR_DEPTH_FILE`
+- MG_GAME_FILE (constant):837 — `String MG_GAME_FILE`
+- MG_DEPTH_FILE (constant):838 — `String MG_DEPTH_FILE`
+- RN_GAME_FILE (constant):840 — `String RN_GAME_FILE`
+- RN_DEPTH_FILE (constant):841 — `String RN_DEPTH_FILE`
+- VERSION (constant):843 — `String VERSION`
+- CHALLENGES (constant):844 — `String CHALLENGES`
+- MAPSIZE (constant):845 — `String MAPSIZE`
+- HERO (constant):846 — `String HERO`
+- GOLD (constant):847 — `String GOLD`
+- DEPTH (constant):848 — `String DEPTH`
+- DROPPED (constant):849 — `String DROPPED`
+- LEVEL (constant):850 — `String LEVEL`
+- LIMDROPS (constant):851 — `String LIMDROPS`
+- CHAPTERS (constant):852 — `String CHAPTERS`
+- QUESTS (constant):853 — `String QUESTS`
+- BADGES (constant):854 — `String BADGES`
+- RATCHESTS (constant):857 — `String RATCHESTS`
+- PETHASTELEVEL (constant):858 — `String PETHASTELEVEL`
+- GNOLLSPAWN (constant):859 — `String GNOLLSPAWN`
+- SKELETONSPAWN (constant):860 — `String SKELETONSPAWN`
+- THIEFSPAWN (constant):861 — `String THIEFSPAWN`
+- STRIT (constant):862 — `String STRIT`
+- SYOGKILL (constant):863 — `String SYOGKILL`
+- CRABKILL (constant):864 — `String CRABKILL`
+- TENGUKILL (constant):865 — `String TENGUKILL`
+- TENGUDENKILL (constant):866 — `String TENGUDENKILL`
+- SKELETONKILL (constant):867 — `String SKELETONKILL`
+- BANDITKILL (constant):868 — `String BANDITKILL`
+- SPORK (constant):869 — `String SPORK`
+- DEWWATER (constant):870 — `String DEWWATER`
+- SHELLCHARGE (constant):871 — `String SHELLCHARGE`
+- PLAYTEST (constant):872 — `String PLAYTEST`
+- PARS (constant):873 — `String PARS`
+- POS (constant):875 — `String POS`
+- SOU (constant):876 — `String SOU`
+- AS (constant):877 — `String AS`
+- MOREHEROHP (constant):880 — `String MOREHEROHP`
+- MOREHEROATK (constant):881 — `String MOREHEROATK`
+- MOREHERODEF (constant):882 — `String MOREHERODEF`
+- MOREHEROSTR (constant):883 — `String MOREHEROSTR`
+- MORESHOPS (constant):884 — `String MORESHOPS`
+- SHOPCHEAPER (constant):885 — `String SHOPCHEAPER`
+- VIALUNLIMIT (constant):886 — `String VIALUNLIMIT`
+- SUPERDEW (constant):887 — `String SUPERDEW`
+- UPGRADETWEAKS (constant):888 — `String UPGRADETWEAKS`
+- MORELOOTS (constant):889 — `String MORELOOTS`
+- QUESTTWEAKS (constant):890 — `String QUESTTWEAKS`
+- gameFile (method):892 — `String (HeroClass cl)`
+- depthFile (method):905 — `String (HeroClass cl)`
+- saveGame (method):918 — `void (String fileName)`
+- saveLevel (method):1014 — `void ()`
+- saveAll (method):1027 — `void ()`
+- loadGame (method):1045 — `void (HeroClass cl)`
+- loadGame (method):1049 — `void (String fileName)`
+- loadGame (method):1053 — `void (String fileName, boolean fullLoad)`
+- loadLevel (method):1190 — `Level (HeroClass cl)`
+- deleteGame (method):1209 — `void (HeroClass cl, boolean deleteLevels)`
+- gameBundle (method):1226 — `Bundle (String fileName)`
+- preview (method):1235 — `void (GamesInProgress.Info info, Bundle bundle)`
+- fail (method):1244 — `void (String desc)`
+- win (method):1255 — `void (String desc)`
+- observe (method):1263 — `void ()`
+- observe (method):1267 — `void (int dist)`
+- passable (field):1297 — `boolean[] passable`
+- setupPassable (method):1299 — `void ()`
+- findPath (method):1306 — `PathFinder.Path (Char ch, int from, int to, boolean pass[], boolean[] visible)`
+- findStep (method):1325 — `int (Char ch, int from, int to, boolean pass[], boolean[] visible)`
+- flee (method):1348 — `int (Char ch, int cur, int from, boolean pass[], boolean[] visible)`
+- easyEnabled (method):1369 — `boolean ()`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/Dungeon.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.items.artifacts (app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:4), com.github.epd.sprout.items.bombs (app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:5), com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:4), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:5), com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:5), com.github.epd.sprout.mechanics (app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java:4), com.github.epd.sprout.sprites (app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java:5), com.github.epd.sprout.items.potions (app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:5), com.github.epd.sprout.actors.blobs (app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java:4), com.github.epd.sprout.items.scrolls (app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMirrorImage.java:5), com.github.epd.sprout.items.armor.glyphs (app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:4), com.github.epd.sprout.items.wands (app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:5), +1311 more

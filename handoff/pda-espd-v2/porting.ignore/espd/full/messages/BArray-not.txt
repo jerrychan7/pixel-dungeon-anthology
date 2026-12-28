@@ -1,0 +1,5 @@
+PatchRoom.java setupPatch 42
+WandOfAvalanche.java onZap 44
+PotionOfPurity.java shatter 40
+Icecap.java activate 29
+PotionOfFrost.java shatter 27

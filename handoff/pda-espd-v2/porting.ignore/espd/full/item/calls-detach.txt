@@ -1,0 +1,58 @@
+Callers of "detach" (56):
+method com.github.epd.sprout.items::Item::detach (java) — items/Item.java:204
+  items/bombs/Bomb.java:107, 123, 139, 155, 171
+  items/ShadowDragonEgg.java:136
+  actors/buffs/Frost.java:36, 42
+  items/consumables/Weightstone.java:75
+  items/teleporter/OtilukesJournal.java:407
+  items/consumables/UpgradeBlobYellow.java:71
+  actors/buffs/Chill.java:35, 41
+  items/Egg.java:288
+  actors/mobs/npcs/Blacksmith.java:89, 102
+  items/food/Blandfruit.java:94, 110
+  items/artifacts/HornOfPlenty.java:224
+  items/Egg.java:193
+  items/ShadowDragonEgg.java:199
+  items/consumables/ArmorKit.java:70, 87
+  items/EasterEgg.java:157
+  items/armor/Armor.java:91
+  items/wands/WandOfMagicMissile.java:84
+  items/KindofMisc.java:68
+  items/consumables/Stylus.java:74
+  actors/buffs/Burning.java:64, 71
+  items/artifacts/SandalsOfNature.java:223
+  windows/WndWandmaker.java:95
+  windows/WndTinkerer2.java:169, 172
+  actors/mobs/npcs/Blacksmith2.java:116, 122
+  items/EasterEgg.java:229
+  actors/hero/Hero.java:1685, 1703
+  windows/WndHero.java:586
+  windows/WndTinkerer2.java:122, 125
+  items/misc/Towel.java:90, 107
+  plants/Plant.java:169
+  items/consumables/UpgradeBlobViolet.java:71
+  items/artifacts/RingOfDisintegration.java:289
+  items/weapon/missiles/MissileWeapon.java:98
+  items/scrolls/Scroll.java:115
+  items/artifacts/AlchemistsToolkit.java:259
+  items/quest/DwarfHammer.java:66
+  items/consumables/UpgradeBlobRed.java:72
+  windows/WndTinkerer2.java:201
+  items/consumables/Honeypot.java:50
+  windows/WndTinkerer2.java:147
+  items/artifacts/UnstableSpellbook.java:276
+  levels/traps/FleecingTrap.java:63, 66
+  items/consumables/SteelHoneypot.java:53
+  actors/mobs/Thief.java:149
+  items/food/Food.java:51
+  items/potions/Potion.java:183
+  actors/hero/Hero.java:1810, 1824, 1827
+  items/misc/Rice.java:69, 95
+  items/artifacts/RingOfFrost.java:188
+  items/food/Blandfruit.java:290
+  items/weapon/melee/ShortSword.java:66
+  windows/WndTradeItem.java:247
+  items/consumables/TomeOfMastery.java:110
+  items/consumables/Torch.java:47
+  items/quest/PuddingCup.java:41
+  actors/hero/Hero.java:1293

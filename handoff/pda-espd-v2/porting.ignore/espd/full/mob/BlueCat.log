@@ -1,0 +1,173 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java** — 171 lines, 23 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Terror;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.items.quest.Amulet;
+9	import com.github.epd.sprout.items.Generator;
+10	import com.github.epd.sprout.items.Gold;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.CharSprite;
+15	import com.github.epd.sprout.sprites.ThiefSprite;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.github.epd.sprout.utils.Utils;
+18	import com.watabou.utils.Bundle;
+19	import com.watabou.utils.Random;
+20	
+21	public class BlueCat extends Mob {
+22	
+23		protected static final String TXT_STOLE = Messages.get(BlueCat.class, "1");
+24		protected static final String TXT_CARRIES = Messages.get(BlueCat.class, "2");
+25		protected static final String TXT_RATCHECK1 = Messages.get(BlueCat.class, "3");
+26		protected static final String TXT_RATCHECK2 = Messages.get(BlueCat.class, "4");
+27	
+28		public Item item;
+29	
+30		{
+31			name = Messages.get(this, "name");
+32			spriteClass = ThiefSprite.class;
+33	
+34			HP = HT = 20 + (adj(0) * Random.NormalIntRange(3, 5));
+35			defenseSkill = 8 + adj(0);
+36	
+37			EXP = 5;
+38	
+39			loot = Generator.Category.BERRY;
+40			lootChance = 1f; // by default, see die()
+41	
+42			FLEEING = new Fleeing();
+43	
+44			properties.add(Property.UNDEAD);
+45		}
+46	
+47		private static final String ITEM = "item";
+48	
+49		@Override
+50		public void storeInBundle(Bundle bundle) {
+51			super.storeInBundle(bundle);
+52			bundle.put(ITEM, item);
+53		}
+54	
+55		@Override
+56		public void restoreFromBundle(Bundle bundle) {
+57			super.restoreFromBundle(bundle);
+58			item = (Item) bundle.get(ITEM);
+59		}
+60	
+61		@Override
+62		public float speed() {
+63			if (item != null) return (5 * super.speed()) / 6;
+64			else return super.speed();
+65		}
+66	
+67		@Override
+68		public int damageRoll() {
+69			return Random.NormalIntRange(1, 7 + adj(0));
+70		}
+71	
+72		@Override
+73		protected float attackDelay() {
+74			return 0.5f;
+75		}
+76	
+77		@Override
+78		public void die(Object cause) {
+79	
+80			super.die(cause);
+81	
+82			if (item != null) {
+83				Item.autocollect(item, pos);
+84			}
+85	
+86			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.1f){
+87				Dungeon.limitedDrops.armband.drop();
+88				Item.autocollect(new MasterThievesArmband().identify(), pos);
+89			}
+90		}
+91	
+92		@Override
+93		protected Item createLoot() {
+94			if (!Dungeon.limitedDrops.armband.dropped()) {
+95				return super.createLoot();
+96			} else
+97				return new Gold(Random.NormalIntRange(100, 250));
+98		}
+99	
+100		@Override
+101		public int attackSkill(Char target) {
+102			return 120;
+103		}
+104	
+105		@Override
+106		public int dr() {
+107			return 3;
+108		}
+109	
+110		@Override
+111		public int attackProc(Char enemy, int damage) {
+112			if (item == null && enemy instanceof Hero && steal((Hero) enemy)) {
+113				state = FLEEING;
+114			}
+115	
+116			return damage;
+117		}
+118	
+119		@Override
+120		public int defenseProc(Char enemy, int damage) {
+121			if (state == FLEEING) {
+122				Dungeon.level.drop(new Gold(), pos).sprite.drop();
+123			}
+124	
+125			return damage;
+126		}
+127	
+128		protected boolean steal(Hero hero) {
+129	
+130			Amulet item = hero.belongings.getItem(Amulet.class);
+131			if (item != null) {
+132	
+133				GLog.w(TXT_STOLE, this.name, item.name());
+134				Dungeon.quickslot.clearItem(item);
+135				item.updateQuickslot();
+136	
+137				this.item = item;
+138				item.detachAll(hero.belongings.backpack);
+139	
+140	
+141				return true;
+142			} else {
+143				return false;
+144			}
+145		}
+146	
+147		@Override
+148		public String description() {
+149			String desc = Messages.get(this, "desc");
+150	
+151			if (item != null) {
+152				desc += String.format(TXT_CARRIES, Utils.capitalize(this.name),
+153						item.name());
+154			}
+155	
+156			return desc;
+157		}
+158	
+159		private class Fleeing extends Mob.Fleeing {
+160			@Override
+161			protected void nowhereToRun() {
+162				if (buff(Terror.class) == null) {
+163					sprite.showStatus(CharSprite.NEGATIVE, TXT_RAGE);
+164					state = HUNTING;
+165				} else {
+166					super.nowhereToRun();
+167				}
+168			}
+169		}
+170	}
+171	

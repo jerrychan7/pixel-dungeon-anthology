@@ -1,0 +1,24 @@
+
+Callers of "Flow" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::FlowParticle::Flow (java) — app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java:53 (1):
+
+method      addVisuals [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:508
+
+
+method com.github.epd.sprout.effects.particles::FlowParticle::Flow::Flow (java) — app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java:64 (0):
+
+  (no callers)
+
+Callers of "Wind" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::WindParticle::Wind (java) — app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:58 (1):
+
+method      addVisuals [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:506
+
+
+method com.github.epd.sprout.effects.particles::WindParticle::Wind::Wind (java) — app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:67 (0):
+
+  (no callers)

@@ -1,0 +1,166 @@
+{
+  "symbol": "SystemTime",
+  "targets": [
+    {
+      "name": "SystemTime",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/SystemTime.java",
+      "startLine": 4,
+      "id": "class:a315ca74a9fdb23b7ba70d301a7e1f9e",
+      "qualifiedName": "com.watabou.utils::SystemTime",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/SystemTime.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "SystemTime",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/SystemTime.java",
+        "startLine": 4,
+        "id": "class:a315ca74a9fdb23b7ba70d301a7e1f9e",
+        "qualifiedName": "com.watabou.utils::SystemTime",
+        "language": "java"
+      },
+      "roots": [
+        "class:a315ca74a9fdb23b7ba70d301a7e1f9e"
+      ],
+      "callers": [
+        {
+          "id": "namespace:2bcbd0267db8b63005fb9bd124c5ebcc",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0d034f19e9f93c6d8c6b30680564cb0e",
+          "name": "submit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+          "startLine": 36,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            50
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:2bcbd0267db8b63005fb9bd124c5ebcc",
+          "target": "class:a315ca74a9fdb23b7ba70d301a7e1f9e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.SystemTime"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:924155cfb6116fe8c24088bd929c1f02",
+          "target": "class:a315ca74a9fdb23b7ba70d301a7e1f9e",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.SystemTime"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:0d034f19e9f93c6d8c6b30680564cb0e",
+          "target": "class:a315ca74a9fdb23b7ba70d301a7e1f9e",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "SystemTime"
+          },
+          "line": 50,
+          "column": 47,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "submit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "startLine": 36,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        50
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 5000,
+  "truncated": false
+}

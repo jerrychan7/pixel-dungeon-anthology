@@ -1,0 +1,13 @@
+**app/src/main/java/com/watabou/utils/Bundlable.java** — 11 lines, 4 symbols · used by 22 files: app/src/main/java/com/github/epd/sprout/Journal.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/items/armor/Armor.java, app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, +14 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	public interface Bundlable {
+5	
+6		void restoreFromBundle(Bundle bundle);
+7	
+8		void storeInBundle(Bundle bundle);
+9	
+10	}
+11	

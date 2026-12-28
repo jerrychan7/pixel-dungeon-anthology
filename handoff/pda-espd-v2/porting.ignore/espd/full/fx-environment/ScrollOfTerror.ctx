@@ -1,0 +1,11 @@
+
+  24		@Override
+  25		protected void doRead() {
+  26	
+> 27			new Flare(5, 32).color(0xFF0000, true).show(curUser.sprite, 2f);
+  28			Sample.INSTANCE.play(Assets.SND_READ);
+  29			Invisibility.dispel();
+  30	
+  31			int count = 0;
+  32			Mob affected = null;
+

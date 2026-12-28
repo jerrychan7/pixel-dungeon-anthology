@@ -1,0 +1,194 @@
+{
+  "symbol": "ShadowBox",
+  "targets": [
+    {
+      "name": "ShadowBox",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java",
+      "startLine": 8,
+      "id": "class:61c344ce9b110b6809af4bd184d9cc22",
+      "qualifiedName": "com.github.epd.sprout.effects::ShadowBox",
+      "language": "java"
+    },
+    {
+      "name": "ShadowBox",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java",
+      "startLine": 12,
+      "id": "method:2460b3f35f8fd559786e988b9b75fbe0",
+      "qualifiedName": "com.github.epd.sprout.effects::ShadowBox::ShadowBox",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "ShadowBox.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "ShadowBox",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java",
+        "startLine": 8,
+        "id": "class:61c344ce9b110b6809af4bd184d9cc22",
+        "qualifiedName": "com.github.epd.sprout.effects::ShadowBox",
+        "language": "java"
+      },
+      "roots": [
+        "class:61c344ce9b110b6809af4bd184d9cc22"
+      ],
+      "callers": [
+        {
+          "id": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "name": "Window",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 43,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            65
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:0054634a5adb023821e246681be0a54c",
+          "name": "shadow",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 28,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "target": "class:61c344ce9b110b6809af4bd184d9cc22",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.ShadowBox"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "target": "class:61c344ce9b110b6809af4bd184d9cc22",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ShadowBox"
+          },
+          "line": 65,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "field:0054634a5adb023821e246681be0a54c",
+          "target": "class:61c344ce9b110b6809af4bd184d9cc22",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "ShadowBox"
+          },
+          "line": 28,
+          "column": 11,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 2000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "ShadowBox",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java",
+        "startLine": 12,
+        "id": "method:2460b3f35f8fd559786e988b9b75fbe0",
+        "qualifiedName": "com.github.epd.sprout.effects::ShadowBox::ShadowBox",
+        "language": "java"
+      },
+      "roots": [
+        "method:2460b3f35f8fd559786e988b9b75fbe0"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Window",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 43,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        65
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shadow",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 28,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 2000,
+  "truncated": false
+}

@@ -1,0 +1,31 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndMessage.java** — 29 lines, 6 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/ui/DonateButton.java, app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/github/epd/sprout/windows/help/WndHlpCatIntro.java, app/src/main/java/com/github/epd/sprout/windows/help/WndRecoverSave.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java, app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.ShatteredPixelDungeon;
+5	import com.github.epd.sprout.scenes.PixelScene;
+6	import com.github.epd.sprout.ui.RenderedTextMultiline;
+7	import com.github.epd.sprout.ui.Window;
+8	
+9	public class WndMessage extends Window {
+10	
+11		private static final int WIDTH_P = 120;
+12		private static final int WIDTH_L = 144;
+13		private static final int MARGIN = 4;
+14	
+15		public WndMessage(String text) {
+16	
+17			super();
+18	
+19			RenderedTextMultiline info = PixelScene.renderMultiline(text, 6);
+20			info.maxWidth((ShatteredPixelDungeon.landscape() ? WIDTH_L : WIDTH_P) - MARGIN * 2);
+21			info.setPos(MARGIN, MARGIN);
+22			add(info);
+23	
+24			resize(
+25					(int) info.width() + MARGIN * 2,
+26					(int) info.height() + MARGIN * 2);
+27		}
+28	}
+29	

@@ -1,0 +1,1 @@
+window-hero|full/window-hero/round-02|739d6afd3fc81062d590e4b9801a75de6dfaa71718a2df37a1fb4eb001c55790|说明英雄与宠物面板|简单发芽从查看职业到确认转职的步骤，以及英雄面板、长按图鉴、状态详情和宠物喂食的实际效果

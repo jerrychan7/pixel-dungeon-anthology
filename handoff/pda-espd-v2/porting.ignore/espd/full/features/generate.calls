@@ -1,0 +1,65 @@
+
+Callers of "generate" — 5 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout::FogOfWar::FogTexture::generate (java) — app/src/main/java/com/github/epd/sprout/FogOfWar.java:147 (2):
+
+method      reload
+  app/src/main/java/com/github/epd/sprout/FogOfWar.java:156
+
+method      generate
+  app/src/main/java/com/watabou/gltextures/SmartTexture.java:46
+
+
+method com.github.epd.sprout.levels::Patch::generate (java) — app/src/main/java/com/github/epd/sprout/levels/Patch.java:22 (6):
+
+method      setupPatch
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java:20, 54
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:133
+
+method      paintGrass
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:241
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:96
+
+method      build
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:106
+
+method      paintWater
+  app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java:219
+
+
+method com.github.epd.sprout.levels.features::Maze::generate (java) — app/src/main/java/com/github/epd/sprout/levels/features/Maze.java:12 (4):
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/connection/MazeConnectionRoom.java:17
+
+method      generate
+  app/src/main/java/com/github/epd/sprout/levels/features/Maze.java:35
+
+method      generate
+  app/src/main/java/com/github/epd/sprout/levels/features/Maze.java:39
+
+method      generate
+  app/src/main/java/com/github/epd/sprout/levels/features/Maze.java:31
+
+
+method com.watabou.gltextures::SmartTexture::generate (java) — app/src/main/java/com/watabou/gltextures/SmartTexture.java:46 (2):
+
+method      generate
+  app/src/main/java/com/watabou/glwrap/Texture.java:26
+
+method      reload
+  app/src/main/java/com/watabou/gltextures/SmartTexture.java:89
+
+
+method com.watabou.glwrap::Texture::generate (java) — app/src/main/java/com/watabou/glwrap/Texture.java:26 (2):
+
+method      generate
+  app/src/main/java/com/watabou/gltextures/SmartTexture.java:48
+
+method      bind
+  app/src/main/java/com/watabou/glwrap/Texture.java:38
+

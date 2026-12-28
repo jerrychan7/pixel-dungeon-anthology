@@ -1,0 +1,261 @@
+{
+  "symbol": "findById",
+  "targets": [
+    {
+      "name": "findById",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 293,
+      "id": "method:3c0741d26c4a11d0b59e1c4873386b8f",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::findById",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "findById",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 293,
+        "id": "method:3c0741d26c4a11d0b59e1c4873386b8f",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::findById",
+        "language": "java"
+      },
+      "roots": [
+        "method:3c0741d26c4a11d0b59e1c4873386b8f"
+      ],
+      "callers": [
+        {
+          "id": "method:0f500c7109f75b6128f2d66cf4fec5d5",
+          "name": "updateBee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+          "startLine": 180,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            185
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5044461d644963bc531f531d4b9d0bac",
+          "name": "updateBee",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+          "startLine": 187,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            192
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a99d22459b9aff340ea987841d486652",
+          "name": "getCloser",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java",
+          "startLine": 128,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:acc99696c35e528e81acdeeaa2a55508",
+          "name": "chooseEnemy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 188,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            192
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e65db19680005d9ee63e29be4b9645dd",
+          "name": "chooseEnemy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            97,
+            98
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0f500c7109f75b6128f2d66cf4fec5d5",
+          "target": "method:3c0741d26c4a11d0b59e1c4873386b8f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.findById"
+          },
+          "line": 185,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:5044461d644963bc531f531d4b9d0bac",
+          "target": "method:3c0741d26c4a11d0b59e1c4873386b8f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.findById"
+          },
+          "line": 192,
+          "column": 29,
+          "provenance": null
+        },
+        {
+          "source": "method:a99d22459b9aff340ea987841d486652",
+          "target": "method:3c0741d26c4a11d0b59e1c4873386b8f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.findById"
+          },
+          "line": 130,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:acc99696c35e528e81acdeeaa2a55508",
+          "target": "method:3c0741d26c4a11d0b59e1c4873386b8f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.findById"
+          },
+          "line": 192,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:e65db19680005d9ee63e29be4b9645dd",
+          "target": "method:3c0741d26c4a11d0b59e1c4873386b8f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.findById"
+          },
+          "line": 97,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:e65db19680005d9ee63e29be4b9645dd",
+          "target": "method:3c0741d26c4a11d0b59e1c4873386b8f",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.findById"
+          },
+          "line": 98,
+          "column": 17,
+          "provenance": null
+        }
+      ],
+      "total": 5,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "updateBee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java",
+      "startLine": 180,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        185
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateBee",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java",
+      "startLine": 187,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        192
+      ],
+      "recursive": false
+    },
+    {
+      "name": "getCloser",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java",
+      "startLine": 128,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "chooseEnemy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 188,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        192
+      ],
+      "recursive": false
+    },
+    {
+      "name": "chooseEnemy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        97,
+        98
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 5,
+  "limit": 100000,
+  "truncated": false
+}

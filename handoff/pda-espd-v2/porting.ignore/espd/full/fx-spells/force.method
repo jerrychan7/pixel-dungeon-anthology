@@ -1,0 +1,13 @@
+
+Callers of "force" (3):
+
+method com.github.epd.sprout.effects::MagicMissile::force (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:145
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:171
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:215
+
+method      onComplete
+  app/src/main/java/com/github/epd/sprout/sprites/PinningFistSprite.java:47
+

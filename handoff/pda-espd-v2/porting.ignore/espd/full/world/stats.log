@@ -1,0 +1,117 @@
+**app/src/main/java/com/github/epd/sprout/Statistics.java** — 115 lines, 37 symbols · used by 40 files: app/src/main/java/com/github/epd/sprout/actors/Actor.java, app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Shield.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java, app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java, +32 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import com.watabou.utils.Bundle;
+5	
+6	//move target 300 + d3*lvl
+7	
+8	public class Statistics {
+9	
+10		public static int deepestFloor;
+11		public static int realdeepestFloor;
+12		public static int enemiesSlain;
+13		public static int archersKilled;
+14		public static int skeletonsKilled;
+15		public static int albinoPiranhasKilled;
+16		public static int goldThievesKilled;
+17		public static int shadowYogsKilled;
+18		public static int ankhsUsed;
+19		public static int ballsCooked;
+20		public static int waters;
+21	
+22		public static float duration;
+23		public static int prevfloormoves;
+24		public static int moves;
+25	
+26		public static boolean amuletObtained = false;
+27		public static boolean orbObtained = false;
+28	
+29	
+30		public static void reset() {
+31	
+32			deepestFloor = 0;
+33			realdeepestFloor = 0;
+34			enemiesSlain = 0;
+35	
+36			archersKilled = 0;
+37			skeletonsKilled = 0;
+38			albinoPiranhasKilled = 0;
+39			goldThievesKilled = 0;
+40			shadowYogsKilled = 0;
+41			ankhsUsed = 0;
+42			ballsCooked = 0;
+43			waters = 0;
+44	
+45			duration = 0;
+46			moves = 0;
+47			prevfloormoves = 0;
+48	
+49			amuletObtained = false;
+50			orbObtained = false;
+51	
+52		}
+53	
+54		private static final String DEEPEST = "maxDepth";
+55		private static final String REALDEEPEST = "maxDepthReal";
+56		private static final String SLAIN = "enemiesSlain";
+57		private static final String WATERS = "waters";
+58	
+59		private static final String ARCHERS = "archers";
+60		private static final String SKELETONS = "skeletons";
+61		private static final String APIRANHAS = "apiranhas";
+62		private static final String THIEVES = "thieves";
+63		private static final String SYOGS = "syogs";
+64		private static final String BALLS = "balls";
+65	
+66		private static final String ANKHS = "ankhsUsed";
+67		private static final String DURATION = "duration";
+68		private static final String PREVFLOORMOVES = "prevfloormoves";
+69		private static final String MOVES = "moves";
+70		private static final String AMULET = "amuletObtained";
+71		private static final String ORB = "orbObtained";
+72	
+73		public static void storeInBundle(Bundle bundle) {
+74			bundle.put(DEEPEST, deepestFloor);
+75			bundle.put(REALDEEPEST, realdeepestFloor);
+76			bundle.put(SLAIN, enemiesSlain);
+77			bundle.put(ARCHERS, archersKilled);
+78			bundle.put(SKELETONS, skeletonsKilled);
+79			bundle.put(APIRANHAS, albinoPiranhasKilled);
+80			bundle.put(THIEVES, goldThievesKilled);
+81			bundle.put(SYOGS, shadowYogsKilled);
+82			bundle.put(BALLS, ballsCooked);
+83			bundle.put(ANKHS, ankhsUsed);
+84			bundle.put(DURATION, duration);
+85			bundle.put(PREVFLOORMOVES, prevfloormoves);
+86			bundle.put(MOVES, moves);
+87			bundle.put(AMULET, amuletObtained);
+88			bundle.put(ORB, orbObtained);
+89			bundle.put(WATERS, waters);
+90		}
+91	
+92		public static void restoreFromBundle(Bundle bundle) {
+93			deepestFloor = bundle.getInt(DEEPEST);
+94			realdeepestFloor = bundle.getInt(REALDEEPEST);
+95			enemiesSlain = bundle.getInt(SLAIN);
+96			waters = bundle.getInt(WATERS);
+97	
+98			archersKilled = bundle.getInt(ARCHERS);
+99			skeletonsKilled = bundle.getInt(SKELETONS);
+100			albinoPiranhasKilled = bundle.getInt(APIRANHAS);
+101			goldThievesKilled = bundle.getInt(THIEVES);
+102			shadowYogsKilled = bundle.getInt(SYOGS);
+103			ballsCooked = bundle.getInt(BALLS);
+104	
+105			ankhsUsed = bundle.getInt(ANKHS);
+106			duration = bundle.getFloat(DURATION);
+107			prevfloormoves = bundle.getInt(PREVFLOORMOVES);
+108			moves = bundle.getInt(MOVES);
+109			amuletObtained = bundle.getBoolean(AMULET);
+110			orbObtained = bundle.getBoolean(ORB);
+111	
+112		}
+113	
+114	}
+115	

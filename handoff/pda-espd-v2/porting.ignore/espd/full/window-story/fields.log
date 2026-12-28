@@ -1,0 +1,80 @@
+
+Callers of "petHasteLevel" (0):
+
+field com.github.epd.sprout::Dungeon::petHasteLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:149
+[i] No callers found for "petHasteLevel"
+
+Callers of "chapters" (0):
+
+field com.github.epd.sprout::Dungeon::chapters (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:163
+[i] No callers found for "chapters"
+
+Callers of "dewmode" (6):
+
+method com.github.epd.sprout::ShatteredPixelDungeon::dewmode (java) — app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:226
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:65
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:76
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:98
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:109
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndDewVial.java:87
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:299, 301, 303, 313, 317
+
+
+Callers of "showChapter" (1):
+
+method com.github.epd.sprout.windows::WndStory::showChapter (java) — app/src/main/java/com/github/epd/sprout/windows/WndStory.java:119
+method      create
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:302, 307, 310, 313, 316, 323, 326, 329, 332, 335, +1 more
+
+
+Callers of "layoutTabs" (7):
+
+method com.github.epd.sprout.windows::WndTabbed::layoutTabs (java) — app/src/main/java/com/github/epd/sprout/windows/WndTabbed.java:85
+method      WndBag
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:129
+
+method      WndSettings
+  app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:80
+
+method      WndEasySettings
+  app/src/main/java/com/github/epd/sprout/windows/WndEasySettings.java:74
+
+method      WndClass
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:51
+
+method      WndHero
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:162
+
+method      WndCatalogus
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:91
+
+method      createControls
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:96
+
+
+Callers of "getPrize" (4):
+
+method com.github.epd.sprout.windows::WndOtiluke::getPrize (java) — app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:624
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:151
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:127
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:175
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:103
+

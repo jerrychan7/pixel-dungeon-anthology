@@ -1,0 +1,137 @@
+
+Callers of "beckon" — 20 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.mobs::ControlPanel::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ControlPanel.java:31 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::DwarfKingTomb::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java:40 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::Lichen::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:108 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::LitTower::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:53 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::MineSentinel::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:206 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::Mob::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802 (6):
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:85
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:321
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/AlarmTrap.java:22
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRage.java:30, 40
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:76
+
+method      doPickUp
+  app/src/main/java/com/github/epd/sprout/items/misc/Rice.java:116
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:166 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::MrDestructo2dot0::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:166 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::OrbOfZotMob::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:176 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::SeekingBomb::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:114 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::SeekingClusterBomb::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:122 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::Sentinel::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:112 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::ShadowYog::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:122 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::Shell::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:54 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::SokobanSentinel::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:155 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::Statue::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:107 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::Tower::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:60 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs::Yog::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:179 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs.npcs::NPC::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java:33 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+
+
+method com.github.epd.sprout.actors.mobs.pets::PET::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:266 (1):
+
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+

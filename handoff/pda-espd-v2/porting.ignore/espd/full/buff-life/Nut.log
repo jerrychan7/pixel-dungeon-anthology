@@ -1,0 +1,51 @@
+**app/src/main/java/com/github/epd/sprout/items/food/Nut.java** — 49 lines, 5 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/food/GoldenNut.java, app/src/main/java/com/github/epd/sprout/items/food/ToastedNut.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.actors.buffs.Barkskin;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.Hunger;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.github.epd.sprout.utils.GLog;
+11	import com.watabou.utils.Random;
+12	
+13	public class Nut extends Food {
+14	
+15		{
+16			name = Messages.get(this, "name");
+17			image = ItemSpriteSheet.SEED_DUNGEONNUT;
+18			energy = (Hunger.STARVING - Hunger.HUNGRY) / 2;
+19			message = Messages.get(this, "eat");
+20			bones = false;
+21		}
+22	
+23		@Override
+24		public void execute(Hero hero, String action) {
+25	
+26			super.execute(hero, action);
+27	
+28			if (action.equals(AC_EAT)) {
+29	
+30				switch (Random.Int(10)) {
+31					case 0:
+32						GLog.w(Messages.get(this, "effect"));
+33						Buff.affect(hero, Barkskin.class).level(hero.HT / 4);
+34						break;
+35				}
+36			}
+37		}
+38	
+39		@Override
+40		public String info() {
+41			return Messages.get(this, "desc");
+42		}
+43	
+44		@Override
+45		public int price() {
+46			return 20 * quantity;
+47		}
+48	}
+49	

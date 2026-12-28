@@ -1,0 +1,87 @@
+**app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java** — 85 lines, 11 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/ui/Tag.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.Heap;
+6	import com.github.epd.sprout.items.Item;
+7	
+8	public class LootIndicator extends Tag {
+9	
+10		private ItemSlot slot;
+11	
+12		private Item lastItem = null;
+13		private int lastQuantity = 0;
+14	
+15		public LootIndicator() {
+16			super(0x1F75CC);
+17	
+18			setSize(24, 24);
+19	
+20			visible = false;
+21		}
+22	
+23		@Override
+24		protected void createChildren() {
+25			super.createChildren();
+26	
+27			slot = new ItemSlot() {
+28				@Override
+29				protected void onClick() {
+30					if (Dungeon.hero.handle(Dungeon.hero.pos)) {
+31						Dungeon.hero.next();
+32					}
+33	
+34				}
+35			};
+36			slot.showParams(true, false, false);
+37			add(slot);
+38		}
+39	
+40		@Override
+41		protected void layout() {
+42			super.layout();
+43	
+44			slot.setRect(x + 2, y + 3, width - 2, height - 6);
+45		}
+46	
+47		@Override
+48		public void update() {
+49	
+50			if (Dungeon.hero.ready) {
+51				Heap heap = Dungeon.level.heaps.get(Dungeon.hero.pos);
+52				if (heap != null) {
+53	
+54					Item item = heap.type == Heap.Type.CHEST
+55							|| heap.type == Heap.Type.MIMIC ? ItemSlot.CHEST
+56							: heap.type == Heap.Type.LOCKED_CHEST ? ItemSlot.LOCKED_CHEST
+57							: heap.type == Heap.Type.HARD_TOMB ? ItemSlot.GRAVE
+58							: heap.type == Heap.Type.CRYSTAL_CHEST ? ItemSlot.CRYSTAL_CHEST
+59							: heap.type == Heap.Type.TOMB ? ItemSlot.TOMB
+60							: heap.type == Heap.Type.SKELETON ? ItemSlot.SKELETON
+61							: heap.type == Heap.Type.REMAINS ? ItemSlot.REMAINS
+62							: heap.peek();
+63					if (item != lastItem || item.quantity() != lastQuantity) {
+64						lastItem = item;
+65						lastQuantity = item.quantity();
+66	
+67						slot.item(item);
+68						flash();
+69					}
+70					visible = true;
+71	
+72				} else {
+73	
+74					lastItem = null;
+75					visible = false;
+76	
+77				}
+78			}
+79	
+80			slot.enable(visible && Dungeon.hero.ready);
+81	
+82			super.update();
+83		}
+84	}
+85	

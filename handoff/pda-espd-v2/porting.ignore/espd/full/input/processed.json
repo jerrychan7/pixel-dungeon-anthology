@@ -1,0 +1,43 @@
+{
+  "symbol": "processed",
+  "targets": [
+    {
+      "name": "processed",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 17,
+      "id": "field:054043098846c6f70a5dfa502ab8f91e",
+      "qualifiedName": "com.watabou.noosa.ui::Button::processed",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Button.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "processed",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+        "startLine": 17,
+        "id": "field:054043098846c6f70a5dfa502ab8f91e",
+        "qualifiedName": "com.watabou.noosa.ui::Button::processed",
+        "language": "java"
+      },
+      "roots": [
+        "field:054043098846c6f70a5dfa502ab8f91e"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

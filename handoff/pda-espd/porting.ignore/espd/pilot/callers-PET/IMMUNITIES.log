@@ -1,0 +1,5 @@
+
+Callers of "immunities" (0):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::immunities (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:295
+[i] No callers found for "immunities"

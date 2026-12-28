@@ -1,0 +1,119 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java** — 117 lines, 13 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.levels.Level;
+10	import com.github.epd.sprout.levels.Terrain;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.SteelBeeSprite;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.utils.Bundle;
+15	import com.watabou.utils.Random;
+16	
+17	public class bee extends PET {
+18	
+19		{
+20			name = Messages.get(bee.class, "name");
+21			spriteClass = SteelBeeSprite.class;
+22			flying = true;
+23			state = HUNTING;
+24			level = 1;
+25			type = 2;
+26	
+27		}
+28	
+29		protected int regen = 1;
+30		protected float regenChance = 0.1f;
+31	
+32	
+33		@Override
+34		public int dr() {
+35			return level * 3;
+36		}
+37	
+38		@Override
+39		public void restoreFromBundle(Bundle bundle) {
+40			super.restoreFromBundle(bundle);
+41			adjustStats(level);
+42		}
+43	
+44		@Override
+45		public void adjustStats(int level) {
+46			this.level = level;
+47			defenseSkill = 1 + level * 2;
+48			HT = (2 + level) * 6;
+49		}
+50	
+51		@Override
+52		public void flee() {
+53			((SteelBeeSprite) sprite).hpBar.killAndErase();
+54			super.flee();
+55		}
+56	
+57		@Override
+58		public int attackSkill(Char target) {
+59			return defenseSkill;
+60		}
+61	
+62		@Override
+63		public int damageRoll() {
+64			return Random.NormalIntRange(HT / 5, HT / 2);
+65		}
+66	
+67		@Override
+68		protected boolean act() {
+69	
+70			if (Random.Float() < regenChance && HP < HT) {
+71				HP += regen;
+72			}
+73	
+74			return super.act();
+75		}
+76	
+77	
+78		@Override
+79		public boolean interact() {
+80	
+81			if (this.buff(MagicalSleep.class) != null) {
+82				Buff.detach(this, MagicalSleep.class);
+83			}
+84	
+85			if (state == SLEEPING) {
+86				state = HUNTING;
+87			}
+88			if (buff(Paralysis.class) != null) {
+89				Buff.detach(this, Paralysis.class);
+90				GLog.i(Messages.get(bee.class, "shake"), name);
+91			}
+92	
+93			int curPos = pos;
+94	
+95			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+96	
+97				moveSprite(pos, Dungeon.hero.pos);
+98				move(Dungeon.hero.pos);
+99	
+100				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+101				Dungeon.hero.move(curPos);
+102	
+103				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+104				Dungeon.hero.busy();
+105	
+106			}
+107			return true;
+108		}
+109	
+110	
+111		@Override
+112		public String description() {
+113			return Messages.get(bee.class, "desc");
+114		}
+115	
+116	
+117	}

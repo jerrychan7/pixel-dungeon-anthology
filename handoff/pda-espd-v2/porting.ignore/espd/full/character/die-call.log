@@ -1,0 +1,13 @@
+
+Callers of "die" (3):
+
+method com.github.epd.sprout.actors::Char::die (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:307
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1695
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:569
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:298
+

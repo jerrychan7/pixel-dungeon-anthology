@@ -1,0 +1,7 @@
+
+Callers of "randomRespawnCellFish" (1):
+
+method com.github.epd.sprout.levels::Level::randomRespawnCellFish (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:822
+method      explode
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:121
+

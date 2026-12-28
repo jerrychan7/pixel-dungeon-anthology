@@ -1,0 +1,27 @@
+
+Callers of "inscribe" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.armor::Armor::inscribe (java) — app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:294 (6):
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:151
+
+method      inscribe
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:316
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:78
+
+method      upgrade
+  app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java:52
+
+method      random
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:258
+
+method      inscribe
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:78
+
+
+method com.github.epd.sprout.items.consumables::Stylus::inscribe (java) — app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:72 (0):
+
+  (no callers)

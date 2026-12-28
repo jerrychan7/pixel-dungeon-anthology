@@ -1,0 +1,58 @@
+**2 definitions named "NoosaScript.drawQuadSet"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**drawQuadSet** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/NoosaScript.java:95
+**Signature:** `void (FloatBuffer vertices, int size)`
+
+```java
+95		public void drawQuadSet(FloatBuffer vertices, int size) {
+96	
+97			if (size == 0) {
+98				return;
+99			}
+100	
+101			vertices.position(0);
+102			aXY.vertexPointer(2, 4, vertices);
+103	
+104			vertices.position(2);
+105			aUV.vertexPointer(2, 4, vertices);
+106	
+107			GLES20.glDrawElements(GLES20.GL_TRIANGLES, Quad.SIZE * size, GLES20.GL_UNSIGNED_SHORT, 0);
+108	
+109		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** vertexPointer (app/src/main/java/com/watabou/glwrap/Attribute.java:28), Quad (app/src/main/java/com/watabou/glwrap/Quad.java:11)
+**Called by ←** draw (app/src/main/java/com/watabou/noosa/BitmapText.java:76)
+
+---
+
+**drawQuadSet** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/NoosaScript.java:111
+**Signature:** `void (Vertexbuffer buffer, int length, int offset)`
+
+```java
+111		public void drawQuadSet(Vertexbuffer buffer, int length, int offset) {
+112	
+113			if (length == 0) {
+114				return;
+115			}
+116	
+117			buffer.updateGLData();
+118	
+119			buffer.bind();
+120	
+121			aXY.vertexBuffer(2, 4, 0);
+122			aUV.vertexBuffer(2, 4, 2);
+123	
+124			buffer.release();
+125	
+126			GLES20.glDrawElements(GLES20.GL_TRIANGLES, Quad.SIZE * length, GLES20.GL_UNSIGNED_SHORT, Quad.SIZE * Short.SIZE / 8 * offset);
+127		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** vertexBuffer (app/src/main/java/com/watabou/glwrap/Attribute.java:32), release (app/src/main/java/com/watabou/glwrap/Vertexbuffer.java:88), bind (app/src/main/java/com/watabou/glwrap/Vertexbuffer.java:84), updateGLData (app/src/main/java/com/watabou/glwrap/Vertexbuffer.java:56), Vertexbuffer (app/src/main/java/com/watabou/glwrap/Vertexbuffer.java:9), Quad (app/src/main/java/com/watabou/glwrap/Quad.java:11)
+**Called by ←** draw (app/src/main/java/com/watabou/noosa/NinePatch.java:199), draw (app/src/main/java/com/watabou/noosa/Tilemap.java:247)

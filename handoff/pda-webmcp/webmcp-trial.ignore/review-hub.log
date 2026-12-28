@@ -1,0 +1,12 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/trial.browser.test.tsx -t '首页忽略游戏'
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ✓ |app| src/ui/trial.browser.test.tsx (3 tests | 2 skipped) 1817ms
+   ✓ 首页忽略游戏的试用参数，地址或列表里选的语言仍存到普通设置 1816ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+   Start at  04:29:44
+   Duration  2.48s (tests 84%, worker 15%, import 1%)
+

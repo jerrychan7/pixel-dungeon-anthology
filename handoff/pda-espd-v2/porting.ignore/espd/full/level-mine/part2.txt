@@ -1,0 +1,46 @@
+
+## 矿洞和深渊：同一套房间流程，不同的后处理
+
+两类继承 RegularLevel。父类把初始房间打乱，清邻接和连接，以浅拷贝交给布局器；返回空就在原房间对象上清关系重试。成功先算标准步数，再让绘制器写格子；绘制返回假才回到外层重新造房间。存档另带房间列表；恢复时逐个通知房间，遇到弱地板房设标记就停止。[父类](%levels/RegularLevel#build,storeInBundle,restoreFromBundle) [矿洞](%levels/MineLevel#L25-L32) [深渊](%levels/ChasmLevel#L28-L33)
+
+矿洞初始视距 6，正常深度经缩放成为 2。两个房间预算按地图大小分别选择基数，各自再加一次加权抽出的下标，未识别大小也有默认基数。普通房间按尺寸扣预算，不保证实际个数等于预算；另加入入口、出口、满足条件时的商店和特殊房。用分支布局及洞穴绘制器，水、草环境提高各自覆盖率，深矿的正常准备分支本身不随机赋这两种环境。[预算与绘制](%levels/MineLevel#standardRooms,specialRooms,builder,painter) [扣减](%levels/RegularLevel#initRooms) [缩放](%levels/Level#create:299-313)
+
+矿洞先放怪再装饰。仅盗贼抽三分之一概率追加炸弹；随后对宽高都大于三的标准房，逐连接检查另一头，标准房或隧道才有机会把连接处改装饰地；再逐墙随机装饰。此时又按当前深度和暗门数写 `Dungeon.pars[depth]`，不复用绘制前那次值。若下一层按 `bossLevel` 算首领则只提前结束装饰；否则在相邻但未连接的标准房之间，交界横或竖跨度至少五才在缩短后的交界填路障。65 后的 66 不在判定里，故仍会填；无论是否早退都接父类物品流程。[装饰次序](%levels/MineLevel#createItems,decorate,setPar) [层号判断](%Dungeon#bossLevel:714-716)
+
+深渊强制深渊环境，入口出口之外有九次书房或空房选择、七次魔井或雕像房选择，不扣大房预算；走直线布局，监狱绘制器分别设置水草覆盖与平滑参数。父类成功才逐格把暗门换普通门，失败原样返回。初放目标十只，直接委托父类；到物品阶段才把入口、出口地形换成基座，在原出口放 `SanChikarahTranscend`，不改入口出口坐标。接着排入两类种子、体质药剂和随机浆果；在无堆的特殊地板上独立试放哨兵，未检查已有怪物，随后才调用父类散放。因此哨兵是额外的，重置只重跑初放，不再走这次扫描。[建图](%levels/ChasmLevel#build,initRooms,standardRooms,specialRooms,builder,painter) [单位和物品](%levels/ChasmLevel#nMobs,createMobs,createItems) [重置](%levels/Level#reset)
+
+父类按尺寸权重打乱标准房并循环取房，兼容旧标准房标记；每次生成怪物后抽格，按本层怪物和通行标志判断，失败不减配额。首只标记 `originalgen`，有余额时还能在同房再试一只，第二只没有这项赋值；最后压低怪物脚下高草并取消遮挡。深渊按层号抽飞行守护者，矿洞抽 Kupua 或 Gullin，矿洞配额还受护符、深度余数、随机数和地图大小影响。[初放](%levels/RegularLevel#nMobs,createMobs) [怪物表分支](%actors/mobs/Bestiary#mobClass:214-217,mobClass:230-247)
+
+父类先按盗窃加成和地图大小决定随机堆，再放待生成列表（卷轴避开明暗火陷阱）及遗骨；落点反复抽非入口标准房内可通行格，未排除其他堆。最后在空地或指定水格布隐藏陷阱并重建标志，所以矿洞装饰直接写地图后，散放仍使用前一轮通行标志。补怪则继承 Level，在这些深度要求已清场、总数不足，再试普通房位置，至多三十次，排除入口房、出口格、可见、占用或不可通行格；英雄活着且成功位置距其至少四格才加怪。不能从初放结束推断已清场：普通怪死亡的清场分支限于 3 至 24，英雄下楼的判定也排除了这些高层。[散放](%levels/RegularLevel#createItems,randomDropCell,placeTraps) [补怪](%levels/Level#respawner) [位置](%levels/RegularLevel#randomRespawnCell) [死亡](%actors/mobs/Mob#L582-L583) [下楼](%actors/hero/Hero#L948-L949) [排除范围](%Dungeon#notClearableLevel)
+
+深度 33 的坠落另有代价：清除时停、隐身和幽灵等后，如有复活十字架便移除，生命改成 1；持有基座奖励时也移除并清全局标记。存活才中断、按弱地板房决定落点模式并转入坠落换层；换层选择新建或加载后用坑位或随机重生格切入，场景落地再致残、按最大生命的整数分数抽伤害，致死回调记为坠落失败。[坠落和着地](%levels/features/Chasm#heroFall,heroLand) [换层](%scenes/InterlevelScene#fall) [落地入口](%scenes/GameScene#create:298-299)
+
+## 两张固定地图：先复制，再按标记放对象
+
+矿洞首领层在 48 见方的尺寸上复制模板，龙穴在 48×39 上复制另一模板；两者都先重建标志和清墙，之后父类还会再做一次。入口分别是 (17,44)、(5,37)，出口字段都为 0。两者的 `randomRespawnCell` 都固定返回 −1，继承的基础怪物配额为零，不能据此认为每个调用都安全：场景处理跨层掉落时直接拿返回值碎药、种植或落物，普通物品进 `drop` 就会访问负下标；而换层参数 −1 才会被换成出口。[首领层](%levels/MinesBossLevel#L41-L47,build,randomRespawnCell) [龙穴](%levels/DragonCaveLevel#L49-L56,build,randomRespawnCell) [基础配额与落物](%levels/Level#nMobs,drop) [跨层掉落](%scenes/GameScene#create:345-359) [切换](%Dungeon#switchLevel)
+
+首领层把普通推箱羊、转角羊两种标记解释为矿洞哨兵和亮塔，按索引向集合添加并定位，不抹标记；再在 (33,10) 加 Otiluke。固定箱中铁钥匙带当前深度，放 (30,44)，另在 (14,10) 放 Palantir。[模板](%levels/Layouts#MINE_BOSS,A,X) [放置](%levels/MinesBossLevel#createMobs,createItems)
+
+第一次 `press` 的对象恰是英雄时，先记 `entered`、锁层、通知显示消息，再检查坑和其他地形；不是切层即弹窗，也不等关闭才继续。按钮只隐藏窗口，英雄尝试上楼时深度超过 55 且锁定会回到就绪；Otiluke 死亡先解锁再调父类。子类在父类存取之后另用 `ENTERED` 存取布尔值，不能用父类 `locked` 代替：击杀后读档应已进入但未锁，下一步不能重新锁门。[进入与存取](%levels/MinesBossLevel#entered,ENTERED,storeInBundle,restoreFromBundle,press:72-83) [按钮](%windows/WndOtilukeMessage#L40-L45) [上楼](%actors/hero/Hero#actAscend:1097-1101) [解锁](%actors/mobs/Otiluke#die)
+
+龙穴初始已清场。创建先分配待发物品集合和六个长度十、初值为零的整数数组，再调用父类；建图时先调空的 `createSwitches`，再扫描四种羊标记，分别生成普通、转角、开关、黑羊，传送井分支没有实际生成逻辑；`createMobs` 本身为空。当前模板用墙、门、空地、奖堆、剪毛陷阱等，不含上述羊、开关、显物机关或传送井，不能把支持的分支说成默认谜题。奖堆逐格变骸骨堆，仅 `first` 为真才抽五分之一升级卷轴，其余抽 400 至 799 金币；末尾固定放暗影龙蛋，重复新建也放。[初始化与放置](%levels/DragonCaveLevel#create,createSwitches,createSheep,createMobs,createItems) [布局](%levels/SokobanLayouts2#DRAGON_CAVE,L6-L13) [范围](%~Random#Int:29-30)
+
+### 两种踩格调用不可合并
+
+非飞行英雄移动调用 `press(pos, hero)`，非飞行怪物移动调用 `mobPress(mob)`，后者从对象读位置。漂浮结束、冲击波推人也可把非英雄直接交给前者；冲击波扫格可传查不到角色的空值，时停补踩、念动力和当前层存在时的落物也会传空。念动力推怪和羊群法杖造羊则能直接走后者。故不可根据对象类型自动重新分派，尤其造层时全局层为空，落物不会补踩。[英雄](%actors/hero/Hero#move:1775-1784) [怪物](%actors/mobs/Mob#move:418-422) [漂浮](%actors/buffs/Levitation#detach) [冲击波](%items/wands/WandOfBlastWave#onZap,throwChar) [时停](%items/artifacts/TimekeepersHourglass#triggerPresses) [念动力](%items/wands/WandOfTelekinesis#onZap) [羊群](%items/wands/WandOfFlock#onZap) [落物](%levels/Level#drop:1021-1027)
+
+两张图的 `press` 都自行处理而不调父类。坑只对英雄立即坠落返回；高草践踏、井水生效、空对象炼金、开门各自处理，不自动消耗为陷阱。剪毛只对英雄触发，变羊只认普通推箱羊、开关羊、转角羊及法杖羊，不认独立的黑羊类。触发后可见才响，英雄中断，置失效陷阱并刷新，最后激活该格植物（可传空）。龙穴额外读取时停但没有据此延后；空对象踩剪毛只中断英雄和刷新，不消耗机关，羊毛毯无专门效果。[首领层](%levels/MinesBossLevel#press) [龙穴](%levels/DragonCaveLevel#press) [黑羊继承](%actors/mobs/npcs/SheepSokobanBlack#SheepSokobanBlack)
+
+剪毛处理会销毁羊并移除精灵；英雄随机选未装备物品，选到包再从中抽。非空、等级不超过五且不唯一才扣物品，非堆叠整件移除，堆叠先抽数量，复活十字架和两种指定卷轴在多件时仅扣一件；无合格物品则按当前生命的 95% 四舍五入伤害，死亡登记失败。末尾调用英雄 `next`，只有英雄正是当前行动者才清当前对象。变羊处理将普通、转角、开关推箱羊分别换为转角、停止、普通羊，原位延时加入；法杖羊虽能让地形失效，处理器并无对应替换。[剪毛](%levels/traps/FleecingTrap#trigger) [调度](%actors/Actor#next) [变羊](%levels/traps/ChangeSheepTrap#trigger) [延时加入](%scenes/GameScene#add:615-619)
+
+两图的 `mobPress` 遇非飞行怪入坑先死亡、播放坠落并返回。毒气、火、麻痹、毒、警报、闪电、抓握、召唤分别触发对应处理器；剪毛对所有怪调用，但上面四种羊加黑羊会把格子变毯，其余和普通陷阱一样变失效。门进入后贯穿默认分支，不消耗。改变陷阱时可见才响、更新地图，末尾激活原格植物并观察。首领层此路径不处理变羊，且清空格子的 `sheep` 标志始终为假；龙穴才另有变羊、显物和开关。[首领层](%levels/MinesBossLevel#mobPress) [龙穴](%levels/DragonCaveLevel#mobPress) [坠落](%levels/features/Chasm#mobFall)
+
+### 龙穴的备用机关和存档
+
+两组存档键区分待发集合、发放格数组和下一次序号，以及开关格、传送井格、每个开关指定的井和目的地、每口井当前目的地。父类存取后才写读这些数据，恢复逐项接回非空物品，不重新初始化开关。`addItemToGen` 忽略空物品，否则先加集合再按传入下标写格，即使集合去重仍写格；当前建图没有调用它。[状态与键](%levels/DragonCaveLevel#L59-L75) [存取与登记](%levels/DragonCaveLevel#storeInBundle,restoreFromBundle,addItemToGen,build,createItems)
+
+五类羊经怪物路径踩显物，先通知机关，再从集合优先移除第一件铁钥匙，无匹配则随机移除一件，按 `heapgenspots[prizeNo]` 落物，返回才递增并将机关改空。机关自身只为三类推箱羊置 `gen`，并不控制外层是否发放。空集合返回空，若走到堆的 `drop` 会解引用空物品；无参重载传空类型，非空集合在首次 `isInstance` 就失败，不能把后方的空值判断提前。集合遍历顺序也不是可按发放格配对的顺序。[显物](%levels/DragonCaveLevel#mobPress:356-365,genPrizeItem:136-138,genPrizeItem:141-163) [机关](%levels/traps/HeapGenTrap#trigger) [落物](%levels/Level#drop) [解引用](%items/Heap#drop:204-207)
+
+五类羊经 `mobPress` 踩开关时，用首个匹配开关的下标查井格和目的地，再查井格对应下标；地形仍为井才写当前目的地。这里 `trap` 为假，所以即便 `sheep` 为真也不清空开关。`press` 只要对象非空就沿同样查找，但把目的地强制改成 −1。两边都先通知开关处理器，它仅为三类推箱羊置标记。没有对应开关时直接用 −1 读数组，缺井下标且目标地形仍为井时则会越界写；网页应显式报错而不是产生名为 −1 的属性。[开启](%levels/DragonCaveLevel#mobPress:367-408,mobPress:453-459) [关闭](%levels/DragonCaveLevel#press:207-244) [标记](%levels/traps/ActivatePortalTrap#trigger)
+
+英雄经 `press` 踩井仅在找到井且当前目的地为正时传送。目的地可通行且无人或只有上述非黑四类羊时，可先毁羊铺毯，再显现、重新踩格、观察；否则最多调用十一次随机重生，龙穴恒得 −1，结果为提示失败，不改落点。[井](%levels/DragonCaveLevel#press:247-268,randomRespawnCell) [调用](%levels/traps/SokobanPortalTrap#trigger) [落点](%items/scrolls/ScrollOfTeleportation#teleportHeroLocation)

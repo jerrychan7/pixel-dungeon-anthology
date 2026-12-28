@@ -1,0 +1,10 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java** — 54 lines, 7 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+2	package com.github.epd.sprout.items.armor.glyphs;
+9	import com.github.epd.sprout.items.armor.Armor;
+10	import com.github.epd.sprout.items.armor.Armor.Glyph;
+12	import com.github.epd.sprout.plants.Earthroot;
+18	public class Entanglement extends Glyph {
+25		public int proc(Armor armor, Char attacker, Char defender, int damage) {
+27			int level = Math.max(0, armor.level);
+28			int levelRoots = Math.min(4, armor.level);
+33				Buff.affect(defender, Earthroot.Armor.class).level(5 * (level + 1));

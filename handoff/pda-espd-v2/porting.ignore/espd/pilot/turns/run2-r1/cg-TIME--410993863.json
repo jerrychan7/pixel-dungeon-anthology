@@ -1,0 +1,110 @@
+{
+  "symbol": "TIME",
+  "targets": [
+    {
+      "name": "TIME",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 54,
+      "id": "constant:c15f32112bebd6b6893dd025370374ce",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::TIME",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "TIME",
+        "kind": "constant",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 54,
+        "id": "constant:c15f32112bebd6b6893dd025370374ce",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::TIME",
+        "language": "java"
+      },
+      "roots": [
+        "constant:c15f32112bebd6b6893dd025370374ce"
+      ],
+      "callers": [
+        {
+          "id": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 57,
+          "relationships": [
+            "references"
+          ],
+          "lines": [],
+          "recursive": false
+        },
+        {
+          "id": "method:eb9fe9d3a119c8132b88ffef0f4dac2a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+          "startLine": 63,
+          "relationships": [
+            "references"
+          ],
+          "lines": [],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "target": "constant:c15f32112bebd6b6893dd025370374ce",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        },
+        {
+          "source": "method:eb9fe9d3a119c8132b88ffef0f4dac2a",
+          "target": "constant:c15f32112bebd6b6893dd025370374ce",
+          "kind": "references",
+          "metadata": {
+            "valueRef": true
+          },
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 57,
+      "relationships": [
+        "references"
+      ],
+      "lines": [],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 63,
+      "relationships": [
+        "references"
+      ],
+      "lines": [],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 100000,
+  "truncated": false
+}

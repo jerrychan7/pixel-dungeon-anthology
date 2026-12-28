@@ -1,0 +1,62 @@
+**app/src/main/java/com/github/epd/sprout/sprites/SpectralRatSprite.java** — 60 lines, 7 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.SpectralRat;
+6	import com.github.epd.sprout.effects.MagicMissile;
+7	import com.watabou.noosa.TextureFilm;
+8	import com.watabou.noosa.audio.Sample;
+9	import com.watabou.utils.Callback;
+10	
+11	public class SpectralRatSprite extends MobSprite {
+12	
+13		public SpectralRatSprite() {
+14			super();
+15	
+16			texture(Assets.SPECTRALRAT);
+17	
+18			TextureFilm frames = new TextureFilm(texture, 16, 15);
+19	
+20			idle = new Animation(2, true);
+21			idle.frames(frames, 0, 0, 0, 1);
+22	
+23			run = new Animation(10, true);
+24			run.frames(frames, 6, 7, 8, 9, 10);
+25	
+26			attack = new Animation(15, false);
+27			attack.frames(frames, 2, 3, 4, 5, 0);
+28	
+29			zap = attack.clone();
+30	
+31			die = new Animation(10, false);
+32			die.frames(frames, 11, 12, 13, 14);
+33	
+34			play(idle);
+35		}
+36	
+37		@Override
+38		public void zap(int cell) {
+39	
+40			turnTo(ch.pos, cell);
+41			play(zap);
+42	
+43			MagicMissile.shadow(parent, ch.pos, cell, new Callback() {
+44				@Override
+45				public void call() {
+46					((SpectralRat) ch).onZapComplete();
+47				}
+48			});
+49			Sample.INSTANCE.play(Assets.SND_ZAP);
+50		}
+51	
+52		@Override
+53		public void onComplete(Animation anim) {
+54			if (anim == zap) {
+55				idle();
+56			}
+57			super.onComplete(anim);
+58		}
+59	}
+60	

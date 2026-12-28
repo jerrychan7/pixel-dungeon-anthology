@@ -1,0 +1,133 @@
+**app/src/main/java/com/github/epd/sprout/items/consumables/TomeOfMastery.java** — 131 lines, 12 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java, app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.consumables;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Badges;
+6	import com.github.epd.sprout.actors.buffs.Blindness;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Fury;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.hero.HeroSubClass;
+11	import com.github.epd.sprout.effects.Speck;
+12	import com.github.epd.sprout.effects.SpellSprite;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.GameScene;
+16	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.github.epd.sprout.utils.Utils;
+19	import com.github.epd.sprout.windows.WndChooseWay;
+20	import com.watabou.noosa.audio.Sample;
+21	
+22	import java.util.ArrayList;
+23	
+24	public class TomeOfMastery extends Item {
+25	
+26		private static final String TXT_BLINDED = Messages.get(TomeOfMastery.class, "blinded");
+27	
+28		public static final float TIME_TO_READ = 10;
+29	
+30		public static final String AC_READ = Messages.get(TomeOfMastery.class, "ac_read");
+31	
+32		{
+33			stackable = false;
+34			name = Messages.get(this, "name");
+35			image = ItemSpriteSheet.MASTERY;
+36	
+37			unique = true;
+38		}
+39	
+40		@Override
+41		public ArrayList<String> actions(Hero hero) {
+42			ArrayList<String> actions = super.actions(hero);
+43			actions.add(AC_READ);
+44			return actions;
+45		}
+46	
+47		@Override
+48		public void execute(Hero hero, String action) {
+49			if (action.equals(AC_READ)) {
+50	
+51				if (hero.buff(Blindness.class) != null) {
+52					GLog.w(TXT_BLINDED);
+53					return;
+54				}
+55	
+56				curUser = hero;
+57	
+58				HeroSubClass way1 = null;
+59				HeroSubClass way2 = null;
+60				switch (hero.heroClass) {
+61					case WARRIOR:
+62						way1 = HeroSubClass.GLADIATOR;
+63						way2 = HeroSubClass.BERSERKER;
+64						break;
+65					case MAGE:
+66						way1 = HeroSubClass.BATTLEMAGE;
+67						way2 = HeroSubClass.WARLOCK;
+68						break;
+69					case ROGUE:
+70						way1 = HeroSubClass.FREERUNNER;
+71						way2 = HeroSubClass.ASSASSIN;
+72						break;
+73					case HUNTRESS:
+74						way1 = HeroSubClass.SNIPER;
+75						way2 = HeroSubClass.WARDEN;
+76						break;
+77				}
+78				GameScene.show(new WndChooseWay(this, way1, way2));
+79	
+80			} else {
+81	
+82				super.execute(hero, action);
+83	
+84			}
+85		}
+86	
+87		@Override
+88		public boolean doPickUp(Hero hero) {
+89			Badges.validateMastery();
+90			return super.doPickUp(hero);
+91		}
+92	
+93		@Override
+94		public boolean isUpgradable() {
+95			return false;
+96		}
+97	
+98		@Override
+99		public boolean isIdentified() {
+100			return true;
+101		}
+102	
+103		@Override
+104		public String info() {
+105			return Messages.get(this, "desc");
+106		}
+107	
+108		public void choose(HeroSubClass way) {
+109	
+110			detach(curUser.belongings.backpack);
+111	
+112			curUser.spend(TomeOfMastery.TIME_TO_READ);
+113			curUser.busy();
+114	
+115			curUser.subClass = way;
+116	
+117			curUser.sprite.operate(curUser.pos);
+118			Sample.INSTANCE.play(Assets.SND_MASTERY);
+119	
+120			SpellSprite.show(curUser, SpellSprite.MASTERY);
+121			curUser.sprite.emitter().burst(Speck.factory(Speck.MASTERY), 12);
+122			GLog.w(Messages.get(this, "way"),
+123					Utils.capitalize(way.title()));
+124	
+125			if (way == HeroSubClass.BERSERKER
+126					&& curUser.HP <= curUser.HT * Fury.LEVEL) {
+127				Buff.affect(curUser, Fury.class);
+128			}
+129		}
+130	}
+131	

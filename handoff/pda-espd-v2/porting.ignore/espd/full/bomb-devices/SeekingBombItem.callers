@@ -1,0 +1,13 @@
+
+Callers of "SeekingBombItem" (3):
+
+class com.github.epd.sprout.items.bombs::SeekingBombItem (java) — app/src/main/java/com/github/epd/sprout/items/bombs/SeekingBombItem.java:18
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java:14
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:31
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:133
+

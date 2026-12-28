@@ -1,0 +1,51 @@
+**app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java** — 49 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.GraveProtector;
+6	import com.github.epd.sprout.effects.Lightning;
+7	import com.watabou.noosa.TextureFilm;
+8	
+9	public class GraveProtectorSprite extends MobSprite {
+10	
+11		public GraveProtectorSprite() {
+12			super();
+13	
+14			texture(Assets.DEWPROTECTOR);
+15	
+16			TextureFilm frames = new TextureFilm(texture, 12, 15);
+17	
+18			idle = new Animation(2, true);
+19			idle.frames(frames, 0, 0, 0, 0, 0, 1, 1);
+20	
+21			run = new Animation(15, true);
+22			run.frames(frames, 2, 3, 4, 5, 6, 7);
+23	
+24			attack = new Animation(12, false);
+25			attack.frames(frames, 8, 9, 10);
+26	
+27			zap = attack.clone();
+28	
+29			die = new Animation(5, false);
+30			die.frames(frames, 11, 12, 13, 14, 15, 15);
+31	
+32			play(idle);
+33		}
+34	
+35		@Override
+36		public void zap(int pos) {
+37	
+38			parent.add(new Lightning(ch.pos, pos, (GraveProtector) ch));
+39	
+40			turnTo(ch.pos, pos);
+41			play(zap);
+42		}
+43	
+44		@Override
+45		public int blood() {
+46			return 0xFFcdcdb7;
+47		}
+48	}
+49	

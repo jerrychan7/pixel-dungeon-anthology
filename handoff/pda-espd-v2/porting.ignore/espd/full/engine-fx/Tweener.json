@@ -1,0 +1,356 @@
+{
+  "symbol": "Tweener",
+  "targets": [
+    {
+      "name": "Tweener",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+      "startLine": 7,
+      "id": "class:0e6fc364e2b7e25d949f2d4a664cf141",
+      "qualifiedName": "com.watabou.noosa.tweeners::Tweener",
+      "language": "java"
+    },
+    {
+      "name": "Tweener",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+      "startLine": 16,
+      "id": "method:f57fd2c2adbc4e2a44024fb31fb6f5ef",
+      "qualifiedName": "com.watabou.noosa.tweeners::Tweener::Tweener",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "Tweener.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Tweener",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+        "startLine": 7,
+        "id": "class:0e6fc364e2b7e25d949f2d4a664cf141",
+        "qualifiedName": "com.watabou.noosa.tweeners::Tweener",
+        "language": "java"
+      },
+      "roots": [
+        "class:0e6fc364e2b7e25d949f2d4a664cf141"
+      ],
+      "callers": [
+        {
+          "id": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4498a0b04d038681dc882287f83c1663",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:4ae80196c3ccf24c035a48d611bf3647",
+          "name": "motion",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 57,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:aa83ec1f9812ca0e9ed63f897993ed71",
+          "name": "jumpTweener",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 68,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:20e89a2ac1a55eee991bd5b76e0b9952",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 397,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            398
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3a72d33b9d1da120f712cbc010e6147b",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 69,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            70
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "target": "class:0e6fc364e2b7e25d949f2d4a664cf141",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.Tweener"
+          },
+          "line": 26,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4498a0b04d038681dc882287f83c1663",
+          "target": "class:0e6fc364e2b7e25d949f2d4a664cf141",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.Tweener"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:4ae80196c3ccf24c035a48d611bf3647",
+          "target": "class:0e6fc364e2b7e25d949f2d4a664cf141",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Tweener"
+          },
+          "line": 57,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "field:aa83ec1f9812ca0e9ed63f897993ed71",
+          "target": "class:0e6fc364e2b7e25d949f2d4a664cf141",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Tweener"
+          },
+          "line": 68,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:20e89a2ac1a55eee991bd5b76e0b9952",
+          "target": "class:0e6fc364e2b7e25d949f2d4a664cf141",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Tweener"
+          },
+          "line": 398,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:3a72d33b9d1da120f712cbc010e6147b",
+          "target": "class:0e6fc364e2b7e25d949f2d4a664cf141",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Tweener"
+          },
+          "line": 70,
+          "column": 24,
+          "provenance": null
+        }
+      ],
+      "total": 6,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Tweener",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+        "startLine": 16,
+        "id": "method:f57fd2c2adbc4e2a44024fb31fb6f5ef",
+        "qualifiedName": "com.watabou.noosa.tweeners::Tweener::Tweener",
+        "language": "java"
+      },
+      "roots": [
+        "method:f57fd2c2adbc4e2a44024fb31fb6f5ef"
+      ],
+      "callers": [
+        {
+          "id": "method:98891cd8be5d1fd87b393b2878f4db12",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+          "startLine": 55,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            55
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:98891cd8be5d1fd87b393b2878f4db12",
+          "target": "method:f57fd2c2adbc4e2a44024fb31fb6f5ef",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Tweener"
+          },
+          "line": 55,
+          "column": 18,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "motion",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 57,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "jumpTweener",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 68,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 397,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        398
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 69,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        70
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/Tweener.java",
+      "startLine": 55,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        55
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 7,
+  "limit": 3000,
+  "truncated": false
+}

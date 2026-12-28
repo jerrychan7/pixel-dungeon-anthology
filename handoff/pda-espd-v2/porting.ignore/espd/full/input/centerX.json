@@ -1,0 +1,86 @@
+{
+  "symbol": "centerX",
+  "targets": [
+    {
+      "name": "centerX",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+      "startLine": 60,
+      "id": "method:04d0e850079abb5f379761fbd0b3a8f7",
+      "qualifiedName": "com.watabou.noosa.ui::Component::centerX",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Component.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "centerX",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Component.java",
+        "startLine": 60,
+        "id": "method:04d0e850079abb5f379761fbd0b3a8f7",
+        "qualifiedName": "com.watabou.noosa.ui::Component::centerX",
+        "language": "java"
+      },
+      "roots": [
+        "method:04d0e850079abb5f379761fbd0b3a8f7"
+      ],
+      "callers": [
+        {
+          "id": "method:68743dc813ed31ddb7fee4b4816e566d",
+          "name": "pickup",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 253,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            254
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:68743dc813ed31ddb7fee4b4816e566d",
+          "target": "method:04d0e850079abb5f379761fbd0b3a8f7",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "btnInventory.centerX"
+          },
+          "line": 254,
+          "column": 23,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "pickup",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 253,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        254
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 2000,
+  "truncated": false
+}

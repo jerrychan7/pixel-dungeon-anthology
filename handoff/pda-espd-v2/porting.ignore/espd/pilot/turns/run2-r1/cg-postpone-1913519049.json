@@ -1,0 +1,221 @@
+{
+  "symbol": "postpone",
+  "targets": [
+    {
+      "name": "postpone",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 34,
+      "id": "method:c6951a2088e066e0d866b7938f730d96",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::postpone",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "postpone",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 34,
+        "id": "method:c6951a2088e066e0d866b7938f730d96",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::postpone",
+        "language": "java"
+      },
+      "roots": [
+        "method:c6951a2088e066e0d866b7938f730d96"
+      ],
+      "callers": [
+        {
+          "id": "method:2f1e87f3942b5492506aefeb920d33f4",
+          "name": "hit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Combo.java",
+          "startLine": 30,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            36,
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:33ab9859e5fac60a2d796d88b54bf06f",
+          "name": "add",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+          "startLine": 272,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            285
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:48da4c3c6a4cbc6caf4684f10a5fa009",
+          "name": "attachTo",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java",
+          "startLine": 83,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            86
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d94cc5fdc3c4b6777ef8df11054ffda6",
+          "name": "prolong",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+          "startLine": 91,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            94
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:2f1e87f3942b5492506aefeb920d33f4",
+          "target": "method:c6951a2088e066e0d866b7938f730d96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "postpone"
+          },
+          "line": 36,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:2f1e87f3942b5492506aefeb920d33f4",
+          "target": "method:c6951a2088e066e0d866b7938f730d96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "postpone"
+          },
+          "line": 41,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:33ab9859e5fac60a2d796d88b54bf06f",
+          "target": "method:c6951a2088e066e0d866b7938f730d96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "postpone"
+          },
+          "line": 285,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:48da4c3c6a4cbc6caf4684f10a5fa009",
+          "target": "method:c6951a2088e066e0d866b7938f730d96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "postpone"
+          },
+          "line": 86,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:d94cc5fdc3c4b6777ef8df11054ffda6",
+          "target": "method:c6951a2088e066e0d866b7938f730d96",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "buff.postpone"
+          },
+          "line": 94,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "hit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Combo.java",
+      "startLine": 30,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        36,
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "add",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java",
+      "startLine": 272,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        285
+      ],
+      "recursive": false
+    },
+    {
+      "name": "attachTo",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java",
+      "startLine": 83,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        86
+      ],
+      "recursive": false
+    },
+    {
+      "name": "prolong",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 91,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        94
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 100000,
+  "truncated": false
+}

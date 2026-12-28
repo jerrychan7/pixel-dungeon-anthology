@@ -1,0 +1,10 @@
+
+Callers of "SeekingClusterBombNPC" (2):
+
+class com.github.epd.sprout.actors.mobs.npcs::SeekingClusterBombNPC (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:17
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:7
+
+method      spawnAt [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:97, 99
+

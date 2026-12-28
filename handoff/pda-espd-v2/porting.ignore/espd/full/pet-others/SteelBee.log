@@ -1,0 +1,135 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java** — 133 lines, 20 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java, app/src/main/java/com/github/epd/sprout/sprites/SteelBeeSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Amok;
+7	import com.github.epd.sprout.actors.buffs.Poison;
+8	import com.github.epd.sprout.levels.Level;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.SteelBeeSprite;
+11	import com.watabou.utils.Bundle;
+12	import com.watabou.utils.Random;
+13	
+14	import java.util.HashSet;
+15	
+16	public class SteelBee extends Mob {
+17	
+18		{
+19			name = Messages.get(this, "name");
+20			spriteClass = SteelBeeSprite.class;
+21	
+22			viewDistance = 8;
+23	
+24			flying = true;
+25			state = HUNTING;
+26		}
+27	
+28		private int level;
+29	
+30		// -1 refers to a pot that has gone missing.
+31		private int potPos;
+32		// -1 for no owner
+33		private int potHolder;
+34	
+35		private static final String LEVEL = "level";
+36		private static final String POTPOS = "potpos";
+37		private static final String POTHOLDER = "potholder";
+38	
+39		@Override
+40		public void storeInBundle(Bundle bundle) {
+41			super.storeInBundle(bundle);
+42			bundle.put(LEVEL, level);
+43			bundle.put(POTPOS, potPos);
+44			bundle.put(POTHOLDER, potHolder);
+45		}
+46	
+47		@Override
+48		public void restoreFromBundle(Bundle bundle) {
+49			super.restoreFromBundle(bundle);
+50			spawn(bundle.getInt(LEVEL));
+51			potPos = bundle.getInt(POTPOS);
+52			potHolder = bundle.getInt(POTHOLDER);
+53		}
+54	
+55		public void spawn(int level) {
+56			this.level = level;
+57	
+58			HT = (10 + level) * 10;
+59			defenseSkill = 9 + level * 2;
+60		}
+61	
+62		public void setPotInfo(int potPos, Char potHolder) {
+63			this.potPos = potPos;
+64			if (potHolder == null)
+65				this.potHolder = -1;
+66			else
+67				this.potHolder = potHolder.id();
+68		}
+69	
+70		@Override
+71		public int attackSkill(Char target) {
+72			return defenseSkill;
+73		}
+74	
+75		@Override
+76		public int damageRoll() {
+77			return Random.NormalIntRange(HT / 10, HT / 4);
+78		}
+79	
+80		@Override
+81		public int attackProc(Char enemy, int damage) {
+82			if (enemy instanceof Mob) {
+83				((Mob) enemy).aggro(this);
+84			}
+85			return damage;
+86		}
+87	
+88		@Override
+89		protected Char chooseEnemy() {
+90	
+91			if (enemy == null || !enemy.isAlive()) {
+92				HashSet<Mob> enemies = new HashSet<Mob>();
+93				for (Mob mob : Dungeon.level.mobs) {
+94					if (!(mob instanceof Bee) && mob.hostile && Level.fieldOfView[mob.pos]) {
+95						enemies.add(mob);
+96					}
+97				}
+98	
+99				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+100			}
+101	
+102			return enemy;
+103		}
+104	
+105	
+106		@Override
+107		protected boolean getCloser(int target) {
+108			if (enemy != null) {
+109				target = enemy.pos;
+110			} else {
+111				target = Dungeon.hero.pos;
+112			}
+113			return super.getCloser(target);
+114		}
+115	
+116	
+117		@Override
+118		public String description() {
+119			return Messages.get(this, "desc");
+120		}
+121	
+122		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+123	
+124		static {
+125			IMMUNITIES.add(Poison.class);
+126			IMMUNITIES.add(Amok.class);
+127		}
+128	
+129		@Override
+130		public HashSet<Class<?>> immunities() {
+131			return IMMUNITIES;
+132		}
+133	}

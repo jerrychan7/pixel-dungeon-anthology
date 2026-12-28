@@ -1,0 +1,10 @@
+
+Callers of "CLEARED" (2):
+
+constant com.github.epd.sprout.levels::Level::CLEARED (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:179
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:459
+
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:390
+

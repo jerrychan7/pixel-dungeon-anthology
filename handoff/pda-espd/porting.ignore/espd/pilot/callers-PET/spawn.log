@@ -1,0 +1,22 @@
+
+Callers of "spawn" (6):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::spawn (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:102
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:277
+
+method      spawnPet
+  app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java:202
+
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/ShadowDragonEgg.java:188
+
+method      eggHatch
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:218
+
+method      spawnPet
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:648
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java:97
+

@@ -1,0 +1,28 @@
+
+Callers of "attack" (8):
+
+method com.github.epd.sprout.actors::Char::attack (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:124
+method      onAttackComplete
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:446
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:411
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:645
+
+method      onAttackComplete
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1796
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:124
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:436
+
+method      shoot
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:301
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:173
+

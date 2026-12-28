@@ -1,0 +1,212 @@
+**app/src/main/java/com/watabou/noosa/NinePatch.java** — 210 lines, 36 symbols · used by 14 files: app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java, app/src/main/java/com/github/epd/sprout/Chrome.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/ui/NewRedButton.java, app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java, app/src/main/java/com/github/epd/sprout/ui/SpellButton.java, app/src/main/java/com/github/epd/sprout/ui/StatusPane.java, app/src/main/java/com/github/epd/sprout/ui/Tag.java, +6 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import android.graphics.RectF;
+5	
+6	import com.watabou.gltextures.SmartTexture;
+7	import com.watabou.gltextures.TextureCache;
+8	import com.watabou.glwrap.Quad;
+9	import com.watabou.glwrap.Vertexbuffer;
+10	
+11	import java.nio.FloatBuffer;
+12	
+13	public class NinePatch extends Visual {
+14	
+15		public SmartTexture texture;
+16	
+17		protected float[] vertices;
+18		protected FloatBuffer quads;
+19		protected Vertexbuffer buffer;
+20	
+21		protected RectF outterF;
+22		protected RectF innerF;
+23	
+24		protected int marginLeft;
+25		protected int marginRight;
+26		protected int marginTop;
+27		protected int marginBottom;
+28	
+29		protected float nWidth;
+30		protected float nHeight;
+31	
+32		protected boolean flipHorizontal;
+33		protected boolean flipVertical;
+34	
+35		protected boolean dirty;
+36	
+37		public NinePatch(Object tx, int margin) {
+38			this(tx, margin, margin, margin, margin);
+39		}
+40	
+41		public NinePatch(Object tx, int left, int top, int right, int bottom) {
+42			this(tx, 0, 0, 0, 0, left, top, right, bottom);
+43		}
+44	
+45		public NinePatch(Object tx, int x, int y, int w, int h, int margin) {
+46			this(tx, x, y, w, h, margin, margin, margin, margin);
+47		}
+48	
+49		public NinePatch(Object tx, int x, int y, int w, int h, int left, int top, int right, int bottom) {
+50			super(0, 0, 0, 0);
+51	
+52			texture = TextureCache.get(tx);
+53			w = w == 0 ? texture.width : w;
+54			h = h == 0 ? texture.height : h;
+55	
+56			nWidth = width = w;
+57			nHeight = height = h;
+58	
+59			vertices = new float[16];
+60			quads = Quad.createSet(9);
+61	
+62			marginLeft = left;
+63			marginRight = right;
+64			marginTop = top;
+65			marginBottom = bottom;
+66	
+67			outterF = texture.uvRect(x, y, x + w, y + h);
+68			innerF = texture.uvRect(x + left, y + top, x + w - right, y + h - bottom);
+69	
+70			updateVertices();
+71		}
+72	
+73		protected void updateVertices() {
+74	
+75			quads.position(0);
+76	
+77			float right = width - marginRight;
+78			float bottom = height - marginBottom;
+79	
+80			float outleft = flipHorizontal ? outterF.right : outterF.left;
+81			float outright = flipHorizontal ? outterF.left : outterF.right;
+82			float outtop = flipVertical ? outterF.bottom : outterF.top;
+83			float outbottom = flipVertical ? outterF.top : outterF.bottom;
+84	
+85			float inleft = flipHorizontal ? innerF.right : innerF.left;
+86			float inright = flipHorizontal ? innerF.left : innerF.right;
+87			float intop = flipVertical ? innerF.bottom : innerF.top;
+88			float inbottom = flipVertical ? innerF.top : innerF.bottom;
+89	
+90			Quad.fill(vertices,
+91					0, marginLeft, 0, marginTop, outleft, inleft, outtop, intop);
+92			quads.put(vertices);
+93			Quad.fill(vertices,
+94					marginLeft, right, 0, marginTop, inleft, inright, outtop, intop);
+95			quads.put(vertices);
+96			Quad.fill(vertices,
+97					right, width, 0, marginTop, inright, outright, outtop, intop);
+98			quads.put(vertices);
+99	
+100			Quad.fill(vertices,
+101					0, marginLeft, marginTop, bottom, outleft, inleft, intop, inbottom);
+102			quads.put(vertices);
+103			Quad.fill(vertices,
+104					marginLeft, right, marginTop, bottom, inleft, inright, intop, inbottom);
+105			quads.put(vertices);
+106			Quad.fill(vertices,
+107					right, width, marginTop, bottom, inright, outright, intop, inbottom);
+108			quads.put(vertices);
+109	
+110			Quad.fill(vertices,
+111					0, marginLeft, bottom, height, outleft, inleft, inbottom, outbottom);
+112			quads.put(vertices);
+113			Quad.fill(vertices,
+114					marginLeft, right, bottom, height, inleft, inright, inbottom, outbottom);
+115			quads.put(vertices);
+116			Quad.fill(vertices,
+117					right, width, bottom, height, inright, outright, inbottom, outbottom);
+118			quads.put(vertices);
+119	
+120			dirty = true;
+121		}
+122	
+123		public int marginLeft() {
+124			return marginLeft;
+125		}
+126	
+127		public int marginRight() {
+128			return marginRight;
+129		}
+130	
+131		public int marginTop() {
+132			return marginTop;
+133		}
+134	
+135		public int marginBottom() {
+136			return marginBottom;
+137		}
+138	
+139		public int marginHor() {
+140			return marginLeft + marginRight;
+141		}
+142	
+143		public int marginVer() {
+144			return marginTop + marginBottom;
+145		}
+146	
+147		public float innerWidth() {
+148			return width - marginLeft - marginRight;
+149		}
+150	
+151		public float innerHeight() {
+152			return height - marginTop - marginBottom;
+153		}
+154	
+155		public float innerRight() {
+156			return width - marginRight;
+157		}
+158	
+159		public float innerBottom() {
+160			return height - marginBottom;
+161		}
+162	
+163		public void flipHorizontal(boolean value) {
+164			flipHorizontal = value;
+165			updateVertices();
+166		}
+167	
+168	
+169		public void size(float width, float height) {
+170			this.width = width;
+171			this.height = height;
+172			updateVertices();
+173		}
+174	
+175		@Override
+176		public void draw() {
+177	
+178			super.draw();
+179	
+180			if (dirty) {
+181				if (buffer == null)
+182					buffer = new Vertexbuffer(quads);
+183				else
+184					buffer.updateVertices(quads);
+185				dirty = false;
+186			}
+187	
+188			NoosaScript script = NoosaScript.get();
+189	
+190			texture.bind();
+191	
+192			script.camera(camera());
+193	
+194			script.uModel.valueM4(matrix);
+195			script.lighting(
+196					rm, gm, bm, am,
+197					ra, ga, ba, aa);
+198	
+199			script.drawQuadSet(buffer, 9, 0);
+200	
+201		}
+202	
+203		@Override
+204		public void destroy() {
+205			super.destroy();
+206			if (buffer != null)
+207				buffer.delete();
+208		}
+209	}
+210	

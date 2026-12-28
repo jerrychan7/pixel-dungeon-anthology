@@ -1,0 +1,5 @@
+WndInfoBuff.java WndInfoBuff 36
+WndLangs.java WndLangs 88
+WndLangs.java onClick 127,135,150
+Toolbar.java onSelect 289,297,303
+WndInfoMob.java MobTitle 41

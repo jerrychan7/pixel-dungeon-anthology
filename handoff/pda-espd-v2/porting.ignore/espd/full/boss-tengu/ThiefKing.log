@@ -1,0 +1,116 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java** — 114 lines, 13 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.items.consumables.AdamantRing;
+7	import com.github.epd.sprout.items.Gold;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+10	import com.github.epd.sprout.levels.traps.LightningTrap;
+11	import com.github.epd.sprout.mechanics.Ballistica;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.ThiefKingSprite;
+15	import com.github.epd.sprout.ui.BossHealthBar;
+16	import com.watabou.utils.Bundle;
+17	import com.watabou.utils.Callback;
+18	import com.watabou.utils.Random;
+19	
+20	import java.util.HashSet;
+21	
+22	public class ThiefKing extends Mob implements Callback {
+23	
+24	
+25		{
+26			name = Messages.get(this, "name");
+27			spriteClass = ThiefKingSprite.class;
+28	
+29			HP = HT = 500;
+30			defenseSkill = 28;
+31	
+32			EXP = 16;
+33			maxLvl = 14;
+34			flying = true;
+35	
+36			properties.add(Property.UNDEAD);
+37			properties.add(Property.BOSS);
+38		}
+39	
+40		@Override
+41		public int damageRoll() {
+42			return Random.NormalIntRange(20, 70);
+43		}
+44	
+45		@Override
+46		public int attackSkill(Char target) {
+47			return 25;
+48		}
+49	
+50		@Override
+51		public int dr() {
+52			return 14;
+53		}
+54	
+55		@Override
+56		protected boolean canAttack(Char enemy) {
+57			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+58		}
+59	
+60		@Override
+61		public void die(Object cause) {
+62	
+63			GameScene.bossSlain();
+64			Item.autocollect(new AdamantRing(), pos);
+65			Dungeon.level.drop(new Gold(Random.Int(1900, 4000)), pos).sprite.drop();
+66			super.die(cause);
+67	
+68			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.2f){
+69				Dungeon.limitedDrops.armband.drop();
+70				Item.autocollect(new MasterThievesArmband(), pos);
+71			}
+72	
+73			Dungeon.banditkingkilled = true;
+74	
+75			yell(Messages.get(this, "die"));
+76	
+77		}
+78	
+79	
+80		@Override
+81		public void call() {
+82			next();
+83		}
+84	
+85		@Override
+86		public void notice() {
+87			super.notice();
+88			BossHealthBar.assignBoss(this);
+89			yell(Messages.get(this, "notice", Dungeon.hero.givenName()));
+90		}
+91	
+92		@Override
+93		public void restoreFromBundle(Bundle bundle) {
+94			super.restoreFromBundle(bundle);
+95			BossHealthBar.assignBoss(this);
+96		}
+97	
+98		@Override
+99		public String description() {
+100			return Messages.get(this, "desc");
+101		}
+102	
+103		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+104	
+105		static {
+106			RESISTANCES.add(LightningTrap.Electricity.class);
+107		}
+108	
+109		@Override
+110		public HashSet<Class<?>> resistances() {
+111			return RESISTANCES;
+112		}
+113	}
+114	

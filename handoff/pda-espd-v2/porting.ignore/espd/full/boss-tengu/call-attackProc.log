@@ -1,0 +1,208 @@
+
+Callers of "attackProc" — 44 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors::Char::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:236 (7):
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:75
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:36
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:37
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:43
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:138
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:73
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:42
+
+
+method com.github.epd.sprout.actors.hero::Hero::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1194 (1):
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:236
+
+
+method com.github.epd.sprout.actors.mobs::Albino::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Albino.java:30 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BanditKing::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:56 (1):
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:120
+
+
+method com.github.epd.sprout.actors.mobs::Bat::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bat.java:58 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Bee::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:82 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueCat::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java:110 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::BlueWraith::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:42 (1):
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:99
+
+
+method com.github.epd.sprout.actors.mobs::BrownBat::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::DemonGoo::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:151 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Elemental::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java:59 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::GoldThief::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java:141 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Goo::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:103 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::King::Undead::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:296 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Lichen::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Lichen.java:45 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Mimic::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:71 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::MineSentinel::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:200 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Monk::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:76 (1):
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:28
+
+
+method com.github.epd.sprout.actors.mobs::PoisonGoo::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:83 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::RedWraith::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:86 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Scorpio::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:64 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SeekingBomb::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:40 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SeekingClusterBomb::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:41 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Senior::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Senior.java:23 (1):
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Monk.java:76
+
+
+method com.github.epd.sprout.actors.mobs::Sentinel::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:106 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand1::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand1.java:66 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonHand2::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java:67 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SkeletonKing::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonKing.java:72 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SokobanSentinel::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:149 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Spinner::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Statue::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:101 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::SteelBee::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:80 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Succubus::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:57 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Thief::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:120 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Wraith::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:99 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::RottingFist::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:281 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Yog::InfectingFist::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:504 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::FetidRat::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:385 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::Ghost::GnollTrickster::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:460 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::MirrorImage::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:73 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::SeekingBombNPC::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:34 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.npcs::SeekingClusterBombNPC::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingClusterBombNPC.java:35 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Scorpion::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:81 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs.pets::Spider::attackProc (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:83 (0):
+
+  (no callers)

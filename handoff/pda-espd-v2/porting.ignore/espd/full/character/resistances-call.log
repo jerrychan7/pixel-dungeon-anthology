@@ -1,0 +1,10 @@
+
+Callers of "resistances" (2):
+
+method com.github.epd.sprout.actors::Char::resistances (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:549
+method      resistances
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1952
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:271
+

@@ -1,0 +1,14 @@
+**call** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:132
+**Signature:** `void ()`
+
+```java
+132		@Override
+133		public void call() {
+134			next();
+135		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** next (app/src/main/java/com/github/epd/sprout/actors/Actor.java:148)
+**Called by ←** call (app/src/main/java/com/watabou/utils/Callback.java:6) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:132]

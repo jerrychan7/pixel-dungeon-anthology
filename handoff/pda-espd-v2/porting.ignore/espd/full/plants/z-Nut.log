@@ -1,0 +1,6 @@
+13	public class Nut extends Food {
+17			image = ItemSpriteSheet.SEED_DUNGEONNUT;
+30				switch (Random.Int(10)) {
+33						Buff.affect(hero, Barkskin.class).level(hero.HT / 4);
+41			return Messages.get(this, "desc");
+46			return 20 * quantity;

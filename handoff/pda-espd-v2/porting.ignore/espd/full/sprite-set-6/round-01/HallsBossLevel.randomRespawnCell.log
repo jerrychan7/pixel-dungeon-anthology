@@ -1,0 +1,13 @@
+**randomRespawnCell** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:149
+**Signature:** `int ()`
+
+```java
+149		@Override
+150		public int randomRespawnCell() {
+151			return -1;
+152		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** randomRespawnCell (app/src/main/java/com/github/epd/sprout/levels/Level.java:784) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:149]

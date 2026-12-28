@@ -1,0 +1,108 @@
+ui/QuickSlotButton
+126						} else if (item instanceof Key && !(item instanceof SkeletonKey)) {
+items/teleporter/OtilukesJournal
+202						SkeletonKey key = Dungeon.hero.belongings.getItem(SkeletonKey.class);
+213						SkeletonKey key = Dungeon.hero.belongings.getItem(SkeletonKey.class);
+320				IronKey key = hero.belongings.getKey(IronKey.class, Dungeon.depth);
+items/DewVial
+364				if (item instanceof Bag) {
+365					for (Item bagItem : ((Bag) item).items) {
+items/Generator
+183				return item instanceof Bag ? Integer.MAX_VALUE
+items/scrolls/ScrollOfRemoveCurse
+36					curUser.belongings.backpack.items.toArray(new Item[0]));
+75				if (item instanceof Bag) {
+76					for (Item bagItem : ((Bag) item).items) {
+levels/traps/FleecingTrap
+49					Bag bag = hero.belongings.backpack;
+51					if (item instanceof Bag) {
+52						bag = (Bag) item;
+53						item = Random.element(bag.items);
+57							item.detachAll(bag);
+63									item.detach(bag);
+66								item.detach(bag);
+levels/rooms/special/VaultRoom
+35					level.addItemToSpawn(new GoldenKey(Dungeon.depth));
+47					level.addItemToSpawn(new GoldenKey(Dungeon.depth));
+57			level.addItemToSpawn(new IronKey(Dungeon.depth));
+levels/rooms/special/ArmoryRoom
+52			level.addItemToSpawn(new IronKey(Dungeon.depth));
+levels/rooms/special/TreasuryRoom
+50			level.addItemToSpawn(new IronKey(Dungeon.depth));
+levels/rooms/special/LaboratoryRoom
+58			level.addItemToSpawn(new IronKey(Dungeon.depth));
+levels/rooms/special/LibraryRoom
+65			level.addItemToSpawn(new IronKey(Dungeon.depth));
+levels/rooms/special/CryptRoom
+28			level.addItemToSpawn(new IronKey(Dungeon.depth));
+levels/rooms/special/StatueRoom
+26			level.addItemToSpawn(new IronKey(Dungeon.depth));
+levels/SafeLevel
+305						drop(genPrizeItem(IronKey.class), heapgenspots[prizeNo]);
+517				addItemToGen(new IronKey(Dungeon.depth), 0, 23 + getWidth() * 17);
+levels/SokobanCastle
+421						drop(genPrizeItem(IronKey.class), heapgenspots[prizeNo]);
+654			addItemToGen(new IronKey(Dungeon.depth), 0, 24 + getWidth() * 22);
+655			addItemToGen(new IronKey(Dungeon.depth), 1, 24 + getWidth() * 22);
+656			addItemToGen(new IronKey(Dungeon.depth), 2, 24 + getWidth() * 22);
+657			addItemToGen(new IronKey(Dungeon.depth), 3, 24 + getWidth() * 22);
+658			addItemToGen(new IronKey(Dungeon.depth), 4, 24 + getWidth() * 22);
+659			addItemToGen(new IronKey(Dungeon.depth), 5, 24 + getWidth() * 22);
+levels/SokobanIntroLevel
+328						drop(genPrizeItem(IronKey.class), heapgenspots[prizeNo]);
+600			addItemToGen(new IronKey(Dungeon.depth), 0, 24 + getWidth() * 21);
+levels/SokobanPuzzlesLevel
+421						drop(genPrizeItem(IronKey.class), heapgenspots[prizeNo]);
+680			addItemToGen(new IronKey(Dungeon.depth), 0, 15 + getWidth() * 11);
+681			addItemToGen(new IronKey(Dungeon.depth), 1, 16 + getWidth() * 17);
+682			addItemToGen(new IronKey(Dungeon.depth), 2, 16 + getWidth() * 35);
+683			addItemToGen(new IronKey(Dungeon.depth), 3, 20 + getWidth() * 38);
+684			addItemToGen(new IronKey(Dungeon.depth), 4, 27 + getWidth() * 35);
+685			addItemToGen(new IronKey(Dungeon.depth), 5, 33 + getWidth() * 31);
+levels/SokobanTeleportLevel
+423						drop(genPrizeItem(IronKey.class), heapgenspots[prizeNo]);
+724			addItemToGen(new IronKey(Dungeon.depth), 0, 8 + getWidth() * 18);
+725			addItemToGen(new IronKey(Dungeon.depth), 1, 8 + getWidth() * 18);
+726			addItemToGen(new IronKey(Dungeon.depth), 2, 8 + getWidth() * 18);
+727			addItemToGen(new IronKey(Dungeon.depth), 3, 8 + getWidth() * 18);
+728			addItemToGen(new IronKey(Dungeon.depth), 4, 8 + getWidth() * 18);
+729			addItemToGen(new IronKey(Dungeon.depth), 5, 8 + getWidth() * 18);
+levels/SokobanVaultLevel
+359						drop(genPrizeItem(IronKey.class), heapgenspots[prizeNo]);
+levels/DragonCaveLevel
+360						drop(genPrizeItem(IronKey.class), heapgenspots[prizeNo]);
+levels/MinesBossLevel
+313			drop(new IronKey(Dungeon.depth), 30 + getWidth() * 44).type = Heap.Type.CHEST;
+levels/PrisonBossLevel
+82			drop(new IronKey(Dungeon.depth), entrance + 1).type = Heap.Type.CHEST;
+139			if (item instanceof SkeletonKey) {
+levels/CavesBossLevel
+278			if (!keyDropped && item instanceof SkeletonKey) {
+levels/CityBossLevel
+211			if (!keyDropped && item instanceof SkeletonKey) {
+levels/CrabBossLevel
+217			if (!keyDropped && item instanceof SkeletonKey) {
+levels/SkeletonBossLevel
+237			if (!keyDropped && item instanceof SkeletonKey) {
+levels/ThiefBossLevel
+202			if (!keyDropped && item instanceof SkeletonKey) {
+levels/HallsBossLevel
+198			if (!keyDropped && item instanceof SkeletonKey) {
+actors/mobs/Goo
+202				Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+actors/mobs/PoisonGoo
+202				Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+actors/mobs/DM300
+204				Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+actors/mobs/Tower
+205				Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+actors/mobs/Tengu
+106			Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+actors/mobs/DwarfKingTomb
+109			Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+actors/mobs/Yog
+194			Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+actors/mobs/Shell
+48			loot = new GoldenSkeletonKey(0).quantity(Random.IntRange(2, 4));
+actors/mobs/HermitCrab
+140			Item.autocollect(new GoldenSkeletonKey(0), pos);

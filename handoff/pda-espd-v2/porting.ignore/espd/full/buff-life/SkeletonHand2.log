@@ -1,0 +1,100 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/SkeletonHand2.java** — 98 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Burning;
+8	import com.github.epd.sprout.actors.buffs.Roots;
+9	import com.github.epd.sprout.actors.buffs.Terror;
+10	import com.github.epd.sprout.items.potions.PotionOfLiquidFlame;
+11	import com.github.epd.sprout.items.wands.WandOfFirebolt;
+12	import com.github.epd.sprout.items.weapon.enchantments.Fire;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.SkeletonHand2Sprite;
+15	import com.watabou.utils.Random;
+16	
+17	import java.util.HashSet;
+18	
+19	public class SkeletonHand2 extends Mob {
+20	
+21		{
+22			name = Messages.get(this, "name");
+23			spriteClass = SkeletonHand2Sprite.class;
+24	
+25			HP = HT = 200;
+26			defenseSkill = 30;
+27	
+28			EXP = 10;
+29			maxLvl = 20;
+30	
+31			flying = true;
+32	
+33			loot = new PotionOfLiquidFlame();
+34			lootChance = 0.1f;
+35	
+36			properties.add(Property.UNDEAD);
+37			properties.add(Property.BOSS);
+38	
+39		}
+40	
+41		@Override
+42		public int damageRoll() {
+43			return Random.NormalIntRange(10, 30);
+44		}
+45	
+46		@Override
+47		public int attackSkill(Char target) {
+48			return 25;
+49		}
+50	
+51		@Override
+52		public int dr() {
+53			return 15;
+54		}
+55	
+56		@Override
+57		protected boolean act() {
+58			boolean result = super.act();
+59	
+60			if (state == FLEEING && buff(Terror.class) == null && enemy != null
+61					&& enemySeen && enemy.buff(Roots.class) == null) {
+62				state = HUNTING;
+63			}
+64			return result;
+65		}
+66	
+67		@Override
+68		public int attackProc(Char enemy, int damage) {
+69			if (Random.Int(2) == 0) {
+70				if (enemy == Dungeon.hero) {
+71					Buff.prolong(enemy, Roots.class, 20);
+72					state = FLEEING;
+73				}
+74			}
+75	
+76			return damage;
+77		}
+78	
+79	
+80		@Override
+81		public String description() {
+82			return Messages.get(this, "desc");
+83		}
+84	
+85		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+86	
+87		static {
+88			IMMUNITIES.add(Burning.class);
+89			IMMUNITIES.add(Fire.class);
+90			IMMUNITIES.add(WandOfFirebolt.class);
+91		}
+92	
+93		@Override
+94		public HashSet<Class<?>> immunities() {
+95			return IMMUNITIES;
+96		}
+97	}
+98	

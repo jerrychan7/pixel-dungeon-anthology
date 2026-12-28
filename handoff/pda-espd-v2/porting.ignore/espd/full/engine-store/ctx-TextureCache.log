@@ -1,0 +1,146 @@
+**app/src/main/java/com/watabou/gltextures/TextureCache.java** — 144 lines, 13 symbols · used by 25 files: app/src/main/java/com/github/epd/sprout/Badges.java, app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/FogOfWar.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java, app/src/main/java/com/github/epd/sprout/effects/Flare.java, app/src/main/java/com/github/epd/sprout/effects/Halo.java, +17 more
+
+1	
+2	package com.watabou.gltextures;
+3	
+4	import android.content.Context;
+5	import android.graphics.Bitmap;
+6	import android.graphics.BitmapFactory;
+7	
+8	import com.watabou.glwrap.Texture;
+9	
+10	import java.util.HashMap;
+11	
+12	public class TextureCache {
+13	
+14		public static Context context;
+15	
+16		private static HashMap<Object, SmartTexture> all = new HashMap<Object, SmartTexture>();
+17	
+18		// No dithering, no scaling, 32 bits per pixel
+19		private static BitmapFactory.Options bitmapOptions = new BitmapFactory.Options();
+20	
+21		static {
+22			bitmapOptions.inScaled = false;
+23			bitmapOptions.inDither = false;
+24			bitmapOptions.inPreferredConfig = Bitmap.Config.ARGB_8888;
+25		}
+26	
+27		public static SmartTexture createSolid(int color) {
+28			final String key = "1x1:" + color;
+29	
+30			if (all.containsKey(key)) {
+31	
+32				return all.get(key);
+33	
+34			} else {
+35	
+36				Bitmap bmp = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+37				bmp.eraseColor(color);
+38	
+39				SmartTexture tx = new SmartTexture(bmp);
+40				all.put(key, tx);
+41	
+42				return tx;
+43			}
+44		}
+45	
+46		public static SmartTexture createGradient(int... colors) {
+47	
+48			final String key = "" + colors;
+49	
+50			if (all.containsKey(key)) {
+51	
+52				return all.get(key);
+53	
+54			} else {
+55	
+56				Bitmap bmp = Bitmap.createBitmap(colors.length, 1, Bitmap.Config.ARGB_8888);
+57				for (int i = 0; i < colors.length; i++) {
+58					bmp.setPixel(i, 0, colors[i]);
+59				}
+60				SmartTexture tx = new SmartTexture(bmp);
+61	
+62				tx.filter(Texture.LINEAR, Texture.LINEAR);
+63				tx.wrap(Texture.CLAMP, Texture.CLAMP);
+64	
+65				all.put(key, tx);
+66				return tx;
+67			}
+68	
+69		}
+70	
+71		public static void add(Object key, SmartTexture tx) {
+72			all.put(key, tx);
+73		}
+74	
+75		public static SmartTexture get(Object src) {
+76	
+77			if (all.containsKey(src)) {
+78	
+79				return all.get(src);
+80	
+81			} else if (src instanceof SmartTexture) {
+82	
+83				return (SmartTexture) src;
+84	
+85			} else {
+86	
+87				SmartTexture tx = new SmartTexture(getBitmap(src));
+88				all.put(src, tx);
+89				return tx;
+90			}
+91	
+92		}
+93	
+94		public static void clear() {
+95	
+96			for (Texture txt : all.values()) {
+97				txt.delete();
+98			}
+99			all.clear();
+100	
+101		}
+102	
+103		public static void reload() {
+104			for (SmartTexture tx : all.values()) {
+105				tx.reload();
+106			}
+107		}
+108	
+109		public static Bitmap getBitmap(Object src) {
+110	
+111			try {
+112				if (src instanceof Integer) {
+113	
+114					return BitmapFactory.decodeResource(
+115							context.getResources(), (Integer) src, bitmapOptions);
+116	
+117				} else if (src instanceof String) {
+118	
+119					return BitmapFactory.decodeStream(
+120							context.getAssets().open((String) src), null, bitmapOptions);
+121	
+122				} else if (src instanceof Bitmap) {
+123	
+124					return (Bitmap) src;
+125	
+126				} else {
+127	
+128					return null;
+129	
+130				}
+131			} catch (Exception e) {
+132	
+133				e.printStackTrace();
+134				return null;
+135	
+136			}
+137		}
+138	
+139		public static boolean contains(Object key) {
+140			return all.containsKey(key);
+141		}
+142	
+143	}
+144	

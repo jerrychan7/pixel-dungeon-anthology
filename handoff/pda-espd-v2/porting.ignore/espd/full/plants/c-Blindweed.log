@@ -1,0 +1,10 @@
+
+Callers of "Blindweed" (2):
+
+class com.github.epd.sprout.plants::Blindweed (java) — app/src/main/java/com/github/epd/sprout/plants/Blindweed.java:17
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java:37
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:132
+

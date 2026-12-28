@@ -1,0 +1,35 @@
+# 简单发芽的窗口、文字、物品格和场景提示
+
+界面上看不见的东西不一定停止更新，也不一定停止接收输入。组逐帧检查的是成员存在且活动，触摸还检查祖先是否活动；按钮在自己的更新里才按可见性调整热区。构造组件时，父类就会调用子类的 `createChildren`，定位或改变尺寸又会调用布局。下文按这些调用的实际次序说明。@Group#update @Gizmo#isActive @Button#update,layout @Component#L13-L42
+
+## 谁接收窗口外的点击和返回键
+
+- 窗口保存内容宽高、竖直偏移、拦截触摸的区域、阴影和九宫格边框。标题色也提供给别处：背包按挑战值是否大于零选 EASY 或 TITLE，英雄详情另有按 `easyEnabled()` 选 EASY 或 SHPX 的地方，关于页的链接也用 SHPX。不能把三者化成一个全局主题。@Window#L20-L33 @WndBag#L104 @WndHero#L185 @AboutScene#L82
+- 无参和只传宽高的构造都取标准边框，前者从零尺寸开始。完整构造先加覆盖界面相机的触摸区域，再加半透明阴影（界面相机隐藏时跟主相机），最后把边框放到负的左、上边距，使内容从原点开始。按含边框尺寸、默认缩放建独立相机，居中时先截断屏幕余量再做整数除法，滚动原点对准边框；注册相机、按缩放换算阴影框，再监听按键。标题页确实隐藏界面相机。@Window#Window:35-36,Window:39-40,Window:46-87 @TitleScene#L43
+- 普通消息先限宽、定位再定窗口大小；`resize` 更新内容尺寸、边框、相机尺寸、居中位置及阴影，不调整全屏拦截区，也不重施旧偏移。`offset` 先扣旧值再加新值，均乘缩放，再定位阴影。因此若手动偏移、重定尺寸再给同一偏移，最后一步不会重新移开窗口。分页窗自带另一种边框，自行算含页签的相机高度；故事窗用卷轴边框，正文限高，延迟期间只藏阴影、边框和字，点边框能直接关闭。@WndMessage#L17-L26 @Window#resize,offset @WndTabbed#L21-L23,resize @WndStory#L89-L107,update,showChapter
+- 触摸和键盘信号都把后注册者放前面，分发时复制列表，跳过已移除者，被取消就返回。活动热区命中按下时拦住事件并记触点，命中同一触点释放才点击；窗口仍有父组且释放坐标截成整数后不在边框内才转给返回处理。命中测试从屏幕转到相机坐标，左上含、右下不含，无相机判不中。@Touchscreen#event @Keys#event @Signal#add,dispatch,cancel @TouchArea#onSignal @Window#Window:46-58 @Visual#overlapsPoint,overlapsScreenPoint
+- 按下 BACK 或 MENU 才调用对应钩子，其他键和松键也取消传播。默认菜单不做事，返回走 `hide`：有父组就留空位移出，无论如何都销毁，先销毁子对象（含触摸注销），再移除相机和键盘监听。不要把 `erase` 换成压紧列表的 `remove`，下次 `add` 会优先填空位。@Window#onSignal,onBackPressed,onMenuPressed,hide,destroy @Group#destroy,erase,remove,add @TouchArea#destroy
+- 所以按返回不等于无条件关窗：复活窗吞掉返回，销毁才清实例；可编辑的挑战窗按勾选项合并掩码并保存后走默认返回；背包有选择回调时先回传 `null` 再关闭，此时菜单不关窗，无回调时菜单直接关闭。背包选中有效物品却先关窗再回传对象。@WndResurrect#onBackPressed,destroy @WndChallenges#onBackPressed @WndBag#onMenuPressed,onBackPressed,L435-L449
+
+窗口内另有 `Highlighter`，不要拿它代替下节的多行排版。它先删空格和换行，用非贪婪下划线配对，在删空白后的字符串长度上分配布尔数组；写入位置只推进未匹配段和组内字数，不算成对的标记，故末尾可多出假值。然后在原文上重新匹配并用捕获内容作替换串生成 `text`；跨换行时两遍匹配可能不同，组内美元符或反斜杠还受 Java 替换语法影响。`inverted` 返回整份逐位取反的副本，`isHighlighted` 只看有无真值。@Window#L150-L157,Highlighter:161-186,inverted,isHighlighted
+
+## 多行文字怎样决定屏幕上的行数
+
+1. 只给字号时只存字号；传正文就立即执行赋值。场景工厂的单参数版本实际传空串；双参数先按默认缩放放大字号构造，再设倒数缩放。此时 `zoom` 的 Java 初值是零，设缩放只改现有非空词的比例，不重新排版。消息窗随后设宽和位置，选项窗也可先创建空对象再连宽度一起填正文。@RenderedTextMultiline#L12-L29,RenderedTextMultiline:31-32,RenderedTextMultiline:35-37,zoom @PixelScene#renderMultiline:239-240,renderMultiline:243-246 @WndMessage#L17-L25 @WndOptions#L23-L32
+2. `text()` 读回原串；单参数写入先保存，空串或 `null` 不清旧词也不重算尺寸。双参数先写宽度再走相同分支。独立的宽度设置只在值改变时排版，读取返回上限而非已占宽度；上限初始为 Java 最大整数。徽章页确有从空串创建的例子。@RenderedTextMultiline#maxWidth:14-14,text:40-54,text:57-59,text:62-63,maxWidth:66-71,maxWidth:73-74 @BadgesScene#L42
+3. 非空文本只要含汉字，整串按空正则切分；否则仅在普通空格和换行前后切，保留分隔符。重建先从组脱开旧成员，重置词表和高亮开关；空格不占词位，换行存 `null`，孤立下划线只翻转开关。两端都有标记的词去两端并单独高亮；否则开头标记在本词着色前切换，末尾标记在之后切换。非高亮词仅在颜色不是哨兵值时套保存色。每个词设置当前缩放并加到组里，最后排版。@RenderedTextMultiline#text:43-53,build @Group#clear
+4. `hardlight` 记住颜色并覆盖所有现有词，包括原先的高亮；下次重建又能出现局部高亮。故事窗用 `invert` 直接给各词设置分通道的加量和负乘数，不存反色开关。@RenderedTextMultiline#hardlight,invert @WndStory#L91-L96
+5. 从一行开始，遇换行或放下下一个词会严格超过上限时回到左端、纵向加行高与半单位并增加行数，过宽首词也先换行。行高变量跨行沿用：词高超过它时改取该词基线；基线是字号乘竖直比例，不是含字体上下留白的测量高。对齐每个词的位置后横向走词宽，汉字模式再减一，否则加一。组件宽只增不清，最终高度按累计纵差加当前行高与半单位重算。@RenderedTextMultiline#layout @RenderedText#baseLine,measure:107-133 @PixelScene#align:249-250,align:257-259
+
+### 日志何时合并、何时删除
+
+- `GLog` 的四个带色入口先拼前缀，普通入口有参数才格式化，写系统日志后分发字符串。`GameLog` 构造时替换全部订阅者，把共享 `entries` 中每个 `Entry` 的正文和颜色重建为多行控件，并把最后一个作为可续写对象；销毁只注销自身并销毁组件。场景创建后立即 `newLine`，英雄就绪且不麻痹的更新帧也这样做：只断开续写，不插空行。@GLog#i,p,n,w,h @Signal#replace @GameLog#L13-L22,GameLog:24-28,recreateLines,L125-L127,Entry:129-131,destroy,newLine @GameScene#L251-L256,L443-L445
+- 到消息时先比较组长度与记录数，不等就清组重建；只剥第一个识别到的前缀，依次为正、负、警告、高亮（用中性色），否则默认色。上一项仍可续写、同色且已有行数不足三行时，用空格接在末尾，旧串为空则直接替换，再写回最后一条记录；声明的标点正则不参与。否则新建文字，着色后加入组和记录。@GameLog#PUNCTUATION,onSignal:46-82 @GLog#POSITIVE,NEGATIVE,WARNING,HIGHLIGHT
+- 删除最旧项的条件是**排除最后一项**后的行数之和超过三，每次同时移出、销毁控件并删除记录，重算到不超；记录空则断开续写。之后才从最新一项起自下向上限宽、定位，宽度向零截成整数。因而显示总行数可超过三，改变宽度也不会当场清历史。@GameLog#MAX_LINES,onSignal:84-105,layout @GameScene#layoutTags:478-484
+- `wipe` 只清静态列表。首次下楼建英雄时、死亡后重开、回主菜单和改缩放时都可能调用；回菜单或改缩放之后存档即使抛出相应被捕获的异常，也不恢复记录。若仍用原控件接同色消息，空列表重建不会重置 `lastEntry`，满足续写条件时访问下标 −1 会报错；这是直接构造调用序列的风险，不能推断正常换场一定触发。@GameLog#wipe,recreateLines,onSignal:46-71 @InterlevelScene#L337-L347 @WndGame#L48-L59,L75-L85 @WndSettings#L96-L106
+
+### 选格提示为什么不是定时关闭
+
+`Toast` 先创建背景、带关闭图标的按钮和空多行文字，构造时填字，用两者宽度之和、较大高度、边框和间距定尺寸。布局把关闭按钮放右侧，文字靠其左边，分别居中并对齐像素；随后 `text` 只转交正文，不重算外框。按钮点击调默认空的 `onClose`，`kill` 先交父类再销毁文字。@Toast#L9-L16,Toast:18-25,createChildren,layout,text,onClose,kill @SimpleButton#L35-L42
+
+场景换监听器后取其提示，先杀掉并移出旧提示，只有非空引用才在界面下方居中加新提示。关闭覆盖方法调用 `cancel`：正在行动或休息就先清这两项并返回，不保证清提示；否则只取消非默认选择器，通知 `onSelect(null)` 后走 `ready`，恢复默认监听器（提示为 `null`）、取消快捷瞄准并结束检查模式。正常选格也走 `ready`。@GameScene#selectCell,prompt,cancel,cancelCellSelector,ready,L791-L802 @CellSelector#L37-L44,cancel @Gizmo#killAndErase

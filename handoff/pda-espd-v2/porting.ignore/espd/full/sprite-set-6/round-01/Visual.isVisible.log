@@ -1,0 +1,31 @@
+**isVisible** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/Visual.java:235
+**Signature:** `boolean ()`
+
+true if its bounding box intersects its camera's bounds
+
+```java
+235		public boolean isVisible() {
+236			Camera c = camera();
+237	
+238			if (c == null || !visible) return false;
+239	
+240			//x coord
+241			if (x > c.scroll.x + c.width)
+242				return false;
+243			else if (!(x >= c.scroll.x || x + width() >= c.scroll.x))
+244				return false;
+245	
+246			//y coord
+247			if (y > c.scroll.y + c.height)
+248				return false;
+249			else if (!(y >= c.scroll.y || y + height() >= c.scroll.y))
+250				return false;
+251	
+252			return true;
+253		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** height (app/src/main/java/com/watabou/noosa/Visual.java:131), width (app/src/main/java/com/watabou/noosa/Visual.java:127), camera (app/src/main/java/com/watabou/noosa/Gizmo.java:43)
+**Called by ←** isVisible (app/src/main/java/com/watabou/noosa/Gizmo.java:53) [dynamic: interface → impl @app/src/main/java/com/watabou/noosa/Visual.java:235], moveSprite (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:262), onClick (app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:63)

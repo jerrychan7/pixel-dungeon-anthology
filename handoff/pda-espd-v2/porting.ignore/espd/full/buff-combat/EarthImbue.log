@@ -1,0 +1,40 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java** — 38 lines, 7 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java
+
+1	package com.github.epd.sprout.actors.buffs;
+2	
+3	import com.github.epd.sprout.actors.Char;
+4	import com.github.epd.sprout.effects.CellEmitter;
+5	import com.github.epd.sprout.effects.particles.EarthParticle;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.ui.BuffIndicator;
+8	
+9	public class EarthImbue extends FlavourBuff {
+10	
+11		public static final float DURATION = 30f;
+12	
+13		public void proc(Char enemy) {
+14			Buff.affect(enemy, Roots.class, 2);
+15			CellEmitter.bottom(enemy.pos).start(EarthParticle.FACTORY, 0.05f, 8);
+16		}
+17	
+18		@Override
+19		public int icon() {
+20			return BuffIndicator.ROOTS;
+21		}
+22	
+23		@Override
+24		public String toString() {
+25			return Messages.get(this, "name");
+26		}
+27	
+28		@Override
+29		public String desc() {
+30			return Messages.get(this, "desc", dispTurns());
+31		}
+32	
+33		{
+34			immunities.add(Paralysis.class);
+35			immunities.add(Roots.class);
+36			immunities.add(Slow.class);
+37		}
+38	}

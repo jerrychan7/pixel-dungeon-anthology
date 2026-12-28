@@ -1,0 +1,5 @@
+
+Callers of "set" (0):
+
+method com.github.epd.sprout.actors.buffs::LokisPoison::set (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:33
+[i] No callers found for "set"

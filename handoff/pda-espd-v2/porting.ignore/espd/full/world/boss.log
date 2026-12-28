@@ -1,0 +1,76 @@
+
+Callers of "bossLevel" (24):
+
+method com.github.epd.sprout::Dungeon::bossLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:710
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/PixieParasol.java:37
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Earthstar.java:34
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:82
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:28
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:35
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:122
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/DeathCap.java:33
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/quest/DwarfHammer.java:45
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/SummoningTrap.java:29
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/GoldenJelly.java:34
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:34
+
+method      sayDefeated
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:328
+
+method      create
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:189, 235, 252, 336
+
+method      actions
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:88, 91, 94, 97
+
+method      actions
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:110
+
+method      saySpawned
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:314
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:54
+
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:24
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:582
+
+method      returnToSave
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:414
+
+method      bossLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:711
+
+method      decorate
+  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:126
+
+method      createRoom
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:95
+
+method      newLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:684
+

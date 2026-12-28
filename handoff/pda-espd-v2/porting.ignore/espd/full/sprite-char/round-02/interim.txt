@@ -1,0 +1,1 @@
+tree-d786b6d5fe7665da/drafts/task-79→task-87-r02 复审已发现必改：round-02 第41行「两者要等操作回报」对采集过强。Hero:732–738 书架成功可抽到催眠卷轴（Generator:197–210，ScrollOfLullaby:16→Scroll:17→Item）；开启自动拾取且入包成功时，Item.autocollect:194–201→doPickUp:91–101→Hero.spendAndNext(0):466–470→Actor.next:148–155 已清 current。actCollect:757 虽返回 false，GameScene:429–441 下帧可唤醒，不必等 operate；仍保留帧回报，按当时行动处理。请先暂停并按主管流程处置。其余项正在收尾。

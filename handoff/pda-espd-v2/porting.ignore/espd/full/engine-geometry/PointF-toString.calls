@@ -1,0 +1,43 @@
+{
+  "symbol": "toString",
+  "targets": [
+    {
+      "name": "toString",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+      "startLine": 129,
+      "id": "method:f9e30cd0706481d2e009113ed9f6c9b3",
+      "qualifiedName": "com.watabou.utils::PointF::toString",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/PointF.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "toString",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/PointF.java",
+        "startLine": 129,
+        "id": "method:f9e30cd0706481d2e009113ed9f6c9b3",
+        "qualifiedName": "com.watabou.utils::PointF::toString",
+        "language": "java"
+      },
+      "roots": [
+        "method:f9e30cd0706481d2e009113ed9f6c9b3"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

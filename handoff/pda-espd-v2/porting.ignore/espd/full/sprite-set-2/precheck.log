@@ -1,0 +1,30 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/sprite-set-2/work.md sha256=ccf2ecc88479163c6d25514cdfb0a4a70bd615e2aee8b689000b715085775776
+porting.ignore/espd/full/sprite-set-2/targets.txt sha256=188dcb06aa362c15d65c7d9b1457c8c1acd714f28f862a302bc151588eaf5863
+docs/research/espd/work.md:13:454  行段不在符号 onComplete 内部：onComplete:398-422  ← [角色完成攻击](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#onAttackComplete) 调 [next](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#next,processing)，只在自己仍是当前行动者时清空它，不直接执行下一个回合。行动返回假时[处理线程等待](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#L182-L233)，[场景更新](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/GameScene.java#L411-L441) 在有场景和英雄、无人处理中且英雄活着时启动或唤醒它。移动另走[移动补间及其监听者](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#move,onComplete:398-422)，轮到仍在移动的角色还要先等移动结束，不能把所有动画结束都换成 `next`。[行动前的等待](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#L186-L206)
+
+检查了 1 份文档、0 份源码，共 111 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/sprites/ElementalSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/FetidRatSprite.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/FishProtectorSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/FlyingProtectorSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/ForestProtectorSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/FossilSkeletonSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GnollArcherSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GnollSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GnollTricksterSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GoldThiefSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GolemSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GooSprite.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GreatCrabSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GreyOniSprite.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GreyRatSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/GullinSprite.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/HermitCrabSprite.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/ImpSprite.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=23

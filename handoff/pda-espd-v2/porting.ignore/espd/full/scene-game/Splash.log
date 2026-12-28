@@ -1,0 +1,70 @@
+**app/src/main/java/com/github/epd/sprout/effects/Splash.java** — 68 lines, 11 symbols · used by 11 files: app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/consumables/Honeypot.java, app/src/main/java/com/github/epd/sprout/items/consumables/SteelHoneypot.java, app/src/main/java/com/github/epd/sprout/items/potions/Potion.java, app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java, app/src/main/java/com/github/epd/sprout/sprites/LarvaSprite.java, app/src/main/java/com/github/epd/sprout/sprites/ShadowYogSprite.java, +3 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.DungeonTilemap;
+5	import com.github.epd.sprout.scenes.GameScene;
+6	import com.watabou.noosa.particles.Emitter;
+7	import com.watabou.noosa.particles.PixelParticle;
+8	import com.watabou.utils.PointF;
+9	import com.watabou.utils.Random;
+10	
+11	public class Splash {
+12	
+13		public static void at(int cell, final int color, int n) {
+14			at(DungeonTilemap.tileCenterToWorld(cell), color, n);
+15		}
+16	
+17		public static void at(PointF p, final int color, int n) {
+18	
+19			if (n <= 0) {
+20				return;
+21			}
+22	
+23			Emitter emitter = GameScene.emitter();
+24			emitter.pos(p);
+25	
+26			FACTORY.color = color;
+27			FACTORY.dir = -3.1415926f / 2;
+28			FACTORY.cone = 3.1415926f;
+29			emitter.burst(FACTORY, n);
+30		}
+31	
+32		public static void at(PointF p, final float dir, final float cone,
+33		                      final int color, int n) {
+34	
+35			if (n <= 0) {
+36				return;
+37			}
+38	
+39			Emitter emitter = GameScene.emitter();
+40			emitter.pos(p);
+41	
+42			FACTORY.color = color;
+43			FACTORY.dir = dir;
+44			FACTORY.cone = cone;
+45			emitter.burst(FACTORY, n);
+46		}
+47	
+48		private static final SplashFactory FACTORY = new SplashFactory();
+49	
+50		private static class SplashFactory extends Emitter.Factory {
+51	
+52			public int color;
+53			public float dir;
+54			public float cone;
+55	
+56			@Override
+57			public void emit(Emitter emitter, int index, float x, float y) {
+58				PixelParticle p = (PixelParticle) emitter
+59						.recycle(PixelParticle.Shrinking.class);
+60	
+61				p.reset(x, y, color, 4, Random.Float(0.5f, 1.0f));
+62				p.speed.polar(Random.Float(dir - cone / 2, dir + cone / 2),
+63						Random.Float(40, 80));
+64				p.acc.set(0, +100);
+65			}
+66		}
+67	}
+68	

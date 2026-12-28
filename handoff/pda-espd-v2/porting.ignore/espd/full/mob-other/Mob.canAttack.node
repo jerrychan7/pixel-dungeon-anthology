@@ -1,0 +1,13 @@
+**canAttack** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+**Signature:** `boolean (Char enemy)`
+
+```java
+298		protected boolean canAttack(Char enemy) {
+299			return Dungeon.level.adjacent(pos, enemy.pos);
+300		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:119) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:119], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:62) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:62], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:107) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:107], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:599) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:599], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:59) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:59], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:98) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:98], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:67) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:67], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:55) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java:55], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:65) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:65], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:58) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:58], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:59) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:59], canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:61) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:61], +23 more
+**Called by ←** act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:916), canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:100)

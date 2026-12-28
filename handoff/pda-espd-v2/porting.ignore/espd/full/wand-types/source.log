@@ -1,0 +1,1032 @@
+**WandOfAmok.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+18	public class WandOfAmok extends Wand {
+20		{
+21			name = Messages.get(this, "name");
+22			image = ItemSpriteSheet.WAND_AMOK;
+23		}
+25		@Override
+26		protected void onZap(Ballistica bolt) {
+27			Char ch = Actor.findChar(bolt.collisionPos);
+28			if (ch != null) {
+29				Buff.affect(ch, Amok.class, 3f + level());
+30			} else {
+31				GLog.i(Messages.get(this, "effect"));
+32			}
+33		}
+35		@Override
+36		protected void fx(Ballistica bolt, Callback callback) {
+37			MagicMissile.purpleLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+38			Sample.INSTANCE.play(Assets.SND_ZAP);
+39		}
+41		@Override
+42		public void proc(Char attacker, Char defender, int damage) {
+43			if (defender.isAlive()) {
+44				if (level > Random.IntRange(0, 50))
+45					Buff.affect(defender, Amok.class, Random.IntRange(level() / 2, 2 * level));
+46			}
+47		}
+49		@Override
+50		public String desc() {
+51			return Messages.get(this, "desc");
+52		}
+53	}
+```
+**WandOfAvalanche.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+28	public class WandOfAvalanche extends Wand {
+30		{
+31			name = Messages.get(this, "name");
+32			collisionProperties = Ballistica.STOP_TERRAIN;
+33			image = ItemSpriteSheet.WAND_AVALANCHE;
+34		}
+36		@Override
+37		protected void onZap(Ballistica bolt) {
+39			Sample.INSTANCE.play(Assets.SND_ROCKS);
+41			int level = level();
+43			int size = 1 + level / 3;
+44			PathFinder.buildDistanceMap(bolt.collisionPos, BArray.not(Level.solid, null), size);
+46			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+48				int d = PathFinder.distance[i];
+50				if (d < Integer.MAX_VALUE) {
+52					Char ch = Actor.findChar(i);
+53					if (ch != null) {
+55						ch.sprite.flash();
+57						int damage = Random.Int(2, 6 + (size - d) * 2);
+58						if (Dungeon.hero.buff(Strength.class) != null) {
+59							damage *= (int) 4f;
+60							Buff.detach(Dungeon.hero, Strength.class);
+61						}
+62						ch.damage(damage, this);
+65						if (ch.isAlive() && Random.Int(1 + d) == 0) {
+66							Buff.prolong(ch, Paralysis.class, Random.IntRange(2, 6));
+67						}
+68					}
+70					CellEmitter.get(i).start(Speck.factory(Speck.ROCK), 0.07f, 3);
+71					Camera.main.shake(3, 0.07f * 3);
+72				}
+73			}
+75			if (!curUser.isAlive()) {
+76				Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+77				GLog.n(Messages.get(this, "kill"));
+78			}
+79		}
+81		@Override
+82		public void proc(Char attacker, Char defender, int damage) {
+83			if (defender.isAlive())
+84				if (level > Random.IntRange(0, 50)) {
+85					CellEmitter.get(defender.pos).start(Speck.factory(Speck.ROCK), 0.07f, 3);
+86					Buff.prolong(defender, Paralysis.class, Random.IntRange(2, 6));
+87				}
+88		}
+90		@Override
+91		protected void fx(Ballistica bolt, Callback callback) {
+92			MagicMissile.earth(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+93			Sample.INSTANCE.play(Assets.SND_ZAP);
+94		}
+96		@Override
+97		public String desc() {
+98			return Messages.get(this, "desc", 2, 7 + level() / 3);
+99		}
+100	}
+```
+**WandOfBlastWave.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:1
+
+```java
+1	package com.github.epd.sprout.items.wands;
+26	public class WandOfBlastWave extends Wand {
+28		{
+29			name = Messages.get(this, "name");
+30			image = ItemSpriteSheet.WAND_BLASTWAVE;
+32			collisionProperties = Ballistica.PROJECTILE;
+33		}
+35		@Override
+36		protected void onZap(Ballistica bolt) {
+37			Sample.INSTANCE.play(Assets.SND_BLAST);
+38			BlastWave.blast(bolt.collisionPos);
+40			int damage = Random.NormalIntRange(level() / 2, 6 + level() * 4);
+42			//presses all tiles in the AOE first
+43			for (int i : PathFinder.NEIGHBOURS9) {
+44				Dungeon.level.press(bolt.collisionPos + i, Actor.findChar(bolt.collisionPos + i));
+45			}
+47			//throws other chars around the center.
+48			for (int i : PathFinder.NEIGHBOURS8) {
+49				Char ch = Actor.findChar(bolt.collisionPos + i);
+51				if (ch != null) {
+52					ch.damage(damage, this);
+54					if (ch.isAlive()) {
+55						Ballistica trajectory = new Ballistica(ch.pos, ch.pos + i, Ballistica.MAGIC_BOLT);
+56						int strength = 1 + ((level() + 1) / 3);
+57						throwChar(ch, trajectory, strength);
+58					}
+59				}
+60			}
+62			//throws the char at the center of the blast
+63			Char ch = Actor.findChar(bolt.collisionPos);
+64			if (ch != null) {
+65				ch.damage(damage, this);
+67				if (ch.isAlive() && bolt.path.size() > bolt.dist) {
+68					Ballistica trajectory = new Ballistica(ch.pos, bolt.path.get(bolt.dist + 1), Ballistica.MAGIC_BOLT);
+69					int strength = level() + 3;
+70					throwChar(ch, trajectory, strength);
+71				}
+72			}
+74			if (!curUser.isAlive()) {
+75				Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+76				GLog.n(Messages.get(this, "ondeath"));
+77			}
+78		}
+80		private void throwChar(Char ch, Ballistica trajectory, int power) {
+81			int dist = Math.min(trajectory.dist, power);
+83			if (dist == 0 || ch.properties().contains(Char.Property.IMMOVABLE)) return;
+85			int newPos = trajectory.path.get(dist);
+87			if (Actor.findChar(newPos) != null) {
+88				newPos = trajectory.path.get(--dist);
+89			}
+91			if (newPos == ch.pos) return;
+94			Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+95			ch.pos = newPos;
+96			Dungeon.level.press(newPos, ch);
+98			if (ch.pos == trajectory.collisionPos) {
+99				ch.damage(Random.NormalIntRange((dist + 1) / 2, dist), this);
+100				Paralysis.prolong(ch, Paralysis.class, Random.NormalIntRange((dist + 1) / 2, dist));
+101			}
+103			Dungeon.level.press(ch.pos, ch);
+104			if (ch == Dungeon.hero){
+105				Dungeon.observe();
+106			}
+108		}
+110		@Override
+111		protected void fx(Ballistica bolt, Callback callback) {
+112			MagicMissile.slowness(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+113			Sample.INSTANCE.play(Assets.SND_ZAP);
+114		}
+116		@Override
+117		public void proc(Char attacker, Char defender, int damage) {
+118			if (defender.isAlive())
+119				if (level > Random.IntRange(0, 50)) {
+120					int oppositeHero = defender.pos + (defender.pos - attacker.pos);
+121					Ballistica trajectory = new Ballistica(defender.pos, oppositeHero, Ballistica.MAGIC_BOLT);
+122					throwChar(defender, trajectory, Random.IntRange(level / 2, 2 * level));
+123				}
+124		}
+126		public static class BlastWave extends Image {
+128			private static final float TIME_TO_FADE = 0.2f;
+130			private float time;
+132			public BlastWave() {
+133				super(Effects.get(Effects.Type.RIPPLE));
+134				origin.set(width / 2, height / 2);
+135			}
+137			public void reset(int pos) {
+138				revive();
+140				x = (pos % Dungeon.level.getWidth()) * DungeonTilemap.SIZE + (DungeonTilemap.SIZE - width) / 2;
+141				y = (pos / Dungeon.level.getWidth()) * DungeonTilemap.SIZE + (DungeonTilemap.SIZE - height) / 2;
+143				time = TIME_TO_FADE;
+144			}
+146			@Override
+147			public void update() {
+148				super.update();
+150				if ((time -= Game.elapsed) <= 0) {
+151					kill();
+152				} else {
+153					float p = time / TIME_TO_FADE;
+154					alpha(p);
+155					scale.y = scale.x = (1 - p) * 3;
+156				}
+157			}
+159			public static void blast(int pos) {
+160				Group parent = Dungeon.hero.sprite.parent;
+161				BlastWave b = (BlastWave) parent.recycle(BlastWave.class);
+162				parent.bringToFront(b);
+163				b.reset(pos);
+164			}
+166		}
+168		@Override
+169		public String desc() {
+170			return Messages.get(this, "desc", 1, 6 + (int) (level() * level() / 4f));
+171		}
+172	}
+```
+**WandOfBlink.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+22	public class WandOfBlink extends Wand {
+24		{
+25			name = Messages.get(this, "name");
+26			image = ItemSpriteSheet.WAND_BLINK;
+27			collisionProperties = Ballistica.PROJECTILE;
+28		}
+30		private static final String TXT_PREVENTING = Messages.get(WandOfBlink.class, "prevent");
+32		@Override
+33		protected void onZap(Ballistica bolt) {
+35			if (Dungeon.sokobanLevel(Dungeon.depth)) {
+36				GLog.w(TXT_PREVENTING);
+37				Invisibility.dispel();
+38				return;
+39			}
+41			curUser.sprite.visible = true;
+42			if (Actor.findChar(bolt.collisionPos) == null) {
+43				appear(Dungeon.hero, bolt.collisionPos);
+44			} else if (bolt.dist > 1) {
+45				appear(Dungeon.hero, bolt.path.get(bolt.dist - 1));
+46			} else appear(Dungeon.hero, Dungeon.hero.pos);
+48			Dungeon.observe();
+49			GameScene.updateFog();
+51		}
+53		@Override
+54		protected void fx(Ballistica bolt, Callback callback) {
+55			MagicMissile.whiteLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos,
+56					callback);
+57			Sample.INSTANCE.play(Assets.SND_ZAP);
+58			if (!Dungeon.sokobanLevel(Dungeon.depth)) {
+59				curUser.sprite.visible = false;
+60			}
+61		}
+63		public static void appear(Char ch, int pos) {
+65			ch.sprite.interruptMotion();
+67			ch.move(pos);
+68			ch.sprite.place(pos);
+70			if (ch.invisible == 0) {
+71				ch.sprite.alpha(0);
+72				ch.sprite.parent.add(new AlphaTweener(ch.sprite, 1, 0.4f));
+73			}
+75			ch.sprite.emitter().start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+76			Sample.INSTANCE.play(Assets.SND_TELEPORT);
+77		}
+79		@Override
+80		public String desc() {
+81			return Messages.get(this, "desc");
+82		}
+84		@Override
+85		public int reachFactor(Hero hero) {
+86			int reach = super.reachFactor(hero);
+87			if (hero.subClass == HeroSubClass.BATTLEMAGE) {
+88				reach++;
+89			}
+90			return reach;
+91		}
+92	}
+```
+**WandOfFirebolt.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+27	public class WandOfFirebolt extends Wand {
+29		{
+30			name = Messages.get(this, "name");
+31			image = ItemSpriteSheet.WAND_FIREBOLT;
+32		}
+34		@Override
+35		protected void onZap(Ballistica bolt) {
+37			for (int c : bolt.subPath(0, bolt.dist)) {
+38				if (Level.flamable[c]) {
+39					GameScene.add(Blob.seed(c, 1, Fire.class));
+40				}
+41			}
+43			int cell = bolt.collisionPos;
+45			GameScene.add(Blob.seed(cell, 1, Fire.class));
+47			Char ch = Actor.findChar(cell);
+48			if (ch != null) {
+50				int damage = Random.Int(1, 8 + level() * 4);
+51				if (Dungeon.hero.buff(Strength.class) != null) {
+52					damage *= (int) 4f;
+53					Buff.detach(Dungeon.hero, Strength.class);
+54				}
+55				ch.damage(damage, this);
+57				Buff.affect(ch, Burning.class).reignite(ch);
+59				ch.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+61				if (ch == curUser && !ch.isAlive()) {
+62					Dungeon.fail(Utils.format(ResultDescriptions.ITEM, name));
+63					GLog.n(Messages.get(this, "kill"));
+64				}
+65			}
+66		}
+68		@Override
+69		protected void fx(Ballistica bolt, Callback callback) {
+70			MagicMissile.fire(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+71			Sample.INSTANCE.play(Assets.SND_ZAP);
+72		}
+74		@Override
+75		public String desc() {
+76			return Messages.get(this, "desc", 1, 8 + level() * level());
+77		}
+79		@Override
+80		public void proc(Char attacker, Char defender, int damage) {
+81			if (defender.isAlive())
+82				if (level > Random.IntRange(0, 50)) {
+83					Buff.affect(defender, Burning.class).reignite(defender);
+84					defender.damage(Random.Int(1, level + 2), this);
+85					defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+86				}
+87		}
+88	}
+```
+**WandOfFlock.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+27	public class WandOfFlock extends Wand {
+29		{
+30			name = Messages.get(this, "name");
+31			image = ItemSpriteSheet.WAND_FLOCK;
+32		}
+34		@Override
+35		protected void onZap(Ballistica bolt) {
+37			int level = level();
+39			int n = level + 2;
+41			int cell = bolt.collisionPos;
+43			boolean[] passable = BArray.or(Level.passable, Level.avoid, null);
+44			for (Char c : Actor.chars()) {
+45				passable[c.pos] = false;
+46			}
+48			PathFinder.buildDistanceMap(cell, passable, n);
+49			int dist = 0;
+51			if (Actor.findChar(cell) != null) {
+52				PathFinder.distance[cell] = Integer.MAX_VALUE;
+53				dist = 1;
+54			}
+56			float lifespan = (level <= 17) ? level + 3 : 20;
+58			sheepLabel:
+59			for (int i = 0; i < n; i++) {
+60				do {
+61					for (int j = 0; j < Dungeon.level.getLength(); j++) {
+62						if (PathFinder.distance[j] == dist) {
+64							Sheep sheep = new Sheep();
+65							sheep.lifespan = lifespan;
+66							sheep.pos = j;
+67							GameScene.add(sheep);
+68							Dungeon.level.mobPress(sheep);
+70							CellEmitter.get(j).burst(Speck.factory(Speck.WOOL), 4);
+72							PathFinder.distance[j] = Integer.MAX_VALUE;
+74							continue sheepLabel;
+75						}
+76					}
+77					dist++;
+78				} while (dist < n);
+79			}
+81			if (Dungeon.depth > 50 && Dungeon.depth < 55) {
+82				int spawnCell = Dungeon.level.randomRespawnCellMob();
+83				if (spawnCell > 0) {
+84					FlyingProtector.spawnAt(spawnCell);
+85					GLog.w(Messages.get(this, "s1"));
+86					GLog.w(Messages.get(this, "s2"));
+87				}
+88			}
+89		}
+91		@Override
+92		protected void fx(Ballistica bolt, Callback callback) {
+93			MagicMissile.wool(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+94			Sample.INSTANCE.play(Assets.SND_ZAP);
+95		}
+97		@Override
+98		public String desc() {
+99			return Messages.get(this, "desc");
+100		}
+102		@Override
+103		public void proc(Char attacker, Char defender, int damage) {
+104			// TODO: add special effect <sheep transmutation>
+105		}
+107		public static class Sheep extends NPC {
+109			private static final String[] QUOTES = {Messages.get(WandOfFlock.class, "1"), Messages.get(WandOfFlock.class, "2"), Messages.get(WandOfFlock.class, "3"),
+110					Messages.get(WandOfFlock.class, "4")};
+112			{
+113				name = Messages.get(WandOfFlock.class, "sname");
+114				spriteClass = SheepSprite.class;
+115			}
+117			public float lifespan;
+119			private boolean initialized = false;
+121			@Override
+122			protected boolean act() {
+123				if (initialized) {
+124					HP = 0;
+126					destroy();
+127					sprite.die();
+129				} else {
+130					initialized = true;
+131					spend(lifespan + Random.Float(2));
+132				}
+133				return true;
+134			}
+136			@Override
+137			public void damage(int dmg, Object src) {
+138			}
+140			@Override
+141			public void add(Buff buff) {
+142			}
+144			@Override
+145			public String description() {
+146				return Messages.get(WandOfFlock.class, "sdesc");
+147			}
+149			@Override
+150			public boolean interact() {
+151				yell(Random.element(QUOTES));
+152				return false;
+153			}
+154		}
+155	}
+```
+**WandOfFrost.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:1
+
+```java
+1	package com.github.epd.sprout.items.wands;
+23	public class WandOfFrost extends Wand {
+25		{
+26			name = Messages.get(this, "name");
+27			image = ItemSpriteSheet.WAND_FROST;
+28		}
+30		@Override
+31		protected void onZap(Ballistica bolt) {
+32			Char ch = Actor.findChar(bolt.collisionPos);
+33			if (ch != null) {
+35				int level = level();
+37				int damage = Random.NormalIntRange(level, 8 + level * 4);
+39				if (ch.buff(Frost.class) != null) {
+40					return; //do nothing, can't affect a frozen target
+41				}
+42				if (ch.buff(Chill.class) != null) {
+43					damage = Math.round(damage * ch.buff(Chill.class).speedFactor());
+44				} else {
+45					ch.sprite.burst(0xFF99CCFF, level < 7 ? level / 2 + 2 : 5);
+46				}
+48				ch.damage(damage, this);
+50				if (ch.isAlive()) {
+51					if (Level.water[ch.pos]) {
+52						//20+(10*level)% chance
+53						if (Random.Int(10) >= 8 - level)
+54							Buff.affect(ch, Frost.class, Frost.duration(ch) * Random.Float(2f, 4f));
+55						else
+56							Buff.prolong(ch, Chill.class, 6 + level);
+57					} else {
+58						Buff.prolong(ch, Chill.class, 4 + level);
+59					}
+60				}
+61				Heap heap = Dungeon.level.heaps.get(bolt.collisionPos);
+62				if (heap != null) {
+63					heap.freeze();
+64				}
+65			} else {
+66				Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+67				Freezing.affect(bolt.collisionPos, fire);
+68			}
+69		}
+71		@Override
+72		protected void fx(Ballistica bolt, Callback callback) {
+73			MagicMissile.blueLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+74			Sample.INSTANCE.play(Assets.SND_ZAP);
+75		}
+77		@Override
+78		public String desc() {
+79			return Messages.get(this, "desc", 5 + level(), 10 + (level() * level() / 3));
+80		}
+82		@Override
+83		public void proc(Char attacker, Char defender, int damage) {
+84			if (defender.buff(Chill.class) == null && level > Random.IntRange(0, 50)) {
+85				Buff.affect(defender, Chill.class, level);
+86			} else if (defender.buff(Chill.class) != null && level > Random.IntRange(0, 50))
+87				Buff.affect(defender, Paralysis.class, 1f);
+88		}
+89	}
+```
+**WandOfPoison.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+22	public class WandOfPoison extends Wand {
+24		{
+25			name = Messages.get(this, "name");
+26			image = ItemSpriteSheet.WAND_POISON;
+27		}
+29		@Override
+30		protected void onZap(Ballistica bolt) {
+31			Char ch = Actor.findChar(bolt.collisionPos);
+32			if (ch != null) {
+34				int poisonbase = 5;
+36				if (Dungeon.hero.buff(Strength.class) != null) {
+37					poisonbase *= (int) 4f;
+38					Buff.detach(Dungeon.hero, Strength.class);
+39				}
+41				Buff.affect(ch, Poison.class).set(
+42						Poison.durationFactor(ch) * (poisonbase + level() * 2));
+44			} else {
+46				GLog.i(Messages.get(this, "nothing"));
+48			}
+49		}
+51		@Override
+52		protected void fx(Ballistica bolt, Callback callback) {
+53			MagicMissile.poison(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+54			Sample.INSTANCE.play(Assets.SND_ZAP);
+55		}
+57		@Override
+58		public String desc() {
+59			return Messages.get(this, "desc", 3 + level());
+60		}
+62		@Override
+63		public void proc(Char attacker, Char defender, int damage) {
+64			if (level > Random.IntRange(0, 50)){
+65				Buff.affect(defender, Poison.class).set(Poison.durationFactor(defender) * Math.min(level, 20));
+66				CellEmitter.center(defender.pos).burst(PoisonParticle.SPLASH, 5);
+67			}
+68		}
+69	}
+```
+**WandOfPrismaticLight.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:1
+
+```java
+1	package com.github.epd.sprout.items.wands;
+29	public class WandOfPrismaticLight extends Wand {
+31		{
+32			name = Messages.get(this, "name");
+33			image = ItemSpriteSheet.WAND_PRISMATIC;
+35			collisionProperties = Ballistica.MAGIC_BOLT;
+36		}
+38		@Override
+39		protected void onZap(Ballistica beam) {
+40			Char ch = Actor.findChar(beam.collisionPos);
+41			if (ch != null) {
+42				affectTarget(ch);
+43			}
+44			affectMap(beam);
+46			if (curUser.viewDistance < 4)
+47				Buff.prolong(curUser, Light.class, 10f + level() * 5);
+48		}
+50		private void affectTarget(Char ch) {
+52			int level = level();
+54			int dmg = Random.NormalIntRange(level, 8 + level * 4);
+56			//5 in (5+lvl) chance of failing
+57			if (Random.Int(5 + level) >= 5) {
+58				Buff.prolong(ch, Blindness.class, 2f + (level * 0.5f));
+59				ch.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 6);
+60			}
+62			if (ch.properties().contains(Char.Property.UNDEAD)){
+63				ch.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10 + level());
+64				Sample.INSTANCE.play(Assets.SND_BURNING);
+66				ch.damage((int) (dmg * 1.5), this);
+67			} else {
+68				ch.sprite.centerEmitter().burst(RainbowParticle.BURST, 10 + level());
+70				ch.damage(dmg, this);
+71			}
+73		}
+75		private void affectMap(Ballistica beam) {
+76			boolean noticed = false;
+77			for (int c : beam.subPath(0, beam.dist)) {
+78				for (int n : PathFinder.NEIGHBOURS9DIST2) {
+79					int cell = c + n;
+80					if (!Dungeon.level.insideMap(cell))
+81						continue;
+83					if (Level.discoverable[cell])
+84						Dungeon.level.mapped[cell] = true;
+86					int terr = Dungeon.level.map[cell];
+87					if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+89						Level.set(cell, Terrain.discover(terr));
+90						GameScene.updateMap(cell);
+92						GameScene.discoverTile(cell, terr);
+93						ScrollOfMagicMapping.discover(cell);
+95						noticed = true;
+96					}
+97				}
+99				CellEmitter.center(c).burst(RainbowParticle.BURST, Random.IntRange(1, 2));
+100			}
+101			if (noticed)
+102				Sample.INSTANCE.play(Assets.SND_SECRET);
+104			Dungeon.observe();
+105		}
+107		@Override
+108		protected void fx(Ballistica beam, Callback callback) {
+109			curUser.sprite.parent.add(
+110					new Beam.LightRay(curUser.sprite.center(), DungeonTilemap.tileCenterToWorld(beam.collisionPos)));
+111			callback.call();
+112		}
+114		@Override
+115		public void proc(Char attacker, Char defender, int damage) {
+116			Buff.prolong(defender, Cripple.class, 1f + level);
+117			Buff.prolong(defender, Cripple.class, 1f + level);
+118		}
+120		@Override
+121		public String desc() {
+122			return Messages.get(this, "desc", level(), (int) (8 + (level() * (level() / 5f))));
+123		}
+124	}
+```
+**WandOfRegrowth.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+23	public class WandOfRegrowth extends Wand {
+25		{
+26			name = Messages.get(this, "name");
+27			image = ItemSpriteSheet.WAND_REGROWTH;
+28		}
+30		@Override
+31		protected void onZap(Ballistica bolt) {
+33			for (int i : bolt.subPath(1, bolt.dist)) {
+34				int c = Dungeon.level.map[i];
+35				if (c == Terrain.EMPTY || c == Terrain.EMBERS
+36						|| c == Terrain.EMPTY_DECO) {
+38					Level.set(i, Terrain.GRASS);
+40				}
+41			}
+43			int c = Dungeon.level.map[bolt.collisionPos];
+44			if (c == Terrain.EMPTY || c == Terrain.EMBERS
+45					|| c == Terrain.EMPTY_DECO || c == Terrain.GRASS
+46					|| c == Terrain.HIGH_GRASS) {
+48				GameScene.add(Blob.seed(bolt.collisionPos, (level() + 2) * 20, Regrowth.class));
+50			} else {
+52				GLog.i(Messages.get(WandOfPoison.class, "nothing"));
+54			}
+55		}
+57		@Override
+58		protected void fx(Ballistica bolt, Callback callback) {
+59			MagicMissile.foliage(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+60			Sample.INSTANCE.play(Assets.SND_ZAP);
+61		}
+63		@Override
+64		public void proc(Char attacker, Char defender, int damage) {
+65			int maxValue = damage * (level + 2) / (level + 6);
+66			int effValue = Math.min( Random.IntRange(0, maxValue), attacker.HT - attacker.HP );
+68			Buff.affect(attacker, Sungrass.Health.class).level =  effValue;
+69		}
+71		@Override
+72		public String desc() {
+73			return Messages.get(this, "desc");
+74		}
+75	}
+```
+**WandOfSlowness.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfSlowness.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+18	public class WandOfSlowness extends Wand {
+20		{
+21			name = Messages.get(this, "name");
+22			image = ItemSpriteSheet.WAND_SLOWNESS;
+23		}
+25		@Override
+26		protected void onZap(Ballistica bolt) {
+27			Char ch = Actor.findChar(bolt.collisionPos);
+28			if (ch != null) {
+30				Buff.affect(ch, Slow.class, Slow.duration(ch) / 3 + level());
+32			} else {
+34				GLog.i(Messages.get(WandOfPoison.class, "nothing"));
+36			}
+37		}
+39		@Override
+40		protected void fx(Ballistica bolt, Callback callback) {
+41			MagicMissile.slowness(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+42			Sample.INSTANCE.play(Assets.SND_ZAP);
+43		}
+45		@Override
+46		public void proc(Char attacker, Char defender, int damage) {
+47			if (level > Random.IntRange(0, 25))
+48			Buff.affect(defender, Slow.class, level);
+49		}
+51		@Override
+52		public String desc() {
+53			return Messages.get(this, "desc");
+54		}
+55	}
+```
+**WandOfTelekinesis.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+36	public class WandOfTelekinesis extends Wand {
+38		private static final String TXT_YOU_NOW_HAVE = Messages.get(WandOfTelekinesis.class, "have");
+40		{
+41			name = Messages.get(this, "name");
+42			collisionProperties = Ballistica.STOP_CHARS | Ballistica.STOP_SOLID;
+43			image = ItemSpriteSheet.WAND_TELEKINESIS;
+44		}
+46		private static final String TXT_PREVENTING = Messages.get(WandOfTelekinesis.class, "prevent");
+48		@Override
+49		protected void onZap(Ballistica bolt) {
+51			boolean mapUpdated = false;
+53			int maxDistance = level() + 4;
+54			bolt.dist = Math.min(bolt.dist, maxDistance);
+56			Char ch;
+57			Heap heap = null;
+59			for (int c : bolt.subPath(1, bolt.dist)) {
+60				int before = Dungeon.level.map[c];
+62				if ((ch = Actor.findChar(c)) != null) {
+64					int next = bolt.path.get(bolt.dist + 1);
+65					if ((Level.passable[next] || Level.avoid[next]) && Actor.findChar(next) == null) {
+67						//Sokoban
+68						if ((ch instanceof SheepSokoban || ch instanceof SheepSokobanCorner || ch instanceof SheepSokobanStop || ch instanceof SheepSokobanSwitch || ch instanceof SheepSokobanBlack)
+69								&& (Dungeon.level.map[next] == Terrain.FLEECING_TRAP || Dungeon.level.map[next] == Terrain.CHANGE_SHEEP_TRAP)) {
+70						} else {
+71							Actor.addDelayed(new Pushing(ch, ch.pos, next), -1f);
+72						}
+74						ch.pos = next;
+76						if (ch instanceof Shopkeeper) {
+77						}
+79						if (ch instanceof SheepSokoban ||
+80								ch instanceof SheepSokobanCorner ||
+81								ch instanceof SheepSokobanStop ||
+82								ch instanceof SheepSokobanSwitch ||
+83								ch instanceof SheepSokobanBlack) {
+84							Dungeon.level.mobPress((NPC) ch);
+85						} else if (ch instanceof Mob) {
+86							Dungeon.level.mobPress((Mob) ch);
+88						} else {
+89							Dungeon.level.press(ch.pos, ch);
+90						}
+92					} else {
+93						ch.damage(maxDistance - 1 - bolt.dist, this);
+95					}
+96				}
+98				if (heap == null && (heap = Dungeon.level.heaps.get(c)) != null) {
+99					switch (heap.type) {
+100						case HEAP:
+101							transport(heap);
+102							break;
+103						case CHEST:
+104							open(heap);
+105							break;
+106						default:
+107					}
+108				}
+110				Dungeon.level.press(c, null);
+111				if (before == Terrain.OPEN_DOOR && Actor.findChar(c) == null) {
+113					Level.set(c, Terrain.DOOR);
+114					GameScene.updateMap(c);
+116				} else if (Level.water[c]) {
+118					GameScene.ripple(c);
+120				}
+122				if (!mapUpdated && Dungeon.level.map[c] != before) {
+123					mapUpdated = true;
+124				}
+125			}
+127			if (mapUpdated) {
+128				Dungeon.observe();
+129				GameScene.updateFog();
+130			}
+131		}
+133		private void transport(Heap heap) {
+135			if (Dungeon.depth > 50) {
+136				GLog.w(TXT_PREVENTING);
+137				Invisibility.dispel();
+138				return;
+139			}
+141			Item item = heap.pickUp();
+142			if (item.doPickUp(curUser)) {
+144				if (item instanceof Dewdrop) {
+146				} else {
+148					if ((item instanceof ScrollOfUpgrade && ((ScrollOfUpgrade) item)
+149							.isKnown())
+150							|| (item instanceof PotionOfStrength && ((PotionOfStrength) item)
+151							.isKnown())) {
+152						GLog.p(TXT_YOU_NOW_HAVE, item.name());
+153					} else {
+154						GLog.i(TXT_YOU_NOW_HAVE, item.name());
+155					}
+156				}
+158			} else {
+159				Dungeon.level.drop(item, curUser.pos).sprite.drop();
+160			}
+161		}
+163		private void open(Heap heap) {
+164			heap.type = Type.HEAP;
+165			heap.sprite.link();
+166			heap.sprite.drop();
+167		}
+169		@Override
+170		protected void fx(Ballistica bolt, Callback callback) {
+171			MagicMissile.force(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+172			Sample.INSTANCE.play(Assets.SND_ZAP);
+173		}
+175		@Override
+176		public void proc(Char attacker, Char defender, int damage) {
+177			// TODO: add special effect
+178			new Instability().proc(this, attacker, defender, damage);
+179		}
+181		@Override
+182		public String desc() {
+183			return Messages.get(this, "desc");
+184		}
+185	}
+```
+**WandOfTeleportation.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:1
+
+```java
+2	package com.github.epd.sprout.items.wands;
+19	public class WandOfTeleportation extends Wand {
+21		{
+22			name = Messages.get(this, "name");
+23			image = ItemSpriteSheet.WAND_TELEPORTATION;
+24		}
+26		@Override
+27		protected void onZap(Ballistica bolt) {
+29			Char ch = Actor.findChar(bolt.collisionPos);
+31			if (ch == curUser) {
+32				ScrollOfTeleportation.teleportHero(curUser);
+34			} else if (ch != null && !(ch instanceof NPC)) {
+36				int count = 10;
+37				int pos;
+38				do {
+39					pos = Dungeon.level.randomRespawnCell();
+40					if (count-- <= 0) {
+41						break;
+42					}
+43				} while (pos == -1);
+45				if (pos == -1) {
+47					GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+49				} else {
+51					ch.pos = pos;
+52					ch.sprite.place(ch.pos);
+53					ch.sprite.visible = Dungeon.visible[pos];
+54					GLog.i(Messages.get(this, "tele", curUser.name, ch.name));
+56				}
+58			} else {
+60				GLog.i(Messages.get(WandOfPoison.class, "nothing"));
+62			}
+63		}
+65		@Override
+66		protected void fx(Ballistica bolt, Callback callback) {
+67			MagicMissile.coldLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+68			Sample.INSTANCE.play(Assets.SND_ZAP);
+69		}
+71		@Override
+72		public void proc(Char attacker, Char defender, int damage) {
+73			// TODO: add effect
+74			new Instability().proc(this, attacker, defender, damage);
+75		}
+77		@Override
+78		public String desc() {
+79			return Messages.get(this, "desc");
+80		}
+81	}
+```
+**WandOfTransfusion.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:1
+
+```java
+1	package com.github.epd.sprout.items.wands;
+36	public class WandOfTransfusion extends Wand {
+38		{
+39			name = Messages.get(this,"name");
+40			image = ItemSpriteSheet.WAND_TRANSFUTION;
+42			collisionProperties = Ballistica.PROJECTILE;
+43		}
+45		@Override
+46		protected void onZap(Ballistica beam) {
+48			for (int c : beam.subPath(0, beam.dist))
+49				CellEmitter.center(c).burst( BloodParticle.BURST, 1 );
+51			int cell = beam.collisionPos;
+53			Char ch = Actor.findChar(cell);
+54			Heap heap = Dungeon.level.heaps.get(cell);
+56			//this wand does a bunch of different things depending on what it targets.
+58			//if we find a character..
+59			if (ch != null && ch instanceof Mob){
+61				if (((Mob) ch).ally){
+63					int healing = Dungeon.hero.HP / 10;
+64					ch.HP = Math.min(ch.HP + healing, ch.HT);
+65					ch.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1 + level / 2);
+66					ch.sprite.showStatus(CharSprite.POSITIVE, "%d", healing);
+67					damageHero(healing);
+69					//harms the undead
+70				} else if (ch.properties().contains(Char.Property.UNDEAD)){
+72					int damage;
+73					if (level < 41) {
+74						damage = (int) Math.ceil(ch.HP*(0.1f+(0.01f*level)));
+75					} else {
+76						damage = (int) Math.ceil(ch.HP*0.5);
+77					}
+78					ch.damage(damage, this);
+79					ch.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10 + level);
+80					Sample.INSTANCE.play(Assets.SND_BURNING);
+81					damageHero(Dungeon.hero.HP / 10);
+83					//charms an enemy
+84				} else {
+86					float duration = 5+level/5;
+87					Buff.affect(ch, Charm.class, Charm.durationFactor(ch) * duration).object = curUser.id();
+89					ch.sprite.centerEmitter().start( Speck.factory( Speck.HEART ), 0.2f, 5 );
+91				}
+93				//if we find an item...
+94			} else if (heap != null && heap.type == Heap.Type.HEAP){
+95				Item item = heap.peek();
+97				//30% + 10%*lvl chance to uncurse the item and reset it to base level if degraded.
+98				if (item != null && Random.Float() <= 0.3f+level*0.1f){
+99					if (item.cursed){
+100						item.cursed = false;
+101						CellEmitter.get(cell).start( ShadowParticle.UP, 0.05f, 10 );
+102						Sample.INSTANCE.play(Assets.SND_BURNING);
+103					}
+105					int lvldiffFromBase = item.level - (item instanceof Ring ? 1 : 0);
+106					if (lvldiffFromBase < 0){
+107						item.upgrade(-lvldiffFromBase);
+108						CellEmitter.get(cell).start(Speck.factory(Speck.UP), 0.2f, 3);
+109						Sample.INSTANCE.play(Assets.SND_EVOKE);
+110					}
+111				}
+113				//if we find some trampled grass...
+114			} else if (Dungeon.level.map[cell] == Terrain.GRASS) {
+116				//regrow one grass tile, suuuuuper useful...
+117				Level.set(cell, Terrain.HIGH_GRASS);
+118				GameScene.updateMap(cell);
+119				CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+121				//If we find embers...
+122			} else if (Dungeon.level.map[cell] == Terrain.EMBERS) {
+124				//30% + 3%*lvl chance to grow a random plant, or just regrow grass.
+125				if (Random.Float() <= 0.3f+level*0.03f) {
+126					Dungeon.level.plant((Plant.Seed) Generator.random(Generator.Category.SEED), cell);
+127					CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 8);
+128					GameScene.updateMap(cell);
+129				} else{
+130					Level.set(cell, Terrain.HIGH_GRASS);
+131					GameScene.updateMap(cell);
+132					CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+133				}
+135			}
+137		}
+140		private void damageHero(int healing){
+141			// 10% of hero hp
+142			Dungeon.hero.damage(healing, this);
+144			if (!curUser.isAlive()){
+145				Dungeon.fail( Utils.format(ResultDescriptions.ITEM, name) );
+146				GLog.n(Messages.get(this,"ondeath"));
+147			}
+148		}
+150		@Override
+151		protected void fx(Ballistica beam, Callback callback) {
+152			curUser.sprite.parent.add(
+153					new Beam.HealthRay(curUser.sprite.center(), DungeonTilemap.tileCenterToWorld(beam.collisionPos)));
+154			callback.call();
+155		}
+157		@Override
+158		public void proc(Char attacker, Char defender, int damage) {
+159			// TODO: add effect
+160			/*if (Random.Int( level() + 10 ) >= 9){
+161				//grants a free use of the staff
+162				freeCharge = true;
+163				GLog.p( Messages.get(this, "charged") );
+164				attacker.sprite.emitter().burst(BloodParticle.BURST, 20);
+165			}*/
+166		}
+168		@Override
+169		public String desc() {
+170			return Messages.get(this,"desc");
+171		}
+172	}
+```
+**WandOfVenom.java** (file)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:1
+
+```java
+1	package com.github.epd.sprout.items.wands;
+15	public class WandOfVenom extends Wand {
+17		{
+18			name = Messages.get(this, "name");
+19			image = ItemSpriteSheet.WAND_VENOM;
+21			collisionProperties = Ballistica.STOP_TARGET | Ballistica.STOP_TERRAIN;
+22		}
+24		@Override
+25		protected void onZap(Ballistica bolt) {
+26			GameScene.add(Blob.seed(bolt.collisionPos, 40 + 20 * level(), VenomGas.class));
+27		}
+29		@Override
+30		protected void fx(Ballistica bolt, Callback callback) {
+31			MagicMissile.poison(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+32			Sample.INSTANCE.play(Assets.SND_ZAP);
+33		}
+35		@Override
+36		public void proc(Char attacker, Char defender, int damage) {
+37			// TODO: add effect
+38		}
+40		@Override
+41		public String desc() {
+42			return Messages.get(this, "desc");
+43		}
+44	}
+```

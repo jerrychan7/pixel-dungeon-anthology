@@ -1,0 +1,485 @@
+{
+  "symbol": "Callback.call",
+  "targets": [
+    {
+      "name": "call",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Callback.java",
+      "startLine": 6,
+      "id": "method:8757213737e36b9f078d0a1f32e3b015",
+      "qualifiedName": "com.watabou.utils::Callback::call",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "call",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Callback.java",
+        "startLine": 6,
+        "id": "method:8757213737e36b9f078d0a1f32e3b015",
+        "qualifiedName": "com.watabou.utils::Callback::call",
+        "language": "java"
+      },
+      "roots": [
+        "method:8757213737e36b9f078d0a1f32e3b015"
+      ],
+      "callers": [
+        {
+          "id": "method:09f7267198266d72bab1aa7f618dc91b",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+          "startLine": 150,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            154
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0d73e74638fb359e0ad29cf2782697c4",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 423,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            427
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1ccbfb13a510e5023f9f3664711f286d",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 64,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            70
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:20e89a2ac1a55eee991bd5b76e0b9952",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 397,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            405
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:237a464570d336eb1233ce077f406a5b",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+          "startLine": 98,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            116
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3a72d33b9d1da120f712cbc010e6147b",
+          "name": "onComplete",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 69,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4183777e72dd149f74b9093e750f5175",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 170,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            179
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6a6ced8af5eeb913689334154b1ec237",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+          "startLine": 93,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            99
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8220fb92201ecdd6afd18a59163cc187",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+          "startLine": 96,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            102
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b0da14d33b6cead9fccf1ffcef659cae",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+          "startLine": 107,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            111
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bfcf1df563ef14b0835dbb3abf29bb37",
+          "name": "fx",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 199,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            204
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:09f7267198266d72bab1aa7f618dc91b",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 154,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:0d73e74638fb359e0ad29cf2782697c4",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "animCallback.call"
+          },
+          "line": 427,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1ccbfb13a510e5023f9f3664711f286d",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 70,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:20e89a2ac1a55eee991bd5b76e0b9952",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "jumpCallback.call"
+          },
+          "line": 405,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:237a464570d336eb1233ce077f406a5b",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 116,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3a72d33b9d1da120f712cbc010e6147b",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 73,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:4183777e72dd149f74b9093e750f5175",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 179,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:6a6ced8af5eeb913689334154b1ec237",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 99,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8220fb92201ecdd6afd18a59163cc187",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 102,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b0da14d33b6cead9fccf1ffcef659cae",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 111,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:bfcf1df563ef14b0835dbb3abf29bb37",
+          "target": "method:8757213737e36b9f078d0a1f32e3b015",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "callback.call"
+          },
+          "line": 204,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 11,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+      "startLine": 150,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        154
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 423,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        427
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 64,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        70
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 397,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        405
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java",
+      "startLine": 98,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        116
+      ],
+      "recursive": false
+    },
+    {
+      "name": "onComplete",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 69,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 170,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        179
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+      "startLine": 93,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        99
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+      "startLine": 96,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        102
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+      "startLine": 107,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        111
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fx",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 199,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        204
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 11,
+  "limit": 5000,
+  "truncated": false
+}

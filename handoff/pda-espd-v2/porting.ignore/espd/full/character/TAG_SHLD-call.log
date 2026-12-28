@@ -1,0 +1,10 @@
+
+Callers of "TAG_SHLD" (2):
+
+constant com.github.epd.sprout.actors::Char::TAG_SHLD (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:92
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:107
+
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:95
+

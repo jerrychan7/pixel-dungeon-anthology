@@ -1,0 +1,108 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer5.java** — 106 lines, 18 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.TownReturnBeacon;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.sprites.VillagerSprite;
+12	import com.github.epd.sprout.utils.Utils;
+13	import com.github.epd.sprout.windows.WndQuest;
+14	import com.watabou.utils.Bundle;
+15	import com.watabou.utils.Random;
+16	
+17	public class Tinkerer5 extends NPC {
+18	
+19		{
+20			name = Messages.get(Tinkerer1.class, "vname");
+21			spriteClass = VillagerSprite.class;
+22	
+23			properties.add(Property.IMMOVABLE);
+24		}
+25	
+26		private static final String TXT_DUNGEON = Messages.get(Tinkerer1.class, "vd3");
+27	
+28	
+29		private static final String TXT_DUNGEON2 = Messages.get(Tinkerer1.class, "vd4");
+30	
+31		private static final String TXT_DUNGEON3 = Messages.get(Tinkerer1.class, "vd5");
+32	
+33		@Override
+34		protected boolean act() {
+35			throwItem();
+36			return super.act();
+37		}
+38	
+39		@Override
+40		protected Char chooseEnemy() {
+41			return null;
+42		}
+43	
+44		private boolean first = true;
+45	
+46		private static final String FIRST = "first";
+47	
+48		@Override
+49		public void storeInBundle(Bundle bundle) {
+50			super.storeInBundle(bundle);
+51			bundle.put(FIRST, first);
+52		}
+53	
+54		@Override
+55		public void restoreFromBundle(Bundle bundle) {
+56			super.restoreFromBundle(bundle);
+57			first = bundle.getBoolean(FIRST);
+58		}
+59	
+60		@Override
+61		public int defenseSkill(Char enemy) {
+62			return 1000;
+63		}
+64	
+65		@Override
+66		public String defenseVerb() {
+67			return Messages.get(Tinkerer1.class, "def");
+68		}
+69	
+70		@Override
+71		public void damage(int dmg, Object src) {
+72		}
+73	
+74		@Override
+75		public void add(Buff buff) {
+76		}
+77	
+78	
+79		@Override
+80		public boolean interact() {
+81	
+82			sprite.turnTo(pos, Dungeon.hero.pos);
+83	
+84			if (first) {
+85				first = false;
+86				tell(TXT_DUNGEON3);
+87				Item.autocollect(new TownReturnBeacon(), Dungeon.hero.pos);
+88			} else if (Random.Int(2) == 0) {
+89				tell(TXT_DUNGEON);
+90			} else {
+91				tell(TXT_DUNGEON2);
+92			}
+93			return false;
+94		}
+95	
+96		private void tell(String format, Object... args) {
+97			GameScene.show(new WndQuest(this, Utils.format(format, args)));
+98		}
+99	
+100		@Override
+101		public String description() {
+102			return Messages.get(Tinkerer1.class, "vdesc");
+103		}
+104	
+105	}
+106	

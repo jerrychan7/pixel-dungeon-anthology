@@ -1,0 +1,1080 @@
+{
+  "symbol": "Bundle.get",
+  "targets": [
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 85,
+      "id": "method:0de389d4538c11e813e37cc737b5e45c",
+      "qualifiedName": "com.watabou.utils::Bundle::get",
+      "language": "java"
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+      "startLine": 106,
+      "id": "method:f1ae01d298de34545598bc518bb66d54",
+      "qualifiedName": "com.watabou.utils::Bundle::get",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "get",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Bundle.java",
+        "startLine": 85,
+        "id": "method:0de389d4538c11e813e37cc737b5e45c",
+        "qualifiedName": "com.watabou.utils::Bundle::get",
+        "language": "java"
+      },
+      "roots": [
+        "method:0de389d4538c11e813e37cc737b5e45c",
+        "method:f1ae01d298de34545598bc518bb66d54"
+      ],
+      "callers": [
+        {
+          "id": "method:07051e2aa012121140df9b745bb0da9d",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+          "startLine": 194,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            198
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:17c5d6eb63d50998c723fe7e422ebfb1",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java",
+          "startLine": 173,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            182
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1f93e89f0f23a03ef314005c03b5b6a8",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+          "startLine": 193,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            197
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3f2ac81c21d87fff0c6bf30c1b7a0344",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java",
+          "startLine": 60,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            63
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5fec91c622a44c42352e347ad12efaa1",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:60b53b4e76edd55b62f0d552ce83cd8d",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+          "startLine": 180,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            184
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "name": "loadGame",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1053,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1130
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:886e00492c9cbbdd77a48c8bb7507f84",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+          "startLine": 200,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            204
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8a00451a7c7e622fbc335ba51c74b332",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java",
+          "startLine": 81,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            84
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8a01a8e1873c430519296357105fb50c",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java",
+          "startLine": 66,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            71,
+            76,
+            81,
+            86,
+            91,
+            96
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9821aba7253f16baf4bd1c377778cbdc",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+          "startLine": 125,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            134
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a166c73b484822b496fec3d0dd0cc045",
+          "name": "loadLevel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+          "startLine": 1190,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1200
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a26a66d72a7bbda295e4e10e3e1cd1fd",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+          "startLine": 312,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            316
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:abd8d7ecdccac6443617d02c4dbdbd22",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java",
+          "startLine": 65,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:aec0aae1fa091ccbc5ce8078e82c7b4b",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java",
+          "startLine": 55,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            58
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:afa8fb8f103fb74dfe63b951ef48f632",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java",
+          "startLine": 62,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            65
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b36a9d49e42beccdb2879205a88bdfa0",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+          "startLine": 72,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            78
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c5a12792d8129b77e4c79974d5d275b4",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java",
+          "startLine": 168,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            178,
+            179
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:db2bc8b2f3a06561b4a9fe550677d2b3",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java",
+          "startLine": 303,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            307
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6201ca2c9376381588f721f22db206c",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+          "startLine": 271,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            283,
+            284
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e6b0d25c8abbd81e1283b430756378e7",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+          "startLine": 90,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            96
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e7abbbc1e44e6302fbec14dc0395c7db",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+          "startLine": 203,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            207
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f29c6373ef0b92d3295e260337f3be1a",
+          "name": "restoreFromBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+          "startLine": 198,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            202
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:07051e2aa012121140df9b745bb0da9d",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 198,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:17c5d6eb63d50998c723fe7e422ebfb1",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.get"
+          },
+          "line": 182,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:1f93e89f0f23a03ef314005c03b5b6a8",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 197,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:3f2ac81c21d87fff0c6bf30c1b7a0344",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 63,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:5fec91c622a44c42352e347ad12efaa1",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 60,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:60b53b4e76edd55b62f0d552ce83cd8d",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 184,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:66c9fbe68ca29a8fca920a7c8a755699",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 1130,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:886e00492c9cbbdd77a48c8bb7507f84",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 204,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:8a00451a7c7e622fbc335ba51c74b332",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 84,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:8a01a8e1873c430519296357105fb50c",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 71,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:8a01a8e1873c430519296357105fb50c",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 76,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:8a01a8e1873c430519296357105fb50c",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 81,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:8a01a8e1873c430519296357105fb50c",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 86,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:8a01a8e1873c430519296357105fb50c",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 91,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:8a01a8e1873c430519296357105fb50c",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 96,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:9821aba7253f16baf4bd1c377778cbdc",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 134,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:a166c73b484822b496fec3d0dd0cc045",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 1200,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:a26a66d72a7bbda295e4e10e3e1cd1fd",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 316,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:abd8d7ecdccac6443617d02c4dbdbd22",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 68,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:aec0aae1fa091ccbc5ce8078e82c7b4b",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 58,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:afa8fb8f103fb74dfe63b951ef48f632",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 65,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:b36a9d49e42beccdb2879205a88bdfa0",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 78,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:c5a12792d8129b77e4c79974d5d275b4",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.get"
+          },
+          "line": 178,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:c5a12792d8129b77e4c79974d5d275b4",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.get"
+          },
+          "line": 179,
+          "column": 19,
+          "provenance": null
+        },
+        {
+          "source": "method:db2bc8b2f3a06561b4a9fe550677d2b3",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 307,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:e6201ca2c9376381588f721f22db206c",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.get"
+          },
+          "line": 283,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:e6201ca2c9376381588f721f22db206c",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "node.get"
+          },
+          "line": 284,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:e6b0d25c8abbd81e1283b430756378e7",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 96,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:e7abbbc1e44e6302fbec14dc0395c7db",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 207,
+          "column": 28,
+          "provenance": null
+        },
+        {
+          "source": "method:f29c6373ef0b92d3295e260337f3be1a",
+          "target": "method:f1ae01d298de34545598bc518bb66d54",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "bundle.get"
+          },
+          "line": 202,
+          "column": 28,
+          "provenance": null
+        }
+      ],
+      "total": 23,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java",
+      "startLine": 194,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        198
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java",
+      "startLine": 173,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        182
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java",
+      "startLine": 193,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        197
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java",
+      "startLine": 60,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        63
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java",
+      "startLine": 180,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        184
+      ],
+      "recursive": false
+    },
+    {
+      "name": "loadGame",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1053,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1130
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java",
+      "startLine": 200,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        204
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java",
+      "startLine": 81,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        84
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java",
+      "startLine": 66,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        71,
+        76,
+        81,
+        86,
+        91,
+        96
+      ],
+      "recursive": false
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Bones.java",
+      "startLine": 125,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        134
+      ],
+      "recursive": false
+    },
+    {
+      "name": "loadLevel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Dungeon.java",
+      "startLine": 1190,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1200
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java",
+      "startLine": 312,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        316
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java",
+      "startLine": 65,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java",
+      "startLine": 55,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        58
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java",
+      "startLine": 62,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        65
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/Armor.java",
+      "startLine": 72,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        78
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java",
+      "startLine": 168,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        178,
+        179
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java",
+      "startLine": 303,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        307
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java",
+      "startLine": 271,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        283,
+        284
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java",
+      "startLine": 90,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        96
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java",
+      "startLine": 203,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        207
+      ],
+      "recursive": false
+    },
+    {
+      "name": "restoreFromBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java",
+      "startLine": 198,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        202
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 23,
+  "limit": 5000,
+  "truncated": false
+}

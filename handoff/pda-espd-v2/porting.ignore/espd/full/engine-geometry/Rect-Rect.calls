@@ -1,0 +1,2179 @@
+{
+  "symbol": "Rect",
+  "targets": [
+    {
+      "name": "Rect",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 6,
+      "id": "class:edfd319941a5cffef09a8587ce43baf8",
+      "qualifiedName": "com.watabou.utils::Rect",
+      "language": "java"
+    },
+    {
+      "name": "Rect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 13,
+      "id": "method:fd419a813fb5afaca93e13d1bddd88d5",
+      "qualifiedName": "com.watabou.utils::Rect::Rect",
+      "language": "java"
+    },
+    {
+      "name": "Rect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 17,
+      "id": "method:f452cdd08c0f5e34d448a94647881cc8",
+      "qualifiedName": "com.watabou.utils::Rect::Rect",
+      "language": "java"
+    },
+    {
+      "name": "Rect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 21,
+      "id": "method:dd32f56985cc57ff43bf60da93c0c75f",
+      "qualifiedName": "com.watabou.utils::Rect::Rect",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "utils/Rect.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Rect",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 6,
+        "id": "class:edfd319941a5cffef09a8587ce43baf8",
+        "qualifiedName": "com.watabou.utils::Rect",
+        "language": "java"
+      },
+      "roots": [
+        "class:edfd319941a5cffef09a8587ce43baf8"
+      ],
+      "callers": [
+        {
+          "id": "namespace:0c250efc801b7c41d22ba492f9e786b9",
+          "name": "com.github.epd.sprout",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:10e52ae49d66b3021f1936437c68fa73",
+          "name": "com.github.epd.sprout.levels.rooms.connection",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:11bf5c155f7af2026a80f53abd75af3c",
+          "name": "com.github.epd.sprout.levels.rooms.connection",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:273c95d71b606fd1c4c8bda8905449f4",
+          "name": "com.github.epd.sprout.levels.painters",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            11
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:497a6bc0cfaa0d6e688684d1def1a9ab",
+          "name": "com.github.epd.sprout.levels.features",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Maze.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:63660f60dcabf48a7c5c6be648822fc5",
+          "name": "com.github.epd.sprout.levels.painters",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7040a7275c9ecda13b7d1f4f4ad665ed",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9247619b562242961fb570c39c11a848",
+          "name": "com.github.epd.sprout.levels.painters",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:933052e56d73afb2417b7875378a1a3c",
+          "name": "com.github.epd.sprout.levels.builders",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9740241f9018f7eec9934619300441c6",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a0d12069788478912f81c9c87a10dbbf",
+          "name": "com.github.epd.sprout.levels.rooms",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a79248c4bbbb3c2fcc0de68ebb623c93",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c6da3dfd420d832d47ea4de89ba29087",
+          "name": "com.github.epd.sprout.levels.rooms.standard",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f06fcf7b1ab36432c123d9c87ee9e43a",
+          "name": "com.github.epd.sprout.levels.rooms.standard",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:7d68aa62e031163d29a56b6794ddea8f",
+          "name": "area",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 25,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0924af3c58840d452af81ed3bfc059a7",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+          "startLine": 27,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0b71eef804c01121212e7524ed4a038f",
+          "name": "moveToUpdating",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 86,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            87
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:11602016961460aabcfec55b3a3703ce",
+          "name": "paint",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java",
+          "startLine": 28,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1d64ca58e631c64db9d8191633e77812",
+          "name": "moveToUpdating",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 85,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            86
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "name": "createWalls",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+          "startLine": 41,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            41,
+            65,
+            66,
+            87,
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3438cc6574ed50bf520928aca98e3eba",
+          "name": "Tilemap",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 39,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4e6ccc9de40817822e58af41a1080d4e",
+          "name": "shrink",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 108,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            109
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "name": "intersect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 73,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            74
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a6772cc258467187104c9b684cab9a4c",
+          "name": "splitPlatforms",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java",
+          "startLine": 49,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            49,
+            59,
+            60,
+            64,
+            70,
+            71,
+            75
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:de7534528260bbc80790570059a1e536",
+          "name": "findFreeSpace",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+          "startLine": 32,
+          "relationships": [
+            "instantiates",
+            "references"
+          ],
+          "lines": [
+            32,
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e50814327b366abc3f87d2e122e05386",
+          "name": "FogOfWar",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 44,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:00d680351d719db5852ebe0716360378",
+          "name": "updating",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 42,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:485ea65fc68aaeb49865edd65151de45",
+          "name": "updating",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 35,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            35
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:94f01bf19bc854cf7c675a0a2289b991",
+          "name": "updated",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 41,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:c32ed0f0a9d1eba484580dfe6c8f3db6",
+          "name": "updated",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+          "startLine": 33,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6bd4e65fe62becbfdc24bfc0aa9a090f",
+          "name": "fill",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 52,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a37a54bda88e122dc71d59c0d1fa1681",
+          "name": "fill",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 44,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            44
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b94eba0b91d21b85c599ffd7405b0d62",
+          "name": "Room",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+          "startLine": 28,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c3a3e2018529bd8cbd123f3657fdb3d4",
+          "name": "generate",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Maze.java",
+          "startLine": 34,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e1204b0ee2a7e621151c6fe7e8788e68",
+          "name": "fill",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+          "startLine": 48,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:0c250efc801b7c41d22ba492f9e786b9",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:10e52ae49d66b3021f1936437c68fa73",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:11bf5c155f7af2026a80f53abd75af3c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:273c95d71b606fd1c4c8bda8905449f4",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 11,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:497a6bc0cfaa0d6e688684d1def1a9ab",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:63660f60dcabf48a7c5c6be648822fc5",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7040a7275c9ecda13b7d1f4f4ad665ed",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9247619b562242961fb570c39c11a848",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:933052e56d73afb2417b7875378a1a3c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9740241f9018f7eec9934619300441c6",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 23,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a0d12069788478912f81c9c87a10dbbf",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a79248c4bbbb3c2fcc0de68ebb623c93",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c6da3dfd420d832d47ea4de89ba29087",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f06fcf7b1ab36432c123d9c87ee9e43a",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Rect"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:7d68aa62e031163d29a56b6794ddea8f",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 25,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "field:7d68aa62e031163d29a56b6794ddea8f",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 25,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:0924af3c58840d452af81ed3bfc059a7",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 38,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:0b71eef804c01121212e7524ed4a038f",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 87,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:11602016961460aabcfec55b3a3703ce",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 36,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:1d64ca58e631c64db9d8191633e77812",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 86,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 65,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 66,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 87,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 88,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:1e55405d837b206a305ba425ad8eb0f4",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 41,
+          "column": 40,
+          "provenance": null
+        },
+        {
+          "source": "method:3438cc6574ed50bf520928aca98e3eba",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 52,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "method:4e6ccc9de40817822e58af41a1080d4e",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 109,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 74,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 59,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 60,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 64,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 70,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 71,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 75,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 49,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:a6772cc258467187104c9b684cab9a4c",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 49,
+          "column": 58,
+          "provenance": null
+        },
+        {
+          "source": "method:de7534528260bbc80790570059a1e536",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 33,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:de7534528260bbc80790570059a1e536",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 32,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:e50814327b366abc3f87d2e122e05386",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 73,
+          "column": 12,
+          "provenance": null
+        },
+        {
+          "source": "field:00d680351d719db5852ebe0716360378",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 42,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:485ea65fc68aaeb49865edd65151de45",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 35,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:94f01bf19bc854cf7c675a0a2289b991",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 41,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "field:c32ed0f0a9d1eba484580dfe6c8f3db6",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 33,
+          "column": 18,
+          "provenance": null
+        },
+        {
+          "source": "method:6bd4e65fe62becbfdc24bfc0aa9a090f",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 52,
+          "column": 38,
+          "provenance": null
+        },
+        {
+          "source": "method:a37a54bda88e122dc71d59c0d1fa1681",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 44,
+          "column": 38,
+          "provenance": null
+        },
+        {
+          "source": "method:b94eba0b91d21b85c599ffd7405b0d62",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 28,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:c3a3e2018529bd8cbd123f3657fdb3d4",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 34,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:e1204b0ee2a7e621151c6fe7e8788e68",
+          "target": "class:edfd319941a5cffef09a8587ce43baf8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Rect"
+          },
+          "line": 48,
+          "column": 38,
+          "provenance": null
+        }
+      ],
+      "total": 35,
+      "limit": 5000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "Rect",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+        "startLine": 13,
+        "id": "method:fd419a813fb5afaca93e13d1bddd88d5",
+        "qualifiedName": "com.watabou.utils::Rect::Rect",
+        "language": "java"
+      },
+      "roots": [
+        "method:fd419a813fb5afaca93e13d1bddd88d5",
+        "method:f452cdd08c0f5e34d448a94647881cc8",
+        "method:dd32f56985cc57ff43bf60da93c0c75f"
+      ],
+      "callers": [
+        {
+          "id": "method:f452cdd08c0f5e34d448a94647881cc8",
+          "name": "Rect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 17,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": true
+        },
+        {
+          "id": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "name": "shift",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 56,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            56
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:28a929d6767b699fa2a9274dea42ce8b",
+          "name": "set",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 48,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            48
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "name": "setEmpty",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 68,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            68
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4315af8923d8db119c9da6030a6ed775",
+          "name": "setPos",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 52,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4e6ccc9de40817822e58af41a1080d4e",
+          "name": "shrink",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 108,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            108
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:85855181cd7cae5e71633bfd9515fc8b",
+          "name": "shrink",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 112,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            112
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8685be49c71b729ccfab98b63b9a0c45",
+          "name": "resize",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 60,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "name": "union",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 82,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            82
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "name": "intersect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 73,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a833c03fcd908f4f5dcfc2a14d24013f",
+          "name": "union",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 100,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            100
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:ced1f965f7042c2be91340f13b392874",
+          "name": "set",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+          "startLine": 40,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:f452cdd08c0f5e34d448a94647881cc8",
+          "target": "method:f452cdd08c0f5e34d448a94647881cc8",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 17,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:1bc9b9eba2ab37e2861230d028769d91",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 56,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:28a929d6767b699fa2a9274dea42ce8b",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 48,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:28a929d6767b699fa2a9274dea42ce8b",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 48,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:2d6d19cca851e66713f63a7608d59e0a",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 68,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:4315af8923d8db119c9da6030a6ed775",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 52,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:4e6ccc9de40817822e58af41a1080d4e",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 108,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:85855181cd7cae5e71633bfd9515fc8b",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 112,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:8685be49c71b729ccfab98b63b9a0c45",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 60,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:86e65d537e38c62bebd6dd8e04a829ec",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 82,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 73,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:94a58d59498e6fc44d02224d2c2e3a2f",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 73,
+          "column": 23,
+          "provenance": null
+        },
+        {
+          "source": "method:a833c03fcd908f4f5dcfc2a14d24013f",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 100,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:ced1f965f7042c2be91340f13b392874",
+          "target": "method:dd32f56985cc57ff43bf60da93c0c75f",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "Rect"
+          },
+          "line": 40,
+          "column": 8,
+          "provenance": null
+        }
+      ],
+      "total": 12,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.connection",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/BridgeRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.connection",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.painters",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/CavesPainter.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        11
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.features",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Maze.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.painters",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.painters",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.builders",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.standard",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels.rooms.standard",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "area",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 25,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+      "startLine": 27,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "moveToUpdating",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 86,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        87
+      ],
+      "recursive": false
+    },
+    {
+      "name": "paint",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java",
+      "startLine": 28,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "moveToUpdating",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 85,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        86
+      ],
+      "recursive": false
+    },
+    {
+      "name": "createWalls",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/SegmentedRoom.java",
+      "startLine": 41,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        41,
+        65,
+        66,
+        87,
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Tilemap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 39,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shrink",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 108,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        108,
+        109
+      ],
+      "recursive": false
+    },
+    {
+      "name": "intersect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 73,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        73,
+        74
+      ],
+      "recursive": false
+    },
+    {
+      "name": "splitPlatforms",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PlatformRoom.java",
+      "startLine": 49,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        49,
+        59,
+        60,
+        64,
+        70,
+        71,
+        75
+      ],
+      "recursive": false
+    },
+    {
+      "name": "findFreeSpace",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/builders/Builder.java",
+      "startLine": 32,
+      "relationships": [
+        "instantiates",
+        "references"
+      ],
+      "lines": [
+        32,
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "FogOfWar",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 44,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updating",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 42,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updating",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 35,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        35
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updated",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 41,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updated",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Tilemap.java",
+      "startLine": 33,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fill",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 52,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fill",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 44,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        44
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Room",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java",
+      "startLine": 28,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "generate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/features/Maze.java",
+      "startLine": 34,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fill",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java",
+      "startLine": 48,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Rect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 17,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": true
+    },
+    {
+      "name": "shift",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 56,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        56
+      ],
+      "recursive": false
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 48,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        48
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setEmpty",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 68,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        68
+      ],
+      "recursive": false
+    },
+    {
+      "name": "setPos",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 52,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "shrink",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 112,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        112
+      ],
+      "recursive": false
+    },
+    {
+      "name": "resize",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 60,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "union",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 82,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        82
+      ],
+      "recursive": false
+    },
+    {
+      "name": "union",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 100,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        100
+      ],
+      "recursive": false
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Rect.java",
+      "startLine": 40,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 45,
+  "limit": 5000,
+  "truncated": false
+}

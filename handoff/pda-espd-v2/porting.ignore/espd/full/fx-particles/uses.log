@@ -1,0 +1,303 @@
+app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java
+106				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+114						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java
+211				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+219						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java
+109				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+117						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java
+105							mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+137				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+145						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java
+95				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java
+141						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+191				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+199						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java
+106				CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+114						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java
+49			blood.pour(BloodParticle.FACTORY, 0.3f);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java
+49				CellEmitter.center(c).burst( BloodParticle.BURST, 1 );
+79					ch.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10 + level);
+101						CellEmitter.get(cell).start( ShadowParticle.UP, 0.05f, 10 );
+119				CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+127					CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 8);
+132					CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+164				attacker.sprite.emitter().burst(BloodParticle.BURST, 20);
+app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java
+61			missile.pour(MagicParticle.FACTORY, 0.01f);
+69			missile.pour(FlameParticle.FACTORY, 0.01f);
+77			missile.pour(FlameParticle.FACTORY, 0.01f);
+85			missile.pour(FlameParticle.FACTORY, 0.01f);
+93			missile.pour(EarthParticle.FACTORY, 0.01f);
+102			missile.pour(PurpleParticle.MISSILE, 0.01f);
+111			missile.pour(WhiteParticle.FACTORY, 0.01f);
+119			missile.pour(WoolParticle.FACTORY, 0.01f);
+127			missile.pour(PoisonParticle.MISSILE, 0.01f);
+135			missile.pour(LeafParticle.GENERAL, 0.01f);
+142			missile.pour(SlowParticle.FACTORY, 0.01f);
+150			missile.pour(ForceParticle.FACTORY, 0.01f);
+159			missile.pour(ColdParticle.FACTORY, 0.01f);
+167			missile.pour(ShadowParticle.MISSILE, 0.01f);
+184		public static class MagicParticle extends PixelParticle {
+189					((MagicParticle) emitter.recycle(MagicParticle.class)).reset(x,
+199			public MagicParticle() {
+225		public static class EarthParticle extends PixelParticle.Shrinking {
+230					((EarthParticle) emitter.recycle(EarthParticle.class)).reset(x,
+235			public EarthParticle() {
+258		public static class WhiteParticle extends PixelParticle {
+263					((WhiteParticle) emitter.recycle(WhiteParticle.class)).reset(x,
+273			public WhiteParticle() {
+298		public static class SlowParticle extends PixelParticle {
+305					((SlowParticle) emitter.recycle(SlowParticle.class)).reset(x,
+315			public SlowParticle() {
+346		public static class ForceParticle extends PixelParticle {
+351					((ForceParticle) emitter.recycle(ForceParticle.class)).reset(x,
+356			public ForceParticle() {
+385		public static class ColdParticle extends PixelParticle.Shrinking {
+390					((ColdParticle) emitter.recycle(ColdParticle.class))
+400			public ColdParticle() {
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java
+34				CellEmitter.bottom(defender.pos).start(EarthParticle.FACTORY,
+app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java
+15			CellEmitter.bottom(enemy.pos).start(EarthParticle.FACTORY, 0.05f, 8);
+app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java
+81					CellEmitter.bottom(hero.pos).start(EarthParticle.FACTORY,
+app/src/main/java/com/github/epd/sprout/plants/Earthroot.java
+35				CellEmitter.bottom(pos).start(EarthParticle.FACTORY, 0.05f, 8);
+app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java
+56			emitter().start(ElmoParticle.FACTORY, 0.03f, 60);
+app/src/main/java/com/github/epd/sprout/sprites/GolemSprite.java
+40				emitter().burst(ElmoParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java
+50					CellEmitter.get(heap.pos).burst(ElmoParticle.FACTORY, 4);
+58			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+app/src/main/java/com/github/epd/sprout/actors/mobs/King.java
+217			sprite.emitter().burst(ElmoParticle.FACTORY, 5);
+app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java
+58				hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java
+128					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+158				sprite.emitter().burst(ElmoParticle.FACTORY, 5);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java
+67						CellEmitter.get(j).burst(ElmoParticle.FACTORY, 10);
+app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java
+405					hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java
+86					target.sprite.emitter().burst(ElmoParticle.FACTORY, 6);
+app/src/main/java/com/github/epd/sprout/items/Heap.java
+165								hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+245					m.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+729			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java
+273							hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java
+27				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+34				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+42				CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java
+84			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java
+57			curUser.sprite.centerEmitter().start(ElmoParticle.FACTORY, 0.15f, 4);
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java
+174				CellEmitter.center(c).burst(PurpleParticle.BURST,
+192				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+287					hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java
+56			emitter().start(ElmoParticle.FACTORY, 0.03f, 60);
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+175			CellEmitter.get(pos).burst(ElmoParticle.FACTORY, 6);
+app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java
+81					CellEmitter.get(hero.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+105						CellEmitter.get(mob.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+186					hero.sprite.emitter().burst(ElmoParticle.FACTORY, 12);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java
+47			hero.sprite.centerEmitter().burst(EnergyParticle.FACTORY, 15);
+app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java
+92			emitter.start(FlameParticle.FACTORY, 0.03f, 0);
+app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java
+245					burning.pour(FlameParticle.FACTORY, 0.06f);
+269					chilled.pour(SnowParticle.FACTORY, 0.1f);
+app/src/main/java/com/github/epd/sprout/plants/Firebloom.java
+31				CellEmitter.get(pos).burst(FlameParticle.FACTORY, 5);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java
+59				ch.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+85					defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+app/src/main/java/com/github/epd/sprout/levels/traps/FireTrap.java
+18			CellEmitter.get(pos).burst(FlameParticle.FACTORY, 5);
+app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java
+149				pour(FlameParticle.FACTORY, 0.15f);
+app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java
+51				emitter.start(FlameParticle.FACTORY, 0.2f, 3);
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java
+46					CellEmitter.get(cell + offset).burst(FlameParticle.FACTORY, 2);
+app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java
+192			CellEmitter.get(cell).start(FlameParticle.FACTORY, 0.1f, 3);
+app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java
+58			enemy.sprite.emitter().burst(FlameParticle.FACTORY, 2);
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java
+41				defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+66				defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+app/src/main/java/com/github/epd/sprout/levels/Level.java
+506					scene.add(new WindParticle.Wind(i));
+508						scene.add(new FlowParticle.Flow(i - getWidth()));
+app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java
+64			emitter.start(LeafParticle.LEVEL_SPECIFIC, 0.2f, 0);
+app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java
+52			emitter.start(LeafParticle.LEVEL_SPECIFIC, 0.2f, 0);
+app/src/main/java/com/github/epd/sprout/plants/Plant.java
+68				CellEmitter.get(pos).burst(LeafParticle.GENERAL, 6);
+app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java
+76			CellEmitter.get(pos).burst(LeafParticle.LEVEL_SPECIFIC, leaves);
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+378					CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 5);
+app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java
+34				CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 3);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java
+66				CellEmitter.center(defender.pos).burst(PoisonParticle.SPLASH, 5);
+app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java
+23			CellEmitter.center(pos).burst(PoisonParticle.SPLASH, 3);
+app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java
+81			curUser.sprite.centerEmitter().start(PurpleParticle.BURST, 0.05f, 10);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java
+118						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java
+149						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java
+159						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java
+65				CellEmitter.center(c).burst(PurpleParticle.BURST,
+83				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java
+117						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java
+68				CellEmitter.center(c).burst(PurpleParticle.BURST,
+86				ch.sprite.centerEmitter().burst(PurpleParticle.BURST,
+app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java
+149						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java
+63				ch.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10 + level());
+68				ch.sprite.centerEmitter().burst(RainbowParticle.BURST, 10 + level());
+99				CellEmitter.center(c).burst(RainbowParticle.BURST, Random.IntRange(1, 2));
+app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java
+94				hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+98				hero.sprite.emitter().burst(ShadowParticle.CURSE, 12);
+102				hero.sprite.emitter().burst(ShadowParticle.CURSE, 18);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java
+94					ch.sprite.emitter().burst(ShadowParticle.UP, 5);
+app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java
+57					target.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+app/src/main/java/com/github/epd/sprout/items/EquipableItem.java
+64			hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java
+37				ch.sprite.emitter().burst(ShadowParticle.UP, 5);
+75				ch.sprite.emitter().burst(ShadowParticle.UP, 5);
+app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java
+38			emitter().burst(ShadowParticle.UP, 8);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java
+166				w.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java
+140					sprite.emitter().burst(ShadowParticle.UP, 2);
+295					sprite.emitter().burst(ShadowParticle.UP, 2);
+app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java
+148				w.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java
+91				hero.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java
+197						target.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+app/src/main/java/com/github/epd/sprout/items/DewVial.java
+355					hero.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java
+35				defender.sprite.emitter().burst(ShadowParticle.UP, 5);
+56				defender.sprite.emitter().burst(ShadowParticle.UP, 5);
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java
+74				sprite.emitter().burst(ShadowParticle.UP, 5);
+app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java
+85			b.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java
+59			emitter.start(ShaftParticle.FACTORY, 0.9f, 0);
+app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java
+41			emitter.start(ShaftParticle.FACTORY, 0.9f, 0);
+app/src/main/java/com/github/epd/sprout/plants/Sungrass.java
+36				CellEmitter.get(pos).start(ShaftParticle.FACTORY, 0.2f, 3);
+app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java
+32			CellEmitter.get(pos).start(ShaftParticle.FACTORY, 0.2f, 3);
+app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java
+108						CellEmitter.get(ghost.pos).start(ShaftParticle.FACTORY,
+app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java
+47			emitter().start(ShaftParticle.FACTORY, 0.3f, 4);
+app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java
+115			//	CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+122						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java
+117			//	CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+124						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java
+101			//	CellEmitter.center(cell).burst(BlastParticle.FACTORY, 30);
+108						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java
+140					CellEmitter.get(enemy.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java
+33				CellEmitter.get(attacker.pos).start(SnowParticle.FACTORY, 0.2f, 6);
+36				//defender.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java
+41				CellEmitter.get(cell).start(SnowParticle.FACTORY, 0.2f, 6);
+app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java
+89					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java
+157					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java
+90					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java
+88					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java
+160			hero.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/items/EasterEgg.java
+170					Dungeon.hero.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java
+127					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+173					mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+202					hero.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+237					ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+266					ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java
+142					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java
+61					mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java
+89					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java
+53				ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+111				CellEmitter.center(cell).burst(SparkParticle.FACTORY, 3);
+154			ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java
+101			ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java
+99					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/items/Egg.java
+205					Dungeon.hero.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java
+90					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java
+96					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java
+110					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java
+50			CellEmitter.center(pos).burst(SparkParticle.FACTORY,
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java
+146					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java
+43			emitter.pour(WebParticle.FACTORY, 0.4f);
+app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java
+2	package com.github.epd.sprout.effects.particles;
+14	public class WindParticle extends PixelParticle {
+19				((WindParticle) emitter.recycle(WindParticle.class)).reset(x, y);
+26		public WindParticle() {
+38			super.speed.set(WindParticle.speed);
+89						((WindParticle) recycle(WindParticle.class)).reset(x

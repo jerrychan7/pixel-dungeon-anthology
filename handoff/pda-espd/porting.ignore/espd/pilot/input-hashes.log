@@ -1,0 +1,29 @@
+
+Algorithm : SHA256
+Hash      : E3F49E28E2E2274240E9CD1C5183671D6004B8387FDE9BF3FD662F0B6B9C9978
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\porting.ignore\espd\ledger.json
+
+Algorithm : SHA256
+Hash      : 37517E5F3DC66819F61F5A7BB8ACE1921282415F10551D2DEFA5C3EB0985B570
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\docs\porting\espd\exclude.json
+
+Algorithm : SHA256
+Hash      : 393A076B920FE5666833DFABD393B55E123A7F1AFDB2A7D59F3928A53AAC74B7
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\upstream.lock.json
+
+Algorithm : SHA256
+Hash      : C84952E282E61DA66B330E3D0A75E7D91FD96F043B987620F61033353EF0E149
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\porting.ignore\espd\pilot\Level.json
+
+Algorithm : SHA256
+Hash      : 37EF4E2F58FEC97F2EF9EA5696B58F35728D6BEEDA77627BEC25F12F8DFEAAF5
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\porting.ignore\espd\pilot\Actor.json
+
+Algorithm : SHA256
+Hash      : A54EDB69E7C3FD6CE1B2289A31117480C63AEF29FAC02304AF9209C60998D3E5
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\porting.ignore\espd\pilot\Hunger.json
+
+Algorithm : SHA256
+Hash      : 2FD591FA144FEFEDF2BDF1ADE2C03795E2E9E6F4EFDD56EE0AA955661412FA89
+Path      : C:\Users\mao-sta\Documents\git\pda-espd\porting.ignore\espd\pilot\PET.json
+

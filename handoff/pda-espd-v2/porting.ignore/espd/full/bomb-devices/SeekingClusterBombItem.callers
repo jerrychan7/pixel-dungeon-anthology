@@ -1,0 +1,28 @@
+
+Callers of "SeekingClusterBombItem" (8):
+
+class com.github.epd.sprout.items.bombs::SeekingClusterBombItem (java) — app/src/main/java/com/github/epd/sprout/items/bombs/SeekingClusterBombItem.java:17
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java:15
+
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:32
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:26
+
+method      execute [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:165
+
+method      addChest [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:334
+
+method      storeItem [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:171
+
+method      addChest [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:89
+

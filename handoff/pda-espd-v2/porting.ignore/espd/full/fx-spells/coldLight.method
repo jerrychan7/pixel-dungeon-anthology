@@ -1,0 +1,10 @@
+
+Callers of "coldLight" (2):
+
+method com.github.epd.sprout.effects::MagicMissile::coldLight (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:153
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java:67
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java:51
+

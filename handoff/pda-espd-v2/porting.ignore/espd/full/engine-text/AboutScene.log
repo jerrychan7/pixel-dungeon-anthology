@@ -1,0 +1,247 @@
+**app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java** — 245 lines, 26 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/watabou/noosa/TouchArea.java
+
+1	
+2	package com.github.epd.sprout.scenes;
+3	
+4	import android.content.Intent;
+5	import android.net.Uri;
+6	
+7	import com.github.epd.sprout.ShatteredPixelDungeon;
+8	import com.github.epd.sprout.effects.Flare;
+9	import com.github.epd.sprout.messages.Languages;
+10	import com.github.epd.sprout.ui.Archs;
+11	import com.github.epd.sprout.ui.ExitButton;
+12	import com.github.epd.sprout.ui.Icons;
+13	import com.github.epd.sprout.ui.NewRedButton;
+14	import com.github.epd.sprout.ui.RenderedTextMultiline;
+15	import com.github.epd.sprout.ui.Window;
+16	import com.github.epd.sprout.windows.WndMessage;
+17	import com.watabou.input.Touchscreen.Touch;
+18	import com.watabou.noosa.Camera;
+19	import com.watabou.noosa.Game;
+20	import com.watabou.noosa.Image;
+21	import com.watabou.noosa.RenderedText;
+22	import com.watabou.noosa.TouchArea;
+23	
+24	public class AboutScene extends PixelScene {
+25	
+26		private NewRedButton btn;
+27		private NewRedButton btn2;
+28		private NewRedButton btn3;
+29		private NewRedButton btn4;
+30	
+31		private static final String TTL_SHPX = "ESPD";
+32	
+33		private static final String TXT_SHPX =
+34				"Modded from Sprouted Pixel Dungeon.";
+35	
+36		private static final String LNK_SHPX = "ShatteredPixel.com";
+37	
+38		private static final String TTL_WATA = "Pixel Dungeon";
+39	
+40		private static final String TXT_WATA =
+41				"Code & Graphics: Watabou\n" +
+42						"Music: Cube_Code";
+43	
+44		private static final String LNK_WATA = "pixeldungeon.watabou.ru";
+45	
+46		@Override
+47		public void create() {
+48	
+49			if (ShatteredPixelDungeon.language() != Languages.CHINESE) {
+50	
+51				super.create();
+52	
+53				final float colWidth = Camera.main.width / (ShatteredPixelDungeon.landscape() ? 2 : 1);
+54				final float colTop = (Camera.main.height / 2) - (ShatteredPixelDungeon.landscape() ? 30 : 90);
+55				final float wataOffset = ShatteredPixelDungeon.landscape() ? colWidth : 0;
+56	
+57				Image shpx = Icons.SHPX.get();
+58				shpx.x = (colWidth - shpx.width()) / 2;
+59				shpx.y = colTop;
+60				align(shpx);
+61				add(shpx);
+62	
+63				new Flare(7, 64).color(0x225511, true).show(shpx, 0).angularSpeed = +20;
+64	
+65				RenderedText shpxtitle = renderText(TTL_SHPX, 8);
+66				shpxtitle.hardlight(Window.SHPX_COLOR);
+67				add(shpxtitle);
+68	
+69				shpxtitle.x = (colWidth - shpxtitle.width()) / 2;
+70				shpxtitle.y = shpx.y + shpx.height + 5;
+71				align(shpxtitle);
+72	
+73				RenderedTextMultiline shpxtext = renderMultiline(TXT_SHPX, 8);
+74				shpxtext.maxWidth((int) Math.min(colWidth, 120));
+75				add(shpxtext);
+76	
+77				shpxtext.setPos((colWidth - shpxtext.width()) / 2, shpxtitle.y + shpxtitle.height() + 12);
+78				align(shpxtext);
+79	
+80				RenderedTextMultiline shpxlink = renderMultiline(LNK_SHPX, 8);
+81				shpxlink.maxWidth(shpxtext.maxWidth());
+82				shpxlink.hardlight(Window.SHPX_COLOR);
+83				add(shpxlink);
+84	
+85				shpxlink.setPos((colWidth - shpxlink.width()) / 2, shpxtext.bottom() + 6);
+86				align(shpxlink);
+87	
+88				TouchArea shpxhotArea = new TouchArea(shpxlink.left(), shpxlink.top(), shpxlink.width(), shpxlink.height()) {
+89					@Override
+90					protected void onClick(Touch touch) {
+91						Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://" + LNK_SHPX));
+92						Game.instance.startActivity(intent);
+93					}
+94				};
+95				add(shpxhotArea);
+96	
+97				Image wata = Icons.WATA.get();
+98				wata.x = wataOffset + (colWidth - wata.width()) / 2;
+99				wata.y = ShatteredPixelDungeon.landscape() ?
+100						colTop :
+101						shpxlink.top() + wata.height + 20;
+102				align(wata);
+103				add(wata);
+104	
+105				new Flare(7, 64).color(0x112233, true).show(wata, 0).angularSpeed = +20;
+106	
+107				RenderedText wataTitle = renderText(TTL_WATA, 8);
+108				wataTitle.hardlight(Window.TITLE_COLOR);
+109				add(wataTitle);
+110	
+111				wataTitle.x = wataOffset + (colWidth - wataTitle.width()) / 2;
+112				wataTitle.y = wata.y + wata.height + 11;
+113				align(wataTitle);
+114	
+115				RenderedTextMultiline wataText = renderMultiline(TXT_WATA, 8);
+116				wataText.maxWidth((int) Math.min(colWidth, 120));
+117				add(wataText);
+118	
+119				wataText.setPos(wataOffset + (colWidth - wataText.width()) / 2, wataTitle.y + wataTitle.height() + 12);
+120				align(wataText);
+121	
+122				RenderedTextMultiline wataLink = renderMultiline(LNK_WATA, 8);
+123				wataLink.maxWidth((int) Math.min(colWidth, 120));
+124				wataLink.hardlight(Window.TITLE_COLOR);
+125				add(wataLink);
+126	
+127				wataLink.setPos(wataOffset + (colWidth - wataLink.width()) / 2, wataText.bottom() + 6);
+128				align(wataLink);
+129	
+130				TouchArea hotArea = new TouchArea(wataLink.left(), wataLink.top(), wataLink.width(), wataLink.height()) {
+131					@Override
+132					protected void onClick(Touch touch) {
+133						Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://" + LNK_WATA));
+134						Game.instance.startActivity(intent);
+135					}
+136				};
+137				add(hotArea);
+138	
+139	
+140				Archs archs = new Archs();
+141				archs.setSize(Camera.main.width, Camera.main.height);
+142				addToBack(archs);
+143	
+144				ExitButton btnExit = new ExitButton();
+145				btnExit.setPos(Camera.main.width - btnExit.width(), 0);
+146				add(btnExit);
+147	
+148				fadeIn();
+149			} else {
+150	
+151				String TXT1 = "简单的发芽像素地牢";
+152				String TXT2 = "";
+153	
+154	
+155				super.create();
+156	
+157				final float colWidth = Camera.main.width / (ShatteredPixelDungeon.landscape() ? 2 : 1);
+158				final float colTop = (Camera.main.height / 2) - (ShatteredPixelDungeon.landscape() ? 30 : 90);
+159	
+160	
+161				RenderedText title = renderText(TXT1, 8);
+162				title.hardlight(0xFFFF00);
+163				add(title);
+164	
+165				title.x = (colWidth - title.width()) / 2;
+166				title.y = colTop;
+167				align(title);
+168	
+169				btn2 = new NewRedButton("制作者") {
+170					@Override
+171					protected void onClick() {
+172						parent.add(new WndMessage("制作者（请勿联系）：\nQQ：_3529858533_\n\n" +
+173								"本应用遵守GPLv3并开源，源代码地址：" +
+174								"\n\nhttps://gitlab.com/K.W.W.T/espd"));
+175					}
+176				};
+177				btn2.setRect((colWidth - 80) / 2, title.y + title.height() + 12, 80, 18);
+178				add(btn2);
+179	
+180	
+181				RenderedTextMultiline text = renderMultiline(TXT2, 7);
+182				text.maxWidth((int) Math.min(colWidth, 120));
+183				//	add( text );
+184	
+185				text.setPos((colWidth - text.width()) / 2, title.y + title.height() + 12);
+186				//	align(text);
+187	
+188				btn = new NewRedButton("鸣谢") {
+189					@Override
+190					protected void onClick() {
+191						parent.add(new WndMessage("\n\n用于翻译本mod的代码由_00-Evan_制作，并由我移植到此版本，同时此版本也使用了很多来自破碎的像素地牢的代码，在此一并表示感谢。" +
+192								"\n_发芽_的像素地牢 作者：_dachhack_\n联系方式：_reddit.com/u/dachhack_" +
+193								"\n_破碎_的像素地牢 作者：_00-Evan_\n联系方式：_Evan@ShatteredPixel.com_" +
+194								"\n_像素地牢_作者：_watabou_\n联系方式：_pixeldungeon@watabou.ru_" +
+195								"\n\n感谢_@笑看LZ撸管_制作的新法杖（如缓慢、狂乱等）贴图。" +
+196								"\n\n感谢各位向我捐赠的网友，以及开发初期时百度贴吧吧友的支持。"));
+197					}
+198				};
+199				btn.setRect((colWidth - 80) / 2, title.y + title.height() + 32, 80, 18);
+200				add(btn);
+201	
+202				btn3 = new NewRedButton("游戏须知") {
+203					@Override
+204					protected void onClick() {
+205						parent.add(new WndMessage("1、如果你在游戏中遇到了闪退问题，请尽量按故障排查中写的方法来收集错误报告！" +
+206								"只要是在“已知bug总览”列表之外的问题，基本都是未经我确认的潜在型问题。也就是说，只要你不发报告，" +
+207								"我就根本无法定位错误，更谈不上修复了。所以，如果你希望你遇到的问题被尽快修复，请尽量在出错时发送报告！\n\n" +
+208								"2、如果你在游戏中遇到了游戏流程方面的问题（如卡关、没有游戏目标），或物品类问题（如精金物品），" +
+209								"请在提问前先完整地查看一遍帮助！如果某人提问了帮助中已经写过的问题，我是一定不会回答的，至于是否" +
+210								"有其他人回答就看他的运气了。"));
+211					}
+212				};
+213				btn3.setRect((colWidth - 80) / 2, title.y + title.height() + 52, 80, 18);
+214				//add(btn3);
+215	
+216				btn4 = new NewRedButton("已知bug总览") {
+217					@Override
+218					protected void onClick() {
+219						parent.add(new WndMessage("1、请_不要切换语言_！否则出现任何后果概不负责！！" +
+220								"\n\n2、有一些_推羊_的关卡似乎还有闪退的情况。" +
+221								"\n\n3、可能有一些与电击类攻击有关的闪退问题，包括电法杖、电附魔武器以及怪物放电。" +
+222								"\n\n4、在生成部分关卡时可能有卡死的现象。若发生此情况，请退出游戏并重新载入，有很大的机率能恢复。"));
+223					}
+224				};
+225				btn4.setRect((colWidth - 80) / 2, title.y + title.height() + 72, 80, 18);
+226				add(btn4);
+227	
+228				Archs archs = new Archs();
+229				archs.setSize(Camera.main.width, Camera.main.height);
+230				addToBack(archs);
+231	
+232				ExitButton btnExit = new ExitButton();
+233				btnExit.setPos(Camera.main.width - btnExit.width(), 0);
+234				add(btnExit);
+235	
+236				fadeIn();
+237			}
+238		}
+239	
+240		@Override
+241		protected void onBackPressed() {
+242			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+243		}
+244	}
+245	

@@ -1,0 +1,7 @@
+
+Callers of "storeNextID" (1):
+
+method com.github.epd.sprout.actors::Actor::storeNextID (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:135
+method      saveGame
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:994
+

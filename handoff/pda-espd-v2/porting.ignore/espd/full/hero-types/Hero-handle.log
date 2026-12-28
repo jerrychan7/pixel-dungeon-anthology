@@ -1,0 +1,13 @@
+
+Callers of "handle" (3):
+
+method com.github.epd.sprout.actors.hero::Hero::handle (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1436
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/LootIndicator.java:30
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:794
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:155
+

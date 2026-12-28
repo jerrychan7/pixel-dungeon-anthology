@@ -1,0 +1,63 @@
+**app/src/main/java/com/github/epd/sprout/items/YellowDewdrop.java** — 61 lines, 5 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.hero.HeroClass;
+8	import com.github.epd.sprout.effects.Speck;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.CharSprite;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.watabou.noosa.audio.Sample;
+13	
+14	public class YellowDewdrop extends Item {
+15	
+16		private static final String TXT_VALUE = Messages.get(RedDewdrop.class, "value");
+17	
+18		{
+19			name = Messages.get(this, "name");
+20			image = ItemSpriteSheet.YELLOWDEWDROP;
+21	
+22			stackable = true;
+23		}
+24	
+25		@Override
+26		public boolean doPickUp(Hero hero) {
+27	
+28			DewVial vial = hero.belongings.getItem(DewVial.class);
+29	
+30			if (vial == null || vial.isFull()) {
+31	
+32				int value = 2 + (Dungeon.depth - 1) / 5;
+33				if (hero.heroClass == HeroClass.HUNTRESS) {
+34					value++;
+35				}
+36	
+37				int effect = Math.min(hero.HT - hero.HP, value * quantity);
+38				if (effect > 0) {
+39					hero.HP += effect;
+40					hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+41					hero.sprite.showStatus(CharSprite.POSITIVE, TXT_VALUE, effect);
+42				}
+43	
+44			} else if (vial != null) {
+45	
+46				vial.collectDew(this);
+47	
+48			}
+49	
+50			Sample.INSTANCE.play(Assets.SND_DEWDROP);
+51			hero.spendAndNext(TIME_TO_PICK_UP);
+52	
+53			return true;
+54		}
+55	
+56		@Override
+57		public String info() {
+58			return Messages.get(RedDewdrop.class, "desc");
+59		}
+60	}
+61	

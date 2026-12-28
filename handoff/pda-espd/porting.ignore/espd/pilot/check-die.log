@@ -1,0 +1,89 @@
+**die** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:566
+**Signature:** `void (Object cause)`
+
+```java
+566		@Override
+567		public void die(Object cause) {
+568	
+569			super.die(cause);
+570	
+571			int generation = 0;
+572	
+573			if (this instanceof Swarm) {
+574				Swarm swarm = (Swarm) this;
+575				generation = swarm.generation;
+576			}
+577	
+578			if (Dungeon.hero.buff(Dewcharge.class) != null && generation == 0 && !(this instanceof NPC)) {
+579				explodeDewHigh(pos);
+580			}
+581	
+582			if (!Dungeon.level.cleared && originalgen && !checkOriginalGenMobs() && Dungeon.depth > 2 && Dungeon.depth < 25 && !Dungeon.bossLevel(Dungeon.depth)) {
+583				Dungeon.level.cleared = true;
+584				GameScene.levelCleared();
+585				if (Dungeon.depth > 0) {
+586					Statistics.prevfloormoves = Math.max(Dungeon.pars[Dungeon.depth] - Dungeon.level.currentmoves, 0);
+587					if (Statistics.prevfloormoves > 1) {
+588						GLog.h(Messages.get(this, "draw1"), Statistics.prevfloormoves);
+589					} else if (Statistics.prevfloormoves == 1) {
+590						GLog.h(Messages.get(this, "draw2"));
+591					} else if (Statistics.prevfloormoves == 0) {
+592						GLog.h(Messages.get(this, "draw3"));
+593					}
+594				}
+595			}
+596	
+597			float lootChance = this.lootChance;
+598			float lootChanceOther = this.lootChanceOther;
+599			int bonus = 0;
+600			for (Buff buff : Dungeon.hero.buffs(MasterThievesArmband.Thievery.class)) {
+601				if (((MasterThievesArmband.Thievery) buff).level() > 10)
+602					bonus += ((MasterThievesArmband.Thievery) buff).level() - 10;
+603			}
+604	
+605			if (lootChance != 0f) {
+606				if (lootChanceOther == 0f) {
+607					lootChance += 0.024f * bonus;
+608					if (lootChance > 1f) {
+609						lootChance = 1f;
+610					}
+611				} else {
+612					lootChance += 0.012f * bonus;
+613					if (lootChance > 0.5f) {
+614						lootChance = 0.5f;
+615					}
+616	
+617					lootChanceOther += 0.024f * bonus;
+618					if (lootChanceOther > 1f) {
+619						lootChanceOther = 1f;
+620					}
+621				}
+622			}
+623	
+624	
+625			if (Random.Float() < lootChance) {
+626				Item loot = createLoot();
+627				if (loot != null)
+628					if (loot instanceof Dewdrop || loot instanceof YellowDewdrop || loot instanceof RedDewdrop || loot instanceof VioletDewdrop) {
+629						Dungeon.level.drop(loot, pos).sprite.drop();
+630					}
+631			} else if (Random.Float() < lootChanceOther) {
+632				Item lootOther = createLootOther();
+633				if (lootOther != null)
+634					if (lootOther instanceof Dewdrop || lootOther instanceof YellowDewdrop || lootOther instanceof RedDewdrop || lootOther instanceof VioletDewdrop) {
+635						Dungeon.level.drop(lootOther, pos).sprite.drop();
+636					}
+637			}
+638	
+639			QuickSlotButton.refresh();
+640	
+641			if (Dungeon.hero.isAlive() && !Dungeon.visible[pos]) {
+642				GLog.i(TXT_DIED);
+643			}
+644		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** checkOriginalGenMobs (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:557), die (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:483) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:483], die (app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:96) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:96], buffs (app/src/main/java/com/github/epd/sprout/actors/Char.java:339), die (app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:129) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:129], die (app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:105) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:105], die (app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:186) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:186], die (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:142) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:142], die (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:122) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:122], die (app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:82) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:82], die (app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:137) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:137], die (app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:48) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:48], +58 more
+**Called by ←** die (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:485), die (app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:99), die (app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java:137), die (app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:110), die (app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:191), die (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:149), die (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:494), die (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:131, 137), die (app/src/main/java/com/github/epd/sprout/actors/mobs/Thief.java:85), die (app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:139), die (app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:51), die (app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:124), +53 more

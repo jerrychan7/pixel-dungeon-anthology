@@ -1,0 +1,7 @@
+
+Callers of "observe" (1):
+
+method com.github.epd.sprout.actors.hero::Belongings::observe (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:144
+method      affectHero
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java:32
+

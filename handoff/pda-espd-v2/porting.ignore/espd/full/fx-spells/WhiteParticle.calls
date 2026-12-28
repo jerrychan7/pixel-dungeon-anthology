@@ -1,0 +1,12 @@
+
+Callers of "WhiteParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::MagicMissile::WhiteParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:258 (1):
+
+method      whiteLight [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:111
+
+
+method com.github.epd.sprout.effects::MagicMissile::WhiteParticle::WhiteParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:273 (0):
+
+  (no callers)

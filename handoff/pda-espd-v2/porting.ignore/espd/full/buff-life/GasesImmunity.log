@@ -1,0 +1,41 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java** — 39 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java, app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.actors.blobs.ConfusionGas;
+5	import com.github.epd.sprout.actors.blobs.ParalyticGas;
+6	import com.github.epd.sprout.actors.blobs.StenchGas;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.blobs.VenomGas;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.ui.BuffIndicator;
+11	
+12	public class GasesImmunity extends FlavourBuff {
+13	
+14		public static final float DURATION = 15f;
+15	
+16		@Override
+17		public int icon() {
+18			return BuffIndicator.IMMUNITY;
+19		}
+20	
+21		@Override
+22		public String toString() {
+23			return Messages.get(this, "name");
+24		}
+25	
+26		{
+27			immunities.add(ParalyticGas.class);
+28			immunities.add(ToxicGas.class);
+29			immunities.add(ConfusionGas.class);
+30			immunities.add(StenchGas.class);
+31			immunities.add(VenomGas.class);
+32		}
+33	
+34		@Override
+35		public String desc() {
+36			return Messages.get(this, "desc", dispTurns());
+37		}
+38	}
+39	

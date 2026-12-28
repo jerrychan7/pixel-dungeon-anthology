@@ -1,0 +1,23 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/plants/work.md sha256=092a77223bea274bd50f90470ca3387aab3ad21230f59b55b17d8626d50f711d
+porting.ignore/espd/full/plants/targets.txt sha256=a7c722c36bb534de08e5d1c9d3b15cb32f4c9f5d0e55a7c4c0d25292e2f5ce46
+
+检查了 1 份文档、0 份源码，共 161 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/plants/BlandfruitBush.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Blindweed.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Dewcatcher.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Earthroot.java show=35 coverage=35 一致=true 已指到=35 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Firebloom.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+FAIL app/src/main/java/com/github/epd/sprout/plants/Flytrap.java show=8 coverage=8 一致=true 已指到=4 排除=0 未引用文件=0 未指到=4
+PASS app/src/main/java/com/github/epd/sprout/plants/Icecap.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+FAIL app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java show=8 coverage=8 一致=true 已指到=4 排除=0 未引用文件=0 未指到=4
+TXT_DESC:L16-L16 desc:L32-L35 Seed:L37-L58 desc:L48-L51
+TXT_DESC:L16-L16 desc:L32-L35 Seed:L37-L58 desc:L48-L51
+PASS app/src/main/java/com/github/epd/sprout/plants/Plant.java show=27 coverage=27 一致=true 已指到=27 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Starflower.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Stormvine.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/plants/Sungrass.java show=24 coverage=24 一致=true 已指到=24 排除=0 未引用文件=0 未指到=0
+FAIL check=0 targets=15

@@ -1,0 +1,14 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/engine-store/work.md sha256=8739c69b5e6ca162db5b26f7d99189fdc123ab9751f0d2e836cf480ac2296285
+porting.ignore/espd/full/engine-store/targets.txt sha256=8ab8be0dc8d3e66abd89333fcc58fc2be40f5a5c28816d7274af1d4a4a07beb5
+
+检查了 1 份文档、0 份源码，共 165 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/utils/BitmapCache.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/BitmapFilm.java show=8 coverage=8 一致=true 已指到=8 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Bundlable.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Bundle.java show=42 coverage=42 一致=true 已指到=42 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Callback.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/FileOperations.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/Signal.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/utils/SparseArray.java show=3 coverage=3 一致=true 已指到=3 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=8

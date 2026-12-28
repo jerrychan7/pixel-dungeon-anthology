@@ -1,0 +1,25 @@
+**checkPetPort** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:550
+**Signature:** `void ()`
+
+```java
+550		private void checkPetPort() {
+551			PET pet = checkpet();
+552			if (pet != null && !fallIntoPit) {
+553				//GLog.i("I see pet");
+554				Dungeon.hero.petType = pet.type;
+555				Dungeon.hero.petLevel = pet.level;
+556				Dungeon.hero.petKills = pet.kills;
+557				Dungeon.hero.petHP = pet.HP;
+558				Dungeon.hero.petExperience = pet.experience;
+559				Dungeon.hero.petCooldown = pet.cooldown;
+560				pet.destroy();
+561				Dungeon.hero.petfollow = true;
+562			} else Dungeon.hero.petfollow = Dungeon.hero.haspet && Dungeon.hero.petfollow;
+563	
+564		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** checkpet (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:541), destroy (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:532), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90)
+**Called by ←** portal (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:454), fall (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:365), returnToSave (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:410), returnTo (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:399), journalPortal (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:511)

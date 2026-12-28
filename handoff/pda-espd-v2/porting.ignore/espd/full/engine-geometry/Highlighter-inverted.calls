@@ -1,0 +1,43 @@
+{
+  "symbol": "inverted",
+  "targets": [
+    {
+      "name": "inverted",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Highlighter.java",
+      "startLine": 45,
+      "id": "method:3639ea932f59a23e43cc055b544a87f7",
+      "qualifiedName": "com.watabou.utils::Highlighter::inverted",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Highlighter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "inverted",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Highlighter.java",
+        "startLine": 45,
+        "id": "method:3639ea932f59a23e43cc055b544a87f7",
+        "qualifiedName": "com.watabou.utils::Highlighter::inverted",
+        "language": "java"
+      },
+      "roots": [
+        "method:3639ea932f59a23e43cc055b544a87f7"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

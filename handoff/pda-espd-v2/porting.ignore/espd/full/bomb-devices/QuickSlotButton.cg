@@ -1,0 +1,207 @@
+2	package com.github.epd.sprout.ui;
+28	public class QuickSlotButton extends Button implements WndBag.Listener {
+30		public static final String TXT_SELECT_ITEM = Messages.get(QuickSlotButton.class, "select_item");
+31		public static final String TXT_CHARGE = "%d%%";
+33		public static QuickSlotButton[] instance = new QuickSlotButton[4];
+34		private int slotNum;
+36		private ItemSlot slot;
+38		private static Image crossB;
+39		private static Image crossM;
+41		private static boolean targeting = false;
+42		public static Char lastTarget = null;
+44		public QuickSlotButton(int slotNum) {
+45			super();
+46			this.slotNum = slotNum;
+47			item(select(slotNum));
+49			instance[slotNum] = this;
+50		}
+52		@Override
+53		public void destroy() {
+54			super.destroy();
+56			reset();
+57		}
+59		public static void reset() {
+60			instance = new QuickSlotButton[4];
+62			lastTarget = null;
+63		}
+65		@Override
+66		protected void createChildren() {
+67			super.createChildren();
+69			slot = new ItemSlot() {
+70				@Override
+71				protected void onClick() {
+72					if (targeting) {
+73						int cell = autoAim(lastTarget);
+74						if (cell != -1) {
+75							GameScene.handleCell(cell);
+76						} else {
+77							GameScene.handleCell(lastTarget.pos);
+78						}
+80					} else {
+81						Item item = select(slotNum);
+82						if (item.usesTargeting)
+83							useTargeting();
+84						item.execute(Dungeon.hero);
+85					}
+86				}
+88				@Override
+89				protected boolean onLongClick() {
+90					return QuickSlotButton.this.onLongClick();
+91				}
+93				@Override
+94				protected void onTouchDown() {
+95					icon.lightness(0.7f);
+96				}
+98				@Override
+99				protected void onTouchUp() {
+100					icon.resetColor();
+101				}
+103				@Override
+104				public void item(Item item) {
+105					if (item == null) {
+107						active = false;
+108						icon.visible = topLeft.visible = topRight.visible = bottomRight.visible = false;
+109						if (bottomRightIcon != null) remove(bottomRightIcon);
+111					} else {
+113						active = true;
+114						icon.visible = topLeft.visible = topRight.visible = bottomRight.visible = true;
+116						icon.view(item.image(), item.glowing());
+118						topLeft.text(item.status());
+120						if (item instanceof RelicMeleeWeapon) {
+121							topLeft.text(Utils.format(TXT_CHARGE, Math.round(100 * ((RelicMeleeWeapon) item).charge / ((RelicMeleeWeapon) item).chargeCap)));
+122							topLeft.measure();
+123						} else if (item instanceof JupitersWraith) {
+124							topLeft.text(Utils.format(TXT_CHARGE, Math.round(100 * ((JupitersWraith) item).charge / ((JupitersWraith) item).chargeCap)));
+125							topLeft.measure();
+126						} else if (item instanceof Key && !(item instanceof SkeletonKey)) {
+127							topRight.text(Utils.format(TXT_KEY_DEPTH, ((Key) item).depth));
+128							topRight.measure();
+129						} else {
+131							topRight.text(null);
+133						}
+135						int level = item.visiblyUpgraded();
+137						if (level != 0) {
+138							bottomRight.text(item.levelKnown ? Utils.format(TXT_LEVEL,
+139									level) : TXT_CURSED);
+140							bottomRight.measure();
+141							bottomRight.hardlight(level > 0 ? UPGRADED : DEGRADED);
+142						} else {
+143							bottomRight.text(null);
+144						}
+146						Integer iconInt;
+147						if (bottomRightIcon != null) remove(bottomRightIcon);
+148						if (item instanceof Scroll) {
+149							iconInt = ((Scroll) item).initials();
+150						} else if (item instanceof Potion) {
+151							iconInt = ((Potion) item).initials();
+152						} else {
+153							iconInt = null;
+154						}
+155						if (iconInt != null && iconVisible) {
+156							bottomRightIcon = new Image(Assets.CONS_ICONS);
+157							int left = iconInt * 7;
+158							int top = item instanceof Potion ? 0 : 8;
+159							bottomRightIcon.frame(left, top, 7, 8);
+160							add(bottomRightIcon);
+161						}
+163						layout();
+164					}
+165				}
+167			};
+168			slot.showParams(true, false, true);
+169			add(slot);
+171			crossB = Icons.TARGET.get();
+172			crossB.visible = false;
+173			add(crossB);
+175			crossM = new Image();
+176			crossM.copy(crossB);
+177		}
+179		@Override
+180		protected void layout() {
+181			super.layout();
+183			slot.fill(this);
+185			crossB.x = PixelScene.align(x + (width - crossB.width) / 2);
+186			crossB.y = PixelScene.align(y + (height - crossB.height) / 2);
+187		}
+189		@Override
+190		protected void onClick() {
+191			GameScene.selectItem(this, WndBag.Mode.QUICKSLOT, TXT_SELECT_ITEM);
+192		}
+194		@Override
+195		protected boolean onLongClick() {
+196			if (select(slotNum) instanceof DewVial) GameScene.show(new WndDewVial(new DewVial(), slotNum));
+197			else GameScene.selectItem(this, WndBag.Mode.QUICKSLOT, TXT_SELECT_ITEM);
+198			return true;
+199		}
+201		private static Item select(int slotNum) {
+202			return Dungeon.quickslot.getItem(slotNum);
+203		}
+205		@Override
+206		public void onSelect(Item item) {
+207			if (item != null) {
+208				Dungeon.quickslot.setSlot(slotNum, item);
+209				refresh();
+210			}
+211		}
+213		public void item(Item item) {
+214			slot.item(item);
+215			enableSlot();
+216		}
+218		public void enable(boolean value) {
+219			active = value;
+220			if (value) {
+221				enableSlot();
+222			} else {
+223				slot.enable(false);
+224			}
+225		}
+227		private void enableSlot() {
+228			slot.enable(Dungeon.quickslot.isNonePlaceholder(slotNum));
+229		}
+231		private void useTargeting() {
+233			targeting = lastTarget != null && lastTarget.isAlive()
+234					&& Dungeon.visible[lastTarget.pos];
+236			if (targeting) {
+237				if (Actor.chars().contains(lastTarget)) {
+238					lastTarget.sprite.parent.add(crossM);
+239					crossM.point(DungeonTilemap.tileToWorld(lastTarget.pos));
+240					crossB.x = PixelScene.align(x + (width - crossB.width) / 2);
+241					crossB.y = PixelScene.align(y + (height - crossB.height) / 2);
+242					crossB.visible = true;
+243				} else {
+244					lastTarget = null;
+245				}
+246			}
+247		}
+249		public static int autoAim(Char target) {
+250			if (new Ballistica(Dungeon.hero.pos, target.pos, Ballistica.PROJECTILE).collisionPos == target.pos) {
+251				return target.pos;
+252			}
+253			for (int i : PathFinder.NEIGHBOURS9DIST2) {
+254				if (new Ballistica(Dungeon.hero.pos, target.pos + i, Ballistica.PROJECTILE).collisionPos == target.pos) {
+255					return target.pos + i;
+256				}
+257			}
+258			return -1;
+259		}
+261		public static void refresh() {
+262			for (int i = 0; i < instance.length; i++) {
+263				if (instance[i] != null) {
+264					instance[i].item(select(i));
+265				}
+266			}
+267		}
+269		public static void target(Char target) {
+270			if (target != Dungeon.hero) {
+271				lastTarget = target;
+273				HealthIndicator.instance.target(target);
+274			}
+275		}
+277		public static void cancel() {
+278			if (targeting) {
+279				crossB.visible = false;
+280				crossM.remove();
+281				targeting = false;
+282			}
+283		}
+284	}

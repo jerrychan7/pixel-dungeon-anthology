@@ -1,0 +1,155 @@
+{
+  "symbol": "SparseArray.values",
+  "targets": [
+    {
+      "name": "values",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+      "startLine": 18,
+      "id": "method:02ceec6ab878abc2c471732624311af3",
+      "qualifiedName": "com.watabou.utils::SparseArray::values",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "values",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/SparseArray.java",
+        "startLine": 18,
+        "id": "method:02ceec6ab878abc2c471732624311af3",
+        "qualifiedName": "com.watabou.utils::SparseArray::values",
+        "language": "java"
+      },
+      "roots": [
+        "method:02ceec6ab878abc2c471732624311af3"
+      ],
+      "callers": [
+        {
+          "id": "method:0ee67a524cf91e06d6585289b2591a46",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 459,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            469,
+            470
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e42baba6adbbc29c9a19c0dc241a9613",
+          "name": "updateFieldOfView",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+          "startLine": 1348,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            1416,
+            1425
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0ee67a524cf91e06d6585289b2591a46",
+          "target": "method:02ceec6ab878abc2c471732624311af3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "heaps.values"
+          },
+          "line": 469,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:0ee67a524cf91e06d6585289b2591a46",
+          "target": "method:02ceec6ab878abc2c471732624311af3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "plants.values"
+          },
+          "line": 470,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:e42baba6adbbc29c9a19c0dc241a9613",
+          "target": "method:02ceec6ab878abc2c471732624311af3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "heaps.values"
+          },
+          "line": 1416,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:e42baba6adbbc29c9a19c0dc241a9613",
+          "target": "method:02ceec6ab878abc2c471732624311af3",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "heaps.values"
+          },
+          "line": 1425,
+          "column": 20,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 459,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        469,
+        470
+      ],
+      "recursive": false
+    },
+    {
+      "name": "updateFieldOfView",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/Level.java",
+      "startLine": 1348,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        1416,
+        1425
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 5000,
+  "truncated": false
+}

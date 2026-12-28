@@ -1,0 +1,10 @@
+
+Callers of "GOAWAYS" (2):
+
+constant com.github.epd.sprout.actors.mobs.pets::PET::GOAWAYS (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:56
+method      restoreFromBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:74
+
+method      storeInBundle [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:61
+

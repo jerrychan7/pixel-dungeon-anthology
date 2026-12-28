@@ -1,0 +1,8 @@
+
+Callers of "HeroSubClass" — 2 distinct definitions (narrow with --file):
+
+enum com.github.epd.sprout.actors.hero::HeroSubClass (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroSubClass.java:8 (24):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:4
+

@@ -1,0 +1,3 @@
+$ tsc -p tsconfig.json
+src/ui/webmcp/views.test.ts(17,57): error TS2353: Object literal may only specify known properties, and 'cell' does not exist in type 'Neighbor'.
+[ELIFECYCLE] Command failed with exit code 2.

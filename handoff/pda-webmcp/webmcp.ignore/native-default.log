@@ -1,0 +1,71 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+error __ENTRY_FAILURE_TEXT__ is not defined
+Version 158.0.8127.108 flag false API [ 'undefined', 'undefined', 'undefined' ]
+error __ENTRY_FAILURE_TEXT__ is not defined
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for locator('.pd-toolbar .pd-tool').first()
+    - locator resolved to <button type="button" class="pd-tool" aria-label="Wait">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <dialog open="" closedby="none" class="pd-window" aria-label="Story">…</dialog> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <dialog open="" closedby="none" class="pd-window" aria-label="Story">…</dialog> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    42 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <dialog open="" closedby="none" class="pd-window" aria-label="Story">…</dialog> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+  - element was detached from the DOM, retrying
+
+    at click (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\native.mjs:15:45)
+    at C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\native.mjs:27:75 {
+  log: [
+    "  - waiting for locator('.pd-toolbar .pd-tool').first()",
+    '    - locator resolved to <button type="button" class="pd-tool" aria-label="Wait">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <dialog open="" closedby="none" class="pd-window" aria-label="Story">…</dialog> intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <dialog open="" closedby="none" class="pd-window" aria-label="Story">…</dialog> intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    42 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <dialog open="" closedby="none" class="pd-window" aria-label="Story">…</dialog> intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '  - element was detached from the DOM, retrying'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.15.1

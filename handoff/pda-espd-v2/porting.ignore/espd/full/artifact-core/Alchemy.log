@@ -1,0 +1,14 @@
+**info** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/teleporter/Sokoban2.java:17
+**Signature:** `String ()`
+
+```java
+17		@Override
+18		public String info() {
+19			return Messages.get(this, "desc");
+20		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82)
+**Called by ←** info (app/src/main/java/com/github/epd/sprout/items/teleporter/JournalPage.java:30) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/teleporter/Sokoban2.java:17]

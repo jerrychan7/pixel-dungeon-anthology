@@ -1,0 +1,9 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/room-standard/work.md sha256=de583210756c4819ca44930716a96de834c55ae5b5d141602e229c819028f10b
+porting.ignore/espd/full/room-standard/targets.txt sha256=09e02744d28fe816b2a3702b0b5030ed24dddc63595fde3b318b2ff469a395ec
+
+检查了 1 份文档、0 份源码，共 157 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java show=4 coverage=4 一致=true 已指到=4 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BossExitRoom.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0

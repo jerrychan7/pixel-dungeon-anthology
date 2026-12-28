@@ -1,0 +1,474 @@
+**app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java** — 472 lines, 76 symbols · used by 276 files: app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java, +268 more
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.effects.EmoIcon;
+9	import com.github.epd.sprout.effects.FloatingText;
+10	import com.github.epd.sprout.effects.IceBlock;
+11	import com.github.epd.sprout.effects.Speck;
+12	import com.github.epd.sprout.effects.Splash;
+13	import com.github.epd.sprout.effects.TorchHalo;
+14	import com.github.epd.sprout.effects.particles.FlameParticle;
+15	import com.github.epd.sprout.effects.particles.SnowParticle;
+16	import com.github.epd.sprout.items.potions.PotionOfInvisibility;
+17	import com.github.epd.sprout.levels.Level;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.github.epd.sprout.utils.Utils;
+20	import com.watabou.noosa.Game;
+21	import com.watabou.noosa.MovieClip;
+22	import com.watabou.noosa.Visual;
+23	import com.watabou.noosa.audio.Sample;
+24	import com.watabou.noosa.particles.Emitter;
+25	import com.watabou.noosa.tweeners.PosTweener;
+26	import com.watabou.noosa.tweeners.Tweener;
+27	import com.watabou.utils.Callback;
+28	import com.watabou.utils.PointF;
+29	import com.watabou.utils.Random;
+30	
+31	public class CharSprite extends MovieClip implements Tweener.Listener,
+32			MovieClip.Listener {
+33	
+34		// Color constants for floating text
+35		public static final int DEFAULT = 0xFFFFFF;
+36		public static final int POSITIVE = 0x00FF00;
+37		public static final int NEGATIVE = 0xFF0000;
+38		public static final int WARNING = 0xFF8800;
+39		public static final int NEUTRAL = 0xFFFF00;
+40	
+41		private static final float MOVE_INTERVAL = 0.1f;
+42		private static final float FLASH_INTERVAL = 0.05f;
+43	
+44		public enum State {
+45			BURNING, LEVITATING, INVISIBLE, PARALYSED, FROZEN, ILLUMINATED, CHILLED
+46		}
+47	
+48		protected Animation idle;
+49		protected Animation run;
+50		protected Animation attack;
+51		protected Animation operate;
+52		protected Animation zap;
+53		protected Animation die;
+54	
+55		protected Callback animCallback;
+56	
+57		protected Tweener motion;
+58	
+59		protected Emitter burning;
+60		protected Emitter chilled;
+61		protected Emitter levitation;
+62	
+63		protected IceBlock iceBlock;
+64		protected TorchHalo halo;
+65	
+66		protected EmoIcon emo;
+67	
+68		private Tweener jumpTweener;
+69		private Callback jumpCallback;
+70	
+71		private float flashTime = 0;
+72	
+73		protected boolean sleeping = false;
+74	
+75		public Char ch;
+76	
+77		public volatile boolean isMoving = false;
+78	
+79		public CharSprite() {
+80			super();
+81			listener = this;
+82		}
+83	
+84		public void link(Char ch) {
+85			this.ch = ch;
+86			ch.sprite = this;
+87	
+88			place(ch.pos);
+89			turnTo(ch.pos, Random.Int(Dungeon.level.getLength()));
+90	
+91			ch.updateSpriteState();
+92		}
+93	
+94		public PointF worldToCamera(int cell) {
+95	
+96			final int csize = DungeonTilemap.SIZE;
+97	
+98			return new PointF(((cell % Dungeon.level.getWidth()) + 0.5f) * csize - width * 0.5f,
+99					((cell / Dungeon.level.getWidth()) + 1.0f) * csize - height);
+100		}
+101	
+102		public void place(int cell) {
+103			point(worldToCamera(cell));
+104		}
+105	
+106		public void showStatus(int color, String text, Object... args) {
+107			if (visible) {
+108				if (args.length > 0) {
+109					text = Utils.format(text, args);
+110				}
+111				if (ch != null) {
+112					FloatingText.show(x + width * 0.5f, y, ch.pos, text, color);
+113				} else {
+114					FloatingText.show(x + width * 0.5f, y, text, color);
+115				}
+116			}
+117		}
+118	
+119		public void idle() {
+120			if (curAnim != die) {
+121				play(idle);
+122			}
+123		}
+124	
+125		public void move(int from, int to) {
+126	
+127			turnTo(from, to);
+128	
+129			play(run);
+130	
+131			motion = new PosTweener(this, worldToCamera(to), MOVE_INTERVAL);
+132			motion.listener = this;
+133			parent.add(motion);
+134	
+135			isMoving = true;
+136	
+137			if (visible && Level.water[from] && !ch.flying) {
+138				GameScene.ripple(from);
+139			}
+140		}
+141	
+142		public void interruptMotion() {
+143			if (motion != null) {
+144				motion.stop(false);
+145			}
+146		}
+147	
+148		public void attack(int cell) {
+149			turnTo(ch.pos, cell);
+150			play(attack);
+151		}
+152	
+153		public void attack(int cell, Callback callback) {
+154			animCallback = callback;
+155			turnTo(ch.pos, cell);
+156			play(attack);
+157		}
+158	
+159		public void operate(int cell) {
+160			turnTo(ch.pos, cell);
+161			play(operate);
+162		}
+163	
+164		public void zap(int cell) {
+165			turnTo(ch.pos, cell);
+166			play(zap);
+167		}
+168	
+169		public void turnTo(int from, int to) {
+170			int fx = from % Dungeon.level.getWidth();
+171			int tx = to % Dungeon.level.getWidth();
+172			if (tx > fx) {
+173				flipHorizontal = false;
+174			} else if (tx < fx) {
+175				flipHorizontal = true;
+176			}
+177		}
+178	
+179		public void jump(int from, int to, Callback callback) {
+180			jumpCallback = callback;
+181	
+182			int distance = Dungeon.level.distance(from, to);
+183			jumpTweener = new JumpTweener(this, worldToCamera(to), distance * 4,
+184					distance * 0.1f);
+185			jumpTweener.listener = this;
+186			parent.add(jumpTweener);
+187	
+188			turnTo(from, to);
+189		}
+190	
+191		public void die() {
+192			sleeping = false;
+193			play(die);
+194	
+195			if (emo != null) {
+196				emo.killAndErase();
+197			}
+198		}
+199	
+200		public Emitter emitter() {
+201			Emitter emitter = GameScene.emitter();
+202			emitter.pos(this);
+203			return emitter;
+204		}
+205	
+206		public Emitter centerEmitter() {
+207			Emitter emitter = GameScene.emitter();
+208			emitter.pos(center());
+209			return emitter;
+210		}
+211	
+212		public Emitter bottomEmitter() {
+213			Emitter emitter = GameScene.emitter();
+214			emitter.pos(x, y + height, width, 0);
+215			return emitter;
+216		}
+217	
+218		public void burst(final int color, int n) {
+219			if (visible) {
+220				Splash.at(center(), color, n);
+221			}
+222		}
+223	
+224		public void bloodBurstA(PointF from, int damage) {
+225			if (visible) {
+226				PointF c = center();
+227				int n = (int) Math.min(9 * Math.sqrt((double) damage / ch.HT), 9);
+228				Splash.at(c, PointF.angle(from, c), 3.1415926f / 2, blood(), n);
+229			}
+230		}
+231	
+232		public int blood() {
+233			return 0xFFFFEA80;
+234		}
+235	
+236		public void flash() {
+237			ra = ba = ga = 1f;
+238			flashTime = FLASH_INTERVAL;
+239		}
+240	
+241		public void add(State state) {
+242			switch (state) {
+243				case BURNING:
+244					burning = emitter();
+245					burning.pour(FlameParticle.FACTORY, 0.06f);
+246					if (visible) {
+247						Sample.INSTANCE.play(Assets.SND_BURNING);
+248					}
+249					break;
+250				case LEVITATING:
+251					levitation = emitter();
+252					levitation.pour(Speck.factory(Speck.JET), 0.02f);
+253					break;
+254				case INVISIBLE:
+255					PotionOfInvisibility.melt(ch);
+256					break;
+257				case PARALYSED:
+258					paused = true;
+259					break;
+260				case FROZEN:
+261					iceBlock = IceBlock.freeze(this);
+262					paused = true;
+263					break;
+264				case ILLUMINATED:
+265					GameScene.effect(halo = new TorchHalo(this));
+266					break;
+267				case CHILLED:
+268					chilled = emitter();
+269					chilled.pour(SnowParticle.FACTORY, 0.1f);
+270					break;
+271			}
+272		}
+273	
+274		public void remove(State state) {
+275			switch (state) {
+276				case BURNING:
+277					if (burning != null) {
+278						burning.on = false;
+279						burning = null;
+280					}
+281					break;
+282				case LEVITATING:
+283					if (levitation != null) {
+284						levitation.on = false;
+285						levitation = null;
+286					}
+287					break;
+288				case INVISIBLE:
+289					alpha(1f);
+290					break;
+291				case PARALYSED:
+292					paused = false;
+293					break;
+294				case FROZEN:
+295					if (iceBlock != null) {
+296						iceBlock.melt();
+297						iceBlock = null;
+298					}
+299					paused = false;
+300					break;
+301				case ILLUMINATED:
+302					if (halo != null) {
+303						halo.putOut();
+304					}
+305					break;
+306				case CHILLED:
+307					if (chilled != null) {
+308						chilled.on = false;
+309						chilled = null;
+310					}
+311			}
+312		}
+313	
+314		@Override
+315		public synchronized void update() {
+316	
+317			super.update();
+318	
+319			if (paused && listener != null) {
+320				listener.onComplete(curAnim);
+321			}
+322	
+323			if (flashTime > 0 && (flashTime -= Game.elapsed) <= 0) {
+324				resetColor();
+325			}
+326	
+327			if (burning != null) {
+328				burning.visible = visible;
+329			}
+330			if (levitation != null) {
+331				levitation.visible = visible;
+332			}
+333			if (iceBlock != null) {
+334				iceBlock.visible = visible;
+335			}
+336			if (chilled != null) {
+337				chilled.visible = visible;
+338			}
+339			if (sleeping) {
+340				showSleep();
+341			} else {
+342				hideSleep();
+343			}
+344			if (emo != null && emo.alive) {
+345				emo.visible = visible;
+346			}
+347		}
+348	
+349		public synchronized void showSleep() {
+350			if (emo instanceof EmoIcon.Sleep) {
+351	
+352			} else {
+353				if (emo != null) {
+354					emo.killAndErase();
+355				}
+356				emo = new EmoIcon.Sleep(this);
+357				emo.visible = visible;
+358			}
+359			idle();
+360		}
+361	
+362		public synchronized void hideSleep() {
+363			if (emo instanceof EmoIcon.Sleep) {
+364				emo.killAndErase();
+365				emo = null;
+366			}
+367		}
+368	
+369		public synchronized void showAlert() {
+370			if (emo instanceof EmoIcon.Alert) {
+371	
+372			} else {
+373				if (emo != null) {
+374					emo.killAndErase();
+375				}
+376				emo = new EmoIcon.Alert(this);
+377				emo.visible = visible;
+378			}
+379		}
+380	
+381		public synchronized void hideAlert() {
+382			if (emo instanceof EmoIcon.Alert) {
+383				emo.killAndErase();
+384				emo = null;
+385			}
+386		}
+387	
+388		@Override
+389		public void kill() {
+390			super.kill();
+391	
+392			if (emo != null) {
+393				emo.killAndErase();
+394			}
+395		}
+396	
+397		@Override
+398		public void onComplete(Tweener tweener) {
+399			if (tweener == jumpTweener) {
+400	
+401				if (visible && Level.water[ch.pos] && !ch.flying) {
+402					GameScene.ripple(ch.pos);
+403				}
+404				if (jumpCallback != null) {
+405					jumpCallback.call();
+406				}
+407	
+408			} else if (tweener == motion) {
+409	
+410				synchronized (this) {
+411					isMoving = false;
+412	
+413					motion.killAndErase();
+414					motion = null;
+415					ch.onMotionComplete();
+416	
+417					notifyAll();
+418				}
+419	
+420			}
+421		}
+422	
+423		@Override
+424		public void onComplete(Animation anim) {
+425	
+426			if (animCallback != null) {
+427				animCallback.call();
+428				animCallback = null;
+429			} else {
+430	
+431				if (anim == attack) {
+432	
+433					idle();
+434					ch.onAttackComplete();
+435	
+436				} else if (anim == operate) {
+437	
+438					idle();
+439					ch.onOperateComplete();
+440	
+441				}
+442	
+443			}
+444		}
+445	
+446		private static class JumpTweener extends Tweener {
+447	
+448			public Visual visual;
+449	
+450			public PointF start;
+451			public PointF end;
+452	
+453			public float height;
+454	
+455			public JumpTweener(Visual visual, PointF pos, float height, float time) {
+456				super(visual, time);
+457	
+458				this.visual = visual;
+459				start = visual.point();
+460				end = pos;
+461	
+462				this.height = height;
+463			}
+464	
+465			@Override
+466			protected void updateValues(float progress) {
+467				visual.point(PointF.inter(start, end, progress).offset(0,
+468						-height * 4 * progress * (1 - progress)));
+469			}
+470		}
+471	}
+472	

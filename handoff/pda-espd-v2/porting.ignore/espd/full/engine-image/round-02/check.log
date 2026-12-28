@@ -1,0 +1,11 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/engine-image/round-02/engine-image.md sha256=a796fdd556ea1171417117c9f4f225c7bd05ddef9289c846e98d262a23dae74d
+porting.ignore/espd/full/engine-image/targets.txt sha256=700b4e4ada61e1b611b6cddbbf8b0baffcc3814cd00688bbb9de7f4e3a8caa24
+
+检查了 1 份文档、0 份源码，共 182 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/watabou/noosa/Image.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/MovieClip.java show=23 coverage=23 一致=true 已指到=23 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/NinePatch.java show=35 coverage=35 一致=true 已指到=35 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/SkinnedBlock.java show=15 coverage=15 一致=true 已指到=15 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/watabou/noosa/TextureFilm.java show=13 coverage=13 一致=true 已指到=13 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=5

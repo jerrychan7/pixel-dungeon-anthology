@@ -1,0 +1,151 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java** — 149 lines, 13 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/Egg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+8	import com.github.epd.sprout.actors.buffs.Paralysis;
+9	import com.github.epd.sprout.effects.Speck;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.sprites.CharSprite;
+14	import com.github.epd.sprout.sprites.ScorpionSprite;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.watabou.utils.Random;
+17	
+18	public class Scorpion extends PET {
+19	
+20		{
+21			name = Messages.get(Scorpion.class, "name");
+22			spriteClass = ScorpionSprite.class;
+23			flying = false;
+24			state = HUNTING;
+25			level = 1;
+26			type = 8;
+27			cooldown = 1000;
+28	
+29		}
+30	
+31		protected int regen = 1;
+32		protected float regenChance = 0.1f;
+33	
+34	
+35		@Override
+36		public int dr() {
+37			return level * 4;
+38		}
+39	
+40		@Override
+41		public void adjustStats(int level) {
+42			this.level = level;
+43			HT = (3 + level) * 10;
+44			defenseSkill = 1 + level * 2;
+45		}
+46	
+47	
+48		@Override
+49		public int attackSkill(Char target) {
+50			return defenseSkill;
+51		}
+52	
+53		@Override
+54		public int damageRoll() {
+55			return Random.NormalIntRange(HT / 4, HT);
+56		}
+57	
+58		@Override
+59		public void flee() {
+60			((ScorpionSprite) sprite).hpBar.killAndErase();
+61			super.flee();
+62		}
+63	
+64		@Override
+65		protected boolean act() {
+66	
+67			if (cooldown > 0) {
+68				cooldown = Math.max(cooldown - (level * level), 0);
+69				if (level < 50 && cooldown == 0) {
+70					GLog.p(Messages.get(Scorpion.class, "ready"));
+71				}
+72			}
+73	
+74			if (Random.Float() < regenChance && HP < HT) {
+75				HP += regen;
+76			}
+77	
+78			return super.act();
+79		}
+80	
+81		@Override
+82		public int attackProc(Char enemy, int damage) {
+83			if (cooldown > 0 && Random.Int(10) == 0) {
+84				Buff.prolong(enemy, Paralysis.class, Random.Float(1, 1.5f + level));
+85			}
+86			if (cooldown == 0) {
+87				Buff.prolong(enemy, Paralysis.class, Random.Float(1, 1.5f + level));
+88	
+89				sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+90				sprite.showStatus(CharSprite.POSITIVE, Integer.toString(damage));
+91	
+92				HP = Math.min(HT, HP + damage);
+93	
+94				if (Dungeon.hero.HP < Dungeon.hero.HT) {
+95					Dungeon.hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+96					Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(damage));
+97					Dungeon.hero.HP = Math.min(Dungeon.hero.HT, Dungeon.hero.HP + damage);
+98				}
+99	
+100				damage += damage;
+101	
+102				if (level < 50)
+103					yell(Messages.get(Scorpion.class, "atk"));
+104				cooldown = 1000;
+105			}
+106	
+107			return damage;
+108		}
+109	
+110		@Override
+111		public String description() {
+112			return Messages.get(Scorpion.class, "desc");
+113		}
+114	
+115	
+116		@Override
+117		public boolean interact() {
+118	
+119			if (this.buff(MagicalSleep.class) != null) {
+120				Buff.detach(this, MagicalSleep.class);
+121			}
+122	
+123			if (state == SLEEPING) {
+124				state = HUNTING;
+125			}
+126			if (buff(Paralysis.class) != null) {
+127				Buff.detach(this, Paralysis.class);
+128				GLog.i(Messages.get(bee.class, "shake"), name);
+129			}
+130	
+131			int curPos = pos;
+132	
+133			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+134	
+135				moveSprite(pos, Dungeon.hero.pos);
+136				move(Dungeon.hero.pos);
+137	
+138				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+139				Dungeon.hero.move(curPos);
+140	
+141				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+142				Dungeon.hero.busy();
+143			}
+144	
+145			return true;
+146		}
+147	
+148	
+149	}

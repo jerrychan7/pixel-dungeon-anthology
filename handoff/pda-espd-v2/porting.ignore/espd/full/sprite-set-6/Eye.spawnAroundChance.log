@@ -1,0 +1,18 @@
+**spawnAroundChance** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:135
+**Signature:** `void (int pos)`
+
+```java
+135		public static void spawnAroundChance(int pos) {
+136			for (int n : PathFinder.NEIGHBOURS4) {
+137				int cell = pos + n;
+138				if (Level.passable[cell] && Actor.findChar(cell) == null && Random.Float() < 0.50f) {
+139					spawnAt(cell);
+140				}
+141			}
+142		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** spawnAt (app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:144), Float (app/src/main/java/com/watabou/utils/Random.java:21), findChar (app/src/main/java/com/github/epd/sprout/actors/Actor.java:285), PathFinder (app/src/main/java/com/watabou/utils/PathFinder.java:7), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93)
+**Called by ←** damage (app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:135)

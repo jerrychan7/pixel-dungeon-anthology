@@ -1,0 +1,113 @@
+**app/src/main/java/com/watabou/noosa/SkinnedBlock.java** — 111 lines, 16 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/ui/Archs.java, app/src/main/java/com/watabou/noosa/Image.java
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import android.graphics.RectF;
+5	
+6	import com.watabou.glwrap.Texture;
+7	
+8	public class SkinnedBlock extends Image {
+9	
+10		protected float scaleX;
+11		protected float scaleY;
+12	
+13		protected float offsetX;
+14		protected float offsetY;
+15	
+16		public boolean autoAdjust = false;
+17	
+18		public SkinnedBlock(float width, float height, Object tx) {
+19			super(tx);
+20	
+21			texture.wrap(Texture.REPEAT, Texture.REPEAT);
+22	
+23			size(width, height);
+24		}
+25	
+26		@Override
+27		public void frame(RectF frame) {
+28			scaleX = 1;
+29			scaleY = 1;
+30	
+31			offsetX = 0;
+32			offsetY = 0;
+33	
+34			super.frame(new RectF(0, 0, 1, 1));
+35		}
+36	
+37		@Override
+38		protected void updateFrame() {
+39	
+40			if (autoAdjust) {
+41				while (offsetX > texture.width) {
+42					offsetX -= texture.width;
+43				}
+44				while (offsetX < -texture.width) {
+45					offsetX += texture.width;
+46				}
+47				while (offsetY > texture.height) {
+48					offsetY -= texture.height;
+49				}
+50				while (offsetY < -texture.height) {
+51					offsetY += texture.height;
+52				}
+53			}
+54	
+55			float tw = 1f / texture.width;
+56			float th = 1f / texture.height;
+57	
+58			float u0 = offsetX * tw;
+59			float v0 = offsetY * th;
+60			float u1 = u0 + width * tw / scaleX;
+61			float v1 = v0 + height * th / scaleY;
+62	
+63			vertices[2] = u0;
+64			vertices[3] = v0;
+65	
+66			vertices[6] = u1;
+67			vertices[7] = v0;
+68	
+69			vertices[10] = u1;
+70			vertices[11] = v1;
+71	
+72			vertices[14] = u0;
+73			vertices[15] = v1;
+74	
+75			dirty = true;
+76		}
+77	
+78		public void offsetTo(float x, float y) {
+79			offsetX = x;
+80			offsetY = y;
+81			updateFrame();
+82		}
+83	
+84		public void offset(float x, float y) {
+85			offsetX += x;
+86			offsetY += y;
+87			updateFrame();
+88		}
+89	
+90		public float offsetX() {
+91			return offsetX;
+92		}
+93	
+94		public float offsetY() {
+95			return offsetY;
+96		}
+97	
+98		public void scale(float x, float y) {
+99			scaleX = x;
+100			scaleY = y;
+101			updateFrame();
+102		}
+103	
+104		public void size(float w, float h) {
+105			this.width = w;
+106			this.height = h;
+107			updateFrame();
+108			updateVertices();
+109		}
+110	}
+111	

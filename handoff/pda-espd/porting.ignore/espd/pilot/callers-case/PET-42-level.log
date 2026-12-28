@@ -1,0 +1,5 @@
+
+Callers of "level" (0):
+
+field com.github.epd.sprout.actors.mobs.pets::PET::level (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:42
+[i] No callers found for "level"

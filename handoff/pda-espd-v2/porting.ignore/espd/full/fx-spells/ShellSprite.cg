@@ -1,0 +1,41 @@
+**app/src/main/java/com/github/epd/sprout/sprites/ShellSprite.java** — 39 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.mobs.Shell;
+6	import com.github.epd.sprout.effects.Lightning;
+7	import com.watabou.noosa.TextureFilm;
+8	
+9	public class ShellSprite extends MobSprite {
+10	
+11		public ShellSprite() {
+12			super();
+13	
+14			texture(Assets.SHELL);
+15			TextureFilm frames = new TextureFilm(texture, 16, 16);
+16	
+17			idle = new Animation(10, true);
+18			idle.frames(frames, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+19	
+20			run = idle.clone();
+21			die = idle.clone();
+22			attack = idle.clone();
+23	
+24			zap = attack.clone();
+25	
+26			idle();
+27		}
+28	
+29		@Override
+30		public void zap(int pos) {
+31	
+32			parent.add(new Lightning(ch.pos, pos, (Shell) ch));
+33	
+34			turnTo(ch.pos, pos);
+35			play(zap);
+36		}
+37	
+38	}
+39	

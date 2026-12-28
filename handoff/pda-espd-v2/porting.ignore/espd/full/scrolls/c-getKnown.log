@@ -1,0 +1,15 @@
+[!] no definition of "getKnown" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "getKnown" — 2 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::getKnown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:268 (1):
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:110
+
+
+method com.github.epd.sprout.items.scrolls::Scroll::getKnown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:166 (1):
+
+method      updateList
+  app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:111
+

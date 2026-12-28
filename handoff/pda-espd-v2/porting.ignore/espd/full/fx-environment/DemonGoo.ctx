@@ -1,0 +1,23 @@
+
+  60			boolean result = super.act();
+  61	
+  62			if (Level.water[pos] && HP < HT) {
+> 63				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+  64				HP++;
+  65			} else if (Level.water[pos] && HP == HT && HT < 200) {
+> 66				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+  67				HT = HT + 5;
+  68				HP = HT;
+  69			}
+  70			return result;
+  71		}
+  126					}
+  127	
+  128					GameScene.add(clone, SPLIT_DELAY);
+> 129					Actor.addDelayed(new Pushing(clone, pos, clone.pos), -1);
+  130	
+  131					HP -= clone.HP;
+  132				}
+  133			}
+  134	
+

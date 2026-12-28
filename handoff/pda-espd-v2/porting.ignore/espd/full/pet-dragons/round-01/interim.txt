@@ -1,0 +1,2 @@
+05:22:13 dragon-r01 阶段回报，非终审：
+tree-d786b6d5fe7665da / run2,inventory,drafts,baseline,handoff / task-79/122/235：已认领，核对检出 a370e2d7、五主类和全部实例化入口。已确定必改：round-01 第70行将三种带宠条件合并成「找到宠物」错误。actors/hero/Hero.java:913–930、953–963、1020–1030、1062–1072、1110–1120 要找到本层首只且英雄八邻有任一 PET；scenes/InterlevelScene.java:550–562 还要求 !fallIntoPit，调用点 365、399、410、454、510–512（最后仅 branch 0/5/8）；items/teleporter/OtilukesJournal.java:326、374–385 才是只看存在。前两者条件不满足时也走 haspet && petfollow，不拷贝/销毁。继续复核耗时和移植约束，随后统一回报。

@@ -1,0 +1,48 @@
+**app/src/main/java/com/watabou/utils/ColorMath.java** — 46 lines, 5 symbols · used by 11 files: app/src/main/java/com/github/epd/sprout/effects/Fireball.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/effects/Speck.java, app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java, +3 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	public class ColorMath {
+5	
+6		public static int interpolate(int A, int B, float p) {
+7	
+8			if (p <= 0) {
+9				return A;
+10			} else if (p >= 1) {
+11				return B;
+12			}
+13	
+14			int ra = A >> 16;
+15			int ga = (A >> 8) & 0xFF;
+16			int ba = A & 0xFF;
+17	
+18			int rb = B >> 16;
+19			int gb = (B >> 8) & 0xFF;
+20			int bb = B & 0xFF;
+21	
+22			float p1 = 1 - p;
+23	
+24			int r = (int) (p1 * ra + p * rb);
+25			int g = (int) (p1 * ga + p * gb);
+26			int b = (int) (p1 * ba + p * bb);
+27	
+28			return (r << 16) + (g << 8) + b;
+29		}
+30	
+31		public static int interpolate(float p, int... colors) {
+32			if (p <= 0) {
+33				return colors[0];
+34			} else if (p >= 1) {
+35				return colors[colors.length - 1];
+36			}
+37			int segment = (int) ((colors.length - 1) * p);
+38			return interpolate(colors[segment], colors[segment + 1], (p * (colors.length - 1)) % 1);
+39		}
+40	
+41		public static int random(int a, int b) {
+42			return interpolate(a, b, Random.Float());
+43		}
+44	
+45	}
+46	

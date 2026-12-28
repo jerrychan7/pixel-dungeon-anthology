@@ -1,0 +1,5 @@
+
+Callers of "RenderedText.getFont" (0):
+
+method com.watabou.noosa::RenderedText::getFont (java) — app/src/main/java/com/watabou/noosa/RenderedText.java:224
+[i] No callers found for "RenderedText.getFont"

@@ -1,0 +1,10 @@
+
+Callers of "updateSpriteState" (2):
+
+method com.github.epd.sprout.actors::Char::updateSpriteState (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:479
+method      updateSpriteState
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:411
+
+method      link
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:91
+

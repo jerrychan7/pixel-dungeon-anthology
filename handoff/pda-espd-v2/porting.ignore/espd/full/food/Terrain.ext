@@ -1,0 +1,178 @@
+**app/src/main/java/com/github/epd/sprout/levels/Terrain.java** — 176 lines, 73 symbols · used by 147 files: app/src/main/java/com/github/epd/sprout/DungeonTilemap.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java, +139 more
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	public class Terrain {
+5	
+6		public static final int CHASM = 0;
+7		public static final int EMPTY = 1;
+8		public static final int GRASS = 2;
+9		public static final int EMPTY_WELL = 3;
+10		public static final int WALL = 4;
+11		public static final int DOOR = 5;
+12		public static final int OPEN_DOOR = 6;
+13		public static final int ENTRANCE = 7;
+14		public static final int EXIT = 8;
+15		public static final int EMBERS = 9;
+16		public static final int LOCKED_DOOR = 10;
+17		public static final int PEDESTAL = 11;
+18		public static final int WALL_DECO = 12;
+19		public static final int BARRICADE = 13;
+20		public static final int EMPTY_SP = 14;
+21		public static final int HIGH_GRASS = 15;
+22		public static final int EMPTY_DECO = 24;
+23		public static final int LOCKED_EXIT = 25;
+24		public static final int UNLOCKED_EXIT = 26;
+25		public static final int WELL = 34;
+26		public static final int STATUE = 35;
+27		public static final int STATUE_SP = 36;
+28		public static final int BOOKSHELF = 41;
+29		public static final int ALCHEMY = 42;
+30		public static final int CHASM_FLOOR = 43;
+31		public static final int CHASM_FLOOR_SP = 44;
+32		public static final int CHASM_WALL = 45;
+33		public static final int CHASM_WATER = 46;
+34		public static final int SHRUB = 47;
+35	
+36		public static final int SECRET_DOOR = 16;
+37		public static final int TOXIC_TRAP = 17;
+38		public static final int SECRET_TOXIC_TRAP = 18;
+39		public static final int FIRE_TRAP = 19;
+40		public static final int SECRET_FIRE_TRAP = 20;
+41		public static final int PARALYTIC_TRAP = 21;
+42		public static final int SECRET_PARALYTIC_TRAP = 22;
+43		public static final int INACTIVE_TRAP = 23;
+44		public static final int POISON_TRAP = 27;
+45		public static final int SECRET_POISON_TRAP = 28;
+46		public static final int ALARM_TRAP = 30;
+47		public static final int SECRET_ALARM_TRAP = 31;
+48		public static final int LIGHTNING_TRAP = 32;
+49		public static final int SECRET_LIGHTNING_TRAP = 33;
+50		public static final int GRIPPING_TRAP = 37;
+51		public static final int SECRET_GRIPPING_TRAP = 38;
+52		public static final int SUMMONING_TRAP = 39;
+53		public static final int SECRET_SUMMONING_TRAP = 40;
+54		public static final int FLEECING_TRAP = 65;
+55		public static final int WOOL_RUG = 66;
+56		public static final int SOKOBAN_SHEEP = 67;
+57		public static final int CORNER_SOKOBAN_SHEEP = 68;
+58		public static final int SWITCH_SOKOBAN_SHEEP = 69;
+59		public static final int CHANGE_SHEEP_TRAP = 70;
+60		public static final int SOKOBAN_ITEM_REVEAL = 71;
+61		public static final int SOKOBAN_HEAP = 72;
+62		public static final int BLACK_SOKOBAN_SHEEP = 73;
+63		public static final int SOKOBAN_PORT_SWITCH = 75;
+64		public static final int PORT_WELL = 74;
+65	
+66		public static final int WATER_TILES = 48;
+67		public static final int WATER = 63;
+68	
+69		public static final int PASSABLE = 0x01;
+70		public static final int LOS_BLOCKING = 0x02;
+71		public static final int FLAMABLE = 0x04;
+72		public static final int SECRET = 0x08;
+73		public static final int SOLID = 0x10;
+74		public static final int AVOID = 0x20;
+75		public static final int LIQUID = 0x40;
+76		public static final int PIT = 0x80;
+77	
+78		public static final int UNSTITCHABLE = 0x100;
+79	
+80		public static final int[] flags = new int[256];
+81	
+82		static {
+83			flags[CHASM] = AVOID | PIT | UNSTITCHABLE;
+84			flags[EMPTY] = PASSABLE;
+85			flags[GRASS] = PASSABLE | FLAMABLE;
+86			flags[EMPTY_WELL] = PASSABLE;
+87			flags[WATER] = PASSABLE | LIQUID | UNSTITCHABLE;
+88			flags[WALL] = LOS_BLOCKING | SOLID | UNSTITCHABLE;
+89			flags[DOOR] = PASSABLE | LOS_BLOCKING | FLAMABLE | SOLID | UNSTITCHABLE;
+90			flags[OPEN_DOOR] = PASSABLE | FLAMABLE | UNSTITCHABLE;
+91			flags[ENTRANCE] = PASSABLE/* | SOLID */;
+92			flags[EXIT] = PASSABLE;
+93			flags[EMBERS] = PASSABLE;
+94			flags[LOCKED_DOOR] = LOS_BLOCKING | SOLID | UNSTITCHABLE;
+95			flags[PEDESTAL] = PASSABLE | UNSTITCHABLE;
+96			flags[WALL_DECO] = flags[WALL];
+97			flags[BARRICADE] = FLAMABLE | SOLID | LOS_BLOCKING;
+98			flags[EMPTY_SP] = flags[EMPTY] | UNSTITCHABLE;
+99			flags[HIGH_GRASS] = PASSABLE | LOS_BLOCKING | FLAMABLE;
+100			flags[EMPTY_DECO] = flags[EMPTY];
+101			flags[LOCKED_EXIT] = SOLID;
+102			flags[UNLOCKED_EXIT] = PASSABLE;
+103			flags[WELL] = AVOID;
+104			flags[STATUE] = SOLID;
+105			flags[STATUE_SP] = flags[STATUE] | UNSTITCHABLE;
+106			flags[BOOKSHELF] = flags[BARRICADE] | UNSTITCHABLE;
+107			flags[ALCHEMY] = PASSABLE;
+108			flags[SHRUB] = FLAMABLE | SOLID | LOS_BLOCKING;
+109	
+110			flags[CHASM_WALL] = flags[CHASM];
+111			flags[CHASM_FLOOR] = flags[CHASM];
+112			flags[CHASM_FLOOR_SP] = flags[CHASM];
+113			flags[CHASM_WATER] = flags[CHASM];
+114	
+115			flags[SECRET_DOOR] = flags[WALL] | SECRET | UNSTITCHABLE;
+116			flags[TOXIC_TRAP] = AVOID;
+117			flags[SECRET_TOXIC_TRAP] = flags[EMPTY] | SECRET;
+118			flags[FIRE_TRAP] = AVOID;
+119			flags[SECRET_FIRE_TRAP] = flags[EMPTY] | SECRET;
+120			flags[PARALYTIC_TRAP] = AVOID;
+121			flags[SECRET_PARALYTIC_TRAP] = flags[EMPTY] | SECRET;
+122			flags[POISON_TRAP] = AVOID;
+123			flags[SECRET_POISON_TRAP] = flags[EMPTY] | SECRET;
+124			flags[ALARM_TRAP] = AVOID;
+125			flags[SECRET_ALARM_TRAP] = flags[EMPTY] | SECRET;
+126			flags[LIGHTNING_TRAP] = AVOID;
+127			flags[SECRET_LIGHTNING_TRAP] = flags[EMPTY] | SECRET;
+128			flags[GRIPPING_TRAP] = AVOID;
+129			flags[SECRET_GRIPPING_TRAP] = flags[EMPTY] | SECRET;
+130			flags[SUMMONING_TRAP] = AVOID;
+131			flags[SECRET_SUMMONING_TRAP] = flags[EMPTY] | SECRET;
+132			flags[INACTIVE_TRAP] = flags[EMPTY];
+133			flags[FLEECING_TRAP] = AVOID;
+134			flags[WOOL_RUG] = PASSABLE;
+135			flags[SOKOBAN_SHEEP] = PASSABLE;
+136			flags[CORNER_SOKOBAN_SHEEP] = PASSABLE;
+137			flags[SWITCH_SOKOBAN_SHEEP] = PASSABLE;
+138			flags[CHANGE_SHEEP_TRAP] = PASSABLE;
+139			flags[SOKOBAN_ITEM_REVEAL] = PASSABLE;
+140			flags[SOKOBAN_HEAP] = PASSABLE;
+141			flags[BLACK_SOKOBAN_SHEEP] = PASSABLE;
+142			flags[SOKOBAN_PORT_SWITCH] = PASSABLE;
+143			flags[PORT_WELL] = PASSABLE;
+144	
+145	
+146			for (int i = WATER_TILES; i < WATER_TILES + 16; i++) {
+147				flags[i] = flags[WATER];
+148			}
+149		}
+150	
+151		public static int discover(int terr) {
+152			switch (terr) {
+153				case SECRET_DOOR:
+154					return DOOR;
+155				case SECRET_FIRE_TRAP:
+156					return FIRE_TRAP;
+157				case SECRET_PARALYTIC_TRAP:
+158					return PARALYTIC_TRAP;
+159				case SECRET_TOXIC_TRAP:
+160					return TOXIC_TRAP;
+161				case SECRET_POISON_TRAP:
+162					return POISON_TRAP;
+163				case SECRET_ALARM_TRAP:
+164					return ALARM_TRAP;
+165				case SECRET_LIGHTNING_TRAP:
+166					return LIGHTNING_TRAP;
+167				case SECRET_GRIPPING_TRAP:
+168					return GRIPPING_TRAP;
+169				case SECRET_SUMMONING_TRAP:
+170					return SUMMONING_TRAP;
+171				default:
+172					return terr;
+173			}
+174		}
+175	}
+176	

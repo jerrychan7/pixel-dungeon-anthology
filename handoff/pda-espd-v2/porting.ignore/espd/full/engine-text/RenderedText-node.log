@@ -1,0 +1,85 @@
+**4 definitions named "RenderedText"**
+Returning 4 in full — pick the one you need (no Read required).
+
+**RenderedText** (class)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:18
+
+**Members (25):**
+
+- canvas (field):20 — `Canvas canvas`
+- painter (field):21 — `Paint painter`
+- font (field):23 — `Typeface font`
+- textCache (field):25 — `LinkedHashMap<String, CachedText> textCache`
+- size (field):63 — `int size`
+- text (field):64 — `String text`
+- cache (field):65 — `CachedText cache`
+- needsRender (field):67 — `boolean needsRender`
+- RenderedText (method):69 — `()`
+- RenderedText (method):73 — `(int size)`
+- RenderedText (method):78 — `(String text, int size)`
+- text (method):86 — `void (String text)`
+- text (method):93 — `String ()`
+- size (method):97 — `void (int size)`
+- baseLine (method):103 — `float ()`
+- measure (method):107 — `void (RenderedText r)`
+- render (method):136 — `void (RenderedText r)`
+- updateMatrix (method):183 — `void ()`
+- draw (method):190 — `void ()`
+- destroy (method):198 — `void ()`
+- clearCache (method):205 — `void ()`
+- reloadCache (method):212 — `void ()`
+- setFont (method):218 — `void (String asset)`
+- getFont (method):224 — `Typeface ()`
+- CachedText (class):228
+
+> Structural outline only. Read `app/src/main/java/com/watabou/noosa/RenderedText.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java:14), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java:21), com.github.epd.sprout.windows (app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:15), com.github.epd.sprout.windows (app/src/main/java/com/github/epd/sprout/windows/WndHero.java:48), com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/SpellButton.java:9), com.github.epd.sprout.windows (app/src/main/java/com/github/epd/sprout/windows/WndSettings.java:19), com.github.epd.sprout (app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java:16), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java:28), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:18), com.github.epd.sprout.ui (app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java:9), com.github.epd.sprout.windows (app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:10), com.github.epd.sprout.scenes (app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:23), +34 more
+
+---
+
+**RenderedText** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:69
+**Signature:** `()`
+
+```java
+69		public RenderedText() {
+70			text = null;
+71		}
+```
+
+---
+
+**RenderedText** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:73
+**Signature:** `(int size)`
+
+```java
+73		public RenderedText(int size) {
+74			text = null;
+75			this.size = size;
+76		}
+```
+
+---
+
+**RenderedText** (method)
+
+**Location:** app/src/main/java/com/watabou/noosa/RenderedText.java:78
+**Signature:** `(String text, int size)`
+
+```java
+78		public RenderedText(String text, int size) {
+79			this.text = text;
+80			this.size = size;
+81	
+82			needsRender = true;
+83			measure(this);
+84		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** measure (app/src/main/java/com/watabou/noosa/RenderedText.java:107)
+**Called by ←** activeTexts (app/src/main/java/com/watabou/noosa/RenderedText.java:232), measure (app/src/main/java/com/watabou/noosa/RenderedText.java:107), render (app/src/main/java/com/watabou/noosa/RenderedText.java:136)

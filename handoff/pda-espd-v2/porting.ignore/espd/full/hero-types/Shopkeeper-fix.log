@@ -1,0 +1,24 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java** — 92 lines, 14 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/ImpShopkeeper.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java, app/src/main/java/com/github/epd/sprout/levels/TownLevel.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/windows/WndTradeItem.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/NPC.java
+
+71		public static WndBag sell() {
+72			return GameScene.selectItem(itemSelector, WndBag.Mode.FOR_SALE,
+73					Messages.get(Shopkeeper.class, "sell"));
+74		}
+75	
+76		private static WndBag.Listener itemSelector = new WndBag.Listener() {
+77			@Override
+78			public void onSelect(Item item) {
+79				if (item != null) {
+80					WndBag parentWnd = sell();
+81					GameScene.show(new WndTradeItem(item, parentWnd));
+82				}
+83			}
+84		};
+85	
+86		@Override
+87		public boolean interact() {
+88			sell();
+89			return false;
+90		}
+
+(lines 71–90 of 92 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

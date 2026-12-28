@@ -1,0 +1,352 @@
+
+Callers of "ResultDescriptions" (116):
+
+class com.github.epd.sprout::ResultDescriptions (java) — app/src/main/java/com/github/epd/sprout/ResultDescriptions.java:6
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:6
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:6
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:5
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:5
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:6
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:5
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:6
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:5
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java:5
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:5
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:5
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:5
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:6
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:5
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:6
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:5
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:5
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java:5
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:5
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:5
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:5
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:5
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:5
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:6
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:5
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:5
+
+namespace   com.github.epd.sprout.actors.hero [imports]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:8
+
+method      damageHero [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:145
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java:76
+
+method      onDeath [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:79
+
+method      zap [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:157
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:151
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FossilSkeleton.java:71
+
+method      doRead [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:71
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:135
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:97
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java:120
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:107
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:98
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:249
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:150
+
+method      zap [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:102
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:146
+
+method      onDeath [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:131
+
+method      onDeath [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:157
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:154
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:164
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:398
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:122
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:154
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:170
+
+method      prick [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:109
+
+method      boneExplode [references]
+  app/src/main/java/com/github/epd/sprout/sprites/DwarfLichSprite.java:88
+
+method      checkOwner [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/Armor.java:371
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MossySkeleton.java:102
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:632
+
+method      trigger [references]
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:36
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Ooze.java:37
+
+method      onClick [references]
+  app/src/main/java/com/github/epd/sprout/scenes/AmuletScene.java:49
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java:61
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:188
+
+method      actAscend [references]
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1004
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Skeleton.java:67
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:62
+
+method      onDeath [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java:70
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:71
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:165
+
+method      zap [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:101
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:125
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:146
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:98
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:154
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:136
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:118
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:75
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:96
+
+method      trigger [references]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:81
+
+method      onDeath [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java:55
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:123
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:144
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:234
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:63
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:97
+
+method      onDeath [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:79
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:104
+
+method      onDeath [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:153
+

@@ -1,0 +1,37 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/connection/WalkwayRoom.java** — 35 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/rooms/connection/PerimeterRoom.java
+
+1	package com.github.epd.sprout.levels.rooms.connection;
+2	
+3	import com.github.epd.sprout.levels.Level;
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.github.epd.sprout.levels.painters.Painter;
+6	import com.github.epd.sprout.levels.rooms.Room;
+7	import com.watabou.utils.Rect;
+8	
+9	public class WalkwayRoom extends PerimeterRoom {
+10	
+11		@Override
+12		public void paint(Level level) {
+13	
+14			if (Math.min(width(), height()) > 3) {
+15				Painter.fill(level, this, 1, Terrain.CHASM);
+16			}
+17	
+18			super.paint(level);
+19	
+20			for (Room r : neigbours){
+21				if (r instanceof BridgeRoom || r instanceof WalkwayRoom){
+22					Rect i = intersect(r);
+23					if (i.width() != 0){
+24						i.left++;
+25						i.right--;
+26					} else {
+27						i.top++;
+28						i.bottom--;
+29					}
+30					Painter.fill(level, i.left, i.top, i.width()+1, i.height()+1, Terrain.CHASM);
+31				}
+32			}
+33		}
+34	}
+35	

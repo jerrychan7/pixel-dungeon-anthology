@@ -1,0 +1,72 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java** — 70 lines, 8 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java
+
+1	
+2	package com.github.epd.sprout.items.armor;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Burning;
+9	import com.github.epd.sprout.actors.buffs.Roots;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.actors.hero.HeroClass;
+12	import com.github.epd.sprout.actors.mobs.Mob;
+13	import com.github.epd.sprout.effects.particles.ElmoParticle;
+14	import com.github.epd.sprout.levels.Level;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.watabou.noosa.audio.Sample;
+19	
+20	public class MageArmor extends ClassArmor {
+21	
+22		private static final String AC_SPECIAL = Messages.get(MageArmor.class, "ac_special");
+23	
+24		private static final String TXT_NOT_MAGE = Messages.get(MageArmor.class, "not_mage");
+25	
+26		{
+27			name = Messages.get(this, "name");
+28			image = ItemSpriteSheet.ARMOR_MAGE;
+29		}
+30	
+31		@Override
+32		public String special() {
+33			return AC_SPECIAL;
+34		}
+35	
+36		@Override
+37		public String desc() {
+38			return Messages.get(this, "desc");
+39		}
+40	
+41		@Override
+42		public void doSpecial() {
+43	
+44			for (Mob mob : Dungeon.level.mobs) {
+45				if (Level.fieldOfView[mob.pos]) {
+46					Buff.affect(mob, Burning.class).reignite(mob);
+47					Buff.prolong(mob, Roots.class, 3);
+48				}
+49			}
+50	
+51			curUser.HP -= (curUser.HP / 3);
+52	
+53			curUser.spend(Actor.TICK);
+54			curUser.sprite.operate(curUser.pos);
+55			curUser.busy();
+56	
+57			curUser.sprite.centerEmitter().start(ElmoParticle.FACTORY, 0.15f, 4);
+58			Sample.INSTANCE.play(Assets.SND_READ);
+59		}
+60	
+61		@Override
+62		public boolean doEquip(Hero hero) {
+63			if (hero.heroClass == HeroClass.MAGE) {
+64				return super.doEquip(hero);
+65			} else {
+66				GLog.w(TXT_NOT_MAGE);
+67				return false;
+68			}
+69		}
+70	}

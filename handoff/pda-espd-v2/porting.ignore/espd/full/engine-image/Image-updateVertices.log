@@ -1,0 +1,13 @@
+
+Callers of "updateVertices" (3):
+
+method com.watabou.noosa::Image::updateVertices (java) — app/src/main/java/com/watabou/noosa/Image.java:112
+method      copy
+  app/src/main/java/com/watabou/noosa/Image.java:80
+
+method      frame
+  app/src/main/java/com/watabou/noosa/Image.java:61
+
+method      size
+  app/src/main/java/com/watabou/noosa/SkinnedBlock.java:108
+

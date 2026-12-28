@@ -1,0 +1,264 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java** — 262 lines, 9 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java, app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.mobs.Mob;
+6	import com.github.epd.sprout.actors.mobs.npcs.Shopkeeper;
+7	import com.github.epd.sprout.items.consumables.Ankh;
+8	import com.github.epd.sprout.items.bombs.Bomb;
+9	import com.github.epd.sprout.items.teleporter.BookOfDead;
+10	import com.github.epd.sprout.items.teleporter.BookOfLife;
+11	import com.github.epd.sprout.items.teleporter.BookOfTranscendence;
+12	import com.github.epd.sprout.items.Generator;
+13	import com.github.epd.sprout.items.Heap;
+14	import com.github.epd.sprout.items.consumables.Honeypot;
+15	import com.github.epd.sprout.items.Item;
+16	import com.github.epd.sprout.items.consumables.Stylus;
+17	import com.github.epd.sprout.items.consumables.Torch;
+18	import com.github.epd.sprout.items.consumables.Weightstone;
+19	import com.github.epd.sprout.items.armor.MailArmor;
+20	import com.github.epd.sprout.items.armor.PlateArmor;
+21	import com.github.epd.sprout.items.armor.ScaleArmor;
+22	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+23	import com.github.epd.sprout.items.potions.PotionOfHealing;
+24	import com.github.epd.sprout.items.potions.PotionOfOverHealing;
+25	import com.github.epd.sprout.items.scrolls.ScrollOfIdentify;
+26	import com.github.epd.sprout.items.scrolls.ScrollOfMagicMapping;
+27	import com.github.epd.sprout.items.scrolls.ScrollOfRegrowth;
+28	import com.github.epd.sprout.items.scrolls.ScrollOfRemoveCurse;
+29	import com.github.epd.sprout.items.weapon.melee.BattleAxe;
+30	import com.github.epd.sprout.items.weapon.melee.Longsword;
+31	import com.github.epd.sprout.items.weapon.melee.Mace;
+32	import com.github.epd.sprout.items.weapon.melee.Quarterstaff;
+33	import com.github.epd.sprout.items.weapon.melee.Spear;
+34	import com.github.epd.sprout.items.weapon.melee.Sword;
+35	import com.github.epd.sprout.items.weapon.missiles.CurareDart;
+36	import com.github.epd.sprout.items.weapon.missiles.IncendiaryDart;
+37	import com.github.epd.sprout.items.weapon.missiles.Javelin;
+38	import com.github.epd.sprout.items.weapon.missiles.Shuriken;
+39	import com.github.epd.sprout.levels.Level;
+40	import com.github.epd.sprout.levels.Terrain;
+41	import com.github.epd.sprout.levels.painters.Painter;
+42	import com.watabou.utils.Point;
+43	import com.watabou.utils.Random;
+44	
+45	import java.util.ArrayList;
+46	
+47	public class ShopRoom extends SpecialRoom {
+48	
+49		private ArrayList<Item> itemsToSpawn;
+50	
+51		@Override
+52		public int minWidth() {
+53			if (itemsToSpawn == null) itemsToSpawn = generateItems();
+54			return Math.max(7, (int)(Math.sqrt(itemsToSpawn.size())+3));
+55		}
+56	
+57		@Override
+58		public int minHeight() {
+59			if (itemsToSpawn == null) itemsToSpawn = generateItems();
+60			return Math.max(7, (int)(Math.sqrt(itemsToSpawn.size())+3));
+61		}
+62	
+63		public void paint( Level level ) {
+64	
+65			Painter.fill( level, this, Terrain.WALL );
+66			Painter.fill( level, this, 1, Terrain.EMPTY_SP );
+67	
+68			placeShopkeeper( level );
+69	
+70			placeItems( level );
+71	
+72			for (Door door : connected.values()) {
+73				door.set( Door.Type.REGULAR );
+74			}
+75	
+76		}
+77	
+78		protected void placeShopkeeper( Level level ) {
+79	
+80			int pos = level.pointToCell(center());
+81	
+82			Mob shopkeeper = new Shopkeeper();
+83			shopkeeper.pos = pos;
+84			level.mobs.add( shopkeeper );
+85	
+86		}
+87	
+88		protected void placeItems( Level level ){
+89	
+90			if (itemsToSpawn == null)
+91				itemsToSpawn = generateItems();
+92	
+93			Point itemPlacement = new Point(entrance());
+94			if (itemPlacement.y == top){
+95				itemPlacement.y++;
+96			} else if (itemPlacement.y == bottom) {
+97				itemPlacement.y--;
+98			} else if (itemPlacement.x == left){
+99				itemPlacement.x++;
+100			} else {
+101				itemPlacement.x--;
+102			}
+103	
+104			for (Item item : itemsToSpawn) {
+105	
+106				if (itemPlacement.x == left+1 && itemPlacement.y != top+1){
+107					itemPlacement.y--;
+108				} else if (itemPlacement.y == top+1 && itemPlacement.x != right-1){
+109					itemPlacement.x++;
+110				} else if (itemPlacement.x == right-1 && itemPlacement.y != bottom-1){
+111					itemPlacement.y++;
+112				} else {
+113					itemPlacement.x--;
+114				}
+115	
+116				int cell = level.pointToCell(itemPlacement);
+117	
+118				if (level.heaps.get( cell ) != null) {
+119					do {
+120						cell = level.pointToCell(random());
+121					} while (level.heaps.get( cell ) != null || level.findMob( cell ) != null);
+122				}
+123	
+124				level.drop( item, cell ).type = Heap.Type.FOR_SALE;
+125			}
+126	
+127		}
+128	
+129		protected static ArrayList<Item> generateItems() {
+130	
+131			ArrayList<Item> itemsToSpawn = new ArrayList<>();
+132	
+133			switch (Dungeon.depth) {
+134				case 6:
+135					itemsToSpawn.add((Random.Int(2) == 0 ? new Quarterstaff() : new Spear()).identify());
+136					itemsToSpawn.add(Random.Int(2) == 0 ? new IncendiaryDart().quantity(Random.NormalIntRange(2, 4))
+137							: new CurareDart().quantity(Random.NormalIntRange(1, 3)));
+138					itemsToSpawn.add(new MailArmor().identify());
+139					break;
+140	
+141				case 11:
+142					itemsToSpawn.add((Random.Int(2) == 0 ? new Sword() : new Mace()).identify());
+143					itemsToSpawn.add(Random.Int(2) == 0 ? new CurareDart().quantity(Random.NormalIntRange(2, 5))
+144							: new Shuriken().quantity(Random.NormalIntRange(3, 6)));
+145					itemsToSpawn.add(new ScaleArmor().identify());
+146					break;
+147	
+148				case 16:
+149					itemsToSpawn.add((Random.Int(2) == 0 ? new Longsword() : new BattleAxe()).identify());
+150					itemsToSpawn.add(Random.Int(2) == 0 ? new Shuriken().quantity(Random.NormalIntRange(4, 7))
+151							: new Javelin().quantity(Random.NormalIntRange(3, 6)));
+152					itemsToSpawn.add(new PlateArmor().identify());
+153					break;
+154	
+155				case 21:
+156					itemsToSpawn.add(new Torch());
+157					itemsToSpawn.add(new Torch());
+158					itemsToSpawn.add(new Torch());
+159					itemsToSpawn.add(new BookOfDead());
+160					itemsToSpawn.add(new BookOfLife());
+161					itemsToSpawn.add(new BookOfTranscendence());
+162					break;
+163			}
+164	
+165			itemsToSpawn.add(Random.Int(3) == 0 ? new PotionOfOverHealing() : new PotionOfHealing());
+166			for (int i = 0; i < 3; i++)
+167				itemsToSpawn.add(Generator.random(Generator.Category.POTION));
+168	
+169			itemsToSpawn.add(new ScrollOfIdentify());
+170			itemsToSpawn.add(new ScrollOfRemoveCurse());
+171			itemsToSpawn.add(Random.Int(3) == 0 ? new ScrollOfRegrowth() : new ScrollOfMagicMapping());
+172			itemsToSpawn.add(Generator.random(Generator.Category.SCROLL));
+173	
+174			for (int i = 0; i < 2; i++)
+175				itemsToSpawn.add(Random.Int(2) == 0 ? Generator
+176						.random(Generator.Category.POTION) : Generator
+177						.random(Generator.Category.SCROLL));
+178	
+179			itemsToSpawn.add(new Bomb().random());
+180			switch (Random.Int(5)) {
+181				case 1:
+182					itemsToSpawn.add(new Bomb());
+183					break;
+184				case 2:
+185					itemsToSpawn.add(new Bomb().random());
+186					break;
+187				case 3:
+188				case 4:
+189					itemsToSpawn.add(new Honeypot());
+190					break;
+191			}
+192	
+193			if (Dungeon.depth == 6) {
+194				itemsToSpawn.add(new Ankh());
+195				itemsToSpawn.add(new Weightstone());
+196			} else {
+197				itemsToSpawn.add(Random.Int(2) == 0 ? new Ankh()
+198						: new Weightstone());
+199			}
+200	
+201			TimekeepersHourglass hourglass = Dungeon.hero.belongings
+202					.getItem(TimekeepersHourglass.class);
+203			if (hourglass != null) {
+204				int bags = 0;
+205				// creates the given float percent of the remaining bags to be
+206				// dropped.
+207				// this way players who get the hourglass late can still max it,
+208				// usually.
+209				switch (Dungeon.depth) {
+210					case 6:
+211						bags = (int) Math.ceil((5 - hourglass.sandBags) * 0.20f);
+212						break;
+213					case 11:
+214						bags = (int) Math.ceil((5 - hourglass.sandBags) * 0.25f);
+215						break;
+216					case 16:
+217						bags = (int) Math.ceil((5 - hourglass.sandBags) * 0.50f);
+218						break;
+219					case 21:
+220						bags = (int) Math.ceil((5 - hourglass.sandBags) * 0.80f);
+221						break;
+222				}
+223	
+224				for (int i = 1; i <= bags; i++) {
+225					itemsToSpawn.add(new TimekeepersHourglass.sandBag());
+226					hourglass.sandBags++;
+227				}
+228			}
+229	
+230			Item rare;
+231			switch (Random.Int(10)) {
+232				case 0:
+233					rare = Generator.random(Generator.Category.WAND);
+234					rare.level = 0;
+235					break;
+236				case 1:
+237					rare = Generator.random(Generator.Category.RING);
+238					rare.level = 1;
+239					break;
+240				case 2:
+241					rare = Generator.random(Generator.Category.ARTIFACT).identify();
+242					break;
+243				case 3:
+244					rare = Generator.random(Generator.Category.ARTIFACT).identify();
+245					break;
+246				default:
+247					rare = new Stylus();
+248			}
+249			rare.cursed = rare.cursedKnown = false;
+250			itemsToSpawn.add(rare);
+251	
+252			//hard limit is 63 items + 1 shopkeeper, as shops can't be bigger than 8x8=64 internally
+253			if (itemsToSpawn.size() > 63)
+254				throw new RuntimeException(
+255						"Shop attempted to carry more than 63 items!");
+256	
+257			Random.shuffle(itemsToSpawn);
+258			return itemsToSpawn;
+259		}
+260	
+261	}
+262	

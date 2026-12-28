@@ -1,0 +1,84 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java** — 82 lines, 6 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+9	import com.github.epd.sprout.effects.MagicMissile;
+10	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+11	import com.github.epd.sprout.items.weapon.enchantments.Instability;
+12	import com.github.epd.sprout.mechanics.Ballistica;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.watabou.noosa.audio.Sample;
+17	import com.watabou.utils.Callback;
+18	
+19	public class WandOfTeleportation extends Wand {
+20	
+21		{
+22			name = Messages.get(this, "name");
+23			image = ItemSpriteSheet.WAND_TELEPORTATION;
+24		}
+25	
+26		@Override
+27		protected void onZap(Ballistica bolt) {
+28	
+29			Char ch = Actor.findChar(bolt.collisionPos);
+30	
+31			if (ch == curUser) {
+32				ScrollOfTeleportation.teleportHero(curUser);
+33	
+34			} else if (ch != null && !(ch instanceof NPC)) {
+35	
+36				int count = 10;
+37				int pos;
+38				do {
+39					pos = Dungeon.level.randomRespawnCell();
+40					if (count-- <= 0) {
+41						break;
+42					}
+43				} while (pos == -1);
+44	
+45				if (pos == -1) {
+46	
+47					GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+48	
+49				} else {
+50	
+51					ch.pos = pos;
+52					ch.sprite.place(ch.pos);
+53					ch.sprite.visible = Dungeon.visible[pos];
+54					GLog.i(Messages.get(this, "tele", curUser.name, ch.name));
+55	
+56				}
+57	
+58			} else {
+59	
+60				GLog.i(Messages.get(WandOfPoison.class, "nothing"));
+61	
+62			}
+63		}
+64	
+65		@Override
+66		protected void fx(Ballistica bolt, Callback callback) {
+67			MagicMissile.coldLight(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+68			Sample.INSTANCE.play(Assets.SND_ZAP);
+69		}
+70	
+71		@Override
+72		public void proc(Char attacker, Char defender, int damage) {
+73			// TODO: add effect
+74			new Instability().proc(this, attacker, defender, damage);
+75		}
+76	
+77		@Override
+78		public String desc() {
+79			return Messages.get(this, "desc");
+80		}
+81	}
+82	

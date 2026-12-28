@@ -1,0 +1,5 @@
+
+Callers of "finished" (0):
+
+field com.watabou.noosa::MovieClip::finished (java) — app/src/main/java/com/watabou/noosa/MovieClip.java:11
+[i] No callers found for "finished"

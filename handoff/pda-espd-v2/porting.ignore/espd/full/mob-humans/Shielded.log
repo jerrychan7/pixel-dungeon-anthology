@@ -1,0 +1,34 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Shielded.java** — 32 lines, 5 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.messages.Messages;
+5	import com.github.epd.sprout.sprites.ShieldedSprite;
+6	
+7	public class Shielded extends Brute {
+8	
+9		{
+10			name = Messages.get(this, "name");
+11			spriteClass = ShieldedSprite.class;
+12	
+13			defenseSkill = 20 + adj(0);
+14		}
+15	
+16		@Override
+17		public int dr() {
+18			return 20 + adj(0);
+19		}
+20	
+21		@Override
+22		public String defenseVerb() {
+23			return Messages.get(this, "def");
+24		}
+25	
+26		@Override
+27		public void die(Object cause) {
+28			super.die(cause);
+29	
+30		}
+31	}
+32	

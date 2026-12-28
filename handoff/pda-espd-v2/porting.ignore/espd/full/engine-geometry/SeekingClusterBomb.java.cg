@@ -1,0 +1,153 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java** — 151 lines, 15 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.blobs.ToxicGas;
+7	import com.github.epd.sprout.actors.buffs.Terror;
+8	import com.github.epd.sprout.items.bombs.ClusterBomb;
+9	import com.github.epd.sprout.items.weapon.enchantments.Death;
+10	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.SeekingClusterBombSprite;
+15	import com.watabou.utils.PathFinder;
+16	import com.watabou.utils.Random;
+17	
+18	import java.util.HashSet;
+19	
+20	public class SeekingClusterBomb extends Mob {
+21	
+22	
+23		{
+24			name = Messages.get(this, "name");
+25			spriteClass = SeekingClusterBombSprite.class;
+26			hostile = false;
+27			state = HUNTING;
+28			HP = HT = 10;
+29			defenseSkill = 3;
+30		}
+31	
+32	
+33		private static final float SPAWN_DELAY = 0.1f;
+34	
+35		@Override
+36		public int dr() {
+37			return 1;
+38		}
+39	
+40	
+41		@Override
+42		public int attackProc(Char enemy, int damage) {
+43			int dmg = super.attackProc(enemy, damage);
+44	
+45			ClusterBomb cbomb = new ClusterBomb();
+46			for (int n : PathFinder.NEIGHBOURS8DIST2) {
+47				int c = pos + n;
+48				if (Random.Int(3) == 0) {
+49					cbomb.explode(c);
+50					//spend(2f);
+51				}
+52			}
+53	
+54			yell(Messages.get(this, "atk"));
+55	
+56			destroy();
+57			sprite.die();
+58	
+59			return dmg;
+60		}
+61	
+62		@Override
+63		protected Char chooseEnemy() {
+64	
+65			if (enemy == null || !enemy.isAlive()) {
+66				HashSet<Mob> enemies = new HashSet<Mob>();
+67				for (Mob mob : Dungeon.level.mobs) {
+68					if (mob.hostile && Level.fieldOfView[mob.pos]) {
+69						enemies.add(mob);
+70					}
+71				}
+72	
+73				enemy = enemies.size() > 0 ? Random.element(enemies) : null;
+74			}
+75	
+76			return enemy;
+77		}
+78	
+79		@Override
+80		public String description() {
+81			return Messages.get(this, "desc");
+82		}
+83	
+84	
+85		public void interact() {
+86	
+87			int curPos = pos;
+88	
+89			moveSprite(pos, Dungeon.hero.pos);
+90			move(Dungeon.hero.pos);
+91	
+92			Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+93			Dungeon.hero.move(curPos);
+94	
+95			Dungeon.hero.spend(1 / Dungeon.hero.speed());
+96			Dungeon.hero.busy();
+97		}
+98	
+99	
+100		public static SeekingClusterBomb spawnAt(int pos) {
+101	
+102			SeekingClusterBomb b = new SeekingClusterBomb();
+103	
+104			b.pos = pos;
+105			b.state = b.HUNTING;
+106			GameScene.add(b, SPAWN_DELAY);
+107	
+108			return b;
+109	
+110		}
+111	
+112	
+113		@Override
+114		public void die(Object cause) {
+115			ClusterBomb cbomb = new ClusterBomb();
+116			cbomb.explode(pos);
+117	
+118			super.die(cause);
+119		}
+120	
+121	
+122		@Override
+123		public void beckon(int cell) {
+124		}
+125	
+126	
+127		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+128	
+129		static {
+130			RESISTANCES.add(Death.class);
+131			RESISTANCES.add(Leech.class);
+132		}
+133	
+134		@Override
+135		public HashSet<Class<?>> resistances() {
+136			return RESISTANCES;
+137		}
+138	
+139		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+140	
+141		static {
+142			IMMUNITIES.add(Terror.class);
+143			IMMUNITIES.add(ToxicGas.class);
+144		}
+145	
+146		@Override
+147		public HashSet<Class<?>> immunities() {
+148			return IMMUNITIES;
+149		}
+150	}
+151	

@@ -1,0 +1,66 @@
+# 简单发芽的固定布局、随机斑块和地形判定
+
+**地形编号、当前格子的属性和画面上的图块不能互相替代。** 固定关卡复制的是编号，随机斑块给出的只是一组候选位置；关卡把最终编号换算成属性，还会按相邻地形重写水和深渊的编号。运行中单改一格又有另一套判定。[安全层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java#L423-L437) [画水](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java#L218-L238) [全图计算](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L868-L919) [单格修改](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L953-L965)
+
+## 固定关卡复制什么
+
+[Layouts](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Layouts.java#L4-L20) 用单字母缩写写扁平的整型数组，不携带宽高。`W` 是墙，`Z` 是高草，`D`、`L` 是普通门和锁门；`P`、`E` 都是空地，`N` 才是入口。`A` 和 `X` 借用普通推箱羊和拐角羊的编号，`U` 是雕像，`Q` 是锁住的出口，`T` 是失效陷阱。[缩写定义](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Layouts.java#L7-L20)
+
+- [安全室](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Layouts.java#SAFE_ROOM_DEFAULT) 的左右两扇门通往草地；[SafeLevel](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java#L423-L437) 先设为 15×7，再克隆、建属性、清理墙的可探索范围，调用开关和羊的创建方法，最后指定中心空地为入口，出口字段为零。这里的开关方法为空，羊按四种标记逐格创建，传送井的创建代码被注释；这张默认图没有这些标记。[扫描和空方法](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java#L469-L502)
+- [监狱首领房](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Layouts.java#PRISON_BOSS) 用锁门把入口和失效陷阱区隔开，上方另有锁住的出口；[PrisonBossLevel](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java#L62-L72) 按 8×13 克隆、计算属性和可探索范围，再按宽度定位下方入口和上方出口，不是查找普通出口编号。
+- [矿井首领房](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Layouts.java#MINE_BOSS) 里的雕像是障碍，羊标记却能通行。[地形属性](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L103-L105,L134-L143) [MinesBossLevel](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java#L250-L284) 按 48×48 克隆并计算属性和可探索范围，在下方空地设入口，出口字段为零；创建怪物时按 `A` 放矿井哨兵、按 `X` 放灯塔，再另放 Otiluke，不把标记改成空地，也不创建羊。
+
+在 [Level.create](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L322-L349) 中，`build` 返回假就重建本轮集合再试；成功后，若下一层是首领层或本层深度为 65，先把恰为 `CHASM` 的格子改成空地，再统一计算属性和可探索范围，最后创建怪物、物品。因此固定图在 `build` 里算过一次也还会重算。读档则先用存下来的宽高（缺任一项退回 32×32），读取地图、探索数组和出入口，恢复后重建属性和可探索范围，不克隆模板或重新抽斑块。[恢复](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L390-L408,L452-L457) [保存](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L459-L475)
+
+## 斑块怎样长出来
+
+[Patch](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Patch.java#Patch) 的 [generate](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Patch.java#L22-L38) 接受宽、高、初始填充比例、平滑轮数和是否强制达到比例，分配两份新的布尔数组。`fillDiff` 始终表示真格数减目标数；目标按原比例乘面积再四舍五入。只有强制且轮数为正才把播种比例向一半拉近一半。按一维下标递增，每格取一次 [Random.Float()](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L21-L23)，严格小于播种比例才置真并增加差额。
+
+每轮从左上到右下，按 `x + y * w` 读上一轮的九宫格，包含自身，出界位置不计入分母；真格至少占一半就置真，边角平票也算。把相对上一轮的增减记入差额，全部写完才交换两数组；不做平滑时直接沿用播种结果。[邻域和交换](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Patch.java#L40-L95)
+
+仅在强制且宽高都大于二时补足或删减。差额为负就增长，否则收缩；每次先横后纵各取一次[上限不含在内的整数](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L29-L31)，中心不在边框。优先找已经是目标布尔值的中心；不符且尝试次数乘十仍小于面积才重抽，耗尽就用最后一个。以它为中心按从上到下、从左到右的顺序改九格，**可改边框**，只改异值并在差额归零时停止写入；一次没改够继续另选中心。返回当前数组，不直接改地图。[补足与返回](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Patch.java#L97-L123)
+
+### 哪些格子最后真的改变
+
+- [常规关卡](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java#L47-L70) 重建房间连接到布局非空引用为止，把房间列表交给画师。水草的比例、轮数可[固定](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java#L77-L79)，也可[依关卡感觉调整](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java#L64-L66)，两个设置方法都返回画师自身。[RegularPainter](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java#L18-L34,L40-L98) 先画房间和门，再按正比例依次画水、草，之后才处理陷阱和装饰。传 `null` 房间且关卡长度为零会返回假，否则 `null` 换成空列表，不走非空引用时的尺寸计算。
+- [水和草](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/painters/RegularPainter.java#L218-L273) 各自按整层尺寸强制生成一份斑块。有房间时只查允许改地形的点，列表为空才扫全图；两者都要求命中且仍是普通空地，所以草不会盖水。先收齐草候选，再按原始草斑块中自身和八邻的真格数除以十二，逐格随机决定高草或普通草，不按实际落地的草数算概率。
+- [洞穴首领层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java#L133-L139) 和[大厅首领层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java#L106-L112) 用相同固定参数把命中的空地改水；[钓鱼层](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java#L90-L102) 用同样的整层强制斑块反过来把命中的 `WATER` 改空地。
+- [PatchRoom](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java#L14-L56,L88-L90) 传的是去掉四周墙后的宽高，始终强制填充；`ensurePath` 决定是否另查连通性。要求连通时临时切换寻路尺寸，清空各门内两格，以最后设置的门内第一格为起点（初值零），对斑块取反求距离。任一假格不可达就重抽整张，成功才恢复整层尺寸。不要求连通则只生成一次。
+- [废墟](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java#L26-L38) 与[洞穴房](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java#L26-L38) 按房间面积调比例，前者零轮、后者多轮，都查连通，再[删除仅对角相接的下方真格](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java#L60-L86)，剩下的真格才写墙。[烧毁房间](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java#L26-L65) 按宽高之和调比例并限制上限，不查连通；真格随机写空地、余烬、明火陷阱、暗火陷阱或失效陷阱，以后即使抽到空地也不允许画师再改地形或放陷阱。
+
+## 编号怎样变成格子属性
+
+[Terrain 的基本地形](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L4-L34)、[暗门和陷阱](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L36-L53)、[推箱与传送标记](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L54-L64) 和[水图块](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L66-L67) 共用整数编号，既不连续也不按声明次序递增。另一组常量是[位标志及其索引表 flags](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L69-L80)。表先全零，再按编号赋值；组合多个标志或复制已有条目时取整数值，不建立联动。[初始化](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L82-L149)
+
+- `PASSABLE`、`SOLID` 和 `LOS_BLOCKING` 独立。空地、装饰地、空井、余烬、入口、普通或解锁出口、炼金锅能走；基座和特殊空地还能影响水边。普通关门能走却实体挡视线，开门只保留通行、易燃和影响水边的属性；锁门挡路挡视线，锁出口和雕像是实体但不因此挡视线。[基本属性](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L83-L108) [弹道](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/mechanics/Ballistica.java#L83-L94) 分开判断不通且不避让、挡视线和实体；[门](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/features/Door.java#L13-L30) 进入时打开，离开时没有物堆才关，更新后可见才重新观察。
+- `FLAMABLE` 令草、两种普通门、栅栏、书架和灌木等可燃；高草比普通草多挡视线，书架比栅栏多 `UNSTITCHABLE`，装饰墙与墙相同。[初始化](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L83-L108) [火焰](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java#L26-L51) 在火量耗尽且格子仍易燃时才改余烬并更新画面。[大厅装饰](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/painters/HallsPainter.java#L22-L35) 则直接查编号表里邻格的通行位决定装饰空地的概率，不等全图属性算好。
+- `AVOID` 不等于禁行：井、明陷阱、剪羊毛陷阱应避开；深渊及其各边缘另有 `PIT` 和 `UNSTITCHABLE`，水边的深渊也不是液体。[避让和深渊](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L83-L87,L103-L133) [寻路](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/Dungeon.java#L1306-L1336) 给飞行或狂乱者合入避让格，`findStep` 对相邻目标则先看无人且可通行或可避让，不要求飞行。英雄踩坑和不飞的怪物踩坑分别走[坠落分支](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L1059-L1064,L1235-L1242)。
+- 羊毛毯、各色羊标记、变羊陷阱、物品显现点、物堆点、传送开关和传送井都只有通行位；效果看具体编号和角色。[标记属性](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L134-L143) 例如[普通关卡的怪物踩踏](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L1261-L1281,L1310-L1340) 对匹配的羊在剪毛后铺毯、显物后清空，变羊时两个独立条件会重复写失效陷阱并刷新；[安全层的覆写](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java#L301-L315,L506-L515) 还接受黑羊等、触发奖励或传送开关，物堆点则在首次创建物品时放宝箱。
+
+### 全图重算和单格修改的差别
+
+[全图重算](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L868-L890) 按编号分别展开通行、挡视线、易燃、隐藏、实体、避让、液体和坑八个布尔数组，再仅把四边的通行和避让清掉。[可探索范围](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L921-L951) 另算：九格偏移中既要找到非普通墙且非装饰墙的格子，又要找到不是坑的格子，两者不必相同，只检查线性下标是否越界。
+
+[重写图块](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L892-L919) 跳过首尾行但不跳过首尾列。水从 `WATER_TILES` 起，按[上、右、下、左](/pd.ignore/espd/app/src/main/java/com/watabou/utils/PathFinder.java#L44-L44) 看邻格是否带 `UNSTITCHABLE`，命中就加对应位；[整段水编号都复制 WATER 的通行、液体和不拼接属性](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L87-L87,L146-L148)。坑仅在上方不是坑时改号，依次优先特殊空地或特殊雕像、水、不拼接、其他，分别选特殊地板、水、墙、普通地板边缘。[图块绘制条件](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/DungeonTilemap.java#L80-L80) 排除的是恰好等于 `WATER` 的格子，不是整段水编号。
+
+[Level.set](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L953-L965) 先让 [Painter.set](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/painters/Painter.java#L22-L24) 写当前层地图，再改该格属性；不重拼邻格、不清边、不重算可探索范围、不负责通知画面。这里水的条件是等于 `WATER` 或从 `WATER_TILES` 起到 `WOOL_RUG` 之前，包含水段之后的空号和 `FLEECING_TRAP`。因此单格设剪毛陷阱会同时得到避让和水，读档按 `LIQUID` 重算后水变假。[编号和位表](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L54-L67,L133-L134,L146-L148) [读档重算](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L455-L456,L870-L880)
+
+## 谁发现暗门和陷阱
+
+[暗门带墙属性和 SECRET，八类暗陷阱带普通空地属性和 SECRET，失效陷阱同空地](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L115-L132)。[discover](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L151-L174) 只把暗门换成关门，把火、麻痹、毒气、毒、警报、闪电、抓缚、召唤暗陷阱换成各自的明陷阱编号，其余输入原样返回。它不检查数组、不触发陷阱，也不决定是否播放动画。
+
+- [英雄搜索](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1843-L1935) 只查裁到地图内的周围可见格，排除自身。主动搜索遇到隐藏位直接成功，被动才取随机数与觉察概率比较，诅咒预知令被动无法成功。先用旧编号通知发现，再写新编号、更新格子、显示发现效果，未诅咒的预知可充能；主动搜索另耗时，找到才提示并中断。反之，[真正死亡](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1715-L1731) 把可探索格记为到访，按表揭露隐藏并更新，不做搜索概率判定。
+- [魔法地图卷轴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfMagicMapping.java#L30-L79) 和[蓝莓的两个随机分支](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/food/Blueberry.java#L41-L135) 在深度超过 50 且无魔法视野时受阻；前者仍鉴定并耗时。通过后标记可探索格为已绘图，隐藏格先改号刷新，可见才以旧编号通知发现并显示效果。蓝莓的随机分支影响附加状态，不是决定是否绘图。[再生卷轴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java#L30-L68) 在每格先播水，再走可探索和隐藏判断。
+- [预知护符](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/TalismanOfForesight.java#L57-L132) 主动占卜要求装备、满充能，深度超过 50 还要求等级至少 50。清空充能后首遍只刷新隐藏格、对可见格做发现表现，**没有改号**。普通深度等级超过 10 或更深时通过前置限制才另做可探索格的绘图和揭露；中间另判等级是否超过 24 以给心灵视野，末尾给感知并重新观察。
+- [感知之水](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java#L32-L55) 遍历全层隐藏格直接改号刷新，不限可探索，只有可见才通知发现，最后给感知、观察并中断。[棱光法杖](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java#L76-L104) 沿光束按邻格偏移查地图内部，可探索只限制绘图，不限制揭露；发现效果也不另判可见，命中过隐藏格才播放提示音，最后重新观察。
+- [基础关卡踩踏](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L1066-L1159,L1179-L1225) 遇到八种暗陷阱先提示再落入明陷阱分支。未冻结直接触发并改失效；冻结时跳过这八种触发，播放声音、用 `discover` 改号、刷新并登记延迟踩踏。剪毛和变羊在分派时另有角色判断，不受同一冻结条件保护；冻结后的两条登记分支都会执行相同转换，编号可以不变。[沙漏](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java#L277-L287,L298-L309) 对格号去重，解除时先以空角色重新调用当前层的 `press`，随后清空记录。不要给[基础怪物踩踏](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L1244-L1316) 补暗陷阱分支：那里只列明陷阱，未匹配就取消陷阱处理。
+
+## 网页版的接口和验证
+
+建议三个文件都放 `src/logic/levels/`，各对应同名 Java 文件，不反向引用关卡子类。由关卡负责建图与存档数据，平台负责实际读写，界面按逻辑通知刷新图块、旧图动画和声音。三个文件都不等待画面、时钟或用户输入；延迟踩踏归沙漏而不是地形转换。
+
+- `Terrain.ts` 提供原整数常量、只读 `flags` 和 `discover(terr: number): number`，不依赖画面或关卡。按 [Java 数组容量及位宽](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L69-L82) 初始化整张零表，不能用八位数组截掉第九位；查表显式检查越界，别让 `undefined` 参与位运算变成零。验证空号查表为零、负号查表抛错而传给 [discover](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Terrain.java#L171-L172) 仍原样返回；单格改边缘空地与整图重算后的通行性应不同。
+- `Layouts.ts` 只依赖地形常量，导出三个只读数字数组；关卡负责 `slice()` 和尺寸，不能共用可写地图。可在第一次[监狱首领房](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java#L62-L72) 开锁后再创建一次，验证第二张仍上锁、入口下标按实际宽度计算。
+- `Patch.ts` 提供 `generate(w: number, h: number, fill: number, clustering: number, forceFillRate: boolean): boolean[]`，只用逻辑层接入的平台随机源，按 [Java 取样](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L21-L31) 区分单精度小数和截断整数。保留乘积、比例调整和抽样的单精度舍入，不能提前把填充比例改成平滑后的值来算目标。[零轮](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Patch.java#L29-L40,L97-L122) 仍可补足；用 3×3、目标一格、播种全假验证只抽一个中心就从左上角补真。换成 2×2、首轮恰两真两假，平滑后应全真且不校正。关闭强制则既不调整播种率也不补足；不要为差额循环私加抽样总上限，单次找中心有上限，但不可达的目标可能永不归零。[循环条件](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Patch.java#L98-L120)
+
+另需单独验证查看水格的失败路径：[格子信息窗口](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java#L27-L49) 先按水、坑顺序归一编号，再向关卡取名和描述。[基础取名](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L1457-L1466) 对不小于水段起点的编号递归取 `WATER` 的名字，连 `WATER` 自己也满足；若动态分派一直落回基类会无限递归。[下水道覆写](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java#L130-L137) 能直接处理 `WATER`，[基础描述](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L1547-L1553,L1589-L1596) 也先有水的分支。不能据此把所有大编号都标成液体，或把修正递归混进地形表移植。

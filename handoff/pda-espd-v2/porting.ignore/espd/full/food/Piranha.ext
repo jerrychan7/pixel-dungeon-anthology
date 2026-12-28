@@ -1,0 +1,153 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java** — 151 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java, app/src/main/java/com/github/epd/sprout/levels/rooms/standard/AquariumRoom.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Statistics;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Burning;
+9	import com.github.epd.sprout.actors.buffs.Frost;
+10	import com.github.epd.sprout.actors.buffs.Paralysis;
+11	import com.github.epd.sprout.actors.buffs.Roots;
+12	import com.github.epd.sprout.items.teleporter.CavesKey;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.food.Meat;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.sprites.PiranhaSprite;
+18	import com.watabou.utils.Random;
+19	
+20	import java.util.HashSet;
+21	
+22	public class Piranha extends Mob {
+23	
+24		{
+25			name = Messages.get(this, "name");
+26			spriteClass = PiranhaSprite.class;
+27	
+28			baseSpeed = 2f;
+29	
+30			EXP = 0;
+31	
+32		}
+33	
+34		public Piranha() {
+35			super();
+36	
+37			HP = HT = 10 + Dungeon.depth * 5;
+38			defenseSkill = 10 + Dungeon.depth * 2;
+39		}
+40	
+41		@Override
+42		protected boolean act() {
+43			if (!Level.water[pos]) {
+44				die(null);
+45				return true;
+46			} else {
+47				// this causes pirahna to move away when a door is closed on them.
+48				Dungeon.level.updateFieldOfView(this, Level.fieldOfView);
+49				enemy = chooseEnemy();
+50				if (state == this.HUNTING && !(enemy.isAlive() && Level.fieldOfView[enemy.pos] && enemy.invisible <= 0)) {
+51					state = this.WANDERING;
+52					int oldPos = pos;
+53					int i = 0;
+54					do {
+55						i++;
+56						target = Dungeon.level.randomDestination();
+57						if (i == 100)
+58							return true;
+59					} while (!getCloser(target));
+60					moveSprite(oldPos, pos);
+61					return true;
+62				}
+63	
+64				return super.act();
+65			}
+66		}
+67	
+68		@Override
+69		public int damageRoll() {
+70			return Random.NormalIntRange(Dungeon.depth, 4 + Dungeon.depth * 2);
+71		}
+72	
+73		@Override
+74		public int attackSkill(Char target) {
+75			return 20 + Dungeon.depth * 2;
+76		}
+77	
+78		@Override
+79		public int dr() {
+80			return Dungeon.depth;
+81		}
+82	
+83		@Override
+84		public void die(Object cause) {
+85			Item.autocollect(new Meat(), pos);
+86	
+87			if (Statistics.deepestFloor > 10 && !Dungeon.limitedDrops.caveskey.dropped()) {
+88				Item.autocollect(new CavesKey(), pos);
+89				Dungeon.limitedDrops.caveskey.drop();
+90				explodeDew(pos);
+91			}
+92	
+93			super.die(cause);
+94		}
+95	
+96		@Override
+97		public boolean reset() {
+98			return true;
+99		}
+100	
+101		@Override
+102		protected boolean getCloser(int target) {
+103	
+104			if (rooted) {
+105				return false;
+106			}
+107	
+108			int step = Dungeon.findStep(this, pos, target,
+109					Level.water,
+110					Level.fieldOfView);
+111			if (step != -1) {
+112				move(step);
+113				return true;
+114			} else {
+115				return false;
+116			}
+117		}
+118	
+119		@Override
+120		protected boolean getFurther(int target) {
+121			int step = Dungeon.flee(this, pos, target, Level.water,
+122					Level.fieldOfView);
+123			if (step != -1) {
+124				move(step);
+125				return true;
+126			} else {
+127				return false;
+128			}
+129		}
+130	
+131		@Override
+132		public String description() {
+133			return Messages.get(this, "desc");
+134		}
+135	
+136		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+137	
+138		static {
+139			IMMUNITIES.add(Burning.class);
+140			IMMUNITIES.add(Paralysis.class);
+141			IMMUNITIES.add(ToxicGas.class);
+142			IMMUNITIES.add(Roots.class);
+143			IMMUNITIES.add(Frost.class);
+144		}
+145	
+146		@Override
+147		public HashSet<Class<?>> immunities() {
+148			return IMMUNITIES;
+149		}
+150	}
+151	

@@ -1,0 +1,43 @@
+{
+  "symbol": "pressed",
+  "targets": [
+    {
+      "name": "pressed",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+      "startLine": 14,
+      "id": "field:8f3a361fcb16251ebfa33f10552a3c8f",
+      "qualifiedName": "com.watabou.noosa.ui::Button::pressed",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "noosa/ui/Button.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "pressed",
+        "kind": "field",
+        "filePath": "app/src/main/java/com/watabou/noosa/ui/Button.java",
+        "startLine": 14,
+        "id": "field:8f3a361fcb16251ebfa33f10552a3c8f",
+        "qualifiedName": "com.watabou.noosa.ui::Button::pressed",
+        "language": "java"
+      },
+      "roots": [
+        "field:8f3a361fcb16251ebfa33f10552a3c8f"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 2000,
+  "truncated": false
+}

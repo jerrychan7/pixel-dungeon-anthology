@@ -1,0 +1,77 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java：行数 471；类型 3、方法 34、属性 38；字段 24、常量 7、枚举常量 7；匿名类 0、匿名方法 0。
+类 `CharSprite` L31–471；字段 20、常量 7
+  常量 `DEFAULT` L35
+  常量 `POSITIVE` L36
+  常量 `NEGATIVE` L37
+  常量 `WARNING` L38
+  常量 `NEUTRAL` L39
+  常量 `MOVE_INTERVAL` L41
+  常量 `FLASH_INTERVAL` L42
+  枚举 `State` L44–46；枚举常量 7
+    枚举常量 `FROZEN` L45
+    枚举常量 `INVISIBLE` L45
+    枚举常量 `ILLUMINATED` L45
+    枚举常量 `PARALYSED` L45
+    枚举常量 `LEVITATING` L45
+    枚举常量 `BURNING` L45
+    枚举常量 `CHILLED` L45
+  字段 `idle` L48
+  字段 `run` L49
+  字段 `attack` L50
+  字段 `operate` L51
+  字段 `zap` L52
+  字段 `die` L53
+  字段 `animCallback` L55
+  字段 `motion` L57
+  字段 `burning` L59
+  字段 `chilled` L60
+  字段 `levitation` L61
+  字段 `iceBlock` L63
+  字段 `halo` L64
+  字段 `emo` L66
+  字段 `jumpTweener` L68
+  字段 `jumpCallback` L69
+  字段 `flashTime` L71
+  字段 `sleeping` L73
+  字段 `ch` L75
+  字段 `isMoving` L77
+  构造器 L79–82 `()`
+  `link` L84–92 `void (Char ch)`
+  `worldToCamera` L94–100 `PointF (int cell)`
+  `place` L102–104 `void (int cell)`
+  `showStatus` L106–117 `void (int color, String text, Object... args)`
+  `idle` L119–123 `void ()`
+  `move` L125–140 `void (int from, int to)`
+  `interruptMotion` L142–146 `void ()`
+  `attack` L148–151 `void (int cell)`
+  `attack` L153–157 `void (int cell, Callback callback)`
+  `operate` L159–162 `void (int cell)`
+  `zap` L164–167 `void (int cell)`
+  `turnTo` L169–177 `void (int from, int to)`
+  `jump` L179–189 `void (int from, int to, Callback callback)`
+  `die` L191–198 `void ()`
+  `emitter` L200–204 `Emitter ()`
+  `centerEmitter` L206–210 `Emitter ()`
+  `bottomEmitter` L212–216 `Emitter ()`
+  `burst` L218–222 `void (final int color, int n)`
+  `bloodBurstA` L224–230 `void (PointF from, int damage)`
+  `blood` L232–234 `int ()`
+  `flash` L236–239 `void ()`
+  `add` L241–272 `void (State state)`
+  `remove` L274–312 `void (State state)`
+  `update` L314–347 `void ()`
+  `showSleep` L349–360 `void ()`
+  `hideSleep` L362–367 `void ()`
+  `showAlert` L369–379 `void ()`
+  `hideAlert` L381–386 `void ()`
+  `kill` L388–395 `void ()`
+  `onComplete` L397–421 `void (Tweener tweener)`
+  `onComplete` L423–444 `void (Animation anim)`
+  类 `JumpTweener` L446–470；字段 4
+    字段 `visual` L448
+    字段 `start` L450
+    字段 `end` L451
+    字段 `height` L453
+    构造器 L455–463 `(Visual visual, PointF pos, float height, float time)`
+    `updateValues` L465–469 `void (float progress)`

@@ -1,0 +1,86 @@
+**app/src/main/java/com/github/epd/sprout/ui/Archs.java** — 84 lines, 16 symbols · used by 8 files: app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/BadgesScene.java, app/src/main/java/com/github/epd/sprout/scenes/ChangesScene.java, app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, app/src/main/java/com/github/epd/sprout/scenes/StartScene.java, app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java, app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/watabou/noosa/ui/Component.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.github.epd.sprout.Assets;
+7	import com.watabou.noosa.Game;
+8	import com.watabou.noosa.NoosaScript;
+9	import com.watabou.noosa.NoosaScriptNoLighting;
+10	import com.watabou.noosa.SkinnedBlock;
+11	import com.watabou.noosa.ui.Component;
+12	
+13	public class Archs extends Component {
+14	
+15		private static final float SCROLL_SPEED = 20f;
+16	
+17		private SkinnedBlock arcsBg;
+18		private SkinnedBlock arcsFg;
+19	
+20		private static float offsB = 0;
+21		private static float offsF = 0;
+22	
+23		public boolean reversed = false;
+24	
+25		@Override
+26		protected void createChildren() {
+27			arcsBg = new SkinnedBlock(1, 1, Assets.ARCS_BG) {
+28				@Override
+29				protected NoosaScript script() {
+30					return NoosaScriptNoLighting.get();
+31				}
+32	
+33				@Override
+34				public void draw() {
+35					//arch bg has no alpha component, this improves performance
+36					GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ZERO);
+37					super.draw();
+38					GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA);
+39				}
+40			};
+41			arcsBg.autoAdjust = true;
+42			arcsBg.offsetTo(0, offsB);
+43			add(arcsBg);
+44	
+45			arcsFg = new SkinnedBlock(1, 1, Assets.ARCS_FG) {
+46				@Override
+47				protected NoosaScript script() {
+48					return NoosaScriptNoLighting.get();
+49				}
+50			};
+51			arcsFg.autoAdjust = true;
+52			arcsFg.offsetTo(0, offsF);
+53			add(arcsFg);
+54		}
+55	
+56		@Override
+57		protected void layout() {
+58			arcsBg.size(width, height);
+59			arcsBg.offset(arcsBg.texture.width / 4 - (width % arcsBg.texture.width)
+60					/ 2, 0);
+61	
+62			arcsFg.size(width, height);
+63			arcsFg.offset(arcsFg.texture.width / 4 - (width % arcsFg.texture.width)
+64					/ 2, 0);
+65		}
+66	
+67		@Override
+68		public void update() {
+69	
+70			super.update();
+71	
+72			float shift = Game.elapsed * SCROLL_SPEED;
+73			if (reversed) {
+74				shift = -shift;
+75			}
+76	
+77			arcsBg.offset(0, shift);
+78			arcsFg.offset(0, shift * 2);
+79	
+80			offsB = arcsBg.offsetY();
+81			offsF = arcsFg.offsetY();
+82		}
+83	}
+84	

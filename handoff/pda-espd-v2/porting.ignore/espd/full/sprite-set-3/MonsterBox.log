@@ -1,0 +1,38 @@
+**app/src/main/java/com/github/epd/sprout/sprites/MonsterBoxSprite.java** — 36 lines, 4 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.watabou.noosa.TextureFilm;
+6	
+7	public class MonsterBoxSprite extends MobSprite {
+8	
+9		public MonsterBoxSprite() {
+10			super();
+11	
+12			texture(Assets.MONSTERBOX);
+13	
+14			TextureFilm frames = new TextureFilm(texture, 16, 16);
+15	
+16			idle = new Animation(5, true);
+17			idle.frames(frames, 0, 0, 0, 1, 1);
+18	
+19			run = new Animation(10, true);
+20			run.frames(frames, 0, 1, 2, 3, 3, 2, 1);
+21	
+22			attack = new Animation(10, false);
+23			attack.frames(frames, 0, 4, 5, 6);
+24	
+25			die = new Animation(5, false);
+26			die.frames(frames, 7, 8, 9);
+27	
+28			play(idle);
+29		}
+30	
+31		@Override
+32		public int blood() {
+33			return 0xFFcb9700;
+34		}
+35	}
+36	

@@ -1,0 +1,13 @@
+
+Callers of "Golem" (3):
+
+class com.github.epd.sprout.actors.mobs::Golem (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java:15
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:14
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:9
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java:11
+

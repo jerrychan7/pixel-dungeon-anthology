@@ -1,0 +1,13 @@
+
+Callers of "getKey" (3):
+
+method com.github.epd.sprout.actors.hero::Belongings::getKey (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:114
+method      actUnlock
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:881, 885
+
+method      actOpenChest
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:826, 827
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:320
+

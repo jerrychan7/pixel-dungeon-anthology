@@ -1,0 +1,7 @@
+
+Callers of "clearConnections" (1):
+
+method com.github.epd.sprout.levels.rooms::Room::clearConnections (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:217
+method      createBranches
+  app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:117, 145
+

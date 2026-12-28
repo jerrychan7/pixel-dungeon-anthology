@@ -1,0 +1,7 @@
+
+Callers of "newJournalLevel" (1):
+
+method com.github.epd.sprout::Dungeon::newJournalLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:525
+method      journalPortal
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:523, 531, 535
+

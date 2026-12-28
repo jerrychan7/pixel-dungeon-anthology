@@ -1,0 +1,101 @@
+**app/src/main/java/com/watabou/input/Touchscreen.java** — 99 lines, 15 symbols · used by 14 files: app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java, app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/github/epd/sprout/ui/OptionSlider.java, app/src/main/java/com/watabou/noosa/Game.java, app/src/main/java/com/watabou/noosa/TouchArea.java, app/src/main/java/com/github/epd/sprout/scenes/AboutScene.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java, app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java, +6 more
+
+1	
+2	package com.watabou.input;
+3	
+4	import android.view.MotionEvent;
+5	
+6	import com.watabou.utils.PointF;
+7	import com.watabou.utils.Signal;
+8	
+9	import java.util.ArrayList;
+10	import java.util.HashMap;
+11	
+12	public class Touchscreen {
+13	
+14		public static Signal<Touch> event = new Signal<Touch>(true);
+15	
+16		public static HashMap<Integer, Touch> pointers = new HashMap<Integer, Touch>();
+17	
+18		public static float x;
+19		public static float y;
+20		public static boolean touched;
+21	
+22		public static void processTouchEvents(ArrayList<MotionEvent> events) {
+23	
+24			int size = events.size();
+25			for (int i = 0; i < size; i++) {
+26	
+27				MotionEvent e = events.get(i);
+28				Touch touch;
+29	
+30				switch (e.getAction() & MotionEvent.ACTION_MASK) {
+31	
+32					case MotionEvent.ACTION_DOWN:
+33						touched = true;
+34						touch = new Touch(e, 0);
+35						pointers.put(e.getPointerId(0), touch);
+36						event.dispatch(touch);
+37						break;
+38	
+39					case MotionEvent.ACTION_POINTER_DOWN:
+40						int index = e.getActionIndex();
+41						touch = new Touch(e, index);
+42						pointers.put(e.getPointerId(index), touch);
+43						event.dispatch(touch);
+44						break;
+45	
+46					case MotionEvent.ACTION_MOVE:
+47						int count = e.getPointerCount();
+48						for (int j = 0; j < count; j++) {
+49							if (pointers.containsKey(e.getPointerId(j))) {
+50								pointers.get(e.getPointerId(j)).update(e, j);
+51							}
+52						}
+53						event.dispatch(null);
+54						break;
+55	
+56					case MotionEvent.ACTION_POINTER_UP:
+57						event.dispatch(pointers.remove(e.getPointerId(e.getActionIndex())).up());
+58						break;
+59	
+60					case MotionEvent.ACTION_UP:
+61						touched = false;
+62						event.dispatch(pointers.remove(e.getPointerId(0)).up());
+63						break;
+64	
+65				}
+66	
+67				e.recycle();
+68			}
+69		}
+70	
+71		public static class Touch {
+72	
+73			public PointF start;
+74			public PointF current;
+75			public boolean down;
+76	
+77			public Touch(MotionEvent e, int index) {
+78	
+79				float x = e.getX(index);
+80				float y = e.getY(index);
+81	
+82				start = new PointF(x, y);
+83				current = new PointF(x, y);
+84	
+85				down = true;
+86			}
+87	
+88			public void update(MotionEvent e, int index) {
+89				current.set(e.getX(index), e.getY(index));
+90			}
+91	
+92			public Touch up() {
+93				down = false;
+94				return this;
+95			}
+96		}
+97	
+98	}
+99	

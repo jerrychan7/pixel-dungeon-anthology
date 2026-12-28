@@ -1,0 +1,272 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java** — 270 lines, 24 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.Blob;
+8	import com.github.epd.sprout.actors.blobs.GooWarn;
+9	import com.github.epd.sprout.actors.blobs.ToxicGas;
+10	import com.github.epd.sprout.actors.buffs.Buff;
+11	import com.github.epd.sprout.actors.buffs.Ooze;
+12	import com.github.epd.sprout.actors.buffs.Roots;
+13	import com.github.epd.sprout.effects.CellEmitter;
+14	import com.github.epd.sprout.effects.Speck;
+15	import com.github.epd.sprout.effects.particles.ElmoParticle;
+16	import com.github.epd.sprout.items.Item;
+17	import com.github.epd.sprout.items.artifacts.LloydsBeacon;
+18	import com.github.epd.sprout.items.keys.SkeletonKey;
+19	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+20	import com.github.epd.sprout.items.teleporter.Sokoban1;
+21	import com.github.epd.sprout.items.weapon.enchantments.Death;
+22	import com.github.epd.sprout.items.weapon.melee.Chainsaw;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.levels.SewerBossLevel;
+25	import com.github.epd.sprout.messages.Messages;
+26	import com.github.epd.sprout.scenes.GameScene;
+27	import com.github.epd.sprout.sprites.CharSprite;
+28	import com.github.epd.sprout.sprites.GooSprite;
+29	import com.github.epd.sprout.ui.BossHealthBar;
+30	import com.github.epd.sprout.utils.GLog;
+31	import com.watabou.noosa.Camera;
+32	import com.watabou.noosa.audio.Sample;
+33	import com.watabou.utils.Bundle;
+34	import com.watabou.utils.PathFinder;
+35	import com.watabou.utils.Random;
+36	
+37	import java.util.HashSet;
+38	
+39	public class Goo extends Mob {
+40		{
+41			name = Messages.get(this, "name");
+42			HP = HT = 200; //200
+43			EXP = 10;
+44			defenseSkill = 12;
+45			spriteClass = GooSprite.class;
+46	
+47			loot = new LloydsBeacon().identify();
+48			lootChance = 0.5f;
+49	
+50			lootOther = new Chainsaw().enchantBuzz().identify();
+51			lootChanceOther = 1f;
+52	
+53			properties.add(Property.UNDEAD);
+54			properties.add(Property.BOSS);
+55		}
+56	
+57		private int pumpedUp = 0;
+58		private int goosAlive = 0;
+59	
+60		@Override
+61		public int damageRoll() {
+62			if (pumpedUp > 0) {
+63				pumpedUp = 0;
+64				for (int i = 0; i < PathFinder.NEIGHBOURS9DIST2.length; i++) {
+65					int j = pos + PathFinder.NEIGHBOURS9DIST2[i];
+66					if (Dungeon.level.insideMap(j) && Level.passable[j])
+67						CellEmitter.get(j).burst(ElmoParticle.FACTORY, 10);
+68				}
+69				Sample.INSTANCE.play(Assets.SND_BURNING);
+70				return Random.NormalIntRange(5, 30);
+71			} else {
+72				return Random.NormalIntRange(2, 12);
+73			}
+74		}
+75	
+76		@Override
+77		public int attackSkill(Char target) {
+78			return (pumpedUp > 0) ? 30 : 15;
+79		}
+80	
+81		@Override
+82		public int dr() {
+83			return 2;
+84		}
+85	
+86		@Override
+87		public boolean act() {
+88	
+89			if (Level.water[pos] && HP < HT) {
+90				sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+91				HP++;
+92			}
+93	
+94			return super.act();
+95		}
+96	
+97	
+98		@Override
+99		protected boolean canAttack(Char enemy) {
+100			return (pumpedUp > 0) ? distance(enemy) <= 2 : super.canAttack(enemy);
+101		}
+102	
+103		@Override
+104		public int attackProc(Char enemy, int damage) {
+105			if (Random.Int(3) == 0) {
+106				Buff.affect(enemy, Ooze.class);
+107				enemy.sprite.burst(0x000000, 5);
+108			}
+109	
+110			if (pumpedUp > 0) {
+111				Camera.main.shake(3, 0.2f);
+112			}
+113	
+114			return damage;
+115		}
+116	
+117		@Override
+118		protected boolean doAttack(Char enemy) {
+119			if (pumpedUp == 1) {
+120				((GooSprite) sprite).pumpUp();
+121				for (int i = 0; i < PathFinder.NEIGHBOURS9DIST2.length; i++) {
+122					int j = pos + PathFinder.NEIGHBOURS9DIST2[i];
+123					if (Dungeon.level.insideMap(j) && Level.passable[j])
+124						GameScene.add(Blob.seed(j, 2, GooWarn.class));
+125				}
+126				pumpedUp++;
+127	
+128				spend(attackDelay());
+129	
+130				return true;
+131			} else if (pumpedUp >= 2 || Random.Int(3) > 0) {
+132	
+133				boolean visible = Dungeon.visible[pos];
+134	
+135				if (visible) {
+136					if (pumpedUp >= 2) {
+137						((GooSprite) sprite).pumpAttack();
+138					} else
+139						sprite.attack(enemy.pos);
+140				} else {
+141					attack(enemy);
+142				}
+143	
+144				spend(attackDelay());
+145	
+146				return !visible;
+147	
+148			} else {
+149	
+150				pumpedUp++;
+151	
+152				((GooSprite) sprite).pumpUp();
+153	
+154				for (int i = 0; i < PathFinder.NEIGHBOURS9.length; i++) {
+155					int j = pos + PathFinder.NEIGHBOURS9[i];
+156					GameScene.add(Blob.seed(j, 2, GooWarn.class));
+157	
+158				}
+159	
+160				if (Dungeon.visible[pos]) {
+161					sprite.showStatus(CharSprite.NEGATIVE, "!!!");
+162					GLog.n(Messages.get(this, "atk"));
+163				}
+164	
+165				spend(attackDelay());
+166	
+167				return true;
+168			}
+169		}
+170	
+171		@Override
+172		public boolean attack(Char enemy) {
+173			boolean result = super.attack(enemy);
+174			pumpedUp = 0;
+175			return result;
+176		}
+177	
+178		@Override
+179		protected boolean getCloser(int target) {
+180			pumpedUp = 0;
+181			return super.getCloser(target);
+182		}
+183	
+184		@Override
+185		public void die(Object cause) {
+186	
+187			super.die(cause);
+188	
+189			for (Mob mob : Dungeon.level.mobs) {
+190	
+191				if (mob instanceof Goo || mob instanceof PoisonGoo) {
+192					goosAlive++;
+193				}
+194	
+195			}
+196	
+197			if (goosAlive == 0) {
+198	
+199				((SewerBossLevel) Dungeon.level).unseal();
+200	
+201				GameScene.bossSlain();
+202				Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+203	
+204			}
+205			Item.autocollect(new Sokoban1(), pos);
+206			yell(Messages.get(this, "die"));
+207		}
+208	
+209		protected boolean spawnedMini = false;
+210	
+211		@Override
+212		public void notice() {
+213			super.notice();
+214			BossHealthBar.assignBoss(this);
+215			yell(Messages.get(this, "notice"));
+216			if (!spawnedMini) {
+217				PoisonGoo.spawnAround(pos);
+218				spawnedMini = true;
+219			}
+220		}
+221	
+222		@Override
+223		public String description() {
+224			return Messages.get(this, "desc");
+225		}
+226	
+227		private final String PUMPEDUP = "pumpedup";
+228	
+229		@Override
+230		public void storeInBundle(Bundle bundle) {
+231	
+232			super.storeInBundle(bundle);
+233	
+234			bundle.put(PUMPEDUP, pumpedUp);
+235		}
+236	
+237		@Override
+238		public void restoreFromBundle(Bundle bundle) {
+239	
+240			super.restoreFromBundle(bundle);
+241			if (state != SLEEPING) BossHealthBar.assignBoss(this);
+242			pumpedUp = bundle.getInt(PUMPEDUP);
+243		}
+244	
+245		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+246	
+247		static {
+248			RESISTANCES.add(ToxicGas.class);
+249			RESISTANCES.add(Death.class);
+250			RESISTANCES.add(ScrollOfPsionicBlast.class);
+251		}
+252	
+253		@Override
+254		public HashSet<Class<?>> resistances() {
+255			return RESISTANCES;
+256		}
+257	
+258		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+259	
+260		static {
+261			IMMUNITIES.add(Roots.class);
+262		}
+263	
+264		@Override
+265		public HashSet<Class<?>> immunities() {
+266			return IMMUNITIES;
+267		}
+268	
+269	}
+270	

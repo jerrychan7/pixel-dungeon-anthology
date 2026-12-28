@@ -1,0 +1,7 @@
+
+Callers of "durationFactor" (1):
+
+method com.github.epd.sprout.actors.buffs::LokisPoison::durationFactor (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:72
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java:47, 57
+

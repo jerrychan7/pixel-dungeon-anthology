@@ -1,0 +1,334 @@
+actors/Actor
+26 protected int actPriority = Integer.MAX_VALUE;
+126 for (Blob blob : Dungeon.level.blobs.values()) {
+127 add(blob);
+173 //3. Other Actors (e.g. blobs)
+actors/blobs/Alchemy
+2 package com.github.epd.sprout.actors.blobs;
+13 public class Alchemy extends Blob {
+actors/blobs/Alter
+2 package com.github.epd.sprout.actors.blobs;
+12 public class Alter extends Blob {
+actors/buffs/Bleeding
+actors/buffs/Buff
+14 actPriority = 3; //low priority, at the end of a turn
+actors/buffs/Burning
+26 public class Burning extends Buff implements Hero.Doom {
+86 target.sprite.emitter().burst(ElmoParticle.FACTORY, 6);
+93 if (Level.flamable[target.pos] && Blob.volumeAt(target.pos, Fire.class) == 0) {
+94 GameScene.add(Blob.seed(target.pos, 4, Fire.class));
+116 return BuffIndicator.FIRE;
+actors/buffs/GasesImmunity
+27 immunities.add(ParalyticGas.class);
+28 immunities.add(ToxicGas.class);
+29 immunities.add(ConfusionGas.class);
+30 immunities.add(StenchGas.class);
+31 immunities.add(VenomGas.class);
+actors/buffs/MagicImmunity
+37 immunities.add(ParalyticGas.class);
+38 immunities.add(ToxicGas.class);
+39 immunities.add(ConfusionGas.class);
+40 immunities.add(StenchGas.class);
+42 immunities.add(ToxicGas.class);
+49 immunities.add(CorruptGas.class);
+actors/buffs/Paralysis
+actors/buffs/Shadows
+actors/buffs/ToxicImbue
+37 GameScene.add(Blob.seed(target.pos, 50, ToxicGas.class));
+63 immunities.add(ToxicGas.class);
+actors/buffs/Venom
+9 public class Venom extends Poison implements Hero.Doom {
+actors/Char
+179 Freezing.affect(enemy.pos, null);
+actors/hero/Hero
+129 actPriority = 0; //acts at priority 0, baseline for the rest of behaviour.
+actors/mobs/AdultDragonViolet
+129 RESISTANCES.add(ToxicGas.class);
+actors/mobs/AlbinoPiranha
+174 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/Assassin
+87 RESISTANCES.add(ToxicGas.class);
+actors/mobs/BrokenRobot
+261 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/CrabKing
+73 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+159 RESISTANCES.add(ToxicGas.class);
+actors/mobs/DemonGoo
+63 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+66 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+182 RESISTANCES.add(ToxicGas.class);
+actors/mobs/DM300
+93 GameScene.add(Blob.seed(pos, 30, ToxicGas.class));
+158 sprite.emitter().burst(ElmoParticle.FACTORY, 5);
+251 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/Goo
+90 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+124 GameScene.add(Blob.seed(j, 2, GooWarn.class));
+156 GameScene.add(Blob.seed(j, 2, GooWarn.class));
+248 RESISTANCES.add(ToxicGas.class);
+actors/mobs/GreyRat
+101 RESISTANCES.add(ToxicGas.class);
+105 RESISTANCES.add(StenchGas.class);
+106 RESISTANCES.add(CorruptGas.class);
+actors/mobs/Gullin
+90 GameScene.add(Blob.seed(pos, 30, CorruptGas.class));
+106 IMMUNITIES.add(ToxicGas.class);
+107 IMMUNITIES.add(CorruptGas.class);
+actors/mobs/King
+134 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+217 sprite.emitter().burst(ElmoParticle.FACTORY, 5);
+235 RESISTANCES.add(ToxicGas.class);
+308 if (src instanceof ToxicGas) {
+309 ((ToxicGas) src).clear(pos);
+actors/mobs/Kupua
+64 GameScene.add(Blob.seed(pos, 30, CorruptGas.class));
+84 IMMUNITIES.add(ToxicGas.class);
+85 IMMUNITIES.add(CorruptGas.class);
+actors/mobs/LitTower
+192 IMMUNITIES.add(ToxicGas.class);
+194 IMMUNITIES.add(ConfusionGas.class);
+actors/mobs/MineSentinel
+232 RESISTANCES.add(ToxicGas.class);
+242 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/MrDestructo
+202 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/MrDestructo2dot0
+202 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/npcs/Ghost
+397 GameScene.add(Blob.seed(pos, 20, StenchGas.class));
+417 IMMUNITIES.add(StenchGas.class);
+471 GameScene.add(Blob.seed(enemy.pos, 4, Fire.class));
+555 // blob/debuff effects go through as normal.
+actors/mobs/npcs/MirrorImage
+155 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/npcs/Wandmaker
+290 GameScene.add(Blob.seed(pos, 100, ToxicGas.class));
+actors/mobs/OrbOfZotMob
+212 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/Otiluke
+192 RESISTANCES.add(ToxicGas.class);
+202 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/pets/PET
+286 IMMUNITIES.add(ToxicGas.class);
+288 IMMUNITIES.add(StenchGas.class);
+289 IMMUNITIES.add(CorruptGas.class);
+actors/mobs/pets/RedDragon
+43 //spits fire
+143 GameScene.add(Blob.seed(enemy.pos, 1, Fire.class));
+actors/mobs/pets/Spider
+87 GameScene.add(Blob.seed(enemy.pos, Random.Int(5, 7), Web.class));
+91 GameScene.add(Blob.seed(enemy.pos, Random.Int(8, 9), Web.class));
+actors/mobs/Piranha
+141 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/PoisonGoo
+73 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+76 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+229 RESISTANCES.add(ToxicGas.class);
+actors/mobs/RedWraith
+148 w.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+165 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/SeekingBomb
+135 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/SeekingClusterBomb
+143 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/Sentinel
+149 RESISTANCES.add(ToxicGas.class);
+actors/mobs/ShadowYog
+183 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/Shell
+309 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/SokobanSentinel
+169 RESISTANCES.add(ToxicGas.class);
+actors/mobs/Spinner
+77 GameScene.add(Blob.seed(pos, Random.Int(5, 7), Web.class));
+actors/mobs/Statue
+139 RESISTANCES.add(ToxicGas.class);
+actors/mobs/Tengu
+198 RESISTANCES.add(ToxicGas.class);
+actors/mobs/TenguDen
+166 RESISTANCES.add(ToxicGas.class);
+actors/mobs/TenguEscape
+179 RESISTANCES.add(ToxicGas.class);
+actors/mobs/Tower
+228 IMMUNITIES.add(ToxicGas.class);
+230 IMMUNITIES.add(ConfusionGas.class);
+actors/mobs/Wraith
+166 w.sprite.emitter().burst(ShadowParticle.CURSE, 5);
+183 IMMUNITIES.add(ToxicGas.class);
+actors/mobs/Yog
+140 sprite.emitter().burst(ShadowParticle.UP, 2);
+229 IMMUNITIES.add(ToxicGas.class);
+295 sprite.emitter().burst(ShadowParticle.UP, 2);
+311 RESISTANCES.add(ToxicGas.class);
+329 IMMUNITIES.add(ToxicGas.class);
+419 GameScene.add(Blob.seed(pos + PathFinder.NEIGHBOURS9[i], 2,
+420 Fire.class));
+435 RESISTANCES.add(ToxicGas.class);
+454 IMMUNITIES.add(ToxicGas.class);
+517 GameScene.add(Blob.seed(pos, 30, ToxicGas.class));
+531 RESISTANCES.add(ToxicGas.class);
+549 IMMUNITIES.add(ToxicGas.class);
+658 RESISTANCES.add(ToxicGas.class);
+actors/mobs/Zot
+104 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+116 sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+294 RESISTANCES.add(ToxicGas.class);
+304 IMMUNITIES.add(ToxicGas.class);
+Dungeon
+effects/BlobEmitter
+12 private Blob blob;
+14 public BlobEmitter(Blob blob) {
+18 this.blob = blob;
+19 blob.use(this);
+25 if (blob.volume <= 0) {
+29 if (blob.area.isEmpty())
+30 blob.setupArea();
+32 int[] map = blob.cur;
+36 for (int i = blob.area.left; i < blob.area.right; i++) {
+37 for (int j = blob.area.top; j < blob.area.bottom; j++) {
+items/armor/glyphs/Stench
+33 GameScene.add(Blob.seed(attacker.pos, 20, ToxicGas.class));
+items/artifacts/DriedRose
+449 IMMUNITIES.add(ToxicGas.class);
+451 IMMUNITIES.add(CorruptGas.class);
+453 IMMUNITIES.add(ConfusionGas.class);
+454 IMMUNITIES.add(ParalyticGas.class);
+items/artifacts/SandalsOfNature
+104 GameScene.add(Blob.seed(i, (2) * 20, Water.class));
+items/bombs/DizzyBomb
+142 if (!ch.immunities().contains(ConfusionGas.class) && !(ch instanceof NPC)) {
+208 actPriority = 3; //as if it were a buff
+items/DewVial
+162 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+195 hero.sprite.emitter().burst(Speck.factory(Speck.HEALING),
+263 GameScene.add(Blob.seed(p, (2) * 20, Water.class));
+355 hero.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+361 hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 2);
+379 hero.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+408 curUser.sprite.emitter().start(Speck.factory(Speck.UP), 0.2f, 3);
+items/food/JackOLantern
+50 GameScene.add(Blob.seed(mob.pos, 3, Fire.class));
+52 //GameScene.add(Blob.seed(hero.pos, 1, Fire.class));
+67 GameScene.add(Blob.seed(mob.pos, 3, Fire.class));
+71 GameScene.add(Blob.seed(hero.pos, 2, Fire.class));
+items/Heap
+165 hero.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+245 m.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+items/potions/Potion
+284 Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+285 if (fire != null)
+286 fire.clear(cell);
+items/potions/PotionOfFrost
+30 Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+35 visible = Freezing.affect(i, fire) || visible;
+items/potions/PotionOfLevitation
+36 GameScene.add(Blob.seed(cell, 1000, ConfusionGas.class));
+items/potions/PotionOfLiquidFlame
+42 GameScene.add(Blob.seed(cell + offset, 2, Fire.class));
+items/potions/PotionOfParalyticGas
+33 GameScene.add(Blob.seed(cell, 1000, ParalyticGas.class));
+items/potions/PotionOfPurity
+45 Blob[] blobs = {Dungeon.level.blobs.get(ToxicGas.class),
+46 Dungeon.level.blobs.get(ParalyticGas.class),
+47 Dungeon.level.blobs.get(ConfusionGas.class),
+48 Dungeon.level.blobs.get(StenchGas.class),
+49 Dungeon.level.blobs.get(CorruptGas.class),
+50 Dungeon.level.blobs.get(VenomGas.class)};
+52 for (int j = 0; j < blobs.length; j++) {
+54 Blob blob = blobs[j];
+55 if (blob == null || blob.volume == 0) {
+62 int value = blob.cur[i];
+65 blob.cur[i] = 0;
+66 blob.volume -= value;
+items/potions/PotionOfToxicGas
+33 GameScene.add(Blob.seed(cell, 1000, ToxicGas.class));
+items/rings/RingOfElements
+39 FULL.add(ToxicGas.class);
+items/scrolls/ScrollOfRegrowth
+41 GameScene.add(Blob.seed(i, (2) * 10, Water.class));
+items/wands/RandomWand
+94 //spawns some regrowth
+103 GameScene.add(Blob.seed(bolt.collisionPos, 30, Regrowth.class));
+139 //random gas at location
+144 GameScene.add(Blob.seed(bolt.collisionPos, 800, ConfusionGas.class));
+147 GameScene.add(Blob.seed(bolt.collisionPos, 500, ToxicGas.class));
+150 GameScene.add(Blob.seed(bolt.collisionPos, 200, ParalyticGas.class));
+153 GameScene.add(Blob.seed(bolt.collisionPos, 40 + 20 * level(), VenomGas.class));
+156 GameScene.add(Blob.seed(bolt.collisionPos, 40, CorruptGas.class));
+195 Dungeon.hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 3);
+197 target.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);
+265 //great forest fire!
+274 GameScene.add(Blob.seed(i, 15, Regrowth.class));
+278 GameScene.add(Blob.seed(Dungeon.level.randomDestination(), 10, Fire.class));
+283 GLog.w(Messages.get(RandomWand.class, "fire"));*/
+items/wands/WandOfFirebolt
+39 GameScene.add(Blob.seed(c, 1, Fire.class));
+45 GameScene.add(Blob.seed(cell, 1, Fire.class));
+59 ch.sprite.emitter().burst(FlameParticle.FACTORY, 5);
+70 MagicMissile.fire(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+85 defender.sprite.emitter().burst(FlameParticle.FACTORY, level < 10 ? level + 1 : 10);
+items/wands/WandOfFrost
+66 Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+67 Freezing.affect(bolt.collisionPos, fire);
+items/wands/WandOfRegrowth
+48 GameScene.add(Blob.seed(bolt.collisionPos, (level() + 2) * 20, Regrowth.class));
+59 MagicMissile.foliage(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+items/wands/WandOfVenom
+26 GameScene.add(Blob.seed(bolt.collisionPos, 40 + 20 * level(), VenomGas.class));
+items/weapon/missiles/IncendiaryDart
+42 GameScene.add(Blob.seed(cell, 4, Fire.class));
+items/weapon/missiles/IncendiaryShuriken
+42 GameScene.add(Blob.seed(cell, 4, Fire.class));
+levels/Level
+155 public HashMap<Class<? extends Blob>, Blob> blobs;
+176 private static final String BLOBS = "blobs";
+331 blobs = new HashMap<>();
+400 blobs = new HashMap<Class<? extends Blob>, Blob>();
+445 collection = bundle.getCollection(BLOBS);
+447 Blob blob = (Blob) b;
+448 blobs.put(blob.getClass(), blob);
+472 bundle.put(BLOBS, blobs.values());
+522 actPriority = 1; //as if it were a buff.
+550 actPriority = 1; //as if it were a buff.
+674 actPriority = 2; //as if it were a buff.
+717 actPriority = 3; //as if it were a buff.
+levels/rooms/special/FoliageRoom
+75 Foliage light = (Foliage) level.blobs.get(Foliage.class);
+77 light = new Foliage();
+84 level.blobs.put(Foliage.class, light);
+levels/traps/FireTrap
+17 GameScene.add(Blob.seed(pos, 2, Fire.class));
+levels/traps/ParalyticTrap
+16 GameScene.add(Blob
+17 .seed(pos, 80 + 5 * Dungeon.depth, ParalyticGas.class));
+levels/traps/ToxicTrap
+16 GameScene.add(Blob.seed(pos, 300 + 20 * Dungeon.depth, ToxicGas.class));
+plants/Firebloom
+28 GameScene.add(Blob.seed(pos, 2, Fire.class));
+plants/Flytrap
+55 GameScene.add(Blob.seed(pos, 1, WaterOfUpgradeEating.class));
+63 WellWater water = (WellWater) Dungeon.level.blobs.get(WaterOfUpgradeEating.class);
+64 return water != null && !(water.volume == 0);
+plants/Icecap
+31 Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+35 Freezing.affect(i, fire);
+plants/Phaseshift
+55 GameScene.add(Blob.seed(pos, 1, WaterOfTransmutation.class));
+63 WellWater water = (WellWater) Dungeon.level.blobs.get(WaterOfTransmutation.class);
+66 } else return !(water != null && water.volume == 0);
+scenes/GameScene
+125 Music.INSTANCE.volume(1f);
+197 for (Blob blob : Dungeon.level.blobs.values()) {
+198 blob.emitter = null;
+199 addBlobSprite(blob);
+541 private void addBlobSprite(final Blob gas) {
+542 if (gas.emitter == null) {
+543 gases.add(new BlobEmitter(gas));
+590 public static void add(Blob gas) {
+591 Actor.add(gas);
+593 scene.addBlobSprite(gas);
+windows/WndInfoCell
+49 StringBuilder desc = new StringBuilder(Dungeon.level.tileDesc(tile));
+51 for (Blob blob : Dungeon.level.blobs.values()) {
+52 if (blob.volume > 0 && blob.cur[cell] > 0 && blob.tileDesc() != null) {
+56 desc.append(blob.tileDesc());

@@ -1,0 +1,21 @@
+**moveSprite** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:260
+**Signature:** `boolean (int from, int to)`
+
+```java
+260		protected boolean moveSprite(int from, int to) {
+261	
+262			if (sprite.isVisible()
+263					&& (Dungeon.visible[from] || Dungeon.visible[to])) {
+264				sprite.move(from, to);
+265				return true;
+266			} else {
+267				sprite.place(to);
+268				return true;
+269			}
+270		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** move (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:125), isVisible (app/src/main/java/com/watabou/noosa/Visual.java:235), place (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:102), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90)
+**Called by ←** interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java:97), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:124), act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:963), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:205), act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:893), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:140), act (app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:138), act (app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:60), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java:135), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java:115), act (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:930), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:194), +15 more

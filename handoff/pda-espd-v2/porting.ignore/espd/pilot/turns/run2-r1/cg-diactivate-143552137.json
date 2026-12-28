@@ -1,0 +1,166 @@
+{
+  "symbol": "diactivate",
+  "targets": [
+    {
+      "name": "diactivate",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 44,
+      "id": "method:f051982eaabf56d826d2a977da989209",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::diactivate",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "diactivate",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 44,
+        "id": "method:f051982eaabf56d826d2a977da989209",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::diactivate",
+        "language": "java"
+      },
+      "roots": [
+        "method:f051982eaabf56d826d2a977da989209"
+      ],
+      "callers": [
+        {
+          "id": "method:28545b375e91553a466bd7ad53595787",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            85
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6f3af9301e7c4b8d9101ecfe79c57ed3",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+          "startLine": 39,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            41
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a524bb0441117cdc2bd84e746253c950",
+          "name": "act",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java",
+          "startLine": 12,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            45
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:28545b375e91553a466bd7ad53595787",
+          "target": "method:f051982eaabf56d826d2a977da989209",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "diactivate"
+          },
+          "line": 85,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:6f3af9301e7c4b8d9101ecfe79c57ed3",
+          "target": "method:f051982eaabf56d826d2a977da989209",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "diactivate"
+          },
+          "line": 41,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a524bb0441117cdc2bd84e746253c950",
+          "target": "method:f051982eaabf56d826d2a977da989209",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "diactivate"
+          },
+          "line": 45,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 3,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        85
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 39,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        41
+      ],
+      "recursive": false
+    },
+    {
+      "name": "act",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Regeneration.java",
+      "startLine": 12,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        45
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 3,
+  "limit": 100000,
+  "truncated": false
+}

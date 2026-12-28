@@ -1,0 +1,51 @@
+# 推羊传送层与宝库、天狗巢穴和盗王两层
+
+## 进哪一层，何时生成
+
+日记传送先校时、存档。第 3、6 页即使不是首次也不走第 5、0 页的读档分支，而是重建传送层、宝库：深度为 50 加页码，清掉旧层与行动者，把传入的布尔值写到共享的 `Level.first` 后才调用 `create`，最后从入口换入。第 6 页的深度 56 因而不是普通 `newLevel` 在同一数字选出的矿层。@scenes/InterlevelScene#journalPortal @Dungeon#newJournalLevel,newLevel:656-669 @L#first
+
+场景把天狗与金币传送分别分给 11、12，专用工厂清场，将深度设为 36、40，按需提高实际最深层记录，建天狗巢穴或盗王大厅，再从入口换入。到 41 则是普通新建函数先递增深度再选追盗层；下楼或坠落时也可能直接读旧层，坠落按是否掉进坑选 `pitCell` 或随机重生点，41 上楼明确读 40 并回到其入口。@scenes/InterlevelScene#L233-L238,portal,descend,fall,ascend @Dungeon#newTenguHideoutLevel,newThiefBossLevel,newLevel:582-590,newLevel:656-657,newLevel:682-682 @R#pitCell @L#pitCell
+
+`Level.create` 的首领判断看深度而不是类名：36、41 跳过非首领的物资准备，40、53、56 仍可能消耗随机数、增加限量计数，即使后面的专用物品方法不把待放清单铺出来。每次尝试重置怪物、物品堆、气体与植物容器，直到 `build` 成功；若下一层是首领层或当前深度为 65，把裸 `CHASM` 换成空地，然后重算地形标志、清墙、建怪、放物。`reset` 则是遍历副本移除不保留的怪，再调 `createMobs`，不重铺机关和奖励。@Dungeon#bossLevel:714-716 @L#create:187-228,create:327-348,reset:379-388
+
+换入时先换寻路尺寸、挂上当前层并初始化行动者，再新建可见数组，普通补怪器返回非空才重新取一个加入；另有生长、塌地和宠物行动者。指定位置为 −1 才改用出口，清英雄动作、观察后尝试保存，此处吞掉读写异常。场景处理从上层掉来的物品却会直接把随机位置交给破瓶、种植或掉落等操作；若返回 −1，普通物品进入 `drop` 读 `map[-1]` 就可能越界，不可全局替换成入口。@Dungeon#switchLevel @scenes/GameScene#create:345-363 @L#drop:978-987
+
+## 两张推羊地图的初始状态
+
+两类都直接继承 `Level`，设置相同配色，只有宝库在初始化块里设已清空。两者先准备空的待发物品集合及六个零填充整型数组（传送层长度 30，宝库 10），再进父类生成；`prizeNo` 靠新实例默认零，未在 `create` 中另行清零。@T#SokobanTeleportLevel,L58-L61,create @V#SokobanVaultLevel,L51-L55,create @L#cleared
+
+`setSize` 重建全局格子数组和寻路尺寸；两层随后克隆各自的布局，先算标志、清墙，初始化开关，再按格号把普通、拐角、交换和黑色推羊标记变成对应对象加入怪物集合，保留脚下标记，井的气体生成代码是注释。入口分别在 (8,16)、(8,5)，出口均为格号 0。父类稍后还会重算标志，不能假定第一次计算只读地图（水和坑会改图）。@L#setSize,buildFlagMaps @T#build,createSheep @V#build,createSheep
+
+- 传送层为 48×48，布局中有 22 口井、10 个开关和 13 个显奖格。`createSwitches` 按固定次序写井位置和初始目标，另按开关次序写开关位置、受控井的格号和新目标格号。一个井可由多个开关改写，例如第 0、4、7 号开关都控制 (8,17)，其初始目标为零；第 8 号开关可把另一口井的目标改为零。建怪时再放两名固定位置的哨兵。@levels/SokobanLayouts#L7-L25,SOKOBAN_TELEPORT_LEVEL @T#createSwitches,createMobs
+- 宝库为 48×39，实际模板只含墙和两种都表示空地的符号，开关初始化为空，哨兵代码也被注释。`build` 末尾按格检查无堆空地，依次尝试高草、草、灌木，每次重新检查是否仍为空地，前一步成功就不再抽下一次；入口没有豁免。@levels/SokobanLayouts2#L6-L13,SOKOBAN_VAULT_LEVEL @V#createSwitches,createMobs,decorate,build
+- 两层都返回监狱地砖和水纹，重生格固定 −1；继承的普通补怪器仍会花时间，但 `nMobs()` 为零，已清空也不会满足数量条件。传送层把四种羊地形显示为地板且说明为空，地毯、剪毛、变羊、显奖、开关与井取龙穴文字，水名、装饰地和书架说明取监狱文字，其余回退父类；宝库没有这组文字覆盖。@T#tilesTex,waterTex,randomRespawnCell,tileName,tileDesc @V#tilesTex,waterTex,randomRespawnCell @L#nMobs,respawner,tileName,tileDesc
+
+### 胸甲以外的奖励怎样落地
+
+传送层按格扫描宝箱标记，首次先掷五分之一的升级卷轴，否则抽金币，非首次跳过卷轴抽取且金币范围更低；两种都把 `drop` 返回堆改成箱子。随后无论是否首次都登记六把当前深度铁钥匙和七件种子、药品、卷轴类奖励；前六个落点相同，后七个落点也相同。登记非空物品时先加进集合，再写给定下标的地点；没有把物品与地点绑成一对。@T#createItems,addItemToGen @V#addItemToGen @Random#Int:25-27,Int:29-31
+
+宝库不登记待发奖品，装饰后仅对无堆空地抽 `Int(100)>70`，即 29 种成功结果。首次且本轮还没放臂章、全局也未标记掉落时，优先放已鉴定的盗贼臂章，只置局部标记；其余首次候选再掷五十分之一升级卷轴，否则给金币。重复来访只抽低额金币。@V#createItems
+
+显奖时传 `IronKey.class`，优先取遍历中首个匹配实例，移除即返回；没有匹配才随机取并移除一个。空集合先返回空值；无参重载传空类型，若集合非空会在 `isInstance` 处空引用失败，后面的空类型判断救不了。不能改为按登记顺序依次发奖，也不能把集合的遍历次序当作跨存档保证。@T#genPrizeItem:205-207,genPrizeItem:210-232,mobPress:419-428 @V#genPrizeItem:135-137,genPrizeItem:140-162,mobPress:355-364
+
+两层均在父类存档之后写待发集合、落点、井位置、开关位置、井当前目标、开关指定目标、开关指定井及发奖计数，键名逐一对应字段（计数保留 `prizeNo` 大小写）。读档先恢复父层，再按键取数组和计数，重建集合并跳过空物品；不重跑开关分配或补齐数组，故已改目标和剩余物品必须独立保存。@T#heapstogen,heapgenspots,teleportspots,portswitchspots,teleportassign,destinationspots,destinationassign,prizeNo,HEAPSTOGEN,HEAPGENSPOTS,TELEPORTSPOTS,PORTSWITCHSPOTS,DESTINATIONSPOTS,TELEPORTASSIGN,DESTINATIONASSIGN,PRIZENO,storeInBundle,restoreFromBundle @V#heapstogen,heapgenspots,teleportspots,portswitchspots,teleportassign,destinationspots,destinationassign,prizeNo,HEAPSTOGEN,HEAPGENSPOTS,TELEPORTSPOTS,PORTSWITCHSPOTS,DESTINATIONSPOTS,TELEPORTASSIGN,DESTINATIONASSIGN,PRIZENO,storeInBundle,restoreFromBundle
+
+## 谁踩机关决定结果
+
+非飞行英雄移动调 `press(pos,this)`，非飞行怪物移动调 `mobPress(this)`；普通推羊成功先移羊，再由英雄走入旧格。念力法杖直接改位置后按类型分派，还可传空角色；冲击波可对空格或任意角色调用 `press`，抛飞后还会再次踩格。当前层存在时普通掉落在堆接收物品后调 `press(cell,null)`，沙漏解冻也传空，故不能把 `press` 等同于英雄走路。@actors/hero/Hero#move @actors/mobs/Mob#move @actors/mobs/npcs/SheepSokoban#interact @items/wands/WandOfTelekinesis#onZap:59-110 @items/wands/WandOfBlastWave#L44-L44,throwChar @L#drop:995-1027 @items/artifacts/TimekeepersHourglass#L284-L284
+
+两层的 `press` 不转父类。坑且为当前英雄就调用坠落并直接返回；非空角色虽查询冻结状态却不据此延迟。高草踩踏、井水作用、仅空角色炼金、进门各自执行。剪毛仅英雄、变羊仅指定羊类标记为陷阱；触发完才按原格可见性发声，是英雄则打断，改为失效陷阱并刷新。宝库另在空角色压剪毛格时打断英雄并刷新，不消耗该格。最后若原格有植物则传原角色（可空）激活。@T#press:234-269,press:339-374 @V#press:164-205,press:269-310
+
+`mobPress` 先记住怪物原格，非飞行掉坑立即返回。毒气、火、麻痹、毒、警报、闪电、夹伤、召唤分别调用对应陷阱；开门后贯穿到默认分支，不消耗格子。常规触发改失效，剪羊成功改地毯，显奖成功改空地；三者只在可见时播放陷阱音，但都用 `Level.set` 同步标志并通知重绘。最后仍用原格植物和传入怪物，再刷新视野，即使原怪已被销毁。@T#mobPress:377-433,mobPress:479-537 @V#mobPress:313-369,mobPress:409-467 @L#set
+
+- 剪毛对任何怪物都调用。普通、交换、拐角、黑色推羊及 `Sheep` 被销毁并擦除精灵，其他怪只走震动粒子和普通失效收尾。英雄则随机取未装备物，抽到包再取其内容；空、等级过高或唯一物品不扣物，改受当前生命约 95% 的四舍五入伤害，致死记失败；可扣则非堆叠全取，堆叠按数量抽取，多个护符或指定卷轴仅扣一个。方法末尾无条件调英雄 `next`，不是等画面结束。@levels/traps/FleecingTrap#trigger @T#mobPress:404-409 @V#mobPress:340-345
+- 变羊两条路径均只允许普通、交换、拐角推羊及 `Sheep`。前三者按普通→拐角、交换→普通、拐角→停止羊替换，旧对象销毁，新对象原位入集合并延迟加入行动；`Sheep` 无替换分支仍消耗格子。黑羊、停止羊各自继承非玩家角色，不会因名字相似而匹配。@levels/traps/ChangeSheepTrap#trigger @scenes/GameScene#add:615-619 @actors/mobs/npcs/SheepSokobanBlack#SheepSokobanBlack @actors/mobs/npcs/SheepSokobanStop#SheepSokobanStop @T#press:259-265,mobPress:411-417 @V#press:194-200,mobPress:347-353
+- 显奖和开关的怪物条件与剪羊成功的五类相同，两种陷阱助手却只对普通、拐角、交换推羊置各自的 `gen`，关卡不检查该标志。显奖先调助手，再取奖、按当前计数取格、掉落，返回后才递增计数并让显奖格清空。若人为给空奖池的宝库加显奖格，空物品到堆里会在读取 `stackable` 时失败，不应提前加计数。@levels/traps/HeapGenTrap#trigger @levels/traps/ActivatePortalTrap#trigger @T#mobPress:419-433 @V#mobPress:355-369 @L#drop:995-1027 @items/Heap#drop:204-208
+
+### 开关与井是两次不同的踩格
+
+羊经 `mobPress` 压开关，先调助手，按开关格找第一个下标，取同下标的井格和目标，再按井格查第一个井下标。井格地形仍为传送井才改当前目标，传送层还记录点击提示。此处 `trap` 已是假，即使置了 `sheep` 也不清开关。开关找不到会拿 −1 读数组；井找不到但地形仍是井会拿 −1 写数组，不能让脚本语言静默产生属性。@T#mobPress:430-477 @V#mobPress:366-407
+
+换成 `press` 时传送层只调助手，关闭代码已被注释；宝库限非空角色，查表后将目标强制改成 −1 再写回，不能直接共用羊的开启逻辑。这是宝库保留的条件分支，不是默认地图能踩到的机关。@T#press:267-309 @V#press:206-243,createSwitches @levels/SokobanLayouts2#SOKOBAN_VAULT_LEVEL
+
+井只在 `press` 收到当前英雄、查到井且目标大于零时启动。目标可走且空闲或由普通、交换、拐角推羊或 `Sheep` 占据时，先销毁挡路羊并改地毯（若有），再闪现、显式踩目标、观察并提示。闪现内部也调移动，非飞行英雄可能已踩过一次，不能去重；目标不可用时最多尝试 11 次随机重生，这两层一直返回 −1，最终只提示停用。零目标根本不进助手，与这个失败提示不同。@T#press:312-337,randomRespawnCell @V#press:246-267,randomRespawnCell @levels/traps/SokobanPortalTrap#trigger @items/scrolls/ScrollOfTeleportation#teleportHeroLocation @items/wands/WandOfBlink#appear @actors/hero/Hero#move

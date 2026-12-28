@@ -1,0 +1,162 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java** — 160 lines, 17 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java, app/src/main/java/com/github/epd/sprout/sprites/HermitCrabSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.effects.particles.SparkParticle;
+8	import com.github.epd.sprout.items.Generator;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.keys.GoldenSkeletonKey;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.levels.traps.LightningTrap;
+13	import com.github.epd.sprout.mechanics.Ballistica;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.sprites.CharSprite;
+16	import com.github.epd.sprout.sprites.HermitCrabSprite;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.github.epd.sprout.utils.Utils;
+19	import com.watabou.noosa.Camera;
+20	import com.watabou.utils.Callback;
+21	import com.watabou.utils.Random;
+22	
+23	import java.util.HashSet;
+24	
+25	public class HermitCrab extends Mob implements Callback {
+26	
+27		private static final float TIME_TO_ZAP = 2f;
+28	
+29		private static final String TXT_LIGHTNING_KILLED = Messages.get(HermitCrab.class, "kill");
+30		private static final String TXT_SHELL_ABSORB = Messages.get(HermitCrab.class, "absorb");
+31		private static final String TXT_SHELL_CHARGE = Messages.get(HermitCrab.class, "charge");
+32	
+33		{
+34			name = Messages.get(this, "name");
+35			spriteClass = HermitCrabSprite.class;
+36	
+37			HP = HT = 20;
+38			defenseSkill = 22;
+39	
+40			EXP = 6;
+41	
+42			loot = Generator.Category.BERRY;
+43			lootChance = 0.33f;
+44	
+45	
+46		}
+47	
+48		@Override
+49		public int damageRoll() {
+50			return Random.NormalIntRange(10, 20);
+51		}
+52	
+53		@Override
+54		public int attackSkill(Char target) {
+55			return 25;
+56		}
+57	
+58		@Override
+59		public int dr() {
+60			return 4;
+61		}
+62	
+63		@Override
+64		public void damage(int dmg, Object src) {
+65	
+66			if (dmg > HT / 4 && src != LightningTrap.LIGHTNING) {
+67				for (Mob mob : Dungeon.level.mobs) {
+68					if (mob instanceof Shell && mob.isAlive()) {
+69						Dungeon.shellCharge += dmg;
+70						GLog.n(TXT_SHELL_ABSORB);
+71						GLog.n(TXT_SHELL_CHARGE, dmg);
+72						dmg = 1;
+73	
+74					}
+75				}
+76			}
+77			super.damage(dmg, src);
+78		}
+79	
+80	
+81		@Override
+82		protected boolean canAttack(Char enemy) {
+83			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+84		}
+85	
+86		@Override
+87		protected boolean doAttack(Char enemy) {
+88	
+89			if (Dungeon.level.distance(pos, enemy.pos) <= 1) {
+90	
+91				return super.doAttack(enemy);
+92	
+93			} else {
+94	
+95				boolean visible = Level.fieldOfView[pos]
+96						|| Level.fieldOfView[enemy.pos];
+97				if (visible) {
+98					sprite.zap(enemy.pos);
+99				}
+100	
+101				spend(TIME_TO_ZAP);
+102	
+103				if (hit(this, enemy, true)) {
+104					int dmg = Random.Int(15, 30);
+105					if (Level.water[enemy.pos] && !enemy.flying) {
+106						dmg *= 1.5f;
+107					}
+108					enemy.damage(dmg, LightningTrap.LIGHTNING);
+109	
+110					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+111					enemy.sprite.flash();
+112	
+113					if (enemy == Dungeon.hero) {
+114	
+115						Camera.main.shake(2, 0.3f);
+116	
+117						if (!enemy.isAlive()) {
+118							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+119									Utils.indefinite(name)));
+120							GLog.n(TXT_LIGHTNING_KILLED, name);
+121						}
+122					}
+123				} else {
+124					enemy.sprite
+125							.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+126				}
+127	
+128				return !visible;
+129			}
+130		}
+131	
+132		@Override
+133		public void call() {
+134			next();
+135		}
+136	
+137		@Override
+138		public void die(Object cause) {
+139			super.die(cause);
+140			Item.autocollect(new GoldenSkeletonKey(0), pos);
+141		}
+142	
+143	
+144		@Override
+145		public String description() {
+146			return Messages.get(this, "desc");
+147		}
+148	
+149		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+150	
+151		static {
+152			RESISTANCES.add(LightningTrap.Electricity.class);
+153		}
+154	
+155		@Override
+156		public HashSet<Class<?>> resistances() {
+157			return RESISTANCES;
+158		}
+159	}
+160	

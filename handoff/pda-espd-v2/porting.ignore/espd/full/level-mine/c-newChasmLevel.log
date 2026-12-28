@@ -1,0 +1,7 @@
+
+Callers of "newChasmLevel" (1):
+
+method com.github.epd.sprout::Dungeon::newChasmLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:376
+method      portal
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:467
+

@@ -1,0 +1,50 @@
+# 简单发芽的食物：吃、加工、投掷和喂养
+
+**先看食物在什么时候调用父类。** 蓝莓在深层受阻时已经吃完；蘑菇在首领层受阻时还在包里。即使两次都看到警告，数量、饥饿、行动时间和下一次随机数都可能不同。@Blueberry#execute:37-52@ @BlueMilk#execute:31-47,execute:78-78@ @Food#execute@
+
+## 吃一份口粮时发生什么
+
+`Food` 是可堆叠、可留在遗骨里的 `Item`，用本地化的吃饭动作作默认动作，也把它追加到丢弃和投掷后面；物品窗取说明和动作列表，按下后传英雄和动作，快捷栏则可只传英雄，由物品补默认动作再作动态分派。@Food#Food,AC_EAT,actions,L29-L37@ @Item#actions,execute:138-140@ @WndItem#L45-L59@ @QuickSlotButton#L71-L84@
+
+吃以外的动作交给 `Item` 设置当前使用者和物品；丢弃先花时并交回合再整堆落地，投掷要等选格，取消不投。吃不经过这次设置，也不校验是否还有库存；不能把空动作当默认动作，显式传空字符串不匹配，传 `null` 在 `equals` 处就会出错。@Food#execute:46-53,execute:102-106@ @Item#execute:122-136,doDrop,doThrow,L552-L560@
+
+1. 先读英雄饥饿值的整数部分，再从背包拆一份。缺少饥饿状态会在拆分前失败；拆分返回空却没有拦住后续效果。数量非正返回空；一份先处理快捷栏占位，再按对象在背包和子袋里移除，找不到也返回自身；多份先减量和刷新，再用实际类无参构造、存读副本并设为一份，构造或复制异常不退数量。@Food#execute:48-54@ @Hunger#hungerLevel@ @Item#detach:204-237,detachAll@
+2. 把实例的 `energy` 传给 `satisfy`，然后输出 `message`。默认能量取饥饿阈值，默认消息按实际对象取；诅咒号角只把本次减饥量乘 0.67 后取整，饥饿值限制在零和挨饿阈值之间并刷新图标，不回写食物能量。@Food#energy,message,execute:53-55@ @Hunger#HUNGRY,STARVING,satisfy@
+3. 缺血时战士从 3 到 `max(7,round(energy/40))` **不含上界**抽治疗量；法师无论血量都让随身迭代到的每根未满法杖加一并刷新快捷栏，不用返回的根数，充能卷轴的静态调用只放粒子，然后缺血才抽 1 或 2。猎手也在缺血时抽 1 或 2；盗贼做一次后没有 `break`，再进猎手分支重新检查。每次都封顶并发治疗粒子；没有匹配的职业跳过。@Food#execute:55-82@ @Belongings#charge@ @ScrollOfRecharging#charge@ @Random#Int:29-31@
+4. 再查号角被动等级严格大于 48 且减饥后的整数读数为零，才算 `(截断原能量 − 原饥饿整数值) / 20` 的整数商；正数且仍缺血才封顶回血、发粒子并提示。不能把诅咒折扣代入分子，也不能用号角存食物的等级上限删掉此分支：被动读神器等级，存食物时另有封顶。@Food#execute:84-93@ @Artifact#level:211-212@ @HornOfPlenty#L205-L226@
+5. 让精灵在原位操作，英雄 `busy` 清掉就绪标志，显示食物图标、播吃饭音效，最后 `spend(TIME_TO_EAT)`，基础时间是 3。沙漏可先处理这段时间，否则角色按减速或寒冷、速度、急速调整后加到行动者时间。此处没有立即 `next`。@Food#TIME_TO_EAT,execute:95-100@ @Hero#busy,spend@ @Char#spend@ @Actor#spend@
+
+正常没有专用动画回调时，操作动画结束，精灵回到待机并通知英雄；英雄处理开锁或开箱的分支对普通进食不适用，清掉当前动作，再由角色调 `next`，仅当自己是当前行动者才释放调度。子类在 `super.execute` 后写的效果仍在本次调用里完成，不等动画结束。@CharSprite#operate,onComplete:424-441@ @Hero#onOperateComplete,next@ @Char#onOperateComplete@ @Actor#next,process:158-165@ @Cloudberry#execute:30-44@
+
+### 说明、价格和数量
+
+基类总是已鉴定、不可升级，说明取 `desc`，整堆价格按数量乘单价。交易窗区分整堆价和购买价，购买还看便宜商店和深度；不是直接按食物能量折算。@Food#info,isUpgradable,isIdentified,price@ @WndTradeItem#L65-L78,L246-L256@
+
+以下都保留独立运行时类型。昂贵口粮和馅饼不另写吃的动作：前者补两道饥饿阈值之差，后者补整个挨饿阈值且用 `pasty_desc`；两者的单价均是普通口粮的两倍。@OverpricedRation#OverpricedRation,L10-L15,info,price@ @Pasty#Pasty,L10-L16,info,price@ @Food#price@
+
+后文的五种浆果和六种蘑菇均不留遗骨，能量为两阈值之差的十分之一；各自用自己的图片和 `desc`，单价与昂贵口粮相同。无参构造转发数量 1，整数构造直接赋数量，不纠正零或负数。普通浆果奖励会传 10，满月莓则无参；下列各自的构造与说明见对应段落。@Blackberry#L17-L23,Blackberry:72-74,Blackberry:76-78,info,price@ @BlueMilk#L19-L25,BlueMilk:91-93,BlueMilk:95-97,info,price@ @OtilukesJournal#L159-L163,L167-L195@
+
+## 浆果：普通进食后再抽效果
+
+各浆果在父类结算后才检查吃的动作；普通吃饭消息复用黑莓，特殊效果另记。状态的 `affect` 复用已有对象，带时长则加时间，`prolong` 只把到期时间推至至少现在加指定时长。树皮和浆果再生按较大值更新，不叠加层数；前者加进英雄防御并逐次衰减，后者每次按剩余量整除 25 再加一补血、不超上限，满血仍减剩余量，耗尽或目标死亡卸下。@Blackberry#Blackberry:15-15,execute@ @Buff#affect:75-82,affect:84-89,prolong@ @Actor#postpone,spend@ @Barkskin#level:48-52,act@ @Hero#dr:356-360@ @BerryRegeneration#level:30-34,act@
+
+- 黑莓十选一抽到 1 时施加心灵视野、重新观察，按怪物集合是否为空选提示，再把再生提到至少两倍生命上限；其他可达值只给半个上限的再生。十选一不会命中源码列出的 10。@Blackberry#execute:30-57@ @Random#Int:25-27@
+- 云莓总给急速；0–5 只有急速，6–8 在深度小于 51 时另给一次 `duration` 漂浮，9 在同一深度条件下给双倍漂浮，并且无论深度都给生命上限量的再生。急速在父类花时后才有，不能回头缩短这次进食。@Cloudberry#Cloudberry:17-17,L19-L25,duration,execute,info,price,Cloudberry:83-85,Cloudberry:87-89@ @Char#spend@
+- 月莓二选一都给力量，抽到 1 再把树皮提到生命上限；满月莓还给满月力量与光照，抽到 1 的树皮改为两倍上限。不是永久加力量属性：英雄算伤害时乘四并请求移除力量；有满月力量时请求转给它减命中次数，减到零才移除满月力量，这次仍保留普通力量，次数单独存读。@Moonberry#Moonberry:14-14,L16-L22,execute,info,price,Moonberry:55-57,Moonberry:59-61@ @FullMoonberry#FullMoonberry:16-16,L18-L24,execute,info,price,FullMoonberry:61-63,FullMoonberry:65-67@ @Hero#damageRoll:389-392@ @Strength#detach@ @FullMoonStrength#hits,detach,storeInBundle,restoreFromBundle@
+
+### 蓝莓怎样揭开地图
+
+深度大于 50 且全局英雄没有魔法视力时，蓝莓在父类返回后输出 `TXT_PREVENTING` 就结束，不抽探图分支。否则浮点抽样小于 0.75 走普通分支，等于或大于时先提示并给予两倍生命上限的再生。@Blueberry#Blueberry:23-23,L25-L31,TXT_PREVENTING,execute:37-54,execute:96-104,info,price,Blueberry:157-159,Blueberry:161-163@ @Random#Float:21-23@
+
+两路都按本层长度从零递增，只在 `discoverable` 的格子设置 `mapped`；秘密地形即使不可见也用 `Terrain.discover` 和 `Level.set` 更新地形及标志并通知重绘。仅当前可见的秘密格用旧地形播揭示动画、调用 `discover(cell)` 发粒子，并置发现标记。普通分支扫完刷新雾，增强分支改为先观察；有标记才播一次秘密音。随后都提示、给传入英雄感知并重新观察，所以增强分支会观察两次。@Blueberry#execute:54-91,execute:99-136,discover@ @Level#set@ @Terrain#discover@ @Dungeon#observe:1263-1265,observe:1267-1287@
+
+## 蘑菇：先影响全层，再吃
+
+六种蘑菇都先判断吃的动作和 `Dungeon.bossLevel()`，按层号而非场上是否还活着首领决定是否警告并直接返回。允许时先显示效果消息，抽一次 `Int(10)`，**1 是特殊分支，其他九个可达值走普通分支**。遍历本层怪物的数组副本，按当时的 `hostile` 筛选，不要求可见；接着结算英雄效果，最后才调用父类，非吃动作也会交给父类。除蓝乳菇用正面提示外其余用警告，禁用和吃饭文字共用蓝乳菇，效果文字各自取。@Dungeon#bossLevel:710-712,bossLevel:714-717@ @BlueMilk#BlueMilk:17-17,TXT_PREVENTING,TXT_EFFECT,execute@ @DeathCap#L18-L26,execute@ @Random#Int:25-27@
+
+- 蓝乳菇给敌人按目标计算的迟缓，普通分支还给敌人各自生命上限量的再生；英雄两路都有急速和自身上限量的再生。若原本无其他时间修正，这次进食已经享受急速。@BlueMilk#execute:47-78@ @Char#spend@
+- 死亡帽对敌人调用伤害，取当前血量整除二，特殊分支至少 5，普通至少 3 且伤害后继续令其仇视英雄。英雄再受当前血量整除四、至少 1 的伤害，来源均为食物自身；致盲延长到至少特殊 5–6 或普通 6–8。@DeathCap#DeathCap:15-15,TXT_PREVENTING,TXT_EFFECT,execute,info,price,DeathCap:89-91,DeathCap:93-95@
+- 地星给每个敌人的流血参数为深度加三减去从零到其半防御的闭区间抽样，最低零，再延长两倍时长的残废。英雄先算流血参数，基数只用深度，特殊分支用全防御作抽样上界、普通用半防御；再调用伤害扣当前血量整除二、至少 1，之后设置流血并延长一份残废。两种会伤人的蘑菇都没有在自伤后检查存活再决定是否继续。@Earthstar#Earthstar:16-16,L18-L27,TXT_PREVENTING,TXT_EFFECT,execute,info,price,Earthstar:98-100,Earthstar:102-104@ @DeathCap#execute:49-76@ @Random#IntRange@
+- 金色果冻延长敌人缠绕并给英雄眩晕，特殊分支缠绕较久而眩晕较短；这里敌人用 `prolong`、英雄用有时长的 `affect`。@GoldenJelly#GoldenJelly:16-16,L18-L27,TXT_PREVENTING,TXT_EFFECT,execute,info,price,GoldenJelly:85-87,GoldenJelly:89-91@
+- 南瓜灯特殊分支在每个敌人的位置放火，英雄位置那行被注释掉；普通分支每个敌人各抽一次二选一，最后单独五选一决定是否在英雄处放较少的火。`GameScene.add` 还会把火加入行动者，不能只画火光。@JackOLantern#JackOLantern:16-16,L18-L27,TXT_PREVENTING,TXT_EFFECT,execute,info,price,JackOLantern:90-92,JackOLantern:94-96@ @Blob#seed:199-214@ @GameScene#L590-L596@
+- 小伞菇两路都令敌人嗜睡、逐个抽闭区间 10–16 延长麻痹并发音符；普通分支再令英雄眩晕，两路最后都给英雄上限量的再生。@PixieParasol#PixieParasol:19-19,L21-L30,TXT_PREVENTING,TXT_EFFECT,execute,info,price,PixieParasol:96-98,PixieParasol:100-102@

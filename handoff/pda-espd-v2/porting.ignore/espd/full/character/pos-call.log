@@ -1,0 +1,5 @@
+
+Callers of "pos" (0):
+
+field com.github.epd.sprout.actors::Char::pos (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:61
+[i] No callers found for "pos"

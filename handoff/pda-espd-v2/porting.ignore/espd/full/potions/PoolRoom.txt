@@ -1,0 +1,96 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java** — 94 lines, 5 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.actors.Actor;
+5	import com.github.epd.sprout.actors.mobs.Piranha;
+6	import com.github.epd.sprout.items.Generator;
+7	import com.github.epd.sprout.items.Heap;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.potions.PotionOfInvisibility;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.watabou.utils.Random;
+14	
+15	public class PoolRoom extends SpecialRoom {
+16	
+17		private static final int NPIRANHAS = 3;
+18	
+19		public void paint(Level level) {
+20	
+21			Painter.fill(level, this, Terrain.WALL);
+22			Painter.fill(level, this, 1, Terrain.WATER);
+23	
+24			Door door = entrance();
+25			door.set(Door.Type.REGULAR);
+26	
+27			int x = -1;
+28			int y = -1;
+29			if (door.x == left) {
+30	
+31				x = right - 1;
+32				y = top + height() / 2;
+33	
+34			} else if (door.x == right) {
+35	
+36				x = left + 1;
+37				y = top + height() / 2;
+38	
+39			} else if (door.y == top) {
+40	
+41				x = left + width() / 2;
+42				y = bottom - 1;
+43	
+44			} else if (door.y == bottom) {
+45	
+46				x = left + width() / 2;
+47				y = top + 1;
+48	
+49			}
+50	
+51			int pos = x + y * level.getWidth();
+52			level.drop(prize(level), pos).type = Random.Int(3) == 0 ? Heap.Type.CHEST
+53					: Heap.Type.HEAP;
+54			Painter.set(level, pos, Terrain.PEDESTAL);
+55	
+56			level.addItemToSpawn(new PotionOfInvisibility());
+57	
+58			for (int i = 0; i < NPIRANHAS; i++) {
+59				Piranha piranha = new Piranha();
+60				do {
+61					piranha.pos = level.pointToCell(random());
+62				} while (level.map[piranha.pos] != Terrain.WATER
+63						|| Actor.findChar(piranha.pos) != null);
+64				level.mobs.add(piranha);
+65			}
+66		}
+67	
+68	
+69		//TODO: 更改此房间的奖励
+70		private static Item prize(Level level) {
+71	
+72			Item prize;
+73	
+74			if (Random.Int(3) != 0) {
+75				prize = level.findPrizeItem();
+76				if (prize != null)
+77					return prize;
+78			}
+79	
+80			prize = Generator.random(Random.oneOf(Generator.Category.WEAPON,
+81					Generator.Category.ARMOR));
+82	
+83			for (int i = 0; i < 4; i++) {
+84				Item another = Generator.random(Random.oneOf(
+85						Generator.Category.WEAPON, Generator.Category.ARMOR));
+86				if (another.level > prize.level) {
+87					prize = another;
+88				}
+89			}
+90	
+91			return prize;
+92		}
+93	}
+94	

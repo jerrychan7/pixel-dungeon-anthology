@@ -1,0 +1,182 @@
+
+Impact of changing "Poison" — 82 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Poison (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:14
+app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java
+  class       Poison:14
+  constant    LEFT:18
+  method      storeInBundle:20
+  method      restoreFromBundle:27
+  field       left:16
+  method      toString:42
+  method      onDeath:77
+  method      act:52
+  method      set:33
+  method      desc:47
+  method      icon:37
+  method      durationFactor:72
+
+app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java
+  method      onDeath:1971
+  namespace   com.github.epd.sprout.actors.hero:2
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+  method      act:39
+  method      desc:49
+  method      icon:45
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java
+  method      storeInBundle:15
+  method      restoreFromBundle:22
+  class       Venom:9
+
+app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java
+  method      execute:26
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Meat.java
+  method      execute:23
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java
+  method      zap:92
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java
+  method      zap:130
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java
+  method      proc:46
+  method      proc:25
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java
+  method      attackProc:460
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+
+app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java
+  method      trigger:16
+  namespace   com.github.epd.sprout.levels.traps:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java
+  method      steal:25
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java
+  method      steal:72
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java
+  method      proc:62
+  method      onZap:29
+  namespace   com.github.epd.sprout.items.wands:2
+
+app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java
+  method      attack:77
+  namespace   com.github.epd.sprout.sprites:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java
+  method      attackProc:504
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java
+  method      attackProc:83
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java
+  method      jump:114
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java
+  method      activate:24
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java
+  method      attackProc:83
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java
+  method      attackProc:63
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/food/FrozenCarpaccio.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHealing.java
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfOverHealing.java
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMending.java
+  namespace   com.github.epd.sprout.items.potions:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/items/food/PotionOfConstitution.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java
+  namespace   com.github.epd.sprout.items.rings:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Swarm.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java
+  namespace   com.github.epd.sprout.items.food:1
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java
+  namespace   com.github.epd.sprout.actors.mobs:2
+

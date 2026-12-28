@@ -1,0 +1,10 @@
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Multiplicity.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Potential.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java
+app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java

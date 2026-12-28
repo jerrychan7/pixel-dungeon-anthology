@@ -1,0 +1,265 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/CloakOfShadows.java** — 263 lines, 26 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Invisibility.java, app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.github.epd.sprout.ui.BuffIndicator;
+11	import com.github.epd.sprout.utils.GLog;
+12	import com.watabou.noosa.audio.Sample;
+13	import com.watabou.noosa.tweeners.AlphaTweener;
+14	import com.watabou.utils.Bundle;
+15	import com.watabou.utils.Random;
+16	
+17	import java.util.ArrayList;
+18	
+19	public class CloakOfShadows extends Artifact {
+20	
+21		{
+22			name = Messages.get(this, "name");
+23			image = ItemSpriteSheet.ARTIFACT_CLOAK;
+24	
+25			level = 0;
+26			exp = 0;
+27			levelCap = 15;
+28	
+29			charge = level + 5;
+30			partialCharge = 0;
+31			chargeCap = level + 5;
+32	
+33			cooldown = 0;
+34	
+35			defaultAction = AC_STEALTH;
+36	
+37			bones = false;
+38		}
+39	
+40		private boolean stealthed = false;
+41	
+42		public static final String AC_STEALTH = Messages.get(CloakOfShadows.class, "ac_stealth");
+43	
+44		@Override
+45		public ArrayList<String> actions(Hero hero) {
+46			ArrayList<String> actions = super.actions(hero);
+47			if (isEquipped(hero) && charge > 1)
+48				actions.add(AC_STEALTH);
+49			return actions;
+50		}
+51	
+52		@Override
+53		public void execute(Hero hero, String action) {
+54			if (action.equals(AC_STEALTH)) {
+55	
+56				if (!stealthed) {
+57					if (!isEquipped(hero))
+58						GLog.i(Messages.get(this, "equip"));
+59					else if (cooldown > 0)
+60						GLog.i(Messages.get(this, "cooldown", cooldown));
+61					else if (Dungeon.depth == 29)
+62						GLog.i(Messages.get(this, "29"));
+63					else if (charge <= 1)
+64						GLog.i(Messages.get(this, "no_charge"));
+65					else {
+66						stealthed = true;
+67						hero.spend(1f);
+68						hero.busy();
+69						Sample.INSTANCE.play(Assets.SND_MELD);
+70						activeBuff = activeBuff();
+71						activeBuff.attachTo(hero);
+72						if (hero.sprite.parent != null) {
+73							hero.sprite.parent.add(new AlphaTweener(hero.sprite,
+74									0.4f, 0.4f));
+75						} else {
+76							hero.sprite.alpha(0.4f);
+77						}
+78						hero.sprite.operate(hero.pos);
+79						GLog.i(Messages.get(this, "enable"));
+80					}
+81				} else {
+82					stealthed = false;
+83					activeBuff.detach();
+84					activeBuff = null;
+85					hero.sprite.operate(hero.pos);
+86					GLog.i(Messages.get(this, "disable"));
+87				}
+88	
+89			} else
+90				super.execute(hero, action);
+91		}
+92	
+93		@Override
+94		public void activate(Char ch) {
+95			super.activate(ch);
+96			if (stealthed) {
+97				activeBuff = activeBuff();
+98				activeBuff.attachTo(ch);
+99			}
+100		}
+101	
+102		@Override
+103		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+104			if (super.doUnequip(hero, collect, single)) {
+105				stealthed = false;
+106				return true;
+107			} else
+108				return false;
+109		}
+110	
+111		@Override
+112		protected ArtifactBuff passiveBuff() {
+113			return new cloakRecharge();
+114		}
+115	
+116		@Override
+117		protected ArtifactBuff activeBuff() {
+118			return new cloakStealth();
+119		}
+120	
+121		@Override
+122		public Item upgrade() {
+123			chargeCap++;
+124			return super.upgrade();
+125		}
+126	
+127		@Override
+128		public boolean isUpgradable() {
+129			return true;
+130		}
+131	
+132		//TODO: 补全神器说明
+133		@Override
+134		public String desc() {
+135			String desc = Messages.get(this, "desc1");
+136	
+137			if (level < 5)
+138				desc += Messages.get(this, "desc2");
+139			else if (level < 10)
+140				desc += Messages.get(this, "desc3");
+141			else if (level < 15)
+142				desc += Messages.get(this, "desc4");
+143			else
+144				desc += Messages.get(this, "desc5");
+145	
+146			return desc;
+147		}
+148	
+149		private static final String STEALTHED = "stealthed";
+150		private static final String COOLDOWN = "cooldown";
+151	
+152		@Override
+153		public void storeInBundle(Bundle bundle) {
+154			super.storeInBundle(bundle);
+155			bundle.put(STEALTHED, stealthed);
+156			bundle.put(COOLDOWN, cooldown);
+157		}
+158	
+159		@Override
+160		public void restoreFromBundle(Bundle bundle) {
+161			super.restoreFromBundle(bundle);
+162			stealthed = bundle.getBoolean(STEALTHED);
+163			cooldown = bundle.getInt(COOLDOWN);
+164		}
+165	
+166		public class cloakRecharge extends ArtifactBuff {
+167			@Override
+168			public boolean act() {
+169				if (charge < chargeCap) {
+170					if (!stealthed) {
+171						if (chargeCap - charge < 10)
+172							partialCharge += (1f / (30 - (chargeCap - charge) * 2));
+173						else
+174							partialCharge += 1f / 10f;
+175					}
+176	
+177					if (partialCharge >= 1) {
+178						charge++;
+179						partialCharge -= 1;
+180						if (charge == chargeCap) {
+181							partialCharge = 0;
+182						}
+183	
+184					}
+185				} else
+186					partialCharge = 0;
+187	
+188				if (cooldown > 0)
+189					cooldown--;
+190	
+191				updateQuickslot();
+192	
+193				spend(TICK);
+194	
+195				return true;
+196			}
+197	
+198		}
+199	
+200		public class cloakStealth extends ArtifactBuff {
+201			@Override
+202			public int icon() {
+203				return BuffIndicator.INVISIBLE;
+204			}
+205	
+206			@Override
+207			public boolean attachTo(Char target) {
+208				if (super.attachTo(target)) {
+209					target.invisible++;
+210					return true;
+211				} else {
+212					return false;
+213				}
+214			}
+215	
+216			@Override
+217			public boolean act() {
+218				if (Random.Int(3) == 0)
+219				charge--;
+220				if (charge <= 0) {
+221					detach();
+222					GLog.w(Messages.get(this, "no_charge"));
+223					((Hero) target).interrupt();
+224				}
+225	
+226				exp += 10 + ((Hero) target).lvl;
+227	
+228				if (exp >= (level + 1) * 50 && level < levelCap) {
+229					upgrade();
+230					exp -= level * 50;
+231					GLog.p(Messages.get(this, "levelup"));
+232				}
+233	
+234				updateQuickslot();
+235	
+236				spend(TICK);
+237	
+238				return true;
+239			}
+240	
+241			@Override
+242			public String toString() {
+243				return Messages.get(this, "name");
+244			}
+245	
+246			@Override
+247			public String desc() {
+248				return Messages.get(this, "desc");
+249			}
+250	
+251			@Override
+252			public void detach() {
+253				if (target.invisible > 0)
+254					target.invisible--;
+255				stealthed = false;
+256				cooldown = 2;
+257	
+258				updateQuickslot();
+259				super.detach();
+260			}
+261		}
+262	}
+263	

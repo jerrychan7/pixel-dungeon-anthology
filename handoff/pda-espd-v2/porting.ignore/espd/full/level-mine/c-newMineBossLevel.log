@@ -1,0 +1,7 @@
+
+Callers of "newMineBossLevel" (1):
+
+method com.github.epd.sprout::Dungeon::newMineBossLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:489
+method      descend
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:351
+

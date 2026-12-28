@@ -1,0 +1,71 @@
+**app/src/main/java/com/github/epd/sprout/items/food/FullMoonberry.java** — 69 lines, 7 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java, app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/windows/WndHero.java, app/src/main/java/com/github/epd/sprout/items/food/Food.java
+
+1	
+2	package com.github.epd.sprout.items.food;
+3	
+4	import com.github.epd.sprout.actors.buffs.Barkskin;
+5	import com.github.epd.sprout.actors.buffs.Buff;
+6	import com.github.epd.sprout.actors.buffs.FullMoonStrength;
+7	import com.github.epd.sprout.actors.buffs.Hunger;
+8	import com.github.epd.sprout.actors.buffs.Light;
+9	import com.github.epd.sprout.actors.buffs.Strength;
+10	import com.github.epd.sprout.actors.hero.Hero;
+11	import com.github.epd.sprout.messages.Messages;
+12	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.utils.Random;
+15	
+16	public class FullMoonberry extends Food {
+17	
+18		{
+19			name = Messages.get(this, "name");
+20			image = ItemSpriteSheet.SEED_FULLMOONBERRY;
+21			energy = (Hunger.STARVING - Hunger.HUNGRY) / 10;
+22			message = Messages.get(Blackberry.class, "eat");
+23			bones = false;
+24		}
+25	
+26		@Override
+27		public void execute(Hero hero, String action) {
+28	
+29			super.execute(hero, action);
+30	
+31			if (action.equals(AC_EAT)) {
+32	
+33				switch (Random.Int(2)) {
+34					case 0:
+35						GLog.p(Messages.get(this, "effect"));
+36						Buff.affect(hero, Strength.class);
+37						Buff.affect(hero, FullMoonStrength.class);
+38						Buff.affect(hero, Light.class, Light.DURATION);
+39						break;
+40					case 1:
+41						GLog.p(Messages.get(this, "effect"));
+42						Buff.affect(hero, Strength.class);
+43						Buff.affect(hero, FullMoonStrength.class);
+44						Buff.affect(hero, Barkskin.class).level(hero.HT * 2);
+45						Buff.affect(hero, Light.class, Light.DURATION);
+46						break;
+47				}
+48			}
+49		}
+50	
+51		@Override
+52		public String info() {
+53			return Messages.get(this, "desc");
+54		}
+55	
+56		@Override
+57		public int price() {
+58			return 20 * quantity;
+59		}
+60	
+61		public FullMoonberry() {
+62			this(1);
+63		}
+64	
+65		public FullMoonberry(int value) {
+66			this.quantity = value;
+67		}
+68	}
+69	

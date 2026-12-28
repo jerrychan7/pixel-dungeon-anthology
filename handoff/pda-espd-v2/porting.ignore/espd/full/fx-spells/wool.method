@@ -1,0 +1,7 @@
+
+Callers of "wool" (1):
+
+method com.github.epd.sprout.effects::MagicMissile::wool (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:114
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:93
+

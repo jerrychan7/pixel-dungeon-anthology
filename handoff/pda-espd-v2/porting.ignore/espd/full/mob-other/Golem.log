@@ -1,0 +1,90 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Golem.java** — 88 lines, 13 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.actors.buffs.Amok;
+6	import com.github.epd.sprout.actors.buffs.Sleep;
+7	import com.github.epd.sprout.actors.buffs.Terror;
+8	import com.github.epd.sprout.actors.mobs.npcs.Imp;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.sprites.GolemSprite;
+11	import com.watabou.utils.Random;
+12	
+13	import java.util.HashSet;
+14	
+15	public class Golem extends Mob {
+16	
+17		{
+18			name = Messages.get(this, "name");
+19			spriteClass = GolemSprite.class;
+20	
+21			HP = HT = 100 + (adj(0) * Random.NormalIntRange(4, 7));
+22			defenseSkill = 18 + adj(1);
+23	
+24			EXP = 12;
+25			maxLvl = 22;
+26		}
+27	
+28		@Override
+29		public int damageRoll() {
+30			return Random.NormalIntRange(20 + adj(1), 60 + adj(0));
+31		}
+32	
+33		@Override
+34		public int attackSkill(Char target) {
+35			return 28 + adj(1);
+36		}
+37	
+38		@Override
+39		protected float attackDelay() {
+40			return 1.5f;
+41		}
+42	
+43		@Override
+44		public int dr() {
+45			return 12 + adj(0);
+46		}
+47	
+48		@Override
+49		public String defenseVerb() {
+50			return Messages.get(this, "def");
+51		}
+52	
+53		@Override
+54		public void die(Object cause) {
+55			Imp.Quest.process(this);
+56	
+57			super.die(cause);
+58		}
+59	
+60		@Override
+61		public String description() {
+62			return Messages.get(this, "desc");
+63		}
+64	
+65		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+66	
+67		static {
+68		}
+69	
+70		@Override
+71		public HashSet<Class<?>> resistances() {
+72			return RESISTANCES;
+73		}
+74	
+75		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+76	
+77		static {
+78			IMMUNITIES.add(Amok.class);
+79			IMMUNITIES.add(Terror.class);
+80			IMMUNITIES.add(Sleep.class);
+81		}
+82	
+83		@Override
+84		public HashSet<Class<?>> immunities() {
+85			return IMMUNITIES;
+86		}
+87	}
+88	

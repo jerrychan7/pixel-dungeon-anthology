@@ -1,0 +1,106 @@
+**app/src/main/java/com/github/epd/sprout/effects/Degradation.java** — 104 lines, 18 symbols · used by 2 files: app/src/main/java/com/watabou/noosa/Group.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import android.opengl.GLES20;
+5	
+6	import com.watabou.noosa.Group;
+7	import com.watabou.noosa.particles.PixelParticle;
+8	import com.watabou.utils.PointF;
+9	import com.watabou.utils.Random;
+10	
+11	import javax.microedition.khronos.opengles.GL10;
+12	
+13	public class Degradation extends Group {
+14	
+15		private static int[] WEAPON = {+2, -2, +1, -1, 0, 0, -1, +1, -2, +2, -2,
+16				0, 0, +2};
+17	
+18		private static int[] ARMOR = {-2, -1, -1, -1, +1, -1, +2, -1, -2, 0, -1,
+19				0, 0, 0, +1, 0, +2, 0, -1, +1, +1, +1, -1, +2, 0, +2, +1, +2};
+20	
+21		private static int[] RING = {0, -1, -1, 0, 0, 0, +1, 0, -1, +1, +1, +1,
+22				-1, +2, 0, +2, +1, +2};
+23	
+24		private static int[] WAND = {+2, -2, +1, -1, 0, 0, -1, +1, -2, +2, +1, -2,
+25				+2, -1};
+26	
+27		public static Degradation weapon(PointF p) {
+28			return new Degradation(p, WEAPON);
+29		}
+30	
+31		public static Degradation armor(PointF p) {
+32			return new Degradation(p, ARMOR);
+33		}
+34	
+35		public static Degradation ring(PointF p) {
+36			return new Degradation(p, RING);
+37		}
+38	
+39		public static Degradation wand(PointF p) {
+40			return new Degradation(p, WAND);
+41		}
+42	
+43		private Degradation(PointF p, int[] matrix) {
+44	
+45			for (int i = 0; i < matrix.length; i += 2) {
+46				add(new Speck(p.x, p.y, matrix[i], matrix[i + 1]));
+47				add(new Speck(p.x, p.y, matrix[i], matrix[i + 1]));
+48			}
+49		}
+50	
+51		@Override
+52		public void update() {
+53			super.update();
+54			if (countLiving() == 0) {
+55				killAndErase();
+56			}
+57		}
+58	
+59		@Override
+60		public void draw() {
+61			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE);
+62			super.draw();
+63			GLES20.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+64		}
+65	
+66		public static class Speck extends PixelParticle {
+67	
+68			private static final int COLOR = 0xFF4422;
+69			private static final int SIZE = 3;
+70	
+71			public Speck(float x0, float y0, int mx, int my) {
+72	
+73				super();
+74				color(COLOR);
+75	
+76				float x1 = x0 + mx * SIZE;
+77				float y1 = y0 + my * SIZE;
+78	
+79				PointF p = new PointF().polar(Random.Float(2 * PointF.PI), 8);
+80				x0 += p.x;
+81				y0 += p.y;
+82	
+83				float dx = x1 - x0;
+84				float dy = y1 - y0;
+85	
+86				x = x0;
+87				y = y0;
+88				speed.set(dx, dy);
+89				acc.set(-dx / 4, -dy / 4);
+90	
+91				left = lifespan = 2f;
+92			}
+93	
+94			@Override
+95			public void update() {
+96				super.update();
+97	
+98				am = 1 - Math.abs(left / lifespan - 0.5f) * 2;
+99				am *= am;
+100				size(am * SIZE);
+101			}
+102		}
+103	}
+104	

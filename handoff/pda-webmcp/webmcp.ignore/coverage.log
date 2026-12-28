@@ -1,0 +1,72 @@
+$ node scripts/test-lock.ts -- vitest run src/ui/webmcp src/render/scene-loop.test.ts src/ui/hud/hud-state.test.ts --coverage '--coverage.include=src/ui/webmcp/*.{ts,tsx}' --coverage.include=src/render/scene-loop.ts --coverage.include=src/ui/game-view.ts --coverage.include=src/ui/pages/DungeonPage.tsx --coverage.include=src/ui/hud/hud-state.ts --coverage.reportsDirectory=webmcp.ignore/coverage
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+      Coverage enabled with v8
+
+ ✓ |node| src/ui/webmcp/chrome.test.ts (5 tests) 9ms
+ ✓ |node| src/ui/webmcp/observation.test.ts (1 test) 3ms
+ ✓ |node| src/render/scene-loop.test.ts (17 tests) 13ms
+stderr | src/ui/hud/hud-state.test.ts > 攻击目标 > 没有相邻敌人以后忘掉旧目标，再出现时随机挑
+[SERVER_WRITE] Writing a signal on the server is deprecated and will become an error. Server render is pure: state changes flow from async sources (promises, async iterables), never setters — this write landed as inert data (nothing re-renders). If you are bridging a subscription, make it the async source itself instead of pushing writes from its callback.
+[SERVER_WRITE] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/server-write
+[SERVER_WRITE] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#server_write — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#server_write
+
+stderr | src/ui/webmcp/actions.test.ts > 同一种子下，读取再等待与真人短按一次的事件次序、生命、位置、用时、随机序列和下次输入时机一致
+[SERVER_WRITE] Writing a signal on the server is deprecated and will become an error. Server render is pure: state changes flow from async sources (promises, async iterables), never setters — this write landed as inert data (nothing re-renders). If you are bridging a subscription, make it the async source itself instead of pushing writes from its callback.
+[SERVER_WRITE] what it means and how to fix it: https://docs.solidjs.com/reference/solid-js/diagnostics/server-write
+[SERVER_WRITE] agent repair guide: node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md#server_write — https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#server_write
+
+ ✓ |node| src/ui/webmcp/actions.test.ts (19 tests) 83ms
+ ✓ |node| src/ui/hud/hud-state.test.ts (6 tests) 151ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: Failed to run the test C:/Users/mao-sta/Documents/git/pda-webmcp/src/ui/webmcp/webmcp.browser.test.tsx.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@26_9907c57d8d5ae9a240c72e4be32fd372/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:4824:17
+
+Caused by: Error: The iframe for "C:/Users/mao-sta/Documents/git/pda-webmcp/src/ui/webmcp/webmcp.browser.test.tsx" was reloaded during a test. This can lead to unexpected behavior during tests, duplicated test results or tests hanging.
+
+Make sure that your test code does not change window's location, submit forms without preventing default behavior, or imports unoptimized dependencies.
+If you are using a framework that manipulates browser history (like React Router), consider using memory-based routing for tests. If you think this is a false positive, open an issue with a reproduction: https://github.com/vitest-dev/vitest/issues/new
+ ❯ iframe.onload ../../../../../..//__vitest_browser__/orchestrator-DN2UN49N.js:167:96
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  5 passed (6)
+      Tests  51 passed (51)
+     Errors  1 error
+   Start at  03:15:34
+   Duration  16.42s (transform 91%, import 6%, worker 2%, tests 1%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 46.92% ( 359/765 )
+Branches     : 53.42% ( 226/423 )
+Functions    : 32.62% ( 61/187 )
+Lines        : 47.84% ( 322/673 )
+================================================================================
+------------------|---------|----------|---------|---------|------------------------------------------------------------------
+File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                
+------------------|---------|----------|---------|---------|------------------------------------------------------------------
+All files         |   46.92 |    53.42 |   32.62 |   47.84 |                                                                  
+ render           |     100 |      100 |     100 |     100 |                                                                  
+  scene-loop.ts   |     100 |      100 |     100 |     100 |                                                                  
+ ui               |       0 |        0 |       0 |       0 |                                                                  
+  game-view.ts    |       0 |        0 |       0 |       0 | 78-480                                                           
+ ui/hud           |   68.46 |    50.81 |   54.05 |   68.46 |                                                                  
+  hud-state.ts    |   68.46 |    50.81 |   54.05 |   68.46 | 57-58,99-101,142,145-146,152-154,188-193,205,207,215-220,227-257 
+ ui/pages         |       0 |      100 |       0 |       0 |                                                                  
+  DungeonPage.tsx |       0 |      100 |       0 |       0 | 19-109                                                           
+ ui/webmcp        |   61.47 |    60.41 |   49.15 |   66.55 |                                                                  
+  WebMcp.tsx      |       0 |        0 |       0 |       0 | 9-93                                                             
+  actions.ts      |   94.48 |    93.04 |     100 |   96.87 | 99-100,132-133                                                   
+  chrome.ts       |   98.71 |    97.01 |     100 |     100 | 154,165                                                          
+  lifecycle.ts    |       0 |        0 |       0 |       0 | 25-154                                                           
+  observation.ts  |     100 |      100 |     100 |     100 |                                                                  
+------------------|---------|----------|---------|---------|------------------------------------------------------------------
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,188 @@
+
+Callers of "press" — 19 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.levels::CavesBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:202 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::CityBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:160 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::CrabBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:161 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::DragonCaveLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:165 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::HallsBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:155 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::InfestBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:174 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::Level::press (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:1059 (25):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:163
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:158
+
+method      teleportHeroLocation
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:100, 122
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:164
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:156
+
+method      throwChar
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:96, 103
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:205
+
+method      call
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:89
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:193
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:177
+
+method      onSelect
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:87
+
+method      detach
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java:27
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java:129
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Displacement.java:44
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Bounce.java:44
+
+method      teleportHero
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:68
+
+method      spawnAt
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java:133
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1783
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java:89, 110
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java:44
+
+method      drop
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1024
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:166
+
+method      triggerPresses
+  app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java:284
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:88
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:163
+
+
+method com.github.epd.sprout.levels::MinesBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:68 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::PrisonBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:85 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::SafeLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:165 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::SkeletonBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:190 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::SokobanCastle::press (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:235 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::SokobanIntroLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:165 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::SokobanPuzzlesLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:236 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::SokobanTeleportLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:234 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::SokobanVaultLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:164 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::ThiefBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:160 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::TownLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:345 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+
+
+method com.github.epd.sprout.levels::ZotBossLevel::press (java) — app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:163 (1):
+
+method      press
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:1059
+

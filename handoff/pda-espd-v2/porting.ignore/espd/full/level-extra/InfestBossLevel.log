@@ -1,0 +1,373 @@
+**app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java** — 371 lines, 30 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Actor;
+8	import com.github.epd.sprout.actors.Char;
+9	import com.github.epd.sprout.actors.mobs.Bestiary;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.actors.mobs.ShadowYog;
+12	import com.github.epd.sprout.effects.CellEmitter;
+13	import com.github.epd.sprout.effects.Speck;
+14	import com.github.epd.sprout.levels.painters.Painter;
+15	import com.github.epd.sprout.messages.Messages;
+16	import com.github.epd.sprout.scenes.GameScene;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.watabou.noosa.Camera;
+19	import com.watabou.noosa.Scene;
+20	import com.watabou.noosa.audio.Sample;
+21	import com.watabou.utils.Bundle;
+22	import com.watabou.utils.Random;
+23	
+24	public class InfestBossLevel extends Level {
+25	
+26		{
+27			color1 = 0x534f3e;
+28			color2 = 0xb9d661;
+29			cleared = true;
+30	
+31			viewDistance = 6;
+32		}
+33	
+34		private static final int ROOM_LEFT = 48 / 2 - 2;
+35		private static final int ROOM_RIGHT = 48 / 2 + 2;
+36		private static final int ROOM_TOP = 48 / 2 - 2;
+37		private static final int ROOM_BOTTOM = 48 / 2 + 2;
+38	
+39		private int arenaDoor;
+40		private boolean enteredArena = false;
+41		private boolean keyDropped = false;
+42	
+43		@Override
+44		public String tilesTex() {
+45			return Assets.TILES_CAVES;
+46		}
+47	
+48		@Override
+49		public String waterTex() {
+50			return Assets.WATER_CAVES;
+51		}
+52	
+53		private static final String DOOR = "door";
+54		private static final String ENTERED = "entered";
+55		private static final String DROPPED = "droppped";
+56	
+57		protected static final float TIME_TO_RESPAWN = 20;
+58	
+59		@Override
+60		public void storeInBundle(Bundle bundle) {
+61			super.storeInBundle(bundle);
+62			bundle.put(DOOR, arenaDoor);
+63			bundle.put(ENTERED, enteredArena);
+64			bundle.put(DROPPED, keyDropped);
+65		}
+66	
+67		@Override
+68		public void restoreFromBundle(Bundle bundle) {
+69			super.restoreFromBundle(bundle);
+70			arenaDoor = bundle.getInt(DOOR);
+71			enteredArena = bundle.getBoolean(ENTERED);
+72			keyDropped = bundle.getBoolean(DROPPED);
+73		}
+74	
+75		@Override
+76		protected boolean build() {
+77	
+78			setSize(48, 48);
+79	
+80			int topMost = Integer.MAX_VALUE;
+81	
+82			for (int i = 0; i < 8; i++) {
+83				int left, right, top, bottom;
+84				if (Random.Int(2) == 0) {
+85					left = Random.Int(1, ROOM_LEFT - 3);
+86					right = ROOM_RIGHT + 3;
+87				} else {
+88					left = ROOM_LEFT - 3;
+89					right = Random.Int(ROOM_RIGHT + 3, getWidth() - 1);
+90				}
+91				if (Random.Int(2) == 0) {
+92					top = Random.Int(2, ROOM_TOP - 3);
+93					bottom = ROOM_BOTTOM + 3;
+94				} else {
+95					top = ROOM_LEFT - 3;
+96					bottom = Random.Int(ROOM_TOP + 3, getHeight() - 1);
+97				}
+98	
+99				Painter.fill(this, left, top, right - left + 1, bottom - top + 1,
+100						Terrain.EMPTY);
+101	
+102				if (top < topMost) {
+103					topMost = top;
+104					exit = Random.Int(left, right) + (top - 1) * getWidth();
+105				}
+106			}
+107	
+108			map[exit] = Terrain.WALL;
+109	
+110			for (int i = 0; i < getLength(); i++) {
+111				if (map[i] == Terrain.EMPTY && Random.Int(20) == 0) {
+112					map[i] = Terrain.SECRET_SUMMONING_TRAP;
+113				}
+114			}
+115	
+116			Painter.fill(this, ROOM_LEFT - 1, ROOM_TOP - 1, ROOM_RIGHT - ROOM_LEFT
+117					+ 3, ROOM_BOTTOM - ROOM_TOP + 3, Terrain.WALL);
+118			Painter.fill(this, ROOM_LEFT, ROOM_TOP + 1, ROOM_RIGHT - ROOM_LEFT + 1,
+119					ROOM_BOTTOM - ROOM_TOP, Terrain.EMPTY);
+120	
+121			Painter.fill(this, ROOM_LEFT, ROOM_TOP, ROOM_RIGHT - ROOM_LEFT + 1, 1,
+122					Terrain.SUMMONING_TRAP);
+123	
+124			arenaDoor = Random.Int(ROOM_LEFT, ROOM_RIGHT) + (ROOM_BOTTOM + 1)
+125					* getWidth();
+126			map[arenaDoor] = Terrain.DOOR;
+127	
+128			entrance = Random.Int(ROOM_LEFT + 1, ROOM_RIGHT - 1)
+129					+ Random.Int(ROOM_TOP + 1, ROOM_BOTTOM - 1) * getWidth();
+130			map[entrance] = Terrain.ENTRANCE;
+131			decorate();
+132	
+133			return true;
+134		}
+135	
+136		protected void decorate() {
+137	
+138			for (int i = getWidth() + 1; i < getLength() - getWidth(); i++) {
+139				if (map[i] == Terrain.EMPTY) {
+140					int n = 0;
+141					if (map[i + 1] == Terrain.WALL) {
+142						n++;
+143					}
+144					if (map[i - 1] == Terrain.WALL) {
+145						n++;
+146					}
+147					if (map[i + getWidth()] == Terrain.WALL) {
+148						n++;
+149					}
+150					if (map[i - getWidth()] == Terrain.WALL) {
+151						n++;
+152					}
+153					if (Random.Int(8) <= n) {
+154						map[i] = Terrain.EMPTY_DECO;
+155					}
+156				}
+157			}
+158	
+159			for (int i = 0; i < getLength(); i++) {
+160				if (map[i] == Terrain.WALL && Random.Int(8) == 0) {
+161					map[i] = Terrain.WALL_DECO;
+162				}
+163				if (map[i] == Terrain.ENTRANCE) {
+164					map[i] = Terrain.PEDESTAL;
+165				}
+166			}
+167	
+168		}
+169	
+170		@Override
+171		protected void createItems() {
+172		}
+173	
+174		@Override
+175		public void press(int cell, Char hero) {
+176	
+177			super.press(cell, hero);
+178	
+179			if (!enteredArena && outsideEntraceRoom(cell) && hero == Dungeon.hero) {
+180	
+181				enteredArena = true;
+182				//locked = true;
+183	
+184				ShadowYog boss = new ShadowYog();
+185				boss.state = boss.SLEEPING;
+186				do {
+187					boss.pos = Random.Int(getLength());
+188				} while (!passable[boss.pos] || !outsideEntraceRoom(boss.pos)
+189						|| Dungeon.visible[boss.pos]);
+190				GameScene.add(boss);
+191				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+192	
+193				ShadowYog boss2 = new ShadowYog();
+194				boss2.state = boss2.SLEEPING;
+195				do {
+196					boss2.pos = Random.Int(getLength());
+197				} while (!passable[boss2.pos] || !outsideEntraceRoom(boss2.pos)
+198						|| Dungeon.visible[boss2.pos]);
+199				GameScene.add(boss2);
+200				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+201	
+202				ShadowYog boss3 = new ShadowYog();
+203				boss3.state = boss3.SLEEPING;
+204				do {
+205					boss3.pos = Random.Int(getLength());
+206				} while (!passable[boss3.pos] || !outsideEntraceRoom(boss3.pos)
+207						|| Dungeon.visible[boss3.pos]);
+208				GameScene.add(boss3);
+209				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+210	
+211				ShadowYog boss4 = new ShadowYog();
+212				boss4.state = boss4.SLEEPING;
+213				do {
+214					boss4.pos = Random.Int(getLength());
+215				} while (!passable[boss4.pos] || !outsideEntraceRoom(boss4.pos)
+216						|| Dungeon.visible[boss4.pos]);
+217				GameScene.add(boss4);
+218				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+219	
+220				ShadowYog boss5 = new ShadowYog();
+221				boss5.state = boss5.SLEEPING;
+222				do {
+223					boss5.pos = Random.Int(getLength());
+224				} while (!passable[boss5.pos] || !outsideEntraceRoom(boss5.pos)
+225						|| Dungeon.visible[boss5.pos]);
+226				GameScene.add(boss5);
+227				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+228	
+229				ShadowYog boss6 = new ShadowYog();
+230				boss6.state = boss6.SLEEPING;
+231				do {
+232					boss6.pos = Random.Int(getLength());
+233				} while (!passable[boss6.pos] || !outsideEntraceRoom(boss6.pos)
+234						|| Dungeon.visible[boss6.pos]);
+235				GameScene.add(boss6);
+236				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+237	
+238				ShadowYog boss7 = new ShadowYog();
+239				boss7.state = boss7.SLEEPING;
+240				do {
+241					boss7.pos = Random.Int(getLength());
+242				} while (!passable[boss7.pos] || !outsideEntraceRoom(boss7.pos)
+243						|| Dungeon.visible[boss7.pos]);
+244				GameScene.add(boss7);
+245				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+246	
+247				ShadowYog boss8 = new ShadowYog();
+248				boss8.state = boss8.SLEEPING;
+249				do {
+250					boss8.pos = Random.Int(getLength());
+251				} while (!passable[boss8.pos] || !outsideEntraceRoom(boss8.pos)
+252						|| Dungeon.visible[boss8.pos]);
+253				GameScene.add(boss8);
+254				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+255	
+256				ShadowYog boss9 = new ShadowYog();
+257				boss9.state = boss9.SLEEPING;
+258				do {
+259					boss9.pos = Random.Int(getLength());
+260				} while (!passable[boss9.pos] || !outsideEntraceRoom(boss9.pos)
+261						|| Dungeon.visible[boss9.pos]);
+262				GameScene.add(boss9);
+263				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+264	
+265				ShadowYog boss10 = new ShadowYog();
+266				boss10.state = boss10.SLEEPING;
+267				do {
+268					boss10.pos = Random.Int(getLength());
+269				} while (!passable[boss10.pos] || !outsideEntraceRoom(boss10.pos)
+270						|| Dungeon.visible[boss10.pos]);
+271				GameScene.add(boss10);
+272				GLog.n(Messages.get(InfestBossLevel.class, "yell"));
+273	
+274				//set(arenaDoor, Terrain.WALL);
+275				GameScene.updateMap(arenaDoor);
+276				Dungeon.observe();
+277	
+278				CellEmitter.get(arenaDoor).start(Speck.factory(Speck.ROCK), 0.07f, 10);
+279				Camera.main.shake(3, 0.7f);
+280				Sample.INSTANCE.play(Assets.SND_ROCKS);
+281			}
+282		}
+283	
+284	
+285		private boolean outsideEntraceRoom(int cell) {
+286			int cx = cell % getWidth();
+287			int cy = cell / getWidth();
+288			return cx < ROOM_LEFT - 1 || cx > ROOM_RIGHT + 1 || cy < ROOM_TOP - 1
+289					|| cy > ROOM_BOTTOM + 1;
+290		}
+291	
+292		@Override
+293		public String tileName(int tile) {
+294			switch (tile) {
+295				case Terrain.GRASS:
+296					return Messages.get(CavesLevel.class, "grass_name");
+297				case Terrain.HIGH_GRASS:
+298					return Messages.get(CavesLevel.class, "high_grass_name");
+299				case Terrain.WATER:
+300					return Messages.get(CavesLevel.class, "water_name");
+301				default:
+302					return super.tileName(tile);
+303			}
+304		}
+305	
+306		@Override
+307		public String tileDesc(int tile) {
+308			switch (tile) {
+309				case Terrain.ENTRANCE:
+310					return "";
+311				case Terrain.EXIT:
+312					return "";
+313				case Terrain.HIGH_GRASS:
+314					return Messages.get(CavesLevel.class, "high_grass_desc");
+315				case Terrain.WALL_DECO:
+316					return Messages.get(CavesLevel.class, "wall_deco_desc");
+317				default:
+318					return super.tileDesc(tile);
+319			}
+320		}
+321	
+322		@Override
+323		public void addVisuals(Scene scene) {
+324			CavesLevel.addVisuals(this, scene);
+325		}
+326	
+327		@Override
+328		public int nMobs() {
+329			return 20;
+330		}
+331	
+332		@Override
+333		protected void createMobs() {
+334			int nMobs = nMobs();
+335			for (int i = 0; i < nMobs; i++) {
+336				Mob mob = Bestiary.mob(Dungeon.depth);
+337				do {
+338					mob.pos = randomRespawnCellMob();
+339				} while (mob.pos == -1);
+340				mobs.add(mob);
+341			}
+342		}
+343	
+344		@Override
+345		public Actor respawner() {
+346			return new Actor() {
+347	
+348				{
+349					actPriority = 1; //as if it were a buff.
+350				}
+351	
+352				@Override
+353				protected boolean act() {
+354					if (mobs.size() < nMobs()) {
+355	
+356						Mob mob = Bestiary.mutable(Dungeon.depth);
+357						mob.state = mob.WANDERING;
+358						mob.pos = randomRespawnCellMob();
+359						if (Dungeon.hero.isAlive() && mob.pos != -1) {
+360							GameScene.add(mob);
+361						}
+362					}
+363					spend(Dungeon.level.feeling == Feeling.DARK
+364							|| Statistics.amuletObtained ? TIME_TO_RESPAWN / 2
+365							: TIME_TO_RESPAWN);
+366					return true;
+367				}
+368			};
+369		}
+370	}
+371	

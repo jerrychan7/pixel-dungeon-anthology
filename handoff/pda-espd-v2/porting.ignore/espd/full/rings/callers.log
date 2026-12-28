@@ -1,0 +1,278 @@
+
+Callers of "Ring" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.items.rings::Ring (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:21 (9):
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:36
+
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:25
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:15
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:21
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java:15
+
+namespace   com.github.epd.sprout.items.bags [imports]
+  app/src/main/java/com/github/epd/sprout/items/bags/AnkhChain.java:9
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:65
+
+field       reward [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:140
+
+method      changeRing [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java:167
+
+
+method com.github.epd.sprout.items.rings::Ring::Ring (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:80 (2):
+
+field       handler [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:58
+
+method      RingBuff [references]
+  app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:257
+
+
+Callers of "Resistance" (1):
+
+class com.github.epd.sprout.items.rings::RingOfElements::Resistance (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java:47
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java:24
+
+
+Callers of "durationFactor" — 4 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.actors.buffs::Charm::durationFactor (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java:38 (3):
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:87
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Affection.java:33
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:61
+
+
+method com.github.epd.sprout.actors.buffs::LokisPoison::durationFactor (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:72 (1):
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/LokisPoison.java:47, 57
+
+
+method com.github.epd.sprout.actors.buffs::Poison::durationFactor (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:72 (19):
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/MysteryMeat.java:45
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/Meat.java:34
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:103
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:143
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:58
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:476
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java:20
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Poison.java:37
+
+method      steal
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bandit.java:31
+
+method      steal
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BanditKing.java:80
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:65
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java:95
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:42
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:507
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:87
+
+method      jump
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:142
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java:30
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:86, 90
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:67
+
+
+method com.github.epd.sprout.items.rings::RingOfElements::Resistance::durationFactor (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java:57 (10):
+
+method      duration
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Haste.java:30
+
+method      duration
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Slow.java:30
+
+method      duration
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java:86
+
+method      durationFactor
+  app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java:74
+
+method      duration
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:126
+
+method      duration
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Weakness.java:53
+
+method      durationFactor
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java:40
+
+method      duration
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Paralysis.java:47
+
+method      durationFactor
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java:74
+
+method      duration
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Vertigo.java:30
+
+
+Callers of "petHasteLevel" (0):
+
+field com.github.epd.sprout::Dungeon::petHasteLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:149
+[i] No callers found for "petHasteLevel"
+
+Callers of "Magic" (1):
+
+class com.github.epd.sprout.items.rings::RingOfMagic::Magic (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfMagic.java:22
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfMagic.java:14
+
+
+Callers of "Wealth" (1):
+
+class com.github.epd.sprout.items.rings::RingOfWealth::Wealth (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfWealth.java:21
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfWealth.java:12
+
+
+Callers of "Might" (1):
+
+class com.github.epd.sprout.items.rings::RingOfMight::Might (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfMight.java:22
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfMight.java:13
+
+
+Callers of "Force" (1):
+
+class com.github.epd.sprout.items.rings::RingOfForce::Force (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfForce.java:29
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfForce.java:14
+
+
+Callers of "Haste" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.actors.buffs::Haste (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Haste.java:9 (8):
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java:7
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:7
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:19
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:13
+
+method      apply [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfHaste.java:25
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java:43, 49, 59
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:277
+
+
+class com.github.epd.sprout.items.rings::RingOfHaste::Haste (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:42 (1):
+
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfHaste.java:22
+
+
+Callers of "Aim" (1):
+
+class com.github.epd.sprout.items.rings::RingOfSharpshooting::Aim (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfSharpshooting.java:22
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfSharpshooting.java:13
+
+
+Callers of "Furor" (1):
+
+class com.github.epd.sprout.items.rings::RingOfFuror::Furor (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfFuror.java:21
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfFuror.java:13
+
+
+Callers of "Evasion" (1):
+
+class com.github.epd.sprout.items.rings::RingOfEvasion::Evasion (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfEvasion.java:27
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfEvasion.java:17
+
+
+Callers of "Accuracy" (1):
+
+class com.github.epd.sprout.items.rings::RingOfAccuracy::Accuracy (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfAccuracy.java:22
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfAccuracy.java:14
+
+
+Callers of "Tenacity" (1):
+
+class com.github.epd.sprout.items.rings::RingOfTenacity::Tenacity (java) — app/src/main/java/com/github/epd/sprout/items/rings/RingOfTenacity.java:22
+method      buff [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfTenacity.java:13
+
+
+Callers of "allKnown" — 3 distinct definitions (narrow with --file):
+
+method com.github.epd.sprout.items.potions::Potion::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:276 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.rings::Ring::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/rings/Ring.java:207 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.items.scrolls::Scroll::allKnown (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:174 (0):
+
+  (no callers)

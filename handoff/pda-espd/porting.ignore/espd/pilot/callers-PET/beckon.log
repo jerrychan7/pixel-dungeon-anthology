@@ -1,0 +1,7 @@
+
+Callers of "beckon" (1):
+
+method com.github.epd.sprout.actors.mobs.pets::PET::beckon (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:266
+method      beckon
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:802
+

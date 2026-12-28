@@ -1,0 +1,363 @@
+**app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java** — 361 lines, 23 symbols · used by 36 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/GamesInProgress.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/items/DewVial.java, app/src/main/java/com/github/epd/sprout/items/Dewdrop.java, +28 more
+
+1	
+2	package com.github.epd.sprout.actors.hero;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Badges;
+6	import com.github.epd.sprout.Challenges;
+7	import com.github.epd.sprout.Dungeon;
+8	import com.github.epd.sprout.ShatteredPixelDungeon;
+9	import com.github.epd.sprout.items.artifacts.TalismanOfForesight;
+10	import com.github.epd.sprout.items.teleporter.BookOfTranscendence;
+11	import com.github.epd.sprout.items.bombs.Bomb;
+12	import com.github.epd.sprout.items.DewVial;
+13	import com.github.epd.sprout.items.consumables.TomeOfMastery;
+14	import com.github.epd.sprout.items.armor.ClothArmor;
+15	import com.github.epd.sprout.items.artifacts.CloakOfShadows;
+16	import com.github.epd.sprout.items.bags.AnkhChain;
+17	import com.github.epd.sprout.items.bags.KeyRing;
+18	import com.github.epd.sprout.items.bags.PotionBandolier;
+19	import com.github.epd.sprout.items.bags.ScrollHolder;
+20	import com.github.epd.sprout.items.bags.SeedPouch;
+21	import com.github.epd.sprout.items.bags.WandHolster;
+22	import com.github.epd.sprout.items.food.Food;
+23	import com.github.epd.sprout.items.potions.PotionOfMindVision;
+24	import com.github.epd.sprout.items.potions.PotionOfStrength;
+25	import com.github.epd.sprout.items.scrolls.Scroll;
+26	import com.github.epd.sprout.items.scrolls.ScrollOfIdentify;
+27	import com.github.epd.sprout.items.scrolls.ScrollOfMagicMapping;
+28	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+29	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+30	import com.github.epd.sprout.items.scrolls.ScrollOfRemoveCurse;
+31	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+32	import com.github.epd.sprout.items.teleporter.AncientCoin;
+33	import com.github.epd.sprout.items.teleporter.Bone;
+34	import com.github.epd.sprout.items.teleporter.BookOfDead;
+35	import com.github.epd.sprout.items.teleporter.BookOfLife;
+36	import com.github.epd.sprout.items.teleporter.CavesKey;
+37	import com.github.epd.sprout.items.teleporter.CityKey;
+38	import com.github.epd.sprout.items.teleporter.ConchShell;
+39	import com.github.epd.sprout.items.teleporter.HallsKey;
+40	import com.github.epd.sprout.items.teleporter.OtilukesJournal;
+41	import com.github.epd.sprout.items.teleporter.Palantir;
+42	import com.github.epd.sprout.items.teleporter.PrisonKey;
+43	import com.github.epd.sprout.items.teleporter.SanChikarah;
+44	import com.github.epd.sprout.items.teleporter.SewersKey;
+45	import com.github.epd.sprout.items.teleporter.TenguKey;
+46	import com.github.epd.sprout.items.teleporter.Town;
+47	import com.github.epd.sprout.items.wands.WandOfMagicMissile;
+48	import com.github.epd.sprout.items.weapon.melee.Dagger;
+49	import com.github.epd.sprout.items.weapon.melee.Glaive;
+50	import com.github.epd.sprout.items.weapon.melee.Knuckles;
+51	import com.github.epd.sprout.items.weapon.melee.ShortSword;
+52	import com.github.epd.sprout.items.weapon.missiles.Boomerang;
+53	import com.github.epd.sprout.items.weapon.missiles.Dart;
+54	import com.github.epd.sprout.messages.Messages;
+55	import com.github.epd.sprout.utils.GLog;
+56	import com.watabou.utils.Bundle;
+57	
+58	public enum HeroClass {
+59	
+60		WARRIOR("warrior"), MAGE("mage"), ROGUE("rogue"), HUNTRESS("huntress");
+61	
+62		private String title;
+63	
+64		HeroClass(String title) {
+65			this.title = title;
+66		}
+67	
+68		private static void initDebug() {
+69			// TODO: 在发布更新之前应保持此项方法为空
+70		}
+71	
+72		public void initHero(Hero hero) {
+73	
+74			hero.heroClass = this;
+75	
+76			initCommon(hero);
+77	
+78			switch (this) {
+79				case WARRIOR:
+80					initWarrior(hero);
+81					break;
+82	
+83				case MAGE:
+84					initMage(hero);
+85					break;
+86	
+87				case ROGUE:
+88					initRogue(hero);
+89					break;
+90	
+91				case HUNTRESS:
+92					initHuntress(hero);
+93					break;
+94			}
+95	
+96			if (Badges.isUnlocked(masteryBadge())) {
+97				new TomeOfMastery().collect();
+98			}
+99	
+100			hero.updateAwareness();
+101		}
+102	
+103		private static void initCommon(Hero hero) {
+104			(hero.belongings.armor = new ClothArmor()).identify();
+105			new Food().identify().collect();
+106			new SeedPouch().identify().collect();
+107			new ScrollHolder().identify().collect();
+108			new PotionBandolier().identify().collect();
+109			new DewVial().identify().collect();
+110			new WandHolster().identify().collect();
+111			new AnkhChain().identify().collect();
+112			new OtilukesJournal().identify().collect();
+113	
+114			initDebug();
+115		}
+116	
+117		public Badges.Badge masteryBadge() {
+118			switch (this) {
+119				case WARRIOR:
+120					return Badges.Badge.MASTERY_WARRIOR;
+121				case MAGE:
+122					return Badges.Badge.MASTERY_MAGE;
+123				case ROGUE:
+124					return Badges.Badge.MASTERY_ROGUE;
+125				case HUNTRESS:
+126					return Badges.Badge.MASTERY_HUNTRESS;
+127			}
+128			return null;
+129		}
+130	
+131		private static void initWarrior(Hero hero) {
+132			if (Dungeon.moreHeroSTR) {
+133				hero.STR = hero.STR + 10;
+134			} else {
+135				hero.STR = hero.STR + 1;
+136			}
+137			if (Dungeon.moreHeroHP) {
+138				hero.HT = hero.HT + 200;
+139				hero.HP = hero.HT;
+140			}
+141			if (Dungeon.moreHeroATK) {
+142				hero.attackSkill = hero.attackSkill + 100;
+143			}
+144			if (Dungeon.moreHeroDEF) {
+145				hero.defenseSkill = hero.defenseSkill + 100;
+146			}
+147	
+148	
+149			(hero.belongings.weapon = new ShortSword()).identify();
+150			Dart darts = new Dart(8);
+151			darts.identify().collect();
+152	
+153			Dungeon.quickslot.setSlot(0, darts);
+154	
+155			KeyRing keyring = new KeyRing();
+156			keyring.collect();
+157	
+158			new PotionOfStrength().setKnown();
+159	
+160			//playtest(hero);
+161		}
+162	
+163		private static void initMage(Hero hero) {
+164	
+165			if (Dungeon.moreHeroSTR) {
+166				hero.STR = hero.STR + 10;
+167			}
+168			if (Dungeon.moreHeroHP) {
+169				hero.HT = hero.HT + 100;
+170				hero.HP = hero.HT;
+171			}
+172			if (Dungeon.moreHeroATK) {
+173				hero.attackSkill = hero.attackSkill + 100;
+174			}
+175			if (Dungeon.moreHeroDEF) {
+176				hero.defenseSkill = hero.defenseSkill + 100;
+177			}
+178	
+179			(hero.belongings.weapon = new Knuckles()).identify();
+180	
+181			WandOfMagicMissile wand = new WandOfMagicMissile();
+182			wand.identify().collect();
+183	
+184			KeyRing keyring = new KeyRing();
+185			keyring.collect();
+186	
+187			Dungeon.quickslot.setSlot(0, wand);
+188	
+189			new ScrollOfIdentify().setKnown();
+190	
+191			//playtest(hero);
+192		}
+193	
+194		private static void initRogue(Hero hero) {
+195	
+196			if (Dungeon.moreHeroSTR) {
+197				hero.STR = hero.STR + 10;
+198			}
+199			if (Dungeon.moreHeroHP) {
+200				hero.HT = hero.HT + 100;
+201				hero.HP = hero.HT;
+202			}
+203			if (Dungeon.moreHeroATK) {
+204				hero.attackSkill = hero.attackSkill + 100;
+205			}
+206			if (Dungeon.moreHeroDEF) {
+207				hero.defenseSkill = hero.defenseSkill + 100;
+208			}
+209	
+210			(hero.belongings.weapon = new Dagger()).identify();
+211	
+212			CloakOfShadows cloak = new CloakOfShadows();
+213			(hero.belongings.misc1 = cloak).identify();
+214			hero.belongings.misc1.activate(hero);
+215	
+216			Dart darts = new Dart(10);
+217			darts.identify().collect();
+218	
+219			KeyRing keyring = new KeyRing();
+220			keyring.collect();
+221	
+222			Dungeon.quickslot.setSlot(0, cloak);
+223			if (ShatteredPixelDungeon.quickSlots() > 1)
+224				Dungeon.quickslot.setSlot(1, darts);
+225	
+226			Bomb bomb = new Bomb();
+227			bomb.collect();
+228			new ScrollOfMagicMapping().setKnown();
+229		}
+230	
+231		private static void initHuntress(Hero hero) {
+232	
+233			if (Dungeon.moreHeroSTR) {
+234				hero.STR = hero.STR + 10;
+235			}
+236			if (Dungeon.moreHeroHP) {
+237				hero.HT = hero.HT + 100;
+238				hero.HP = hero.HT;
+239			}
+240			if (Dungeon.moreHeroATK) {
+241				hero.attackSkill = hero.attackSkill + 100;
+242			}
+243			if (Dungeon.moreHeroDEF) {
+244				hero.defenseSkill = hero.defenseSkill + 100;
+245			}
+246	
+247	
+248			(hero.belongings.weapon = new Dagger()).identify();
+249			Boomerang boomerang = new Boomerang();
+250			boomerang.identify().collect();
+251	
+252			KeyRing keyring = new KeyRing();
+253			keyring.collect();
+254	
+255			Dungeon.quickslot.setSlot(0, boomerang);
+256	
+257			new PotionOfMindVision().setKnown();
+258		}
+259	
+260		public void playtest(Hero hero) {
+261			if (!Dungeon.playtest) {
+262				//Playtest
+263				//TomeOfMastery tome = new TomeOfMastery(); tome.collect();
+264				hero.HT = hero.HP = 999;
+265				hero.STR = hero.STR + 20;
+266				Dungeon.playtest = true;
+267				GLog.i("Playtest Activated");
+268	
+269				for (int i = 0; i < 199; i++) {
+270					Scroll scroll = new ScrollOfMagicalInfusion();
+271					scroll.identify().collect();
+272					Scroll scroll2 = new ScrollOfUpgrade();
+273					scroll2.identify().collect();
+274	
+275					Scroll scroll3 = new ScrollOfIdentify();
+276					scroll3.identify().collect();
+277					Scroll scroll4 = new ScrollOfRemoveCurse();
+278					scroll4.identify().collect();
+279					Scroll scroll5 = new ScrollOfPsionicBlast();
+280					scroll5.identify().collect();
+281	
+282					hero.earnExp(hero.maxExp() - hero.exp);
+283				}
+284			}
+285		}
+286	
+287		public String title() {
+288			return Messages.get(HeroClass.class, title);
+289		}
+290	
+291		public String spritesheet() {
+292	
+293			switch (this) {
+294				case WARRIOR:
+295					return Assets.WARRIOR;
+296				case MAGE:
+297					return Assets.MAGE;
+298				case ROGUE:
+299					return Assets.ROGUE;
+300				case HUNTRESS:
+301					return Assets.HUNTRESS;
+302			}
+303	
+304			return null;
+305		}
+306	
+307		public String[] perks() {
+308	
+309			switch (this) {
+310				case WARRIOR:
+311					return new String[]{
+312							Messages.get(HeroClass.class, "warrior_perk1"),
+313							Messages.get(HeroClass.class, "warrior_perk2"),
+314							Messages.get(HeroClass.class, "warrior_perk3"),
+315							Messages.get(HeroClass.class, "warrior_perk4"),
+316							Messages.get(HeroClass.class, "warrior_perk5"),
+317					};
+318				case MAGE:
+319					return new String[]{
+320							Messages.get(HeroClass.class, "mage_perk1"),
+321							Messages.get(HeroClass.class, "mage_perk2"),
+322							Messages.get(HeroClass.class, "mage_perk3"),
+323							Messages.get(HeroClass.class, "mage_perk4"),
+324							Messages.get(HeroClass.class, "mage_perk5"),
+325							Messages.get(HeroClass.class, "mage_perk6"),
+326					};
+327				case ROGUE:
+328					return new String[]{
+329							Messages.get(HeroClass.class, "rogue_perk1"),
+330							Messages.get(HeroClass.class, "rogue_perk2"),
+331							Messages.get(HeroClass.class, "rogue_perk3"),
+332							Messages.get(HeroClass.class, "rogue_perk4"),
+333							Messages.get(HeroClass.class, "rogue_perk5"),
+334							Messages.get(HeroClass.class, "rogue_perk6"),
+335					};
+336				case HUNTRESS:
+337					return new String[]{
+338							Messages.get(HeroClass.class, "huntress_perk2"),
+339							Messages.get(HeroClass.class, "huntress_perk3"),
+340							Messages.get(HeroClass.class, "huntress_perk4"),
+341							Messages.get(HeroClass.class, "huntress_perk5"),
+342							Messages.get(HeroClass.class, "huntress_perk6"),
+343							Messages.get(HeroClass.class, "huntress_perk7"),
+344					};
+345			}
+346	
+347			return null;
+348		}
+349	
+350		private static final String CLASS = "class";
+351	
+352		public void storeInBundle(Bundle bundle) {
+353			bundle.put(CLASS, toString());
+354		}
+355	
+356		public static HeroClass restoreInBundle(Bundle bundle) {
+357			String value = bundle.getString(CLASS);
+358			return value.length() > 0 ? valueOf(value) : ROGUE;
+359		}
+360	}
+361	

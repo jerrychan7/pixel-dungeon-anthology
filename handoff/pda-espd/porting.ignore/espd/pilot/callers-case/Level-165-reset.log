@@ -1,0 +1,7 @@
+
+Callers of "reset" (1):
+
+field com.github.epd.sprout.levels::Level::reset (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:165
+method      resetLevel
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:696
+

@@ -1,0 +1,1 @@
+sprite-items|full/sprite-items/round-02|5dd71e0f95c43210be47b8665e36e7ef2dca4b647ac83ba87a4f9269bd544952|说明物品精灵与投掷结算|简单发芽的物品图号与发光、地面堆弹起和坠落、投掷结算与植物生长枯萎

@@ -1,0 +1,36 @@
+**app/src/main/java/com/github/epd/sprout/items/bombs/InactiveMrDestructo.java** — 34 lines, 5 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java, app/src/main/java/com/github/epd/sprout/items/Heap.java, app/src/main/java/com/github/epd/sprout/items/bags/ScrollHolder.java, app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.bombs;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+7	
+8	public class InactiveMrDestructo extends Item {
+9	
+10		{
+11			name = Messages.get(this, "name");
+12			image = ItemSpriteSheet.INACTIVEMRD;
+13			stackable = true;
+14		}
+15	
+16		@Override
+17		public boolean isUpgradable() {
+18			return false;
+19		}
+20	
+21		@Override
+22		public boolean isIdentified() {
+23			return true;
+24		}
+25	
+26	
+27		@Override
+28		public String info() {
+29			return Messages.get(this, "desc");
+30		}
+31	
+32	
+33	}
+34	

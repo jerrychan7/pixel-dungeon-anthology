@@ -1,0 +1,86 @@
+{
+  "symbol": "melt",
+  "targets": [
+    {
+      "name": "melt",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+      "startLine": 34,
+      "id": "method:6b25ec6577208c272393adfcae6da236",
+      "qualifiedName": "com.github.epd.sprout.effects::IceBlock::melt",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "IceBlock.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "melt",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/IceBlock.java",
+        "startLine": 34,
+        "id": "method:6b25ec6577208c272393adfcae6da236",
+        "qualifiedName": "com.github.epd.sprout.effects::IceBlock::melt",
+        "language": "java"
+      },
+      "roots": [
+        "method:6b25ec6577208c272393adfcae6da236"
+      ],
+      "callers": [
+        {
+          "id": "method:810ffac1820a65b0ef61f94d919ad1bd",
+          "name": "remove",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 274,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            296
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:810ffac1820a65b0ef61f94d919ad1bd",
+          "target": "method:6b25ec6577208c272393adfcae6da236",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "iceBlock.melt"
+          },
+          "line": 296,
+          "column": 5,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "remove",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 274,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        296
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 2000,
+  "truncated": false
+}

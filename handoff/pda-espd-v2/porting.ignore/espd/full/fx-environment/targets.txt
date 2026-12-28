@@ -1,0 +1,11 @@
+app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java
+app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java
+app/src/main/java/com/github/epd/sprout/effects/Flare.java
+app/src/main/java/com/github/epd/sprout/effects/Halo.java
+app/src/main/java/com/github/epd/sprout/effects/IceBlock.java
+app/src/main/java/com/github/epd/sprout/effects/Pushing.java
+app/src/main/java/com/github/epd/sprout/effects/Ripple.java
+app/src/main/java/com/github/epd/sprout/effects/ShadowBox.java
+app/src/main/java/com/github/epd/sprout/effects/Speck.java
+app/src/main/java/com/github/epd/sprout/effects/Splash.java
+app/src/main/java/com/github/epd/sprout/effects/TorchHalo.java

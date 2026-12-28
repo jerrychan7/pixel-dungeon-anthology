@@ -1,0 +1,5 @@
+Callers of "evoke" (3):
+method com.github.epd.sprout.items::Item::evoke (java) — items/Item.java:381
+  items/wands/WandOfMagicMissile.java:123, 140, 146
+  actors/mobs/npcs/Blacksmith.java:167
+  items/weapon/melee/ShortSword.java:95, 101

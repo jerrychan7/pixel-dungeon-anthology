@@ -1,0 +1,37 @@
+
+Callers of "remove" (11):
+
+method com.github.epd.sprout.actors::Actor::remove (java) — app/src/main/java/com/github/epd/sprout/actors/Actor.java:272
+method      act
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:226, 245, 251
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:338, 350, 356
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:224, 234, 239
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:206, 217, 222
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:304
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:219, 229, 234
+
+method      update
+  app/src/main/java/com/github/epd/sprout/effects/Pushing.java:84
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:229, 240, 245
+
+method      act
+  app/src/main/java/com/github/epd/sprout/effects/Pushing.java:37
+
+method      remove
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:448
+
+method      act
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:220, 231, 237
+

@@ -1,0 +1,46 @@
+
+Callers of "text" (14):
+
+field com.github.epd.sprout.ui::RenderedTextMultiline::text (java) — app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:17
+method      WndInfoCell
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:60
+
+method      label
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:84
+
+method      onSignal
+  app/src/main/java/com/github/epd/sprout/ui/GameLog.java:68, 69, 71
+
+method      text
+  app/src/main/java/com/github/epd/sprout/ui/Toast.java:71
+
+method      Record
+  app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java:172
+
+method      text
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:59
+
+method      label
+  app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:88
+
+method      RenderedTextMultiline
+  app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:37
+
+method      MasteryTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:149
+
+method      WndChooseWay
+  app/src/main/java/com/github/epd/sprout/windows/WndChooseWay.java:35
+
+method      WndOptions
+  app/src/main/java/com/github/epd/sprout/windows/WndOptions.java:30
+
+method      WndLangs
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:98, 107, 110, 113, 169
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/windows/WndLangs.java:150, 156
+
+method      WndTitledMessage
+  app/src/main/java/com/github/epd/sprout/windows/WndTitledMessage.java:33
+

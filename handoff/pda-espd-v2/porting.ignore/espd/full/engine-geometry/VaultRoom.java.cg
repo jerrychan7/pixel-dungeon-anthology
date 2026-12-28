@@ -1,0 +1,83 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java** — 81 lines, 5 symbols · no other indexed file depends on it
+
+1	
+2	package com.github.epd.sprout.levels.rooms.special;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.Generator;
+6	import com.github.epd.sprout.items.Heap;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.items.keys.GoldenKey;
+9	import com.github.epd.sprout.items.keys.IronKey;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.Terrain;
+12	import com.github.epd.sprout.levels.painters.Painter;
+13	import com.watabou.utils.PathFinder;
+14	import com.watabou.utils.Random;
+15	
+16	public class VaultRoom extends SpecialRoom {
+17	
+18		public void paint(Level level) {
+19	
+20			Painter.fill(level, this, Terrain.WALL);
+21			Painter.fill(level, this, 1, Terrain.EMPTY);
+22	
+23			int cx = (left + right) / 2;
+24			int cy = (top + bottom) / 2;
+25			int c = cx + cy * level.getWidth();
+26	
+27			switch (Random.Int(3)) {
+28	
+29				case 0:
+30					//if (Random.Int(1)==2){
+31					level.drop(prizeUncursed(level), c).type = Heap.Type.LOCKED_CHEST;
+32					//} else {
+33					//level.drop(prize(level), c).type = Type.MONSTERBOX;
+34					//}
+35					level.addItemToSpawn(new GoldenKey(Dungeon.depth));
+36					break;
+37	
+38				case 1:
+39					Item i1,
+40							i2;
+41					do {
+42						i1 = prizeUncursed(level);
+43						i2 = prizeUncursed(level);
+44					} while (i1.getClass() == i2.getClass());
+45					level.drop(i1, c).type = Heap.Type.CRYSTAL_CHEST;
+46					level.drop(i2, c + PathFinder.NEIGHBOURS8[Random.Int(8)]).type = Heap.Type.CRYSTAL_CHEST;
+47					level.addItemToSpawn(new GoldenKey(Dungeon.depth));
+48					break;
+49	
+50				case 2:
+51					level.drop(prizeUncursed(level), c);
+52					Painter.set(level, c, Terrain.PEDESTAL);
+53					break;
+54			}
+55	
+56			entrance().set(Door.Type.LOCKED);
+57			level.addItemToSpawn(new IronKey(Dungeon.depth));
+58		}
+59	
+60		private static Item prize(Level level) {
+61			return Generator.random(Random.oneOf(Generator.Category.WAND,
+62					Generator.Category.RING, Generator.Category.ARTIFACT));
+63		}
+64	
+65	
+66		private static Item prizeUncursed(Level level) {
+67	
+68			Item item = Generator.random(Random.oneOf(Generator.Category.WAND, Generator.Category.RING, Generator.Category.ARTIFACT));
+69	
+70			if (item != null && item.cursed && item.isUpgradable()) {
+71				item.cursed = false;
+72				if (item.level < 0) {
+73					item.upgrade(-item.level);
+74				} //upgrade to even
+75			}
+76	
+77			return item;
+78		}
+79	
+80	}
+81	

@@ -1,0 +1,142 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java** — 140 lines, 14 symbols · used by 34 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java, +26 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.Blob;
+8	import com.github.epd.sprout.actors.blobs.Fire;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Thief;
+11	import com.github.epd.sprout.effects.particles.ElmoParticle;
+12	import com.github.epd.sprout.items.Heap;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.food.ChargrilledMeat;
+15	import com.github.epd.sprout.items.food.MysteryMeat;
+16	import com.github.epd.sprout.items.rings.RingOfElements.Resistance;
+17	import com.github.epd.sprout.items.scrolls.Scroll;
+18	import com.github.epd.sprout.levels.Level;
+19	import com.github.epd.sprout.messages.Messages;
+20	import com.github.epd.sprout.scenes.GameScene;
+21	import com.github.epd.sprout.ui.BuffIndicator;
+22	import com.github.epd.sprout.utils.GLog;
+23	import com.watabou.utils.Bundle;
+24	import com.watabou.utils.Random;
+25	
+26	public class Burning extends Buff implements Hero.Doom {
+27	
+28		private static final float DURATION = 8f;
+29	
+30		private float left;
+31	
+32		private static final String LEFT = "left";
+33	
+34		@Override
+35		public void storeInBundle(Bundle bundle) {
+36			super.storeInBundle(bundle);
+37			bundle.put(LEFT, left);
+38		}
+39	
+40		@Override
+41		public void restoreFromBundle(Bundle bundle) {
+42			super.restoreFromBundle(bundle);
+43			left = bundle.getFloat(LEFT);
+44		}
+45	
+46		@Override
+47		public boolean act() {
+48	
+49			if (target.isAlive()) {
+50	
+51				if (target instanceof Hero) {
+52					Buff.prolong(target, Light.class, TICK * 1.01f);
+53				}
+54	
+55				target.damage(Random.Int(1, 5), this);
+56				Buff.detach(target, Chill.class);
+57	
+58				if (target instanceof Hero) {
+59	
+60					Hero hero = (Hero) target;
+61					Item item = hero.belongings.randomUnequipped();
+62					if (item instanceof Scroll) {
+63	
+64						item = item.detach(hero.belongings.backpack);
+65						GLog.w(Messages.get(this, "up"), item.toString());
+66	
+67						Heap.burnFX(hero.pos);
+68	
+69					} else if (item instanceof MysteryMeat) {
+70	
+71						item = item.detach(hero.belongings.backpack);
+72						ChargrilledMeat steak = new ChargrilledMeat();
+73						if (!steak.collect(hero.belongings.backpack)) {
+74							Dungeon.level.drop(steak, hero.pos).sprite.drop();
+75						}
+76						GLog.w(Messages.get(this, "up"), item.toString());
+77	
+78						Heap.burnFX(hero.pos);
+79	
+80					}
+81	
+82				} else if (target instanceof Thief
+83						&& ((Thief) target).item instanceof Scroll) {
+84	
+85					((Thief) target).item = null;
+86					target.sprite.emitter().burst(ElmoParticle.FACTORY, 6);
+87				}
+88	
+89			} else {
+90				detach();
+91			}
+92	
+93			if (Level.flamable[target.pos] && Blob.volumeAt(target.pos, Fire.class) == 0) {
+94				GameScene.add(Blob.seed(target.pos, 4, Fire.class));
+95			}
+96	
+97			spend(TICK);
+98			left -= TICK;
+99	
+100			if (left <= 0
+101					|| Random.Float() > (2 + (float) target.HP / target.HT) / 3
+102					|| (Level.water[target.pos] && !target.flying)) {
+103	
+104				detach();
+105			}
+106	
+107			return true;
+108		}
+109	
+110		public void reignite(Char ch) {
+111			left = duration(ch);
+112		}
+113	
+114		@Override
+115		public int icon() {
+116			return BuffIndicator.FIRE;
+117		}
+118	
+119		@Override
+120		public String toString() {
+121			return Messages.get(this, "name");
+122		}
+123	
+124		public static float duration(Char ch) {
+125			Resistance r = ch.buff(Resistance.class);
+126			return r != null ? r.durationFactor() * DURATION : DURATION;
+127		}
+128	
+129		@Override
+130		public void onDeath() {
+131			Dungeon.fail(ResultDescriptions.BURNING);
+132			GLog.n(Messages.get(this, "die"));
+133		}
+134	
+135		@Override
+136		public String desc() {
+137			return Messages.get(this, "desc", dispTurns(left));
+138		}
+139	}
+140	

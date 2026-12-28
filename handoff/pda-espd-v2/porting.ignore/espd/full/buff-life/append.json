@@ -1,0 +1,136 @@
+{
+  "symbol": "append",
+  "targets": [
+    {
+      "name": "append",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 58,
+      "id": "method:a87ae3ad6f6bed5588e93bffb378b0b1",
+      "qualifiedName": "com.github.epd.sprout.actors.buffs::Buff::append",
+      "language": "java"
+    },
+    {
+      "name": "append",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 68,
+      "id": "method:ac8ae3d24ca916e4a3c10dd73e808fd9",
+      "qualifiedName": "com.github.epd.sprout.actors.buffs::Buff::append",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/buffs/Buff.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "append",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+        "startLine": 58,
+        "id": "method:a87ae3ad6f6bed5588e93bffb378b0b1",
+        "qualifiedName": "com.github.epd.sprout.actors.buffs::Buff::append",
+        "language": "java"
+      },
+      "roots": [
+        "method:a87ae3ad6f6bed5588e93bffb378b0b1",
+        "method:ac8ae3d24ca916e4a3c10dd73e808fd9"
+      ],
+      "callers": [
+        {
+          "id": "method:ac8ae3d24ca916e4a3c10dd73e808fd9",
+          "name": "append",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+          "startLine": 68,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            70
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d6fdf81c82c3abd1435783cb79bc814a",
+          "name": "affect",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+          "startLine": 75,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            80
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:ac8ae3d24ca916e4a3c10dd73e808fd9",
+          "target": "method:a87ae3ad6f6bed5588e93bffb378b0b1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "append"
+          },
+          "line": 70,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:d6fdf81c82c3abd1435783cb79bc814a",
+          "target": "method:a87ae3ad6f6bed5588e93bffb378b0b1",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "append"
+          },
+          "line": 80,
+          "column": 10,
+          "provenance": null
+        }
+      ],
+      "total": 2,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "append",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 68,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        70
+      ],
+      "recursive": false
+    },
+    {
+      "name": "affect",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 75,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        80
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 2,
+  "limit": 3000,
+  "truncated": false
+}

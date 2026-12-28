@@ -1,0 +1,13 @@
+
+Callers of "checkOtilukeRescued" (3):
+
+method com.github.epd.sprout::Badges::checkOtilukeRescued (java) — app/src/main/java/com/github/epd/sprout/Badges.java:132
+method      storeStock
+  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:121
+
+method      actions
+  app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:68
+
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:106
+

@@ -1,0 +1,16 @@
+
+Callers of "poison" (4):
+
+method com.github.epd.sprout.effects::MagicMissile::poison (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:122
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:53
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/sprites/VioletDragonSprite.java:51
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/sprites/AdultDragonVioletSprite.java:47
+
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:31
+

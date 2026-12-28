@@ -1,0 +1,18 @@
+**app/src/main/java/com/github/epd/sprout/levels/TownLevel.java** — 553 lines, 25 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+44	import com.github.epd.sprout.plants.Phaseshift;
+45	import com.github.epd.sprout.plants.Plant;
+46	import com.github.epd.sprout.plants.Starflower;
+47	import com.github.epd.sprout.plants.Sungrass;
+53	public class TownLevel extends Level {
+159					prize = Generator.random(Generator.Category.SEEDRICH);
+180					prize = new Sungrass.Seed().quantity(5);
+283			alter.seed(this, 33 + getWidth() * 32, 1);
+322					prize = new Phaseshift.Seed();
+328					prize = new Starflower.Seed();
+374					WellWater.affectCell(cell);
+413			Plant plant = plants.get(cell);
+414			if (plant != null) {
+415				plant.activate(ch);
+482			Plant plant = plants.get(cell);
+483			if (plant != null) {
+484				plant.activate(mob);

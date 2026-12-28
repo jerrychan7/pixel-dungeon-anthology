@@ -1,0 +1,101 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanCorner.java** — 99 lines, 8 symbols · used by 16 files: app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java, app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java, app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java, app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, +8 more
+
+1	
+2	package com.github.epd.sprout.actors.mobs.npcs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.levels.Level;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.SokobanCornerSheepSprite;
+10	import com.github.epd.sprout.utils.GLog;
+11	import com.watabou.utils.Random;
+12	
+13	public class SheepSokobanCorner extends NPC {
+14	
+15		private static final String[] QUOTES = {Messages.get(SheepSokoban.class, "one"), Messages.get(SheepSokoban.class, "two"), Messages.get(SheepSokoban.class, "three"), Messages.get(SheepSokoban.class, "four")};
+16	
+17		{
+18			name = Messages.get(SheepSokobanCorner.class, "name");
+19			spriteClass = SokobanCornerSheepSprite.class;
+20	
+21			properties.add(Property.IMMOVABLE);
+22		}
+23	
+24	
+25		@Override
+26		protected boolean act() {
+27			throwItem();
+28			return super.act();
+29		}
+30	
+31		@Override
+32		public void damage(int dmg, Object src) {
+33		}
+34	
+35		@Override
+36		public void add(Buff buff) {
+37		}
+38	
+39		@Override
+40		public String description() {
+41			return Messages.get(SheepSokobanCorner.class, "desc");
+42		}
+43	
+44	/*  -W-1 -W  -W+1
+45	 *  -1    P  +1
+46	 *  W-1   W  W+1
+47	 * 
+48	 */
+49	
+50		@Override
+51		public boolean interact() {
+52			int curPos = pos;
+53			int movPos = pos;
+54			int width = Dungeon.level.getWidth();
+55			boolean moved = false;
+56			int posDif = Dungeon.hero.pos - curPos;
+57	
+58			if (posDif == 1) {
+59				movPos = curPos - 1;
+60			} else if (posDif == -1) {
+61				movPos = curPos + 1;
+62			} else if (posDif == width) {
+63				movPos = curPos - width;
+64			} else if (posDif == -width) {
+65				movPos = curPos + width;
+66			} else if (posDif == -width + 1) {
+67				movPos = curPos + width - 1;
+68	
+69			} else if (posDif == -width - 1) {
+70				movPos = curPos + width + 1;
+71	
+72			} else if (posDif == width + 1) {
+73				movPos = curPos - (width + 1);
+74	
+75			} else if (posDif == width - 1) {
+76				movPos = curPos - (width - 1);
+77			}
+78	
+79			if (movPos != pos && (Level.passable[movPos] || Level.avoid[movPos]) && Actor.findChar(movPos) == null) {
+80	
+81				moveSprite(curPos, movPos);
+82				move(movPos);
+83				moved = true;
+84	
+85			}
+86	
+87			if (moved) {
+88				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+89				Dungeon.hero.move(curPos);
+90			}
+91	
+92			GLog.n(Messages.get(SheepSokoban.class, "sheepname") + Random.element(QUOTES));
+93	
+94			return true;
+95	
+96		}
+97	
+98	}
+99	

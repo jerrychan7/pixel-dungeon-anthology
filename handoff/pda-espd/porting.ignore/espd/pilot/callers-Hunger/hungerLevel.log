@@ -1,0 +1,5 @@
+
+Callers of "hungerLevel" (0):
+
+method com.github.epd.sprout.actors.buffs::Hunger::hungerLevel (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java:113
+[i] No callers found for "hungerLevel"

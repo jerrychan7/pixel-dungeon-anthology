@@ -1,0 +1,7 @@
+
+Callers of "initHero" (1):
+
+method com.github.epd.sprout.actors.hero::HeroClass::initHero (java) — app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java:72
+method      init
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:227
+

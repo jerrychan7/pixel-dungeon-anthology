@@ -1,0 +1,321 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java** — 319 lines, 33 symbols · used by 34 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java, +26 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.melee.relic;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.actors.mobs.Gullin;
+9	import com.github.epd.sprout.actors.mobs.Kupua;
+10	import com.github.epd.sprout.actors.mobs.MineSentinel;
+11	import com.github.epd.sprout.actors.mobs.Otiluke;
+12	import com.github.epd.sprout.actors.mobs.Zot;
+13	import com.github.epd.sprout.actors.mobs.ZotPhase;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.weapon.Weapon;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.github.epd.sprout.utils.Utils;
+19	import com.watabou.utils.Bundle;
+20	import com.watabou.utils.Random;
+21	
+22	public class RelicMeleeWeapon extends Weapon {
+23	
+24		private int tier;
+25	
+26		private static final float TIME_TO_EQUIP = 1f;
+27	
+28		public Buff passiveBuff;
+29		protected Buff activeBuff;
+30	
+31		// level is used internally to track upgrades to artifacts, size/logic
+32		// varies per artifact.
+33		// already inherited from item superclass
+34		// exp is used to count progress towards levels for some artifacts
+35		protected int exp = 0;
+36		// levelCap is the artifact's maximum level
+37		protected int levelCap = 0;
+38	
+39		// the current artifact charge
+40		public int charge = 0;
+41	
+42		// the maximum charge, varies per artifact, not all artifacts use this.
+43		public int chargeCap = 0;
+44	
+45		// used by some artifacts to keep track of duration of effects or cooldowns
+46		// to use.
+47		protected int cooldown = 0;
+48	
+49		public RelicMeleeWeapon(int tier, float acu, float dly) {
+50			super();
+51	
+52			this.tier = tier;
+53	
+54			ACU = acu;
+55			DLY = dly;
+56	
+57			STR = typicalSTR();
+58	
+59			MIN = min();
+60			MAX = max();
+61			reinforced = true;
+62		}
+63	
+64		private int min() {
+65			return tier;
+66		}
+67	
+68		private int max() {
+69			return (int) ((tier * tier - tier + 10) / ACU * DLY);
+70		}
+71	
+72		@Override
+73		public boolean doEquip(Hero hero) {
+74	
+75			activate(hero);
+76	
+77			return super.doEquip(hero);
+78	
+79		}
+80	
+81	
+82		@Override
+83		public void activate(Hero hero) {
+84			passiveBuff = passiveBuff();
+85			passiveBuff.attachTo(hero);
+86		}
+87	
+88		@Override
+89		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+90	
+91			if (super.doUnequip(hero, collect, single)) {
+92	
+93				if (passiveBuff != null) {
+94					passiveBuff.detach();
+95					passiveBuff = null;
+96				}
+97	
+98				hero.belongings.weapon = null;
+99				return true;
+100	
+101			} else {
+102	
+103				return false;
+104	
+105			}
+106		}
+107	
+108	
+109		protected WeaponBuff passiveBuff() {
+110			return null;
+111		}
+112	
+113		public class WeaponBuff extends Buff {
+114	
+115			public int level() {
+116				return level;
+117			}
+118	
+119			public boolean isCursed() {
+120				return cursed;
+121			}
+122	
+123		}
+124	
+125		@Override
+126		public void proc(Char attacker, Char defender, int damage) {
+127	
+128			if (defender instanceof Gullin
+129					|| defender instanceof Kupua
+130					|| defender instanceof MineSentinel
+131					|| defender instanceof Otiluke
+132					|| defender instanceof Zot
+133					|| defender instanceof ZotPhase) {
+134	
+135				//damage*=2;
+136	
+137				defender.damage(Random.Int(damage, damage * 2), this);
+138			}
+139	
+140	
+141			if (enchantment != null) {
+142				enchantment.proc(this, attacker, defender, damage);
+143			}
+144		}
+145	
+146	
+147		@Override
+148		public Item upgrade() {
+149			return upgrade(false);
+150		}
+151	
+152		@Override
+153		public Item upgrade(boolean enchant) {
+154			STR--;
+155			MIN++;
+156			MAX += tier;
+157	
+158			if (enchant) {
+159				GLog.i(Messages.get(RelicMeleeWeapon.class, "refuse"));
+160			}
+161			return super.upgrade(false);
+162	
+163		}
+164	
+165		public Item safeUpgrade() {
+166			return upgrade(enchantment != null);
+167		}
+168	
+169	
+170		@Override
+171		public Item degrade() {
+172			STR++;
+173			MIN--;
+174			MAX -= tier;
+175			return super.degrade();
+176		}
+177	
+178		public int typicalSTR() {
+179			return 8 + tier * 2;
+180		}
+181	
+182		@Override
+183		public String info() {
+184	
+185			final String p = "\n\n";
+186	
+187			StringBuilder info = new StringBuilder(desc());
+188	
+189			String quality = levelKnown && level != 0 ? (level > 0 ? Messages.get(RelicMeleeWeapon.class, "upgraded")
+190					: Messages.get(RelicMeleeWeapon.class, "degraded")) : "";
+191			info.append(p);
+192			info.append(Messages.get(RelicMeleeWeapon.class, "this", name, Utils.indefinite(quality)));
+193			info.append(Messages.get(RelicMeleeWeapon.class, "this2", tier));
+194	
+195			if (levelKnown) {
+196				info.append(Messages.get(RelicMeleeWeapon.class, "avgdmg",
+197						Math.round((MIN) * (imbue == Imbue.LIGHT ? 0.75f : (imbue == Imbue.HEAVY ? 1.5f : 1))), Math.round((MAX) * (imbue == Imbue.LIGHT ? 0.75f : (imbue == Imbue.HEAVY ? 1.5f : 1)))));
+198			} else {
+199				info.append(Messages.get(RelicMeleeWeapon.class, "typicaldmg", min(), max(), typicalSTR()));
+200				if (typicalSTR() > Dungeon.hero.STR()) {
+201					info.append(Messages.get(RelicMeleeWeapon.class, "pheavy"));
+202				}
+203			}
+204	
+205			if (DLY != 1f) {
+206				info.append(Messages.get(RelicMeleeWeapon.class, "rather") + (DLY < 1f ? Messages.get(RelicMeleeWeapon.class, "fast") : Messages.get(RelicMeleeWeapon.class, "slow")));
+207				if (ACU != 1f) {
+208					if ((ACU > 1f) == (DLY < 1f)) {
+209						info.append(Messages.get(RelicMeleeWeapon.class, "and"));
+210					} else {
+211						info.append(Messages.get(RelicMeleeWeapon.class, "but"));
+212					}
+213					info.append(ACU > 1f ? Messages.get(RelicMeleeWeapon.class, "ac") : Messages.get(RelicMeleeWeapon.class, "inac"));
+214				}
+215				info.append(Messages.get(RelicMeleeWeapon.class, "weapon"));
+216			} else if (ACU != 1f) {
+217				info.append(Messages.get(RelicMeleeWeapon.class, "rather")
+218						+ (ACU > 1f ? Messages.get(RelicMeleeWeapon.class, "ac") : Messages.get(RelicMeleeWeapon.class, "inac")) + Messages.get(RelicMeleeWeapon.class, "weapon"));
+219			}
+220			switch (imbue) {
+221				case LIGHT:
+222					info.append(Messages.get(RelicMeleeWeapon.class, "lighter"));
+223					break;
+224				case HEAVY:
+225					info.append(Messages.get(RelicMeleeWeapon.class, "heavier"));
+226					break;
+227				case NONE:
+228			}
+229	
+230			if (enchantment != null) {
+231				info.append(Messages.get(RelicMeleeWeapon.class, "enchanted"));
+232			}
+233	
+234			if (reinforced) {
+235				info.append(Messages.get(RelicMeleeWeapon.class, "reinforced"));
+236			}
+237	
+238			if (charge >= chargeCap) {
+239				info.append(Messages.get(RelicMeleeWeapon.class, "fullcharge"));
+240			} else {
+241				info.append(Messages.get(RelicMeleeWeapon.class, "charge", charge, chargeCap));
+242			}
+243			if (levelKnown
+244				//&& Dungeon.hero.belongings.backpack.items.contains(this)
+245					) {
+246				if (STR > Dungeon.hero.STR()) {
+247					info.append(p);
+248					info.append(Messages.get(RelicMeleeWeapon.class, "decreased", name));
+249				}
+250				if (STR < Dungeon.hero.STR()) {
+251					info.append(p);
+252					info.append(Messages.get(RelicMeleeWeapon.class, "increased", name));
+253				}
+254			}
+255	
+256			if (isEquipped(Dungeon.hero)) {
+257				info.append(p);
+258				info.append(Messages.get(RelicMeleeWeapon.class, "atready", name)
+259						+ (cursed ? Messages.get(RelicMeleeWeapon.class, "equipcursed") : ""));
+260			} else {
+261				if (cursedKnown && cursed) {
+262					info.append(p);
+263					info.append(Messages.get(RelicMeleeWeapon.class, "knowncursed", name));
+264				}
+265			}
+266	
+267			return info.toString();
+268		}
+269	
+270		@Override
+271		public int price() {
+272			int price = 20 * (1 << (tier - 1));
+273			if (enchantment != null) {
+274				price *= 1.5;
+275			}
+276			if (cursed && cursedKnown) {
+277				price /= 2;
+278			}
+279			if (levelKnown) {
+280				if (level > 0) {
+281					price *= (level + 1);
+282				} else if (level < 0) {
+283					price /= (1 - level);
+284				}
+285			}
+286			if (price < 1) {
+287				price = 1;
+288			}
+289			return price;
+290		}
+291	
+292		@Override
+293		public Item random() {
+294			super.random();
+295	
+296			if (Random.Int(10 + level) == 0) {
+297				enchant();
+298			}
+299	
+300			return this;
+301		}
+302	
+303		private static final String CHARGE = "charge";
+304	
+305		@Override
+306		public void storeInBundle(Bundle bundle) {
+307			super.storeInBundle(bundle);
+308			bundle.put(CHARGE, charge);
+309		}
+310	
+311		@Override
+312		public void restoreFromBundle(Bundle bundle) {
+313			super.restoreFromBundle(bundle);
+314			charge = bundle.getInt(CHARGE);
+315		}
+316	}
+317	
+318	
+319	

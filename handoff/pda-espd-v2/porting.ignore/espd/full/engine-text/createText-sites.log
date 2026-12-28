@@ -1,0 +1,13 @@
+
+Callers of "createText" (3):
+
+method com.github.epd.sprout.scenes::PixelScene::createText (java) — app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:200
+method      PerksTab
+  app/src/main/java/com/github/epd/sprout/windows/WndClass.java:96
+
+method      createText
+  app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:201
+
+method      WndList
+  app/src/main/java/com/github/epd/sprout/windows/WndList.java:31
+

@@ -1,0 +1,156 @@
+21	public class BuffIndicator extends Component {
+23		public static final int NONE = -1;
+25		public static final int MIND_VISION = 0;
+26		public static final int LEVITATION = 1;
+27		public static final int FIRE = 2;
+28		public static final int POISON = 3;
+29		public static final int PARALYSIS = 4;
+30		public static final int HUNGER = 5;
+31		public static final int STARVATION = 6;
+32		public static final int SLOW = 7;
+33		public static final int OOZE = 8;
+34		public static final int AMOK = 9;
+35		public static final int TERROR = 10;
+36		public static final int ROOTS = 11;
+37		public static final int INVISIBLE = 12;
+38		public static final int SHADOWS = 13;
+39		public static final int WEAKNESS = 14;
+40		public static final int FROST = 15;
+41		public static final int BLINDNESS = 16;
+42		public static final int COMBO = 17;
+43		public static final int FURY = 18;
+44		public static final int HEALING = 19;
+45		public static final int ARMOR = 20;
+46		public static final int HEART = 21;
+47		public static final int LIGHT = 22;
+48		public static final int CRIPPLE = 23;
+49		public static final int BARKSKIN = 24;
+50		public static final int IMMUNITY = 25;
+51		public static final int BLEEDING = 26;
+52		public static final int MARK = 27;
+53		public static final int DEFERRED = 28;
+54		public static final int DROWSY = 29;
+55		public static final int MAGIC_SLEEP = 30;
+56		public static final int THORNS = 31;
+57		public static final int FORESIGHT = 32;
+58		public static final int VERTIGO = 33;
+59		public static final int RECHARGING = 34;
+60		public static final int LOCKED_FLOOR = 35;
+61		public static final int CORRUPT = 36;
+62		public static final int BLESS = 37;
+63		public static final int HASTE = 38;
+64		public static final int REGEN = 39;
+65		public static final int COUNTDOWN = 40;
+66		public static final int MOON_FURY = 41;
+67		public static final int DEWCHARGE = 42;
+68		public static final int DISPEL = 43;
+71		public static final int SIZE = 7;
+73		private static BuffIndicator heroInstance;
+75		private SmartTexture texture;
+76		private TextureFilm film;
+78		private LinkedHashMap<Buff, BuffIcon> buffIcons = new LinkedHashMap<>();
+79		private boolean needsRefresh;
+81		private Char ch;
+83		public BuffIndicator(Char ch) {
+84			super();
+86			this.ch = ch;
+87			if (ch == Dungeon.hero) {
+88				heroInstance = this;
+89			}
+90		}
+92		@Override
+93		public void destroy() {
+94			super.destroy();
+96			if (this == heroInstance) {
+97				heroInstance = null;
+98			}
+99		}
+101		@Override
+102		protected void createChildren() {
+103			texture = TextureCache.get(Assets.BUFFS_SMALL);
+104			film = new TextureFilm(texture, SIZE, SIZE);
+105		}
+107		@Override
+108		public synchronized void update() {
+109			super.update();
+110			if (needsRefresh) {
+111				layout();
+112				needsRefresh = false;
+113			}
+114		}
+116		@Override
+117		protected void layout() {
+119			ArrayList<Buff> newBuffs = new ArrayList<>();
+120			for (Buff buff : ch.buffs()) {
+121				if (buff.icon() != NONE) {
+122					newBuffs.add(buff);
+123				}
+124			}
+126			//remove any icons no longer present
+127			for (Buff buff : buffIcons.keySet().toArray(new Buff[0])) {
+128				if (!newBuffs.contains(buff)) {
+129					Image icon = buffIcons.get(buff).icon;
+130					icon.origin.set(SIZE / 2);
+131					add(icon);
+132					add(new AlphaTweener(icon, 0, 0.6f) {
+133						@Override
+134						protected void updateValues(float progress) {
+135							super.updateValues(progress);
+136							image.scale.set(1 + 5 * progress);
+137						}
+139						@Override
+140						protected void onComplete() {
+141							image.killAndErase();
+142						}
+143					});
+145					buffIcons.get(buff).destroy();
+146					remove(buffIcons.get(buff));
+147					buffIcons.remove(buff);
+148				}
+149			}
+151			//add new icons
+152			for (Buff buff : newBuffs) {
+153				if (!buffIcons.containsKey(buff)) {
+154					BuffIcon icon = new BuffIcon(buff);
+155					add(icon);
+156					buffIcons.put(buff, icon);
+157				}
+158			}
+160			//layout
+161			int pos = 0;
+162			for (BuffIcon icon : buffIcons.values()) {
+163				icon.updateIcon();
+164				icon.setRect(x + pos * (SIZE + 2), y, 9, 12);
+165				pos++;
+166			}
+167		}
+169		private class BuffIcon extends Button {
+170			private Buff buff;
+171			public Image icon;
+173			public BuffIcon(Buff buff) {
+174				super();
+175				this.buff = buff;
+177				icon = new Image(texture);
+178				icon.frame(film.get(buff.icon()));
+179				add(icon);
+180			}
+182			public void updateIcon() {
+183				icon.frame(film.get(buff.icon()));
+184			}
+186			@Override
+187			protected void layout() {
+188				super.layout();
+189				icon.x = this.x + 1;
+190				icon.y = this.y + 2;
+191			}
+193			@Override
+194			protected void onClick() {
+195				GameScene.show(new WndInfoBuff(buff));
+196			}
+197		}
+199		public static void refreshHero() {
+200			if (heroInstance != null) {
+201				heroInstance.needsRefresh = true;
+202			}
+203		}
+204	}

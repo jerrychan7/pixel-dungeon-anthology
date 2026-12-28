@@ -1,0 +1,76 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndChallenges.java** — 74 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java, app/src/main/java/com/github/epd/sprout/ui/Window.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.scenes.PixelScene;
+8	import com.github.epd.sprout.ui.CheckBox;
+9	import com.github.epd.sprout.ui.Window;
+10	import com.watabou.noosa.RenderedText;
+11	
+12	import java.util.ArrayList;
+13	
+14	public class WndChallenges extends Window {
+15	
+16		private static final int WIDTH = 108;
+17		private static final int TTL_HEIGHT = 12;
+18		private static final int BTN_HEIGHT = 18;
+19		private static final int GAP = 1;
+20	
+21		private boolean editable;
+22		private ArrayList<CheckBox> boxes;
+23	
+24		public WndChallenges(int checked, boolean editable) {
+25	
+26			super();
+27	
+28			this.editable = editable;
+29	
+30			RenderedText title = PixelScene.renderText(Messages.get(this, "title"), 9);
+31			title.hardlight(TITLE_COLOR);
+32			title.x = PixelScene.align(camera, (WIDTH - title.width()) / 2);
+33			title.y = PixelScene.align(camera, (TTL_HEIGHT - title.height()) / 2);
+34			PixelScene.align(title);
+35			add(title);
+36	
+37			boxes = new ArrayList<CheckBox>();
+38	
+39			float pos = TTL_HEIGHT;
+40			for (int i = 0; i < Challenges.NAMES.length; i++) {
+41	
+42				CheckBox cb = new CheckBox(Challenges.NAMES[i]);
+43				cb.checked((checked & Challenges.MASKS[i]) != 0);
+44				cb.active = editable;
+45	
+46				if (i > 0) {
+47					pos += GAP;
+48				}
+49				cb.setRect(0, pos, WIDTH, BTN_HEIGHT);
+50				pos = cb.bottom();
+51	
+52				add(cb);
+53				boxes.add(cb);
+54			}
+55	
+56			resize(WIDTH, (int) pos);
+57		}
+58	
+59		@Override
+60		public void onBackPressed() {
+61	
+62			if (editable) {
+63				int value = 0;
+64				for (int i = 0; i < boxes.size(); i++) {
+65					if (boxes.get(i).checked()) {
+66						value |= Challenges.MASKS[i];
+67					}
+68				}
+69				ShatteredPixelDungeon.challenges(value);
+70			}
+71	
+72			super.onBackPressed();
+73		}
+74	}

@@ -1,0 +1,97 @@
+**app/src/main/java/com/github/epd/sprout/ui/DangerIndicator.java** — 95 lines, 13 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/ui/StatusPane.java, app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java, app/src/main/java/com/github/epd/sprout/ui/Tag.java
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.mobs.Mob;
+6	import com.github.epd.sprout.scenes.PixelScene;
+7	import com.watabou.noosa.BitmapText;
+8	import com.watabou.noosa.Camera;
+9	import com.watabou.noosa.Image;
+10	
+11	public class DangerIndicator extends Tag {
+12	
+13		public static final int COLOR = 0xFF4C4C;
+14	
+15		private BitmapText number;
+16		private Image icon;
+17	
+18		private int enemyIndex = 0;
+19	
+20		private int lastNumber = -1;
+21	
+22		public DangerIndicator() {
+23			super(0xFF4C4C);
+24	
+25			setSize(24, 16);
+26	
+27			visible = false;
+28		}
+29	
+30		@Override
+31		protected void createChildren() {
+32			super.createChildren();
+33	
+34			number = new BitmapText(PixelScene.font1x);
+35			add(number);
+36	
+37			icon = Icons.SKULL.get();
+38			add(icon);
+39		}
+40	
+41		@Override
+42		protected void layout() {
+43			super.layout();
+44	
+45			icon.x = right() - 10;
+46			icon.y = y + (height - icon.height) / 2;
+47	
+48			placeNumber();
+49		}
+50	
+51		private void placeNumber() {
+52			number.x = right() - 11 - number.width();
+53			number.y = PixelScene.align(y + (height - number.baseLine()) / 2);
+54		}
+55	
+56		@Override
+57		public void update() {
+58	
+59			if (Dungeon.hero.isAlive()) {
+60				int v = Dungeon.hero.visibleEnemies();
+61				if (v != lastNumber) {
+62					lastNumber = v;
+63					if (visible = lastNumber > 0) {
+64						number.text(Integer.toString(lastNumber));
+65						number.measure();
+66						placeNumber();
+67	
+68						flash();
+69					}
+70				}
+71			} else {
+72				visible = false;
+73			}
+74	
+75			super.update();
+76		}
+77	
+78		@Override
+79		protected void onClick() {
+80	
+81			if (Dungeon.hero.visibleEnemies() > 0) {
+82	
+83				Mob target = Dungeon.hero.visibleEnemy(enemyIndex++);
+84	
+85				HealthIndicator.instance.target(target == HealthIndicator.instance
+86						.target() ? null : target);
+87	
+88				if (Dungeon.hero.curAction == null) {
+89					Camera.main.target = null;
+90					Camera.main.focusOn(target.sprite);
+91				}
+92			}
+93		}
+94	}
+95	

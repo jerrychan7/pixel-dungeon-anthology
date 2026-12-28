@@ -1,0 +1,13 @@
+
+Callers of "countIronKeys" (3):
+
+method com.github.epd.sprout.actors.hero::Belongings::countIronKeys (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:126
+method      collect
+  app/src/main/java/com/github/epd/sprout/items/keys/IronKey.java:34
+
+method      onDetach
+  app/src/main/java/com/github/epd/sprout/items/keys/IronKey.java:42
+
+method      createChildren
+  app/src/main/java/com/github/epd/sprout/ui/StatusPane.java:101
+

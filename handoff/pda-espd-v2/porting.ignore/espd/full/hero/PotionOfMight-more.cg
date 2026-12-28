@@ -1,0 +1,41 @@
+**app/src/main/java/com/github/epd/sprout/items/potions/PotionOfMight.java** — 39 lines, 5 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java, app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+
+1	
+2	package com.github.epd.sprout.items.potions;
+3	
+4	import com.github.epd.sprout.actors.hero.Hero;
+5	import com.github.epd.sprout.messages.Messages;
+6	import com.github.epd.sprout.sprites.CharSprite;
+7	import com.github.epd.sprout.utils.GLog;
+8	
+9	public class PotionOfMight extends Potion {
+10	
+11		{
+12			initials = 6;
+13			name = Messages.get(this, "name");
+14	
+15			bones = true;
+16		}
+17	
+18		@Override
+19		public void apply(Hero hero) {
+20			setKnown();
+21	
+22			hero.STR++;
+23			hero.HT += 5;
+24			hero.HP += 5;
+25			hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "msg_1"));
+26			GLog.p(Messages.get(this, "msg_2"));
+27		}
+28	
+29		@Override
+30		public String desc() {
+31			return Messages.get(this, "desc");
+32		}
+33	
+34		@Override
+35		public int price() {
+36			return isKnown() ? 200 * quantity : super.price();
+37		}
+38	}
+39	

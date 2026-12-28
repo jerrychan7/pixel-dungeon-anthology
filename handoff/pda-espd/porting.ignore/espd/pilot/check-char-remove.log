@@ -1,0 +1,16 @@
+**onRemove** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Char.java:472
+**Signature:** `void ()`
+
+```java
+472		@Override
+473		protected synchronized void onRemove() {
+474			for (Buff buff : buffs.toArray(new Buff[0])) {
+475				buff.detach();
+476			}
+477		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** detach (app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:35)
+**Called by ←** onRemove (app/src/main/java/com/github/epd/sprout/actors/Actor.java:51) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/Char.java:472], onRemove (app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:283)

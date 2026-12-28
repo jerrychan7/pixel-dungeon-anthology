@@ -1,0 +1,93 @@
+**process** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/Actor.java:158
+**Signature:** `void ()`
+
+```java
+158		public static void process() {
+159	
+160			boolean doNext;
+161			boolean interrupted = false;
+162	
+163			do {
+164	
+165				current = null;
+166	
+167				if (!interrupted) {
+168					now = Float.MAX_VALUE;
+169					for (Actor actor : all) {
+170						//Order of actions when time is equal:
+171						//1. Hero
+172						//2. Other Chars
+173						//3. Other Actors (e.g. blobs)
+174						if (actor.time < now || (actor instanceof Hero && actor.time == now)
+175								|| (actor instanceof Char && actor.time == now && !(current instanceof Hero))) {
+176							now = actor.time;
+177							current = actor;
+178						}
+179					}
+180				}
+181	
+182				if (current != null) {
+183	
+184					Actor acting = current;
+185	
+186					if (acting instanceof Char && ((Char) acting).sprite != null) {
+187						// If it's character's turn to act, but its sprite
+188						// is moving, wait till the movement is over
+189						try {
+190							synchronized (((Char) acting).sprite) {
+191								if (((Char) acting).sprite.isMoving) {
+192									((Char) acting).sprite.wait();
+193								}
+194							}
+195						} catch (InterruptedException e) {
+196							interrupted = true;
+197						}
+198					}
+199	
+200					interrupted = interrupted || Thread.interrupted();
+201	
+202					if (interrupted) {
+203						doNext = false;
+204						current = null;
+205					} else {
+206						doNext = acting.act();
+207						if (doNext && !Dungeon.hero.isAlive()) {
+208							doNext = false;
+209							current = null;
+210						}
+211					}
+212				} else {
+213					doNext = false;
+214				}
+215	
+216				if (!doNext) {
+217					synchronized (Thread.currentThread()) {
+218	
+219						interrupted = interrupted || Thread.interrupted();
+220	
+221						if (interrupted) {
+222							current = null;
+223							interrupted = false;
+224						}
+225	
+226						synchronized (GameScene.class) {
+227							//signals to the gamescene that actor processing is finished for now
+228							GameScene.class.notify();
+229						}
+230	
+231						try {
+232							Thread.currentThread().wait();
+233						} catch (InterruptedException e) {
+234							interrupted = true;
+235						}
+236					}
+237				}
+238	
+239			} while (true);
+240		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** act (app/src/main/java/com/github/epd/sprout/actors/Actor.java:28), isAlive (app/src/main/java/com/github/epd/sprout/actors/Char.java:312), Float (app/src/main/java/com/watabou/utils/Random.java:13)
+**Called by ←** run (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:414)

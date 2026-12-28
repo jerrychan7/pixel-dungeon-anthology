@@ -1,0 +1,36 @@
+**app/src/main/java/com/watabou/noosa/Game.java** — 316 lines, 46 symbols · used by 101 files: app/src/main/java/com/github/epd/sprout/ShatteredPixelDungeon.java, app/src/main/java/com/github/epd/sprout/Badges.java, app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/Preferences.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/effects/BadgeBanner.java, +93 more
+
+285				scene.destroy();
+286			}
+287			scene = requestedScene;
+288			scene.create();
+289	
+290			Game.elapsed = 0f;
+291			Game.timeScale = 1f;
+292		}
+293	
+294		protected void update() {
+295			Game.elapsed = Game.timeScale * step * 0.001f;
+296	
+297			synchronized (motionEvents) {
+298				Touchscreen.processTouchEvents(motionEvents);
+299				motionEvents.clear();
+300			}
+301			synchronized (keysEvents) {
+302				Keys.processTouchEvents(keysEvents);
+303				keysEvents.clear();
+304			}
+305	
+306			scene.update();
+307			Camera.updateAll();
+308		}
+309	
+310		public interface SceneChangeCallback {
+311			void beforeCreate();
+312	
+313			void afterCreate();
+314		}
+315	}
+316	
+
+(lines 285–316 of 316 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

@@ -1,0 +1,770 @@
+**app/src/main/java/com/watabou/noosa/Gizmo.java** — 82 lines, 19 symbols · used by 103 files: app/src/main/java/com/github/epd/sprout/effects/IceBlock.java, app/src/main/java/com/watabou/noosa/Camera.java, app/src/main/java/com/watabou/noosa/Group.java, app/src/main/java/com/watabou/noosa/Visual.java, app/src/main/java/com/watabou/noosa/tweeners/Tweener.java, app/src/main/java/com/github/epd/sprout/ui/Toolbar.java, app/src/main/java/com/watabou/noosa/BitmapText.java, app/src/main/java/com/watabou/noosa/Image.java, +95 more
+
+1	
+2	package com.watabou.noosa;
+3	
+4	public class Gizmo {
+5	
+6		public boolean exists;
+7		public boolean alive;
+8		public boolean active;
+9		public boolean visible;
+10	
+11		public Group parent;
+12	
+13		public Camera camera;
+14	
+15		public Gizmo() {
+16			exists = true;
+17			alive = true;
+18			active = true;
+19			visible = true;
+20		}
+21	
+22		public void destroy() {
+23			parent = null;
+24		}
+25	
+26		public void update() {
+27		}
+28	
+29		public void draw() {
+30		}
+31	
+32		public void kill() {
+33			alive = false;
+34			exists = false;
+35		}
+36	
+37		// Not exactly opposite to "kill" method
+38		public void revive() {
+39			alive = true;
+40			exists = true;
+41		}
+42	
+43		public Camera camera() {
+44			if (camera != null) {
+45				return camera;
+46			} else if (parent != null) {
+47				return this.camera = parent.camera();
+48			} else {
+49				return null;
+50			}
+51		}
+52	
+53		public boolean isVisible() {
+54			if (parent == null) {
+55				return visible;
+56			} else {
+57				return visible && parent.isVisible();
+58			}
+59		}
+60	
+61		public boolean isActive() {
+62			if (parent == null) {
+63				return active;
+64			} else {
+65				return active && parent.isActive();
+66			}
+67		}
+68	
+69		public void killAndErase() {
+70			kill();
+71			if (parent != null) {
+72				parent.erase(this);
+73			}
+74		}
+75	
+76		public void remove() {
+77			if (parent != null) {
+78				parent.remove(this);
+79			}
+80		}
+81	}
+82	
+**app/src/main/java/com/watabou/noosa/PseudoPixel.java** — 29 lines, 6 symbols · used by 1 file: app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.watabou.noosa;
+3	
+4	import com.watabou.gltextures.TextureCache;
+5	
+6	public class PseudoPixel extends Image {
+7	
+8		public PseudoPixel() {
+9			super(TextureCache.createSolid(0xFFFFFFFF));
+10		}
+11	
+12		public PseudoPixel(float x, float y, int color) {
+13	
+14			this();
+15	
+16			this.x = x;
+17			this.y = y;
+18			color(color);
+19		}
+20	
+21		public void size(float w, float h) {
+22			scale.set(w, h);
+23		}
+24	
+25		public void size(float value) {
+26			scale.set(value);
+27		}
+28	}
+29	
+**app/src/main/java/com/watabou/utils/ColorMath.java** — 46 lines, 5 symbols · used by 11 files: app/src/main/java/com/github/epd/sprout/effects/Fireball.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, app/src/main/java/com/github/epd/sprout/effects/Speck.java, app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java, app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java, +3 more
+
+1	
+2	package com.watabou.utils;
+3	
+4	public class ColorMath {
+5	
+6		public static int interpolate(int A, int B, float p) {
+7	
+8			if (p <= 0) {
+9				return A;
+10			} else if (p >= 1) {
+11				return B;
+12			}
+13	
+14			int ra = A >> 16;
+15			int ga = (A >> 8) & 0xFF;
+16			int ba = A & 0xFF;
+17	
+18			int rb = B >> 16;
+19			int gb = (B >> 8) & 0xFF;
+20			int bb = B & 0xFF;
+21	
+22			float p1 = 1 - p;
+23	
+24			int r = (int) (p1 * ra + p * rb);
+25			int g = (int) (p1 * ga + p * gb);
+26			int b = (int) (p1 * ba + p * bb);
+27	
+28			return (r << 16) + (g << 8) + b;
+29		}
+30	
+31		public static int interpolate(float p, int... colors) {
+32			if (p <= 0) {
+33				return colors[0];
+34			} else if (p >= 1) {
+35				return colors[colors.length - 1];
+36			}
+37			int segment = (int) ((colors.length - 1) * p);
+38			return interpolate(colors[segment], colors[segment + 1], (p * (colors.length - 1)) % 1);
+39		}
+40	
+41		public static int random(int a, int b) {
+42			return interpolate(a, b, Random.Float());
+43		}
+44	
+45	}
+46	
+**app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java** — 48 lines, 5 symbols · used by 22 files: app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java, +14 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.DungeonTilemap;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.watabou.noosa.particles.Emitter;
+8	import com.watabou.utils.Random;
+9	
+10	public class BlobEmitter extends Emitter {
+11	
+12		private Blob blob;
+13	
+14		public BlobEmitter(Blob blob) {
+15	
+16			super();
+17	
+18			this.blob = blob;
+19			blob.use(this);
+20		}
+21	
+22		@Override
+23		protected void emit(int index) {
+24	
+25			if (blob.volume <= 0) {
+26				return;
+27			}
+28	
+29			if (blob.area.isEmpty())
+30				blob.setupArea();
+31	
+32			int[] map = blob.cur;
+33			float size = DungeonTilemap.SIZE;
+34	
+35			int cell;
+36			for (int i = blob.area.left; i < blob.area.right; i++) {
+37				for (int j = blob.area.top; j < blob.area.bottom; j++) {
+38					cell = i + j * Dungeon.level.getWidth();
+39					if (map[cell] > 0 && Dungeon.visible[cell]) {
+40						float x = (i + Random.Float()) * size;
+41						float y = (j + Random.Float()) * size;
+42						factory.emit(this, index, x, y);
+43					}
+44				}
+45			}
+46		}
+47	}
+48	
+**app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java** — 42 lines, 5 symbols · used by 84 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java, app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java, +76 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.DungeonTilemap;
+5	import com.github.epd.sprout.scenes.GameScene;
+6	import com.watabou.noosa.particles.Emitter;
+7	import com.watabou.utils.PointF;
+8	
+9	public class CellEmitter {
+10	
+11		public static Emitter get(int cell) {
+12	
+13			PointF p = DungeonTilemap.tileToWorld(cell);
+14	
+15			Emitter emitter = GameScene.emitter();
+16			emitter.pos(p.x, p.y, DungeonTilemap.SIZE, DungeonTilemap.SIZE);
+17	
+18			return emitter;
+19		}
+20	
+21		public static Emitter center(int cell) {
+22	
+23			PointF p = DungeonTilemap.tileToWorld(cell);
+24	
+25			Emitter emitter = GameScene.emitter();
+26			emitter.pos(p.x + DungeonTilemap.SIZE / 2, p.y + DungeonTilemap.SIZE
+27					/ 2);
+28	
+29			return emitter;
+30		}
+31	
+32		public static Emitter bottom(int cell) {
+33	
+34			PointF p = DungeonTilemap.tileToWorld(cell);
+35	
+36			Emitter emitter = GameScene.emitter();
+37			emitter.pos(p.x, p.y + DungeonTilemap.SIZE, DungeonTilemap.SIZE, 0);
+38	
+39			return emitter;
+40		}
+41	}
+42	
+**app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java** — 426 lines, 70 symbols · used by 28 files: app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java, app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfAvalanche.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java, app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java, +20 more
+
+1	
+2	package com.github.epd.sprout.effects;
+3	
+4	import com.github.epd.sprout.DungeonTilemap;
+5	import com.github.epd.sprout.effects.particles.FlameParticle;
+6	import com.github.epd.sprout.effects.particles.LeafParticle;
+7	import com.github.epd.sprout.effects.particles.PoisonParticle;
+8	import com.github.epd.sprout.effects.particles.PurpleParticle;
+9	import com.github.epd.sprout.effects.particles.ShadowParticle;
+10	import com.github.epd.sprout.effects.particles.WoolParticle;
+11	import com.watabou.noosa.Game;
+12	import com.watabou.noosa.Group;
+13	import com.watabou.noosa.particles.Emitter;
+14	import com.watabou.noosa.particles.PixelParticle;
+15	import com.watabou.utils.Callback;
+16	import com.watabou.utils.ColorMath;
+17	import com.watabou.utils.PointF;
+18	import com.watabou.utils.Random;
+19	
+20	public class MagicMissile extends Emitter {
+21	
+22		private static final float SPEED = 200f;
+23	
+24		private Callback callback;
+25	
+26		private float sx;
+27		private float sy;
+28		private float time;
+29	
+30		public void reset(int from, int to, Callback callback) {
+31			this.callback = callback;
+32	
+33			revive();
+34	
+35			PointF pf = DungeonTilemap.tileCenterToWorld(from);
+36			PointF pt = DungeonTilemap.tileCenterToWorld(to);
+37	
+38			x = pf.x;
+39			y = pf.y;
+40			width = 0;
+41			height = 0;
+42	
+43			PointF d = PointF.diff(pt, pf);
+44			PointF speed = new PointF(d).normalize().scale(SPEED);
+45			sx = speed.x;
+46			sy = speed.y;
+47			time = d.length() / SPEED;
+48		}
+49	
+50		public void size(float size) {
+51			x -= size / 2;
+52			y -= size / 2;
+53			width = height = size;
+54		}
+55	
+56		public static void blueLight(Group group, int from, int to,
+57		                             Callback callback) {
+58			MagicMissile missile = ((MagicMissile) group
+59					.recycle(MagicMissile.class));
+60			missile.reset(from, to, callback);
+61			missile.pour(MagicParticle.FACTORY, 0.01f);
+62		}
+63	
+64		public static void fire(Group group, int from, int to, Callback callback) {
+65			MagicMissile missile = ((MagicMissile) group
+66					.recycle(MagicMissile.class));
+67			missile.reset(from, to, callback);
+68			missile.size(4);
+69			missile.pour(FlameParticle.FACTORY, 0.01f);
+70		}
+71	
+72		public static void firesmall(Group group, int from, int to, Callback callback) {
+73			MagicMissile missile = ((MagicMissile) group
+74					.recycle(MagicMissile.class));
+75			missile.reset(from, to, callback);
+76			missile.size(2);
+77			missile.pour(FlameParticle.FACTORY, 0.01f);
+78		}
+79	
+80		public static void firelarge(Group group, int from, int to, Callback callback) {
+81			MagicMissile missile = ((MagicMissile) group
+82					.recycle(MagicMissile.class));
+83			missile.reset(from, to, callback);
+84			missile.size(8);
+85			missile.pour(FlameParticle.FACTORY, 0.01f);
+86		}
+87	
+88		public static void earth(Group group, int from, int to, Callback callback) {
+89			MagicMissile missile = ((MagicMissile) group
+90					.recycle(MagicMissile.class));
+91			missile.reset(from, to, callback);
+92			missile.size(2);
+93			missile.pour(EarthParticle.FACTORY, 0.01f);
+94		}
+95	
+96		public static void purpleLight(Group group, int from, int to,
+97		                               Callback callback) {
+98			MagicMissile missile = ((MagicMissile) group
+99					.recycle(MagicMissile.class));
+100			missile.reset(from, to, callback);
+101			missile.size(2);
+102			missile.pour(PurpleParticle.MISSILE, 0.01f);
+103		}
+104	
+105		public static void whiteLight(Group group, int from, int to,
+106		                              Callback callback) {
+107			MagicMissile missile = ((MagicMissile) group
+108					.recycle(MagicMissile.class));
+109			missile.reset(from, to, callback);
+110			missile.size(4);
+111			missile.pour(WhiteParticle.FACTORY, 0.01f);
+112		}
+113	
+114		public static void wool(Group group, int from, int to, Callback callback) {
+115			MagicMissile missile = ((MagicMissile) group
+116					.recycle(MagicMissile.class));
+117			missile.reset(from, to, callback);
+118			missile.size(3);
+119			missile.pour(WoolParticle.FACTORY, 0.01f);
+120		}
+121	
+122		public static void poison(Group group, int from, int to, Callback callback) {
+123			MagicMissile missile = ((MagicMissile) group
+124					.recycle(MagicMissile.class));
+125			missile.reset(from, to, callback);
+126			missile.size(3);
+127			missile.pour(PoisonParticle.MISSILE, 0.01f);
+128		}
+129	
+130		public static void foliage(Group group, int from, int to, Callback callback) {
+131			MagicMissile missile = ((MagicMissile) group
+132					.recycle(MagicMissile.class));
+133			missile.reset(from, to, callback);
+134			missile.size(4);
+135			missile.pour(LeafParticle.GENERAL, 0.01f);
+136		}
+137	
+138		public static void slowness(Group group, int from, int to, Callback callback) {
+139			MagicMissile missile = ((MagicMissile) group
+140					.recycle(MagicMissile.class));
+141			missile.reset(from, to, callback);
+142			missile.pour(SlowParticle.FACTORY, 0.01f);
+143		}
+144	
+145		public static void force(Group group, int from, int to, Callback callback) {
+146			MagicMissile missile = ((MagicMissile) group
+147					.recycle(MagicMissile.class));
+148			missile.reset(from, to, callback);
+149			missile.size(4);
+150			missile.pour(ForceParticle.FACTORY, 0.01f);
+151		}
+152	
+153		public static void coldLight(Group group, int from, int to,
+154		                             Callback callback) {
+155			MagicMissile missile = ((MagicMissile) group
+156					.recycle(MagicMissile.class));
+157			missile.reset(from, to, callback);
+158			missile.size(4);
+159			missile.pour(ColdParticle.FACTORY, 0.01f);
+160		}
+161	
+162		public static void shadow(Group group, int from, int to, Callback callback) {
+163			MagicMissile missile = ((MagicMissile) group
+164					.recycle(MagicMissile.class));
+165			missile.reset(from, to, callback);
+166			missile.size(4);
+167			missile.pour(ShadowParticle.MISSILE, 0.01f);
+168		}
+169	
+170		@Override
+171		public void update() {
+172			super.update();
+173			if (on) {
+174				float d = Game.elapsed;
+175				x += sx * d;
+176				y += sy * d;
+177				if ((time -= d) <= 0) {
+178					on = false;
+179					callback.call();
+180				}
+181			}
+182		}
+183	
+184		public static class MagicParticle extends PixelParticle {
+185	
+186			public static final Emitter.Factory FACTORY = new Factory() {
+187				@Override
+188				public void emit(Emitter emitter, int index, float x, float y) {
+189					((MagicParticle) emitter.recycle(MagicParticle.class)).reset(x,
+190							y);
+191				}
+192	
+193				@Override
+194				public boolean lightMode() {
+195					return true;
+196				}
+197			};
+198	
+199			public MagicParticle() {
+200				super();
+201	
+202				color(0x88CCFF);
+203				lifespan = 0.5f;
+204	
+205				speed.set(Random.Float(-10, +10), Random.Float(-10, +10));
+206			}
+207	
+208			public void reset(float x, float y) {
+209				revive();
+210	
+211				this.x = x;
+212				this.y = y;
+213	
+214				left = lifespan;
+215			}
+216	
+217			@Override
+218			public void update() {
+219				super.update();
+220				// alpha: 1 -> 0; size: 1 -> 4
+221				size(4 - (am = left / lifespan) * 3);
+222			}
+223		}
+224	
+225		public static class EarthParticle extends PixelParticle.Shrinking {
+226	
+227			public static final Emitter.Factory FACTORY = new Factory() {
+228				@Override
+229				public void emit(Emitter emitter, int index, float x, float y) {
+230					((EarthParticle) emitter.recycle(EarthParticle.class)).reset(x,
+231							y);
+232				}
+233			};
+234	
+235			public EarthParticle() {
+236				super();
+237	
+238				lifespan = 0.5f;
+239	
+240				color(ColorMath.random(0x555555, 0x777766));
+241	
+242				acc.set(0, +40);
+243			}
+244	
+245			public void reset(float x, float y) {
+246				revive();
+247	
+248				this.x = x;
+249				this.y = y;
+250	
+251				left = lifespan;
+252				size = 4;
+253	
+254				speed.set(Random.Float(-10, +10), Random.Float(-10, +10));
+255			}
+256		}
+257	
+258		public static class WhiteParticle extends PixelParticle {
+259	
+260			public static final Emitter.Factory FACTORY = new Factory() {
+261				@Override
+262				public void emit(Emitter emitter, int index, float x, float y) {
+263					((WhiteParticle) emitter.recycle(WhiteParticle.class)).reset(x,
+264							y);
+265				}
+266	
+267				@Override
+268				public boolean lightMode() {
+269					return true;
+270				}
+271			};
+272	
+273			public WhiteParticle() {
+274				super();
+275	
+276				lifespan = 0.4f;
+277	
+278				am = 0.5f;
+279			}
+280	
+281			public void reset(float x, float y) {
+282				revive();
+283	
+284				this.x = x;
+285				this.y = y;
+286	
+287				left = lifespan;
+288			}
+289	
+290			@Override
+291			public void update() {
+292				super.update();
+293				// size: 3 -> 0
+294				size((left / lifespan) * 3);
+295			}
+296		}
+297	
+298		public static class SlowParticle extends PixelParticle {
+299	
+300			private Emitter emitter;
+301	
+302			public static final Emitter.Factory FACTORY = new Factory() {
+303				@Override
+304				public void emit(Emitter emitter, int index, float x, float y) {
+305					((SlowParticle) emitter.recycle(SlowParticle.class)).reset(x,
+306							y, emitter);
+307				}
+308	
+309				@Override
+310				public boolean lightMode() {
+311					return true;
+312				}
+313			};
+314	
+315			public SlowParticle() {
+316				super();
+317	
+318				lifespan = 0.6f;
+319	
+320				color(0x664422);
+321				size(2);
+322			}
+323	
+324			public void reset(float x, float y, Emitter emitter) {
+325				revive();
+326	
+327				this.x = x;
+328				this.y = y;
+329				this.emitter = emitter;
+330	
+331				left = lifespan;
+332	
+333				acc.set(0);
+334				speed.set(Random.Float(-20, +20), Random.Float(-20, +20));
+335			}
+336	
+337			@Override
+338			public void update() {
+339				super.update();
+340	
+341				am = left / lifespan;
+342				acc.set((emitter.x - x) * 10, (emitter.y - y) * 10);
+343			}
+344		}
+345	
+346		public static class ForceParticle extends PixelParticle {
+347	
+348			public static final Emitter.Factory FACTORY = new Factory() {
+349				@Override
+350				public void emit(Emitter emitter, int index, float x, float y) {
+351					((ForceParticle) emitter.recycle(ForceParticle.class)).reset(x,
+352							y);
+353				}
+354			};
+355	
+356			public ForceParticle() {
+357				super();
+358	
+359				lifespan = 0.6f;
+360	
+361				size(4);
+362			}
+363	
+364			public void reset(float x, float y) {
+365				revive();
+366	
+367				this.x = x;
+368				this.y = y;
+369	
+370				left = lifespan;
+371	
+372				acc.set(0);
+373				speed.set(Random.Float(-40, +40), Random.Float(-40, +40));
+374			}
+375	
+376			@Override
+377			public void update() {
+378				super.update();
+379	
+380				am = (left / lifespan) / 2;
+381				acc.set(-speed.x * 10, -speed.y * 10);
+382			}
+383		}
+384	
+385		public static class ColdParticle extends PixelParticle.Shrinking {
+386	
+387			public static final Emitter.Factory FACTORY = new Factory() {
+388				@Override
+389				public void emit(Emitter emitter, int index, float x, float y) {
+390					((ColdParticle) emitter.recycle(ColdParticle.class))
+391							.reset(x, y);
+392				}
+393	
+394				@Override
+395				public boolean lightMode() {
+396					return true;
+397				}
+398			};
+399	
+400			public ColdParticle() {
+401				super();
+402	
+403				lifespan = 0.6f;
+404	
+405				color(0x2244FF);
+406			}
+407	
+408			public void reset(float x, float y) {
+409				revive();
+410	
+411				this.x = x;
+412				this.y = y;
+413	
+414				left = lifespan;
+415				size = 8;
+416			}
+417	
+418			@Override
+419			public void update() {
+420				super.update();
+421	
+422				am = 1 - left / lifespan;
+423			}
+424		}
+425	}
+426	
+**app/src/main/java/com/github/epd/sprout/DungeonTilemap.java** — 83 lines, 15 symbols · used by 45 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java, app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java, app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java, app/src/main/java/com/github/epd/sprout/effects/FloatingText.java, app/src/main/java/com/github/epd/sprout/effects/Lightning.java, app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java, +37 more
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import com.github.epd.sprout.levels.Terrain;
+5	import com.watabou.noosa.Image;
+6	import com.watabou.noosa.TextureFilm;
+7	import com.watabou.noosa.Tilemap;
+8	import com.watabou.noosa.tweeners.AlphaTweener;
+9	import com.watabou.utils.Point;
+10	import com.watabou.utils.PointF;
+11	
+12	public class DungeonTilemap extends Tilemap {
+13	
+14		public static final int SIZE = 16;
+15	
+16		private static DungeonTilemap instance;
+17	
+18		public DungeonTilemap() {
+19			super(Dungeon.level.tilesTex(), new TextureFilm(
+20					Dungeon.level.tilesTex(), SIZE, SIZE));
+21			map(Dungeon.level.map, Dungeon.level.getWidth());
+22	
+23			instance = this;
+24		}
+25	
+26		public int screenToTile(int x, int y) {
+27			Point p = camera().screenToCamera(x, y).offset(this.point().negate())
+28					.invScale(SIZE).floor();
+29			return p.x >= 0 && p.x < Dungeon.level.getWidth() && p.y >= 0 && p.y < Dungeon.level.getHeight() ? p.x
+30					+ p.y * Dungeon.level.getWidth()
+31					: -1;
+32		}
+33	
+34		@Override
+35		public boolean overlapsPoint(float x, float y) {
+36			return true;
+37		}
+38	
+39		public void discover(int pos, int oldValue) {
+40	
+41			final Image tile = tile(oldValue);
+42			tile.point(tileToWorld(pos));
+43	
+44			// For bright mode
+45			tile.rm = tile.gm = tile.bm = rm;
+46			tile.ra = tile.ga = tile.ba = ra;
+47			parent.add(tile);
+48	
+49			parent.add(new AlphaTweener(tile, 0, 0.6f) {
+50				@Override
+51				protected void onComplete() {
+52					tile.killAndErase();
+53					killAndErase();
+54				}
+55			});
+56		}
+57	
+58		public static PointF tileToWorld(int pos) {
+59			return new PointF(pos % Dungeon.level.getWidth(), pos / Dungeon.level.getWidth()).scale(SIZE);
+60		}
+61	
+62		public static PointF tileCenterToWorld(int pos) {
+63			return new PointF((pos % Dungeon.level.getWidth() + 0.5f) * SIZE,
+64					(pos / Dungeon.level.getWidth() + 0.5f) * SIZE);
+65		}
+66	
+67		public static Image tile(int index) {
+68			Image img = new Image(instance.texture);
+69			img.frame(instance.tileset.get(index));
+70			return img;
+71		}
+72	
+73		@Override
+74		public boolean overlapsScreenPoint(int x, int y) {
+75			return true;
+76		}
+77	
+78		@Override
+79		protected boolean needsRender(int pos) {
+80			return (Dungeon.level.discoverable[pos] || Dungeon.level.map[pos] == Terrain.CHASM) && Dungeon.level.map[pos] != Terrain.WATER;
+81		}
+82	}
+83	

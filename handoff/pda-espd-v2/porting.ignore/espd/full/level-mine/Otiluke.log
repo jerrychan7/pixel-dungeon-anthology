@@ -1,0 +1,219 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java** — 217 lines, 21 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/JupitersWraith.java, app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java, app/src/main/java/com/github/epd/sprout/sprites/OtilukeSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Amok;
+9	import com.github.epd.sprout.actors.buffs.Buff;
+10	import com.github.epd.sprout.actors.buffs.Burning;
+11	import com.github.epd.sprout.actors.buffs.Charm;
+12	import com.github.epd.sprout.actors.buffs.Poison;
+13	import com.github.epd.sprout.actors.buffs.Sleep;
+14	import com.github.epd.sprout.actors.buffs.Terror;
+15	import com.github.epd.sprout.actors.buffs.Vertigo;
+16	import com.github.epd.sprout.actors.buffs.Weakness;
+17	import com.github.epd.sprout.items.Generator;
+18	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+19	import com.github.epd.sprout.items.weapon.enchantments.Death;
+20	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+21	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+22	import com.github.epd.sprout.items.weapon.missiles.JupitersWraith;
+23	import com.github.epd.sprout.levels.Level;
+24	import com.github.epd.sprout.mechanics.Ballistica;
+25	import com.github.epd.sprout.messages.Messages;
+26	import com.github.epd.sprout.sprites.CharSprite;
+27	import com.github.epd.sprout.sprites.OtilukeSprite;
+28	import com.github.epd.sprout.ui.BossHealthBar;
+29	import com.github.epd.sprout.utils.GLog;
+30	import com.github.epd.sprout.utils.Utils;
+31	import com.watabou.utils.Bundle;
+32	import com.watabou.utils.Callback;
+33	import com.watabou.utils.Random;
+34	
+35	import java.util.HashSet;
+36	
+37	public class Otiluke extends Mob implements Callback {
+38	
+39		private static final float TIME_TO_ZAP = 1f;
+40	
+41		private static final String TXT_SHADOWBOLT_KILLED = Messages.get(Otiluke.class, "kill");
+42	
+43		{
+44			name = Messages.get(this, "name");
+45			spriteClass = OtilukeSprite.class;
+46	
+47			HP = HT = 7000 + (adj(0) * Random.NormalIntRange(5, 7));
+48			defenseSkill = 50 + adj(0);
+49	
+50			state = PASSIVE;
+51	
+52			EXP = 100;
+53	
+54			loot = Generator.Category.POTION;
+55			lootChance = 0.83f;
+56	
+57			properties.add(Property.UNDEAD);
+58			properties.add(Property.BOSS);
+59			properties.add(Property.EVIL);
+60	
+61		}
+62	
+63		@Override
+64		public int damageRoll() {
+65			return Random.NormalIntRange(250, 250 + adj(0));
+66		}
+67	
+68		@Override
+69		public int attackSkill(Char target) {
+70			return 250 + adj(0);
+71		}
+72	
+73		@Override
+74		public int dr() {
+75			return 8 + adj(1);
+76		}
+77	
+78		@Override
+79		public void notice() {
+80			super.notice();
+81			yell(Messages.get(this, "summon"));
+82		}
+83	
+84		@Override
+85		public void damage(int dmg, Object src) {
+86	
+87			if (state == PASSIVE) {
+88				state = HUNTING;
+89				BossHealthBar.assignBoss(this);
+90			}
+91	
+92			if (state == HUNTING) {
+93	
+94				for (Mob mob : Dungeon.level.mobs) {
+95					if (mob != null && mob instanceof MineSentinel && Random.Int(20) < 1) {
+96						if (mob.state == PASSIVE) {
+97							mob.damage(1, this);
+98							mob.state = HUNTING;
+99						}
+100						break;
+101					}
+102				}
+103			}
+104	
+105			if (!(src instanceof RelicMeleeWeapon || src instanceof JupitersWraith)) {
+106				int max = Math.round(dmg * .25f);
+107				dmg = Random.Int(1, max);
+108			}
+109	
+110			super.damage(dmg, src);
+111		}
+112	
+113		@Override
+114		public void restoreFromBundle(Bundle bundle) {
+115			super.restoreFromBundle(bundle);
+116			if (state != PASSIVE) BossHealthBar.assignBoss(this);
+117		}
+118	
+119		@Override
+120		protected boolean canAttack(Char enemy) {
+121			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+122		}
+123	
+124		@Override
+125		protected boolean doAttack(Char enemy) {
+126	
+127			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+128	
+129				return super.doAttack(enemy);
+130	
+131			} else {
+132	
+133				boolean visible = Level.fieldOfView[pos]
+134						|| Level.fieldOfView[enemy.pos];
+135				if (visible) {
+136					sprite.zap(enemy.pos);
+137				} else {
+138					zap();
+139				}
+140	
+141				return !visible;
+142			}
+143		}
+144	
+145		private void zap() {
+146			spend(TIME_TO_ZAP);
+147	
+148			if (hit(this, enemy, true)) {
+149				if (enemy == Dungeon.hero && Random.Int(2) == 0) {
+150					Buff.prolong(enemy, Weakness.class, Weakness.duration(enemy));
+151				}
+152	
+153				int dmg = Random.Int(100, 160 + adj(0));
+154				enemy.damage(dmg, this);
+155	
+156				if (!enemy.isAlive() && enemy == Dungeon.hero) {
+157					Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+158							Utils.indefinite(name)));
+159					GLog.n(TXT_SHADOWBOLT_KILLED, name);
+160				}
+161			} else {
+162				enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+163			}
+164		}
+165	
+166		public void onZapComplete() {
+167			zap();
+168			next();
+169		}
+170	
+171		@Override
+172		public void call() {
+173			next();
+174		}
+175	
+176	
+177		@Override
+178		public void die(Object cause) {
+179			Dungeon.level.locked = false;
+180			super.die(cause);
+181		}
+182	
+183		@Override
+184		public String description() {
+185			return Messages.get(this, "desc");
+186		}
+187	
+188		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+189		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+190	
+191		static {
+192			RESISTANCES.add(ToxicGas.class);
+193			RESISTANCES.add(Poison.class);
+194			RESISTANCES.add(Death.class);
+195			IMMUNITIES.add(Leech.class);
+196			IMMUNITIES.add(Death.class);
+197			IMMUNITIES.add(Terror.class);
+198			IMMUNITIES.add(Amok.class);
+199			IMMUNITIES.add(Charm.class);
+200			IMMUNITIES.add(Sleep.class);
+201			IMMUNITIES.add(Burning.class);
+202			IMMUNITIES.add(ToxicGas.class);
+203			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+204			IMMUNITIES.add(Vertigo.class);
+205		}
+206	
+207		@Override
+208		public HashSet<Class<?>> resistances() {
+209			return RESISTANCES;
+210		}
+211	
+212		@Override
+213		public HashSet<Class<?>> immunities() {
+214			return IMMUNITIES;
+215		}
+216	}
+217	

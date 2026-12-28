@@ -1,0 +1,13 @@
+diff --git a/porting.ignore/espd/full/wand/round-02/wand.md b/porting.ignore/espd/full/wand/round-03/wand.md
+index f8b6cc37..b5d63302 100644
+--- a/porting.ignore/espd/full/wand/round-02/wand.md
++++ b/porting.ignore/espd/full/wand/round-03/wand.md
+@@ -91,7 +91,7 @@
+ 
+ ## 网页版放在哪里、怎么验
+ 
+-建议在 `src/logic/items/wands/` 以六个同名文件保留继承关系。`Wand.ts` 管菜单、选格后的检查、扣次、鉴定、近战上下限和存档字段；把依赖具体杖实例的 Charger 拆入 `Charger.ts`，从状态基类派生，只用类型导入持杖接口，创建时显式给所属杖，不能让父类文件运行时导入子类。把 Charger 登记为不能从存档直接恢复，不能再挂一份旧状态。底层的 `Wand.ts` 在函数内用 `classOf` 查具体叶类；五个具体杖文件直接导入所用状态和附魔。原始字段叫 `levelValue`，有效等级保留 `level()`，存档键不改。`RandomWand.ts` 负责普通分派；两种解离各保留地形、描述和伤害公式，只共用路线查询；`WandOfLightning.ts` 保留两组有序名单及对象身份；`WandOfMagicMissile.ts` 保留拆解选择期间的来源对象、装备标记和概率，窗口只回传物品或空值。
++建议在 `src/logic/items/wands/` 以六个同名文件保留继承关系。`Wand.ts` 管菜单、选格后的检查、扣次、鉴定、近战上下限和存档字段；充能状态留在同一个 `Wand.ts` 中，以原名 `Charger` 单独导出，继承 `Buff`，构造时显式传入所属的 `Wand` 实例。父类文件不能在运行时导入子类。把 Charger 登记为不能从存档直接恢复，不能再挂一份旧状态。底层的 `Wand.ts` 在函数内用 `classOf` 查具体叶类；五个具体杖文件直接导入所用状态和附魔。原始字段叫 `levelValue`，有效等级保留 `level()`，存档键不改。`RandomWand.ts` 负责普通分派；两种解离各保留地形、描述和伤害公式，只共用路线查询；`WandOfLightning.ts` 保留两组有序名单及对象身份；`WandOfMagicMissile.ts` 保留拆解选择期间的来源对象、装备标记和概率，窗口只回传物品或空值。
+ 
+ 逻辑接收英雄、动作和可空格号，向地图索取完整路线、角色、地形和物堆，调用角色伤害、状态和行动时间接口；收纳与卸装返回成败，升级、鉴定返回原对象，战斗处理由英雄读回余量算最终伤害。逻辑只读内容数据，通过自己声明的接口让界面实现选格、选物、快捷显示、日志与声音，画面消费弧线、粒子和地图更新。再生和气体的累加及加入调度归逻辑。选格和选物用 `ask`，施法姿势只通知不等，白光用 `waitFor` 登记回调并随事件给出编号，画面到达后用 `GameInput.finish` 交还编号恢复一次；光束和闪电直接回调。换层清理问题和等待时不执行回调，不能模拟玩家取消。平台经注入提供随机数和存档读写，回合靠行动者时钟，不拿画面帧数推进充能。
+ 

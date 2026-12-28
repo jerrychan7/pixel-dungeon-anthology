@@ -1,0 +1,192 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java** — 190 lines, 22 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/weapon/missiles/ForestDart.java, app/src/main/java/com/github/epd/sprout/levels/CityLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Terror;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.items.teleporter.AncientCoin;
+11	import com.github.epd.sprout.items.teleporter.CityKey;
+12	import com.github.epd.sprout.items.Gold;
+13	import com.github.epd.sprout.items.Item;
+14	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+15	import com.github.epd.sprout.items.weapon.missiles.Shuriken;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.sprites.CharSprite;
+18	import com.github.epd.sprout.sprites.GoldThiefSprite;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.watabou.utils.Bundle;
+21	import com.watabou.utils.Random;
+22	
+23	public class GoldThief extends Mob {
+24	
+25		protected static final String TXT_STOLE = Messages.get(GoldThief.class, "steal");
+26		private static final String TXT_KILLCOUNT = Messages.get(GoldThief.class, "count");
+27	
+28		public Item item;
+29	
+30		{
+31			name = Messages.get(this, "name");
+32			spriteClass = GoldThiefSprite.class;
+33	
+34			HP = HT = 30 + Statistics.goldThievesKilled;
+35			defenseSkill = 26;
+36	
+37			EXP = 1;
+38	
+39			loot = new Shuriken(3);
+40			lootChance = 1f;
+41	
+42			//lootOther = new Cloudberry();
+43			//lootChanceOther = 0.1f; // by default, see die()
+44	
+45			FLEEING = new Fleeing();
+46		}
+47	
+48		private int goldtodrop = 0;
+49	
+50		private static final String GOLDTODROP = "goldtodrop";
+51	
+52		@Override
+53		public void storeInBundle(Bundle bundle) {
+54			super.storeInBundle(bundle);
+55			bundle.put(GOLDTODROP, goldtodrop);
+56		}
+57	
+58		@Override
+59		public void restoreFromBundle(Bundle bundle) {
+60			super.restoreFromBundle(bundle);
+61			goldtodrop = bundle.getInt(GOLDTODROP);
+62		}
+63	
+64		@Override
+65		public float speed() {
+66			if (item != null) return (5 * super.speed()) / 6;
+67			else return super.speed();
+68		}
+69	
+70		@Override
+71		public int damageRoll() {
+72			return Random.NormalIntRange(30, 50);
+73		}
+74	
+75		@Override
+76		protected float attackDelay() {
+77			return 0.5f;
+78		}
+79	
+80		@Override
+81		public void die(Object cause) {
+82	
+83			if (Dungeon.depth < 27) {
+84				Item.autocollect(new CityKey(), pos);
+85				explodeDew(pos);
+86			} else {
+87				explodeDew(pos);
+88			}
+89	
+90			if (!Dungeon.limitedDrops.ancientcoin.dropped() && Statistics.goldThievesKilled > 30 && Random.Int(10) == 0) {
+91				Dungeon.limitedDrops.ancientcoin.drop();
+92				Item.autocollect(new AncientCoin(), pos);
+93			}
+94	
+95			if (!Dungeon.limitedDrops.ancientcoin.dropped() && Statistics.goldThievesKilled > 50) {
+96				Dungeon.limitedDrops.ancientcoin.drop();
+97				Item.autocollect(new AncientCoin(), pos);
+98			}
+99	
+100			if (!Dungeon.limitedDrops.armband.dropped() && Random.Float() < 0.05f && Statistics.goldThievesKilled > 50){
+101				Item.autocollect(new MasterThievesArmband().identify(), pos);
+102				Dungeon.limitedDrops.armband.drop();
+103			}
+104	
+105			if (!Dungeon.limitedDrops.armband.dropped() && Statistics.goldThievesKilled > 100){
+106				Item.autocollect(new MasterThievesArmband().identify(), pos);
+107				Dungeon.limitedDrops.armband.drop();
+108			}
+109	
+110			Statistics.goldThievesKilled++;
+111			GLog.h(TXT_KILLCOUNT, Statistics.goldThievesKilled);
+112			super.die(cause);
+113	
+114			if (item != null) {
+115				Item.autocollect(item, pos);
+116			}
+117		}
+118	
+119		// TODO: 为启用商店修改的情况添加更多种类的掉落物
+120		@Override
+121		protected Item createLoot() {
+122			Item item = new Gold(Random.NormalIntRange(goldtodrop + 50, goldtodrop + 100));
+123			if (ShatteredPixelDungeon.autocollect()) {
+124				Dungeon.gold += item.quantity;
+125				MasterThievesArmband.Thievery thievery = hero.buff(MasterThievesArmband.Thievery.class);
+126				if (thievery != null) thievery.collect(item.quantity);
+127			} else Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
+128			return item;
+129		}
+130	
+131		@Override
+132		public int attackSkill(Char target) {
+133			return 32;
+134		}
+135	
+136		@Override
+137		public int dr() {
+138			return 13 + Math.round((Statistics.goldThievesKilled + 1 / 10) + 1);
+139		}
+140	
+141		@Override
+142		public int attackProc(Char enemy, int damage) {
+143			if (item == null && enemy instanceof Hero && steal((Hero) enemy)) {
+144				state = FLEEING;
+145			}
+146	
+147			return damage;
+148		}
+149	
+150		@Override
+151		public int defenseProc(Char enemy, int damage) {
+152			if (state == FLEEING) {
+153				Dungeon.level.drop(new Gold(), pos).sprite.drop();
+154			}
+155	
+156			return damage;
+157		}
+158	
+159		protected boolean steal(Hero hero) {
+160	
+161	
+162			Gold gold = new Gold(Random.Int(100, 500));
+163			if (gold.quantity() > 0) {
+164				goldtodrop = Math.min((gold.quantity() + 100), Dungeon.gold);
+165				Dungeon.gold -= goldtodrop;
+166				GLog.w(TXT_STOLE, this.name, gold.quantity());
+167				return true;
+168			} else {
+169				return false;
+170			}
+171		}
+172	
+173		@Override
+174		public String description() {
+175			return Messages.get(this, "desc");
+176		}
+177	
+178		private class Fleeing extends Mob.Fleeing {
+179			@Override
+180			protected void nowhereToRun() {
+181				if (buff(Terror.class) == null) {
+182					sprite.showStatus(CharSprite.NEGATIVE, TXT_RAGE);
+183					state = HUNTING;
+184				} else {
+185					super.nowhereToRun();
+186				}
+187			}
+188		}
+189	}
+190	

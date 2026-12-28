@@ -1,0 +1,40 @@
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\mao-sta\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+Packages: +147
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 147, reused 147, downloaded 0, added 147, done
+Agent skills awaiting approval: @solidjs/web, solid-js.
+Run "pnpm approve" to review them.
+. prepare$ husky
+. prepare: Done
+
+dependencies:
++ @solidjs/web 2.0.6
++ solid-js 2.0.6
+
+optionalDependencies:
++ sharp 0.35.5
+
+devDependencies:
++ @colbymchenry/codegraph 1.6.7
++ @solidjs/vite-plugin 3.0.1
++ @types/node 26.6.12
++ @vitest/browser-playwright 5.1.2
++ @vitest/coverage-v8 5.1.2
++ html-validate 11.30.0
++ husky 9.1.7
++ oxfmt 0.83.0
++ oxlint 1.98.0
++ oxlint-plugin-eslint 1.98.0
++ oxlint-tsgolint 7.1.2000
++ playwright 1.66.1
++ rollup-plugin-visualizer 7.3.0
++ schema-dts 2.1.0
++ typescript 7.1.2
++ vite 8.4.4
++ vitest 5.1.2
+
+Done in 971ms using pnpm v12.11.2

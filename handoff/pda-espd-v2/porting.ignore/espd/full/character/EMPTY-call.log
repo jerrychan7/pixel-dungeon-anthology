@@ -1,0 +1,10 @@
+
+Callers of "EMPTY" (2):
+
+constant com.github.epd.sprout.actors::Char::EMPTY (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:547
+method      resistances [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:549
+
+method      immunities [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:553
+

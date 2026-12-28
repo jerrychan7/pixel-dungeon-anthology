@@ -1,0 +1,64 @@
+
+Callers of "getCloser" (20):
+
+method com.github.epd.sprout.actors.mobs::Mob::getCloser (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:302
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:148
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:103
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:96, 97
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:83
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:181
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:542
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:122
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Scorpio.java:78
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:609
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:236
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:891
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:86
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:629
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:94
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:927
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Bee.java:135
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SteelBee.java:113
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfLich.java:69
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:488
+
+method      getCloser
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:367
+

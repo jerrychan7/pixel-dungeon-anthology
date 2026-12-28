@@ -1,0 +1,85 @@
+
+Callers of "doAttack" (27):
+
+method com.github.epd.sprout.actors.mobs::Mob::doAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:429
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java:113
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:102
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SpectralRat.java:73
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:106
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:80
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:71
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:164
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:112
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:120
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:75
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:138
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Warlock.java:74
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:110
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:124
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:918
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:119
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:135
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:71
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:109
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:91
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:69
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:129
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:70
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:77
+

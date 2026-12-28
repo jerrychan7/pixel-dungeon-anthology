@@ -1,0 +1,60 @@
+
+Callers of "sprite" — 8 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout.actors::Char::sprite (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:63 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.actors.mobs::Mob::sprite (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:147 (9):
+
+method      WndBlacksmith2
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:45
+
+method      addMobSprite
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:548
+
+method      add
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:284
+
+method      WndQuest
+  app/src/main/java/com/github/epd/sprout/windows/WndQuest.java:10
+
+method      WndPetHaste
+  app/src/main/java/com/github/epd/sprout/windows/WndPetHaste.java:34
+
+method      PetTab
+  app/src/main/java/com/github/epd/sprout/windows/WndHero.java:447
+
+method      MobTitle
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java:45
+
+method      WndBlacksmith
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:39
+
+method      sprite
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:117
+
+
+method com.github.epd.sprout.actors.mobs.npcs::MirrorImage::sprite (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:115 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.effects::Pushing::sprite (java) — app/src/main/java/com/github/epd/sprout/effects/Pushing.java:17 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items::Heap::sprite (java) — app/src/main/java/com/github/epd/sprout/items/Heap.java:81 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.plants::Plant::sprite (java) — app/src/main/java/com/github/epd/sprout/plants/Plant.java:45 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.ui::AttackIndicator::sprite (java) — app/src/main/java/com/github/epd/sprout/ui/AttackIndicator.java:23 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.windows::WndCatalogus::ListItem::sprite (java) — app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java:138 (0):
+
+  (no callers)

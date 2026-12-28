@@ -1,0 +1,12 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/window-info/round-02/window-info.md sha256=f2a0938e19d64ed347bc9e358494638284eac1c9950c1725068666b3c2934fd4
+porting.ignore/espd/full/window-info/targets.txt sha256=c55929dda6e691fbc87ce4eaa35c5e16b81cb29bef09a09bc09b0ed41e75638e
+
+检查了 1 份文档、0 份源码，共 156 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/windows/WndCatalogus.java show=25 coverage=25 一致=true 已指到=25 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndInfoMob.java show=11 coverage=11 一致=true 已指到=11 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndInfoPlant.java show=2 coverage=2 一致=true 已指到=2 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndJournal.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/windows/WndRanking.java show=57 coverage=57 一致=true 已指到=57 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=6

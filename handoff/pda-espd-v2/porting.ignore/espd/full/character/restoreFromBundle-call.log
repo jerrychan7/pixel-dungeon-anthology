@@ -1,0 +1,13 @@
+
+Callers of "restoreFromBundle" (3):
+
+method com.github.epd.sprout.actors::Char::restoreFromBundle (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:107
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:250
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:63
+
+method      restoreFromBundle
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:125
+

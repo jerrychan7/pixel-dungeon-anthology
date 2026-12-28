@@ -1,0 +1,8 @@
+
+Callers of "Belongings" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.actors.hero::Belongings (java) — app/src/main/java/com/github/epd/sprout/actors/hero/Belongings.java:20 (5):
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:7
+

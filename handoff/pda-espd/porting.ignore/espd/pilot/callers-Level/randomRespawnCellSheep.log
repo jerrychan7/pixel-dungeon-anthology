@@ -1,0 +1,7 @@
+
+Callers of "randomRespawnCellSheep" (1):
+
+method com.github.epd.sprout.levels::Level::randomRespawnCellSheep (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:802
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:58
+

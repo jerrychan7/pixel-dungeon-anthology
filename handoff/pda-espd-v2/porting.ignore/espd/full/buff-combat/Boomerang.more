@@ -1,0 +1,114 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/missiles/Boomerang.java** — 112 lines, 12 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith2.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/weapon/missiles/MissileWeapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.missiles;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.items.Item;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+10	import com.github.epd.sprout.sprites.MissileSprite;
+11	
+12	public class Boomerang extends MissileWeapon {
+13	
+14		{
+15			name = Messages.get(this, "name");
+16			image = ItemSpriteSheet.BOOMERANG;
+17	
+18			STR = 10;
+19	
+20			MIN = 1;
+21			MAX = 4;
+22	
+23			stackable = false;
+24			unique = true;
+25	
+26			bones = false;
+27		}
+28	
+29		@Override
+30		public boolean isUpgradable() {
+31			return true;
+32		}
+33	
+34		@Override
+35		public Item upgrade() {
+36			return upgrade(false);
+37		}
+38	
+39		@Override
+40		public Item upgrade(boolean enchant) {
+41			MIN += 1;
+42			MAX += 2;
+43			super.upgrade(enchant);
+44	
+45			updateQuickslot();
+46	
+47			return this;
+48		}
+49	
+50		@Override
+51		public Item degrade() {
+52			MIN -= 1;
+53			MAX -= 2;
+54			return super.degrade();
+55		}
+56	
+57		@Override
+58		public void proc(Char attacker, Char defender, int damage) {
+59			super.proc(attacker, defender, damage);
+60			if (attacker instanceof Hero && ((Hero) attacker).rangedWeapon == this) {
+61				circleBack(defender.pos, (Hero) attacker);
+62			}
+63		}
+64	
+65		@Override
+66		protected void miss(int cell) {
+67			circleBack(cell, curUser);
+68		}
+69	
+70		private void circleBack(int from, Hero owner) {
+71	
+72			((MissileSprite) curUser.sprite.parent.recycle(MissileSprite.class))
+73					.reset(from, curUser.pos, curItem, null);
+74	
+75			if (throwEquiped) {
+76				owner.belongings.weapon = this;
+77				owner.spend(-TIME_TO_EQUIP);
+78				Dungeon.quickslot.replaceSimilar(this);
+79				updateQuickslot();
+80			} else if (!collect(curUser.belongings.backpack)) {
+81				Dungeon.level.drop(this, owner.pos).sprite.drop();
+82			}
+83		}
+84	
+85		private boolean throwEquiped;
+86	
+87		@Override
+88		public void cast(Hero user, int dst) {
+89			throwEquiped = isEquipped(user);
+90			if (throwEquiped) Dungeon.quickslot.convertToPlaceholder(this);
+91			super.cast(user, dst);
+92		}
+93	
+94		@Override
+95		public String desc() {
+96			String info = Messages.get(this, "desc");
+97			switch (imbue) {
+98				case LIGHT:
+99					info += Messages.get(this, "lighter");
+100					break;
+101				case HEAVY:
+102					info += Messages.get(this, "heavier");
+103					break;
+104				case NONE:
+105			}
+106			if (reinforced) {
+107				info += Messages.get(this, "reinforced");
+108			}
+109			return info;
+110		}
+111	}
+112	

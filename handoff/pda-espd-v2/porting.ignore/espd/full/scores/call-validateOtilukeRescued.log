@@ -1,0 +1,7 @@
+
+Callers of "validateOtilukeRescued" (1):
+
+method com.github.epd.sprout::Badges::validateOtilukeRescued (java) — app/src/main/java/com/github/epd/sprout/Badges.java:124
+method      interact
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/OtilukeNPC.java:111, 118
+

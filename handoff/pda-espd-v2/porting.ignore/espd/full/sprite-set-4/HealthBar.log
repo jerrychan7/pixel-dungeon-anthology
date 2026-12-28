@@ -1,0 +1,74 @@
+**app/src/main/java/com/github/epd/sprout/ui/HealthBar.java** — 72 lines, 16 symbols · used by 17 files: app/src/main/java/com/github/epd/sprout/sprites/BlueDragonSprite.java, app/src/main/java/com/github/epd/sprout/sprites/BunnySprite.java, app/src/main/java/com/github/epd/sprout/sprites/FairySprite.java, app/src/main/java/com/github/epd/sprout/sprites/GreenDragonSprite.java, app/src/main/java/com/github/epd/sprout/sprites/RedDragonSprite.java, app/src/main/java/com/github/epd/sprout/sprites/ScorpionSprite.java, app/src/main/java/com/github/epd/sprout/sprites/ShadowDragonSprite.java, app/src/main/java/com/github/epd/sprout/sprites/SpiderSprite.java, +9 more
+
+1	
+2	package com.github.epd.sprout.ui;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.watabou.noosa.ColorBlock;
+6	import com.watabou.noosa.ui.Component;
+7	
+8	public class HealthBar extends Component {
+9	
+10		private static final int COLOR_BG = 0xFFCC0000;
+11		private static final int COLOR_HP = 0xFF00EE00;
+12		private static final int COLOR_SHLD = 0xFFBBEEBB;
+13	
+14		private static final int HEIGHT = 2;
+15	
+16		private ColorBlock Bg;
+17		private ColorBlock Shld;
+18		private ColorBlock Hp;
+19	
+20		private float health;
+21		private float shield;
+22	
+23		@Override
+24		protected void createChildren() {
+25			Bg = new ColorBlock(1, 1, COLOR_BG);
+26			add(Bg);
+27	
+28			Shld = new ColorBlock(1, 1, COLOR_SHLD);
+29			//	add( Shld );
+30	
+31			Hp = new ColorBlock(1, 1, COLOR_HP);
+32			add(Hp);
+33	
+34			height = HEIGHT;
+35		}
+36	
+37		@Override
+38		protected void layout() {
+39	
+40			Bg.x = Shld.x = Hp.x = x;
+41			Bg.y = Shld.y = Hp.y = y;
+42	
+43			Bg.size( width, HEIGHT );
+44	
+45			//logic here rounds up to the nearest pixel
+46			float pixelWidth = width;
+47			if (camera() != null) pixelWidth *= camera().zoom;
+48		//	Shld.size( width * (float)Math.ceil(shield * pixelWidth)/pixelWidth, HEIGHT );
+49			Hp.size( width * (float)Math.ceil(health * pixelWidth)/pixelWidth, HEIGHT );
+50	
+51			height = HEIGHT;
+52		}
+53	
+54		public void level(float value) {
+55			level(value, 0f);
+56		}
+57	
+58		public void level(float health, float shield) {
+59			this.health = health;
+60			this.shield = shield;
+61			layout();
+62		}
+63	
+64		public void level(Char c) {
+65			float health = c.HP;
+66			float shield = c.SHLD;
+67			float max = Math.max(health + shield, c.HT);
+68	
+69			level(health / max, (health + shield) / max);
+70		}
+71	}
+72	

@@ -1,0 +1,670 @@
+**app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java** — 1974 lines, 114 symbols · used by 246 files: app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/Actor.java, app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java, app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java, +238 more
+
+1257		public void damage(int dmg, Object src) {
+1258			if (buff(TimekeepersHourglass.timeStasis.class) != null)
+1259				return;
+1260	
+1261			if (!(src instanceof Hunger || src instanceof Viscosity.DeferedDamage) && damageInterrupt) {
+1262				interrupt();
+1263				resting = false;
+1264			}
+1265			if (this.buff(Drowsy.class) != null) {
+1266				Buff.detach(this, Drowsy.class);
+1267				GLog.w(Messages.get(this, "nosleep"));
+1268			}
+1269	
+1270			CapeOfThorns.Thorns thorns = buff(CapeOfThorns.Thorns.class);
+1271			if (thorns != null) {
+1272				dmg = thorns.proc(dmg, (src instanceof Char ? (Char) src : null), this);
+1273			}
+1274	
+1275			int tenacity = 0;
+1276			for (Buff buff : buffs(RingOfTenacity.Tenacity.class)) {
+1277				tenacity += ((RingOfTenacity.Tenacity) buff).level;
+1278			}
+1279			if (tenacity != 0) // (HT - HP)/HT = heroes current % missing health.
+1280				dmg = (int) Math.ceil(dmg
+1281						* Math.pow(0.9, tenacity * ((float) (HT - HP) / HT)));
+1282	
+1283			super.damage(dmg, src);
+1284	
+1285			if (subClass == HeroSubClass.BERSERKER && 0 < HP
+1286					&& HP <= HT * Fury.LEVEL) {
+1287				Buff.affect(this, Fury.class);
+1288			}
+1289	
+1290			if (this.buff(AutoHealPotion.class) != null && ((float) HP / HT) < .1) {
+1291				PotionOfHealing pot = Dungeon.hero.belongings.getItem(PotionOfHealing.class);
+1292				if (pot != null) {
+1293					pot.detach(Dungeon.hero.belongings.backpack, 1);
+1294					GLog.w(Messages.get(this, "autopotion"));
+1295					pot.apply(this);
+1296				} else if (pot == null) {
+1297					GLog.w(Messages.get(this, "nohealing"));
+1298				}
+1299	
+1300			}
+1301	
+1302		}
+1303	
+1304		private void checkVisibleMobs() {
+1305			ArrayList<Mob> visible = new ArrayList<>();
+1306	
+1307			boolean newMob = false;
+1308			Mob target = null;
+1309	
+1310			for (Mob m : Dungeon.level.mobs) {
+1311				if (Level.fieldOfView[m.pos] && m.hostile) {
+1312					visible.add(m);
+1313					if (!visibleEnemies.contains(m)) {
+1314						newMob = true;
+1315					}
+1316					if (!mindVisionEnemies.contains(m) && QuickSlotButton.autoAim(m) != -1) {
+1317						if (target == null) {
+1318							target = m;
+1319						} else if (distance(target) > distance(m)) {
+1320							target = m;
+1321						}
+1322					}
+1323				}
+1324			}
+1325	
+1326			if (target != null && (QuickSlotButton.lastTarget == null ||
+1327					!QuickSlotButton.lastTarget.isAlive() ||
+1328					!Dungeon.visible[QuickSlotButton.lastTarget.pos])) {
+1329				QuickSlotButton.target(target);
+1330			}
+1331	
+1332			if (newMob) {
+1333				interrupt();
+1334				resting = false;
+1335			}
+1336	
+1337			visibleEnemies = visible;
+1338		}
+1339	
+1340		public int visibleEnemies() {
+1341			return visibleEnemies.size();
+1342		}
+1343	
+1344		public Mob visibleEnemy(int index) {
+1345			return visibleEnemies.get(index % visibleEnemies.size());
+1346		}
+1347	
+1348		private boolean getCloser(final int target) {
+1349	
+1350			if (target == pos)
+1351				return false;
+1352	
+1353			if (rooted) {
+1354				Camera.main.shake(1, 1f);
+1355				return false;
+1356			}
+1357	
+1358			int step = -1;
+1359	
+1360			if (Dungeon.level.adjacent(pos, target)) {
+1361	
+1362				path = null;
+1363	
+1364				if (Actor.findChar(target) == null) {
+1365					if (Level.pit[target] && !flying && !Level.solid[target]) {
+1366						if (!Chasm.jumpConfirmed) {
+1367							Chasm.heroJump(this);
+1368							interrupt();
+1369						} else {
+1370							Chasm.heroFall(target);
+1371						}
+1372						return false;
+1373					}
+1374					if (Level.passable[target] || Level.avoid[target]) {
+1375						step = target;
+1376					}
+1377				}
+1378	
+1379			} else {
+1380	
+1381				boolean newPath = false;
+1382				if (path == null || path.isEmpty() || !Dungeon.level.adjacent(pos, path.getFirst()))
+1383					newPath = true;
+1384				else if (path.getLast() != target)
+1385					newPath = true;
+1386				else {
+1387					//looks ahead for path validity, up to length-1 or 2.
+1388					//Note that this is shorter than for mobs, so that mobs usually yield to the hero
+1389					int lookAhead = (int) GameMath.gate(0, path.size() - 1, 2);
+1390					for (int i = 0; i < lookAhead; i++) {
+1391						int cell = path.get(i);
+1392						if (!Level.passable[cell] || (Dungeon.visible[cell] && Actor.findChar(cell) != null)) {
+1393							newPath = true;
+1394							break;
+1395						}
+1396					}
+1397				}
+1398	
+1399				if (newPath) {
+1400	
+1401					int len = Dungeon.level.getLength();
+1402					boolean[] p = Level.passable;
+1403					boolean[] v = Dungeon.level.visited;
+1404					boolean[] m = Dungeon.level.mapped;
+1405					boolean[] passable = new boolean[len];
+1406					for (int i = 0; i < len; i++) {
+1407						passable[i] = p[i] && (v[i] || m[i]);
+1408					}
+1409	
+1410					path = Dungeon.findPath(this, pos, target, passable, Level.fieldOfView);
+1411				}
+1412	
+1413				if (path == null) return false;
+1414				step = path.removeFirst();
+1415	
+1416			}
+1417	
+1418			if (step != -1) {
+1419	
+1420				sprite.move(pos, step);
+1421				move(step);
+1422				spend(1 / speed());
+1423	
+1424				search(false);
+1425	
+1426				return true;
+1427	
+1428			} else {
+1429	
+1430				return false;
+1431	
+1432			}
+1433	
+1434		}
+1435	
+1436		public boolean handle(int cell) {
+1437	
+1438			if (cell == -1) {
+1439				return false;
+1440			}
+1441	
+1442			Char ch;
+1443			Heap heap;
+1444	
+1445			if (Dungeon.level.map[cell] == Terrain.ALCHEMY && cell != pos) {
+1446	
+1447				curAction = new HeroAction.Cook(cell);
+1448	
+1449			} else if (Level.fieldOfView[cell]
+1450					&& (ch = Actor.findChar(cell)) instanceof Mob) {
+1451	
+1452				if (ch instanceof NPC) {
+1453					curAction = new HeroAction.Interact((NPC) ch);
+1454				} else if (ch instanceof PET) {
+1455					curAction = new HeroAction.InteractPet((PET) ch);
+1456				} else {
+1457					curAction = new HeroAction.Attack(ch);
+1458				}
+1459	
+1460			} else if ((heap = Dungeon.level.heaps.get(cell)) != null
+1461					//moving to an item doesn't auto-pickup when enemies are near...
+1462					&& (visibleEnemies.size() == 0 || cell == pos ||
+1463					//...but only for standard heaps, chests and similar open as normal.
+1464					(heap.type != Type.HEAP && heap.type != Type.FOR_SALE))) {
+1465	
+1466				switch (heap.type) {
+1467					case HEAP:
+1468						curAction = new HeroAction.PickUp(cell);
+1469						break;
+1470					case FOR_SALE:
+1471						curAction = heap.size() == 1 && heap.peek().price() > 0 ? new HeroAction.Buy(
+1472								cell) : new HeroAction.PickUp(cell);
+1473						break;
+1474					default:
+1475						curAction = new HeroAction.OpenChest(cell);
+1476				}
+1477	
+1478			} else if (Dungeon.level.map[cell] == Terrain.LOCKED_DOOR
+1479					|| Dungeon.level.map[cell] == Terrain.LOCKED_EXIT) {
+1480	
+1481				curAction = new HeroAction.Unlock(cell);
+1482	
+1483			} else if (cell == Dungeon.level.exit && (Dungeon.depth < 26 || Dungeon.townCheck(Dungeon.depth))) {
+1484	
+1485				curAction = new HeroAction.Descend(cell);
+1486	
+1487			} else if (cell == Dungeon.level.entrance) {
+1488	
+1489				curAction = new HeroAction.Ascend(cell);
+1490	
+1491			} else if ((Dungeon.level.map[cell] == Terrain.SHRUB && Dungeon.depth == 27)
+1492					|| Dungeon.level.map[cell] == Terrain.BOOKSHELF){
+1493	
+1494				curAction = new HeroAction.Collect(cell);
+1495	
+1496			} else {
+1497	
+1498				curAction = new HeroAction.Move(cell);
+1499				lastAction = null;
+1500	
+1501			}
+1502	
+1503			return true;
+1504		}
+1505	
+1506		public void earnExp(int exp) {
+1507	
+1508			this.exp += exp;
+1509	
+1510			boolean levelUp = false;
+1511			while (this.exp >= maxExp()) {
+1512				this.exp -= maxExp();
+1513				lvl++;
+1514	
+1515				HT += 5;
+1516				HP += 5;
+1517				attackSkill++;
+1518				defenseSkill++;
+1519	
+1520				if (lvl < 10) {
+1521					updateAwareness();
+1522				}
+1523	
+1524				levelUp = true;
+1525			}
+1526	
+1527			if (levelUp) {
+1528	
+1529				GLog.p(Messages.get(this, "newlevel"), lvl);
+1530				sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "levelup"));
+1531				Sample.INSTANCE.play(Assets.SND_LEVELUP);
+1532	
+1533				int value = HT - HP;
+1534				if (value > 0) {
+1535					HP += value;
+1536					sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+1537				}
+1538	
+1539				if (subClass == HeroSubClass.WARLOCK) {
+1540	
+1541					int value2 = lvl;
+1542					if (value2 > 0) {
+1543						if (HP < HT + value2) {
+1544							HP = HT + value2;
+1545							sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+1546							GLog.p(Messages.get(this, "overfill"), lvl);
+1547						}
+1548					}
+1549				}
+1550			}
+1551	
+1552			if (subClass == HeroSubClass.WARLOCK) {
+1553	
+1554				int value = Math.min(HT - HP, 1 + (Dungeon.depth - 1) / 5);
+1555				if (value > 0) {
+1556					HP += value;
+1557					sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+1558				}
+1559				buff(Hunger.class).satisfy(100);
+1560			}
+1561	
+1562			if (buff(HornOfPlenty.hornRecharge.class) != null) {
+1563				if (buff(HornOfPlenty.hornRecharge.class).level() > 30) {
+1564					buff(Hunger.class).satisfy(exp * 5);
+1565				}
+1566			}
+1567		}
+1568	
+1569		public int maxExp() {
+1570			return 5 + lvl * 5;
+1571		}
+1572	
+1573		void updateAwareness() {
+1574			awareness = (float) (1 - Math.pow((heroClass == HeroClass.ROGUE ? 0.85
+1575					: 0.90), (1 + Math.min(lvl, 9)) * 0.5));
+1576		}
+1577	
+1578		public boolean isStarving() {
+1579			return buff(Hunger.class) != null
+1580					&& buff(Hunger.class).isStarving();
+1581		}
+1582	
+1583		@Override
+1584		public void add(Buff buff) {
+1585	
+1586			if (buff(TimekeepersHourglass.timeStasis.class) != null)
+1587				return;
+1588	
+1589			super.add(buff);
+1590	
+1591			if (sprite != null) {
+1592				if (buff instanceof Burning) {
+1593					GLog.w(Messages.get(this, "fire"));
+1594					interrupt();
+1595				} else if (buff instanceof Paralysis) {
+1596					GLog.w(Messages.get(this, "paralysis"));
+1597					interrupt();
+1598				} else if (buff instanceof Poison) {
+1599					GLog.w(Messages.get(this, "poison"));
+1600					interrupt();
+1601				} else if (buff instanceof Ooze) {
+1602					GLog.w(Messages.get(this, "ooze"));
+1603				} else if (buff instanceof Roots) {
+1604					GLog.w(Messages.get(this, "roots"));
+1605				} else if (buff instanceof Weakness) {
+1606					GLog.w(Messages.get(this, "weakness"));
+1607				} else if (buff instanceof Blindness) {
+1608					GLog.w(Messages.get(this, "blindness"));
+1609				} else if (buff instanceof Fury) {
+1610					GLog.w(Messages.get(this, "fury"));
+1611					sprite.showStatus(CharSprite.POSITIVE, Messages.get(Fury.class, "name"));
+1612				} else if (buff instanceof Charm) {
+1613					GLog.w(Messages.get(this, "charm"));
+1614				} else if (buff instanceof Cripple) {
+1615					GLog.w(Messages.get(this, "cripple"));
+1616				} else if (buff instanceof Bleeding) {
+1617					GLog.w(Messages.get(this, "bleeding"));
+1618				} else if (buff instanceof RingOfMight.Might) {
+1619					if (((RingOfMight.Might) buff).level > 0) {
+1620						HT += ((RingOfMight.Might) buff).level * 5;
+1621					}
+1622				} else if (buff instanceof Vertigo) {
+1623					GLog.w(Messages.get(this, "vertigo"));
+1624					interrupt();
+1625				} else if (buff instanceof Light) {
+1626					sprite.add(CharSprite.State.ILLUMINATED);
+1627				}
+1628			}
+1629	
+1630			BuffIndicator.refreshHero();
+1631		}
+1632	
+1633		@Override
+1634		public void remove(Buff buff) {
+1635			super.remove(buff);
+1636	
+1637			if (buff instanceof Light) {
+1638				sprite.remove(CharSprite.State.ILLUMINATED);
+1639			} else if (buff instanceof RingOfMight.Might) {
+1640				if (((RingOfMight.Might) buff).level > 0) {
+1641					HT -= ((RingOfMight.Might) buff).level * 5;
+1642					HP = Math.min(HT, HP);
+1643				}
+1644			}
+1645	
+1646			BuffIndicator.refreshHero();
+1647		}
+1648	
+1649		@Override
+1650		public int stealth() {
+1651			int stealth = super.stealth();
+1652			for (Buff buff : buffs(RingOfEvasion.Evasion.class)) {
+1653				stealth += ((RingOfEvasion.Evasion) buff).effectiveLevel;
+1654			}
+1655			return stealth;
+1656		}
+1657	
+1658		@Override
+1659		public void die(Object cause) {
+1660	
+1661			curAction = null;
+1662	
+1663			Ankh ankh = null;
+1664	
+1665			// look for ankhs in player inventory, prioritize ones which are
+1666			// blessed.
+1667			for (Item item : belongings) {
+1668				if (item instanceof Ankh) {
+1669					if (ankh == null || ((Ankh) item).isBlessed()) {
+1670						ankh = (Ankh) item;
+1671					}
+1672				}
+1673			}
+1674	
+1675			if (ankh != null && ankh.isBlessed()) {
+1676				this.HP = HT;
+1677	
+1678				Buff.detach(this, Paralysis.class);
+1679				spend(-cooldown());
+1680	
+1681				new Flare(8, 32).color(0xFFFF66, true).show(sprite, 2f);
+1682				CellEmitter.get(this.pos)
+1683						.start(Speck.factory(Speck.LIGHT), 0.2f, 3);
+1684	
+1685				ankh.detach(belongings.backpack);
+1686	
+1687				Sample.INSTANCE.play(Assets.SND_TELEPORT);
+1688				GLog.w(Ankh.TXT_REVIVE);
+1689				Statistics.ankhsUsed++;
+1690	
+1691				return;
+1692			}
+1693	
+1694			Actor.fixTime();
+1695			super.die(cause);
+1696	
+1697			if (ankh == null) {
+1698	
+1699				reallyDie(cause);
+1700	
+1701			} else {
+1702	
+1703				ankh.detach(belongings.backpack);
+1704				Dungeon.deleteGame(Dungeon.hero.heroClass, false);
+1705				GameScene.show(new WndResurrect(ankh, cause));
+1706	
+1707			}
+1708		}
+1709	
+1710		public static void reallyDie(Object cause) {
+1711	
+1712			int length = Dungeon.level.getLength();
+1713			int[] map = Dungeon.level.map;
+1714			boolean[] visited = Dungeon.level.visited;
+1715			boolean[] discoverable = Level.discoverable;
+1716	
+1717			for (int i = 0; i < length; i++) {
+1718	
+1719				int terr = map[i];
+1720	
+1721				if (discoverable[i]) {
+1722	
+1723					visited[i] = true;
+1724					if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+1725						Level.set(i, Terrain.discover(terr));
+1726						GameScene.updateMap(i);
+1727					}
+1728				}
+1729			}
+1730	
+1731			Bones.leave();
+1732	
+1733			Dungeon.observe();
+1734			GameScene.updateFog();
+1735	
+1736			Dungeon.hero.belongings.identify();
+1737	
+1738			int pos = Dungeon.hero.pos;
+1739	
+1740			ArrayList<Integer> passable = new ArrayList<Integer>();
+1741			for (Integer ofs : PathFinder.NEIGHBOURS8) {
+1742				int cell = pos + ofs;
+1743				if ((Level.passable[cell] || Level.avoid[cell])
+1744						&& Dungeon.level.heaps.get(cell) == null) {
+1745					passable.add(cell);
+1746				}
+1747			}
+1748			Collections.shuffle(passable);
+1749	
+1750			ArrayList<Item> items = new ArrayList<Item>(
+1751					Dungeon.hero.belongings.backpack.items);
+1752			for (Integer cell : passable) {
+1753				if (items.isEmpty()) {
+1754					break;
+1755				}
+1756	
+1757				Item item = Random.element(items);
+1758				Dungeon.level.drop(item, cell).sprite.drop(pos);
+1759				items.remove(item);
+1760			}
+1761	
+1762			GameScene.gameOver();
+1763	
+1764			if (cause instanceof Hero.Doom) {
+1765				((Hero.Doom) cause).onDeath();
+1766			}
+1767	
+1768			Dungeon.deleteGame(Dungeon.hero.heroClass, true);
+1769		}
+1770	
+1771		@Override
+1772		public void move(int step) {
+1773			super.move(step);
+1774	
+1775			if (!flying) {
+1776	
+1777				if (Level.water[pos]) {
+1778					Sample.INSTANCE.play(Assets.SND_WATER, 1, 1,
+1779							Random.Float(0.8f, 1.25f));
+1780				} else {
+1781					Sample.INSTANCE.play(Assets.SND_STEP);
+1782				}
+1783				Dungeon.level.press(pos, this);
+1784			}
+1785	
+1786			if (buff(LichenDrop.class) != null) {
+1787				Lichen.spawnAroundChance(pos);
+1788			}
+1789		}
+1790	
+1791		@Override
+1792		public void onAttackComplete() {
+1793	
+1794			AttackIndicator.target(enemy);
+1795	
+1796			attack(enemy);
+1797			curAction = null;
+1798	
+1799			Invisibility.dispel();
+1800	
+1801			super.onAttackComplete();
+1802		}
+1803	
+1804		@Override
+1805		public void onOperateComplete() {
+1806	
+1807			if (curAction instanceof HeroAction.Unlock) {
+1808	
+1809				if (theKey != null) {
+1810					theKey.detach(belongings.backpack);
+1811					theKey = null;
+1812				}
+1813	
+1814				int doorCell = ((HeroAction.Unlock) curAction).dst;
+1815				int door = Dungeon.level.map[doorCell];
+1816	
+1817				Level.set(doorCell, door == Terrain.LOCKED_DOOR ? Terrain.DOOR
+1818						: Terrain.UNLOCKED_EXIT);
+1819				GameScene.updateMap(doorCell);
+1820	
+1821			} else if (curAction instanceof HeroAction.OpenChest) {
+1822	
+1823				if (theKey != null) {
+1824					theKey.detach(belongings.backpack);
+1825					theKey = null;
+1826				} else if (theKey == null && theSkeletonKey != null) {
+1827					theSkeletonKey.detach(belongings.backpack);
+1828					theSkeletonKey = null;
+1829				}
+1830	
+1831				Heap heap = Dungeon.level.heaps
+1832						.get(((HeroAction.OpenChest) curAction).dst);
+1833				if (heap.type == Type.SKELETON || heap.type == Type.REMAINS) {
+1834					Sample.INSTANCE.play(Assets.SND_BONES);
+1835				}
+1836				heap.open(this);
+1837			}
+1838			curAction = null;
+1839	
+1840			super.onOperateComplete();
+1841		}
+1842	
+1843		public boolean search(boolean intentional) {
+1844	
+1845			boolean smthFound = false;
+1846	
+1847			int positive = 0;
+1848			int negative = 0;
+1849	
+1850			int distance = 1 + positive + negative;
+1851	
+1852			float level = intentional ? (2 * awareness - awareness * awareness)
+1853					: awareness;
+1854			if (distance <= 0) {
+1855				level /= 2 - distance;
+1856				distance = 1;
+1857			}
+1858	
+1859			int cx = pos % Dungeon.level.getWidth();
+1860			int cy = pos / Dungeon.level.getWidth();
+1861			int ax = cx - distance;
+1862			if (ax < 0) {
+1863				ax = 0;
+1864			}
+1865			int bx = cx + distance;
+1866			if (bx >= Dungeon.level.getWidth()) {
+1867				bx = Dungeon.level.getWidth() - 1;
+1868			}
+1869			int ay = cy - distance;
+1870			if (ay < 0) {
+1871				ay = 0;
+1872			}
+1873			int by = cy + distance;
+1874			if (by >= Dungeon.level.getHeight()) {
+1875				by = Dungeon.level.getHeight() - 1;
+1876			}
+1877	
+1878			TalismanOfForesight.Foresight foresight = buff(TalismanOfForesight.Foresight.class);
+1879	
+1880			// cursed talisman of foresight makes unintentionally finding things
+1881			// impossible.
+1882			if (foresight != null && foresight.isCursed()) {
+1883				level = -1;
+1884			}
+1885	
+1886			for (int y = ay; y <= by; y++) {
+1887				for (int x = ax, p = ax + y * Dungeon.level.getWidth(); x <= bx; x++, p++) {
+1888	
+1889					if (Dungeon.visible[p] && p != pos) {
+1890	
+1891						if (intentional) {
+1892							sprite.parent.addToBack(new CheckedCell(p));
+1893						}
+1894	
+1895						if (Level.secret[p]
+1896								&& (intentional || Random.Float() < level)) {
+1897	
+1898							int oldValue = Dungeon.level.map[p];
+1899	
+1900							GameScene.discoverTile(p, oldValue);
+1901	
+1902							Level.set(p, Terrain.discover(oldValue));
+1903	
+1904							GameScene.updateMap(p);
+1905	
+1906							ScrollOfMagicMapping.discover(p);
+1907	
+1908							smthFound = true;
+1909	
+1910							if (foresight != null && !foresight.isCursed())
+1911								foresight.charge();
+1912						}
+1913					}
+1914				}
+1915			}
+1916	
+1917			if (intentional) {
+1918				sprite.showStatus(CharSprite.DEFAULT, Messages.get(this, "search"));
+1919				sprite.operate(pos);
+1920				if (foresight != null && foresight.isCursed()) {
+1921					GLog.n(Messages.get(this, "nocon"));
+1922					spendAndNext(TIME_TO_SEARCH * 3);
+1923				} else {
+1924					spendAndNext(TIME_TO_SEARCH);

@@ -1,0 +1,7 @@
+
+Callers of "Pasty" (1):
+
+class com.github.epd.sprout.items.food::Pasty (java) — app/src/main/java/com/github/epd/sprout/items/food/Pasty.java:8
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Generator.java:42
+

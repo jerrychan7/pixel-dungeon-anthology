@@ -1,0 +1,13 @@
+**entrance** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:37
+**Signature:** `Door ()`
+
+```java
+37		public Door entrance() {
+38			return connected.values().iterator().next();
+39		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Door (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:317)
+**Called by ←** paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:23), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:24), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:52), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:22), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:36), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:49), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:23), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:25), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:37), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:45), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:29), entrance (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:71), +6 more

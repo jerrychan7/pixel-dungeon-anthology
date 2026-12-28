@@ -1,0 +1,159 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java** — 157 lines, 17 symbols · used by 31 files: app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Metabolism.java, app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java, app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java, app/src/main/java/com/github/epd/sprout/items/food/Blackberry.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/items/food/BlueMilk.java, +23 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.hero.HeroClass;
+8	import com.github.epd.sprout.items.artifacts.Artifact;
+9	import com.github.epd.sprout.items.artifacts.HornOfPlenty;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.ui.BuffIndicator;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.watabou.utils.Bundle;
+14	import com.watabou.utils.Random;
+15	
+16	public class Hunger extends Buff implements Hero.Doom {
+17	
+18		private static final float STEP = 10f;
+19	
+20		public static final float HUNGRY = 600f; //260
+21		public static final float STARVING = 700f; //360
+22	
+23		private float level;
+24	
+25		private static final String LEVEL = "level";
+26	
+27		@Override
+28		public void storeInBundle(Bundle bundle) {
+29			super.storeInBundle(bundle);
+30			bundle.put(LEVEL, level);
+31		}
+32	
+33		@Override
+34		public void restoreFromBundle(Bundle bundle) {
+35			super.restoreFromBundle(bundle);
+36			level = bundle.getFloat(LEVEL);
+37		}
+38	
+39		@Override
+40		public boolean act() {
+41			if (target.isAlive()) {
+42	
+43				Hero hero = (Hero) target;
+44	
+45				if (isStarving()) {
+46	
+47					if (Random.Float() < 0.15f && target.paralysed == 0
+48							&& !(Dungeon.depth > 50 && Dungeon.depth < 55)) {
+49	
+50						hero.damage(Math.round(0.05f * hero.HP), this);
+51	
+52					}
+53				} else {
+54	
+55					float newLevel = level + STEP;
+56					boolean statusUpdated = false;
+57					if (newLevel >= STARVING) {
+58	
+59						GLog.n(Messages.get(this, "starve"));
+60						hero.damage(1, this);
+61						statusUpdated = true;
+62	
+63						hero.interrupt();
+64	
+65					} else if (newLevel >= HUNGRY && level < HUNGRY) {
+66	
+67						GLog.w(Messages.get(this, "hunger"));
+68						statusUpdated = true;
+69	
+70					}
+71					level = newLevel;
+72	
+73					if (statusUpdated) {
+74						BuffIndicator.refreshHero();
+75					}
+76	
+77				}
+78	
+79				float step = ((Hero) target).heroClass == HeroClass.ROGUE ? STEP * 1.2f
+80						: STEP;
+81				spend(target.buff(Shadows.class) == null ? step : step * 1.5f);
+82	
+83			} else {
+84	
+85				diactivate();
+86	
+87			}
+88	
+89			return true;
+90		}
+91	
+92		public void satisfy(float energy) {
+93			Artifact.ArtifactBuff buff = target
+94					.buff(HornOfPlenty.hornRecharge.class);
+95			if (buff != null && buff.isCursed()) {
+96				energy = Math.round(energy * 0.67f);
+97				GLog.n(Messages.get(this, "horn"));
+98			}
+99			level -= energy;
+100			if (level < 0) {
+101				level = 0;
+102			} else if (level > STARVING) {
+103				level = STARVING;
+104			}
+105	
+106			BuffIndicator.refreshHero();
+107		}
+108	
+109		public boolean isStarving() {
+110			return level >= STARVING;
+111		}
+112	
+113		public int hungerLevel() {
+114			return (int) level;
+115		}
+116	
+117		@Override
+118		public int icon() {
+119			if (level < HUNGRY) {
+120				return BuffIndicator.NONE;
+121			} else if (level < STARVING) {
+122				return BuffIndicator.HUNGER;
+123			} else {
+124				return BuffIndicator.STARVATION;
+125			}
+126		}
+127	
+128		@Override
+129		public String toString() {
+130			if (level < STARVING) {
+131				return Messages.get(this, "hungerst");
+132			} else {
+133				return Messages.get(this, "starvest");
+134			}
+135		}
+136	
+137		@Override
+138		public String desc() {
+139			String result;
+140			if (level < STARVING) {
+141				result = Messages.get(this, "desc_intro_hungry");
+142			} else {
+143				result = Messages.get(this, "desc_intro_starving");
+144			}
+145	
+146			result += Messages.get(this, "desc");
+147	
+148			return result;
+149		}
+150	
+151		@Override
+152		public void onDeath() {
+153			Dungeon.fail(ResultDescriptions.HUNGER);
+154			GLog.n(Messages.get(this, "die"));
+155		}
+156	}
+157	

@@ -1,0 +1,27 @@
+const fs=require('node:fs'), base=__dirname+'/'; let text=fs.readFileSync(base+'round-01/features.md','utf8');
+function fix(a,b){if(text.split(a).length!==2)throw Error(a); text=text.replace(a,()=>b.replace(/\(@([\w/]+)#/g,(_,s)=>'(/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/'+s+'.java#'))}
+fix('[普通关卡的 press]', '[冲击波法杖](@items/wands/WandOfBlastWave#L42-L45,L80-L105)还会逐格压碰撞点及周围八格，传入当时查到的角色（包括怪物）或空；推动成功时先改位置再 `press`，若仍处在弹道碰撞点还会受伤、麻痹，之后再按当时位置 `press`。不能把这个入口限定成英雄专用。[念力法杖](@items/wands/WandOfTelekinesis#L64-L114)推到空且可走或可冒险进入的格时直接写位置，机关羊、黑羊、停止羊和其他怪物走 `mobPress`，其余走 `press`；处理原格物品后还会以空角色压原格。原先是开门且此时无人就直接改门并刷新，不经过离门时的堆检查。[羊群法杖](@items/wands/WandOfFlock#L64-L68)放置普通羊也立即调用 `mobPress`。\n\n[普通关卡的 press]');
+fix('施加五级树皮并加倍叶片','把[树皮剩余值](@actors/buffs/Barkskin#L48-L52)提升到至少五并加倍叶片');
+fix('成功提示，失败或关闭才','成功提示；按[基础拾取实现](@items/Item#L91-L105)，收进背包还会通知画面、播声并[置忙、花零时间、请求继续](@actors/hero/Hero#L466-L469)。失败或关闭才');
+fix('就截顶并提示颜色','就截顶，每次从未满状态加量都提示颜色，不走上述拾取调度');
+fix('无论找到与否生命设一；找到 `SanChikarahTranscend` 才','无论找到与否生命设一；[其他深度](@levels/features/Chasm#L104-L115)在此时就把宠物跟随位改为 `haspet && petfollow`，先于存活判断，不能推迟到换层时。接着仅深度三十三且找到 `SanChikarahTranscend` 才');
+fix('重复登记同一行动者会','传空时[登记](@actors/Actor#L250-L259)会在 `actor.id()` 处抛错，不能按无效果正常收尾。重复登记同一行动者会');
+fix('提示和尖叫粒子只在可见时出现','这里按实际类型分派，[非玩家角色](@actors/mobs/npcs/NPC#L33-L35)、[宠物](@actors/mobs/pets/PET#L266-L268)和[雕像](@actors/mobs/Statue#L107-L110)等覆盖方法为空，不会按基础实现改目标。提示和尖叫粒子只在可见时出现');
+fix('空池返回空，调用处仍尝试掉落；返回后递增编号并清格。','只有正常掉落返回后才递增编号并清格。空池返回空，若编号有效，常规落点会经[关卡](@levels/Level#L1010-L1025)传给[堆](@items/Heap#L204-L206)，读空物品的 `stackable` 抛错；若编号越界，在取完奖品后读落点时就抛错，两者都没有后续递增和清格。[安全层](@levels/SafeLevel#L301-L309,L379-L409)正常揭示也只置 `sheep`，`trap` 仍假，因而递增编号却不清格，可以再次尝试。');
+fix('调用激活后还把对应井目标改为负一','调用激活后，仅当对应格仍是传送井才把目标改为负一');
+fix('回送索引或可空物品。','选项回送索引，选种回送数字 `ItemRef` 或取消时的 `null`。逻辑用 `itemOf` 在装备和背包（含袋内）查物品，失效编号按空处理，不把物品对象交给界面。');
+fix('分别导出稳定的来源类与单例。','分别保留稳定的来源类与单例。两个来源单例和召唤用的 `DUMMY` 都在首次用到时才创建并缓存，不在模块加载时实例化逻辑对象。');
+fix('改变时间和随机取值仍归逻辑。关掉画面也要保留电击火星的随机调用。','改变时间和影响规则的抽取仍归逻辑，由 `@logic/outside` 提供随机源。上游[电击火星数](@levels/traps/LightningTrap#L50-L51)在触发时抽取，网页版逻辑只通知数量范围三至四，画面用独立随机源决定粒子数，无画面时不消耗规则随机数。');
+fix('英雄踩中毒针会中毒','可正常附加毒素的英雄在未冻结时踩中毒针会中毒');
+fix('随后总喷毒粒子','[状态接口](@actors/buffs/Buff#L23-L32,L58-L65,L75-L81)优先复用已有状态；新建时即使免疫拒绝附加，仍可能返回未挂上的对象，设置时间不代表成功中毒。[英雄汇集各状态免疫项](@actors/hero/Hero#L1955-L1962)，其中[魔法免疫](@actors/buffs/MagicImmunity#L41-L45)含毒素，[普通羊](@items/wands/WandOfFlock#L136-L142)也不接收状态。正常返回后仍喷毒粒子');
+fix('传字符串或给每种攻击另造一个类型','[闪电法杖](@items/wands/WandOfLightning#L49-L59,L145-L152)的伤害也共用这个单例。[英雄查询抗性](@actors/hero/Hero#L1950-L1953)时若有[元素戒指状态](@items/rings/RingOfElements#L36-L58)，每次重抽是否返回含电击的抗性集合，不可缓存；毒针用的持续时间系数按等级计算，不走这个抽取。传字符串或给每种攻击另造一个类型');
+fix('选零才投该果，其他选项开选种窗口；','[按钮点击](@windows/WndOptions#L36-L44)才回送索引，选零投该果，选第二项开选种窗口，不能把关闭当第二项；');
+fix('按种子模式过滤，返回可传空。','按种子模式过滤，返回可传空；[选种优先开种子袋](@scenes/GameScene#L754-L768)，[未找到时回退到 lastBag，点击已不在袋中也未装备的物品则只隐藏窗口](@windows/WndBag#L147-L152,L435-L444)。');
+fix('调用 `onThrow`、花时间并继续。','调用 `onThrow`、花时间并继续。[拆物](@items/Item#L204-L236)时数量非正返回空；多件时先减数量再复制，复制异常返回空但数量不回滚。此时[投掷回调](@items/Item#L541-L548)直接在空值上调 `onThrow` 抛错，不会花时并继续。');
+fix('不满足则改抽随机重生点，因先抽后判断计数器再自减，连续返回负一最多调用十一次，最终仍负一才提示失败；[基类重生点](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/Level.java#L784-L791)本身循环到可走、不可见、无角色才返回，外层上限不能阻止内层卡住。成功路径都先','不满足则尝试随机重生点，但实际七层都重写为直接返回负一：[安全层](@levels/SafeLevel#L524-L527)、[入门](@levels/SokobanIntroLevel#L611-L614)、[谜题层](@levels/SokobanPuzzlesLevel#L703-L706)、[城堡](@levels/SokobanCastle#L674-L677)、[传送层](@levels/SokobanTeleportLevel#L745-L748)、[龙洞](@levels/DragonCaveLevel#L652-L655)、[宝库](@levels/SokobanVaultLevel#L605-L608)。由于先调用再判断计数器并自减，黑羊或停止羊占位、目的格不可走时，这七层都会调用十一次后提示停用，不会闪现、压目的格或重新观察。成功传送时先');
+fix('未诅咒取等级加一后充能','未诅咒取等级加一后[尝试充能](@items/artifacts/SandalsOfNature#L190-L196)，低于上限才加一');
+fix('其他种子直接投放。','其他种子直接投放。[指定类别生成](@items/Generator#L385-L407)先把该类别权重减半，种子等构造异常会返回空；[投放](@levels/features/HighGrass#L160-L165)不判空，自动拾取时会在调用空物品的 `doPickUp` 处失败。');
+fix('时烹调新果并销毁原堆；','时烹调新果并销毁原堆；即使[烹调异常返回空](@items/food/Blandfruit#L190-L196)，这里也忽略该返回值，仍销毁堆并返回新果。');
+fix('按标志选坑位或随机重生位切层。','按标志选坑位或随机重生位切层。[普通层](@levels/RegularLevel#L371-L380,L237-L262)优先在首个坑房（含旧类型 `PIT`）随机选点，找不到坑房则[退回随机重生](@levels/Level#L1055-L1057)。重生最多尝试三十次，从非入口标准房取不可见、无人、可走且非出口的格，失败返回负一。[切层](@Dungeon#L767-L790)把负一替换为出口，清当前和上次动作、观察、再保存；这次保存的读写异常被就地捕获。若异常[传到换层场景](@scenes/InterlevelScene#L257-L264,L307-L324)，缺文件或读写错误会弹窗，返回时切到起始场景，其他错误包装后抛出，不正常落地。');
+fix('不能把失败提前到受伤时。','不能把失败提前到受伤时。相反，[电击](@levels/traps/LightningTrap#L28-L42)和[剪羊毛](@levels/traps/FleecingTrap#L77-L84)在伤害返回时若英雄仍死就立即[登记失败](@Dungeon#L1244-L1253)，没有剩余十字架才提交败绩，随后尝试保存并吞掉保存异常。若普通十字架的复活窗仍在且英雄未活，[保存](@Dungeon#L1027-L1043)会隐藏它并立即调用 `reallyDie`，不能统一等玩家选择。');
+fs.writeFileSync(base+'work.md',text);

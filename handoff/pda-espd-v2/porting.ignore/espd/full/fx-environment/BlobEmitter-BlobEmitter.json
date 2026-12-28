@@ -1,0 +1,1794 @@
+{
+  "symbol": "BlobEmitter",
+  "targets": [
+    {
+      "name": "BlobEmitter",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+      "startLine": 10,
+      "id": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+      "qualifiedName": "com.github.epd.sprout.effects::BlobEmitter",
+      "language": "java"
+    },
+    {
+      "name": "BlobEmitter",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+      "startLine": 14,
+      "id": "method:7cbf3207477a32a50a27f16883f029a9",
+      "qualifiedName": "com.github.epd.sprout.effects::BlobEmitter::BlobEmitter",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "BlobEmitter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "BlobEmitter",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+        "startLine": 10,
+        "id": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+        "qualifiedName": "com.github.epd.sprout.effects::BlobEmitter",
+        "language": "java"
+      },
+      "roots": [
+        "class:e4503fc1f81a2cb635ba2cb7f69a6f78"
+      ],
+      "callers": [
+        {
+          "id": "namespace:03bbce3d2ded6456e7309a60de239f34",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0bc5fe05dadee7cf3d3530a1ba64eaf7",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:0cf7de9a4e5d198f9250e195ce90abb9",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1023287ed30f014d60c93a5701383ece",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:13c26118b8155d4fb76803573ee6ac43",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:26b1555ae264d1a523821ac962f70ffc",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:33e3067aee8c12ef2a4da91b70e6e891",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            13
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:374cc55450ee27441163ce845da4b0f6",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:483939d4045c90ed7fed060329bf3c53",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4e657b10db24093b33afb93e918d2b1a",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7040a7275c9ecda13b7d1f4f4ad665ed",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:717e7c8df26ab533e697c31db7a4c0b9",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:853e9fd803520daded428ea2f4e6d072",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8c8005b979edb90126fd373acaca1bd3",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:900e217683e8595a3040df71230c0351",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            12
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:940ae259ebdfafc04bc7c872d5f61e23",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            10
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d91f38e59b3b52c724c510699e8057cd",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:dfe815b4b802c55890238d2df1bd01f5",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f71c4b5175ad413889b4bd318c0300e8",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f9036f594573a58a929a41160ec2ad83",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:528a528797b17cf221808e5b9b5aa3e8",
+          "name": "addBlobSprite",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 541,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            543
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:fb47f9781a907b819b23c7bbe2b839c2",
+          "name": "emitter",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 23,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0a6ae0b11db9166a53a82cf5b7727a6b",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java",
+          "startLine": 27,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1cb090e9300a051f2b41f5ed8d6c9698",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java",
+          "startLine": 39,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b044f9b55b4cc59ab65b076ec1406fe",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+          "startLine": 63,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            64
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:425fc8a03ee381362945360ac2dd5636",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+          "startLine": 54,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            55
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:42b6cc8ea987276b65eb6a2f70bc16c7",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java",
+          "startLine": 48,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5fd1a9d7ecec475caf66914948df3537",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java",
+          "startLine": 56,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:62596331a3554871a60eb1cdd6c5d961",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java",
+          "startLine": 60,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            61
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:697171f51c5c9af47505407ef49ba79b",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+          "startLine": 59,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            60
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6e27e189144b2a579c9a62acb1da2b82",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java",
+          "startLine": 32,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7a42d754c36ff3a53041c73237240fa9",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java",
+          "startLine": 51,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            52
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:90749b90172df314858767d16f8cd563",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java",
+          "startLine": 56,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            57
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:90b71ba122c5356a4a99a101e6760847",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+          "startLine": 75,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            76
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:96cdc6cae72f3805f5ec11346c99ce6e",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java",
+          "startLine": 37,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            38
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a146547e3ec0ed02c52957d65f7f5672",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java",
+          "startLine": 38,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            39
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b436b7c72c460133f7a3ec399ac19cf9",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java",
+          "startLine": 33,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:bda0e78071faebfe1b6a4e9b6223e87a",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java",
+          "startLine": 109,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            110
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c9a1081306c50d65f78451b7a1d829d6",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java",
+          "startLine": 33,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            34
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:cb282c1072bada36ce84c961579024b8",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 121,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            121
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:edea6a959e07b6cfd8eca2207b00683a",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java",
+          "startLine": 41,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:f72f3cb37e4a45add22df43ee739cc5e",
+          "name": "use",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java",
+          "startLine": 89,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            90
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:03bbce3d2ded6456e7309a60de239f34",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0bc5fe05dadee7cf3d3530a1ba64eaf7",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0cf7de9a4e5d198f9250e195ce90abb9",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1023287ed30f014d60c93a5701383ece",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:13c26118b8155d4fb76803573ee6ac43",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:26b1555ae264d1a523821ac962f70ffc",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:33e3067aee8c12ef2a4da91b70e6e891",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 13,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:374cc55450ee27441163ce845da4b0f6",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:483939d4045c90ed7fed060329bf3c53",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4e657b10db24093b33afb93e918d2b1a",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7040a7275c9ecda13b7d1f4f4ad665ed",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:717e7c8df26ab533e697c31db7a4c0b9",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:853e9fd803520daded428ea2f4e6d072",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8c8005b979edb90126fd373acaca1bd3",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:900e217683e8595a3040df71230c0351",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 12,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:940ae259ebdfafc04bc7c872d5f61e23",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 10,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d91f38e59b3b52c724c510699e8057cd",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:dfe815b4b802c55890238d2df1bd01f5",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 17,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f71c4b5175ad413889b4bd318c0300e8",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f9036f594573a58a929a41160ec2ad83",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.effects.BlobEmitter"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:528a528797b17cf221808e5b9b5aa3e8",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 543,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "field:fb47f9781a907b819b23c7bbe2b839c2",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 23,
+          "column": 8,
+          "provenance": null
+        },
+        {
+          "source": "method:0a6ae0b11db9166a53a82cf5b7727a6b",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 28,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:1cb090e9300a051f2b41f5ed8d6c9698",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 40,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:3b044f9b55b4cc59ab65b076ec1406fe",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 64,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:425fc8a03ee381362945360ac2dd5636",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 55,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:42b6cc8ea987276b65eb6a2f70bc16c7",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 49,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:5fd1a9d7ecec475caf66914948df3537",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 57,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:62596331a3554871a60eb1cdd6c5d961",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 61,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:697171f51c5c9af47505407ef49ba79b",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 60,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:6e27e189144b2a579c9a62acb1da2b82",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 33,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:7a42d754c36ff3a53041c73237240fa9",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 52,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:90749b90172df314858767d16f8cd563",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 57,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:90b71ba122c5356a4a99a101e6760847",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 76,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:96cdc6cae72f3805f5ec11346c99ce6e",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 38,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:a146547e3ec0ed02c52957d65f7f5672",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 39,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:b436b7c72c460133f7a3ec399ac19cf9",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 34,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:bda0e78071faebfe1b6a4e9b6223e87a",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 110,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:c9a1081306c50d65f78451b7a1d829d6",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 34,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:cb282c1072bada36ce84c961579024b8",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 121,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:edea6a959e07b6cfd8eca2207b00683a",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 42,
+          "column": 17,
+          "provenance": null
+        },
+        {
+          "source": "method:f72f3cb37e4a45add22df43ee739cc5e",
+          "target": "class:e4503fc1f81a2cb635ba2cb7f69a6f78",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "BlobEmitter"
+          },
+          "line": 90,
+          "column": 17,
+          "provenance": null
+        }
+      ],
+      "total": 43,
+      "limit": 2000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "BlobEmitter",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+        "startLine": 14,
+        "id": "method:7cbf3207477a32a50a27f16883f029a9",
+        "qualifiedName": "com.github.epd.sprout.effects::BlobEmitter::BlobEmitter",
+        "language": "java"
+      },
+      "roots": [
+        "method:7cbf3207477a32a50a27f16883f029a9"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 2000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        13
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        12
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        10
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "addBlobSprite",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 541,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        543
+      ],
+      "recursive": false
+    },
+    {
+      "name": "emitter",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 23,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java",
+      "startLine": 27,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java",
+      "startLine": 39,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java",
+      "startLine": 63,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        64
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java",
+      "startLine": 54,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        55
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java",
+      "startLine": 48,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java",
+      "startLine": 56,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java",
+      "startLine": 60,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        61
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java",
+      "startLine": 59,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        60
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java",
+      "startLine": 32,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java",
+      "startLine": 51,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        52
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java",
+      "startLine": 56,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        57
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+      "startLine": 75,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        76
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java",
+      "startLine": 37,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        38
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java",
+      "startLine": 38,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        39
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java",
+      "startLine": 33,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java",
+      "startLine": 109,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        110
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java",
+      "startLine": 33,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        34
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 121,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        121
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java",
+      "startLine": 41,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "use",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java",
+      "startLine": 89,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        90
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 43,
+  "limit": 2000,
+  "truncated": false
+}

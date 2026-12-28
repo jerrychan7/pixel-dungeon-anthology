@@ -1,0 +1,52 @@
+**app/src/main/java/com/github/epd/sprout/items/bags/WandHolster.java** — 50 lines, 6 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java, app/src/main/java/com/github/epd/sprout/items/bags/Bag.java
+
+1	
+2	package com.github.epd.sprout.items.bags;
+3	
+4	import com.github.epd.sprout.items.Item;
+5	import com.github.epd.sprout.items.wands.Wand;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+8	
+9	public class WandHolster extends Bag {
+10	
+11		{
+12			name = Messages.get(this, "name");
+13			image = ItemSpriteSheet.HOLSTER;
+14	
+15			size = 24;
+16		}
+17	
+18		@Override
+19		public boolean grab(Item item) {
+20			return item instanceof Wand;
+21		}
+22	
+23		@Override
+24		public boolean collect(Bag container) {
+25			if (super.collect(container)) {
+26				if (owner != null) {
+27					for (Item item : items) {
+28						((Wand) item).charge(owner);
+29					}
+30				}
+31				return true;
+32			} else {
+33				return false;
+34			}
+35		}
+36	
+37		@Override
+38		public void onDetach() {
+39			super.onDetach();
+40			for (Item item : items) {
+41				((Wand) item).stopCharging();
+42			}
+43		}
+44	
+45		@Override
+46		public String info() {
+47			return Messages.get(this, "desc");
+48		}
+49	}
+50	

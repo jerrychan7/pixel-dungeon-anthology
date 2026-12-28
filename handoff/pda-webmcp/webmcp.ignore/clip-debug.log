@@ -1,0 +1,39 @@
+$ node scripts/test-lock.ts -- vitest run --project ui --project app src/ui/webmcp/windows.ui.test.tsx -t '两种未鉴定药水'
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ❯ |ui| src/ui/webmcp/windows.ui.test.tsx (15 tests | 1 failed | 14 skipped) 352ms
+   ↓ 单倍像素密度 390×844 的 en 背包和首件短剑详情都有完整选项
+   ↓ 单倍像素密度 390×844 的 de 背包和首件短剑详情都有完整选项
+   ↓ 背包按真实格子顺序列装备和物品，详情只给显示的译名，按原回调收起两窗再用
+   ↓ 选物品问题沿用原有范围，禁用格不参选，选中后交回当前问题
+   ↓ 同名护甲只剩一件可见时保持按钮身份，不查询被挡住的护甲，只提交剩下的那件
+   ↓ 对话只读可点的按钮，跳过禁用按钮以后仍把原来的序号交给问题
+   ↓ 已经观察过的两个同名选项换位后，文字没变也不能继续使用旧编号
+   × 两种未鉴定药水分到相同外观，背包和详情的读数相同；反复读取不产生事件、不消耗随机数 351ms
+   ↓ 背包跟随玩家选择的实际标签，不读其他小包；标签和内容对不上时不给选项
+   ↓ 横屏从右向左仍按格子顺序；无 visualViewport 时按窗口大小检查，格子错位不猜
+   ↓ 瓶子装满后的光效和数量不算遮挡图标，额外盖在图标上的东西才拦截
+   ↓ 复验排除裁剪、移出屏幕、隐藏、禁用和浮层遮挡，其他模态框一律挡住窗口
+   ↓ 真实物品已离开背包，或详情按钮和出示的动作不符时，不能再用旧详情
+   ↓ 无标题问题不取窗口无障碍标签，隐藏的正文、过长或被改过的选项不能混入
+   ↓ 标题正文长度受限，不拆开代理对；窗口不是模态或不是可答问题时不给选项
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |ui| src/ui/webmcp/windows.ui.test.tsx > 两种未鉴定药水分到相同外观，背包和详情的读数相同；反复读取不产生事件、不消耗随机数
+Error: [[["pd-title pd-centered",41.16666793823242,159,308,22,308,22,308,22,"visible","visible","0px","0px","matrix(1, 0, 0, 1, 0.166667, -0.0625)","none"],["pd-tab-panel",41,159.0625,308,493.21875,308,493,308,493,"hidden","auto","0px","0px","none","none"],["pd-window-frame frame--tab-set",23,141.0625,344,527.21875,308,491,324,545,"visible","visible","18px","18px","none","none"]],[["pd-slot pd-equipped",41.703125,189.0625,74.65625,74.65625,75,75,75,75,"visible","visible","0px","0px","none","none"],["",41.703125,189.0625,74.65625,74.65625,75,75,75,75,"visible","visible","0px","0px","none","none"],["pd-bag",41,189.0625,308,461.21875,308,461,308,461,"visible","visible","0px","0px","none","none"],["pd-tab-panel",41,159.0625,308,493.21875,308,493,308,493,"hidden","auto","0px","0px","none","none"],["pd-window-frame frame--tab-set",23,141.0625,344,527.21875,308,491,324,545,"visible","visible","18px","18px","none","none"]],[["pd-sprite",57.703125,205.0625,42.65625,42.65625,43,43,43,43,"visible","visible","0px","0px","none","none"],["pd-item-icon pd-slot-icon",57.703125,205.0625,42.65625,42.65625,43,43,43,43,"visible","visible","0px","0px","none","none"],["pd-slot pd-equipped",41.703125,189.0625,74.65625,74.65625,75,75,75,75,"visible","visible","0px","0px","none","none"],["",41.703125,189.0625,74.65625,74.65625,75,75,75,75,"visible","visible","0px","0px","none","none"],["pd-bag",41,189.0625,308,461.21875,308,461,308,461,"visible","visible","0px","0px","none","none"],["pd-tab-panel",41,159.0625,308,493.21875,308,493,308,493,"hidden","auto","0px","0px","none","none"],["pd-window-frame frame--tab-set",23,141.0625,344,527.21875,308,491,324,545,"visible","visible","18px","18px","none","none"]]]
+ ❯ panel src/ui/webmcp/windows.ui.test.tsx:68:13
+
+ ❯ observe src/ui/webmcp/windows.ui.test.tsx:282:17
+ ❯ src/ui/webmcp/windows.ui.test.tsx:300:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  04:49:49
+   Duration  13.31s (import 86%, setup 6%, worker 5%, tests 3%)
+
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,133 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java** — 131 lines, 16 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/HeroClass.java, app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.melee;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+8	import com.github.epd.sprout.items.weapon.missiles.Boomerang;
+9	import com.github.epd.sprout.messages.Messages;
+10	import com.github.epd.sprout.scenes.GameScene;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.github.epd.sprout.utils.GLog;
+13	import com.github.epd.sprout.windows.WndBag;
+14	import com.watabou.noosa.audio.Sample;
+15	import com.watabou.utils.Random;
+16	
+17	import java.util.ArrayList;
+18	
+19	public class ShortSword extends MeleeWeapon {
+20	
+21		public static final String AC_REFORGE = Messages.get(ShortSword.class, "ac_reforge");
+22	
+23		private static final String TXT_SELECT_WEAPON = Messages.get(ShortSword.class, "title");
+24	
+25		private static final String TXT_REFORGED = Messages.get(ShortSword.class, "reforged");
+26		private static final String TXT_NOT_BOOMERANG = Messages.get(ShortSword.class, "notboomerang");
+27	
+28		private static final float TIME_TO_REFORGE = 2f;
+29	
+30		private boolean equipped;
+31	
+32		private float upgradeChance = 0.75f;
+33	
+34		{
+35			name = Messages.get(this, "name");
+36			image = ItemSpriteSheet.SHORT_SWORD;
+37	
+38			bones = false;
+39		}
+40	
+41		public ShortSword() {
+42			super(1, 1f, 1f);
+43	
+44			STR = 11;
+45			MAX = 12;
+46		}
+47	
+48		@Override
+49		public ArrayList<String> actions(Hero hero) {
+50			ArrayList<String> actions = super.actions(hero);
+51			if (level > 0) {
+52				actions.add(AC_REFORGE);
+53			}
+54			return actions;
+55		}
+56	
+57		@Override
+58		public void execute(Hero hero, String action) {
+59			if (action == AC_REFORGE) {
+60	
+61				if (hero.belongings.weapon == this) {
+62					equipped = true;
+63					hero.belongings.weapon = null;
+64				} else {
+65					equipped = false;
+66					detach(hero.belongings.backpack);
+67				}
+68	
+69				curUser = hero;
+70	
+71				GameScene.selectItem(itemSelector, WndBag.Mode.WEAPON,
+72						TXT_SELECT_WEAPON);
+73	
+74			} else {
+75	
+76				super.execute(hero, action);
+77	
+78			}
+79		}
+80	
+81		@Override
+82		public String desc() {
+83			return Messages.get(this, "desc");
+84		}
+85	
+86		private final WndBag.Listener itemSelector = new WndBag.Listener() {
+87			@Override
+88			public void onSelect(Item item) {
+89				if (item != null && !(item instanceof Boomerang)) {
+90					int i = 0;
+91					while (i < level) {
+92						if (i < 2) {
+93							Sample.INSTANCE.play(Assets.SND_EVOKE);
+94							ScrollOfUpgrade.upgrade(curUser);
+95							evoke(curUser);
+96							item.upgrade();
+97						} else if (Random.Float() < upgradeChance) {
+98							if (item.level < 15 || item.reinforced) {
+99								Sample.INSTANCE.play(Assets.SND_EVOKE);
+100								ScrollOfUpgrade.upgrade(curUser);
+101								evoke(curUser);
+102								item.upgrade();
+103								upgradeChance = 0.75f;
+104							} else {
+105								GLog.w(Messages.get(ShortSword.class, "notenough"), item.name());
+106								i = level;
+107							}
+108						}
+109						i++;
+110					}
+111	
+112					curUser.spendAndNext(TIME_TO_REFORGE);
+113	
+114					GLog.w(TXT_REFORGED, item.name());
+115	
+116				} else {
+117	
+118					if (item instanceof Boomerang) {
+119						GLog.w(TXT_NOT_BOOMERANG);
+120					}
+121	
+122					if (equipped) {
+123						curUser.belongings.weapon = ShortSword.this;
+124					} else {
+125						collect(curUser.belongings.backpack);
+126					}
+127				}
+128			}
+129		};
+130	}
+131	

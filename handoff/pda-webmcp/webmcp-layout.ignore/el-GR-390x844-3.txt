@@ -1,0 +1,51 @@
+2026-12-26T21:19:03.493Z 2026-12-26T21:19:03.493Z 159.0.8154.113 el-GR-390x844-3
+2026-12-26T21:19:06.039Z tools 0
+2026-12-26T21:19:06.160Z .pd-dashboard-item
+2026-12-26T21:19:06.263Z .pd-start-actions button
+2026-12-26T21:19:06.404Z dialog[open] .pd-story
+2026-12-26T21:19:07.711Z locale el-GR,el,390,844,3
+2026-12-26T21:19:07.800Z click .pd-menu 9,342,3,48,45,0,0
+2026-12-26T21:19:08.009Z click dialog.pd-window[open] button.pd-button 9,21,313,348,48,0,0
+2026-12-26T21:19:08.428Z click .pd-webmcp-setting 9,27,549,336,48,0,0
+2026-12-26T21:19:08.802Z check .pd-webmcp-off[aria-pressed=true] 9,171,470,69,28,0,0
+2026-12-26T21:19:08.890Z check .pd-webmcp-operate 9,193,504,166,28,0,0
+2026-12-26T21:19:08.986Z click .pd-webmcp-read 9,246,470,113,28,0,0
+2026-12-26T21:19:09.150Z tools 1
+2026-12-26T21:19:09.159Z read ready field
+2026-12-26T21:19:09.466Z click .pd-inventory .pd-tool 9,255,769,69,75,0,0
+2026-12-26T21:19:09.720Z tools 1
+2026-12-26T21:19:09.855Z read ready bag
+2026-12-26T21:19:09.946Z click dialog[open] .pd-webmcp-stop 9,169,4,54,28,0,0
+2026-12-26T21:19:10.056Z tools 0
+2026-12-26T21:19:10.183Z click button.pd-webmcp 9,3,126,65,28,0,0
+2026-12-26T21:19:10.352Z click .pd-webmcp-operate 9,193,504,166,28,0,0
+2026-12-26T21:19:10.445Z tools 0
+2026-12-26T21:19:10.646Z click .pd-webmcp-allow 9,173,529,186,28,0,0
+2026-12-26T21:19:10.791Z tools 9
+2026-12-26T21:19:10.950Z check .pd-webmcp-mode 9,87,128,224,28,0,0
+2026-12-26T21:19:10.978Z check .pd-webmcp-stop 9,249,158,62,28,0,0
+2026-12-26T21:19:11.012Z check .pd-webmcp-down 9,134,158,113,28,0,0
+2026-12-26T21:19:11.056Z check .pd-menu 9,342,3,48,45,0,0
+2026-12-26T21:19:11.168Z check .pd-inventory .pd-tool 9,255,769,69,75,0,0
+2026-12-26T21:19:11.179Z read ready field
+2026-12-26T21:19:11.242Z open_bag settled
+2026-12-26T21:19:11.271Z read ready bag
+2026-12-26T21:19:11.537Z check dialog[open] .pd-webmcp-mode 9,4,4,216,28,0,0
+2026-12-26T21:19:11.635Z check dialog[open] .pd-webmcp-stop 9,222,4,54,28,0,0
+2026-12-26T21:19:11.661Z choose_item settled
+2026-12-26T21:19:11.672Z read ready item
+2026-12-26T21:19:11.917Z check dialog[open]:has(.pd-actions) .pd-webmcp-stop 9,222,4,54,28,0,0
+2026-12-26T21:19:11.944Z use_item interrupted
+2026-12-26T21:19:12.024Z read ready target
+2026-12-26T21:19:12.198Z check .pd-webmcp-stop 9,249,158,62,28,0,0
+2026-12-26T21:19:12.323Z check .pd-toast button 9,330,688,39,39,0,0
+2026-12-26T21:19:12.463Z choose_target settled
+2026-12-26T21:19:12.472Z read ready field
+2026-12-26T21:19:12.744Z click .pd-webmcp-down 9,134,158,113,28,0,0
+2026-12-26T21:19:12.904Z tools 1
+2026-12-26T21:19:12.912Z read ready field
+2026-12-26T21:19:13.028Z click .pd-webmcp-stop 9,178,128,62,28,0,0
+2026-12-26T21:19:13.142Z tools 0
+2026-12-26T21:19:13.228Z check button.pd-webmcp 9,3,126,65,28,0,0
+2026-12-26T21:19:13.228Z OK
+2026-12-26T21:19:13.245Z context closed

@@ -1,0 +1,179 @@
+**app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java** — 177 lines, 14 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Bones;
+6	import com.github.epd.sprout.Dungeon;
+7	import com.github.epd.sprout.items.Heap;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.misc.Rice;
+10	import com.github.epd.sprout.items.quest.SanChikarahLife;
+11	import com.github.epd.sprout.levels.builders.BranchesBuilder;
+12	import com.github.epd.sprout.levels.builders.Builder;
+13	import com.github.epd.sprout.levels.painters.CityPainter;
+14	import com.github.epd.sprout.levels.painters.Painter;
+15	import com.github.epd.sprout.levels.rooms.Room;
+16	import com.github.epd.sprout.levels.rooms.special.FoliageRoom;
+17	import com.github.epd.sprout.levels.rooms.standard.EntranceRoom;
+18	import com.github.epd.sprout.levels.rooms.standard.ExitRoom;
+19	import com.github.epd.sprout.levels.rooms.standard.GardenRoom;
+20	import com.github.epd.sprout.levels.rooms.standard.StripedRoom;
+21	import com.github.epd.sprout.messages.Messages;
+22	import com.watabou.noosa.Scene;
+23	import com.watabou.utils.Random;
+24	
+25	import java.util.ArrayList;
+26	
+27	public class FortressLevel extends RegularLevel {
+28	
+29		{
+30			color1 = 0x4b6636;
+31			color2 = 0xf2f2f2;
+32		}
+33	
+34		@Override
+35		public String tilesTex() {
+36			return Assets.TILES_CITY;
+37		}
+38	
+39		@Override
+40		public String waterTex() {
+41			return Assets.WATER_CITY;
+42		}
+43	
+44		@Override
+45		protected int standardRooms() {
+46			switch (Dungeon.mapSize){
+47				case 1:
+48					return 8 + Random.chances(new float[]{4, 2, 1});
+49				case 2:
+50					return 12 + Random.chances(new float[]{4, 2, 1});
+51				case 3:
+52					return 15 + Random.chances(new float[]{4, 2, 1});
+53				default:
+54					return 5 + Random.chances(new float[]{4, 2, 1});
+55			}
+56		}
+57	
+58		@Override
+59		protected int specialRooms() {
+60			switch (Dungeon.mapSize){
+61				case 1:
+62					return 6 + Random.chances(new float[]{4, 2, 1});
+63				case 2:
+64					return 8 + Random.chances(new float[]{4, 2, 1});
+65				case 3:
+66					return 10 + Random.chances(new float[]{4, 2, 1});
+67				default:
+68					return 5 + Random.chances(new float[]{4, 2, 1});
+69			}
+70		}
+71	
+72		@Override
+73		protected ArrayList<Room> initRooms() {
+74			ArrayList<Room> initRooms = new ArrayList<>();
+75			initRooms.add(roomEntrance = new EntranceRoom());
+76			initRooms.add(roomExit = new ExitRoom());
+77	
+78			int standards = standardRooms();
+79			for (int i = 0; i < standards; i++) {
+80				if (Random.Float() < 0.3f)
+81					initRooms.add(new StripedRoom());
+82				else initRooms.add(new GardenRoom());
+83			}
+84	
+85			int specials = specialRooms();
+86			for (int i = 0; i < specials; i++) {
+87				initRooms.add(new FoliageRoom());
+88			}
+89	
+90			return initRooms;
+91		}
+92	
+93		@Override
+94		protected Builder builder() {
+95			return new BranchesBuilder();
+96		}
+97	
+98		@Override
+99		protected Painter painter() {
+100			return new CityPainter()
+101					.setWater(0.10f, 4)
+102					.setGrass(0.10f, 3);
+103		}
+104	
+105		public int nMobs() {
+106			return 10;
+107		}
+108	
+109		@Override
+110		protected void createItems() {
+111			Item item = Bones.get();
+112			if (item != null) {
+113				int pos;
+114				do {
+115					pos = pointToCell(roomEntrance.random());
+116				} while (pos == entrance);
+117				drop(item, pos).type = Heap.Type.REMAINS;
+118			}
+119	
+120			int ricepos;
+121			do {
+122				ricepos = pointToCell(roomEntrance.random());
+123			} while (ricepos == entrance);
+124			drop(new Rice(), ricepos);
+125	
+126			for (int i = 0; i < getLength(); i++) {
+127	
+128				if (map[i] == Terrain.ENTRANCE) {
+129					map[i] = Terrain.PEDESTAL;
+130				}
+131				if (map[i] == Terrain.EXIT) {
+132					map[i] = Terrain.PEDESTAL;
+133					drop(new SanChikarahLife(), i);
+134				}
+135				if (map[i] == Terrain.CHASM) {
+136					map[i] = Terrain.EMPTY;
+137				}
+138	
+139			}
+140		}
+141	
+142		@Override
+143		public String tileName(int tile) {
+144			switch (tile) {
+145				case Terrain.WATER:
+146					return Messages.get(CityLevel.class, "water_name");
+147				case Terrain.HIGH_GRASS:
+148					return Messages.get(CityLevel.class, "high_grass_name");
+149				default:
+150					return super.tileName(tile);
+151			}
+152		}
+153	
+154		@Override
+155		public String tileDesc(int tile) {
+156			switch (tile) {
+157				case Terrain.ENTRANCE:
+158					return Messages.get(CityLevel.class, "entrance_desc");
+159				case Terrain.EXIT:
+160					return Messages.get(CityLevel.class, "exit_desc");
+161				case Terrain.WALL_DECO:
+162				case Terrain.EMPTY_DECO:
+163					return Messages.get(CityLevel.class, "deco_desc");
+164				case Terrain.EMPTY_SP:
+165					return Messages.get(CityLevel.class, "sp_desc");
+166				default:
+167					return super.tileDesc(tile);
+168			}
+169		}
+170	
+171		@Override
+172		public void addVisuals(Scene scene) {
+173			super.addVisuals(scene);
+174			CityLevel.addVisuals(this, scene);
+175		}
+176	}
+177	

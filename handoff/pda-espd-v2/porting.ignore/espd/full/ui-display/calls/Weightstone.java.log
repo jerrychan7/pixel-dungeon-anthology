@@ -1,0 +1,186 @@
+**app/src/main/java/com/github/epd/sprout/items/consumables/Weightstone.java** — 184 lines, 34 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java, app/src/main/java/com/github/epd/sprout/items/Item.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	
+2	package com.github.epd.sprout.items.consumables;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.items.Item;
+7	import com.github.epd.sprout.items.weapon.Weapon;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.scenes.GameScene;
+10	import com.github.epd.sprout.scenes.PixelScene;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.github.epd.sprout.ui.NewRedButton;
+13	import com.github.epd.sprout.ui.RenderedTextMultiline;
+14	import com.github.epd.sprout.ui.Window;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.github.epd.sprout.windows.IconTitle;
+17	import com.github.epd.sprout.windows.WndBag;
+18	import com.watabou.noosa.audio.Sample;
+19	
+20	import java.util.ArrayList;
+21	
+22	public class Weightstone extends Item {
+23	
+24		private static final String TXT_SELECT_WEAPON = Messages.get(Weightstone.class, "select");
+25		private static final String TXT_LIGHT = Messages.get(Weightstone.class, "light");
+26		private static final String TXT_HEAVY = Messages.get(Weightstone.class, "heavy");
+27	
+28		private static final float TIME_TO_APPLY = 2;
+29	
+30		private static final String AC_APPLY = Messages.get(Weightstone.class, "ac_apply");
+31	
+32		{
+33			name = Messages.get(this, "name");
+34			image = ItemSpriteSheet.WEIGHT;
+35	
+36			stackable = true;
+37	
+38			bones = true;
+39		}
+40	
+41		@Override
+42		public ArrayList<String> actions(Hero hero) {
+43			ArrayList<String> actions = super.actions(hero);
+44			actions.add(AC_APPLY);
+45			return actions;
+46		}
+47	
+48		@Override
+49		public void execute(Hero hero, String action) {
+50			if (action == AC_APPLY) {
+51	
+52				curUser = hero;
+53				GameScene.selectItem(itemSelector, WndBag.Mode.WEAPON,
+54						TXT_SELECT_WEAPON);
+55	
+56			} else {
+57	
+58				super.execute(hero, action);
+59	
+60			}
+61		}
+62	
+63		@Override
+64		public boolean isUpgradable() {
+65			return false;
+66		}
+67	
+68		@Override
+69		public boolean isIdentified() {
+70			return true;
+71		}
+72	
+73		private void apply(Weapon weapon, boolean forSpeed) {
+74	
+75			detach(curUser.belongings.backpack);
+76	
+77			if (forSpeed) {
+78				weapon.imbue = Weapon.Imbue.LIGHT;
+79				GLog.p(TXT_LIGHT, weapon.name());
+80			} else {
+81				weapon.imbue = Weapon.Imbue.HEAVY;
+82				GLog.p(TXT_HEAVY, weapon.name());
+83			}
+84	
+85			curUser.sprite.operate(curUser.pos);
+86			Sample.INSTANCE.play(Assets.SND_MISS);
+87	
+88			curUser.spend(TIME_TO_APPLY);
+89			curUser.busy();
+90		}
+91	
+92		@Override
+93		public int price() {
+94			return 40 * quantity;
+95		}
+96	
+97		@Override
+98		public String info() {
+99			return Messages.get(this, "desc");
+100		}
+101	
+102		private final WndBag.Listener itemSelector = new WndBag.Listener() {
+103			@Override
+104			public void onSelect(Item item) {
+105				if (item != null) {
+106					GameScene.show(new WndBalance((Weapon) item));
+107				}
+108			}
+109		};
+110	
+111		public class WndBalance extends Window {
+112	
+113			private final String TXT_CHOICE = Messages.get(Weightstone.class, "choice");
+114	
+115			private final String TXT_LIGHT = Messages.get(Weightstone.class, "lighter");
+116			private final String TXT_HEAVY = Messages.get(Weightstone.class, "heavier");
+117			private final String TXT_CANCEL = Messages.get(Weightstone.class, "cancel");
+118	
+119			private static final int WIDTH = 120;
+120			private static final int MARGIN = 2;
+121			private static final int BUTTON_WIDTH = WIDTH - MARGIN * 2;
+122			private static final int BUTTON_HEIGHT = 20;
+123	
+124			public WndBalance(final Weapon weapon) {
+125				super();
+126	
+127				IconTitle titlebar = new IconTitle(weapon);
+128				titlebar.setRect(0, 0, WIDTH, 0);
+129				add(titlebar);
+130	
+131				RenderedTextMultiline tfMesage = PixelScene.renderMultiline(Messages.get(Weightstone.class, "choice"), 8);
+132				tfMesage.maxWidth(WIDTH - MARGIN * 2);
+133				tfMesage.setPos(MARGIN, titlebar.bottom() + MARGIN);
+134				add(tfMesage);
+135	
+136				float pos = tfMesage.top() + tfMesage.height();
+137	
+138				if (weapon.imbue != Weapon.Imbue.LIGHT) {
+139					NewRedButton btnSpeed = new NewRedButton(TXT_LIGHT) {
+140						@Override
+141						protected void onClick() {
+142							hide();
+143							Weightstone.this.apply(weapon, true);
+144						}
+145					};
+146					btnSpeed.setRect(MARGIN, pos + MARGIN, BUTTON_WIDTH,
+147							BUTTON_HEIGHT);
+148					add(btnSpeed);
+149	
+150					pos = btnSpeed.bottom();
+151				}
+152	
+153				if (weapon.imbue != Weapon.Imbue.HEAVY) {
+154					NewRedButton btnAccuracy = new NewRedButton(TXT_HEAVY) {
+155						@Override
+156						protected void onClick() {
+157							hide();
+158							Weightstone.this.apply(weapon, false);
+159						}
+160					};
+161					btnAccuracy.setRect(MARGIN, pos + MARGIN, BUTTON_WIDTH,
+162							BUTTON_HEIGHT);
+163					add(btnAccuracy);
+164	
+165					pos = btnAccuracy.bottom();
+166				}
+167	
+168				NewRedButton btnCancel = new NewRedButton(TXT_CANCEL) {
+169					@Override
+170					protected void onClick() {
+171						hide();
+172					}
+173				};
+174				btnCancel
+175						.setRect(MARGIN, pos + MARGIN, BUTTON_WIDTH, BUTTON_HEIGHT);
+176				add(btnCancel);
+177	
+178				resize(WIDTH, (int) btnCancel.bottom() + MARGIN);
+179			}
+180	
+181			protected void onSelect(int index) {
+182			}
+183		}
+184	}

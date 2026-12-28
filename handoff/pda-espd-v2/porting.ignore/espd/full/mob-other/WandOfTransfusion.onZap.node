@@ -1,0 +1,103 @@
+**onZap** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:45
+**Signature:** `void (Ballistica beam)`
+
+```java
+45		@Override
+46		protected void onZap(Ballistica beam) {
+47	
+48			for (int c : beam.subPath(0, beam.dist))
+49				CellEmitter.center(c).burst( BloodParticle.BURST, 1 );
+50	
+51			int cell = beam.collisionPos;
+52	
+53			Char ch = Actor.findChar(cell);
+54			Heap heap = Dungeon.level.heaps.get(cell);
+55	
+56			//this wand does a bunch of different things depending on what it targets.
+57	
+58			//if we find a character..
+59			if (ch != null && ch instanceof Mob){
+60	
+61				if (((Mob) ch).ally){
+62	
+63					int healing = Dungeon.hero.HP / 10;
+64					ch.HP = Math.min(ch.HP + healing, ch.HT);
+65					ch.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1 + level / 2);
+66					ch.sprite.showStatus(CharSprite.POSITIVE, "%d", healing);
+67					damageHero(healing);
+68	
+69					//harms the undead
+70				} else if (ch.properties().contains(Char.Property.UNDEAD)){
+71	
+72					int damage;
+73					if (level < 41) {
+74						damage = (int) Math.ceil(ch.HP*(0.1f+(0.01f*level)));
+75					} else {
+76						damage = (int) Math.ceil(ch.HP*0.5);
+77					}
+78					ch.damage(damage, this);
+79					ch.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10 + level);
+80					Sample.INSTANCE.play(Assets.SND_BURNING);
+81					damageHero(Dungeon.hero.HP / 10);
+82	
+83					//charms an enemy
+84				} else {
+85	
+86					float duration = 5+level/5;
+87					Buff.affect(ch, Charm.class, Charm.durationFactor(ch) * duration).object = curUser.id();
+88	
+89					ch.sprite.centerEmitter().start( Speck.factory( Speck.HEART ), 0.2f, 5 );
+90	
+91				}
+92	
+93				//if we find an item...
+94			} else if (heap != null && heap.type == Heap.Type.HEAP){
+95				Item item = heap.peek();
+96	
+97				//30% + 10%*lvl chance to uncurse the item and reset it to base level if degraded.
+98				if (item != null && Random.Float() <= 0.3f+level*0.1f){
+99					if (item.cursed){
+100						item.cursed = false;
+101						CellEmitter.get(cell).start( ShadowParticle.UP, 0.05f, 10 );
+102						Sample.INSTANCE.play(Assets.SND_BURNING);
+103					}
+104	
+105					int lvldiffFromBase = item.level - (item instanceof Ring ? 1 : 0);
+106					if (lvldiffFromBase < 0){
+107						item.upgrade(-lvldiffFromBase);
+108						CellEmitter.get(cell).start(Speck.factory(Speck.UP), 0.2f, 3);
+109						Sample.INSTANCE.play(Assets.SND_EVOKE);
+110					}
+111				}
+112	
+113				//if we find some trampled grass...
+114			} else if (Dungeon.level.map[cell] == Terrain.GRASS) {
+115	
+116				//regrow one grass tile, suuuuuper useful...
+117				Level.set(cell, Terrain.HIGH_GRASS);
+118				GameScene.updateMap(cell);
+119				CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+120	
+121				//If we find embers...
+122			} else if (Dungeon.level.map[cell] == Terrain.EMBERS) {
+123	
+124				//30% + 3%*lvl chance to grow a random plant, or just regrow grass.
+125				if (Random.Float() <= 0.3f+level*0.03f) {
+126					Dungeon.level.plant((Plant.Seed) Generator.random(Generator.Category.SEED), cell);
+127					CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 8);
+128					GameScene.updateMap(cell);
+129				} else{
+130					Level.set(cell, Terrain.HIGH_GRASS);
+131					GameScene.updateMap(cell);
+132					CellEmitter.get( cell ).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+133				}
+134	
+135			}
+136	
+137		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** upgrade (app/src/main/java/com/github/epd/sprout/items/Item.java:326), damageHero (app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:140), burst (app/src/main/java/com/watabou/noosa/particles/Emitter.java:58), properties (app/src/main/java/com/github/epd/sprout/actors/Char.java:559), factory (app/src/main/java/com/github/epd/sprout/effects/Speck.java:434), start (app/src/main/java/com/watabou/noosa/particles/Emitter.java:66), center (app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:21), Float (app/src/main/java/com/watabou/utils/Random.java:21), play (app/src/main/java/com/watabou/noosa/audio/Sample.java:97), get (app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java:11), plant (app/src/main/java/com/github/epd/sprout/levels/Level.java:1030), random (app/src/main/java/com/github/epd/sprout/items/Generator.java:385), +24 more
+**Called by ←** onZap (app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:112) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:45]

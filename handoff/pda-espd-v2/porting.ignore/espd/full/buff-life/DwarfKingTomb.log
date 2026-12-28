@@ -1,0 +1,119 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java** — 117 lines, 11 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java, app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.items.consumables.ArmorKit;
+8	import com.github.epd.sprout.items.Gold;
+9	import com.github.epd.sprout.items.Item;
+10	import com.github.epd.sprout.items.RedDewdrop;
+11	import com.github.epd.sprout.items.keys.SkeletonKey;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.github.epd.sprout.sprites.DwarfKingTombSprite;
+15	import com.github.epd.sprout.ui.BossHealthBar;
+16	import com.watabou.utils.Random;
+17	
+18	public class DwarfKingTomb extends Mob {
+19	
+20		{
+21			name = Messages.get(this, "name");
+22			spriteClass = DwarfKingTombSprite.class;
+23	
+24			HP = HT = 600;
+25			defenseSkill = 5;
+26	
+27			EXP = 10;
+28	
+29			hostile = false;
+30			state = PASSIVE;
+31	
+32			loot = new RedDewdrop();
+33			lootChance = 0.05f;
+34	
+35			properties.add(Property.UNDEAD);
+36			properties.add(Property.BOSS);
+37	
+38		}
+39	
+40		@Override
+41		public void beckon(int cell) {
+42			// Do nothing
+43		}
+44	
+45		@Override
+46		public void add(Buff buff) {
+47		}
+48	
+49	
+50		@Override
+51		public int damageRoll() {
+52			return 0;
+53		}
+54	
+55		@Override
+56		public int attackSkill(Char target) {
+57			return 0;
+58		}
+59	
+60		@Override
+61		public int dr() {
+62			return 18;
+63	
+64		}
+65	
+66	
+67		private boolean checkKing() {
+68	
+69			int kingAlive = 0;
+70			if (Dungeon.level.mobs != null) {
+71				for (Mob mob : Dungeon.level.mobs) {
+72					if (mob instanceof King) {
+73						kingAlive++;
+74					}
+75				}
+76			}
+77			return kingAlive > 0;
+78		}
+79	
+80		@Override
+81		public void damage(int dmg, Object src) {
+82			if (checkKing()) {
+83				yell(Messages.get(this, "im"));
+84			} else {
+85				BossHealthBar.assignBoss(this);
+86				super.damage(dmg, src);
+87			}
+88		}
+89	
+90	
+91		@Override
+92		public String description() {
+93			return Messages.get(this, "desc");
+94		}
+95	
+96	
+97		@SuppressWarnings("unchecked")
+98		@Override
+99		public void die(Object cause) {
+100	
+101			for (Mob mob : (Iterable<Mob>) Dungeon.level.mobs.clone()) {
+102				if (mob instanceof DwarfLich || mob instanceof King || mob instanceof King.Undead || mob instanceof Wraith) {
+103					mob.die(cause);
+104				}
+105			}
+106	
+107			GameScene.bossSlain();
+108			Item.autocollect(new ArmorKit(), pos);
+109			Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+110			Dungeon.level.drop(new Gold(Random.Int(4900, 10000)), pos).sprite.drop();
+111	
+112			super.die(cause);
+113	
+114		}
+115	
+116	}
+117	

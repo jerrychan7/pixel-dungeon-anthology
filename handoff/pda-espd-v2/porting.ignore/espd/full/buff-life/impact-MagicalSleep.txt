@@ -1,0 +1,67 @@
+
+Impact of changing "MagicalSleep" — 29 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::MagicalSleep (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java:11
+app/src/main/java/com/github/epd/sprout/actors/buffs/MagicalSleep.java
+  class       MagicalSleep:11
+  constant    SWS:14
+  constant    STEP:13
+  method      act:40
+  method      desc:73
+  method      attachTo:16
+  method      detach:54
+  method      toString:68
+  method      icon:63
+
+app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+  method      desc:49
+  method      attachTo:23
+  method      act:39
+  method      detach:35
+  method      icon:45
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java
+  namespace   com.github.epd.sprout.actors.mobs.npcs:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java
+  namespace   com.github.epd.sprout.plants:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/ShadowDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Bunny.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Velocirooster.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/VioletDragon.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+
+app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Scorpion.java
+  namespace   com.github.epd.sprout.actors.mobs.pets:2
+

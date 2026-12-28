@@ -1,0 +1,10 @@
+
+Callers of "levelCleared" (2):
+
+method com.github.epd.sprout.scenes::GameScene::levelCleared (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:725
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfPsionicBlast.java:57
+
+method      die
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:584
+

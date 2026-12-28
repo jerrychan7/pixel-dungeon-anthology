@@ -1,0 +1,28 @@
+$ node scripts/test-lock.ts -- vitest run --project node src/render/scenes/visible-cells.test.ts src/render/scenes/GameScene.test.ts --coverage --coverage.include=src/render/scenes/visible-cells.ts --coverage.include=src/render/scenes/visible-pixels.ts --coverage.reportsDirectory=webmcp.ignore/pixels-final
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+      Coverage enabled with v8
+
+ ✓ |node| src/render/scenes/GameScene.test.ts (27 tests) 387ms
+ ✓ |node| src/render/scenes/visible-cells.test.ts (29 tests) 425ms
+
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+   Start at  06:42:24
+   Duration  1.83s (transform 44%, import 27%, tests 27%, worker 1%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 97.32% ( 255/262 )
+Branches     : 93.72% ( 209/223 )
+Functions    : 100% ( 30/30 )
+Lines        : 100% ( 205/205 )
+================================================================================
+-------------------|---------|----------|---------|---------|-------------------------------------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                               
+-------------------|---------|----------|---------|---------|-------------------------------------------------
+All files          |   97.32 |    93.72 |     100 |     100 |                                                 
+ visible-cells.ts  |   96.95 |    92.96 |     100 |     100 | 177,187-195,210-216,231,239,266,279,335,414-418 
+ visible-pixels.ts |     100 |      100 |     100 |     100 |                                                 
+-------------------|---------|----------|---------|---------|-------------------------------------------------

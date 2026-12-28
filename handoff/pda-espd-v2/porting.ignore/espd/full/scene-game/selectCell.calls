@@ -1,0 +1,25 @@
+
+Callers of "selectCell" (7):
+
+method com.github.epd.sprout.scenes::GameScene::selectCell (java) — app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:738
+method      doSpecial
+  app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java:46
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:136
+
+method      doSpecial
+  app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java:42
+
+method      onClick
+  app/src/main/java/com/github/epd/sprout/ui/Toolbar.java:86
+
+method      doThrow
+  app/src/main/java/com/github/epd/sprout/items/Item.java:119
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/wands/Wand.java:103
+
+method      ready
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:786
+

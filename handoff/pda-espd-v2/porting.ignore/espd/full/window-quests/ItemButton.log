@@ -1,0 +1,52 @@
+
+Callers of "ItemButton" — 6 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndBag::ItemButton (java) — app/src/main/java/com/github/epd/sprout/windows/WndBag.java:319 (1):
+
+method      placeItem [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndBag.java:208
+
+
+method com.github.epd.sprout.windows::WndBag::ItemButton::ItemButton (java) — app/src/main/java/com/github/epd/sprout/windows/WndBag.java:327 (0):
+
+  (no callers)
+
+class com.github.epd.sprout.windows::WndBlacksmith::ItemButton (java) — app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:104 (4):
+
+method      WndBlacksmith [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:49, 59
+
+field       btnPressed [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:28
+
+field       btnItem2 [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:31
+
+field       btnItem1 [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith.java:30
+
+
+class com.github.epd.sprout.windows::WndBlacksmith2::ItemButton (java) — app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:112 (4):
+
+method      WndBlacksmith2 [instantiates]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:55, 67
+
+field       btnPressed [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:28
+
+field       btnItem1 [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:30
+
+field       btnItem2 [references]
+  app/src/main/java/com/github/epd/sprout/windows/WndBlacksmith2.java:31
+
+
+class com.github.epd.sprout.windows::WndRanking::ItemButton (java) — app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:258 (1):
+
+method      addItem [instantiates, references]
+  app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:250, 251
+
+
+method com.github.epd.sprout.windows::WndRanking::ItemButton::ItemButton (java) — app/src/main/java/com/github/epd/sprout/windows/WndRanking.java:268 (0):
+
+  (no callers)

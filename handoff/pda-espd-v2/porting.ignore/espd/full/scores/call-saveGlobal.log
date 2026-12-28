@@ -1,0 +1,16 @@
+
+Callers of "saveGlobal" (4):
+
+method com.github.epd.sprout::Badges::saveGlobal (java) — app/src/main/java/com/github/epd/sprout/Badges.java:104
+method      destroy
+  app/src/main/java/com/github/epd/sprout/scenes/SurfaceScene.java:166
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:396
+
+method      pause
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:405
+
+method      destroy
+  app/src/main/java/com/github/epd/sprout/scenes/StartScene.java:179
+

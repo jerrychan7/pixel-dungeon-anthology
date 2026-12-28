@@ -1,0 +1,172 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/MonsterBox.java** — 170 lines, 17 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.effects.CellEmitter;
+9	import com.github.epd.sprout.effects.Pushing;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.scenes.GameScene;
+16	import com.github.epd.sprout.sprites.MonsterBoxSprite;
+17	import com.watabou.noosa.audio.Sample;
+18	import com.watabou.utils.Bundle;
+19	import com.watabou.utils.PathFinder;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.ArrayList;
+23	import java.util.Collection;
+24	import java.util.HashSet;
+25	import java.util.List;
+26	
+27	public class MonsterBox extends Mob {
+28	
+29		private int level;
+30	
+31		{
+32			name = Messages.get(this, "name");
+33			spriteClass = MonsterBoxSprite.class;
+34	
+35			properties.add(Property.UNDEAD);
+36			properties.add(Property.EVIL);
+37		}
+38	
+39		public ArrayList<Item> items;
+40	
+41		private static final String LEVEL = "level";
+42		private static final String ITEMS = "items";
+43	
+44		@Override
+45		public void storeInBundle(Bundle bundle) {
+46			super.storeInBundle(bundle);
+47			bundle.put(ITEMS, items);
+48			bundle.put(LEVEL, level);
+49		}
+50	
+51		@SuppressWarnings("unchecked")
+52		@Override
+53		public void restoreFromBundle(Bundle bundle) {
+54			super.restoreFromBundle(bundle);
+55			items = new ArrayList<Item>(
+56					(Collection<Item>) ((Collection<?>) bundle.getCollection(ITEMS)));
+57			adjustStats(bundle.getInt(LEVEL));
+58		}
+59	
+60		@Override
+61		public int damageRoll() {
+62			return Random.NormalIntRange(HT / 10, HT / 4);
+63		}
+64	
+65		@Override
+66		public int attackSkill(Char target) {
+67			return 9 + level;
+68		}
+69	
+70	
+71		public void adjustStats(int level) {
+72			this.level = level;
+73	
+74			HT = (3 + level) * 4;
+75			EXP = 2 + 2 * (level - 1) / 5;
+76			defenseSkill = attackSkill(null) / 2;
+77	
+78			enemySeen = true;
+79		}
+80	
+81		//@Override
+82		//protected boolean act() {
+83		//	Char ch = Actor.findChar(pos);
+84		//	if (Random.Int(5)==0){
+85		//	SummoningTrap.trigger(pos, ch);
+86		//	}
+87		//	return rooted;
+88		//}
+89	
+90		@Override
+91		public void die(Object cause) {
+92	
+93			super.die(cause);
+94	
+95			if (items != null) {
+96				for (Item item : items) {
+97					Dungeon.level.drop(item, pos).sprite.drop();
+98				}
+99			}
+100		}
+101	
+102		@Override
+103		public boolean reset() {
+104			state = WANDERING;
+105			return true;
+106		}
+107	
+108		@Override
+109		public String description() {
+110			return Messages.get(this, "desc");
+111		}
+112	
+113		public static MonsterBox spawnAt(int pos, List<Item> items) {
+114			Char ch = Actor.findChar(pos);
+115			if (ch != null) {
+116				ArrayList<Integer> candidates = new ArrayList<Integer>();
+117				for (int n : PathFinder.NEIGHBOURS8) {
+118					int cell = pos + n;
+119					if ((Level.passable[cell] || Level.avoid[cell])
+120							&& Actor.findChar(cell) == null) {
+121						candidates.add(cell);
+122					}
+123				}
+124				if (candidates.size() > 0) {
+125					int newPos = Random.element(candidates);
+126					Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+127	
+128					ch.pos = newPos;
+129	
+130					if (ch instanceof Mob) {
+131						Dungeon.level.mobPress((Mob) ch);
+132					} else {
+133						Dungeon.level.press(newPos, ch);
+134					}
+135				} else {
+136					return null;
+137				}
+138			}
+139	
+140			MonsterBox m = new MonsterBox();
+141			m.items = new ArrayList<Item>(items);
+142			m.adjustStats(Dungeon.depth);
+143			m.HP = m.HT;
+144			m.pos = pos;
+145			m.state = m.HUNTING;
+146			GameScene.add(m, 1);
+147	
+148			m.sprite.turnTo(pos, Dungeon.hero.pos);
+149			//Buff.affect(m, Roots.class, 1000);
+150	
+151			if (Dungeon.visible[m.pos]) {
+152				CellEmitter.get(pos).burst(Speck.factory(Speck.STAR), 10);
+153				Sample.INSTANCE.play(Assets.SND_MIMIC);
+154			}
+155	
+156			return m;
+157		}
+158	
+159		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+160	
+161		static {
+162			IMMUNITIES.add(ScrollOfPsionicBlast.class);
+163		}
+164	
+165		@Override
+166		public HashSet<Class<?>> immunities() {
+167			return IMMUNITIES;
+168		}
+169	}
+170	

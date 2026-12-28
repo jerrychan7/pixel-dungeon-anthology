@@ -1,0 +1,1008 @@
+
+Callers of "BlastParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::BlastParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java:9 (14):
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:11
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:12
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:15
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:15
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:13
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:11
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:109
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:211
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:106
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:137
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/sprites/ZotSprite.java:95
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:106
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:191
+
+
+method com.github.epd.sprout.effects.particles::BlastParticle::BlastParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/BlastParticle.java:23 (0):
+
+  (no callers)
+
+Callers of "BloodParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::BloodParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:10 (4):
+
+namespace   com.github.epd.sprout.ui [imports]
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:15
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:49
+
+method      createChildren [references]
+  app/src/main/java/com/github/epd/sprout/ui/BossHealthBar.java:49
+
+
+method com.github.epd.sprout.effects.particles::BloodParticle::BloodParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/BloodParticle.java:30 (0):
+
+  (no callers)
+
+Callers of "EarthParticle" — 4 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::MagicMissile::EarthParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:225 (1):
+
+method      earth [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:93
+
+
+method com.github.epd.sprout.effects::MagicMissile::EarthParticle::EarthParticle (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:235 (0):
+
+  (no callers)
+
+class com.github.epd.sprout.effects.particles::EarthParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java:10 (8):
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:8
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java:5
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:11
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:8
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Entanglement.java:34
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/EarthImbue.java:15
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:81
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/plants/Earthroot.java:35
+
+
+method com.github.epd.sprout.effects.particles::EarthParticle::EarthParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/EarthParticle.java:19 (0):
+
+  (no callers)
+
+Callers of "ElmoParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::ElmoParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java:8 (36):
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:9
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GolemSprite.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:14
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:15
+
+namespace   com.github.epd.sprout.items.teleporter [imports]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:12
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:16
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:7
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:13
+
+namespace   com.github.epd.sprout.items.armor [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:13
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:13
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:9
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:17
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:10
+
+method      onSelect [references]
+  app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:405
+
+method      flee [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:175
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/sprites/TinkererSprite.java:56
+
+method      burnFX [references]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:729
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:86
+
+method      move [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:158
+
+method      onComplete [references]
+  app/src/main/java/com/github/epd/sprout/sprites/GolemSprite.java:40
+
+method      onSelect [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:287
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:84
+
+method      summon [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:217
+
+method      damageRoll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:67
+
+method      flee [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Shopkeeper.java:50, 58
+
+method      onSelect [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/UnstableSpellbook.java:273
+
+method      doSpecial [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java:57
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/sprites/WandmakerSprite.java:56
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/OrbOfZot.java:58
+
+method      trigger [references]
+  app/src/main/java/com/github/epd/sprout/levels/traps/ChangeSheepTrap.java:27, 34, 42
+
+method      onSelect [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:186
+
+
+method com.github.epd.sprout.effects.particles::ElmoParticle::ElmoParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/ElmoParticle.java:22 (0):
+
+  (no callers)
+
+Callers of "EnergyParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::EnergyParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java:10 (2):
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:8
+
+method      charge [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRecharging.java:47
+
+
+method com.github.epd.sprout.effects.particles::EnergyParticle::EnergyParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/EnergyParticle.java:25 (0):
+
+  (no callers)
+
+Callers of "FlameParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::FlameParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/FlameParticle.java:8 (30):
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:10
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:14
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:9
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:15
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FireTrap.java:8
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:11
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:7
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:10
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:11
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:17
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:5
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:5
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:7
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:85
+
+method      doMagic [references]
+  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:192
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:41
+
+method      firelarge [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:85
+
+method      add [references]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:245
+
+method      shatter [references]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:46
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java:58
+
+method      Torch [references]
+  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:149
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Fire.java:66
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:31
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:59
+
+method      firesmall [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:77
+
+method      fire [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:69
+
+method      trigger [references]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FireTrap.java:18
+
+method      burn [references]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:245
+
+method      use [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:92
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Torch.java:51
+
+
+method com.github.epd.sprout.effects.particles::FlameParticle::FlameParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/FlameParticle.java:22 (0):
+
+  (no callers)
+
+Callers of "FlowParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::FlowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java:14 (1):
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:38
+
+
+method com.github.epd.sprout.effects.particles::FlowParticle::FlowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java:23 (0):
+
+  (no callers)
+
+Callers of "LeafParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::LeafParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java:11 (12):
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java:10
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java:6
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:18
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:16
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:6
+
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:14
+
+method      trample [references]
+  app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java:76
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:119, 127, 132
+
+method      use [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Water.java:52
+
+method      use [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java:64
+
+method      wither [references]
+  app/src/main/java/com/github/epd/sprout/plants/Plant.java:68
+
+method      foliage [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:135
+
+
+method com.github.epd.sprout.effects.particles::LeafParticle::LeafParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/LeafParticle.java:37 (0):
+
+  (no callers)
+
+Callers of "PoisonParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::PoisonParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java:10 (10):
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:38
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java:9
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:13
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java:9
+
+method      trigger [references]
+  app/src/main/java/com/github/epd/sprout/levels/traps/PoisonTrap.java:23
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPoison.java:66
+
+method      poison [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:127
+
+method      add [references]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:378
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/plants/Sorrowmoss.java:34
+
+
+method com.github.epd.sprout.effects.particles::PoisonParticle::PoisonParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/PoisonParticle.java:38 (0):
+
+  (no callers)
+
+Callers of "PurpleParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::PurpleParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java:11 (22):
+
+namespace   com.github.epd.sprout.items.consumables [imports]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:11
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:11
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:8
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:12
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:14
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:14
+
+method      zap [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:174, 192
+
+method      inscribe [references]
+  app/src/main/java/com/github/epd/sprout/items/consumables/Stylus.java:81
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:149
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:159
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java:117
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:141
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:149
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:68, 86
+
+method      attack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java:118
+
+method      purpleLight [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:102
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:65, 83
+
+
+method com.github.epd.sprout.effects.particles::PurpleParticle::PurpleParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/PurpleParticle.java:34 (0):
+
+  (no callers)
+
+Callers of "RainbowParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::RainbowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java:8 (3):
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:15
+
+method      affectTarget [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:68
+
+method      affectMap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:99
+
+
+method com.github.epd.sprout.effects.particles::RainbowParticle::RainbowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/RainbowParticle.java:23 (0):
+
+  (no callers)
+
+Callers of "ShadowParticle" (40):
+
+class com.github.epd.sprout.effects.particles::ShadowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/ShadowParticle.java:11
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:7
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:13
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:9
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:16
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:8
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:17
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:12
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:19
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:24
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:18
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:10
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:21
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:18
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:19
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:5
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:9
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:9
+
+method      shadow [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:167
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BlueWraith.java:85
+
+method      teleportHeroLocation [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java:94
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:166
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java:79, 101
+
+method      uncurse [references]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRemoveCurse.java:91
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/sprites/SuccubusSprite.java:38
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:295
+
+method      open [references]
+  app/src/main/java/com/github/epd/sprout/items/Heap.java:165
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:56
+
+method      prick [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java:94, 98, 102
+
+method      interact [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SheepSokobanBlack.java:74
+
+method      uncommonEffect [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:197
+
+method      spawnAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:148
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java:57
+
+method      affectTarget [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:63
+
+method      trigger [references]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FleecingTrap.java:37, 75
+
+method      damage [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:140
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Death.java:35
+
+method      equipCursed [references]
+  app/src/main/java/com/github/epd/sprout/items/EquipableItem.java:64
+
+method      uncurse [references]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:355
+
+
+Callers of "ShaftParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::ShaftParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/ShaftParticle.java:9 (12):
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java:10
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java:5
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:10
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:13
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:20
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java:8
+
+method      die [references]
+  app/src/main/java/com/github/epd/sprout/sprites/GhostSprite.java:47
+
+method      use [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java:59
+
+method      affectHero [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java:32
+
+method      use [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Portal.java:41
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:108
+
+method      activate [references]
+  app/src/main/java/com/github/epd/sprout/plants/Sungrass.java:36
+
+
+method com.github.epd.sprout.effects.particles::ShaftParticle::ShaftParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/ShaftParticle.java:23 (0):
+
+  (no callers)
+
+Callers of "SmokeParticle" — 4 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::SmokeParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/SmokeParticle.java:9 (18):
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:12
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:26
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:13
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:16
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:16
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:24
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:15
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:12
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java:108
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:117
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java:219
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/SmartBomb.java:114
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:145
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java:122
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/HolyHandGrenade.java:124
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java:114
+
+method      explode [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:199
+
+
+method com.github.epd.sprout.effects.particles::SmokeParticle::SmokeParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/SmokeParticle.java:18 (0):
+
+  (no callers)
+
+class com.github.epd.sprout.levels::CityLevel::SmokeParticle (java) — app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:180 (0):
+
+  (no callers)
+
+method com.github.epd.sprout.levels::CityLevel::SmokeParticle::SmokeParticle (java) — app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:182 (0):
+
+  (no callers)
+
+Callers of "SnowParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::SnowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/SnowParticle.java:9 (11):
+
+namespace   com.github.epd.sprout.sprites [imports]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:15
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:11
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:9
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:10
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:11
+
+method      blast [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:105
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:81
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/AntiEntropy.java:33
+
+method      add [references]
+  app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:269
+
+method      zap [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java:140
+
+method      affect [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:41
+
+
+method com.github.epd.sprout.effects.particles::SnowParticle::SnowParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/SnowParticle.java:18 (0):
+
+  (no callers)
+
+Callers of "SparkParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::SparkParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java:9 (46):
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:8
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:17
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:12
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:17
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:11
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:11
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:10
+
+namespace   com.github.epd.sprout.items.weapon.enchantments [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:7
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:17
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:7
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:10
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:11
+
+method      proc [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:61
+
+method      fx [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:111
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:127
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:89
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:99
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:90
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/Egg.java:205
+
+method      execute [references]
+  app/src/main/java/com/github/epd/sprout/items/EasterEgg.java:170
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/GreenDragon.java:142
+
+method      hit [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:154
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Fairy.java:146
+
+method      trigger [references]
+  app/src/main/java/com/github/epd/sprout/levels/traps/LightningTrap.java:50
+
+method      zapAll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:173, 202
+
+method      zapAround [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:237, 266
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java:157
+
+method      act [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:105
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ForestProtector.java:90
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:128
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/HermitCrab.java:110
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/VaultProtector.java:88
+
+method      zapAll [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:160
+
+method      onZap [references]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfLightning.java:53
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java:89
+
+method      doAttack [references]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shaman.java:96
+
+method      hit [references]
+  app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/Shock.java:101
+
+
+method com.github.epd.sprout.effects.particles::SparkParticle::SparkParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/SparkParticle.java:23 (0):
+
+  (no callers)
+
+Callers of "WebParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::WebParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java:9 (2):
+
+namespace   com.github.epd.sprout.actors.blobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java:10
+
+method      use [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java:43
+
+
+method com.github.epd.sprout.effects.particles::WebParticle::WebParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/WebParticle.java:20 (0):
+
+  (no callers)
+
+Callers of "WindParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::WindParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:14 (1):
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:39
+
+
+method com.github.epd.sprout.effects.particles::WindParticle::WindParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:26 (1):
+
+method      reset [references]
+  app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java:38
+
+
+Callers of "WoolParticle" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects.particles::WoolParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java:10 (2):
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:10
+
+method      wool [references]
+  app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:119
+
+
+method com.github.epd.sprout.effects.particles::WoolParticle::WoolParticle (java) — app/src/main/java/com/github/epd/sprout/effects/particles/WoolParticle.java:19 (0):
+
+  (no callers)

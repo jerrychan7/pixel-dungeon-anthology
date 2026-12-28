@@ -1,0 +1,30 @@
+**app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java** — 710 lines, 36 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/levels/Level.java
+
+685			addItemToGen(new IronKey(Dungeon.depth), 5, 33 + getWidth() * 31);
+686	
+687	
+688			//	if (first){
+689			addItemToGen(new ScrollOfMagicalInfusion(), 6, 11 + getWidth() * 10);
+690			addItemToGen(new ScrollOfMagicalInfusion(), 7, 41 + getWidth() * 2);
+691			addItemToGen(new Egg(), 8, 41 + getWidth() * 2);
+692			addItemToGen(new Phaseshift.Seed(), 9, 41 + getWidth() * 2);
+693			addItemToGen(new Starflower.Seed(), 10, 41 + getWidth() * 2);
+694			addItemToGen(new Flytrap.Seed(), 11, 41 + getWidth() * 2);
+695			addItemToGen(new Phaseshift.Seed(), 12, 41 + getWidth() * 2);
+696			addItemToGen(new Flytrap.Seed(), 13, 41 + getWidth() * 2);
+697			addItemToGen(new Whistle(), 14, 41 + getWidth() * 2);
+698			//	}
+699	
+700			drop(new PotionOfLiquidFlame(), 9 + getWidth() * 24).type = Heap.Type.CHEST;
+701		}
+702	
+703		@Override
+704		public int randomRespawnCell() {
+705			return -1;
+706		}
+707	
+708	
+709	}
+710	
+
+(lines 685–710 of 710 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

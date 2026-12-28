@@ -1,0 +1,42 @@
+
+Implementations of class com.github.epd.sprout.levels::Level (java) — app/src/main/java/com/github/epd/sprout/levels/Level.java:93 — 25 direct, 38 within 6 levels:
+
+  class     BattleLevel  extends  app/src/main/java/com/github/epd/sprout/levels/BattleLevel.java:18
+  class     CavesBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/CavesBossLevel.java:28
+  class     CityBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/CityBossLevel.java:25
+  class     CrabBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/CrabBossLevel.java:24
+  class     DeadEndLevel  extends  app/src/main/java/com/github/epd/sprout/levels/DeadEndLevel.java:9
+  class     DragonCaveLevel  extends  app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java:49
+  class     FieldLevel  extends  app/src/main/java/com/github/epd/sprout/levels/FieldLevel.java:16
+  class     FishingLevel  extends  app/src/main/java/com/github/epd/sprout/levels/FishingLevel.java:19
+  class     HallsBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/HallsBossLevel.java:22
+  class     InfestBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/InfestBossLevel.java:24
+  class     LastLevel  extends  app/src/main/java/com/github/epd/sprout/levels/LastLevel.java:14
+  class     MinesBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/MinesBossLevel.java:41
+  class     PrisonBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/PrisonBossLevel.java:22
+  class     RegularLevel  extends  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:35
+  class     SafeLevel  extends  app/src/main/java/com/github/epd/sprout/levels/SafeLevel.java:50
+  class     SkeletonBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/SkeletonBossLevel.java:25
+  class     SokobanCastle  extends  app/src/main/java/com/github/epd/sprout/levels/SokobanCastle.java:56
+  class     SokobanIntroLevel  extends  app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java:50
+  class     SokobanPuzzlesLevel  extends  app/src/main/java/com/github/epd/sprout/levels/SokobanPuzzlesLevel.java:57
+  class     SokobanTeleportLevel  extends  app/src/main/java/com/github/epd/sprout/levels/SokobanTeleportLevel.java:55
+  class     SokobanVaultLevel  extends  app/src/main/java/com/github/epd/sprout/levels/SokobanVaultLevel.java:48
+  class     ThiefBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/ThiefBossLevel.java:23
+  class     TownLevel  extends  app/src/main/java/com/github/epd/sprout/levels/TownLevel.java:53
+  class     VaultLevel  extends  app/src/main/java/com/github/epd/sprout/levels/VaultLevel.java:17
+  class     ZotBossLevel  extends  app/src/main/java/com/github/epd/sprout/levels/ZotBossLevel.java:20
+    class     CatacombLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java:24
+    class     CavesLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:25
+    class     ChasmLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:28
+    class     CityLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/CityLevel.java:20
+    class     FortressLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:27
+    class     HallsLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java:24
+    class     LastShopLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/LastShopLevel.java:22
+    class     MineLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/MineLevel.java:25
+    class     PrisonLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java:21
+    class     SewerLevel  extends RegularLevel  app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java:27
+      class     SewerBossLevel  extends SewerLevel  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:24
+      class     TenguDenLevel  extends CavesLevel  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:22
+      class     ThiefCatchLevel  extends CavesLevel  app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:23
+

@@ -1,0 +1,123 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndGame.java** — 121 lines, 28 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/scenes/GameScene.java, app/src/main/java/com/github/epd/sprout/ui/StatusPane.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ShatteredPixelDungeon;
+6	import com.github.epd.sprout.messages.Messages;
+7	import com.github.epd.sprout.scenes.GameScene;
+8	import com.github.epd.sprout.scenes.InterlevelScene;
+9	import com.github.epd.sprout.scenes.RankingsScene;
+10	import com.github.epd.sprout.scenes.TitleScene;
+11	import com.github.epd.sprout.ui.GameLog;
+12	import com.github.epd.sprout.ui.Icons;
+13	import com.github.epd.sprout.ui.NewRedButton;
+14	import com.github.epd.sprout.ui.Window;
+15	import com.watabou.noosa.Game;
+16	
+17	import java.io.IOException;
+18	
+19	public class WndGame extends Window {
+20	
+21		private static final String TXT_SETTINGS = Messages.get(WndGame.class, "settings");
+22		private static final String TXT_CHALLEGES = Messages.get(WndGame.class, "challenges");
+23		private static final String TXT_RANKINGS = Messages.get(WndGame.class, "rankings");
+24		private static final String TXT_START = Messages.get(WndGame.class, "start");
+25		private static final String TXT_MENU = Messages.get(WndGame.class, "menu");
+26		private static final String TXT_EXIT = Messages.get(WndGame.class, "exit");
+27		private static final String TXT_RETURN = Messages.get(WndGame.class, "return");
+28	
+29		private static final int WIDTH = 120;
+30		private static final int BTN_HEIGHT = 20;
+31		private static final int GAP = 2;
+32	
+33		private int pos;
+34	
+35		public WndGame() {
+36	
+37			super();
+38	
+39			addButton(new NewRedButton(TXT_SETTINGS) {
+40				@Override
+41				protected void onClick() {
+42					hide();
+43					GameScene.show(new WndSettings());
+44				}
+45			});
+46	
+47			// Restart
+48			if (!Dungeon.hero.isAlive()) {
+49	
+50				NewRedButton btnStart;
+51				addButton(btnStart = new NewRedButton(TXT_START) {
+52					@Override
+53					protected void onClick() {
+54						GameLog.wipe();
+55						Dungeon.hero = null;
+56						ShatteredPixelDungeon.challenges(Dungeon.challenges);
+57						InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+58						InterlevelScene.noStory = true;
+59						Game.switchScene(InterlevelScene.class);
+60					}
+61				});
+62				btnStart.icon(Icons.get(Dungeon.hero.heroClass));
+63	
+64				addButton(new NewRedButton(TXT_RANKINGS) {
+65					@Override
+66					protected void onClick() {
+67						InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+68						Game.switchScene(RankingsScene.class);
+69					}
+70				});
+71			}
+72	
+73			addButtons(
+74					// Main menu
+75					new NewRedButton(TXT_MENU) {
+76						@Override
+77						protected void onClick() {
+78							GameLog.wipe();
+79							try {
+80								Dungeon.saveAll();
+81							} catch (IOException e) {
+82								// Do nothing
+83							}
+84							Game.switchScene(TitleScene.class);
+85						}
+86					},
+87					// Quit
+88					new NewRedButton(TXT_EXIT) {
+89						@Override
+90						protected void onClick() {
+91							Game.instance.finish();
+92						}
+93					});
+94	
+95			// Cancel
+96			addButton(new NewRedButton(TXT_RETURN) {
+97				@Override
+98				protected void onClick() {
+99					hide();
+100				}
+101			});
+102	
+103			resize(WIDTH, pos);
+104		}
+105	
+106		private void addButton(NewRedButton btn) {
+107			add(btn);
+108			btn.setRect(0, pos > 0 ? pos += GAP : 0, WIDTH, BTN_HEIGHT);
+109			pos += BTN_HEIGHT;
+110		}
+111	
+112		private void addButtons(NewRedButton btn1, NewRedButton btn2) {
+113			add(btn1);
+114			btn1.setRect(0, pos > 0 ? pos += GAP : 0, (WIDTH - GAP) / 2, BTN_HEIGHT);
+115			add(btn2);
+116			btn2.setRect(btn1.right() + GAP, btn1.top(),
+117					WIDTH - btn1.right() - GAP, BTN_HEIGHT);
+118			pos += BTN_HEIGHT;
+119		}
+120	}
+121	

@@ -1,0 +1,24 @@
+diff --git a/porting.ignore/espd/full/engine-visual/round-02/engine-visual.md b/porting.ignore/espd/full/engine-visual/round-03/engine-visual.md
+index 1ab74d45..8385ff60 100644
+--- a/porting.ignore/espd/full/engine-visual/round-02/engine-visual.md
++++ b/porting.ignore/espd/full/engine-visual/round-03/engine-visual.md
+@@ -26,7 +26,7 @@
+ 
+ [更新和绘制循环](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Group.java#update,draw)每次重读长度和当前位置。回调中追加的成员可在本轮被访问，填入已经过的位置则不能；当前项擦除不跳过下一项，真正移除会使原下一项前移而被跳过。同步并不阻止同一线程的回调重入。例如[鉴定效果](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/effects/Identification.java#L26-L32)先更新子项，存活数为零时就在外组遍历中调用 `killAndErase`。
+ 
+-[日志](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/ui/GameLog.java#L84-L116)直接读列表统计末项以外的行数，超限时从头真正移除再销毁，同步删除首条记录；布局逆序逐项取宽高，不判空，不能改成擦除留空。
++[日志](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/ui/GameLog.java#L84-L116)直接读列表统计末项以外的行数，超限时从头真正移除再销毁，同步删除首条记录；布局逆序逐项设置最大宽度再读高度，不判空，不能改成擦除留空。
+ 
+ ## 什么会被再次使用
+ 
+@@ -72,7 +72,9 @@
+ 
+ [行动线程](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#L184-L211)选到有精灵的角色时，在精灵锁内若仍移动就等待；中断则清当前行动者、停止继续，否则才执行行动。[移动完成回调](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L398-L420)在同一把锁内清移动标志、杀死并擦除位置动画、清引用、通知角色再唤醒等待线程。只把整组 `kill` 掉不会执行这条完成路径。[Group.java](/pd.ignore/espd/app/src/main/java/com/watabou/noosa/Group.java#kill)
+ 
+-判定要用调用当时的状态。[怪物接近目标成功后](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#L926-L930)才调 `moveSprite`，此时[非英雄移动](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#L521-L529)已按新格写精灵可见标志；[宠物蜂换位](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java#L93-L101)却先调 `moveSprite` 再移角色。直接调用精灵移动的[英雄迈步](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1418-L1426)和[螃蟹王跳跃](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java#L113-L141)都不经过该判定。[螃蟹王精灵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java#L41-L54,L79-L90)直接落位、播放跑动并置移动标志，不建位置补间；跑动完成时清标志、转空闲并唤醒，不调角色的移动完成方法。
++判定要用调用当时的状态。[怪物在 `getCloser` 返回真后](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#L926-L930)才调 `moveSprite`，只有[非英雄移动执行到位置赋值](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#L521-L529)才按该格写精灵可见标志；[宠物蜂换位](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/pets/bee.java#L93-L101)却先调 `moveSprite` 再移角色。直接调用精灵移动的[英雄迈步](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java#L1418-L1426)和[螃蟹王跳跃](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java#L113-L141)都不经过该判定。[螃蟹王精灵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java#L41-L54,L79-L90)直接落位、播放跑动并置移动标志，不建位置补间；跑动完成时清标志、转空闲并唤醒，不调角色的移动完成方法。
++
++`getCloser` 返回真不保证换了格。让眩晕的普通怪物随机改道到有人占据的格子，[角色移动提前返回，没写位置和可见标志](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#L506-L529)，但[怪物移动仍会在不飞行时触发踩格，`getCloser` 在调用移动后返回真，外层照常耗时并请求移动精灵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#L390-L395,L416-L423,L926-L930)。若踩格没有改变位置，精灵可见且原格在视野内，[起终格相同也会播放移动](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#L260-L269)，[建立原地补间并置移动标志](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L125-L135)。[完成前再选中仍要等](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Actor.java#L184-L206)，不能按起终格相同省略等待。
+ 
+ [眩晕改道](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/Char.java#L504-L515,L536-L537)先中断，受阻就返回，成功则立即发起另一段移动；角色基类的移动完成方法为空。[闪现](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlink.java#L63-L68)也先中断，再移动并放置。[基类放置不改移动标志，只有仍匹配当前补间的回调才清标志并唤醒](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java#L102-L104,L408-L418)。
+ 

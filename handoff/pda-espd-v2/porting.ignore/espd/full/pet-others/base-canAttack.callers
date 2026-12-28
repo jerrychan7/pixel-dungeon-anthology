@@ -1,0 +1,10 @@
+
+Callers of "canAttack" (2):
+
+method com.github.epd.sprout.actors.mobs::Mob::canAttack (java) — app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:298
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:916
+
+method      canAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:100
+

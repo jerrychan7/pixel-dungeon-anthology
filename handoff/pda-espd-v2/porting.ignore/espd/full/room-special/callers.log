@@ -1,0 +1,196 @@
+
+Callers of "SpecialRoom" (4):
+
+class com.github.epd.sprout.levels.rooms.special::SpecialRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:14
+namespace   com.github.epd.sprout [imports]
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:65
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:22
+
+constant    ALL_SPEC [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:41
+
+method      createRoom [references]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:80
+
+
+Callers of "ArmoryRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::ArmoryRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/ArmoryRoom.java:15
+[i] No callers found for "ArmoryRoom"
+
+Callers of "CryptRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::CryptRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/CryptRoom.java:14
+[i] No callers found for "CryptRoom"
+
+Callers of "FoliageRoom" (2):
+
+class com.github.epd.sprout.levels.rooms.special::FoliageRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:16
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:16
+
+method      initRooms [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java:87
+
+
+Callers of "LaboratoryRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::LaboratoryRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/LaboratoryRoom.java:16
+[i] No callers found for "LaboratoryRoom"
+
+Callers of "LibraryRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::LibraryRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/LibraryRoom.java:15
+[i] No callers found for "LibraryRoom"
+
+Callers of "MagicWellRoom" (3):
+
+class com.github.epd.sprout.levels.rooms.special::MagicWellRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:14
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:14
+
+method      createRoom [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:88
+
+method      initRooms [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:89
+
+
+Callers of "PitRoom" (2):
+
+class com.github.epd.sprout.levels.rooms.special::PitRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/PitRoom.java:16
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:20
+
+method      createRoom [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:83
+
+
+Callers of "PoolRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::PoolRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/PoolRoom.java:15
+[i] No callers found for "PoolRoom"
+
+Callers of "RatKingRoom" (2):
+
+class com.github.epd.sprout.levels.rooms.special::RatKingRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom.java:17
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:14
+
+method      initRooms [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java:43
+
+
+Callers of "RatKingRoom2" (2):
+
+class com.github.epd.sprout.levels.rooms.special::RatKingRoom2 (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/RatKingRoom2.java:21
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:14
+
+method      initRooms [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:39
+
+
+Callers of "ShopRoom" (4):
+
+class com.github.epd.sprout.levels.rooms.special::ShopRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/ShopRoom.java:47
+namespace   com.github.epd.sprout.levels.rooms.standard [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/standard/ImpShopRoom.java:9
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:21
+
+namespace   com.github.epd.sprout.levels.builders [imports]
+  app/src/main/java/com/github/epd/sprout/levels/builders/RegularBuilder.java:5
+
+method      initRooms [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:89
+
+
+Callers of "StatueRoom" (2):
+
+class com.github.epd.sprout.levels.rooms.special::StatueRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/StatueRoom.java:12
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:15
+
+method      initRooms [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/ChasmLevel.java:91
+
+
+Callers of "StorageRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::StorageRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/StorageRoom.java:13
+[i] No callers found for "StorageRoom"
+
+Callers of "TrapsRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::TrapsRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/TrapsRoom.java:14
+[i] No callers found for "TrapsRoom"
+
+Callers of "TreasuryRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::TreasuryRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/TreasuryRoom.java:15
+[i] No callers found for "TreasuryRoom"
+
+Callers of "VaultRoom" (0):
+
+class com.github.epd.sprout.levels.rooms.special::VaultRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/VaultRoom.java:16
+[i] No callers found for "VaultRoom"
+
+Callers of "WeakFloorRoom" (2):
+
+class com.github.epd.sprout.levels.rooms.special::WeakFloorRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/WeakFloorRoom.java:10
+namespace   com.github.epd.sprout.levels.features [imports]
+  app/src/main/java/com/github/epd/sprout/levels/features/Chasm.java:19
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:23
+
+
+Callers of "initForFloor" (1):
+
+method com.github.epd.sprout.levels.rooms.special::SpecialRoom::initForFloor (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:60
+method      initRooms
+  app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:92
+
+
+Callers of "initForRun" (2):
+
+method com.github.epd.sprout.levels.rooms.special::SpecialRoom::initForRun (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:52
+method      restoreRoomsFromBundle
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:130
+
+method      init
+  app/src/main/java/com/github/epd/sprout/Dungeon.java:218
+
+
+Callers of "disableGuaranteedWell" (1):
+
+method com.github.epd.sprout.levels.rooms.special::SpecialRoom::disableGuaranteedWell (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:76
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:36
+
+
+Callers of "useType" (1):
+
+method com.github.epd.sprout.levels.rooms.special::SpecialRoom::useType (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:69
+method      createRoom
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:86, 113
+
+
+Callers of "runSpecials" (0):
+
+field com.github.epd.sprout.levels.rooms.special::SpecialRoom::runSpecials (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:46
+[i] No callers found for "runSpecials"
+
+Callers of "floorSpecials" (0):
+
+field com.github.epd.sprout.levels.rooms.special::SpecialRoom::floorSpecials (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/SpecialRoom.java:47
+[i] No callers found for "floorSpecials"
+
+Callers of "overrideWater" (0):
+
+field com.github.epd.sprout.levels.rooms.special::MagicWellRoom::overrideWater (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java:19
+[i] No callers found for "overrideWater"

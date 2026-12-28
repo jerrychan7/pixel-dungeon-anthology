@@ -1,0 +1,67 @@
+**app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfHealth.java** — 65 lines, 6 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/rooms/special/MagicWellRoom.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WellWater.java
+
+1	
+2	package com.github.epd.sprout.actors.blobs;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Journal;
+7	import com.github.epd.sprout.Journal.Feature;
+8	import com.github.epd.sprout.actors.buffs.Hunger;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.effects.BlobEmitter;
+11	import com.github.epd.sprout.effects.CellEmitter;
+12	import com.github.epd.sprout.effects.Speck;
+13	import com.github.epd.sprout.effects.particles.ShaftParticle;
+14	import com.github.epd.sprout.items.DewVial;
+15	import com.github.epd.sprout.items.Item;
+16	import com.github.epd.sprout.items.potions.PotionOfHealing;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.utils.GLog;
+19	import com.watabou.noosa.audio.Sample;
+20	
+21	public class WaterOfHealth extends WellWater {
+22	
+23		@Override
+24		protected boolean affectHero(Hero hero) {
+25	
+26			Sample.INSTANCE.play(Assets.SND_DRINK);
+27	
+28			PotionOfHealing.heal(hero);
+29			hero.belongings.uncurseEquipped();
+30			hero.buff(Hunger.class).satisfy(Hunger.STARVING);
+31	
+32			CellEmitter.get(pos).start(ShaftParticle.FACTORY, 0.2f, 3);
+33	
+34			Dungeon.hero.interrupt();
+35	
+36			GLog.p(Messages.get(this, "proc"));
+37	
+38			Journal.remove(Feature.WELL_OF_HEALTH);
+39	
+40			return true;
+41		}
+42	
+43		@Override
+44		protected Item affectItem(Item item) {
+45			if (item instanceof DewVial && !((DewVial) item).isFull()) {
+46				((DewVial) item).fill();
+47				Journal.remove(Feature.WELL_OF_HEALTH);
+48				return item;
+49			}
+50	
+51			return null;
+52		}
+53	
+54		@Override
+55		public void use(BlobEmitter emitter) {
+56			super.use(emitter);
+57			emitter.start(Speck.factory(Speck.HEALING), 0.5f, 0);
+58		}
+59	
+60		@Override
+61		public String tileDesc() {
+62			return Messages.get(this, "desc");
+63		}
+64	}
+65	

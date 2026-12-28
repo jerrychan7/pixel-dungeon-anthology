@@ -1,0 +1,102 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java** — 100 lines, 13 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java, app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java
+
+1	
+2	package com.github.epd.sprout.items.armor;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.buffs.Blindness;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.hero.HeroClass;
+11	import com.github.epd.sprout.actors.mobs.Mob;
+12	import com.github.epd.sprout.effects.CellEmitter;
+13	import com.github.epd.sprout.effects.Speck;
+14	import com.github.epd.sprout.items.wands.WandOfBlink;
+15	import com.github.epd.sprout.levels.Level;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.scenes.CellSelector;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+20	import com.github.epd.sprout.utils.GLog;
+21	import com.watabou.noosa.audio.Sample;
+22	
+23	public class RogueArmor extends ClassArmor {
+24	
+25		private static final String TXT_FOV = Messages.get(RogueArmor.class, "fov");
+26		private static final String TXT_NOT_ROGUE = Messages.get(RogueArmor.class, "not_rogue");
+27	
+28		private static final String AC_SPECIAL = Messages.get(RogueArmor.class, "ac_special");
+29	
+30		{
+31			name = Messages.get(this, "name");
+32			image = ItemSpriteSheet.ARMOR_ROGUE;
+33		}
+34	
+35		@Override
+36		public String special() {
+37			return AC_SPECIAL;
+38		}
+39	
+40		@Override
+41		public void doSpecial() {
+42			GameScene.selectCell(teleporter);
+43		}
+44	
+45		@Override
+46		public boolean doEquip(Hero hero) {
+47			if (hero.heroClass == HeroClass.ROGUE) {
+48				return super.doEquip(hero);
+49			} else {
+50				GLog.w(TXT_NOT_ROGUE);
+51				return false;
+52			}
+53		}
+54	
+55		@Override
+56		public String desc() {
+57			return Messages.get(this, "desc");
+58		}
+59	
+60		protected static CellSelector.Listener teleporter = new CellSelector.Listener() {
+61	
+62			@Override
+63			public void onSelect(Integer target) {
+64				if (target != null) {
+65	
+66					if (!Level.fieldOfView[target]
+67							|| !(Level.passable[target] || Level.avoid[target])
+68							|| Actor.findChar(target) != null) {
+69	
+70						GLog.w(TXT_FOV);
+71						return;
+72					}
+73	
+74					curUser.HP -= (curUser.HP / 3);
+75	
+76					for (Mob mob : Dungeon.level.mobs) {
+77						if (Level.fieldOfView[mob.pos]) {
+78							Buff.prolong(mob, Blindness.class, 2);
+79							if (mob.state == mob.HUNTING) mob.state = mob.WANDERING;
+80							mob.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 4);
+81						}
+82					}
+83	
+84					WandOfBlink.appear(curUser, target);
+85					CellEmitter.get(target).burst(Speck.factory(Speck.WOOL), 10);
+86					Sample.INSTANCE.play(Assets.SND_PUFF);
+87					Dungeon.level.press(target, curUser);
+88					Dungeon.observe();
+89					GameScene.updateFog();
+90	
+91					curUser.spendAndNext(Actor.TICK);
+92				}
+93			}
+94	
+95			@Override
+96			public String prompt() {
+97				return Messages.get(RogueArmor.class, "prompt");
+98			}
+99		};
+100	}

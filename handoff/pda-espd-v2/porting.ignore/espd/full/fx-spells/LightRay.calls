@@ -1,0 +1,12 @@
+
+Callers of "LightRay" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::Beam::LightRay (java) — app/src/main/java/com/github/epd/sprout/effects/Beam.java:46 (1):
+
+method      fx [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java:110
+
+
+method com.github.epd.sprout.effects::Beam::LightRay::LightRay (java) — app/src/main/java/com/github/epd/sprout/effects/Beam.java:47 (0):
+
+  (no callers)

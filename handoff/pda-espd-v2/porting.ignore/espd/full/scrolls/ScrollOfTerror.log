@@ -1,0 +1,72 @@
+**app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTerror.java** — 70 lines, 5 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java
+
+1	
+2	package com.github.epd.sprout.items.scrolls;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.buffs.Invisibility;
+8	import com.github.epd.sprout.actors.buffs.Terror;
+9	import com.github.epd.sprout.actors.mobs.Mob;
+10	import com.github.epd.sprout.effects.Flare;
+11	import com.github.epd.sprout.levels.Level;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.utils.GLog;
+14	import com.watabou.noosa.audio.Sample;
+15	
+16	public class ScrollOfTerror extends Scroll {
+17	
+18		{
+19			initials = 10;
+20			name = Messages.get(this, "name");
+21			consumedValue = 5;
+22		}
+23	
+24		@Override
+25		protected void doRead() {
+26	
+27			new Flare(5, 32).color(0xFF0000, true).show(curUser.sprite, 2f);
+28			Sample.INSTANCE.play(Assets.SND_READ);
+29			Invisibility.dispel();
+30	
+31			int count = 0;
+32			Mob affected = null;
+33			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+34				if (Level.fieldOfView[mob.pos]) {
+35					Buff.affect(mob, Terror.class, Terror.DURATION).object = curUser
+36							.id();
+37	
+38					if (mob.buff(Terror.class) != null) {
+39						count++;
+40						affected = mob;
+41					}
+42				}
+43			}
+44	
+45			switch (count) {
+46				case 0:
+47					GLog.i(Messages.get(this, "none"));
+48					break;
+49				case 1:
+50					GLog.i(Messages.get(this, "one", affected.name));
+51					break;
+52				default:
+53					GLog.i(Messages.get(this, "many"));
+54			}
+55			setKnown();
+56	
+57			curUser.spendAndNext(TIME_TO_READ);
+58		}
+59	
+60		@Override
+61		public String desc() {
+62			return Messages.get(this, "desc");
+63		}
+64	
+65		@Override
+66		public int price() {
+67			return isKnown() ? 50 * quantity : super.price();
+68		}
+69	}
+70	

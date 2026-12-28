@@ -1,0 +1,13 @@
+diff --git a/porting.ignore/espd/full/level-mine/round-02/level-mine.md b/porting.ignore/espd/full/level-mine/round-03/level-mine.md
+index f259de30..64f42f4a 100644
+--- a/porting.ignore/espd/full/level-mine/round-02/level-mine.md
++++ b/porting.ignore/espd/full/level-mine/round-03/level-mine.md
+@@ -84,7 +84,7 @@
+ 
+ 龙穴初始已清场。创建先分配待发物品集合和六个长度十、初值为零的整数数组，再调用父类；建图时先调空的 `createSwitches`，再扫描四种羊标记，分别生成普通、转角、开关、黑羊，传送井分支没有实际生成逻辑；`createMobs` 本身为空。当前模板用墙、门、空地、奖堆、剪毛陷阱等，不含上述羊、开关、显物机关或传送井，不能把支持的分支说成默认谜题。奖堆逐格变骸骨堆，仅 `first` 为真才抽五分之一升级卷轴，其余抽 400 至 799 金币；末尾固定放暗影龙蛋，重复新建也放。[初始化与放置](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/DragonCaveLevel.java#create,createSwitches,createSheep,createMobs,createItems) [布局](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/levels/SokobanLayouts2.java#DRAGON_CAVE,L6-L13) [范围](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#Int:29-30)
+ 
+-不能把 −1 统一改成入口。普通传送卷轴最多试十一次，失败仍鉴定耗时；传送杖和淡叶草移怪最多十一次，饭团最多二十一次，移怪找不到位置可静默结束；信标弹道回调先排除 −1，才判断不可移动。矿洞哨兵低血量退走回血却调用另一方法 `randomRespawnCellMob`，不受固定返回值限制。[卷轴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java#L38-L74) [传送杖](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java#L27-L55) [淡叶草](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java#L25-L54) [饭团](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java#L79-L105) [信标](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java#L215-L246) [哨兵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java#L129-L143)
++不能把 −1 统一改成入口。普通传送卷轴最多试十一次，失败仍鉴定耗时；传送杖移怪最多十一次，饭团最多二十一次，失败均提示；淡叶草移怪最多十一次，失败不提示；信标弹道回调先排除 −1，才判断不可移动。矿洞哨兵低血量退走回血却调用另一方法 `randomRespawnCellMob`，不受固定返回值限制。[卷轴](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfTeleportation.java#L38-L74) [传送杖](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfTeleportation.java#L27-L55) [淡叶草](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/plants/Fadeleaf.java#L25-L54) [饭团](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/missiles/RiceBall.java#L79-L105) [信标](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java#L215-L246) [哨兵](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java#L129-L143)
+ 
+ ### 两种踩格调用不可合并
+ 

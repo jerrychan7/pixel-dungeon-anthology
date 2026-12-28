@@ -1,0 +1,23 @@
+**defaultCellListener** (constant)
+
+**Location:** app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:791
+**Signature:** `CellSelector.Listener defaultCellListener`
+
+```java
+791		private static final CellSelector.Listener defaultCellListener = new CellSelector.Listener() {
+792			@Override
+793			public void onSelect(Integer cell) {
+794				if (Dungeon.hero.handle(cell)) {
+795					Dungeon.hero.next();
+796				}
+797			}
+798	
+799			@Override
+800			public String prompt() {
+801				return null;
+802			}
+803		};
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** Listener (app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:158), CellSelector (app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java:11)
+**Called by ←** cancelCellSelector (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:744), ready (app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:785)

@@ -1,0 +1,125 @@
+**app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java** — 123 lines, 9 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/food/Blandfruit.java, app/src/main/java/com/github/epd/sprout/plants/Dreamfoil.java, app/src/main/java/com/github/epd/sprout/items/potions/Potion.java
+
+1	
+2	package com.github.epd.sprout.items.potions;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.blobs.Blob;
+7	import com.github.epd.sprout.actors.blobs.ConfusionGas;
+8	import com.github.epd.sprout.actors.blobs.CorruptGas;
+9	import com.github.epd.sprout.actors.blobs.ParalyticGas;
+10	import com.github.epd.sprout.actors.blobs.StenchGas;
+11	import com.github.epd.sprout.actors.blobs.ToxicGas;
+12	import com.github.epd.sprout.actors.blobs.VenomGas;
+13	import com.github.epd.sprout.actors.buffs.Buff;
+14	import com.github.epd.sprout.actors.buffs.GasesImmunity;
+15	import com.github.epd.sprout.actors.hero.Hero;
+16	import com.github.epd.sprout.effects.CellEmitter;
+17	import com.github.epd.sprout.effects.Speck;
+18	import com.github.epd.sprout.levels.Level;
+19	import com.github.epd.sprout.messages.Messages;
+20	import com.github.epd.sprout.utils.BArray;
+21	import com.github.epd.sprout.utils.GLog;
+22	import com.watabou.noosa.audio.Sample;
+23	import com.watabou.utils.PathFinder;
+24	
+25	public class PotionOfPurity extends Potion {
+26	
+27		private static final String TXT_FRESHNESS = Messages.get(PotionOfPurity.class, "freshness");
+28		private static final String TXT_NO_SMELL = Messages.get(PotionOfPurity.class, "no_smell");
+29	
+30		private static final int DISTANCE = 5;
+31	
+32		{
+33			initials = 9;
+34			name = Messages.get(this, "name");
+35		}
+36	
+37		@Override
+38		public void shatter(int cell) {
+39	
+40			PathFinder.buildDistanceMap(cell, BArray.not(Level.losBlocking, null),
+41					DISTANCE);
+42	
+43			boolean procd = false;
+44	
+45			Blob[] blobs = {Dungeon.level.blobs.get(ToxicGas.class),
+46					Dungeon.level.blobs.get(ParalyticGas.class),
+47					Dungeon.level.blobs.get(ConfusionGas.class),
+48					Dungeon.level.blobs.get(StenchGas.class),
+49					Dungeon.level.blobs.get(CorruptGas.class),
+50					Dungeon.level.blobs.get(VenomGas.class)};
+51	
+52			for (int j = 0; j < blobs.length; j++) {
+53	
+54				Blob blob = blobs[j];
+55				if (blob == null || blob.volume == 0) {
+56					continue;
+57				}
+58	
+59				for (int i = 0; i < Dungeon.level.getLength(); i++) {
+60					if (PathFinder.distance[i] < Integer.MAX_VALUE) {
+61	
+62						int value = blob.cur[i];
+63						if (value > 0) {
+64	
+65							blob.cur[i] = 0;
+66							blob.volume -= value;
+67							procd = true;
+68	
+69							if (Dungeon.visible[i]) {
+70								CellEmitter.get(i).burst(
+71										Speck.factory(Speck.DISCOVER), 1);
+72							}
+73						}
+74	
+75					}
+76				}
+77			}
+78	
+79			boolean heroAffected = PathFinder.distance[Dungeon.hero.pos] < Integer.MAX_VALUE;
+80	
+81			if (procd) {
+82	
+83				if (Dungeon.visible[cell]) {
+84					splash(cell);
+85					Sample.INSTANCE.play(Assets.SND_SHATTER);
+86				}
+87	
+88				setKnown();
+89	
+90				if (heroAffected) {
+91					GLog.p(TXT_FRESHNESS);
+92				}
+93	
+94			} else {
+95	
+96				super.shatter(cell);
+97	
+98				if (heroAffected) {
+99					GLog.i(TXT_FRESHNESS);
+100					setKnown();
+101				}
+102	
+103			}
+104		}
+105	
+106		@Override
+107		public void apply(Hero hero) {
+108			GLog.w(TXT_NO_SMELL);
+109			Buff.prolong(hero, GasesImmunity.class, GasesImmunity.DURATION);
+110			setKnown();
+111		}
+112	
+113		@Override
+114		public String desc() {
+115			return Messages.get(this, "desc");
+116		}
+117	
+118		@Override
+119		public int price() {
+120			return isKnown() ? 50 * quantity : super.price();
+121		}
+122	}
+123	

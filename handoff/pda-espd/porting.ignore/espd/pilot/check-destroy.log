@@ -1,0 +1,34 @@
+**destroy** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:532
+**Signature:** `void ()`
+
+```java
+532		@Override
+533		public void destroy() {
+534	
+535			super.destroy();
+536	
+537			Dungeon.level.mobs.remove(this);
+538	
+539			if (Dungeon.hero.isAlive()) {
+540	
+541				if (hostile) {
+542					Statistics.enemiesSlain++;
+543				}
+544	
+545				if (EXP > 0) {
+546					Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, TXT_EXP, EXP);
+547					Dungeon.hero.earnExp(EXP);
+548	
+549					if (Dungeon.hero.checkpet() != null) {
+550						Dungeon.hero.checkpet().sprite.showStatus(CharSprite.POSITIVE, TXT_EXP, EXP);
+551						Dungeon.hero.checkpet().earnExp(EXP);
+552					}
+553				}
+554			}
+555		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** earnExp (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:1506), destroy (app/src/main/java/com/github/epd/sprout/actors/Char.java:302), destroy (app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:118) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:118], destroy (app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:127) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:127], showStatus (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:106), isAlive (app/src/main/java/com/github/epd/sprout/actors/Char.java:312), checkpet (app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java:913), Dungeon (app/src/main/java/com/github/epd/sprout/Dungeon.java:90), CharSprite (app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java:31), Statistics (app/src/main/java/com/github/epd/sprout/Statistics.java:8), TXT_EXP (app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java:59)
+**Called by ←** act (app/src/main/java/com/github/epd/sprout/items/wands/WandOfFlock.java:126), flee (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Imp.java:123), attackProc (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:77), die (app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:132), act (app/src/main/java/com/github/epd/sprout/levels/Level.java:577), flee (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:173), attackProc (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/SeekingBombNPC.java:43), port (app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java:566), checkPetPort (app/src/main/java/com/github/epd/sprout/items/teleporter/OtilukesJournal.java:383), execute (app/src/main/java/com/github/epd/sprout/items/ReturnBeacon.java:68), execute (app/src/main/java/com/github/epd/sprout/items/artifacts/LloydsBeacon.java:171), execute (app/src/main/java/com/github/epd/sprout/items/TownReturnBeacon.java:110, 134), +23 more

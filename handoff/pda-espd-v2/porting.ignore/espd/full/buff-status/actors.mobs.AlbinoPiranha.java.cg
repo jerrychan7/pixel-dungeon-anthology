@@ -1,0 +1,186 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java** — 184 lines, 16 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/bombs/FishingBomb.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.Statistics;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.blobs.ToxicGas;
+8	import com.github.epd.sprout.actors.buffs.Burning;
+9	import com.github.epd.sprout.actors.buffs.Frost;
+10	import com.github.epd.sprout.actors.buffs.Paralysis;
+11	import com.github.epd.sprout.actors.buffs.Roots;
+12	import com.github.epd.sprout.items.teleporter.ConchShell;
+13	import com.github.epd.sprout.items.Generator;
+14	import com.github.epd.sprout.items.Item;
+15	import com.github.epd.sprout.items.food.Meat;
+16	import com.github.epd.sprout.levels.Level;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.sprites.AlbinoPiranhaSprite;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.HashSet;
+23	
+24	public class AlbinoPiranha extends Mob {
+25	
+26		private static final String TXT_KILLCOUNT = Messages.get(AlbinoPiranha.class, "count");
+27	
+28		{
+29			name = Messages.get(AlbinoPiranha.class, "name");
+30			spriteClass = AlbinoPiranhaSprite.class;
+31	
+32			baseSpeed = 2f;
+33	
+34			EXP = 0;
+35	
+36			loot = new Meat();
+37			lootChance = 0.1f;
+38	
+39		}
+40	
+41		public AlbinoPiranha() {
+42			super();
+43	
+44			HP = HT = 10 + Dungeon.depth * 5;
+45			defenseSkill = 10 + Dungeon.depth * 2;
+46		}
+47	
+48		protected boolean checkwater(int cell) {
+49			return Level.water[cell];
+50		}
+51	
+52	
+53		@Override
+54		protected boolean act() {
+55	
+56			if (!Level.water[pos]) {
+57				damage(HT, this);
+58				//die(null);
+59				return true;
+60	
+61	
+62			} else {
+63				// this causes pirahna to move away when a door is closed on them.
+64				Dungeon.level.updateFieldOfView(this, Level.fieldOfView);
+65				enemy = chooseEnemy();
+66				if (state == this.HUNTING && !(enemy.isAlive() && Level.fieldOfView[enemy.pos] && Level.water[enemy.pos])) {
+67					state = this.WANDERING;
+68					int oldPos = pos;
+69					int i = 0;
+70					do {
+71						i++;
+72						target = Dungeon.level.randomDestination();
+73						if (i == 100)
+74							return true;
+75					} while (!getCloser(target));
+76					moveSprite(oldPos, pos);
+77					return true;
+78				}
+79				if (!Level.water[enemy.pos] || enemy.flying) {
+80					enemy.invisible = 1;
+81				} else {
+82					enemy.invisible = 0;
+83				}
+84	
+85				return super.act();
+86			}
+87		}
+88	
+89	
+90		@Override
+91		public int damageRoll() {
+92			return Random.NormalIntRange(Dungeon.depth, 4 + Dungeon.depth * 2);
+93		}
+94	
+95		@Override
+96		public int attackSkill(Char target) {
+97			return 20 + Dungeon.depth * 2;
+98		}
+99	
+100		@Override
+101		public int dr() {
+102			return Dungeon.depth;
+103		}
+104	
+105		@Override
+106		public void die(Object cause) {
+107			explodeDew(pos);
+108			if (Random.Int(55 - Math.min(Statistics.albinoPiranhasKilled, 50)) == 0) {
+109				Item mushroom = Generator.random(Generator.Category.MUSHROOM);
+110				Item.autocollect(mushroom, pos);
+111			}
+112	
+113			if (!Dungeon.limitedDrops.conchshell.dropped() && Statistics.albinoPiranhasKilled > 30 && Random.Int(10) == 0) {
+114				Dungeon.limitedDrops.conchshell.drop();
+115				Item.autocollect(new ConchShell(), pos);
+116			}
+117	
+118			if (!Dungeon.limitedDrops.conchshell.dropped() && Statistics.albinoPiranhasKilled > 50) {
+119				Dungeon.limitedDrops.conchshell.drop();
+120				Item.autocollect(new ConchShell(), pos);
+121			}
+122	
+123			super.die(cause);
+124	
+125			Statistics.albinoPiranhasKilled++;
+126			GLog.h(TXT_KILLCOUNT, Statistics.albinoPiranhasKilled);
+127		}
+128	
+129		@Override
+130		public boolean reset() {
+131			return true;
+132		}
+133	
+134		@Override
+135		protected boolean getCloser(int target) {
+136	
+137			if (rooted) {
+138				return false;
+139			}
+140	
+141			int step = Dungeon.findStep(this, pos, target,
+142					Level.water,
+143					Level.fieldOfView);
+144			if (step != -1) {
+145				move(step);
+146				return true;
+147			} else {
+148				return false;
+149			}
+150		}
+151	
+152		@Override
+153		protected boolean getFurther(int target) {
+154			int step = Dungeon.flee(this, pos, target, Level.water,
+155					Level.fieldOfView);
+156			if (step != -1) {
+157				move(step);
+158				return true;
+159			} else {
+160				return false;
+161			}
+162		}
+163	
+164		@Override
+165		public String description() {
+166			return Messages.get(AlbinoPiranha.class, "desc");
+167		}
+168	
+169		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+170	
+171		static {
+172			IMMUNITIES.add(Burning.class);
+173			IMMUNITIES.add(Paralysis.class);
+174			IMMUNITIES.add(ToxicGas.class);
+175			IMMUNITIES.add(Roots.class);
+176			IMMUNITIES.add(Frost.class);
+177		}
+178	
+179		@Override
+180		public HashSet<Class<?>> immunities() {
+181			return IMMUNITIES;
+182		}
+183	}
+184	

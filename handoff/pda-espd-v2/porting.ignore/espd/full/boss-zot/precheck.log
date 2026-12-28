@@ -1,0 +1,13 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/boss-zot/work.md sha256=03a80026f099fc426ab21efe3ab67de5ae639ee7dbadb943d6e4ed0c6a3888f2
+porting.ignore/espd/full/boss-zot/targets.txt sha256=120930f5516ef493068912928e869521bcf023c6c624d357a355595dda959d56
+docs/research/espd/work.md:104:129  行段不在符号 die 内部：die:578-645  ← - 普通死亡另处理露珠、清层条件、盗贼臂章对掉率的调整；前一种掉落判定未过才抽后一种。药水和卷轴类别由生成器取物，已造好的物品直接用。这里的非露珠物品未开自动收集就落到死处，开了则尝试拾取、失败落到英雄格。最后刷新快捷栏，英雄活着且死处不可见才补死亡消息。[Mob.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java#die:578-645,createLoot,createLootOther) [Item.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/Item.java#autocollect)
+
+检查了 1 份文档、0 份源码，共 188 条引用（跳过 0 条外链）：1 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Eye.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java show=17 coverage=17 一致=true 已指到=17 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java show=21 coverage=21 一致=true 已指到=21 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java show=20 coverage=20 一致=true 已指到=20 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java show=22 coverage=22 一致=true 已指到=22 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java show=14 coverage=14 一致=true 已指到=14 排除=0 未引用文件=0 未指到=0
+FAIL check=1 targets=6

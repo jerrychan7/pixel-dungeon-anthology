@@ -1,0 +1,142 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java** — 140 lines, 18 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/items/armor/Armor.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.items.armor.glyphs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.items.armor.Armor;
+9	import com.github.epd.sprout.items.armor.Armor.Glyph;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.github.epd.sprout.sprites.CharSprite;
+12	import com.github.epd.sprout.sprites.ItemSprite;
+13	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+14	import com.github.epd.sprout.ui.BuffIndicator;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.github.epd.sprout.utils.Utils;
+17	import com.watabou.utils.Bundle;
+18	import com.watabou.utils.Random;
+19	
+20	public class Viscosity extends Glyph {
+21	
+22		private static final String TXT_VISCOSITY = Messages.get(Viscosity.class, "name");
+23	
+24		private static ItemSprite.Glowing PURPLE = new ItemSprite.Glowing(0x8844CC);
+25	
+26		@Override
+27		public int proc(Armor armor, Char attacker, Char defender, int damage) {
+28	
+29			if (damage == 0) {
+30				return 0;
+31			}
+32	
+33			int level = Math.max(0, armor.level);
+34	
+35			if (Random.Int(level + 7) >= 6) {
+36	
+37				DeferedDamage debuff = defender.buff(DeferedDamage.class);
+38				if (debuff == null) {
+39					debuff = new DeferedDamage();
+40					debuff.attachTo(defender);
+41				}
+42				debuff.prolong(damage);
+43	
+44				defender.sprite.showStatus(CharSprite.WARNING, Messages.get(this, "deferred"),
+45						damage);
+46	
+47				return 0;
+48	
+49			} else {
+50				return damage;
+51			}
+52		}
+53	
+54		@Override
+55		public String name(String weaponName) {
+56			return String.format(TXT_VISCOSITY, weaponName);
+57		}
+58	
+59		@Override
+60		public Glowing glowing() {
+61			return PURPLE;
+62		}
+63	
+64		public static class DeferedDamage extends Buff {
+65	
+66			protected int damage = 0;
+67	
+68			private static final String DAMAGE = "damage";
+69	
+70			@Override
+71			public void storeInBundle(Bundle bundle) {
+72				super.storeInBundle(bundle);
+73				bundle.put(DAMAGE, damage);
+74	
+75			}
+76	
+77			@Override
+78			public void restoreFromBundle(Bundle bundle) {
+79				super.restoreFromBundle(bundle);
+80				damage = bundle.getInt(DAMAGE);
+81			}
+82	
+83			@Override
+84			public boolean attachTo(Char target) {
+85				if (super.attachTo(target)) {
+86					postpone(TICK);
+87					return true;
+88				} else {
+89					return false;
+90				}
+91			}
+92	
+93			public void prolong(int damage) {
+94				this.damage += damage;
+95			}
+96	
+97			@Override
+98			public int icon() {
+99				return BuffIndicator.DEFERRED;
+100			}
+101	
+102			@Override
+103			public String toString() {
+104				return Utils.format(Messages.get(Viscosity.class, "bname"), damage);
+105			}
+106	
+107			@Override
+108			public String desc() {
+109				return Messages.get(Viscosity.class, "bdesc", damage);
+110			}
+111	
+112			@Override
+113			public boolean act() {
+114				if (target.isAlive()) {
+115	
+116					target.damage(1, this);
+117					if (target == Dungeon.hero && !target.isAlive()) {
+118	
+119						Glyph glyph = new Viscosity();
+120						Dungeon.fail(Utils.format(ResultDescriptions.GLYPH,
+121								glyph.name()));
+122						GLog.n(Messages.get(Viscosity.class, "bkill"), glyph.name());
+123					}
+124					spend(TICK);
+125	
+126					if (--damage <= 0) {
+127						detach();
+128					}
+129	
+130				} else {
+131	
+132					detach();
+133	
+134				}
+135	
+136				return true;
+137			}
+138		}
+139	}
+140	

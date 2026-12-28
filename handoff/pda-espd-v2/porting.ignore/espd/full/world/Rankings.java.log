@@ -1,0 +1,260 @@
+**app/src/main/java/com/github/epd/sprout/Rankings.java** — 258 lines, 39 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/scenes/RankingsScene.java, app/src/main/java/com/github/epd/sprout/windows/WndResurrect.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/watabou/utils/Bundlable.java
+
+1	
+2	package com.github.epd.sprout;
+3	
+4	import android.content.Context;
+5	
+6	import com.github.epd.sprout.actors.hero.HeroClass;
+7	import com.github.epd.sprout.utils.Utils;
+8	import com.watabou.gltextures.TextureCache;
+9	import com.watabou.noosa.Game;
+10	import com.watabou.utils.Bundlable;
+11	import com.watabou.utils.Bundle;
+12	import com.watabou.utils.SystemTime;
+13	
+14	import java.io.File;
+15	import java.io.IOException;
+16	import java.io.InputStream;
+17	import java.io.OutputStream;
+18	import java.util.ArrayList;
+19	import java.util.Collections;
+20	import java.util.Comparator;
+21	
+22	public enum Rankings {
+23	
+24		INSTANCE;
+25	
+26		public static final int TABLE_SIZE = 11;
+27	
+28		public static final String RANKINGS_FILE = "rankings.dat";
+29		public static final String DETAILS_FILE = "game_%d.dat";
+30	
+31		public ArrayList<Record> records;
+32		public int lastRecord;
+33		public int totalNumber;
+34		public int wonNumber;
+35	
+36		public void submit(boolean win) {
+37	
+38			load();
+39	
+40			Record rec = new Record();
+41	
+42			rec.info = Dungeon.resultDescription;
+43			rec.win = win;
+44			rec.heroClass = Dungeon.hero.heroClass;
+45			rec.armorTier = Dungeon.hero.tier();
+46			rec.herolevel = Dungeon.hero.lvl;
+47			rec.depth = Dungeon.depth;
+48			rec.score = score(win);
+49	
+50			String gameFile = Utils.format(DETAILS_FILE, SystemTime.now);
+51			try {
+52				Dungeon.saveGame(gameFile);
+53				rec.gameFile = gameFile;
+54			} catch (IOException e) {
+55				rec.gameFile = "";
+56			}
+57	
+58			records.add(rec);
+59	
+60			Collections.sort(records, scoreComparator);
+61	
+62			lastRecord = records.indexOf(rec);
+63			int size = records.size();
+64			while (size > TABLE_SIZE) {
+65	
+66				Record removedGame;
+67				if (lastRecord == size - 1) {
+68					removedGame = records.remove(size - 2);
+69					lastRecord--;
+70				} else {
+71					removedGame = records.remove(size - 1);
+72				}
+73	
+74				if (removedGame.gameFile.length() > 0) {
+75					Game.instance.deleteFile(removedGame.gameFile);
+76				}
+77	
+78				size = records.size();
+79			}
+80	
+81			totalNumber++;
+82			if (win) {
+83				wonNumber++;
+84			}
+85	
+86			save();
+87		}
+88	
+89		private int score(boolean win) {
+90			return (Dungeon.hero.lvl
+91					* (win ? 26 : Dungeon.depth) * 100)
+92					* (win ? 2 : 1);
+93		}
+94	
+95		private static final String RECORDS = "records";
+96		private static final String LATEST = "latest";
+97		private static final String TOTAL = "total";
+98		private static final String WON = "won";
+99	
+100		public void save() {
+101			Bundle bundle = new Bundle();
+102			bundle.put(RECORDS, records);
+103			bundle.put(LATEST, lastRecord);
+104			bundle.put(TOTAL, totalNumber);
+105			bundle.put(WON, wonNumber);
+106	
+107			try {
+108				OutputStream output = Game.instance.openFileOutput(RANKINGS_FILE,
+109						Context.MODE_PRIVATE);
+110				Bundle.write(bundle, output);
+111				File file = new File(TextureCache.context.getExternalFilesDir(null), RANKINGS_FILE);
+112				Bundle.writeext(bundle, file);
+113				output.close();
+114			} catch (IOException e) {
+115			}
+116		}
+117	
+118		public void load() {
+119	
+120			if (records != null) {
+121				return;
+122			}
+123	
+124			records = new ArrayList<Rankings.Record>();
+125	
+126			try {
+127				InputStream input = Game.instance.openFileInput(RANKINGS_FILE);
+128				Bundle bundle = Bundle.read(input);
+129				input.close();
+130	
+131				for (Bundlable record : bundle.getCollection(RECORDS)) {
+132					records.add((Record) record);
+133				}
+134				lastRecord = bundle.getInt(LATEST);
+135	
+136				totalNumber = bundle.getInt(TOTAL);
+137				if (totalNumber == 0) {
+138					totalNumber = records.size();
+139				}
+140	
+141				wonNumber = bundle.getInt(WON);
+142				if (wonNumber == 0) {
+143					for (Record rec : records) {
+144						if (rec.win) {
+145							wonNumber++;
+146						}
+147					}
+148				}
+149	
+150			} catch (IOException e) {
+151	
+152			}
+153		}
+154	
+155		public static class Record implements Bundlable {
+156	
+157			private static final String REASON = "reason";
+158			private static final String WIN = "win";
+159			private static final String SCORE = "score";
+160			private static final String TIER = "tier";
+161			private static final String LEVEL = "level";
+162			private static final String DEPTH = "depth";
+163			private static final String GAME = "gameFile";
+164	
+165			public String info;
+166			public boolean win;
+167	
+168			public HeroClass heroClass;
+169			public int armorTier;
+170			public int herolevel;
+171			public int depth;
+172	
+173			public int score;
+174	
+175			public String gameFile;
+176	
+177			@Override
+178			public void restoreFromBundle(Bundle bundle) {
+179	
+180				info = bundle.getString(REASON);
+181				win = bundle.getBoolean(WIN);
+182				score = bundle.getInt(SCORE);
+183	
+184				heroClass = HeroClass.restoreInBundle(bundle);
+185				armorTier = bundle.getInt(TIER);
+186	
+187				gameFile = bundle.getString(GAME);
+188	
+189				// Here lies a collection of messy logic, some to account for
+190				// transferring pre-0.2.3 rankings to the new
+191				// system, some to account for errors in that process which were
+192				// patched.
+193				// commented here is info about what was added when, and why,
+194				// eventually after almost everyone has
+195				// dropped 0.2.2 this can be phased out.
+196	
+197				// 0.2.3, adds depth and parses info, works almost perfectly, except
+198				// for the edge case in the next comment.
+199				if (!bundle.contains(DEPTH)) {
+200					try {
+201						depth = Integer.parseInt(info.replaceAll("[\\D]", ""));
+202					} catch (Exception e) {
+203						depth = 0;
+204					}
+205					info = info.split("on level")[0].trim();
+206				} else
+207					depth = bundle.getInt(DEPTH);
+208	
+209				// 0.2.3d, fixes a case where a player who died to dm-300 would have
+210				// a recorded depth of 30015.
+211				if (depth == 30015)
+212					depth = 15;
+213	
+214				// basically every patch until 0.2.3d, extracts the hero's level
+215				// from the bundle structure.
+216				// the second condition in the if is important, helps account for
+217				// bugged rankings from pre 0.2.3d
+218				if (!bundle.contains(LEVEL) || bundle.getInt(LEVEL) == 0
+219						&& ShatteredPixelDungeon.version() < 30) {
+220					try {
+221	
+222						InputStream input = Game.instance.openFileInput(gameFile);
+223						Bundle gameBundle = Bundle.read(input);
+224						input.close();
+225	
+226						herolevel = gameBundle.getBundle("hero").getInt("lvl");
+227					} catch (Exception e) {
+228						herolevel = 0;
+229					}
+230				} else
+231					herolevel = bundle.getInt(LEVEL);
+232	
+233			}
+234	
+235			@Override
+236			public void storeInBundle(Bundle bundle) {
+237	
+238				bundle.put(REASON, info);
+239				bundle.put(WIN, win);
+240				bundle.put(SCORE, score);
+241	
+242				heroClass.storeInBundle(bundle);
+243				bundle.put(TIER, armorTier);
+244				bundle.put(LEVEL, herolevel);
+245				bundle.put(DEPTH, depth);
+246	
+247				bundle.put(GAME, gameFile);
+248			}
+249		}
+250	
+251		private static final Comparator<Record> scoreComparator = new Comparator<Rankings.Record>() {
+252			@Override
+253			public int compare(Record lhs, Record rhs) {
+254				return (int) Math.signum(rhs.score - lhs.score);
+255			}
+256		};
+257	}
+258	

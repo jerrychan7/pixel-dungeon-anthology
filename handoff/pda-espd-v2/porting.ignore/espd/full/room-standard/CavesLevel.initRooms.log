@@ -1,0 +1,14 @@
+**initRooms** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:34
+**Signature:** `ArrayList<Room> ()`
+
+```java
+34		@Override
+35		protected ArrayList<Room> initRooms() {
+36			return Blacksmith.Quest.spawn(super.initRooms());
+37		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** initRooms (app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:73), spawn (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:300), initRooms (app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:30) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/ThiefCatchLevel.java:30], initRooms (app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:29) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/TenguDenLevel.java:29], Room (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:16)
+**Called by ←** initRooms (app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java:73) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java:34]

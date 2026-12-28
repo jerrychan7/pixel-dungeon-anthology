@@ -1,0 +1,130 @@
+**app/src/main/java/com/github/epd/sprout/items/armor/ClassArmor.java** — 128 lines, 18 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/armor/HuntressArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/MageArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/RogueArmor.java, app/src/main/java/com/github/epd/sprout/items/armor/WarriorArmor.java, app/src/main/java/com/github/epd/sprout/items/consumables/ArmorKit.java, app/src/main/java/com/github/epd/sprout/items/armor/Armor.java
+
+1	
+2	package com.github.epd.sprout.items.armor;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.buffs.Invisibility;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.messages.Messages;
+8	import com.github.epd.sprout.utils.GLog;
+9	import com.watabou.utils.Bundle;
+10	
+11	import java.util.ArrayList;
+12	
+13	abstract public class ClassArmor extends Armor {
+14	
+15		private static final String TXT_LOW_HEALTH = Messages.get(ClassArmor.class, "low_hp");
+16		private static final String TXT_NOT_EQUIPPED = Messages.get(ClassArmor.class, "not_equipped");
+17	
+18		{
+19			levelKnown = true;
+20			cursedKnown = true;
+21			defaultAction = special();
+22	
+23			bones = false;
+24		}
+25	
+26		public ClassArmor() {
+27			super(6);
+28		}
+29	
+30		public static ClassArmor upgrade(Hero owner, Armor armor) {
+31	
+32			ClassArmor classArmor = null;
+33	
+34			switch (owner.heroClass) {
+35				case WARRIOR:
+36					classArmor = new WarriorArmor();
+37					break;
+38				case ROGUE:
+39					classArmor = new RogueArmor();
+40					break;
+41				case MAGE:
+42					classArmor = new MageArmor();
+43					break;
+44				case HUNTRESS:
+45					classArmor = new HuntressArmor();
+46					break;
+47			}
+48	
+49			classArmor.STR = armor.STR;
+50			classArmor.DR = armor.DR;
+51	
+52			classArmor.inscribe(armor.glyph);
+53	
+54			return classArmor;
+55		}
+56	
+57		private static final String ARMOR_STR = "STR";
+58		private static final String ARMOR_DR = "DR";
+59	
+60		@Override
+61		public void storeInBundle(Bundle bundle) {
+62			super.storeInBundle(bundle);
+63			bundle.put(ARMOR_STR, STR);
+64			bundle.put(ARMOR_DR, DR);
+65		}
+66	
+67		@Override
+68		public void restoreFromBundle(Bundle bundle) {
+69			super.restoreFromBundle(bundle);
+70			STR = bundle.getInt(ARMOR_STR);
+71			DR = bundle.getInt(ARMOR_DR);
+72		}
+73	
+74		@Override
+75		public ArrayList<String> actions(Hero hero) {
+76			ArrayList<String> actions = super.actions(hero);
+77			if (hero.HP >= 3 && isEquipped(hero) && !Dungeon.sokobanLevel(Dungeon.depth)) {
+78				actions.add(special());
+79			}
+80			return actions;
+81		}
+82	
+83		@Override
+84		public void execute(Hero hero, String action) {
+85			if (action == special()) {
+86	
+87				if (hero.HP < 3) {
+88					GLog.w(TXT_LOW_HEALTH);
+89				} else if (!isEquipped(hero)) {
+90					GLog.w(TXT_NOT_EQUIPPED);
+91				} else {
+92					curUser = hero;
+93					Invisibility.dispel();
+94					doSpecial();
+95				}
+96	
+97			} else {
+98				super.execute(hero, action);
+99			}
+100		}
+101	
+102		abstract public String special();
+103	
+104		abstract public void doSpecial();
+105	
+106	
+107		@Override
+108		public boolean isUpgradable() {
+109			return true;
+110		}
+111	
+112	
+113		@Override
+114		public boolean isIdentified() {
+115			return true;
+116		}
+117	
+118		@Override
+119		public int price() {
+120			return 0;
+121		}
+122	
+123		@Override
+124		public String desc() {
+125			return "The thing looks awesome!";
+126		}
+127	}
+128	

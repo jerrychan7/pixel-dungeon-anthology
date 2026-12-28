@@ -1,0 +1,1288 @@
+{
+  "symbol": "Signal",
+  "depth": 1,
+  "targets": [
+    {
+      "name": "Signal",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 6,
+      "id": "class:1c567817112dd3e0d89b8302152e60ad",
+      "qualifiedName": "com.watabou.utils::Signal",
+      "language": "java"
+    },
+    {
+      "name": "Signal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 14,
+      "id": "method:6ac890c98e6ae443764fa503c729f263",
+      "qualifiedName": "com.watabou.utils::Signal::Signal",
+      "language": "java"
+    },
+    {
+      "name": "Signal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 18,
+      "id": "method:a246bf016c3173c89bd636213e521811",
+      "qualifiedName": "com.watabou.utils::Signal::Signal",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "Signal",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+        "startLine": 6,
+        "id": "class:1c567817112dd3e0d89b8302152e60ad",
+        "qualifiedName": "com.watabou.utils::Signal",
+        "language": "java"
+      },
+      "roots": [
+        "class:1c567817112dd3e0d89b8302152e60ad"
+      ],
+      "nodeCount": 45,
+      "edgeCount": 52,
+      "affected": [
+        {
+          "id": "class:1c567817112dd3e0d89b8302152e60ad",
+          "name": "Signal",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 6
+        },
+        {
+          "id": "field:579b423e20a8c952285512d7cd2b91f3",
+          "name": "stackMode",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 12
+        },
+        {
+          "id": "field:9df1a1a590195fe87f1231bbbd06c638",
+          "name": "listeners",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 8
+        },
+        {
+          "id": "field:bb3d0d98b30ac71dd632a189631010ea",
+          "name": "canceled",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 10
+        },
+        {
+          "id": "interface:973541ec5387e3c23c03744d73ee1553",
+          "name": "Listener",
+          "kind": "interface",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 71
+        },
+        {
+          "id": "method:2588e5b8bc1971180c172da036118264",
+          "name": "onSignal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 72
+        },
+        {
+          "id": "method:c6d06e5063c2f10661fa0d2cb7b463eb",
+          "name": "dispatch",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 49
+        },
+        {
+          "id": "class:3bd8e3033def6e4a2c1b8be4074122cb",
+          "name": "<Listener$anon@12>",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 12
+        },
+        {
+          "id": "class:82610609f072b783e94b833de12921d7",
+          "name": "Window",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 20
+        },
+        {
+          "id": "class:a6343acca46a4c169e084e315d69d272",
+          "name": "TouchArea",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+          "startLine": 8
+        },
+        {
+          "id": "class:bf9dd4b4fad15e5a346d057f986e4251",
+          "name": "GameLog",
+          "kind": "class",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+          "startLine": 13
+        },
+        {
+          "id": "method:d3e6dfb1514eb42d978f64e57f959ff1",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 11
+        },
+        {
+          "id": "field:4ff0e38ae36894bbbafb1953ae19fc00",
+          "name": "keyListener",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 9
+        },
+        {
+          "id": "method:64a981eb6ccc7e14afb13eb0450f90e8",
+          "name": "add",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 22
+        },
+        {
+          "id": "method:ad0786c13487f1982c47a9e0cdcfa5dd",
+          "name": "remove",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 32
+        },
+        {
+          "id": "method:b8d425073fea38043ccf78fa12b52e4e",
+          "name": "replace",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 40
+        },
+        {
+          "id": "method:57aabd2384273f4146f0f866cf24e156",
+          "name": "numListeners",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 45
+        },
+        {
+          "id": "method:27eb550b3820947a0f6f40d4a1dce9b8",
+          "name": "TouchArea",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+          "startLine": 18
+        },
+        {
+          "id": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "name": "Window",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 43
+        },
+        {
+          "id": "method:d5ef47a7503d794a1abca323ae320b43",
+          "name": "TouchArea",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+          "startLine": 25
+        },
+        {
+          "id": "method:6ac890c98e6ae443764fa503c729f263",
+          "name": "Signal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 14
+        },
+        {
+          "id": "method:71200226235d5dddc209523eb2fc1eaa",
+          "name": "cancel",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 67
+        },
+        {
+          "id": "method:bc44ee09b6764c109350c2e0e15a867a",
+          "name": "onSignal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 127
+        },
+        {
+          "id": "method:ef9f7b89b7ff7d92c8f01755b22b4b49",
+          "name": "onSignal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+          "startLine": 34
+        },
+        {
+          "id": "method:a246bf016c3173c89bd636213e521811",
+          "name": "Signal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 18
+        },
+        {
+          "id": "method:272d46a2ce758520903bf981b9519c04",
+          "name": "destroy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+          "startLine": 119
+        },
+        {
+          "id": "method:4918867ab1738b9b05bb741456e883e0",
+          "name": "destroy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 119
+        },
+        {
+          "id": "method:8ec578f8d868d13e8ae6f4decfd78028",
+          "name": "destroy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 29
+        },
+        {
+          "id": "method:a03957ce3f8317fb82a52b5c0796942b",
+          "name": "destroy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+          "startLine": 94
+        },
+        {
+          "id": "method:09672449c342bfc83226f52a1b11403e",
+          "name": "GameLog",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+          "startLine": 24
+        },
+        {
+          "id": "method:b9c2a1b8eaa48d0bee3936c1dc768cbf",
+          "name": "removeAll",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 36
+        },
+        {
+          "id": "method:62ba7d073bb553923b97da8177e03b9a",
+          "name": "destroy",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+          "startLine": 125
+        },
+        {
+          "id": "method:70fa3d0b8845898347cdecc07769fbde",
+          "name": "processTouchEvents",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+          "startLine": 22
+        },
+        {
+          "id": "method:a4b6ef7bf0b877c171381505d4fa0a57",
+          "name": "processTouchEvents",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+          "startLine": 19
+        },
+        {
+          "id": "method:ac7a3510bd638a1078a9229e3ec6a44e",
+          "name": "i",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+          "startLine": 20
+        },
+        {
+          "id": "namespace:024454b918186952c1da94bd7e5dc8c4",
+          "name": "com.github.epd.sprout.utils",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:0eddb9b7344a2405cc1aeb5b779f250e",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:1f67b3ffba443390f09d0ec47604df95",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:9e1e2bfbb26859cef128ca46d5c31fde",
+          "name": "com.watabou.input",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:abb55bfc16110357158679d2b9c1fb43",
+          "name": "com.watabou.input",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+          "startLine": 2
+        },
+        {
+          "id": "namespace:f5aff1285f96b841ebf7751bab9cfbd3",
+          "name": "com.watabou.noosa",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+          "startLine": 2
+        },
+        {
+          "id": "field:1de167cd3667a47ec1d78c4c750b6827",
+          "name": "event",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+          "startLine": 17
+        },
+        {
+          "id": "field:2b12cd737c4bc1cd92134a64975af681",
+          "name": "event",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+          "startLine": 14
+        },
+        {
+          "id": "field:c51f8956d500714c64f2316956a28eef",
+          "name": "update",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+          "startLine": 18
+        }
+      ],
+      "edges": [
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "field:579b423e20a8c952285512d7cd2b91f3",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "field:9df1a1a590195fe87f1231bbbd06c638",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "field:bb3d0d98b30ac71dd632a189631010ea",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "interface:973541ec5387e3c23c03744d73ee1553",
+          "target": "method:2588e5b8bc1971180c172da036118264",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:c6d06e5063c2f10661fa0d2cb7b463eb",
+          "target": "method:2588e5b8bc1971180c172da036118264",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "listener.onSignal"
+          },
+          "line": 58,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "class:3bd8e3033def6e4a2c1b8be4074122cb",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal.Listener",
+            "refKind": "extends"
+          },
+          "line": 11,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "class:82610609f072b783e94b833de12921d7",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal.Listener"
+          },
+          "line": 20,
+          "column": 45,
+          "provenance": null
+        },
+        {
+          "source": "class:a6343acca46a4c169e084e315d69d272",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal.Listener"
+          },
+          "line": 8,
+          "column": 49,
+          "provenance": null
+        },
+        {
+          "source": "class:bf9dd4b4fad15e5a346d057f986e4251",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "implements",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal.Listener"
+          },
+          "line": 13,
+          "column": 50,
+          "provenance": null
+        },
+        {
+          "source": "method:d3e6dfb1514eb42d978f64e57f959ff1",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Listener"
+          },
+          "line": 12,
+          "column": 31,
+          "provenance": null
+        },
+        {
+          "source": "field:4ff0e38ae36894bbbafb1953ae19fc00",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Listener"
+          },
+          "line": 9,
+          "column": 16,
+          "provenance": null
+        },
+        {
+          "source": "field:9df1a1a590195fe87f1231bbbd06c638",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Listener"
+          },
+          "line": 8,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:64a981eb6ccc7e14afb13eb0450f90e8",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Listener"
+          },
+          "line": 22,
+          "column": 30,
+          "provenance": null
+        },
+        {
+          "source": "method:ad0786c13487f1982c47a9e0cdcfa5dd",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Listener"
+          },
+          "line": 32,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:b8d425073fea38043ccf78fa12b52e4e",
+          "target": "interface:973541ec5387e3c23c03744d73ee1553",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "Listener"
+          },
+          "line": 40,
+          "column": 34,
+          "provenance": null
+        },
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "method:57aabd2384273f4146f0f866cf24e156",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:27eb550b3820947a0f6f40d4a1dce9b8",
+          "target": "method:64a981eb6ccc7e14afb13eb0450f90e8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Touchscreen.event.add"
+          },
+          "line": 22,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7112b3bdac0e3cd387996d73fe127c1e",
+          "target": "method:64a981eb6ccc7e14afb13eb0450f90e8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Keys.event.add"
+          },
+          "line": 87,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b8d425073fea38043ccf78fa12b52e4e",
+          "target": "method:64a981eb6ccc7e14afb13eb0450f90e8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "add"
+          },
+          "line": 42,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d3e6dfb1514eb42d978f64e57f959ff1",
+          "target": "method:64a981eb6ccc7e14afb13eb0450f90e8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Keys.event.add"
+          },
+          "line": 12,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d5ef47a7503d794a1abca323ae320b43",
+          "target": "method:64a981eb6ccc7e14afb13eb0450f90e8",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Touchscreen.event.add"
+          },
+          "line": 31,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "method:6ac890c98e6ae443764fa503c729f263",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "method:71200226235d5dddc209523eb2fc1eaa",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:bc44ee09b6764c109350c2e0e15a867a",
+          "target": "method:71200226235d5dddc209523eb2fc1eaa",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Keys.event.cancel"
+          },
+          "line": 140,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:ef9f7b89b7ff7d92c8f01755b22b4b49",
+          "target": "method:71200226235d5dddc209523eb2fc1eaa",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Touchscreen.event.cancel"
+          },
+          "line": 46,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "method:a246bf016c3173c89bd636213e521811",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:272d46a2ce758520903bf981b9519c04",
+          "target": "method:ad0786c13487f1982c47a9e0cdcfa5dd",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "GLog.update.remove"
+          },
+          "line": 121,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4918867ab1738b9b05bb741456e883e0",
+          "target": "method:ad0786c13487f1982c47a9e0cdcfa5dd",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Keys.event.remove"
+          },
+          "line": 124,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8ec578f8d868d13e8ae6f4decfd78028",
+          "target": "method:ad0786c13487f1982c47a9e0cdcfa5dd",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Keys.event.remove"
+          },
+          "line": 31,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:a03957ce3f8317fb82a52b5c0796942b",
+          "target": "method:ad0786c13487f1982c47a9e0cdcfa5dd",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Touchscreen.event.remove"
+          },
+          "line": 96,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:09672449c342bfc83226f52a1b11403e",
+          "target": "method:b8d425073fea38043ccf78fa12b52e4e",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "GLog.update.replace"
+          },
+          "line": 26,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "class:1c567817112dd3e0d89b8302152e60ad",
+          "target": "method:b9c2a1b8eaa48d0bee3936c1dc768cbf",
+          "kind": "contains",
+          "provenance": null
+        },
+        {
+          "source": "method:62ba7d073bb553923b97da8177e03b9a",
+          "target": "method:b9c2a1b8eaa48d0bee3936c1dc768cbf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "Touchscreen.event.removeAll"
+          },
+          "line": 128,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b8d425073fea38043ccf78fa12b52e4e",
+          "target": "method:b9c2a1b8eaa48d0bee3936c1dc768cbf",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "removeAll"
+          },
+          "line": 41,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:70fa3d0b8845898347cdecc07769fbde",
+          "target": "method:c6d06e5063c2f10661fa0d2cb7b463eb",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "event.dispatch"
+          },
+          "line": 62,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:a4b6ef7bf0b877c171381505d4fa0a57",
+          "target": "method:c6d06e5063c2f10661fa0d2cb7b463eb",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "event.dispatch"
+          },
+          "line": 31,
+          "column": 5,
+          "provenance": null
+        },
+        {
+          "source": "method:ac7a3510bd638a1078a9229e3ec6a44e",
+          "target": "method:c6d06e5063c2f10661fa0d2cb7b463eb",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "instance-method",
+            "refName": "update.dispatch"
+          },
+          "line": 27,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "namespace:024454b918186952c1da94bd7e5dc8c4",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:0eddb9b7344a2405cc1aeb5b779f250e",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1f67b3ffba443390f09d0ec47604df95",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9e1e2bfbb26859cef128ca46d5c31fde",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:abb55bfc16110357158679d2b9c1fb43",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e96e1551764db780145f5e01a4e80d42",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 15,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f5aff1285f96b841ebf7751bab9cfbd3",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.utils.Signal"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "field:1de167cd3667a47ec1d78c4c750b6827",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 17,
+          "column": 35,
+          "provenance": null
+        },
+        {
+          "source": "field:2b12cd737c4bc1cd92134a64975af681",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 14,
+          "column": 37,
+          "provenance": null
+        },
+        {
+          "source": "field:c51f8956d500714c64f2316956a28eef",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 18,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "field:1de167cd3667a47ec1d78c4c750b6827",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 17,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:2b12cd737c4bc1cd92134a64975af681",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 14,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "field:4ff0e38ae36894bbbafb1953ae19fc00",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 9,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "field:c51f8956d500714c64f2316956a28eef",
+          "target": "class:1c567817112dd3e0d89b8302152e60ad",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Signal"
+          },
+          "line": 18,
+          "column": 15,
+          "provenance": null
+        }
+      ]
+    },
+    {
+      "definition": {
+        "name": "Signal",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+        "startLine": 14,
+        "id": "method:6ac890c98e6ae443764fa503c729f263",
+        "qualifiedName": "com.watabou.utils::Signal::Signal",
+        "language": "java"
+      },
+      "roots": [
+        "method:6ac890c98e6ae443764fa503c729f263",
+        "method:a246bf016c3173c89bd636213e521811"
+      ],
+      "nodeCount": 2,
+      "edgeCount": 0,
+      "affected": [
+        {
+          "id": "method:6ac890c98e6ae443764fa503c729f263",
+          "name": "Signal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 14
+        },
+        {
+          "id": "method:a246bf016c3173c89bd636213e521811",
+          "name": "Signal",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+          "startLine": 18
+        }
+      ],
+      "edges": []
+    }
+  ],
+  "nodeCount": 45,
+  "edgeCount": 52,
+  "affected": [
+    {
+      "name": "Signal",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 6
+    },
+    {
+      "name": "stackMode",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 12
+    },
+    {
+      "name": "listeners",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 8
+    },
+    {
+      "name": "canceled",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 10
+    },
+    {
+      "name": "Listener",
+      "kind": "interface",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 71
+    },
+    {
+      "name": "onSignal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 72
+    },
+    {
+      "name": "dispatch",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 49
+    },
+    {
+      "name": "<Listener$anon@12>",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 12
+    },
+    {
+      "name": "Window",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 20
+    },
+    {
+      "name": "TouchArea",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 8
+    },
+    {
+      "name": "GameLog",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+      "startLine": 13
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 11
+    },
+    {
+      "name": "keyListener",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 9
+    },
+    {
+      "name": "add",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 22
+    },
+    {
+      "name": "remove",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 32
+    },
+    {
+      "name": "replace",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 40
+    },
+    {
+      "name": "numListeners",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 45
+    },
+    {
+      "name": "TouchArea",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 18
+    },
+    {
+      "name": "Window",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 43
+    },
+    {
+      "name": "TouchArea",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 25
+    },
+    {
+      "name": "Signal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 14
+    },
+    {
+      "name": "cancel",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 67
+    },
+    {
+      "name": "onSignal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 127
+    },
+    {
+      "name": "onSignal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 34
+    },
+    {
+      "name": "Signal",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 18
+    },
+    {
+      "name": "destroy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+      "startLine": 119
+    },
+    {
+      "name": "destroy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 119
+    },
+    {
+      "name": "destroy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 29
+    },
+    {
+      "name": "destroy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 94
+    },
+    {
+      "name": "GameLog",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+      "startLine": 24
+    },
+    {
+      "name": "removeAll",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Signal.java",
+      "startLine": 36
+    },
+    {
+      "name": "destroy",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java",
+      "startLine": 125
+    },
+    {
+      "name": "processTouchEvents",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+      "startLine": 22
+    },
+    {
+      "name": "processTouchEvents",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+      "startLine": 19
+    },
+    {
+      "name": "i",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+      "startLine": 20
+    },
+    {
+      "name": "com.github.epd.sprout.utils",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/GameLog.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/TouchArea.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.watabou.input",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.watabou.input",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Window.java",
+      "startLine": 2
+    },
+    {
+      "name": "com.watabou.noosa",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/watabou/noosa/Scene.java",
+      "startLine": 2
+    },
+    {
+      "name": "event",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/input/Keys.java",
+      "startLine": 17
+    },
+    {
+      "name": "event",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/watabou/input/Touchscreen.java",
+      "startLine": 14
+    },
+    {
+      "name": "update",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/utils/GLog.java",
+      "startLine": 18
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/GraveProtector.java** — 138 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/sprites/GraveProtectorSprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.effects.particles.SparkParticle;
+9	import com.github.epd.sprout.items.VioletDewdrop;
+10	import com.github.epd.sprout.levels.Level;
+11	import com.github.epd.sprout.levels.traps.LightningTrap;
+12	import com.github.epd.sprout.mechanics.Ballistica;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.CharSprite;
+15	import com.github.epd.sprout.sprites.GraveProtectorSprite;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.github.epd.sprout.utils.Utils;
+18	import com.watabou.noosa.Camera;
+19	import com.watabou.utils.Callback;
+20	import com.watabou.utils.Random;
+21	
+22	import java.util.HashSet;
+23	
+24	public class GraveProtector extends Mob implements Callback {
+25	
+26		private static final float TIME_TO_ZAP = 2f;
+27	
+28		private static final String TXT_LIGHTNING_KILLED = Messages.get(GraveProtector.class, "kill");
+29	
+30		{
+31			name = Messages.get(this, "name");
+32			spriteClass = GraveProtectorSprite.class;
+33	
+34			EXP = 10;
+35			state = HUNTING;
+36			flying = true;
+37	
+38			HP = HT = 70;
+39			defenseSkill = 17;
+40	
+41			loot = new VioletDewdrop();
+42			lootChance = 1f;
+43		}
+44	
+45		@Override
+46		public int damageRoll() {
+47			return Random.NormalIntRange(8 + Math.round(Statistics.skeletonsKilled / 10), 15 + Math.round(Statistics.skeletonsKilled / 5));
+48		}
+49	
+50		@Override
+51		public int attackSkill(Char target) {
+52			return 20;
+53		}
+54	
+55		@Override
+56		public int dr() {
+57			return 8;
+58		}
+59	
+60		@Override
+61		protected boolean canAttack(Char enemy) {
+62			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+63		}
+64	
+65		@Override
+66		protected boolean doAttack(Char enemy) {
+67	
+68			if (Dungeon.level.distance(pos, enemy.pos) <= 1) {
+69	
+70				return super.doAttack(enemy);
+71	
+72			} else {
+73	
+74				boolean visible = Level.fieldOfView[pos]
+75						|| Level.fieldOfView[enemy.pos];
+76				if (visible) {
+77					sprite.zap(enemy.pos);
+78				}
+79	
+80				spend(TIME_TO_ZAP);
+81	
+82				if (hit(this, enemy, true)) {
+83					int dmg = Random.Int(10 + Math.round(Statistics.skeletonsKilled / 10), 25 + Math.round(Statistics.skeletonsKilled / 5));
+84					if (Level.water[enemy.pos] && !enemy.flying) {
+85						dmg *= 1.5f;
+86					}
+87					enemy.damage(dmg, LightningTrap.LIGHTNING);
+88	
+89					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+90					enemy.sprite.flash();
+91	
+92					if (enemy == Dungeon.hero) {
+93	
+94						Camera.main.shake(2, 0.3f);
+95	
+96						if (!enemy.isAlive()) {
+97							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+98									Utils.indefinite(name)));
+99							GLog.n(TXT_LIGHTNING_KILLED, name);
+100						}
+101					}
+102				} else {
+103					enemy.sprite
+104							.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+105				}
+106	
+107				return !visible;
+108			}
+109		}
+110	
+111		@Override
+112		public void call() {
+113			next();
+114		}
+115	
+116		@Override
+117		public void notice() {
+118			super.notice();
+119			yell(Messages.get(this, "notice"));
+120		}
+121	
+122		@Override
+123		public String description() {
+124			return Messages.get(this, "desc");
+125		}
+126	
+127		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+128	
+129		static {
+130			RESISTANCES.add(LightningTrap.Electricity.class);
+131		}
+132	
+133		@Override
+134		public HashSet<Class<?>> resistances() {
+135			return RESISTANCES;
+136		}
+137	}
+138	

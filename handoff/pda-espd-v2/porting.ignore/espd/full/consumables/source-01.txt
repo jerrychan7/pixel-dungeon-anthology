@@ -1,0 +1,53 @@
+# 复活护符、两种蜂蜜罐、专精书和火把
+
+## 先分清谁扣物品，谁结束行动
+
+[物品窗](windows/WndItem#L53-L61)在英雄存活且允许操作时枚举 `actions(hero)`，点击把原动作字符串和当前英雄交给物品，再关窗；[快捷栏](ui/QuickSlotButton#L79-L85)走[单参数入口](items/Item#execute:138-140)，由它传默认动作。这里的七种物品都继承[丢下、投掷](items/Item#actions)，整罐另加砸碎，火把加点燃，书加阅读，护符按条件加祝福；两种碎罐不加动作。只有整罐和火把设了[快捷栏要求的默认动作](windows/WndBag#L396-L405)，不要让无默认动作的书直接调用单参数入口：传下来的空值不能调用 `equals`。[父类字段](items/Item#defaultAction,usesTargeting) [读书判断](C/TomeOfMastery#execute:48-53)
+
+- 各自识别的专用动作不经父类，其余走[双参数入口](items/Item#execute:122-136)：它先记共享的 `curUser`、`curItem`，再按内容比较动作；即使未知字符串也已写这两个字段。丢下是[先计时并交还回合，再整叠移除和落地](items/Item#doDrop,detachAll)，找不到对象仍返回原对象；不是投掷。
+- [投掷选择器](items/Item#doThrow,thrower)取消时不做事，否则按回调当时的共享字段调用 [cast](items/Item#cast)。用射线碰撞格而不是点击格，起手做施法动作、设忙、发声并更新快捷目标；飞行完成才从背包拆一个，在拆出的对象上调 `onThrow(cell)`，再 `spendAndNext`，这些物品都不走投射武器的加速分支。[普通落地](items/Item#onThrow)把自己交给关卡，返回堆非空才做掉落动画。
+- [拆一个](items/Item#detach:204-238)不是[指定数量](items/Item#detach:240-274)：仅剩一个时可堆叠物先把快捷栏转占位，再递归整件移除；多件时先减原数量、刷新快捷栏，再按运行时类型新建，用存档复制并设为一件、通知脱离。数量非正或复制异常返回空，后者不回滚；投掷回调会在空对象上失败，不能照常结算时间。下文专用动作忽略拆出值，不使用这个副本。
+- [收取](items/Item#collect:149-188)依次查同一对象、能收的子包、可合并的同类、空位；子包拒收不会退回外层。合并只加到已有对象并刷新快捷栏，新放才替换相似占位、刷新和排序。无位提示后返回假。[无参数收取](items/Item#collect:190-192)用全局英雄背包，不是[拾取](items/Item#doPickUp)：后者成功才通知画面、播放声音并按自动收取设置以零或正常拾取用时交还回合，失败由[英雄拾取动作](actors/hero/Hero#actPickUp:770-796)放回脚下并恢复可操作。另有[自动收取入口](items/Item#autocollect)：打开时试拾取，失败落在英雄处；关闭时直接落在传入位置。
+
+[忙碌](actors/hero/Hero#busy)只是撤销就绪；[计时并继续](actors/hero/Hero#spendAndNext)依次设忙、计时、`next`。[英雄计时](actors/hero/Hero#spend)先让[时间冻结](items/artifacts/TimekeepersHourglass#processTime)累计输入并消耗充能，仍有充能就不再下传，耗尽则解除并下传原输入；[角色](actors/Char#spend)再按迟缓或寒冷以及速度、急速修正，[行动者](actors/Actor#spend,cooldown,next)累加到自己的时间，只有当前行动者调用 `next` 才清空当前对象。下文祝福、确认专精、点燃都只计时并设忙，不直接 `next`：通常等[操作动画结束](sprites/CharSprite#onComplete:424-443)，无专用回调时走[英雄收尾](actors/hero/Hero#onOperateComplete)，处理可能的开锁、开箱，清动作后由[角色](actors/Char#onOperateComplete)调用 `next`。不能把播放请求当成完成通知。
+
+## 护符怎样改变死亡结果
+
+[护符](C/Ankh#Ankh,blessed)新建就有祝福，可堆叠且允许进入遗骸。[初始化](C/Ankh#L29-L40) [房间](levels/rooms/special/PitRoom#paint:54-58)在遗骸处放一件，[植被房](levels/rooms/special/FoliageRoom#paint:66-73)在第 32 层另作概率判定，[商店](levels/rooms/special/ShopRoom#generateItems:193-199)第 6 层与磨刀石同时备货，其余二选一。开局[发放护符链和露瓶](actors/hero/HeroClass#initCommon:108-112)，[护符链](items/bags/AnkhChain#grab)能接收护符。背包[只按具体类比较](items/Item#isSimilar)，[非待售物堆](items/Heap#drop:204-224)也如此；两种祝福状态混合时保留原有对象的状态，不按每件分别记录。
+
+[存读](C/Ankh#BLESSED,storeInBundle,restoreFromBundle)在父类之后写读 `blessed`，缺键按[布尔读取](U/Bundle#getBoolean)为假，不沿用构造初值。[说明](C/Ankh#info,TXT_DESC_BLESSED,TXT_DESC_NOBLESS)据此选文案，[光效](C/Ankh#isBlessed,WHITE,glowing)有祝福才返回共用的浅色辉光。菜单[只在未祝福且第一只露瓶达到门槛时加动作](C/Ankh#AC_BLESS,actions)，[执行](C/Ankh#execute,TXT_BLESS)却只重查有没有露瓶：没有就结束，有则整叠置真，[扣十份并刷新而非清空](items/DewVial#BLESS_VOLUME,isFullBless,empty)，随后提示、计时一单位、设忙，发饮用声和光粒并操作自己所在格。即使旧菜单执行时只剩三份，也会扣到负七。
+
+[死亡入口](actors/hero/Hero#die:1659-1675)清当前动作，按[装备再背包](actors/hero/Belongings#iterator,next:283-293)和[子包递归顺序](items/bags/Bag#next:139-155)遍历：先见到的护符暂留，每见一件有祝福的都替换，所以取最后一件有祝福的，否则取第一件。不是[按类型找首件](actors/hero/Belongings#getItem)。
+
+1. [有祝福](actors/hero/Hero#die:1675-1692)：满血、解除麻痹、按负的当前冷却计时（仍经上述时间修正），闪光后拆一件，传送声、[复活提示](C/Ankh#TXT_REVIVE)、累加使用次数并返回，不进父类死亡。
+2. [否则](actors/hero/Hero#die:1694-1707)先校正行动时间并执行父类死亡。无护符直接[揭图、留遗骸、鉴定并散落物品、结束游戏、通知死因并删档](actors/hero/Hero#reallyDie)；有未祝福护符则先拆一件、[删主存档而保留层文件](Dungeon#deleteGame:1209-1217)，再以原护符和死因开[复活窗](windows/WndResurrect#WndResurrect:29-74,onBackPressed,destroy)，返回键无效。拒绝会关窗、提交失败并真正死亡；接受才关窗、计次并切换复活场景。
+3. [跨层场景](scenes/InterlevelScene#resurrect)先校时，锁层时以本层深度复活、减层后新建层并从入口进入，否则传 `-1` 复活并重置层。[英雄复活](actors/hero/Hero#resurrect,live)恢复满血、清金币和当前经验、处理物品并恢复再生和饥饿；[物品处理](actors/hero/Belongings#resurrect)遍历背包顶层快照，钥匙只删匹配传入深度的，其余保留唯一物和已装备物，另处理装备诅咒和激活。不能递归清空唯一的[包](items/bags/Bag#L21-L25)。
+
+[失败登记](Dungeon#fail)另按当时能否找到任何护符决定是否提交失败（没有才提交），随后尝试保存并吞掉异常；[保存](Dungeon#saveAll)若英雄已死且复活窗仍在，会隐藏窗口并按所记死因真正死亡，不等选择。也不要把一切护符损失都算复活：[第 33 层坠落](levels/features/Chasm#heroFall:104-109)移除首件整叠，无论有没有都把生命设为一；[掠夺陷阱](levels/traps/FleecingTrap#trigger:44-69)从顶层随机选，若选到包再随机取包内一件，满足可损失条件的多件护符仍抽随机数量，却只扣一件。
+
+## 蜂蜜罐在哪一格碎，谁拿到结果
+
+[普通罐](C/Honeypot#Honeypot,AC_SHATTER,actions)和[钢罐](C/SteelHoneypot#SteelHoneypot,AC_SHATTER,actions)都是直接继承物品，使用不同的砸碎文本键；[普通初始化](C/Honeypot#L29-L35)和[钢罐初始化](C/SteelHoneypot#L32-L38)都设可堆叠、默认投掷、需要目标。[仓库](levels/rooms/special/StorageRoom#paint:22-35)抽中普通罐只放一次，[商店](levels/rooms/special/ShopRoom#generateItems:187-191)也可备普通罐；[植被房](levels/rooms/special/FoliageRoom#paint:36-64)单独抽钢罐，第 32 层另抽一次决定是否连续放三只普通罐，逐个避开已有堆。
+
+- [就地砸普通罐](C/Honeypot#execute)或[钢罐](C/SteelHoneypot#execute)：先向脚下做施法动作，拆一件却仍在原对象上执行 `shatter(hero, hero.pos)`，对返回物直接 `collect()`，不理会成败就 `hero.next()`，不另计时、设忙或等施法完成。满包且原叠还有剩余时，即使结果收不下也不会落地，蜂仍在。
+- [投普通罐](C/Honeypot#onThrow:62-68)或[钢罐](C/SteelHoneypot#onThrow:65-71)：碰撞格非坑时直接 `drop(shatter(null, cell), cell)`；坑格则走父类完整落地。[关卡](levels/Level#drop:978-1027)可因炼金格、特殊箱墓改落点，新建堆遇深渊或有效坑格时登记到[下一深度](Dungeon#dropToChasm)，仍往临时堆放并在当前关卡存在时触发踩格。[场景创建](scenes/GameScene#create:345-361)逐件另取随机重生格，普通罐以无主身份砸开再放返回物，钢罐仅落地，最后移除该深度的列表。直接丢下整叠普通罐穿坑时这里也只调用一次，不按数量循环。
+- [小偷](actors/mobs/Thief#steal,die:83-89)从[背包顶层](actors/hero/Belongings#randomUnequipped)随机拿到非唯一且等级低于一的物品后清快捷栏；普通整罐先以小偷和小偷所在格砸，保存结果再拆一件。普通碎罐先转持有人再整件取走；两种钢制物都走普通整叠取走，不更新蜂。小偷死后对所持物走自动收取，直接落地不等于调用碎罐的 `doDrop`。
+
+[普通砸罐](C/Honeypot#shatter:70-92)和[钢罐砸罐](C/SteelHoneypot#shatter:73-95)都先在原格可见时播放破碎声并溅出蜂蜜。原格[查不到角色](actors/Actor#findChar)直接用，不检查通行；否则依[上右下左](U/PathFinder#L44-L44)收集可通行且无角色的格，非空按[集合重载](U/Random#element:110-115,Int:25-27)抽一个，空则用 `-1`。钢罐检查全局英雄已有宠物是在抽完以后。无格或钢罐遇已有宠物均返回 `this`，并非新罐。
+
+成功时两者都先设满血和落点，再[加进本层怪物、登记行动者、建精灵](scenes/GameScene#add:609-613)，以负一延时加入从原格推到落点的动作，接着从透明淡入并播蜂声，不受破碎声的可见条件限制。[登记](actors/Actor#addDelayed,add:250-264)累加当前时间及延时并记录编号；[推行动作](effects/Pushing#act)有精灵才建效果，移除自身后有其他冷却为零的推行则允许继续，否则返回假，[效果结束](effects/Pushing#update:71-87)定位、清理并 `next`，不是由淡入完成解除暂停。[普通分支](C/Honeypot#shatter:92-109) [钢罐分支](C/SteelHoneypot#shatter:95-116)
+
+- 普通罐创建 `Bee`，按[当前深度生成](actors/mobs/Bee#spawn)，记下的等级受历史最深层限制，生命上限与防御却按传入值算；[传给蜂](actors/mobs/Bee#setPotInfo)的是原格和持有人编号（空为 `-1`），不是推出后的格。返回绑定这只蜂的普通碎罐。[创建顺序](C/Honeypot#shatter:93-106)
+- 钢罐不使用传入的持有人，[创建](C/SteelHoneypot#shatter:95-112)的是小写 [宠物 bee](actors/mobs/pets/bee#bee,adjustStats)而非 `SteelBee`，以一级[生成并调整属性](actors/mobs/pets/PET#spawn)，设为狩猎，蜂声后标记英雄已有宠物、提示并返回力量药剂，不是钢碎罐。[宠物行动](actors/mobs/pets/PET#act,assignPet)才把类型、等级、击杀、血量、经验、冷却抄给英雄。
+
+### 碎罐和蜂各保存什么
+
+[普通碎罐](C/Honeypot#ShatteredPot,myBee,beeDepth,setBee)与[钢碎罐](C/SteelHoneypot#SteelShatteredPot,myBee,beeDepth,setBee)都不可叠；`setBee(Char)` 记对方编号和当前深度并返回自身。[普通存读](C/Honeypot#MYBEE,BEEDEPTH,storeInBundle,restoreFromBundle)与[钢制存读](C/SteelHoneypot#MYBEE,BEEDEPTH,storeInBundle,restoreFromBundle)都先调父类再处理 `mybee`、`beedepth`，不存对象引用。蜂自己另存等级、罐格和持有人，读回时按等级重新生成：[普通蜂](actors/mobs/Bee#storeInBundle,restoreFromBundle)及[钢蜂](actors/mobs/SteelBee#storeInBundle,restoreFromBundle)。
+
+[普通罐的同步](C/Honeypot#doPickUp,doDrop,onThrow:167-170,setHolder,goAway,updateBee)与[钢罐的同步](C/SteelHoneypot#doPickUp,doDrop,onThrow:174-177,setHolder,goAway,updateBee)都只在父类拾取成功后传持有人所在格和持有人，丢下、抛出则先走父类再传英雄格或投掷碰撞格和空持有人（不追踪重定向后的堆）；`goAway()` 传 `-1` 和空。异层直接返回，同层才[按编号找](actors/Actor#findById)，空则忽略，非空强转相应蜂再通知，类型错会抛异常。钢碎罐虽有这些入口，钢罐成功路径并不构造它；井水转换也没有调用 `goAway()`。[钢罐返回](C/SteelHoneypot#shatter:109-116) [井水重载](actors/blobs/WaterOfTransmutation#changeHoneypot:290-292,changeHoneypot:294-296)
+
+[普通蜂选敌并靠近](actors/mobs/Bee#chooseEnemy,getCloser)：两值都为 `-1` 选英雄；持有人能找到就选他，否则保留存活、在视野内、非隐形且离罐不超过三格的原目标，再不行从罐附近非普通蜂的敌对或友方怪物里随机选，空时才看英雄是否在范围内，否则无目标。追持有人用其现格，否则有罐且游荡或目标离罐过远就转向罐。[钢蜂](actors/mobs/SteelBee#setPotInfo,chooseEnemy,getCloser)虽也记录罐信息，却在无敌或原敌死亡时从视野内敌对且不是普通蜂的怪物中随机选，靠近敌人或英雄，不按罐追人。
+
+### 把什么放到转化井里
+
+[落地后踩井](levels/Level#press:1164-1166)触发[井水](actors/blobs/WellWater#affectCell,affect)，英雄分支未生效才看堆顶。[转化](actors/blobs/WaterOfTransmutation#affectItem:78-105,changeAnkh,changeHoneypot:290-292,changeHoneypot:294-296,changeHoneypot:298-300)把护符换成过量治疗药剂，普通碎罐换成[属于食物的体质药剂](items/food/PotionOfConstitution#PotionOfConstitution)，钢碎罐或普通整罐换成钢罐。成功移除井的日志标记，原叠多件则减一并放新品，单件直接替换，重连画面、耗尽井水并改空井；完整钢罐不匹配，返回空，井水把[整件堆顶](items/Heap#pickUp)随机弹到可通行或可避让的八邻格，不耗水。要转普通整罐应丢下而非向非坑井格投掷，后者先砸，井看到的通常是碎罐。[普通罐投掷](C/Honeypot#onThrow:62-68)

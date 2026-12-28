@@ -1,0 +1,10 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/sprite-char/work.md sha256=2fb1116fd1a8fe60f2067dd2d45a8b5a4a63f0182df612799f45f0868e4fd0a3
+porting.ignore/espd/full/sprite-char/targets.txt sha256=cb752c223804f7784109c608584c3774b5cf4e608b3952e766896b8c33c6db37
+
+检查了 1 份文档、0 份源码，共 115 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java show=75 coverage=75 一致=true 已指到=75 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/CrabKingSprite.java show=7 coverage=7 一致=true 已指到=7 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/HeroSprite.java show=16 coverage=16 一致=true 已指到=16 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java show=6 coverage=6 一致=true 已指到=6 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=4

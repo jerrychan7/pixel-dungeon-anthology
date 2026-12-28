@@ -1,0 +1,32 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/RelicMeleeWeapon.java** — 319 lines, 33 symbols · used by 34 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/AresSword.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/CromCruachAxe.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/LokisFlail.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java, app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java, +26 more
+
+80	
+81	
+82		@Override
+83		public void activate(Hero hero) {
+84			passiveBuff = passiveBuff();
+85			passiveBuff.attachTo(hero);
+86		}
+87	
+88		@Override
+89		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+90	
+91			if (super.doUnequip(hero, collect, single)) {
+92	
+93				if (passiveBuff != null) {
+94					passiveBuff.detach();
+95					passiveBuff = null;
+96				}
+97	
+98				hero.belongings.weapon = null;
+99				return true;
+100	
+101			} else {
+102	
+103				return false;
+104	
+105			}
+106		}
+107	
+
+(lines 80–107 of 319 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

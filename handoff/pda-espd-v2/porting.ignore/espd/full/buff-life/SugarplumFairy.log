@@ -1,0 +1,237 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/pets/SugarplumFairy.java** — 235 lines, 20 symbols · used by 6 files: app/src/main/java/com/github/epd/sprout/items/EasterEgg.java, app/src/main/java/com/github/epd/sprout/items/misc/Whistle.java, app/src/main/java/com/github/epd/sprout/levels/Level.java, app/src/main/java/com/github/epd/sprout/sprites/SugarplumFairySprite.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java, app/src/main/java/com/watabou/utils/Callback.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs.pets;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Char;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.MagicalSleep;
+9	import com.github.epd.sprout.actors.buffs.Paralysis;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.effects.particles.SparkParticle;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.levels.Terrain;
+14	import com.github.epd.sprout.levels.traps.LightningTrap;
+15	import com.github.epd.sprout.mechanics.Ballistica;
+16	import com.github.epd.sprout.messages.Messages;
+17	import com.github.epd.sprout.sprites.CharSprite;
+18	import com.github.epd.sprout.sprites.SugarplumFairySprite;
+19	import com.github.epd.sprout.utils.GLog;
+20	import com.github.epd.sprout.utils.Utils;
+21	import com.watabou.noosa.Camera;
+22	import com.watabou.utils.Callback;
+23	import com.watabou.utils.Random;
+24	
+25	import java.util.HashSet;
+26	
+27	public class SugarplumFairy extends PET implements Callback {
+28	
+29		{
+30			name = Messages.get(SugarplumFairy.class, "name");
+31			spriteClass = SugarplumFairySprite.class;
+32			flying = true;
+33			state = HUNTING;
+34			level = 1;
+35			type = 11;
+36			cooldown = 1000;
+37		}
+38	
+39		private static final float TIME_TO_ZAP = 2f;
+40		private static final String TXT_LIGHTNING_KILLED = Messages.get(SugarplumFairy.class, "kill");
+41	
+42		@Override
+43		protected float attackDelay() {
+44			return 0.5f;
+45		}
+46	
+47		//Frames 0,2 are idle, 0,1,2 are moving, 0,3,4,1 are attack and 5,6,7 are for death
+48	
+49	
+50		@Override
+51		public int dr() {
+52			return level * 2;
+53		}
+54	
+55		protected int regen = 1;
+56		protected float regenChance = 0.2f;
+57	
+58	
+59		@Override
+60		public void adjustStats(int level) {
+61			this.level = level;
+62			HT = (level) * 10;
+63			defenseSkill = 5 + (level * level);
+64		}
+65	
+66		@Override
+67		public void flee() {
+68			((SugarplumFairySprite) sprite).hpBar.killAndErase();
+69			super.flee();
+70		}
+71	
+72		@Override
+73		public int attackSkill(Char target) {
+74			return defenseSkill;
+75		}
+76	
+77		@Override
+78		public int damageRoll() {
+79			return Random.NormalIntRange(defenseSkill / 2, defenseSkill);
+80		}
+81	
+82		@Override
+83		protected boolean act() {
+84	
+85			if (cooldown > 0) {
+86				cooldown = Math.max(cooldown - (level * level), 0);
+87				if (level < 50 && cooldown == 0) {
+88					GLog.p(Messages.get(SugarplumFairy.class, "ready"));
+89				}
+90			}
+91	
+92			if (cooldown == 0 && Dungeon.level.adjacent(pos, Dungeon.hero.pos) && Random.Int(1) == 0) {
+93	
+94				int bless = Random.Int(level * level);
+95	
+96				if (Dungeon.hero.HP < Dungeon.hero.HT) {
+97					Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(bless));
+98					Dungeon.hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 1);
+99					Dungeon.hero.HP = Math.min(Dungeon.hero.HT, Dungeon.hero.HP + bless);
+100				}
+101	
+102				if (Random.Int(20) == 0) {
+103					Dungeon.hero.earnExp(5);
+104					Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(SugarplumFairy.class, "exp"));
+105					cooldown = 100;
+106				}
+107	
+108				if (Random.Int(50) == 0) {
+109					Dungeon.hero.HP += 1;
+110					Dungeon.hero.HT += 1;
+111					Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(SugarplumFairy.class, "ht"));
+112					cooldown = 100;
+113				}
+114			}
+115	
+116			if (Random.Float() < regenChance && HP < HT) {
+117				HP += regen;
+118			}
+119	
+120			return super.act();
+121		}
+122	
+123	
+124		@Override
+125		protected boolean canAttack(Char enemy) {
+126			return new Ballistica(pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
+127		}
+128	
+129	
+130		@Override
+131		protected boolean doAttack(Char enemy) {
+132	
+133			if (Dungeon.level.adjacent(pos, enemy.pos)) {
+134	
+135				return super.doAttack(enemy);
+136	
+137			} else {
+138	
+139				boolean visible = Level.fieldOfView[pos]
+140						|| Level.fieldOfView[enemy.pos];
+141				if (visible) {
+142					sprite.zap(enemy.pos);
+143				}
+144	
+145				spend(TIME_TO_ZAP);
+146				cooldown = 1000;
+147				if (level < 50)
+148					yell(Messages.get(SugarplumFairy.class, "atk"));
+149	
+150				if (hit(this, enemy, true)) {
+151					int dmg = damageRoll() * 2;
+152					if (Level.water[enemy.pos] && !enemy.flying) {
+153						dmg *= 1.5f;
+154					}
+155					enemy.damage(dmg, LightningTrap.LIGHTNING);
+156	
+157					enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 3);
+158					enemy.sprite.flash();
+159	
+160					if (enemy == Dungeon.hero) {
+161	
+162						Camera.main.shake(2, 0.3f);
+163	
+164						if (!enemy.isAlive()) {
+165							Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+166									Utils.indefinite(name)));
+167							GLog.n(TXT_LIGHTNING_KILLED, name);
+168						}
+169					}
+170				} else {
+171					enemy.sprite
+172							.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
+173				}
+174	
+175				return !visible;
+176			}
+177		}
+178	
+179	
+180		@Override
+181		public void call() {
+182			next();
+183		}
+184	
+185	
+186		@Override
+187		public boolean interact() {
+188	
+189			if (this.buff(MagicalSleep.class) != null) {
+190				Buff.detach(this, MagicalSleep.class);
+191			}
+192	
+193			if (state == SLEEPING) {
+194				state = HUNTING;
+195			}
+196			if (buff(Paralysis.class) != null) {
+197				Buff.detach(this, Paralysis.class);
+198				GLog.i(Messages.get(bee.class, "shake"), name);
+199			}
+200	
+201			int curPos = pos;
+202	
+203			if (Level.passable[pos] && Dungeon.level.map[pos] != Terrain.CHASM) {
+204	
+205				moveSprite(pos, Dungeon.hero.pos);
+206				move(Dungeon.hero.pos);
+207	
+208				Dungeon.hero.sprite.move(Dungeon.hero.pos, curPos);
+209				Dungeon.hero.move(curPos);
+210	
+211				Dungeon.hero.spend(1 / Dungeon.hero.speed());
+212				Dungeon.hero.busy();
+213			}
+214	
+215			return true;
+216		}
+217	
+218		@Override
+219		public String description() {
+220			return Messages.get(SugarplumFairy.class, "desc");
+221		}
+222	
+223		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+224	
+225		static {
+226			RESISTANCES.add(LightningTrap.Electricity.class);
+227		}
+228	
+229		@Override
+230		public HashSet<Class<?>> resistances() {
+231			return RESISTANCES;
+232		}
+233	
+234	
+235	}

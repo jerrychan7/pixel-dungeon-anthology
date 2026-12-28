@@ -1,0 +1,132 @@
+[
+  {
+    "node": {
+      "id": "class:a315ca74a9fdb23b7ba70d301a7e1f9e",
+      "kind": "class",
+      "name": "SystemTime",
+      "qualifiedName": "com.watabou.utils::SystemTime",
+      "filePath": "app/src/main/java/com/watabou/utils/SystemTime.java",
+      "language": "java",
+      "startLine": 4,
+      "endLine": 11,
+      "startColumn": 0,
+      "endColumn": 1,
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1798293148649
+    },
+    "score": 118.80952004916577
+  },
+  {
+    "node": {
+      "id": "file:app/src/main/java/com/watabou/utils/SystemTime.java",
+      "kind": "file",
+      "name": "SystemTime.java",
+      "qualifiedName": "app/src/main/java/com/watabou/utils/SystemTime.java",
+      "filePath": "app/src/main/java/com/watabou/utils/SystemTime.java",
+      "language": "java",
+      "startLine": 1,
+      "endLine": 13,
+      "startColumn": 0,
+      "endColumn": 0,
+      "visibility": null,
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1798293148649
+    },
+    "score": 60.35821758137201
+  },
+  {
+    "node": {
+      "id": "method:fa9a11b65a183b57c2d22b6a4aa5175d",
+      "kind": "method",
+      "name": "tick",
+      "qualifiedName": "com.watabou.utils::SystemTime::tick",
+      "filePath": "app/src/main/java/com/watabou/utils/SystemTime.java",
+      "language": "java",
+      "startLine": 8,
+      "endLine": 10,
+      "startColumn": 1,
+      "endColumn": 2,
+      "signature": "void ()",
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": true,
+      "isAbstract": false,
+      "updatedAt": 1798293148649
+    },
+    "score": 38.93858625981392
+  },
+  {
+    "node": {
+      "id": "import:e7f6459fb17c5bc79afd3dbbea6bcd42",
+      "kind": "import",
+      "name": "com.watabou.utils.SystemTime",
+      "qualifiedName": "com.watabou.noosa::com.watabou.utils.SystemTime",
+      "filePath": "app/src/main/java/com/watabou/noosa/Game.java",
+      "language": "java",
+      "startLine": 26,
+      "endLine": 26,
+      "startColumn": 0,
+      "endColumn": 36,
+      "signature": "import com.watabou.utils.SystemTime;",
+      "visibility": null,
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1798293148606
+    },
+    "score": 33.51035553022696
+  },
+  {
+    "node": {
+      "id": "import:5cdd1b1509002ad0708442f3faad9dcf",
+      "kind": "import",
+      "name": "com.watabou.utils.SystemTime",
+      "qualifiedName": "com.github.epd.sprout::com.watabou.utils.SystemTime",
+      "filePath": "app/src/main/java/com/github/epd/sprout/Rankings.java",
+      "language": "java",
+      "startLine": 12,
+      "endLine": 12,
+      "startColumn": 0,
+      "endColumn": 36,
+      "signature": "import com.watabou.utils.SystemTime;",
+      "visibility": null,
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1798293147646
+    },
+    "score": 33.48080162461168
+  },
+  {
+    "node": {
+      "id": "field:459f800eebae15f1a3a76558d3b0eed5",
+      "kind": "field",
+      "name": "now",
+      "qualifiedName": "com.watabou.utils::SystemTime::now",
+      "filePath": "app/src/main/java/com/watabou/utils/SystemTime.java",
+      "language": "java",
+      "startLine": 6,
+      "endLine": 6,
+      "startColumn": 20,
+      "endColumn": 23,
+      "signature": "long now",
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": true,
+      "isAbstract": false,
+      "updatedAt": 1798293148649
+    },
+    "score": 31.80722786153018
+  }
+]

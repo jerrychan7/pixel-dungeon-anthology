@@ -1,0 +1,12 @@
+# fx-labels
+
+2026-12-27 北京时间 05:01:31 起；tree-d786b6d5fe7665da / task-79 / task-173。写者 espd-v2/fx-labels，基线 c2e4500d，上游 a370e2d785e630e8eeab4d96a7c5199d70431b6b。05:02:24 起按 targets.txt 查询；十份同名 .log 为 CodeGraph 结果。未送审。恢复时从 pda-espd-v2/pd.ignore/espd 运行 ../../node_modules/.bin/codegraph.cmd node -f app/src/main/java/com/github/epd/sprout/effects/SpellSprite.java --limit 1000，按目标替换文件名；补调用并完成 work.md。
+05:12:37 查询完成（callers.log、context.log、engine.log、more.log、detail.log、sleep.log、mobsprite.log），撰写 draft.txt 展开为 work.md。05:15:28 初检 precheck.log；05:15:49–05:15:50 固化 round-01/fx-labels.md，SHA256 88063a0251fc8dcb930771703afec32aaba5c08f418ebd371aaeebef32666338；round-01/check.log、sha256.txt，130 引用无错警，10 文件 124 成员缺漏双零。恢复从 pda-espd-v2 运行 node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/fx-labels/round-01/fx-labels.md porting.ignore/espd/full/fx-labels/targets.txt 。
+拟派 espd-v2/fx-labels/labels-r01，task-244，high 只读独立初审上述快照全文及 targets.txt 范围，未收到结果不得当作通过。下一步保存审查原文，如需修订，保留新快照与全差异。
+送审前登记：2026-12-27T05:16:34.3143718+08:00
+06:46:14 依 espd-relief 接续 tree-d786b6d5fe7665da / drafts / task-79，task-173 与 task-244 仍在审，续原审者剩余部分。原审范围与中报见 round-01/interim.md、interim2.md，原稿有必改；补证见 recheck.log、recheck2.log；待原审收尾再修订；恢复核对用 Get-FileHash porting.ignore/espd/full/fx-labels/round-01/fx-labels.md，检查指令同上。07:10 停新查新派，07:16 前审返，07:18 全停。
+05:17:03–06:48:00（06:46:33 恢复）task-244 labels-r01 全文初审退修，完整原文 round-01/review.md。06:48:49–06:52:04 原写者核对 recheck3.log、recheck4.log，修订临时睡眠、图集与法杖分支、字形测量和堆叠、画面编号与独立随机、隐身测试，并补非阻断意见。相同基线及上游。round-02/fx-labels.md SHA256 edc5a4deeda50ca9350ab5265450f296dafdf94f712c2059776955122aa4a424，round-02/check.log 158 引用无错警，10 文件 124 成员完整，缺漏双零；round-02/full.diff 为与 round-01 的 git diff --no-index，退出 1 表示有差异。
+本地 task-173-r02，拟派 espd-v2/fx-labels/labels-r02，high 只读，仅复审 round-01（88063a0251fc8dcb930771703afec32aaba5c08f418ebd371aaeebef32666338）至 round-02（edc5a4deeda50ca9350ab5265450f296dafdf94f712c2059776955122aa4a424）完整差异、原审问题及必要上下文。07:10 停新查，07:16 前返，07:18 停工。待回执，未通过。恢复从 pda-espd-v2 运行 node porting.ignore/espd/tools/check.mjs porting.ignore/espd/full/fx-labels/round-02/fx-labels.md porting.ignore/espd/full/fx-labels/targets.txt 。
+复审登记：2026-12-27T06:52:17.8731235+08:00
+06:52:34–06:54:40 task-173-r02 labels-r02 已复审通过，07:05 收回原终报，见 round-02/review.md；六项全部解决，无新增必改。封存 round-02/fx-labels.md，哈希、检查和恢复命令如上，不再改稿。剩余：主管正式登记与全检，未提交。索引：说明头顶表情、法术和飘字如何定位与复用，以及搜索、命中、鉴定和横幅的显示条件与清理时机。
+封稿：2026-12-27T07:05:46.4377008+08:00

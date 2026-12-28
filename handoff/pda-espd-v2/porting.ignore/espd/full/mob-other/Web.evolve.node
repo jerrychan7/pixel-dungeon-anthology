@@ -1,0 +1,32 @@
+**evolve** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java:16
+**Signature:** `void ()`
+
+```java
+16		@Override
+17		protected void evolve() {
+18	
+19			int cell;
+20	
+21			for (int i = area.left; i < area.right; i++) {
+22				for (int j = area.top; j < area.bottom; j++) {
+23					cell = i + j * Dungeon.level.getWidth();
+24					off[cell] = cur[cell] > 0 ? cur[cell] - 1 : 0;
+25	
+26					if (off[cell] > 0) {
+27	
+28						volume += off[cell];
+29	
+30						Char ch = Actor.findChar(cell);
+31						if (ch != null) {
+32							Buff.prolong(ch, Roots.class, TICK);
+33						}
+34					}
+35				}
+36			}
+37		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** getWidth (app/src/main/java/com/github/epd/sprout/levels/Level.java:1600), findChar (app/src/main/java/com/github/epd/sprout/actors/Actor.java:285), prolong (app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java:91)
+**Called by ←** evolve (app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:125) [dynamic: interface → impl @app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java:16]

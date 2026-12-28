@@ -1,0 +1,49 @@
+
+## 工匠和制杖师身边的光环
+
+[第一位](M/npcs/Tinkerer1#L21)、[第二位](M/npcs/Tinkerer2#L22)、[第三位工匠](M/npcs/Tinkerer3#L21)使用[TinkererSprite](S/TinkererSprite#L16,TinkererSprite:23-37,shield,link,die)，[制杖师](M/npcs/Wandmaker#L44)使用[WandmakerSprite](S/WandmakerSprite#L16,WandmakerSprite:23-37,shield,link,die)。各取自己的纹理，起播长停顿的循环待机，只设单帧循环跑动和单帧非循环死亡，不配攻击。两者都在父类绑定后仅当 `shield` 为空才创建并加入精灵所在父组；死亡先调父类，有光环才调用 `putOut`，随后不论有没有光环都启动一批 Elmo 粒子。[第四位](M/npcs/Tinkerer4#L18)和[第五位](M/npcs/Tinkerer5#L21)用[VillagerSprite](S/VillagerSprite#L7,VillagerSprite:12-26)，虽取第一位工匠的图和同类动作，却没挂光环也没有这段死亡处理。
+
+[工匠的 Shield](S/TinkererSprite#L59,phase,Shield:65-70,update,draw,putOut)与[制杖师的 Shield](S/WandmakerSprite#L59,phase,Shield:65-70,update,draw,putOut)都是持有外部精灵的光晕，初始 `phase` 为一，透明度乘、加分量分别为负一和正一。`putOut` 把进度改成略小于一，才会在父类更新后按帧耗时递减；剩余为正时按 `2 - phase` 放大并按进度衰减两分量，否则移除。每次更新仍把外部可见性赋给自己，真时才跟随中心，隐藏不冻结消退。绘制时临时用源透明度与一作加法混合，画完恢复源透明度与一减源透明度；它不是逻辑护盾值。
+
+## 毒弹、暗影和闪电为什么不能共用一个结算回调
+
+[幽灵鼠](M/SpectralRat#L33,canAttack,doAttack)、[术士](M/Warlock#canAttack,doAttack)、[仙子](M/pets/SugarplumFairy#canAttack,doAttack)和[守卫](M/VaultProtector#canAttack,doAttack)按魔法弹道首次碰撞格是否为敌人格判断可攻；[紫龙](M/pets/VioletDragon#canAttack,doAttack)冷却为正时只允许相邻，否则才查弹道。相邻时交父类，守卫用距离不超过一，另四者用[恰为一](G/levels/Level#adjacent)，同格有别。远攻都检查 `Level.fieldOfView` 起点或终点至少一格为真才请求画面，返回这个结果的反值，不是普通攻击只查起点。
+
+### 弹丸到达才施法
+
+[幽灵鼠精灵](S/SpectralRatSprite#L11,SpectralRatSprite:16-34,zap,call,onComplete)与[术士精灵](S/WarlockSprite#L11,WarlockSprite:16-34,zap,call,onComplete)各自起播循环待机，另有循环跑动和一次性的攻击、死亡，克隆攻击作施法。它们与[紫龙精灵](S/VioletDragonSprite#zap,call)都先转向目标格并播放施法，再从父组发射[暗影或紫龙的毒弹](G/effects/MagicMissile#shadow,poison,reset,update:171-181)，然后播放施法声。飞行时间按距离除以速度，剩余时间不大于零才停发并调用匿名回调，取当时绑定的角色转为对应类型调用 `onZapComplete`。前两者在施法动画结束时先待机，再把原动画传给父类；紫龙没有这一步，继承的[完成处理](S/CharSprite#onComplete:424-444)不认攻击克隆，不会仅因施法播完就主动待机或结算。
+
+两端都不在视野时，角色直接执行下列 `zap()`；有画面才经到达回调执行 `zap()` 再 `next()`，不是调用角色另一个只做 `next()` 的 `call()`。各自用角色记录的敌人，先花施法时间，魔法未命中显示防御措辞。
+
+- [幽灵鼠](M/SpectralRat#zap,onZapComplete,call)与[术士](M/Warlock#zap,onZapComplete,call)命中英雄时先分别以五分之一、二分之一概率延长虚弱，再抽伤害；前者固定范围，后者上界随 `adj(0)` 变。伤害来源是施法者，英雄因此死亡才记录失败并报暗影弹击杀。
+- [紫龙](M/pets/VioletDragon#zap,onZapComplete,call)在命中判定前就重设冷却，等级低时还用绿龙的攻击台词；命中造成双倍伤害掷值，目标仍存活才按抵抗系数乘等级加一的和设置中毒。
+
+### 闪电消失只放行
+
+[守卫精灵](S/VaultProtectorSprite#L9,VaultProtectorSprite:14-32,zap,blood)取 `DEWPROTECTOR`，待机起播、跑动循环，非循环攻击另克隆为施法，死亡不循环，血色同雕像。它与[仙子精灵](S/SugarplumFairySprite#zap)都**先**把闪电加入父组，传起止格和转为具体类型的角色本身，再转身播放施法；没有暗影弹那样的换待机处理。[闪电](G/effects/Lightning#Lightning:31-33,Lightning:47-60,update:65-79)构造时播放雷声，寿命减到严格小于零才先移除、再让角色 `call()` 调 `next()`。
+
+[仙子](M/pets/SugarplumFairy#L139-L183)与[守卫](M/VaultProtector#L73-L113)不管是否创建闪电，都会在本次攻击内立即花时间和判断命中。仙子还在判定前重设冷却、低等级喊话，用双倍伤害掷值；守卫直接抽整数。命中时若敌人格为水且敌人不飞行，伤害乘一点五再转回整数；来源是闪电陷阱的闪电，随后喷火花并闪白，目标为英雄还震屏，英雄死亡才记失败和击杀信息。未中只显示防御措辞，不取消已经发出的闪电。
+
+## 天狗和盗贼王：投掷时已经可能加上状态
+
+[天狗精灵](S/TenguSprite#L18,TenguSprite:26-44,cast,move,onComplete)和[盗贼王精灵](S/ThiefKingSprite#L18,ThiefKingSprite:27-46,cast,link,die,move,onComplete)都有循环待机，跑、攻、死不循环，初播的是跑动**副本**。王绑定后另加悬浮表现，死亡先调父类再撤掉[喷气](S/CharSprite#L250-L253,L282-L286)。二者移动直接放到终点，播真正的跑动、转身、置移动标志，终点是水就[起水波](G/scenes/GameScene#ripple)，没有普通移动的可见和飞行判断。只有原跑动对象完成才在同步区清标志、待机、唤醒等待者，不走位置插值或 `onMotionComplete`；副本、投掷、死亡等都交父类。
+
+[天狗](M/Tengu#L43,getCloser,canAttack,doAttack,jump)、[巢穴天狗](M/TenguDen#L35,getCloser,canAttack,doAttack,jump)与[逃跑天狗](M/TenguEscape#L36,getCloser,canAttack,doAttack,jump,die)都用上述天狗精灵。追近视野内目标可改跳跃，攻击时先减跳跃计数，到期也可能跳而直接返回真：普通天狗还要求相邻，巢穴版不要求，逃跑版两处跳跃都受总次数限制。普通版用 `cast` 的两个布尔参数假、真验弹道；另两版和[盗贼王](M/ThiefKing#L27,canAttack)按魔法弹碰撞格验。没替换成跳跃的攻击仍走普通怪物的可见性判断。
+
+三者[跳跃](M/Tengu#L142-L175)都先选可通行、无角色的格，先调精灵移动再移动角色，终点可见才喷毛团并放声，消耗速度倒数的时间。普通版还尝试激活毒陷阱，落点要在视野内且不邻接敌人；[巢穴版](M/TenguDen#L106-L128)与[逃跑版](M/TenguEscape#L114-L145)改为不邻接英雄，不要求在视野内，反复抽不到合法位置时没有次数兜底。巢穴版还看怪物数召刺客，逃跑版达到跳跃上限会降至一点生命并中毒，其[死亡](M/TenguEscape#L69-L85)直接移除精灵而非播通常的死亡动画。
+
+[天狗攻击](S/TenguSprite#DURATION,attack,call)与[王的攻击](S/ThiefKingSprite#DURATION,attack,call)相邻都交给父类；不相邻时，顺序如下：
+
+1. 用[目标格第一个角色](G/actors/Actor#findChar)作为状态对象；接着复用[投射物](S/MissileSprite#reset:22-27,reset:30-66,onComplete)，分别以手里剑和飞镖提供图像与发光参数，按图编号决定旋转还是定向，插值时间按距离和速度算。完成后先 `kill` 再由匿名回调触发 `ch.onAttackComplete()`，这时才对[怪物记录的敌人](M/Mob#onAttackComplete)做普通攻击并放行，不再根据落点查人。
+2. **不等飞行结束也不等命中**。两者先独立抽十分之一机会，对刚才查到的对象按[受抵抗影响的减速时间](G/actors/buffs/Slow#duration)的一半加减速。天狗再抽二十分之一机会把麻痹至少延至自身 `DURATION` 指定的时长；王再抽十分之一机会设置[中毒剩余时间](G/actors/buffs/Poison#set,durationFactor)，仅成功时额外抽[左闭右开](E/utils/Random#Int:25-31)的七到九再乘抵抗系数，并不用王同名的 `DURATION`。最后播 `cast` 再转向，天狗克隆攻击，王另取一段帧；都不能当作攻击本体再次结算。
+3. [状态取得](G/actors/buffs/Buff#attachTo,append:58-66,affect:75-82,affect:84-89,prolong)会沿用已有对象；否则创建并尝试挂接，免疫时挂接失败不等于没有返回对象，创建或挂接抛异常则可能返回空且后面没有统一判空。[减速累加时间，麻痹只推迟过早的到期点](G/actors/Actor#spend,postpone)，中毒直接覆盖。格上无人时查询可得空值，投射仍已启动；若抽到效果，读取抵抗或查询已有状态会解引用空值，并非无条件忽略。反之，攻击者不可见时[普通攻击路径](M/Mob#doAttack)压根不调精灵，这些额外随机数也不能抽。
+
+## 网页版放在哪里，怎样验证
+
+以下是移植建议，依据上面的调用先后划分，不决定与其他变体共用哪些实现。
+
+- `src/render/sprites/` 下用 `mob-specs.ts` 保存本组各自的纹理键、切片宽高、帧序、速率、循环与起播动作，资源名称来自 `src/content/`。两只羊、纺纱蛛、雕像、虫群、幽灵、盗贼、塔和村民只需独立配置及通用播放实现；魅魔、亡灵在 `death-effects.ts` 分开处理死亡。工匠、制杖师共用 `shield.ts`，每个实例独占光环和进度，通过画图接口切换混合，具体图形调用留在 `src/render/webgl2/`。头像由 `src/ui/` 请求独立实例，不走场景绑定。
+- `mob-health.ts` 管蜘蛛、钢蜂、迅猛鸡、仙子、紫龙的头顶条和移除顺序，由场景传入绘制组，按角色实际类型判断，画面不引入窗口类。`zap.ts` 分开幽灵鼠和术士的暗影弹、紫龙的毒弹、仙子与守卫的闪电；`throw.ts` 管天狗和王的瞬移表现、投掷和王的悬浮。画面按平台连续帧耗时推进，声音由平台播放；头像和地图精灵都可新建，进度、条和光环不另写逻辑存档，载入场景按角色重新构造。
+- `src/logic/actors/mobs/` 各角色保留目标、冷却、选格、可见判断、耗时、命中和伤害。将两个精灵里的投掷状态判断移回这一层，只在原来会调用远投时执行；由逻辑声明通知接口，界面接入画面和平台。投射开始通知传角色、起止格、种类和完成函数，返回空；必须先登记飞行，逻辑同步抽状态，再通知播投掷并转向，完成函数不能在登记时抢先调用。随机服务由外部注入，保留原调用次序，包括场景绑定抽朝向；画面不反向决定伤害。逻辑底层不导入具体子类，用类型标识或登记表分派。
+- 移动通知传角色、起止格，单独报告移动结束给等待中的调度器；攻击通知的完成函数则分别恢复普通攻击、施法后放行或只放行。无画面测试也要模拟完成时机，不能让每次动画结束都放行。比如只让终点可见，普通远投应直接攻击且不抽状态，暗影弹先等到达，闪电当场扣血但稍后才放行；把受击者移开，核对投掷状态对象与最终攻击对象是否仍按各自的取法决定。
+- 用同帧内容的不同对象测 Java 到 TypeScript 的引用比较：初播天狗跑动副本不能唤醒，真正跑动才唤醒，施法克隆不得多打一次。用严格等于剩余寿命的帧耗时对照毒弹和闪电的完成边界；让水中非飞行目标承受奇数闪电基础伤害，乘完用向零截断，不能留下小数。让光环隐藏期间死亡，验证仍消退且下一个对象混合正常；给宠物加到生命和护盾之和超过上限，再直接移除或先死后淡出，检查条宽和残留。静态证据不能保证每帧耗时或实际随机结果，验证时应固定输入序列。

@@ -1,0 +1,7 @@
+
+Callers of "purpleLight" (1):
+
+method com.github.epd.sprout.effects::MagicMissile::purpleLight (java) — app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java:96
+method      fx
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfAmok.java:37
+

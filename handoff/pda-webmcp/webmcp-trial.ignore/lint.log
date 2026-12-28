@@ -1,0 +1,47 @@
+$ oxlint src/ui/trial.ts src/ui/trial.test.ts src/ui/trial.browser.test.tsx src/ui/App.tsx src/ui/app-settings.ts src/ui/main.tsx src/ui/BottomNotices.tsx src/platform/trial-saves.ts src/platform/trial-saves.test.ts
+
+  x eslint(max-lines-per-function): The function `App` has too many lines (201). Maximum allowed is 200.
+     ,-[src/ui/App.tsx:197:16]
+ 196 |     
+ 197 | ,-> export default function App() {
+ 198 | |     const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
+ 199 | |     // 要提示的写存档错误，null 表示不用提示。
+ 200 | |     const [saveError, setSaveError] = createSignal<Error | null>(null);
+ 201 | |     const [notice, setNotice] = createSignal('');
+ ... : |   
+ 414 | |           )}
+ 415 | |         </Relabel>
+ 416 | |       </Show>
+ 417 | |     );
+ 418 | `-> }
+     `----
+  help: Consider splitting it into smaller functions.
+
+  x typescript(no-confusing-void-expression): Returning a void expression from an arrow function shorthand is forbidden.
+    ,-[src/ui/trial.browser.test.tsx:72:26]
+ 71 |   frame.contentWindow?.location.reload();
+ 72 |   await vi.waitFor(() => expect(frame.contentDocument).not.toBe(old), WAIT);
+    :                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 73 |   await fresh();
+    `----
+  help: Add braces to the arrow function.
+
+  x typescript(no-misused-spread): Using the spread operator on class instances will lose their class prototype.
+    ,-[src/ui/trial.browser.test.tsx:94:20]
+ 93 |   });
+ 94 |   const before = { ...localStorage };
+    :                    ^^^^^^^^^^^^^^^
+ 95 |   await navigator.locks.request(saveLockName('original'), async () => {
+    `----
+
+  x typescript(no-misused-spread): Using the spread operator on class instances will lose their class prototype.
+     ,-[src/ui/trial.browser.test.tsx:108:12]
+ 107 |   });
+ 108 |   expect({ ...localStorage }).toEqual(before);
+     :            ^^^^^^^^^^^^^^^
+ 109 |   expect(await backend.loadAll()).toEqual(records);
+     `----
+
+Found 0 warnings and 4 errors.
+Finished in 962ms on 9 files with 141 rules using 28 threads.
+[ELIFECYCLE] Command failed with exit code 1.

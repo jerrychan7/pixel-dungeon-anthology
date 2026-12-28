@@ -1,0 +1,86 @@
+{
+  "symbol": "process",
+  "targets": [
+    {
+      "name": "process",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 158,
+      "id": "method:c88662359af75b58c2a82277b95f21ee",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::process",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "process",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 158,
+        "id": "method:c88662359af75b58c2a82277b95f21ee",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::process",
+        "language": "java"
+      },
+      "roots": [
+        "method:c88662359af75b58c2a82277b95f21ee"
+      ],
+      "callers": [
+        {
+          "id": "method:2d61c18ef7cec73351c13c389490c9f9",
+          "name": "run",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 412,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            414
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:2d61c18ef7cec73351c13c389490c9f9",
+          "target": "method:c88662359af75b58c2a82277b95f21ee",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "Actor.process"
+          },
+          "line": 414,
+          "column": 3,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "run",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 412,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        414
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 1,
+  "limit": 100000,
+  "truncated": false
+}

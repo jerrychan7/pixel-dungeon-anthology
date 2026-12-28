@@ -1,0 +1,30 @@
+
+Impact of changing "Levitation" — 14 affected symbols:
+
+class com.github.epd.sprout.actors.buffs::Levitation (java) — app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java:9
+app/src/main/java/com/github/epd/sprout/actors/buffs/Levitation.java
+  class       Levitation:9
+  constant    DURATION:11
+  method      desc:41
+  method      attachTo:13
+  method      detach:24
+  method      toString:36
+  method      icon:31
+
+app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java
+  namespace   com.github.epd.sprout.items.potions:2
+  method      apply:39
+
+app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java
+  namespace   com.github.epd.sprout.windows:2
+
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  namespace   com.github.epd.sprout.actors:2
+
+app/src/main/java/com/github/epd/sprout/items/food/Cloudberry.java
+  namespace   com.github.epd.sprout.items.food:2
+
+app/src/main/java/com/github/epd/sprout/items/DewVial.java
+  namespace   com.github.epd.sprout.items:2
+  method      execute:143
+

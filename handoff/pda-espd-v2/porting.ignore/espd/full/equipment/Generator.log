@@ -1,0 +1,559 @@
+**app/src/main/java/com/github/epd/sprout/items/Generator.java** — 557 lines, 44 symbols · used by 62 files: app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfTransmutation.java, app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfUpgradeEating.java, app/src/main/java/com/github/epd/sprout/actors/hero/Hero.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BrownBat.java, +54 more
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Challenges;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.npcs.Ghost;
+8	import com.github.epd.sprout.actors.mobs.npcs.Wandmaker.Rotberry;
+9	import com.github.epd.sprout.items.armor.Armor;
+10	import com.github.epd.sprout.items.armor.ClothArmor;
+11	import com.github.epd.sprout.items.armor.LeatherArmor;
+12	import com.github.epd.sprout.items.armor.MailArmor;
+13	import com.github.epd.sprout.items.armor.PlateArmor;
+14	import com.github.epd.sprout.items.armor.ScaleArmor;
+15	import com.github.epd.sprout.items.artifacts.AlchemistsToolkit;
+16	import com.github.epd.sprout.items.artifacts.Artifact;
+17	import com.github.epd.sprout.items.artifacts.CapeOfThorns;
+18	import com.github.epd.sprout.items.artifacts.ChaliceOfBlood;
+19	import com.github.epd.sprout.items.artifacts.CloakOfShadows;
+20	import com.github.epd.sprout.items.artifacts.DriedRose;
+21	import com.github.epd.sprout.items.artifacts.HornOfPlenty;
+22	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+23	import com.github.epd.sprout.items.artifacts.RingOfDisintegration;
+24	import com.github.epd.sprout.items.artifacts.RingOfFrost;
+25	import com.github.epd.sprout.items.artifacts.SandalsOfNature;
+26	import com.github.epd.sprout.items.artifacts.TalismanOfForesight;
+27	import com.github.epd.sprout.items.artifacts.TimekeepersHourglass;
+28	import com.github.epd.sprout.items.artifacts.UnstableSpellbook;
+29	import com.github.epd.sprout.items.bags.Bag;
+30	import com.github.epd.sprout.items.food.Blackberry;
+31	import com.github.epd.sprout.items.food.BlueMilk;
+32	import com.github.epd.sprout.items.food.Blueberry;
+33	import com.github.epd.sprout.items.food.Cloudberry;
+34	import com.github.epd.sprout.items.food.DeathCap;
+35	import com.github.epd.sprout.items.food.Earthstar;
+36	import com.github.epd.sprout.items.food.Food;
+37	import com.github.epd.sprout.items.food.GoldenJelly;
+38	import com.github.epd.sprout.items.food.JackOLantern;
+39	import com.github.epd.sprout.items.food.Moonberry;
+40	import com.github.epd.sprout.items.food.MysteryMeat;
+41	import com.github.epd.sprout.items.food.Nut;
+42	import com.github.epd.sprout.items.food.Pasty;
+43	import com.github.epd.sprout.items.food.PixieParasol;
+44	import com.github.epd.sprout.items.quest.BlueNornStone;
+45	import com.github.epd.sprout.items.quest.GreenNornStone;
+46	import com.github.epd.sprout.items.quest.NornStone;
+47	import com.github.epd.sprout.items.quest.OrangeNornStone;
+48	import com.github.epd.sprout.items.quest.PurpleNornStone;
+49	import com.github.epd.sprout.items.quest.YellowNornStone;
+50	import com.github.epd.sprout.items.potions.Potion;
+51	import com.github.epd.sprout.items.potions.PotionOfExperience;
+52	import com.github.epd.sprout.items.potions.PotionOfFrost;
+53	import com.github.epd.sprout.items.potions.PotionOfHealing;
+54	import com.github.epd.sprout.items.potions.PotionOfInvisibility;
+55	import com.github.epd.sprout.items.potions.PotionOfLevitation;
+56	import com.github.epd.sprout.items.potions.PotionOfLiquidFlame;
+57	import com.github.epd.sprout.items.potions.PotionOfMending;
+58	import com.github.epd.sprout.items.potions.PotionOfMight;
+59	import com.github.epd.sprout.items.potions.PotionOfMindVision;
+60	import com.github.epd.sprout.items.potions.PotionOfOverHealing;
+61	import com.github.epd.sprout.items.potions.PotionOfParalyticGas;
+62	import com.github.epd.sprout.items.potions.PotionOfPurity;
+63	import com.github.epd.sprout.items.potions.PotionOfStrength;
+64	import com.github.epd.sprout.items.potions.PotionOfToxicGas;
+65	import com.github.epd.sprout.items.rings.Ring;
+66	import com.github.epd.sprout.items.rings.RingOfAccuracy;
+67	import com.github.epd.sprout.items.rings.RingOfElements;
+68	import com.github.epd.sprout.items.rings.RingOfEvasion;
+69	import com.github.epd.sprout.items.rings.RingOfForce;
+70	import com.github.epd.sprout.items.rings.RingOfFuror;
+71	import com.github.epd.sprout.items.rings.RingOfHaste;
+72	import com.github.epd.sprout.items.rings.RingOfMagic;
+73	import com.github.epd.sprout.items.rings.RingOfMight;
+74	import com.github.epd.sprout.items.rings.RingOfSharpshooting;
+75	import com.github.epd.sprout.items.rings.RingOfTenacity;
+76	import com.github.epd.sprout.items.rings.RingOfWealth;
+77	import com.github.epd.sprout.items.scrolls.Scroll;
+78	import com.github.epd.sprout.items.scrolls.ScrollOfIdentify;
+79	import com.github.epd.sprout.items.scrolls.ScrollOfLullaby;
+80	import com.github.epd.sprout.items.scrolls.ScrollOfMagicMapping;
+81	import com.github.epd.sprout.items.scrolls.ScrollOfMagicalInfusion;
+82	import com.github.epd.sprout.items.scrolls.ScrollOfMirrorImage;
+83	import com.github.epd.sprout.items.scrolls.ScrollOfPsionicBlast;
+84	import com.github.epd.sprout.items.scrolls.ScrollOfRage;
+85	import com.github.epd.sprout.items.scrolls.ScrollOfRecharging;
+86	import com.github.epd.sprout.items.scrolls.ScrollOfRegrowth;
+87	import com.github.epd.sprout.items.scrolls.ScrollOfRemoveCurse;
+88	import com.github.epd.sprout.items.scrolls.ScrollOfTeleportation;
+89	import com.github.epd.sprout.items.scrolls.ScrollOfTerror;
+90	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+91	import com.github.epd.sprout.items.wands.RandomWand;
+92	import com.github.epd.sprout.items.wands.Wand;
+93	import com.github.epd.sprout.items.wands.WandOfAmok;
+94	import com.github.epd.sprout.items.wands.WandOfAvalanche;
+95	import com.github.epd.sprout.items.wands.WandOfBlastWave;
+96	import com.github.epd.sprout.items.wands.WandOfBlink;
+97	import com.github.epd.sprout.items.wands.WandOfDisintegration;
+98	import com.github.epd.sprout.items.wands.WandOfFirebolt;
+99	import com.github.epd.sprout.items.wands.WandOfFlock;
+100	import com.github.epd.sprout.items.wands.WandOfFrost;
+101	import com.github.epd.sprout.items.wands.WandOfLightning;
+102	import com.github.epd.sprout.items.wands.WandOfMagicMissile;
+103	import com.github.epd.sprout.items.wands.WandOfPoison;
+104	import com.github.epd.sprout.items.wands.WandOfPrismaticLight;
+105	import com.github.epd.sprout.items.wands.WandOfRegrowth;
+106	import com.github.epd.sprout.items.wands.WandOfSlowness;
+107	import com.github.epd.sprout.items.wands.WandOfTelekinesis;
+108	import com.github.epd.sprout.items.wands.WandOfTeleportation;
+109	import com.github.epd.sprout.items.wands.WandOfTransfusion;
+110	import com.github.epd.sprout.items.wands.WandOfVenom;
+111	import com.github.epd.sprout.items.weapon.Weapon;
+112	import com.github.epd.sprout.items.weapon.melee.BattleAxe;
+113	import com.github.epd.sprout.items.weapon.melee.Dagger;
+114	import com.github.epd.sprout.items.weapon.melee.Glaive;
+115	import com.github.epd.sprout.items.weapon.melee.Knuckles;
+116	import com.github.epd.sprout.items.weapon.melee.Longsword;
+117	import com.github.epd.sprout.items.weapon.melee.Mace;
+118	import com.github.epd.sprout.items.weapon.melee.Quarterstaff;
+119	import com.github.epd.sprout.items.weapon.melee.ShortSword;
+120	import com.github.epd.sprout.items.weapon.melee.Spear;
+121	import com.github.epd.sprout.items.weapon.melee.Spork;
+122	import com.github.epd.sprout.items.weapon.melee.Sword;
+123	import com.github.epd.sprout.items.weapon.melee.WarHammer;
+124	import com.github.epd.sprout.items.weapon.missiles.Boomerang;
+125	import com.github.epd.sprout.items.weapon.missiles.CurareDart;
+126	import com.github.epd.sprout.items.weapon.missiles.Dart;
+127	import com.github.epd.sprout.items.weapon.missiles.IncendiaryDart;
+128	import com.github.epd.sprout.items.weapon.missiles.Javelin;
+129	import com.github.epd.sprout.items.weapon.missiles.Shuriken;
+130	import com.github.epd.sprout.items.weapon.missiles.Tamahawk;
+131	import com.github.epd.sprout.plants.BlandfruitBush;
+132	import com.github.epd.sprout.plants.Blindweed;
+133	import com.github.epd.sprout.plants.Dewcatcher;
+134	import com.github.epd.sprout.plants.Dreamfoil;
+135	import com.github.epd.sprout.plants.Earthroot;
+136	import com.github.epd.sprout.plants.Fadeleaf;
+137	import com.github.epd.sprout.plants.Firebloom;
+138	import com.github.epd.sprout.plants.Flytrap;
+139	import com.github.epd.sprout.plants.Icecap;
+140	import com.github.epd.sprout.plants.Phaseshift;
+141	import com.github.epd.sprout.plants.Plant;
+142	import com.github.epd.sprout.plants.Sorrowmoss;
+143	import com.github.epd.sprout.plants.Starflower;
+144	import com.github.epd.sprout.plants.Stormvine;
+145	import com.github.epd.sprout.plants.Sungrass;
+146	import com.watabou.utils.Bundle;
+147	import com.watabou.utils.Random;
+148	
+149	import java.util.ArrayList;
+150	import java.util.Collections;
+151	import java.util.HashMap;
+152	import java.util.LinkedHashMap;
+153	
+154	public class Generator {
+155	
+156		public enum Category {
+157			WEAPON(150, Weapon.class), ARMOR(100, Armor.class), POTION(500, Potion.class),
+158			SCROLL(500, Scroll.class), WAND(60, Wand.class), RING(30, Ring.class),
+159			ARTIFACT(40, Artifact.class), SEED(0, Plant.Seed.class),
+160			REALSEED(0, Plant.Seed.class), SEED2(0, Plant.Seed.class), SEEDRICH(0, Plant.Seed.class),
+161			FOOD(0, Food.class), BERRY(50, Food.class), MUSHROOM(0, Food.class),
+162			NORNSTONE(0, NornStone.class), NORNSTONE2(0, NornStone.class), SCROLL2(0, Scroll.class),
+163			GOLD(500, Gold.class);
+164	
+165			public Class<?>[] classes;
+166			public float[] probs;
+167	
+168			public float prob;
+169			public Class<? extends Item> superClass;
+170	
+171			Category(float prob, Class<? extends Item> superClass) {
+172				this.prob = prob;
+173				this.superClass = superClass;
+174			}
+175	
+176			public static int order(Item item) {
+177				for (int i = 0; i < values().length; i++) {
+178					if (values()[i].superClass.isInstance(item)) {
+179						return i;
+180					}
+181				}
+182	
+183				return item instanceof Bag ? Integer.MAX_VALUE
+184						: Integer.MAX_VALUE - 1;
+185			}
+186		}
+187	
+188		private static HashMap<Category,Float> categoryProbs = new LinkedHashMap<>();
+189	
+190		private static final float[] INITIAL_ARTIFACT_PROBS = new float[]{0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0};
+191	
+192		static {
+193	
+194			Category.GOLD.classes = new Class<?>[]{Gold.class};
+195			Category.GOLD.probs = new float[]{1};
+196	
+197			Category.SCROLL.classes = new Class<?>[]{ScrollOfIdentify.class,
+198					ScrollOfTeleportation.class, ScrollOfRemoveCurse.class,
+199					ScrollOfUpgrade.class, ScrollOfRecharging.class,
+200					ScrollOfMagicMapping.class, ScrollOfRage.class,
+201					ScrollOfTerror.class, ScrollOfLullaby.class,
+202					ScrollOfMagicalInfusion.class, ScrollOfPsionicBlast.class,
+203					ScrollOfMirrorImage.class, ScrollOfRegrowth.class};
+204			Category.SCROLL.probs = new float[]{20,
+205					10, 8,
+206					0, 15,
+207					15, 10,
+208					8, 8,
+209					0, 4,
+210					10, 0};
+211	
+212			Category.SCROLL2.classes = new Class<?>[]{ScrollOfIdentify.class,
+213					ScrollOfTeleportation.class, ScrollOfRemoveCurse.class,
+214					ScrollOfUpgrade.class, ScrollOfRecharging.class,
+215					ScrollOfMagicMapping.class, ScrollOfRage.class,
+216					ScrollOfTerror.class, ScrollOfLullaby.class,
+217					ScrollOfMagicalInfusion.class, ScrollOfPsionicBlast.class,
+218					ScrollOfMirrorImage.class, ScrollOfRegrowth.class};
+219			Category.SCROLL2.probs = new float[]{8,
+220					10, 10,
+221					1, 10,
+222					10, 10,
+223					10, 10,
+224					1, 8,
+225					10, 8};
+226	
+227			Category.POTION.classes = new Class<?>[]{PotionOfHealing.class,
+228					PotionOfExperience.class, PotionOfToxicGas.class,
+229					PotionOfParalyticGas.class, PotionOfLiquidFlame.class,
+230					PotionOfLevitation.class, PotionOfStrength.class,
+231					PotionOfMindVision.class, PotionOfPurity.class,
+232					PotionOfInvisibility.class, PotionOfMight.class,
+233					PotionOfFrost.class, PotionOfMending.class,
+234					PotionOfOverHealing.class, Egg.class};
+235			Category.POTION.probs = new float[]{10,
+236					4, 15,
+237					10, 15,
+238					10, 0,
+239					20, 12,
+240					10, 0,
+241					10, 25,
+242					4, 10};
+243	
+244			Category.WAND.classes = new Class<?>[]{WandOfTeleportation.class,
+245					WandOfSlowness.class, WandOfFirebolt.class,
+246					WandOfRegrowth.class, WandOfPoison.class, WandOfBlink.class,
+247					WandOfLightning.class, WandOfAmok.class,
+248					WandOfTelekinesis.class, WandOfFlock.class, WandOfMagicMissile.class,
+249					WandOfDisintegration.class, WandOfAvalanche.class,
+250					WandOfPrismaticLight.class, WandOfVenom.class,
+251					WandOfFrost.class, WandOfBlastWave.class, RandomWand.class,
+252					WandOfTransfusion.class};
+253			Category.WAND.probs = new float[]{10,
+254					10, 10,
+255					10, 10, 10,
+256					10, 10,
+257					10, 10, 0,
+258					10, 10,
+259					10, 10,
+260					10, 10, 10,
+261					10};
+262	
+263			Category.WEAPON.classes = new Class<?>[]{Dagger.class,
+264					Knuckles.class, Quarterstaff.class, Spear.class, Mace.class,
+265					Sword.class, Longsword.class, BattleAxe.class, WarHammer.class,
+266					Glaive.class, ShortSword.class, Dart.class, Javelin.class,
+267					IncendiaryDart.class, CurareDart.class, Shuriken.class,
+268					Boomerang.class, Tamahawk.class, Spork.class};
+269			Category.WEAPON.probs = new float[]{1,
+270					1, 1, 1, 1,
+271					1, 1, 1, 1,
+272					1, 0, 0, 1,
+273					1, 1, 1,
+274					0, 1, 0};
+275	
+276			Category.ARMOR.classes = new Class<?>[]{ClothArmor.class,
+277					LeatherArmor.class, MailArmor.class, ScaleArmor.class,
+278					PlateArmor.class};
+279			Category.ARMOR.probs = new float[]{1,
+280					1, 1, 1,
+281					1};
+282	
+283			Category.FOOD.classes = new Class<?>[]{Food.class, Pasty.class, MysteryMeat.class};
+284			Category.FOOD.probs = new float[]{4, 1, 0};
+285	
+286			Category.RING.classes = new Class<?>[]{RingOfAccuracy.class,
+287					RingOfEvasion.class, RingOfElements.class, RingOfForce.class,
+288					RingOfFuror.class, RingOfHaste.class, RingOfMagic.class,
+289					RingOfMight.class, RingOfSharpshooting.class,
+290					RingOfTenacity.class, RingOfWealth.class};
+291			Category.RING.probs = new float[]{10,
+292					10, 10, 10,
+293					10, 10, 2,
+294					10, 10,
+295					10, 0};
+296	
+297			Category.ARTIFACT.classes = new Class<?>[]{CapeOfThorns.class,
+298					ChaliceOfBlood.class, CloakOfShadows.class, HornOfPlenty.class,
+299					MasterThievesArmband.class, SandalsOfNature.class,
+300					TalismanOfForesight.class, TimekeepersHourglass.class,
+301					UnstableSpellbook.class, AlchemistsToolkit.class, RingOfDisintegration.class,
+302					RingOfFrost.class,
+303					DriedRose.class // starts with no chance of spawning, chance is
+304					// set directly after beating ghost quest.
+305			};
+306			Category.ARTIFACT.probs = INITIAL_ARTIFACT_PROBS.clone();
+307	
+308			Category.SEED.classes = new Class<?>[]{
+309					Firebloom.Seed.class, Icecap.Seed.class, Sorrowmoss.Seed.class, Blindweed.Seed.class, Sungrass.Seed.class,
+310					Earthroot.Seed.class, Fadeleaf.Seed.class, Rotberry.Seed.class, BlandfruitBush.Seed.class, Dreamfoil.Seed.class,
+311					Stormvine.Seed.class, Nut.class, Blackberry.class, Blueberry.class, Cloudberry.class,
+312					Moonberry.class, Starflower.Seed.class, Phaseshift.Seed.class, Flytrap.Seed.class, Dewcatcher.Seed.class};
+313	
+314			Category.SEED.probs = new float[]{12, 12, 12, 12, 12,
+315					12, 12, 0, 2, 12,
+316					12, 48, 20, 4, 16,
+317					2, 1, 1, 4, (Dungeon.moreLoots ? 12 : 8)};
+318	
+319			Category.REALSEED.classes = new Class<?>[]{
+320					Firebloom.Seed.class, Icecap.Seed.class, Sorrowmoss.Seed.class, Blindweed.Seed.class, Sungrass.Seed.class,
+321					Earthroot.Seed.class, Fadeleaf.Seed.class, Rotberry.Seed.class, BlandfruitBush.Seed.class, Dreamfoil.Seed.class,
+322					Stormvine.Seed.class, Starflower.Seed.class, Dewcatcher.Seed.class};
+323	
+324			Category.REALSEED.probs = new float[]{12, 12, 12, 12, 12,
+325					12, 12, 0, 2, 12,
+326					12, 1, (Dungeon.moreLoots ? 12 : 8)};
+327	
+328	
+329			Category.SEED2.classes = new Class<?>[]{Firebloom.Seed.class,
+330					Icecap.Seed.class, Sorrowmoss.Seed.class, Blindweed.Seed.class,
+331					Sungrass.Seed.class, Earthroot.Seed.class, Fadeleaf.Seed.class,
+332					Rotberry.Seed.class, BlandfruitBush.Seed.class,
+333					Dreamfoil.Seed.class, Stormvine.Seed.class,
+334					Starflower.Seed.class, Phaseshift.Seed.class, Flytrap.Seed.class,
+335					Dewcatcher.Seed.class};
+336	
+337			Category.SEED2.probs = new float[]{12,
+338					12, 12, 12,
+339					12, 12, 12,
+340					0, 4,
+341					12, 12,
+342					2, 2, 6,
+343					8};
+344	
+345			Category.SEEDRICH.classes = new Class<?>[]{Firebloom.Seed.class,
+346					Icecap.Seed.class, Sorrowmoss.Seed.class, Blindweed.Seed.class,
+347					Sungrass.Seed.class, Earthroot.Seed.class, Fadeleaf.Seed.class,
+348					Rotberry.Seed.class, BlandfruitBush.Seed.class,
+349					Dreamfoil.Seed.class, Stormvine.Seed.class,
+350					Starflower.Seed.class, Phaseshift.Seed.class, Flytrap.Seed.class,
+351					Dewcatcher.Seed.class};
+352	
+353			Category.SEEDRICH.probs = new float[]{1,
+354					0, 0, 0,
+355					0, 0, 0,
+356					1, 4,
+357					0, 0,
+358					4, 4, 8,
+359					6};
+360	
+361			Category.BERRY.classes = new Class<?>[]{Blackberry.class, Blueberry.class, Cloudberry.class, Moonberry.class};
+362			Category.BERRY.probs = new float[]{8, 2, 2, 1};
+363	
+364			Category.MUSHROOM.classes = new Class<?>[]{BlueMilk.class, DeathCap.class, Earthstar.class, JackOLantern.class, PixieParasol.class, GoldenJelly.class};
+365			Category.MUSHROOM.probs = new float[]{2, 2, 2, 2, 2, 2};
+366	
+367			Category.NORNSTONE.classes = new Class<?>[]{BlueNornStone.class, GreenNornStone.class, OrangeNornStone.class, PurpleNornStone.class, YellowNornStone.class};
+368			Category.NORNSTONE.probs = new float[]{2, 2, 2, 2, 2};
+369	
+370			Category.NORNSTONE2.classes = new Class<?>[]{BlueNornStone.class, GreenNornStone.class, OrangeNornStone.class, PurpleNornStone.class, YellowNornStone.class};
+371			Category.NORNSTONE2.probs = new float[]{2, 0, 2, 2, 2};
+372	
+373		}
+374	
+375		public static void reset() {
+376			for (Category cat : Category.values()) {
+377				categoryProbs.put(cat, cat.prob);
+378			}
+379		}
+380	
+381		public static Item random() {
+382			return random(Random.chances(categoryProbs));
+383		}
+384	
+385		public static Item random(Category cat) {
+386			try {
+387	
+388				categoryProbs.put(cat, categoryProbs.get(cat) / 2);
+389	
+390				switch (cat) {
+391					case ARMOR:
+392						return randomArmor();
+393					case WEAPON:
+394						return randomWeapon();
+395					case ARTIFACT:
+396						Item item = randomArtifact();
+397						// if we're out of artifacts, return a ring instead.
+398						return item != null ? item : random(Category.RING);
+399					default:
+400						return ((Item) cat.classes[Random.chances(cat.probs)]
+401								.newInstance()).random();
+402				}
+403	
+404			} catch (Exception e) {
+405	
+406				return null;
+407	
+408			}
+409		}
+410	
+411		public static Item random(Class<? extends Item> cl) {
+412			try {
+413	
+414				return cl.newInstance().random();
+415	
+416			} catch (Exception e) {
+417	
+418				return null;
+419	
+420			}
+421		}
+422	
+423		public static Armor randomArmor() {
+424			int curStr = Hero.STARTING_STR
+425					+ Dungeon.limitedDrops.strengthPotions.count;
+426	
+427			return randomArmor(curStr);
+428		}
+429	
+430		public static Armor randomArmor(int targetStr) {
+431	
+432			Category cat = Category.ARMOR;
+433	
+434			try {
+435				Armor a1 = (Armor) cat.classes[Random.chances(cat.probs)]
+436						.newInstance();
+437				Armor a2 = (Armor) cat.classes[Random.chances(cat.probs)]
+438						.newInstance();
+439	
+440				a1.random();
+441				a2.random();
+442	
+443				return Math.abs(targetStr - a1.STR) < Math.abs(targetStr - a2.STR) ? a1
+444						: a2;
+445			} catch (Exception e) {
+446				return null;
+447			}
+448		}
+449	
+450		public static Weapon randomWeapon() {
+451			int curStr = Hero.STARTING_STR
+452					+ Dungeon.limitedDrops.strengthPotions.count;
+453	
+454			return randomWeapon(curStr);
+455		}
+456	
+457		public static Weapon randomWeapon(int targetStr) {
+458	
+459			try {
+460				Category cat = Category.WEAPON;
+461	
+462				Weapon w1 = (Weapon) cat.classes[Random.chances(cat.probs)]
+463						.newInstance();
+464				Weapon w2 = (Weapon) cat.classes[Random.chances(cat.probs)]
+465						.newInstance();
+466	
+467				w1.random();
+468				w2.random();
+469	
+470				return Math.abs(targetStr - w1.STR) < Math.abs(targetStr - w2.STR) ? w1
+471						: w2;
+472			} catch (Exception e) {
+473				return null;
+474			}
+475		}
+476	
+477		// enforces uniqueness of artifacts throughout a run.
+478		public static Artifact randomArtifact() {
+479	
+480			try {
+481				Category cat = Category.ARTIFACT;
+482				int i = Random.chances(cat.probs);
+483	
+484				// if no artifacts are left, return null
+485				if (i == -1) {
+486					return null;
+487				}
+488	
+489				Artifact artifact = (Artifact) cat.classes[i].newInstance();
+490	
+491				// remove the chance of spawning this artifact.
+492				cat.probs[i] = 0;
+493				spawnedArtifacts.add(cat.classes[i].getSimpleName());
+494	
+495				artifact.random();
+496	
+497				return artifact;
+498	
+499			} catch (Exception e) {
+500				return null;
+501			}
+502		}
+503	
+504		public static boolean removeArtifact(Artifact artifact) {
+505			if (spawnedArtifacts.contains(artifact.getClass().getSimpleName()))
+506				return false;
+507	
+508			Category cat = Category.ARTIFACT;
+509			for (int i = 0; i < cat.classes.length; i++)
+510				if (cat.classes[i].equals(artifact.getClass())) {
+511					if (cat.probs[i] == 1) {
+512						cat.probs[i] = 0;
+513						spawnedArtifacts.add(artifact.getClass().getSimpleName());
+514						return true;
+515					} else
+516						return false;
+517				}
+518	
+519			return false;
+520		}
+521	
+522		// resets artifact probabilities, for new dungeons
+523		public static void initArtifacts() {
+524			Category.ARTIFACT.probs = INITIAL_ARTIFACT_PROBS.clone();
+525	
+526			//checks for dried rose quest completion, adds the rose in accordingly.
+527			if (Ghost.Quest.completed()) Category.ARTIFACT.probs[12] = 1;
+528			spawnedArtifacts = new ArrayList<String>();
+529		}
+530	
+531		private static ArrayList<String> spawnedArtifacts = new ArrayList<String>();
+532	
+533		private static final String ARTIFACTS = "artifacts";
+534	
+535		// used to store information on which artifacts have been spawned.
+536		public static void storeInBundle(Bundle bundle) {
+537			bundle.put(ARTIFACTS,
+538					spawnedArtifacts.toArray(new String[spawnedArtifacts.size()]));
+539		}
+540	
+541		public static void restoreFromBundle(Bundle bundle) {
+542			initArtifacts();
+543	
+544			if (bundle.contains(ARTIFACTS)) {
+545				Collections.addAll(spawnedArtifacts,
+546						bundle.getStringArray(ARTIFACTS));
+547				Category cat = Category.ARTIFACT;
+548	
+549				for (String artifact : spawnedArtifacts)
+550					for (int i = 0; i < cat.classes.length; i++)
+551						if (cat.classes[i].getSimpleName().equals(artifact))
+552							cat.probs[i] = 0;
+553			}
+554		}
+555	}
+556	
+557	// TODO: 也许需要使法杖同神器一样具有独特性

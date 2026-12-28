@@ -1,0 +1,43 @@
+# Zot、分身、两种眼怪、宝珠和 Otiluke
+
+**看见远程攻击，不代表伤害都在弹道结束时结算。** 眼怪和宝珠先花时间，再等攻击动画；分身先打出闪电伤害，等特效结束才放行；Otiluke 连时间也等暗影弹抵达才扣。Zot 本体的可见远攻更分两次：发射时炸地，抵达时才按普通攻击命中。@Eye#doAttack @OrbOfZotMob#doAttack @ZotPhase#doAttack,call @Otiluke#doAttack,zap,onZapComplete @sprites/ZotSprite#attack,explode @Mob#onAttackComplete
+
+## 轮到谁，谁在等动画
+
+六者都是怪物。角色行动先按自己重算 `Level.fieldOfView`；怪物取走并清除警戒标记，麻痹时清掉看见敌人的记录、花一拍返回真，否则选敌，把「非空、活着、在视野内且没隐身」和刚才的警戒标记传给当前状态。`Dungeon.visible` 则是另一份数组；不要拿玩家看见哪些格代替怪物的视野。@actors/Char#act @Mob#act:157-185 @Dungeon#visible
+
+- 默认选敌优先找恐惧来源；旧敌死了、自己游荡或狂乱时盯着英雄会清掉旧敌。重选时，狂乱依次尝试随机可见敌对怪、随机可见友方怪、英雄；平常从可见友方怪和英雄中选最近的，等距优先英雄。宝珠另有规则。@Mob#chooseEnemy @OrbOfZotMob#chooseEnemy
+- 每只怪物各有自己的状态对象，初始睡眠。睡眠中发现敌人要按距离、潜行和飞行掷骰，成功则警觉、转追猎并花唤醒时间；游荡中刚被惊动或侦测成功可直接警觉转追猎。追猎要看见敌人、未被它魅惑且 `canAttack` 成功才调用 `doAttack`；否则更新或沿用目标格，靠近成功花 `1 / speed()` 并处理移动动画，失败花一拍转游荡、重取随机目的地。@Mob#SLEEPING,HUNTING,WANDERING,PASSIVE,state,act:840-861,act:875-900,act:914-940
+- 普通攻击看**攻击者格**的 `Dungeon.visible`，可见就请精灵出手，否则同步 `attack(enemy)`，然后花攻击延迟，返回可见性的反值。没有专用动画回调时，普通攻击动画结束先回待机，调怪物的 `onAttackComplete`，用此刻的 `enemy` 调虚方法 `attack`，再由角色 `next`。@Mob#doAttack,attackDelay,onAttackComplete @sprites/CharSprite#onComplete:426-443 @actors/Char#onAttackComplete
+- `spend` 加在行动者时间上。调度选最早的对象，平时刻英雄优先、其他角色优先于非角色；轮到仍在移动的角色先等移动结束。行动返回真通常立刻再选，但英雄已死会停；返回假会让线程通知场景后等待。`next` 仅在自己还是当前对象时清空它；场景更新发现不在处理且英雄活着才启动或唤醒行动线程，不能把画完一帧当成一次行动。@actors/Actor#spend,process,next,processing @scenes/GameScene#update:429-438
+
+普通攻击按双方技能各掷一次，攻方不低于守方才中；一般先随机抵消目标护甲，再算伤害下限零、攻击和防御特效，若对方已死提前结束，否则用攻击者作来源结算。战斗任一端可见才有普通未命中提示及命中后的击杀通报；魔法命中则把攻方掷值翻倍，下面直接调用 `damage` 的法术不经过这套普通护甲和特效。怪物未看见敌人或麻痹时防御技能为零，普通防御特效还可让无目标或被更近者打中的怪改追攻击者。@actors/Char#attack,hit @Mob#defenseSkill:451-463,defenseProc,aggro
+
+## 哪些眼睛会出现
+
+普通眼怪和魔眼都飞行、属亡灵、视距取照明距离。两者构造时用 `adj(0)` 乘一次双随机数掷值增加生命，防御和护甲取各自基数加 `adj(1)`，攻击技能相同；魔眼另属邪恶、基础生命与护甲更高，战利品设为修复药水，普通眼怪先试治疗药水，再试肉。两者说明分别查本类的 `desc`。@Eye#Eye,L36-L56,dr,attackSkill,description @MagicEye#MagicEye,L35-L53,dr,attackSkill,description
+
+这里和下文的 `adj(0/1/3)` **实际都返回 1**：各分支没有 `break`，最后一路执行到默认分支覆盖结果。不能把它们翻译成按深度缩放。`NormalIntRange` 取两次随机数之和乘含上界的区间长度再除二、截断加下界；不同于单次取样且正常情况下不含上界的双参 `Int`。@Mob#adj @Random#NormalIntRange,Int:29-31
+
+- 图鉴按深度在 22、23、24 的表中可选普通眼怪，未列出的深度默认只选它。直接构造和尝试变种都经反射，变种分支并不替换眼怪；实例化异常返回空，但普通关卡和补怪处会直接写对象字段。普通房间要求空且可通行，首只标记原生、追加的那只没有同样的赋值；补怪另设游荡、过滤无效位置和距英雄过近的格子。@Bestiary#mobClass:170-182,mobClass:249-255,mob,mutable @levels/RegularLevel#createMobs:207-224 @levels/Level#L526-L541
+- Yog 受击前若生命低于最大值整除八、半数概率通过且来伤小于现有生命，最多试二十次换位。怪物总数少于五就拿**最后一次候选**召普通眼怪，并不要求换位成功；全败传入 `-1`，四邻下标可越界。Yog 死亡还在怪物副本中对普通眼怪调用 `die(cause)`，不按召唤者筛选。@Yog#damage:118-145,die:185-195 @Eye#spawnAroundChance
+- 两种眼怪的 `spawnAroundChance` 都只对可通行且无角色的四邻各判一次半数概率；`spawnAt` 再检查，失败返回空，成功设追猎、延迟两拍入行动队列、精灵从透明淡入并返回对象。Zot 召魔眼没有走这两个方法。@Eye#spawnAroundChance,spawnAt,SPAWN_DELAY @MagicEye#spawnAroundChance,spawnAt,SPAWN_DELAY @Zot#act:83-101,damage:249-267
+
+## 宝珠从物品到怪物再到物品
+
+激活投掷把类共用的 `activate` 置真并改走投掷动作，其他动作清零；打碎另在英雄位置掉出 `Town` 并移除物品。投掷落点有人时，从可通行八邻随机挑一个，**不检查那里是否也有人**，空表退回原格；激活且非坑才生成宝珠，否则在选中格掉落物品。原落点没人时同样按激活和非坑判定，失败交父类。@items/bombs/OrbOfZot#activate,execute,onThrow
+
+`spawnAt` 直接使用传进来的格，既不查地形也不查占用，设追猎、延迟 0.1 拍加入后返回实例。两种加入方式都先写本层怪物集合，然后登记行动者和角色，再加精灵；延迟加在当前时刻上，不推迟占格。重叠时 `findChar` 返回集合中首先遇到的同格者，不保证就是宝珠。@OrbOfZotMob#OrbOfZotMob,L31-L40,spawnAt,SPAWN_DELAY @scenes/GameScene#add:609-613,add:615-619 @actors/Actor#addDelayed,add:250-270,findChar
+
+宝珠标为不可移动、非敌对，护甲固定；`act` 照常调父类，`move` 和 `beckon` 却为空。因此寻路拿到步子时可以报告成功、照样花时间却不换格；警报传陷阱格、愤怒卷轴传使用者格均不改变它的目标，卷轴另施狂乱不在这个空方法内。英雄自动检查可见敌人会过滤它，但手动点中视野内的这种怪物仍可选攻击。@OrbOfZotMob#act,move,beckon,dr,L31-L40 @Mob#getCloser:388-395,act:926-938 @levels/traps/AlarmTrap#trigger @items/scrolls/ScrollOfRage#doRead:29-34 @actors/hero/Hero#checkVisibleMobs:1304-1311,handle:1449-1458
+
+只有 `enemy` 为空或已死，宝珠才随机取视野内的敌对怪物；候选为空返回空，不预先排除隐身或被动者。活目标即使离开视野仍沿用，是否能攻击交给父类判断。普通防御特效若已把英雄写成 `enemy`，这里也不会按敌对标志再筛一次。@OrbOfZotMob#chooseEnemy @Mob#defenseProc:482-488,aggro,act:172-185
+
+## 三种射线如何穿过角色
+
+1. 试攻把只要求地形阻挡的弹道写回各实例的 `beam`，从下标 1 到第一次碰撞处包含敌人格即成功。地形既不可走又不可避让时先记前一格，阻视地形或左右边界可记当前格，后续碰撞不改第一次结果；路径片段含末端，末端先裁到表尾，切片异常给空表。故敌人前后的角色都可能挨打，不能按第一个角色截断。@Eye#beam,canAttack @MagicEye#beam,canAttack @OrbOfZotMob#beam,canAttack @mechanics/Ballistica#STOP_TERRAIN,Ballistica:30-37,build:80-104,collide,subPath
+2. 两眼先花 1.6 拍，宝珠先花四分之一拍。把起点也算上，路径任一格玩家可见就向碰撞格做攻击动画并返回假；全不可见立即结算返回真。三种精灵先记终点，完成时先由父类结算攻击，只有起点或终点可见才再画死亡射线。**仅中段可见时仍要等，但不会画出这条光束。** @Eye#doAttack,attackDelay @MagicEye#doAttack,attackDelay @OrbOfZotMob#doAttack,attackDelay @sprites/EyeSprite#attack,onComplete @sprites/MagicEyeSprite#attack,onComplete @sprites/OrbOfZotSprite#attack,onComplete
+3. `attack` 不重新瞄准传参，而从缓存路径第二格逐格现查角色。空格略过，有人就单独做魔法命中，落空显示防御用语。命中用发射者作来源；普通眼怪伤害上界受 `adj(0)` 调整，魔眼用固定区间，宝珠用更高区间且攻击技能直接加深度，每中一个先伤人，再喊话、随机伤自己一次。注释里的英雄成长不执行；即使宝珠中途自毁，循环也没有因此跳出。全空或全失手仍返回真。@Eye#attack,attackSkill @MagicEye#attack,attackSkill @OrbOfZotMob#attack,attackSkill @actors/Char#hit
+4. 命中且该格可见才闪光并抽一次粒子数量。之后若死者为英雄，记怪物击杀并用各自的 `kill` 文本报死，不要求该格可见；没有因此停止剩余射线。@Eye#attack:116-132,TXT_DEATHGAZE_KILLED @MagicEye#attack:115-131,TXT_DEATHGAZE_KILLED @OrbOfZotMob#attack:157-173,TXT_DEATHGAZE_KILLED
+
+宝珠死亡先喊话，交关卡在原格掉一个**新**宝珠物品，再走普通死亡，不直接放入背包。关卡可能因炼金格或锁箱改选位置，无堆的坑会转落深渊；普通位置建堆或加入现有堆，仍可能以空角色按下格子。查看宝珠说明只读本类 `desc`。@OrbOfZotMob#die,description @levels/Level#drop

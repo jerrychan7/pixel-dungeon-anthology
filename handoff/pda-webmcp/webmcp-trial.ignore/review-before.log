@@ -1,0 +1,46 @@
+$ node scripts/test-lock.ts -- vitest run --project node src/ui/trial.test.ts
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+
+ ❯ |node| src/ui/trial.test.ts (12 tests | 1 failed) 19ms
+   ✓ 在浏览器外载入时不是测试局 3ms
+   × 网站首页没有游戏挂载点，同样的试用参数也不会改变首页设置 3ms
+   ✓ 启动时的查询串  决定是否隔离，之后改地址不切换 8ms
+   ✓ 启动时的查询串 ?lang=en 决定是否隔离，之后改地址不切换 1ms
+   ✓ 启动时的查询串 ?webmcp 决定是否隔离，之后改地址不切换 0ms
+   ✓ 启动时的查询串 ?webmcp=trial-run 决定是否隔离，之后改地址不切换 0ms
+   ✓ 启动时的查询串 ?webmcp=TRIAL 决定是否隔离，之后改地址不切换 1ms
+   ✓ 启动时的查询串 ?other=webmcp%3Dtrial 决定是否隔离，之后改地址不切换 0ms
+   ✓ 启动时的查询串 ?webmcp=trial 决定是否隔离，之后改地址不切换 0ms
+   ✓ 启动时的查询串 ?lang=de&webmcp=trial 决定是否隔离，之后改地址不切换 0ms
+   ✓ 启动时的查询串 ?webmcp=off&webmcp=trial 决定是否隔离，之后改地址不切换 0ms
+   ✓ 启动时的查询串 ?webmcp=trial&webmcp=off 决定是否隔离，之后改地址不切换 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/ui/trial.test.ts > 网站首页没有游戏挂载点，同样的试用参数也不会改变首页设置
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/ui/trial.test.ts:16:50
+     14|   vi.stubGlobal('window', { location: { search: '?webmcp=trial&lang=en…
+     15|   vi.stubGlobal('document', { querySelector: () => null });
+     16|   expect((await import('./trial')).isTrial).toBe(false);
+       |                                                  ^
+     17| });
+     18|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  04:27:55
+   Duration  246ms (transform 51%, tests 29%, import 14%, worker 6%)
+
+[ELIFECYCLE] Command failed with exit code 1.

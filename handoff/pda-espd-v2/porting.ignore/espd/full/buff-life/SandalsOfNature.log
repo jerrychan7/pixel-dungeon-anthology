@@ -1,0 +1,232 @@
+**app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java** — 230 lines, 25 symbols · used by 5 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/levels/features/HighGrass.java, app/src/main/java/com/github/epd/sprout/plants/Plant.java, app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java, app/src/main/java/com/github/epd/sprout/windows/WndBag.java
+
+1	package com.github.epd.sprout.items.artifacts;
+2	
+3	import com.github.epd.sprout.Assets;
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.blobs.Blob;
+6	import com.github.epd.sprout.actors.blobs.Water;
+7	import com.github.epd.sprout.actors.buffs.Barkskin;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.effects.CellEmitter;
+11	import com.github.epd.sprout.effects.particles.EarthParticle;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.plants.Plant;
+15	import com.github.epd.sprout.scenes.GameScene;
+16	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+17	import com.github.epd.sprout.utils.GLog;
+18	import com.github.epd.sprout.windows.WndBag;
+19	import com.watabou.noosa.audio.Sample;
+20	import com.watabou.utils.Bundle;
+21	
+22	import java.util.ArrayList;
+23	import java.util.Collections;
+24	
+25	public class SandalsOfNature extends Artifact {
+26	
+27		{
+28			name = Messages.get(this, "name");
+29			image = ItemSpriteSheet.ARTIFACT_SANDALS;
+30	
+31			level = 0;
+32			levelCap = 3;
+33	
+34			charge = 0;
+35	
+36			defaultAction = AC_ROOT;
+37			reinforced = true;
+38		}
+39	
+40		public static final String[] NAMES = {Messages.get(SandalsOfNature.class, "name"),
+41				Messages.get(SandalsOfNature.class, "name_1"), Messages.get(SandalsOfNature.class, "name_2"), Messages.get(SandalsOfNature.class, "name_3")};
+42		public static final String AC_FEED = Messages.get(SandalsOfNature.class, "ac_feed");
+43		public static final String AC_ROOT = Messages.get(SandalsOfNature.class, "ac_root");
+44		public static final String AC_GROW = Messages.get(SandalsOfNature.class, "ac_grow");
+45	
+46		protected String inventoryTitle = Messages.get(SandalsOfNature.class, "prompt");
+47		protected WndBag.Mode mode = WndBag.Mode.SEED;
+48	
+49		public ArrayList<String> seeds = new ArrayList<>();
+50	
+51		@Override
+52		public ArrayList<String> actions(Hero hero) {
+53			ArrayList<String> actions = super.actions(hero);
+54			if (isEquipped(hero) && level < 3 && !cursed)
+55				actions.add(AC_FEED);
+56			if (isEquipped(hero) && charge > 0)
+57				actions.add(AC_ROOT);
+58			if (isEquipped(hero) && charge > 150)
+59				actions.add(AC_GROW);
+60			return actions;
+61		}
+62	
+63		@Override
+64		public boolean isUpgradable() {
+65			return true;
+66		}
+67	
+68		@Override
+69		public void execute(Hero hero, String action) {
+70			super.execute(hero, action);
+71			if (action.equals(AC_FEED)) {
+72				GameScene.selectItem(itemSelector, mode, inventoryTitle);
+73			} else if (action.equals(AC_ROOT) && level > 0) {
+74	
+75				if (!isEquipped(hero))
+76					GLog.i(Messages.get(SandalsOfNature.class, "equip"));
+77				else if (charge <= 0)
+78					GLog.i(Messages.get(SandalsOfNature.class, "no_charge"));
+79				else {
+80					Buff.affect(hero, Barkskin.class).level(charge);
+81					CellEmitter.bottom(hero.pos).start(EarthParticle.FACTORY,
+82							0.05f, 8);
+83					charge = 0;
+84					updateQuickslot();
+85				}
+86			} else if (action.equals(AC_GROW) && level > 0) {
+87	
+88				if (!isEquipped(hero))
+89					GLog.i(Messages.get(SandalsOfNature.class, "equip"));
+90				else if (charge < 150)
+91					GLog.i(Messages.get(SandalsOfNature.class, "no_charge"));
+92				else {
+93					growPlant();
+94					charge = 0;
+95					updateQuickslot();
+96				}
+97			}
+98		}
+99	
+100		protected void growPlant() {
+101			Dungeon.hero.sprite.operate(Dungeon.hero.pos);
+102			int length = Dungeon.level.getLength();
+103			for (int i = 0; i < length; i++) {
+104				GameScene.add(Blob.seed(i, (2) * 20, Water.class));
+105			}
+106			GLog.p(Messages.get(SandalsOfNature.class, "grow"));
+107		}
+108	
+109		@Override
+110		protected ArtifactBuff passiveBuff() {
+111			return new Naturalism();
+112		}
+113	
+114		@Override
+115		public String desc() {
+116			String desc = "";
+117			if (level == 0)
+118				desc += Messages.get(SandalsOfNature.class, "desc_1");
+119			else if (level == 1)
+120				desc += Messages.get(SandalsOfNature.class, "desc_2");
+121			else if (level == 2)
+122				desc += Messages.get(SandalsOfNature.class, "desc_3");
+123			else
+124				desc += Messages.get(SandalsOfNature.class, "desc_4");
+125	
+126			if (isEquipped(Dungeon.hero)) {
+127				desc += "\n\n";
+128				if (level == 0) {
+129					if (!cursed)
+130						desc += Messages.get(SandalsOfNature.class, "desc_5");
+131					else
+132						desc += Messages.get(SandalsOfNature.class, "desc_6");
+133				} else if (level == 1)
+134					desc += Messages.get(SandalsOfNature.class, "desc_7");
+135				else if (level == 2)
+136					desc += Messages.get(SandalsOfNature.class, "desc_8");
+137				else
+138					desc += Messages.get(SandalsOfNature.class, "desc_9");
+139	
+140				if (!cursed)
+141					desc += Messages.get(SandalsOfNature.class, "desc_hint");
+142				else
+143					desc += Messages.get(SandalsOfNature.class, "desc_cursed");
+144	
+145				if (level > 0)
+146					desc += "\n\n" + Messages.get(SandalsOfNature.class, "desc_ability");
+147			}
+148	
+149			if (!seeds.isEmpty()) {
+150				desc += "\n\n" + Messages.get(SandalsOfNature.class, "desc_10", seeds.size());
+151			}
+152	
+153			return desc;
+154		}
+155	
+156		@Override
+157		public Item upgrade() {
+158			if (level < 3) {
+159				if (level < 0)
+160					image = ItemSpriteSheet.ARTIFACT_SANDALS;
+161				else if (level == 0)
+162					image = ItemSpriteSheet.ARTIFACT_SHOES;
+163				else if (level == 1)
+164					image = ItemSpriteSheet.ARTIFACT_BOOTS;
+165				else if (level >= 2)
+166					image = ItemSpriteSheet.ARTIFACT_GREAVES;
+167				name = NAMES[level + 1];
+168			}
+169			return super.upgrade();
+170		}
+171	
+172		private static final String SEEDS = "seeds";
+173		private static final String NAME = "name";
+174	
+175		@Override
+176		public void storeInBundle(Bundle bundle) {
+177			super.storeInBundle(bundle);
+178			bundle.put(NAME, name);
+179			bundle.put(SEEDS, seeds.toArray(new String[seeds.size()]));
+180		}
+181	
+182		@Override
+183		public void restoreFromBundle(Bundle bundle) {
+184			super.restoreFromBundle(bundle);
+185			name = bundle.getString(NAME);
+186			if (bundle.contains(SEEDS))
+187				Collections.addAll(seeds, bundle.getStringArray(SEEDS));
+188		}
+189	
+190		public class Naturalism extends ArtifactBuff {
+191			public void charge() {
+192				if (charge < 5 * level) {
+193					charge++;
+194					updateQuickslot();
+195				}
+196			}
+197		}
+198	
+199		protected WndBag.Listener itemSelector = new WndBag.Listener() {
+200			@Override
+201			public void onSelect(Item item) {
+202				if (item != null && item instanceof Plant.Seed) {
+203					if (seeds.contains(item.name())) {
+204						GLog.w(Messages.get(SandalsOfNature.class, "already_fed"));
+205					} else {
+206						seeds.add(item.name());
+207	
+208						Hero hero = Dungeon.hero;
+209						hero.sprite.operate(hero.pos);
+210						Sample.INSTANCE.play(Assets.SND_PLANT);
+211						hero.busy();
+212						hero.spend(2f);
+213						if (seeds.size() >= 5 + (level * 2)) {
+214							seeds.clear();
+215							upgrade();
+216							if (level >= 1 && level <= 3) {
+217								GLog.p(Messages.get(SandalsOfNature.class, "levelup"));
+218							}
+219	
+220						} else {
+221							GLog.i(Messages.get(SandalsOfNature.class, "absorb_seed"));
+222						}
+223						item.detach(hero.belongings.backpack);
+224					}
+225				}
+226			}
+227		};
+228	
+229	}
+230	

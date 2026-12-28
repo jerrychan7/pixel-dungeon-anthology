@@ -1,0 +1,3285 @@
+{
+  "symbol": "DungeonTilemap",
+  "targets": [
+    {
+      "name": "DungeonTilemap",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 12,
+      "id": "class:b861336b4129740a9c816381a598392c",
+      "qualifiedName": "com.github.epd.sprout::DungeonTilemap",
+      "language": "java"
+    },
+    {
+      "name": "DungeonTilemap",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 18,
+      "id": "method:3a059d3c3385dc6f9090ada93064dc89",
+      "qualifiedName": "com.github.epd.sprout::DungeonTilemap::DungeonTilemap",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "DungeonTilemap.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "DungeonTilemap",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+        "startLine": 12,
+        "id": "class:b861336b4129740a9c816381a598392c",
+        "qualifiedName": "com.github.epd.sprout::DungeonTilemap",
+        "language": "java"
+      },
+      "roots": [
+        "class:b861336b4129740a9c816381a598392c"
+      ],
+      "callers": [
+        {
+          "id": "namespace:0b4246882d0bade9306d6d3d0ec81807",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1208570111e9aa3226eeb369da8ebe0d",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:157f013ccfcc44ee0ab9858575a1d2ad",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:1950d007899ac6a4586bd7403a7b70df",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:2ec4cc465071fa0b761f362d075c3bc5",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:338e34e16f96660bf7b5f9969ade2831",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Wound.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:363dfb4471956f33e0c3786f71b616c5",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            7
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:42a3b0a16be9a94e825611a424bed91b",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4498a0b04d038681dc882287f83c1663",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:47012f47ba7588df1e96cda0dcd65f30",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:49cc55162c768997fcf706489cb44637",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4b410b29ad38a8502c3e745c6c1d4698",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:529a4c4380d3478e0b3a6e0dd9a80fd4",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:5e4befa8f11cfcb8fa430dc142e642bc",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6080c5f41fa7bfce8428cba8d58c81b7",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:66dd5e7158fe3378af7ac4f136fbf4a3",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:6d57290ac49715b35b8c09ab37ac81c8",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Surprise.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:77fb6b498cd466d06c0332725d23bce4",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:77fde62446d79cc2e46b7e7cd11b16b7",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:78a63783fd10b595f9c37fe12e24e378",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7a949b78c33e95f94380a8f27b6d1ece",
+          "name": "com.github.epd.sprout.actors",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:7cfd6320487d4c1660ebbeeae6c17e6f",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:818b9255f7aa011f311dfe78d0c1f9a1",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8c60bcf76af9a96bf0eb866497f84856",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:8fe3875f3a8d41c0c4ca783867104243",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:900e217683e8595a3040df71230c0351",
+          "name": "com.github.epd.sprout.actors.blobs",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:951d9757c9f52bfe9a6bfcf0da0c5433",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:9740241f9018f7eec9934619300441c6",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:98dc6fb797f918ffa55d7cdee8c2215e",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:a5184e936d96f62f707db8a6c88074d6",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b19557bf7770552ab00b24ff7ce6d8c7",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:b8bbd0432b5a16689cbf243819bcacc8",
+          "name": "com.github.epd.sprout.effects",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:c1d84bd19ddb7a64c51ae827f1805649",
+          "name": "com.github.epd.sprout.items.wands",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ceece92696a076d2faba1f40d2a26dfc",
+          "name": "com.github.epd.sprout.items.artifacts",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+          "startLine": 1,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:d731b944726dd07b74ffaf6624141d4d",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "name": "com.github.epd.sprout.scenes",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            9
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "name": "com.github.epd.sprout.levels",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ef07d46e0b66380cc14472c6c3dd9b3e",
+          "name": "com.github.epd.sprout.ui",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f16f7fa5ae5fe0f4760c391caaf05422",
+          "name": "com.github.epd.sprout.effects.particles",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:f70e36fdb6c3417781536cdd8af6596c",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            4
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:ffa71c77239b9863dd44a7c23bdfa858",
+          "name": "com.github.epd.sprout.windows",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            5
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "name": "create",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 121,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            154
+          ],
+          "recursive": false
+        },
+        {
+          "id": "constant:4bb30fa7021e7292d952f7cc8069a496",
+          "name": "DISTANCE",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+          "startLine": 441,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            441
+          ],
+          "recursive": false
+        },
+        {
+          "id": "constant:f4b8edad6c6c20c1e40fd464103fb6dd",
+          "name": "DISTANCE",
+          "kind": "constant",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+          "startLine": 17,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            17
+          ],
+          "recursive": false
+        },
+        {
+          "id": "field:e40c6659ae54a5dc293793d9dbd513b6",
+          "name": "tiles",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+          "startLine": 89,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            89
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:07317ce7b0683d42273d8ac996902680",
+          "name": "Flow",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+          "startLine": 64,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            71
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0bf0f2181ed0ded4364d91a78eacf7b6",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+          "startLine": 157,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            170,
+            171
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1f66fc726d45a1f9dde33999421bca1f",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+          "startLine": 78,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            90,
+            91
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1fab6875aa9faad89016228180670e40",
+          "name": "WndInfoCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java",
+          "startLine": 23,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2ddccb026533d16527e2574ba4c1410d",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+          "startLine": 137,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            140,
+            141
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2e82568b908e64174b66b4f9e0242f14",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Surprise.java",
+          "startLine": 23,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            26,
+            27
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:307ebd283a6f9ec60d1f9a98dd133569",
+          "name": "worldToCamera",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+          "startLine": 89,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            90
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4c7ce02dad0d4afac940c88f37a5d886",
+          "name": "center",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 21,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            26
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:5610181559e3842339325bb9e29bf56e",
+          "name": "get",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 11,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:59d94c8090bb122dcc8d76705aac4f01",
+          "name": "worldToCamera",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 94,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            96
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6008fb1f5d5d1fe6eab83395a6133ced",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+          "startLine": 76,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            88
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:617628ab6df36a276ca550f1b8a558ab",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+          "startLine": 19,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            22,
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6cd53f227dd3dd413339086de71f68dc",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+          "startLine": 222,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            235,
+            236
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:84463c66b48a63ae486b55c7ed3cc9db",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java",
+          "startLine": 42,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            50,
+            51
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8bc2d2752b605a30ce40439e252e7445",
+          "name": "bottom",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+          "startLine": 32,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:919da7857f7256095e17ed0dc8d9f47b",
+          "name": "CheckedCell",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+          "startLine": 13,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            18,
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:beb9c89c4b3488c07dc94a3070e0acda",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+          "startLine": 171,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            184,
+            185
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d67e1cf869eac56cf4baebfa1cfcfb32",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/Wound.java",
+          "startLine": 22,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            25,
+            26,
+            27,
+            28
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d91af7182dcbac7ddcf326fff6d4dd2c",
+          "name": "CellSelector",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+          "startLine": 19,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            19,
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:dcbdbcdfc0e25eb42f035a0e33f7c13e",
+          "name": "fall",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+          "startLine": 38,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:df9d83b370aa144238d0f2fa3fa2fb33",
+          "name": "emit",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+          "startLine": 22,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e50814327b366abc3f87d2e122e05386",
+          "name": "FogOfWar",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+          "startLine": 44,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            61,
+            68,
+            69
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fc006e1576f508dafc50c504ba3a3864",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+          "startLine": 177,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            184
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fc291e07dc344d68ffb73d1c228e84a6",
+          "name": "update",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+          "startLine": 24,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            28
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:0b4246882d0bade9306d6d3d0ec81807",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1208570111e9aa3226eeb369da8ebe0d",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:157f013ccfcc44ee0ab9858575a1d2ad",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:1950d007899ac6a4586bd7403a7b70df",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:2ec4cc465071fa0b761f362d075c3bc5",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:338e34e16f96660bf7b5f9969ade2831",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:363dfb4471956f33e0c3786f71b616c5",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 7,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:42a3b0a16be9a94e825611a424bed91b",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4498a0b04d038681dc882287f83c1663",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:47012f47ba7588df1e96cda0dcd65f30",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:49cc55162c768997fcf706489cb44637",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4b410b29ad38a8502c3e745c6c1d4698",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:529a4c4380d3478e0b3a6e0dd9a80fd4",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:5e4befa8f11cfcb8fa430dc142e642bc",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6080c5f41fa7bfce8428cba8d58c81b7",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:66dd5e7158fe3378af7ac4f136fbf4a3",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:6d57290ac49715b35b8c09ab37ac81c8",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:77fb6b498cd466d06c0332725d23bce4",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:77fde62446d79cc2e46b7e7cd11b16b7",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:78a63783fd10b595f9c37fe12e24e378",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7a949b78c33e95f94380a8f27b6d1ece",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:7cfd6320487d4c1660ebbeeae6c17e6f",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:818b9255f7aa011f311dfe78d0c1f9a1",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8c60bcf76af9a96bf0eb866497f84856",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:8fe3875f3a8d41c0c4ca783867104243",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:900e217683e8595a3040df71230c0351",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:951d9757c9f52bfe9a6bfcf0da0c5433",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:9740241f9018f7eec9934619300441c6",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:98dc6fb797f918ffa55d7cdee8c2215e",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 8,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:a5184e936d96f62f707db8a6c88074d6",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b19557bf7770552ab00b24ff7ce6d8c7",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b5cffa10176968c7845c9e10cd804c8b",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:b8bbd0432b5a16689cbf243819bcacc8",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:c1d84bd19ddb7a64c51ae827f1805649",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ceece92696a076d2faba1f40d2a26dfc",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:d731b944726dd07b74ffaf6624141d4d",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e03dbcc6c118fe2cd2927e521ca66888",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 9,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:e0b54f4561117fee82c71a0257e8d465",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ef07d46e0b66380cc14472c6c3dd9b3e",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f16f7fa5ae5fe0f4760c391caaf05422",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:f70e36fdb6c3417781536cdd8af6596c",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 4,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:ffa71c77239b9863dd44a7c23bdfa858",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.github.epd.sprout.DungeonTilemap"
+          },
+          "line": 5,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:3b71b8aa1f6bece7956cd46870f48e96",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 154,
+          "column": 10,
+          "provenance": null
+        },
+        {
+          "source": "constant:4bb30fa7021e7292d952f7cc8069a496",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 441,
+          "column": 40,
+          "provenance": null
+        },
+        {
+          "source": "constant:f4b8edad6c6c20c1e40fd464103fb6dd",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 17,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "field:e40c6659ae54a5dc293793d9dbd513b6",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 89,
+          "column": 9,
+          "provenance": null
+        },
+        {
+          "source": "method:07317ce7b0683d42273d8ac996902680",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 71,
+          "column": 13,
+          "provenance": null
+        },
+        {
+          "source": "method:0bf0f2181ed0ded4364d91a78eacf7b6",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 170,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:0bf0f2181ed0ded4364d91a78eacf7b6",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 171,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:1f66fc726d45a1f9dde33999421bca1f",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 90,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:1f66fc726d45a1f9dde33999421bca1f",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 91,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:1fab6875aa9faad89016228180670e40",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 37,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:1fab6875aa9faad89016228180670e40",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 37,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:2ddccb026533d16527e2574ba4c1410d",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 140,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:2ddccb026533d16527e2574ba4c1410d",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 140,
+          "column": 65,
+          "provenance": null
+        },
+        {
+          "source": "method:2ddccb026533d16527e2574ba4c1410d",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 141,
+          "column": 42,
+          "provenance": null
+        },
+        {
+          "source": "method:2ddccb026533d16527e2574ba4c1410d",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 141,
+          "column": 65,
+          "provenance": null
+        },
+        {
+          "source": "method:2e82568b908e64174b66b4f9e0242f14",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 26,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:2e82568b908e64174b66b4f9e0242f14",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 26,
+          "column": 62,
+          "provenance": null
+        },
+        {
+          "source": "method:2e82568b908e64174b66b4f9e0242f14",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 27,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:2e82568b908e64174b66b4f9e0242f14",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 27,
+          "column": 62,
+          "provenance": null
+        },
+        {
+          "source": "method:307ebd283a6f9ec60d1f9a98dd133569",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 90,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:4c7ce02dad0d4afac940c88f37a5d886",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 26,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:4c7ce02dad0d4afac940c88f37a5d886",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 26,
+          "column": 51,
+          "provenance": null
+        },
+        {
+          "source": "method:5610181559e3842339325bb9e29bf56e",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 16,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:5610181559e3842339325bb9e29bf56e",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 16,
+          "column": 45,
+          "provenance": null
+        },
+        {
+          "source": "method:59d94c8090bb122dcc8d76705aac4f01",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 96,
+          "column": 20,
+          "provenance": null
+        },
+        {
+          "source": "method:6008fb1f5d5d1fe6eab83395a6133ced",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 88,
+          "column": 22,
+          "provenance": null
+        },
+        {
+          "source": "method:617628ab6df36a276ca550f1b8a558ab",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 22,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:617628ab6df36a276ca550f1b8a558ab",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 23,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:6cd53f227dd3dd413339086de71f68dc",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 235,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:6cd53f227dd3dd413339086de71f68dc",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 236,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:84463c66b48a63ae486b55c7ed3cc9db",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 50,
+          "column": 41,
+          "provenance": null
+        },
+        {
+          "source": "method:84463c66b48a63ae486b55c7ed3cc9db",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 51,
+          "column": 41,
+          "provenance": null
+        },
+        {
+          "source": "method:8bc2d2752b605a30ce40439e252e7445",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 37,
+          "column": 25,
+          "provenance": null
+        },
+        {
+          "source": "method:8bc2d2752b605a30ce40439e252e7445",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 37,
+          "column": 46,
+          "provenance": null
+        },
+        {
+          "source": "method:919da7857f7256095e17ed0dc8d9f47b",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 18,
+          "column": 47,
+          "provenance": null
+        },
+        {
+          "source": "method:919da7857f7256095e17ed0dc8d9f47b",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 19,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:beb9c89c4b3488c07dc94a3070e0acda",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 184,
+          "column": 26,
+          "provenance": null
+        },
+        {
+          "source": "method:beb9c89c4b3488c07dc94a3070e0acda",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 185,
+          "column": 24,
+          "provenance": null
+        },
+        {
+          "source": "method:d67e1cf869eac56cf4baebfa1cfcfb32",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 25,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:d67e1cf869eac56cf4baebfa1cfcfb32",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 26,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:d67e1cf869eac56cf4baebfa1cfcfb32",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 27,
+          "column": 39,
+          "provenance": null
+        },
+        {
+          "source": "method:d67e1cf869eac56cf4baebfa1cfcfb32",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 28,
+          "column": 7,
+          "provenance": null
+        },
+        {
+          "source": "method:d91af7182dcbac7ddcf326fff6d4dd2c",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 19,
+          "column": 21,
+          "provenance": null
+        },
+        {
+          "source": "method:d91af7182dcbac7ddcf326fff6d4dd2c",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 23,
+          "column": 43,
+          "provenance": null
+        },
+        {
+          "source": "method:dcbdbcdfc0e25eb42f035a0e33f7c13e",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 40,
+          "column": 33,
+          "provenance": null
+        },
+        {
+          "source": "method:df9d83b370aa144238d0f2fa3fa2fb33",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 33,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e50814327b366abc3f87d2e122e05386",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "DungeonTilemap"
+          },
+          "line": 61,
+          "column": 15,
+          "provenance": null
+        },
+        {
+          "source": "method:e50814327b366abc3f87d2e122e05386",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "DungeonTilemap"
+          },
+          "line": 68,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:e50814327b366abc3f87d2e122e05386",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "DungeonTilemap"
+          },
+          "line": 69,
+          "column": 4,
+          "provenance": null
+        },
+        {
+          "source": "method:fc006e1576f508dafc50c504ba3a3864",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 184,
+          "column": 59,
+          "provenance": null
+        },
+        {
+          "source": "method:fc291e07dc344d68ffb73d1c228e84a6",
+          "target": "class:b861336b4129740a9c816381a598392c",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "DungeonTilemap"
+          },
+          "line": 28,
+          "column": 13,
+          "provenance": null
+        }
+      ],
+      "total": 71,
+      "limit": 500,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "DungeonTilemap",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+        "startLine": 18,
+        "id": "method:3a059d3c3385dc6f9090ada93064dc89",
+        "qualifiedName": "com.github.epd.sprout::DungeonTilemap::DungeonTilemap",
+        "language": "java"
+      },
+      "roots": [
+        "method:3a059d3c3385dc6f9090ada93064dc89"
+      ],
+      "callers": [
+        {
+          "id": "field:8005521b01797cdc0fe3b8c876fb2fd4",
+          "name": "instance",
+          "kind": "field",
+          "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+          "startLine": 16,
+          "relationships": [
+            "references"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "field:8005521b01797cdc0fe3b8c876fb2fd4",
+          "target": "method:3a059d3c3385dc6f9090ada93064dc89",
+          "kind": "references",
+          "metadata": {
+            "confidence": 0.7,
+            "resolvedBy": "exact-match",
+            "refName": "DungeonTilemap"
+          },
+          "line": 16,
+          "column": 16,
+          "provenance": null
+        }
+      ],
+      "total": 1,
+      "limit": 500,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Wound.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Lightning.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        7
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfPrismaticLight.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Splash.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfTransfusion.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/PrisonLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Surprise.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CityLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.actors.blobs",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/WaterOfAwareness.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/QuickSlotButton.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/MagicMissile.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.wands",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.items.artifacts",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java",
+      "startLine": 1,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.scenes",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        9
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.levels",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.ui",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Compass.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.effects.particles",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        4
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.windows",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        5
+      ],
+      "recursive": false
+    },
+    {
+      "name": "create",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 121,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        154
+      ],
+      "recursive": false
+    },
+    {
+      "name": "DISTANCE",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/ui/Toolbar.java",
+      "startLine": 441,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        441
+      ],
+      "recursive": false
+    },
+    {
+      "name": "DISTANCE",
+      "kind": "constant",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/FloatingText.java",
+      "startLine": 17,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        17
+      ],
+      "recursive": false
+    },
+    {
+      "name": "tiles",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/GameScene.java",
+      "startLine": 89,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        89
+      ],
+      "recursive": false
+    },
+    {
+      "name": "Flow",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+      "startLine": 64,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        71
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/HallsLevel.java",
+      "startLine": 157,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        170,
+        171
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/WindParticle.java",
+      "startLine": 78,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        90,
+        91
+      ],
+      "recursive": false
+    },
+    {
+      "name": "WndInfoCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java",
+      "startLine": 23,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/wands/WandOfBlastWave.java",
+      "startLine": 137,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        140,
+        141
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Surprise.java",
+      "startLine": 23,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        26,
+        27
+      ],
+      "recursive": false
+    },
+    {
+      "name": "worldToCamera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/ItemSprite.java",
+      "startLine": 89,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        90
+      ],
+      "recursive": false
+    },
+    {
+      "name": "center",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 21,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        26
+      ],
+      "recursive": false
+    },
+    {
+      "name": "get",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 11,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "worldToCamera",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 94,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        96
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/particles/FlowParticle.java",
+      "startLine": 76,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        88
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Ripple.java",
+      "startLine": 19,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        22,
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/MineLevel.java",
+      "startLine": 222,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        235,
+        236
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/PlantSprite.java",
+      "startLine": 42,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        50,
+        51
+      ],
+      "recursive": false
+    },
+    {
+      "name": "bottom",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CellEmitter.java",
+      "startLine": 32,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "CheckedCell",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+      "startLine": 13,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        18,
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/CavesLevel.java",
+      "startLine": 171,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        184,
+        185
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/Wound.java",
+      "startLine": 22,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "CellSelector",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java",
+      "startLine": 19,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        19,
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "fall",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java",
+      "startLine": 38,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "emit",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java",
+      "startLine": 22,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "FogOfWar",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/FogOfWar.java",
+      "startLine": 44,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        61,
+        68,
+        69
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java",
+      "startLine": 177,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        184
+      ],
+      "recursive": false
+    },
+    {
+      "name": "update",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/effects/CheckedCell.java",
+      "startLine": 24,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        28
+      ],
+      "recursive": false
+    },
+    {
+      "name": "instance",
+      "kind": "field",
+      "filePath": "app/src/main/java/com/github/epd/sprout/DungeonTilemap.java",
+      "startLine": 16,
+      "relationships": [
+        "references"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 72,
+  "limit": 500,
+  "truncated": false
+}

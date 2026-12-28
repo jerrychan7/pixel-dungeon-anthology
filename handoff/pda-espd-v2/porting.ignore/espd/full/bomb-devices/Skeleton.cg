@@ -1,0 +1,71 @@
+2	package com.github.epd.sprout.actors.mobs;
+18	public class Skeleton extends Mob {
+20		private static final String TXT_HERO_KILLED = Messages.get(Skeleton.class, "kill");
+22		{
+23			name = Messages.get(this, "name");
+24			spriteClass = SkeletonSprite.class;
+26			HP = HT = 25 + (adj(0) * Random.NormalIntRange(3, 7));
+27			defenseSkill = 9 + adj(1);
+29			EXP = 5;
+30			maxLvl = 10;
+32			loot = Generator.Category.WEAPON;
+33			lootChance = 0.2f;
+35			properties.add(Property.UNDEAD);
+36		}
+38		@Override
+39		public int damageRoll() {
+40			return Random.NormalIntRange(8 + adj(0), 16 + adj(0));
+41		}
+44		@Override
+45		public void die(Object cause) {
+47			super.die(cause);
+49			boolean heroKilled = false;
+50			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
+51				Char ch = findChar(pos + PathFinder.NEIGHBOURS8[i]);
+52				if (ch != null && ch.isAlive()) {
+53					int damage = Math.max(0,
+54							Random.NormalIntRange(3, 8) - Random.IntRange(0, ch.dr() / 2));
+55					ch.damage(damage, this);
+56					if (ch == Dungeon.hero && !ch.isAlive()) {
+57						heroKilled = true;
+58					}
+59				}
+60			}
+62			if (Dungeon.visible[pos]) {
+63				Sample.INSTANCE.play(Assets.SND_BONES);
+64			}
+66			if (heroKilled) {
+67				Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+68						Utils.indefinite(name)));
+69				GLog.n(TXT_HERO_KILLED);
+70			}
+71		}
+73		@Override
+74		protected Item createLoot() {
+75			Item loot = Generator.random(Generator.Category.WEAPON);
+76			for (int i = 0; i < 2; i++) {
+77				Item l = Generator.random(Generator.Category.WEAPON);
+78				if (l.level < loot.level) {
+79					loot = l;
+80				}
+81			}
+82			Item.autocollect(loot, pos);
+83			return loot;
+84		}
+86		@Override
+87		public int attackSkill(Char target) {
+88			return 12 + adj(0);
+89		}
+91		@Override
+92		public int dr() {
+93			return 5 + adj(0);
+94		}
+96		@Override
+97		public String defenseVerb() {
+98			return Messages.get(this, "def");
+99		}
+101		@Override
+102		public String description() {
+103			return Messages.get(this, "desc");
+104		}
+105	}

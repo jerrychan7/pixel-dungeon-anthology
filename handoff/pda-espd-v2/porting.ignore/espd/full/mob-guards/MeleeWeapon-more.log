@@ -1,0 +1,191 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/melee/MeleeWeapon.java** — 189 lines, 14 symbols · used by 23 files: app/src/main/java/com/github/epd/sprout/items/weapon/melee/BattleAxe.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Chainsaw.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Dagger.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Glaive.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Knuckles.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Longsword.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Mace.java, app/src/main/java/com/github/epd/sprout/items/weapon/melee/Quarterstaff.java, +15 more
+
+1	
+2	package com.github.epd.sprout.items.weapon.melee;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.items.Item;
+6	import com.github.epd.sprout.items.weapon.Weapon;
+7	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.watabou.utils.Random;
+10	
+11	public class MeleeWeapon extends Weapon {
+12	
+13		public int tier;
+14	
+15		public MeleeWeapon(int tier, float acu, float dly) {
+16			super();
+17	
+18			this.tier = tier;
+19	
+20			ACU = acu;
+21			DLY = dly;
+22	
+23			STR = typicalSTR();
+24	
+25			MIN = min();
+26			MAX = max();
+27		}
+28	
+29		public int min() {
+30			return tier;
+31		}
+32	
+33		public int max() {
+34			return (int) ((tier * tier - tier + 10) / ACU * DLY);
+35		}
+36	
+37		@Override
+38		public Item upgrade() {
+39			return upgrade(false);
+40		}
+41	
+42		@Override
+43		public Item upgrade(boolean enchant) {
+44			STR--;
+45			MIN++;
+46			MAX += tier;
+47	
+48			return super.upgrade(enchant);
+49		}
+50	
+51		public Item safeUpgrade() {
+52			return upgrade(enchantment != null);
+53		}
+54	
+55		@Override
+56		public Item degrade() {
+57			STR++;
+58			MIN--;
+59			MAX -= tier;
+60			return super.degrade();
+61		}
+62	
+63		public int typicalSTR() {
+64			return 8 + tier * 2;
+65		}
+66	
+67		@Override
+68		public String info() {
+69	
+70			String name = name();
+71			final String p = "\n\n";
+72	
+73			StringBuilder info = new StringBuilder(desc());
+74	
+75			String quality = levelKnown && level != 0 ? (level > 0 ? Messages.get(MeleeWeapon.class, "upgraded")
+76					: Messages.get(this, "degraded")) : "";
+77			info.append(p);
+78			info.append(Messages.get(MeleeWeapon.class, "this", name, quality, tier));
+79	
+80			if (levelKnown) {
+81				info.append(Messages.get(RelicMeleeWeapon.class, "avgdmg",
+82						Math.round((MIN) * (imbue == Imbue.LIGHT ? 0.75f : (imbue == Imbue.HEAVY ? 1.5f : 1))), Math.round((MAX) * (imbue == Imbue.LIGHT ? 0.75f : (imbue == Imbue.HEAVY ? 1.5f : 1)))));
+83	
+84			} else {
+85				info.append(Messages.get(RelicMeleeWeapon.class, "typicaldmg", min(), max(), typicalSTR()));
+86				if (typicalSTR() > Dungeon.hero.STR()) {
+87					info.append(Messages.get(RelicMeleeWeapon.class, "pheavy"));
+88				}
+89			}
+90	
+91			if (DLY != 1f) {
+92				info.append(Messages.get(RelicMeleeWeapon.class, "rather") + (DLY < 1f ? Messages.get(RelicMeleeWeapon.class, "fast") : Messages.get(RelicMeleeWeapon.class, "slow")));
+93				if (ACU != 1f) {
+94					if ((ACU > 1f) == (DLY < 1f)) {
+95						info.append(Messages.get(RelicMeleeWeapon.class, "and"));
+96					} else {
+97						info.append(Messages.get(RelicMeleeWeapon.class, "but"));
+98					}
+99					info.append(ACU > 1f ? Messages.get(RelicMeleeWeapon.class, "ac") : Messages.get(RelicMeleeWeapon.class, "inac"));
+100				}
+101				info.append(Messages.get(RelicMeleeWeapon.class, "weapon"));
+102			} else if (ACU != 1f) {
+103				info.append(Messages.get(RelicMeleeWeapon.class, "rather")
+104						+ (ACU > 1f ? Messages.get(RelicMeleeWeapon.class, "ac") : Messages.get(RelicMeleeWeapon.class, "inac")) + Messages.get(RelicMeleeWeapon.class, "weapon"));
+105			}
+106			switch (imbue) {
+107				case LIGHT:
+108					info.append(Messages.get(RelicMeleeWeapon.class, "lighter"));
+109					break;
+110				case HEAVY:
+111					info.append(Messages.get(RelicMeleeWeapon.class, "heavier"));
+112					break;
+113				case NONE:
+114			}
+115	
+116			if (enchantment != null) {
+117				info.append(Messages.get(RelicMeleeWeapon.class, "enchanted"));
+118			}
+119	
+120			if (reinforced) {
+121				info.append(Messages.get(RelicMeleeWeapon.class, "reinforced"));
+122			}
+123	
+124			if (levelKnown
+125				//&& Dungeon.hero.belongings.backpack.items.contains(this)
+126					) {
+127				if (STR > Dungeon.hero.STR()) {
+128					info.append(p);
+129					info.append(Messages.get(RelicMeleeWeapon.class, "decreased", name));
+130				}
+131				if (STR < Dungeon.hero.STR()) {
+132					info.append(p);
+133					info.append(Messages.get(RelicMeleeWeapon.class, "increased", name));
+134				}
+135			}
+136	
+137			if (enchantment != null) {
+138				info.append("\n\n" + Messages.get(Weapon.class, "enchanted", enchantment.name()));
+139				info.append(Messages.get(enchantment, "desc"));
+140			}
+141	
+142			if (isEquipped(Dungeon.hero)) {
+143				info.append(p);
+144				info.append(Messages.get(RelicMeleeWeapon.class, "atready", name)
+145						+ (cursed ? Messages.get(RelicMeleeWeapon.class, "equipcursed") : ""));
+146			} else {
+147				if (cursedKnown && cursed) {
+148					info.append(p);
+149					info.append(Messages.get(RelicMeleeWeapon.class, "knowncursed", name));
+150				}
+151			}
+152	
+153			return info.toString();
+154		}
+155	
+156		@Override
+157		public int price() {
+158			int price = 20 * (1 << (tier - 1));
+159			if (enchantment != null) {
+160				price *= 1.5;
+161			}
+162			if (cursed && cursedKnown) {
+163				price /= 2;
+164			}
+165			if (levelKnown) {
+166				if (level > 0) {
+167					price *= (level + 1);
+168				} else if (level < 0) {
+169					price /= (1 - level);
+170				}
+171			}
+172			if (price < 1) {
+173				price = 1;
+174			}
+175			return price;
+176		}
+177	
+178		@Override
+179		public Item random() {
+180			super.random();
+181	
+182			if (Random.Int(10 + level) == 0) {
+183				enchant();
+184			}
+185	
+186			return this;
+187		}
+188	}
+189	

@@ -1,0 +1,43 @@
+{
+  "symbol": "isHighlighted",
+  "targets": [
+    {
+      "name": "isHighlighted",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Highlighter.java",
+      "startLine": 53,
+      "id": "method:cc9f8774b1bd54b71677678991b43d62",
+      "qualifiedName": "com.watabou.utils::Highlighter::isHighlighted",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "utils/Highlighter.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "isHighlighted",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/utils/Highlighter.java",
+        "startLine": 53,
+        "id": "method:cc9f8774b1bd54b71677678991b43d62",
+        "qualifiedName": "com.watabou.utils::Highlighter::isHighlighted",
+        "language": "java"
+      },
+      "roots": [
+        "method:cc9f8774b1bd54b71677678991b43d62"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 5000,
+      "truncated": false
+    }
+  ],
+  "callers": [],
+  "total": 0,
+  "limit": 5000,
+  "truncated": false
+}

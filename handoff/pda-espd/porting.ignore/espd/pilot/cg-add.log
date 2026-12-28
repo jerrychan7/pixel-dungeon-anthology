@@ -1,0 +1,62 @@
+**app/src/main/java/com/github/epd/sprout/actors/Actor.java** — 303 lines, 42 symbols · used by 216 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java, app/src/main/java/com/github/epd/sprout/effects/Pushing.java, app/src/main/java/com/github/epd/sprout/items/bombs/Bomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/ClusterBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java, app/src/main/java/com/github/epd/sprout/items/bombs/DumplingBomb.java, +208 more
+
+225	
+226						synchronized (GameScene.class) {
+227							//signals to the gamescene that actor processing is finished for now
+228							GameScene.class.notify();
+229						}
+230	
+231						try {
+232							Thread.currentThread().wait();
+233						} catch (InterruptedException e) {
+234							interrupted = true;
+235						}
+236					}
+237				}
+238	
+239			} while (true);
+240		}
+241	
+242		public static void add(Actor actor) {
+243			add(actor, now);
+244		}
+245	
+246		public static void addDelayed(Actor actor, float delay) {
+247			add(actor, now + delay);
+248		}
+249	
+250		private static synchronized void add(Actor actor, float time) {
+251	
+252			if (all.contains(actor)) {
+253				return;
+254			}
+255	
+256			ids.put(actor.id(), actor);
+257	
+258			all.add(actor);
+259			actor.time += time;
+260			actor.onAdd();
+261	
+262			if (actor instanceof Char) {
+263				Char ch = (Char) actor;
+264				chars.add( ch );
+265				for (Buff buff : ch.buffs()) {
+266					all.add(buff);
+267					buff.onAdd();
+268				}
+269			}
+270		}
+271	
+272		public static synchronized void remove(Actor actor) {
+273	
+274			if (actor != null) {
+275				all.remove(actor);
+276				chars.remove( actor );
+277				actor.onRemove();
+278	
+279				if (actor.id > 0) {
+280					ids.remove(actor.id);
+281				}
+282			}
+
+(lines 225–282 of 303 — pass `offset`/`limit` for another range, or `codegraph_node <symbol>` for one symbol in full)

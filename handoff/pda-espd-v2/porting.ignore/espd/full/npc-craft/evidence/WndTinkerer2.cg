@@ -1,0 +1,221 @@
+**app/src/main/java/com/github/epd/sprout/windows/WndTinkerer2.java** — 219 lines, 25 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Tinkerer2.java
+
+1	
+2	package com.github.epd.sprout.windows;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.hero.Hero;
+6	import com.github.epd.sprout.actors.mobs.npcs.Tinkerer2;
+7	import com.github.epd.sprout.items.bombs.ActiveMrDestructo;
+8	import com.github.epd.sprout.items.bombs.ActiveMrDestructo2;
+9	import com.github.epd.sprout.items.bombs.InactiveMrDestructo;
+10	import com.github.epd.sprout.items.Item;
+11	import com.github.epd.sprout.items.quest.Mushroom;
+12	import com.github.epd.sprout.messages.Messages;
+13	import com.github.epd.sprout.scenes.PixelScene;
+14	import com.github.epd.sprout.sprites.ItemSprite;
+15	import com.github.epd.sprout.ui.NewRedButton;
+16	import com.github.epd.sprout.ui.RenderedTextMultiline;
+17	import com.github.epd.sprout.ui.Window;
+18	import com.github.epd.sprout.utils.GLog;
+19	import com.github.epd.sprout.utils.Utils;
+20	
+21	public class WndTinkerer2 extends Window {
+22	
+23		private static final String TXT_MESSAGE1 = Messages.get(WndTinkerer2.class, "msg1");
+24	
+25		private static final String TXT_MESSAGE2 = Messages.get(WndTinkerer2.class, "msg2");
+26	
+27		private static final String TXT_MESSAGE3 = Messages.get(WndTinkerer2.class, "msg3");
+28	
+29		private static final String TXT_UPGRADE = Messages.get(WndTinkerer2.class, "upgrade");
+30		private static final String TXT_RECHARGE = Messages.get(WndTinkerer2.class, "recharge");
+31		private static final String TXT_NEW = Messages.get(WndTinkerer2.class, "new");
+32	
+33		private static final String TXT_FARAWELL = Messages.get(WndTinkerer2.class, "farewell");
+34	
+35		private static final int WIDTH = 120;
+36		private static final int BTN_HEIGHT = 20;
+37		private static final float GAP = 2;
+38	
+39	
+40		public WndTinkerer2(final Tinkerer2 tinkerer, final Item item, final Item mrd) {
+41	
+42			super();
+43	
+44			IconTitle titlebar = new IconTitle();
+45			titlebar.icon(new ItemSprite(item.image(), null));
+46			titlebar.label(Utils.capitalize(item.name()));
+47			titlebar.setRect(0, 0, WIDTH, 0);
+48			add(titlebar);
+49	
+50			if (mrd instanceof InactiveMrDestructo) {
+51	
+52	
+53				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE1, 6);
+54				message.maxWidth(WIDTH);
+55				message.setPos(0, titlebar.bottom() + GAP);
+56				add(message);
+57	
+58				NewRedButton btnUpgrade = new NewRedButton(TXT_UPGRADE) {
+59					@Override
+60					protected void onClick() {
+61						selectUpgrade(tinkerer);
+62					}
+63				};
+64				btnUpgrade.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+65				add(btnUpgrade);
+66	
+67				NewRedButton btnRecharge = new NewRedButton(TXT_RECHARGE) {
+68					@Override
+69					protected void onClick() {
+70						selectRecharge(tinkerer);
+71					}
+72				};
+73				btnRecharge.setRect(0, btnUpgrade.bottom() + GAP, WIDTH, BTN_HEIGHT);
+74				add(btnRecharge);
+75	
+76				resize(WIDTH, (int) btnRecharge.bottom());
+77	
+78	
+79			} else if (mrd instanceof ActiveMrDestructo) {
+80				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE2, 6);
+81				message.maxWidth(WIDTH);
+82				message.setPos(0, titlebar.bottom() + GAP);
+83				add(message);
+84	
+85				NewRedButton btnUpgrade = new NewRedButton(TXT_UPGRADE) {
+86					@Override
+87					protected void onClick() {
+88						selectUpgradePlus(tinkerer);
+89					}
+90				};
+91				btnUpgrade.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+92				add(btnUpgrade);
+93	
+94				resize(WIDTH, (int) btnUpgrade.bottom());
+95	
+96			} else {
+97				RenderedTextMultiline message = PixelScene.renderMultiline(TXT_MESSAGE3, 6);
+98				message.maxWidth(WIDTH);
+99				message.setPos(0, titlebar.bottom() + GAP);
+100				add(message);
+101	
+102				NewRedButton btnNew = new NewRedButton(TXT_NEW) {
+103					@Override
+104					protected void onClick() {
+105						selectNew(tinkerer);
+106					}
+107				};
+108				btnNew.setRect(0, message.top() + message.height() + GAP, WIDTH, BTN_HEIGHT);
+109				add(btnNew);
+110	
+111				resize(WIDTH, (int) btnNew.bottom());
+112			}
+113	
+114		}
+115	
+116	
+117		private void selectUpgrade(Tinkerer2 tinkerer) {
+118	
+119			hide();
+120	
+121			Mushroom mushroom = Dungeon.hero.belongings.getItem(Mushroom.class);
+122			mushroom.detach(Dungeon.hero.belongings.backpack);
+123	
+124			InactiveMrDestructo inmrd = Dungeon.hero.belongings.getItem(InactiveMrDestructo.class);
+125			inmrd.detach(Dungeon.hero.belongings.backpack);
+126	
+127			ActiveMrDestructo2 mrd2 = new ActiveMrDestructo2();
+128			if (mrd2.doPickUp(Dungeon.hero)) {
+129				GLog.i(Messages.get(Hero.class, "have"), mrd2.name());
+130			} else {
+131				Dungeon.level.drop(mrd2, Dungeon.hero.pos).sprite.drop();
+132			}
+133	
+134			tinkerer.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+135			tinkerer.destroy();
+136	
+137			tinkerer.sprite.die();
+138	
+139			//Wandmaker.Quest.complete();
+140		}
+141	
+142		private void selectUpgradePlus(Tinkerer2 tinkerer) {
+143	
+144			hide();
+145	
+146			Mushroom mushroom = Dungeon.hero.belongings.getItem(Mushroom.class);
+147			mushroom.detach(Dungeon.hero.belongings.backpack);
+148	
+149			ActiveMrDestructo2 mrd2 = new ActiveMrDestructo2();
+150			if (mrd2.doPickUp(Dungeon.hero)) {
+151				GLog.i(Messages.get(Hero.class, "have"), mrd2.name());
+152			} else {
+153				Dungeon.level.drop(mrd2, Dungeon.hero.pos).sprite.drop();
+154			}
+155	
+156			tinkerer.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+157			tinkerer.destroy();
+158	
+159			tinkerer.sprite.die();
+160	
+161			//Wandmaker.Quest.complete();
+162		}
+163	
+164		private void selectRecharge(Tinkerer2 tinkerer) {
+165	
+166			hide();
+167	
+168			Mushroom mushroom = Dungeon.hero.belongings.getItem(Mushroom.class);
+169			mushroom.detach(Dungeon.hero.belongings.backpack);
+170	
+171			InactiveMrDestructo inmrd = Dungeon.hero.belongings.getItem(InactiveMrDestructo.class);
+172			inmrd.detach(Dungeon.hero.belongings.backpack);
+173	
+174			ActiveMrDestructo mrd = new ActiveMrDestructo();
+175			if (mrd.doPickUp(Dungeon.hero)) {
+176				GLog.i(Messages.get(Hero.class, "have"), mrd.name());
+177			} else {
+178				Dungeon.level.drop(mrd, Dungeon.hero.pos).sprite.drop();
+179			}
+180	
+181			ActiveMrDestructo mrds = new ActiveMrDestructo();
+182			if (mrds.doPickUp(Dungeon.hero)) {
+183				GLog.i(Messages.get(Hero.class, "have"), mrds.name());
+184			} else {
+185				Dungeon.level.drop(mrds, Dungeon.hero.pos).sprite.drop();
+186			}
+187	
+188			tinkerer.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+189			tinkerer.destroy();
+190	
+191			tinkerer.sprite.die();
+192	
+193			//Wandmaker.Quest.complete();
+194		}
+195	
+196		private void selectNew(Tinkerer2 tinkerer) {
+197	
+198			hide();
+199	
+200			Mushroom mushroom = Dungeon.hero.belongings.getItem(Mushroom.class);
+201			mushroom.detach(Dungeon.hero.belongings.backpack);
+202	
+203			ActiveMrDestructo mrd = new ActiveMrDestructo();
+204			if (mrd.doPickUp(Dungeon.hero)) {
+205				GLog.i(Messages.get(Hero.class, "have"), mrd.name());
+206			} else {
+207				Dungeon.level.drop(mrd, Dungeon.hero.pos).sprite.drop();
+208			}
+209	
+210			tinkerer.yell(Utils.format(TXT_FARAWELL, Dungeon.hero.givenName()));
+211			tinkerer.destroy();
+212	
+213			tinkerer.sprite.die();
+214	
+215			//Wandmaker.Quest.complete();
+216		}
+217	
+218	}
+219	

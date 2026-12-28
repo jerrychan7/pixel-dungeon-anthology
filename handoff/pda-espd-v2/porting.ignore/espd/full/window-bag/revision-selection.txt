@@ -1,0 +1,6 @@
+选中不保证调用者接受。两枚戒指还要求卷轴已鉴定；凉鞋拒绝已经喂过的同名种子，号角拒绝没有药水属性的无味果。这些条件留在回调里，不能提前禁用格子，否则会少一次拒绝提示。[解离戒指](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java#mode,L275-L303)、[寒霜戒指](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java#mode,L174-L201)、[凉鞋](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java#mode,L199-L206)、[号角](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java#mode,L205-L218)
+
+有的发起者在显示选择页前已经移走自己。这时误把切页当成取消，会把移出的物品提前放回来；反之，失效点击直接隐藏，原本就不会执行恢复分支。[切页和失效点击](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/windows/WndBag.java#onClick:233-237,onClick:434-443)
+
+- [短剑重铸](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/weapon/melee/ShortSword.java#TIME_TO_REFORGE,execute,L86-L128)靠动作引用相同进入，记录是否装备，清武器位或从包中分离，保存使用者再请求 `WEAPON`。回旋镖虽能点，却会提示并和取消一样把短剑放回原武器位或尝试收进包，不重开选择。其余非空目标按短剑等级循环尝试升级，前两轮直接升级，后续先抽随机再看等级和强化限制；走接受分支才耗两个时间单位并交还行动。
+- [魔弹法杖解除附魔](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/items/wands/WandOfMagicMissile.java#L75-L90,L116-L168)同样先移出再请求 `WAND`，清武器位时还刷新快捷栏。取消则恢复武器位并刷新，或尝试收回背包；两种物品都不检查收回是否成功。选中后播放效果、记日志、清源法杖快捷位并刷新，暗金数量影响升级概率；按源等级循环尝试升级，前两轮直接升级，之后受随机和等级限制，循环结束仍额外升一次，再耗时交还行动。

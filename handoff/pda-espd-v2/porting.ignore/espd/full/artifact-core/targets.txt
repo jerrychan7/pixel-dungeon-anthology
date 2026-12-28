@@ -1,0 +1,5 @@
+app/src/main/java/com/github/epd/sprout/items/artifacts/AlchemistsToolkit.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/Artifact.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/ChaliceOfBlood.java
+app/src/main/java/com/github/epd/sprout/items/artifacts/HornOfPlenty.java

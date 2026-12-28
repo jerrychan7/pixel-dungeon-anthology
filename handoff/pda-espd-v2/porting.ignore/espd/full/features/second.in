@@ -1,0 +1,48 @@
+## 陷阱触发后，哪些效果不需要角色
+
+[关卡](@levels/Level#L1077-L1141,L1247-L1301)把格号和角色传给陷阱，不读取返回值。不要先统一过滤空角色：除了下面明确依赖角色的步骤，格子本身也有结果。
+
+- [火焰](@levels/traps/FireTrap#FireTrap,trigger)在本格播种火再喷火星；[毒气](@levels/traps/ToxicTrap#ToxicTrap,trigger)和[麻痹气体](@levels/traps/ParalyticTrap#ParalyticTrap,trigger)分别按当前深度计算不同的投放量，三者都不用角色。[Blob.seed](@actors/blobs/Blob#L178-L191,L199-L216)按类型复用或新建本层对象，向格子加量，出异常报告并返回空；三者都把结果不经判空传给[场景登记](@scenes/GameScene#L590-L595)，先加行动者再视场景情况加画面，不能只画粒子。重复登记同一行动者会[直接返回](@actors/Actor#L250-L260)。
+- [警报](@levels/traps/AlarmTrap#AlarmTrap,trigger)遍历当前怪物集合的浅副本，跳过与触发者相同的对象，对其他怪物逐个 `beckon(pos)`；[基础实现](@actors/mobs/Mob#beckon)先通知，追猎者保持追猎，其余转游荡，目标格均改为警报格。提示和尖叫粒子只在可见时出现，警报声总是播放，和关卡另播的踩板声是两件事。
+- [夹伤](@levels/traps/GrippingTrap#GrippingTrap,trigger)有角色才从深度加三中扣去零至防御减伤值一半的闭区间随机数，下限截到零，写[流血强度](@actors/buffs/Bleeding#set)，即便为零也延长残废并对角色显示伤口；空角色仅对格子显示伤口。[毒针](@levels/traps/PoisonTrap#PoisonTrap,trigger)有角色时用[抗性系数](@actors/buffs/Poison#durationFactor)乘以四加深度整除二所得的和，直接[重设剩余时间](@actors/buffs/Poison#set)；随后总喷毒粒子，查当前格堆调用[poison](@items/Heap#poison)，仅普通堆内的蛋、彩蛋逐件增加中毒次数。
+- [电击](@levels/traps/LightningTrap#LightningTrap,name,trigger)有角色时按当前生命三分之一到两倍生命除三抽整数（先分别截断，右端不含，结果至少一），再走伤害接口。只有当前英雄震屏，死后用本地化陷阱名报失败并提示，活着则给[每根未满法杖补一并刷新](@actors/hero/Belongings#charge)。有目标才画以格号为中心、按当前宽度和左右邻格构成的两条电弧；无论有无目标都随机取火星个数，再查[普通堆](@items/Heap#lit)，逐项快照给蛋和彩蛋增加电击次数，或从两种未激活机器各相应条目扣一件并投放激活品。投放可能在外层压格还没改成失效前[重新压格](@levels/Level#L1021-L1025)。
+
+[LIGHTNING 是 Electricity 的单例](@levels/traps/LightningTrap#LIGHTNING,Electricity)，不等于陷阱类本身。[机械首领](@actors/mobs/DM300#L120-L129)和[电塔](@actors/mobs/LitTower#L155-L163,L178-L184)也传它做伤害来源，后者还登记该类型的抗性；[魔法免疫](@actors/buffs/MagicImmunity#L41-L46)登记同一个类型。[角色伤害](@actors/Char#L268-L292)取来源的运行时类，免疫先清零，否则有抗性才从零到原伤害闭区间重抽，其后还会结算护盾。传字符串或给每种攻击另造一个类型都会破坏这条判断。
+
+### 召唤可能在上一只还没放完时重入
+
+[召唤陷阱](@levels/traps/SummoningTrap#SummoningTrap,trigger)在首领层直接返回，连堆也不处理，但不阻止外层关卡消耗陷阱。其他层先定一只，第一次对半抽中才加一且再抽一次决定是否再加；按寻路八邻顺序收集[没有角色](@actors/Actor#findChar)且可走或可冒险进入的格，从候选列表随机移除直到够数或用尽。每次只把[匿名空怪物 DUMMY](@levels/traps/SummoningTrap#DUMMY)的位置改成该点，没有把它加入行动者，不能据此认为这些点已全部占住。[选点与生成分成两轮](@levels/traps/SummoningTrap#L43-L68)
+
+[生成阶段](@levels/traps/SummoningTrap#DELAY,L63-L74)逐点取当前深度的普通怪物、置游荡、按延迟登记，再用闪现移到该点；[工厂](@actors/mobs/Bestiary#mob)实例化异常返回空，调用侧随即访问状态，不会跳过坏点继续。[登记](@scenes/GameScene#L615-L619)立即加入本层怪物和[调度集合](@actors/Actor#L246-L269)，延迟加在行动时间上；[闪现](@items/wands/WandOfBlink#appear)中断运动、调用角色虚方法移动、定位精灵，非隐形才渐显，另播光点和声音。非飞行[怪物移动](@actors/mobs/Mob#L417-L423)可能再压到召唤陷阱；外层剩余点不重查，不能擅自预留。正常走完即便没有候选也检查原格堆，[普通堆的蛋和彩蛋](@items/Heap#summon)增加召唤次数。
+
+## 机关羊、奖品与传送井
+
+[普通机关羊](@actors/mobs/npcs/SheepSokoban#SheepSokoban)、[转角羊](@actors/mobs/npcs/SheepSokobanCorner#SheepSokobanCorner)、[切换羊](@actors/mobs/npcs/SheepSokobanSwitch#SheepSokobanSwitch)、[停止羊](@actors/mobs/npcs/SheepSokobanStop#SheepSokobanStop)和[黑羊](@actors/mobs/npcs/SheepSokobanBlack#SheepSokobanBlack)分别继承 `NPC`，不是按名字互相包含。[变羊陷阱](@levels/traps/ChangeSheepTrap#ChangeSheepTrap,name,SPAWN_DELAY,trigger)加载名称但触发不用；普通机关羊变转角羊，转角羊变停止羊，切换羊变普通机关羊。每次先销毁旧对象、抹掉精灵、喷粒子，新对象写传入格再以短延迟登记，不经闪现或再次移动。其他输入不替换，故[普通羊也能通过的关卡检查](@levels/SokobanCastle#L409-L415,L505-L511)仍会使地板失效，不能用是否创建了新羊判断。
+
+[剪羊毛](@levels/traps/FleecingTrap#FleecingTrap,trigger)遇三种机关羊、普通羊或黑羊就震屏、销毁、清精灵、喷暗影；停止羊和其他非空非英雄只震屏和喷暗影。铺不铺毯由关卡决定：[基类](@levels/Level#L1261-L1266,L1310-L1324)只认三种机关羊，[城堡](@levels/SokobanCastle#L402-L407,L513-L519)则五种都认。函数正常结束即使传空或处理怪物也调用当前英雄 `next`，[调度器](@actors/Actor#L148-L153)只在它本来就是当前行动者时释放当前对象。
+
+- [英雄受罚](@levels/traps/FleecingTrap#L39-L72)先从[背包顶层随机一件](@actors/hero/Belongings#randomUnequipped)，抽到袋子就只往里再抽一次并改用该袋拆物品；[空集合返回空](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L110-L115)。空、等级大于五或独有物品不再重抽。其余非堆叠品整件取走，可堆叠品先按[两次随机数的均值](/pd.ignore/espd/app/src/main/java/com/watabou/utils/Random.java#L37-L39)在一到数量加一整除二间抽数量；十字架、升级卷轴、魔力灌注卷轴数量大于一时虽已抽数仍只取一件，其他逐件拆，分别提示。进入扣物分支就免去兜底伤害，不检查拆物返回值。
+- [没有扣物](@levels/traps/FleecingTrap#L74-L87)的英雄在震屏、暗影之后才按此刻生命的百分之九十五以单精度相乘、四舍五入受伤；[FLEECE 是独立空类 Fleece 的实例，name 用于死亡结算](@levels/traps/FleecingTrap#FLEECE,Fleece,name)。伤后不存活就登记陷阱失败并提示，不要误用电击的来源或免疫类型。
+
+[揭示物品](@levels/traps/HeapGenTrap#HeapGenTrap,name,gen,trigger)和[激活传送](@levels/traps/ActivatePortalTrap#ActivatePortalTrap,name,gen,portPos,trigger)各自加载名称，各有初始为假的静态 `gen`；只有三种机关羊能将对应位设真，其他输入不会复位。二者都不按格号执行奖品或目的地操作；后者和[传送井陷阱](@levels/traps/SokobanPortalTrap#SokobanPortalTrap,name,portPos,trigger)各有初始零的 `portPos`，触发不读写它，传送井也不使用自己的名称和来源格，仅对英雄把第三参目的格交给传送卷轴。
+
+1. [城堡的怪物入口](@levels/SokobanCastle#L417-L476,L521-L535)接受上述五种能被剪的羊，不查 `gen`。揭示时在 `heapgenspots[prizeNo]` 掉[优先取出的铁钥匙](@levels/SokobanCastle#L211-L233)，没有则从剩余奖品随机移除一件，空池返回空，调用处仍尝试掉落；返回后递增编号并清格。踩开关则从开关数组取首个匹配位置，读井位和所配目标，再在井数组查首个匹配，地图仍是井才写目的数组并提示；`trap` 保持假，开关不因此清掉。未匹配开关时用负一读分配数组会越界；未匹配井且对应格仍是井也会以负一写目的数组。[位置及目标数组由关卡存取](@levels/SokobanCastle#L82-L94,L162-L174)，不是存 `gen` 即可恢复。
+2. [龙洞](@levels/DragonCaveLevel#L207-L244)和[宝库](@levels/SokobanVaultLevel#L206-L243)的 `press` 对非空角色调用激活后还把对应井目标改为负一；[入门](@levels/SokobanIntroLevel#L207-L212)只对非空调用，[安全层](@levels/SafeLevel#L182-L222,L301-L350)这个入口没有开关分支但怪物入口有。[城堡](@levels/SokobanCastle#L291-L334)、[谜题层](@levels/SokobanPuzzlesLevel#L292-L335)、[传送层](@levels/SokobanTeleportLevel#L267-L310)可传空，停井代码在注释内，不要启用。实际[踩井](@levels/SokobanCastle#L268-L289)要是当前非空英雄、井位匹配、目标大于零；[零值目标](@levels/SokobanTeleportLevel#L679-L701)也会被跳过。
+3. [指定位置传送](@items/scrolls/ScrollOfTeleportation#L77-L129)要求可走，且无人或只有三种机关羊之一或普通羊；有这些羊先销毁、清精灵并铺毯，黑羊不在内。不满足则改抽随机重生点，因先抽后判断计数器再自减，连续返回负一最多调用十一次，最终仍负一才提示失败；[基类重生点](@levels/Level#L784-L791)本身循环到可走、不可见、无角色才返回，外层上限不能阻止内层卡住。成功路径都先[闪现](@items/wands/WandOfBlink#L63-L77)，再显式压目标格、观察、提示；不飞的[英雄移动](@actors/hero/Hero#L1772-L1784)已经在闪现内部按实际位置压过一次，不能合并，尤其第一次可能改变地形或再次传送。
+
+## 迷宫不是从空白矩形开始凿路
+
+[连接房间绘制](@levels/rooms/connection/MazeConnectionRoom#paint)先走父方法、填空，再把自身按房间传给[生成器](@levels/features/Maze#Maze,EMPTY,FILLED,generate:12-31)，返回后再填空，按横坐标在外、纵坐标在内读取布尔矩阵，把等于 `FILLED` 的位置加房间偏移画墙，最后把门设为隧道。以执行代码而非该处相反的注释为准：两个可写静态字段初值分别是假、真。房间重载按宽高建矩阵，边框置真，遍历相连门减去左上角坐标再挖空，内格默认假。
+
+[已有矩阵重载](@levels/features/Maze#generate:42-74)原地写并返回同一对象。反复随机选横纵坐标直到命中真格，再[依次试上、右、下、左](@levels/features/Maze#decideDirection)，前三个方向分别先抽四、三、二以内的零，左不抽；抽中但不合法也试下一方向，不是从合法方向均匀挑选。[合法性](@levels/features/Maze#checkValidMove)要求前两步中心都严格在边框内，各步中心及垂直于前进方向的两个邻格都空。无方向则连续失败加一，累计到两千五百次才停；有方向就清零，至少填一步，每步后先按步数加一抽零，才再验能否直行。
+
+[矩形重载](@levels/features/Maze#generate:34-36)给宽高各加一，[尺寸重载](@levels/features/Maze#generate:38-40)只分配全假矩阵，两者都没播下第一格墙。正尺寸全假输入会卡在[找墙的内循环](@levels/features/Maze#L46-L57)，外层失败数不会增加；零维输入会越界。实际连接房间传房间而不是矩形，网页版应显式选择这个入口，不能按具有宽高属性就当矩形。
+
+## 网页版放在哪里，怎样验证
+
+以下是移植建议，不是对已有实现的描述。`src/logic/levels/features/` 下按五个同名文件保留逻辑，`src/logic/levels/traps/` 下十三种陷阱各用同名文件。与关卡交互的入口除迷宫都返回空，不用是否出现动画来推断是否消耗陷阱。关卡保留各自的 `press`、`mobPress`、落物、植物与收尾顺序，陷阱不反向实例化具体关卡。类型依赖用 `import type`，被基类间接依赖的具体叶类经 `classOf` 取，查普通层房间改由关卡提供查询，默认无房间；用房间种类判断弱地板，保留只对普通层成立的限制。
+
+- `Door` 接收格号，`HighGrass` 接收关卡、格号和可空角色；地图标志、堆和当前英雄由本局逻辑提供。自动拾取设置从外部传入，状态和掉落只在逻辑改变。`Maze` 把房间、矩形、尺寸、原地矩阵四种入口分开命名，共用后两项内部方向检查；由逻辑提供与其他随机行为相同次序的随机调用，不用画面时钟。用非方形房间和非零原点的门验证不转置，给全假样例的测试替身限定抽取次数以观察不前进，不在生产规则中补墙。[迷宫调用依据](@levels/rooms/connection/MazeConnectionRoom#L11-L29)
+- `AlchemyPot` 保存共享选择状态，`Chasm` 保存确认位；界面只接收选项、种子过滤方式和文案，回送索引或可空物品。把弹窗等待、投掷完成和落地回调分开，逻辑收到动画完成才拆物花时，切层流程由逻辑校时并提供存档数据，平台服务读写，成功进入新层才结算落地。用背包取消、途中被挡、三十三层第二次拒绝分别验证不投、按碰撞格投、不恢复动作。[投掷依据](@items/Item#L514-L549) · [确认依据](@levels/features/Chasm#L42-L76)
+- 火、毒气、麻痹气体各自只选类型和量，共用逻辑的气体登记；警报取怪物快照，夹伤与毒针通过状态接口，电击和剪羊毛分别导出稳定的来源类与单例。召唤和变羊都调用本局调度器，前者登记后移动，后者登记前给定位置。激活、揭示只写各自静态位，井另接目的格，关卡拥有奖品与井数组。不要以浏览器定时器代替行动延迟，也不要把闪现移格放到画面回调中。[登记和移动依据](@levels/traps/SummoningTrap#L63-L68) · [替换依据](@levels/traps/ChangeSheepTrap#L24-L46)
+- 画面按序接收地图刷新、精灵、粒子、震屏和声音通知，界面处理快捷栏、消息与窗口；观察计算、可见性判断、改变时间和随机取值仍归逻辑。关掉画面也要保留电击火星的随机调用。用生命一的英雄分别带空袋和可拆物踩剪羊毛，前者送出一点伤害，后者不送伤害；用深度五验证毒针在系数为一时写六而非六点五。整数除法用 `Math.trunc`，单精度运算在相应步骤用 `Math.fround`；空集合、缺失堆统一按 Java 的空值判断，数组负下标显式报错。再让黑羊压城堡奖品格验证即使 `gen` 仍假也会取奖，让解冻时英雄仍站在毒针格验证只改变蛋计数而非新加角色中毒。[扣物依据](@levels/traps/FleecingTrap#L44-L86) · [毒针依据](@levels/traps/PoisonTrap#trigger) · [城堡依据](@levels/SokobanCastle#L417-L426)

@@ -1,0 +1,96 @@
+**app/src/main/java/com/github/epd/sprout/actors/buffs/Frost.java** — 94 lines, 9 symbols · used by 13 files: app/src/main/java/com/github/epd/sprout/actors/Char.java, app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Elemental.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java, app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java, app/src/main/java/com/github/epd/sprout/actors/mobs/pets/BlueDragon.java, +5 more
+
+1	
+2	package com.github.epd.sprout.actors.buffs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.actors.mobs.Thief;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.food.FrozenCarpaccio;
+10	import com.github.epd.sprout.items.food.MysteryMeat;
+11	import com.github.epd.sprout.items.potions.Potion;
+12	import com.github.epd.sprout.items.rings.RingOfElements.Resistance;
+13	import com.github.epd.sprout.levels.Level;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.ui.BuffIndicator;
+16	import com.github.epd.sprout.utils.GLog;
+17	
+18	public class Frost extends FlavourBuff {
+19	
+20		private static final float DURATION = 5f;
+21	
+22		@Override
+23		public boolean attachTo(Char target) {
+24			if (super.attachTo(target)) {
+25	
+26				target.paralysed++;
+27				Buff.detach(target, Burning.class);
+28				Buff.detach(target, Chill.class);
+29	
+30				if (target instanceof Hero) {
+31	
+32					Hero hero = (Hero) target;
+33					Item item = hero.belongings.randomUnequipped();
+34					if (item instanceof Potion) {
+35	
+36						item = item.detach(hero.belongings.backpack);
+37						GLog.w(Messages.get(this, "item"), item.toString());
+38						((Potion) item).shatter(hero.pos);
+39	
+40					} else if (item instanceof MysteryMeat) {
+41	
+42						item = item.detach(hero.belongings.backpack);
+43						FrozenCarpaccio carpaccio = new FrozenCarpaccio();
+44						if (!carpaccio.collect(hero.belongings.backpack)) {
+45							Dungeon.level.drop(carpaccio, target.pos).sprite.drop();
+46						}
+47						GLog.w(Messages.get(this, "item"), item.toString());
+48	
+49					}
+50				} else if (target instanceof Thief
+51						&& ((Thief) target).item instanceof Potion) {
+52	
+53					((Potion) ((Thief) target).item).shatter(target.pos);
+54					((Thief) target).item = null;
+55	
+56				}
+57	
+58				return true;
+59			} else {
+60				return false;
+61			}
+62		}
+63	
+64		@Override
+65		public void detach() {
+66			super.detach();
+67			if (target.paralysed > 0)
+68				target.paralysed--;
+69			if (Level.water[target.pos]) {
+70				Buff.prolong(target, Chill.class, 6f);
+71			}
+72		}
+73	
+74		@Override
+75		public int icon() {
+76			return BuffIndicator.FROST;
+77		}
+78	
+79		@Override
+80		public String toString() {
+81			return Messages.get(this, "name");
+82		}
+83	
+84		public static float duration(Char ch) {
+85			Resistance r = ch.buff(Resistance.class);
+86			return r != null ? r.durationFactor() * DURATION : DURATION;
+87		}
+88	
+89		@Override
+90		public String desc() {
+91			return Messages.get(this, "desc", dispTurns());
+92		}
+93	}
+94	

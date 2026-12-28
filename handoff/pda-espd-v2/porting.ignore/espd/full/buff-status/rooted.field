@@ -1,0 +1,7 @@
+
+Impact of changing "rooted" — 1 affected symbols:
+
+field com.github.epd.sprout.actors::Char::rooted (java) — app/src/main/java/com/github/epd/sprout/actors/Char.java:75
+app/src/main/java/com/github/epd/sprout/actors/Char.java
+  field       rooted:75
+

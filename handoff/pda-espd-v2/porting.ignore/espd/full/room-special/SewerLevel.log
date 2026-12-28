@@ -1,0 +1,217 @@
+**app/src/main/java/com/github/epd/sprout/levels/SewerLevel.java** — 215 lines, 25 symbols · used by 7 files: app/src/main/java/com/github/epd/sprout/levels/SewerBossLevel.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java, app/src/main/java/com/github/epd/sprout/levels/RegularLevel.java, app/src/main/java/com/github/epd/sprout/levels/CatacombLevel.java, app/src/main/java/com/watabou/noosa/particles/Emitter.java, app/src/main/java/com/watabou/noosa/particles/PixelParticle.java
+
+1	
+2	package com.github.epd.sprout.levels;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.DungeonTilemap;
+7	import com.github.epd.sprout.actors.hero.HeroClass;
+8	import com.github.epd.sprout.actors.mobs.npcs.Ghost;
+9	import com.github.epd.sprout.actors.mobs.npcs.Ghost.GnollArcher;
+10	import com.github.epd.sprout.items.bombs.Bomb;
+11	import com.github.epd.sprout.items.food.Blackberry;
+12	import com.github.epd.sprout.items.food.Blueberry;
+13	import com.github.epd.sprout.items.food.Cloudberry;
+14	import com.github.epd.sprout.items.food.Moonberry;
+15	import com.github.epd.sprout.levels.painters.Painter;
+16	import com.github.epd.sprout.levels.painters.SewerPainter;
+17	import com.github.epd.sprout.messages.Messages;
+18	import com.github.epd.sprout.scenes.GameScene;
+19	import com.watabou.noosa.Game;
+20	import com.watabou.noosa.Scene;
+21	import com.watabou.noosa.particles.Emitter;
+22	import com.watabou.noosa.particles.PixelParticle;
+23	import com.watabou.utils.ColorMath;
+24	import com.watabou.utils.PointF;
+25	import com.watabou.utils.Random;
+26	
+27	public class SewerLevel extends RegularLevel {
+28	
+29		{
+30			color1 = 0x48763c;
+31			color2 = 0x59994a;
+32		}
+33	
+34		@Override
+35		protected int standardRooms() {
+36			switch (Dungeon.mapSize){
+37				case 1:
+38					return 5 + Random.chances(new float[]{4, 2, 1});
+39				case 2:
+40					return 10 + Random.chances(new float[]{4, 2, 1});
+41				case 3:
+42					return 15 + Random.chances(new float[]{4, 2, 1});
+43				default:
+44					return 5 + Random.chances(new float[]{4, 2, 1});
+45			}
+46		}
+47	
+48		@Override
+49		protected int specialRooms() {
+50			switch (Dungeon.mapSize){
+51				case 1:
+52					return 1 + Random.chances(new float[]{4, 4, 2});
+53				case 2:
+54					return 2 + Random.chances(new float[]{4, 4, 2});
+55				case 3:
+56					return 3 + Random.chances(new float[]{4, 4, 2});
+57				default:
+58					return 1 + Random.chances(new float[]{4, 2, 1});
+59			}
+60		}
+61	
+62		@Override
+63		protected Painter painter() {
+64			return new SewerPainter()
+65					.setWater(feeling == Feeling.WATER ? 0.85f : 0.30f, 5)
+66					.setGrass(feeling == Feeling.GRASS ? 0.80f : 0.20f, 4);
+67		}
+68	
+69		@Override
+70		public String tilesTex() {
+71			return Assets.TILES_SEWERS;
+72		}
+73	
+74	
+75		@Override
+76		public String waterTex() {
+77			return Assets.WATER_SEWERS;
+78		}
+79	
+80		@Override
+81		protected void setPar() {
+82			Dungeon.pars[Dungeon.depth] = (450 + (Dungeon.depth * 50) + (secretDoors * 50)) * Math.round(0.5f + 0.5f * Dungeon.mapSize);
+83		}
+84	
+85		@Override
+86		protected void createItems() {
+87			if (Dungeon.depth == 1) {
+88				addItemToSpawn(new Moonberry());
+89				addItemToSpawn(new Blueberry());
+90				addItemToSpawn(new Cloudberry());
+91				addItemToSpawn(new Blackberry());
+92			}
+93	
+94			Ghost.Quest.spawn(this);
+95			spawnGnoll(this);
+96	
+97			if (Dungeon.hero.heroClass == HeroClass.ROGUE && Random.Int(3) == 0) {
+98				addItemToSpawn(new Bomb());
+99			}
+100			super.createItems();
+101		}
+102	
+103		public static void spawnGnoll(SewerLevel level) {
+104			if (Dungeon.depth == 4) {
+105	
+106				GnollArcher gnoll = new Ghost.GnollArcher();
+107				do {
+108					gnoll.pos = level.randomRespawnCell();
+109				} while (gnoll.pos == -1);
+110				level.mobs.add(gnoll);
+111			}
+112		}
+113	
+114	
+115		@Override
+116		public void addVisuals(Scene scene) {
+117			super.addVisuals(scene);
+118			addVisuals(this, scene);
+119		}
+120	
+121		public static void addVisuals(Level level, Scene scene) {
+122			for (int i = 0; i < Dungeon.level.getLength(); i++) {
+123				if (level.map[i] == Terrain.WALL_DECO) {
+124					scene.add(new Sink(i));
+125				}
+126			}
+127		}
+128	
+129		@Override
+130		public String tileName(int tile) {
+131			switch (tile) {
+132				case Terrain.WATER:
+133					return Messages.get(SewerLevel.class, "water_name");
+134				default:
+135					return super.tileName(tile);
+136			}
+137		}
+138	
+139		@Override
+140		public String tileDesc(int tile) {
+141			switch (tile) {
+142				case Terrain.EMPTY_DECO:
+143					return Messages.get(SewerLevel.class, "empty_deco_desc");
+144				case Terrain.BOOKSHELF:
+145					return Messages.get(SewerLevel.class, "bookshelf_desc");
+146				default:
+147					return super.tileDesc(tile);
+148			}
+149		}
+150	
+151		private static class Sink extends Emitter {
+152	
+153			private int pos;
+154			private float rippleDelay = 0;
+155	
+156			private static final Emitter.Factory factory = new Factory() {
+157	
+158				@Override
+159				public void emit(Emitter emitter, int index, float x, float y) {
+160					WaterParticle p = (WaterParticle) emitter
+161							.recycle(WaterParticle.class);
+162					p.reset(x, y);
+163				}
+164			};
+165	
+166			public Sink(int pos) {
+167				super();
+168	
+169				this.pos = pos;
+170	
+171				PointF p = DungeonTilemap.tileCenterToWorld(pos);
+172				pos(p.x - 2, p.y + 1, 4, 0);
+173	
+174				pour(factory, 0.1f);
+175			}
+176	
+177			@Override
+178			public void update() {
+179				if (visible = Dungeon.visible[pos]) {
+180	
+181					super.update();
+182	
+183					if ((rippleDelay -= Game.elapsed) <= 0) {
+184						GameScene.ripple(pos + Dungeon.level.getWidth()).y -= DungeonTilemap.SIZE / 2;
+185						rippleDelay = Random.Float(0.4f, 0.6f);
+186					}
+187				}
+188			}
+189		}
+190	
+191		public static final class WaterParticle extends PixelParticle {
+192	
+193			public WaterParticle() {
+194				super();
+195	
+196				acc.y = 50;
+197				am = 0.5f;
+198	
+199				color(ColorMath.random(0xb6ccc2, 0x3b6653));
+200				size(2);
+201			}
+202	
+203			public void reset(float x, float y) {
+204				revive();
+205	
+206				this.x = x;
+207				this.y = y;
+208	
+209				speed.set(Random.Float(-2, +2), 0);
+210	
+211				left = lifespan = 0.5f;
+212			}
+213		}
+214	}
+215	

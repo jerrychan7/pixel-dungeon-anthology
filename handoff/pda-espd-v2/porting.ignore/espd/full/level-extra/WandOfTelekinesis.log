@@ -1,0 +1,188 @@
+**app/src/main/java/com/github/epd/sprout/items/wands/WandOfTelekinesis.java** — 186 lines, 10 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/items/Generator.java, app/src/main/java/com/github/epd/sprout/items/wands/Wand.java
+
+1	
+2	package com.github.epd.sprout.items.wands;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Invisibility;
+9	import com.github.epd.sprout.actors.mobs.Mob;
+10	import com.github.epd.sprout.actors.mobs.npcs.NPC;
+11	import com.github.epd.sprout.actors.mobs.npcs.SheepSokoban;
+12	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanBlack;
+13	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanCorner;
+14	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanStop;
+15	import com.github.epd.sprout.actors.mobs.npcs.SheepSokobanSwitch;
+16	import com.github.epd.sprout.actors.mobs.npcs.Shopkeeper;
+17	import com.github.epd.sprout.effects.MagicMissile;
+18	import com.github.epd.sprout.effects.Pushing;
+19	import com.github.epd.sprout.items.Dewdrop;
+20	import com.github.epd.sprout.items.Heap;
+21	import com.github.epd.sprout.items.Heap.Type;
+22	import com.github.epd.sprout.items.Item;
+23	import com.github.epd.sprout.items.potions.PotionOfStrength;
+24	import com.github.epd.sprout.items.scrolls.ScrollOfUpgrade;
+25	import com.github.epd.sprout.items.weapon.enchantments.Instability;
+26	import com.github.epd.sprout.levels.Level;
+27	import com.github.epd.sprout.levels.Terrain;
+28	import com.github.epd.sprout.mechanics.Ballistica;
+29	import com.github.epd.sprout.messages.Messages;
+30	import com.github.epd.sprout.scenes.GameScene;
+31	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+32	import com.github.epd.sprout.utils.GLog;
+33	import com.watabou.noosa.audio.Sample;
+34	import com.watabou.utils.Callback;
+35	
+36	public class WandOfTelekinesis extends Wand {
+37	
+38		private static final String TXT_YOU_NOW_HAVE = Messages.get(WandOfTelekinesis.class, "have");
+39	
+40		{
+41			name = Messages.get(this, "name");
+42			collisionProperties = Ballistica.STOP_CHARS | Ballistica.STOP_SOLID;
+43			image = ItemSpriteSheet.WAND_TELEKINESIS;
+44		}
+45	
+46		private static final String TXT_PREVENTING = Messages.get(WandOfTelekinesis.class, "prevent");
+47	
+48		@Override
+49		protected void onZap(Ballistica bolt) {
+50	
+51			boolean mapUpdated = false;
+52	
+53			int maxDistance = level() + 4;
+54			bolt.dist = Math.min(bolt.dist, maxDistance);
+55	
+56			Char ch;
+57			Heap heap = null;
+58	
+59			for (int c : bolt.subPath(1, bolt.dist)) {
+60				int before = Dungeon.level.map[c];
+61	
+62				if ((ch = Actor.findChar(c)) != null) {
+63	
+64					int next = bolt.path.get(bolt.dist + 1);
+65					if ((Level.passable[next] || Level.avoid[next]) && Actor.findChar(next) == null) {
+66	
+67						//Sokoban
+68						if ((ch instanceof SheepSokoban || ch instanceof SheepSokobanCorner || ch instanceof SheepSokobanStop || ch instanceof SheepSokobanSwitch || ch instanceof SheepSokobanBlack)
+69								&& (Dungeon.level.map[next] == Terrain.FLEECING_TRAP || Dungeon.level.map[next] == Terrain.CHANGE_SHEEP_TRAP)) {
+70						} else {
+71							Actor.addDelayed(new Pushing(ch, ch.pos, next), -1f);
+72						}
+73	
+74						ch.pos = next;
+75	
+76						if (ch instanceof Shopkeeper) {
+77						}
+78	
+79						if (ch instanceof SheepSokoban ||
+80								ch instanceof SheepSokobanCorner ||
+81								ch instanceof SheepSokobanStop ||
+82								ch instanceof SheepSokobanSwitch ||
+83								ch instanceof SheepSokobanBlack) {
+84							Dungeon.level.mobPress((NPC) ch);
+85						} else if (ch instanceof Mob) {
+86							Dungeon.level.mobPress((Mob) ch);
+87	
+88						} else {
+89							Dungeon.level.press(ch.pos, ch);
+90						}
+91	
+92					} else {
+93						ch.damage(maxDistance - 1 - bolt.dist, this);
+94	
+95					}
+96				}
+97	
+98				if (heap == null && (heap = Dungeon.level.heaps.get(c)) != null) {
+99					switch (heap.type) {
+100						case HEAP:
+101							transport(heap);
+102							break;
+103						case CHEST:
+104							open(heap);
+105							break;
+106						default:
+107					}
+108				}
+109	
+110				Dungeon.level.press(c, null);
+111				if (before == Terrain.OPEN_DOOR && Actor.findChar(c) == null) {
+112	
+113					Level.set(c, Terrain.DOOR);
+114					GameScene.updateMap(c);
+115	
+116				} else if (Level.water[c]) {
+117	
+118					GameScene.ripple(c);
+119	
+120				}
+121	
+122				if (!mapUpdated && Dungeon.level.map[c] != before) {
+123					mapUpdated = true;
+124				}
+125			}
+126	
+127			if (mapUpdated) {
+128				Dungeon.observe();
+129				GameScene.updateFog();
+130			}
+131		}
+132	
+133		private void transport(Heap heap) {
+134	
+135			if (Dungeon.depth > 50) {
+136				GLog.w(TXT_PREVENTING);
+137				Invisibility.dispel();
+138				return;
+139			}
+140	
+141			Item item = heap.pickUp();
+142			if (item.doPickUp(curUser)) {
+143	
+144				if (item instanceof Dewdrop) {
+145	
+146				} else {
+147	
+148					if ((item instanceof ScrollOfUpgrade && ((ScrollOfUpgrade) item)
+149							.isKnown())
+150							|| (item instanceof PotionOfStrength && ((PotionOfStrength) item)
+151							.isKnown())) {
+152						GLog.p(TXT_YOU_NOW_HAVE, item.name());
+153					} else {
+154						GLog.i(TXT_YOU_NOW_HAVE, item.name());
+155					}
+156				}
+157	
+158			} else {
+159				Dungeon.level.drop(item, curUser.pos).sprite.drop();
+160			}
+161		}
+162	
+163		private void open(Heap heap) {
+164			heap.type = Type.HEAP;
+165			heap.sprite.link();
+166			heap.sprite.drop();
+167		}
+168	
+169		@Override
+170		protected void fx(Ballistica bolt, Callback callback) {
+171			MagicMissile.force(curUser.sprite.parent, bolt.sourcePos, bolt.collisionPos, callback);
+172			Sample.INSTANCE.play(Assets.SND_ZAP);
+173		}
+174	
+175		@Override
+176		public void proc(Char attacker, Char defender, int damage) {
+177			// TODO: add special effect
+178			new Instability().proc(this, attacker, defender, damage);
+179		}
+180	
+181		@Override
+182		public String desc() {
+183			return Messages.get(this, "desc");
+184		}
+185	}
+186	

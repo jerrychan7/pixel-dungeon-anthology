@@ -1,0 +1,48 @@
+**app/src/main/java/com/watabou/utils/Bundle.java** — 43 symbols, used by 149 files: app/src/main/java/com/github/epd/sprout/Badges.java, app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/Dungeon.java, app/src/main/java/com/github/epd/sprout/GamesInProgress.java, app/src/main/java/com/github/epd/sprout/Journal.java, app/src/main/java/com/github/epd/sprout/QuickSlot.java, app/src/main/java/com/github/epd/sprout/Rankings.java, app/src/main/java/com/github/epd/sprout/Statistics.java, +141 more
+
+**Symbols**
+- `com.watabou.utils` (namespace) — :2
+- `Bundle` (class) — :25
+- `CLASS_NAME` (constant) String CLASS_NAME — :27
+- `aliases` (field) HashMap<String, String> aliases — :29
+- `data` (field) JSONObject data — :31
+- `Bundle` (method) () — :33
+- `toString` (method) String () — :37
+- `Bundle` (method) (JSONObject data) — :41
+- `isNull` (method) boolean () — :45
+- `fields` (method) ArrayList<String> () — :49
+- `contains` (method) boolean (String key) — :61
+- `getBoolean` (method) boolean (String key) — :65
+- `getInt` (method) int (String key) — :69
+- `getFloat` (method) float (String key) — :73
+- `getString` (method) String (String key) — :77
+- `getBundle` (method) Bundle (String key) — :81
+- `get` (method) Bundlable () — :85
+- `get` (method) Bundlable (String key) — :106
+- `getEnum` (method) E (String key, Class<E> enumClass) — :110
+- `getIntArray` (method) int[] (String key) — :118
+- `getFloatArray` (method) float[] (String key) — :132
+- `getBooleanArray` (method) boolean[] (String key) — :147
+- `getStringArray` (method) String[] (String key) — :161
+- `getCollection` (method) Collection<Bundlable> (String key) — :175
+- `put` (method) void (String key, boolean value) — :191
+- `put` (method) void (String key, Class[] array) — :199
+- `put` (method) void (String key, int value) — :211
+- `put` (method) void (String key, float value) — :219
+- `put` (method) void (String key, String value) — :227
+- `put` (method) void (String key, Bundle bundle) — :235
+- `put` (method) void (String key, Bundlable object) — :243
+- `put` (method) void (String key, Enum<?> value) — :255
+- `getClassArray` (method) Class[] (String key) — :264
+- `put` (method) void (String key, int[] array) — :289
+- `put` (method) void (String key, float[] array) — :301
+- `put` (method) void (String key, boolean[] array) — :313
+- `put` (method) void (String key, String[] array) — :325
+- `put` (method) void (String key, Collection<? extends Bundlable> collection) — :337
+- `read` (method) Bundle (InputStream stream) — :352
+- `read` (method) Bundle (byte[] bytes) — :373
+- `write` (method) boolean (Bundle bundle, OutputStream stream) — :384
+- `writeext` (method) boolean (Bundle bundle, File file) — :396
+- `addAlias` (method) void (Class<?> cl, String alias) — :410
+
+> Drop `symbolsOnly` (or pass `offset`/`limit`) to read the source, like Read.

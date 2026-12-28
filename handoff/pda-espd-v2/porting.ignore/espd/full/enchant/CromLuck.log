@@ -1,0 +1,57 @@
+**app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/CromLuck.java** — 55 lines, 9 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/items/weapon/Weapon.java
+
+1	
+2	package com.github.epd.sprout.items.weapon.enchantments;
+3	
+4	import com.github.epd.sprout.actors.Char;
+5	import com.github.epd.sprout.items.wands.Wand;
+6	import com.github.epd.sprout.items.weapon.Weapon;
+7	import com.github.epd.sprout.items.weapon.melee.relic.RelicMeleeWeapon;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.sprites.ItemSprite;
+10	import com.github.epd.sprout.sprites.ItemSprite.Glowing;
+11	
+12	public class CromLuck extends Weapon.Enchantment {
+13	
+14		private static final String TXT_LUCKY = Messages.get(CromLuck.class, "lucky");
+15	
+16		private static ItemSprite.Glowing RED = new ItemSprite.Glowing(0x800000);
+17	
+18		@Override
+19		public boolean proc(RelicMeleeWeapon weapon, Char attacker, Char defender, int damage) {
+20			return false;
+21		}
+22	
+23		@Override
+24		public boolean proc(Wand weapon, Char attacker, Char defender, int damage) {
+25			return false;
+26		}
+27	
+28		@Override
+29		public boolean proc(Weapon weapon, Char attacker, Char defender, int damage) {
+30			int level = Math.max(0, weapon.level);
+31	
+32			int dmg = damage;
+33			for (int i = 1; i <= level + 1; i++) {
+34				dmg = Math.max(dmg, attacker.damageRoll());
+35			}
+36	
+37			if (dmg > damage) {
+38				defender.damage(dmg - damage, weapon);
+39				return true;
+40			} else {
+41				return false;
+42			}
+43		}
+44	
+45		@Override
+46		public String name(String weaponName) {
+47			return String.format(TXT_LUCKY, weaponName);
+48		}
+49	
+50		@Override
+51		public Glowing glowing() {
+52			return RED;
+53		}
+54	}
+55	

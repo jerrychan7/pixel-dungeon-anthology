@@ -1,0 +1,11 @@
+[!] no definition of "initials" matches file "items/scrolls/" — showing all definitions instead.
+
+Callers of "initials" — 2 distinct definitions (narrow with --file):
+
+field com.github.epd.sprout.items.potions::Potion::initials (java) — app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:43 (0):
+
+  (no callers)
+
+field com.github.epd.sprout.items.scrolls::Scroll::initials (java) — app/src/main/java/com/github/epd/sprout/items/scrolls/Scroll.java:19 (0):
+
+  (no callers)

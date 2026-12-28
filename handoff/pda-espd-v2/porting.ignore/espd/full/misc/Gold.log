@@ -1,0 +1,108 @@
+**app/src/main/java/com/github/epd/sprout/items/Gold.java** — 106 lines, 17 symbols · used by 32 files: app/src/main/java/com/github/epd/sprout/Bones.java, app/src/main/java/com/github/epd/sprout/actors/mobs/BlueCat.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Brute.java, app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java, app/src/main/java/com/github/epd/sprout/actors/mobs/DwarfKingTomb.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Gnoll.java, app/src/main/java/com/github/epd/sprout/actors/mobs/GoldThief.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mimic.java, +24 more
+
+1	
+2	package com.github.epd.sprout.items;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.hero.Hero;
+7	import com.github.epd.sprout.items.artifacts.MasterThievesArmband;
+8	import com.github.epd.sprout.messages.Messages;
+9	import com.github.epd.sprout.scenes.GameScene;
+10	import com.github.epd.sprout.sprites.CharSprite;
+11	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+12	import com.github.epd.sprout.utils.Utils;
+13	import com.watabou.noosa.audio.Sample;
+14	import com.watabou.utils.Bundle;
+15	import com.watabou.utils.Random;
+16	
+17	import java.util.ArrayList;
+18	
+19	public class Gold extends Item {
+20	
+21		private static final String TXT_COLLECT = Messages.get(Gold.class, "collect");
+22		private static final String TXT_INFO = Messages.get(Gold.class, "info")
+23				+ TXT_COLLECT;
+24		private static final String TXT_INFO_1 = Messages.get(Gold.class, "one") + TXT_COLLECT;
+25		private static final String TXT_VALUE = "%+d";
+26	
+27		{
+28			name = Messages.get(this, "name");
+29			image = ItemSpriteSheet.GOLD;
+30			stackable = true;
+31		}
+32	
+33		public Gold() {
+34			this(1);
+35		}
+36	
+37		public Gold(int value) {
+38			this.quantity = value;
+39		}
+40	
+41		@Override
+42		public ArrayList<String> actions(Hero hero) {
+43			return new ArrayList<String>();
+44		}
+45	
+46		@Override
+47		public boolean doPickUp(Hero hero) {
+48	
+49			Dungeon.gold += quantity;
+50	
+51			MasterThievesArmband.Thievery thievery = hero.buff(MasterThievesArmband.Thievery.class);
+52			if (thievery != null)
+53				thievery.collect(quantity);
+54	
+55			GameScene.pickUp(this);
+56			hero.sprite.showStatus(CharSprite.NEUTRAL, TXT_VALUE, quantity);
+57			hero.spendAndNext(TIME_TO_PICK_UP);
+58	
+59			Sample.INSTANCE.play(Assets.SND_GOLD, 1, 1, Random.Float(0.9f, 1.1f));
+60	
+61			return true;
+62		}
+63	
+64		@Override
+65		public boolean isUpgradable() {
+66			return false;
+67		}
+68	
+69		@Override
+70		public boolean isIdentified() {
+71			return true;
+72		}
+73	
+74		@Override
+75		public String info() {
+76			switch (quantity) {
+77				case 0:
+78					return TXT_COLLECT;
+79				case 1:
+80					return TXT_INFO_1;
+81				default:
+82					return Utils.format(TXT_INFO);
+83			}
+84		}
+85	
+86		@Override
+87		public Item random() {
+88			quantity = Random.Int(30 + Dungeon.depth * 10, 60 + Dungeon.depth * 20);
+89			return this;
+90		}
+91	
+92		private static final String VALUE = "value";
+93	
+94		@Override
+95		public void storeInBundle(Bundle bundle) {
+96			super.storeInBundle(bundle);
+97			bundle.put(VALUE, quantity);
+98		}
+99	
+100		@Override
+101		public void restoreFromBundle(Bundle bundle) {
+102			super.restoreFromBundle(bundle);
+103			quantity = bundle.getInt(VALUE);
+104		}
+105	}
+106	

@@ -1,0 +1,153 @@
+**app/src/main/java/com/github/epd/sprout/items/misc/Rice.java** — 151 lines, 14 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/items/bags/SeedPouch.java, app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.Statistics;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.actors.mobs.Mob;
+9	import com.github.epd.sprout.effects.CellEmitter;
+10	import com.github.epd.sprout.effects.Speck;
+11	import com.github.epd.sprout.items.Item;
+12	import com.github.epd.sprout.items.bombs.DumplingBomb;
+13	import com.github.epd.sprout.items.weapon.missiles.RiceBall;
+14	import com.github.epd.sprout.messages.Messages;
+15	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+16	import com.github.epd.sprout.utils.GLog;
+17	import com.watabou.noosa.audio.Sample;
+18	
+19	import java.util.ArrayList;
+20	
+21	public class Rice extends Item {
+22	
+23		public static final String AC_COOK = Messages.get(Rice.class, "ac1");
+24		public static final String AC_COOKBOMB = Messages.get(Rice.class, "ac2");
+25	
+26		public static final float TIME_TO_COOK = 1;
+27		public static final float TIME_TO_COOK_BOMB = 4;
+28	
+29		{
+30			name = Messages.get(this, "name");
+31			image = ItemSpriteSheet.SEED_RICE;
+32	
+33			stackable = false;
+34	
+35			defaultAction = AC_COOK;
+36		}
+37	
+38		private int bombcost = 5;
+39	
+40		@Override
+41		public ArrayList<String> actions(Hero hero) {
+42			ArrayList<String> actions = super.actions(hero);
+43			actions.add(AC_COOK);
+44			actions.add(AC_COOKBOMB);
+45			return actions;
+46		}
+47	
+48		@Override
+49		public void execute(Hero hero, String action) {
+50	
+51			if (action.equals(AC_COOK)) {
+52	
+53				hero.spend(TIME_TO_COOK);
+54				hero.busy();
+55	
+56				hero.sprite.operate(hero.pos);
+57	
+58				RiceBall riceball = new RiceBall();
+59				if (riceball.doPickUp(Dungeon.hero)) {
+60					GLog.i(Messages.get(Hero.class, "have"), riceball.name());
+61					Statistics.ballsCooked++;
+62				} else {
+63					Dungeon.level.drop(riceball, Dungeon.hero.pos).sprite.drop();
+64					Statistics.ballsCooked++;
+65				}
+66	
+67	
+68				if (Statistics.ballsCooked > 200) {
+69					detach(Dungeon.hero.belongings.backpack);
+70					GLog.n(Messages.get(Rice.class, "b1"));
+71				} else if (Statistics.ballsCooked > 175) {
+72					GLog.n(Messages.get(Rice.class, "b2"));
+73				} else if (Statistics.ballsCooked > 150) {
+74					GLog.n(Messages.get(Rice.class, "b3"));
+75				}
+76	
+77			} else if (action.equals(AC_COOKBOMB)) {
+78	
+79				hero.spend(TIME_TO_COOK_BOMB);
+80				hero.busy();
+81	
+82				hero.sprite.operate(hero.pos);
+83	
+84				DumplingBomb bomb = new DumplingBomb();
+85				if (bomb.doPickUp(Dungeon.hero)) {
+86					GLog.i(Messages.get(Hero.class, "have"), bomb.name());
+87					Statistics.ballsCooked += bombcost;
+88				} else {
+89					Dungeon.level.drop(bomb, Dungeon.hero.pos).sprite.drop();
+90					Statistics.ballsCooked += bombcost;
+91				}
+92	
+93	
+94				if (Statistics.ballsCooked > 200) {
+95					detach(Dungeon.hero.belongings.backpack);
+96					GLog.n(Messages.get(Rice.class, "b1"));
+97				} else if (Statistics.ballsCooked > 175) {
+98					GLog.n(Messages.get(Rice.class, "b2"));
+99				} else if (Statistics.ballsCooked > 150) {
+100					GLog.n(Messages.get(Rice.class, "b3"));
+101				}
+102	
+103	
+104			} else {
+105				super.execute(hero, action);
+106	
+107			}
+108		}
+109	
+110		@Override
+111		public boolean doPickUp(Hero hero) {
+112			if (super.doPickUp(hero)) {
+113	
+114				if (Dungeon.level != null && Dungeon.depth == 32) {
+115					for (Mob mob : Dungeon.level.mobs) {
+116						mob.beckon(Dungeon.hero.pos);
+117					}
+118	
+119					GLog.w(Messages.get(Rice.class, "enrage"));
+120					CellEmitter.center(Dungeon.hero.pos).start(
+121							Speck.factory(Speck.SCREAM), 0.3f, 3);
+122					Sample.INSTANCE.play(Assets.SND_CHALLENGE);
+123				}
+124	
+125				return true;
+126			} else {
+127				return false;
+128			}
+129		}
+130	
+131		@Override
+132		public boolean isUpgradable() {
+133			return false;
+134		}
+135	
+136		@Override
+137		public boolean isIdentified() {
+138			return true;
+139		}
+140	
+141		@Override
+142		public int price() {
+143			return 10 * quantity;
+144		}
+145	
+146		@Override
+147		public String info() {
+148			return Messages.get(this, "desc");
+149		}
+150	}
+151	

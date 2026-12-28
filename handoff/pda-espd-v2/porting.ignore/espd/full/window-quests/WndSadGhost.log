@@ -1,0 +1,107 @@
+**2 definitions named "WndSadGhost"**
+Returning 2 in full — pick the one you need (no Read required).
+
+**WndSadGhost** (class)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:19
+
+**Members (11):**
+
+- TXT_RAT (constant):21 — `String TXT_RAT`
+- TXT_GNOLL (constant):22 — `String TXT_GNOLL`
+- TXT_CRAB (constant):23 — `String TXT_CRAB`
+- TXT_GIVEITEM (constant):24 — `String TXT_GIVEITEM`
+- TXT_WEAPON (constant):25 — `String TXT_WEAPON`
+- TXT_ARMOR (constant):26 — `String TXT_ARMOR`
+- WIDTH (constant):28 — `int WIDTH`
+- BTN_HEIGHT (constant):29 — `int BTN_HEIGHT`
+- GAP (constant):30 — `float GAP`
+- WndSadGhost (method):32 — `(final Ghost ghost, final int type)`
+- selectReward (method):89 — `void (Ghost ghost, Item reward)`
+
+> Structural outline only. Read `app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java` or call codegraph_node on a specific member for its body.
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Called by ←** com.github.epd.sprout.actors.mobs.npcs (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:52), interact (app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:137)
+
+---
+
+**WndSadGhost** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:32
+**Signature:** `(final Ghost ghost, final int type)`
+
+```java
+32		public WndSadGhost(final Ghost ghost, final int type) {
+33	
+34			super();
+35	
+36			IconTitle titlebar = new IconTitle();
+37			RenderedTextMultiline message;
+38			switch (type) {
+39				case 1:
+40				default:
+41					titlebar.icon(new FetidRatSprite());
+42					titlebar.label(Messages.get(WndSadGhost.class, "dr"));
+43					message = PixelScene.renderMultiline(TXT_RAT + TXT_GIVEITEM, 6);
+44					break;
+45				case 2:
+46					titlebar.icon(new GnollTricksterSprite());
+47					titlebar.label(Messages.get(WndSadGhost.class, "dt"));
+48					message = PixelScene.renderMultiline(TXT_GNOLL + TXT_GIVEITEM, 6);
+49					break;
+50				case 3:
+51					titlebar.icon(new GreatCrabSprite());
+52					titlebar.label(Messages.get(WndSadGhost.class, "dc"));
+53					message = PixelScene.renderMultiline(TXT_CRAB + TXT_GIVEITEM, 6);
+54					break;
+55	
+56			}
+57	
+58			titlebar.setRect(0, 0, WIDTH, 0);
+59			add(titlebar);
+60	
+61			message.maxWidth(WIDTH);
+62			message.setPos(0, titlebar.bottom() + GAP);
+63			add(message);
+64	
+65			NewRedButton btnWeapon = new NewRedButton(TXT_WEAPON) {
+66				@Override
+67				protected void onClick() {
+68					selectReward(ghost, Ghost.Quest.weapon);
+69				}
+70			};
+71			btnWeapon.setRect(0, message.top() + message.height() + GAP, WIDTH,
+72					BTN_HEIGHT);
+73			add(btnWeapon);
+74	
+75	
+76			NewRedButton btnArmor = new NewRedButton(TXT_ARMOR) {
+77				@Override
+78				protected void onClick() {
+79					selectReward(ghost, Ghost.Quest.armor);
+80				}
+81			};
+82			btnArmor.setRect(0, btnWeapon.bottom() + GAP, WIDTH, BTN_HEIGHT);
+83			add(btnArmor);
+84	
+85			resize(WIDTH, (int) btnArmor.bottom());
+86	
+87		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** resize (app/src/main/java/com/github/epd/sprout/ui/Window.java:90), top (app/src/main/java/com/watabou/noosa/ui/Component.java:64), label (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:83), setRect (app/src/main/java/com/watabou/noosa/ui/Component.java:34), height (app/src/main/java/com/watabou/noosa/ui/Component.java:80), setPos (app/src/main/java/com/watabou/noosa/ui/Component.java:18), icon (app/src/main/java/com/github/epd/sprout/windows/IconTitle.java:78), add (app/src/main/java/com/watabou/noosa/Group.java:73), maxWidth (app/src/main/java/com/github/epd/sprout/ui/RenderedTextMultiline.java:66), renderMultiline (app/src/main/java/com/github/epd/sprout/scenes/PixelScene.java:243), get (app/src/main/java/com/github/epd/sprout/messages/Messages.java:82), bottom (app/src/main/java/com/watabou/noosa/ui/Component.java:68), +15 more
+
+Callers of "WndSadGhost" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.windows::WndSadGhost (java) — app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:19 (2):
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:52
+
+method      interact [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:137
+
+
+method com.github.epd.sprout.windows::WndSadGhost::WndSadGhost (java) — app/src/main/java/com/github/epd/sprout/windows/WndSadGhost.java:32 (0):
+
+  (no callers)

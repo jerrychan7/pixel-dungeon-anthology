@@ -1,0 +1,7 @@
+
+Callers of "newBattleLevel" (1):
+
+method com.github.epd.sprout::Dungeon::newBattleLevel (java) — app/src/main/java/com/github/epd/sprout/Dungeon.java:265
+method      portal
+  app/src/main/java/com/github/epd/sprout/scenes/InterlevelScene.java:476
+

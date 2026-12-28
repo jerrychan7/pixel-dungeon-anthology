@@ -1,0 +1,366 @@
+{
+  "symbol": "dispTurns",
+  "targets": [
+    {
+      "name": "dispTurns",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+      "startLine": 54,
+      "id": "method:f837a0ae790a5559eda85e226c039715",
+      "qualifiedName": "com.github.epd.sprout.actors.buffs::Buff::dispTurns",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/buffs/Buff.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "dispTurns",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java",
+        "startLine": 54,
+        "id": "method:f837a0ae790a5559eda85e226c039715",
+        "qualifiedName": "com.github.epd.sprout.actors.buffs::Buff::dispTurns",
+        "language": "java"
+      },
+      "roots": [
+        "method:f837a0ae790a5559eda85e226c039715"
+      ],
+      "callers": [
+        {
+          "id": "method:32f36129e475bc92d1d8b40534aecbaf",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java",
+          "startLine": 38,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            40
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:37fa4796003fc56cd57a4ef5f424ef4a",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java",
+          "startLine": 47,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7d93720ffdda03d9f31d230369b9c567",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java",
+          "startLine": 124,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            126
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:80ed6c372764930aee2dd068ba6b88d9",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java",
+          "startLine": 40,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            42
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b6fb5f2371912d72b2c3cda8e55a371c",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java",
+          "startLine": 71,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            73
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c47f0c82e7954027970c7aaa1983b971",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java",
+          "startLine": 47,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            49
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:e0add7a23737474a15a018f7be90736d",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java",
+          "startLine": 135,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            137
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:fba2b7fc839d2e73083105b958277893",
+          "name": "desc",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java",
+          "startLine": 57,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            59
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:32f36129e475bc92d1d8b40534aecbaf",
+          "target": "method:f837a0ae790a5559eda85e226c039715",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "dispTurns"
+          },
+          "line": 40,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:37fa4796003fc56cd57a4ef5f424ef4a",
+          "target": "method:f837a0ae790a5559eda85e226c039715",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "dispTurns"
+          },
+          "line": 49,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:7d93720ffdda03d9f31d230369b9c567",
+          "target": "method:f837a0ae790a5559eda85e226c039715",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "dispTurns"
+          },
+          "line": 126,
+          "column": 55,
+          "provenance": null
+        },
+        {
+          "source": "method:80ed6c372764930aee2dd068ba6b88d9",
+          "target": "method:f837a0ae790a5559eda85e226c039715",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "dispTurns"
+          },
+          "line": 42,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:b6fb5f2371912d72b2c3cda8e55a371c",
+          "target": "method:f837a0ae790a5559eda85e226c039715",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "dispTurns"
+          },
+          "line": 73,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:c47f0c82e7954027970c7aaa1983b971",
+          "target": "method:f837a0ae790a5559eda85e226c039715",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "dispTurns"
+          },
+          "line": 49,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:e0add7a23737474a15a018f7be90736d",
+          "target": "method:f837a0ae790a5559eda85e226c039715",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "dispTurns"
+          },
+          "line": 137,
+          "column": 36,
+          "provenance": null
+        },
+        {
+          "source": "method:fba2b7fc839d2e73083105b958277893",
+          "target": "method:f837a0ae790a5559eda85e226c039715",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "dispTurns"
+          },
+          "line": 59,
+          "column": 36,
+          "provenance": null
+        }
+      ],
+      "total": 8,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Venom.java",
+      "startLine": 38,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        40
+      ],
+      "recursive": false
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java",
+      "startLine": 47,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/CapeOfThorns.java",
+      "startLine": 124,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        126
+      ],
+      "recursive": false
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Drowsy.java",
+      "startLine": 40,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        42
+      ],
+      "recursive": false
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java",
+      "startLine": 71,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        73
+      ],
+      "recursive": false
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java",
+      "startLine": 47,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        49
+      ],
+      "recursive": false
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java",
+      "startLine": 135,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        137
+      ],
+      "recursive": false
+    },
+    {
+      "name": "desc",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java",
+      "startLine": 57,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        59
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 8,
+  "limit": 3000,
+  "truncated": false
+}

@@ -1,0 +1,53 @@
+**setupPatch** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java:14
+**Signature:** `void (Level level, float fill, int clustering, boolean ensurePath)`
+
+```java
+14		protected void setupPatch(Level level, float fill, int clustering, boolean ensurePath){
+15	
+16			if (ensurePath){
+17				PathFinder.setMapSize(width()-2, height()-2);
+18				boolean valid;
+19				do {
+20					patch = Patch.generate(width()-2, height()-2, fill, clustering, true);
+21					int startPoint = 0;
+22					for (Door door : connected.values()) {
+23						if (door.x == left) {
+24							startPoint = xyToPatchCoords(door.x + 1, door.y);
+25							patch[xyToPatchCoords(door.x + 1, door.y)] = false;
+26							patch[xyToPatchCoords(door.x + 2, door.y)] = false;
+27						} else if (door.x == right) {
+28							startPoint = xyToPatchCoords(door.x - 1, door.y);
+29							patch[xyToPatchCoords(door.x - 1, door.y)] = false;
+30							patch[xyToPatchCoords(door.x - 2, door.y)] = false;
+31						} else if (door.y == top) {
+32							startPoint = xyToPatchCoords(door.x, door.y + 1);
+33							patch[xyToPatchCoords(door.x, door.y + 1)] = false;
+34							patch[xyToPatchCoords(door.x, door.y + 2)] = false;
+35						} else if (door.y == bottom) {
+36							startPoint = xyToPatchCoords(door.x, door.y - 1);
+37							patch[xyToPatchCoords(door.x, door.y - 1)] = false;
+38							patch[xyToPatchCoords(door.x, door.y - 2)] = false;
+39						}
+40					}
+41	
+42					PathFinder.buildDistanceMap(startPoint, BArray.not(patch, null));
+43	
+44					valid = true;
+45					for (int i = 0; i < patch.length; i++){
+46						if (!patch[i] && PathFinder.distance[i] == Integer.MAX_VALUE){
+47							valid = false;
+48							break;
+49						}
+50					}
+51				} while (!valid);
+52				PathFinder.setMapSize(level.getWidth(), level.getHeight());
+53			} else {
+54				patch = Patch.generate(width()-2, height()-2, fill, clustering, true);
+55			}
+56		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** xyToPatchCoords (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/PatchRoom.java:88), getWidth (app/src/main/java/com/github/epd/sprout/levels/Level.java:1600), buildDistanceMap (app/src/main/java/com/watabou/utils/PathFinder.java:331), generate (app/src/main/java/com/github/epd/sprout/levels/Patch.java:22), getHeight (app/src/main/java/com/github/epd/sprout/levels/Level.java:1604), setMapSize (app/src/main/java/com/watabou/utils/PathFinder.java:29), not (app/src/main/java/com/github/epd/sprout/utils/BArray.java:48), width (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:94), height (app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:99), PathFinder (app/src/main/java/com/watabou/utils/PathFinder.java:7), Level (app/src/main/java/com/github/epd/sprout/levels/Level.java:93)
+**Called by ←** paint (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/RuinsRoom.java:28), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BurnedRoom.java:27), paint (app/src/main/java/com/github/epd/sprout/levels/rooms/standard/CaveRoom.java:28)

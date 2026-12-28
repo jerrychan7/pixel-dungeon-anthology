@@ -1,0 +1,8 @@
+espd a370e2d785e630e8eeab4d96a7c5199d70431b6b
+porting.ignore/espd/full/mob/round-02/mob.md sha256=144b56ec9cd7bba17a92746c6e9c9901ddf45114e777daac96ed5bb9907da2e7
+porting.ignore/espd/full/mob/targets.txt sha256=8ff8d9723881d0fc3c9c2a751ff49c4634265edbbc4d4ed95f6960864fccbaa6
+
+检查了 1 份文档、0 份源码，共 256 条引用（跳过 0 条外链）：0 个错误，0 个警告。
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Bestiary.java show=5 coverage=5 一致=true 已指到=5 排除=0 未引用文件=0 未指到=0
+PASS app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java show=95 coverage=95 一致=true 已指到=95 排除=0 未引用文件=0 未指到=0
+PASS check=0 targets=2

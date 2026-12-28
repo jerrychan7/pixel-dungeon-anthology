@@ -1,0 +1,37 @@
+error __ENTRY_FAILURE_TEXT__ is not defined
+error __ENTRY_FAILURE_TEXT__ is not defined
+Chrome 159.0.8154.113 http://127.0.0.1:5378/original/?webmcp=trial zh-CN
+read only
+read ready field near 8 choices undefined chars 353
+CDP reply Completed ready undefined undefined false
+goal health done 0
+write [
+  'answer_dialog',
+  'choose_item',
+  'choose_target',
+  'observe',
+  'open_bag',
+  'pick_item',
+  'tap_neighbor',
+  'use_item',
+  'wait_once'
+]
+old after regrant NotFoundError
+read ready field near 8 choices undefined chars 353
+take new observation; no pending plan 0
+fresh verified decisions 1
+error __ENTRY_FAILURE_TEXT__ is not defined
+{ focus: true, state: 'visible', dialogs: [], toolbar: [] }
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Execution context was destroyed, most likely because of a navigation.
+    at pause (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\visible-route.mjs:8:35)
+    at reachStairs (C:\Users\mao-sta\Documents\git\pda-webmcp\webmcp.ignore\visible-route.mjs:28:12)
+    at async file:///C:/Users/mao-sta/Documents/git/pda-webmcp/webmcp.ignore/stage2.mjs:29:282 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v26.15.1

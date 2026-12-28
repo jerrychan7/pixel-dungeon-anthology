@@ -1,0 +1,20 @@
+
+  119				}
+  120				if (candidates.size() > 0) {
+  121					int newPos = Random.element(candidates);
+> 122					Actor.addDelayed(new Pushing(ch, ch.pos, newPos), -1);
+  123	
+  124					ch.pos = newPos;
+  125	
+  126					if (ch instanceof Mob) {
+  127						Dungeon.level.mobPress((Mob) ch);
+  144			m.sprite.turnTo(pos, Dungeon.hero.pos);
+  145	
+  146			if (Dungeon.visible[m.pos]) {
+> 147				CellEmitter.get(pos).burst(Speck.factory(Speck.STAR), 10);
+  148				Sample.INSTANCE.play(Assets.SND_MIMIC);
+  149			}
+  150	
+  151	
+  152			//generate an extra reward for killing the mimic
+

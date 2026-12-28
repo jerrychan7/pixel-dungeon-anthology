@@ -1,0 +1,10 @@
+
+Callers of "BlacksmithRoom" (2):
+
+class com.github.epd.sprout.levels.rooms.standard::BlacksmithRoom (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/standard/BlacksmithRoom.java:13
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:23
+
+method      spawn [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Blacksmith.java:303
+

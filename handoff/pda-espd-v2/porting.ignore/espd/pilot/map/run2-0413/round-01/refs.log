@@ -1,0 +1,3 @@
+$ node scripts/check-refs.ts -- check docs/research/espd/map.md
+
+检查了 1 份文档、0 份源码，共 424 条引用（跳过 0 条外链）：0 个错误，0 个警告。

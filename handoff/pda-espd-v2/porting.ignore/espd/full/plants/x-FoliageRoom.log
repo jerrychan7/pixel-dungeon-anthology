@@ -1,0 +1,9 @@
+**app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java** — 87 lines, 3 symbols · used by 1 file: app/src/main/java/com/github/epd/sprout/levels/FortressLevel.java
+12	import com.github.epd.sprout.plants.BlandfruitBush;
+13	import com.github.epd.sprout.plants.Sungrass;
+16	public class FoliageRoom extends SpecialRoom {
+28				level.plant(new Sungrass.Seed(), level.pointToCell(random()));
+30				level.plant(new BlandfruitBush.Seed(), level.pointToCell(random()));
+32				level.plant(new Sungrass.Seed(), level.pointToCell(random()));
+33				level.plant(new BlandfruitBush.Seed(), level.pointToCell(random()));
+81					light.seed(level, j + level.getWidth() * i, 1);

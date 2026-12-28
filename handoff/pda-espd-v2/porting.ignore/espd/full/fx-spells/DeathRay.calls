@@ -1,0 +1,42 @@
+
+Callers of "DeathRay" — 2 distinct definitions (narrow with --file):
+
+class com.github.epd.sprout.effects::Beam::DeathRay (java) — app/src/main/java/com/github/epd/sprout/effects/Beam.java:40 (11):
+
+method      proc [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:114
+
+method      onComplete [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/MrDestructoSprite.java:49
+
+method      onComplete [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/OrbOfZotSprite.java:49
+
+method      onComplete [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/EyeSprite.java:48
+
+method      fx [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration2.java:97
+
+method      fx [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfDisintegration.java:100
+
+method      onComplete [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/MrDestructo2dot0Sprite.java:49
+
+method      onComplete [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/MagicEyeSprite.java:48
+
+method      attack [instantiates]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:170
+
+method      onComplete [instantiates]
+  app/src/main/java/com/github/epd/sprout/sprites/BrokenRobotSprite.java:49
+
+method      fx [instantiates]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfDisintegration.java:202
+
+
+method com.github.epd.sprout.effects::Beam::DeathRay::DeathRay (java) — app/src/main/java/com/github/epd/sprout/effects/Beam.java:41 (0):
+
+  (no callers)

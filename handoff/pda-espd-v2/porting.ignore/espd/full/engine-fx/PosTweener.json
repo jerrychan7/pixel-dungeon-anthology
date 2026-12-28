@@ -1,0 +1,234 @@
+{
+  "symbol": "PosTweener",
+  "targets": [
+    {
+      "name": "PosTweener",
+      "kind": "class",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java",
+      "startLine": 7,
+      "id": "class:cbf9a30f7ecac09c262756f0af3adc83",
+      "qualifiedName": "com.watabou.noosa.tweeners::PosTweener",
+      "language": "java"
+    },
+    {
+      "name": "PosTweener",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java",
+      "startLine": 14,
+      "id": "method:0487eac6271abc0d2583b30ae4a58ca7",
+      "qualifiedName": "com.watabou.noosa.tweeners::PosTweener::PosTweener",
+      "language": "java"
+    }
+  ],
+  "ambiguous": true,
+  "aggregation": "union",
+  "file": "PosTweener.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "PosTweener",
+        "kind": "class",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java",
+        "startLine": 7,
+        "id": "class:cbf9a30f7ecac09c262756f0af3adc83",
+        "qualifiedName": "com.watabou.noosa.tweeners::PosTweener",
+        "language": "java"
+      },
+      "roots": [
+        "class:cbf9a30f7ecac09c262756f0af3adc83"
+      ],
+      "callers": [
+        {
+          "id": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            25
+          ],
+          "recursive": false
+        },
+        {
+          "id": "namespace:4498a0b04d038681dc882287f83c1663",
+          "name": "com.github.epd.sprout.sprites",
+          "kind": "namespace",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 2,
+          "relationships": [
+            "imports"
+          ],
+          "lines": [
+            6
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0097f9a1c8f399f2799a89a857c64260",
+          "name": "move",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+          "startLine": 125,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            131
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "name": "reset",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+          "startLine": 30,
+          "relationships": [
+            "instantiates"
+          ],
+          "lines": [
+            64
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "namespace:136505ed52570ed6206e1fc5bcf0401e",
+          "target": "class:cbf9a30f7ecac09c262756f0af3adc83",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.PosTweener"
+          },
+          "line": 25,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "namespace:4498a0b04d038681dc882287f83c1663",
+          "target": "class:cbf9a30f7ecac09c262756f0af3adc83",
+          "kind": "imports",
+          "metadata": {
+            "confidence": 0.95,
+            "resolvedBy": "import",
+            "refName": "com.watabou.noosa.tweeners.PosTweener"
+          },
+          "line": 6,
+          "column": 0,
+          "provenance": null
+        },
+        {
+          "source": "method:0097f9a1c8f399f2799a89a857c64260",
+          "target": "class:cbf9a30f7ecac09c262756f0af3adc83",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PosTweener"
+          },
+          "line": 131,
+          "column": 11,
+          "provenance": null
+        },
+        {
+          "source": "method:d54eb10aee7b20bab031b2892eaf193c",
+          "target": "class:cbf9a30f7ecac09c262756f0af3adc83",
+          "kind": "instantiates",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "import",
+            "refName": "PosTweener"
+          },
+          "line": 64,
+          "column": 23,
+          "provenance": null
+        }
+      ],
+      "total": 4,
+      "limit": 3000,
+      "truncated": false
+    },
+    {
+      "definition": {
+        "name": "PosTweener",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/watabou/noosa/tweeners/PosTweener.java",
+        "startLine": 14,
+        "id": "method:0487eac6271abc0d2583b30ae4a58ca7",
+        "qualifiedName": "com.watabou.noosa.tweeners::PosTweener::PosTweener",
+        "language": "java"
+      },
+      "roots": [
+        "method:0487eac6271abc0d2583b30ae4a58ca7"
+      ],
+      "callers": [],
+      "edges": [],
+      "total": 0,
+      "limit": 3000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        25
+      ],
+      "recursive": false
+    },
+    {
+      "name": "com.github.epd.sprout.sprites",
+      "kind": "namespace",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 2,
+      "relationships": [
+        "imports"
+      ],
+      "lines": [
+        6
+      ],
+      "recursive": false
+    },
+    {
+      "name": "move",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/CharSprite.java",
+      "startLine": 125,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        131
+      ],
+      "recursive": false
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/sprites/MissileSprite.java",
+      "startLine": 30,
+      "relationships": [
+        "instantiates"
+      ],
+      "lines": [
+        64
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 4,
+  "limit": 3000,
+  "truncated": false
+}

@@ -1,0 +1,159 @@
+**app/src/main/java/com/github/epd/sprout/items/misc/MiscEquippable.java** — 157 lines, 19 symbols · used by 4 files: app/src/main/java/com/github/epd/sprout/items/misc/AutoPotion.java, app/src/main/java/com/github/epd/sprout/items/misc/Spectacles.java, app/src/main/java/com/github/epd/sprout/items/KindofMisc.java, app/src/main/java/com/github/epd/sprout/actors/buffs/Buff.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Char;
+6	import com.github.epd.sprout.actors.buffs.Buff;
+7	import com.github.epd.sprout.actors.hero.Hero;
+8	import com.github.epd.sprout.items.Item;
+9	import com.github.epd.sprout.items.KindofMisc;
+10	import com.github.epd.sprout.messages.Messages;
+11	import com.watabou.utils.Random;
+12	
+13	import java.util.ArrayList;
+14	
+15	public class MiscEquippable extends KindofMisc {
+16	
+17		public String cursedDesc() {
+18			return Messages.get(this, "cursed", this);
+19		}
+20	
+21		protected Buff buff;
+22	
+23		@Override
+24		public ArrayList<String> actions(Hero hero) {
+25			ArrayList<String> actions = super.actions(hero);
+26			actions.add(isEquipped(hero) ? AC_UNEQUIP : AC_EQUIP);
+27			return actions;
+28		}
+29	
+30		@Override
+31		public void activate(Char ch) {
+32			buff = buff();
+33			buff.attachTo(ch);
+34		}
+35	
+36		@Override
+37		public boolean doUnequip(Hero hero, boolean collect, boolean single) {
+38			if (super.doUnequip(hero, collect, single)) {
+39	
+40				hero.remove(buff);
+41				buff = null;
+42	
+43				return true;
+44	
+45			} else {
+46	
+47				return false;
+48	
+49			}
+50		}
+51	
+52		@Override
+53		public Item upgrade() {
+54	
+55			super.upgrade();
+56	
+57			if (buff != null) {
+58	
+59				Char owner = buff.target;
+60				buff.detach();
+61				if ((buff = buff()) != null) {
+62					buff.attachTo(owner);
+63				}
+64			}
+65	
+66			return this;
+67		}
+68	
+69	
+70		@Override
+71		public String name() {
+72			return name;
+73		}
+74	
+75		@Override
+76		public String desc() {
+77			return Messages.get(this, "desc");
+78		}
+79	
+80		@Override
+81		public String info() {
+82			if (isEquipped(Dungeon.hero)) {
+83	
+84				return desc();
+85	
+86	
+87			} else if (cursed && cursedKnown) {
+88	
+89				return desc();
+90	
+91			} else {
+92	
+93				return desc();
+94	
+95			}
+96		}
+97	
+98	
+99		@Override
+100		public Item random() {
+101			if (Random.Float() < 0.3f) {
+102				level = -Random.Int(1, 3);
+103				cursed = true;
+104			} else
+105				level = Random.Int(1, 2);
+106			return this;
+107		}
+108	
+109	
+110		@Override
+111		public int price() {
+112			int price = 75;
+113			if (cursed && cursedKnown) {
+114				price /= 2;
+115			}
+116			if (levelKnown) {
+117				if (level > 0) {
+118					price *= (level + 1);
+119				} else if (level < 0) {
+120					price /= (1 - level);
+121				}
+122			}
+123			if (price < 1) {
+124				price = 1;
+125			}
+126			return price;
+127		}
+128	
+129		protected MiscBuff buff() {
+130			return null;
+131		}
+132	
+133	
+134		public class MiscBuff extends Buff {
+135	
+136			public int level;
+137	
+138			public MiscBuff() {
+139				level = MiscEquippable.this.level;
+140			}
+141	
+142			@Override
+143			public boolean attachTo(Char target) {
+144	
+145				return super.attachTo(target);
+146			}
+147	
+148			@Override
+149			public boolean act() {
+150	
+151				spend(TICK);
+152	
+153				return true;
+154			}
+155		}
+156	}
+157	

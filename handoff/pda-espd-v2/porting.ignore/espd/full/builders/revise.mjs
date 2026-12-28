@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+let text=fs.readFileSync('round-01/builders.md','utf8');
+const base='/pd.ignore/espd/app/src/main/java/com/',s=base+'github/epd/sprout/',l=s+'levels/';
+const dirs={B:l+'builders/',P:l+'painters/',R:l+'rooms/',L:l,S:s,U:base+'watabou/utils/'};
+function change(a,b){if(text.split(a).length!==2)throw Error(a);text=text.replace(a,b)}
+change('控制直线偏角、主路比例与额外房数的权重','默认直线偏角为 45°、主路比例为 0.67、额外房数权重为 `[1,0,0]`');
+change('分别给主路和分支抽走廊数、给未连接邻居抽连边机会','分别按 `[2,6,2]` 和 `[5,4,1]` 给主路和分支抽走廊数，另给未连接邻居抽连边机会');
+change('用指数二并随机强度、相位','用指数二，先用 `Float(0.55,0.85)` 抽强度，再用 `Float(0,0.5)` 抽相位');
+change('失败仍可能留下邻居；','[摆放时](B/Builder#placeRoom:226-228)调用的是 `next.connect(prev)`，只对新房动态派发整房检查；反过来调用会绕过新房的特殊限制。失败仍可能留下邻居；');
+change('这不禁止闭环另补走廊。','这不禁止闭环另补走廊。下水道首领和天狗巢穴分别加入[鼠王房](R/special/RatKingRoom#canConnect)和[另一种鼠王房](R/special/RatKingRoom2#canConnect)，只接受空房作邻接对象；若分支起房抽到入口或补环的连接房，重抽方向也过不了这一检查，得等下一次重选起房。三层共用的[入口子类](R/standard/SewerBossEntranceRoom#canConnect)还拒绝顶边中间三格和 `top+1` 这一行，定门时也要调用双方的点检查。');
+change('返回空，不能凭空补一个合法位置。','返回空，[门构造器](R/Room#Door:325-327)转交给[点复制构造器](U/Point#Point:17-20)后当场读空对象的横坐标抛错，不会写入双方映射或返回假。');
+change('水立即写，所以草不能覆盖水。','例如[烧毁房间](R/standard/BurnedRoom#paint:26-52,canModifyTerrain,canPlaceTrap)自己的斑块即使随机写回空地，也会拒绝改地形和列入房间陷阱候选；不能只看地形编号。水立即写，所以草不能覆盖水。');
+change('权重下标决定八种隐藏陷阱，未命中不写。','只有全局层和权重都可用时才可能按下标分派八种隐藏陷阱，未命中不写。[普通新层](S/Dungeon#newLevel:582-596,newLevel:682-682)先清全局层，再用局部变量创建关卡；若只强开数量且限额后仍有次数，首次读全局地图就会解引用空对象。即便全局有效且命中空地，未赋值的权重也会在[读取数组长度](U/Random#chances:41-45)时抛错。');
+change('接受空地或水，其他格重试，结束重建标志。','只接受精确的普通空地或 `WATER`，其他格重试，结束重建标志。此前[建立标志时](L/Level#buildFlagMaps:892-902)中间各行的水根据四邻不可拼接位从[编号 48](L/Terrain#WATER_TILES,WATER)起累加到至多 63，只有 63 等于 `WATER`，不是所有水格都能布陷阱。');
+change('以下 `w` 是新宽度','各层的水草参数以下用「对应感觉时填充率/其余填充率，平滑次数」表示，固定值不分感觉。以下 `w` 是新宽度');
+change('依感觉增水或草','用水 0.85/0.30，5 次；草 0.80/0.20，4 次');
+change('固定低填充率。','固定水 0.10，4 次；草 0.10，3 次。');
+change('按感觉配水草','用水 0.90/0.30，4 次；草 0.80/0.20，3 次');
+change('固定低值。','同墓穴。');
+change('及固定低水草的','（参数同监狱层）及与墓穴同参数的');
+change('用相同水草配置','都用水 0.85/0.30，6 次；草 0.65/0.15，3 次');
+change('继承洞穴层。','继承洞穴层。\n- [矿区创建物品时](L/MineLevel#createItems,decorate)还会在[建标志、清墙、生成怪物之后](L/Level#create:336-348)调用无参装饰：宽高都超过三的标准房，对连向标准房或隧道房的门再抽三分之一改装饰空地，全图普通墙再抽三分之一装饰，重算 `setPar`。若下一层不是[首领层](S/Dungeon#bossLevel:714-717)，相邻未连标准房共墙坐标差至少五时还把中段写成路障；深度 65 虽先清裂隙，66 不是首领层，仍会执行。之后才转到[常规物品生成和布陷阱](L/RegularLevel#createItems:334-335,placeTraps)重建标志。');
+change('用[大厅地形生成器]','用水 0.70/0.15，6 次；草 0.65/0.10，3 次。[大厅地形生成器]');
+change('不更新标志。分别见','不更新标志。[Level.set](L/Level#set:953-965)则传全局当前层调静态写格，随后自己更新该格的通行、遮挡、水等标志，不能把这一步并入生成时的写格。三种写法分别见');
+change('底层所需具体房型、走廊候选和守卫经 `classOf` 登记表取','底层单独引用的具体房型和守卫经 `classOf` 登记表取；布局器只调 `ConnectionRoom.createRoom`，走廊候选按深度把编号与权重一起放在 `src/content/`，保留零权重和顺序，启动时由 `ConnectionRoom.register` 收齐构造器。漏登记是开发错误，不让上游实例化异常的处理吞掉');
+const result=text.replace(/\]\(([BPRLSU])\/([^#]+)#/g,(_,k,p)=>`](${dirs[k]}${p}.java#`);
+fs.writeFileSync('revision.md',result,{flag:'wx'});

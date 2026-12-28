@@ -1,0 +1,3 @@
+Callers of "virtual" (1):
+method com.github.epd.sprout.items::Item::virtual (java) — items/Item.java:441
+  QuickSlot.java:76

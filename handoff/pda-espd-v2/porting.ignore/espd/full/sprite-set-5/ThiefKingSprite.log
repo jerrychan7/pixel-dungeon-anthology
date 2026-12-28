@@ -1,0 +1,123 @@
+**app/src/main/java/com/github/epd/sprout/sprites/ThiefKingSprite.java** — 121 lines, 12 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/actors/mobs/ThiefKing.java, app/src/main/java/com/watabou/utils/Callback.java, app/src/main/java/com/github/epd/sprout/sprites/MobSprite.java
+
+1	
+2	package com.github.epd.sprout.sprites;
+3	
+4	import com.github.epd.sprout.Assets;
+5	import com.github.epd.sprout.Dungeon;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Buff;
+9	import com.github.epd.sprout.actors.buffs.Poison;
+10	import com.github.epd.sprout.actors.buffs.Slow;
+11	import com.github.epd.sprout.items.weapon.missiles.Dart;
+12	import com.github.epd.sprout.levels.Level;
+13	import com.github.epd.sprout.scenes.GameScene;
+14	import com.watabou.noosa.TextureFilm;
+15	import com.watabou.utils.Callback;
+16	import com.watabou.utils.Random;
+17	
+18	public class ThiefKingSprite extends MobSprite {
+19	
+20		private static final float DURATION = 2f;
+21		private Animation cast;
+22	
+23	
+24		public ThiefKingSprite() {
+25			super();
+26	
+27			texture(Assets.THIEFKING);
+28	
+29			TextureFilm frames = new TextureFilm(texture, 16, 16);
+30	
+31			idle = new Animation(2, true);
+32			idle.frames(frames, 0, 0, 0, 0);
+33	
+34			run = new Animation(15, false);
+35			run.frames(frames, 1, 2, 3, 4, 5);
+36	
+37			attack = new Animation(15, false);
+38			attack.frames(frames, 6, 7, 8);
+39	
+40			cast = new Animation(15, false);
+41			cast.frames(frames, 9, 10);
+42	
+43			die = new Animation(8, false);
+44			die.frames(frames, 11, 12, 13, 14);
+45	
+46			play(run.clone());
+47		}
+48	
+49		@Override
+50		public void link(Char ch) {
+51			super.link(ch);
+52			add(State.LEVITATING);
+53		}
+54	
+55		@Override
+56		public void die() {
+57			super.die();
+58			remove(State.LEVITATING);
+59		}
+60	
+61		@Override
+62		public void move(int from, int to) {
+63	
+64			place(to);
+65	
+66			play(run);
+67			turnTo(from, to);
+68	
+69			isMoving = true;
+70	
+71			if (Level.water[to]) {
+72				GameScene.ripple(to);
+73			}
+74		}
+75	
+76	
+77		@Override
+78		public void attack(int cell) {
+79			if (!Dungeon.level.adjacent(cell, ch.pos)) {
+80				Char enemy = Actor.findChar(cell);
+81				((MissileSprite) parent.recycle(MissileSprite.class)).reset(ch.pos,
+82						cell, new Dart(), new Callback() {
+83							@Override
+84							public void call() {
+85								ch.onAttackComplete();
+86							}
+87						});
+88	
+89	
+90				if (Random.Int(10) == 0) {
+91					Buff.affect(enemy, Slow.class, Slow.duration(enemy) / 2);
+92				}
+93	
+94				if (Random.Int(10) == 0) {
+95					Buff.affect(enemy, Poison.class).set(Random.Int(7, 9) * Poison.durationFactor(enemy));
+96				}
+97	
+98				play(cast);
+99				turnTo(ch.pos, cell);
+100	
+101			} else {
+102	
+103				super.attack(cell);
+104	
+105			}
+106		}
+107	
+108		@Override
+109		public void onComplete(Animation anim) {
+110			if (anim == run) {
+111				synchronized (this) {
+112					isMoving = false;
+113					idle();
+114					notifyAll();
+115				}
+116			} else {
+117				super.onComplete(anim);
+118			}
+119		}
+120	}
+121	

@@ -1,0 +1,1005 @@
+{
+  "symbol": "storeInBundle",
+  "targets": [
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+      "startLine": 57,
+      "id": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+      "qualifiedName": "com.github.epd.sprout.actors::Actor::storeInBundle",
+      "language": "java"
+    }
+  ],
+  "ambiguous": false,
+  "aggregation": "definition",
+  "file": "actors/Actor.java",
+  "filteredOut": false,
+  "definitions": [
+    {
+      "definition": {
+        "name": "storeInBundle",
+        "kind": "method",
+        "filePath": "app/src/main/java/com/github/epd/sprout/actors/Actor.java",
+        "startLine": 57,
+        "id": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+        "qualifiedName": "com.github.epd.sprout.actors::Actor::storeInBundle",
+        "language": "java"
+      },
+      "roots": [
+        "method:24f9a5ffa7c6c4a6d1f78f085fee99c5"
+      ],
+      "callers": [
+        {
+          "id": "method:0269071888b4c9d1d7d5cb2d87638267",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            37
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:0dd445572f05211f0ff3cf1e8aa3e647",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Sungrass.java",
+          "startLine": 139,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            141
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1ba680e2500dc74e85c7f64c89690e56",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java",
+          "startLine": 20,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:1c654502d34876f243460a3ea72e8980",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:23a9bb91ddad4e6f8624a79b3a1c0571",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java",
+          "startLine": 34,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            36
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:29ac59bfb774c3021852765847be7b36",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:2b80afcfa02b09334367264f58f83dd8",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+          "startLine": 8,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            8
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:35af23732d6233ca27c37e8fb9511b21",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java",
+          "startLine": 18,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:37104060d847cb99ee2f65fd9cb0f244",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java",
+          "startLine": 70,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            72
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3767bea7860a5405bb86961b9890fd26",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java",
+          "startLine": 20,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:3d1571f794d956c6bb4a1932c7cef2a9",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java",
+          "startLine": 17,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            19
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:4cf9f73f787ac0fe1bead2c79b84034b",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+          "startLine": 183,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            185
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:540339b0000a07b616ca8a20f9932738",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+          "startLine": 121,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            123
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:6ebf03a690999c943284bab239cadfff",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java",
+          "startLine": 16,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            18
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:765b3b75b08863897dbfb09f0e9a7a09",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java",
+          "startLine": 18,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:7e5e2a0c777885c84ad76cd4a438a83f",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java",
+          "startLine": 20,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            22
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:8159bb2afdbc02c920ef26332e63736d",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java",
+          "startLine": 18,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            20
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:861cb77fa5cbccb24f3ad814685e132b",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+          "startLine": 31,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            33
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:99a782acad5baab919dc14b898c2da49",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java",
+          "startLine": 22,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            24
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:9e7e31e32be208d8b644daec89bac4d5",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+          "startLine": 314,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            316
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:a3a3386c757b6b03af5eac574dc973bf",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java",
+          "startLine": 21,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            23
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:b27b17eda84ff52a688a965a80985894",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java",
+          "startLine": 14,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            16
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:c30bacd7ed78612b08ff9aa27460ff42",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+          "startLine": 27,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            29
+          ],
+          "recursive": false
+        },
+        {
+          "id": "method:d39283a8ff6316e3ef843aae2895703c",
+          "name": "storeInBundle",
+          "kind": "method",
+          "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+          "startLine": 95,
+          "relationships": [
+            "calls"
+          ],
+          "lines": [
+            98
+          ],
+          "recursive": false
+        }
+      ],
+      "edges": [
+        {
+          "source": "method:0269071888b4c9d1d7d5cb2d87638267",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 37,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:0dd445572f05211f0ff3cf1e8aa3e647",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 141,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:1ba680e2500dc74e85c7f64c89690e56",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 22,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:1c654502d34876f243460a3ea72e8980",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 16,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:23a9bb91ddad4e6f8624a79b3a1c0571",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 36,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:29ac59bfb774c3021852765847be7b36",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 16,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:2b80afcfa02b09334367264f58f83dd8",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "synthesizedBy": "interface-impl",
+            "via": "storeInBundle",
+            "registeredAt": "app/src/main/java/com/github/epd/sprout/actors/Actor.java:57"
+          },
+          "line": 8,
+          "provenance": "heuristic"
+        },
+        {
+          "source": "method:35af23732d6233ca27c37e8fb9511b21",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 20,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:37104060d847cb99ee2f65fd9cb0f244",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 72,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:3767bea7860a5405bb86961b9890fd26",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 22,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:3d1571f794d956c6bb4a1932c7cef2a9",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 19,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:4cf9f73f787ac0fe1bead2c79b84034b",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 185,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:540339b0000a07b616ca8a20f9932738",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 123,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:6ebf03a690999c943284bab239cadfff",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 18,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:765b3b75b08863897dbfb09f0e9a7a09",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 20,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:7e5e2a0c777885c84ad76cd4a438a83f",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 22,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:8159bb2afdbc02c920ef26332e63736d",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 20,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:861cb77fa5cbccb24f3ad814685e132b",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 33,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:99a782acad5baab919dc14b898c2da49",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 24,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:9e7e31e32be208d8b644daec89bac4d5",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 316,
+          "column": 3,
+          "provenance": null
+        },
+        {
+          "source": "method:a3a3386c757b6b03af5eac574dc973bf",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 23,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:b27b17eda84ff52a688a965a80985894",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 16,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:c30bacd7ed78612b08ff9aa27460ff42",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 29,
+          "column": 2,
+          "provenance": null
+        },
+        {
+          "source": "method:d39283a8ff6316e3ef843aae2895703c",
+          "target": "method:24f9a5ffa7c6c4a6d1f78f085fee99c5",
+          "kind": "calls",
+          "metadata": {
+            "confidence": 0.9,
+            "resolvedBy": "exact-match",
+            "refName": "storeInBundle"
+          },
+          "line": 98,
+          "column": 2,
+          "provenance": null
+        }
+      ],
+      "total": 24,
+      "limit": 100000,
+      "truncated": false
+    }
+  ],
+  "callers": [
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/PinCushion.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        37
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Sungrass.java",
+      "startLine": 139,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        141
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/LokisPoison.java",
+      "startLine": 20,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/BerryRegeneration.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java",
+      "startLine": 34,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        36
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Barkskin.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/watabou/utils/Bundlable.java",
+      "startLine": 8,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        8
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java",
+      "startLine": 18,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Viscosity.java",
+      "startLine": 70,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        72
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Poison.java",
+      "startLine": 20,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Terror.java",
+      "startLine": 17,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        19
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+      "startLine": 183,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        185
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/plants/Earthroot.java",
+      "startLine": 121,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        123
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Charm.java",
+      "startLine": 16,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        18
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Shadows.java",
+      "startLine": 18,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Bleeding.java",
+      "startLine": 20,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        22
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FullMoonStrength.java",
+      "startLine": 18,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        20
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java",
+      "startLine": 31,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        33
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/FireImbue.java",
+      "startLine": 22,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        24
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/items/artifacts/TimekeepersHourglass.java",
+      "startLine": 314,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        316
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/CountDown.java",
+      "startLine": 21,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        23
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/SnipersMark.java",
+      "startLine": 14,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        16
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/buffs/Hunger.java",
+      "startLine": 27,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        29
+      ],
+      "recursive": false
+    },
+    {
+      "name": "storeInBundle",
+      "kind": "method",
+      "filePath": "app/src/main/java/com/github/epd/sprout/actors/Char.java",
+      "startLine": 95,
+      "relationships": [
+        "calls"
+      ],
+      "lines": [
+        98
+      ],
+      "recursive": false
+    }
+  ],
+  "total": 24,
+  "limit": 100000,
+  "truncated": false
+}

@@ -1,0 +1,143 @@
+**app/src/main/java/com/github/epd/sprout/items/misc/Towel.java** — 141 lines, 15 symbols · used by 3 files: app/src/main/java/com/github/epd/sprout/levels/SokobanIntroLevel.java, app/src/main/java/com/github/epd/sprout/windows/WndOtiluke.java, app/src/main/java/com/github/epd/sprout/items/Item.java
+
+1	
+2	package com.github.epd.sprout.items.misc;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.actors.Actor;
+6	import com.github.epd.sprout.actors.buffs.Bleeding;
+7	import com.github.epd.sprout.actors.buffs.Buff;
+8	import com.github.epd.sprout.actors.buffs.Ooze;
+9	import com.github.epd.sprout.actors.hero.Hero;
+10	import com.github.epd.sprout.actors.mobs.Mob;
+11	import com.github.epd.sprout.actors.mobs.pets.PET;
+12	import com.github.epd.sprout.items.Item;
+13	import com.github.epd.sprout.messages.Messages;
+14	import com.github.epd.sprout.sprites.ItemSpriteSheet;
+15	import com.github.epd.sprout.utils.GLog;
+16	import com.watabou.utils.PathFinder;
+17	
+18	import java.util.ArrayList;
+19	
+20	public class Towel extends Item {
+21	
+22		{
+23			defaultAction = AC_TOWEL;
+24		}
+25	
+26		private static final String TXT_APPLY = Messages.get(Towel.class, "apply");
+27		private static final String TXT_END = Messages.get(Towel.class, "end");
+28	
+29		public static final float TIME_TO_USE = 1;
+30	
+31		public static final String AC_TOWEL = Messages.get(Towel.class, "ac_apply");
+32		public static final String AC_TOWEL_PET = Messages.get(Towel.class, "ac_pet");
+33	
+34		{
+35			name = Messages.get(this, "name");
+36			image = ItemSpriteSheet.TOWEL;
+37			level = 10;
+38	
+39		}
+40	
+41	
+42		@Override
+43		public ArrayList<String> actions(Hero hero) {
+44			ArrayList<String> actions = super.actions(hero);
+45	
+46			actions.add(AC_TOWEL);
+47	
+48			if (checkpet() != null && checkpetNear()) {
+49				actions.add(AC_TOWEL_PET);
+50			}
+51	
+52			return actions;
+53		}
+54	
+55		private PET checkpet() {
+56			for (Mob mob : Dungeon.level.mobs) {
+57				if (mob instanceof PET) {
+58					return (PET) mob;
+59				}
+60			}
+61			return null;
+62		}
+63	
+64		private boolean checkpetNear() {
+65			Hero hero = Dungeon.hero;
+66			for (int n : PathFinder.NEIGHBOURS8) {
+67				int c = hero.pos + n;
+68				if (Actor.findChar(c) instanceof PET) {
+69					return true;
+70				}
+71			}
+72			return false;
+73		}
+74	
+75	
+76		@Override
+77		public void execute(Hero hero, String action) {
+78	
+79	
+80			if (action == AC_TOWEL) {
+81	
+82				Buff.detach(hero, Bleeding.class);
+83				Buff.detach(hero, Ooze.class);
+84				Dungeon.observe();
+85	
+86				GLog.i(TXT_APPLY);
+87	
+88				//	  level -= 1;
+89				if (level == 0) {
+90					detach(Dungeon.hero.belongings.backpack);
+91					GLog.n(TXT_END);
+92				}
+93	
+94	
+95			} else if (action == AC_TOWEL_PET) {
+96	
+97				PET pet = checkpet();
+98	
+99				Buff.detach(pet, Bleeding.class);
+100				Buff.detach(pet, Ooze.class);
+101				Dungeon.observe();
+102	
+103				GLog.i(TXT_APPLY);
+104	
+105				level -= 1;
+106				if (level == 0) {
+107					detach(Dungeon.hero.belongings.backpack);
+108					GLog.n(TXT_END);
+109				}
+110	
+111	
+112			} else {
+113	
+114				super.execute(hero, action);
+115			}
+116		}
+117	
+118		@Override
+119		public int price() {
+120			return 500 * quantity;
+121		}
+122	
+123	
+124		@Override
+125		public boolean isUpgradable() {
+126			return false;
+127		}
+128	
+129		@Override
+130		public boolean isIdentified() {
+131			return true;
+132		}
+133	
+134	
+135		@Override
+136		public String info() {
+137			return Messages.get(this, "desc");
+138		}
+139	
+140	}
+141	

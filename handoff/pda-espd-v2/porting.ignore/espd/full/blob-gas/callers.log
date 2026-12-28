@@ -1,0 +1,708 @@
+
+Callers of "Blob" (45):
+
+class com.github.epd.sprout.actors.blobs::Blob (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:12
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:6
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:6
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java:3
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:6
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:6
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:6
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:9
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:7
+
+namespace   com.github.epd.sprout.effects [imports]
+  app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java:6
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FireTrap.java:5
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java:6
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:5
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/ParalyticTrap.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:7
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/ToxicTrap.java:6
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java:6
+
+namespace   com.github.epd.sprout.levels [imports]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:10
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:8
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:5
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:6
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:7
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:8
+
+namespace   com.github.epd.sprout.items [imports]
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:5
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:6
+
+namespace   com.github.epd.sprout.items.scrolls [imports]
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:6
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:8
+
+namespace   com.github.epd.sprout.scenes [imports]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:14
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:9
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:6
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:5
+
+namespace   com.github.epd.sprout.windows [imports]
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:6
+
+field       blobs [references]
+  app/src/main/java/com/github/epd/sprout/levels/Level.java:155
+
+field       blob [references]
+  app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java:12
+
+method      volumeAt [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:218
+
+method      addBlobSprite [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:541
+
+method      BlobEmitter [references]
+  app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java:14
+
+method      add [references]
+  app/src/main/java/com/github/epd/sprout/scenes/GameScene.java:590
+
+
+Callers of "ConfusionGas" (9):
+
+class com.github.epd.sprout.actors.blobs::ConfusionGas (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/ConfusionGas.java:13
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:4
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:7
+
+namespace   com.github.epd.sprout.items.bombs [imports]
+  app/src/main/java/com/github/epd/sprout/items/bombs/DizzyBomb.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:9
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java:4
+
+
+Callers of "CorruptGas" (8):
+
+class com.github.epd.sprout.actors.blobs::CorruptGas (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/CorruptGas.java:19
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:8
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:5
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:8
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:10
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:8
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:6
+
+
+Callers of "Fire" (16):
+
+class com.github.epd.sprout.actors.blobs::Fire (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Fire.java:21
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:6
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:7
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:10
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/FireTrap.java:6
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Icecap.java:6
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:8
+
+namespace   com.github.epd.sprout.items.food [imports]
+  app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:6
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:9
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:8
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:8
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:7
+
+namespace   com.github.epd.sprout.items.weapon.missiles [imports]
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:7
+
+method      affect [references]
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:18
+
+
+Callers of "Foliage" (2):
+
+class com.github.epd.sprout.actors.blobs::Foliage (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Foliage.java:15
+namespace   com.github.epd.sprout.levels.rooms.special [imports]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:5
+
+method      paint [instantiates]
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:77
+
+
+Callers of "Freezing" (4):
+
+class com.github.epd.sprout.actors.blobs::Freezing (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:15
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:8
+
+namespace   com.github.epd.sprout.plants [imports]
+  app/src/main/java/com/github/epd/sprout/plants/Icecap.java:7
+
+namespace   com.github.epd.sprout.actors [imports]
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:8
+
+
+Callers of "GooWarn" (1):
+
+class com.github.epd.sprout.actors.blobs::GooWarn (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/GooWarn.java:9
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:8
+
+
+Callers of "ParalyticGas" (7):
+
+class com.github.epd.sprout.actors.blobs::ParalyticGas (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/ParalyticGas.java:13
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:9
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:6
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/ParalyticTrap.java:7
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:11
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:9
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java:5
+
+
+Callers of "Regrowth" (2):
+
+class com.github.epd.sprout.actors.blobs::Regrowth (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Regrowth.java:15
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:8
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:12
+
+
+Callers of "StenchGas" (6):
+
+class com.github.epd.sprout.actors.blobs::StenchGas (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/StenchGas.java:12
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:10
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:7
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:12
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:9
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java:6
+
+
+Callers of "ToxicGas" (48):
+
+class com.github.epd.sprout.actors.blobs::ToxicGas (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/ToxicGas.java:15
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/MirrorImage.java:6
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:11
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java:8
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/MagicImmunity.java:8
+
+namespace   com.github.epd.sprout.items.armor.glyphs [imports]
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:7
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java:4
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/King.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Otiluke.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SokobanSentinel.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AlbinoPiranha.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingBomb.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tower.java:10
+
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Assassin.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo2dot0.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MineSentinel.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/AdultDragonViolet.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Sentinel.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/LitTower.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/SeekingClusterBomb.java:6
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/CrabKing.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:9
+
+namespace   com.github.epd.sprout.levels.traps [imports]
+  app/src/main/java/com/github/epd/sprout/levels/traps/ToxicTrap.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Wraith.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/OrbOfZotMob.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/PoisonGoo.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Piranha.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DemonGoo.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Statue.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguDen.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/RedWraith.java:7
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:13
+
+namespace   com.github.epd.sprout.items.artifacts [imports]
+  app/src/main/java/com/github/epd/sprout/items/artifacts/DriedRose.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/TenguEscape.java:8
+
+namespace   com.github.epd.sprout.items.rings [imports]
+  app/src/main/java/com/github/epd/sprout/items/rings/RingOfElements.java:4
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/MrDestructo.java:8
+
+namespace   com.github.epd.sprout.actors.mobs.npcs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/BrokenRobot.java:9
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:9
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/ShadowYog.java:8
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Tengu.java:10
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/GreyRat.java:10
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java:7
+
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:7
+
+
+Callers of "VenomGas" (4):
+
+class com.github.epd.sprout.actors.blobs::VenomGas (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/VenomGas.java:12
+namespace   com.github.epd.sprout.items.potions [imports]
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfPurity.java:12
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:6
+
+namespace   com.github.epd.sprout.items.wands [imports]
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:14
+
+namespace   com.github.epd.sprout.actors.buffs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/buffs/GasesImmunity.java:8
+
+
+Callers of "Web" (2):
+
+class com.github.epd.sprout.actors.blobs::Web (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Web.java:14
+namespace   com.github.epd.sprout.actors.mobs [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:6
+
+namespace   com.github.epd.sprout.actors.mobs.pets [imports]
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:7
+
+
+Callers of "seed" (39):
+
+method com.github.epd.sprout.actors.blobs::Blob::seed (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:178
+method      paint
+  app/src/main/java/com/github/epd/sprout/levels/rooms/special/FoliageRoom.java:81
+
+method      seed
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Alchemy.java:42
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLiquidFlame.java:42
+
+method      seed
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:208
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/DewVial.java:263
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:419
+
+method      seed
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Alter.java:37
+
+method      doAttack
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Goo.java:124, 156
+
+method      doRead
+  app/src/main/java/com/github/epd/sprout/items/scrolls/ScrollOfRegrowth.java:41
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/ParalyticTrap.java:16
+
+method      commonEffect
+  app/src/main/java/com/github/epd/sprout/items/wands/RandomWand.java:103, 144, 147, 150, 153, 156
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfLevitation.java:36
+
+method      defenseProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:397
+
+method      couch
+  app/src/main/java/com/github/epd/sprout/plants/Flytrap.java:55
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Kupua.java:64
+
+method      damage
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Gullin.java:90
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:94
+
+method      couch
+  app/src/main/java/com/github/epd/sprout/plants/Phaseshift.java:55
+
+method      move
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Spinner.java:77
+
+method      growPlant
+  app/src/main/java/com/github/epd/sprout/items/artifacts/SandalsOfNature.java:104
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/Yog.java:517
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/mobs/DM300.java:93
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfParalyticGas.java:33
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Ghost.java:471
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfVenom.java:26
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryShuriken.java:42
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/actors/mobs/npcs/Wandmaker.java:290
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfRegrowth.java:48
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Firebloom.java:28
+
+method      proc
+  app/src/main/java/com/github/epd/sprout/items/armor/glyphs/Stench.java:33
+
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFirebolt.java:39, 45
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfToxicGas.java:33
+
+method      onThrow
+  app/src/main/java/com/github/epd/sprout/items/weapon/missiles/IncendiaryDart.java:42
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/ToxicTrap.java:16
+
+method      trigger
+  app/src/main/java/com/github/epd/sprout/levels/traps/FireTrap.java:17
+
+method      execute
+  app/src/main/java/com/github/epd/sprout/items/food/JackOLantern.java:50, 67, 71
+
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/ToxicImbue.java:37
+
+method      attackProc
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/Spider.java:87, 91
+
+method      zap
+  app/src/main/java/com/github/epd/sprout/actors/mobs/pets/RedDragon.java:143
+
+
+Callers of "clear" (3):
+
+method com.github.epd.sprout.actors.blobs::Blob::clear (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:188
+method      clear
+  app/src/main/java/com/github/epd/sprout/actors/Actor.java:90
+
+method      splash
+  app/src/main/java/com/github/epd/sprout/items/potions/Potion.java:286
+
+method      affect
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:32
+
+
+Callers of "cur" (0):
+
+field com.github.epd.sprout.actors.blobs::Blob::cur (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:20
+[i] No callers found for "cur"
+
+Callers of "volume" (0):
+
+field com.github.epd.sprout.actors.blobs::Blob::volume (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:18
+[i] No callers found for "volume"
+
+Callers of "area" (0):
+
+field com.github.epd.sprout.actors.blobs::Blob::area (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:25
+[i] No callers found for "area"
+
+Callers of "emitter" (0):
+
+field com.github.epd.sprout.actors.blobs::Blob::emitter (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:23
+[i] No callers found for "emitter"
+
+Callers of "setupArea" (2):
+
+method com.github.epd.sprout.actors.blobs::Blob::setupArea (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:113
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:97
+
+method      emit
+  app/src/main/java/com/github/epd/sprout/effects/BlobEmitter.java:30
+
+
+Callers of "tileDesc" (1):
+
+method com.github.epd.sprout.actors.blobs::Blob::tileDesc (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:194
+method      WndInfoCell
+  app/src/main/java/com/github/epd/sprout/windows/WndInfoCell.java:52, 56
+
+
+Callers of "volumeAt" (1):
+
+method com.github.epd.sprout.actors.blobs::Blob::volumeAt (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Blob.java:218
+method      act
+  app/src/main/java/com/github/epd/sprout/actors/buffs/Burning.java:93
+
+
+Callers of "affect" (4):
+
+method com.github.epd.sprout.actors.blobs::Freezing::affect (java) — app/src/main/java/com/github/epd/sprout/actors/blobs/Freezing.java:18
+method      onZap
+  app/src/main/java/com/github/epd/sprout/items/wands/WandOfFrost.java:67
+
+method      attack
+  app/src/main/java/com/github/epd/sprout/actors/Char.java:179
+
+method      activate
+  app/src/main/java/com/github/epd/sprout/plants/Icecap.java:35
+
+method      shatter
+  app/src/main/java/com/github/epd/sprout/items/potions/PotionOfFrost.java:35
+

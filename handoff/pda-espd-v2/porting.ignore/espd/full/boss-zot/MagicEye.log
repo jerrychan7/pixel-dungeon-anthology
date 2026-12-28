@@ -1,0 +1,192 @@
+**app/src/main/java/com/github/epd/sprout/actors/mobs/MagicEye.java** — 190 lines, 18 symbols · used by 2 files: app/src/main/java/com/github/epd/sprout/actors/mobs/Zot.java, app/src/main/java/com/github/epd/sprout/actors/mobs/Mob.java
+
+1	
+2	package com.github.epd.sprout.actors.mobs;
+3	
+4	import com.github.epd.sprout.Dungeon;
+5	import com.github.epd.sprout.ResultDescriptions;
+6	import com.github.epd.sprout.actors.Actor;
+7	import com.github.epd.sprout.actors.Char;
+8	import com.github.epd.sprout.actors.buffs.Light;
+9	import com.github.epd.sprout.actors.buffs.Terror;
+10	import com.github.epd.sprout.effects.CellEmitter;
+11	import com.github.epd.sprout.effects.particles.PurpleParticle;
+12	import com.github.epd.sprout.items.potions.PotionOfMending;
+13	import com.github.epd.sprout.items.wands.WandOfDisintegration;
+14	import com.github.epd.sprout.items.weapon.enchantments.Death;
+15	import com.github.epd.sprout.items.weapon.enchantments.Leech;
+16	import com.github.epd.sprout.levels.Level;
+17	import com.github.epd.sprout.mechanics.Ballistica;
+18	import com.github.epd.sprout.messages.Messages;
+19	import com.github.epd.sprout.scenes.GameScene;
+20	import com.github.epd.sprout.sprites.CharSprite;
+21	import com.github.epd.sprout.sprites.MagicEyeSprite;
+22	import com.github.epd.sprout.utils.GLog;
+23	import com.github.epd.sprout.utils.Utils;
+24	import com.watabou.noosa.tweeners.AlphaTweener;
+25	import com.watabou.utils.PathFinder;
+26	import com.watabou.utils.Random;
+27	
+28	import java.util.HashSet;
+29	
+30	public class MagicEye extends Mob {
+31	
+32		private static final String TXT_DEATHGAZE_KILLED = Messages.get(MagicEye.class, "kill");
+33		protected static final float SPAWN_DELAY = 2f;
+34	
+35		{
+36			name = Messages.get(this, "name");
+37			spriteClass = MagicEyeSprite.class;
+38	
+39			HP = HT = 400 + (adj(0) * Random.NormalIntRange(4, 7));
+40			defenseSkill = 40 + adj(1);
+41			viewDistance = Light.DISTANCE;
+42	
+43			EXP = 16;
+44			maxLvl = 25;
+45	
+46			flying = true;
+47	
+48			loot = new PotionOfMending();
+49			lootChance = 0.05f;
+50	
+51			properties.add(Property.UNDEAD);
+52			properties.add(Property.EVIL);
+53		}
+54	
+55		@Override
+56		public int dr() {
+57			return 70 + adj(1);
+58		}
+59	
+60		private Ballistica beam;
+61	
+62		@Override
+63		protected boolean canAttack(Char enemy) {
+64	
+65			beam = new Ballistica(pos, enemy.pos, Ballistica.STOP_TERRAIN);
+66	
+67			return beam.subPath(1, beam.dist).contains(enemy.pos);
+68		}
+69	
+70		@Override
+71		public int attackSkill(Char target) {
+72			return 30 + adj(0);
+73		}
+74	
+75		@Override
+76		protected float attackDelay() {
+77			return 1.6f;
+78		}
+79	
+80		@Override
+81		protected boolean doAttack(Char enemy) {
+82	
+83			spend(attackDelay());
+84	
+85			boolean rayVisible = false;
+86	
+87			for (int i : beam.subPath(0, beam.dist)) {
+88				if (Dungeon.visible[i]) {
+89					rayVisible = true;
+90				}
+91			}
+92	
+93			if (rayVisible) {
+94				sprite.attack(beam.collisionPos);
+95				return false;
+96			} else {
+97				attack(enemy);
+98				return true;
+99			}
+100		}
+101	
+102		@Override
+103		public boolean attack(Char enemy) {
+104	
+105			for (int pos : beam.subPath(1, beam.dist)) {
+106	
+107				Char ch = Actor.findChar(pos);
+108				if (ch == null) {
+109					continue;
+110				}
+111	
+112				if (hit(this, ch, true)) {
+113					ch.damage(Random.NormalIntRange(50, 100), this);
+114	
+115					if (Dungeon.visible[pos]) {
+116						ch.sprite.flash();
+117						CellEmitter.center(pos).burst(PurpleParticle.BURST,
+118								Random.IntRange(1, 2));
+119					}
+120	
+121					if (!ch.isAlive() && ch == Dungeon.hero) {
+122						Dungeon.fail(Utils.format(ResultDescriptions.MOB,
+123								Utils.indefinite(name)));
+124						GLog.n(TXT_DEATHGAZE_KILLED, name);
+125					}
+126				} else {
+127					ch.sprite.showStatus(CharSprite.NEUTRAL, ch.defenseVerb());
+128				}
+129			}
+130	
+131			return true;
+132		}
+133	
+134		public static void spawnAroundChance(int pos) {
+135			for (int n : PathFinder.NEIGHBOURS4) {
+136				int cell = pos + n;
+137				if (Level.passable[cell] && Actor.findChar(cell) == null && Random.Float() < 0.50f) {
+138					spawnAt(cell);
+139				}
+140			}
+141		}
+142	
+143		public static MagicEye spawnAt(int pos) {
+144			if (Level.passable[pos] && Actor.findChar(pos) == null) {
+145	
+146				MagicEye e = new MagicEye();
+147				e.pos = pos;
+148				e.state = e.HUNTING;
+149				GameScene.add(e, SPAWN_DELAY);
+150	
+151				e.sprite.alpha(0);
+152				e.sprite.parent.add(new AlphaTweener(e.sprite, 1, 0.5f));
+153	
+154				return e;
+155	
+156			} else {
+157				return null;
+158			}
+159		}
+160	
+161		@Override
+162		public String description() {
+163			return Messages.get(this, "desc");
+164		}
+165	
+166		private static final HashSet<Class<?>> RESISTANCES = new HashSet<Class<?>>();
+167	
+168		static {
+169			RESISTANCES.add(WandOfDisintegration.class);
+170			RESISTANCES.add(Death.class);
+171			RESISTANCES.add(Leech.class);
+172		}
+173	
+174		@Override
+175		public HashSet<Class<?>> resistances() {
+176			return RESISTANCES;
+177		}
+178	
+179		private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+180	
+181		static {
+182			IMMUNITIES.add(Terror.class);
+183		}
+184	
+185		@Override
+186		public HashSet<Class<?>> immunities() {
+187			return IMMUNITIES;
+188		}
+189	}
+190	

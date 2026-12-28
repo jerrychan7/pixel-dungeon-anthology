@@ -1,0 +1,37 @@
+$ node scripts/test-lock.ts -- vitest run src/wiki/interface/category.test.ts src/ui/testing/wiki-menus.ui.test.tsx --coverage --coverage.include=src/wiki/interface/windows.tsx --coverage.reportsDirectory=webmcp.ignore/wiki-coverage
+
+ RUN  v5.1.2 C:/Users/mao-sta/Documents/git/pda-webmcp
+      Coverage enabled with v8
+
+ ✓ |node| src/wiki/interface/category.test.ts (8 tests) 2775ms
+   ✓ interface (6)
+     ✓ 负责的规则文件里每处随机数、伤害和状态都说明过 491ms
+     ✓ 负责的条目都有自己的一节 1756ms
+   ✓ 按图标找 (2)
+     ✓ 每个状态图标都有对应的状态 380ms
+ ✓ |ui| src/ui/testing/wiki-menus.ui.test.tsx (4 tests) 987ms
+   ✓ 游戏菜单里能出现的项和列表一样 958ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  04:57:19
+   Duration  82.92s (import 57%, transform 39%, tests 3%, worker 1%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 86/86 )
+Branches     : 75% ( 6/8 )
+Functions    : 100% ( 40/40 )
+Lines        : 100% ( 66/66 )
+================================================================================
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |     100 |       75 |     100 |     100 |                   
+ windows.tsx |     100 |       75 |     100 |     100 | 41                
+-------------|---------|----------|---------|---------|-------------------
+The browser did not close within 30000ms. The browser process will be killed when the process exits.
+close timed out after 10000ms
+Tests closed successfully but something prevents 7 Vite servers from exiting
+You can try to identify the cause by enabling "hanging-process" reporter. See https://vitest.dev/guide/reporters.html#hanging-process-reporter

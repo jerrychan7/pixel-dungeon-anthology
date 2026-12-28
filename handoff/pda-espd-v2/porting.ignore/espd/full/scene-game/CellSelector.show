@@ -1,0 +1,24 @@
+espd（提交 a370e2d）
+app/src/main/java/com/github/epd/sprout/scenes/CellSelector.java：行数 163；类型 2、方法 11、属性 9；字段 9、常量 0、枚举常量 0；匿名类 0、匿名方法 0。
+类 `CellSelector` L11–163；字段 9
+  字段 `listener` L13
+  字段 `enabled` L15
+  字段 `dragThreshold` L17
+  构造器 L19–24 `(DungeonTilemap map)`
+  `onClick` L26–37 `void (Touch touch)`
+  `select` L39–50 `void (int cell)`
+  字段 `pinching` L52
+  字段 `another` L53
+  字段 `startZoom` L54
+  字段 `startSpan` L55
+  `onTouchDown` L57–78 `void (Touch t)`
+  `onTouchUp` L80–97 `void (Touch t)`
+  字段 `dragging` L99
+  字段 `lastPos` L100
+  `onDrag` L102–128 `void (Touch t)`
+  `cancel` L130–137 `void ()`
+  `reset` L139–150 `void ()`
+  `enable` L152–156 `void (boolean value)`
+  接口 `Listener` L158–162
+    `onSelect` L159 `void (Integer cell)`
+    `prompt` L161 `String ()`

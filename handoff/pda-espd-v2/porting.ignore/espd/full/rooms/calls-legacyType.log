@@ -1,0 +1,5 @@
+
+Callers of "legacyType" (0):
+
+field com.github.epd.sprout.levels.rooms::Room::legacyType (java) — app/src/main/java/com/github/epd/sprout/levels/rooms/Room.java:291
+[i] No callers found for "legacyType"

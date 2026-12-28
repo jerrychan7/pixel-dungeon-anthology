@@ -1,0 +1,40 @@
+15	public class WndInfoCell extends Window {
+17		private static final float GAP = 2;
+19		private static final int WIDTH = 120;
+21		private static final String TXT_NOTHING = Messages.get(WndInfoCell.class, "nothing");
+23		public WndInfoCell(int cell) {
+25			super();
+27			int tile = Dungeon.level.map[cell];
+28			if (Level.water[cell]) {
+29				tile = Terrain.WATER;
+30			} else if (Level.pit[cell]) {
+31				tile = Terrain.CHASM;
+32			}
+34			IconTitle titlebar = new IconTitle();
+35			if (tile == Terrain.WATER) {
+36				Image water = new Image(Dungeon.level.waterTex());
+37				water.frame(0, 0, DungeonTilemap.SIZE, DungeonTilemap.SIZE);
+38				titlebar.icon(water);
+39			} else {
+40				titlebar.icon(DungeonTilemap.tile(tile));
+41			}
+42			titlebar.label(Dungeon.level.tileName(tile));
+43			titlebar.setRect(0, 0, WIDTH, 0);
+44			add(titlebar);
+46			RenderedTextMultiline info = PixelScene.renderMultiline(6);
+47			add(info);
+49			StringBuilder desc = new StringBuilder(Dungeon.level.tileDesc(tile));
+51			for (Blob blob : Dungeon.level.blobs.values()) {
+52				if (blob.volume > 0 && blob.cur[cell] > 0 && blob.tileDesc() != null) {
+53					if (desc.length() > 0) {
+54						desc.append("\n\n");
+55					}
+56					desc.append(blob.tileDesc());
+57				}
+58			}
+60			info.text(desc.length() > 0 ? desc.toString() : TXT_NOTHING);
+61			info.maxWidth(WIDTH);
+62			info.setPos(titlebar.left(), titlebar.bottom() + GAP);
+64			resize(WIDTH, (int) (info.top() + info.height()));
+65		}
+66	}

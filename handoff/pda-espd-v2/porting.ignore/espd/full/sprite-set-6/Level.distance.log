@@ -1,0 +1,17 @@
+**distance** (method)
+
+**Location:** app/src/main/java/com/github/epd/sprout/levels/Level.java:1432
+**Signature:** `int (int a, int b)`
+
+```java
+1432		public int distance(int a, int b) {
+1433			int ax = a % getWidth();
+1434			int ay = a / getWidth();
+1435			int bx = b % getWidth();
+1436			int by = b / getWidth();
+1437			return Math.max(Math.abs(ax - bx), Math.abs(ay - by));
+1438		}
+```
+**Trail — codegraph_node any of these to follow it (no Read needed)**
+**Calls →** getWidth (app/src/main/java/com/github/epd/sprout/levels/Level.java:1600)
+**Called by ←** blast (app/src/main/java/com/github/epd/sprout/items/artifacts/RingOfFrost.java:101), proc (app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/AresLeech.java:52), defenseProc (app/src/main/java/com/github/epd/sprout/actors/mobs/pets/PET.java:135), proc (app/src/main/java/com/github/epd/sprout/items/weapon/enchantments/NeptuneShock.java:56), flood (app/src/main/java/com/github/epd/sprout/items/weapon/melee/relic/NeptunusTrident.java:58), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/Shell.java:104), canAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:62), getCloser (app/src/main/java/com/github/epd/sprout/actors/mobs/Succubus.java:73), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FlyingProtector.java:68), act (app/src/main/java/com/github/epd/sprout/levels/Level.java:534), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/ZotPhase.java:78), doAttack (app/src/main/java/com/github/epd/sprout/actors/mobs/FishProtector.java:69), +29 more
